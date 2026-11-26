@@ -247,7 +247,8 @@ Other invoice features
   company currency, and grouping by :guilabel:`Currency`.
 - **Sales orders**: :guilabel:`Delivery Deadline` (free text printed on the quotation) and
   :guilabel:`Bank Account` (the company account printed on the pro-forma and the invoice). The
-  quotation shows net, VAT and gross amounts per line.
+  quotation shows net, VAT and gross amounts per line, and the name of the payment terms in its
+  header whenever payment terms are set.
 - **Numbering**: invoice numbers of the hash-secured customer invoice journal cannot be resequenced.
 
 The printed invoice contains the data required by the VAT Act: the tax numbers of both parties (the

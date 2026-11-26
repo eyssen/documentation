@@ -265,12 +265,13 @@ Card` feature.
 
 .. _ecommerce/prices/permanent-discounts:
 
-Permanent product discount
---------------------------
+Struck-through price (discount on the shop)
+-------------------------------------------
 
-If the price of a specific product has been permanently reduced, the strikethrough strategy is
-commonly used. This involves showing the new discounted price, with the original price crossed out
-alongside it.
+When a customer gets a lower price than the original one, the shop shows the new price with the
+original price crossed out next to it. This is set **per pricelist**: only the pricelist that the
+website uses for the customer counts, not the pricelists it is based on. The same decision is used
+on the shop page, the product page, the product configurator and the search results.
 
 .. screenshot:: ecommerce-prices-price-strikethrough
    :menu: (website) ‣ Shop ‣ (product)
@@ -280,21 +281,34 @@ alongside it.
    :module: website_sale
    :notes: English UI, light theme, 1440px width.
 
-To display a permanently discounted price, navigate to :menuselection:`Website --> Configuration
---> Settings`, scroll down to the :guilabel:`Shop - Products`, enable the :guilabel:`Comparison
-Price` option, and :guilabel:`Save`. Then, :ref:`go to the product form
-<ecommerce/products/create-products>`, enter the new (discounted) price in the
-:guilabel:`Sales Price` field and the original one (strikethrough) in the
-:guilabel:`Compare to Price` field.
+To set it, open the :ref:`pricelist form <ecommerce/prices/pricelists>`, go to the
+:guilabel:`Ecommerce` tab, and use the :guilabel:`Discount on Shop` group:
+
+- :guilabel:`Show Discount on Shop`: enabled by default. The original price is struck through when
+  the price of this pricelist is lower than it. Disable it to show the discounted price only.
+- :guilabel:`Minimum Discount (%)`: the original price is not struck through when the discount is
+  lower than this percentage. `0` means no limit.
+- :guilabel:`Minimum Discount Amount`: the same with an amount (without taxes, in the currency of the
+  pricelist). `0` means no limit.
+
+The original price is:
+
+- for a price rule based on **another pricelist**, the price of that pricelist. If the rule does not
+  lower that price at all (for example a 0% rule that only forwards it), the original price of that
+  other pricelist is used instead, so a discount defined on it is still shown;
+- for any other price rule, or if no rule applies, the :guilabel:`Sales Price` of the product.
 
 .. note::
-   The :guilabel:`Compare to Price` field must contain a price that is higher than the
-   :guilabel:`Sales Price` for the original price to appear with a strikethrough.
+   The former *Comparison Price* feature (the :guilabel:`Compare to Price` field on the product and
+   the matching setting) no longer exists. To show a permanently reduced product, create a
+   pricelist rule for it, or use the :ref:`Omnibus <ecommerce/prices/omnibus>` price below.
 
-.. important::
-   The :guilabel:`Compare to Price` is not displayed if discounted pricelists apply. If you want to
-   use the :guilabel:`Compare to price` with another discount, configure a pricelist with a
-   :ref:`promotional code <ecommerce/prices/promotional-code>`.
+.. screenshot:: ecommerce-prices-pricelist-discount-on-shop
+   :menu: Website ‣ eCommerce ‣ Pricelists ‣ (pricelist) ‣ Ecommerce
+   :shows: The Ecommerce tab of a pricelist form with the Discount on Shop group: Show Discount on Shop enabled, Minimum Discount (%) and Minimum Discount Amount filled in.
+   :highlight: The Discount on Shop group (red frame).
+   :data: Pricelist "Public (EUR)", minimum discount 5 % and EUR 2.
+   :notes: English UI, light theme, 1440px width, crop to the tab.
 
 .. _ecommerce/prices/omnibus:
 
@@ -304,8 +318,7 @@ Lowest price of the last 30 days (Omnibus)
 The EU Omnibus Directive requires that, when a price reduction is advertised, the *prior price* is
 also displayed: the lowest price applied during the 30 days before the reduction. The *Website Sale
 Omnibus Price* module (`website_sale_omnibus_price`) computes this price from the product's price
-history and uses it as the strikethrough price on the webshop instead of the
-:guilabel:`Compare to Price`.
+history and uses it as the struck-through original price on the webshop.
 
 To enable it, go to :menuselection:`Website --> Configuration --> Settings`, and in the
 :guilabel:`Omnibus Price Display` block:
@@ -321,9 +334,14 @@ To enable it, go to :menuselection:`Website --> Configuration --> Settings`, and
    :module: website_sale_omnibus_price
    :notes: English UI, light theme, 1440px width, crop to the block.
 
-When a product is on sale, the strikethrough price shown is the lowest price of the lookback period
-*before* the current reduction, so that successive reductions do not lower the reference price. If
-the product has no usable price history, the standard strikethrough price is kept.
+When the price of the pricelist is a reduction, the original price shown is the lowest price of the
+lookback period *before* the current reduction, so that successive reductions do not lower the
+reference price. A later price increase ends this exception: the lowest price before the current price
+is the reference, and nothing is struck through when that lowest price is not above the current
+price (details in :doc:`the price history documentation
+</applications/inventory_and_mrp/inventory/product_management/pricing_extensions>`). The :ref:`Discount on Shop <ecommerce/prices/permanent-discounts>` settings of the
+pricelist (including the minimum discount) still apply. If the price history shows no reduction,
+nothing is struck through.
 
 .. note::
    The price history comes from the *Product Price History* module (`product_price_history`), which
@@ -337,10 +355,9 @@ It is also possible to create :ref:`pricelists with discounts <sales/products/pr
 To do so, :ref:`create a pricelist <sales/products/pricelist-configuration>` and
 :ref:`configure the discount <sales/products/price-rules>`.
 
-If a :ref:`pricelist <ecommerce/prices/pricelists>` contains a :ref:`Discount
-<sales/products/price-rules>` price type, the price is striked through for applicable customers,
-even if the :ref:`Comparison Price <ecommerce/prices/permanent-discounts>` feature has not been
-enabled.
+The original price is struck through for the customers to whom the pricelist applies, as long as
+:ref:`Show Discount on Shop <ecommerce/prices/permanent-discounts>` is enabled on it. Event ticket
+discounts follow the same pricelist setting.
 
 .. note::
   If using pricelists with :ref:`country groups <ecommerce/prices/geoip>`, the discounted pricelist

@@ -36,6 +36,8 @@ Stat buttons appear at the top of the form, providing quick access to related re
   Click to view related purchase orders.
 - **Documents**: Shows the number of attached documents. Click to view all documents.
 - **Fleet**: Only visible when a fleet vehicle is linked. Click to open the fleet vehicle form.
+- **Sales**: Shows the number of linked sales orders. Only visible when orders are linked (see
+  :ref:`equipment/sales`). Click to view them.
 
 Depending on the :guilabel:`Category`, the Printers and Measuring Devices sub-modules add further
 buttons and a tab of their own: see :doc:`equipment_printer` and :doc:`equipment_measuring`.
@@ -212,6 +214,13 @@ List and search views
    :data: About ten equipment records of mixed categories and states.
    :module: equipment, equipment_printer, equipment_measuring
    :notes: English UI, light theme, 1440px width, crop to the list and the open dropdown.
+
+Equipment can also be displayed on a :doc:`map </applications/general/map_view>` (the
+:icon:`fa-map-marker` view switcher icon), in the lists of all equipment, measuring devices, etalons
+and software. A pin is placed at the address of the :guilabel:`Location` of the equipment when it
+has coordinates, and at the address of the :guilabel:`Customer` otherwise. The
+:guilabel:`Geolocate addresses` button of the map computes the missing coordinates of the customers
+and of the locations.
 
 The list view shows all equipment with optional columns that can be toggled:
 

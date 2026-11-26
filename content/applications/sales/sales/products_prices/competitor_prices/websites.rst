@@ -22,6 +22,11 @@ The website form
      shops; set a decimal comma or point when a price such as 1.299 is read wrongly.
    - :guilabel:`Prices Include Tax`: tick it for consumer shops that show gross prices. The prices are
      converted to net with the taxes of your own product before they are compared.
+   - :guilabel:`Included Tax (%)`: shown when :guilabel:`Prices Include Tax` is ticked. Enter the VAT
+     rate that is inside the shop's prices, for example 27 or 19, and the gross price is split with
+     that rate. Leave it at 0 to use the sales tax of your own product. It is the rate on the page as
+     the app's server sees it; a buyer in another country may see a different one. It cannot be
+     negative.
    - :guilabel:`Key Competitor`: the :guilabel:`Lowest of the key competitors` pricing strategy looks
      only at these websites.
 

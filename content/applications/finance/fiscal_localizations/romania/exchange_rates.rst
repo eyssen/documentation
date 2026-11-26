@@ -13,6 +13,13 @@ invoices.
 BNR as the rate provider
 ========================
 
+.. note::
+   The :ref:`Live Currency Exchange Rate updater <multi-currency/config-rates-live>` has its own
+   :guilabel:`National Bank of Romania (BNR)` provider, which is the default of Romanian companies.
+   It reads today's rates from the latest BNR file, a short gap from the file of the last ten
+   banking days and an older range from the yearly archives of BNR. The rest of this page describes
+   the BNR extension of the earlier updater.
+
 Go to :menuselection:`Accounting --> Configuration --> Settings` and, in the :guilabel:`Update
 currency exchange rates` setting (displayed when the :guilabel:`Multi-Currencies` option is
 enabled), select :guilabel:`National Bank of Romania (BNR)` in the :guilabel:`Provider` field. Set

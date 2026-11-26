@@ -286,6 +286,79 @@ A fifth, independent rule covers business customers:
    ``eyssen_website_sale_multiple_warehouse`` module, which only pooled forecasted stock across a
    website's warehouses, is superseded by this one and is no longer shipped.
 
+Back-in-stock notifications per website
+---------------------------------------
+
+When a visitor subscribes to a *back in stock* notification on a product page, the subscription
+remembers the website (shop) the visitor was on. A customer can subscribe once per product and
+website. The scheduled availability check then sends the *The product is now available* email only
+when the quantity available **on that shop** is positive, instead of judging every subscription by
+the first website's stock. The email is sent from an email template, so its wording can be adapted.
+
+.. _multi_warehouse/new-store:
+
+Creating a store from a template warehouse
+------------------------------------------
+
+Opening a new shop of a chain means creating a warehouse, its address, the internal transfer steps
+that supply it and, usually, a point of sale. The :guilabel:`New Store` wizard does this in one step
+by copying a warehouse that is already set up correctly. It is available to inventory managers under
+:menuselection:`Inventory --> Configuration --> Warehouse Management --> New Store`.
+
+.. screenshot:: inventory-multi-warehouse-new-store-wizard
+   :menu: Inventory ‣ Configuration ‣ Warehouse Management ‣ New Store
+   :shows: The New Store dialog with Store Name, Short Name, Store Company, Supplying Company and
+      Template Warehouse on the left, the Address group on the right, and the Create Point of Sale
+      option with the Point of Sale Template below.
+   :highlight: The "Template Warehouse" field and the "Create" button (red frames).
+   :data: Store "Marbella Store", short name "MBS", store company and supplying company "YourCompany HU",
+      template warehouse "Budapest Store", point of sale template "Budapest Store".
+   :module: eyssen_stock_multi_warehouse, eyssen_stock_multi_warehouse_pos
+   :notes: English UI, light theme, 1440px width, crop to the dialog.
+
+Fill in the dialog:
+
+- :guilabel:`Store Name` and :guilabel:`Short Name`: the name and the short code of the new
+  warehouse.
+- :guilabel:`Store Company`: the company that owns the new warehouse (the current company by
+  default).
+- :guilabel:`Supplying Company`: the company that ships goods to the store. Keep it equal to the store
+  company when the store belongs to the company that supplies it.
+- :guilabel:`Template Warehouse`: a store whose internal transfer steps are already valid (the step
+  settings banner of its :guilabel:`Inter Warehouse Transfer` tab is green). Only such warehouses
+  are offered.
+- The :guilabel:`Address` of the store: :guilabel:`Street`, :guilabel:`Street2`, :guilabel:`Zip`,
+  :guilabel:`City`, :guilabel:`State` and :guilabel:`Country`. ZIP and city are required.
+- With the Point of Sale application installed, :guilabel:`Create Point of Sale` (on by default)
+  and an optional :guilabel:`Point of Sale Template`, a point of sale of the store company whose
+  payment methods, journals and settings are copied.
+
+Click :guilabel:`Create`. The wizard then:
+
+#. creates a delivery address for the store under the store company's contact;
+#. creates the warehouse with the same reception and delivery steps as the template;
+#. copies the operation types, the locations that belong to the template warehouse and the In and Out
+   internal transfer steps of the template, so the new warehouse can be used immediately as a source or
+   destination of internal transfers (see :ref:`multi_warehouse/configuration`);
+#. when the store company differs from the supplying company, creates a delivery address for the
+   store on the supplying company, under the contact of the store company. That contact is found by
+   its name and ZIP code, so it has to exist on the supplying company first;
+#. creates the point of sale of the store, using the new warehouse, when requested;
+#. opens the new warehouse.
+
+The wizard stops with an explanatory message when the template has no valid internal transfer steps,
+when one of its operations uses a location outside the template warehouse, or when the contact of the
+store company does not exist on the supplying company.
+
+.. note::
+   For a store that belongs to another company than the supplying one, consignment is switched on
+   automatically for the new delivery address of the supplying company when the consignment feature is
+   installed (see :doc:`consignment`): a consignment location is created for the store, and goods sent
+   to it stay owned by the supplying company until the store sells them. The contact of the store
+   company on the supplying company must have consignment enabled beforehand; otherwise the wizard asks
+   you to turn it on. Without the consignment feature, no stock locations are created on the supplying
+   company.
+
 .. _multi_warehouse/configuration:
 
 Configuration

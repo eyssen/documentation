@@ -91,6 +91,13 @@ Hard stops in the playbook:
 - Prefer reporting an existing bill over creating a second one with the same
   partner + reference.
 
+The reading of the documents is done by the dedicated routine described in
+:doc:`vendor_bills`: the skill hands each document to it, instead of reading the
+invoice line by line itself, and keeps for itself the judgement cases (unknown
+supplier, doubtful account, differences from an authoritative bill). It uses the
+tool that proposes a fix to a bill in review (for a person to approve) when it
+can say what to change, and asks the vendor bill reviewer otherwise.
+
 Pair with Recipe D in :doc:`agent_recipes` (chat helper or scheduled agent).
 On a scheduled agent the standing task **scouts** (search ids,
 ``queue_work_items``) and each child runs this playbook for **one** bill —
@@ -132,6 +139,13 @@ Scopes
 
 Users may create/write user, agent and run scopes; company/system need admin or
 promotion approval.
+
+Skills are found by meaning, not only by words: with an embedding model (see
+:doc:`models_and_providers`), the skills a message needs are picked semantically
+and long skills are given in sections on request. Memory search combines the
+meaning and the words of a query and drops duplicates. A memory recalled into the
+prompt counts as used at most once a day. Without an embedding model, skills and
+memories match on words only.
 
 Tools
 -----

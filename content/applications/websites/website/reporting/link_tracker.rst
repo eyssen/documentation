@@ -9,10 +9,9 @@ decisions.
 Configuration
 =============
 
-The :guilabel:`Link Tracker` module is not installed by default. You need to enable the
-:guilabel:`Email Marketing` option by going to :menuselection:`Website --> Configuration -->
-Settings.` Alternatively, you can :doc:`install <../../../general/apps_modules>` the :guilabel:`Link
-Tracker` module itself or one of the marketing apps.
+The :guilabel:`Link Tracker` module is not installed by default. To use it, :doc:`install
+<../../../general/apps_modules>` the :guilabel:`Link Tracker` module itself or one of the marketing
+apps.
 
 Create a traceable URL
 ======================

@@ -35,6 +35,27 @@ covers at most 2000 articles by default.
   before it is indexed again. Files embedded in an article are not indexed with
   it; add them as a file source if you need them.
 
+.. _ai/knowledge/ask:
+
+Ask the knowledge base
+======================
+
+:menuselection:`AI --> Knowledge --> Ask` opens the :guilabel:`Ask the knowledge base` screen. The
+same screen is available to the Knowledge users as :menuselection:`Knowledge --> Ask`, after
+:guilabel:`Content`. Type a question in the :guilabel:`Search articles` field: the AI answers from
+the indexed articles only, and every statement is followed by a numbered reference such as [1] that
+opens the matching article. Below the answer, the :guilabel:`Articles` list shows the articles that
+were found, with their space and an extract around the match.
+
+- The answer uses only the articles the user is allowed to read: the other articles are dropped
+  before anything is sent to the model.
+- The screen needs the :guilabel:`AI: User` group, the *Ask* capability, an embedding model and at
+  least one :guilabel:`Knowledge articles` source that has been indexed. Otherwise a message says
+  what is missing, for example that no embedding model is configured, that no knowledge articles
+  are indexed yet, or that the sources are not indexed yet.
+- When nothing matches, the screen says that nothing in the knowledge articles matches the search,
+  and no answer is generated.
+
 Draft an article with AI
 ========================
 

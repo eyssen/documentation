@@ -105,7 +105,9 @@ the result on the right: :guilabel:`Price after Discount`, :guilabel:`Expected S
 :guilabel:`Safety Margin`, and the :guilabel:`Expected Cost` in the vendor currency and, with
 several currencies, :guilabel:`Expected Cost (Company Currency)` converted at today's rate. All
 amounts are per unit of the pricelist line. The :guilabel:`Expected Cost` column can also be shown in
-the vendor lists of the product.
+the vendor lists of the product, together with the optional :guilabel:`Shipping Cost Type`,
+:guilabel:`Shipping Cost`, :guilabel:`Rebate Type`, :guilabel:`Rebate` and :guilabel:`EPR Fee per
+Unit` columns, so the inputs of several vendor lines can be compared at a glance.
 
 The expected cost can also be the cost basis of a pricing rule of the *Competitor Prices* app, so that a
 recommended sales price never goes below the expected purchase cost plus the minimum margin (see
@@ -176,9 +178,14 @@ Expected purchase cost on the product
 -------------------------------------
 
 On the product form, :guilabel:`General Information` tab, :guilabel:`Expected Purchase Cost` under
-the :guilabel:`Cost` shows the expected cost of one unit from the preferred vendor pricelist line
-(the one a purchase order would use), in the company currency and in the unit of measure of the
-product.
+the :guilabel:`Cost` shows the expected cost of one unit, in the company currency and in the unit of
+measure of the product. It is taken from the vendor pricelist line with the **lowest expected cost**
+among the lines that are valid today (a line outside its start and end dates is ignored). This is
+not always the line a purchase order uses: purchase orders still choose the vendor and the price
+after the discount, whereas the expected cost also counts the shipping, the import duty, the EPR fee
+and the rebate. A line with a higher price but a rebate can therefore be the expected cost without
+changing the vendor a purchase order selects. In the product list, :guilabel:`Expected Purchase
+Cost` can be added from the optional columns menu (purchase users).
 
 .. _inventory/supplier-products/expected-margin:
 
@@ -198,8 +205,9 @@ company currency. The percentage is a margin on the sales price, not a markup on
 
 On the product form, :guilabel:`Expected Margin` is shown under the :guilabel:`Expected Purchase
 Cost`, with the percentage in brackets; a negative margin is shown in red. Products without a vendor
-pricelist line have no expected margin, and the field is hidden. For a product with several
-variants, the first vendor pricelist line of the product is used.
+pricelist line have no expected margin, and the field is hidden. The expected purchase cost described
+above is used, that is, the vendor pricelist line with the lowest expected cost valid today. For a
+product with several variants, only the lines that are not limited to one variant are considered.
 
 In the product list, the :guilabel:`Expected Margin` and :guilabel:`Expected Margin (%)` columns can
 be added from the optional columns menu; grouped lists show the average percentage. The search has
@@ -218,8 +226,12 @@ visible to sales and purchase users.
 The values are stored, so products can be sorted, filtered and grouped by them. They are
 recalculated when the sales price, the taxes or the product change, when a vendor pricelist line or
 one of its expected cost inputs changes, when the safety margin of the company changes, and after a
-customs tariff update. Exchange rate changes are not followed automatically: after a large change,
-select the products in the list and use :menuselection:`Actions --> Recompute Expected Margin`.
+customs tariff update. They are also refreshed when an exchange rate is added or changed (for
+example by the automatic rate update), and once a day by a scheduled action, :guilabel:`Refresh
+expected margins for exchange rates and vendor line dates`, so that a vendor line that becomes
+valid or expires today is taken into account. Archived sales taxes that are still linked to a
+product are ignored. To refresh the values by hand, select the products in the list and use
+:menuselection:`Actions --> Recompute Expected Margin`.
 
 Purchase order warnings
 =======================

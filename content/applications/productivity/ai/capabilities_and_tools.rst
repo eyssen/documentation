@@ -56,6 +56,9 @@ Shipped capabilities
 | ``setup``       | Yes, **Settings** group   | Guided module install tools        |
 |                 | only                      |                                    |
 +-----------------+---------------------------+------------------------------------+
+| ``develop``     | **No**; **Settings**      | Change proposals for code, read    |
+|                 | group only                | the code of the running models     |
++-----------------+---------------------------+------------------------------------+
 
 Tool catalogue (built-in)
 =========================
@@ -103,8 +106,12 @@ Navigate / customize / setup
 ----------------------------
 
 - ``navigate`` — UI navigation helpers.
-- Customize tools — inspect/apply view chain, custom fields/models, undo,
-  import/export customizations (admin).
+- Customize tools — inspect/apply view chain, custom fields/models, menus and
+  app icons, undo, import/export customizations (admin). See
+  :doc:`runtime_development`.
+- Develop tools — propose server actions, scheduled actions, automations,
+  validation rules and computed fields, and read the code of the running models;
+  a person applies each proposal (see :doc:`runtime_development`).
 - Setup tools — preview/install modules through guided setup controls.
 
 Agent capability ceiling

@@ -83,6 +83,12 @@ What you can do
 - **Competitor prices** — find your products on competitor websites, build and repair the
   rules that read their prices, with every match confirmed by a person (see
   :doc:`ai/competitor_prices`).
+- **Vendor bills** — read supplier invoices into draft vendor bills, checked by
+  Odoo, with a review dialog and a link to Peppol and NAV invoices (see
+  :doc:`ai/vendor_bills`).
+- **Customization and runtime development** — the assistant creates fields, views,
+  menus and app icons, and proposes automations, scheduled actions and code that a
+  person tries and applies from a card (see :doc:`ai/runtime_development`).
 - **Providers, models and access** — chat, image, embedding and speech-to-text
   models, and a clear overview of who can use which AI feature (see
   :doc:`ai/models_and_providers`, :doc:`ai/panel` and :doc:`ai/feature_access`).
@@ -135,6 +141,8 @@ Document map
    ai/accounting_reports
    ai/cad_bom_import
    ai/competitor_prices
+   ai/vendor_bills
+   ai/runtime_development
 
 Key design principles
 =====================

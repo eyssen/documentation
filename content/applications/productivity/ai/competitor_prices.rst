@@ -77,8 +77,11 @@ The :guilabel:`Finding Products` tab also shows the state of the sitemap (:guila
 :guilabel:`Not loaded`, :guilabel:`Loading`, :guilabel:`Loaded` or :guilabel:`Not available`), the
 :guilabel:`Addresses in Sitemap` and :guilabel:`Sitemap Loaded`. The sitemap is loaded the first
 time it is needed and refreshed from time to time. On the :guilabel:`Fetching` tab,
-:guilabel:`Render JavaScript With` selects a web provider that draws the page for shops that show
-their prices only after a script ran.
+:guilabel:`Download Pages Through` selects a web provider that downloads the page for the shops that
+cannot be read directly: Firecrawl draws the page for shops that show their prices only after a
+script ran, and Perplexity reads the page of shops that refuse the direct download. Both are paid
+services that use their own API key; the rules of the website and the request limits still apply.
+A page the service cannot get pauses the website, as a failed direct download does.
 
 Find products on competitor websites
 ====================================
@@ -114,8 +117,10 @@ for the product with its GTIN (barcode), manufacturer part number, internal refe
 #. if nothing fits, with a **web search engine**, when one is configured in the AI settings and
    allowed.
 
-Candidate pages are downloaded politely, within the limits of the website, and the page's identity is
-compared with your product. A page with the **same GTIN** is confirmed at once (if
+When the website has no better address, a page address built from the brand, the model and the size
+of the product (without the internal reference) is also tried. Candidate pages are downloaded
+politely, within the limits of the website, and the page's identity is compared with your product.
+A page of the same brand but of another model is dropped. A page with the **same GTIN** is confirmed at once (if
 :guilabel:`Confirm Matches with the Same GTIN` is on). A page with the same manufacturer part number
 and brand, or one the AI judges to be the same product (also checking the model, variant and pack
 size, which sets :guilabel:`Units per Listing`), is **proposed**: it becomes a listing

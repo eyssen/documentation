@@ -630,7 +630,7 @@ msgstr "Ha a kapcsolat sikeresen archiválva lett – ahogy azt az oldal tetejé
 msgid "A contact can be *unarchived*, if the user decides to work with them again. To do that, just click the :icon:`fa-cog` :guilabel:`Action` menu again at the top of the archived contact form, and click :guilabel:`Unarchive`. Upon doing so, the :guilabel:`Archived` banner is removed, and the contact is restored."
 msgstr "Egy kapcsolat *archiválásból visszaállítható*, ha a felhasználó úgy dönt, hogy ismét dolgozik vele. Ehhez kattintson újra az archivált kapcsolat űrlapjának tetején lévő :icon:`fa-cog` :guilabel:`Action` menüre, majd kattintson az :guilabel:`Unarchive` lehetőségre. Ezt követően az :guilabel:`Archived` banner eltűnik, és a kapcsolat visszaállításra kerül."
 
-#: ../../content/applications/essentials/contacts.rst:262
+#: ../../content/applications/essentials/contacts.rst:270
 msgid ":doc:`Add different addresses in CRM <../sales/sales/sales_quotations/different_addresses>`"
 msgstr ":doc:`Különböző címek hozzáadása a CRM-ben <../sales/sales/sales_quotations/different_addresses>`"
 
@@ -3481,3 +3481,99 @@ msgstr ":doc:`reporting`"
 #: ../../content/applications/essentials/export_import_data.rst:77
 msgid "With the *Asynchronous List Export* module (`export_async`), large exports (2,000 records or more by default) are prepared in the background, and a notification with a download link is sent when the file is ready. See :ref:`background-jobs/export`."
 msgstr "Az *Asynchronous List Export* modullal (`export_async`) a nagy exportok (alapértelmezés szerint 2000 vagy több rekord) a háttérben készülnek el, és amikor a fájl kész, értesítés érkezik a letöltési hivatkozással. Lásd: :ref:`background-jobs/export`."
+
+#: ../../content/applications/essentials/contacts.rst:262
+msgid "Map view"
+msgstr "Térképnézet"
+
+#: ../../content/applications/essentials/contacts.rst:264
+msgid "The contacts can be displayed on a map: click the :icon:`fa-map-marker` (:guilabel:`Map`) icon of the view switcher, next to the kanban, list and activity views. Each contact with known coordinates is pinned at its address; the contacts without coordinates are counted in the side panel, and the :guilabel:`Geolocate addresses` button computes them. See :doc:`../general/map_view`."
+msgstr "A kapcsolatok térképen is megjeleníthetők: kattintson a nézetváltó :icon:`fa-map-marker` (:guilabel:`Térkép`) ikonjára, a kanban-, lista- és tevékenységnézet mellett. Minden ismert koordinátájú kapcsolat a címénél kap jelölőt; a koordináta nélküli kapcsolatokat az oldalpanel számolja, a :guilabel:`Címek geokódolása` gomb pedig kiszámítja őket. Lásd: :doc:`../general/map_view`."
+
+#: ../../content/applications/essentials/scheduler_view.rst:3
+msgid "Scheduler view"
+msgstr "Ütemező nézet"
+
+#: ../../content/applications/essentials/scheduler_view.rst:5
+msgid "The *scheduler* view displays records as time bars, laid out on a time line, in one row per resource: for example, one row per employee, per workplace, or per role. It is used by the :doc:`Planning </applications/services/planning>` application, to plan shifts, and appears in the view switcher of the lists that offer it."
+msgstr "Az *ütemező* nézet a rekordokat idősávokként jeleníti meg egy idővonalon, erőforrásonként egy sorban: például alkalmazottanként, munkahelyenként vagy szerepkörönként. A :doc:`Tervezés </applications/services/planning>` alkalmazás használja a műszakok tervezéséhez, és a nézetváltóban jelenik meg azoknál a listáknál, amelyek kínálják."
+
+#: ../../content/applications/essentials/scheduler_view.rst:19
+msgid "Navigate"
+msgstr "Navigálás"
+
+#: ../../content/applications/essentials/scheduler_view.rst:21
+msgid "Above the time line:"
+msgstr "Az idővonal felett:"
+
+#: ../../content/applications/essentials/scheduler_view.rst:23
+msgid "the :icon:`oi-arrow-left` and :icon:`oi-arrow-right` buttons move to the previous or the next period, and :guilabel:`Today` comes back to the current one;"
+msgstr "az :icon:`oi-arrow-left` és :icon:`oi-arrow-right` gombok az előző vagy a következő időszakra lépnek, a :guilabel:`Ma` pedig visszatér az aktuálisra;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:25
+msgid "the :guilabel:`Day`, :guilabel:`Week` and :guilabel:`Month` buttons change the scale, when the view offers several;"
+msgstr "a :guilabel:`Nap`, :guilabel:`Hét` és :guilabel:`Hónap` gombok a skálát váltják, ha a nézet több skálát kínál;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:27
+msgid ":guilabel:`Rows` switches the grouping of the rows, when the view offers several (for example between employees, workplaces and roles);"
+msgstr "a :guilabel:`Sorok` a sorok csoportosítását váltja, ha a nézet többet kínál (például alkalmazottak, munkahelyek és szerepkörök között);"
+
+#: ../../content/applications/essentials/scheduler_view.rst:29
+msgid "the :icon:`fa-compress` (:guilabel:`Compact rows`) button reduces the height of the rows;"
+msgstr "a :icon:`fa-compress` (:guilabel:`Kompakt sorok`) gomb csökkenti a sorok magasságát;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:30
+msgid "the search bar filters the records, as in any other view."
+msgstr "a keresősáv a rekordokat szűri, mint bármely más nézetben."
+
+#: ../../content/applications/essentials/scheduler_view.rst:32
+msgid "A row that holds many bars shows their number next to its name, and a message warns when too many records are found and only the first ones are displayed."
+msgstr "A sok sávot tartalmazó sor a neve mellett megjeleníti a sávok számát, és üzenet figyelmeztet, ha túl sok rekord található, és csak az első néhány jelenik meg."
+
+#: ../../content/applications/essentials/scheduler_view.rst:36
+msgid "Work with the bars"
+msgstr "Munka a sávokkal"
+
+#: ../../content/applications/essentials/scheduler_view.rst:38
+msgid "The bars are handled with the mouse (or the finger):"
+msgstr "A sávokat egérrel (vagy ujjal) kezelheti:"
+
+#: ../../content/applications/essentials/scheduler_view.rst:40
+msgid "click a bar to open it in a dialog;"
+msgstr "kattintson egy sávra, hogy párbeszédablakban megnyissa;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:41
+msgid "drag a bar to move it in time, or to another row (which reassigns it, e.g., to another employee);"
+msgstr "húzzon egy sávot az időben vagy másik sorba (ez újra hozzárendeli, pl. másik alkalmazotthoz);"
+
+#: ../../content/applications/essentials/scheduler_view.rst:42
+msgid "drag the edges of a bar to change its start or its end;"
+msgstr "húzza a sáv szélét a kezdet vagy a vég módosításához;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:43
+msgid "drag over an empty space of a row to create a record for the selected period;"
+msgstr "húzzon egy sor üres részén a kijelölt időszakra szóló rekord létrehozásához;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:44
+msgid "select several bars to move, copy or delete them together;"
+msgstr "jelöljön ki több sávot, hogy együtt mozgassa, másolja vagy törölje őket;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:45
+msgid "right-click a bar to open a menu with :guilabel:`Split`, :guilabel:`Duplicate` and :guilabel:`Delete`; copy and paste bars to duplicate them elsewhere on the time line;"
+msgstr "kattintson jobb gombbal egy sávra a :guilabel:`Split`, :guilabel:`Duplikálás` és :guilabel:`Törlés` menü megnyitásához; a sávok másolással és beillesztéssel máshová is duplikálhatók az idővonalon;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:47
+msgid "press :kbd:`Esc` during a drag to cancel it."
+msgstr "húzás közben az :kbd:`Esc` billentyű megszakítja a műveletet."
+
+#: ../../content/applications/essentials/scheduler_view.rst:49
+msgid "A change that is not allowed is refused with a message and the bar returns to its place; when the change needs a confirmation, a :guilabel:`Confirmation` dialog asks for it (:guilabel:`Apply`). Deleting asks :guilabel:`Delete this record?`."
+msgstr "A nem engedélyezett módosítást üzenettel elutasítja, és a sáv visszakerül a helyére; ha a módosításhoz megerősítés kell, egy :guilabel:`Megerősítés` párbeszédablak kéri (:guilabel:`Alkalmazás`). A törlés ezt kérdezi: :guilabel:`Törli ezt a rekordot?`."
+
+#: ../../content/applications/essentials/scheduler_view.rst:54
+msgid "Copy a period"
+msgstr "Időszak másolása"
+
+#: ../../content/applications/essentials/scheduler_view.rst:56
+msgid "When the view allows it, the :guilabel:`Copy period` button copies all the records of a period to another: select the :guilabel:`Source period`, the :guilabel:`Target start date` (which must lie outside the period to copy), and click :guilabel:`Copy`. A notification tells how many records were copied, or that there are :guilabel:`No records to copy in this period.`"
+msgstr "Ha a nézet engedi, a :guilabel:`Időszak másolása` gomb egy időszak összes rekordját átmásolja egy másikra: válassza ki a :guilabel:`Forrásidőszak` és a :guilabel:`Cél kezdő dátuma` értékét (amelynek a másolandó időszakon kívül kell esnie), majd kattintson a :guilabel:`Másolás` gombra. Értesítés jelzi, hány rekord lett másolva, vagy hogy :guilabel:`Ebben az időszakban nincs másolandó rekord.`"

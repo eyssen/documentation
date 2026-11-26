@@ -3,13 +3,19 @@ Apps and modules
 ================
 
 :ref:`Install <general/install>`, :ref:`upgrade <general/upgrade>` and :ref:`uninstall
-<general/uninstall>` any needed apps and modules from the :menuselection:`Apps` dashboard.
+<general/uninstall>` any needed apps and modules from the :menuselection:`Settings --> Apps`
+dashboard.
+
+.. note::
+   :guilabel:`Apps` is not a separate application on the main menu: it is a menu of the
+   :guilabel:`Settings` app, between :guilabel:`General Settings` and :guilabel:`Users & Companies`,
+   and is only available to the administrators (:guilabel:`Settings` access right).
 
 By default, an :guilabel:`Apps` filter is applied. To search for modules too, select
 :guilabel:`Extra` from the :icon:`fa-filter` :guilabel:`Filters`.
 
 .. screenshot:: general-apps-search-filter
-   :menu: Apps
+   :menu: Settings ‣ Apps
    :shows: The Apps dashboard with the search dropdown open: Filters "Apps", "Extra", "Installed",
       "Not Installed"; "Extra" is ticked.
    :highlight: The "Extra" filter.
@@ -35,19 +41,19 @@ By default, an :guilabel:`Apps` filter is applied. To search for modules too, se
 Install apps and modules
 ========================
 
-From the main Odoo dashboard, open the :menuselection:`Apps` app, then click on the search bar to
+Open :menuselection:`Settings --> Apps`, then click on the search bar to
 find the app to be installed or scroll to find it. From here, click :guilabel:`Activate` on the
 app's card.
 
 .. note::
    If the app or module to be installed is not listed, update the app list by activating
-   :ref:`developer mode <developer-mode>`, and then go to :menuselection:`Apps --> Update Apps
+   :ref:`developer mode <developer-mode>`, and then go to :menuselection:`Settings --> Apps --> Update Apps
    List`, and then click :guilabel:`Update`. Modules that are not present on the server (e.g.,
    custom or third-party modules) must first be deployed by the system administrator or the hosting
    provider.
 
 .. tip::
-   With :ref:`developer mode <developer-mode>` activated, :menuselection:`Apps --> Import Module`
+   With :ref:`developer mode <developer-mode>` activated, :menuselection:`Settings --> Apps --> Import Module`
    allows installing a *data module* from a `.zip` file (views, data, and static files only, without
    Python code). Tick :guilabel:`Load demo data` if needed, then click :guilabel:`Install`.
 
@@ -59,7 +65,7 @@ Upgrade apps and modules
 With each :doc:`new Odoo release </administration/supported_versions>`, new improvements or app
 features are added. Upgrade the app to use these new improvements and features.
 
-Go to :menuselection:`Apps` and then on the app to upgrade, click the :icon:`fa-ellipsis-v`
+Go to :menuselection:`Settings --> Apps` and then on the app to upgrade, click the :icon:`fa-ellipsis-v`
 :guilabel:`(vertical ellipsis)` icon and select :guilabel:`Upgrade`.
 
 .. _general/uninstall:
@@ -75,14 +81,16 @@ Uninstall apps and modules
    Some apps have dependencies, meaning that one app requires another. Therefore, uninstalling one
    app may uninstall multiple apps and modules.
 
-Go to :menuselection:`Apps` and then on the app to uninstall, click the :icon:`fa-ellipsis-v`
+Go to :menuselection:`Settings --> Apps` and then on the app to uninstall, click the :icon:`fa-ellipsis-v`
 :guilabel:`(vertical ellipsis)` icon and select :guilabel:`Uninstall` to open the
 :guilabel:`Uninstall module` pop-up window.
 
 The :guilabel:`Apps to Uninstall` section lists the applications to be uninstalled.
 
 .. tip::
-   Select the :guilabel:`Show All` checkbox to display all module dependencies.
+   The :guilabel:`Show All` checkbox is ticked when the window opens, so that all the module
+   dependencies (technical modules included) are displayed. Untick it to only list the
+   applications.
 
 The :guilabel:`Documents to Delete` section lists the database records to be deleted.
 
@@ -90,7 +98,7 @@ To proceed with uninstalling the app, its dependencies, and all related database
 :guilabel:`Uninstall`.
 
 .. screenshot:: general-apps-uninstall-menu
-   :menu: Apps (filter: Installed)
+   :menu: Settings ‣ Apps (filter: Installed)
    :shows: An installed app's card with its vertical ellipsis menu open: "Module Info", "Upgrade",
       "Uninstall".
    :highlight: The "Uninstall" entry.
@@ -102,7 +110,7 @@ To proceed with uninstalling the app, its dependencies, and all related database
    **Point of Sale** app will also uninstall the **Restaurant** app, and any related records.
 
    .. screenshot:: general-apps-uninstall-dependencies
-      :menu: Apps ‣ Point of Sale ‣ ⋮ ‣ Uninstall
+      :menu: Settings ‣ Apps ‣ Point of Sale ‣ ⋮ ‣ Uninstall
       :shows: The uninstall confirmation dialog listing the apps/modules that will also be uninstalled
          (e.g., Restaurant) and the records that will be deleted, with the Uninstall and Discard
          buttons.

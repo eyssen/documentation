@@ -84,6 +84,11 @@ provider, and use the :guilabel:`Charge payment fee` tab:
 When the customer selects the provider at checkout, a fee line is added to the order and shown in
 the order total. Selecting another provider replaces or removes the line.
 
+The fee line is not part of the base of the order discounts: a percentage discount on the order, a
+minimum amount, the points and a minimum quantity of a discount or loyalty program ignore it, the
+same way as the delivery line. The discounts are recalculated after the fee line is added, so the
+total the customer pays always matches the order.
+
 .. screenshot:: ecommerce-payments-charge-payment-fee
    :menu: Website ‣ Configuration ‣ Payment Providers ‣ (provider) ‣ Charge payment fee tab
    :shows: The Charge payment fee tab of a payment provider with Charge payment fee enabled, a fee product selected, the Computation type set to Fixed and a fixed price entered.

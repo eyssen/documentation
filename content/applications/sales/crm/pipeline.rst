@@ -11,3 +11,4 @@ Organize the pipeline
    pipeline/merge_similar
    pipeline/manage_sales_teams
    pipeline/multi_currency
+   pipeline/map_view

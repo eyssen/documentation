@@ -181,6 +181,11 @@ Three options control what happens when no pair matches:
    :module: eyssen_pricelist_price_pair
    :notes: English UI, light theme, 1440px width, full form.
 
+On the webshop, the original price shown next to the sale price of a rule that is based on another
+pricelist is the price of that other pricelist, paired into the currency of the shop instead of being
+converted at the exchange rate. Whether the shop shows a struck-through original price at all is set
+on each pricelist (see :doc:`/applications/websites/ecommerce/products/prices`).
+
 Pairs can also be loaded in bulk: an import wizard either reads a CSV :guilabel:`File` or copies
 every pair and currency line from a :guilabel:`Source Pricelist Rule`, optionally replacing the
 pairs already on the target rule.
@@ -254,3 +259,18 @@ when the module is installed.
 .. note::
    Because the events are recorded from the price changes themselves, the history only covers what
    happened after the module was installed, plus whatever the bootstrap action created.
+
+.. _inventory/pricing/omnibus-reference:
+
+Reference price for a price reduction
+-------------------------------------
+
+The webshop uses the history to show the *lowest price of the last 30 days* next to a reduced price
+(see :doc:`/applications/websites/ecommerce/products/prices`). The reference is the lowest price in
+effect during the lookback period *before* the current price reduction, and earlier promotions inside
+that period count. While a reduction is deepening step by step (for example 100, then 80, then 60),
+the period is measured from the **first** drop of that unbroken series, so successive reductions do
+not lower the reference. A later price **increase** ends this exception: the period then ends when
+the current price was applied, and the lowest price before it is the reference. When that lowest
+price is not above the current price (for example 100, 80, 60, then back up to 80, where 60 lies
+within the period), nothing is struck through.

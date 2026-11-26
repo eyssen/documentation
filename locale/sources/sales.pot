@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-15 19:20+0000\n"
+"POT-Creation-Date: 2026-11-26 13:38+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -855,7 +855,7 @@ msgid "Customer and company data"
 msgstr ""
 
 #: ../../content/applications/sales/crm/optimize/contact_data.rst:5
-msgid "Two eYssen modules extend what the database records about a contact: *eYssen Partner* (``eyssen_partner``) adds company background and a VAT re-check, and *Partner Group Category* (``partner_group_category``) adds a hierarchical grouping that also becomes a reporting dimension."
+msgid "Every contact form carries a customer / supplier choice, a VAT re-check against the EU VIES service and a company background tab, and a hierarchical grouping (*Partner Group Category*) also becomes a reporting dimension."
 msgstr ""
 
 #: ../../content/applications/sales/crm/optimize/contact_data.rst:10
@@ -863,58 +863,66 @@ msgid "Customer and supplier flags"
 msgstr ""
 
 #: ../../content/applications/sales/crm/optimize/contact_data.rst:12
-msgid "*eYssen Partner* adds two explicit checkboxes on the contact form: :guilabel:`Customer` and :guilabel:`Supplier`. They make the role of a contact a deliberate choice rather than something inferred from its documents, and they drive the :guilabel:`Customers` and :guilabel:`Suppliers` filters on the contact list."
+msgid "The contact form has two explicit checkboxes below the name: :guilabel:`Customer` and :guilabel:`Supplier`. They make the role of a contact a deliberate choice rather than something inferred from its documents, and they drive the :guilabel:`Customers` and :guilabel:`Suppliers` filters on the contact list. The flags only filter the contacts and show or hide form groups; they do not block sales, purchases, invoices or the webshop."
 msgstr ""
 
-#: ../../content/applications/sales/crm/optimize/contact_data.rst:17
-msgid "The :guilabel:`Sales` and :guilabel:`Purchase` groups of the contact form are hidden while the matching checkbox is off, so a supplier form is not cluttered with sales fields."
-msgstr ""
-
-#: ../../content/applications/sales/crm/optimize/contact_data.rst:21
-msgid "VIES re-check"
+#: ../../content/applications/sales/crm/optimize/contact_data.rst:18
+msgid "The :guilabel:`Sales` and :guilabel:`Purchase` groups of the contact form are shown only while the matching checkbox is ticked. While it is off, the form says that *this client is not marked as a Customer* (or *Supplier*), so the values cannot be managed. A contact that a visitor creates during checkout of the webshop with an anonymous cart is marked as a :guilabel:`Customer` automatically."
 msgstr ""
 
 #: ../../content/applications/sales/crm/optimize/contact_data.rst:23
-msgid "Next to the VAT number, a :guilabel:`Recheck VIES` button re-validates the number against the EU VIES service on demand, and a read-only :guilabel:`Last VIES Check` field records when that last happened."
+msgid "The :guilabel:`Reference` of a contact can be shown as an optional column of the contact list and is shown in square brackets on the contact cards."
 msgstr ""
 
 #: ../../content/applications/sales/crm/optimize/contact_data.rst:27
-msgid "The button only appears when VIES validation is enabled for the company, in :menuselection:`Settings --> Accounting --> Verify VAT Numbers`."
+msgid "VIES re-check"
 msgstr ""
 
-#: ../../content/applications/sales/crm/optimize/contact_data.rst:39
+#: ../../content/applications/sales/crm/optimize/contact_data.rst:29
+msgid "Next to the VAT number the :guilabel:`Intra-Community Valid` checkbox shows whether the number is valid in the EU VIES service. It is read-only: it cannot be ticked by hand, only the VIES answer sets it. The :icon:`fa-repeat` button next to it asks VIES again on demand, and a read-only :guilabel:`Last VIES Check` field records when that last happened. A message tells the result: the number is valid, the number is **not** valid, there is no EU VAT number to check, or the VIES service is currently unavailable. When the service is unreachable, the previous value stays unchanged."
+msgstr ""
+
+#: ../../content/applications/sales/crm/optimize/contact_data.rst:36
+msgid "To protect the service, a contact can be checked again only after 30 seconds; before that a warning asks you to wait a moment."
+msgstr ""
+
+#: ../../content/applications/sales/crm/optimize/contact_data.rst:40
+msgid "The checkbox and the button only appear when VIES validation is enabled for the company, in :menuselection:`Settings --> Accounting --> Verify VAT Numbers`, and the VAT number is not of the company's own country. With the Hungarian localization the same button is shown by it, so there is always only one button."
+msgstr ""
+
+#: ../../content/applications/sales/crm/optimize/contact_data.rst:55
 msgid "Business Info tab"
 msgstr ""
 
-#: ../../content/applications/sales/crm/optimize/contact_data.rst:41
+#: ../../content/applications/sales/crm/optimize/contact_data.rst:57
 msgid "A :guilabel:`Business Info` tab collects the company background that sales uses to qualify an account:"
 msgstr ""
 
-#: ../../content/applications/sales/crm/optimize/contact_data.rst:44
+#: ../../content/applications/sales/crm/optimize/contact_data.rst:60
 msgid ":guilabel:`Company Profile`: :guilabel:`Year of Foundation`, :guilabel:`Number of Employees` and the :guilabel:`Risk Rating`, which has four levels — :guilabel:`Minimal risk`, :guilabel:`Below average risk`, :guilabel:`Above average risk` and :guilabel:`High risk`."
 msgstr ""
 
-#: ../../content/applications/sales/crm/optimize/contact_data.rst:47
+#: ../../content/applications/sales/crm/optimize/contact_data.rst:63
 msgid ":guilabel:`Financials`: the :guilabel:`Yearly Revenue` and the :guilabel:`Registered Capital`."
 msgstr ""
 
-#: ../../content/applications/sales/crm/optimize/contact_data.rst:58
+#: ../../content/applications/sales/crm/optimize/contact_data.rst:73
 msgid "Partner group categories"
 msgstr ""
 
-#: ../../content/applications/sales/crm/optimize/contact_data.rst:60
+#: ../../content/applications/sales/crm/optimize/contact_data.rst:75
 msgid "A **group category** puts contacts into a tree — for example by segment, by chain or by industry — and carries that grouping onto the documents they generate."
 msgstr ""
 
-#: ../../content/applications/sales/crm/optimize/contact_data.rst:63
+#: ../../content/applications/sales/crm/optimize/contact_data.rst:78
 msgid "Maintain the tree in :menuselection:`Contacts app --> Configuration --> Partner Group Categories`. Each category has a :guilabel:`Name` and an optional :guilabel:`Parent Category`; the computed :guilabel:`Complete Name` shows the full path."
 msgstr ""
 
-#: ../../content/applications/sales/crm/optimize/contact_data.rst:67
+#: ../../content/applications/sales/crm/optimize/contact_data.rst:82
 msgid "Set the :guilabel:`Group Category` field on the contact. It is then copied onto every sales order and customer invoice of that contact, where it can be used as a filter and a grouping — and, most usefully, as a dimension in the **Sales Analysis** and **Invoice Analysis** reports."
 msgstr ""
 
-#: ../../content/applications/sales/crm/optimize/contact_data.rst:72
+#: ../../content/applications/sales/crm/optimize/contact_data.rst:87
 msgid "With the categories `Retail / Furniture chains` and `Retail / Independent shops`, the Sales Analysis report grouped by :guilabel:`Group Category` shows the revenue of each segment, and collapsing to the parent gives the whole `Retail` segment."
 msgstr ""
 
@@ -3118,6 +3126,42 @@ msgstr ""
 
 #: ../../content/applications/sales/crm/pipeline/manage_sales_teams.rst:128
 msgid ":doc:`../optimize/utilize_activities`"
+msgstr ""
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:3
+msgid "Show contacts and opportunities on a map"
+msgstr ""
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:5
+msgid "The **map view** pins your contacts and your leads and opportunities on a map, so you can see where your customers are before planning a visit or a delivery round. It is one of the view switcher buttons in:"
+msgstr ""
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:9
+msgid "the :guilabel:`Contacts` app and the :guilabel:`Customers` list of the *CRM* app: each pin is a contact;"
+msgstr ""
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:11
+msgid "the :guilabel:`My Pipeline`, :guilabel:`Leads` and :guilabel:`Opportunities` views of the *CRM* app: each pin is the :guilabel:`Customer` of the lead or opportunity."
+msgstr ""
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:14
+msgid "The map is drawn with OpenStreetMap, so nothing has to be configured. It follows the search bar: filter or group the records first, and the map shows what is left."
+msgstr ""
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:26
+msgid "The side panel next to the map lists the pinned customers with their address and, under each, the records (contacts, opportunities) found there; click a name to open the record."
+msgstr ""
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:30
+msgid "Contacts without coordinates"
+msgstr ""
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:32
+msgid "A contact can only be pinned when its address has coordinates. The panel shows how many records are shown :guilabel:`without coordinates`. Click :guilabel:`Geolocate addresses` to look the coordinates up from the addresses. One click processes at most 40 contacts that have no coordinates yet; contacts that already have coordinates are not changed. Click the button again to continue with the rest."
+msgstr ""
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:38
+msgid "If the map library cannot be loaded, the map area shows a message instead of the map."
 msgstr ""
 
 #: ../../content/applications/sales/crm/pipeline/merge_similar.rst:3
@@ -11942,139 +11986,155 @@ msgid "The price per unit of your product without tax: divided by the units per 
 msgstr ""
 
 #: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:67
-msgid ":guilabel:`Last Successful Fetch`"
+msgid ":guilabel:`Unit Price (gross)`"
 msgstr ""
 
 #: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:68
-msgid "When the price was last read."
+msgid "The same price per unit, with tax, in the company currency. Archived sales taxes of the product are ignored."
 msgstr ""
 
 #: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:70
-msgid "With product variants, a listing can be tied to one :guilabel:`Variant`."
+msgid ":guilabel:`Last Successful Fetch`"
+msgstr ""
+
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:71
+msgid "When the price was last read."
 msgstr ""
 
 #: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:73
-msgid "Status of a listing"
+msgid "With product variants, a listing can be tied to one :guilabel:`Variant`."
+msgstr ""
+
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:75
+msgid "A price in a foreign currency is converted at the exchange rate of the day it is read, also when the shelf price itself did not change: the history line stays, only the converted net and gross prices follow the rate."
 msgstr ""
 
 #: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:80
-msgid ":guilabel:`To Review`"
-msgstr ""
-
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:76
-msgid "A listing proposed by the AI (see :doc:`/applications/productivity/ai/competitor_prices`) that nobody checked yet. It is not fetched and not used in recommendations. Use :guilabel:`Confirm Same Product` (check icon) when the page sells the same product, or :guilabel:`Not the Same Product` (ban icon) and choose the reason: different product, bundle or multipack, different variant, used or refurbished, or other. :menuselection:`Competitor Prices --> Listings --> To Review` lists them."
-msgstr ""
-
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:83
-msgid ":guilabel:`Confirmed`"
-msgstr ""
-
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:83
-msgid "Fetched on schedule and used in recommendations."
-msgstr ""
-
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:88
-msgid ":guilabel:`Broken`"
-msgstr ""
-
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:86
-msgid "After the number of failed reads in a row set in the settings (:guilabel:`Broken Listing`, 3 by default) the listing is marked broken and the error is shown on the form. It is still tried again. Open the listing, correct the address or the rule, and press :guilabel:`Fetch Now`."
-msgstr ""
-
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:92
-msgid ":guilabel:`Rejected`"
+msgid "Status of a listing"
 msgstr ""
 
 #: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:91
-msgid "Not the same product. It is not fetched and not used in recommendations. A rejected listing can be confirmed later."
+msgid ":guilabel:`To Review`"
+msgstr ""
+
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:83
+msgid "A listing proposed by the AI (see :doc:`/applications/productivity/ai/competitor_prices`) that nobody checked yet. It is not fetched and not used in recommendations. Use :guilabel:`Confirm Same Product` (check icon) when the page sells the same product, or :guilabel:`Not the Same Product` (ban icon) and choose the reason: different product, bundle or multipack, different variant, used or refurbished, or other. :menuselection:`Competitor Prices --> Listings --> To Review` lists them. To confirm many at once, select the listings in a list and choose :menuselection:`Action --> Confirm Same Product`. Only :guilabel:`To Review` and :guilabel:`Rejected` listings change; listings that are already confirmed keep their next fetch time, and a message tells how many were confirmed and how many were left unchanged."
 msgstr ""
 
 #: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:94
-msgid "The :guilabel:`Listings` search filters :guilabel:`To Review`, :guilabel:`Confirmed`, :guilabel:`Broken`, :guilabel:`Rejected`, :guilabel:`Competitor Out of Stock` and :guilabel:`With Error` find the listings that need attention."
+msgid ":guilabel:`Confirmed`"
+msgstr ""
+
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:94
+msgid "Fetched on schedule and used in recommendations."
 msgstr ""
 
 #: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:99
-msgid "Check now"
+msgid ":guilabel:`Broken`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:101
-msgid ":guilabel:`Check Now` on the product tab records your current sales price, reads all the listings of the product immediately (whether or not the product is ticked for tracking), within the request limits of their websites, and recomputes the recommendation. A message tells how many prices changed. The :guilabel:`Fetch Now` button on a listing does the same for one listing. :guilabel:`Test Read` on the listing form shows the price, the regular price, the availability and the source the app reads from the page, without saving anything; use it to try an extraction rule."
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:97
+msgid "After the number of failed reads in a row set in the settings (:guilabel:`Broken Listing`, 3 by default) the listing is marked broken and the error is shown on the form. It is still tried again. Open the listing, correct the address or the rule, and press :guilabel:`Fetch Now`."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:108
-msgid "The listing form"
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:103
+msgid ":guilabel:`Rejected`"
+msgstr ""
+
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:102
+msgid "Not the same product. It is not fetched and not used in recommendations. A rejected listing can be confirmed later."
+msgstr ""
+
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:105
+msgid "The :guilabel:`Listings` search filters :guilabel:`To Review`, :guilabel:`Confirmed`, :guilabel:`Broken`, :guilabel:`Rejected`, :guilabel:`Competitor Out of Stock` and :guilabel:`With Error` find the listings that need attention."
 msgstr ""
 
 #: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:110
-msgid "Besides the data above, the form of a listing has these tabs:"
+msgid "Check now"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:115
-msgid ":guilabel:`Identity`"
-msgstr ""
-
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:113
-msgid "How the page was matched to the product (:guilabel:`Manual`, :guilabel:`Same GTIN`, :guilabel:`Same MPN and brand` or :guilabel:`AI judgement`), the confidence, and what the page says: title, brand, GTIN, manufacturer part number and SKU. A note tells why the page is or is not the same product."
-msgstr ""
-
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:120
-msgid ":guilabel:`Extraction Rule`"
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:112
+msgid ":guilabel:`Check Now` on the product tab records your current sales price, reads all the listings of the product immediately (whether or not the product is ticked for tracking), within the request limits of their websites, and recomputes the recommendation. A message tells how many prices changed. The :guilabel:`Fetch Now` button on a listing does the same for one listing. :guilabel:`Test Read` on the listing form shows the price, the regular price, the availability and the source the app reads from the page, without saving anything; use it to try an extraction rule."
 msgstr ""
 
 #: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:118
+msgid "To read the prices of several products at once, select them in the product list and choose :menuselection:`Action --> Fetch Now`. The confirmed listings of the selection are read within the request limits of their websites. Pages that one click does not reach become due at once, so the scheduled job continues with them; products without a confirmed listing are skipped, and the message says so. If a website is busy or has to wait, the message names the website and the wait (for example *next request in 8 seconds*)."
+msgstr ""
+
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:126
+msgid "The listing form"
+msgstr ""
+
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:128
+msgid "Besides the data above, the form of a listing has these tabs:"
+msgstr ""
+
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:133
+msgid ":guilabel:`Identity`"
+msgstr ""
+
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:131
+msgid "How the page was matched to the product (:guilabel:`Manual`, :guilabel:`Same GTIN`, :guilabel:`Same MPN and brand` or :guilabel:`AI judgement`), the confidence, and what the page says: title, brand, GTIN, manufacturer part number and SKU. A note tells why the page is or is not the same product."
+msgstr ""
+
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:138
+msgid ":guilabel:`Extraction Rule`"
+msgstr ""
+
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:136
 msgid ":guilabel:`Website's rule` uses the rule of the website; :guilabel:`Own rule` shows a rule field for this page only (same format as the website rule, see :doc:`websites`). The rule is checked when you save it."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:123
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:141
 msgid ":guilabel:`Price History`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:123
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:141
 msgid "The price changes of this listing."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:125
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:143
 msgid "The :guilabel:`Price History` button on the form and on the product opens the same history as a list, graph and pivot."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:129
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:147
 #: ../../content/applications/sales/sales/products_prices/competitor_prices/reports.rst:58
 msgid "Price history"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:131
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:149
 msgid "Every price is stored; nothing is overwritten. A new line is added only when the price, the regular price, the availability or the shipping cost changes; while it stays the same, :guilabel:`Last Seen` moves forward. Open :menuselection:`Competitor Prices --> Prices --> Price History`:"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:135
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:153
 msgid ":guilabel:`From`, :guilabel:`Last Seen` and :guilabel:`Until` give the period the price was valid; :guilabel:`Current` marks the latest line."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:137
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:155
 msgid ":guilabel:`Unit Price (net)` and :guilabel:`Unit Price (gross)` make the prices of different shops comparable; :guilabel:`Change (%)` shows the step from the previous price."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:139
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:157
 msgid "The :guilabel:`Method` (optional column) tells how the price was obtained: structured data, meta tags, extraction rule, AI reading, manual entry, import or own price."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:141
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:159
 msgid "The filters :guilabel:`Valid Prices`, :guilabel:`Suspicious`, :guilabel:`Current`, :guilabel:`Own Prices`, :guilabel:`Competitor Prices` and :guilabel:`Price Changes` narrow the list; group by product, competitor or day, and switch to the graph or the pivot view."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:154
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:172
 msgid "Suspicious price changes"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:156
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:174
 msgid "A price that moves by more than :guilabel:`Suspicious Price Change` (40 % by default) is marked :guilabel:`Suspicious` and left out of the recommendations. This protects you from a misread price, for example a price of a different pack size, or 12 instead of 1 200. The mark clears by itself when the next read gives the same value. A manager can also decide on the history line: :guilabel:`Accept` makes the price valid, :guilabel:`Reject` throws it away."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:163
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:181
 msgid "Your own price and the Omnibus rule"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:165
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:183
 msgid "The history also records **your own sales price** of tracked products (:guilabel:`Own Prices` filter): every change of the sales price is stored. This is the source of the lowest price of the last 30 days that every recommendation shows, for the price reduction rule of the EU Omnibus Directive (see :doc:`recommendations`)."
 msgstr ""
 
@@ -12207,94 +12267,94 @@ msgid "With the *Competitor Prices - Expected Purchase Cost* module (it needs *S
 msgstr ""
 
 #: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:90
-msgid ":guilabel:`Expected purchase cost`: the :ref:`expected cost <inventory/supplier-products/expected-cost>` of the preferred vendor pricelist line: price after discount, plus shipping, import duty and EPR fee, minus rebate, plus the safety margin, converted to the company currency and to the unit of the product."
+msgid ":guilabel:`Expected purchase cost`: the :ref:`expected cost <inventory/supplier-products/expected-cost>` of the vendor pricelist line with the lowest expected cost among the lines valid today (by their start and end dates): price after discount, plus shipping, import duty and EPR fee, minus rebate, plus the safety margin, converted to the company currency and to the unit of the product. Purchase orders keep following the discounted price; only the expected cost looks at the rebate."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:94
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:95
 msgid ":guilabel:`Higher of product cost and expected purchase cost`: the more careful of the two."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:96
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:97
 msgid "A product without a vendor pricelist line falls back to the product cost. The recommendation form lists the parts of the cost."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:100
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:101
 msgid "Recommendations"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:102
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:103
 msgid "A recommendation is created when the competitor prices of a product are fetched, when you press :guilabel:`Recompute Recommendation` or :guilabel:`Check Now` on the product, and by a daily scheduled job (*Competitor Prices: recompute price recommendations*). When the situation changes, the open recommendation of the product is replaced (status :guilabel:`Superseded`); when the product no longer needs a change it becomes :guilabel:`Outdated`."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:108
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:109
 msgid "Three places show them:"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:110
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:111
 msgid ":menuselection:`Competitor Prices --> Prices --> Price Recommendations`: the new recommendations, with :guilabel:`Accept` and :guilabel:`Reject` icons on each line. Filters: :guilabel:`New`, :guilabel:`Accepted`, :guilabel:`Rejected`, :guilabel:`Price Decrease`, :guilabel:`Price Increase` and :guilabel:`Cannot Match Profitably`; group by reason, category or status."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:114
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:115
 msgid ":menuselection:`Competitor Prices --> Prices --> Products with New Price`: the products that have one. The :guilabel:`New Price Recommendation` filter is also on the product list, with a :guilabel:`New price` badge in the kanban view and an optional :guilabel:`Recommended Price` column in the list."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:118
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:119
 msgid "The :guilabel:`Competitor Prices` tab of the product, with the recommendation in a box on top."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:129
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:130
 msgid "The form explains the recommendation in words and shows:"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:136
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:137
 msgid ":guilabel:`Price`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:132
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:133
 msgid "The current and the recommended price, the change in percent, the :guilabel:`Reason` (:guilabel:`Competitors are cheaper`, :guilabel:`Room to raise the price`, :guilabel:`Cannot match profitably: minimum margin price`, :guilabel:`Limited by the ceiling`, :guilabel:`Limited by the max. change per step` or :guilabel:`No competitor available`), and :guilabel:`Own Lowest Price, Last 30 Days`."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:140
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:141
 msgid ":guilabel:`Market`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:139
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:140
 msgid "Lowest, median, average and highest competitor price and their number, on the net or gross basis of the rule. The competitor prices used are listed at the bottom."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:143
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:144
 msgid ":guilabel:`Cost and Margin`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:143
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:144
 msgid "The cost with its breakdown, the floor and the ceiling, and the margin before and after."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:146
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:147
 msgid ":guilabel:`Decision`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:146
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:147
 msgid "The rule, who decided and when, and a note for a rejection."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:149
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:150
 msgid "Accept or reject"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:151
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:152
 msgid "Only a **Competitor Prices manager** can :guilabel:`Accept` or :guilabel:`Reject`. Accepting writes the recommended price as set in :guilabel:`When Accepted`, marks the recommendation :guilabel:`Accepted` and posts a note in the chatter of the product with the old and the new price. Rejecting keeps the price and keeps the rejection for the number of days of the rule."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:157
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:158
 msgid "Accepting changes a real price. Look at the market, the cost and the margin first, and accept in bulk only when you have checked the rule that created the recommendations."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:161
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:162
 msgid "Lowest price of the last 30 days"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:163
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/recommendations.rst:164
 msgid "When you announce a price reduction in the EU, the earlier price you show must be the lowest price of the previous 30 days (Omnibus Directive, Article 6a). Every recommendation shows your own lowest price of the last 30 days, taken from the recorded own prices (see :doc:`products`), so you can quote the right reference price."
 msgstr ""
 
@@ -12414,7 +12474,7 @@ msgstr ""
 msgid ":guilabel:`Partner`, :guilabel:`Country` and :guilabel:`Platform` (Shopify, WooCommerce, PrestaShop, Magento, Shoprenter, UNAS, Shopware, Odoo or other) describe the shop."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:26
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:31
 msgid ":guilabel:`Prices`"
 msgstr ""
 
@@ -12431,106 +12491,110 @@ msgid ":guilabel:`Prices Include Tax`: tick it for consumer shops that show gros
 msgstr ""
 
 #: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:25
+msgid ":guilabel:`Included Tax (%)`: shown when :guilabel:`Prices Include Tax` is ticked. Enter the VAT rate that is inside the shop's prices, for example 27 or 19, and the gross price is split with that rate. Leave it at 0 to use the sales tax of your own product. It is the rate on the page as the app's server sees it; a buyer in another country may see a different one. It cannot be negative."
+msgstr ""
+
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:30
 msgid ":guilabel:`Key Competitor`: the :guilabel:`Lowest of the key competitors` pricing strategy looks only at these websites."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:28
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:33
 msgid "The :guilabel:`Listings` button lists the product addresses of the website."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:39
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:44
 msgid "Terms of use review"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:41
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:46
 msgid "A new website is fetched only after a manager has read its terms of use and pressed :guilabel:`Terms of Use Reviewed`. The form then shows who confirmed it and when (:guilabel:`Terms of Use` tab), where you can note where the terms are and what they say about automated access. The review is required unless :guilabel:`Require Terms of Use Review` is switched off in the settings. In the website list, websites without a review are highlighted; the :guilabel:`Terms Not Reviewed` filter shows them."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:48
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:53
 msgid "How the prices are fetched"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:50
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:55
 msgid "The :guilabel:`Fetching` tab sets the pace:"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:52
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:57
 msgid ":guilabel:`Fetching Active` switches the website on or off. A website with fetching off keeps its history but is not read."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:54
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:59
 msgid ":guilabel:`Refresh Prices Every`: how often the price of a product is read again, in hours or days."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:55
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:60
 msgid ":guilabel:`At Most … pages per … minutes`: the request limit of the website."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:56
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:61
 msgid ":guilabel:`Min. Seconds Between Requests`: the minimum time between two pages. A longer *Crawl-delay* in the website's *robots.txt* wins."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:58
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:63
 msgid ":guilabel:`Respect robots.txt`: pages that *robots.txt* disallows are not read."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:59
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:64
 msgid ":guilabel:`User Agent`: leave empty to use the one from the settings."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:61
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:66
 msgid "A scheduled job (*Competitor Prices: fetch due prices*, every 5 minutes) reads the prices that are due, within these limits. Only public product pages are read, and a website that is being read is never read in parallel."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:66
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:71
 msgid "The app never tries to get around a block. When a website answers with a block, a *Too many requests* error or a bot-protection page (a CAPTCHA or a challenge), fetching of that website pauses and the form shows *Fetching is paused until …* with the reason. Click :guilabel:`Resume Fetching` to end the pause early, only when you know the reason is gone. If a website keeps blocking you, switch its fetching off and ask the shop's owner for permission, or get its prices from another source (for example the :doc:`Priceva import <priceva_import>`)."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:73
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:78
 msgid ":guilabel:`Fetch Prices Now` on the form reads the due prices of the website at once, still within its limits. The :guilabel:`Fetch Log` (:menuselection:`Competitor Prices --> Configuration --> Fetch Log`) lists every run with its start, duration, trigger (scheduled or manual) and the number of changed, unchanged, suspicious, failed and skipped prices."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:79
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:84
 msgid "How a price is read"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:81
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:86
 msgid "The app reads a product page in this order and stops at the first source that gives a price:"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:83
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:88
 msgid "The **structured product data** of the page (JSON-LD or microdata) and its meta tags."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:84
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:89
 msgid "The **extraction rule** of the listing or of the website, for pages without usable structured data."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:86
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:91
 msgid "The :guilabel:`Extraction Rule` tab of the website holds a rule that applies to all its listings. It is a short text in JSON: for each field (``price``, ``regular_price``, ``currency``, ``availability``, ``shipping``, ``gtin``, ``mpn``, ``sku``, ``title``) an ``xpath`` or ``css`` selector, and optionally ``attr`` (read an attribute), ``regex``, ``map`` (translate a text to a value) or ``fixed`` (a constant). For example:"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:96
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:101
 msgid ":guilabel:`Site Rule State` shows whether the rule is :guilabel:`None`, :guilabel:`Proposed`, :guilabel:`Validated` or :guilabel:`Broken`; :guilabel:`Site Rule Validated On` tells when it last worked."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:101
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:106
 msgid ":guilabel:`Use the Rule First`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:100
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:105
 msgid "For shops whose structured data holds a coupon, member or other conditional price instead of the shelf price, tick this: the rule is then read *before* the structured data."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:103
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:108
 msgid "A single listing can have its own rule (see :doc:`products`)."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:106
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:111
 msgid "Finding products"
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:108
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/websites.rst:113
 msgid "The :guilabel:`Finding Products` tab holds the :guilabel:`Search URL` of the shop, for example ``https://www.example.com/search?q={query}``, and its :guilabel:`Sitemap URL`. They are used when the AI looks for your products on the website (see :doc:`/applications/productivity/ai/competitor_prices`)."
 msgstr ""
 
@@ -13253,26 +13317,30 @@ msgid ":guilabel:`On All Order Lines`: Add the specified discount percentage (co
 msgstr ""
 
 #: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:67
+msgid ":guilabel:`On Selected Order Lines`: Add the specified discount percentage only to the order lines that are checked. With the :guilabel:`Discounts` setting enabled, the order lines of a sales order have a checkbox at the start of each row (and one in the header to check all the lines); sections and notes cannot be checked, and a click with :kbd:`Shift` checks a range. The checked lines are remembered when the order is saved. When the order has checked lines, the pop-up opens on this option; if no line is checked, an error asks you to select at least one order line. The checks are cleared once the discount is applied. The boxes are not shown on an order that cannot be edited."
+msgstr ""
+
+#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:74
 msgid ":guilabel:`Global Discount`: Add a discount product line to the order, which has the cumulative value equivalent to the specified discount percentage."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:71
+#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:78
 msgid "A global discount of 10% is added in the last line of a sales order with a subtotal of $4,200 by adding a discount line with a -$420 value (which is 10% of $4,200)."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:83
+#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:90
 msgid "Any product added (or removed) *after* the global discount line is added does **not** affect the discount value on the discount line. To include new products or amend current products in the global discount, delete the current global discount line and repeat the steps."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:87
+#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:94
 msgid ":guilabel:`Fixed Amount`: Add a monetary amount to the :guilabel:`Discount` field. Once applied, this amount is added to the order as a product line, with the monetary value subtracted from the order total."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:92
+#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:99
 msgid "A fixed discount of $20 appears as a product line, with a negative :guilabel:`Unit Price`."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:103
+#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:110
 msgid "It is more beneficial to add a :guilabel:`Fixed Amount` discount after **all** desired products have been added to a sales order. If there are changes made to the sales order *after* the discount is added, adjust the value on the :guilabel:`Discount` line, or remove the line and add the discount again, as needed."
 msgstr ""
 
@@ -14597,232 +14665,236 @@ msgid "From here, simply locate the desired items, click the :icon:`fa-shopping-
 msgstr ""
 
 #: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:153
-msgid "If multiple items should be presented in a more organized way on the quotation, click :guilabel:`Add a section`, enter a name for the section, and drag-and-drop that section heading in the desired location amongst the items in the :guilabel:`Order Lines` tab. The section heading appears in bold."
-msgstr ""
-
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:157
-msgid "If needed, click :guilabel:`Add a note` beneath a certain product line to add a custom note about that specific product. The note appears in italics. Then, if needed, proceed to drag-and-drop the note beneath the desired product line."
+msgid "The catalog can also be shown as a list: use the view switcher at the top right of the catalog. The list has the columns :guilabel:`Image`, :guilabel:`Internal Reference`, :guilabel:`Name`, :guilabel:`Sales Price` and :guilabel:`Attribute Values`, and the optional columns :guilabel:`Product Type`, :guilabel:`Product Category` and :guilabel:`Cost`; with the Inventory app the quantities :guilabel:`On Hand` and :guilabel:`Free to Use` are shown too. Set the quantity of a product directly on its row. In the search options, the :guilabel:`On Hand` and :guilabel:`Free to Use` filters show only the products that are in stock or that have free stock."
 msgstr ""
 
 #: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:161
+msgid "If multiple items should be presented in a more organized way on the quotation, click :guilabel:`Add a section`, enter a name for the section, and drag-and-drop that section heading in the desired location amongst the items in the :guilabel:`Order Lines` tab. The section heading appears in bold."
+msgstr ""
+
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:165
+msgid "If needed, click :guilabel:`Add a note` beneath a certain product line to add a custom note about that specific product. The note appears in italics. Then, if needed, proceed to drag-and-drop the note beneath the desired product line."
+msgstr ""
+
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:169
 msgid "Beneath the product lines, there are buttons that can be clicked to apply any of the following: :guilabel:`Coupon Code`, :guilabel:`Promotions`, :guilabel:`Discount`, and/or :guilabel:`Add shipping`."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:166
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:174
 msgid ":doc:`../products_prices/ewallets_giftcards`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:167
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:175
 msgid ":doc:`../products_prices/loyalty_discount`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:168
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:176
 msgid ":doc:`../products_prices/prices/pricing`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:171
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:179
 #: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:168
 msgid "Optional Products tab"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:173
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:181
 msgid "Open the :guilabel:`Optional Products` tab to select related products that can be presented to the customer, which may result in an increased sale."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:176
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:184
 msgid "For example, if the customer wants to buy a car, an optional product that could be offered is a *Trailer Hitch*."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:180
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:188
 msgid ":doc:`optional_products`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:183
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:191
 msgid "Other Info tab"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:185
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:193
 msgid "In the :guilabel:`Other Info` tab, there are various quotation-related configurations separated into four different sections: :guilabel:`Sales`, :guilabel:`Delivery`, :guilabel:`Invoicing`, and :guilabel:`Tracking`."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:190
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:198
 msgid "Some fields **only** appear if specific settings and options have been configured."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:193
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:201
 msgid "Sales section"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:195
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:203
 msgid "In the :guilabel:`Sales` section of the :guilabel:`Other Info` tab, there are sales specific fields that can be configured."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:206
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:214
 msgid ":guilabel:`Salesperson`: Assign a salesperson from the drop-down menu to be associated with this quotation. The user who originally created the quotation is selected in this field, by default."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:208
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:216
 msgid ":guilabel:`Sales Team`: Assign a specific sales team to this quotation. If the selected :guilabel:`Salesperson` is a member of a sales team, that team is auto-populated in the field."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:210
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:218
 msgid ":guilabel:`Company`: Select a company from the drop-down menu this quotation should be associated with. This field only appears when working in a multi-company environment."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:212
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:220
 msgid ":guilabel:`Online signature`: Tick this checkbox to request an online signature from the customer to confirm the order. This field only appears if the *Online Signature* setting has been enabled."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:214
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:222
 msgid ":guilabel:`Online payment`: Tick this checkbox, and enter a desired percentage in the adjacent field, to request an online payment from the customer (for that designated percentage of the total amount) to confirm the order. This field only appears if the *Online Payment* setting has been enabled."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:218
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:226
 msgid ":guilabel:`Customer Reference`: Enter a custom reference ID for this customer. The entered reference ID can contain letters, numbers, or a mix of both."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:220
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:228
 msgid ":guilabel:`Tags`: Add specific tags to the quotation for added organization and enhanced searchability in the Odoo **Sales** application. Multiple tags can be added, if necessary."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:222
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:230
 msgid ":guilabel:`Deal Salesperson`: The salesperson who earns the commission on this order. It follows the :guilabel:`Salesperson` field while the order is still a quotation, and is frozen on confirmation. This field only appears if the *Commissions* module is installed. See :ref:`sales/commissions/deal-salesperson`."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:228
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:236
 msgid "Delivery section"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:230
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:238
 msgid "In the :guilabel:`Delivery` section of the :guilabel:`Other Info` tab, there are delivery-specific fields that can be configured."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:241
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:249
 msgid ":guilabel:`Shipping Weight`: Displays the weight of the items being shipped. This field is not modifiable. Product weight is configured on individual product forms."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:243
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:251
 msgid ":guilabel:`Incoterm`: Select an Incoterm (International Commerical Term) to use as predefined commerical terms for international transactions."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:245
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:253
 msgid ":guilabel:`Incoterm Location`: If an Incoterm is being used, enter the international location in this field."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:247
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:255
 msgid ":guilabel:`Shipping Policy`: Select a desired shipping policy from the drop-down menu. If all products are delivered at once, the delivery order is scheduled, based on the greatest product lead time. Otherwise, it is based on the shortest lead time. The available options are: :guilabel:`As soon as possible` or :guilabel:`When all products are ready`."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:251
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:259
 msgid ":guilabel:`Delivery Date`: Click into the empty field to reveal a calendar popover, from which a customer delivery date can be selected. If no custom date is required, refer to the :guilabel:`Expected` date listed to the right of that field."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:256
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:264
 msgid "Invoicing section"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:258
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:266
 msgid "In the :guilabel:`Invoicing` section of the :guilabel:`Other Info` tab, there are invoicing specific fields that can be configured."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:269
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:277
 msgid ":guilabel:`Fiscal Position`: Select a fiscal position to be used to adapt taxes and accounts for particular customers or sales orders/invoices. The default value comes from the customer. If a selection is made in this field, an :icon:`fa-refresh` :guilabel:`Update Taxes` clickable link and icon appear. When clicked, the taxes for this partiuclar customer and quotation are updated. A confirmation window appears, as well."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:274
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:282
 msgid ":guilabel:`Analytic Account`: Select an analytic account to apply to this customer/quotation."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:277
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:285
 msgid "Tracking section"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:279
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:287
 msgid "In the :guilabel:`Tracking` section of the :guilabel:`Other Info` tab, there are tracking specific fields that can be configured."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:290
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:298
 msgid ":guilabel:`Source Document`: Enter the reference of the document that generated the quotation/sales order, if applicable."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:292
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:300
 msgid ":guilabel:`Opportunity`: Select the specific opportunity (from the **CRM** app) related to this quotation, if applicable."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:294
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:302
 msgid ":guilabel:`Campaign`: Select the marketing campaign related to this quotation, if applicable."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:295
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:303
 msgid ":guilabel:`Medium`: Select the method by which this quotation originated (e.g. *Email*), if applicable."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:297
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:305
 msgid ":guilabel:`Source`: Select the source of the link used to generate this quotation (e.g. *Facebook*), if applicable."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:301
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:309
 msgid ":doc:`../../../websites/website/reporting/link_tracker`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:304
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:312
 msgid "Notes tab"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:306
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:314
 msgid "In the :guilabel:`Notes` tab of the quotation form, enter any specific internal notes about the quotation and/or customer, if desired."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:312
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:320
 msgid "Sending and confirming quotations"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:314
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:322
 msgid "Once all the necessary fields and tabs have been configured, it is time to send the quotation to the customer for confirmation. Upon confirmation, the quotation turns into an official sales order."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:317
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:325
 msgid "At the top of the form, there is a series of buttons:"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:319
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:327
 msgid ":guilabel:`Send by Email`: When clicked, a pop-up window appears with the customer's name and email address in the :guilabel:`Recipients` field, the quotation (and reference ID) in the :guilabel:`Subject` field, and a brief default message in the body of the email, which can be modified, if needed."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:324
 #: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:332
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:340
 msgid "Below that, a PDF copy of the quotation is attached. When ready, click :guilabel:`Send` to send the quotation, via email, to the customer, so they can review and confirm it."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:326
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:334
 msgid ":guilabel:`Send PRO-FORMA Invoice`: This button **only** appears if the *Pro-Forma Invoice* setting has been enabled. When clicked, a pop-up window appears with the customer's name and email address in the :guilabel:`Recipients` field, the *Proforma* invoice (and reference ID) in the :guilabel:`Subject` field, and a brief default message in the body of the email, which can be modified, if needed."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:334
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:342
 msgid ":guilabel:`Confirm`: When clicked, the quotation is confirmed, and the status changes to :guilabel:`Sales Order`."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:336
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:344
 msgid ":guilabel:`Preview`: When clicked, Odoo reveals a preview of the quotation the customer sees when they log into their customer portal. Click the :icon:`fa-arrow-right` :guilabel:`Back to edit mode` link at the top of the preview page, in the blue banner, to return to the quotation form."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:339
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:347
 msgid ":guilabel:`Cancel`: When clicked, the quotation is canceled."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:342
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:350
 msgid "If the *Lock Confirmed Sales* setting is enabled, the sales order becomes :guilabel:`Locked`, and is indicated as such on the sales order form."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:345
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:353
 msgid "At this point, the quotation has been confirmed, turned into a sales order, and is now ready to be invoiced and paid for."
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:348
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:356
 msgid "For more information about invoicing, refer to the :doc:`Invoice based on delivered or ordered quantities <../invoicing/invoicing_policy>`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:352
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:360
 #: ../../content/applications/sales/sales/sales_quotations/deadline.rst:68
 #: ../../content/applications/sales/sales/sales_quotations/get_paid_to_validate.rst:117
 #: ../../content/applications/sales/sales/sales_quotations/get_signature_to_validate.rst:115
@@ -14831,27 +14903,27 @@ msgstr ""
 msgid ":doc:`quote_template`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:353
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:361
 msgid ":doc:`deadline`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:354
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:362
 #: ../../content/applications/sales/sales/sales_quotations/get_paid_to_validate.rst:118
 #: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:283
 msgid ":doc:`get_signature_to_validate`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:355
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:363
 #: ../../content/applications/sales/sales/sales_quotations/get_signature_to_validate.rst:116
 #: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:284
 msgid ":doc:`get_paid_to_validate`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:356
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:364
 msgid ":doc:`pdf_quote_builder`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:357
+#: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:365
 msgid ":doc:`../invoicing/proforma`"
 msgstr ""
 
@@ -17732,110 +17804,110 @@ msgid "the order is tagged on the linked sales order with the *requested* status
 msgstr ""
 
 #: ../../content/applications/sales/withdrawal/backend.rst:186
-msgid "The :guilabel:`Apply Reason to Lines` helper can set one reason (and its destination location) on all draft lines at once."
+msgid "The :guilabel:`Bulk Reason` field above the lines sets one reason (and its destination location) on all draft lines at once: the moment you select a reason, it is written on every draft line already on the form, and new lines you add afterwards start with that reason. Clearing the field leaves the line reasons as they are. When a line reason was changed by hand, the :guilabel:`Set reason on all lines` button next to the field applies the bulk reason to the draft lines again."
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:190
+#: ../../content/applications/sales/withdrawal/backend.rst:193
 msgid "Posted → line decisions"
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:192
+#: ../../content/applications/sales/withdrawal/backend.rst:195
 msgid "Each line is then individually **accepted** or **rejected** (requires the **RMA Approval** group):"
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:194
+#: ../../content/applications/sales/withdrawal/backend.rst:197
 msgid ":guilabel:`Accept` — the accepted quantity may not exceed the delivered quantity;"
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:195
+#: ../../content/applications/sales/withdrawal/backend.rst:198
 msgid ":guilabel:`Reject` — a **reason for rejection** is mandatory."
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:198
+#: ../../content/applications/sales/withdrawal/backend.rst:201
 msgid "Posted → Done"
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:200
+#: ../../content/applications/sales/withdrawal/backend.rst:203
 msgid ":guilabel:`Mark as Done` finalizes the RMA (requires the **RMA Approval** group). It is only allowed once **every** line has been accepted or rejected. On completion the system **generates the stock pickings**:"
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:204
+#: ../../content/applications/sales/withdrawal/backend.rst:207
 msgid "**incoming** pickings for returned/replaced/refunded and non-pickup lines; and"
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:205
+#: ../../content/applications/sales/withdrawal/backend.rst:208
 msgid "**outgoing** pickings for replacement and resend lines, respecting the warehouse's multi-step delivery configuration."
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:209
+#: ../../content/applications/sales/withdrawal/backend.rst:212
 msgid "Returns putaway"
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:211
+#: ../../content/applications/sales/withdrawal/backend.rst:214
 msgid "Each returned product is routed to a destination resolved in this order:"
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:213
+#: ../../content/applications/sales/withdrawal/backend.rst:216
 msgid "an explicit **destination location** set on the line (or inherited from the reason);"
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:214
+#: ../../content/applications/sales/withdrawal/backend.rst:217
 msgid "the **shelf** (configured storage category) under the warehouse where the product already has the most stock on hand;"
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:216
+#: ../../content/applications/sales/withdrawal/backend.rst:219
 msgid "the company's **WEB return location** (when it belongs to that warehouse); otherwise"
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:217
+#: ../../content/applications/sales/withdrawal/backend.rst:220
 msgid "the warehouse stock location."
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:219
+#: ../../content/applications/sales/withdrawal/backend.rst:222
 msgid "See :doc:`configuration` for the shelf category and WEB return location settings."
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:222
+#: ../../content/applications/sales/withdrawal/backend.rst:225
 msgid "Order status feedback"
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:224
+#: ../../content/applications/sales/withdrawal/backend.rst:227
 msgid "As the return progresses, the linked sales order is automatically tagged with the current RMA status — for example *requested*, *refused*, *being returned*, *taken back* or *closed* — so the sales team always sees the live state. A non-pickup return additionally flags the order as needing a manual refund for the finance team."
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:230
+#: ../../content/applications/sales/withdrawal/backend.rst:233
 msgid "Withdrawal declarations never receive an order status tag and never appear in the order-status feedback: only the ordinary RMAs do. The withdrawal itself remains a pure legal record."
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:234
+#: ../../content/applications/sales/withdrawal/backend.rst:237
 msgid "Security groups"
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:236
+#: ../../content/applications/sales/withdrawal/backend.rst:239
 msgid "The actions above are restricted to the RMA security groups:"
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:238
+#: ../../content/applications/sales/withdrawal/backend.rst:241
 msgid "**RMA User** — create RMAs and start a return from a withdrawal;"
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:239
+#: ../../content/applications/sales/withdrawal/backend.rst:242
 msgid "**RMA Manager** — post and delete RMAs; and"
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:240
+#: ../../content/applications/sales/withdrawal/backend.rst:243
 msgid "**RMA Approval** — accept or reject lines and mark an RMA as done."
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:243
+#: ../../content/applications/sales/withdrawal/backend.rst:246
 msgid "The **Sales / Administrator** (Sales manager) group includes **RMA Approval** by default. Sales managers therefore see the :menuselection:`Sales --> Orders --> RMAs` and :guilabel:`Withdrawals` menus and can process withdrawals out of the box, without any extra per-user configuration. Grant the **RMA Manager** group separately to users who also need to configure return reasons or delete RMAs."
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:250
+#: ../../content/applications/sales/withdrawal/backend.rst:253
 msgid "The consumer-facing flow: :doc:`consumer_portal`"
 msgstr ""
 
-#: ../../content/applications/sales/withdrawal/backend.rst:251
+#: ../../content/applications/sales/withdrawal/backend.rst:254
 msgid "Periods, deadlines and putaway settings: :doc:`configuration`"
 msgstr ""
 

@@ -55,8 +55,9 @@ fill in the dialog:
 
 - :guilabel:`Összeg típusa` (amount type): :guilabel:`Százalék` (percentage of the order total) or
   :guilabel:`Összeg` (fixed amount, the default);
-- :guilabel:`Érték` (value): defaults to the gross total of the order; it cannot exceed 100% or the
-  order total;
+- :guilabel:`Érték` (value): defaults to the part of the gross order total not yet covered by other
+  pro-forma invoices of the order (as an amount, or as a percentage of the order total); the
+  pro-forma invoices of the order together cannot exceed the order total;
 - :guilabel:`Fizetési határidő (nap)` (payment deadline in days, 2 by default): the due date is
   today plus this number of days;
 - :guilabel:`Tételek hozzáadása` (add items): lists the products of the order as notes under the
@@ -79,9 +80,14 @@ address only.
    :module: eyssen_l10n_hu_proforma
    :notes: English UI, light theme, 1440px width, crop to the dialog. The dialog labels are Hungarian.
 
-Only one open pro-forma invoice can exist for an order: while a confirmed, unpaid pro-forma invoice
-exists, a new one can only be created after the previous one is cancelled. The
-:guilabel:`Díjbekérők` smart button of the sales order opens the related pro-forma invoices.
+An order can have several pro-forma invoices, but together they cannot exceed the gross total of the
+order. Every pro-forma invoice that is not cancelled counts with its original gross amount, also
+after it has been paid; a cancelled pro-forma invoice frees its amount. When the order total is
+already reached, :guilabel:`Create Proforma` is refused with the message *Proformas on ... already
+reach the order total (...)*: increase the order or revoke a pro-forma invoice first. A pro-forma
+invoice of the order that would exceed the order total (also when its lines are changed later) is
+refused with the remaining amount. The :guilabel:`Díjbekérők` smart button of the sales order opens
+the related pro-forma invoices.
 
 Manually
 --------
@@ -142,7 +148,10 @@ dialog (*Előlegszámla kiállítása és fizetés rögzítése*):
 Click :guilabel:`Kifizetés rögzítése`. In a single step, Odoo
 
 #. creates the advance invoice with today's invoice date and the given fulfillment and accounting
-   date, with lines named after the pro-forma lines and the pro-forma number;
+   date, with lines named after the pro-forma lines and the pro-forma number. The
+   :guilabel:`Customer Reference` of the pro-forma invoice (taken from the sales order) becomes the
+   reference printed on the advance invoice; if it is empty, the :guilabel:`Reference` of the
+   pro-forma invoice is used;
 #. links the advance to the sales order, so that it is deducted on the final invoice;
 #. confirms the invoice, which is :doc:`reported to NAV <nav_online_invoice>`;
 #. registers the payment and reconciles it with the invoice;

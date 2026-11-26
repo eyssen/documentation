@@ -199,13 +199,17 @@ Which countries are offered, and with which pricelists, is configured on the cou
 
 - :guilabel:`Available on the Website`: makes the country selectable in the region selector;
 - :guilabel:`Website Pricelists`: the pricelists offered for this country. The first one, by
-  pricelist sequence, is the default selection.
+  pricelist sequence, is the default selection;
+- :guilabel:`Delivery Countries`: the countries to which a visitor who selected this country may
+  have the order delivered. Leave it empty to allow delivery to the selected country only. If you
+  set countries, only those are offered for the delivery address, so include the selected country
+  itself if it must remain allowed.
 
 .. screenshot:: website-translate-region-selector-country
    :menu: Settings ‣ Technical ‣ Countries ‣ (country)
-   :shows: A country form with "Available on the Website" enabled and two website pricelists selected.
-   :highlight: The "Available on the Website" checkbox and the Website Pricelists field (red frame).
-   :data: Country Hungary with the pricelists "Public (HUF)" and "Wholesale (EUR)".
+   :shows: A country form with "Available on the Website" enabled, two website pricelists selected and the Delivery Countries field filled in.
+   :highlight: The "Available on the Website" checkbox, the Website Pricelists and the Delivery Countries fields (red frame).
+   :data: Country Hungary with the pricelists "Public (HUF)" and "Wholesale (EUR)" and the delivery countries Hungary and Slovakia.
    :module: website_region_selector
    :notes: English UI, light theme, 1440px width.
 
@@ -216,6 +220,18 @@ Which countries are offered, and with which pricelists, is configured on the cou
    :data: Languages English and Hungarian, countries Hungary and Germany, two pricelists.
    :module: website_region_selector
    :notes: English UI, light theme, 1440px width.
+
+At checkout, the delivery address of an anonymous visitor is limited to the delivery countries of
+the selected country (billing addresses are not restricted). A delivery address, a saved address or
+an express checkout (Apple Pay, Google Pay) in another country is refused with the message
+*Delivery to this country is not available for your selected region.* Orders that only contain
+services are not restricted.
+
+The visitor has to confirm the dialog: it cannot be closed with the close button, the
+:kbd:`Esc` key or a click outside until a region has been applied with :guilabel:`Apply`. While no
+region has been chosen, the checkout sends the visitor back to the delivery address step with
+the message *Choose your region before entering a delivery address.* The chosen region is kept
+for the next orders of the same session.
 
 .. note::
    - Logged-in users never see the selector: their language, pricelist and fiscal position come

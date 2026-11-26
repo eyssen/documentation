@@ -110,6 +110,14 @@ When the Hungarian localization is installed, the following rules also apply:
   marked as an aggregate invoice.
 - Each invoice line keeps the delivery date of its transfer as its own fulfillment date, and the
   fulfillment dates of the invoice are recomputed from the lines.
+- The same check is made when a customer invoice of a Hungarian company is confirmed, also for an
+  invoice created from a sales order: if its delivery notes do not fall on the same day, it can only
+  be confirmed when the customer (or its parent company) has an aggregate invoice agreement and
+  :guilabel:`Aggregate Invoice` is enabled on the invoice. The delivery dates must fall in the same
+  month (*The fulfillment dates must fall in the same month!*), and each invoice line must belong to
+  delivery notes of a single day. The day of a delivery is the day the delivery note was validated
+  (in the company's time zone), or the recorded arrival date of a receipt. On confirmation, an empty
+  fulfillment date of an aggregate invoice line is filled in with the day of its delivery notes.
 - The dates of aggregate invoices and corrective invoices are not overwritten by the delivery dates
   of the loaded transfers.
 

@@ -81,8 +81,8 @@ System Parameters` (developer mode):
    * - ``ai_website_import.compare_pages``
      - Pages compared per click on :guilabel:`Compare pages` (default 3, at most 20).
 
-Two scheduled actions belong to the modules: :guilabel:`AI website: drop AI change history older
-than 90 days` (daily) and :guilabel:`AI website import: continue running imports` (every minute).
+One scheduled action belongs to the modules: :guilabel:`AI website import: continue running imports`
+(every minute). The AI change history is never purged automatically.
 
 .. _ai/website/visual-check:
 
@@ -110,7 +110,15 @@ Security in plain words
 
 - **The AI writes data, not code.** It gives texts, links, pictures and options; the server builds
   the blocks from the website's own templates and stores texts as plain text. JavaScript is never
-  accepted, and custom CSS is checked and compiled before it is saved.
+  accepted, and custom CSS is checked and compiled before it is saved. Code that existing HTML
+  already contains may stay, but new code is refused, never filtered.
+- **Website code goes through a card.** The custom code of the head and the footer, ``robots.txt``,
+  the CDN address and its filters, and the HTML that may hold code (mega menus, blog posts, product
+  and category descriptions) can only be changed with the :guilabel:`Website code` capability, which is
+  off by default and open to website designers. The AI then proposes the change as a card in the AI
+  panel, with the new value and its differences, and a person applies it (see
+  :doc:`../runtime_development`). The AI tab of the website editor does not offer these tools,
+  and the switch of the CDN itself is only changed by hand.
 - **Your rights, never more.** Every change runs with your own access rights, goes through the AI
   access rules and is logged. Website changes are proposals that you confirm, unless you chose the
   :guilabel:`Apply without asking` write mode.

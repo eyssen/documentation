@@ -83,6 +83,31 @@ Ticket` button on the form creates a project task linked to the equipment.
 If the equipment has exactly one project, the task is created directly. If multiple projects are
 linked, a wizard appears to select the target project.
 
+On the form of a task, the :guilabel:`Equipment` field lists the equipment of the customer of the
+task (the equipment of the company of a contact is included); when the task has no customer, all the
+equipment is offered. Click an equipment tag to open its form.
+
+.. _equipment/sales:
+
+Sales
+=====
+
+With the *Sales* application installed, the :guilabel:`Equipment` field of a quotation or a sales
+order, below the delivery address, links the equipment concerned by the order. It offers the
+equipment of the customer of the order, or all the equipment when the order has no customer; click a
+tag to open the equipment.
+
+On the equipment form, a :guilabel:`Sales` stat button shows the number of sales orders linked to
+it, and opens them. It only appears when at least one order is linked.
+
+Contacts
+========
+
+The form of a contact, for users with access to the equipment, has an :guilabel:`Equipment` stat
+button with the number of equipment of the company. Equipment belongs to the company of a contact
+(its commercial partner): the count of a person is the one of their company, whereas a subsidiary
+company keeps its own equipment. Click the button to open the list.
+
 Subscription
 ============
 

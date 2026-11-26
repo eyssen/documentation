@@ -18,6 +18,51 @@ ops), timing and optional payload.
   restrict access and retention accordingly.
 - Logs are kept for audit; run **steps** have a separate retention setting.
 
+Mutation logs
+=============
+
+:menuselection:`AI --> Monitoring --> Mutation Logs` (AI administrators)
+
+Every change the AI makes to your data is recorded here, whatever started it: a
+chat tool, the website editor, a wizard, a button, a confirmed proposal, an AI
+field rule, a server action or automation, a website import, the writing
+assistant or an image generation. Each row shows the operation (create, write,
+delete or action), the model and record, who asked, the conversation, the
+:guilabel:`Source` and the :guilabel:`Field changes` tab with the old and the new
+value of every field, including the lines of nested lists. The change is recorded
+before it is made, and a row cannot be edited afterwards. Undoing or redoing a
+change creates new rows, and the rows of a database upgraded from an earlier
+version are marked as recorded before full capture.
+
+When the AI deletes a record it archives it if the model can be archived; a
+permanent deletion is only proposed to the user. Website changes, undo and redo,
+imports and the brand kit button are recorded with snapshots, so that they can be
+restored, and a website moved to another company keeps its AI change history,
+which is never purged.
+
+.. _ai/monitoring/batch:
+
+Batch queue
+===========
+
+:menuselection:`AI --> Monitoring --> Batch queue` (AI administrators)
+
+Some AI work does not need an immediate answer, and a provider that processes
+batches (eYssen AI Gate, OpenAI) does it at a lower price, with the answer arriving
+within 24 hours. Each request waiting for such an answer is a line of the queue:
+who asked for it, the record and field concerned, the model, the state
+(:guilabel:`Queued`, :guilabel:`Submitted`, :guilabel:`Done`, :guilabel:`Failed` or
+:guilabel:`Cancelled`) and the cost. A scheduled action sends the queued requests
+and collects the answers every few minutes, and the person who asked is notified
+when the values are in. The filters :guilabel:`Waiting`, :guilabel:`Failed`,
+:guilabel:`Done` and :guilabel:`My requests` narrow the list; on a failed line,
+:guilabel:`Retry` sends it again, and :guilabel:`Cancel` withdraws a request that
+is still waiting. The :guilabel:`Answer` and :guilabel:`Request` tabs show the
+answer received and the request sent.
+
+The first feature to use the queue is :guilabel:`Fill AI fields later (cheaper)`
+(see :doc:`fields_and_automation`).
+
 Violations
 ==========
 

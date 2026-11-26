@@ -109,6 +109,17 @@ contributing sale orders are appended to the invoice's :guilabel:`Origin`.
 With the Hungarian localization, each line also receives the fulfillment date of its own transfer,
 and the header dates of aggregate and corrective invoices are left unchanged.
 
+With the Hungarian localization, the same rule is also enforced when a customer invoice is **posted**,
+whichever way its lines were created. If the delivery notes linked to the invoice do not all fall on
+the same day (days are compared in the company's time zone, so two deliveries on the same Hungarian day
+are a normal invoice), posting is refused with a message listing each delivery note and its date. Such
+an invoice can only be posted when the customer has the :guilabel:`Aggregate Invoice Agreement` (a
+checkbox on the customer company is enough for its invoice addresses and contacts) **and**
+:guilabel:`Aggregate Invoice` is enabled on the invoice. The delivery notes must then fall in the same
+month, and every invoice line must belong to delivery notes of a single day. When the invoice is posted,
+each line without a :guilabel:`Fulfillment Date / End of Period` receives the date of its delivery
+note.
+
 Picking–invoice traceability
 ================================
 

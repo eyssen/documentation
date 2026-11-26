@@ -15,7 +15,9 @@ Open :menuselection:`Website --> Configuration --> AI changes`. The list shows t
 :guilabel:`Translation`), a summary, the author and the status. Use the filters :guilabel:`Undone`
 and :guilabel:`My changes`, or group by :guilabel:`Kind of change` or :guilabel:`Author`.
 
-The history keeps 90 days: older changes are removed automatically and can no longer be undone.
+The history is never purged: every AI change stays in the list and can be undone later, as long as
+the content has not been changed since (or with :guilabel:`Undo anyway`). A website moved to another company
+takes its AI change history along.
 
 Undo a change
 =============

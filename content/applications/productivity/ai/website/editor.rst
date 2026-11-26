@@ -16,7 +16,10 @@ Open the AI dialog
 The buttons are shown to internal users of the AI. They work for website designers with the
 :guilabel:`Customize UI & schema` capability; otherwise the tooltip says which right is missing.
 
-The dialog opens at the side of the page. Under :guilabel:`Selected block:` it shows the block you
+The dialog opens as its own :guilabel:`AI` tab of the editor's side panel. While that tab is
+active the side panel is wider (and can be resized); the other tabs keep their usual width. If the
+AI cannot answer because of the provider (a sign-in, credit or quota problem), the tab shows the
+same red banner as the AI panel, with the fix to make. Under :guilabel:`Selected block:` it shows the block you
 work on (with "(footer)" for a footer block); :guilabel:`Whole page` goes back to the whole page.
 
 .. note::

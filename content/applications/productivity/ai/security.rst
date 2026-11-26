@@ -198,6 +198,27 @@ Security roles and groups
 | (system administration)          | setup plans.                             |
 +----------------------------------+------------------------------------------+
 
+Who reads the AI content
+------------------------
+
+Only users with the **Settings** group read the content of the AI in full:
+violations, the change log, pending writes, memories and their links, agent runs
+and their steps, tasks, work items and inbound requests. Everyone else sees only
+their own rows, or the rows of the agents and runs they supervise. The raw
+payload of a run step and the snapshot of the agent are reserved to Settings
+users. The owner and the supervisor of a run are recorded when the run is created
+and do not follow later changes. Changing the supervisor of an agent or linking an
+agent to an existing user is reserved to Settings users and is logged. Company and
+system memories, the approval of a memory promotion and the deletion of memories
+are reserved to Settings users as well.
+
+The AI cannot be used to reach a record you cannot reach: for a record you may not
+read, the AI content shows a neutral :guilabel:`Restricted` name instead of the real
+one. The AI fields of a live chat session, a lead created from it and a triaged
+ticket are set by the application alone and cannot be written from outside, and a
+live chat channel's AI settings are changed by live chat managers and Settings users
+only.
+
 .. important::
    An **agent user** must never hold Settings or AI Administrator. The module
    blocks linking such users on the agent form (at write time). Do not grant

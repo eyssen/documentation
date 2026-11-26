@@ -11,6 +11,10 @@ window that works across applications, or through the dedicated *Discuss* dashbo
 
 Upon opening the :menuselection:`Discuss app`, the :guilabel:`Discuss` dashboard appears.
 
+.. note::
+   When the :doc:`Mailbox <discuss/mailbox>` app is installed, *Discuss* is no longer listed in the
+   app switcher: open it with :menuselection:`Mailbox --> Discuss`.
+
 Inbox, starred, and history
 ===========================
 

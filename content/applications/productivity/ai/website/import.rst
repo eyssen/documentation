@@ -189,7 +189,8 @@ Click :guilabel:`Import` and confirm. The import creates everything on the targe
 - a brand kit "Imported from …" with the colours, fonts and logo of the review (see
   :doc:`../website`), applied to the website when :guilabel:`Apply colours and fonts` is on (always
   on a new website), and the social network links of the source;
-- the footer, when :guilabel:`Rebuild the footer` is on (always on a new website);
+- the footer, when :guilabel:`Rebuild the footer` is on (always on a new website), with the social network
+  links of your own website;
 - the translations, the blog posts and the products you chose, and the redirects.
 
 The form then shows a summary and a link to the imported homepage. The import is listed in the AI

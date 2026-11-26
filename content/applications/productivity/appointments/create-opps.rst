@@ -32,4 +32,6 @@ field. Opening the field brings the salesperson directly to the pipeline record.
 
 .. note::
    Leads are created on approval, so bookings that stay :guilabel:`Requested`, or that are rejected,
-   do not generate a lead.
+   do not generate a lead. A website booking does not create a lead on its own: only the
+   :guilabel:`Create CRM Lead` setting of the appointment type does, and a lead already stored on a
+   booking stays linked to it.

@@ -123,17 +123,28 @@ of form being configured (quotation, |BoM|, etc.).
 List view in the catalog
 ========================
 
-The eYssen *Product Catalog* module (``eyssen_product_catalog``) adds a **list view** to the
-catalog, next to the default card (kanban) view. On long product lists a table is usually faster to
-scan and to fill in than a wall of cards.
+The catalog also has a **list view**, next to the default card (kanban) view. It is part of the
+standard product catalog and needs no separate installation. On long product lists a table is
+usually faster to scan and to fill in than a wall of cards.
 
 Switch to it with the :icon:`oi-view-list` :guilabel:`(list)` view switcher at the top-right of the
 catalog page. The list is sorted by :guilabel:`Internal Reference` and shows, for each product, the
 :guilabel:`Image`, :guilabel:`Internal Reference`, :guilabel:`Name`, :guilabel:`Sales Price` and the
 variant attribute values, together with the same quantity stepper and :guilabel:`Add` /
-:guilabel:`Remove` controls as the cards. Additional columns — :guilabel:`Favorite`,
+:guilabel:`Remove` controls as the cards. With the Inventory application installed, the
+:guilabel:`On Hand` quantity (shown in red for a stocked product at zero or below) and the
+:guilabel:`Free to Use` quantity are shown as well. Additional columns — :guilabel:`Favorite`,
 :guilabel:`Product Type`, :guilabel:`Product Category` and :guilabel:`Cost` — can be shown from the
-optional-column selector.
+optional-column selector, and columns such as the attribute values can be hidden from it when they
+are not needed.
+
+With the Inventory application installed, the :guilabel:`Filters` section of the search menu also has
+an :guilabel:`On Hand` filter (products with a positive on-hand quantity) and a :guilabel:`Free to
+Use` filter (products with a positive free quantity, that is, on hand and not reserved). The free
+quantity filter can be combined with a search on the product name. With the Website application
+installed, the sidebar gets a :guilabel:`Website Category` tree above the :guilabel:`PRODUCT CATEGORY`
+section. The :guilabel:`ATTRIBUTES` section of the sidebar always follows the current search and the
+selected category, and lists every matching attribute value.
 
 Both views act on the same order, so products can be added in one view and adjusted in the other
 before returning to the form.
@@ -144,7 +155,7 @@ before returning to the form.
       attribute-value columns and the quantity stepper at the end of each row.
    :highlight: The list/kanban view switcher and the quantity stepper column (red frames).
    :data: Ten or more products with internal references and images, two of them already added to the order.
-   :module: eyssen_product_catalog
+   :module: sale, sale_stock
    :notes: English UI, light theme, 1440px width, full page.
 
 .. important::

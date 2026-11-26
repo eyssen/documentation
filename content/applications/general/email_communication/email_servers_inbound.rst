@@ -280,6 +280,20 @@ the emails immediately.
 Regardless of the protocol chosen, emails are fetched using the *Mail: Fetchmail Service* scheduled
 action.
 
+When an automatic fetch fails (e.g., because of a wrong password, an expired OAuth token or an
+unreachable server), the failure is kept on the server, and the other servers are fetched as usual:
+
+- the server is displayed in red in the list, with the date of the :guilabel:`Last Fetch Error`
+  (an optional column), and the :guilabel:`Fetch Failed` filter lists the failing servers;
+- the form of the server displays an :guilabel:`Automatic email fetch failed.` banner, with the date
+  and the text of the error;
+- the first time a server fails, an email :guilabel:`Email fetch failed: (server name)` is sent to
+  the users with the :guilabel:`Settings` access right who have an email address. It is not sent
+  again while the failure lasts.
+
+Fix the connection (or reconfirm the server), then click :guilabel:`Fetch Now`: the error disappears
+as soon as a fetch succeeds.
+
 Additionally, using an incoming mail server in Odoo gives the opportunity to create new records in a
 specified model. Each incoming mail server can create records in a different model.
 

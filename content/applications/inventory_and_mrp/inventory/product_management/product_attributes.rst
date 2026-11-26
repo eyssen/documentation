@@ -2,7 +2,7 @@
 Product attribute extensions
 =============================
 
-Odoo's product attributes exist to generate variants. The eYssen modules on this page reuse the
+Odoo's product attributes exist to generate variants. The eYssen extensions on this page reuse the
 same attributes as **structured product data**: an attribute can become a field of its own on the
 product form, several attributes can be combined into one displayed value, the selectable values of
 one attribute can be narrowed by another, and a reusable collection of attributes can be applied to
@@ -14,8 +14,8 @@ a product in one step.
 Attribute options
 =================
 
-``eyssen_product_attribute`` adds the following options to every attribute
-(:menuselection:`Products --> Configuration --> Attributes`):
+Every attribute (:menuselection:`Products --> Configuration --> Attributes`) has the following
+options. They are part of the standard product management and need no extra installation:
 
 - :guilabel:`Direct Field` — the attribute also becomes a **field of its own** on the product form,
   holding the values assigned to that product. This makes the attribute available as a column, a
@@ -32,6 +32,12 @@ Attribute options
 - :guilabel:`Show One Value Variant` — the attribute is shown on a product even when it has only a
   single value, which would otherwise be hidden.
 
+.. note::
+   When an attribute is chosen on a line of the :guilabel:`Attributes & Variants` tab of a product, no
+   values are filled in automatically: pick the values that apply to the product. This keeps an
+   attribute with many values (for example cable lengths) from putting every value on the product.
+   A line still needs at least one value to be saved.
+
 .. screenshot:: inventory-product-attributes-options
    :menu: Products ‣ Configuration ‣ Attributes ‣ (an attribute)
    :shows: An attribute form with the eYssen options "Direct Field", "Mixed Field", "Can be only one
@@ -39,7 +45,7 @@ Attribute options
       Attribute and Suffix.
    :highlight: The four option checkboxes (red frame).
    :data: Attribute "Size" as a mixed field built from "Width" and "Length" with a "/" separator.
-   :module: eyssen_product_attribute
+   :module: product
    :notes: English UI, light theme, 1440px width, full form.
 
 Value filters
@@ -64,22 +70,28 @@ a customer is never offered a combination that cannot be produced.
       Values, with its computed display name at the top.
    :highlight: The "Filter Attribute" and "Filter Values" fields (red frame).
    :data: The sizes 44-48 of the "Size" attribute restricted to the "Material: Leather" value.
-   :module: eyssen_product_attribute
+   :module: product
    :notes: English UI, light theme, 1440px width, full form.
 
 Attribute collections
 =====================
 
-``eyssen_product_attribute_collection`` stores reusable sets of attributes, so a new product of a
-known kind gets all of its attributes in one step instead of line by line.
+Attribute collections are reusable sets of attributes, so a new product of a known kind gets all of
+its attributes in one step instead of line by line.
 
-A collection (:menuselection:`Sales --> Configuration --> Attribute Collections`) has an
+To use them, enable :guilabel:`Variants` in the :guilabel:`Settings` of the Sales, Website, Purchase or
+Inventory application and tick :guilabel:`Attribute Collection` below it (the option only appears
+once :guilabel:`Variants` is enabled), then save. This installs the attribute collection feature.
+
+A collection (:menuselection:`Sales --> Configuration --> Products --> Attribute Collections`) has an
 :guilabel:`Attribute Collection Name`, a :guilabel:`Company`, the list of
 :guilabel:`Attributes` it contains and a free-text :guilabel:`Comment`.
 
-On a product form, a wizard asks for the :guilabel:`Attribute Collection` and then lists its
-attributes with a :guilabel:`Values` field each, so the values can be picked before the attribute
-lines are created on the product in one go.
+On a product form, the :guilabel:`Attribute Collection` button in the header opens a wizard that asks
+for the :guilabel:`Attribute Collection` and then lists its attributes with a :guilabel:`Values`
+field each. Attributes that the product already has are left out. Fill in the values and click
+:guilabel:`Create Attributes`: an attribute line is added to the product for every attribute whose
+values were picked, all at once.
 
 .. screenshot:: inventory-product-attributes-collection-wizard
    :menu: Inventory ‣ Products ‣ Products ‣ (a product) ‣ (attribute collection wizard)
@@ -87,20 +99,29 @@ lines are created on the product in one go.
       attribute of that collection, each with its "Values" field filled in.
    :highlight: The "Attribute Collection" field (red frame).
    :data: Collection "Footwear" with the attributes Size, Colour and Width.
-   :module: eyssen_product_attribute_collection
+   :module: product_attribute_collection
    :notes: English UI, light theme, 1440px width, crop to the wizard.
 
 Webshop behaviour of attributes
 ===============================
 
-``eyssen_product_attribute_ws`` adds three webshop-specific options to an attribute:
+An attribute has the following webshop-specific options, built into the standard Website application:
 
 - :guilabel:`Show variants as separate products on website` — each variant of this attribute is
   listed as its own product in the shop, instead of one product with a variant selector.
 - :guilabel:`Show One Value Variant on Webshop` — the attribute is shown in the shop even when it
   has only one value.
 - :guilabel:`Product Page Visibility` — :guilabel:`Visible` or :guilabel:`Hidden`; a hidden
-  attribute is not displayed on the product detail page of the website.
+  attribute is not displayed on the product detail page of the website. A warning is shown when an
+  attribute that creates variants is hidden: customers cannot choose its value, so the default value
+  is used automatically.
+- :guilabel:`Shop range filter` — turns numeric value names such as `1.5m` into a **from-to slider**
+  in the shop filters, instead of one checkbox per value. :guilabel:`Range unit` limits the
+  recognised names to one unit (for example `m`; leave it empty to accept any unit suffix) and
+  :guilabel:`Range step` is the step of the slider (0.1 by default, it must be positive). The value
+  list of the attribute then shows the number read from each name in a :guilabel:`Numeric value`
+  column. Names that cannot be read as a number (for example `2 x 100`) stay normal checkboxes, below
+  the slider. The option is off for every attribute until it is ticked.
 
 .. screenshot:: inventory-product-attributes-website-options
    :menu: Products ‣ Configuration ‣ Attributes ‣ (an attribute)
@@ -108,12 +129,17 @@ Webshop behaviour of attributes
       Value Variant on Webshop" and the "Product Page Visibility" selection.
    :highlight: The three options (red frame).
    :data: Attribute "Colour" with variants shown as separate products and visibility "Visible".
-   :module: eyssen_product_attribute_ws
+   :module: website_sale
    :notes: English UI, light theme, 1440px width, crop to the options.
 
 .. note::
    The webshop-side presentation of these options is documented with the **Website** application.
    This page only covers where they are configured on the attribute.
+
+On the product page of the website, the values of an attribute that creates variants are only offered
+when at least one active variant uses them, so sizes that exist only on archived variants are not
+shown. Adding a product to the cart from the shop list never opens the configurator dialog: the
+default variant is added.
 
 Supplier colour codes
 =====================

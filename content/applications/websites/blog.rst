@@ -133,6 +133,87 @@ Customize posts by opening a blog post and clicking :menuselection:`Edit --> Cus
 .. tip::
    Use :ref:`Plausible <analytics/plausible>` to keep track of the traffic on your blog.
 
+.. _blog/subscribers:
+
+Emailing new posts to subscribers
+=================================
+
+Visitors who click the :guilabel:`Subscribe` button of a blog become its subscribers. When you publish
+a post, every subscriber receives an email about it.
+
+The email
+---------
+
+The email is built from the :guilabel:`Blog: New Post` email template, so it is listed with the
+other email templates and the next publication uses the text you edit there. It is sent in a card
+layout and contains:
+
+- the logo of the blog at the top: the :guilabel:`Logo` set on the blog, otherwise the logo of the
+  website, otherwise the logo of the company (a default placeholder logo is never used);
+- the name of the blog, the title and the subtitle of the post;
+- the optional :guilabel:`Email introduction` of the post, shown under the subtitle. Fill it in on
+  the post's form, under :menuselection:`Website --> Site --> Content --> Blog Posts`; leave it empty to send
+  the subtitle only;
+- a :guilabel:`Read the post` button;
+- an :guilabel:`Unsubscribe from this blog` link.
+
+To choose who sends the email, open the blog (:menuselection:`Website --> Configuration --> Blog
+--> Blogs`) and fill in :guilabel:`Email From` with one address, optionally with a display name
+(for example `News <news@example.com>`). If the field is empty, the email is sent in the name of the
+user who publishes the post. The sender needs a valid email address.
+
+.. screenshot:: blog-blog-email-settings
+   :menu: Website ‣ Configuration ‣ Blog ‣ Blogs ‣ (blog)
+   :shows: A blog form with Blog Name, Blog Subtitle, Email From and Logo filled in, and the Subscribers smart button.
+   :highlight: The Email From and Logo fields and the Subscribers button (red frames).
+   :data: Blog "News" with Email From "News <news@example.com>".
+   :notes: English UI, light theme, 1440px width.
+
+Language of the email
+---------------------
+
+A subscription made on the website remembers the language of the page the visitor was on, and the
+email is sent in that language (the language of the contact does not change). One publication
+therefore sends one email per language. Subscribers without a language, for example those
+added in the backend before this setting existed, receive the email in the language used by the
+person who publishes the post.
+
+Managing subscribers
+--------------------
+
+The blog list shows the number of :guilabel:`Subscribers` of each blog. On the blog form, click the
+:guilabel:`Subscribers` smart button to open the list of subscribers (visible to website
+designers).
+
+- To add a subscriber, click :guilabel:`New` and either pick a :guilabel:`Contact`, or type a name
+  and an email address; a contact is created if none exists for that address.
+- The :guilabel:`Language` of a line can be changed at any time. If you add a line without a
+  language, the language of the contact is used, then the default language of the website.
+- To unsubscribe someone, remove the line. The contact itself stays in the address book. The name
+  and the email address of an existing line are edited on the contact form.
+
+Unsubscribing
+-------------
+
+The :guilabel:`Unsubscribe from this blog` link in the email, and the :guilabel:`Unsubscribe` button on
+the website, open a page that asks :guilabel:`Why are you unsubscribing?`. The visitor stays subscribed
+until they send a note; a note is required. The notes are listed under :menuselection:`Website -->
+Configuration --> Blog --> Unsubscribe feedback`.
+
+Following the emails
+--------------------
+
+An email counts as sent only once the mail server has accepted it. :menuselection:`Website -->
+Configuration --> Blog --> Post notices` lists every email with its recipient, the :guilabel:`Sent
+On`, :guilabel:`Opened On` and :guilabel:`Clicked On` dates, its status (it can be filtered by
+:guilabel:`Sent`, :guilabel:`Opened`, :guilabel:`Clicked` and :guilabel:`Error`) and, in the form,
+the links that were clicked.
+
+On a blog post, a banner shows how many emails were sent, and the :guilabel:`Opened` and
+:guilabel:`Clicked` buttons show the percentage of the sent emails that were opened and clicked, the
+same way as for a mailing. The list of blog posts has the optional columns :guilabel:`Sent`,
+:guilabel:`Opened` and :guilabel:`Clicked`, and a :guilabel:`Recipients` button on each line.
+
 .. _blog/seo:
 
 SEO of tag pages

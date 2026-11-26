@@ -49,3 +49,25 @@ Click :guilabel:`View` to open the sub-task you created. The sub-task form is id
  - The :guilabel:`Sub-tasks` tab allows for further creation of sub-tasks.
  - Selecting a :guilabel:`Project` will trigger this sub-task to be displayed in the Kanban view of
    the selected project.
+
+.. _sub-tasks/display-in-project:
+
+Showing sub-tasks in the project pipeline
+=========================================
+
+A sub-task that stays in the project of its parent task is, by default, hidden from the pipeline of
+the project (the kanban and list views) and from the searches, so that the project is not cluttered
+with small steps. The :guilabel:`Display in Project` button of a sub-task (the *eye* icon)
+shows it again.
+
+Administrators can change this default for the new sub-tasks: go to :menuselection:`Settings -->
+Project`, and, in the :guilabel:`Tasks Management` section, tick :guilabel:`Show sub-tasks in the
+project pipeline`. New sub-tasks of the same project are then visible and searchable from the start.
+The eye icon of a sub-task still has the last word.
+
+The setting does not change the existing sub-tasks. To apply the choice to them, click
+:guilabel:`Apply to all existing sub-tasks`. A window shows how many sub-tasks exist and how many
+will change, and warns that **every** sub-task of the database is changed, in every company, with no
+automatic undo. Tasks without a parent are not changed, and the sub-tasks that belong to another
+project than their parent stay visible, because they always are. Click :guilabel:`Apply to all
+sub-tasks` to confirm. Only the administrators of the :guilabel:`Settings` can do this.

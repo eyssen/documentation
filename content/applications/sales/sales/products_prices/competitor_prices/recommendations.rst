@@ -88,9 +88,10 @@ With the *Competitor Prices - Expected Purchase Cost* module (it needs *Supplier
 the :guilabel:`Cost Basis` of a rule has two more choices:
 
 - :guilabel:`Expected purchase cost`: the :ref:`expected cost <inventory/supplier-products/expected-cost>`
-  of the preferred vendor pricelist line: price after discount, plus shipping, import duty and EPR
-  fee, minus rebate, plus the safety margin, converted to the company currency and to the unit of
-  the product.
+  of the vendor pricelist line with the lowest expected cost among the lines valid today (by their
+  start and end dates): price after discount, plus shipping, import duty and EPR fee, minus rebate,
+  plus the safety margin, converted to the company currency and to the unit of the product.
+  Purchase orders keep following the discounted price; only the expected cost looks at the rebate.
 - :guilabel:`Higher of product cost and expected purchase cost`: the more careful of the two.
 
 A product without a vendor pricelist line falls back to the product cost. The recommendation form

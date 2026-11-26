@@ -73,6 +73,11 @@ What happens
   the proposal also under the AI write proposals. With :guilabel:`Apply
   automatically` the same proposal is applied at once, and if that fails it
   waits for review. Unreviewed proposals expire after 24 hours by default.
+- Triage needs write access to the task: the task chatter and the triage message
+  contain only fixed texts, the reasoning of the AI is kept for the reviewer, the
+  similar tickets are taken from the same project, and every button checks that
+  the proposal belongs to the task. The one-day lifetime of a proposal applies to
+  the triage of its own task only.
 - You can also triage a single ticket yourself with :guilabel:`Triage with AI`
   in the task header. The proposal is then addressed to you.
 - Applying a triage does not count as the team's first reaction to the customer,

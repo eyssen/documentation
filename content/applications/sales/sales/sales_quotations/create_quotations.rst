@@ -150,6 +150,14 @@ button on the product card, and adjust the quantity, if needed. When complete, c
 :guilabel:`Back to Quotation` button in the upper-left corner to return to the quotation, where the
 newly-selected catalog items can be found in the :guilabel:`Order Lines` tab.
 
+The catalog can also be shown as a list: use the view switcher at the top right of the catalog. The
+list has the columns :guilabel:`Image`, :guilabel:`Internal Reference`, :guilabel:`Name`,
+:guilabel:`Sales Price` and :guilabel:`Attribute Values`, and the optional columns :guilabel:`Product
+Type`, :guilabel:`Product Category` and :guilabel:`Cost`; with the Inventory app the quantities
+:guilabel:`On Hand` and :guilabel:`Free to Use` are shown too. Set the quantity of a product directly
+on its row. In the search options, the :guilabel:`On Hand` and :guilabel:`Free to Use` filters show
+only the products that are in stock or that have free stock.
+
 If multiple items should be presented in a more organized way on the quotation, click :guilabel:`Add
 a section`, enter a name for the section, and drag-and-drop that section heading in the desired
 location amongst the items in the :guilabel:`Order Lines` tab. The section heading appears in bold.

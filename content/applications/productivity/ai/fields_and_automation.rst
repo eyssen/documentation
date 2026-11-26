@@ -35,6 +35,15 @@ When values are filled
   empty values, newest records first, in batches (20 records by default, system
   parameter ``ai.fields.batch_size``).
 - :guilabel:`Fill empty values now` on the rule runs it at once.
+- :guilabel:`Fill in the background (cheaper)` on the rule makes the scheduled filling
+  send its requests as one batch: it costs less and the values arrive within 24
+  hours. It needs a provider that processes batches (eYssen AI Gate, OpenAI);
+  otherwise the values are filled right away.
+- The :guilabel:`Fill AI fields later (cheaper)` entry of the Actions menu, next to
+  :guilabel:`Fill AI fields`, queues the AI fields of the selected records (at most
+  1000 at a time) in the batch queue (see :ref:`ai/monitoring/batch`). With a
+  provider that cannot batch, or with :guilabel:`Mask identifiers` on, the values are
+  filled right away and a note says so.
 - Numbers and checkboxes have no "empty" state, so they are only filled from the
   :guilabel:`Fill AI fields` entry of the Actions menu, which appears
   automatically on the model while a rule exists, or from an automation. Tick

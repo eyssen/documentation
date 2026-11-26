@@ -11,8 +11,8 @@ data reporting to the :abbr:`NAV (Nemzeti Adó- és Vámhivatal, National Tax an
 Administration)` *Online Számla* system, pro-forma and advance invoices, the VAT return (through
 ÁNYK forms or the NAV eÁFA machine-to-machine interface), fixed assets, the auditor data export of
 the Chamber of Hungarian Auditors (MKVK), the environmental product fee (KVTD), the extended producer
-responsibility (EPR), EU OSS sales and the official exchange rates of the Hungarian National Bank
-(MNB).
+responsibility (EPR), EU OSS sales, the download and posting of the cash register logs from NAV and
+the official exchange rates of the Hungarian National Bank (MNB).
 
 .. _localizations/hungary/modules:
 
@@ -85,6 +85,16 @@ needs of the company.
      - `l10n_hu_epr`
      - :doc:`Extended producer responsibility <hungary/epr>` (*kiterjesztett gyártói felelősség*):
        KF codes on products, EPR register, invoice clauses and the quarterly OKIRkapu data report.
+   * - :guilabel:`Hungary - Cash Register Logs (NAV OPF)`
+     - –
+     - :doc:`Cash register logs <hungary/cash_register_logs>`: downloads the data of the online cash
+       registers and e-cash registers from NAV, checks the fiscal days against the daily closing and
+       posts the turnover. With the *Point of Sale* app, :guilabel:`Hungary - Cash Register Logs: Point
+       of Sale Reconciliation` is installed automatically.
+   * - :guilabel:`Hungarian Infotéka Kontír export`
+     - –
+     - :doc:`Bookkeeping file for Infotéka Kontír.NET <hungary/infoteka>` (*Idegen adatok
+       fogadása*): cash, bank, customer, vendor, miscellaneous and fixed asset entries of a period.
    * - :guilabel:`Cashbook integráció`
      - `eyssen_l10n_hu_cashbook`
      - :doc:`Data transfer to the external Cashbook service <hungary/cashbook>`.
@@ -115,11 +125,12 @@ needs of the company.
      - Installed automatically with the :ref:`payment terms on POS invoices
        <receipts-invoices/payment-terms>`: a Hungarian company without a valid Hungarian tax number
        cannot be invoiced from the Point of Sale.
-   * - :guilabel:`Website Sale Partner Type - Hungary`
-     - `website_sale_partner_type_l10n_hu`
-     - Installed automatically with the :ref:`private person or company choice
-       <ecommerce/checkout/customer-type>` of the eCommerce checkout: the Hungarian tax number field
-       of the address form.
+   * - :guilabel:`Hungary - Webshop Partner Tax Number`
+     - –
+     - Hungarian tax number on the eCommerce checkout: a customer in Hungary who enters a company name
+       must give a domestic tax number, which is stored as the Hungarian :guilabel:`VAT Number` of the
+       contact; an additional billing address can have its own tax number. Install it on databases
+       with a Hungarian webshop.
 
 .. important::
    `eyssen_l10n_hu` replaces the standard :guilabel:`Hungary - E-invoicing` (`l10n_hu_edi`) module.
@@ -139,7 +150,9 @@ When `eyssen_l10n_hu` is installed, the following is set up for every Hungarian 
   bills), `EGYEB` (miscellaneous), `ARFKU` (exchange difference) and `CABA` (cash basis taxes), and
   27% default sales and purchase taxes. The customer invoice journal is secured with a hash (its
   entries are locked once posted) and uses a single number sequence for invoices, corrective
-  invoices and credit notes.
+  invoices and credit notes. The account `313` *Point of Sale receivables* (*Pénztárgépes
+  követelések (POS)*) is created and set as the company's default receivable account of the Point of
+  Sale; it is also added to existing Hungarian companies whose default is empty.
 - :guilabel:`Verify VAT Numbers` (VIES), :guilabel:`Cash Rounding` and tax rounding *globally* are
   enabled; the default invoicing policy of products becomes *Delivered quantities*; the standard
   :guilabel:`Pro-Forma Invoice` option of the Sales app is switched off and removed from the settings
@@ -231,6 +244,12 @@ partner` link.
      Address* contact, :guilabel:`Use as Company` (enabled by default) makes the invoice and the NAV
      data report use the tax number of the parent company.
    - The Hungarian :guilabel:`VAT Number` can only be recorded on company-type contacts.
+   - When a company is created from an individual contact with the :guilabel:`Create company` button
+     (for example, after a webshop order), its Hungarian tax number is kept on the new company. A
+     domestic tax number (`12345678-1-23`, with or without the `HU` prefix) that was recorded in the
+     EU VAT number field of a contact located in Hungary is moved to the :guilabel:`VAT Number` of the
+     new company; `HU` followed by eight digits stays an EU VAT number. The new company opens after
+     the creation.
 
 Invoicing agreements
 --------------------
@@ -402,6 +421,11 @@ all active currencies: set :guilabel:`Date from` and, optionally, :guilabel:`Dat
 empty; the range cannot exceed 366 days) and click :guilabel:`Load`. Rates that already exist for a
 currency and a date are not overwritten.
 
+With the :ref:`Live Currency Exchange Rate updater <multi-currency/config-rates-live>`, the
+:guilabel:`Hungarian National Bank` provider is built in and is the default of every Hungarian
+company. Past periods are loaded with :guilabel:`Load a date range`; a range longer than a year is
+requested from MNB in yearly parts automatically.
+
 .. tip::
    The rate used on a foreign-currency invoice is the rate of the :ref:`fulfillment date
    <localizations/hungary/fulfillment-date>`, or today's rate if the fulfillment date is in the
@@ -421,4 +445,6 @@ currency and a date are not overwritten.
    hungary/oss
    hungary/kvtd
    hungary/epr
+   hungary/cash_register_logs
+   hungary/infoteka
    hungary/cashbook

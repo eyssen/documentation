@@ -64,10 +64,17 @@ The listing columns are:
    * - :guilabel:`Unit Price (net)`
      - The price per unit of your product without tax: divided by the units per listing, and, for a
        website with prices including tax, converted to net.
+   * - :guilabel:`Unit Price (gross)`
+     - The same price per unit, with tax, in the company currency. Archived sales taxes of the
+       product are ignored.
    * - :guilabel:`Last Successful Fetch`
      - When the price was last read.
 
 With product variants, a listing can be tied to one :guilabel:`Variant`.
+
+A price in a foreign currency is converted at the exchange rate of the day it is read, also when the
+shelf price itself did not change: the history line stays, only the converted net and gross prices
+follow the rate.
 
 Status of a listing
 -------------------
@@ -78,6 +85,10 @@ Status of a listing
    Product` (check icon) when the page sells the same product, or :guilabel:`Not the Same Product`
    (ban icon) and choose the reason: different product, bundle or multipack, different variant, used
    or refurbished, or other. :menuselection:`Competitor Prices --> Listings --> To Review` lists them.
+   To confirm many at once, select the listings in a list and choose :menuselection:`Action -->
+   Confirm Same Product`. Only :guilabel:`To Review` and :guilabel:`Rejected` listings change;
+   listings that are already confirmed keep their next fetch time, and a message tells how many
+   were confirmed and how many were left unchanged.
 
 :guilabel:`Confirmed`
    Fetched on schedule and used in recommendations.
@@ -103,6 +114,13 @@ product immediately (whether or not the product is ticked for tracking), within 
 their websites, and recomputes the recommendation. A message tells how many prices changed. The :guilabel:`Fetch Now` button on a listing does the same for one listing. :guilabel:`Test
 Read` on the listing form shows the price, the regular price, the availability and the source the app reads from the page,
 without saving anything; use it to try an extraction rule.
+
+To read the prices of several products at once, select them in the product list and choose
+:menuselection:`Action --> Fetch Now`. The confirmed listings of the selection are read within the
+request limits of their websites. Pages that one click does not reach become due at once, so the
+scheduled job continues with them; products without a confirmed listing are skipped, and the message
+says so. If a website is busy or has to wait, the message names the website and the wait (for
+example *next request in 8 seconds*).
 
 The listing form
 ================

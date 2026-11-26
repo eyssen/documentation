@@ -321,15 +321,14 @@ Website availability
 
 To set the product's website availability, navigate to the :ref:`product form
 <ecommerce/products/product-form>`, go to the :guilabel:`Sales` tab, and in the
-:guilabel:`eCommerce shop` section, select the :guilabel:`Website` you wish the product to be
-available on. Leave the field blank to make the product available on *all* websites.
+:guilabel:`eCommerce shop` section, select the websites in the :guilabel:`Websites` field. You can
+select several websites. Leave the field blank to make the product available on *all* websites.
+The field is displayed when you have several websites (:guilabel:`Multi-website` group), and it
+is also available as a column of the product list.
 
-.. note::
-   The standard :guilabel:`Website` field allows either *one* website or *all* websites. To publish
-   a product on a chosen subset of websites, install the *Product Multi Website* module
-   (`eyssen_website_sale_product_multi_website`), which replaces the single field with a
-   :guilabel:`Websites` field where several websites can be selected. Leaving it empty keeps the
-   product available on all websites.
+A product that is not available on a website is left out of its shop, its sitemap and its product
+blocks, and opening its address on that website returns a *404 Not Found* page instead of the
+product page.
 
 .. _ecommerce/products/hide-variants:
 
@@ -439,6 +438,11 @@ In the :guilabel:`Inventory Defaults` sub-section, fill in those fields:
 - :guilabel:`Show Available Qty`: Displays the available quantity left under a specified threshold
   on the product page. The available quantity is calculated based on the :guilabel:`On hand`
   quantity minus the quantity already reserved for outgoing transfers.
+
+.. note::
+   On a company with several websites and warehouses, a visitor's *back in stock* subscription is
+   linked to the website where it was made, and the email is only sent when the product is available
+   in that shop. See :doc:`/applications/inventory_and_mrp/inventory/warehouses_storage/multi_warehouse`.
 
 .. _ecommerce/products/product-comparison:
 

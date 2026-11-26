@@ -56,7 +56,7 @@ Reload the page to apply the change.
 
 .. screenshot:: general-backend-interface-appsbar-positions
    :menu: Avatar ‣ Preferences
-   :shows: The Preferences dialog with the "Appsbar Position" selection open (Invisible, Bottom Dock, Left Small, Left Large) and, underneath, the "Dialog Size" and "Chatter Position" fields.
+   :shows: The Preferences dialog with the "Appsbar Position" selection open (Invisible, Bottom Dock, Left Small, Left Large) and, underneath, the "Color Scheme", "Dialog Size" and "Chatter Position" fields.
    :highlight: The "Appsbar Position" field (red frame).
    :module: eyssen_backend_theme, muk_web_dialog, muk_web_chatter
    :notes: English UI, light theme, crop to the dialog.
@@ -98,6 +98,43 @@ the page reloads.
    :highlight: The two setting blocks (red frame).
    :module: eyssen_backend_theme
    :notes: English UI, light theme, 1440px width, crop to the two blocks.
+
+.. _backend-interface/color-scheme:
+
+Color scheme (dark mode)
+------------------------
+
+The back end comes in a light and a dark version. Each user chooses their own:
+
+- click the color scheme button in the top bar (its tooltip reads :guilabel:`Switch to dark mode`)
+  to switch to the dark version, and the same button (:guilabel:`Switch to light mode`) to return to
+  the light one. The page reloads to apply the change;
+- or click the profile avatar, select :guilabel:`Preferences`, and set the :guilabel:`Color Scheme`
+  field to :guilabel:`Light`, :guilabel:`Dark`, or :guilabel:`System`. With :guilabel:`System`, the
+  back end follows the light or dark setting of the operating system or the browser.
+
+The choice is stored on the user, so it follows them from one computer to the other. On a new
+database, the dark version is the default for every user; on a database that already existed before
+the theme was installed or updated, the users keep the light version until they change it. New users
+get the default of their database.
+
+The dark version also covers the dashboards and spreadsheets, the manual reconciliation tools, the
+bill of materials selector, the knowledge editor, the tooltips and the calendar colors. The body of
+an email template is displayed on a light "paper", so that the text and the colors of the message
+stay readable, as the recipient will see them.
+
+.. note::
+   The theme only styles the back end (the web client opened at :guilabel:`/odoo`). The website,
+   the customer portal, the login page and the PDF reports always keep their own, light
+   appearance, and are not affected by the theme colors nor by the color scheme.
+
+.. screenshot:: general-backend-interface-dark-mode
+   :menu: Sales ‣ Orders ‣ Quotations
+   :shows: The quotations list in dark mode, with the top bar showing the "Switch to light mode" button.
+   :highlight: The color scheme button in the top bar (red frame).
+   :data: Demo company "YourCompany HU".
+   :module: eyssen_backend_theme
+   :notes: English UI, dark theme, 1440px width, full window.
 
 Recipients of a message
 -----------------------

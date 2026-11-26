@@ -35,10 +35,16 @@ validity of the VAT number.
    :module: base_vat
    :notes: English UI, light theme, 1440px width, crop to the upper part of the form.
 
-.. important::
-   It is possible to manually override the :guilabel:`Intra-Community Valid` field on a contact in
-   case the automatic VIES check is incorrect (for example, if the company was recently created and
-   its VAT is not yet in the VIES). This change is logged in the chatter for transparency.
+The :guilabel:`Intra-Community Valid` checkbox is read-only: a VAT number can only be marked as valid
+by the VIES. To repeat the check (for example, if the company was recently created and its VAT
+number was not yet in the VIES), click the refresh icon (:guilabel:`Check`) next to the checkbox.
+Odoo queries the VIES, stores the result and shows it in a notification (*VAT number ... is valid in
+the VIES system.* or *... is NOT valid in the VIES system.*); the date of the last check is shown as
+:guilabel:`Last VIES Check` (except in databases with the Hungarian localization, which draws its own
+refresh icon). If the VIES service cannot be reached, the message *The VIES service is
+currently unavailable. Please try again later.* is displayed and the previous result is kept. The
+same contact can be checked again after 30 seconds. Every change of the checkbox is logged in the
+chatter.
 
 .. note::
    Odoo can :ref:`automatically apply fiscal positions <fiscal_positions/automatic>`. If the Verify VAT

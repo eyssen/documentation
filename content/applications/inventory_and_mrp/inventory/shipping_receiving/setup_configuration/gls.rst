@@ -114,8 +114,11 @@ happens to the order's shipping address once a shop is chosen:
 
 - **Enabled**: a separate delivery address named after the shop (its name and identifier) is
   created under the customer, carrying the shop's street, ZIP, city and country, and it becomes the
-  order's shipping address. Auto-created shop addresses are hidden from the checkout address
-  chooser and cleaned up automatically when they are no longer used by any order.
+  order's shipping address. The same happens when staff pick the shop with the :guilabel:`Select on
+  map` button in the back office, so the label always carries the shop's street and not only its
+  identifier. Auto-created shop addresses are archived (not deleted) when the shop is replaced or the
+  delivery method changes, so posted invoices keep their delivery address, and they are kept out of
+  the customer's default delivery address on the next quotation and of the checkout address chooser.
 - **Disabled** (default): the shipping address stays the customer's own; only the parcel shop
   identifier is stored on the order and sent to GLS with the label.
 
@@ -164,7 +167,10 @@ Both shipped GLS methods pre-list this provider as the only entry of their :guil
 payment acquirers` list, so out of the box a GLS delivery offers *only* COD at the payment step —
 as long as no other carrier's COD provider is enabled: the whitelist reliably restricts online
 providers, while COD providers are validated on their own track (shipping-address compatibility).
-Add the shop's card or wire-transfer providers to each method to offer more. How the per-carrier
+Add the shop's card or wire-transfer providers to each method to offer more.
+Shops that run in several countries can keep one :guilabel:`Payment on Delivery` provider per
+country: when the label is created, the cash on delivery amount is collected for any GLS cash on
+delivery provider chosen by the customer, not only for the one that ships with the module. How the per-carrier
 payment filtering and the COD checkout experience work is described in
 :doc:`../delivery_payment`; how the exact amount to collect for each shipment is computed
 (partial shipments, down payments, order-total cap) is described in :doc:`../cash_on_delivery`.
@@ -195,8 +201,9 @@ order. Depending on :guilabel:`Create Delivery Address for PS`, the shipping add
 switched to the auto-created shop address or left untouched.
 
 Switching to another delivery method reverts the shipping address to the customer's own address
-and removes the now-unused shop address; selecting a different shop replaces the previous one the
-same way.
+and archives the now-unused shop address; selecting a different shop replaces the previous one the
+same way. If the shopper returns to the checkout later, the shop already stored on the cart is shown
+again.
 
 .. screenshot:: setup-configuration-gls-checkout-map
    :menu: (webshop) Checkout ‣ Delivery step ‣ GLS Parcel Shop
@@ -206,10 +213,13 @@ same way.
    :notes: English UI, light theme, 1440px width.
 
 .. important::
-   Choosing a shop is **not enforced** at checkout: a shopper can close the map without picking
-   one and still place the order. The safety net is at fulfilment time — generating the label for
-   such an order stops with the message *"Please select a GLS parcel shop on the sales order or
-   transfer before validating the delivery."*, and staff fill in the missing shop before shipping.
+   Choosing a shop is **required** before payment: if the shopper closes the map without picking a
+   shop, the payment button stays disabled, and the order cannot be paid — the payment step shows
+   *"Sorry, we are unable to ship your order."* with the message *"Please select a GLS parcel shop
+   before continuing."* Home delivery is not affected. As a second safety net at fulfilment time,
+   generating the label for an order without a shop (for example one created in the back office)
+   stops with the message *"Please select a GLS parcel shop on the sales order or transfer before
+   validating the delivery."*, and staff fill in the missing shop before shipping.
 
 Back-office users can view and change the chosen shop as well: on the sales order (and on the
 linked transfer), a :guilabel:`GLS parcel shop` field appears next to the delivery address for

@@ -119,9 +119,12 @@ identifier and name, and is transmitted to MPL when the label is created.
 
 The :guilabel:`Create Delivery Address for PS` option (off by default, parcel-point carriers only)
 makes the webshop create a separate delivery address under the customer for the chosen parcel
-point and set it as the order's shipping address. When the customer later switches to another
-delivery method, the shipping address reverts to the customer and the temporary parcel-point
-address is cleaned up automatically.
+point and set it as the order's shipping address. The same happens when staff pick the point with
+the :guilabel:`Select on map` button in the back office, so the label carries the point's street
+address. When the customer later switches to another delivery method, or picks another point, the
+shipping address reverts to the customer and the previous parcel-point address is archived rather
+than deleted, so posted documents keep their address; archived points are never proposed as the
+default delivery address of the next quotation.
 
 Pricing
 -------
@@ -215,7 +218,9 @@ Website checkout: choosing a parcel point
 
 When a customer selects an MPL parcel-point shipping method at checkout, a full-screen selector
 opens immediately, and the checkout cannot continue until a point is chosen — a warning is shown
-under the shipping method until then. The selected point is displayed under the method, stored on
+under the shipping method until then, and the payment step is refused with *"Sorry, we are unable
+to ship your order."* and the message *"Please select an MPL parcel point before continuing."*
+(home delivery is not affected). The selected point is displayed under the method, stored on
 the order, and restored automatically when the customer returns to the checkout later.
 
 The selector has two modes, decided by the website configuration:

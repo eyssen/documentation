@@ -206,12 +206,14 @@ placing the order.
 If the shipping method restricts :guilabel:`Countries`, the chosen machine is validated against
 that list: a parcel machine located in a country the method does not serve is refused.
 
-.. note::
-   Closing the map without choosing a machine does **not** block the checkout — the customer can
-   still place the order. The missing parcel machine is caught later, when the warehouse validates
-   the delivery: validation is refused with the message *"Please select a Foxpost parcel machine
-   (APM ID) on the sales order or transfer before validating the delivery."*, and staff can pick
-   the machine on the order or transfer at that point (see below).
+.. important::
+   Choosing a machine is **required** before payment. If the customer closes the map without choosing
+   one, the payment button stays disabled and the payment step is refused with *"Sorry, we are unable
+   to ship your order."* and the message *"Please select a Foxpost parcel machine before
+   continuing."* Home delivery is not affected. As a second safety net, the warehouse cannot validate
+   a delivery without a machine: validation is refused with the message *"Please select a Foxpost
+   parcel machine (APM ID) on the sales order or transfer before validating the delivery."*, and
+   staff can pick the machine on the order or transfer at that point (see below).
 
 .. note::
    The map window texts are currently displayed in Hungarian regardless of the website language.

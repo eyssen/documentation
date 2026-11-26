@@ -101,7 +101,8 @@ Notifications
 In the :guilabel:`Notifications` tab, select the email template used for each step:
 :guilabel:`Email on Request`, :guilabel:`Email on Confirm`, :guilabel:`Email on Reject`,
 :guilabel:`Email on Cancel`, :guilabel:`Email on Approval Request`, and :guilabel:`Email on Waitlist
-Offer`. An :guilabel:`Additional email message` is appended to these emails.
+Offer`. An :guilabel:`Additional email message` is appended to these emails. The emails sent for a
+booking are kept in the chatter of that booking, so the team can see what the customer received.
 
 :guilabel:`Event reminders` send a reminder to the requester a given time before the appointment
 (e.g., `1` :guilabel:`Days`), while :guilabel:`Calendar alarms` are the reminders set on the

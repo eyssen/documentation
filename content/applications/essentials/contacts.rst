@@ -258,6 +258,14 @@ in the main contacts page, but they can still be searched for with the :guilabel
    and click :guilabel:`Unarchive`. Upon doing so, the :guilabel:`Archived` banner is removed, and
    the contact is restored.
 
+Map view
+========
+
+The contacts can be displayed on a map: click the :icon:`fa-map-marker` (:guilabel:`Map`) icon of
+the view switcher, next to the kanban, list and activity views. Each contact with known coordinates
+is pinned at its address; the contacts without coordinates are counted in the side panel, and the
+:guilabel:`Geolocate addresses` button computes them. See :doc:`../general/map_view`.
+
 .. seealso::
    - :doc:`Add different addresses in CRM <../sales/sales/sales_quotations/different_addresses>`
 

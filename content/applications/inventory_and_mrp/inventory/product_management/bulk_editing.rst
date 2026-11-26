@@ -67,7 +67,7 @@ Webshop fields in bulk
 wizard, with the same four operations (:guilabel:`Update`, :guilabel:`Increase`,
 :guilabel:`Decrease`, :guilabel:`Clean`) for:
 
-- :guilabel:`Websites` — which websites the selected products are published on; and
+- :guilabel:`Websites` — which websites the selected products are sold on (a product without any website is available on every website); and
 - :guilabel:`Website Categories` — the webshop categories the products belong to.
 
 .. screenshot:: inventory-bulk-editing-ecommerce-tab

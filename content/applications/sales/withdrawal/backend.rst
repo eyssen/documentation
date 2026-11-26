@@ -183,8 +183,11 @@ Draft → Posted
 - the RMA receives its sequence reference; and
 - the order is tagged on the linked sales order with the *requested* status.
 
-The :guilabel:`Apply Reason to Lines` helper can set one reason (and its destination location) on
-all draft lines at once.
+The :guilabel:`Bulk Reason` field above the lines sets one reason (and its destination location) on
+all draft lines at once: the moment you select a reason, it is written on every draft line already on
+the form, and new lines you add afterwards start with that reason. Clearing the field leaves the line
+reasons as they are. When a line reason was changed by hand, the :guilabel:`Set reason on all lines`
+button next to the field applies the bulk reason to the draft lines again.
 
 Posted → line decisions
 -----------------------

@@ -27,7 +27,7 @@ Analyse an import
 =================
 
 Open a parsed import and click :guilabel:`Analyse with AI` in the form header. The analysis runs in the
-background, so you can keep working. The form shows the progress (it refreshes every few seconds) and
+background, so you can keep working. The form shows the progress and updates by itself, without polling the server, and
 you are notified when the suggestions are ready or when the analysis failed. Only one analysis runs for
 an import at a time, and while it runs you can neither parse the import again nor accept or reject
 suggestions.

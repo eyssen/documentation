@@ -91,6 +91,53 @@ provider of each rate is displayed in the :guilabel:`Exchange Provider` column o
    The *MNB* rate provider for Hungarian companies is described in the Hungarian fiscal
    localization documentation: :ref:`localizations/hungary/mnb`.
 
+.. _multi-currency/config-rates-live:
+
+Live currency exchange rates
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The *Live Currency Exchange Rate* updater is the successor of the updater described above. It
+cannot be installed together with the earlier updater or its Hungarian MNB extension; a database is
+switched from one to the other by your system administrator. With it, the :guilabel:`Automatic
+Currency Rates` setting appears below :guilabel:`Main Currency` in :menuselection:`Accounting -->
+Configuration --> Settings` when several currencies are used:
+
+- :guilabel:`Provider`: :guilabel:`European Central Bank`, :guilabel:`Hungarian National Bank`,
+  :guilabel:`National Bank of Romania (BNR)`, :guilabel:`xe.com` or :guilabel:`Central Bank of the
+  United Arab Emirates`. The default depends on the fiscal country of the company (or the country of
+  its address): the Hungarian National Bank for Hungary, the National Bank of Romania for Romania,
+  xe.com for India, the UAE central bank for the United Arab Emirates and the European Central Bank
+  for every other country. A provider that was chosen is never overwritten.
+- :guilabel:`Interval`: :guilabel:`Manually` (the default), :guilabel:`Daily`, :guilabel:`Weekly` or
+  :guilabel:`Monthly`.
+- :guilabel:`Next Run`: the date of the next automatic update. The :icon:`fa-refresh`
+  (:guilabel:`Update now`) button updates the rates immediately.
+- :guilabel:`Last Rate Date`: the latest rate date stored for the company.
+
+Each update, scheduled (*Currency: exchange rate update*, checked daily) or manual, loads the rates
+of every day after the :guilabel:`Last Rate Date` up to today, so that days missed (for example,
+while the server was stopped) are filled in. The rates are stored on the parent company with the
+date the provider published them, and the provider is shown in the :guilabel:`Exchange Provider`
+column of the currency's :guilabel:`Rates` tab.
+
+To load the rates of a past period, click :guilabel:`Load a date range`, set :guilabel:`From` and
+:guilabel:`To`, tick :guilabel:`Overwrite existing rates` to replace the rates that already exist
+for the same day and currency, and click :guilabel:`Load`. The European Central Bank, the Hungarian
+National Bank and the National Bank of Romania can load a date range; xe.com and the UAE central
+bank publish only their latest rates. The message *The provider did not return any rate for this
+period.* is shown when no rate was received.
+
+.. screenshot:: accounting-multi-currency-live-rates
+   :menu: Accounting ‣ Configuration ‣ Settings
+   :shows: "Currencies" section with the "Automatic Currency Rates" setting (Provider, Interval, Next Run with the refresh icon, Last Rate Date) and the "Load a date range" link; the "Load Exchange Rates" dialog open in front (From, To, Overwrite existing rates, Load).
+   :highlight: The "Automatic Currency Rates" setting and the "Load a date range" link (red frame).
+   :data: Demo company "YourCompany HU" with EUR and USD active; provider "Hungarian National Bank", interval "Daily".
+   :module: currency_rate_live
+   :notes: English UI, light theme, 1440px width, crop to the section and the dialog.
+
+The rate information and the :guilabel:`Fixed Currency Rate` field of the invoices and bills are
+the same as with the earlier updater (see :ref:`multi-currency/fixed-rate`).
+
 .. _multi-currency/config-exch-diff:
 
 Exchange difference entries

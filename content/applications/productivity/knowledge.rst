@@ -33,11 +33,26 @@ per product. Managers create spaces in :menuselection:`Knowledge --> Configurati
 Every page belongs to exactly one space, and a page can only be nested under a parent page of the
 same space.
 
+A new database starts with a default space named :guilabel:`General` and a page named
+:guilabel:`Welcome to Knowledge`, so the sidebar is never empty. Opening the Knowledge app from the
+menu goes straight to a page, ready to be edited.
+
 Pages
 =====
 
 Go to :menuselection:`Knowledge --> Content` to open the editor. The left sidebar shows the spaces
 and, inside each of them, the page tree; the selected page is displayed on the right.
+
+Search pages
+------------
+
+The :guilabel:`Search pages` field at the top of the sidebar searches the title and the text of the
+pages, ignoring accents and capital letters. The results replace the page tree and show the page
+title, its space, and a short extract around the match; click a result to open the page. When
+nothing matches, :guilabel:`No results` is displayed. Only the pages the user can read are found.
+
+With the *AI* application, :menuselection:`Knowledge --> Ask` answers a question from the pages as
+well (see :ref:`ai/knowledge/ask`).
 
 Create and organize pages
 -------------------------

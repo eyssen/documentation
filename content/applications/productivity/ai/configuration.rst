@@ -86,6 +86,43 @@ Model
 - :guilabel:`AI Model` — the model used by the interactive assistant. Its
   provider is used automatically.
 
+- :guilabel:`Embedding Model` — turns text into vectors, to pick the skills a
+  message needs, to recall memories and to search knowledge sources. Empty: the
+  :guilabel:`AI Model` is used, when it can create embeddings (the
+  ``eyssen/auto`` model of the eYssen AI Gate can). Otherwise there are no
+  embeddings, and skills and memories match on words only; choose an embedding
+  model then (recommended: the eYssen AI Gate). Nothing is picked automatically.
+  A line under the field states what is in use and who bills it.
+  :guilabel:`Embedding Dimensions` (0 is the model's own size),
+  :guilabel:`Texts per Embedding Request` and :guilabel:`Embedding Requests per
+  Minute` tune the indexing.
+- :guilabel:`Image Model` — empty means the :guilabel:`AI Model`, when it can make
+  images. If not, image generation is unavailable and the image buttons are
+  hidden. A line under the field says what makes the images and who bills them.
+- :guilabel:`External image/video tools in the chat` — off by default. When on,
+  the tools of the MCP servers flagged as an external image or video service are
+  offered to the chat and the agents; they bill your own account at that service.
+  The image buttons always use the :guilabel:`Image Model`.
+- :guilabel:`Compact conversations longer than (characters)` (200000) and
+  :guilabel:`Latest turns kept in full when compacting` (4) — when the history of
+  a conversation grows past the size, the older part is summarised once, and the
+  newest turns are never summarised.
+
+.. _ai/config/search:
+
+AI Search
+---------
+
+- :guilabel:`AI Search Model` — answers the AI search of the search bar (see
+  :doc:`search_and_commands`). Empty: the :guilabel:`AI Model`. A fast, cheap
+  model is enough.
+- :guilabel:`AI Search Index` — the lists whose records are indexed (text and
+  embedding) so that the search can pick the records closest to a request when
+  more are on screen than the AI reads. It needs an embedding model; new and
+  changed records are indexed in the background, and a line shows how many are
+  indexed. The text of sensitive fields and of fields hidden by an AI access rule
+  is not indexed.
+
 This setting covers the interactive assistant only. A per-agent completion cap
 is set on the agent itself (:doc:`agents`) and depends on the model record — see
 :ref:`ai/config/completion-caps`.
@@ -116,7 +153,7 @@ Requires the **Web access** capability to be enabled for tools to be offered.
 +----------------------------------+-------------------------------------------+
 | Setting                          | Meaning                                   |
 +==================================+===========================================+
-| :guilabel:`Search Backend`       | ``ai.web.provider`` used by               |
+| :guilabel:`Web Search Backend`   | ``ai.web.provider`` used by               |
 |                                  | ``web_search``. Empty = search off.       |
 +----------------------------------+-------------------------------------------+
 | :guilabel:`Fetch Backend`        | Provider for ``web_fetch``; empty falls   |
@@ -139,6 +176,11 @@ Requires the **Web access** capability to be enabled for tools to be offered.
 +----------------------------------+-------------------------------------------+
 | :guilabel:`Max File Size`        | Bytes (default 10 MiB).                   |
 +----------------------------------+-------------------------------------------+
+
+By default the documents accepted are PDF, text, XML (UBL and CII e-invoices) and
+Office files. In a conversation, the documents of the current message are read
+first within the budget of original documents per request, and the history gets
+what is left.
 
 System parameters and scheduled actions
 =======================================
@@ -275,13 +317,30 @@ value truncates answers.
    Any other value you typed is kept. Re-enter a cap on every agent you meant to
    limit, including one you had deliberately set to 2048.
 
+.. _ai/config/web-providers:
+
 Web providers
 =============
 
 :menuselection:`AI --> Configuration --> Providers --> Web Providers`
 
 Configure search/fetch backends (factory rows may ship for common engines).
-Assign them in Settings as search/fetch backends.
+Assign them in Settings as search/fetch backends. The supported types are:
+
+- :guilabel:`eYssen AI Gate`: searches the web with your eYssen AI API key; each
+  search is charged to your eYssen AI balance and its cost is recorded in the AI log.
+  Leave the :guilabel:`API Key` empty to use the key of the eYssen AI Gate provider.
+  A record exists after installation and is only used once you choose it as the
+  :guilabel:`Web Search Backend`. It searches only, it cannot read a page.
+- :guilabel:`Tavily`, :guilabel:`Brave Search` and :guilabel:`Firecrawl`.
+- :guilabel:`Perplexity (page reading)`: reads a page whose address is already
+  known, and cannot search. It always reads the page live, and gets through many
+  protections that stop the direct download. It is also offered to the competitor
+  prices feature (see :doc:`competitor_prices`).
+- :guilabel:`Direct (no API key, static HTML only)`: downloads the page itself.
+
+Each backend shows its :guilabel:`Capabilities`: whether it can search, can fetch
+a page, and renders JavaScript.
 
 MCP servers
 ===========

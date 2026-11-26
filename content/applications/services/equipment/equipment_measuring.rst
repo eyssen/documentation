@@ -40,7 +40,9 @@ navigation:
   :guilabel:`Calibration`, :guilabel:`Next Calibration Date`, :guilabel:`Software Serial Number`,
   :guilabel:`Assignees`, :guilabel:`Activities`, :guilabel:`Tags`, and :guilabel:`State` columns.
   :guilabel:`Internal ID`, :guilabel:`Software Version`, and :guilabel:`Sensors` are optional
-  columns, hidden by default.
+  columns, hidden by default. The :guilabel:`Last Calibration Date` and :guilabel:`Next Calibration Date` columns
+  are displayed before the :guilabel:`Calibration` status; in the :guilabel:`All Equipment` list,
+  both are optional columns, hidden by default.
 - :menuselection:`Equipment Management --> Measuring Devices --> Calibrations`: lists all the
   calibrations of all measuring devices.
 - :menuselection:`Equipment Management --> Etalons`: your company's own reference standards (see
@@ -52,6 +54,26 @@ Creating an equipment from the Measuring Devices menu sets its :guilabel:`Catego
 are also available on the equipment models, in :menuselection:`Equipment Management --> Settings -->
 Models` (see :ref:`equipment/models`): the :guilabel:`Model` field of a device only offers the
 models of its category.
+
+.. _equipment/software:
+
+Software
+========
+
+The :guilabel:`Software` category records the software licenses installed at your customers. It is
+available once the Measuring Devices sub-module is installed, in the :guilabel:`Category` field of
+the equipment and of the equipment models (see :ref:`equipment/models`).
+
+The :menuselection:`Equipment Management --> Software` menu lists the equipment of this category,
+with the :guilabel:`Name`, :guilabel:`License ID`, :guilabel:`Version Number`, :guilabel:`Customer`,
+:guilabel:`Assignees` and :guilabel:`State` columns (and, optionally, the :guilabel:`MAC Address`,
+:guilabel:`Manufacturer`, :guilabel:`Product Family`, :guilabel:`Model` and :guilabel:`Internal ID`).
+It can be searched by name, license ID, equipment ID, internal ID, MAC address, customer,
+manufacturer, model and product family, and filtered by state.
+
+On the form of a software equipment, the :guilabel:`License ID` replaces the serial number, and the
+:guilabel:`Version Number` replaces the production year. The name is typed, as for the other
+categories. The :guilabel:`Measuring` tab stays specific to measuring devices.
 
 .. _equipment/derived-name:
 

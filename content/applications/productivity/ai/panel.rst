@@ -84,6 +84,37 @@ and look at pictures. Open :guilabel:`Conversation files` to see everything
 attached to the conversation. Allowed types and the maximum size are set in the
 AI settings.
 
+Long answers and closing the panel
+==================================
+
+Your message is saved before the model starts to work, and the answer is kept
+with the conversation. You can therefore close the panel, open another
+conversation or even lose the connection while a long answer is being prepared:
+when you come back, the question and the answer are there, and each answer returns
+to its own conversation. Only one answer is prepared at a time in a conversation,
+and each user can have at most two running at once (system parameter
+``ai.max_parallel_turns``); a message that is refused is given back to you in the
+message box. If the server stops during an answer, the answer is closed with a note
+that it failed.
+
+The panel does not poll the server. Conversations, answers, pending changes and
+change proposals are pushed to every open tab, so a message written by another tab
+or by an agent appears at once. If the pushes stop arriving, the panel says that
+live updates are unavailable and offers a :guilabel:`Refresh` button. Under every
+answer, the panel shows which provider and model produced it.
+
+When a conversation reaches the maximum number of steps of a turn, the assistant
+makes one last call in which it says what it has completed and what is left, rather
+than stopping with an error. A very long conversation is summarised (see
+:guilabel:`Compact conversations longer than (characters)` in
+:doc:`configuration`), and the newest turns stay in full.
+
+If the AI cannot answer because of the provider (a sign-in, credit, key or quota
+failure), a red banner, :guilabel:`The AI cannot answer`, names the exact fix to
+make. :guilabel:`Check again` repeats the check without sending any question to the
+model. The same banner appears in the AI tab of the website editor, and a website
+import stops with that message.
+
 When something goes wrong
 =========================
 

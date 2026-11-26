@@ -27,6 +27,13 @@ Set up the agent
    which the agent hands over to a human.
 5. Under :guilabel:`Data the agent may read` pick the data sources (see below).
 
+.. note::
+   The AI settings of a live chat channel can be changed by live chat managers and
+   Settings users only, and turning on :guilabel:`AI creates leads` also requires
+   CRM rights. An agent that talks to visitors cannot use a model of the *Claude
+   Code* or *Grok CLI* providers, because those run on one person's subscription
+   (see :ref:`ai/providers/local-cli`).
+
 Choose what the agent may read
 ==============================
 

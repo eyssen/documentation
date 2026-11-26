@@ -37,6 +37,37 @@ Analytics
 It is possible to link your Odoo website with :ref:`analytics/plausible` and
 :ref:`analytics/google-analytics`.
 
+.. _ecommerce/performance/visitors:
+
+Visitor tracking on busy websites
+=================================
+
+Every page view updates the visitor record of the person browsing, which can create database
+contention on a website with a lot of traffic. To reduce it, go to :menuselection:`Website -->
+Configuration --> Settings` and scroll to the :guilabel:`Performance` section. The options are
+set per website, and all of them are off by default, so the standard behavior is kept until you
+enable them:
+
+- :guilabel:`Throttle Visitor Updates`: a visitor who was already active within the configured
+  :guilabel:`Delay` (in minutes, 5 by default; it cannot be negative) is not updated again.
+  A new visitor is still created, and a changed timezone is still saved.
+- :guilabel:`Ignore Bots`: page views of crawlers and pages that answer with a 404 error do not
+  create or update visitors.
+- :guilabel:`Read-only Visitor on AJAX Calls`: AJAX calls only read the visitor. A missing visitor
+  is still created when it is needed, but an existing one is not updated.
+
+.. screenshot:: ecommerce-performance-visitor-settings
+   :menu: Website ‣ Configuration ‣ Settings
+   :shows: The Performance section of the website settings with the Throttle Visitor Updates option enabled and its Delay field, and the Ignore Bots and Read-only Visitor on AJAX Calls options.
+   :highlight: The three options of the Performance section (red frame).
+   :data: Demo website with Throttle Visitor Updates enabled, delay 5 minutes.
+   :notes: English UI, light theme, 1440px width, crop to the Performance block.
+
+.. note::
+   With the website's newsletter subscription block, an anonymous visitor who has not entered an
+   email address or a mobile number yet is known not to be a subscriber, so the page no longer
+   asks the server about it.
+
 .. _ecommerce/performance/email_queue:
 
 Email queue optimization

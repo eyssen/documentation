@@ -80,10 +80,18 @@ bottom. Drag the handle to reorder them.
   ascending or descending.
 - :guilabel:`Discount bucket`, ascending, lists products with no pricelist tag first, then
   products that have at least one. It is not the discount amount and not a pricelist price.
+- :guilabel:`Pricelist tag sequence` follows the order in which you dragged the pricelist tags
+  (see below). Ascending starts with the products that have no tag, then continues from the first
+  tag to the last. Descending reverses the tags and puts the products with no tag last. A product
+  with several tags uses the tag that is highest in the list.
 - :guilabel:`Website sequence` keeps the current sequence. Use it as the last line when products
   that are otherwise equal should stay in their previous order.
 - :guilabel:`Creation date`, :guilabel:`Name`, and :guilabel:`Catalog price` use those product
   fields. Catalog price is the sales price on the product, not a pricelist price.
+
+To set the tag order, open :menuselection:`Website --> eCommerce --> Products --> Shop Sort Tag
+Order` and drag the :guilabel:`Pricelist Tag` lines into the order you want. A new pricelist tag is
+added at the end of the list. Changing the order renumbers the shop, like a change of a rule.
 
 Each product has one website sequence, so the shop has one order. A category does not store a
 second order for the same products. It only chooses which rules write the number.
@@ -112,6 +120,13 @@ until the next renumber, which overwrites the drag.
    :data: One website, a no-variant attribute with two values ordered by sequence, and products with and without a pricelist tag.
    :module: website_sale_category_sort
    :notes: English UI, light theme, 1440px width. The menu is visible to website designers.
+
+.. screenshot:: ecommerce-catalog-shop-sort-tag-order
+   :menu: Website ‣ eCommerce ‣ Products ‣ Shop Sort Tag Order
+   :shows: The Shop Sort Tag Order list with the pricelist tags and a drag handle on each line.
+   :highlight: The drag handles (red frame).
+   :data: Three pricelist tags "Sale", "Outlet", "Clearance".
+   :notes: English UI, light theme, 1440px width.
 
 .. _ecommerce/catalog/side-panel:
 
@@ -215,6 +230,32 @@ When enabling :guilabel:`Attributes`, more options become available:
      the :guilabel:`All Products` tab.
    - Price filtering works independently from attributes and, therefore, can be enabled on its own,
      if desired.
+
+.. _ecommerce/catalog/attribute-options:
+
+Attribute options for the shop
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Some options are set on the attribute itself, which you find in the list of attributes of the Sales
+or Inventory configuration:
+
+- :guilabel:`Shop range filter`: when the names of the values are numbers with an optional unit
+  (for example `1.5m`), the filter shows one from-to slider instead of a checkbox per value. Use
+  :guilabel:`Range unit` to accept only one unit and :guilabel:`Range step` for the step of the
+  slider. Values whose name cannot be read as a number stay as checkboxes below the slider. When a
+  slider is moved away from its ends, its attribute is displayed open and the :guilabel:`Clear
+  Filters` link is enabled. The option is off for every attribute until you enable it.
+- :guilabel:`Show variants as separate products on website`: every variant is shown as its own
+  card in the shop, with the image and the price (including the extra price of the attribute
+  value) of that variant. The card opens the product page with that variant selected, and the
+  :guilabel:`Add to Cart` button adds that variant.
+- :guilabel:`Show One Value Variant on Webshop` and :guilabel:`Product Page Visibility`: display a
+  value of an attribute with a single value on the product page, or hide the attribute on the
+  product page (the default value is then used).
+
+See :doc:`the attribute documentation
+</applications/inventory_and_mrp/inventory/product_management/product_attributes>` for all the
+options.
 
 .. _ecommerce/catalog/product-listing:
 

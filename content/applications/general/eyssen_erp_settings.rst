@@ -118,22 +118,6 @@ Plan-versus-actual cost control per analytic account.
      - `account_analytic_cost_control`
      - :doc:`../finance/accounting/reporting/analytic_cost_control`
 
-Partner
--------
-
-Extensions of the contacts.
-
-.. list-table::
-   :header-rows: 1
-   :widths: 45 30 25
-
-   * - Option
-     - Module
-     - Documentation
-   * - :guilabel:`Partner Extension`
-     - `eyssen_partner`
-     - :doc:`../sales/crm/optimize/contact_data`
-
 Product
 -------
 
@@ -194,15 +178,6 @@ Extensions of the products, price lists, attributes, and barcodes.
    * - :guilabel:`Custom Product Label`
      - `eyssen_product_custom_label`
      - :doc:`../inventory_and_mrp/inventory/product_management/labels`
-   * - :guilabel:`Attribute Management`
-     - `eyssen_product_attribute`
-     - :doc:`../inventory_and_mrp/inventory/product_management/product_attributes`
-   * - :guilabel:`Attribute Management` ‣ :guilabel:`Attribute Management - Website Sale`
-     - `eyssen_product_attribute_ws`
-     - :doc:`../inventory_and_mrp/inventory/product_management/product_attributes`
-   * - :guilabel:`Attribute Collection`
-     - `eyssen_product_attribute_collection`
-     - :doc:`../inventory_and_mrp/inventory/product_management/product_attributes`
    * - :guilabel:`Product Material`
      - `eyssen_product_material`
      - :doc:`../inventory_and_mrp/inventory/product_management/product_data`
@@ -212,9 +187,6 @@ Extensions of the products, price lists, attributes, and barcodes.
    * - :guilabel:`Product Image In List View`
      - `eyssen_product_list_view_image`
      - :doc:`../inventory_and_mrp/inventory/product_management/product_data`
-   * - :guilabel:`Product Catalog`
-     - `eyssen_product_catalog`
-     - :doc:`../inventory_and_mrp/inventory/warehouses_storage/inventory_management/product_catalog`
 
 Sale
 ----
@@ -309,9 +281,6 @@ Extensions of the Purchase application.
    * - :guilabel:`Supplier Product Management`
      - `eyssen_supplier_product_management`
      - :doc:`../inventory_and_mrp/inventory/product_management/supplier_products`
-   * - :guilabel:`Supplier Product Management` ‣ :guilabel:`Vision Software API`
-     - `eyssen_vision_software_api`
-     - —
    * - :guilabel:`Supplier Color Code`
      - `supplier_color_code`
      - :doc:`../inventory_and_mrp/inventory/product_management/product_attributes`
@@ -355,9 +324,6 @@ Extensions of the Inventory application, including the shipping connectors.
    * - :guilabel:`Disallow Negative Stock`
      - `eyssen_stock_disallow_negative_stock`
      - :doc:`../inventory_and_mrp/inventory/warehouses_storage/stock_control`
-   * - :guilabel:`Calculate Warehouse Stock`
-     - `eyssen_stock_calculate_wh_stock`
-     - —
    * - :guilabel:`Advanced Stock`
      - `eyssen_stock_advanced_stock`
      - :doc:`../inventory_and_mrp/inventory/warehouses_storage/stock_control`
@@ -586,9 +552,6 @@ Extensions of the eCommerce application.
    * - Option
      - Module
      - Documentation
-   * - :guilabel:`Product Multi Website`
-     - `eyssen_website_sale_product_multi_website`
-     - :doc:`../websites/ecommerce/products`
    * - :guilabel:`Order Sign`
      - `website_sale_order_sign`
      - :doc:`../websites/ecommerce/checkout`
@@ -677,12 +640,23 @@ The eYssen appointment booking application and its bridges.
      - :doc:`../websites/website/appointments`
 
 .. note::
-   The options :guilabel:`Supplier Product Management` ‣ :guilabel:`Vision Software API`
-   (`eyssen_vision_software_api`) and :guilabel:`Calculate Warehouse Stock`
-   (`eyssen_stock_calculate_wh_stock`) refer to modules that are no longer part of eYssen ERP;
-   ticking them has no effect. The Vision Software connector is now provided by the
-   `spm_vision_software_api` module; see
+   The Vision Software connector, formerly installed by the :guilabel:`Supplier Product Management`
+   ‣ :guilabel:`Vision Software API` option, is now one of the templates of the configurable
+   supplier connector; see
    :doc:`../inventory_and_mrp/inventory/product_management/supplier_connectors`.
+
+.. note::
+   Some options that used to be on the :guilabel:`eYssen ERP` page are no longer displayed,
+   because the feature they installed became part of the standard applications, or because the
+   module is no longer part of eYssen ERP: :guilabel:`Partner Extension` (the customer and supplier
+   flags and the company profile are now standard fields of the contacts), :guilabel:`Product
+   Catalog` (the catalog list is part of *Sales*), :guilabel:`Attribute Management` with
+   :guilabel:`Attribute Management - Website Sale`, :guilabel:`Product Multi Website` (the website
+   selection of a product is standard in the *eCommerce*), :guilabel:`Vision Software API` and
+   :guilabel:`Calculate Warehouse Stock`. The features of the first five options stay available
+   without ticking anything; the last two are gone. The :guilabel:`Attribute Collection` option is
+   now found next to :guilabel:`Variants` in the settings of *Sales*, *Purchase*, *Inventory* and
+   *eCommerce*.
 
 .. _eyssen-erp-settings/token-login:
 

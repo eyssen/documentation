@@ -89,7 +89,7 @@ An audit makes several model calls and easily takes longer than an ordinary web
 request is allowed to run. That is why analyses and audits run as background
 jobs of the scheduled action "AI: Run accounting report analyses and audits".
 The job runs in the environment of the person who clicked, never in the identity
-of the scheduler, and the form refreshes by itself. A job that stays in the
+of the scheduler, and the form updates by itself as soon as the job changes state. A job that stays in the
 running state for more than 30 minutes is marked as failed with the message
 "The AI job was interrupted. Start it again.", so nothing stays stuck.
 

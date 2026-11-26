@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 13:38+0000\n"
+"POT-Creation-Date: 2026-11-26 15:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3133,35 +3133,27 @@ msgid "Show contacts and opportunities on a map"
 msgstr ""
 
 #: ../../content/applications/sales/crm/pipeline/map_view.rst:5
-msgid "The **map view** pins your contacts and your leads and opportunities on a map, so you can see where your customers are before planning a visit or a delivery round. It is one of the view switcher buttons in:"
-msgstr ""
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:9
-msgid "the :guilabel:`Contacts` app and the :guilabel:`Customers` list of the *CRM* app: each pin is a contact;"
+msgid "The **map view** pins your contacts and your leads and opportunities on a map, so you can see where your customers are before planning a visit or a delivery round. How the map works (the pins, the pop-ups, the side panel, the :guilabel:`Geolocate addresses` button and the map provider) is described on the general :doc:`map view </applications/general/map_view>` page. This page only lists what is specific to the CRM."
 msgstr ""
 
 #: ../../content/applications/sales/crm/pipeline/map_view.rst:11
-msgid "the :guilabel:`My Pipeline`, :guilabel:`Leads` and :guilabel:`Opportunities` views of the *CRM* app: each pin is the :guilabel:`Customer` of the lead or opportunity."
+msgid "In the CRM, the map is one of the view switcher buttons in:"
+msgstr ""
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:13
+msgid "the :guilabel:`Customers` list of the *CRM* app: each pin is a contact;"
 msgstr ""
 
 #: ../../content/applications/sales/crm/pipeline/map_view.rst:14
-msgid "The map is drawn with OpenStreetMap, so nothing has to be configured. It follows the search bar: filter or group the records first, and the map shows what is left."
+msgid "the :guilabel:`My Pipeline`, :guilabel:`Leads` and :guilabel:`Opportunities` views of the *CRM* app: each pin is the :guilabel:`Customer` of the lead or opportunity. In the side panel, the customers are listed with their opportunities under them."
 msgstr ""
 
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:26
-msgid "The side panel next to the map lists the pinned customers with their address and, under each, the records (contacts, opportunities) found there; click a name to open the record."
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:18
+msgid "The map follows the search bar: filter or group the opportunities first (by salesperson, stage or sales team, for example), and the map shows what is left."
 msgstr ""
 
 #: ../../content/applications/sales/crm/pipeline/map_view.rst:30
-msgid "Contacts without coordinates"
-msgstr ""
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:32
-msgid "A contact can only be pinned when its address has coordinates. The panel shows how many records are shown :guilabel:`without coordinates`. Click :guilabel:`Geolocate addresses` to look the coordinates up from the addresses. One click processes at most 40 contacts that have no coordinates yet; contacts that already have coordinates are not changed. Click the button again to continue with the rest."
-msgstr ""
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:38
-msgid "If the map library cannot be loaded, the map area shows a message instead of the map."
+msgid "An opportunity is pinned only when its customer has coordinates. If the panel shows records :guilabel:`without coordinates`, click :guilabel:`Geolocate addresses`; see :doc:`/applications/general/map_view` for how it works and its limits."
 msgstr ""
 
 #: ../../content/applications/sales/crm/pipeline/merge_similar.rst:3
@@ -16299,47 +16291,51 @@ msgstr ""
 msgid "Timesheets that were invoiced separately through ``sale_timesheet`` (linked to a non-cancelled customer invoice) are skipped and do not consume the credit."
 msgstr ""
 
-#: ../../content/applications/sales/sales/service_credits.rst:88
+#: ../../content/applications/sales/sales/service_credits.rst:84
+msgid "Non-billable timesheets (zero billed hours) never consume hours. They are shown on the newest credit whose period has already started, so when two credits overlap, the non-billable work done after the newer credit started appears in the :guilabel:`Credit Usage Detail` and in the :guilabel:`Non-billable` total of that newer credit, not of the older one. A non-billable timesheet dated before every credit started is shown on the oldest eligible credit."
+msgstr ""
+
+#: ../../content/applications/sales/sales/service_credits.rst:93
 msgid "Usage reports"
 msgstr ""
 
-#: ../../content/applications/sales/sales/service_credits.rst:90
+#: ../../content/applications/sales/sales/service_credits.rst:95
 msgid "**Credit Usage Detail.** On a credit form, :guilabel:`Print Detail` produces the :guilabel:`Credit Usage Detail` report: A4 portrait using the company paper format, rendered in the customer's language. It shows KPI tiles (purchased / used / remaining) with a progress bar, sections for earlier work versus work in the credit period, grey rows for non-billable timesheets, and a closing summary that reconciles the listed lines with :guilabel:`Hours Used` and :guilabel:`Hours Remaining`."
 msgstr ""
 
-#: ../../content/applications/sales/sales/service_credits.rst:98
+#: ../../content/applications/sales/sales/service_credits.rst:103
 msgid "**Credit Usage Summary.** From a customer that has service credits, open the :guilabel:`Credit Summary` smart button. The :guilabel:`Credit Usage Summary` wizard asks for the :guilabel:`Customer`, :guilabel:`From Date` and :guilabel:`To Date`; :guilabel:`Print PDF` builds a period summary across that customer's credits."
 msgstr ""
 
-#: ../../content/applications/sales/sales/service_credits.rst:113
+#: ../../content/applications/sales/sales/service_credits.rst:118
 msgid "Consumption and warnings"
 msgstr ""
 
-#: ../../content/applications/sales/sales/service_credits.rst:115
+#: ../../content/applications/sales/sales/service_credits.rst:120
 msgid "Every timesheet entry recorded on a project linked to a credit reduces the remaining hours. The project itself shows :guilabel:`Total Credit Hours`, :guilabel:`Credit Hours Used` and :guilabel:`Credit Hours Remaining`, plus a traffic-light :guilabel:`Credit Status`:"
 msgstr ""
 
-#: ../../content/applications/sales/sales/service_credits.rst:119
+#: ../../content/applications/sales/sales/service_credits.rst:124
 msgid "green: enough hours left;"
 msgstr ""
 
-#: ../../content/applications/sales/sales/service_credits.rst:120
+#: ../../content/applications/sales/sales/service_credits.rst:125
 msgid "yellow: the remaining hours have fallen under the warning threshold;"
 msgstr ""
 
-#: ../../content/applications/sales/sales/service_credits.rst:121
+#: ../../content/applications/sales/sales/service_credits.rst:126
 msgid "red: the credit is depleted."
 msgstr ""
 
-#: ../../content/applications/sales/sales/service_credits.rst:123
+#: ../../content/applications/sales/sales/service_credits.rst:128
 msgid "A warning message is shown on the project when the status is yellow or red, so the team notices before working unpaid hours."
 msgstr ""
 
-#: ../../content/applications/sales/sales/service_credits.rst:126
+#: ../../content/applications/sales/sales/service_credits.rst:131
 msgid "The customer contact also carries the totals: a :guilabel:`Service Credits` smart button, the :guilabel:`Credit Hours Remaining` and the same traffic-light status. The :guilabel:`Has Service Credits` filter on the contact list finds the customers who have any."
 msgstr ""
 
-#: ../../content/applications/sales/sales/service_credits.rst:131
+#: ../../content/applications/sales/sales/service_credits.rst:136
 msgid "Consuming credits requires the timesheet-invoicing module the service credit builds on (``eyssen_invoice_from_timesheet``)."
 msgstr ""
 

@@ -63,6 +63,15 @@ The :guilabel:`Administration` field in the :guilabel:`Access Rights` tab has th
    :module: base, sale
    :notes: English UI, crop to the relevant area.
 
+.. note::
+   Every internal user automatically receives the lowest access level of some apps, so that they can
+   work with their own records without any action from the administrator: :guilabel:`User` in
+   :guilabel:`Activities`, :guilabel:`eYssen Sign User` in :guilabel:`eYssen Sign`, :guilabel:`User`
+   in :guilabel:`Appointments`, and :guilabel:`AI: User` in :guilabel:`AI`. Users who belong to the
+   :guilabel:`Settings` administration group also receive :guilabel:`AI: Administrator`. The higher
+   levels (supervisor and manager of the activities, manager of the signatures and of the
+   appointments) remain manual, and portal users never receive these groups.
+
 .. _access-rights/groups:
 
 Create and modify groups

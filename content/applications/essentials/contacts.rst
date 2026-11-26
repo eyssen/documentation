@@ -61,6 +61,27 @@ Additional details are included on the initial form. The following fields are av
   menu, and selecting one. To create a new one, type the new tag in the field, and click
   :guilabel:`Create` from the resulting drop-down menu.
 
+.. _essentials/contacts/customer-supplier:
+
+Customer and supplier
+---------------------
+
+Below the name, the :guilabel:`Customer` and :guilabel:`Supplier` checkboxes state the role of the
+contact. They are filled in on purpose, they are not deduced from the documents of the contact:
+
+- the :guilabel:`Customers` and :guilabel:`Suppliers` filters of the contact list return the
+  contacts with the corresponding checkbox ticked;
+- the :guilabel:`Sales` and :guilabel:`Purchase` groups of the :ref:`Sales & Purchase tab
+  <essentials/contacts/sales-section>` are only displayed while the matching checkbox is ticked.
+  Otherwise, the form states that the contact is not marked as a customer (or a supplier), so the
+  values cannot be managed.
+
+The checkboxes do not block anything: a contact that is not marked as a customer can still be used
+on a quotation or an invoice, for instance.
+
+.. seealso::
+   :doc:`../sales/crm/optimize/contact_data`
+
 Contacts & Addresses tab
 ------------------------
 
@@ -157,7 +178,8 @@ Misc section
 ~~~~~~~~~~~~
 
 Under the :guilabel:`Misc.` heading, use :guilabel:`Reference` field to add any additional
-information for this contact. If this contact should only be accessible for one company in a
+information for this contact (the reference is also shown in square brackets on the kanban cards,
+and it can be displayed as an optional column of the list). If this contact should only be accessible for one company in a
 multi-company database, select it from the :guilabel:`Company` field drop-down list. Use the
 :guilabel:`Website` drop-down menu to restrict the publishing of this contact to one website (if
 working on a database with multiple websites). Select one or more :guilabel:`Website Tags` to assist
@@ -171,6 +193,14 @@ The :guilabel:`Accounting` tab (:guilabel:`Invoicing` tab for users without acco
 appears when the *Invoicing* or *Accounting* application is installed. Here, a user can add any
 related :guilabel:`Bank Accounts`, or set the default :guilabel:`Account Receivable` and
 :guilabel:`Account Payable` of the contact.
+
+Business Info tab
+-----------------
+
+The :guilabel:`Business Info` tab holds the background of a company: the :guilabel:`Company
+Profile` (:guilabel:`Year of Foundation`, :guilabel:`Number of Employees`, :guilabel:`Risk Rating`)
+and the :guilabel:`Financials` (:guilabel:`Yearly Revenue`, :guilabel:`Registered Capital`). See
+:doc:`../sales/crm/optimize/contact_data`.
 
 Internal Notes tab
 ------------------

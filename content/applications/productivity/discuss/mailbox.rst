@@ -45,6 +45,14 @@ messages that arrive in the inbox appear without refreshing the page.
    :module: mailbox
    :notes: English UI, light theme, 1440px width.
 
+Phones and tablets
+==================
+
+On a phone the screen shows one pane at a time. The sidebar opens as a drawer with the
+:icon:`fa-bars` button above the list (the :guilabel:`Folders` button), and selecting a message
+opens it full screen, with a :guilabel:`Back` button that returns to the list. A tablet shows the folders
+and the list side by side, and a selected message also opens full screen.
+
 Display order
 =============
 

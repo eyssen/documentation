@@ -20,6 +20,9 @@ levels:
 - :guilabel:`Supervisor`: additionally sees the activities they supervise;
 - :guilabel:`Manager`: sees all activities and configures the app.
 
+Every internal user gets the :guilabel:`User` level automatically, so everybody has their own board and
+history. :guilabel:`Supervisor` and :guilabel:`Manager` are granted by hand.
+
 The activity board
 ==================
 

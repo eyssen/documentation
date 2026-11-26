@@ -14776,47 +14776,47 @@ msgstr "Los créditos :guilabel:`Cerrado` conservan las horas ya asignadas y nun
 msgid "Timesheets that were invoiced separately through ``sale_timesheet`` (linked to a non-cancelled customer invoice) are skipped and do not consume the credit."
 msgstr "Los partes de horas facturados por separado mediante ``sale_timesheet`` (vinculados a una factura de cliente no cancelada) se omiten y no consumen el crédito."
 
-#: ../../content/applications/sales/sales/service_credits.rst:88
+#: ../../content/applications/sales/sales/service_credits.rst:93
 msgid "Usage reports"
 msgstr "Informes de uso"
 
-#: ../../content/applications/sales/sales/service_credits.rst:90
+#: ../../content/applications/sales/sales/service_credits.rst:95
 msgid "**Credit Usage Detail.** On a credit form, :guilabel:`Print Detail` produces the :guilabel:`Credit Usage Detail` report: A4 portrait using the company paper format, rendered in the customer's language. It shows KPI tiles (purchased / used / remaining) with a progress bar, sections for earlier work versus work in the credit period, grey rows for non-billable timesheets, and a closing summary that reconciles the listed lines with :guilabel:`Hours Used` and :guilabel:`Hours Remaining`."
 msgstr "**Detalle de uso de créditos.** En el formulario de un crédito, :guilabel:`Imprimir detalle` genera el informe :guilabel:`Detalle de uso de créditos`: A4 vertical con el formato de papel de la compañía, renderizado en el idioma del cliente. Muestra mosaicos KPI (compradas / usadas / restantes) con barra de progreso, secciones para el trabajo anterior frente al del periodo del crédito, filas grises para partes no facturables y un resumen final que concilia las líneas listadas con :guilabel:`Horas usadas` y :guilabel:`Horas restantes`."
 
-#: ../../content/applications/sales/sales/service_credits.rst:98
+#: ../../content/applications/sales/sales/service_credits.rst:103
 msgid "**Credit Usage Summary.** From a customer that has service credits, open the :guilabel:`Credit Summary` smart button. The :guilabel:`Credit Usage Summary` wizard asks for the :guilabel:`Customer`, :guilabel:`From Date` and :guilabel:`To Date`; :guilabel:`Print PDF` builds a period summary across that customer's credits."
 msgstr "**Resumen de uso de créditos.** Desde un cliente que tiene créditos de servicio, abra el botón inteligente :guilabel:`Resumen de crédito`. El asistente :guilabel:`Resumen de uso de créditos` pide el :guilabel:`Cliente`, :guilabel:`Desde la fecha` y :guilabel:`Hasta la fecha`; :guilabel:`Imprimir PDF` genera un resumen del periodo sobre los créditos de ese cliente."
 
-#: ../../content/applications/sales/sales/service_credits.rst:113
+#: ../../content/applications/sales/sales/service_credits.rst:118
 msgid "Consumption and warnings"
 msgstr "Consumo y avisos"
 
-#: ../../content/applications/sales/sales/service_credits.rst:115
+#: ../../content/applications/sales/sales/service_credits.rst:120
 msgid "Every timesheet entry recorded on a project linked to a credit reduces the remaining hours. The project itself shows :guilabel:`Total Credit Hours`, :guilabel:`Credit Hours Used` and :guilabel:`Credit Hours Remaining`, plus a traffic-light :guilabel:`Credit Status`:"
 msgstr "Cada entrada de parte de horas registrada en un proyecto vinculado a un crédito reduce las horas restantes. El propio proyecto muestra :guilabel:`Total de horas de crédito`, :guilabel:`Horas de crédito usadas` y :guilabel:`Horas de crédito restantes`, además de un :guilabel:`Estado del crédito` tipo semáforo:"
 
-#: ../../content/applications/sales/sales/service_credits.rst:119
+#: ../../content/applications/sales/sales/service_credits.rst:124
 msgid "green: enough hours left;"
 msgstr "verde: quedan suficientes horas;"
 
-#: ../../content/applications/sales/sales/service_credits.rst:120
+#: ../../content/applications/sales/sales/service_credits.rst:125
 msgid "yellow: the remaining hours have fallen under the warning threshold;"
 msgstr "amarillo: las horas restantes han caído por debajo del umbral de aviso;"
 
-#: ../../content/applications/sales/sales/service_credits.rst:121
+#: ../../content/applications/sales/sales/service_credits.rst:126
 msgid "red: the credit is depleted."
 msgstr "rojo: el crédito está agotado."
 
-#: ../../content/applications/sales/sales/service_credits.rst:123
+#: ../../content/applications/sales/sales/service_credits.rst:128
 msgid "A warning message is shown on the project when the status is yellow or red, so the team notices before working unpaid hours."
 msgstr "Se muestra un mensaje de aviso en el proyecto cuando el estado es amarillo o rojo, para que el equipo se dé cuenta antes de trabajar horas no pagadas."
 
-#: ../../content/applications/sales/sales/service_credits.rst:126
+#: ../../content/applications/sales/sales/service_credits.rst:131
 msgid "The customer contact also carries the totals: a :guilabel:`Service Credits` smart button, the :guilabel:`Credit Hours Remaining` and the same traffic-light status. The :guilabel:`Has Service Credits` filter on the contact list finds the customers who have any."
 msgstr "El contacto del cliente también muestra los totales: un botón inteligente :guilabel:`Créditos de servicio`, las :guilabel:`Horas de crédito restantes` y el mismo estado tipo semáforo. El filtro :guilabel:`Tiene créditos de servicio` en la lista de contactos encuentra a los clientes que tienen alguno."
 
-#: ../../content/applications/sales/sales/service_credits.rst:131
+#: ../../content/applications/sales/sales/service_credits.rst:136
 msgid "Consuming credits requires the timesheet-invoicing module the service credit builds on (``eyssen_invoice_from_timesheet``)."
 msgstr "Consumir créditos requiere el módulo de facturación por partes de horas sobre el que se apoya el crédito de servicio (``eyssen_invoice_from_timesheet``)."
 
@@ -18020,38 +18020,6 @@ msgstr "La casilla y el botón solo aparecen cuando la validación VIES está ac
 msgid "Show contacts and opportunities on a map"
 msgstr "Mostrar contactos y oportunidades en un mapa"
 
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:5
-msgid "The **map view** pins your contacts and your leads and opportunities on a map, so you can see where your customers are before planning a visit or a delivery round. It is one of the view switcher buttons in:"
-msgstr "La **vista de mapa** sitúa en un mapa sus contactos, leads y oportunidades, para que vea dónde están sus clientes antes de planificar una visita o un reparto. Es uno de los botones del selector de vistas en:"
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:9
-msgid "the :guilabel:`Contacts` app and the :guilabel:`Customers` list of the *CRM* app: each pin is a contact;"
-msgstr "la aplicación :guilabel:`Contactos` y la lista :guilabel:`Clientes` de la aplicación *CRM*: cada marcador es un contacto;"
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:11
-msgid "the :guilabel:`My Pipeline`, :guilabel:`Leads` and :guilabel:`Opportunities` views of the *CRM* app: each pin is the :guilabel:`Customer` of the lead or opportunity."
-msgstr "las vistas :guilabel:`Mi flujo`, :guilabel:`Leads` y :guilabel:`Oportunidades` de la aplicación *CRM*: cada marcador es el :guilabel:`Cliente` del lead o de la oportunidad."
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:14
-msgid "The map is drawn with OpenStreetMap, so nothing has to be configured. It follows the search bar: filter or group the records first, and the map shows what is left."
-msgstr "El mapa se dibuja con OpenStreetMap, por lo que no hay que configurar nada. Sigue la barra de búsqueda: filtre o agrupe primero los registros y el mapa mostrará los que queden."
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:26
-msgid "The side panel next to the map lists the pinned customers with their address and, under each, the records (contacts, opportunities) found there; click a name to open the record."
-msgstr "El panel lateral junto al mapa enumera los clientes marcados con su dirección y, debajo de cada uno, los registros (contactos, oportunidades) que hay allí; haga clic en un nombre para abrir el registro."
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:30
-msgid "Contacts without coordinates"
-msgstr "Contactos sin coordenadas"
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:32
-msgid "A contact can only be pinned when its address has coordinates. The panel shows how many records are shown :guilabel:`without coordinates`. Click :guilabel:`Geolocate addresses` to look the coordinates up from the addresses. One click processes at most 40 contacts that have no coordinates yet; contacts that already have coordinates are not changed. Click the button again to continue with the rest."
-msgstr "Un contacto solo se puede situar en el mapa si su dirección tiene coordenadas. El panel indica cuántos registros se muestran :guilabel:`sin coordenadas`. Haga clic en :guilabel:`Geolocalizar direcciones` para buscar las coordenadas a partir de las direcciones. Cada clic procesa como máximo 40 contactos que aún no tienen coordenadas; los contactos que ya las tienen no se modifican. Vuelva a hacer clic en el botón para continuar con el resto."
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:38
-msgid "If the map library cannot be loaded, the map area shows a message instead of the map."
-msgstr "Si no se puede cargar la biblioteca del mapa, el área del mapa muestra un mensaje en lugar del mapa."
-
 #: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:67
 msgid ":guilabel:`Unit Price (gross)`"
 msgstr ":guilabel:`Precio unitario (bruto)`"
@@ -18091,6 +18059,58 @@ msgstr "El catálogo también se puede mostrar como lista: use el selector de vi
 #: ../../content/applications/sales/withdrawal/backend.rst:186
 msgid "The :guilabel:`Bulk Reason` field above the lines sets one reason (and its destination location) on all draft lines at once: the moment you select a reason, it is written on every draft line already on the form, and new lines you add afterwards start with that reason. Clearing the field leaves the line reasons as they are. When a line reason was changed by hand, the :guilabel:`Set reason on all lines` button next to the field applies the bulk reason to the draft lines again."
 msgstr "El campo :guilabel:`Motivo masivo` situado sobre las líneas establece un motivo (y su ubicación de destino) en todas las líneas en borrador a la vez: en cuanto selecciona un motivo, se escribe en todas las líneas en borrador que ya están en el formulario, y las líneas nuevas que añada después empiezan con ese motivo. Vaciar el campo deja los motivos de las líneas como están. Cuando se ha cambiado a mano el motivo de una línea, el botón :guilabel:`Establecer el motivo en todas las líneas` situado junto al campo vuelve a aplicar el motivo masivo a las líneas en borrador."
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:5
+msgid "The **map view** pins your contacts and your leads and opportunities on a map, so you can see where your customers are before planning a visit or a delivery round. How the map works (the pins, the pop-ups, the side panel, the :guilabel:`Geolocate addresses` button and the map provider) is described on the general :doc:`map view </applications/general/map_view>` page. This page only lists what is specific to the CRM."
+msgstr "La **vista de mapa** sitúa en un mapa sus contactos, leads y oportunidades, para que vea dónde están sus clientes antes de planificar una visita o un reparto. El funcionamiento del mapa (los marcadores, las ventanas emergentes, el panel lateral, el botón :guilabel:`Geolocalizar direcciones` y el proveedor de mapas) se describe en la página general de la :doc:`vista de mapa </applications/general/map_view>`. Esta página solo recoge lo que es específico del CRM."
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:11
+msgid "In the CRM, the map is one of the view switcher buttons in:"
+msgstr "En el CRM, el mapa es uno de los botones del selector de vistas en:"
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:13
+msgid "the :guilabel:`Customers` list of the *CRM* app: each pin is a contact;"
+msgstr "la lista :guilabel:`Clientes` de la aplicación *CRM*: cada marcador es un contacto;"
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:14
+msgid "the :guilabel:`My Pipeline`, :guilabel:`Leads` and :guilabel:`Opportunities` views of the *CRM* app: each pin is the :guilabel:`Customer` of the lead or opportunity. In the side panel, the customers are listed with their opportunities under them."
+msgstr "las vistas :guilabel:`Mi flujo`, :guilabel:`Leads` y :guilabel:`Oportunidades` de la aplicación *CRM*: cada marcador es el :guilabel:`Cliente` del lead o de la oportunidad. En el panel lateral, los clientes aparecen con sus oportunidades debajo."
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:18
+msgid "The map follows the search bar: filter or group the opportunities first (by salesperson, stage or sales team, for example), and the map shows what is left."
+msgstr "El mapa sigue la barra de búsqueda: filtre o agrupe primero las oportunidades (por ejemplo, por vendedor, etapa o equipo de ventas) y el mapa mostrará las que queden."
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:30
+msgid "An opportunity is pinned only when its customer has coordinates. If the panel shows records :guilabel:`without coordinates`, click :guilabel:`Geolocate addresses`; see :doc:`/applications/general/map_view` for how it works and its limits."
+msgstr "Una oportunidad solo se sitúa en el mapa si su cliente tiene coordenadas. Si el panel muestra registros :guilabel:`sin coordenadas`, haga clic en :guilabel:`Geolocalizar direcciones`; consulte :doc:`/applications/general/map_view` para saber cómo funciona y cuáles son sus límites."
+
+#: ../../content/applications/sales/sales/service_credits.rst:84
+msgid "Non-billable timesheets (zero billed hours) never consume hours. They are shown on the newest credit whose period has already started, so when two credits overlap, the non-billable work done after the newer credit started appears in the :guilabel:`Credit Usage Detail` and in the :guilabel:`Non-billable` total of that newer credit, not of the older one. A non-billable timesheet dated before every credit started is shown on the oldest eligible credit."
+msgstr "Las hojas de horas no facturables (cero horas facturadas) nunca consumen horas. Se muestran en el crédito más reciente cuyo periodo ya ha comenzado, de modo que, cuando dos créditos se solapan, el trabajo no facturable realizado después del inicio del crédito más reciente aparece en el :guilabel:`Detalle de uso de créditos` y en el total :guilabel:`No facturable` de ese crédito más reciente, no del más antiguo. Una hoja de horas no facturable con fecha anterior al inicio de todos los créditos se muestra en el crédito elegible más antiguo."
+
+#~ msgid "The **map view** pins your contacts and your leads and opportunities on a map, so you can see where your customers are before planning a visit or a delivery round. It is one of the view switcher buttons in:"
+#~ msgstr "La **vista de mapa** sitúa en un mapa sus contactos, leads y oportunidades, para que vea dónde están sus clientes antes de planificar una visita o un reparto. Es uno de los botones del selector de vistas en:"
+
+#~ msgid "the :guilabel:`Contacts` app and the :guilabel:`Customers` list of the *CRM* app: each pin is a contact;"
+#~ msgstr "la aplicación :guilabel:`Contactos` y la lista :guilabel:`Clientes` de la aplicación *CRM*: cada marcador es un contacto;"
+
+#~ msgid "the :guilabel:`My Pipeline`, :guilabel:`Leads` and :guilabel:`Opportunities` views of the *CRM* app: each pin is the :guilabel:`Customer` of the lead or opportunity."
+#~ msgstr "las vistas :guilabel:`Mi flujo`, :guilabel:`Leads` y :guilabel:`Oportunidades` de la aplicación *CRM*: cada marcador es el :guilabel:`Cliente` del lead o de la oportunidad."
+
+#~ msgid "The map is drawn with OpenStreetMap, so nothing has to be configured. It follows the search bar: filter or group the records first, and the map shows what is left."
+#~ msgstr "El mapa se dibuja con OpenStreetMap, por lo que no hay que configurar nada. Sigue la barra de búsqueda: filtre o agrupe primero los registros y el mapa mostrará los que queden."
+
+#~ msgid "The side panel next to the map lists the pinned customers with their address and, under each, the records (contacts, opportunities) found there; click a name to open the record."
+#~ msgstr "El panel lateral junto al mapa enumera los clientes marcados con su dirección y, debajo de cada uno, los registros (contactos, oportunidades) que hay allí; haga clic en un nombre para abrir el registro."
+
+#~ msgid "Contacts without coordinates"
+#~ msgstr "Contactos sin coordenadas"
+
+#~ msgid "A contact can only be pinned when its address has coordinates. The panel shows how many records are shown :guilabel:`without coordinates`. Click :guilabel:`Geolocate addresses` to look the coordinates up from the addresses. One click processes at most 40 contacts that have no coordinates yet; contacts that already have coordinates are not changed. Click the button again to continue with the rest."
+#~ msgstr "Un contacto solo se puede situar en el mapa si su dirección tiene coordenadas. El panel indica cuántos registros se muestran :guilabel:`sin coordenadas`. Haga clic en :guilabel:`Geolocalizar direcciones` para buscar las coordenadas a partir de las direcciones. Cada clic procesa como máximo 40 contactos que aún no tienen coordenadas; los contactos que ya las tienen no se modifican. Vuelva a hacer clic en el botón para continuar con el resto."
+
+#~ msgid "If the map library cannot be loaded, the map area shows a message instead of the map."
+#~ msgstr "Si no se puede cargar la biblioteca del mapa, el área del mapa muestra un mensaje en lugar del mapa."
 
 #~ msgid "Two eYssen modules extend what the database records about a contact: *eYssen Partner* (``eyssen_partner``) adds company background and a VAT re-check, and *Partner Group Category* (``partner_group_category``) adds a hierarchical grouping that also becomes a reporting dimension."
 #~ msgstr "Dos módulos de eYssen amplían lo que la base de datos registra sobre un contacto: *eYssen Partner* (``eyssen_partner``) agrega información general de la empresa y una revalidación del IVA, y *Partner Group Category* (``partner_group_category``) agrega una agrupación jerárquica que también se convierte en una dimensión de los reportes."

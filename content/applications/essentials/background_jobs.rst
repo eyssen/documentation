@@ -100,6 +100,10 @@ far. Click :guilabel:`Download` on a done job to get the file.
    - The visibility of the jobs and their automatic deletion after seven days follow the same rules
      as for the print jobs.
 
+If the server restarts while a large export is running, the temporary file of the export may be
+lost. The job then fails with the message *The partial export file was lost (the server restarted
+during the export). Start the export again.*: start the export again.
+
 .. _background-jobs/export-settings:
 
 Configuration

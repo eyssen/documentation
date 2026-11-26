@@ -461,6 +461,17 @@ Account`, which is set up in the product's :guilabel:`Product Category`.
    Behavior of *price difference accounts* varies from localization. In this case, the account is
    intended to store differences between vendor price and *automated* inventory valuation methods.
 
+.. note::
+   When the vendor bill price differs from the price of the receipt and part of the received
+   quantity has already left the stock, the difference of the quantity already issued is booked on
+   the expense account of the product, against the account of the vendor bill line. In some charts
+   of accounts, the expense account of the product category is the same account as the vendor bill
+   line (for example, the stock input account): the two lines then cancel each other, and the cost
+   of the goods already issued does not change. The optional eYssen extension *price difference on
+   goods issued* books this difference on the stock output account of the product instead, the
+   account used by the delivery. Nothing changes when the expense account differs from the account
+   of the bill line.
+
 Summary:
 
 #. Debit **Stock Input** account `$10` to move the table from stock to stock input. This move is to

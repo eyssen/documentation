@@ -214,11 +214,61 @@ Check the accounts, taxes and analytic distribution of the draft, then confirm i
 Tax audit export
 ================
 
-For a tax audit, NAV can request the data of the issued invoices in a standard XML file. In the
-:ref:`settings <localizations/hungary/nav-settings>`, click :guilabel:`NAV Export`, set
-:guilabel:`Date from` and :guilabel:`Date to`, and click :guilabel:`Export`. The file
-`NAV_export.xml` contains the posted customer invoices and credit notes whose invoice date falls
-into the period.
+For a tax audit, NAV can request the data of the issued invoices in the standard XML file defined by
+Decree 23/2014 (VI. 30.) NGM (*adóhatósági ellenőrzési adatszolgáltatás*). The same file is often
+requested by accounting programs that import the invoices of a period.
+
+#. In the :ref:`settings <localizations/hungary/nav-settings>`, :guilabel:`Exporting Invoices`
+   setting, click :guilabel:`NAV Export`.
+#. Set :guilabel:`Date from` and :guilabel:`Date to`, and click :guilabel:`Export`.
+#. If no check found a problem, the file is downloaded at once. Otherwise the dialog stays open with
+   the message *The export file has been created, but some checks found problems* and the list of
+   the problems. Review them, then click :guilabel:`Download` to get the file anyway, or
+   :guilabel:`Close`.
+
+The file, named :file:`NAV_export_{date from}_{date to}.xml`, contains the **posted** customer
+invoices and credit notes of the current company whose invoice date falls into the period. Invoices
+issued under a :ref:`foreign VAT registration <localizations/hungary/foreign-vat>` are left out. The
+export is refused if the company is not Hungarian, if its tax number is missing or invalid, if its
+address (ZIP code, city, street) is incomplete, or if the period contains no posted customer
+invoice.
+
+The file is checked against the official schema of the decree. The following problems are listed,
+but they do not stop the export:
+
+- the file does not conform to the schema (with the invoice number of each error);
+- credit notes whose original invoice number is unknown;
+- customer documents of the period that already have a number but are not posted (they are not
+  exported);
+- invoices issued under a foreign VAT number (they are not exported);
+- invoices with product lines without tax, which are in no VAT summary row;
+- texts shortened to the 100-character limit of the schema;
+- Hungarian buyers, or buyers without a country, without a valid postal code;
+- invoices whose item net amounts do not add up to the invoice net total.
+
+A few rules of the content:
+
+- The payment method comes from the :ref:`NAV Payment Method <localizations/hungary/payment-terms>`
+  of the payment terms (bank transfer when it is not set), not from the name of the payment terms.
+- The buyer's name and tax number are taken from the company of the contact (the group VAT number
+  for the members of a VAT group). For foreign currency invoices, the VAT amounts are also given in
+  HUF.
+- Credit note lines have negative amounts. A credit note for the full amount of the original invoice
+  is exported as an annulment (*érvénytelenítés*); a partial credit note or a corrective invoice is
+  exported as a modification (*módosítás*).
+- Texts (names, addresses, numbers) are written so that characters such as *&* appear as they are,
+  because some importing programs do not decode the XML escapes.
+
+.. note::
+   The export file is kept only for the user who created it.
+
+.. screenshot:: finance-fl-hungary-nav-audit-export-warnings
+   :menu: Accounting ‣ Configuration ‣ Settings ‣ NAV Online invoice data reporting ‣ NAV Export
+   :shows: The "NAV Export" dialog after "Export": the read-only "Date from" and "Date to" fields, the yellow warning "The export file has been created, but some checks found problems…", the list of warnings (for example one credit note whose original invoice number is unknown, and one numbered draft invoice), and the "Download" and "Close" buttons.
+   :highlight: The warning block and the "Download" button.
+   :data: Demo company "YourCompany HU", period of one quarter with a few posted invoices, one credit note without an original invoice and one numbered draft.
+   :module: eyssen_l10n_hu
+   :notes: English UI, light theme, 1440px width, crop to the dialog.
 
 Technical annulment
 ===================

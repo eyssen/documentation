@@ -47,7 +47,7 @@ msgstr "Aplicația **Activități** extinde :doc:`activitățile <../essentials/
 msgid "The app is provided by the *Activities* (``activity``) module, with bridge modules for the other apps: *Activities - CRM* (``activity_crm``), *Activities - Repair* (``activity_repair``), *Activities - Calendar* (``activity_calendar``)."
 msgstr "Aplicația este furnizată de modulul *Activities* (``activity``), împreună cu module de legătură pentru celelalte aplicații: *Activities - CRM* (``activity_crm``), *Activities - Repair* (``activity_repair``), *Activities - Calendar* (``activity_calendar``)."
 
-#: ../../content/applications/productivity/activities.rst:14 ../../content/applications/productivity/appointments.rst:22 ../../content/applications/productivity/dashboards/custom_dashboards.rst:19 ../../content/applications/productivity/discuss/mailbox.rst:110 ../../content/applications/productivity/documents.rst:15 ../../content/applications/productivity/knowledge.rst:13
+#: ../../content/applications/productivity/activities.rst:14 ../../content/applications/productivity/appointments.rst:22 ../../content/applications/productivity/dashboards/custom_dashboards.rst:19 ../../content/applications/productivity/discuss/mailbox.rst:118 ../../content/applications/productivity/documents.rst:15 ../../content/applications/productivity/knowledge.rst:13 ../../content/applications/productivity/spreadsheets.rst:16
 msgid "Access rights"
 msgstr "Drepturi de acces"
 
@@ -67,127 +67,127 @@ msgstr ":guilabel:`Supervizor`: vede în plus activitățile pe care le superviz
 msgid ":guilabel:`Manager`: sees all activities and configures the app."
 msgstr ":guilabel:`Manager`: vede toate activitățile și configurează aplicația."
 
-#: ../../content/applications/productivity/activities.rst:24
+#: ../../content/applications/productivity/activities.rst:27
 msgid "The activity board"
 msgstr "Tabloul de activități"
 
-#: ../../content/applications/productivity/activities.rst:26
+#: ../../content/applications/productivity/activities.rst:29
 msgid "The app groups the activities of the database in a single place:"
 msgstr "Aplicația grupează activitățile bazei de date într-un singur loc:"
 
-#: ../../content/applications/productivity/activities.rst:28
+#: ../../content/applications/productivity/activities.rst:31
 msgid ":menuselection:`Activities --> My Activities`: the activities assigned to the user;"
 msgstr ":menuselection:`Activități --> Activitățile mele`: activitățile atribuite utilizatorului;"
 
-#: ../../content/applications/productivity/activities.rst:29
+#: ../../content/applications/productivity/activities.rst:32
 msgid ":menuselection:`Activities --> Supervised Activities`: the activities whose :guilabel:`Supervisor` is the user;"
 msgstr ":menuselection:`Activități --> Activități supervizate`: activitățile al căror :guilabel:`Supervizor` este utilizatorul;"
 
-#: ../../content/applications/productivity/activities.rst:31
+#: ../../content/applications/productivity/activities.rst:34
 msgid ":menuselection:`Activities --> All Activities`: every activity (managers only)."
 msgstr ":menuselection:`Activități --> Toate activitățile`: toate activitățile (numai pentru manageri)."
 
-#: ../../content/applications/productivity/activities.rst:33
+#: ../../content/applications/productivity/activities.rst:36
 msgid "Besides the standard fields, an activity carries a :guilabel:`Supervisor`, :guilabel:`Tags`, a :guilabel:`Priority`, a :guilabel:`Feedback` and, when it is cancelled, a :guilabel:`Cancel Reason`. Its status is shown as :guilabel:`Overdue`, :guilabel:`Today`, :guilabel:`Planned`, :guilabel:`Done`, or :guilabel:`Cancelled`."
 msgstr "Pe lângă câmpurile standard, o activitate are un :guilabel:`Supervizor`, :guilabel:`Etichete`, o :guilabel:`Prioritate`, un :guilabel:`Feedback` și, dacă este anulată, un :guilabel:`Motiv anulare`. Starea sa este afișată ca :guilabel:`Restanță`, :guilabel:`Astăzi`, :guilabel:`Planificată`, :guilabel:`Efectuat` sau :guilabel:`Anulat`."
 
-#: ../../content/applications/productivity/activities.rst:46
+#: ../../content/applications/productivity/activities.rst:49
 msgid "Multiple assignees"
 msgstr "Responsabili multipli"
 
-#: ../../content/applications/productivity/activities.rst:48
+#: ../../content/applications/productivity/activities.rst:51
 msgid "When :guilabel:`Multiple Assignees` is enabled in :menuselection:`Settings --> Activities`, an activity can be assigned to several users at once. Each of them then gets their own copy of the activity, so everyone can complete their part separately."
 msgstr "Când opțiunea :guilabel:`Mai mulți responsabili` este activată în :menuselection:`Setări --> Activități`, o activitate poate fi atribuită mai multor utilizatori simultan. Fiecare dintre ei primește atunci propria copie a activității, astfel încât fiecare își poate finaliza partea separat."
 
-#: ../../content/applications/productivity/activities.rst:53 ../../content/applications/productivity/documents.rst:87
+#: ../../content/applications/productivity/activities.rst:56 ../../content/applications/productivity/documents.rst:87
 msgid "Tags"
 msgstr "Etichete"
 
-#: ../../content/applications/productivity/activities.rst:55
+#: ../../content/applications/productivity/activities.rst:58
 msgid "Tags classify activities across models. Manage them in :menuselection:`Activities --> Configuration --> Tags`, where each tag has a :guilabel:`Name` and a :guilabel:`Color`."
 msgstr "Etichetele clasifică activitățile pe toate modelele. Gestionați-le în :menuselection:`Activități --> Configurare --> Etichete`, unde fiecare etichetă are un :guilabel:`Nume` și o :guilabel:`Culoare`."
 
-#: ../../content/applications/productivity/activities.rst:59 ../../content/applications/productivity/sign.rst:472
+#: ../../content/applications/productivity/activities.rst:62 ../../content/applications/productivity/sign.rst:472
 msgid "Reminders"
 msgstr "Memento-uri"
 
-#: ../../content/applications/productivity/activities.rst:61
+#: ../../content/applications/productivity/activities.rst:64
 msgid "A **reminder** notifies the assignee before the activity is due. Create reminders in :menuselection:`Activities --> Configuration --> Reminders`, with a :guilabel:`Type` (e-mail or notification), a :guilabel:`Remind Before` value and its :guilabel:`Reminder Unit`, and optionally a :guilabel:`Custom Notification Template`. Then add the reminders to an activity in its :guilabel:`Alarms` field."
 msgstr "Un **memento** notifică persoana responsabilă înainte de scadența activității. Creați memento-uri în :menuselection:`Activități --> Configurare --> Memento-uri`, cu un :guilabel:`Tip` (e-mail sau notificare), o valoare :guilabel:`Amintește înainte` și :guilabel:`Unitate memento` aferentă și, opțional, un :guilabel:`Șablon de notificare personalizat`. Apoi adăugați memento-urile la o activitate, în câmpul :guilabel:`Alarme`."
 
-#: ../../content/applications/productivity/activities.rst:67
+#: ../../content/applications/productivity/activities.rst:70
 msgid "Reminders are sent by a scheduled action, and only when :guilabel:`Activity Reminders` is enabled in :menuselection:`Settings --> Activities`."
 msgstr "Memento-urile sunt trimise de o acțiune programată și numai atunci când opțiunea :guilabel:`Mementouri pentru activități` este activată în :menuselection:`Setări --> Activități`."
 
-#: ../../content/applications/productivity/activities.rst:71
+#: ../../content/applications/productivity/activities.rst:74
 msgid "Due date notifications"
 msgstr "Notificări privind data scadenței"
 
-#: ../../content/applications/productivity/activities.rst:73
+#: ../../content/applications/productivity/activities.rst:76
 msgid "In :menuselection:`Settings --> Activities`, the :guilabel:`Due Activity Notifications` block sends daily mails around the due date of the activities: on the due date, one or two notices before it, and one or two notices after it, each with the number of days to apply. Each notice can also be copied to the user who created the activity."
 msgstr "În :menuselection:`Setări --> Activități`, blocul :guilabel:`Notificări pentru activitățile scadente` trimite zilnic e-mailuri în jurul datei scadenței activităților: la data scadenței, una sau două notificări înainte de aceasta și una sau două notificări după aceasta, fiecare cu numărul de zile aplicabil. Fiecare notificare poate fi trimisă în copie și utilizatorului care a creat activitatea."
 
-#: ../../content/applications/productivity/activities.rst:78
+#: ../../content/applications/productivity/activities.rst:81
 msgid ":guilabel:`Overdue Activity Escalation` notifies the supervisor when an activity stays overdue longer than the configured number of days."
 msgstr ":guilabel:`Escaladarea activităților restante` notifică supervizorul atunci când o activitate rămâne restantă mai mult decât numărul de zile configurat."
 
-#: ../../content/applications/productivity/activities.rst:89
+#: ../../content/applications/productivity/activities.rst:92
 msgid "Recurring activities"
 msgstr "Activități recurente"
 
-#: ../../content/applications/productivity/activities.rst:91
+#: ../../content/applications/productivity/activities.rst:94
 msgid "A recurring activity recreates itself on a schedule. Configure them in :menuselection:`Activities --> Configuration --> Recurring Activities`:"
 msgstr "O activitate recurentă se recreează singură după un program. Configurați-le în :menuselection:`Activități --> Configurare --> Activități recurente`:"
 
-#: ../../content/applications/productivity/activities.rst:94
+#: ../../content/applications/productivity/activities.rst:97
 msgid ":guilabel:`Repeat Every`: the interval and its unit;"
 msgstr ":guilabel:`Repetă în fiecare`: intervalul și unitatea sa;"
 
-#: ../../content/applications/productivity/activities.rst:95
+#: ../../content/applications/productivity/activities.rst:98
 msgid "the days of the week, the :guilabel:`Date of Month`, or the month, depending on the recurrence type chosen;"
 msgstr "zilele săptămânii, :guilabel:`Ziua din lună` sau luna, în funcție de tipul de recurență ales;"
 
-#: ../../content/applications/productivity/activities.rst:97
+#: ../../content/applications/productivity/activities.rst:100
 msgid ":guilabel:`Repeat` or :guilabel:`End Date`: how the recurrence ends;"
 msgstr ":guilabel:`Repetă` sau :guilabel:`Dată sfârșit`: modul în care se încheie recurența;"
 
-#: ../../content/applications/productivity/activities.rst:98
+#: ../../content/applications/productivity/activities.rst:101
 msgid "the :guilabel:`Summary`, :guilabel:`Description`, :guilabel:`Tags`, the assignee, and the :guilabel:`Supervisor` given to each generated activity;"
 msgstr ":guilabel:`Sumar`, :guilabel:`Descriere`, :guilabel:`Etichete`, persoana responsabilă și :guilabel:`Supervizor` atribuite fiecărei activități generate;"
 
-#: ../../content/applications/productivity/activities.rst:100
+#: ../../content/applications/productivity/activities.rst:103
 msgid ":guilabel:`Start After Days`: the delay before the first activity is created."
 msgstr ":guilabel:`Începe după (zile)`: întârzierea înainte de crearea primei activități."
 
-#: ../../content/applications/productivity/activities.rst:103
+#: ../../content/applications/productivity/activities.rst:106
 msgid "Activity history"
 msgstr "Istoricul activităților"
 
-#: ../../content/applications/productivity/activities.rst:105
+#: ../../content/applications/productivity/activities.rst:108
 msgid ":menuselection:`Activities --> Activity History` gives a 360° view of every activity — open and completed — with its :guilabel:`Customer`, :guilabel:`Company`, :guilabel:`Assigned To`, :guilabel:`Supervisor`, :guilabel:`Activity Type`, :guilabel:`Due Date`, :guilabel:`Summary`, and :guilabel:`Feedback`. The same history is available from a contact, in :menuselection:`Contacts --> Activity History`."
 msgstr ":menuselection:`Activități --> Istoric activități` oferă o vedere 360° asupra fiecărei activități, deschise sau finalizate, cu :guilabel:`Client`, :guilabel:`Companie`, :guilabel:`Alocat către`, :guilabel:`Supervizor`, :guilabel:`Tip activitate`, :guilabel:`Data scadenței`, :guilabel:`Sumar` și :guilabel:`Feedback`. Același istoric este disponibil dintr-un contact, în :menuselection:`Contacte --> Istoric activități`."
 
-#: ../../content/applications/productivity/activities.rst:112
+#: ../../content/applications/productivity/activities.rst:115
 msgid "Reporting"
 msgstr "Raportare"
 
-#: ../../content/applications/productivity/activities.rst:114
+#: ../../content/applications/productivity/activities.rst:117
 msgid ":guilabel:`My Reporting` and :guilabel:`Reporting` analyze the activities of the user, or of everyone, by type, assignee, supervisor, or period."
 msgstr ":guilabel:`Raportările mele` și :guilabel:`Raportare` analizează activitățile utilizatorului sau ale tuturor, după tip, persoană responsabilă, supervizor sau perioadă."
 
-#: ../../content/applications/productivity/activities.rst:118
+#: ../../content/applications/productivity/activities.rst:121
 msgid "Deletion log"
 msgstr "Jurnalul ștergerilor"
 
-#: ../../content/applications/productivity/activities.rst:120
+#: ../../content/applications/productivity/activities.rst:123
 msgid "Every deleted activity leaves a trace in :menuselection:`Activities --> Configuration --> Deletion Log`, with the document it belonged to, its summary, its assignee, its due date, who deleted it, when, and the :guilabel:`Removal Reason`. This makes it possible to see what was planned on a record even after the activity is gone."
 msgstr "Fiecare activitate ștearsă lasă o urmă în :menuselection:`Activități --> Configurare --> Jurnal ștergeri`, cu documentul căruia i-a aparținut, sumarul, persoana responsabilă, data scadenței, cine a șters-o, când și :guilabel:`Motiv eliminare`. Astfel se poate vedea ce era planificat pe o înregistrare chiar și după ce activitatea a dispărut."
 
-#: ../../content/applications/productivity/activities.rst:126
+#: ../../content/applications/productivity/activities.rst:129
 msgid "In a multi-company database, the *Activity Multi-Company Fix* (``activity_multicompany``) module prevents access errors on activities belonging to another company."
 msgstr "Într-o bază de date multicompanie, modulul *Activity Multi-Company Fix* (``activity_multicompany``) previne erorile de acces la activitățile care aparțin altei companii."
 
-#: ../../content/applications/productivity/activities.rst:130
+#: ../../content/applications/productivity/activities.rst:133
 msgid ":doc:`../essentials/activities`"
 msgstr ":doc:`../essentials/activities`"
 
@@ -1387,7 +1387,7 @@ msgstr "Câmp"
 msgid "Purpose"
 msgstr "Scop"
 
-#: ../../content/applications/productivity/ai/agents.rst:48 ../../content/applications/productivity/ai/skills_and_memory.rst:19
+#: ../../content/applications/productivity/ai/agents.rst:48 ../../content/applications/productivity/ai/skills_and_memory.rst:19 ../../content/applications/productivity/spreadsheets.rst:113
 msgid ":guilabel:`Name`"
 msgstr ":guilabel:`Nume`"
 
@@ -2191,11 +2191,11 @@ msgstr ":guilabel:`Pornește asistentul de configurare` — deschide chatul cu a
 msgid "Abuse guardrails"
 msgstr "Protecții împotriva abuzului"
 
-#: ../../content/applications/productivity/ai/competitor_prices.rst:38 ../../content/applications/productivity/ai/configuration.rst:26 ../../content/applications/productivity/ai/configuration.rst:41
+#: ../../content/applications/productivity/ai/competitor_prices.rst:38 ../../content/applications/productivity/ai/configuration.rst:26 ../../content/applications/productivity/ai/configuration.rst:41 ../../content/applications/productivity/ai/configuration.rst:159
 msgid "Setting"
 msgstr "Setare"
 
-#: ../../content/applications/productivity/ai/competitor_prices.rst:39 ../../content/applications/productivity/ai/competitor_prices.rst:136 ../../content/applications/productivity/ai/configuration.rst:26 ../../content/applications/productivity/ai/configuration.rst:41
+#: ../../content/applications/productivity/ai/competitor_prices.rst:39 ../../content/applications/productivity/ai/competitor_prices.rst:136 ../../content/applications/productivity/ai/configuration.rst:26 ../../content/applications/productivity/ai/configuration.rst:41 ../../content/applications/productivity/ai/configuration.rst:159
 msgid "Meaning"
 msgstr "Semnificație"
 
@@ -2279,339 +2279,335 @@ msgstr ":guilabel:`Mod de scriere AI`"
 msgid "**Interactive chat only** — auto / confirm / hybrid. Agent runs use each task's own :guilabel:`Write Mode` instead (default confirm). See :doc:`using_the_assistant` and :ref:`ai/agents/task-write-mode`."
 msgstr "**Doar chatul interactiv** — auto / confirm / hybrid. Rulările agentului folosesc în schimb :guilabel:`Mod de scriere` propriu fiecărei sarcini (implicit confirm). Consultați :doc:`using_the_assistant` și :ref:`ai/agents/task-write-mode`."
 
-#: ../../content/applications/productivity/ai/configuration.rst:67
+#: ../../content/applications/productivity/ai/configuration.rst:72
 msgid ":guilabel:`Chat write-proposal lifetime (minutes)`"
 msgstr ":guilabel:`Durata de viață a propunerii de scriere din chat (minute)`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:67
+#: ../../content/applications/productivity/ai/configuration.rst:72
 msgid "Minutes until a chat proposal expires; 0 = never."
 msgstr "Minute până la expirarea unei propuneri din chat; 0 = niciodată."
 
-#: ../../content/applications/productivity/ai/configuration.rst:70
+#: ../../content/applications/productivity/ai/configuration.rst:75
 msgid ":guilabel:`Agent write-proposal lifetime (minutes)`"
 msgstr ":guilabel:`Durata de viață a propunerii de scriere a agentului (minute)`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:70
+#: ../../content/applications/productivity/ai/configuration.rst:75
 msgid "Minutes until an agent proposal expires (default 1440); 0 = never."
 msgstr "Minute până la expirarea unei propuneri a agentului (implicit 1440); 0 = niciodată."
 
-#: ../../content/applications/productivity/ai/configuration.rst:75
+#: ../../content/applications/productivity/ai/configuration.rst:80
 msgid "Logging"
 msgstr "Jurnalizare"
 
-#: ../../content/applications/productivity/ai/configuration.rst:77
+#: ../../content/applications/productivity/ai/configuration.rst:82
 msgid ":guilabel:`Ai Log Level` — *Metadata only* (default, recommended) or *Full payload* (stores message/tool content; high sensitivity)."
 msgstr ":guilabel:`Nivel de jurnalizare AI` — *Doar metadate* (implicit, recomandat) sau *Încărcătură completă* (stochează conținutul mesajelor/instrumentelor; sensibilitate ridicată)."
 
-#: ../../content/applications/productivity/ai/configuration.rst:79
+#: ../../content/applications/productivity/ai/configuration.rst:84
 msgid ":guilabel:`Run Step Retention (Days)` — purge horizon for ``ai.agent.run.step`` journal rows (default 90; 0 disables). Does **not** auto-purge ``ai.log`` or run headers."
 msgstr ":guilabel:`Retenție pași de rulare (zile)` — orizontul de ștergere pentru rândurile de jurnal ``ai.agent.run.step`` (implicit 90; 0 dezactivează). **Nu** șterge automat ``ai.log`` sau antetele rulărilor."
 
-#: ../../content/applications/productivity/ai/configuration.rst:84
+#: ../../content/applications/productivity/ai/configuration.rst:89
 msgid "Model"
 msgstr "Modelul"
 
-#: ../../content/applications/productivity/ai/configuration.rst:86
+#: ../../content/applications/productivity/ai/configuration.rst:91
 msgid ":guilabel:`AI Model` — the model used by the interactive assistant. Its provider is used automatically."
 msgstr ":guilabel:`Model AI` — modelul folosit de asistentul interactiv. Furnizorul său este folosit automat."
 
-#: ../../content/applications/productivity/ai/configuration.rst:126
+#: ../../content/applications/productivity/ai/configuration.rst:131
 msgid "This setting covers the interactive assistant only. A per-agent completion cap is set on the agent itself (:doc:`agents`) and depends on the model record — see :ref:`ai/config/completion-caps`."
 msgstr "Această setare acoperă doar asistentul interactiv. Un plafon de completare pe agent se setează pe agentul însuși (:doc:`agents`) și depinde de înregistrarea modelului — consultați :ref:`ai/config/completion-caps`."
 
-#: ../../content/applications/productivity/ai/configuration.rst:131 ../../content/applications/productivity/ai/getting_started.rst:70
+#: ../../content/applications/productivity/ai/configuration.rst:136 ../../content/applications/productivity/ai/getting_started.rst:72
 msgid "Access policy defaults"
 msgstr "Valori implicite ale politicii de acces"
 
-#: ../../content/applications/productivity/ai/configuration.rst:133
+#: ../../content/applications/productivity/ai/configuration.rst:138
 msgid "Applied when no more specific ``ai.access.rule`` decides:"
 msgstr "Se aplică atunci când nicio regulă ``ai.access.rule`` mai specifică nu decide:"
 
-#: ../../content/applications/productivity/ai/configuration.rst:135
+#: ../../content/applications/productivity/ai/configuration.rst:140
 msgid "Default **read**: Allow"
 msgstr "**Citire** implicită: Allow (permis)"
 
-#: ../../content/applications/productivity/ai/configuration.rst:136
+#: ../../content/applications/productivity/ai/configuration.rst:141
 msgid "Default **create** / **write** / **delete**: Deny"
 msgstr "**Creare** / **scriere** / **ștergere** implicite: Deny (refuzat)"
 
-#: ../../content/applications/productivity/ai/configuration.rst:138
+#: ../../content/applications/productivity/ai/configuration.rst:143
 msgid "See :doc:`access_policy` for rules and groups."
 msgstr "Consultați :doc:`access_policy` pentru reguli și grupuri."
 
-#: ../../content/applications/productivity/ai/configuration.rst:141
+#: ../../content/applications/productivity/ai/configuration.rst:146
 msgid "Runtime introspection"
 msgstr "Introspecție la rulare"
 
-#: ../../content/applications/productivity/ai/configuration.rst:143
+#: ../../content/applications/productivity/ai/configuration.rst:148
 msgid ":guilabel:`Publish Installed Modules` — whether environment facts may include the installed module list (still subject to the user's ``ir.module.module`` ACL). Denying makes the assistant more cautious, not magically more accurate. Version, edition, company and user facts remain."
 msgstr ":guilabel:`Publică modulele instalate` — dacă faptele despre mediu pot include lista modulelor instalate (în continuare supusă ACL-ului ``ir.module.module`` al utilizatorului). Refuzul face asistentul mai prudent, nu magic mai precis. Faptele despre versiune, ediție, companie și utilizator rămân."
 
-#: ../../content/applications/productivity/ai/configuration.rst:149
+#: ../../content/applications/productivity/ai/configuration.rst:154
 msgid "Web access and files"
 msgstr "Acces web și fișiere"
 
-#: ../../content/applications/productivity/ai/configuration.rst:151
+#: ../../content/applications/productivity/ai/configuration.rst:156
 msgid "Requires the **Web access** capability to be enabled for tools to be offered."
 msgstr "Necesită ca capabilitatea **Acces web** să fie activată pentru ca instrumentele să fie oferite."
 
-#: ../../content/applications/productivity/ai/configuration.rst:186
+#: ../../content/applications/productivity/ai/configuration.rst:191
 msgid "System parameters and scheduled actions"
 msgstr "Parametri de sistem și acțiuni programate"
 
-#: ../../content/applications/productivity/ai/configuration.rst:188
+#: ../../content/applications/productivity/ai/configuration.rst:193
 msgid "A few platform switches have no field on the Settings page. They live in the Technical menus, which require :doc:`developer mode <../../general/developer_mode>`."
 msgstr "Câteva comutatoare de platformă nu au un câmp pe pagina Setări. Ele se află în meniurile Tehnic, care necesită :doc:`modul dezvoltator <../../general/developer_mode>`."
 
-#: ../../content/applications/productivity/ai/configuration.rst:193 ../../content/applications/productivity/ai/website/setup.rst:56
+#: ../../content/applications/productivity/ai/configuration.rst:198 ../../content/applications/productivity/ai/website/setup.rst:56
 msgid "System parameters"
 msgstr "Parametri de sistem"
 
-#: ../../content/applications/productivity/ai/configuration.rst:195
+#: ../../content/applications/productivity/ai/configuration.rst:200
 msgid ":menuselection:`Settings --> Technical --> Parameters --> System Parameters`"
 msgstr ":menuselection:`Setări --> Tehnic --> Parametri --> Parametri sistem`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:197
+#: ../../content/applications/productivity/ai/configuration.rst:202
 msgid "``ai.triage_enabled`` — global off switch for stage-1 triage, covering both the inbound check and a task's :guilabel:`Triage On Dispatch` (default ``True``). Set it to ``False`` and every instruction is executed unassessed."
 msgstr "``ai.triage_enabled`` — comutator global de dezactivare pentru trierea de etapa 1, care acoperă atât verificarea de intrare, cât și :guilabel:`Triere la expediere` a unei sarcini (implicit ``True``). Setați-l pe ``False`` și fiecare instrucțiune este executată neevaluată."
 
-#: ../../content/applications/productivity/ai/configuration.rst:200
+#: ../../content/applications/productivity/ai/configuration.rst:205
 msgid "``ai.waiting_approval_ttl_minutes`` — how long a run may sit waiting for a supervisor's answer before it is failed (default ``1440``; ``0`` means never expire by age)."
 msgstr "``ai.waiting_approval_ttl_minutes`` — cât timp poate aștepta o rulare răspunsul unui supervizor înainte de a fi marcată ca eșuată (implicit ``1440``; ``0`` înseamnă că nu expiră niciodată în funcție de vechime)."
 
-#: ../../content/applications/productivity/ai/configuration.rst:203
+#: ../../content/applications/productivity/ai/configuration.rst:208
 msgid "``ai.run_reaper_grace_seconds`` — how long past a task's own time limit the stuck-run reaper waits before it declares a run abandoned (default ``600``, i.e. 10 minutes). This is not a kill switch: to stop reaping altogether, deactivate the scheduled action instead."
 msgstr "``ai.run_reaper_grace_seconds`` — cât timp după limita de timp a unei sarcini așteaptă reaperul de rulări blocate înainte de a declara o rulare abandonată (implicit ``600``, adică 10 minute). Nu este un comutator de oprire: pentru a opri complet reaperul, dezactivați în schimb acțiunea programată."
 
-#: ../../content/applications/productivity/ai/configuration.rst:209
+#: ../../content/applications/productivity/ai/configuration.rst:214
 msgid "Scheduled actions"
 msgstr "Acțiuni programate"
 
-#: ../../content/applications/productivity/ai/configuration.rst:211
+#: ../../content/applications/productivity/ai/configuration.rst:216
 msgid ":menuselection:`Settings --> Technical --> Automation --> Scheduled Actions`"
 msgstr ":menuselection:`Setări --> Tehnic --> Automatizare --> Acțiuni programate`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:213
+#: ../../content/applications/productivity/ai/configuration.rst:218
 msgid "The module ships seven scheduled actions, all active after install:"
 msgstr "Modulul livrează șapte acțiuni programate, toate active după instalare:"
 
-#: ../../content/applications/productivity/ai/configuration.rst:215
+#: ../../content/applications/productivity/ai/configuration.rst:220
 msgid "**AI: Expire user bans** (hourly) — lifts the temporary bans whose end time has passed."
 msgstr "**AI: Expire user bans** (din oră în oră) — ridică blocările temporare al căror termen a trecut."
 
-#: ../../content/applications/productivity/ai/configuration.rst:217
+#: ../../content/applications/productivity/ai/configuration.rst:222
 msgid "**AI: Expire pending writes** (every 15 minutes) — expires write proposals older than their configured lifetime. It first releases the proposals left behind by a run that has already finished, so a lifetime of ``0`` does not also disable that sweep."
 msgstr "**AI: Expire pending writes** (la fiecare 15 minute) — expiră propunerile de scriere mai vechi decât durata lor de viață configurată. Mai întâi eliberează propunerile rămase în urma unei rulări deja încheiate, astfel încât o durată de viață de ``0`` să nu dezactiveze și acea curățare."
 
-#: ../../content/applications/productivity/ai/configuration.rst:221
+#: ../../content/applications/productivity/ai/configuration.rst:226
 msgid "**AI: dispatch scheduled agent tasks** (every 5 minutes) — starts the agent tasks that are due. This is only how often the dispatcher itself wakes; each task's own interval decides its cadence, so the cron has to wake at least as often as the shortest interval configured on a task."
 msgstr "**AI: dispatch scheduled agent tasks** (la fiecare 5 minute) — pornește sarcinile agentului care sunt scadente. Aceasta este doar frecvența cu care se trezește dispecerul însuși; intervalul propriu fiecărei sarcini decide cadența, deci cron-ul trebuie să se trezească cel puțin la fel de des ca cel mai scurt interval configurat pe o sarcină."
 
-#: ../../content/applications/productivity/ai/configuration.rst:225
+#: ../../content/applications/productivity/ai/configuration.rst:230
 msgid "**AI: drain inbound addressing requests** (every minute) — starts the runs queued when somebody addresses an agent through a Discuss message, a chatter mention, an activity or an assignment. It is deliberately more frequent than the dispatcher, because somebody is waiting for the reply."
 msgstr "**AI: drain inbound addressing requests** (în fiecare minut) — pornește rulările puse în coadă atunci când cineva se adresează unui agent printr-un mesaj Discuss, o mențiune în chatter, o activitate sau o atribuire. Este deliberat mai frecventă decât dispecerul, deoarece cineva așteaptă răspunsul."
 
-#: ../../content/applications/productivity/ai/configuration.rst:229
+#: ../../content/applications/productivity/ai/configuration.rst:234
 msgid "**AI: expire waiting-approval agent runs** (every 15 minutes) — fails the runs that have waited for a supervisor's answer longer than ``ai.waiting_approval_ttl_minutes``, and expires the proposals they were waiting on."
 msgstr "**AI: expire waiting-approval agent runs** (la fiecare 15 minute) — marchează ca eșuate rulările care au așteptat răspunsul unui supervizor mai mult decât ``ai.waiting_approval_ttl_minutes`` și expiră propunerile la care așteptau."
 
-#: ../../content/applications/productivity/ai/configuration.rst:233
+#: ../../content/applications/productivity/ai/configuration.rst:238
 msgid "**AI: reap stuck agent runs** (every 15 minutes) — closes runs whose worker died, and also frees runs parked for approval with nothing left to approve. Both jobs, their cadence and their batch limit are described in :ref:`ai/agents/reaper`."
 msgstr "**AI: reap stuck agent runs** (la fiecare 15 minute) — închide rulările al căror worker s-a oprit și eliberează și rulările suspendate pentru aprobare fără nimic rămas de aprobat. Ambele joburi, cadența lor și limita lor de lot sunt descrise în :ref:`ai/agents/reaper`."
 
-#: ../../content/applications/productivity/ai/configuration.rst:237
+#: ../../content/applications/productivity/ai/configuration.rst:242
 msgid "**AI: memory maintenance** (every 6 hours) — archives working memories past their expiry date, lets the salience of untouched entries decay, and flags high-salience personal entries as promotion candidates for an administrator."
 msgstr "**AI: memory maintenance** (la fiecare 6 ore) — arhivează amintirile de lucru care au depășit data de expirare, lasă să scadă relevanța intrărilor neatinse și marchează intrările personale cu relevanță ridicată drept candidate la promovare pentru un administrator."
 
-#: ../../content/applications/productivity/ai/configuration.rst:242
+#: ../../content/applications/productivity/ai/configuration.rst:247
 msgid "LLM providers and models"
 msgstr "Furnizori și modele LLM"
 
-#: ../../content/applications/productivity/ai/configuration.rst:244
+#: ../../content/applications/productivity/ai/configuration.rst:249
 msgid ":menuselection:`AI --> Configuration --> Providers --> LLM Providers`"
 msgstr ":menuselection:`AI --> Configurare --> Furnizori --> Furnizori LLM`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:246
+#: ../../content/applications/productivity/ai/configuration.rst:251
 msgid "Fields of interest:"
 msgstr "Câmpuri de interes:"
 
-#: ../../content/applications/productivity/ai/configuration.rst:248
+#: ../../content/applications/productivity/ai/configuration.rst:253
 msgid "Provider type and API key (system parameter storage)."
 msgstr "Tipul furnizorului și cheia API (stocată în parametrii de sistem)."
 
-#: ../../content/applications/productivity/ai/configuration.rst:249
+#: ../../content/applications/productivity/ai/configuration.rst:254
 msgid ":guilabel:`Base Url` — only override when you understand the trust boundary (a writable base URL can be an SSRF risk if pointed at internal services)."
 msgstr ":guilabel:`URL de bază` — suprascrieți-l doar dacă înțelegeți limita de încredere (un URL de bază editabil poate fi un risc SSRF dacă indică servicii interne)."
 
-#: ../../content/applications/productivity/ai/configuration.rst:251
+#: ../../content/applications/productivity/ai/configuration.rst:256
 msgid ":guilabel:`Timeout`, :guilabel:`Max Retries`, :guilabel:`Call Deadline` — wall-clock budget for one provider call including retries."
 msgstr ":guilabel:`Timp de expirare`, :guilabel:`Număr maxim de reîncercări`, :guilabel:`Termen apel` — bugetul de timp real pentru un apel către furnizor, inclusiv reîncercările."
 
-#: ../../content/applications/productivity/ai/configuration.rst:254
+#: ../../content/applications/productivity/ai/configuration.rst:259
 msgid ":menuselection:`AI --> Configuration --> Providers --> Models`"
 msgstr ":menuselection:`AI --> Configurare --> Furnizori --> Modele`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:256
+#: ../../content/applications/productivity/ai/configuration.rst:261
 msgid ":guilabel:`Model` — exact vendor id."
 msgstr ":guilabel:`Model` — ID-ul exact al furnizorului."
 
-#: ../../content/applications/productivity/ai/configuration.rst:257
+#: ../../content/applications/productivity/ai/configuration.rst:262
 msgid ":guilabel:`Context Window`, :guilabel:`Max Output Tokens`, tool and temperature support flags."
 msgstr ":guilabel:`Fereastră de context`, :guilabel:`Număr maxim de tokeni de ieșire`, indicatori de suport pentru instrumente și temperatură."
 
-#: ../../content/applications/productivity/ai/configuration.rst:259
+#: ../../content/applications/productivity/ai/configuration.rst:264
 msgid "Prompt / completion unit prices and price source (provider API, curated catalog, or manual — manual is not overwritten by refresh)."
 msgstr "Prețuri unitare pentru prompt / completare și sursa prețului (API-ul furnizorului, catalog curatoriat sau manual — valoarea manuală nu este suprascrisă de reîmprospătare)."
 
-#: ../../content/applications/productivity/ai/configuration.rst:265
+#: ../../content/applications/productivity/ai/configuration.rst:270
 msgid "Completion caps"
 msgstr "Plafoane de completare"
 
-#: ../../content/applications/productivity/ai/configuration.rst:267
+#: ../../content/applications/productivity/ai/configuration.rst:272
 msgid ":guilabel:`Max Output Tokens` on the model is what the assistant caps its completions at, and it is also the precondition for a per-agent cap. Only providers that publish a completion limit fill it in; ``0`` means *unknown*."
 msgstr ":guilabel:`Număr maxim de tokeni de ieșire` de pe model este valoarea la care asistentul își plafonează completările și este totodată condiția prealabilă pentru un plafon pe agent. Doar furnizorii care publică o limită de completare o completează; ``0`` înseamnă *necunoscut*."
 
-#: ../../content/applications/productivity/ai/configuration.rst:271
+#: ../../content/applications/productivity/ai/configuration.rst:276
 msgid "An agent's own :guilabel:`Max Tokens (0 = no override)` (:doc:`agents`) reaches every provider — OpenAI, OpenRouter, xAI, Google Gemini and Anthropic — each under the parameter name its API expects. It is put on the wire **only** for a model that publishes a :guilabel:`Max Output Tokens` of its own. Point an agent at a model that still reads ``0`` and the agent's value is dropped: the model writes to its own limit, and nothing on the agent form says why. Fill in :guilabel:`Max Output Tokens` on the model if you want the per-agent cap to bite."
 msgstr ":guilabel:`Tokeni maximi (0 = fără suprascriere)` al unui agent (:doc:`agents`) ajunge la fiecare furnizor — OpenAI, OpenRouter, xAI, Google Gemini și Anthropic — fiecare sub numele de parametru pe care îl așteaptă API-ul său. Este transmis **numai** pentru un model care publică propriul :guilabel:`Număr maxim de tokeni de ieșire`. Dacă indicați unui agent un model care încă are ``0``, valoarea agentului este ignorată: modelul scrie până la propria limită, iar nimic pe formularul agentului nu spune de ce. Completați :guilabel:`Număr maxim de tokeni de ieșire` pe model dacă doriți ca plafonul pe agent să aibă efect."
 
-#: ../../content/applications/productivity/ai/configuration.rst:279
+#: ../../content/applications/productivity/ai/configuration.rst:284
 msgid "``0`` on the agent — the default — means *no override*: the model's own output cap applies, exactly as for a turn with no agent at all. Set a positive value only where you deliberately want that agent to be terser or cheaper, and remember that on reasoning models the cap counts thinking tokens too, so a low value truncates answers."
 msgstr "``0`` pe agent — valoarea implicită — înseamnă *fără suprascriere*: se aplică plafonul de ieșire propriu al modelului, exact ca pentru o rundă fără niciun agent. Setați o valoare pozitivă doar acolo unde doriți deliberat ca acel agent să fie mai concis sau mai ieftin și rețineți că, la modelele de raționament, plafonul include și tokenii de gândire, deci o valoare mică trunchiază răspunsurile."
 
-#: ../../content/applications/productivity/ai/configuration.rst:286
+#: ../../content/applications/productivity/ai/configuration.rst:291
 msgid "Anthropic is the exception, in the other direction: its API always requires the parameter. An Anthropic model whose :guilabel:`Max Output Tokens` is still ``0`` therefore falls back to a conservative built-in value of 1024 tokens, not to the model's real limit."
 msgstr "Anthropic este excepția, în sens invers: API-ul său cere întotdeauna parametrul. Un model Anthropic al cărui :guilabel:`Număr maxim de tokeni de ieșire` este încă ``0`` revine, așadar, la o valoare internă conservatoare de 1024 de tokeni, nu la limita reală a modelului."
 
-#: ../../content/applications/productivity/ai/configuration.rst:292
+#: ../../content/applications/productivity/ai/configuration.rst:297
 msgid ":guilabel:`Max Output Tokens` on a catalogue row is often almost the whole :guilabel:`Context Window` (for example 450 000 of 500 000). Providers such as OpenRouter reject the call when *prompt + tools + max_tokens* exceeds the window, even if the prompt itself still fits. The platform therefore clamps the completion cap on every call to whatever still fits after an overestimate of the prompt. A small first turn still gets the published output limit; a large tool round gets a smaller leftover. This cannot help when the **prompt alone** already exceeds the window — split the work (see :ref:`ai/agents/work-items`)."
 msgstr ":guilabel:`Număr maxim de tokeni de ieșire` pe un rând de catalog reprezintă adesea aproape întreaga :guilabel:`Fereastră de context` (de exemplu 450 000 din 500 000). Furnizori precum OpenRouter resping apelul atunci când *prompt + instrumente + max_tokens* depășește fereastra, chiar dacă promptul în sine încape încă. Platforma limitează, prin urmare, plafonul de completare la fiecare apel la ceea ce mai încape după o supraestimare a promptului. O primă rundă mică primește în continuare limita de ieșire publicată; o rundă mare de instrumente primește o valoare rămasă mai mică. Acest lucru nu ajută atunci când **doar promptul** depășește deja fereastra — împărțiți lucrarea (consultați :ref:`ai/agents/work-items`)."
 
-#: ../../content/applications/productivity/ai/configuration.rst:303
+#: ../../content/applications/productivity/ai/configuration.rst:308
 msgid "Upgrading from an earlier version changes how agents that are already configured behave."
 msgstr "Actualizarea de la o versiune anterioară schimbă comportamentul agenților deja configurați."
 
-#: ../../content/applications/productivity/ai/configuration.rst:306
+#: ../../content/applications/productivity/ai/configuration.rst:311
 msgid "A cap an administrator had already typed on an agent used to reach Anthropic only. It now applies on every provider, so a low value that was inert on OpenAI, OpenRouter, xAI or Gemini starts truncating answers there."
 msgstr "Un plafon pe care un administrator îl introdusese deja pe un agent ajungea înainte doar la Anthropic. Acum se aplică la fiecare furnizor, deci o valoare mică, care era inertă pe OpenAI, OpenRouter, xAI sau Gemini, începe să trunchieze răspunsurile acolo."
 
-#: ../../content/applications/productivity/ai/configuration.rst:309
+#: ../../content/applications/productivity/ai/configuration.rst:314
 msgid "The upgrade resets the old shipped default of ``2048`` to ``0`` on every agent still carrying it, so that no database keeps a cap nobody chose. On an Anthropic model that publishes a cap of its own, that 2048 was genuinely in force: those agents may now write up to the model's full :guilabel:`Max Output Tokens` — more tokens, more cost and more time, and an answer long enough to exhaust the provider's :guilabel:`Call Deadline` fails with an error instead of stopping at 2048 tokens."
 msgstr "Actualizarea resetează vechea valoare implicită livrată, ``2048``, la ``0`` pe fiecare agent care o mai are, astfel încât nicio bază de date să nu păstreze un plafon pe care nu l-a ales nimeni. Pe un model Anthropic care publică propriul plafon, acel 2048 era cu adevărat în vigoare: acei agenți pot scrie acum până la :guilabel:`Număr maxim de tokeni de ieșire` complet al modelului — mai mulți tokeni, mai mult cost și mai mult timp, iar un răspuns suficient de lung încât să epuizeze :guilabel:`Termen apel` al furnizorului eșuează cu o eroare în loc să se oprească la 2048 de tokeni."
 
-#: ../../content/applications/productivity/ai/configuration.rst:317
+#: ../../content/applications/productivity/ai/configuration.rst:322
 msgid "Any other value you typed is kept. Re-enter a cap on every agent you meant to limit, including one you had deliberately set to 2048."
 msgstr "Orice altă valoare introdusă de dumneavoastră este păstrată. Reintroduceți un plafon pe fiecare agent pe care ați vrut să îl limitați, inclusiv pe cel setat deliberat la 2048."
 
-#: ../../content/applications/productivity/ai/configuration.rst:323
+#: ../../content/applications/productivity/ai/configuration.rst:328
 msgid "Web providers"
 msgstr "Furnizori web"
 
-#: ../../content/applications/productivity/ai/configuration.rst:325
+#: ../../content/applications/productivity/ai/configuration.rst:330
 msgid ":menuselection:`AI --> Configuration --> Providers --> Web Providers`"
 msgstr ":menuselection:`AI --> Configurare --> Furnizori --> Furnizori web`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:346
+#: ../../content/applications/productivity/ai/configuration.rst:351
 msgid "MCP servers"
 msgstr "Servere MCP"
 
-#: ../../content/applications/productivity/ai/configuration.rst:348
+#: ../../content/applications/productivity/ai/configuration.rst:353
 msgid ":menuselection:`AI --> Configuration --> Providers --> MCP Servers`"
 msgstr ":menuselection:`AI --> Configurare --> Furnizori --> Servere MCP`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:350
+#: ../../content/applications/productivity/ai/configuration.rst:355
 msgid "Model Context Protocol servers expose **external** tools to the assistant when the **MCP tools** capability is enabled. Factory MCP definitions may ship inactive or empty of secrets."
 msgstr "Serverele Model Context Protocol expun asistentului instrumente **externe** atunci când capabilitatea **Instrumente MCP** este activată. Definițiile MCP din fabrică pot fi livrate inactive sau fără secrete."
 
-#: ../../content/applications/productivity/ai/configuration.rst:354
+#: ../../content/applications/productivity/ai/configuration.rst:359
 msgid "Per server, typically configure:"
 msgstr "Pentru fiecare server, de obicei se configurează:"
 
-#: ../../content/applications/productivity/ai/configuration.rst:356
-msgid "endpoint / transport;"
-msgstr "punct final (endpoint) / transport;"
-
-#: ../../content/applications/productivity/ai/configuration.rst:357
+#: ../../content/applications/productivity/ai/configuration.rst:366
 msgid "authentication secrets (never commit them to docs or git);"
 msgstr "secrete de autentificare (nu le comiteți niciodată în documentație sau în git);"
 
-#: ../../content/applications/productivity/ai/configuration.rst:358
+#: ../../content/applications/productivity/ai/configuration.rst:367
 msgid "which users/groups may use the server's tools;"
 msgstr "ce utilizatori/grupuri pot folosi instrumentele serverului;"
 
-#: ../../content/applications/productivity/ai/configuration.rst:359
+#: ../../content/applications/productivity/ai/configuration.rst:368
 msgid "enable/disable."
 msgstr "activare/dezactivare."
 
-#: ../../content/applications/productivity/ai/configuration.rst:361
+#: ../../content/applications/productivity/ai/configuration.rst:376
 msgid "Every MCP call still re-checks capability and server audience. Treat MCP like installing untrusted plugins: least privilege, no production secrets in tool responses you do not need."
 msgstr "Fiecare apel MCP reverifică în continuare capabilitatea și audiența serverului. Tratați MCP ca instalarea unor plugin-uri nesigure: privilegii minime, fără secrete de producție în răspunsurile instrumentelor de care nu aveți nevoie."
 
-#: ../../content/applications/productivity/ai/configuration.rst:366
+#: ../../content/applications/productivity/ai/configuration.rst:381
 msgid "Prompt layers"
 msgstr "Straturi de prompt"
 
-#: ../../content/applications/productivity/ai/configuration.rst:368
+#: ../../content/applications/productivity/ai/configuration.rst:383
 msgid ":menuselection:`AI --> Configuration --> Behavior --> Prompt Layers`"
 msgstr ":menuselection:`AI --> Configurare --> Comportament --> Straturi de prompt`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:370
+#: ../../content/applications/productivity/ai/configuration.rst:385
 msgid "Layered system prompts (core, global, module, …) shape behaviour. Core safety layers are not meant for casual editing. Global operational layers may be adjusted by AI administrators; migrations may refresh factory content only when still pristine."
 msgstr "Prompturile de sistem stratificate (core, global, module, …) modelează comportamentul. Straturile de siguranță de bază nu sunt destinate editării ocazionale. Straturile operaționale globale pot fi ajustate de administratorii AI; migrările pot reîmprospăta conținutul din fabrică doar atunci când acesta este încă neatins."
 
-#: ../../content/applications/productivity/ai/configuration.rst:376
+#: ../../content/applications/productivity/ai/configuration.rst:391
 msgid "A layer's :guilabel:`Body` is **English only** and not translatable. These are the rails the model is steered by, not user-facing text: rails that switched language with the interface would leave the instructions in one language and the tool names in another. The assistant still answers in the language of the conversation — that is decided by the user's messages, never by this text."
 msgstr ":guilabel:`Conținut` al unui strat este **doar în engleză** și nu se traduce. Acestea sunt balustradele după care este ghidat modelul, nu text destinat utilizatorului: balustradele care ar schimba limba odată cu interfața ar lăsa instrucțiunile într-o limbă și numele instrumentelor în alta. Asistentul răspunde în continuare în limba conversației — aceasta este stabilită de mesajele utilizatorului, niciodată de acest text."
 
-#: ../../content/applications/productivity/ai/configuration.rst:382
+#: ../../content/applications/productivity/ai/configuration.rst:397
 msgid "On a database upgraded from an earlier version, each layer keeps its English body and any translated bodies are discarded. Re-check every global and per-module layer whose body you had edited in a translated interface."
 msgstr "Pe o bază de date actualizată de la o versiune anterioară, fiecare strat își păstrează conținutul în engleză, iar orice conținut tradus este eliminat. Reverificați fiecare strat global și pe modul al cărui conținut l-ați editat într-o interfață tradusă."
 
-#: ../../content/applications/productivity/ai/configuration.rst:387
+#: ../../content/applications/productivity/ai/configuration.rst:402
 msgid "Blocked patterns"
 msgstr "Modele blocate"
 
-#: ../../content/applications/productivity/ai/configuration.rst:389
+#: ../../content/applications/productivity/ai/configuration.rst:404
 msgid ":menuselection:`AI --> Configuration --> Security --> Blocked Patterns`"
 msgstr ":menuselection:`AI --> Configurare --> Securitate --> Modele blocate`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:391
+#: ../../content/applications/productivity/ai/configuration.rst:406
 msgid "Regex (or pattern) rules on input/output that raise violations when matched (e.g. classic \"ignore previous instructions\" probes). Extend carefully — over-broad patterns create false positives and strike noise."
 msgstr "Reguli regex (sau de model) pe intrare/ieșire care generează încălcări atunci când se potrivesc (de ex. sondările clasice de tip \"ignore previous instructions\"). Extindeți-le cu grijă — modelele prea largi creează fals pozitive și zgomot de avertismente."
 
-#: ../../content/applications/productivity/ai/configuration.rst:396
+#: ../../content/applications/productivity/ai/configuration.rst:411
 msgid "Allowed actions"
 msgstr "Acțiuni permise"
 
-#: ../../content/applications/productivity/ai/configuration.rst:398
+#: ../../content/applications/productivity/ai/configuration.rst:413
 msgid ":menuselection:`AI --> Configuration --> Security --> Allowed Actions`"
 msgstr ":menuselection:`AI --> Configurare --> Securitate --> Acțiuni permise`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:400
+#: ../../content/applications/productivity/ai/configuration.rst:415
 msgid "Allow-list of business methods the **Action** capability may invoke via ``call_action`` (e.g. mark activity done). Methods not listed cannot be called through AI even if Write is on. Prefer allow-listed actions over raw field writes for lifecycle transitions."
 msgstr "Lista de permise a metodelor de business pe care capabilitatea **Acțiune** le poate invoca prin ``call_action`` (de ex. marcarea unei activități ca efectuată). Metodele care nu sunt listate nu pot fi apelate prin AI, chiar dacă Write este activat. Preferați acțiunile din lista de permise în locul scrierilor brute pe câmpuri pentru tranzițiile de ciclu de viață."
 
-#: ../../content/applications/productivity/ai/configuration.rst:406
+#: ../../content/applications/productivity/ai/configuration.rst:421
 msgid "Customizations ledger"
 msgstr "Registrul personalizărilor"
 
-#: ../../content/applications/productivity/ai/configuration.rst:408
+#: ../../content/applications/productivity/ai/configuration.rst:423
 msgid ":menuselection:`AI --> Configuration --> Customizations`"
 msgstr ":menuselection:`AI --> Configurare --> Personalizări`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:410
+#: ../../content/applications/productivity/ai/configuration.rst:425
 msgid "When **Customize UI & schema** is used, changes are tracked in a ledger with import/export for recovery. Primary UX is still chat tools for admins; the ledger is the admin recovery path."
 msgstr "Când se folosește **Personalizează interfața și schema**, modificările sunt urmărite într-un registru cu import/export pentru recuperare. Experiența principală rămâne instrumentele de chat pentru administratori; registrul este calea de recuperare pentru administrator."
 
-#: ../../content/applications/productivity/ai/configuration.rst:415
+#: ../../content/applications/productivity/ai/configuration.rst:430
 msgid "Setup plans"
 msgstr "Planuri de configurare"
 
-#: ../../content/applications/productivity/ai/configuration.rst:417
+#: ../../content/applications/productivity/ai/configuration.rst:432
 msgid ":menuselection:`AI --> Configuration --> Setup Plans` (Settings users)"
 msgstr ":menuselection:`AI --> Configurare --> Planuri de configurare` (utilizatori Settings)"
 
-#: ../../content/applications/productivity/ai/configuration.rst:419
+#: ../../content/applications/productivity/ai/configuration.rst:434
 msgid "Plans proposed by the guided setup flow for module installation / configuration steps that require explicit confirmation."
 msgstr "Planuri propuse de fluxul de configurare ghidată pentru pașii de instalare / configurare a modulelor care necesită confirmare explicită."
 
@@ -2647,179 +2643,175 @@ msgstr "Atribuirea drepturilor de acces"
 msgid "Open :menuselection:`Settings --> Users & Companies --> Users`."
 msgstr "Deschideți :menuselection:`Setări --> Utilizatori și companii --> Utilizatori`."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:20
-msgid "For each person who may use the assistant, enable **AI: User** under the **AI** category."
-msgstr "Pentru fiecare persoană care poate folosi asistentul, activați **AI: Utilizator** în categoria **AI**."
-
-#: ../../content/applications/productivity/ai/getting_started.rst:22
+#: ../../content/applications/productivity/ai/getting_started.rst:24
 msgid "For administrators who configure providers, policies and agents, enable **AI: Administrator**."
 msgstr "Pentru administratorii care configurează furnizorii, politicile și agenții, activați **AI: Administrator**."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:24
+#: ../../content/applications/productivity/ai/getting_started.rst:26
 msgid "System settings (API keys, global defaults, guided setup) still require **Settings** / Administration rights."
 msgstr "Setările de sistem (chei API, valori implicite globale, configurare ghidată) necesită în continuare drepturi **Settings** / Administrare."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:28
+#: ../../content/applications/productivity/ai/getting_started.rst:30
 msgid "Supervisors of autonomous agents must be **AI: User** (so they can open write proposals). They do not need AI Administrator unless they also configure the platform."
 msgstr "Supervizorii agenților autonomi trebuie să fie **AI: Utilizator** (pentru a putea deschide propunerile de scriere). Nu au nevoie de AI Administrator decât dacă configurează și platforma."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:33
+#: ../../content/applications/productivity/ai/getting_started.rst:35
 msgid "Connect a provider"
 msgstr "Conectarea unui furnizor"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:35
+#: ../../content/applications/productivity/ai/getting_started.rst:37
 msgid "Open :menuselection:`AI --> Configuration --> Providers --> LLM Providers`."
 msgstr "Deschideți :menuselection:`AI --> Configurare --> Furnizori --> Furnizori LLM`."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:36
+#: ../../content/applications/productivity/ai/getting_started.rst:38
 msgid "Create or open a provider and set:"
 msgstr "Creați sau deschideți un furnizor și setați:"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:38
+#: ../../content/applications/productivity/ai/getting_started.rst:40
 msgid ":guilabel:`Provider type` — OpenRouter, OpenAI, Anthropic, xAI or Google Gemini."
 msgstr ":guilabel:`Tip furnizor` — OpenRouter, OpenAI, Anthropic, xAI sau Google Gemini."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:40
+#: ../../content/applications/productivity/ai/getting_started.rst:42
 msgid ":guilabel:`API key` — write-only; stored in system parameters, never shown again in clear text."
 msgstr ":guilabel:`Cheie API` — doar pentru scriere; stocată în parametrii de sistem, nu mai este afișată niciodată în clar."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:42
+#: ../../content/applications/productivity/ai/getting_started.rst:44
 msgid "Optional :guilabel:`Base Url` override for compatible gateways."
 msgstr "Suprascrierea opțională :guilabel:`URL de bază` pentru gateway-uri compatibile."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:43
+#: ../../content/applications/productivity/ai/getting_started.rst:45
 msgid "Timeouts / retries / call deadline as needed for your workers."
 msgstr "Timeout-uri / reîncercări / termen apel, după nevoile worker-ilor dumneavoastră."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:45
+#: ../../content/applications/productivity/ai/getting_started.rst:47
 msgid "Use the provider's **Refresh models** (or equivalent) action to import the model catalogue and prices where available."
 msgstr "Folosiți acțiunea furnizorului **Refresh models** (sau echivalentă) pentru a importa catalogul de modele și prețurile, acolo unde sunt disponibile."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:47
+#: ../../content/applications/productivity/ai/getting_started.rst:49
 msgid "Open :menuselection:`AI --> Configuration --> Settings` and set :guilabel:`AI Model` to the model the interactive assistant should use."
 msgstr "Deschideți :menuselection:`AI --> Configurare --> Setări` și setați :guilabel:`Model AI` la modelul pe care trebuie să îl folosească asistentul interactiv."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:51
+#: ../../content/applications/productivity/ai/getting_started.rst:53
 msgid "The assistant is a **tool-calling** loop. Choose a model with tool / function support enabled on the :guilabel:`Models` form (``supports_tools``)."
 msgstr "Asistentul este o buclă de **apelare a instrumentelor**. Alegeți un model cu suport pentru instrumente / funcții activat pe formularul :guilabel:`Modele` (``supports_tools``)."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:55
+#: ../../content/applications/productivity/ai/getting_started.rst:57
 msgid "Safe defaults after install"
 msgstr "Valori implicite sigure după instalare"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:57
+#: ../../content/applications/productivity/ai/getting_started.rst:59
 msgid "Out of the box the platform is intentionally cautious:"
 msgstr "Din start, platforma este prudentă în mod intenționat:"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:60
+#: ../../content/applications/productivity/ai/getting_started.rst:62
 msgid "Area"
 msgstr "Suprafață"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:60
+#: ../../content/applications/productivity/ai/getting_started.rst:62
 msgid "Default"
 msgstr "Implicit"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:62
+#: ../../content/applications/productivity/ai/getting_started.rst:64
 msgid "Capabilities **ask**, **read**, **navigate**, **setup** (admins only)"
 msgstr "Capabilități **ask**, **read**, **navigate**, **setup** (doar administratori)"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:62
+#: ../../content/applications/productivity/ai/getting_started.rst:64
 msgid "Enabled for AI users"
 msgstr "Activate pentru utilizatorii AI"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:66
+#: ../../content/applications/productivity/ai/getting_started.rst:68
 msgid "**write**, **delete**, **web**, **mcp**, **customize**, **action**"
 msgstr "Capabilități **write**, **delete**, **web**, **mcp**, **customize**, **action**"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:66
+#: ../../content/applications/productivity/ai/getting_started.rst:68
 msgid "**Disabled**"
 msgstr "**Dezactivate**"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:70
+#: ../../content/applications/productivity/ai/getting_started.rst:72
 msgid "read **allow**; create / write / delete **deny** at model level"
 msgstr "citire **permisă**; creare / scriere / ștergere **refuzate** la nivel de model"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:73
+#: ../../content/applications/productivity/ai/getting_started.rst:75
 msgid "Field-level write allows"
 msgstr "Permisiuni de scriere la nivel de câmp"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:73
+#: ../../content/applications/productivity/ai/getting_started.rst:75
 msgid "Ten field-scoped write rules on ``account.move`` / ``account.move.line`` (:doc:`access_policy`)"
 msgstr "Zece reguli de scriere pe câmp pe ``account.move`` / ``account.move.line`` (:doc:`access_policy`)"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:77
+#: ../../content/applications/productivity/ai/getting_started.rst:79
 msgid "Chat write mode"
 msgstr "Mod de scriere în chat"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:77
+#: ../../content/applications/productivity/ai/getting_started.rst:79
 msgid "**hybrid** (auto-create; confirm update / delete / file attach)"
 msgstr "**hybrid** (creare automată; confirmare pentru actualizare / ștergere / atașare de fișier)"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:80
+#: ../../content/applications/productivity/ai/getting_started.rst:82
 msgid "Default agent"
 msgstr "Agent implicit"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:80
+#: ../../content/applications/productivity/ai/getting_started.rst:82
 msgid "**Jarvis** (chat persona, no linked user)"
 msgstr "**Jarvis** (persona de chat, fără utilizator asociat)"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:82
+#: ../../content/applications/productivity/ai/getting_started.rst:84
 msgid "Support Assistant agent"
 msgstr "Agentul Support Assistant"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:82
+#: ../../content/applications/productivity/ai/getting_started.rst:84
 msgid "Present but **inactive** until you link a user and open channel audiences"
 msgstr "Prezent, dar **inactiv**, până când asociați un utilizator și deschideți audiențele canalelor"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:86
+#: ../../content/applications/productivity/ai/getting_started.rst:88
 msgid "Those ten field-level rules exist so the invoice / vendor-bill flow keeps working, and they are seeded only where **Accounting** is installed. Nothing writes while the Write capability is off, so they take effect only once you enable it."
 msgstr "Cele zece reguli la nivel de câmp există pentru ca fluxul facturilor / facturilor furnizor să continue să funcționeze și sunt populate doar acolo unde este instalată **Contabilitate**. Nimic nu scrie cât timp capabilitatea Write este dezactivată, deci intră în vigoare abia după ce o activați."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:92
+#: ../../content/applications/productivity/ai/getting_started.rst:94
 msgid "Once Write is on, expect some ordinary fields to be refused anyway, because writing them also writes a second model. The refusal names the model and the fields it would not write, but not the reason — read :ref:`ai/policy/cross-model` before you conclude that policy is broken."
 msgstr "Odată ce Write este activat, vă puteți aștepta ca unele câmpuri obișnuite să fie totuși refuzate, deoarece scrierea lor scrie și un al doilea model. Refuzul numește modelul și câmpurile pe care nu le-a scris, dar nu și motivul — citiți :ref:`ai/policy/cross-model` înainte de a concluziona că politica este defectă."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:98
+#: ../../content/applications/productivity/ai/getting_started.rst:100
 msgid "First conversation"
 msgstr "Prima conversație"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:100
+#: ../../content/applications/productivity/ai/getting_started.rst:102
 msgid "Ensure your user has **AI: User** and a main model is set."
 msgstr "Asigurați-vă că utilizatorul dumneavoastră are **AI: Utilizator** și că este setat un model principal."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:101
+#: ../../content/applications/productivity/ai/getting_started.rst:103
 msgid "Click the AI bubble in the systray (backend), or open :menuselection:`AI --> Conversations` and start a chat."
 msgstr "Faceți clic pe bula AI din systray (backend) sau deschideți :menuselection:`AI --> Conversații` și începeți un chat."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:103
+#: ../../content/applications/productivity/ai/getting_started.rst:105
 msgid "Ask something that needs this database, for example: \"Which modules are installed?\" or \"Search partners named Acme\"."
 msgstr "Întrebați ceva ce necesită această bază de date, de exemplu: \"Ce module sunt instalate?\" sau \"Caută parteneri cu numele Acme\"."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:105
+#: ../../content/applications/productivity/ai/getting_started.rst:107
 msgid "The assistant should call tools (``get_environment``, ``search``, …) rather than inventing schema."
 msgstr "Asistentul ar trebui să apeleze instrumente (``get_environment``, ``search``, …) în loc să inventeze schema."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:108
+#: ../../content/applications/productivity/ai/getting_started.rst:110
 msgid "If nothing answers, check: provider active, API key set, main model set, user not banned, rate limits not exhausted (:doc:`monitoring`)."
 msgstr "Dacă nu răspunde nimic, verificați: furnizor activ, cheie API setată, model principal setat, utilizator neblocat, limite de rată neepuizate (:doc:`monitoring`)."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:113
+#: ../../content/applications/productivity/ai/getting_started.rst:115
 msgid "Optional next steps"
 msgstr "Pași opționali următori"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:115
+#: ../../content/applications/productivity/ai/getting_started.rst:117
 msgid "Tighten read policy for HR / accounting models — :doc:`access_policy`."
 msgstr "Înăspriți politica de citire pentru modelele HR / contabilitate — :doc:`access_policy`."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:116
+#: ../../content/applications/productivity/ai/getting_started.rst:118
 msgid "Enable Write only for a pilot group — :doc:`capabilities_and_tools`."
 msgstr "Activați Write doar pentru un grup-pilot — :doc:`capabilities_and_tools`."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:117
+#: ../../content/applications/productivity/ai/getting_started.rst:119
 msgid "Activate **Support Assistant** or design domain agents — :doc:`agents` and :doc:`agent_recipes`."
 msgstr "Activați **Support Assistant** sau proiectați agenți pe domenii — :doc:`agents` și :doc:`agent_recipes`."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:119
+#: ../../content/applications/productivity/ai/getting_started.rst:121
 msgid "Review the full security checklist — :doc:`security`."
 msgstr "Parcurgeți lista completă de verificare a securității — :doc:`security`."
 
@@ -3055,7 +3047,7 @@ msgstr "Configurare aferentă"
 msgid "Rate limits, strike thresholds and retention: :doc:`configuration`. Policy and capabilities: :doc:`access_policy`, :doc:`capabilities_and_tools`."
 msgstr "Limite de rată, praguri de avertismente și retenție: :doc:`configuration`. Politici și capabilități: :doc:`access_policy`, :doc:`capabilities_and_tools`."
 
-#: ../../content/applications/productivity/ai/security.rst:3 ../../content/applications/productivity/sign.rst:995
+#: ../../content/applications/productivity/ai/security.rst:3 ../../content/applications/productivity/sign.rst:998
 msgid "Security"
 msgstr "Securitate"
 
@@ -3971,67 +3963,67 @@ msgstr ":guilabel:`Utilizator`: vede și gestionează propriile rezervări;"
 msgid ":guilabel:`Manager`: sees all bookings, and configures appointment types and resources."
 msgstr ":guilabel:`Manager`: vede toate rezervările și configurează tipurile de programare și resursele."
 
-#: ../../content/applications/productivity/appointments.rst:32
+#: ../../content/applications/productivity/appointments.rst:35
 msgid "Appointment types"
 msgstr "Tipuri de programare"
 
-#: ../../content/applications/productivity/appointments.rst:34
+#: ../../content/applications/productivity/appointments.rst:37
 msgid "Go to :menuselection:`Appointments --> Configuration --> Appointment Types` to create a type. Fill in the :guilabel:`Name`, a :guilabel:`Description` shown to the customer, the :guilabel:`Location`, and the :guilabel:`Time Zone` the slots are published in."
 msgstr "Accesați :menuselection:`Întâlniri --> Configurare --> Tipuri de programare` pentru a crea un tip. Completați :guilabel:`Nume`, o :guilabel:`Descriere` afișată clientului, :guilabel:`Locație` și :guilabel:`Fus orar` în care sunt publicate intervalele."
 
-#: ../../content/applications/productivity/appointments.rst:39
+#: ../../content/applications/productivity/appointments.rst:42
 msgid "Availability"
 msgstr "Disponibilitate"
 
-#: ../../content/applications/productivity/appointments.rst:41
+#: ../../content/applications/productivity/appointments.rst:44
 msgid "The :guilabel:`Availability` tab defines when the type can be booked:"
 msgstr "Fila :guilabel:`Disponibilitate` definește când poate fi rezervat tipul:"
 
-#: ../../content/applications/productivity/appointments.rst:43
+#: ../../content/applications/productivity/appointments.rst:46
 msgid ":guilabel:`Allowed Providers`: the users who can be booked for this type. :guilabel:`Default Working Hours` sets the working schedule used to compute the slots, and, under :guilabel:`Per-provider Working Hours`, a different schedule can be set for individual providers."
 msgstr ":guilabel:`Furnizori permiși`: utilizatorii care pot fi rezervați pentru acest tip. :guilabel:`Ore de Lucru Implicite` stabilește programul de lucru folosit pentru calculul intervalelor, iar în :guilabel:`Program de lucru per furnizor` se poate seta un program diferit pentru anumiți furnizori."
 
-#: ../../content/applications/productivity/appointments.rst:46
+#: ../../content/applications/productivity/appointments.rst:49
 msgid ":guilabel:`Required Resources`: resources (rooms, equipment) that must be free for the booking to be possible."
 msgstr ":guilabel:`Resurse necesare`: resurse (săli, echipamente) care trebuie să fie libere pentru ca rezervarea să fie posibilă."
 
-#: ../../content/applications/productivity/appointments.rst:48
+#: ../../content/applications/productivity/appointments.rst:51
 msgid ":guilabel:`Weekly Slots`: the recurring time ranges of the week when bookings are accepted, with an optional capacity or gap override per slot."
 msgstr ":guilabel:`Intervale săptămânale`: intervalele de timp recurente din săptămână în care se acceptă rezervări, cu o capacitate sau o pauză opțională specifică fiecărui interval."
 
-#: ../../content/applications/productivity/appointments.rst:50
+#: ../../content/applications/productivity/appointments.rst:53
 msgid ":guilabel:`Duration`: the :guilabel:`Min Duration (min)`, :guilabel:`Max Duration (min)`, :guilabel:`Duration Step (min)`, and :guilabel:`Default Duration (min)` a customer can choose from, and the :guilabel:`Slot Increment (min)` used to generate the proposed start times."
 msgstr ":guilabel:`Durată`: :guilabel:`Durată minimă (min)`, :guilabel:`Durată maximă (min)`, :guilabel:`Pas durată (min)` și :guilabel:`Durată implicită (min)` dintre care poate alege un client, precum și :guilabel:`Increment interval (min)` folosit pentru a genera orele de început propuse."
 
-#: ../../content/applications/productivity/appointments.rst:53
+#: ../../content/applications/productivity/appointments.rst:56
 msgid ":guilabel:`Buffers & Gaps`: :guilabel:`Buffer Before (min)` and :guilabel:`Buffer After (min)` keep time free around a booking, and :guilabel:`Gap Between Meetings (min)` enforces a pause between two consecutive bookings."
 msgstr ":guilabel:`Tampoane și pauze`: :guilabel:`Tampon înainte (min)` și :guilabel:`Tampon după (min)` păstrează timp liber în jurul unei rezervări, iar :guilabel:`Pauză între întâlniri (min)` impune o pauză între două rezervări consecutive."
 
-#: ../../content/applications/productivity/appointments.rst:56
+#: ../../content/applications/productivity/appointments.rst:59
 msgid ":guilabel:`Limits`: how far ahead bookings are possible (:guilabel:`Max Days Ahead`), the :guilabel:`Min Notice Hours` before the start, the :guilabel:`Cancel Notice Hours` until which a customer may cancel, the :guilabel:`Max Future Bookings Per Person`, and the :guilabel:`Capacity Per Slot` when several people may book the same slot."
 msgstr ":guilabel:`Limite`: cât de departe în avans sunt posibile rezervările (:guilabel:`Zile maxime în avans`), :guilabel:`Ore minime de preaviz` înainte de început, :guilabel:`Ore de preaviz pentru anulare` până la care un client poate anula, :guilabel:`Număr maxim de rezervări viitoare per persoană` și :guilabel:`Capacitate per interval` atunci când mai multe persoane pot rezerva același interval."
 
-#: ../../content/applications/productivity/appointments.rst:61
+#: ../../content/applications/productivity/appointments.rst:64
 msgid "Odoo computes the free slots from the working hours, the existing bookings, the providers' calendar events, and their :ref:`leaves <appointments/leaves>`."
 msgstr "Odoo calculează intervalele libere pe baza orelor de lucru, a rezervărilor existente, a evenimentelor din calendarul furnizorilor și a :ref:`concediilor <appointments/leaves>` acestora."
 
-#: ../../content/applications/productivity/appointments.rst:73
+#: ../../content/applications/productivity/appointments.rst:76
 msgid "Assignment and approval"
 msgstr "Alocare și aprobare"
 
-#: ../../content/applications/productivity/appointments.rst:75
+#: ../../content/applications/productivity/appointments.rst:78
 msgid "When several providers are allowed, the :guilabel:`Assign Strategy` decides who gets the booking: :guilabel:`Least Assigned`, :guilabel:`Round Robin`, or :guilabel:`Random`."
 msgstr "Când sunt permiși mai mulți furnizori, :guilabel:`Strategie de alocare` decide cine primește rezervarea: :guilabel:`Cel mai puțin alocat`, :guilabel:`Round Robin` sau :guilabel:`Aleatoriu`."
 
-#: ../../content/applications/productivity/appointments.rst:78
+#: ../../content/applications/productivity/appointments.rst:81
 msgid "Enable :guilabel:`Require Approval` to hold new bookings in the :guilabel:`Requested` state until they are approved. The approval policy is either :guilabel:`Single Approval (Manager)` or :guilabel:`All Providers Must Approve`; in the latter case, each provider gets an approval line on the booking, and can approve or reject it from the booking form or from the link in the approval email."
 msgstr "Activați :guilabel:`Necesită aprobare` pentru a menține rezervările noi în starea :guilabel:`Solicitat` până când sunt aprobate. Politica de aprobare este fie :guilabel:`Aprobare unică (manager)`, fie :guilabel:`Toți furnizorii trebuie să aprobe`; în ultimul caz, fiecare furnizor primește o linie de aprobare pe rezervare și o poate aproba sau respinge din formularul rezervării sau prin linkul din e-mailul de aprobare."
 
-#: ../../content/applications/productivity/appointments.rst:84
+#: ../../content/applications/productivity/appointments.rst:87
 msgid ":guilabel:`Unconfirmed Expiry (hours)` automatically cancels bookings that are never confirmed."
 msgstr ":guilabel:`Expirare neconfirmate (ore)` anulează automat rezervările care nu sunt niciodată confirmate."
 
-#: ../../content/applications/productivity/ai/website/import.rst:80 ../../content/applications/productivity/appointments.rst:87
+#: ../../content/applications/productivity/ai/website/import.rst:80 ../../content/applications/productivity/appointments.rst:90
 msgid "Questions"
 msgstr "Întrebări"
 
@@ -4467,11 +4459,11 @@ msgstr "întrebările și răspunsurile din blocurile de întrebări frecvente v
 msgid "No AI is involved: the data comes from your company, your website and the page. The setting is on for new installations and off for databases upgraded to this version."
 msgstr "AI nu este implicată: datele provin de la compania ta, de pe site-ul tău și din pagină. Setarea este activată la instalările noi și dezactivată la bazele de date actualizate la această versiune."
 
-#: ../../content/applications/productivity/ai/website/seo.rst:60
+#: ../../content/applications/productivity/ai/website/seo.rst:69
 msgid "llms.txt"
 msgstr "llms.txt"
 
-#: ../../content/applications/productivity/ai/website/seo.rst:62
+#: ../../content/applications/productivity/ai/website/seo.rst:71
 msgid "With :guilabel:`Publish /llms.txt` on (same place), the website answers at ``/llms.txt`` with a short text file for AI assistants and search tools: the website name, the description of the homepage and the list of published pages, each with its title and description. Only pages that everybody may see and that search engines may index are listed. The setting is off by default."
 msgstr "Cu :guilabel:`Publică /llms.txt` activat (în același loc), site-ul răspunde la ``/llms.txt`` cu un scurt fișier text pentru asistenți AI și instrumente de căutare: numele site-ului, descrierea paginii de start și lista paginilor publicate, fiecare cu titlul și descrierea ei. Sunt listate doar paginile pe care le poate vedea oricine și pe care motoarele de căutare le pot indexa. Setarea este dezactivată implicit."
 
@@ -4563,187 +4555,187 @@ msgstr "Acești parametri opționali se setează în :menuselection:`Setări -->
 msgid "Parameter"
 msgstr "Parametru"
 
-#: ../../content/applications/productivity/appointments.rst:89
+#: ../../content/applications/productivity/appointments.rst:92
 msgid "The :guilabel:`Form` tab lists the questions asked when booking. Each question has a :guilabel:`Name`, a :guilabel:`Type` (:guilabel:`Short Text`, :guilabel:`Long Text`, :guilabel:`Number`, :guilabel:`Date`, :guilabel:`Select`, :guilabel:`Checkbox`, or :guilabel:`File`), and can be marked :guilabel:`Required`. For a :guilabel:`Select` question, list the options one per line. A question can also block the booking when a given answer is given, with the :guilabel:`Error Message` shown to the customer."
 msgstr "Fila :guilabel:`Formular` listează întrebările puse la rezervare. Fiecare întrebare are un :guilabel:`Nume`, un :guilabel:`Tip` (:guilabel:`Text scurt`, :guilabel:`Text lung`, :guilabel:`Număr`, :guilabel:`Dată`, :guilabel:`Selectează`, :guilabel:`Bifă` sau :guilabel:`Fișier`) și poate fi marcată ca :guilabel:`Obligatoriu`. Pentru o întrebare de tip :guilabel:`Selectează`, listați opțiunile câte una pe linie. O întrebare poate bloca, de asemenea, rezervarea atunci când se dă un anumit răspuns, cu :guilabel:`Mesaj de eroare` afișat clientului."
 
-#: ../../content/applications/productivity/appointments.rst:96
+#: ../../content/applications/productivity/appointments.rst:99
 msgid "The answers are stored on the booking, in its :guilabel:`Answers` tab."
 msgstr "Răspunsurile sunt stocate pe rezervare, în fila sa :guilabel:`Răspunsuri`."
 
-#: ../../content/applications/productivity/appointments.rst:99
+#: ../../content/applications/productivity/appointments.rst:102
 msgid "Notifications"
 msgstr "Notificări"
 
-#: ../../content/applications/productivity/appointments.rst:107
+#: ../../content/applications/productivity/appointments.rst:110
 msgid ":guilabel:`Event reminders` send a reminder to the requester a given time before the appointment (e.g., `1` :guilabel:`Days`), while :guilabel:`Calendar alarms` are the reminders set on the provider's calendar event."
 msgstr ":guilabel:`Mementouri eveniment` trimit solicitantului un memento cu o anumită perioadă înainte de programare (de exemplu, `1` :guilabel:`Zile`), în timp ce :guilabel:`Calendar alarms` sunt mementourile setate pe evenimentul din calendarul furnizorului."
 
-#: ../../content/applications/productivity/appointments.rst:112
+#: ../../content/applications/productivity/appointments.rst:115
 msgid "Waitlist"
 msgstr "Listă de așteptare"
 
-#: ../../content/applications/productivity/appointments.rst:114
+#: ../../content/applications/productivity/appointments.rst:117
 msgid "Enable :guilabel:`Waitlist` in the corresponding tab to let customers queue for a fully booked slot. When a slot frees up, Odoo offers it to the first customers in the queue (:guilabel:`Waitlist Notify Batch`), who then have :guilabel:`Waitlist Hold Minutes` to confirm before the offer expires and the next customers are notified."
 msgstr "Activați :guilabel:`Listă de așteptare` în fila corespunzătoare pentru a permite clienților să intre la coadă pentru un interval complet rezervat. Când un interval se eliberează, Odoo îl oferă primilor clienți din coadă (:guilabel:`Lot notificări listă de așteptare`), care au apoi :guilabel:`Minute de rezervare listă de așteptare` pentru a confirma, înainte ca oferta să expire și să fie notificați următorii clienți."
 
-#: ../../content/applications/productivity/appointments.rst:120
+#: ../../content/applications/productivity/appointments.rst:123
 msgid "Visibility and restrictions"
 msgstr "Vizibilitate și restricții"
 
-#: ../../content/applications/productivity/appointments.rst:122
+#: ../../content/applications/productivity/appointments.rst:125
 msgid ":guilabel:`Visibility`: :guilabel:`Public`, :guilabel:`Unlisted` (only reachable with the link), or :guilabel:`Private`."
 msgstr ":guilabel:`Vizibilitate`: :guilabel:`Public`, :guilabel:`Nelistat` (accesibil doar prin link) sau :guilabel:`Privat`."
 
-#: ../../content/applications/productivity/appointments.rst:124
+#: ../../content/applications/productivity/appointments.rst:127
 msgid "In the :guilabel:`Restrictions` tab, :guilabel:`Allowed Domains` limits public booking to a comma-separated list of email domains."
 msgstr "În fila :guilabel:`Restricții`, :guilabel:`Domenii permise` limitează rezervarea publică la o listă de domenii de e-mail separate prin virgulă."
 
-#: ../../content/applications/productivity/appointments.rst:126
+#: ../../content/applications/productivity/appointments.rst:129
 msgid "Click :guilabel:`Generate share link` to obtain a :guilabel:`Share URL` that can be sent to customers. :guilabel:`Regenerate` invalidates the previous link."
 msgstr "Faceți clic pe :guilabel:`Generează link de partajare` pentru a obține un :guilabel:`Partajează URL-ul` care poate fi trimis clienților. :guilabel:`Regenerează` invalidează linkul anterior."
 
-#: ../../content/applications/productivity/appointments.rst:130
+#: ../../content/applications/productivity/appointments.rst:133
 msgid "Pricing and payment"
 msgstr "Tarifare și plată"
 
-#: ../../content/applications/productivity/appointments.rst:132
+#: ../../content/applications/productivity/appointments.rst:135
 msgid "A type can be free, or priced with a :guilabel:`Pricing Mode`:"
 msgstr "Un tip poate fi gratuit sau cu preț, prin :guilabel:`Mod de tarifare`:"
 
-#: ../../content/applications/productivity/appointments.rst:134
+#: ../../content/applications/productivity/appointments.rst:137
 msgid ":guilabel:`Fixed`: the :guilabel:`Fixed Amount` is charged per booking;"
 msgstr ":guilabel:`Fix`: :guilabel:`Sumă fixă` este percepută pentru fiecare rezervare;"
 
-#: ../../content/applications/productivity/appointments.rst:135
+#: ../../content/applications/productivity/appointments.rst:138
 msgid ":guilabel:`Hourly`: the :guilabel:`Hourly Rate` is applied to the booked duration, rounded up to the :guilabel:`Billing Increment (min)`."
 msgstr ":guilabel:`Pe oră`: :guilabel:`Tarif orar` se aplică duratei rezervate, rotunjită în sus la :guilabel:`Increment de facturare (min)`."
 
-#: ../../content/applications/productivity/appointments.rst:138
+#: ../../content/applications/productivity/appointments.rst:141
 msgid "Enable :guilabel:`Payment Required` to make the payment part of the booking flow. :guilabel:`Allow Refund Until Hours` defines until when a cancellation is refundable."
 msgstr "Activați :guilabel:`Plată necesară` pentru a include plata în fluxul de rezervare. :guilabel:`Ore permise pentru rambursare` definește până când o anulare este rambursabilă."
 
-#: ../../content/applications/productivity/appointments.rst:144
+#: ../../content/applications/productivity/appointments.rst:147
 msgid "Bookings"
 msgstr "Rezervări"
 
-#: ../../content/applications/productivity/appointments.rst:146
+#: ../../content/applications/productivity/appointments.rst:149
 msgid ":menuselection:`Appointments --> Bookings` lists all bookings, in list or calendar view. A booking records:"
 msgstr ":menuselection:`Întâlniri --> Rezervări` listează toate rezervările, în vizualizare listă sau calendar. O rezervare înregistrează:"
 
-#: ../../content/applications/productivity/appointments.rst:149
+#: ../../content/applications/productivity/appointments.rst:152
 msgid "the :guilabel:`Appointment Type`, the :guilabel:`Providers`, and the :guilabel:`Resources`;"
 msgstr ":guilabel:`Tip de programare`, :guilabel:`Furnizori` și :guilabel:`Resurse`;"
 
-#: ../../content/applications/productivity/appointments.rst:150
+#: ../../content/applications/productivity/appointments.rst:153
 msgid "the :guilabel:`Customer`, or, for a public booking, the visitor's name, email, phone, and language;"
 msgstr ":guilabel:`Client` sau, pentru o rezervare publică, numele, e-mailul, telefonul și limba vizitatorului;"
 
-#: ../../content/applications/productivity/appointments.rst:152
+#: ../../content/applications/productivity/appointments.rst:155
 msgid "the start, the end, and the :guilabel:`Duration (min)`;"
 msgstr "începutul, sfârșitul și :guilabel:`Durată (min)`;"
 
-#: ../../content/applications/productivity/appointments.rst:153
+#: ../../content/applications/productivity/appointments.rst:156
 msgid "the :guilabel:`Status`: :guilabel:`Requested`, :guilabel:`Approved`, :guilabel:`Rejected`, or :guilabel:`Cancelled`;"
 msgstr ":guilabel:`Stare`: :guilabel:`Solicitat`, :guilabel:`Aprobat`, :guilabel:`Respins` sau :guilabel:`Anulat`;"
 
-#: ../../content/applications/productivity/appointments.rst:155
+#: ../../content/applications/productivity/appointments.rst:158
 msgid "the :guilabel:`Pricing` and the payment status (:guilabel:`Pending`, :guilabel:`Authorized`, :guilabel:`Paid`, :guilabel:`Refunded`, or :guilabel:`Failed`)."
 msgstr ":guilabel:`Prețuri` și starea plății (:guilabel:`În așteptare`, :guilabel:`Autorizat`, :guilabel:`Plătit`, :guilabel:`Returnat` sau :guilabel:`Eșuat`)."
 
-#: ../../content/applications/productivity/appointments.rst:158
+#: ../../content/applications/productivity/appointments.rst:161
 msgid "Use the buttons in the header to :guilabel:`Approve`, :guilabel:`Reject`, or :guilabel:`Cancel` a booking, and, after the appointment, to :guilabel:`Mark Show` or :guilabel:`Mark No-show`. :guilabel:`Force Approve` lets a manager approve a booking that is still waiting for other providers."
 msgstr "Folosiți butoanele din antet pentru a :guilabel:`Aprobă`, :guilabel:`Respinge` sau :guilabel:`Anulează` o rezervare și, după programare, pentru a :guilabel:`Marchează prezența` sau :guilabel:`Marchează neprezentarea`. :guilabel:`Aprobă forțat` permite unui manager să aprobe o rezervare care încă așteaptă alți furnizori."
 
-#: ../../content/applications/productivity/appointments.rst:163
+#: ../../content/applications/productivity/appointments.rst:166
 msgid "An approved booking creates the calendar event of its providers, and the customer receives the confirmation email with a link to their booking."
 msgstr "O rezervare aprobată creează evenimentul din calendar al furnizorilor săi, iar clientul primește e-mailul de confirmare cu un link către rezervarea sa."
 
-#: ../../content/applications/productivity/appointments.rst:177
+#: ../../content/applications/productivity/appointments.rst:180
 msgid "Export bookings"
 msgstr "Exportul rezervărilor"
 
-#: ../../content/applications/productivity/appointments.rst:179
+#: ../../content/applications/productivity/appointments.rst:182
 msgid "With the *eYssen Appointment (Reports & Export)* module (`appointment_reports`), appointment managers can download the bookings from the :guilabel:`Export` menu of the application:"
 msgstr "Cu modulul *eYssen Appointment (Reports & Export)* (`appointment_reports`), managerii de programări pot descărca rezervările din meniul :guilabel:`Exportă` al aplicației:"
 
-#: ../../content/applications/productivity/appointments.rst:182
+#: ../../content/applications/productivity/appointments.rst:185
 msgid ":menuselection:`Appointments --> Export --> Export Bookings (CSV, max 10,000)` downloads the `appointments.csv` file, with one row per booking: name, type, start, end, duration in minutes, customer (or the visitor's name for a public booking), amount, status, and attendance;"
 msgstr ":menuselection:`Întâlniri --> Exportă --> Exportă rezervări (CSV, max. 10.000)` descarcă fișierul `appointments.csv`, cu câte un rând pentru fiecare rezervare: nume, tip, început, sfârșit, durată în minute, client (sau numele vizitatorului pentru o rezervare publică), sumă, stare și prezență;"
 
-#: ../../content/applications/productivity/appointments.rst:185
+#: ../../content/applications/productivity/appointments.rst:188
 msgid ":menuselection:`Appointments --> Export --> Export Bookings (iCal, max 10,000)` downloads the `appointments.ics` calendar file, which can be imported in any calendar application. Each booking is an event titled with the appointment type and the booking name, with its location and description; approved bookings are marked as confirmed, the others as tentative."
 msgstr ":menuselection:`Întâlniri --> Exportă --> Exportă rezervări (iCal, max. 10.000)` descarcă fișierul de calendar `appointments.ics`, care poate fi importat în orice aplicație de calendar. Fiecare rezervare este un eveniment intitulat cu tipul de programare și numele rezervării, cu locația și descrierea sa; rezervările aprobate sunt marcate ca fiind confirmate, celelalte ca provizorii."
 
-#: ../../content/applications/productivity/appointments.rst:190
+#: ../../content/applications/productivity/appointments.rst:193
 msgid "Both files contain the 10,000 most recent bookings at most, of all statuses. The dates and times are expressed in UTC."
 msgstr "Ambele fișiere conțin cel mult cele mai recente 10.000 de rezervări, cu toate stările. Datele și orele sunt exprimate în UTC."
 
-#: ../../content/applications/productivity/appointments.rst:194
+#: ../../content/applications/productivity/appointments.rst:197
 msgid "The export can be narrowed by adding parameters to the address of the download, e.g., `/appointment/export/csv?state=approved&date_from=2026-01-01&date_to=2026-03-31`. The available parameters are `type_id` (the ID of an appointment type), `state` (`requested`, `approved`, `rejected`, or `cancelled`), `date_from`, and `date_to` (`YYYY-MM-DD`)."
 msgstr "Exportul poate fi restrâns prin adăugarea de parametri la adresa descărcării, de exemplu `/appointment/export/csv?state=approved&date_from=2026-01-01&date_to=2026-03-31`. Parametrii disponibili sunt `type_id` (ID-ul unui tip de programare), `state` (`requested`, `approved`, `rejected` sau `cancelled`), `date_from` și `date_to` (`YYYY-MM-DD`)."
 
-#: ../../content/applications/productivity/appointments.rst:200
+#: ../../content/applications/productivity/appointments.rst:203
 msgid "To install the module, enable :guilabel:`Reports` under :guilabel:`Appointment` in :menuselection:`Settings --> eYssen ERP`. The menu and the downloads are reserved for the users with the :guilabel:`Manager` access level of the Appointments app."
 msgstr "Pentru a instala modulul, activați :guilabel:`Rapoarte` sub :guilabel:`Întâlnire` în :menuselection:`Setări --> eYssen ERP`. Meniul și descărcările sunt rezervate utilizatorilor cu nivelul de acces :guilabel:`Manager` al aplicației Întâlniri."
 
-#: ../../content/applications/productivity/appointments.rst:207
+#: ../../content/applications/productivity/appointments.rst:210
 msgid "Provider unavailability"
 msgstr "Indisponibilitatea furnizorilor"
 
-#: ../../content/applications/productivity/appointments.rst:209
+#: ../../content/applications/productivity/appointments.rst:212
 msgid "Providers can be made unavailable for a period of time with an **appointment leave**, which has a :guilabel:`User`, a start and an end, a :guilabel:`Reason`, and a state (:guilabel:`Draft`, :guilabel:`Approved`, :guilabel:`Cancelled`). Only approved leaves block the slots."
 msgstr "Furnizorii pot fi făcuți indisponibili pentru o perioadă de timp printr-un **concediu de programare**, care are un :guilabel:`Utilizator`, un început și un sfârșit, un :guilabel:`Motiv` și o stare (:guilabel:`Ciornă`, :guilabel:`Aprobat`, :guilabel:`Anulat`). Doar concediile aprobate blochează intervalele."
 
-#: ../../content/applications/productivity/appointments.rst:214
+#: ../../content/applications/productivity/appointments.rst:217
 msgid "With the *Appointment (HR Holidays)* (``appointment_hr``) module, validated time off of the employees linked to the providers also blocks the corresponding slots, so time off does not have to be entered twice."
 msgstr "Cu modulul *Appointment (HR Holidays)* (``appointment_hr``), concediul validat al angajaților asociați furnizorilor blochează, de asemenea, intervalele corespunzătoare, astfel încât concediul nu trebuie introdus de două ori."
 
-#: ../../content/applications/productivity/appointments.rst:219
+#: ../../content/applications/productivity/appointments.rst:222
 msgid "Passes"
 msgstr "Permise"
 
-#: ../../content/applications/productivity/appointments.rst:221
+#: ../../content/applications/productivity/appointments.rst:224
 msgid "The *Appointment (Passes)* (``appointment_pass``) module sells packages of appointments. In :menuselection:`Appointments --> Passes --> Pass Products`, define a pass with a :guilabel:`Name`, a :guilabel:`Mode` (a number of :guilabel:`Occurrences` or a balance of minutes), the :guilabel:`Validity (days)`, and the :guilabel:`Price`."
 msgstr "Modulul *Appointment (Passes)* (``appointment_pass``) vinde pachete de programări. În :menuselection:`Întâlniri --> Permise --> Produse permis`, definiți un permis cu un :guilabel:`Nume`, un :guilabel:`Mod` (un număr de :guilabel:`Apariții` sau un sold de minute), :guilabel:`Valabilitate (zile)` și :guilabel:`Preț`."
 
-#: ../../content/applications/productivity/appointments.rst:226
+#: ../../content/applications/productivity/appointments.rst:229
 msgid ":menuselection:`Appointments --> Passes --> Pass Holders` lists the passes owned by customers, with their :guilabel:`Occurrences Remaining` or :guilabel:`Minutes Remaining` and the :guilabel:`Valid Until` date. When a customer with a valid pass books an appointment, the booking is redeemed against the pass instead of being paid."
 msgstr ":menuselection:`Întâlniri --> Permise --> Titulari de permise` listează permisele deținute de clienți, cu :guilabel:`Apariții rămase` sau :guilabel:`Minute rămase` și data :guilabel:`Valabil până la`. Când un client cu un permis valabil rezervă o programare, rezervarea este decontată din permis, în loc să fie plătită."
 
-#: ../../content/applications/productivity/appointments.rst:232
+#: ../../content/applications/productivity/appointments.rst:235
 msgid "Coupons and gift cards"
 msgstr "Cupoane și carduri cadou"
 
-#: ../../content/applications/productivity/appointments.rst:234
+#: ../../content/applications/productivity/appointments.rst:237
 msgid "The *Appointment (Payment)* (``appointment_payment``) module adds discounts to the booking flow:"
 msgstr "Modulul *Appointment (Payment)* (``appointment_payment``) adaugă reduceri în fluxul de rezervare:"
 
-#: ../../content/applications/productivity/appointments.rst:236
+#: ../../content/applications/productivity/appointments.rst:239
 msgid ":menuselection:`Appointments --> Configuration --> Payments & Discounts --> Coupons`: a coupon has a :guilabel:`Code`, a :guilabel:`Discount Type` (percentage or fixed amount), an :guilabel:`Amount`, a validity period, and a :guilabel:`Max Uses` limit (`0` = unlimited)."
 msgstr ":menuselection:`Întâlniri --> Configurare --> Plăți și reduceri --> Cupoane`: un cupon are un :guilabel:`Cod`, un :guilabel:`Tip reducere` (procent sau sumă fixă), o :guilabel:`Sumă`, o perioadă de valabilitate și o limită :guilabel:`Utilizări maxime` (`0` = nelimitat)."
 
-#: ../../content/applications/productivity/appointments.rst:239
+#: ../../content/applications/productivity/appointments.rst:242
 msgid ":menuselection:`Appointments --> Configuration --> Payments & Discounts --> Gift Cards`: a gift card has a :guilabel:`Code`, a :guilabel:`Balance`, and an expiry date. The balance is deducted from the amount due of the booking."
 msgstr ":menuselection:`Întâlniri --> Configurare --> Plăți și reduceri --> Carduri cadou`: un card cadou are un :guilabel:`Cod`, un :guilabel:`Sold` și o dată de expirare. Soldul este dedus din suma de plată a rezervării."
 
-#: ../../content/applications/productivity/appointments.rst:243
+#: ../../content/applications/productivity/appointments.rst:246
 msgid "The remaining :guilabel:`Amount Due` is then paid with one of the configured :doc:`payment providers <../finance/payment_providers>`."
 msgstr ":guilabel:`Valoare scadentă` rămasă este apoi plătită printr-unul dintre :doc:`furnizorii de plăți <../finance/payment_providers>` configurați."
 
-#: ../../content/applications/productivity/appointments.rst:247
+#: ../../content/applications/productivity/appointments.rst:250
 msgid "Other integrations"
 msgstr "Alte integrări"
 
-#: ../../content/applications/productivity/appointments.rst:249
+#: ../../content/applications/productivity/appointments.rst:252
 msgid "**Project**: with the *Appointment (Project Tasks)* (``appointment_project``) module, select a :guilabel:`Target Project` on the appointment type to create a task there when a booking is approved."
 msgstr "**Proiect**: cu modulul *Appointment (Project Tasks)* (``appointment_project``), selectați un :guilabel:`Proiect țintă` pe tipul de programare pentru a crea acolo o sarcină atunci când o rezervare este aprobată."
 
-#: ../../content/applications/productivity/appointments.rst:252
+#: ../../content/applications/productivity/appointments.rst:255
 msgid "**eLearning**: with the *Appointment (eLearning)* (``appointment_elearning``) module, select a :guilabel:`Course to Enroll` on the appointment type to enroll the customer in that course when the booking is approved."
 msgstr "**eLearning**: cu modulul *Appointment (eLearning)* (``appointment_elearning``), selectați un :guilabel:`Curs de înscriere` pe tipul de programare pentru a înscrie clientul la acel curs atunci când rezervarea este aprobată."
 
-#: ../../content/applications/productivity/appointments.rst:255
+#: ../../content/applications/productivity/appointments.rst:258
 msgid "**CRM**: see :doc:`appointments/create-opps`."
 msgstr "**CRM**: consultați :doc:`appointments/create-opps`."
 
@@ -6199,7 +6191,7 @@ msgstr "Apoi, în formularul regulii, faceți clic pe butonul :guilabel:`Ruleaz�
 msgid "Click the :icon:`fa-bars` :guilabel:`Records` smart button to :ref:`manage these records <data_cleaning/recycle>`."
 msgstr "Fă clic pe butonul inteligent :icon:`fa-bars` :guilabel:`Records` pentru a :ref:`gestiona aceste înregistrări <data_cleaning/recycle>`."
 
-#: ../../content/applications/productivity/discuss.rst:6 ../../content/applications/productivity/discuss/mailbox.rst:101
+#: ../../content/applications/productivity/discuss.rst:6 ../../content/applications/productivity/discuss/mailbox.rst:109
 msgid "Discuss"
 msgstr "Mesagerie"
 
@@ -7407,31 +7399,31 @@ msgstr ":guilabel:`Etichete`: propriile :ref:`etichete <mailbox/labels>` ale uti
 msgid "Each entry shows the number of unread messages. The middle pane lists the messages of the selected section, with their subject, author, and date; selecting one opens it in the preview pane on the right, where the message, its attachments, and the thread it belongs to are displayed, and where it can be answered directly."
 msgstr "Fiecare intrare afișează numărul de mesaje necitite. Panoul din mijloc listează mesajele secțiunii selectate, cu subiectul, autorul și data lor; selectarea unuia îl deschide în panoul de previzualizare din dreapta, unde sunt afișate mesajul, atașamentele sale și firul din care face parte și unde i se poate răspunde direct."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:59
+#: ../../content/applications/productivity/discuss/mailbox.rst:67
 msgid "Work with messages"
 msgstr "Lucrul cu mesajele"
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:68
+#: ../../content/applications/productivity/discuss/mailbox.rst:76
 msgid "The reply composer offers :guilabel:`Send as e-mail` to send the answer as an email instead of an internal message, and supports :guilabel:`CC` and :guilabel:`BCC` recipients."
 msgstr "Editorul de răspuns oferă :guilabel:`Trimite ca e-mail` pentru a trimite răspunsul ca e-mail, în loc de mesaj intern, și acceptă destinatari :guilabel:`Cc` și :guilabel:`BCC`."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:74
+#: ../../content/applications/productivity/discuss/mailbox.rst:82
 msgid "Labels"
 msgstr "Etichete"
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:84
+#: ../../content/applications/productivity/discuss/mailbox.rst:92
 msgid "Marks"
 msgstr "Marcaje"
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:92
+#: ../../content/applications/productivity/discuss/mailbox.rst:100
 msgid "Audit log"
 msgstr "Jurnal de audit"
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:121 ../../content/applications/productivity/discuss/team_communication.rst:121
+#: ../../content/applications/productivity/discuss/mailbox.rst:129 ../../content/applications/productivity/discuss/team_communication.rst:121
 msgid ":doc:`../discuss`"
 msgstr ":doc:`../discuss`"
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:122
+#: ../../content/applications/productivity/discuss/mailbox.rst:130
 msgid ":doc:`chatter`"
 msgstr ":doc:`chatter`"
 
@@ -9155,47 +9147,47 @@ msgstr "**eYssen Sign User**: poate folosi șabloane pentru a crea și a trimite
 msgid "**eYssen Sign Manager**: full access to all templates, requests, and configuration, including roles, field types, workflows, webhooks, and settings."
 msgstr "**eYssen Sign Manager**: acces complet la toate șabloanele, cererile și configurarea, inclusiv roluri, tipuri de câmpuri, fluxuri de lucru, webhook-uri și setări."
 
-#: ../../content/applications/productivity/sign.rst:997
+#: ../../content/applications/productivity/sign.rst:1000
 msgid "eYssen Sign implements multiple layers of security:"
 msgstr "eYssen Sign implementează mai multe straturi de securitate:"
 
-#: ../../content/applications/productivity/sign.rst:999
+#: ../../content/applications/productivity/sign.rst:1002
 msgid "**Role-based access**: the *eYssen Sign User* and *eYssen Sign Manager* groups control access levels. Users can only see requests they created, are assigned to sign, or are following."
 msgstr "**Acces bazat pe roluri**: grupurile *eYssen Sign User* și *eYssen Sign Manager* controlează nivelurile de acces. Utilizatorii pot vedea doar cererile pe care le-au creat, la care sunt desemnați să semneze sau pe care le urmăresc."
 
-#: ../../content/applications/productivity/sign.rst:1001
+#: ../../content/applications/productivity/sign.rst:1004
 msgid "**Record rules**: enforce row-level security so users cannot access requests belonging to others unless they are a participant."
 msgstr "**Reguli de înregistrare**: impun securitate la nivel de rând, astfel încât utilizatorii să nu poată accesa cererile aparținând altora, cu excepția cazului în care sunt participanți."
 
-#: ../../content/applications/productivity/sign.rst:1003
+#: ../../content/applications/productivity/sign.rst:1006
 msgid "**Rate limiting**: the shared signing endpoint implements rate limiting to prevent abuse."
 msgstr "**Limitarea ratei**: endpoint-ul de semnare partajat implementează limitarea ratei pentru a preveni abuzurile."
 
-#: ../../content/applications/productivity/sign.rst:1004
+#: ../../content/applications/productivity/sign.rst:1007
 msgid "**SSRF protection**: webhook URLs are validated to block requests to private or internal network addresses."
 msgstr "**Protecție SSRF**: URL-urile webhook sunt validate pentru a bloca cererile către adrese de rețea privată sau internă."
 
-#: ../../content/applications/productivity/sign.rst:1006
+#: ../../content/applications/productivity/sign.rst:1009
 msgid "**XSS protection**: chatter messages and user-supplied content are sanitized to prevent cross-site scripting attacks."
 msgstr "**Protecție XSS**: mesajele din chatter și conținutul furnizat de utilizatori sunt sanitizate pentru a preveni atacurile de tip cross-site scripting."
 
-#: ../../content/applications/productivity/sign.rst:1008
+#: ../../content/applications/productivity/sign.rst:1011
 msgid "**State machine enforcement**: terminal states (*Signed*, *Refused*, *Canceled*, *Expired*) cannot be reversed, preventing unauthorized state manipulation."
 msgstr "**Aplicarea mașinii de stări**: stările terminale (*Semnat*, *Refuzat*, *Anulat*, *Expirat*) nu pot fi inversate, prevenind manipularea neautorizată a stărilor."
 
-#: ../../content/applications/productivity/sign.rst:1014
+#: ../../content/applications/productivity/sign.rst:1017
 msgid "Digitally signed PDF reports"
 msgstr "Rapoarte PDF semnate digital"
 
-#: ../../content/applications/productivity/sign.rst:1016
+#: ../../content/applications/productivity/sign.rst:1019
 msgid "The *E-Sign* (``eyssen_esign``) module is a separate feature: instead of collecting handwritten signatures, it applies a **digital signature** to the PDF files Odoo generates, so that the recipient can verify that the document was issued by the company and has not been altered."
 msgstr "Modulul *E-Sign* (``eyssen_esign``) este o funcționalitate separată: în loc să colecteze semnături olografe, aplică o **semnătură digitală** fișierelor PDF generate de Odoo, astfel încât destinatarul să poată verifica faptul că documentul a fost emis de companie și nu a fost modificat."
 
-#: ../../content/applications/productivity/sign.rst:1020
+#: ../../content/applications/productivity/sign.rst:1023
 msgid "To enable it for a report, activate the :ref:`developer mode <developer-mode>`, go to :menuselection:`Settings --> Technical --> Reports`, open the report (e.g., the customer invoice), and enable :guilabel:`E-sign report`. From then on, every PDF generated from that report is signed before it is downloaded, printed, or sent."
 msgstr "Pentru a-l activa pentru un raport, activați :ref:`modul dezvoltator <developer-mode>`, accesați :menuselection:`Setări --> Tehnic --> Rapoarte`, deschideți raportul (de exemplu, factura client) și activați :guilabel:`Raport e-semnătură`. Din acel moment, fiecare PDF generat din acel raport este semnat înainte de a fi descărcat, tipărit sau trimis."
 
-#: ../../content/applications/productivity/sign.rst:1026
+#: ../../content/applications/productivity/sign.rst:1029
 msgid "The signature is applied by the eYssen signing service, so the database must be able to reach it. Each signed report is recorded in the technical logs."
 msgstr "Semnătura este aplicată de serviciul de semnare eYssen, deci baza de date trebuie să îl poată accesa. Fiecare raport semnat este înregistrat în jurnalele tehnice."
 
@@ -10295,71 +10287,67 @@ msgstr "Această pagină este o prezentare generală pentru administratori: de c
 msgid "The three layers"
 msgstr "Cele trei straturi"
 
-#: ../../content/applications/productivity/ai/feature_access.rst:12
-msgid "Groups. :guilabel:`AI: User` lets a person use the assistant and the one-click features. :guilabel:`AI: Administrator` lets a person configure providers, policies, agents and sources. Both are set on the user form under the AI category."
-msgstr "Grupuri. :guilabel:`AI: Utilizator` permite unei persoane să folosească asistentul și funcțiile cu un singur clic. :guilabel:`AI: Administrator` permite configurarea furnizorilor, politicilor, agenților și surselor. Ambele se setează pe formularul utilizatorului, la categoria AI."
-
-#: ../../content/applications/productivity/ai/feature_access.rst:16
+#: ../../content/applications/productivity/ai/feature_access.rst:19
 msgid "Capabilities. Master switches under :menuselection:`AI --> Configuration --> Behavior --> Capabilities` decide which classes of tools exist at all: :guilabel:`Ask (Q&A)`, :guilabel:`Read data`, :guilabel:`Navigate UI`, :guilabel:`Write data`, :guilabel:`Delete data`, :guilabel:`Web access`, :guilabel:`MCP tools`, :guilabel:`Business actions`, :guilabel:`Customize UI & schema` and :guilabel:`Guided system setup`. Write, delete, web, MCP, actions and customization are off after installation. A capability can be limited to groups."
 msgstr "Capabilități. Comutatoarele generale din :menuselection:`AI --> Configurare --> Comportament --> Capabilități` decid ce clase de instrumente există: :guilabel:`Întrebare (Q&A)`, :guilabel:`Citește datele`, :guilabel:`Navigare în interfață`, :guilabel:`Scrie date`, :guilabel:`Șterge date`, :guilabel:`Acces web`, :guilabel:`Instrumente MCP`, :guilabel:`Acțiuni de business`, :guilabel:`Personalizează interfața și schema` și :guilabel:`Configurare ghidată a sistemului`. Scrierea, ștergerea, web-ul, MCP, acțiunile și personalizarea sunt dezactivate după instalare. O capabilitate poate fi limitată la grupuri."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:24
+#: ../../content/applications/productivity/ai/feature_access.rst:27
 msgid "Access rules. Under :menuselection:`AI --> Configuration --> Security --> Access Rules`, per-model and per-field allow and deny rules sit on top of Odoo's own rights. By default reading is allowed and creating, writing and deleting are denied. See :doc:`access_policy`."
 msgstr "Reguli de acces. În :menuselection:`AI --> Configurare --> Securitate --> Reguli de acces`, regulile de permitere și refuz pe model și pe câmp se suprapun peste drepturile proprii Odoo. Implicit citirea este permisă, iar crearea, scrierea și ștergerea sunt refuzate. Vezi :doc:`access_policy`."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:30
+#: ../../content/applications/productivity/ai/feature_access.rst:33
 msgid "What each feature needs"
 msgstr "De ce are nevoie fiecare funcție"
 
-#: ../../content/applications/productivity/ai/feature_access.rst:32
+#: ../../content/applications/productivity/ai/feature_access.rst:35
 msgid "AI panel, writing assistant, AI search, command palette, dictation: :guilabel:`AI: User`, a chat model, the :guilabel:`Ask (Q&A)` capability. The assistant sees record data only if :guilabel:`Read data` and the access rules allow reading that model for you."
 msgstr "Panou AI, asistent de scriere, căutare AI, paleta de comenzi, dictare: :guilabel:`AI: Utilizator`, un model de chat, capabilitatea :guilabel:`Întrebare (Q&A)`. Asistentul vede date din înregistrări doar dacă :guilabel:`Citește datele` și regulile de acces permit citirea acelui model pentru dvs."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:36
+#: ../../content/applications/productivity/ai/feature_access.rst:39
 msgid "Changes made by the assistant in chat: :guilabel:`Write data` or :guilabel:`Delete data`, plus an allow rule for the model and fields, plus the write mode. Keep confirmation on."
 msgstr "Modificările făcute de asistent în chat: :guilabel:`Scrie date` sau :guilabel:`Șterge date`, plus o regulă de permitere pentru model și câmpuri, plus modul de scriere. Păstrați confirmarea activată."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:39
+#: ../../content/applications/productivity/ai/feature_access.rst:42
 msgid "One-click buttons in apps (assign a lead, describe a product, draft timesheets, file a document): the click is your decision, so they do not need the write capability, but they read data through the same access rules. If the AI is not allowed to read the model, you get a clear message instead of a result."
 msgstr "Butoane cu un singur clic în aplicații (atribuirea unei piste, descrierea unui produs, ciorna fișelor de pontaj, arhivarea unui document): clicul este decizia dvs., deci nu necesită capabilitatea de scriere, dar citesc datele prin aceleași reguli de acces. Dacă AI nu are voie să citească modelul, primiți un mesaj clar în loc de un rezultat."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:44
+#: ../../content/applications/productivity/ai/feature_access.rst:47
 msgid "AI fields and AI server actions: the user chosen in :guilabel:`Acts as` (or the agent task's agent user). See :doc:`fields_and_automation`."
 msgstr "Câmpuri AI și acțiuni de server AI: utilizatorul ales în :guilabel:`Acționează ca` (sau utilizatorul agent al sarcinii de agent). Vezi :doc:`fields_and_automation`."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:46
+#: ../../content/applications/productivity/ai/feature_access.rst:49
 msgid "Knowledge sources: sources are managed by AI administrators; each person only gets excerpts from sources and records they may read themselves (:doc:`knowledge_sources`)."
 msgstr "Surse de cunoștințe: sursele sunt gestionate de administratorii AI; fiecare persoană primește doar extrase din surse și înregistrări pe care le poate citi ea însăși (:doc:`knowledge_sources`)."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:49
+#: ../../content/applications/productivity/ai/feature_access.rst:52
 msgid "MCP server: internal users in :guilabel:`AI: User`; only an allow-list of tools; changes always wait for your confirmation (:doc:`mcp_server`)."
 msgstr "Server MCP: utilizatori interni din :guilabel:`AI: Utilizator`; doar o listă permisă de instrumente; modificările așteaptă întotdeauna confirmarea dvs. (:doc:`mcp_server`)."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:51
+#: ../../content/applications/productivity/ai/feature_access.rst:54
 msgid "Live chat agent: a dedicated service user that can only ask, read the data sources you list and hand over; it gets no write rights beyond creating a lead, if you turn that on (:doc:`livechat`)."
 msgstr "Agent de chat live: un utilizator de serviciu dedicat care poate doar să întrebe, să citească sursele de date pe care le listați și să predea; nu primește drepturi de scriere dincolo de crearea unei piste, dacă activați această opțiune (:doc:`livechat`)."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:54
+#: ../../content/applications/productivity/ai/feature_access.rst:57
 msgid "Website builder tools: :guilabel:`Customize UI & schema` and the website designer group; every change is a confirmation card and can be undone (:doc:`website`). Importing a website also needs the Settings administrator right (:doc:`website/import`)."
 msgstr "Instrumentele constructorului de site: :guilabel:`Personalizează interfața și schema` și grupul de designer de site; fiecare modificare este un card de confirmare și poate fi anulată (:doc:`website`). Importul unui site necesită în plus dreptul de administrator al Setărilor (:doc:`website/import`)."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:58
+#: ../../content/applications/productivity/ai/feature_access.rst:61
 msgid "AI triage of project tasks: reviewer in :guilabel:`AI: User`, the :guilabel:`Write data` capability and an allow rule for writing the task fields it changes (:doc:`project_sla`)."
 msgstr "Trierea AI a sarcinilor de proiect: revizor în :guilabel:`AI: Utilizator`, capabilitatea :guilabel:`Scrie date` și o regulă de permitere pentru scrierea câmpurilor de sarcină pe care le modifică (:doc:`project_sla`)."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:63
+#: ../../content/applications/productivity/ai/feature_access.rst:66
 msgid "Limits and traces"
 msgstr "Limite și urme"
 
-#: ../../content/applications/productivity/ai/feature_access.rst:65
+#: ../../content/applications/productivity/ai/feature_access.rst:68
 msgid "Rate and cost limits per person and per day are under :menuselection:`AI --> Configuration --> Settings` (see :doc:`configuration`). Repeated policy violations earn strikes and a temporary ban."
 msgstr "Limitele de frecvență și de cost pe persoană și pe zi sunt în :menuselection:`AI --> Configurare --> Setări` (vezi :doc:`configuration`). Încălcările repetate ale politicii aduc avertismente și o interdicție temporară."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:68
+#: ../../content/applications/productivity/ai/feature_access.rst:71
 msgid "Every model call is written to the AI log and every applied change to the change log, both under :menuselection:`AI --> Monitoring --> Logs` and :menuselection:`AI --> Monitoring --> Mutation Logs` (see :doc:`monitoring`)."
 msgstr "Fiecare apel la model este scris în jurnalul AI, iar fiecare modificare aplicată în jurnalul de modificări, în :menuselection:`AI --> Monitorizare --> Jurnale` și :menuselection:`AI --> Monitorizare --> Jurnale de modificări` (vezi :doc:`monitoring`)."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:73
+#: ../../content/applications/productivity/ai/feature_access.rst:76
 msgid "Roll out in steps: start with the assistant and the writing features for a pilot group, add knowledge sources, then enable one write path at a time and read the logs for a couple of weeks before widening it."
 msgstr "Implementați pe etape: începeți cu asistentul și funcțiile de scriere pentru un grup pilot, adăugați surse de cunoștințe, apoi activați câte o cale de scriere pe rând și citiți jurnalele câteva săptămâni înainte de extindere."
 
@@ -10555,23 +10543,23 @@ msgstr "Deschideți un dosar și uitați-vă la grupul :guilabel:`Arhivare AI`. 
 msgid "Open :menuselection:`Documents --> AI filing` to see the proposals (the filter :guilabel:`To decide` is on by default), with the filters :guilabel:`Applied`, :guilabel:`Failed` and :guilabel:`Applied automatically`. A failed proposal can be retried with :guilabel:`Try again`. When a proposal is applied, the previous folder and tags are kept on it, and a note in the document chatter says who confirmed it, or that it was filed automatically."
 msgstr "Deschideți :menuselection:`Documente --> Arhivare AI` pentru a vedea propunerile (filtrul :guilabel:`De decis` este activat implicit), cu filtrele :guilabel:`Aplicat`, :guilabel:`Eșuat` și :guilabel:`Aplicată automat`. O propunere eșuată poate fi reîncercată cu :guilabel:`Încearcă din nou`. Când o propunere este aplicată, dosarul și etichetele anterioare sunt păstrate pe ea, iar o notă din chatter-ul documentului spune cine a confirmat-o sau că a fost arhivată automat."
 
-#: ../../content/applications/productivity/ai/knowledge_documents.rst:146
+#: ../../content/applications/productivity/ai/knowledge_documents.rst:152
 msgid "The AI reads the first part of a document's text only when the AI read policy allows documents, or when the folder has AI filing turned on, and never when an explicit AI deny rule applies to you. Filing runs with the uploader's AI rights, so uploads made by technical users, such as the mail gateway, usually fail with a recorded error."
 msgstr "AI citește prima parte a textului unui document doar când politica de citire AI permite documentele sau când dosarul are arhivarea AI activată, și niciodată când vi se aplică o regulă explicită de refuz AI. Arhivarea rulează cu drepturile AI ale celui care a încărcat fișierul, deci încărcările făcute de utilizatori tehnici, cum ar fi gateway-ul de e-mail, eșuează de obicei cu o eroare înregistrată."
 
-#: ../../content/applications/productivity/ai/knowledge_documents.rst:153
+#: ../../content/applications/productivity/ai/knowledge_documents.rst:159
 msgid "Files in cloud storage"
 msgstr "Fișiere din stocarea în cloud"
 
-#: ../../content/applications/productivity/ai/knowledge_documents.rst:155
+#: ../../content/applications/productivity/ai/knowledge_documents.rst:161
 msgid "With AI Cloud Storage installed, files that are stored with the cloud storage provider can be indexed like local files, wherever the knowledge sources read attachments: file sources, record sources, document folders and AI filing. The server downloads the file through the signed download link of the configured provider."
 msgstr "Cu AI Cloud Storage instalat, fișierele stocate la furnizorul de stocare în cloud pot fi indexate ca fișierele locale, oriunde sursele de cunoștințe citesc atașamente: surse de fișiere, surse de înregistrări, dosare de documente și arhivarea AI. Serverul descarcă fișierul prin linkul de descărcare semnat al furnizorului configurat."
 
-#: ../../content/applications/productivity/ai/knowledge_documents.rst:161
+#: ../../content/applications/productivity/ai/knowledge_documents.rst:167
 msgid "Only secure (https) links are followed and redirects are not. A file larger than 25 MB by default (100 MB at most) is skipped, and each file has a time budget, so a failed or too large download skips that file only."
 msgstr "Sunt urmate doar linkuri securizate (https), iar redirecționările nu sunt urmate. Un fișier mai mare de 25 MB implicit (cel mult 100 MB) este omis, iar fiecare fișier are un buget de timp, deci o descărcare eșuată sau prea mare omite doar acel fișier."
 
-#: ../../content/applications/productivity/ai/knowledge_documents.rst:164
+#: ../../content/applications/productivity/ai/knowledge_documents.rst:170
 msgid "Cloud files are downloaded completely every time the source is indexed again; there is no local cache. If cloud storage is not configured, the source fails with a clear message."
 msgstr "Fișierele din cloud sunt descărcate complet de fiecare dată când sursa este reindexată; nu există cache local. Dacă stocarea în cloud nu este configurată, sursa eșuează cu un mesaj clar."
 
@@ -11186,10 +11174,6 @@ msgstr "Configurare"
 #: ../../content/applications/productivity/ai/project_sla.rst:44
 msgid "Open the project form and find the setting :guilabel:`AI triage` in the AI block. Choose :guilabel:`Off`, :guilabel:`Propose for review` or :guilabel:`Apply automatically`."
 msgstr "Deschideți formularul proiectului și găsiți setarea :guilabel:`Triere AI` în blocul AI. Alegeți :guilabel:`Dezactivat`, :guilabel:`Propune pentru revizuire` sau :guilabel:`Aplică automat`."
-
-#: ../../content/applications/productivity/ai/project_sla.rst:47
-msgid "Choose the :guilabel:`Triage reviewer` (by default the project manager). The reviewer must be an AI user, and the project cannot be saved with triage on otherwise."
-msgstr "Alegeți :guilabel:`Revizor de triere` (implicit, managerul de proiect). Revizorul trebuie să fie utilizator AI, altfel proiectul nu poate fi salvat cu trierea activată."
 
 #: ../../content/applications/productivity/ai/project_sla.rst:50
 msgid "Optionally list the tags that stand for ticket types in :guilabel:`Ticket types`, for example Bug and Question."
@@ -12079,59 +12063,59 @@ msgstr "Fila :guilabel:`Găsire produse` afișează și starea hărții site-ulu
 msgid "When the website has no better address, a page address built from the brand, the model and the size of the product (without the internal reference) is also tried. Candidate pages are downloaded politely, within the limits of the website, and the page's identity is compared with your product. A page of the same brand but of another model is dropped. A page with the **same GTIN** is confirmed at once (if :guilabel:`Confirm Matches with the Same GTIN` is on). A page with the same manufacturer part number and brand, or one the AI judges to be the same product (also checking the model, variant and pack size, which sets :guilabel:`Units per Listing`), is **proposed**: it becomes a listing :guilabel:`To Review`."
 msgstr "Când site-ul nu are o adresă mai bună, se încearcă și o adresă de pagină construită din marca, modelul și dimensiunea produsului (fără referința internă). Paginile candidate sunt descărcate politicos, în limitele site-ului, iar identitatea paginii este comparată cu produsul dvs. O pagină de aceeași marcă, dar de alt model, este eliminată. O pagină cu **același GTIN** este confirmată imediat (dacă :guilabel:`Confirmă potrivirile cu același GTIN` este activată). O pagină cu același număr de piesă al producătorului și aceeași marcă, sau una pe care AI o consideră același produs (verificând și modelul, varianta și dimensiunea ambalajului, ceea ce stabilește :guilabel:`Unități per listare`), este **propusă**: devine o listare :guilabel:`De verificat`."
 
-#: ../../content/applications/productivity/ai/configuration.rst:89
+#: ../../content/applications/productivity/ai/configuration.rst:94
 msgid ":guilabel:`Embedding Model` — turns text into vectors, to pick the skills a message needs, to recall memories and to search knowledge sources. Empty: the :guilabel:`AI Model` is used, when it can create embeddings (the ``eyssen/auto`` model of the eYssen AI Gate can). Otherwise there are no embeddings, and skills and memories match on words only; choose an embedding model then (recommended: the eYssen AI Gate). Nothing is picked automatically. A line under the field states what is in use and who bills it. :guilabel:`Embedding Dimensions` (0 is the model's own size), :guilabel:`Texts per Embedding Request` and :guilabel:`Embedding Requests per Minute` tune the indexing."
 msgstr ":guilabel:`Model de încorporare` — transformă textul în vectori, pentru a alege abilitățile de care are nevoie un mesaj, pentru a-și aminti amintirile și pentru a căuta în sursele de cunoștințe. Gol: se folosește :guilabel:`Model AI`, dacă poate crea încorporări (modelul ``eyssen/auto`` al eYssen AI Gate poate). În caz contrar nu există încorporări, iar abilitățile și amintirile se potrivesc numai după cuvinte; alegeți atunci un model de încorporare (recomandat: eYssen AI Gate). Nu se alege nimic automat. Un rând sub câmp spune ce este folosit și cine facturează. :guilabel:`Dimensiunile încorporării` (0 este dimensiunea proprie a modelului), :guilabel:`Texte per cerere de încorporare` și :guilabel:`Cereri de încorporare pe minut` reglează indexarea."
 
-#: ../../content/applications/productivity/ai/configuration.rst:99
+#: ../../content/applications/productivity/ai/configuration.rst:104
 msgid ":guilabel:`Image Model` — empty means the :guilabel:`AI Model`, when it can make images. If not, image generation is unavailable and the image buttons are hidden. A line under the field says what makes the images and who bills them."
 msgstr ":guilabel:`Model de imagine` — gol înseamnă :guilabel:`Model AI`, dacă poate crea imagini. Dacă nu, generarea de imagini nu este disponibilă, iar butoanele pentru imagini sunt ascunse. Un rând sub câmp spune ce creează imaginile și cine facturează."
 
-#: ../../content/applications/productivity/ai/configuration.rst:102
+#: ../../content/applications/productivity/ai/configuration.rst:107
 msgid ":guilabel:`External image/video tools in the chat` — off by default. When on, the tools of the MCP servers flagged as an external image or video service are offered to the chat and the agents; they bill your own account at that service. The image buttons always use the :guilabel:`Image Model`."
 msgstr ":guilabel:`Unelte externe de imagine/video în chat` — dezactivat implicit. Când este activat, instrumentele serverelor MCP marcate ca serviciu extern de imagini sau video sunt oferite chatului și agenților; ele facturează contul dvs. propriu la acel serviciu. Butoanele pentru imagini folosesc întotdeauna :guilabel:`Model de imagine`."
 
-#: ../../content/applications/productivity/ai/configuration.rst:106
+#: ../../content/applications/productivity/ai/configuration.rst:111
 msgid ":guilabel:`Compact conversations longer than (characters)` (200000) and :guilabel:`Latest turns kept in full when compacting` (4) — when the history of a conversation grows past the size, the older part is summarised once, and the newest turns are never summarised."
 msgstr ":guilabel:`Compactează conversațiile mai lungi de (caractere)` (200000) și :guilabel:`Ultimele runde păstrate integral la compactare` (4) — când istoricul unei conversații depășește această dimensiune, partea mai veche este rezumată o singură dată, iar cele mai recente runde nu sunt rezumate niciodată."
 
-#: ../../content/applications/productivity/ai/configuration.rst:114
+#: ../../content/applications/productivity/ai/configuration.rst:119
 msgid "AI Search"
 msgstr "AI Search"
 
-#: ../../content/applications/productivity/ai/configuration.rst:116
+#: ../../content/applications/productivity/ai/configuration.rst:121
 msgid ":guilabel:`AI Search Model` — answers the AI search of the search bar (see :doc:`search_and_commands`). Empty: the :guilabel:`AI Model`. A fast, cheap model is enough."
 msgstr ":guilabel:`Model pentru căutarea AI` — răspunde la căutarea AI din bara de căutare (vezi :doc:`search_and_commands`). Gol: :guilabel:`Model AI`. Un model rapid și ieftin este suficient."
 
-#: ../../content/applications/productivity/ai/configuration.rst:119
+#: ../../content/applications/productivity/ai/configuration.rst:124
 msgid ":guilabel:`AI Search Index` — the lists whose records are indexed (text and embedding) so that the search can pick the records closest to a request when more are on screen than the AI reads. It needs an embedding model; new and changed records are indexed in the background, and a line shows how many are indexed. The text of sensitive fields and of fields hidden by an AI access rule is not indexed."
 msgstr ":guilabel:`Index pentru căutarea AI` — listele ale căror înregistrări sunt indexate (text și încorporare), astfel încât căutarea să poată alege înregistrările cele mai apropiate de o cerere atunci când pe ecran sunt mai multe decât citește AI. Necesită un model de încorporare; înregistrările noi și modificate sunt indexate în fundal, iar un rând arată câte sunt indexate. Textul câmpurilor sensibile și al câmpurilor ascunse de o regulă de acces AI nu este indexat."
 
-#: ../../content/applications/productivity/ai/configuration.rst:180
+#: ../../content/applications/productivity/ai/configuration.rst:185
 msgid "By default the documents accepted are PDF, text, XML (UBL and CII e-invoices) and Office files. In a conversation, the documents of the current message are read first within the budget of original documents per request, and the history gets what is left."
 msgstr "Implicit, documentele acceptate sunt PDF, text, XML (facturi electronice UBL și CII) și fișiere Office. Într-o conversație, documentele mesajului curent sunt citite primele, în limita bugetului de documente originale pe cerere, iar istoricul primește ce rămâne."
 
-#: ../../content/applications/productivity/ai/configuration.rst:327
+#: ../../content/applications/productivity/ai/configuration.rst:332
 msgid "Configure search/fetch backends (factory rows may ship for common engines). Assign them in Settings as search/fetch backends. The supported types are:"
 msgstr "Configurați backend-urile de căutare/descărcare (pot exista rânduri din fabrică pentru motoarele obișnuite). Atribuiți-le în Setări ca backend-uri de căutare/descărcare. Tipurile acceptate sunt:"
 
-#: ../../content/applications/productivity/ai/configuration.rst:330
+#: ../../content/applications/productivity/ai/configuration.rst:335
 msgid ":guilabel:`eYssen AI Gate`: searches the web with your eYssen AI API key; each search is charged to your eYssen AI balance and its cost is recorded in the AI log. Leave the :guilabel:`API Key` empty to use the key of the eYssen AI Gate provider. A record exists after installation and is only used once you choose it as the :guilabel:`Web Search Backend`. It searches only, it cannot read a page."
 msgstr ":guilabel:`eYssen AI Gate`: caută pe web cu cheia dvs. API eYssen AI; fiecare căutare este taxată din soldul dvs. eYssen AI, iar costul ei este înregistrat în jurnalul AI. Lăsați :guilabel:`Cheie API` gol pentru a folosi cheia furnizorului eYssen AI Gate. După instalare există o înregistrare, care este folosită doar după ce o alegeți ca :guilabel:`Backend căutare web`. Doar caută, nu poate citi o pagină."
 
-#: ../../content/applications/productivity/ai/configuration.rst:335
+#: ../../content/applications/productivity/ai/configuration.rst:340
 msgid ":guilabel:`Tavily`, :guilabel:`Brave Search` and :guilabel:`Firecrawl`."
 msgstr ":guilabel:`Tavily`, :guilabel:`Brave Search` și :guilabel:`Firecrawl`."
 
-#: ../../content/applications/productivity/ai/configuration.rst:336
+#: ../../content/applications/productivity/ai/configuration.rst:341
 msgid ":guilabel:`Perplexity (page reading)`: reads a page whose address is already known, and cannot search. It always reads the page live, and gets through many protections that stop the direct download. It is also offered to the competitor prices feature (see :doc:`competitor_prices`)."
 msgstr ":guilabel:`Perplexity (citire pagini)`: citește o pagină a cărei adresă este deja cunoscută și nu poate căuta. Citește întotdeauna pagina în direct și trece de multe protecții care opresc descărcarea directă. Este oferit și funcției de prețuri ale concurenței (vezi :doc:`competitor_prices`)."
 
-#: ../../content/applications/productivity/ai/configuration.rst:340
+#: ../../content/applications/productivity/ai/configuration.rst:345
 msgid ":guilabel:`Direct (no API key, static HTML only)`: downloads the page itself."
 msgstr ":guilabel:`Direct (fără cheie API, doar HTML static)`: descarcă singur pagina."
 
-#: ../../content/applications/productivity/ai/configuration.rst:342
+#: ../../content/applications/productivity/ai/configuration.rst:347
 msgid "Each backend shows its :guilabel:`Capabilities`: whether it can search, can fetch a page, and renders JavaScript."
 msgstr "Fiecare backend își arată :guilabel:`Capabilități`: dacă poate căuta, dacă poate descărca o pagină și dacă execută JavaScript."
 
@@ -12651,7 +12635,7 @@ msgstr "**AI scrie date, nu cod.** Oferă texte, legături, imagini și opțiuni
 msgid "**Website code goes through a card.** The custom code of the head and the footer, ``robots.txt``, the CDN address and its filters, and the HTML that may hold code (mega menus, blog posts, product and category descriptions) can only be changed with the :guilabel:`Website code` capability, which is off by default and open to website designers. The AI then proposes the change as a card in the AI panel, with the new value and its differences, and a person applies it (see :doc:`../runtime_development`). The AI tab of the website editor does not offer these tools, and the switch of the CDN itself is only changed by hand."
 msgstr "**Codul site-ului trece printr-un card.** Codul personalizat din antet și din subsol, ``robots.txt``, adresa CDN și filtrele ei, precum și HTML-ul care poate conține cod (meniuri extinse, articole de blog, descrieri de produse și de categorii) pot fi modificate numai cu capacitatea :guilabel:`Cod site web`, care este dezactivată implicit și deschisă designerilor de site. AI propune atunci modificarea ca un card în panoul AI, cu valoarea nouă și diferențele ei, iar o persoană o aplică (vezi :doc:`../runtime_development`). Fila AI a editorului de site nu oferă aceste instrumente, iar comutatorul CDN-ului în sine se modifică numai manual."
 
-#: ../../content/applications/productivity/appointments.rst:101
+#: ../../content/applications/productivity/appointments.rst:104
 msgid "In the :guilabel:`Notifications` tab, select the email template used for each step: :guilabel:`Email on Request`, :guilabel:`Email on Confirm`, :guilabel:`Email on Reject`, :guilabel:`Email on Cancel`, :guilabel:`Email on Approval Request`, and :guilabel:`Email on Waitlist Offer`. An :guilabel:`Additional email message` is appended to these emails. The emails sent for a booking are kept in the chatter of that booking, so the team can see what the customer received."
 msgstr "În fila :guilabel:`Notificări`, selectați șablonul de e-mail folosit pentru fiecare pas: :guilabel:`E-mail la solicitare`, :guilabel:`E-mail la confirmare`, :guilabel:`E-mail la respingere`, :guilabel:`E-mail la anulare`, :guilabel:`E-mail la solicitarea de aprobare` și :guilabel:`E-mail la oferta din lista de așteptare`. Un :guilabel:`Mesaj e-mail suplimentar` este adăugat la aceste e-mailuri. E-mailurile trimise pentru o rezervare sunt păstrate în chatterul acelei rezervări, astfel încât echipa să vadă ce a primit clientul."
 
@@ -12675,39 +12659,39 @@ msgstr "Notificările din Inbox afișează și linia destinatarilor, subtipul me
 msgid "The list loads the next page of messages automatically when it is scrolled to the bottom, and new messages that arrive in the inbox appear without refreshing the page."
 msgstr "Lista încarcă automat următoarea pagină de mesaje când este derulată până jos, iar mesajele noi care sosesc în inbox apar fără a reîncărca pagina."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:49
+#: ../../content/applications/productivity/discuss/mailbox.rst:57
 msgid "Display order"
 msgstr "Ordinea de afișare"
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:51
+#: ../../content/applications/productivity/discuss/mailbox.rst:59
 msgid "By default the list is sorted with the newest message first. The sort button above the list opens a menu, similar to the :guilabel:`Sort by` menu of macOS Mail, to order the messages by :guilabel:`Attachments`, :guilabel:`Date`, :guilabel:`Send Later`, :guilabel:`Flags`, :guilabel:`From`, :guilabel:`Size`, :guilabel:`Subject`, :guilabel:`To`, or :guilabel:`Unread`. The same menu switches between the oldest and the newest message first. Two buttons next to it switch the list between a chronological list and a list threaded by record."
 msgstr "Implicit, lista este sortată cu cel mai nou mesaj primul. Butonul de sortare de deasupra listei deschide un meniu, asemănător meniului :guilabel:`Sortare` din macOS Mail, pentru a ordona mesajele după :guilabel:`Atașamente`, :guilabel:`Dată`, :guilabel:`Trimite mai târziu`, :guilabel:`Marcaje`, :guilabel:`De la`, :guilabel:`Dimensiune`, :guilabel:`Subiect`, :guilabel:`Către` sau :guilabel:`Necitit`. Același meniu comută între cel mai vechi și cel mai nou mesaj primul. Două butoane de lângă el comută lista între o listă cronologică și o listă grupată pe înregistrări."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:61
+#: ../../content/applications/productivity/discuss/mailbox.rst:69
 msgid "From the message list, several messages can be selected to act on them at once with the bulk toolbar: mark them as read or unread, apply a label, flag them with a mark, archive them, or delete them. Moving messages to another record is reserved to users with the :guilabel:`Settings` access right. Deletion is a soft delete: the message is hidden but kept, together with who deleted it and when. When a document or a channel is deleted, its messages are not lost: they stay available under :guilabel:`Lost messages` for the :guilabel:`Settings` users."
 msgstr "Din lista de mesaje se pot selecta mai multe mesaje pentru a acționa asupra lor deodată cu bara de instrumente în masă: marcați-le ca citite sau necitite, aplicați o etichetă, marcați-le cu un semn, arhivați-le sau ștergeți-le. Mutarea mesajelor la altă înregistrare este rezervată utilizatorilor cu dreptul de acces :guilabel:`Setări`. Ștergerea este una ușoară: mesajul este ascuns, dar păstrat, împreună cu cine l-a șters și când. Când un document sau un canal este șters, mesajele lui nu se pierd: rămân disponibile la :guilabel:`Mesaje pierdute` pentru utilizatorii :guilabel:`Setări`."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:76
+#: ../../content/applications/productivity/discuss/mailbox.rst:84
 msgid "Labels classify messages across records. Labels are personal: every user creates, edits, and sees only their own labels, in :menuselection:`Mailbox --> Mailbox Settings --> Labels`. Each label has a :guilabel:`Name`, a color, an optional :guilabel:`Description`, a :guilabel:`Sequence`, and, in a multi-company database, a :guilabel:`Company`. The list also shows the number of messages carrying the label."
 msgstr "Etichetele clasifică mesajele pe mai multe înregistrări. Etichetele sunt personale: fiecare utilizator își creează, editează și vede numai propriile etichete, în :menuselection:`Mailbox --> Setările casetei poștale --> Etichete`. Fiecare etichetă are un :guilabel:`Nume`, o culoare, o :guilabel:`Descriere` opțională, o :guilabel:`Secvență` și, într-o bază de date cu mai multe companii, o :guilabel:`Companie`. Lista arată și numărul de mesaje care poartă eticheta."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:86
+#: ../../content/applications/productivity/discuss/mailbox.rst:94
 msgid "Marks are personal flags, similar to the flags of an email client. Users with the :guilabel:`Settings` access right manage the available marks in :menuselection:`Mailbox --> Mailbox Settings --> Marks`, where each mark has a :guilabel:`Name`, a color, and an icon. A mark is applied per user, so two users can flag the same message differently."
 msgstr "Semnele sunt marcaje personale, asemănătoare marcajelor unui client de e-mail. Utilizatorii cu dreptul de acces :guilabel:`Setări` gestionează semnele disponibile în :menuselection:`Mailbox --> Setările casetei poștale --> Marcaje`, unde fiecare semn are un :guilabel:`Nume`, o culoare și o pictogramă. Un semn este aplicat pe utilizator, deci doi utilizatori pot marca același mesaj diferit."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:94
+#: ../../content/applications/productivity/discuss/mailbox.rst:102
 msgid ":menuselection:`Mailbox --> Mailbox Settings --> Audit Log` records the actions performed on the messages (edition, deletion, restoration), with their author and date. It is only available to users with the :guilabel:`Settings` access right."
 msgstr ":menuselection:`Mailbox --> Setările casetei poștale --> Jurnal de audit` înregistrează acțiunile efectuate asupra mesajelor (editare, ștergere, restaurare), cu autorul și data lor. Este disponibil numai utilizatorilor cu dreptul de acces :guilabel:`Setări`."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:103
+#: ../../content/applications/productivity/discuss/mailbox.rst:111
 msgid "The *Discuss* app no longer appears in the app switcher: it is opened from the :guilabel:`Mailbox` menu with :menuselection:`Mailbox --> Discuss`, while :menuselection:`Mailbox --> Inbox` shows the mailbox. The Discuss configuration entries (notification settings, call settings, canned responses, and, for :guilabel:`Settings` users, the channel integrations) moved to :menuselection:`Mailbox --> Mailbox Settings`."
 msgstr "Aplicația *Discuss* nu mai apare în comutatorul de aplicații: se deschide din meniul :guilabel:`Mailbox` cu :menuselection:`Mailbox --> Discută`, în timp ce :menuselection:`Mailbox --> Căsuță de intrare` afișează mailbox-ul. Intrările de configurare Discuss (setările de notificări, setările apelurilor, răspunsurile predefinite și, pentru utilizatorii :guilabel:`Setări`, integrările canalelor) s-au mutat în :menuselection:`Mailbox --> Setările casetei poștale`."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:112
+#: ../../content/applications/productivity/discuss/mailbox.rst:120
 msgid "The Mailbox has no access rights of its own on the user form. Every internal user opens it, as they open Discuss, reads and labels their messages, flags them with marks, edits and deletes their own messages, and can send an answer as an email."
 msgstr "Mailbox nu are drepturi de acces proprii în formularul utilizatorului. Orice utilizator intern o deschide, așa cum deschide Discuss, își citește și își etichetează mesajele, le marchează cu semne, își editează și își șterge propriile mesaje și poate trimite un răspuns ca e-mail."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:116
+#: ../../content/applications/productivity/discuss/mailbox.rst:124
 msgid "Everything else requires the :guilabel:`Settings` access right: moving messages between records, the :guilabel:`Lost messages` section, the :guilabel:`Marks` and :guilabel:`Audit Log` menus, the channel integrations, and the deletion of any message."
 msgstr "Tot restul necesită dreptul de acces :guilabel:`Setări`: mutarea mesajelor între înregistrări, secțiunea :guilabel:`Mesaje pierdute`, meniurile :guilabel:`Marcaje` și :guilabel:`Jurnal de audit`, integrările canalelor și ștergerea oricărui mesaj."
 
@@ -12739,6 +12723,305 @@ msgstr "Deschideți un import analizat și faceți clic pe :guilabel:`Analizeaz�
 msgid "Leads are created on approval, so bookings that stay :guilabel:`Requested`, or that are rejected, do not generate a lead. A website booking does not create a lead on its own: only the :guilabel:`Create CRM Lead` setting of the appointment type does, and a lead already stored on a booking stays linked to it."
 msgstr "Lead-urile sunt create la aprobare, deci rezervările care rămân :guilabel:`Solicitat` sau care sunt respinse nu generează un lead. O rezervare de pe site nu creează un lead de la sine: numai setarea :guilabel:`Create CRM Lead` a tipului de programare o face, iar un lead deja stocat pe o rezervare rămâne legat de ea."
 
+#: ../../content/applications/productivity/ai/configuration.rst:161
+msgid ":guilabel:`Search Backend`"
+msgstr ":guilabel:`Backend căutare`"
+
+#: ../../content/applications/productivity/ai/configuration.rst:161
+msgid "``ai.web.provider`` used by ``web_search``. Empty = search off."
+msgstr "``ai.web.provider`` folosit de ``web_search``. Gol = căutarea este dezactivată."
+
+#: ../../content/applications/productivity/ai/configuration.rst:164
+msgid ":guilabel:`Fetch Backend`"
+msgstr ":guilabel:`Backend preluare`"
+
+#: ../../content/applications/productivity/ai/configuration.rst:164
+msgid "Provider for ``web_fetch``; empty falls back to built-in Direct fetch."
+msgstr "Furnizorul pentru ``web_fetch``; dacă este gol, se revine la preluarea directă (Direct fetch) încorporată."
+
+#: ../../content/applications/productivity/ai/configuration.rst:167
+msgid ":guilabel:`Allowed Domains`"
+msgstr ":guilabel:`Domenii permise`"
+
+#: ../../content/applications/productivity/ai/configuration.rst:167
+msgid "Comma-separated allow-list; empty = any public host (SSRF protections still apply to private ranges)."
+msgstr "Listă de permise separată prin virgulă; gol = orice gazdă publică (protecțiile SSRF se aplică în continuare intervalelor private)."
+
+#: ../../content/applications/productivity/ai/configuration.rst:171
+msgid ":guilabel:`Daily Limit`"
+msgstr ":guilabel:`Limită zilnică`"
+
+#: ../../content/applications/productivity/ai/configuration.rst:171
+msgid "Max web calls per user per company; 0 = unlimited."
+msgstr "Număr maxim de apeluri web pe utilizator și companie; 0 = nelimitat."
+
+#: ../../content/applications/productivity/ai/configuration.rst:174
+msgid ":guilabel:`Max Page Text`"
+msgstr ":guilabel:`Text maxim pe pagină`"
+
+#: ../../content/applications/productivity/ai/configuration.rst:174
+msgid "Characters retained from a fetched page."
+msgstr "Caractere păstrate dintr-o pagină preluată."
+
+#: ../../content/applications/productivity/ai/configuration.rst:176
+msgid ":guilabel:`Max Query Length`"
+msgstr ":guilabel:`Lungime maximă interogare`"
+
+#: ../../content/applications/productivity/ai/configuration.rst:176
+msgid "Cap on search query size."
+msgstr "Plafon pentru dimensiunea interogării de căutare."
+
+#: ../../content/applications/productivity/ai/configuration.rst:178
+msgid ":guilabel:`Allowed Image Types`, :guilabel:`Allowed Document Types`"
+msgstr ":guilabel:`Tipuri de imagine permise`, :guilabel:`Tipuri de documente permise`"
+
+#: ../../content/applications/productivity/ai/configuration.rst:178
+msgid "MIME allow-lists for ingest."
+msgstr "Liste de permise MIME pentru ingestie."
+
+#: ../../content/applications/productivity/ai/configuration.rst:182
+msgid ":guilabel:`Max File Size`"
+msgstr ":guilabel:`Dimensiune maximă fișier`"
+
+#: ../../content/applications/productivity/ai/configuration.rst:182
+msgid "Bytes (default 10 MiB)."
+msgstr "Octeți (implicit 10 MiB)."
+
+#: ../../content/applications/productivity/spreadsheets.rst:3
+msgid "Spreadsheets"
+msgstr "Foi de calcul"
+
+#: ../../content/applications/productivity/activities.rst:23
+msgid "Every internal user gets the :guilabel:`User` level automatically, so everybody has their own board and history. :guilabel:`Supervisor` and :guilabel:`Manager` are granted by hand."
+msgstr "Fiecare utilizator intern primește automat nivelul :guilabel:`Utilizator`, astfel încât toată lumea are propria tablă și propriul istoric. Nivelurile :guilabel:`Supervisor` și :guilabel:`Manager` se acordă manual."
+
+#: ../../content/applications/productivity/ai/configuration.rst:67
+msgid ":guilabel:`Users may switch a conversation to apply changes directly`"
+msgstr ":guilabel:`Utilizatorii pot comuta o conversație pentru a aplica modificările direct`"
+
+#: ../../content/applications/productivity/ai/configuration.rst:67
+msgid "Offers :guilabel:`Apply without asking` in the panel, so a user can skip the confirmation step for one conversation. Access rules still apply."
+msgstr "Afișează în panou opțiunea :guilabel:`Aplică fără a întreba`, astfel încât un utilizator să poată omite pasul de confirmare pentru o conversație. Regulile de acces se aplică în continuare."
+
+#: ../../content/applications/productivity/ai/configuration.rst:361
+msgid "the :guilabel:`Transport`: :guilabel:`HTTP (JSON-RPC)` or :guilabel:`SSE / Streamable HTTP` for a remote server (:guilabel:`Url` and an optional :guilabel:`Api Key`), or :guilabel:`Local process (stdio)` for a program started on the server (:guilabel:`Command`, :guilabel:`Args (JSON array)` and :guilabel:`Environment (JSON object)`, the same shape as the ``mcpServers`` entries of Claude Desktop);"
+msgstr "câmpul :guilabel:`Transport`: :guilabel:`HTTP (JSON-RPC)` sau :guilabel:`SSE / Streamable HTTP` pentru un server la distanță (:guilabel:`Url` și, opțional, :guilabel:`Cheie API`), sau :guilabel:`Proces local (stdio)` pentru un program pornit pe server (:guilabel:`Comandă`, :guilabel:`Argumente (matrice JSON)` și :guilabel:`Mediu (obiect JSON)`, în aceeași formă ca intrările ``mcpServers`` din Claude Desktop);"
+
+#: ../../content/applications/productivity/ai/configuration.rst:371
+msgid "The stdio transport starts a program inside the server's environment. On a shared server the hosting administrator can switch it off with the server option ``ai_mcp_allow_stdio``: a stdio server then cannot be saved and its calls fail with \"The stdio MCP transport is disabled on this server.\""
+msgstr "Transportul stdio pornește un program în mediul serverului. Pe un server partajat, administratorul de găzduire îl poate dezactiva cu opțiunea de server ``ai_mcp_allow_stdio``: un server stdio nu mai poate fi salvat, iar apelurile sale eșuează cu mesajul „The stdio MCP transport is disabled on this server.”."
+
+#: ../../content/applications/productivity/ai/feature_access.rst:12
+msgid "Groups. :guilabel:`AI: User` lets a person use the assistant and the one-click features. :guilabel:`AI: Administrator` lets a person configure providers, policies, agents and sources. Both are set on the user form under the AI category. Every internal user is :guilabel:`AI: User` automatically, and every user with the :guilabel:`Settings` right is :guilabel:`AI: Administrator`; portal and public users get neither. Which tools a person really gets is then decided by the two layers below."
+msgstr "Grupuri. :guilabel:`AI: Utilizator` permite unei persoane să folosească asistentul și funcțiile cu un singur clic. :guilabel:`AI: Administrator` permite configurarea furnizorilor, politicilor, agenților și surselor. Ambele se stabilesc în formularul utilizatorului, în categoria AI. Fiecare utilizator intern este automat :guilabel:`AI: Utilizator`, iar fiecare utilizator cu dreptul :guilabel:`Setări` este :guilabel:`AI: Administrator`; utilizatorii de portal și cei publici nu primesc niciunul. Ce instrumente primește efectiv o persoană este stabilit de cele două straturi de mai jos."
+
+#: ../../content/applications/productivity/ai/getting_started.rst:20
+msgid "Every internal user is **AI: User** automatically (and users with the **Settings** right are **AI: Administrator**), so nothing is needed for them. Portal and public users never have the group. What the assistant may do for each person is limited by the capabilities and the access rules."
+msgstr "Fiecare utilizator intern este automat **AI: Utilizator** (iar utilizatorii cu dreptul **Setări** sunt **AI: Administrator**), deci pentru ei nu trebuie făcut nimic. Utilizatorii de portal și cei publici nu fac niciodată parte din grup. Ce poate face asistentul pentru fiecare persoană este limitat de capabilități și de regulile de acces."
+
+#: ../../content/applications/productivity/ai/knowledge_documents.rst:145
+msgid "A document keeps one open proposal at a time in practice: when a proposal is applied, the other open proposals of the same document (waiting or to decide) are closed with the status :guilabel:`Superseded`, and a note on them says that another proposal was applied. A waiting proposal is also skipped, with the same status, when the document was filed by a newer proposal before it was processed."
+msgstr "În practică, un document are o singură propunere deschisă la un moment dat: când o propunere este aplicată, celelalte propuneri deschise ale aceluiași document (în așteptare sau de decis) sunt închise cu starea :guilabel:`Înlocuită`, iar o notă indică faptul că a fost aplicată altă propunere. O propunere în așteptare este omisă, cu aceeași stare, și atunci când documentul a fost clasat de o propunere mai nouă înainte de procesare."
+
+#: ../../content/applications/productivity/ai/project_sla.rst:47
+msgid "Choose the :guilabel:`Reviewer` (by default the project manager). The reviewer must be an AI user, and the project cannot be saved with triage on otherwise."
+msgstr "Alegeți :guilabel:`Revizor` (implicit, managerul proiectului). Revizorul trebuie să fie un utilizator AI; în caz contrar, proiectul nu poate fi salvat cu triajul activat."
+
+#: ../../content/applications/productivity/appointments.rst:29
+msgid "Every internal user gets the :guilabel:`User` level automatically; :guilabel:`Manager` is granted by hand."
+msgstr "Fiecare utilizator intern primește automat nivelul :guilabel:`Utilizator`; nivelul :guilabel:`Manager` se acordă manual."
+
+#: ../../content/applications/productivity/discuss/mailbox.rst:49
+msgid "Phones and tablets"
+msgstr "Telefoane și tablete"
+
+#: ../../content/applications/productivity/discuss/mailbox.rst:51
+msgid "On a phone the screen shows one pane at a time. The sidebar opens as a drawer with the :icon:`fa-bars` button above the list (the :guilabel:`Folders` button), and selecting a message opens it full screen, with a :guilabel:`Back` button that returns to the list. A tablet shows the folders and the list side by side, and a selected message also opens full screen."
+msgstr "Pe un telefon, ecranul afișează câte un singur panou. Bara laterală se deschide ca un sertar cu butonul :icon:`fa-bars` de deasupra listei (butonul :guilabel:`Dosare`), iar selectarea unui mesaj îl deschide pe tot ecranul, cu un buton :guilabel:`Înapoi` care revine la listă. Pe o tabletă, dosarele și lista sunt afișate alăturat, iar mesajul selectat se deschide tot pe tot ecranul."
+
+#: ../../content/applications/productivity/sign.rst:992
+msgid "Every internal user gets the *eYssen Sign User* level automatically; *eYssen Sign Manager* is granted by hand."
+msgstr "Fiecare utilizator intern primește automat nivelul *Utilizator eYssen Sign*; nivelul *Manager eYssen Sign* se acordă manual."
+
+#: ../../content/applications/productivity/spreadsheets.rst:5
+msgid "The **Spreadsheets** app lets users create and edit spreadsheets inside the database, with the usual functions (``SUM``, ``AVERAGE``...), formatting, charts and filters, and fill them with live data from the other apps. A spreadsheet is stored as a record: it has an owner, contributors, readers, tags and a chatter, and it can be downloaded as an Excel file."
+msgstr "Aplicația **Foi de calcul** permite utilizatorilor să creeze și să editeze foi de calcul în baza de date, cu funcțiile obișnuite (``SUM``, ``AVERAGE``...), formatare, grafice și filtre, și să le completeze cu date în timp real din celelalte aplicații. O foaie de calcul este stocată ca o înregistrare: are un proprietar, colaboratori, cititori, etichete și un chatter, și poate fi descărcată ca fișier Excel."
+
+#: ../../content/applications/productivity/spreadsheets.rst:11
+msgid "The app is not the same as the :doc:`Dashboards <dashboards>` app. Dashboards shows prepared reports that are only consulted; Spreadsheets is for sheets that users build and edit themselves."
+msgstr "Aplicația nu este aceeași cu aplicația :doc:`Tablouri de bord <dashboards>`. Tablourile de bord afișează rapoarte pregătite, care se doar consultă; Foi de calcul este pentru foile pe care utilizatorii le construiesc și le editează singuri."
+
+#: ../../content/applications/productivity/spreadsheets.rst:18
+msgid "The :guilabel:`Spreadsheet` category of the :ref:`access rights <access-rights/users>` offers:"
+msgstr "Categoria :guilabel:`Spreadsheet` a :ref:`drepturilor de acces <access-rights/users>` oferă:"
+
+#: ../../content/applications/productivity/spreadsheets.rst:20
+msgid ":guilabel:`User`: sees the :guilabel:`Spreadsheets` app, creates spreadsheets and works on those they own, on those where they are a contributor and on those they may read;"
+msgstr ":guilabel:`Utilizator`: vede aplicația :guilabel:`Spreadsheets`, creează foi de calcul și lucrează pe cele pe care le deține, la care este colaborator sau pe care le poate citi;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:22
+msgid ":guilabel:`Manager`: sees and edits all spreadsheets, and manages the tags."
+msgstr ":guilabel:`Manager`: vede și editează toate foile de calcul și gestionează etichetele."
+
+#: ../../content/applications/productivity/spreadsheets.rst:24
+msgid "On a spreadsheet, the person or group has one of three levels:"
+msgstr "La o foaie de calcul, persoana sau grupul are unul dintre cele trei niveluri:"
+
+#: ../../content/applications/productivity/spreadsheets.rst:26
+msgid "the **owner** (by default the user who created it) can read, edit and delete it;"
+msgstr "**proprietarul** (implicit, utilizatorul care a creat-o) o poate citi, edita și șterge;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:27
+msgid "**contributors** can read and edit it, but cannot create or delete spreadsheets;"
+msgstr "**colaboratorii** o pot citi și edita, dar nu pot crea sau șterge foi de calcul;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:28
+msgid "**readers** can only read it."
+msgstr "**cititorii** o pot doar citi."
+
+#: ../../content/applications/productivity/spreadsheets.rst:30
+msgid "If a company is set on a spreadsheet, it is only available when that company is among the active companies of the user."
+msgstr "Dacă o foaie de calcul are o companie setată, este disponibilă doar când acea companie se află printre companiile active ale utilizatorului."
+
+#: ../../content/applications/productivity/spreadsheets.rst:34
+msgid "Create a spreadsheet"
+msgstr "Crearea unei foi de calcul"
+
+#: ../../content/applications/productivity/spreadsheets.rst:36
+msgid "Go to :menuselection:`Spreadsheets`, click :guilabel:`New`, enter a name (for example *Sales KPI*) and click :guilabel:`Edit` to open the editor. The list shows :guilabel:`My Sheets` by default; the :guilabel:`Archived` filter shows the archived ones. The app opens as kanban cards, and the list view is also available."
+msgstr "Mergeți la :menuselection:`Spreadsheets`, faceți clic pe :guilabel:`Nou`, introduceți un nume (de exemplu *Sales KPI*) și faceți clic pe :guilabel:`Editează` pentru a deschide editorul. Lista afișează implicit filtrul :guilabel:`My Sheets`; filtrul :guilabel:`Archived` le arată pe cele arhivate. Aplicația se deschide ca fișe kanban, iar vizualizarea listă este de asemenea disponibilă."
+
+#: ../../content/applications/productivity/spreadsheets.rst:41
+msgid "To start from an existing Excel file, click :guilabel:`Upload` in the list view and select one or several ``.xlsx`` files: each file becomes a spreadsheet. A single file opens directly in the editor."
+msgstr "Pentru a porni de la un fișier Excel existent, faceți clic pe :guilabel:`Upload` în vizualizarea listă și selectați unul sau mai multe fișiere ``.xlsx``: fiecare fișier devine o foaie de calcul. Un singur fișier se deschide direct în editor."
+
+#: ../../content/applications/productivity/spreadsheets.rst:52
+msgid "On the form, fill in:"
+msgstr "În formular, completați:"
+
+#: ../../content/applications/productivity/spreadsheets.rst:54
+msgid ":guilabel:`Ownership`: the :guilabel:`Owner` and, optionally, the :guilabel:`Company`;"
+msgstr ":guilabel:`Ownership`: :guilabel:`Owner` și, opțional, :guilabel:`Company`;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:55
+msgid ":guilabel:`Context`: the :guilabel:`Tags` used to filter the spreadsheets;"
+msgstr ":guilabel:`Context`: :guilabel:`Tags` folosite pentru filtrarea foilor de calcul;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:56
+msgid ":guilabel:`Write Access`: the :guilabel:`Contributors` and the :guilabel:`Contributors Groups` that may edit the spreadsheet;"
+msgstr ":guilabel:`Write Access`: :guilabel:`Contributors` și :guilabel:`Contributors Groups` care pot edita foaia de calcul;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:58
+msgid ":guilabel:`Read Access`: the :guilabel:`Readers` and the :guilabel:`Readers Groups` that may only read it."
+msgstr ":guilabel:`Read Access`: :guilabel:`Readers` și :guilabel:`Readers Groups` care o pot doar citi;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:61
+msgid "The tags are created in :menuselection:`Spreadsheets --> Configuration --> Spreadsheets Tags` (users only read them; managers create them)."
+msgstr "Etichetele se creează în :menuselection:`Spreadsheets --> Configuration --> Spreadsheets Tags` (utilizatorii le citesc doar, managerii le creează)."
+
+#: ../../content/applications/productivity/spreadsheets.rst:65
+msgid "Work in the editor"
+msgstr "Lucrul în editor"
+
+#: ../../content/applications/productivity/spreadsheets.rst:67
+msgid "The editor opens full screen and works like other web spreadsheet editors. Besides the usual :guilabel:`Insert`, :guilabel:`Format` and :guilabel:`Data` menus, the :guilabel:`File` menu offers:"
+msgstr "Editorul se deschide pe tot ecranul și funcționează ca alte editoare web de foi de calcul. Pe lângă meniurile obișnuite :guilabel:`Insert`, :guilabel:`Format` și :guilabel:`Data`, meniul :guilabel:`File` oferă:"
+
+#: ../../content/applications/productivity/spreadsheets.rst:70
+msgid ":guilabel:`Save`: stores the spreadsheet in the database;"
+msgstr ":guilabel:`Save`: stochează foaia de calcul în baza de date;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:71
+msgid ":guilabel:`Download XLSX`: downloads the spreadsheet as an Excel file;"
+msgstr ":guilabel:`Download XLSX`: descarcă foaia de calcul ca fișier Excel;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:72
+msgid ":guilabel:`Settings`: opens the settings panel of the spreadsheet;"
+msgstr ":guilabel:`Settings`: deschide panoul de setări al foii de calcul;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:73
+msgid ":guilabel:`Filters`: opens the filters panel, to add and edit filters (:guilabel:`Add date`, :guilabel:`Add relation`, :guilabel:`Add text`). A date filter works by :guilabel:`Month / Quarter`, :guilabel:`Relative Period` or :guilabel:`From / To`. A filter is applied to the data that comes from the database."
+msgstr ":guilabel:`Filters`: deschide panoul de filtre pentru a adăuga și edita filtre (:guilabel:`Add date`, :guilabel:`Add relation`, :guilabel:`Add text`). Un filtru de dată funcționează după :guilabel:`Month / Quarter`, :guilabel:`Relative Period` sau :guilabel:`From / To`. Un filtru se aplică datelor provenite din baza de date."
+
+#: ../../content/applications/productivity/spreadsheets.rst:78
+msgid "When the accounting is installed, the accounting functions ``ODOO.CREDIT``, ``ODOO.DEBIT``, ``ODOO.BALANCE``, ``ODOO.FISCALYEAR.START``, ``ODOO.FISCALYEAR.END`` and ``ODOO.ACCOUNT.GROUP`` are available in the cells to read the balances of the accounts of a period."
+msgstr "Când contabilitatea este instalată, funcțiile contabile ``ODOO.CREDIT``, ``ODOO.DEBIT``, ``ODOO.BALANCE``, ``ODOO.FISCALYEAR.START``, ``ODOO.FISCALYEAR.END`` și ``ODOO.ACCOUNT.GROUP`` sunt disponibile în celule pentru a citi soldurile conturilor pentru o perioadă."
+
+#: ../../content/applications/productivity/spreadsheets.rst:90
+msgid "Add data from the database"
+msgstr "Adăugarea datelor din baza de date"
+
+#: ../../content/applications/productivity/spreadsheets.rst:92
+msgid "Any list, pivot or graph view of the database can be sent to a spreadsheet. Click the :icon:`fa-table` :guilabel:`Add to spreadsheet` button of the view (in the list view next to the :guilabel:`New` button; in the pivot view next to the download button; in the graph view next to the chart type buttons). The button is not available when the view shows no data, in a list on a small screen, and in a pivot view that has no measure, that uses the same field in rows and columns or that compares periods."
+msgstr "Orice vizualizare listă, pivot sau grafic din baza de date poate fi trimisă într-o foaie de calcul. Faceți clic pe butonul :icon:`fa-table` :guilabel:`Add to spreadsheet` al vizualizării (în vizualizarea listă, lângă butonul :guilabel:`Nou`; în vizualizarea pivot, lângă butonul de descărcare; în vizualizarea grafic, lângă butoanele de tip grafic). Butonul nu este disponibil când vizualizarea nu afișează date, într-o listă pe un ecran mic, și într-o vizualizare pivot fără nicio măsură, care folosește același câmp în rânduri și coloane sau care compară perioade."
+
+#: ../../content/applications/productivity/spreadsheets.rst:106
+msgid "A window asks what to do:"
+msgstr "O fereastră întreabă ce să facă:"
+
+#: ../../content/applications/productivity/spreadsheets.rst:110
+msgid ":guilabel:`Mode`"
+msgstr ":guilabel:`Mode`"
+
+#: ../../content/applications/productivity/spreadsheets.rst:109
+msgid ":guilabel:`Create spreadsheet` creates a new spreadsheet with the data, :guilabel:`Add to spreadsheet` adds it to an existing one."
+msgstr ":guilabel:`Create spreadsheet` creează o foaie de calcul nouă cu datele, :guilabel:`Add to spreadsheet` le adaugă la una existentă."
+
+#: ../../content/applications/productivity/spreadsheets.rst:113
+msgid "The name of the new spreadsheet (only for :guilabel:`Create spreadsheet`)."
+msgstr "Numele noii foi de calcul (doar pentru :guilabel:`Create spreadsheet`)."
+
+#: ../../content/applications/productivity/spreadsheets.rst:117
+msgid ":guilabel:`Spreadsheet`"
+msgstr ":guilabel:`Spreadsheet`"
+
+#: ../../content/applications/productivity/spreadsheets.rst:116
+msgid "The spreadsheet to add the data to (only for :guilabel:`Add to spreadsheet`). Only the spreadsheets you own or contribute to are offered."
+msgstr "Foaia de calcul la care se adaugă datele (doar pentru :guilabel:`Add to spreadsheet`). Sunt oferite doar foile de calcul pe care le dețineți sau la care sunteți colaborator."
+
+#: ../../content/applications/productivity/spreadsheets.rst:120
+msgid ":guilabel:`Datasource Name`"
+msgstr ":guilabel:`Datasource Name`"
+
+#: ../../content/applications/productivity/spreadsheets.rst:120
+msgid "The name of the inserted list, pivot or chart in the spreadsheet."
+msgstr "Numele listei, tabelului pivot sau graficului inserat în foaia de calcul."
+
+#: ../../content/applications/productivity/spreadsheets.rst:124
+msgid ":guilabel:`Dynamic Rows` and :guilabel:`Number of Rows`"
+msgstr ":guilabel:`Dynamic Rows` și :guilabel:`Number of Rows`"
+
+#: ../../content/applications/productivity/spreadsheets.rst:123
+msgid "For a pivot, makes the table follow the filters of the spreadsheet, with the given number of rows. In a list the number of rows is always set."
+msgstr "Pentru un tabel pivot, face ca tabelul să urmeze filtrele foii de calcul, cu numărul de rânduri indicat. Într-o listă, numărul de rânduri este întotdeauna stabilit."
+
+#: ../../content/applications/productivity/spreadsheets.rst:126
+msgid "Click :guilabel:`OK`: the spreadsheet opens with the data inserted. The data are live: the editor shows when each list or pivot was last updated, :guilabel:`Refresh all data` reloads all of them, and a list or a pivot can be deleted from the side panel. A chart can be linked to an Odoo menu with the :guilabel:`Link to Odoo menu` option, so that a click on it opens the matching screen."
+msgstr "Faceți clic pe :guilabel:`OK`: foaia de calcul se deschide cu datele inserate. Datele sunt în timp real: editorul arată când a fost actualizată ultima dată fiecare listă sau fiecare tabel pivot, :guilabel:`Refresh all data` le reîncarcă pe toate, iar o listă sau un tabel pivot poate fi șters din panoul lateral. Un grafic poate fi legat de un meniu Odoo prin opțiunea :guilabel:`Link to Odoo menu`, astfel încât un clic pe el să deschidă ecranul corespunzător."
+
+#: ../../content/applications/productivity/ai/website/seo.rst:60
+msgid "The website also has its own :guilabel:`Structured Data` tab (see :doc:`/applications/websites/website/structure/seo`) with the :guilabel:`Structured Data (JSON-LD)` switch, which is on by default. The two features do not know about each other: when both are on, every page carries two JSON-LD blocks, each with an organisation (with the same identifier, ``/#organization``) and a website node, and a page with an FAQ block carries the FAQ twice. Search engines usually merge nodes with the same identifier, but to keep the markup clean, use only one source: turn off :guilabel:`Structured data` here, or :guilabel:`Structured Data (JSON-LD)` on the website tab. Only the website tab offers a main entity (service or application), an offer and a blog post markup."
+msgstr "Site-ul are și propria filă :guilabel:`Structured Data` (vezi :doc:`/applications/websites/website/structure/seo`) cu comutatorul :guilabel:`Structured Data (JSON-LD)`, activat implicit. Cele două funcții nu se cunosc una pe alta: când ambele sunt active, fiecare pagină conține două blocuri JSON-LD, fiecare cu o organizație (cu același identificator, ``/#organization``) și un nod al site-ului, iar o pagină cu un bloc FAQ conține întrebările frecvente de două ori. Motoarele de căutare combină de obicei nodurile cu același identificator, dar pentru un marcaj curat folosiți o singură sursă: dezactivați aici :guilabel:`Structured data` sau :guilabel:`Structured Data (JSON-LD)` în fila site-ului. Doar fila site-ului oferă o entitate principală (serviciu sau aplicație), o ofertă și marcajul articolelor de blog."
+
+#: ../../content/applications/productivity/ai/website/seo.rst:77
+msgid "If the website record has its own text on its :guilabel:`llms.txt` tab (:menuselection:`Website --> Configuration --> Websites`), that text is served at ``/llms.txt`` as it is, whatever the language, and the generated list is only used while the tab is empty (see :ref:`website/seo/llms-txt`)."
+msgstr "Dacă înregistrarea site-ului are propriul text în fila :guilabel:`llms.txt` (:menuselection:`Website --> Configuration --> Websites`), acel text este servit ca atare la ``/llms.txt``, indiferent de limbă, iar lista generată este folosită doar cât timp fila este goală (vezi :ref:`website/seo/llms-txt`)."
+
+#~ msgid "If the website record has its own text on its :guilabel:`llms.txt` tab (:menuselection:`Website --> Configuration --> Websites`), that text is served at ``/llms.txt`` as it is, whatever the language, and the generated list is only used while the tab is empty."
+#~ msgstr ""
+
+#~ msgid "endpoint / transport;"
+#~ msgstr "punct final (endpoint) / transport;"
+
+#~ msgid "For each person who may use the assistant, enable **AI: User** under the **AI** category."
+#~ msgstr "Pentru fiecare persoană care poate folosi asistentul, activați **AI: Utilizator** în categoria **AI**."
+
+#~ msgid "Groups. :guilabel:`AI: User` lets a person use the assistant and the one-click features. :guilabel:`AI: Administrator` lets a person configure providers, policies, agents and sources. Both are set on the user form under the AI category."
+#~ msgstr "Grupuri. :guilabel:`AI: Utilizator` permite unei persoane să folosească asistentul și funcțiile cu un singur clic. :guilabel:`AI: Administrator` permite configurarea furnizorilor, politicilor, agenților și surselor. Ambele se setează pe formularul utilizatorului, la categoria AI."
+
+#~ msgid "Choose the :guilabel:`Triage reviewer` (by default the project manager). The reviewer must be an AI user, and the project cannot be saved with triage on otherwise."
+#~ msgstr "Alegeți :guilabel:`Revizor de triere` (implicit, managerul de proiect). Revizorul trebuie să fie utilizator AI, altfel proiectul nu poate fi salvat cu trierea activată."
+
 #~ msgid "Leads are created on approval, so bookings that stay :guilabel:`Requested`, or that are rejected, do not generate a lead."
 #~ msgstr "Pistele sunt create la aprobare, deci rezervările care rămân :guilabel:`Solicitat` sau care sunt respinse nu generează o pistă."
 
@@ -12750,54 +13033,6 @@ msgstr "Lead-urile sunt create la aprobare, deci rezervările care rămân :guil
 
 #~ msgid "Customize tools — inspect/apply view chain, custom fields/models, undo, import/export customizations (admin)."
 #~ msgstr "Instrumente de personalizare — inspectarea/aplicarea lanțului de vizualizări, câmpuri/modele personalizate, anulare, import/export al personalizărilor (administrator)."
-
-#~ msgid ":guilabel:`Search Backend`"
-#~ msgstr ":guilabel:`Backend căutare`"
-
-#~ msgid "``ai.web.provider`` used by ``web_search``. Empty = search off."
-#~ msgstr "``ai.web.provider`` folosit de ``web_search``. Gol = căutarea este dezactivată."
-
-#~ msgid ":guilabel:`Fetch Backend`"
-#~ msgstr ":guilabel:`Backend preluare`"
-
-#~ msgid "Provider for ``web_fetch``; empty falls back to built-in Direct fetch."
-#~ msgstr "Furnizorul pentru ``web_fetch``; dacă este gol, se revine la preluarea directă (Direct fetch) încorporată."
-
-#~ msgid ":guilabel:`Allowed Domains`"
-#~ msgstr ":guilabel:`Domenii permise`"
-
-#~ msgid "Comma-separated allow-list; empty = any public host (SSRF protections still apply to private ranges)."
-#~ msgstr "Listă de permise separată prin virgulă; gol = orice gazdă publică (protecțiile SSRF se aplică în continuare intervalelor private)."
-
-#~ msgid ":guilabel:`Daily Limit`"
-#~ msgstr ":guilabel:`Limită zilnică`"
-
-#~ msgid "Max web calls per user per company; 0 = unlimited."
-#~ msgstr "Număr maxim de apeluri web pe utilizator și companie; 0 = nelimitat."
-
-#~ msgid ":guilabel:`Max Page Text`"
-#~ msgstr ":guilabel:`Text maxim pe pagină`"
-
-#~ msgid "Characters retained from a fetched page."
-#~ msgstr "Caractere păstrate dintr-o pagină preluată."
-
-#~ msgid ":guilabel:`Max Query Length`"
-#~ msgstr ":guilabel:`Lungime maximă interogare`"
-
-#~ msgid "Cap on search query size."
-#~ msgstr "Plafon pentru dimensiunea interogării de căutare."
-
-#~ msgid ":guilabel:`Allowed Image Types`, :guilabel:`Allowed Document Types`"
-#~ msgstr ":guilabel:`Tipuri de imagine permise`, :guilabel:`Tipuri de documente permise`"
-
-#~ msgid "MIME allow-lists for ingest."
-#~ msgstr "Liste de permise MIME pentru ingestie."
-
-#~ msgid ":guilabel:`Max File Size`"
-#~ msgstr ":guilabel:`Dimensiune maximă fișier`"
-
-#~ msgid "Bytes (default 10 MiB)."
-#~ msgstr "Octeți (implicit 10 MiB)."
 
 #~ msgid "Configure search/fetch backends (factory rows may ship for common engines). Assign them in Settings as search/fetch backends."
 #~ msgstr "Configurați backend-urile de căutare/preluare (pot fi livrate rânduri din fabrică pentru motoarele comune). Atribuiți-le în Setări ca backend-uri de căutare/preluare."
@@ -13885,9 +14120,6 @@ msgstr "Lead-urile sunt create la aprobare, deci rezervările care rămân :guil
 
 #~ msgid "To add a link to a URL (e.g., a video) and make it accessible from a folder, click :guilabel:`New` and select :guilabel:`Link`. Enter the :guilabel:`URL`, add a :guilabel:`Name`, and select the appropriate :guilabel:`Folder`."
 #~ msgstr "Pentru a adăuga un link către un URL (de exemplu, un video) și a-l face accesibil dintr-un folder, apasă :guilabel:`Nou` și selectează :guilabel:`Link`. Introdu :guilabel:`URL`, adaugă un :guilabel:`Nume` și selectează :guilabel:`Folderul` potrivit."
-
-#~ msgid "Spreadsheets"
-#~ msgstr "Foi de calcul"
 
 #~ msgid "To create a spreadsheet, click :guilabel:`New` and select :guilabel:`Spreadsheet`."
 #~ msgstr "Pentru a crea o foaie de calcul, apasă :guilabel:`Nou` și selectează :guilabel:`Foaie de calcul`."

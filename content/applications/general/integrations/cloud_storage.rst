@@ -304,3 +304,57 @@ Odoo configuration
      Secret` field.
 
 #. Set a :guilabel:`Minimum File Size (bytes)` for attachments to be stored on Microsoft Azure.
+
+.. _cloud-storage/object-storage:
+
+Attachment object storage (server-wide)
+=======================================
+
+The *Attachment Object Storage* module stores **all** the attachment files of a database in an
+S3-compatible bucket (for example, OCI Object Storage, Amazon S3, or MinIO), whatever the
+application, instead of the cloud storage providers above. It is meant for installations where the
+server has no durable file storage, so that a server restart cannot lose any file. It has no menu
+or setting in the database: it is configured by the system administrator or the hosting provider in
+the configuration file of the server, and, without that configuration, the module changes nothing.
+
+The files are stored in the bucket under the name of the database. The local file storage of the
+server stays in use as a cache: the files are written to both places, and read from the bucket when
+they are not in the cache. A file that is no longer used by any attachment is deleted from the
+bucket by the regular cleaning of the attachments, one hour after it was marked.
+
+The following options are set in the configuration file of the server (`odoo.conf`):
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Option
+     - Meaning
+   * - `object_storage_endpoint`, `object_storage_bucket`
+     - The address of the S3-compatible service and the name of the bucket. Both are required to
+       enable the storage.
+   * - `object_storage_region`
+     - The region of the bucket (`eu-frankfurt-1` if empty).
+   * - `object_storage_access_key_id`, `object_storage_secret_access_key`
+     - The credentials used to access the bucket.
+   * - `object_storage_db_max_size`
+     - Optional. The files up to this size, in bytes, stay in the database instead of the bucket,
+       so that a new server does not have to fetch them. `0` (default) disables the option.
+   * - `object_storage_db_exclude_mimetypes`
+     - Optional. The file types (patterns separated by commas, e.g., `image/*,application/pdf`)
+       that always go to the bucket, even when they are small enough to stay in the database.
+   * - `object_storage_db_assets`
+     - Optional. When set to `True`, the generated style sheets and scripts of the interface stay
+       in the database, and do not need a round trip to the bucket at each page load.
+
+.. note::
+   - After a change of the size or file type options, the existing attachments stay where they are
+     until the system administrator moves them with the rebalance function of the module (run from
+     the server shell, in batches that can be interrupted and run again).
+   - The module cannot be uninstalled while the object storage is configured, as the attachment files
+     of the database are in the bucket: an error message says so.
+   - The standard backup of a database from the database manager copies the local file storage,
+     which may be only a partial cache. The module provides a backup function that writes the usual
+     backup archive (database dump and file storage) with the files read from the bucket; the archive can be restored in the standard
+     way. The function reads the database through a read-only connection, so it can be run against a
+     standby database server.

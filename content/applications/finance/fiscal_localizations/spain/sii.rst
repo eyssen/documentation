@@ -46,6 +46,10 @@ The requests are signed with the electronic certificate of the company (a :file:
    :guilabel:`Obtain Keys`.
 #. Click :guilabel:`To Active` to use this certificate.
 
+The keys obtained from the certificate are stored in the database, so they are kept when the server
+is restarted or moved. If a message says that *the keys of certificate … are not available*, load
+the certificate again: click :guilabel:`Obtain Keys` and enter its password.
+
 .. tip::
    The certificate is also used by the other AEAT web services, such as the check of contact data
    against the AEAT census.

@@ -261,9 +261,11 @@ Person` / :guilabel:`Company` choice at the top of the address step for visitors
 in. The choice sets the contact's :guilabel:`Company Type`, and the address form adapts to it: the
 company name and tax ID fields are only required for companies.
 
-When the Hungarian localization is installed, a Hungarian tax number rule is available for the
-checkout. It applies when the website belongs to a Hungarian company, the customer selects :guilabel:`Hungary` as the
-:guilabel:`Country`, and fills in a company name on the billing address. The international
+A Hungarian tax number rule is available for the checkout when the Hungarian localization is
+installed together with the add-on for the Hungarian tax number of the webshop. The add-on is not
+installed automatically. The rule applies when the website belongs to a Hungarian company, the customer selects
+:guilabel:`Hungary` as the :guilabel:`Country`, and fills in a company name on the billing address.
+The international
 :guilabel:`VAT` field is then replaced by the :guilabel:`Tax Number` field, which is required:
 
 - The domestic tax number is checked (eight digits with a valid check digit, the VAT code 1 to 5

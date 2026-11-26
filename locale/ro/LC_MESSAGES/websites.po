@@ -88,7 +88,7 @@ msgstr "Etichetele permit vizitatorilor să filtreze toate postările care au ac
 msgid "To create a tag, go to :menuselection:`Website --> Configuration --> Blogs: Tags` and click :guilabel:`New`. Fill in the:"
 msgstr "Pentru a crea o etichetă, accesați :menuselection:`Site web --> Configurare --> Bloguri: Etichete` și faceți clic pe :guilabel:`Nou`. Completați:"
 
-#: ../../content/applications/websites/blog.rst:49 ../../content/applications/websites/ecommerce/product_feeds.rst:151 ../../content/applications/websites/google/ads.rst:48 ../../content/applications/websites/google/consent_mode.rst:81 ../../content/applications/websites/google/offline_conversions.rst:89 ../../content/applications/websites/meta/whatsapp.rst:27
+#: ../../content/applications/websites/blog.rst:49 ../../content/applications/websites/ecommerce/product_feeds.rst:160 ../../content/applications/websites/google/ads.rst:48 ../../content/applications/websites/google/consent_mode.rst:81 ../../content/applications/websites/google/offline_conversions.rst:89 ../../content/applications/websites/meta/whatsapp.rst:27
 msgid ":guilabel:`Name`"
 msgstr ":guilabel:`Nume`"
 
@@ -252,35 +252,35 @@ msgstr "**Redirecționări**: deschiderea unei pagini de etichetă cu numele eti
 msgid "Tag pages with several tags at once (e.g., `/tag/a,b`) keep the standard Odoo behavior."
 msgstr "Paginile de etichete cu mai multe etichete simultan (de ex. `/tag/a,b`) păstrează comportamentul standard Odoo."
 
-#: ../../content/applications/websites/blog.rst:243
+#: ../../content/applications/websites/blog.rst:264
 msgid "Contents landing page"
 msgstr "Pagina de pornire a conținutului"
 
-#: ../../content/applications/websites/blog.rst:245
+#: ../../content/applications/websites/blog.rst:266
 msgid "By default, a blog's landing page lists the posts in reverse chronological order, which suits news but not reference content such as a handbook or a knowledge base. The *Blog Contents Landing* module (`website_blog_contents`) replaces that list with a generated table of contents."
 msgstr "Implicit, pagina de pornire a unui blog listează articolele în ordine cronologică inversă, ceea ce se potrivește pentru știri, dar nu pentru conținut de referință, precum un manual sau o bază de cunoștințe. Modulul *Blog Contents Landing* (`website_blog_contents`) înlocuiește această listă cu un cuprins generat."
 
-#: ../../content/applications/websites/blog.rst:249
+#: ../../content/applications/websites/blog.rst:270
 msgid "Enable it per blog under :menuselection:`Website --> Configuration --> Blog --> Blogs`, with the :guilabel:`Contents Landing` option. The blog header designed in the website editor stays above the generated tree. The other options are:"
 msgstr "Activați-l pentru fiecare blog în :menuselection:`Site web --> Configurare --> Blog --> Bloguri`, cu opțiunea :guilabel:`Pagina de pornire a conținutului`. Antetul blogului proiectat în editorul de site rămâne deasupra arborelui generat. Celelalte opțiuni sunt:"
 
-#: ../../content/applications/websites/blog.rst:253
+#: ../../content/applications/websites/blog.rst:274
 msgid ":guilabel:`Contents Sort` and :guilabel:`Contents Sort Direction`: the order of the posts within a section — by :guilabel:`Title`, :guilabel:`Publishing date`, :guilabel:`Created on`, :guilabel:`Last Updated on`, :guilabel:`Published Date` or by internal :guilabel:`ID`, ascending or descending."
 msgstr ":guilabel:`Sortare conținut` și :guilabel:`Direcția de sortare a conținutului`: ordinea articolelor în cadrul unei secțiuni — după :guilabel:`Titlu`, :guilabel:`Dată de publicare`, :guilabel:`Creat la`, :guilabel:`Ultima actualizare la`, :guilabel:`Dată publicată` sau după :guilabel:`ID` intern, crescător sau descrescător."
 
-#: ../../content/applications/websites/blog.rst:257
+#: ../../content/applications/websites/blog.rst:278
 msgid ":guilabel:`Show Teaser`: shows each post's teaser or subtitle under its title."
 msgstr ":guilabel:`Afișează teaser`: afișează teaserul sau subtitlul fiecărui articol sub titlul său."
 
-#: ../../content/applications/websites/blog.rst:258
+#: ../../content/applications/websites/blog.rst:279
 msgid ":guilabel:`Grouping Levels`: the tag categories used as nested grouping levels, in order. With the category *Chapter* as the first level and *Section* as the second, the contents page is grouped into chapters and, inside them, into sections. Leave it empty to simply list every published post in the sort order."
 msgstr ":guilabel:`Niveluri de grupare`: categoriile de etichete folosite ca niveluri de grupare imbricate, în ordine. Cu categoria *Chapter* ca prim nivel și *Section* ca al doilea, pagina de conținut este grupată în capitole și, în interiorul lor, în secțiuni. Lăsați câmpul gol pentru a lista pur și simplu fiecare articol publicat în ordinea de sortare."
 
-#: ../../content/applications/websites/blog.rst:262
+#: ../../content/applications/websites/blog.rst:283
 msgid ":guilabel:`Section Order`: the order of the sections on the page, set by dragging. This writes the sequence of the corresponding tags."
 msgstr ":guilabel:`Ordinea secțiunilor`: ordinea secțiunilor pe pagină, setată prin tragere. Aceasta scrie secvența etichetelor corespunzătoare."
 
-#: ../../content/applications/websites/blog.rst:282
+#: ../../content/applications/websites/blog.rst:303
 msgid "Only published posts appear on the contents page, and posts scheduled for a future date are left out until their publishing date."
 msgstr "Pe pagina de conținut apar doar articolele publicate, iar articolele programate pentru o dată viitoare sunt omise până la data lor de publicare."
 
@@ -660,43 +660,43 @@ msgstr "Persoană fizică sau companie"
 msgid "The *Website Sale Partner Type* module (`website_sale_partner_type`) adds a :guilabel:`Private Person` / :guilabel:`Company` choice at the top of the address step for visitors who are not logged in. The choice sets the contact's :guilabel:`Company Type`, and the address form adapts to it: the company name and tax ID fields are only required for companies."
 msgstr "Modulul *Website Sale Partner Type* (`website_sale_partner_type`) adaugă o alegere :guilabel:`Persoană fizică` / :guilabel:`Companie` în partea de sus a etapei de adresă pentru vizitatorii care nu sunt autentificați. Alegerea setează :guilabel:`Tipul companiei` contactului, iar formularul de adresă se adaptează: câmpurile pentru numele companiei și codul fiscal sunt obligatorii doar pentru companii."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:294
+#: ../../content/applications/websites/ecommerce/checkout.rst:296
 msgid "When the visitor fills in a company name, the *Website Sale Company* module (`website_sale_company`) automatically creates the company contact and links the ordering person to it as a child contact, so that the order is placed on behalf of the company."
 msgstr "Când vizitatorul completează un nume de companie, modulul *Website Sale Company* (`website_sale_company`) creează automat contactul companiei și leagă persoana care comandă de acesta ca persoană de contact subordonată, astfel încât comanda să fie plasată în numele companiei."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:301
+#: ../../content/applications/websites/ecommerce/checkout.rst:303
 msgid "Signing the order"
 msgstr "Semnarea comenzii"
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:303
+#: ../../content/applications/websites/ecommerce/checkout.rst:305
 msgid "The *Website Sale Order Sign* module (`website_sale_order_sign`) requires customers to accept and sign the order before they can pay. At the :guilabel:`Payment` step, an :guilabel:`Accept & Sign` button is displayed instead of the payment button; clicking it opens a dialog with the order summary and the signature field. Once the order is signed, the payment button appears and the signature and signing date are stored on the sales order."
 msgstr "Modulul *Website Sale Order Sign* (`website_sale_order_sign`) cere clienților să accepte și să semneze comanda înainte de a putea plăti. În etapa :guilabel:`Plată`, este afișat un buton :guilabel:`Acceptă și semnează` în locul butonului de plată; la clic, se deschide o fereastră cu rezumatul comenzii și câmpul de semnătură. După semnarea comenzii, apare butonul de plată, iar semnătura și data semnării sunt stocate pe comanda de vânzare."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:320
+#: ../../content/applications/websites/ecommerce/checkout.rst:322
 msgid "Order confirmation"
 msgstr "Confirmare comandă"
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:322
+#: ../../content/applications/websites/ecommerce/checkout.rst:324
 msgid "The final step of the checkout process is the :guilabel:`Order confirmation`, which provides a summary of the customer's purchase details."
 msgstr "Ultimul pas al procesului de finalizare comandă este :guilabel:`Confirmarea comenzii`, care oferă un rezumat al detaliilor achiziției clientului."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:328
+#: ../../content/applications/websites/ecommerce/checkout.rst:330
 msgid "Árukereső Trusted Shop"
 msgstr "Árukereső Trusted Shop"
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:330
+#: ../../content/applications/websites/ecommerce/checkout.rst:332
 msgid "The *Árukereső Trusted Shop* module (`website_sale_arukereso_trusted`) sends confirmed webshop orders to the Árukereső Trusted Shop program from the order confirmation page."
 msgstr "Modulul *Árukereső Trusted Shop* (`website_sale_arukereso_trusted`) trimite comenzile confirmate din magazinul online către programul Árukereső Trusted Shop, din pagina de confirmare a comenzii."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:333
+#: ../../content/applications/websites/ecommerce/checkout.rst:335
 msgid "To configure it, go to :menuselection:`Website --> Configuration --> Settings`, scroll to the :guilabel:`Árukereső` section, and enter the :guilabel:`WebAPI Key` under :guilabel:`Trusted Shop`. Leave the key empty to disable the integration."
 msgstr "Pentru a-l configura, accesați :menuselection:`Site web --> Configurare --> Setări`, derulați la secțiunea :guilabel:`Árukereső` și introduceți :guilabel:`Cheie WebAPI` la :guilabel:`Trusted Shop`. Lăsați cheia goală pentru a dezactiva integrarea."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:337
+#: ../../content/applications/websites/ecommerce/checkout.rst:339
 msgid "When the key is set and the customer has finished checkout (payment transaction pending, authorized, or done, or the sales order confirmed; cancelled or failed checkouts are skipped), the confirmation page injects an HTML snippet that sends the customer email and the purchased product names to Árukereső. If a product has an internal reference (:guilabel:`Internal Reference`), it is sent as the product Id as well."
 msgstr "Când cheia este setată și clientul a finalizat comanda (tranzacție de plată în așteptare, autorizată sau efectuată, sau comandă de vânzare confirmată; comenzile anulate sau eșuate sunt omise), pagina de confirmare injectează un fragment HTML care trimite e-mailul clientului și denumirile produselor achiziționate către Árukereső. Dacă un produs are o referință internă (:guilabel:`Referință internă`), aceasta este trimisă și ca Id al produsului."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:352
+#: ../../content/applications/websites/ecommerce/checkout.rst:354
 msgid ":doc:`Order handling documentation <order_handling>`"
 msgstr ":doc:`Documentație gestionare comenzi <order_handling>`"
 
@@ -1508,7 +1508,7 @@ msgstr "Faceți clic pe :guilabel:`Încarcă coloanele implicite` pentru a compl
 msgid "Click :guilabel:`Preview` to check the first items, then :guilabel:`Generate Now`."
 msgstr "Faceți clic pe :guilabel:`Previzualizare` pentru a verifica primele articole, apoi pe :guilabel:`Generează acum`."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:63 ../../content/applications/websites/ecommerce/product_feeds.rst:86 ../../content/applications/websites/ecommerce/product_feeds.rst:149 ../../content/applications/websites/ecommerce/tracking.rst:58 ../../content/applications/websites/google/ads.rst:46 ../../content/applications/websites/google/consent_mode.rst:79 ../../content/applications/websites/google/lead_forms.rst:24 ../../content/applications/websites/google/measurement_protocol.rst:23 ../../content/applications/websites/google/merchant_center.rst:70 ../../content/applications/websites/google/merchant_center.rst:158 ../../content/applications/websites/google/offline_conversions.rst:25 ../../content/applications/websites/google/offline_conversions.rst:87 ../../content/applications/websites/google/search_console_reviews.rst:29 ../../content/applications/websites/google/tags.rst:29 ../../content/applications/websites/google/tags.rst:76 ../../content/applications/websites/meta/catalog.rst:34 ../../content/applications/websites/meta/conversions_api.rst:30 ../../content/applications/websites/meta/lead_ads.rst:53 ../../content/applications/websites/meta/pixel.rst:21 ../../content/applications/websites/meta/whatsapp.rst:25 ../../content/applications/websites/website/tracking/cookie_consent.rst:76 ../../content/applications/websites/website/tracking/cookie_consent.rst:201 ../../content/applications/websites/website/tracking/cookie_consent.rst:259 ../../content/applications/websites/website/tracking/cookie_consent.rst:327
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:63 ../../content/applications/websites/ecommerce/product_feeds.rst:95 ../../content/applications/websites/ecommerce/product_feeds.rst:158 ../../content/applications/websites/ecommerce/tracking.rst:65 ../../content/applications/websites/google/ads.rst:46 ../../content/applications/websites/google/consent_mode.rst:79 ../../content/applications/websites/google/lead_forms.rst:24 ../../content/applications/websites/google/measurement_protocol.rst:23 ../../content/applications/websites/google/merchant_center.rst:70 ../../content/applications/websites/google/merchant_center.rst:158 ../../content/applications/websites/google/offline_conversions.rst:25 ../../content/applications/websites/google/offline_conversions.rst:87 ../../content/applications/websites/google/search_console_reviews.rst:29 ../../content/applications/websites/google/tags.rst:29 ../../content/applications/websites/google/tags.rst:76 ../../content/applications/websites/meta/catalog.rst:34 ../../content/applications/websites/meta/conversions_api.rst:30 ../../content/applications/websites/meta/lead_ads.rst:53 ../../content/applications/websites/meta/pixel.rst:21 ../../content/applications/websites/meta/whatsapp.rst:25 ../../content/applications/websites/website/tracking/cookie_consent.rst:76 ../../content/applications/websites/website/tracking/cookie_consent.rst:201 ../../content/applications/websites/website/tracking/cookie_consent.rst:259 ../../content/applications/websites/website/tracking/cookie_consent.rst:327
 msgid "Field"
 msgstr "Câmp"
 
@@ -2940,131 +2940,131 @@ msgstr "Se postează o notă de credit a unei comenzi eCommerce. Este trimis de 
 msgid "The products of the events carry their identifier, name, brand, category, variant, price, quantity, and discount."
 msgstr "Produsele din evenimente conțin identificatorul, numele, marca, categoria, varianta, prețul, cantitatea și reducerea lor."
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:49
+#: ../../content/applications/websites/ecommerce/tracking.rst:56
 msgid "eCommerce Tracking settings"
 msgstr "Setările de urmărire eCommerce"
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:51
+#: ../../content/applications/websites/ecommerce/tracking.rst:58
 msgid "Go to :menuselection:`Website --> Configuration --> Settings` and scroll down to the :guilabel:`Tracking` block. The :guilabel:`eCommerce Tracking` setting contains:"
 msgstr "Accesați :menuselection:`Site web --> Configurare --> Setări` și derulați până la blocul :guilabel:`Urmărire`. Setarea :guilabel:`Urmărire eCommerce` conține:"
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:60
+#: ../../content/applications/websites/ecommerce/tracking.rst:67
 msgid ":guilabel:`Product Identifier`"
 msgstr ":guilabel:`Identificator produs`"
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:61
+#: ../../content/applications/websites/ecommerce/tracking.rst:68
 msgid "The identifier of the products in the events **and** in the :doc:`product feeds <product_feeds>`. See :ref:`ecommerce/tracking/identifier`."
 msgstr "Identificatorul produselor din evenimente **și** din :doc:`feedurile de produse <product_feeds>`. Consultați :ref:`ecommerce/tracking/identifier`."
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:63
+#: ../../content/applications/websites/ecommerce/tracking.rst:70
 msgid ":guilabel:`Conversion Value`"
 msgstr ":guilabel:`Valoarea conversiei`"
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:64
+#: ../../content/applications/websites/ecommerce/tracking.rst:71
 msgid "The value reported for a purchase: the :guilabel:`Untaxed amount` (default) or the :guilabel:`Total amount (taxes included)`."
 msgstr "Valoarea raportată pentru o achiziție: :guilabel:`Valoare fără taxe` (implicit) sau :guilabel:`Valoare totală (cu taxe incluse)`."
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:66
+#: ../../content/applications/websites/ecommerce/tracking.rst:73
 msgid ":guilabel:`Report Purchases`"
 msgstr ":guilabel:`Raportare achiziții`"
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:67
+#: ../../content/applications/websites/ecommerce/tracking.rst:74
 msgid "When the purchase is reported. See :ref:`ecommerce/tracking/purchase`."
 msgstr "Când este raportată achiziția. Consultați :ref:`ecommerce/tracking/purchase`."
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:68
+#: ../../content/applications/websites/ecommerce/tracking.rst:75
 msgid ":guilabel:`Exclude Shipping Lines`"
 msgstr ":guilabel:`Excludere linii de livrare`"
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:69
+#: ../../content/applications/websites/ecommerce/tracking.rst:76
 msgid "Enabled by default. The delivery lines are not sent as purchased items. The shipping amount is sent separately."
 msgstr "Activat implicit. Liniile de livrare nu sunt trimise ca articole cumpărate. Suma de livrare este trimisă separat."
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:71
+#: ../../content/applications/websites/ecommerce/tracking.rst:78
 msgid ":guilabel:`Exclude Discount Lines`"
 msgstr ":guilabel:`Excludere linii de reducere`"
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:72
+#: ../../content/applications/websites/ecommerce/tracking.rst:79
 msgid "Enabled by default. The discount and gift card lines are not sent as purchased items."
 msgstr "Activat implicit. Liniile de reducere și de card cadou nu sunt trimise ca articole cumpărate."
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:84
+#: ../../content/applications/websites/ecommerce/tracking.rst:91
 msgid "These settings apply to one website. Select the website in the :guilabel:`Settings of Website` field at the top of the page."
 msgstr "Aceste setări se aplică unui singur site web. Selectați site-ul web în câmpul :guilabel:`Setările site-ului` din partea de sus a paginii."
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:90
+#: ../../content/applications/websites/ecommerce/tracking.rst:97
 msgid "Product identifier"
 msgstr "Identificatorul produsului"
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:92
+#: ../../content/applications/websites/ecommerce/tracking.rst:99
 msgid "Dynamic remarketing (Google) and catalog ads (Meta) work only if the product IDs of the events are **identical** to the IDs of the product feed. Both use the same setting, so they always match as long as you do not change it by hand in a feed column. Choose:"
 msgstr "Remarketingul dinamic (Google) și reclamele de catalog (Meta) funcționează doar dacă ID-urile de produs din evenimente sunt **identice** cu ID-urile din feedul de produse. Ambele folosesc aceeași setare, deci se potrivesc întotdeauna, atâta timp cât nu o modificați manual într-o coloană a feedului. Alegeți:"
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:96
+#: ../../content/applications/websites/ecommerce/tracking.rst:103
 msgid ":guilabel:`Product variant ID`: the technical ID of the variant (default). Always unique."
 msgstr ":guilabel:`ID variantă de produs`: ID-ul tehnic al variantei (implicit). Întotdeauna unic."
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:97
+#: ../../content/applications/websites/ecommerce/tracking.rst:104
 msgid ":guilabel:`Internal reference (variant ID when empty)`: the internal reference of the variant, or its ID when it has none. Use it if the platform already knows your references."
 msgstr ":guilabel:`Referință internă (ID-ul variantei dacă lipsește)`: referința internă a variantei sau ID-ul ei dacă nu are. Utilizați-o dacă platforma cunoaște deja referințele dumneavoastră."
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:99
+#: ../../content/applications/websites/ecommerce/tracking.rst:106
 msgid ":guilabel:`Product template ID`: one identifier per product, whatever the variant. Use it with the feeds at product level."
 msgstr ":guilabel:`ID șablon de produs`: un identificator pentru fiecare produs, indiferent de variantă. Utilizați-l cu feedurile la nivel de produs."
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:103
+#: ../../content/applications/websites/ecommerce/tracking.rst:110
 msgid "If you change the identifier, update the product feeds in Merchant Center and in the Meta catalog. The products registered with the previous identifiers are not matched anymore."
 msgstr "Dacă modificați identificatorul, actualizați feedurile de produse în Merchant Center și în catalogul Meta. Produsele înregistrate cu identificatorii anteriori nu mai sunt asociate."
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:109
+#: ../../content/applications/websites/ecommerce/tracking.rst:116
 msgid "When is a purchase reported?"
 msgstr "Când este raportată o achiziție?"
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:115
+#: ../../content/applications/websites/ecommerce/tracking.rst:122
 msgid "Value"
 msgstr "Valoare"
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:116
+#: ../../content/applications/websites/ecommerce/tracking.rst:123
 msgid "Behavior"
 msgstr "Comportament"
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:117
+#: ../../content/applications/websites/ecommerce/tracking.rst:124
 msgid ":guilabel:`When the order is placed`"
 msgstr ":guilabel:`Când comanda este plasată`"
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:118
+#: ../../content/applications/websites/ecommerce/tracking.rst:125
 msgid "As soon as the customer reaches the confirmation page, even if the payment is pending (for example a wire transfer). Choose it if you want to measure all the orders, including those paid later."
 msgstr "De îndată ce clientul ajunge la pagina de confirmare, chiar dacă plata este în așteptare (de exemplu, un transfer bancar). Alegeți-o dacă doriți să măsurați toate comenzile, inclusiv cele plătite mai târziu."
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:121
+#: ../../content/applications/websites/ecommerce/tracking.rst:128
 msgid ":guilabel:`When the order is confirmed`"
 msgstr ":guilabel:`Când comanda este confirmată`"
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:122
+#: ../../content/applications/websites/ecommerce/tracking.rst:129
 msgid "Once the payment is received or the order is confirmed manually. Choose it if you only want to report the real sales."
 msgstr "Odată ce plata este primită sau comanda este confirmată manual. Alegeți-o dacă doriți să raportați doar vânzările reale."
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:125
+#: ../../content/applications/websites/ecommerce/tracking.rst:132
 msgid "Each order is reported **once**, whatever the number of times the customer reloads the page. The click identifiers (Google Ads, Meta) and the consent of the visitor are stored on the order at the time of the visit, so the later server events and the :doc:`offline conversions </applications/websites/google/offline_conversions>` can use them."
 msgstr "Fiecare comandă este raportată **o singură dată**, indiferent de câte ori reîncarcă clientul pagina. Identificatorii de clic (Google Ads, Meta) și consimțământul vizitatorului sunt stocate pe comandă în momentul vizitei, astfel încât evenimentele ulterioare de pe server și :doc:`conversiile offline </applications/websites/google/offline_conversions>` le pot utiliza."
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:131
+#: ../../content/applications/websites/ecommerce/tracking.rst:138
 msgid "In developer mode, the :guilabel:`Ad Tracking` section of the :guilabel:`Other Info` tab of the order shows the stored identifiers (GCLID, GBRAID, WBRAID, GA client ID, Meta browser and click IDs), the consent, and whether the purchase was already sent."
 msgstr "În modul dezvoltator, secțiunea :guilabel:`Urmărirea reclamelor` din fila :guilabel:`Alte informații` a comenzii afișează identificatorii stocați (GCLID, GBRAID, WBRAID, ID-ul de client GA, ID-urile de browser și de clic Meta), consimțământul și dacă achiziția a fost deja trimisă."
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:136
+#: ../../content/applications/websites/ecommerce/tracking.rst:143
 msgid ":doc:`product_feeds`"
 msgstr ":doc:`product_feeds`"
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:137
+#: ../../content/applications/websites/ecommerce/tracking.rst:144
 msgid ":doc:`/applications/websites/google/ads`"
 msgstr ":doc:`/applications/websites/google/ads`"
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:138
+#: ../../content/applications/websites/ecommerce/tracking.rst:145
 msgid ":doc:`/applications/websites/meta/pixel`"
 msgstr ":doc:`/applications/websites/meta/pixel`"
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:139 ../../content/applications/websites/google/merchant_center.rst:177
+#: ../../content/applications/websites/ecommerce/tracking.rst:146 ../../content/applications/websites/google/merchant_center.rst:177
 msgid ":doc:`/applications/websites/website/tracking/troubleshooting`"
 msgstr ":doc:`/applications/websites/website/tracking/troubleshooting`"
 
@@ -3516,7 +3516,7 @@ msgstr "Mai multe interacțiuni pe forum pot da sau elimina puncte de karma."
 msgid "Interaction"
 msgstr "Interacțiune"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:64 ../../content/applications/websites/ecommerce/product_feeds.rst:87 ../../content/applications/websites/ecommerce/product_feeds.rst:150 ../../content/applications/websites/ecommerce/tracking.rst:59 ../../content/applications/websites/forum.rst:71 ../../content/applications/websites/forum.rst:129 ../../content/applications/websites/google/ads.rst:47 ../../content/applications/websites/google/consent_mode.rst:80 ../../content/applications/websites/google/lead_forms.rst:25 ../../content/applications/websites/google/measurement_protocol.rst:24 ../../content/applications/websites/google/merchant_center.rst:71 ../../content/applications/websites/google/merchant_center.rst:159 ../../content/applications/websites/google/offline_conversions.rst:26 ../../content/applications/websites/google/offline_conversions.rst:88 ../../content/applications/websites/google/search_console_reviews.rst:30 ../../content/applications/websites/google/tags.rst:30 ../../content/applications/websites/google/tags.rst:77 ../../content/applications/websites/meta/catalog.rst:35 ../../content/applications/websites/meta/conversions_api.rst:31 ../../content/applications/websites/meta/conversions_api.rst:59 ../../content/applications/websites/meta/lead_ads.rst:54 ../../content/applications/websites/meta/pixel.rst:22 ../../content/applications/websites/meta/pixel.rst:48 ../../content/applications/websites/meta/social.rst:39 ../../content/applications/websites/meta/whatsapp.rst:26 ../../content/applications/websites/website/tracking/connections.rst:26 ../../content/applications/websites/website/tracking/cookie_consent.rst:77 ../../content/applications/websites/website/tracking/cookie_consent.rst:202 ../../content/applications/websites/website/tracking/cookie_consent.rst:260 ../../content/applications/websites/website/tracking/cookie_consent.rst:328
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:64 ../../content/applications/websites/ecommerce/product_feeds.rst:96 ../../content/applications/websites/ecommerce/product_feeds.rst:159 ../../content/applications/websites/ecommerce/tracking.rst:66 ../../content/applications/websites/forum.rst:71 ../../content/applications/websites/forum.rst:129 ../../content/applications/websites/google/ads.rst:47 ../../content/applications/websites/google/consent_mode.rst:80 ../../content/applications/websites/google/lead_forms.rst:25 ../../content/applications/websites/google/measurement_protocol.rst:24 ../../content/applications/websites/google/merchant_center.rst:71 ../../content/applications/websites/google/merchant_center.rst:159 ../../content/applications/websites/google/offline_conversions.rst:26 ../../content/applications/websites/google/offline_conversions.rst:88 ../../content/applications/websites/google/search_console_reviews.rst:30 ../../content/applications/websites/google/tags.rst:30 ../../content/applications/websites/google/tags.rst:77 ../../content/applications/websites/meta/catalog.rst:35 ../../content/applications/websites/meta/conversions_api.rst:31 ../../content/applications/websites/meta/conversions_api.rst:59 ../../content/applications/websites/meta/lead_ads.rst:54 ../../content/applications/websites/meta/pixel.rst:22 ../../content/applications/websites/meta/pixel.rst:48 ../../content/applications/websites/meta/social.rst:39 ../../content/applications/websites/meta/whatsapp.rst:26 ../../content/applications/websites/website/tracking/connections.rst:26 ../../content/applications/websites/website/tracking/cookie_consent.rst:77 ../../content/applications/websites/website/tracking/cookie_consent.rst:202 ../../content/applications/websites/website/tracking/cookie_consent.rst:260 ../../content/applications/websites/website/tracking/cookie_consent.rst:328
 msgid "Description"
 msgstr "Descriere"
 
@@ -3548,187 +3548,183 @@ msgstr "Restrânge produsele din feed, de exemplu la o categorie sau la o marcă
 msgid ":guilabel:`Out of Stock Products`"
 msgstr ":guilabel:`Produse fără stoc`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:73
-msgid ":guilabel:`List as out of stock` or :guilabel:`Leave out of the feed`."
-msgstr ":guilabel:`Listează ca stoc epuizat` sau :guilabel:`Exclude din feed`."
-
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:74
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:77
 msgid ":guilabel:`Stock Quantity`, :guilabel:`Stock Locations`"
 msgstr ":guilabel:`Cantitate în stoc`, :guilabel:`Locații de stoc`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:75
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:78
 msgid "With the *Stock* management of the eCommerce: the quantity sent in the feed (on hand, forecasted, or free to use, which is the default) and the locations that are counted (by default the warehouse of the website)."
 msgstr "Cu gestionarea stocurilor din eCommerce: cantitatea trimisă în feed (în stoc, previzionată sau liberă pentru utilizare, aceasta din urmă fiind valoarea implicită) și locațiile luate în calcul (implicit, depozitul site-ului web)."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:80
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:89
 msgid "Output and prices"
 msgstr "Ieșire și prețuri"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:88
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:97
 msgid ":guilabel:`Language`"
 msgstr ":guilabel:`Limbă`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:89
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:98
 msgid "The language of the texts and links. Defaults to the language of the website."
 msgstr "Limba textelor și a linkurilor. Implicit, limba site-ului web."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:90
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:99
 msgid ":guilabel:`Format`"
 msgstr ":guilabel:`Format`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:91
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:100
 msgid ":guilabel:`CSV`, :guilabel:`TSV (tab separated)`, :guilabel:`XML (RSS 2.0)` (default), or :guilabel:`XML (Atom 1.0)`. Use the format that the destination accepts. For a CSV, choose the :guilabel:`CSV Separator`."
 msgstr ":guilabel:`CSV`, :guilabel:`TSV (separat prin tab)`, :guilabel:`XML (RSS 2.0)` (implicit) sau :guilabel:`XML (Atom 1.0)`. Utilizați formatul acceptat de destinație. Pentru un CSV, alegeți :guilabel:`Separator CSV`."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:94
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:103
 msgid ":guilabel:`Gzip Compression`"
 msgstr ":guilabel:`Compresie gzip`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:95
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:104
 msgid "Compresses the file."
 msgstr "Comprimă fișierul."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:96
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:105
 msgid ":guilabel:`Image Size`"
 msgstr ":guilabel:`Dimensiune imagine`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:97
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:106
 msgid ":guilabel:`1920 px`, :guilabel:`1024 px` (default) or :guilabel:`512 px`."
 msgstr ":guilabel:`1920 px`, :guilabel:`1024 px` (implicit) sau :guilabel:`512 px`."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:98
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:107
 msgid ":guilabel:`Refresh Every (hours)`"
 msgstr ":guilabel:`Reîmprospătare la fiecare (ore)`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:99
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:108
 msgid "The file is regenerated when it is older than this. 6 hours by default. `0`: only when you click :guilabel:`Generate Now`."
 msgstr "Fișierul este regenerat când este mai vechi decât această valoare. Implicit 6 ore. `0`: doar când faceți clic pe :guilabel:`Generează acum`."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:110
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:119
 msgid ":guilabel:`Pricelist`"
 msgstr ":guilabel:`Listă de prețuri`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:111
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:120
 msgid "The prices of the feed. Defaults to the pricelist of the website, with its discounts."
 msgstr "Prețurile din feed. Implicit, lista de prețuri a site-ului web, cu reducerile sale."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:112
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:121
 msgid ":guilabel:`Prices`"
 msgstr ":guilabel:`Prețuri`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:113
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:122
 msgid ":guilabel:`Tax included` (default) or :guilabel:`Tax excluded`. Most countries expect prices with taxes; use tax excluded in the US and Canada."
 msgstr ":guilabel:`Cu taxe incluse` (implicit) sau :guilabel:`Fără taxe`. Majoritatea țărilor așteaptă prețuri cu taxe; în Statele Unite și Canada utilizați taxele excluse."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:115
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:124
 msgid ":guilabel:`Tax Country`"
 msgstr ":guilabel:`Țara de impozitare`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:116
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:125
 msgid "The taxes are mapped with the fiscal position applied to the customers of this country."
 msgstr "Taxele sunt mapate cu poziția fiscală aplicată clienților din această țară."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:121
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:130
 msgid "Feed URL"
 msgstr "URL-ul feedului"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:123
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:132
 msgid "The :guilabel:`Feed URL` is the address that the destination downloads. It contains a **secret key**: whoever knows the address can read the feed, but nobody can guess it. Click the refresh button next to it to generate a new secret address if it leaked: the old address stops working immediately, and you have to give the new one to the destinations."
 msgstr ":guilabel:`URL feed` este adresa pe care o descarcă destinația. Conține o **cheie secretă**: cine cunoaște adresa poate citi feedul, dar nimeni nu o poate ghici. Dacă a fost divulgată, faceți clic pe butonul de reîmprospătare de lângă ea pentru a genera o nouă adresă secretă: cea veche încetează imediat să funcționeze, iar pe cea nouă trebuie să o furnizați destinațiilor."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:135
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:144
 msgid "Columns"
 msgstr "Coloane"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:137
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:146
 msgid "The :guilabel:`Columns` tab lists the attributes written in the file, and where their value comes from. The default columns of each channel contain all the main attributes of Merchant Center and of the Meta catalog: identifier, title, description, link, images, availability, price and sale price, brand, GTIN, MPN, condition, Google product category, product type, color, size, gender, age group, material, pattern, shipping, custom labels, and so on."
 msgstr "Fila :guilabel:`Coloane` listează atributele scrise în fișier și de unde provine valoarea lor. Coloanele implicite ale fiecărui canal conțin toate atributele principale din Merchant Center și din catalogul Meta: identificator, titlu, descriere, link, imagini, disponibilitate, preț și preț redus, marcă, GTIN, MPN, stare, categoria de produs Google, tipul de produs, culoare, mărime, gen, grupă de vârstă, material, model, livrare, etichete personalizate și așa mai departe."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:143
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:152
 msgid "You can add, remove, or reorder the columns, and change for each one:"
 msgstr "Puteți adăuga, elimina sau reordona coloanele și puteți modifica pentru fiecare:"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:152
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:161
 msgid "The name of the attribute in the file."
 msgstr "Numele atributului din fișier."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:153
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:162
 msgid ":guilabel:`Value`"
 msgstr ":guilabel:`Valoare`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:154
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:163
 msgid ":guilabel:`Standard value` (computed by Odoo), :guilabel:`Product field` (any field of the product, for example `categ_id.name`), :guilabel:`Fixed text`, :guilabel:`Product attribute` (a variant attribute), or :guilabel:`Mapped value` (a value replaced according to a table)."
 msgstr ":guilabel:`Valoare standard` (calculată de Odoo), :guilabel:`Câmp de produs` (orice câmp al produsului, de exemplu `categ_id.name`), :guilabel:`Text fix`, :guilabel:`Atribut de produs` (un atribut de variantă) sau :guilabel:`Valoare mapată` (o valoare înlocuită conform unui tabel)."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:157
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:166
 msgid ":guilabel:`Prefix`, :guilabel:`Suffix`"
 msgstr ":guilabel:`Prefix`, :guilabel:`Sufix`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:158
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:167
 msgid "Text added before or after the value."
 msgstr "Text adăugat înaintea sau după valoare."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:159
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:168
 msgid ":guilabel:`Max. Length`, :guilabel:`Strip HTML`"
 msgstr ":guilabel:`Lungime max.`, :guilabel:`Elimină HTML`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:160
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:169
 msgid "Truncates the value and removes the HTML markup of the descriptions."
 msgstr "Trunchiază valoarea și elimină marcajul HTML din descrieri."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:161
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:170
 msgid ":guilabel:`Default Value`"
 msgstr ":guilabel:`Valoare implicită`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:162
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:171
 msgid "Used when the product has no value."
 msgstr "Se utilizează atunci când produsul nu are valoare."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:163
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:172
 msgid ":guilabel:`Required`"
 msgstr ":guilabel:`Obligatoriu`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:164
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:173
 msgid "The items without a value are **left out** of the feed and reported as warnings."
 msgstr "Articolele fără valoare sunt **excluse** din feed și raportate ca avertismente."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:167
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:176
 msgid "Do not change the standard value of the item identifier column. It uses the :ref:`product identifier <ecommerce/tracking/identifier>` of the eCommerce tracking, so that the items of the feed and the events of the website have the same ID."
 msgstr "Nu modificați valoarea standard a coloanei identificatorului articolului. Aceasta utilizează :ref:`identificatorul de produs <ecommerce/tracking/identifier>` din urmărirea eCommerce, astfel încât articolele din feed și evenimentele site-ului web să aibă același ID."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:172
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:181
 msgid "Shipping"
 msgstr "Livrare"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:174
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:183
 msgid "In the :guilabel:`Shipping` tab, add one line per destination (country, region or postal code), with the service, the price, and the handling and transit times. They are added to the items."
 msgstr "În fila :guilabel:`Livrare`, adăugați câte o linie pentru fiecare destinație (țară, regiune sau cod poștal), cu serviciul, prețul și duratele de procesare și de tranzit. Acestea sunt adăugate la articole."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:178
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:187
 msgid "Attribute mapping"
 msgstr "Maparea atributelor"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:180
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:189
 msgid "In the :guilabel:`Attribute Mapping` tab, select the variant attributes of your products that provide the color, size, material, pattern, gender, and age group, when the product has no value of its own in its :guilabel:`Marketing` tab."
 msgstr "În fila :guilabel:`Corespondență atribute`, selectați atributele de variantă ale produselor dumneavoastră care furnizează culoarea, mărimea, materialul, modelul, genul și grupa de vârstă, atunci când produsul nu are o valoare proprie în fila sa :guilabel:`Marketing`."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:185
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:194
 msgid "Warnings"
 msgstr "Avertismente"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:187
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:196
 msgid "After each generation, the feed lists the problems in the :guilabel:`Warnings` tab: a barcode that is not a valid GTIN (it is left out), a required value that is missing (the product is left out), and so on. Fix them on the products and generate the feed again. The number of warnings is displayed in the list of feeds. Merchant Center and the Meta catalog report their own checks as well."
 msgstr "După fiecare generare, feedul listează problemele în fila :guilabel:`Avertismente`: un cod de bare care nu este un GTIN valid (este omis), o valoare obligatorie lipsă (produsul este omis) și așa mai departe. Corectați-le pe produse și generați din nou feedul. Numărul de avertismente este afișat în lista de feeduri. Merchant Center și catalogul Meta raportează, de asemenea, propriile verificări."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:193
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:202
 msgid "Marketing data of the products"
 msgstr "Datele de marketing ale produselor"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:195
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:204
 msgid "Open a product and go to the :guilabel:`Marketing` tab. These fields enrich the items; fill in at least the brand and the identifiers."
 msgstr "Deschideți un produs și accesați fila :guilabel:`Marketing`. Aceste câmpuri îmbogățesc articolele; completați cel puțin marca și identificatorii."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:202
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:211
 msgid "Group"
 msgstr "Grup"
 
@@ -7984,159 +7980,159 @@ msgstr "Când vizitatorul acceptă sau refuză cookie-urile opționale, bara de 
 msgid "The landing page, the `gclid` and the referrer of the first page reach Google Analytics 4."
 msgstr "Pagina de destinație, `gclid` și referrer-ul primei pagini ajung la Google Analytics 4."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:82
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:89
 msgid "If you added `googletagmanager.com` or `google-analytics.com` yourself with :guilabel:`Add domains to the block list`, they stay blocked."
 msgstr "Dacă ați adăugat dumneavoastră înșivă `googletagmanager.com` sau `google-analytics.com` cu :guilabel:`Adaugă domenii la lista de blocare`, acestea rămân blocate."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:86
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:93
 msgid "This is Google's *advanced* consent mode: while consent is denied, Google may receive cookieless pings from the visitor's browser. Check that this fits your data protection requirements and mention it in your :ref:`cookies policy <cookies-bar/policy>`."
 msgstr "Acesta este modul de consimțământ *advanced* al Google: cât timp consimțământul este refuzat, Google poate primi ping-uri fără cookie-uri din browserul vizitatorului. Verificați dacă acest lucru se potrivește cu cerințele dumneavoastră privind protecția datelor și menționați-l în :ref:`politica de cookie-uri <cookies-bar/policy>`."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:91
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:98
 msgid "Check that it works"
 msgstr "Verificați că funcționează"
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:92
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:99
 msgid "Open your website in a private browsing window and open the developer tools of your browser (:kbd:`F12`), :guilabel:`Network` tab."
 msgstr "Deschideți site-ul într-o fereastră de navigare privată și deschideți instrumentele pentru dezvoltatori ale browserului (:kbd:`F12`), fila :guilabel:`Network`."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:95
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:102
 msgid "Reload the page, without answering the cookies bar. A request to `googletagmanager.com/gtag/js` must appear on this first page. Without the module, the script is rendered with the address `about:blank` and no request is made."
 msgstr "Reîncărcați pagina, fără a răspunde la bara de cookie-uri. O cerere către `googletagmanager.com/gtag/js` trebuie să apară pe această primă pagină. Fără modul, scriptul este redat cu adresa `about:blank` și nu se face nicio cerere."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:98
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:105
 msgid "Click :guilabel:`I agree` or :guilabel:`Only essentials` in the cookies bar. In the browser console, the `dataLayer` object receives a `consent` `update` entry (*granted* or *denied*) on the same page, without a reload."
 msgstr "Faceți clic pe :guilabel:`Sunt de acord` sau :guilabel:`Doar esențiale` în bara de cookie-uri. În consola browserului, obiectul `dataLayer` primește o intrare `consent` `update` (*granted* sau *denied*) pe aceeași pagină, fără reîncărcare."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:103
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:110
 msgid "The module has no effect on other trackers: the other third-party services of the block list (social networks, video platforms, Google Maps, etc.) are still blocked until the visitor accepts optional cookies."
 msgstr "Modulul nu are efect asupra altor trackere: celelalte servicii terțe din lista de blocare (rețele sociale, platforme video, Google Maps etc.) rămân blocate până când vizitatorul acceptă cookie-urile opționale."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:110
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:117
 msgid "Cookies policy"
 msgstr "Politica de cookie-uri"
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:112
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:119
 msgid "When you enable the cookies bar for your website, Odoo creates the **Cookie Policy** page (`/cookie-policy`) containing a list of cookies set by default, with their purpose and examples."
 msgstr "Când activați bara de cookie-uri pentru site-ul dumneavoastră, Odoo creează pagina **Politica de cookie-uri** (`/cookie-policy`), care conține o listă a cookie-urilor setate implicit, cu scopul și exemplele lor."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:121 ../../content/applications/websites/website/tracking/cookie_consent.rst:31
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:128 ../../content/applications/websites/website/tracking/cookie_consent.rst:31
 msgid "Category"
 msgstr "Categorie"
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:122
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:129
 msgid "Role"
 msgstr "Rol"
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:123
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:130
 msgid "Name"
 msgstr "Nume"
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:124
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:131
 msgid "Essential - Session & Security"
 msgstr "Esențiale - Sesiune și securitate"
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:125
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:132
 msgid "Authenticate visitors, protect visitor data and allow the website to deliver the services visitors expects, such as maintaining the content of their cart, or allowing file uploads. The website will not work properly without these cookies."
 msgstr "Autentifică vizitatorii, protejează datele vizitatorilor și permit site-ului să ofere serviciile la care se așteaptă vizitatorii, precum menținerea conținutului coșului lor sau permiterea încărcărilor de fișiere. Site-ul nu va funcționa corect fără aceste cookie-uri."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:128
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:135
 msgid "session_id (Odoo)"
 msgstr "session_id (Odoo)"
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:129
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:136
 msgid "Essential - Preferences"
 msgstr "Esențiale - Preferințe"
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:130
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:137
 msgid "Remember information about the preferred look or behavior of the website, such as the preferred language or region. The website will continue to function without these cookies, but the visitor’s experience may be affected."
 msgstr "Rețin informații despre aspectul sau comportamentul preferat al site-ului, precum limba sau regiunea preferată. Site-ul va continua să funcționeze fără aceste cookie-uri, dar experiența vizitatorului poate fi afectată."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:133
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:140
 msgid "frontend_lang (Odoo)"
 msgstr "frontend_lang (Odoo)"
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:134
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:141
 msgid "Optional - Interaction History"
 msgstr "Opționale - Istoricul interacțiunilor"
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:135
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:142
 msgid "Collect information about your interactions with the website, the pages you've seen, and any specific marketing campaign that brought you to the website. The website will work without these cookies, but some features or services may not perform optimally."
 msgstr "Colectează informații despre interacțiunile dumneavoastră cu site-ul, paginile pe care le-ați văzut și orice campanie de marketing specifică care v-a adus pe site. Site-ul va funcționa fără aceste cookie-uri, dar unele funcții sau servicii pot să nu ruleze optim."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:138
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:145
 msgid "im_livechat_previous_operator (Odoo), utm_campaign (Odoo), utm_source (Odoo), utm_medium (Odoo)"
 msgstr "im_livechat_previous_operator (Odoo), utm_campaign (Odoo), utm_source (Odoo), utm_medium (Odoo)"
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:142
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:149
 msgid "Optional - Advertising & Marketing"
 msgstr "Opționale - Publicitate și marketing"
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:143
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:150
 msgid "Make advertising more engaging to visitors and more valuable to publishers and advertisers, such as providing more relevant ads when you visit other websites that display ads or to improve reporting on ad campaign performance. Note that some third-party services may install additional cookies on your browser in order to identify you."
 msgstr "Fac publicitatea mai atractivă pentru vizitatori și mai valoroasă pentru editori și agenți de publicitate, de exemplu oferind reclame mai relevante atunci când vizitați alte site-uri care afișează reclame sau îmbunătățind raportarea performanței campaniilor publicitare. Rețineți că unele servicii terțe pot instala cookie-uri suplimentare în browserul dumneavoastră pentru a vă identifica."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:147
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:154
 msgid "__gads (Google), __gac (Google)"
 msgstr "__gads (Google), __gac (Google)"
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:149
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:156
 msgid "Optional - Analytics"
 msgstr "Opționale - Analiză"
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:150
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:157
 msgid "Understand how visitors engage with the website, via Google Analytics. The website will still work without these cookies."
 msgstr "Înțeleg modul în care vizitatorii interacționează cu site-ul, prin Google Analytics. Site-ul va funcționa în continuare fără aceste cookie-uri."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:152
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:159
 msgid "_ga (Google), _gat (Google), _gid (Google), _gac_* (Google)"
 msgstr "_ga (Google), _gat (Google), _gid (Google), _gac_* (Google)"
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:158
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:165
 msgid "It is not possible to let visitors customize or select which optional cookies they want to allow."
 msgstr "Nu este posibil ca vizitatorii să personalizeze sau să selecteze care cookie-uri opționale doresc să le permită."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:161
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:168
 msgid "You could add a link to this page in your website's footer, for example."
 msgstr "Puteți adăuga un link către această pagină în subsolul site-ului dvs., de exemplu."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:166
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:173
 msgid "Edit the Cookies policy page"
 msgstr "Editarea paginii Politica de cookie-uri"
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:168
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:175
 msgid "To access it, click the :guilabel:`Cookie Policy` hyperlink in the cookies bar or open the page from :menuselection:`Website --> Site --> Pages`."
 msgstr "Pentru a o accesa, faceți clic pe hyperlinkul :guilabel:`Politica de cookie-uri` din bara de cookie-uri sau deschideți pagina din :menuselection:`Site web --> Site --> Pagini`."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:171
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:178
 msgid "To adapt the content of the page according to your needs, click the :guilabel:`Edit` button."
 msgstr "Pentru a adapta conținutul paginii în funcție de nevoile dvs., faceți clic pe butonul :guilabel:`Editare`."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:174
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:181
 msgid "You have to list every cookie you added yourself on the `/cookie-policy` page including their name, role, category and duration."
 msgstr "Trebuie să listați pe pagina `/cookie-policy` fiecare cookie pe care l-ați adăugat dumneavoastră, incluzând numele, rolul, categoria și durata acestuia."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:178
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:185
 msgid "To check the duration of cookies, use your browser’s developer tools."
 msgstr "Pentru a verifica durata cookie-urilor, folosiți instrumentele pentru dezvoltatori ale browserului."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:181
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:188
 msgid ":doc:`Pages <../structure/pages>`"
 msgstr ":doc:`Pagini <../structure/pages>`"
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:186
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:193
 msgid "Customization"
 msgstr "Personalizare"
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:188
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:195
 msgid "To adapt the display of the cookies bar on your website, click :guilabel:`Edit` on the website editor, go to the :guilabel:`Invisible Elements` section at the bottom of the panel, and click :guilabel:`Cookies Bar`. You can modify the :guilabel:`Layout` and :guilabel:`Size` of the cookies bar, and enable :guilabel:`Backdrop` to gray out the page in the background when the cookies bar is displayed on the screen."
 msgstr "Pentru a adapta afișarea barei de cookie-uri pe site-ul dumneavoastră, faceți clic pe :guilabel:`Editare` în editorul de site, accesați secțiunea :guilabel:`Elemente invizibile` din partea de jos a panoului și faceți clic pe :guilabel:`Bară de cookie-uri`. Puteți modifica :guilabel:`Aspect` și :guilabel:`Dimensiune` ale barei de cookie-uri și puteți activa :guilabel:`Fundal` pentru a înnegri pagina din fundal când bara de cookie-uri este afișată pe ecran."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:194
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:201
 msgid "Click anywhere in the building block to further customize the appearance of the cookies bar using :guilabel:`Block`, :guilabel:`Column` and/or :guilabel:`Inline Text` customization options."
 msgstr "Faceți clic oriunde în blocul de construcție pentru a personaliza în continuare aspectul barei de cookie-uri folosind opțiunile de personalizare :guilabel:`Block`, :guilabel:`Column` și/sau :guilabel:`Inline Text`."
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:197
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:204
 msgid "To edit the contents of the cookies bar (i.e., the consent message), click directly in the building block."
 msgstr "Pentru a edita conținutul barei de cookie-uri (adică, mesajul de consimțământ), faceți clic direct în blocul de construcție."
 
@@ -10540,63 +10536,63 @@ msgstr "`<prioritate>`: modulele își pot implementa algoritmul de prioritate p
 msgid "To prevent pages from appearing in a sitemap, go to :menuselection:`Site --> Properties`, and toggle off the :guilabel:`Indexed` feature."
 msgstr "Pentru a împiedica apariția paginilor într-un sitemap, accesați :menuselection:`Site --> Proprietăți` și dezactivați funcția :guilabel:`Indexat`."
 
-#: ../../content/applications/websites/website/structure/seo.rst:250
+#: ../../content/applications/websites/website/structure/seo.rst:262
 msgid "robots.txt"
 msgstr "robots.txt"
 
-#: ../../content/applications/websites/website/structure/seo.rst:252
+#: ../../content/applications/websites/website/structure/seo.rst:264
 msgid "A `robots.txt` file instructs search engine crawlers which parts of a website they are permitted to access. Its primary purpose is to:"
 msgstr "Un fișier `robots.txt` instruiește crawlerele motoarelor de căutare asupra părților unui site la care li se permite accesul. Scopul său principal este de a:"
 
-#: ../../content/applications/websites/website/structure/seo.rst:255
+#: ../../content/applications/websites/website/structure/seo.rst:267
 msgid "**Prevent overloading the website:** By guiding crawlers away from certain sections, robots.txt helps manage server load."
 msgstr "**Preveni supraîncărcarea site-ului:** îndrumând crawlerele departe de anumite secțiuni, robots.txt ajută la gestionarea încărcării serverului."
 
-#: ../../content/applications/websites/website/structure/seo.rst:257
+#: ../../content/applications/websites/website/structure/seo.rst:269
 msgid "**Control access to resources and detailed descriptions:** It can prevent crawlers from accessing media files (images, videos), CSS stylesheets, and JavaScript files, and from reading the content (text) of specific pages."
 msgstr "**Controla accesul la resurse și la descrieri detaliate:** poate împiedica crawlerele să acceseze fișiere media (imagini, videoclipuri), foi de stil CSS și fișiere JavaScript și să citească conținutul (textul) anumitor pagini."
 
-#: ../../content/applications/websites/website/structure/seo.rst:261
+#: ../../content/applications/websites/website/structure/seo.rst:273
 msgid "When indexing your website, search engines first look at the robots.txt file. Odoo automatically creates one robot.txt file available on `mydatabase.example.com/robots.txt`."
 msgstr "La indexarea site-ului dumneavoastră, motoarele de căutare se uită mai întâi la fișierul robots.txt. Odoo creează automat un fișier robot.txt disponibil la `mydatabase.example.com/robots.txt`."
 
-#: ../../content/applications/websites/website/structure/seo.rst:265
+#: ../../content/applications/websites/website/structure/seo.rst:277
 msgid "Reputable bots adhere to robots.txt; others may require blocking via :ref:`Cloudflare <domain-name/naked/cloudflare>` on your custom domain."
 msgstr "Boții de încredere respectă robots.txt; alții pot necesita blocare prin :ref:`Cloudflare <domain-name/naked/cloudflare>` pe domeniul dumneavoastră personalizat."
 
-#: ../../content/applications/websites/website/structure/seo.rst:269
+#: ../../content/applications/websites/website/structure/seo.rst:281
 msgid "Edit robots.txt"
 msgstr "Editează robots.txt"
 
-#: ../../content/applications/websites/website/structure/seo.rst:271
+#: ../../content/applications/websites/website/structure/seo.rst:283
 msgid "By editing a robots.txt file, you can control which site pages are accessible to search engine crawlers. To add custom instructions to the file, go to :menuselection:`Website --> Configuration --> Settings`, scroll down to the :guilabel:`SEO` section, and click :guilabel:`Edit robots.txt`."
 msgstr "Editând un fișier robots.txt, puteți controla ce pagini de site sunt accesibile crawlerelor motoarelor de căutare. Pentru a adăuga instrucțiuni personalizate la fișier, accesați :menuselection:`Site web --> Configurare --> Setări`, derulați în jos la secțiunea :guilabel:`SEO` și faceți clic pe :guilabel:`Editați robots.txt`."
 
-#: ../../content/applications/websites/website/structure/seo.rst:276
+#: ../../content/applications/websites/website/structure/seo.rst:288
 msgid "If you do not want robots to crawl the `/about-us` page of your site, you can edit the robots.txt file to add `Disallow: /about-us`."
 msgstr "Dacă nu doriți ca roboții să parcurgă pagina `/about-us` a site-ului dumneavoastră, puteți edita fișierul robots.txt pentru a adăuga `Disallow: /about-us`."
 
-#: ../../content/applications/websites/website/structure/seo.rst:280
+#: ../../content/applications/websites/website/structure/seo.rst:292
 msgid "While `robots.txt` prevents content from being crawled, **it does not guarantee that a page will not be indexed**. A page can still appear in search results if it is linked to from other crawled pages (indexed by \"reference\"). Google generally does not recommend using robots.txt to block webpages that you wish to keep out of search results entirely."
 msgstr "Deși `robots.txt` împiedică parcurgerea conținutului, **nu garantează că o pagină nu va fi indexată**. O pagină poate apărea totuși în rezultatele căutării dacă există linkuri către ea din alte pagini parcurse (indexată „prin referință”). Google nu recomandă în general folosirea robots.txt pentru a bloca paginile web pe care doriți să le păstrați complet în afara rezultatelor căutării."
 
-#: ../../content/applications/websites/website/structure/seo.rst:286
+#: ../../content/applications/websites/website/structure/seo.rst:298
 msgid "Advanced features"
 msgstr "Caracteristici avansate"
 
-#: ../../content/applications/websites/website/structure/seo.rst:289
+#: ../../content/applications/websites/website/structure/seo.rst:301
 msgid "Structured data markup"
 msgstr "Markup de date structurate"
 
-#: ../../content/applications/websites/website/structure/seo.rst:291
+#: ../../content/applications/websites/website/structure/seo.rst:303
 msgid "Structured data markup is used to generate rich snippets in search engine results. It is a way for websites to send structured data to search engine crawlers, helping them understand your content and create well-presented search results."
 msgstr "Marcajul de date structurate este folosit pentru a genera rich snippets în rezultatele motoarelor de căutare. Este o modalitate prin care site-urile trimit date structurate crawlerelor motoarelor de căutare, ajutându-le să înțeleagă conținutul dumneavoastră și să creeze rezultate de căutare bine prezentate."
 
-#: ../../content/applications/websites/website/structure/seo.rst:295
+#: ../../content/applications/websites/website/structure/seo.rst:307
 msgid "By default, Google supports many `rich snippets <https://developers.google.com/search/blog/2009/05/introducing-rich-snippets>`_ for content types, including Reviews, People, Products, Businesses, Events, and Organizations."
 msgstr "În mod implicit, Google acceptă multe `fragmente îmbogățite <https://developers.google.com/search/blog/2009/05/introducing-rich-snippets>`_ pentru tipuri de conținut, inclusiv recenzii, persoane, produse, companii, evenimente , și Organizații."
 
-#: ../../content/applications/websites/website/structure/seo.rst:298
+#: ../../content/applications/websites/website/structure/seo.rst:310
 msgid "Microdata is a set of tags, introduced with HTML5, that help search engines better understand your content and display it in a relevant way. Odoo implements microdata as defined in the schema.org `specification <https://schema.org/docs/gs.html>`_ for events, eCommerce products, forum posts, and contact addresses. This allows your product pages to be displayed in Google using extra information like the price and rating of a product:"
 msgstr "Microdata este un set de etichete, introduse cu HTML5, care ajută motoarele de căutare să vă înțeleagă mai bine conținutul și să-l afișeze într-un mod relevant. Odoo implementează microdate așa cum sunt definite în `specificația <https://schema.org/docs/gs.html>`_ schema.org pentru evenimente, produse de comerț electronic, postări pe forum și adrese de contact. Acest lucru permite ca paginile dvs. de produse să fie afișate în Google folosind informații suplimentare, cum ar fi prețul și evaluarea unui produs:"
 
@@ -10604,47 +10600,47 @@ msgstr "Microdata este un set de etichete, introduse cu HTML5, care ajută motoa
 msgid "snippets in search engine results"
 msgstr "fragmente din rezultatele motoarelor de căutare"
 
-#: ../../content/applications/websites/website/structure/seo.rst:308
+#: ../../content/applications/websites/website/structure/seo.rst:320
 msgid ":doc:`/applications/productivity/ai/website/seo` for AI-written titles and descriptions, the SEO audit, structured data (JSON-LD) for the organisation and FAQ blocks, and ``/llms.txt``."
 msgstr ":doc:`/applications/productivity/ai/website/seo` pentru titluri și descrieri scrise de AI, auditul SEO, date structurate (JSON-LD) pentru organizație și blocurile de întrebări frecvente și ``/llms.txt``."
 
-#: ../../content/applications/websites/website/structure/seo.rst:314
+#: ../../content/applications/websites/website/structure/seo.rst:387
 msgid "Hreflang HTML tags"
 msgstr "Etichete HTML Hreflang"
 
-#: ../../content/applications/websites/website/structure/seo.rst:316
+#: ../../content/applications/websites/website/structure/seo.rst:389
 msgid "Odoo automatically includes `hreflang` and `x-default` tags in the code of your website's multilingual pages. These HTML attributes are crucial in informing search engines about a specific page's language and geographical targeting."
 msgstr "Odoo include automat etichetele `hreflang` și `x-default` în codul paginilor multilingve ale site-ului dvs. web. Aceste atribute HTML sunt cruciale pentru a informa motoarele de căutare despre limba și direcționarea geografică a unei anumite pagini."
 
-#: ../../content/applications/websites/website/structure/seo.rst:320
+#: ../../content/applications/websites/website/structure/seo.rst:393
 msgid "The tags are generated for each request, so the variant shown to a search engine is always the right one for the URL it requested:"
 msgstr "Etichetele sunt generate pentru fiecare cerere, astfel încât varianta afișată unui motor de căutare este întotdeauna cea potrivită pentru URL-ul pe care l-a solicitat:"
 
-#: ../../content/applications/websites/website/structure/seo.rst:323
+#: ../../content/applications/websites/website/structure/seo.rst:396
 msgid "On the canonical URL of a page, the `hreflang` and `x-default` tags point to every language version of the page."
 msgstr "Pe URL-ul canonic al unei pagini, etichetele `hreflang` și `x-default` indică fiecare versiune lingvistică a paginii."
 
-#: ../../content/applications/websites/website/structure/seo.rst:325
+#: ../../content/applications/websites/website/structure/seo.rst:398
 msgid "On a URL with a query string (e.g., `?utm_source=...` or `?gclid=...`), the page is not the canonical URL, and the `hreflang` block is omitted."
 msgstr "Pe un URL cu șir de interogare (de ex. `?utm_source=...` sau `?gclid=...`), pagina nu este URL-ul canonic, iar blocul `hreflang` este omis."
 
-#: ../../content/applications/websites/website/structure/seo.rst:327
+#: ../../content/applications/websites/website/structure/seo.rst:400
 msgid "The `noindex` robots tag that depends on the requested domain (added when the request does not come from the website's indexable domain) is only rendered for that domain."
 msgstr "Eticheta robots `noindex`, care depinde de domeniul solicitat (adăugată când cererea nu provine de la domeniul indexabil al site-ului), este redată doar pentru acel domeniu."
 
-#: ../../content/applications/websites/website/structure/seo.rst:331
+#: ../../content/applications/websites/website/structure/seo.rst:404
 msgid "In earlier versions, the first variant rendered after a restart was kept in a cache and served to every visitor. This is no longer the case."
 msgstr "În versiunile anterioare, prima variantă redată după o repornire era păstrată într-un cache și servită fiecărui vizitator. Acest lucru nu mai este valabil."
 
-#: ../../content/applications/websites/website/structure/seo.rst:337
+#: ../../content/applications/websites/website/structure/seo.rst:410
 msgid "Blog tags"
 msgstr "Etichete de blog"
 
-#: ../../content/applications/websites/website/structure/seo.rst:339
+#: ../../content/applications/websites/website/structure/seo.rst:412
 msgid "With the *Blog Sitemap SEO* module (`website_blog_sitemap_seo`), the tag pages of the blog (`/blog/<blog>/tag/<tag>`) also get the slug of the tag translated into each language in the `hreflang` and canonical URLs. For example, the Hungarian version of a tag page links to the English page with the English tag slug, and the English page links back to the Hungarian tag slug. See :ref:`Blog SEO <blog/seo>` for the redirects applied when the address contains a wrong slug."
 msgstr "Cu modulul *Blog Sitemap SEO* (`website_blog_sitemap_seo`), paginile de etichete ale blogului (`/blog/<blog>/tag/<tag>`) primesc și slug-ul etichetei tradus în fiecare limbă în URL-urile `hreflang` și canonice. De exemplu, versiunea maghiară a unei pagini de etichetă face trimitere către pagina în engleză cu slug-ul englez al etichetei, iar pagina în engleză face trimitere înapoi către slug-ul maghiar al etichetei. Consultați :ref:`SEO pentru blog <blog/seo>` pentru redirecționările aplicate când adresa conține un slug greșit."
 
-#: ../../content/applications/websites/website/structure/seo.rst:346
+#: ../../content/applications/websites/website/structure/seo.rst:419
 msgid ":doc:`../configuration/translate`"
 msgstr ":doc:`../configuration/translate`"
 
@@ -11820,127 +11816,127 @@ msgstr ":guilabel:`Creează o sarcină` (:doc:`Project </applications/services/p
 msgid "By default, submitting the form redirects visitors to a *Thank you* page. Use the :guilabel:`URL` field to send them to a different page. Alternatively, you can choose not to redirect and keep them on the form's page by selecting :guilabel:`Nothing` or :guilabel:`Show Message` in the :guilabel:`On Success` field."
 msgstr "Implicit, trimiterea formularului redirecționează vizitatorii către o pagină *Mulțumim*. Folosește câmpul :guilabel:`URL` pentru a-i trimite către o altă pagină. Alternativ, poți alege să nu redirecționezi și să-i păstrezi pe pagina formularului selectând :guilabel:`Nimic` sau :guilabel:`Afișează mesaj` în câmpul :guilabel:`La succes`."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:203 ../../content/applications/websites/website/web_design/building_blocks.rst:104
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:212 ../../content/applications/websites/website/web_design/building_blocks.rst:104
 msgid "Fields"
 msgstr "Câmpuri"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:204
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:213
 msgid ":guilabel:`Identifiers`"
 msgstr ":guilabel:`Identificatori`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:205
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:214
 msgid ":guilabel:`Brand`, :guilabel:`MPN`, :guilabel:`Has Unique Identifiers` (uncheck it for custom-made or vintage products without GTIN or MPN), :guilabel:`Condition`. The GTIN is the :guilabel:`Barcode` of the product; its check digit is verified."
 msgstr ":guilabel:`Marcă`, :guilabel:`MPN`, :guilabel:`Are identificatori unici` (debifați-o pentru produsele făcute la comandă sau vintage, fără GTIN sau MPN), :guilabel:`Stare`. GTIN este :guilabel:`Cod de bare` al produsului; cifra sa de control este verificată."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:208 ../../content/applications/websites/website/tracking/cookie_consent.rst:207
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:217 ../../content/applications/websites/website/tracking/cookie_consent.rst:207
 msgid ":guilabel:`Category`"
 msgstr ":guilabel:`Categorie`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:209
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:218
 msgid ":guilabel:`Google Product Category`, :guilabel:`Facebook Product Category`, :guilabel:`Adult`, :guilabel:`Multipack`, :guilabel:`Bundle`."
 msgstr ":guilabel:`Categorie de produs Google`, :guilabel:`Categorie de produs Facebook`, :guilabel:`Adulți`, :guilabel:`Multipack`, :guilabel:`Pachet`."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:211
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:220
 msgid ":guilabel:`Apparel`"
 msgstr ":guilabel:`Îmbrăcăminte`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:212
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:221
 msgid ":guilabel:`Gender`, :guilabel:`Age Group`, :guilabel:`Color`, :guilabel:`Size`, size type and system, :guilabel:`Material`, :guilabel:`Pattern`."
 msgstr ":guilabel:`Gen`, :guilabel:`Grupă de vârstă`, :guilabel:`Culoare`, :guilabel:`Mărime`, tipul și sistemul de mărimi, :guilabel:`Material`, :guilabel:`Model`."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:214
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:223
 msgid ":guilabel:`Energy and Unit Price`"
 msgstr ":guilabel:`Energie și preț unitar`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:215
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:224
 msgid "Energy efficiency classes, :guilabel:`Unit Pricing Measure` (for example `750 ml`) and :guilabel:`Unit Pricing Base Measure` (for example `100 ml`)."
 msgstr "Clase de eficiență energetică, :guilabel:`Cantitate pentru prețul unitar` (de exemplu, `750 ml`) și :guilabel:`Cantitate de bază pentru prețul unitar` (de exemplu, `100 ml`)."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:217
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:226
 msgid ":guilabel:`Availability`"
 msgstr ":guilabel:`Disponibilitate`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:218
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:227
 msgid ":guilabel:`Feed Availability`: :guilabel:`Automatic` (default), :guilabel:`In stock`, :guilabel:`Out of stock`, :guilabel:`Preorder`, or :guilabel:`Backorder`, with the availability date, and the :guilabel:`Feed Expiration Date`."
 msgstr ":guilabel:`Disponibilitate în feed`: :guilabel:`Automat` (implicit), :guilabel:`În stoc`, :guilabel:`Stoc epuizat`, :guilabel:`Precomandă` sau :guilabel:`Comandă în așteptare`, cu data disponibilității și :guilabel:`Data expirării în feed`."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:221
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:230
 msgid ":guilabel:`Shipping`"
 msgstr ":guilabel:`Livrare`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:222
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:231
 msgid "Shipping label, package dimensions, country the product ships from, handling days, and transit time label."
 msgstr "Eticheta de livrare, dimensiunile coletului, țara din care se expediază produsul, zilele de procesare și eticheta duratei de tranzit."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:224
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:233
 msgid ":guilabel:`Ads`"
 msgstr ":guilabel:`Reclame`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:225
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:234
 msgid "Five custom labels, the included and excluded destinations, :guilabel:`Pause Ads`, and the :guilabel:`Ads Redirect URL`."
 msgstr "Cinci etichete personalizate, destinațiile incluse și excluse, :guilabel:`Întrerupe reclamele` și :guilabel:`URL de redirecționare pentru reclame`."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:227
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:236
 msgid ":guilabel:`Highlights`, :guilabel:`Product Details`"
 msgstr ":guilabel:`Puncte forte`, :guilabel:`Detalii produs`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:228
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:237
 msgid "One highlight per line (ten at most), and the detail lines (section, attribute, value)."
 msgstr "O evidențiere pe linie (cel mult zece) și liniile de detalii (secțiune, atribut, valoare)."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:230
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:239
 msgid "The :guilabel:`Marketing` section of a product variant overrides the MPN, color, size, material, and pattern of the product for this variant."
 msgstr "Secțiunea :guilabel:`Marketing` a unei variante de produs înlocuiește MPN, culoarea, mărimea, materialul și modelul produsului pentru acea variantă."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:233
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:242
 msgid "With the *Stock* management, :guilabel:`Automatic` availability means *in stock* if the product is available, and *out of stock* if a stored product has no stock and cannot be ordered when out of stock."
 msgstr "Cu gestionarea stocurilor, disponibilitatea :guilabel:`Automat` înseamnă *în stoc* dacă produsul este disponibil și *stoc epuizat* dacă un produs stocabil nu are stoc și nu poate fi comandat când este epuizat."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:238
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:247
 msgid "Reference data"
 msgstr "Date de referință"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:240
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:249
 msgid "The following lists are in :menuselection:`Website --> eCommerce --> Configuration`:"
 msgstr "Următoarele liste se află în :menuselection:`Site web --> eCommerce --> Configurare`:"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:242
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:251
 msgid ":guilabel:`Brands`: the brands that you select on the products."
 msgstr ":guilabel:`Mărci`: mărcile pe care le selectați pe produse."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:243
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:252
 msgid ":guilabel:`Google Product Categories`: the Google taxonomy. Click :guilabel:`Import` to download it from Google (in English, and in Hungarian, Spanish, and Romanian when these languages are installed) or to import a file. You can set a Google product category on an eCommerce category: the products of the category inherit it."
 msgstr ":guilabel:`Categorii de produse Google`: taxonomia Google. Faceți clic pe :guilabel:`Importă` pentru a o descărca de la Google (în engleză, precum și în maghiară, spaniolă și română, dacă aceste limbi sunt instalate) sau pentru a importa un fișier. Puteți seta o categorie de produs Google pe o categorie eCommerce: produsele categoriei o moștenesc."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:247
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:256
 msgid ":guilabel:`Feed Destinations`: the Google destinations (shopping ads, display ads, free listings, local inventory ads, and so on) that you can include or exclude on a product."
 msgstr ":guilabel:`Destinații feed`: destinațiile Google (reclame de cumpărături, reclame display, listări gratuite, reclame de inventar local și așa mai departe) pe care le puteți include sau exclude pentru un produs."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:259
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:268
 msgid "Connect a feed to a platform"
 msgstr "Conectarea unui feed la o platformă"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:261
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:270
 msgid "**Google Merchant Center**: see :doc:`/applications/websites/google/merchant_center`."
 msgstr "**Google Merchant Center**: consultați :doc:`/applications/websites/google/merchant_center`."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:262
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:271
 msgid "**Meta catalog**: see :doc:`/applications/websites/meta/catalog`."
 msgstr "**Catalog Meta**: consultați :doc:`/applications/websites/meta/catalog`."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:263
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:272
 msgid "**A comparison site**: create a :guilabel:`Custom` feed, choose the format that the site expects, and give it the :guilabel:`Feed URL`."
 msgstr "**Un site de comparare**: creați un feed :guilabel:`Personalizat`, alegeți formatul pe care îl așteaptă site-ul și oferiți-i :guilabel:`URL feed`."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:267
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:276
 msgid ":doc:`tracking`"
 msgstr ":doc:`tracking`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:268
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:277
 msgid ":doc:`/applications/websites/google/merchant_center`"
 msgstr ":doc:`/applications/websites/google/merchant_center`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:269
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:278
 msgid ":doc:`/applications/websites/meta/catalog`"
 msgstr ":doc:`/applications/websites/meta/catalog`"
 
@@ -13172,23 +13168,23 @@ msgstr "Un e-mail este considerat trimis numai după ce serverul de e-mail l-a a
 msgid "On a blog post, a banner shows how many emails were sent, and the :guilabel:`Opened` and :guilabel:`Clicked` buttons show the percentage of the sent emails that were opened and clicked, the same way as for a mailing. The list of blog posts has the optional columns :guilabel:`Sent`, :guilabel:`Opened` and :guilabel:`Clicked`, and a :guilabel:`Recipients` button on each line."
 msgstr "Pe o postare de blog, un banner arată câte e-mailuri au fost trimise, iar butoanele :guilabel:`Opened` și :guilabel:`Clicked` arată procentul din e-mailurile trimise care au fost deschise și pe care s-a făcut clic, la fel ca în cazul unei campanii de e-mail. Lista postărilor de blog are coloanele opționale :guilabel:`Sent`, :guilabel:`Opened` și :guilabel:`Clicked` și un buton :guilabel:`Recipients` pe fiecare linie."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:269
+#: ../../content/applications/websites/ecommerce/checkout.rst:271
 msgid "The domestic tax number is checked (eight digits with a valid check digit, the VAT code 1 to 5 and the two-digit county code) and saved in the format `12345678-1-23`. A leading `HU` is accepted and dropped. If the number is not valid, the customer is asked to enter a Hungarian tax number, for example `12345678-1-23`. A Hungarian EU VAT number (`HU` followed by eight digits) does not count as a domestic tax number."
 msgstr "Codul fiscal intern este verificat (opt cifre cu o cifră de control validă, codul de TVA de la 1 la 5 și codul de județ din două cifre) și salvat în formatul `12345678-1-23`. Un prefix `HU` la început este acceptat și eliminat. Dacă numărul nu este valid, clientul este rugat să introducă un cod fiscal maghiar, de exemplu `12345678-1-23`. Un cod de TVA maghiar UE (`HU` urmat de opt cifre) nu este considerat cod fiscal intern."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:274
+#: ../../content/applications/websites/ecommerce/checkout.rst:276
 msgid "The number is stored in the Hungarian tax number of the contact and never mixed with the EU VAT number, which stays untouched. When the company contact is created for the order, both numbers are copied to it."
 msgstr "Numărul este stocat în codul fiscal maghiar al contactului și nu este niciodată amestecat cu codul de TVA UE, care rămâne neschimbat. Când se creează contactul de companie pentru comandă, ambele numere sunt copiate pe acesta."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:277
+#: ../../content/applications/websites/ecommerce/checkout.rst:279
 msgid "In any other case (another country, no company name, or a delivery address that is not also used for billing) the standard :guilabel:`VAT` field is shown."
 msgstr "În orice alt caz (altă țară, fără nume de companie sau o adresă de livrare care nu este folosită și pentru facturare) se afișează câmpul standard :guilabel:`TVA`."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:279
+#: ../../content/applications/websites/ecommerce/checkout.rst:281
 msgid "Once documents have been issued for a customer, the tax number can no longer be changed in the checkout; the customer is asked to contact you."
 msgstr "După ce au fost emise documente pentru un client, codul fiscal nu mai poate fi modificat la finalizarea comenzii; clientul este rugat să vă contacteze."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:282
+#: ../../content/applications/websites/ecommerce/checkout.rst:284
 msgid "A logged-in customer who adds or edits an extra billing address can enter a tax number on that address too; with a company name, the address is kept as its own company and the number stays on that billing address, while the order customer remains the logged-in contact."
 msgstr "Un client autentificat care adaugă sau editează o adresă de facturare suplimentară poate introduce un cod fiscal și pe acea adresă; cu un nume de companie, adresa este păstrată ca o companie proprie, iar numărul rămâne pe adresa de facturare respectivă, în timp ce clientul comenzii rămâne contactul autentificat."
 
@@ -13220,15 +13216,15 @@ msgstr ":guilabel:`Vizitator doar în citire la apelurile AJAX`: apelurile AJAX 
 msgid "With the website's newsletter subscription block, an anonymous visitor who has not entered an email address or a mobile number yet is known not to be a subscriber, so the page no longer asks the server about it."
 msgstr "La blocul de abonare la newsletter al site-ului web, un vizitator anonim care nu a introdus încă o adresă de e-mail sau un număr de mobil nu este abonat, deci pagina nu mai interoghează serverul în acest sens."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:101
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:110
 msgid ":guilabel:`Background Refresh Only`"
 msgstr ":guilabel:`Doar reîmprospătare în fundal`"
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:102
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:111
 msgid "Off by default. When enabled, the feed address only serves the last complete file and never builds a new one while the destination is downloading. The scheduled action rebuilds the file in the background, in several parts when the catalog is large, and replaces the public file when the whole run is finished. Use it for large catalogs whose feed takes too long to generate on request. :guilabel:`Generate Now` still builds the file immediately. With :guilabel:`Refresh Every (hours)` set to `0`, the scheduled refresh is disabled and :guilabel:`Generate Now` is the only way to build the file. As long as no file exists, the address answers with a *503 Service Unavailable* error."
 msgstr "Dezactivată implicit. Când este activată, adresa feedului servește doar ultimul fișier complet și nu generează niciodată unul nou în timpul descărcării. Acțiunea programată reconstruiește fișierul în fundal, în mai multe părți când catalogul este mare, și înlocuiește fișierul public când se termină întreaga rulare. Folosiți-o pentru cataloage mari al căror feed durează prea mult să fie generat la cerere. :guilabel:`Generează acum` creează în continuare fișierul imediat. Cu :guilabel:`Reîmprospătare la fiecare (ore)` setat la `0`, reîmprospătarea programată este dezactivată, iar :guilabel:`Generează acum` este singura modalitate de a crea fișierul. Cât timp nu există niciun fișier, adresa răspunde cu eroarea *503 Service Unavailable*."
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:128
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:137
 msgid "The file is cached. It is regenerated by a scheduled action (every hour for the feeds that are due), and when the destination fetches a file that is too old (not with :guilabel:`Background Refresh Only`, see above). While a background build runs, the :guilabel:`Cache Build` status shows *Running* with the number of :guilabel:`Products Processed` and :guilabel:`Products to Process`. The last generation date, the number of items, the generation time, and the number of warnings are displayed in the :guilabel:`Last Generation` group."
 msgstr "Fișierul este păstrat în cache. Este regenerat de o acțiune programată (în fiecare oră pentru feedurile scadente) și când destinația cere un fișier prea vechi (nu și cu :guilabel:`Doar reîmprospătare în fundal`, vezi mai sus). Cât timp rulează o construire în fundal, starea :guilabel:`Construire cache` afișează *În curs*, cu numărul de :guilabel:`Produse procesate` și de :guilabel:`Produse de procesat`. Data ultimei generări, numărul de articole, timpul de generare și numărul de avertismente sunt afișate în grupul :guilabel:`Ultima generare`."
 
@@ -13340,10 +13336,6 @@ msgstr "Vizitatorul trebuie să confirme dialogul: acesta nu poate fi închis cu
 msgid "The :guilabel:`Link Tracker` module is not installed by default. To use it, :doc:`install <../../../general/apps_modules>` the :guilabel:`Link Tracker` module itself or one of the marketing apps."
 msgstr "Modulul :guilabel:`Link Tracker` nu este instalat implicit. Pentru a-l folosi, :doc:`instalați <../../../general/apps_modules>` modulul :guilabel:`Link Tracker` sau una dintre aplicațiile de marketing."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:264
-msgid "When the Hungarian localization is installed, a Hungarian tax number rule is available for the checkout. It applies when the website belongs to a Hungarian company, the customer selects :guilabel:`Hungary` as the :guilabel:`Country`, and fills in a company name on the billing address. The international :guilabel:`VAT` field is then replaced by the :guilabel:`Tax Number` field, which is required:"
-msgstr "Când localizarea pentru Ungaria este instalată, la finalizarea comenzii este disponibilă o regulă privind codul fiscal maghiar. Se aplică atunci când site-ul web aparține unei companii maghiare, clientul selectează :guilabel:`Ungaria` ca :guilabel:`Țară` și introduce un nume de companie în adresa de facturare. Câmpul internațional :guilabel:`TVA` este atunci înlocuit de câmpul :guilabel:`Cod fiscal` (*Tax Number*), care este obligatoriu:"
-
 #: ../../content/applications/websites/ecommerce/products.rst:443
 msgid "On a company with several websites and warehouses, a visitor's *back in stock* subscription is linked to the website where it was made, and the email is only sent when the product is available in that shop. See :doc:`/applications/inventory_and_mrp/inventory/warehouses_storage/multi_warehouse`."
 msgstr "Într-o companie cu mai multe site-uri web și depozite, abonarea unui vizitator la notificarea de *revenire în stoc* este legată de site-ul web pe care a fost făcută, iar e-mailul este trimis doar când produsul este disponibil în acel magazin. Vedeți :doc:`/applications/inventory_and_mrp/inventory/warehouses_storage/multi_warehouse`."
@@ -13351,6 +13343,183 @@ msgstr "Într-o companie cu mai multe site-uri web și depozite, abonarea unui v
 #: ../../content/applications/websites/ecommerce/products/prices.rst:337
 msgid "When the price of the pricelist is a reduction, the original price shown is the lowest price of the lookback period *before* the current reduction, so that successive reductions do not lower the reference price. A later price increase ends this exception: the lowest price before the current price is the reference, and nothing is struck through when that lowest price is not above the current price (details in :doc:`the price history documentation </applications/inventory_and_mrp/inventory/product_management/pricing_extensions>`). The :ref:`Discount on Shop <ecommerce/prices/permanent-discounts>` settings of the pricelist (including the minimum discount) still apply. If the price history shows no reduction, nothing is struck through."
 msgstr "Când prețul listei de prețuri este o reducere, prețul inițial afișat este cel mai mic preț din perioada de referință *dinaintea* reducerii curente, astfel încât reducerile succesive să nu scadă prețul de referință. O creștere ulterioară a prețului pune capăt acestei excepții: referința este cel mai mic preț dinaintea prețului curent și nu se taie nimic când acest preț minim nu este mai mare decât prețul curent (detalii în :doc:`documentația istoricului de prețuri </applications/inventory_and_mrp/inventory/product_management/pricing_extensions>`). Setările :ref:`Reducere în magazin <ecommerce/prices/permanent-discounts>` ale listei de prețuri (inclusiv reducerea minimă) se aplică în continuare. Dacă istoricul prețurilor nu arată nicio reducere, nu se taie nimic."
+
+#: ../../content/applications/websites/blog.rst:243
+msgid "SEO of the blog index"
+msgstr "SEO-ul indexului blogului"
+
+#: ../../content/applications/websites/blog.rst:245
+msgid "The page that lists all blogs (`/blog`) can have its own title and description for search engines and social networks, separately for each website and language. Open the website form (:menuselection:`Website --> Configuration --> Websites`, in :doc:`developer mode </applications/general/developer_mode>`), select the website, and fill in the :guilabel:`Blog Index SEO` tab:"
+msgstr "Pagina care listează toate blogurile (`/blog`) poate avea propriul titlu și propria descriere pentru motoarele de căutare și rețelele sociale, separat pentru fiecare site web și limbă. Deschideți formularul site-ului web (:menuselection:`Site web --> Configurare --> Site-uri web`, în :doc:`modul dezvoltator </applications/general/developer_mode>`), selectați site-ul web și completați fila :guilabel:`SEO index blog`:"
+
+#: ../../content/applications/websites/blog.rst:251
+msgid ":guilabel:`Blog Index Meta Title`: the full title of the page. It is used as written, so include the name of the website yourself (for example `AI blog: news and guides | My Website`). If empty, the standard title is kept."
+msgstr ":guilabel:`Meta titlu index blog`: titlul complet al paginii. Este folosit exact așa cum este scris, deci includeți dvs. numele site-ului web (de exemplu, `AI blog: news and guides | My Website`). Dacă este gol, se păstrează titlul standard."
+
+#: ../../content/applications/websites/blog.rst:254
+msgid ":guilabel:`Blog Index Meta Description`: the description of the page. If empty, the page has none."
+msgstr ":guilabel:`Meta descriere index blog`: descrierea paginii. Dacă este gol, pagina nu are descriere."
+
+#: ../../content/applications/websites/blog.rst:256
+msgid "The values also fill the title and description used when the page is shared on social networks. They apply to the list of all blogs and its further pages, not to a single blog, a tag, a search or a date filter. SEO values saved on the page itself with the :guilabel:`Optimize SEO` dialog take precedence."
+msgstr "Valorile completează și titlul și descrierea folosite când pagina este distribuită pe rețelele sociale. Se aplică listei tuturor blogurilor și paginilor sale următoare, nu unui singur blog, unei etichete, unei căutări sau unui filtru de dată. Valorile SEO salvate chiar în pagină, cu fereastra :guilabel:`Optimizează SEO`, au prioritate."
+
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:73
+msgid ":guilabel:`List as out of stock` or :guilabel:`Leave out of the feed`. With the *Stock* management of the eCommerce, there is a third choice, :guilabel:`List as backorder`: a storable product that has no stock and cannot be ordered when out of stock is then listed as *backorder* in the feed."
+msgstr ":guilabel:`Afișează ca fără stoc` sau :guilabel:`Exclude din feed`. Cu gestiunea *Stoc* a magazinului online există o a treia variantă, :guilabel:`Afișează ca comandă restantă`: un produs stocabil fără stoc, care nu poate fi comandat când stocul este epuizat, este atunci listat în feed ca *comandă restantă* (*backorder*)."
+
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:81
+msgid ":guilabel:`Availability Date from Lead Time`"
+msgstr ":guilabel:`Data disponibilității din termenul de livrare`"
+
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:82
+msgid "With the *Stock* management of the eCommerce: when a storable product has no stock, the availability date of the item is today plus the customer lead time of the product. A date set on the product still takes precedence. A product in stock keeps an empty date, unless it has its own. Off by default, so existing feeds keep their output. Not available for the Google reviews feed."
+msgstr "Cu gestiunea *Stoc* a magazinului online: când un produs stocabil nu are stoc, data disponibilității articolului este ziua de azi plus termenul de livrare către client al produsului. O dată stabilită pe produs are în continuare prioritate. Un produs în stoc păstrează data goală, dacă nu are una proprie. Este dezactivat implicit, astfel încât feed-urile existente își păstrează rezultatul. Nu este disponibil pentru feed-ul de recenzii Google."
+
+#: ../../content/applications/websites/website/appointments.rst:135
+msgid "Tracking bookings"
+msgstr "Urmărirea rezervărilor"
+
+#: ../../content/applications/websites/website/appointments.rst:142
+msgid "The event is not sent when a visitor joins the waitlist or reschedules an existing booking. It is only sent when the Google tag is loaded on the page; whether Google may store it depends on the consent of the visitor (see :doc:`/applications/websites/google/consent_mode`)."
+msgstr "Evenimentul nu este trimis când un vizitator se alătură listei de așteptare sau reprogramează o rezervare existentă. Este trimis doar când eticheta Google este încărcată în pagină; dacă Google îl poate stoca depinde de consimțământul vizitatorului (consultați :doc:`/applications/websites/google/consent_mode`)."
+
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:82
+msgid "A returning visitor who already accepted the optional cookies sends one normal page view: the consent update is sent before the Google Analytics configuration, so the first page view is not reduced to a cookieless ping."
+msgstr "Un vizitator care revine și a acceptat deja cookie-urile opționale trimite o vizualizare normală de pagină: actualizarea consimțământului este trimisă înainte de configurarea Google Analytics, astfel încât prima vizualizare de pagină nu este redusă la un ping fără cookie-uri."
+
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:85
+msgid "A visitor who accepts all optional cookies on the page produces one additional page view per configured Google Analytics 4 property, right after the consent update, with the landing address (including the campaign parameters and the `gclid`), the title and the referrer. If the cookies were already accepted when the page loaded, or if the visitor declines, nothing extra is sent."
+msgstr "Un vizitator care acceptă toate cookie-urile opționale în pagină generează o vizualizare suplimentară de pagină pentru fiecare proprietate Google Analytics 4 configurată, imediat după actualizarea consimțământului, cu adresa de destinație (inclusiv parametrii campaniei și `gclid`), titlul și sursa de trimitere. Dacă cookie-urile erau deja acceptate la încărcarea paginii sau dacă vizitatorul le refuză, nu se trimite nimic în plus."
+
+#: ../../content/applications/websites/website/structure/seo.rst:252
+msgid "Shop pages in the sitemap"
+msgstr "Paginile magazinului în sitemap"
+
+#: ../../content/applications/websites/website/structure/seo.rst:254
+msgid "If you keep the shop out of search results (for example with a `noindex` tag), you can also leave it out of the sitemap. Open the website form (:menuselection:`Website --> Configuration --> Websites`, in :doc:`developer mode </applications/general/developer_mode>`), select the website, and enable :guilabel:`Exclude Shop from Sitemap` (next to :guilabel:`Domain`). The `/shop` page and the shop category pages (`/shop/category/...`) are then no longer listed in `/sitemap.xml`. The product pages stay listed. The option applies to this website only."
+msgstr "Dacă păstrați magazinul în afara rezultatelor căutării (de exemplu cu o etichetă `noindex`), îl puteți exclude și din sitemap. Deschideți formularul site-ului web (:menuselection:`Site web --> Configurare --> Site-uri web`, în :doc:`modul dezvoltator </applications/general/developer_mode>`), selectați site-ul web și activați :guilabel:`Exclude magazinul din sitemap` (lângă :guilabel:`Domeniu`). Pagina `/shop` și paginile de categorii ale magazinului (`/shop/category/...`) nu mai sunt apoi listate în `/sitemap.xml`. Paginile de produs rămân listate. Opțiunea se aplică doar acestui site web."
+
+#: ../../content/applications/websites/website/structure/seo.rst:326
+msgid "Structured data of the website (JSON-LD)"
+msgstr "Datele structurate ale site-ului web (JSON-LD)"
+
+#: ../../content/applications/websites/website/structure/seo.rst:328
+msgid "Besides microdata, every page of your website can carry structured data in the JSON-LD format that describes your organization. It is set on the website form (:menuselection:`Website --> Configuration --> Websites`, in :doc:`developer mode </applications/general/developer_mode>`), on the :guilabel:`Structured Data` tab."
+msgstr "Pe lângă microdate, fiecare pagină a site-ului dvs. poate conține date structurate în format JSON-LD care descriu organizația. Se setează în formularul site-ului web (:menuselection:`Site web --> Configurare --> Site-uri web`, în :doc:`modul dezvoltator </applications/general/developer_mode>`), în fila :guilabel:`Date structurate`."
+
+#: ../../content/applications/websites/website/structure/seo.rst:333
+msgid "Under :guilabel:`Organization`:"
+msgstr "În :guilabel:`Organizație`:"
+
+#: ../../content/applications/websites/website/structure/seo.rst:335
+msgid ":guilabel:`Structured Data (JSON-LD)`: turns the structured data of the website on or off. It is on by default."
+msgstr ":guilabel:`Date structurate (JSON-LD)`: activează sau dezactivează datele structurate ale site-ului web. Este activat implicit."
+
+#: ../../content/applications/websites/website/structure/seo.rst:337
+msgid ":guilabel:`Organization Name`: the name of the organization. If empty, the website name is used."
+msgstr ":guilabel:`Numele organizației`: numele organizației. Dacă este gol, se folosește numele site-ului web."
+
+#: ../../content/applications/websites/website/structure/seo.rst:338
+msgid ":guilabel:`Organization Description`: a short description, translatable per language."
+msgstr ":guilabel:`Descrierea organizației`: o scurtă descriere, traductibilă pe limbi."
+
+#: ../../content/applications/websites/website/structure/seo.rst:339
+msgid ":guilabel:`Organization E-mail` and :guilabel:`Organization Phone`: contact data. If empty, the e-mail address and phone number of the company are used."
+msgstr ":guilabel:`E-mailul organizației` și :guilabel:`Telefonul organizației`: date de contact. Dacă sunt goale, se folosesc adresa de e-mail și numărul de telefon ale companiei."
+
+#: ../../content/applications/websites/website/structure/seo.rst:341
+msgid ":guilabel:`Profiles (sameAs)`: one address per line for your profiles on other sites (LinkedIn, X, GitHub, and so on). The social network links of the website are added automatically."
+msgstr ":guilabel:`Profiluri (sameAs)`: o adresă pe linie pentru profilurile dvs. de pe alte site-uri (LinkedIn, X, GitHub etc.). Linkurile către rețelele sociale ale site-ului web se adaugă automat."
+
+#: ../../content/applications/websites/website/structure/seo.rst:343
+msgid ":guilabel:`FAQPage from FAQ blocks`: builds question and answer data from the FAQ blocks of a page (accordion, details or FAQ blocks), unless the page already contains its own FAQ data."
+msgstr ":guilabel:`FAQPage din blocuri FAQ`: construiește date de întrebări și răspunsuri din blocurile FAQ ale unei pagini (acordeon, detalii sau blocuri FAQ), cu excepția cazului în care pagina conține deja propriile date FAQ."
+
+#: ../../content/applications/websites/website/structure/seo.rst:346
+msgid "Under :guilabel:`Main Entity` you can describe what the website offers:"
+msgstr "În :guilabel:`Entitate principală` puteți descrie ce oferă site-ul web:"
+
+#: ../../content/applications/websites/website/structure/seo.rst:348
+msgid ":guilabel:`Main Entity`: :guilabel:`None`, :guilabel:`SoftwareApplication` or :guilabel:`Service`."
+msgstr ":guilabel:`Entitate principală`: :guilabel:`Niciuna`, :guilabel:`SoftwareApplication` sau :guilabel:`Serviciu`."
+
+#: ../../content/applications/websites/website/structure/seo.rst:350
+msgid ":guilabel:`Main Entity Pages`: the paths, separated by commas and without the language prefix, where the entity is published (for example `/, /pricing`). The default is `/`."
+msgstr ":guilabel:`Pagini ale entității principale`: căile, separate prin virgulă și fără prefixul de limbă, unde este publicată entitatea (de exemplu, `/, /pricing`). Valoarea implicită este `/`."
+
+#: ../../content/applications/websites/website/structure/seo.rst:352
+msgid ":guilabel:`Entity Name`, :guilabel:`Entity Description` and :guilabel:`Category / Service Type`: translatable. If the name is empty, the organization name is used. For a software application the category is the application category (for example `BusinessApplication`); for a service it is the service type."
+msgstr ":guilabel:`Numele entității`, :guilabel:`Descrierea entității` și :guilabel:`Categorie / tip de serviciu`: traductibile. Dacă numele este gol, se folosește numele organizației. Pentru o aplicație software, categoria este categoria aplicației (de exemplu, `BusinessApplication`); pentru un serviciu, este tipul de serviciu."
+
+#: ../../content/applications/websites/website/structure/seo.rst:356
+msgid ":guilabel:`Offer Price`, :guilabel:`Offer Currency` and :guilabel:`Offer Page`: if you enter a price (for example `0` or `29.00`), the entity also states an offer. The offer page is the path or address of your pricing page."
+msgstr ":guilabel:`Prețul ofertei`, :guilabel:`Moneda ofertei` și :guilabel:`Pagina ofertei`: dacă introduceți un preț (de exemplu, `0` sau `29.00`), entitatea indică și o ofertă. Pagina ofertei este calea sau adresa paginii dvs. de prețuri."
+
+#: ../../content/applications/websites/website/structure/seo.rst:360
+msgid "Every page also states the website itself. Blog posts additionally carry the data of the post (title, dates, author, image) and a breadcrumb trail. Only information that visitors can already see is published."
+msgstr "Fiecare pagină indică și site-ul web însuși. Articolele de blog conțin suplimentar datele articolului (titlu, date, autor, imagine) și un traseu de navigare. Sunt publicate doar informațiile pe care vizitatorii le pot vedea deja."
+
+#: ../../content/applications/websites/website/structure/seo.rst:365
+msgid "The AI website assistant has its own :guilabel:`Structured data` setting. See :doc:`/applications/productivity/ai/website/seo`."
+msgstr "Asistentul AI pentru site-uri web are propria setare :guilabel:`Date structurate`. Consultați :doc:`/applications/productivity/ai/website/seo`."
+
+#: ../../content/applications/websites/website/structure/seo.rst:371
+msgid "llms.txt"
+msgstr "llms.txt"
+
+#: ../../content/applications/websites/website/structure/seo.rst:373
+msgid "The `llms.txt` file is a text file in Markdown for AI assistants and search tools. On the website form, the :guilabel:`llms.txt` tab holds two texts that your website serves exactly as you write them, for all languages in one file:"
+msgstr "Fișierul `llms.txt` este un fișier text în Markdown pentru asistenți AI și instrumente de căutare. În formularul site-ului web, fila :guilabel:`llms.txt` conține două texte pe care site-ul dvs. le servește exact așa cum le scrieți, cu toate limbile într-un singur fișier:"
+
+#: ../../content/applications/websites/website/structure/seo.rst:377
+msgid ":guilabel:`llms.txt`: served at `/llms.txt`."
+msgstr ":guilabel:`llms.txt`: este servit la `/llms.txt`."
+
+#: ../../content/applications/websites/website/structure/seo.rst:378
+msgid ":guilabel:`llms-full.txt`: served at `/llms-full.txt`."
+msgstr ":guilabel:`llms-full.txt`: este servit la `/llms-full.txt`."
+
+#: ../../content/applications/websites/website/structure/seo.rst:380
+msgid "If a text is empty, the address answers with a \"not found\" page. The files are marked `noindex`, so search engines do not list them. When the AI website assistant publishes its own `/llms.txt`, the text you enter here takes precedence at `/llms.txt`; if it is empty, the generated file is served."
+msgstr "Dacă un text este gol, adresa răspunde cu o pagină „negăsit”. Fișierele sunt marcate `noindex`, astfel încât motoarele de căutare nu le listează. Când asistentul AI pentru site-uri web publică propriul `/llms.txt`, textul introdus aici are prioritate la `/llms.txt`; dacă este gol, se servește fișierul generat."
+
+#: ../../content/applications/websites/ecommerce/checkout.rst:264
+msgid "A Hungarian tax number rule is available for the checkout when the Hungarian localization is installed together with the add-on for the Hungarian tax number of the webshop. The add-on is not installed automatically. The rule applies when the website belongs to a Hungarian company, the customer selects :guilabel:`Hungary` as the :guilabel:`Country`, and fills in a company name on the billing address. The international :guilabel:`VAT` field is then replaced by the :guilabel:`Tax Number` field, which is required:"
+msgstr "La finalizarea comenzii este disponibilă o regulă privind codul fiscal maghiar atunci când localizarea pentru Ungaria este instalată împreună cu extensia pentru codul fiscal maghiar al magazinului online. Extensia nu se instalează automat. Regula se aplică atunci când site-ul web aparține unei companii maghiare, clientul selectează :guilabel:`Ungaria` ca :guilabel:`Țară` și introduce un nume de companie în adresa de facturare. Câmpul internațional :guilabel:`TVA` este atunci înlocuit de câmpul :guilabel:`Cod fiscal` (*Tax Number*), care este obligatoriu:"
+
+#: ../../content/applications/websites/ecommerce/tracking.rst:47
+msgid "The **Theme Prime** theme uses its own shop controls, which do not send the standard events. With the Theme Prime add-on of the website tracking installed on a database that uses this theme, the following are reported as well: add to cart and add to wishlist from product blocks and product grids (also when the cart opens the quick view instead of adding at once), the product view in the quick view, and add to cart from the wishlist page. Without the theme, the add-on does nothing."
+msgstr "Tema **Theme Prime** folosește propriile controale ale magazinului, care nu trimit evenimentele standard. Cu extensia Theme Prime a urmăririi site-ului web instalată într-o bază de date care folosește această temă, sunt raportate și: adăugarea în coș și adăugarea în lista de dorințe din blocurile și grilele de produse (inclusiv când coșul deschide vizualizarea rapidă în loc să adauge imediat), vizualizarea produsului în vizualizarea rapidă și adăugarea în coș din pagina listei de dorințe. Fără temă, extensia nu face nimic."
+
+#: ../../content/applications/websites/website/appointments.rst:137
+msgid "With appointment tracking installed, the booking page sends an `appointment_booked` event to Google Analytics 4 when the confirmation of a booking is shown to the visitor. The event contains the appointment type, the language of the page, and the status (*confirmed*, or *requested* when the booking needs approval). It contains no personal data."
+msgstr "Cu urmărirea programărilor instalată, pagina de rezervări trimite un eveniment `appointment_booked` către Google Analytics 4 când confirmarea unei rezervări este afișată vizitatorului. Evenimentul conține tipul de programare, limba paginii și starea (*confirmată* sau *solicitată*, când rezervarea necesită aprobare). Nu conține date personale."
+
+#: ../../content/applications/websites/website/appointments.rst:146
+msgid "Appointment tracking does not create CRM leads for bookings. On the booking form, sales users see the :guilabel:`Related Lead` of bookings that have one, for example when the appointment type creates leads (see :doc:`/applications/productivity/appointments/create-opps`)."
+msgstr "Urmărirea programărilor nu creează piste CRM pentru rezervări. În formularul rezervării, utilizatorii de vânzări văd câmpul :guilabel:`Pistă asociată` pentru rezervările care au una, de exemplu când tipul de programare creează piste (consultați :doc:`/applications/productivity/appointments/create-opps`)."
+
+#~ msgid "The texts of this tab must not contain the word *Enterprise*; saving them is refused otherwise."
+#~ msgstr "Textele din această filă nu trebuie să conțină cuvântul *Enterprise*; în caz contrar, salvarea este refuzată."
+
+#~ msgid "A Hungarian tax number rule is available for the checkout when the Hungarian localization is installed together with the *Hungary - Webshop Partner Tax Number* add-on. It is not installed automatically. The rule applies when the website belongs to a Hungarian company, the customer selects :guilabel:`Hungary` as the :guilabel:`Country`, and fills in a company name on the billing address. The international :guilabel:`VAT` field is then replaced by the :guilabel:`Tax Number` field, which is required:"
+#~ msgstr ""
+
+#~ msgid "The **Theme Prime** theme uses its own shop controls, which do not send the standard events. With the *Website Tracking for Theme Prime* bridge installed on a database that uses this theme, the following are reported as well: add to cart and add to wishlist from product blocks and product grids (also when the cart opens the quick view instead of adding at once), the product view in the quick view, and add to cart from the wishlist page. Without the theme, the bridge does nothing."
+#~ msgstr ""
+
+#~ msgid "With the *eYssen Appointment Tracking* module (`eyssen_appointment_tracking`) installed, the booking page sends an `appointment_booked` event to Google Analytics 4 when the confirmation of a booking is shown to the visitor. The event contains the appointment type, the language of the page, and the status (*confirmed*, or *requested* when the booking needs approval). It contains no personal data."
+#~ msgstr ""
+
+#~ msgid "The module does not create CRM leads for bookings. On the booking form, sales users see the :guilabel:`Related Lead` of bookings that have one, for example when the appointment type creates leads (see :doc:`/applications/productivity/appointments/create-opps`)."
+#~ msgstr ""
+
+#~ msgid ":guilabel:`List as out of stock` or :guilabel:`Leave out of the feed`."
+#~ msgstr ":guilabel:`Listează ca stoc epuizat` sau :guilabel:`Exclude din feed`."
+
+#~ msgid "When the Hungarian localization is installed, a Hungarian tax number rule is available for the checkout. It applies when the website belongs to a Hungarian company, the customer selects :guilabel:`Hungary` as the :guilabel:`Country`, and fills in a company name on the billing address. The international :guilabel:`VAT` field is then replaced by the :guilabel:`Tax Number` field, which is required:"
+#~ msgstr "Când localizarea pentru Ungaria este instalată, la finalizarea comenzii este disponibilă o regulă privind codul fiscal maghiar. Se aplică atunci când site-ul web aparține unei companii maghiare, clientul selectează :guilabel:`Ungaria` ca :guilabel:`Țară` și introduce un nume de companie în adresa de facturare. Câmpul internațional :guilabel:`TVA` este atunci înlocuit de câmpul :guilabel:`Cod fiscal` (*Tax Number*), care este obligatoriu:"
 
 #~ msgid "When the price of the pricelist is a reduction, the original price shown is the lowest price of the lookback period *before* the current reduction, so that successive reductions do not lower the reference price. The :ref:`Discount on Shop <ecommerce/prices/permanent-discounts>` settings of the pricelist (including the minimum discount) still apply. If the price history shows no reduction, nothing is struck through."
 #~ msgstr ""

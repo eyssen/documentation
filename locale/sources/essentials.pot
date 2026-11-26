@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 13:45+0000\n"
+"POT-Creation-Date: 2026-11-26 15:02+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -474,7 +474,7 @@ msgid "Jobs and their files are deleted automatically after seven days. Download
 msgstr ""
 
 #: ../../content/applications/essentials/background_jobs.rst:57
-#: ../../content/applications/essentials/background_jobs.rst:106
+#: ../../content/applications/essentials/background_jobs.rst:110
 msgid "Configuration"
 msgstr ""
 
@@ -534,43 +534,47 @@ msgstr ""
 msgid "The visibility of the jobs and their automatic deletion after seven days follow the same rules as for the print jobs."
 msgstr ""
 
-#: ../../content/applications/essentials/background_jobs.rst:108
+#: ../../content/applications/essentials/background_jobs.rst:103
+msgid "If the server restarts while a large export is running, the temporary file of the export may be lost. The job then fails with the message *The partial export file was lost (the server restarted during the export). Start the export again.*: start the export again."
+msgstr ""
+
+#: ../../content/applications/essentials/background_jobs.rst:112
 msgid "Go to :menuselection:`Settings --> General Settings`, and scroll down to the :guilabel:`Background Export` section:"
 msgstr ""
 
-#: ../../content/applications/essentials/background_jobs.rst:111
+#: ../../content/applications/essentials/background_jobs.rst:115
 msgid ":guilabel:`Bulk export threshold`: the number of records from which an export runs in the background (2,000 by default). Enter `0` to disable background export;"
 msgstr ""
 
-#: ../../content/applications/essentials/background_jobs.rst:113
+#: ../../content/applications/essentials/background_jobs.rst:117
 msgid ":guilabel:`Chunk batch size`: the number of records processed per batch (200 by default). Lower it if exports containing heavy computed columns, such as price list prices, fail or take too long."
 msgstr ""
 
-#: ../../content/applications/essentials/background_jobs.rst:116
+#: ../../content/applications/essentials/background_jobs.rst:120
 msgid "As for printing, the users have to reload the page after a change of the threshold."
 msgstr ""
 
-#: ../../content/applications/essentials/background_jobs.rst:121
+#: ../../content/applications/essentials/background_jobs.rst:125
 msgid "Job queue"
 msgstr ""
 
-#: ../../content/applications/essentials/background_jobs.rst:123
+#: ../../content/applications/essentials/background_jobs.rst:127
 msgid "Background jobs are executed by the *Job Queue* module (`queue_job`), a technical module that is also used by other features to defer long operations."
 msgstr ""
 
-#: ../../content/applications/essentials/background_jobs.rst:126
+#: ../../content/applications/essentials/background_jobs.rst:130
 msgid "Users who belong to the :guilabel:`Job Queue Manager` group have access to the :menuselection:`Job Queue --> Queue --> Jobs` menu, which lists all the jobs of the database with their state, their execution time, and, for a failed job, the error. From a job, the :guilabel:`Requeue Job`, :guilabel:`Set to 'Done'`, and :guilabel:`Cancel job` buttons allow to run a failed job again, or to discard it."
 msgstr ""
 
-#: ../../content/applications/essentials/background_jobs.rst:133
+#: ../../content/applications/essentials/background_jobs.rst:137
 msgid "The jobs are only executed if the job runner is enabled in the configuration of the server. If the print or export jobs stay in the :guilabel:`Queued` status, contact your system administrator or your hosting provider."
 msgstr ""
 
-#: ../../content/applications/essentials/background_jobs.rst:138
+#: ../../content/applications/essentials/background_jobs.rst:142
 msgid ":doc:`export_import_data`"
 msgstr ""
 
-#: ../../content/applications/essentials/background_jobs.rst:139
+#: ../../content/applications/essentials/background_jobs.rst:143
 msgid ":doc:`reporting`"
 msgstr ""
 
@@ -662,227 +666,259 @@ msgstr ""
 msgid ":guilabel:`Tags`: enter preconfigured tags by typing them in the field, or clicking the drop-down menu, and selecting one. To create a new one, type the new tag in the field, and click :guilabel:`Create` from the resulting drop-down menu."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:65
+#: ../../content/applications/essentials/contacts.rst:67
+msgid "Customer and supplier"
+msgstr ""
+
+#: ../../content/applications/essentials/contacts.rst:69
+msgid "Below the name, the :guilabel:`Customer` and :guilabel:`Supplier` checkboxes state the role of the contact. They are filled in on purpose, they are not deduced from the documents of the contact:"
+msgstr ""
+
+#: ../../content/applications/essentials/contacts.rst:72
+msgid "the :guilabel:`Customers` and :guilabel:`Suppliers` filters of the contact list return the contacts with the corresponding checkbox ticked;"
+msgstr ""
+
+#: ../../content/applications/essentials/contacts.rst:74
+msgid "the :guilabel:`Sales` and :guilabel:`Purchase` groups of the :ref:`Sales & Purchase tab <essentials/contacts/sales-section>` are only displayed while the matching checkbox is ticked. Otherwise, the form states that the contact is not marked as a customer (or a supplier), so the values cannot be managed."
+msgstr ""
+
+#: ../../content/applications/essentials/contacts.rst:79
+msgid "The checkboxes do not block anything: a contact that is not marked as a customer can still be used on a quotation or an invoice, for instance."
+msgstr ""
+
+#: ../../content/applications/essentials/contacts.rst:83
+msgid ":doc:`../sales/crm/optimize/contact_data`"
+msgstr ""
+
+#: ../../content/applications/essentials/contacts.rst:86
 msgid "Contacts & Addresses tab"
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:67
+#: ../../content/applications/essentials/contacts.rst:88
 msgid "At the bottom of the contact form are several tabs. On the :guilabel:`Contacts & Addresses` tab, contacts can be added that are associated with a :guilabel:`Company` and related addresses. For example, a specific contact person for the company can be listed here."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:71
+#: ../../content/applications/essentials/contacts.rst:92
 msgid "Multiple addresses can be added on both :guilabel:`Individual` and :guilabel:`Company` contacts. To do so, click :guilabel:`Add` in the :guilabel:`Contacts & Addresses` tab. Doing so reveals a :guilabel:`Create Contact` pop-up form, in which additional addresses can be configured."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:84
+#: ../../content/applications/essentials/contacts.rst:105
 msgid "On the :guilabel:`Create Contact` pop-up form, start by clicking the default :guilabel:`Other Address` field at the top to reveal a drop-down menu of address-related options."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:87
+#: ../../content/applications/essentials/contacts.rst:108
 msgid "Select any of the following options:"
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:89
+#: ../../content/applications/essentials/contacts.rst:110
 msgid ":guilabel:`Contact`: adds another contact to the existing contact form."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:90
+#: ../../content/applications/essentials/contacts.rst:111
 msgid ":guilabel:`Invoice Address`: adds a specific invoice address to the existing contact form."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:91
+#: ../../content/applications/essentials/contacts.rst:112
 msgid ":guilabel:`Delivery Address`: adds a specific delivery address to the existing contact form."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:92
+#: ../../content/applications/essentials/contacts.rst:113
 msgid ":guilabel:`Other Address`: adds an alternate address to the existing contact form."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:103
+#: ../../content/applications/essentials/contacts.rst:124
 msgid "Once an option is selected, enter the corresponding contact information that should be used for the specified address type."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:106
+#: ../../content/applications/essentials/contacts.rst:127
 msgid "Add the :guilabel:`Contact Name`, :guilabel:`Address`, :guilabel:`Email`, along with the :guilabel:`Phone` and/or :guilabel:`Mobile` numbers below."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:109
+#: ../../content/applications/essentials/contacts.rst:130
 msgid "Set the :guilabel:`Job Position`, which appears if the :guilabel:`Contact` address type has been selected. This is similar to the :guilabel:`Individual` contact."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:112
+#: ../../content/applications/essentials/contacts.rst:133
 msgid "To add a note, click on the text field next to :guilabel:`Notes`, and write anything that is applicable to the customer or contact."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:115
+#: ../../content/applications/essentials/contacts.rst:136
 msgid "Then, click :guilabel:`Save & Close` to save the address, and close the :guilabel:`Create Contact` window. Or, click :guilabel:`Save & New` to save the address, and immediately input another one."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:119
+#: ../../content/applications/essentials/contacts.rst:140
 msgid "Sales & Purchase tab"
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:121
+#: ../../content/applications/essentials/contacts.rst:142
 msgid "Next, is the :guilabel:`Sales & Purchases` tab, which only appears when the *Sales*, *Purchase*, **or** *Point of Sale* applications are installed."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:124
+#: ../../content/applications/essentials/contacts.rst:145
 msgid "The :guilabel:`Fiscal Position` can be set on the :guilabel:`Sales & Purchases` tab. Select a :guilabel:`Fiscal Position` from the drop-down menu."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:130
+#: ../../content/applications/essentials/contacts.rst:151
 msgid "Sales section"
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:132
+#: ../../content/applications/essentials/contacts.rst:153
 msgid "Under the :guilabel:`Sales` heading, a specific :guilabel:`Salesperson` can be assigned to a contact. To do that, click the :guilabel:`Salesperson` drop-down field, and select one. Create a new :guilabel:`Salesperson` by typing the user's name, and making the appropriate selection."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:136
+#: ../../content/applications/essentials/contacts.rst:157
 msgid "Certain :guilabel:`Payment Terms`, or a certain :guilabel:`Pricelist`, can also be set, if needed. Click the drop-down menu next to :guilabel:`Payment Terms`, and change it to one of the preselected :guilabel:`Payment Terms`, or :guilabel:`Create` a new one. Select the :guilabel:`Pricelist` drop-down menu to choose the appropriate :guilabel:`Pricelist`."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:141
+#: ../../content/applications/essentials/contacts.rst:162
 msgid "Click into the :guilabel:`Delivery Method` field to select an option from the drop-down menu."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:144
+#: ../../content/applications/essentials/contacts.rst:165
 msgid "Point Of Sale section"
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:146
+#: ../../content/applications/essentials/contacts.rst:167
 msgid "Under the :guilabel:`Point Of Sale` heading, enter a :guilabel:`Barcode` that can be used to identify the contact. Use the :guilabel:`Loyalty Points` field to track points the user won as part of a *Loyalty Program*."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:151
+#: ../../content/applications/essentials/contacts.rst:172
 msgid "Purchase section"
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:153
+#: ../../content/applications/essentials/contacts.rst:174
 msgid "Specify the :guilabel:`Payment Terms` and a preferred :guilabel:`Payment Method` here. A :guilabel:`Receipt Reminder` can be set here, as well."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:157
+#: ../../content/applications/essentials/contacts.rst:178
 msgid "Misc section"
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:159
-msgid "Under the :guilabel:`Misc.` heading, use :guilabel:`Reference` field to add any additional information for this contact. If this contact should only be accessible for one company in a multi-company database, select it from the :guilabel:`Company` field drop-down list. Use the :guilabel:`Website` drop-down menu to restrict the publishing of this contact to one website (if working on a database with multiple websites). Select one or more :guilabel:`Website Tags` to assist in filtering published customers on the `/customers` website page. Select an :guilabel:`Industry` for this contact from the drop-down menu."
+#: ../../content/applications/essentials/contacts.rst:180
+msgid "Under the :guilabel:`Misc.` heading, use :guilabel:`Reference` field to add any additional information for this contact (the reference is also shown in square brackets on the kanban cards, and it can be displayed as an optional column of the list). If this contact should only be accessible for one company in a multi-company database, select it from the :guilabel:`Company` field drop-down list. Use the :guilabel:`Website` drop-down menu to restrict the publishing of this contact to one website (if working on a database with multiple websites). Select one or more :guilabel:`Website Tags` to assist in filtering published customers on the `/customers` website page. Select an :guilabel:`Industry` for this contact from the drop-down menu."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:168
+#: ../../content/applications/essentials/contacts.rst:190
 msgid "Accounting tab"
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:170
+#: ../../content/applications/essentials/contacts.rst:192
 msgid "The :guilabel:`Accounting` tab (:guilabel:`Invoicing` tab for users without accounting rights) appears when the *Invoicing* or *Accounting* application is installed. Here, a user can add any related :guilabel:`Bank Accounts`, or set the default :guilabel:`Account Receivable` and :guilabel:`Account Payable` of the contact."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:176
-msgid "Internal Notes tab"
-msgstr ""
-
-#: ../../content/applications/essentials/contacts.rst:178
-msgid "Following the :guilabel:`Accounting` tab is the :guilabel:`Internal Notes` tab, where notes can be left on this contact form, just like on the contact form noted above."
-msgstr ""
-
-#: ../../content/applications/essentials/contacts.rst:182
-msgid "Partner Assignment tab"
-msgstr ""
-
-#: ../../content/applications/essentials/contacts.rst:184
-msgid "Next is the :guilabel:`Partner Assignment` tab, which by default, includes a :guilabel:`Geolocation` section, and other partner options, including :guilabel:`Partner Activation` and :guilabel:`Partner Review` configurations. These are **only** present when the *Resellers* module is installed."
-msgstr ""
-
-#: ../../content/applications/essentials/contacts.rst:189
-msgid "Follow the :doc:`Resellers documentation <../sales/crm/track_leads/resellers>` for more information on publishing partners on the website."
-msgstr ""
-
-#: ../../content/applications/essentials/contacts.rst:193
-msgid "Membership tab"
-msgstr ""
-
-#: ../../content/applications/essentials/contacts.rst:195
-msgid "Finally, there is the :guilabel:`Membership` tab on contact forms, which can help users manage any memberships that are being offered to this specific contact. It should be noted that this tab **only** appears when the *Members* application is installed."
+#: ../../content/applications/essentials/contacts.rst:198
+msgid "Business Info tab"
 msgstr ""
 
 #: ../../content/applications/essentials/contacts.rst:200
+msgid "The :guilabel:`Business Info` tab holds the background of a company: the :guilabel:`Company Profile` (:guilabel:`Year of Foundation`, :guilabel:`Number of Employees`, :guilabel:`Risk Rating`) and the :guilabel:`Financials` (:guilabel:`Yearly Revenue`, :guilabel:`Registered Capital`). See :doc:`../sales/crm/optimize/contact_data`."
+msgstr ""
+
+#: ../../content/applications/essentials/contacts.rst:206
+msgid "Internal Notes tab"
+msgstr ""
+
+#: ../../content/applications/essentials/contacts.rst:208
+msgid "Following the :guilabel:`Accounting` tab is the :guilabel:`Internal Notes` tab, where notes can be left on this contact form, just like on the contact form noted above."
+msgstr ""
+
+#: ../../content/applications/essentials/contacts.rst:212
+msgid "Partner Assignment tab"
+msgstr ""
+
+#: ../../content/applications/essentials/contacts.rst:214
+msgid "Next is the :guilabel:`Partner Assignment` tab, which by default, includes a :guilabel:`Geolocation` section, and other partner options, including :guilabel:`Partner Activation` and :guilabel:`Partner Review` configurations. These are **only** present when the *Resellers* module is installed."
+msgstr ""
+
+#: ../../content/applications/essentials/contacts.rst:219
+msgid "Follow the :doc:`Resellers documentation <../sales/crm/track_leads/resellers>` for more information on publishing partners on the website."
+msgstr ""
+
+#: ../../content/applications/essentials/contacts.rst:223
+msgid "Membership tab"
+msgstr ""
+
+#: ../../content/applications/essentials/contacts.rst:225
+msgid "Finally, there is the :guilabel:`Membership` tab on contact forms, which can help users manage any memberships that are being offered to this specific contact. It should be noted that this tab **only** appears when the *Members* application is installed."
+msgstr ""
+
+#: ../../content/applications/essentials/contacts.rst:230
 msgid "Activate membership"
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:202
+#: ../../content/applications/essentials/contacts.rst:232
 msgid "To activate a contact's membership, click :guilabel:`Buy Membership` in the :guilabel:`Membership` tab of a contact form. On the pop-up window that appears, select a :guilabel:`Membership` from the drop-down menu. Then, configure a :guilabel:`Member Price`. Click :guilabel:`Invoice Membership` when both fields are filled in."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:207
+#: ../../content/applications/essentials/contacts.rst:237
 msgid "Alternatively, to offer a free membership, tick the :guilabel:`Free Member` checkbox, in the :guilabel:`Membership` tab of a contact form."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:211
+#: ../../content/applications/essentials/contacts.rst:241
 msgid "Follow the :doc:`Members documentation <../sales/members>` for more information on publishing members on the website."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:215
+#: ../../content/applications/essentials/contacts.rst:245
 msgid "Smart buttons"
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:217
+#: ../../content/applications/essentials/contacts.rst:247
 msgid "At the top of the contact form, there are some additional options available, known as *smart buttons*."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:220
+#: ../../content/applications/essentials/contacts.rst:250
 msgid "Here, Odoo displays a variety of records, related to this contact, that were created on other apps. Odoo integrates information from every single app, so there are many smart buttons."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:224
+#: ../../content/applications/essentials/contacts.rst:254
 msgid "For example, there is an :guilabel:`Opportunities` smart button, where all the opportunities related to this customer from the *CRM* app are accessible."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:228
+#: ../../content/applications/essentials/contacts.rst:258
 msgid "If the corresponding applications are installed, their related smart buttons appear automatically on a contact form."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:231
+#: ../../content/applications/essentials/contacts.rst:261
 msgid "A user can see any :guilabel:`Meetings`, :guilabel:`Sales`, :guilabel:`POS Orders`, project :guilabel:`Tasks`, and the :guilabel:`More` smart button reveals additional options, via a drop-down menu. A user can even quickly access :guilabel:`Purchases`, :guilabel:`On-time Rate` for deliveries, :guilabel:`Invoiced` information, and :guilabel:`Vendor Bills` connected to this contact."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:237
+#: ../../content/applications/essentials/contacts.rst:267
 msgid "Deliveries and loyalty cards are *also* linked to smart buttons, like this, should there be any outstanding/on-file for this contact."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:240
+#: ../../content/applications/essentials/contacts.rst:270
 msgid "If the contact is a partner, the user can visit their partner page on the Odoo-built website by clicking the :guilabel:`Go to Website` smart button."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:244
+#: ../../content/applications/essentials/contacts.rst:274
 msgid "Archive contacts"
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:246
+#: ../../content/applications/essentials/contacts.rst:276
 msgid "If a user decides they no longer want to have this contact active, the record can be archived. To do that, go to the :icon:`fa-cog` :guilabel:`Action` menu at the top of the contact form, and click :guilabel:`Archive`."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:250
+#: ../../content/applications/essentials/contacts.rst:280
 msgid "Then, click :guilabel:`OK` from the resulting :guilabel:`Confirmation` pop-up window."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:252
+#: ../../content/applications/essentials/contacts.rst:282
 msgid "With this contact successfully archived, as indicated by a banner at the top, they do not show up in the main contacts page, but they can still be searched for with the :guilabel:`Archived` filter."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:256
+#: ../../content/applications/essentials/contacts.rst:286
 msgid "A contact can be *unarchived*, if the user decides to work with them again. To do that, just click the :icon:`fa-cog` :guilabel:`Action` menu again at the top of the archived contact form, and click :guilabel:`Unarchive`. Upon doing so, the :guilabel:`Archived` banner is removed, and the contact is restored."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:262
+#: ../../content/applications/essentials/contacts.rst:292
 msgid "Map view"
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:264
+#: ../../content/applications/essentials/contacts.rst:294
 msgid "The contacts can be displayed on a map: click the :icon:`fa-map-marker` (:guilabel:`Map`) icon of the view switcher, next to the kanban, list and activity views. Each contact with known coordinates is pinned at its address; the contacts without coordinates are counted in the side panel, and the :guilabel:`Geolocate addresses` button computes them. See :doc:`../general/map_view`."
 msgstr ""
 
-#: ../../content/applications/essentials/contacts.rst:270
+#: ../../content/applications/essentials/contacts.rst:300
 msgid ":doc:`Add different addresses in CRM <../sales/sales/sales_quotations/different_addresses>`"
 msgstr ""
 

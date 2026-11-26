@@ -485,7 +485,7 @@ msgstr "Utilizatorii văd doar propriile sarcini; administratorii (:guilabel:`Ad
 msgid "Jobs and their files are deleted automatically after seven days. Download the file again, or print again, if needed later."
 msgstr "Sarcinile și fișierele lor sunt șterse automat după șapte zile. Descărcați din nou fișierul sau tipăriți din nou, dacă este necesar mai târziu."
 
-#: ../../content/applications/essentials/background_jobs.rst:57 ../../content/applications/essentials/background_jobs.rst:106
+#: ../../content/applications/essentials/background_jobs.rst:57 ../../content/applications/essentials/background_jobs.rst:110
 msgid "Configuration"
 msgstr "Configurare"
 
@@ -545,43 +545,43 @@ msgstr "Exportul unei liste **grupate** se execută întotdeauna direct, indifer
 msgid "The visibility of the jobs and their automatic deletion after seven days follow the same rules as for the print jobs."
 msgstr "Vizibilitatea sarcinilor și ștergerea lor automată după șapte zile respectă aceleași reguli ca în cazul sarcinilor de tipărire."
 
-#: ../../content/applications/essentials/background_jobs.rst:108
+#: ../../content/applications/essentials/background_jobs.rst:112
 msgid "Go to :menuselection:`Settings --> General Settings`, and scroll down to the :guilabel:`Background Export` section:"
 msgstr "Accesați :menuselection:`Setări --> Setări generale` și derulați până la secțiunea :guilabel:`Export în fundal`:"
 
-#: ../../content/applications/essentials/background_jobs.rst:111
+#: ../../content/applications/essentials/background_jobs.rst:115
 msgid ":guilabel:`Bulk export threshold`: the number of records from which an export runs in the background (2,000 by default). Enter `0` to disable background export;"
 msgstr ":guilabel:`Prag export în masă`: numărul de înregistrări de la care un export se execută în fundal (2.000 în mod implicit). Introduceți `0` pentru a dezactiva exportul în fundal;"
 
-#: ../../content/applications/essentials/background_jobs.rst:113
+#: ../../content/applications/essentials/background_jobs.rst:117
 msgid ":guilabel:`Chunk batch size`: the number of records processed per batch (200 by default). Lower it if exports containing heavy computed columns, such as price list prices, fail or take too long."
 msgstr ":guilabel:`Dimensiune lot de fragmente`: numărul de înregistrări procesate per lot (200 în mod implicit). Reduceți-l dacă exporturile care conțin coloane calculate complexe, precum prețurile din listele de prețuri, eșuează sau durează prea mult."
 
-#: ../../content/applications/essentials/background_jobs.rst:116
+#: ../../content/applications/essentials/background_jobs.rst:120
 msgid "As for printing, the users have to reload the page after a change of the threshold."
 msgstr "La fel ca la tipărire, utilizatorii trebuie să reîncarce pagina după modificarea pragului."
 
-#: ../../content/applications/essentials/background_jobs.rst:121
+#: ../../content/applications/essentials/background_jobs.rst:125
 msgid "Job queue"
 msgstr "Coadă de sarcini"
 
-#: ../../content/applications/essentials/background_jobs.rst:123
+#: ../../content/applications/essentials/background_jobs.rst:127
 msgid "Background jobs are executed by the *Job Queue* module (`queue_job`), a technical module that is also used by other features to defer long operations."
 msgstr "Sarcinile în fundal sunt executate de modulul *Job Queue* (`queue_job`), un modul tehnic utilizat și de alte funcționalități pentru a amâna operațiunile lungi."
 
-#: ../../content/applications/essentials/background_jobs.rst:126
+#: ../../content/applications/essentials/background_jobs.rst:130
 msgid "Users who belong to the :guilabel:`Job Queue Manager` group have access to the :menuselection:`Job Queue --> Queue --> Jobs` menu, which lists all the jobs of the database with their state, their execution time, and, for a failed job, the error. From a job, the :guilabel:`Requeue Job`, :guilabel:`Set to 'Done'`, and :guilabel:`Cancel job` buttons allow to run a failed job again, or to discard it."
 msgstr "Utilizatorii care aparțin grupului :guilabel:`Manager coadă de sarcini` au acces la meniul :menuselection:`Coadă de joburi --> Coadă --> Joburi`, care listează toate sarcinile din baza de date cu starea, timpul de execuție și, pentru o sarcină eșuată, eroarea. Dintr-o sarcină, butoanele :guilabel:`Repune în coadă sarcina`, :guilabel:`Setează ca „Finalizat”` și :guilabel:`Anulează jobul` permit rularea din nou a unei sarcini eșuate sau renunțarea la ea."
 
-#: ../../content/applications/essentials/background_jobs.rst:133
+#: ../../content/applications/essentials/background_jobs.rst:137
 msgid "The jobs are only executed if the job runner is enabled in the configuration of the server. If the print or export jobs stay in the :guilabel:`Queued` status, contact your system administrator or your hosting provider."
 msgstr "Sarcinile sunt executate numai dacă runner-ul de sarcini este activat în configurația serverului. Dacă sarcinile de tipărire sau de export rămân în starea :guilabel:`În așteptare`, contactați administratorul de sistem sau furnizorul de găzduire."
 
-#: ../../content/applications/essentials/background_jobs.rst:138
+#: ../../content/applications/essentials/background_jobs.rst:142
 msgid ":doc:`export_import_data`"
 msgstr ":doc:`export_import_data`"
 
-#: ../../content/applications/essentials/background_jobs.rst:139
+#: ../../content/applications/essentials/background_jobs.rst:143
 msgid ":doc:`reporting`"
 msgstr ":doc:`reporting`"
 
@@ -673,219 +673,215 @@ msgstr ":guilabel:`Titlu`: selectați :guilabel:`Doctor`, :guilabel:`Doamnă`, :
 msgid ":guilabel:`Tags`: enter preconfigured tags by typing them in the field, or clicking the drop-down menu, and selecting one. To create a new one, type the new tag in the field, and click :guilabel:`Create` from the resulting drop-down menu."
 msgstr ":guilabel:`Etichete`: introduceți etichete preconfigurate tastându-le în câmp sau făcând clic pe meniul derulant și selectând una. Pentru a crea una nouă, tastați noua etichetă în câmp și faceți clic pe :guilabel:`Creare` din meniul derulant rezultat."
 
-#: ../../content/applications/essentials/contacts.rst:65
+#: ../../content/applications/essentials/contacts.rst:86
 msgid "Contacts & Addresses tab"
 msgstr "Fila Contacte și Adrese"
 
-#: ../../content/applications/essentials/contacts.rst:67
+#: ../../content/applications/essentials/contacts.rst:88
 msgid "At the bottom of the contact form are several tabs. On the :guilabel:`Contacts & Addresses` tab, contacts can be added that are associated with a :guilabel:`Company` and related addresses. For example, a specific contact person for the company can be listed here."
 msgstr "În partea de jos a formularului de contact sunt mai multe file. Pe fila :guilabel:`Contacte & Adrese`, pot fi adăugate contacte care sunt asociate cu o :guilabel:`Companie` și adresele corelate. De exemplu, o persoană de contact specifică pentru companie poate fi listată aici."
 
-#: ../../content/applications/essentials/contacts.rst:71
+#: ../../content/applications/essentials/contacts.rst:92
 msgid "Multiple addresses can be added on both :guilabel:`Individual` and :guilabel:`Company` contacts. To do so, click :guilabel:`Add` in the :guilabel:`Contacts & Addresses` tab. Doing so reveals a :guilabel:`Create Contact` pop-up form, in which additional addresses can be configured."
 msgstr "Adrese multiple pot fi adăugate atât la contactele :guilabel:`Individuale` cât și la cele de :guilabel:`Companie`. Pentru aceasta, faceți clic pe :guilabel:`Adăugare` în fila :guilabel:`Contacte & Adrese`. Astfel se va afișa un formular pop-up :guilabel:`Creare Contact`, în care pot fi configurate adrese suplimentare."
 
-#: ../../content/applications/essentials/contacts.rst:84
+#: ../../content/applications/essentials/contacts.rst:105
 msgid "On the :guilabel:`Create Contact` pop-up form, start by clicking the default :guilabel:`Other Address` field at the top to reveal a drop-down menu of address-related options."
 msgstr "În formularul pop-up :guilabel:`Creare Contact`, începeți făcând clic pe câmpul implicit :guilabel:`Altă Adresă` din partea de sus pentru a afișa un meniu derulant cu opțiuni legate de adresă."
 
-#: ../../content/applications/essentials/contacts.rst:87
+#: ../../content/applications/essentials/contacts.rst:108
 msgid "Select any of the following options:"
 msgstr "Selectați oricare dintre următoarele opțiuni:"
 
-#: ../../content/applications/essentials/contacts.rst:89
+#: ../../content/applications/essentials/contacts.rst:110
 msgid ":guilabel:`Contact`: adds another contact to the existing contact form."
 msgstr ":guilabel:`Contact`: adaugă un alt contact la formularul de contact existent."
 
-#: ../../content/applications/essentials/contacts.rst:90
+#: ../../content/applications/essentials/contacts.rst:111
 msgid ":guilabel:`Invoice Address`: adds a specific invoice address to the existing contact form."
 msgstr ":guilabel:`Adresa facturii`: adaugă o anumită adresă de factură la formularul de contact existent."
 
-#: ../../content/applications/essentials/contacts.rst:91
+#: ../../content/applications/essentials/contacts.rst:112
 msgid ":guilabel:`Delivery Address`: adds a specific delivery address to the existing contact form."
 msgstr ":guilabel:`Adresa de livrare`: adaugă o anumită adresă de livrare la formularul de contact existent."
 
-#: ../../content/applications/essentials/contacts.rst:92
+#: ../../content/applications/essentials/contacts.rst:113
 msgid ":guilabel:`Other Address`: adds an alternate address to the existing contact form."
 msgstr ":guilabel:`Altă adresă`: adaugă o adresă alternativă la formularul de contact existent."
 
-#: ../../content/applications/essentials/contacts.rst:103
+#: ../../content/applications/essentials/contacts.rst:124
 msgid "Once an option is selected, enter the corresponding contact information that should be used for the specified address type."
 msgstr "Odată ce o opțiune este selectată, introduceți informațiile de contact corespunzătoare care ar trebui să fie folosite pentru tipul de adresă specificat."
 
-#: ../../content/applications/essentials/contacts.rst:106
+#: ../../content/applications/essentials/contacts.rst:127
 msgid "Add the :guilabel:`Contact Name`, :guilabel:`Address`, :guilabel:`Email`, along with the :guilabel:`Phone` and/or :guilabel:`Mobile` numbers below."
 msgstr "Adăugați :guilabel:`Numele Contactului`, :guilabel:`Adresa`, :guilabel:`Email-ul`, împreună cu numerele de :guilabel:`Telefon` și/sau :guilabel:`Mobil` de mai jos."
 
-#: ../../content/applications/essentials/contacts.rst:109
+#: ../../content/applications/essentials/contacts.rst:130
 msgid "Set the :guilabel:`Job Position`, which appears if the :guilabel:`Contact` address type has been selected. This is similar to the :guilabel:`Individual` contact."
 msgstr "Setați :guilabel:`Poziția Job`, care apare dacă tipul de adresă :guilabel:`Contact` a fost selectat. Aceasta este similară cu contactul :guilabel:`Individual`."
 
-#: ../../content/applications/essentials/contacts.rst:112
+#: ../../content/applications/essentials/contacts.rst:133
 msgid "To add a note, click on the text field next to :guilabel:`Notes`, and write anything that is applicable to the customer or contact."
 msgstr "Pentru a adăuga o notă, faceți clic pe câmpul de text de lângă :guilabel:`Note` și scrieți orice este aplicabil clientului sau contactului."
 
-#: ../../content/applications/essentials/contacts.rst:115
+#: ../../content/applications/essentials/contacts.rst:136
 msgid "Then, click :guilabel:`Save & Close` to save the address, and close the :guilabel:`Create Contact` window. Or, click :guilabel:`Save & New` to save the address, and immediately input another one."
 msgstr "Apoi, faceți clic pe :guilabel:`Salvare & Închidere` pentru a salva adresa și a închide fereastra :guilabel:`Creare Contact`. Sau faceți clic pe :guilabel:`Salvare & Nou` pentru a salva adresa și a introduce imediat una nouă."
 
-#: ../../content/applications/essentials/contacts.rst:119
+#: ../../content/applications/essentials/contacts.rst:140
 msgid "Sales & Purchase tab"
 msgstr "Fila Vânzări și achiziții"
 
-#: ../../content/applications/essentials/contacts.rst:121
+#: ../../content/applications/essentials/contacts.rst:142
 msgid "Next, is the :guilabel:`Sales & Purchases` tab, which only appears when the *Sales*, *Purchase*, **or** *Point of Sale* applications are installed."
 msgstr "Următoarea este fila :guilabel:`Vânzări & Achiziții`, care apare doar când aplicațiile *Vânzări*, *Achiziții* **sau** *Punct de Vânzare* sunt instalate."
 
-#: ../../content/applications/essentials/contacts.rst:124
+#: ../../content/applications/essentials/contacts.rst:145
 msgid "The :guilabel:`Fiscal Position` can be set on the :guilabel:`Sales & Purchases` tab. Select a :guilabel:`Fiscal Position` from the drop-down menu."
 msgstr ":guilabel:`Poziția Fiscală` poate fi setată în fila :guilabel:`Vânzări & Achiziții`. Selectați o :guilabel:`Poziție Fiscală` din meniul derulant."
 
-#: ../../content/applications/essentials/contacts.rst:130
+#: ../../content/applications/essentials/contacts.rst:151
 msgid "Sales section"
 msgstr "Secțiunea de vânzări"
 
-#: ../../content/applications/essentials/contacts.rst:132
+#: ../../content/applications/essentials/contacts.rst:153
 msgid "Under the :guilabel:`Sales` heading, a specific :guilabel:`Salesperson` can be assigned to a contact. To do that, click the :guilabel:`Salesperson` drop-down field, and select one. Create a new :guilabel:`Salesperson` by typing the user's name, and making the appropriate selection."
 msgstr "Sub titlul :guilabel:`Vânzări`, un :guilabel:`Vânzător` specific poate fi atribuit unui contact. Pentru aceasta, faceți clic pe câmpul derulant :guilabel:`Vânzător` și selectați unul. Creați un :guilabel:`Vânzător` nou tastând numele utilizatorului și făcând selecția corespunzătoare."
 
-#: ../../content/applications/essentials/contacts.rst:136
+#: ../../content/applications/essentials/contacts.rst:157
 msgid "Certain :guilabel:`Payment Terms`, or a certain :guilabel:`Pricelist`, can also be set, if needed. Click the drop-down menu next to :guilabel:`Payment Terms`, and change it to one of the preselected :guilabel:`Payment Terms`, or :guilabel:`Create` a new one. Select the :guilabel:`Pricelist` drop-down menu to choose the appropriate :guilabel:`Pricelist`."
 msgstr "Anumite :guilabel:`Termeni de Plată` sau o anumită :guilabel:`Listă de Prețuri` pot fi setate, dacă este necesar. Faceți clic pe meniul derulant de lângă :guilabel:`Termeni de Plată` și schimbați-l la unul dintre :guilabel:`Termenii de Plată` preselectați sau :guilabel:`Creați` unul nou. Selectați meniul derulant :guilabel:`Listă de Prețuri` pentru a alege :guilabel:`Lista de Prețuri` corespunzătoare."
 
-#: ../../content/applications/essentials/contacts.rst:141
+#: ../../content/applications/essentials/contacts.rst:162
 msgid "Click into the :guilabel:`Delivery Method` field to select an option from the drop-down menu."
 msgstr "Faceți clic în câmpul :guilabel:`Metodă de Livrare` pentru a selecta o opțiune din meniul derulant."
 
-#: ../../content/applications/essentials/contacts.rst:144
+#: ../../content/applications/essentials/contacts.rst:165
 msgid "Point Of Sale section"
 msgstr "Secțiunea Punct de Vânzare"
 
-#: ../../content/applications/essentials/contacts.rst:146
+#: ../../content/applications/essentials/contacts.rst:167
 msgid "Under the :guilabel:`Point Of Sale` heading, enter a :guilabel:`Barcode` that can be used to identify the contact. Use the :guilabel:`Loyalty Points` field to track points the user won as part of a *Loyalty Program*."
 msgstr "Sub titlul :guilabel:`Punct de Vânzare`, introduceți un :guilabel:`Cod de Bare` care poate fi folosit pentru a identifica contactul. Folosiți câmpul :guilabel:`Puncte de Loialitate` pentru a urmări punctele pe care utilizatorul le-a câștigat ca parte a unui *Program de Loialitate*."
 
-#: ../../content/applications/essentials/contacts.rst:151
+#: ../../content/applications/essentials/contacts.rst:172
 msgid "Purchase section"
 msgstr "Secțiunea Achiziții"
 
-#: ../../content/applications/essentials/contacts.rst:153
+#: ../../content/applications/essentials/contacts.rst:174
 msgid "Specify the :guilabel:`Payment Terms` and a preferred :guilabel:`Payment Method` here. A :guilabel:`Receipt Reminder` can be set here, as well."
 msgstr "Specificați aici :guilabel:`Termene de plată` și o :guilabel:`Metodă de plată` preferată. Tot aici se poate seta un :guilabel:`Memento de primire`."
 
-#: ../../content/applications/essentials/contacts.rst:157
+#: ../../content/applications/essentials/contacts.rst:178
 msgid "Misc section"
 msgstr "Secțiunea Diverse"
 
-#: ../../content/applications/essentials/contacts.rst:159
-msgid "Under the :guilabel:`Misc.` heading, use :guilabel:`Reference` field to add any additional information for this contact. If this contact should only be accessible for one company in a multi-company database, select it from the :guilabel:`Company` field drop-down list. Use the :guilabel:`Website` drop-down menu to restrict the publishing of this contact to one website (if working on a database with multiple websites). Select one or more :guilabel:`Website Tags` to assist in filtering published customers on the `/customers` website page. Select an :guilabel:`Industry` for this contact from the drop-down menu."
-msgstr "Sub titlul :guilabel:`Diverse`, utilizați câmpul :guilabel:`Referință` pentru a adăuga orice informații suplimentare despre acest contact. Dacă acest contact ar trebui să fie accesibil doar pentru o singură companie într-o bază de date multi-companie, selectați-o din lista derulantă a câmpului :guilabel:`Companie`. Utilizați meniul derulant :guilabel:`Site web` pentru a restricționa publicarea acestui contact la un singur site web (dacă lucrați pe o bază de date cu mai multe site-uri web). Selectați una sau mai multe :guilabel:`Etichete site web` pentru a facilita filtrarea clienților publicați pe pagina `/customers` a site-ului web. Selectați o :guilabel:`Industrie` pentru acest contact din meniul derulant."
-
-#: ../../content/applications/essentials/contacts.rst:168
+#: ../../content/applications/essentials/contacts.rst:190
 msgid "Accounting tab"
 msgstr "Fila Contabilitate"
 
-#: ../../content/applications/essentials/contacts.rst:170
+#: ../../content/applications/essentials/contacts.rst:192
 msgid "The :guilabel:`Accounting` tab (:guilabel:`Invoicing` tab for users without accounting rights) appears when the *Invoicing* or *Accounting* application is installed. Here, a user can add any related :guilabel:`Bank Accounts`, or set the default :guilabel:`Account Receivable` and :guilabel:`Account Payable` of the contact."
 msgstr "Fila :guilabel:`Contabilitate` (fila :guilabel:`Facturare` pentru utilizatorii fără drepturi de contabilitate) apare atunci când aplicația *Facturare* sau *Contabilitate* este instalată. Aici, un utilizator poate adăuga orice :guilabel:`Conturi bancare` aferente sau poate seta implicit :guilabel:`Cont creanțe` și :guilabel:`Cont datorii` ale contactului."
 
-#: ../../content/applications/essentials/contacts.rst:176
+#: ../../content/applications/essentials/contacts.rst:206
 msgid "Internal Notes tab"
 msgstr "Fila Note interne"
 
-#: ../../content/applications/essentials/contacts.rst:178
+#: ../../content/applications/essentials/contacts.rst:208
 msgid "Following the :guilabel:`Accounting` tab is the :guilabel:`Internal Notes` tab, where notes can be left on this contact form, just like on the contact form noted above."
 msgstr "După fila :guilabel:`Contabilitate` urmează fila :guilabel:`Note Interne`, unde pot fi lăsate note pe acest formular de contact, la fel ca pe formularul de contact menționat mai sus."
 
-#: ../../content/applications/essentials/contacts.rst:182
+#: ../../content/applications/essentials/contacts.rst:212
 msgid "Partner Assignment tab"
 msgstr "Fila Atribuire Partener"
 
-#: ../../content/applications/essentials/contacts.rst:184
+#: ../../content/applications/essentials/contacts.rst:214
 msgid "Next is the :guilabel:`Partner Assignment` tab, which by default, includes a :guilabel:`Geolocation` section, and other partner options, including :guilabel:`Partner Activation` and :guilabel:`Partner Review` configurations. These are **only** present when the *Resellers* module is installed."
 msgstr "Următoarea este fila :guilabel:`Atribuire Partener`, care în mod implicit include o secțiune :guilabel:`Geolocalizare` și alte opțiuni pentru parteneri, inclusiv configurații :guilabel:`Activare Partener` și :guilabel:`Evaluare Partener`. Acestea sunt prezente **doar** când modulul *Revânzători* este instalat."
 
-#: ../../content/applications/essentials/contacts.rst:189
+#: ../../content/applications/essentials/contacts.rst:219
 msgid "Follow the :doc:`Resellers documentation <../sales/crm/track_leads/resellers>` for more information on publishing partners on the website."
 msgstr "Urmați :doc:`documentația Revânzători <../sales/crm/track_leads/resellers>` pentru mai multe informații despre publicarea partenerilor pe site web."
 
-#: ../../content/applications/essentials/contacts.rst:193
+#: ../../content/applications/essentials/contacts.rst:223
 msgid "Membership tab"
 msgstr "Fila Membru"
 
-#: ../../content/applications/essentials/contacts.rst:195
+#: ../../content/applications/essentials/contacts.rst:225
 msgid "Finally, there is the :guilabel:`Membership` tab on contact forms, which can help users manage any memberships that are being offered to this specific contact. It should be noted that this tab **only** appears when the *Members* application is installed."
 msgstr "În final, există fila :guilabel:`Membru` în formularele de contact, care poate ajuta utilizatorii să gestioneze orice calităti de membru care sunt oferite acestui contact specific. Trebuie menționat că această filă apare **doar** când aplicația *Membri* este instalată."
 
-#: ../../content/applications/essentials/contacts.rst:200
+#: ../../content/applications/essentials/contacts.rst:230
 msgid "Activate membership"
 msgstr "Activare membru"
 
-#: ../../content/applications/essentials/contacts.rst:202
+#: ../../content/applications/essentials/contacts.rst:232
 msgid "To activate a contact's membership, click :guilabel:`Buy Membership` in the :guilabel:`Membership` tab of a contact form. On the pop-up window that appears, select a :guilabel:`Membership` from the drop-down menu. Then, configure a :guilabel:`Member Price`. Click :guilabel:`Invoice Membership` when both fields are filled in."
 msgstr "Pentru a activa calitatea de membru a unui contact, faceți clic pe :guilabel:`Cumpără Membru` în fila :guilabel:`Membru` a unui formular de contact. În fereastra pop-up care apare, selectați o :guilabel:`Calitate de Membru` din meniul derulant. Apoi, configurați un :guilabel:`Preț Membru`. Faceți clic pe :guilabel:`Factură Membru` când ambele câmpuri sunt completate."
 
-#: ../../content/applications/essentials/contacts.rst:207
+#: ../../content/applications/essentials/contacts.rst:237
 msgid "Alternatively, to offer a free membership, tick the :guilabel:`Free Member` checkbox, in the :guilabel:`Membership` tab of a contact form."
 msgstr "Alternativ, pentru a oferi o calitate de membru gratuită, bifați caseta :guilabel:`Membru Gratuit` în fila :guilabel:`Membru` a unui formular de contact."
 
-#: ../../content/applications/essentials/contacts.rst:211
+#: ../../content/applications/essentials/contacts.rst:241
 msgid "Follow the :doc:`Members documentation <../sales/members>` for more information on publishing members on the website."
 msgstr "Urmați :doc:`documentația Membri <../sales/members>` pentru mai multe informații despre publicarea membrilor pe site web."
 
-#: ../../content/applications/essentials/contacts.rst:215
+#: ../../content/applications/essentials/contacts.rst:245
 msgid "Smart buttons"
 msgstr "Butoane inteligente"
 
-#: ../../content/applications/essentials/contacts.rst:217
+#: ../../content/applications/essentials/contacts.rst:247
 msgid "At the top of the contact form, there are some additional options available, known as *smart buttons*."
 msgstr "În partea de sus a formularului de contact sunt disponibile câteva opțiuni suplimentare, cunoscute ca *butoane inteligente*."
 
-#: ../../content/applications/essentials/contacts.rst:220
+#: ../../content/applications/essentials/contacts.rst:250
 msgid "Here, Odoo displays a variety of records, related to this contact, that were created on other apps. Odoo integrates information from every single app, so there are many smart buttons."
 msgstr "Aici, Odoo afișează o varietate de înregistrări, legate de acest contact, care au fost create în alte aplicații. Odoo integrează informații din fiecare aplicație, deci există multe butoane inteligente."
 
-#: ../../content/applications/essentials/contacts.rst:224
+#: ../../content/applications/essentials/contacts.rst:254
 msgid "For example, there is an :guilabel:`Opportunities` smart button, where all the opportunities related to this customer from the *CRM* app are accessible."
 msgstr "De exemplu, există un buton inteligent :guilabel:`Oportunități`, unde toate oportunitățile legate de acest client din aplicația *CRM* sunt accesibile."
 
-#: ../../content/applications/essentials/contacts.rst:228
+#: ../../content/applications/essentials/contacts.rst:258
 msgid "If the corresponding applications are installed, their related smart buttons appear automatically on a contact form."
 msgstr "Dacă aplicațiile corespunzătoare sunt instalate, butoanele lor inteligente asociate apar automat pe un formular de contact."
 
-#: ../../content/applications/essentials/contacts.rst:231
+#: ../../content/applications/essentials/contacts.rst:261
 msgid "A user can see any :guilabel:`Meetings`, :guilabel:`Sales`, :guilabel:`POS Orders`, project :guilabel:`Tasks`, and the :guilabel:`More` smart button reveals additional options, via a drop-down menu. A user can even quickly access :guilabel:`Purchases`, :guilabel:`On-time Rate` for deliveries, :guilabel:`Invoiced` information, and :guilabel:`Vendor Bills` connected to this contact."
 msgstr "Un utilizator poate vedea orice :guilabel:`Întâlniri`, :guilabel:`Vânzări`, :guilabel:`Comenzi POS`, :guilabel:`Sarcini` de proiect, iar butonul inteligent :guilabel:`Mai mult` afișează opțiuni suplimentare printr-un meniu derulant. Un utilizator poate accesa rapid chiar și :guilabel:`Achiziții`, :guilabel:`Rată la timp` pentru livrări, informațiile :guilabel:`Facturat` și :guilabel:`Facturi furnizor` asociate acestui contact."
 
-#: ../../content/applications/essentials/contacts.rst:237
+#: ../../content/applications/essentials/contacts.rst:267
 msgid "Deliveries and loyalty cards are *also* linked to smart buttons, like this, should there be any outstanding/on-file for this contact."
 msgstr "Livrările și cardurile de loialitate sunt *de asemenea* legate de butoane inteligente, ca acestea, dacă există elemente în curs/înregistrate pentru acest contact."
 
-#: ../../content/applications/essentials/contacts.rst:240
+#: ../../content/applications/essentials/contacts.rst:270
 msgid "If the contact is a partner, the user can visit their partner page on the Odoo-built website by clicking the :guilabel:`Go to Website` smart button."
 msgstr "Dacă contactul este un partener, utilizatorul poate vizita pagina de partener pe site-ul web construit cu Odoo făcând clic pe butonul inteligent :guilabel:`Mergi la Site web`."
 
-#: ../../content/applications/essentials/contacts.rst:244
+#: ../../content/applications/essentials/contacts.rst:274
 msgid "Archive contacts"
 msgstr "Arhivare contacte"
 
-#: ../../content/applications/essentials/contacts.rst:246
+#: ../../content/applications/essentials/contacts.rst:276
 msgid "If a user decides they no longer want to have this contact active, the record can be archived. To do that, go to the :icon:`fa-cog` :guilabel:`Action` menu at the top of the contact form, and click :guilabel:`Archive`."
 msgstr "Dacă un utilizator decide că nu mai dorește să aibă acest contact activ, înregistrarea poate fi arhivată. Pentru aceasta, accesați meniul :icon:`fa-cog` :guilabel:`Acțiune` din partea de sus a formularului de contact și faceți clic pe :guilabel:`Arhivare`."
 
-#: ../../content/applications/essentials/contacts.rst:250
+#: ../../content/applications/essentials/contacts.rst:280
 msgid "Then, click :guilabel:`OK` from the resulting :guilabel:`Confirmation` pop-up window."
 msgstr "Apoi, faceți clic pe :guilabel:`OK` din fereastra pop-up :guilabel:`Confirmare` rezultată."
 
-#: ../../content/applications/essentials/contacts.rst:252
+#: ../../content/applications/essentials/contacts.rst:282
 msgid "With this contact successfully archived, as indicated by a banner at the top, they do not show up in the main contacts page, but they can still be searched for with the :guilabel:`Archived` filter."
 msgstr "Cu acest contact arhivat cu succes, așa cum este indicat de un banner în partea de sus, acestea nu apar în pagina principală de contacte, dar pot fi căutate încă cu filtrul :guilabel:`Arhivat`."
 
-#: ../../content/applications/essentials/contacts.rst:256
+#: ../../content/applications/essentials/contacts.rst:286
 msgid "A contact can be *unarchived*, if the user decides to work with them again. To do that, just click the :icon:`fa-cog` :guilabel:`Action` menu again at the top of the archived contact form, and click :guilabel:`Unarchive`. Upon doing so, the :guilabel:`Archived` banner is removed, and the contact is restored."
 msgstr "Un contact poate fi *dezarhivat*, dacă utilizatorul decide să lucreze din nou cu acesta. Pentru aceasta, faceți clic din nou pe meniul :icon:`fa-cog` :guilabel:`Acțiune` din partea de sus a formularului de contact arhivat și faceți clic pe :guilabel:`Dezarhivare`. Făcând acest lucru, bannerul :guilabel:`Arhivat` este eliminat și contactul este restaurat."
 
-#: ../../content/applications/essentials/contacts.rst:270
+#: ../../content/applications/essentials/contacts.rst:300
 msgid ":doc:`Add different addresses in CRM <../sales/sales/sales_quotations/different_addresses>`"
 msgstr ":doc:`Adăugarea adreselor diferite în CRM <../sales/sales/sales_quotations/different_addresses>`"
 
@@ -3493,11 +3489,11 @@ msgstr "În aplicația **Proiect**, faceți o selecție în câmpul :guilabel:`P
 msgid "In the **CRM** app, select a :guilabel:`Sales Team` on the stage form. If the field is left empty, the stage is available for all sales teams."
 msgstr "În aplicația **CRM**, selectați o :guilabel:`Echipă de vânzări` în formularul etapei. Dacă câmpul rămâne gol, etapa este disponibilă pentru toate echipele de vânzări."
 
-#: ../../content/applications/essentials/contacts.rst:262
+#: ../../content/applications/essentials/contacts.rst:292
 msgid "Map view"
 msgstr "Vizualizare hartă"
 
-#: ../../content/applications/essentials/contacts.rst:264
+#: ../../content/applications/essentials/contacts.rst:294
 msgid "The contacts can be displayed on a map: click the :icon:`fa-map-marker` (:guilabel:`Map`) icon of the view switcher, next to the kanban, list and activity views. Each contact with known coordinates is pinned at its address; the contacts without coordinates are counted in the side panel, and the :guilabel:`Geolocate addresses` button computes them. See :doc:`../general/map_view`."
 msgstr "Contactele pot fi afișate pe o hartă: faceți clic pe pictograma :icon:`fa-map-marker` (:guilabel:`Hartă`) din selectorul de vizualizări, lângă vizualizările kanban, listă și activități. Fiecare contact cu coordonate cunoscute este marcat la adresa sa; contactele fără coordonate sunt numărate în panoul lateral, iar butonul :guilabel:`Geolocalizează adresele` le calculează. Consultați :doc:`../general/map_view`."
 
@@ -3588,6 +3584,49 @@ msgstr "Copierea unei perioade"
 #: ../../content/applications/essentials/scheduler_view.rst:56
 msgid "When the view allows it, the :guilabel:`Copy period` button copies all the records of a period to another: select the :guilabel:`Source period`, the :guilabel:`Target start date` (which must lie outside the period to copy), and click :guilabel:`Copy`. A notification tells how many records were copied, or that there are :guilabel:`No records to copy in this period.`"
 msgstr "Când vizualizarea o permite, butonul :guilabel:`Copiază perioada` copiază toate înregistrările unei perioade în alta: selectați :guilabel:`Perioada sursă`, :guilabel:`Data de început a destinației` (care trebuie să se afle în afara perioadei copiate) și faceți clic pe :guilabel:`Copiază`. O notificare indică câte înregistrări au fost copiate sau că :guilabel:`Nu există înregistrări de copiat în această perioadă.`"
+
+#: ../../content/applications/essentials/background_jobs.rst:103
+msgid "If the server restarts while a large export is running, the temporary file of the export may be lost. The job then fails with the message *The partial export file was lost (the server restarted during the export). Start the export again.*: start the export again."
+msgstr "Dacă serverul se repornește în timp ce rulează o exportare mare, fișierul temporar al exportului se poate pierde. Sarcina eșuează atunci cu mesajul *The partial export file was lost (the server restarted during the export). Start the export again.*: porniți din nou exportul."
+
+#: ../../content/applications/essentials/contacts.rst:67
+msgid "Customer and supplier"
+msgstr "Client și furnizor"
+
+#: ../../content/applications/essentials/contacts.rst:69
+msgid "Below the name, the :guilabel:`Customer` and :guilabel:`Supplier` checkboxes state the role of the contact. They are filled in on purpose, they are not deduced from the documents of the contact:"
+msgstr "Sub nume, casetele :guilabel:`Client` și :guilabel:`Furnizor` indică rolul contactului. Acestea se completează în mod deliberat, nu sunt deduse din documentele contactului:"
+
+#: ../../content/applications/essentials/contacts.rst:72
+msgid "the :guilabel:`Customers` and :guilabel:`Suppliers` filters of the contact list return the contacts with the corresponding checkbox ticked;"
+msgstr "filtrele :guilabel:`Clienți` și :guilabel:`Furnizori` din lista de contacte returnează contactele cu caseta corespunzătoare bifată;"
+
+#: ../../content/applications/essentials/contacts.rst:74
+msgid "the :guilabel:`Sales` and :guilabel:`Purchase` groups of the :ref:`Sales & Purchase tab <essentials/contacts/sales-section>` are only displayed while the matching checkbox is ticked. Otherwise, the form states that the contact is not marked as a customer (or a supplier), so the values cannot be managed."
+msgstr "grupurile :guilabel:`Vânzări` și :guilabel:`Achiziție` din :ref:`fila Vânzări & Achiziții <essentials/contacts/sales-section>` sunt afișate doar cât timp caseta corespunzătoare este bifată. În caz contrar, formularul indică faptul că contactul nu este marcat ca client (sau ca furnizor), astfel încât valorile nu pot fi gestionate."
+
+#: ../../content/applications/essentials/contacts.rst:79
+msgid "The checkboxes do not block anything: a contact that is not marked as a customer can still be used on a quotation or an invoice, for instance."
+msgstr "Casetele nu blochează nimic: un contact care nu este marcat ca client poate fi folosit în continuare, de exemplu, pe o ofertă sau pe o factură."
+
+#: ../../content/applications/essentials/contacts.rst:83
+msgid ":doc:`../sales/crm/optimize/contact_data`"
+msgstr ":doc:`../sales/crm/optimize/contact_data`"
+
+#: ../../content/applications/essentials/contacts.rst:180
+msgid "Under the :guilabel:`Misc.` heading, use :guilabel:`Reference` field to add any additional information for this contact (the reference is also shown in square brackets on the kanban cards, and it can be displayed as an optional column of the list). If this contact should only be accessible for one company in a multi-company database, select it from the :guilabel:`Company` field drop-down list. Use the :guilabel:`Website` drop-down menu to restrict the publishing of this contact to one website (if working on a database with multiple websites). Select one or more :guilabel:`Website Tags` to assist in filtering published customers on the `/customers` website page. Select an :guilabel:`Industry` for this contact from the drop-down menu."
+msgstr "Sub titlul :guilabel:`Diverse`, folosiți câmpul :guilabel:`Referință` pentru a adăuga informații suplimentare despre acest contact (referința este afișată și între paranteze drepte pe cardurile kanban și poate fi afișată ca coloană opțională a listei). Dacă acest contact trebuie să fie accesibil doar unei companii într-o bază de date multi-companie, selectați-o din lista derulantă a câmpului :guilabel:`Companie`. Folosiți meniul derulant :guilabel:`Site web` pentru a restricționa publicarea acestui contact pe un singur site web (dacă lucrați pe o bază de date cu mai multe site-uri web). Selectați una sau mai multe :guilabel:`Etichete site web` pentru a ajuta la filtrarea clienților publicați pe pagina `/customers` a site-ului web. Selectați un :guilabel:`Domeniu` pentru acest contact din meniul derulant."
+
+#: ../../content/applications/essentials/contacts.rst:198
+msgid "Business Info tab"
+msgstr "Fila Informații firmă"
+
+#: ../../content/applications/essentials/contacts.rst:200
+msgid "The :guilabel:`Business Info` tab holds the background of a company: the :guilabel:`Company Profile` (:guilabel:`Year of Foundation`, :guilabel:`Number of Employees`, :guilabel:`Risk Rating`) and the :guilabel:`Financials` (:guilabel:`Yearly Revenue`, :guilabel:`Registered Capital`). See :doc:`../sales/crm/optimize/contact_data`."
+msgstr "Fila :guilabel:`Informații firmă` conține informațiile de context ale unei companii: :guilabel:`Profil companie` (:guilabel:`Anul înființării`, :guilabel:`Număr de angajați`, :guilabel:`Evaluare risc`) și :guilabel:`Financiare` (:guilabel:`Venit anual`, :guilabel:`Capital social`). Vezi :doc:`../sales/crm/optimize/contact_data`."
+
+#~ msgid "Under the :guilabel:`Misc.` heading, use :guilabel:`Reference` field to add any additional information for this contact. If this contact should only be accessible for one company in a multi-company database, select it from the :guilabel:`Company` field drop-down list. Use the :guilabel:`Website` drop-down menu to restrict the publishing of this contact to one website (if working on a database with multiple websites). Select one or more :guilabel:`Website Tags` to assist in filtering published customers on the `/customers` website page. Select an :guilabel:`Industry` for this contact from the drop-down menu."
+#~ msgstr "Sub titlul :guilabel:`Diverse`, utilizați câmpul :guilabel:`Referință` pentru a adăuga orice informații suplimentare despre acest contact. Dacă acest contact ar trebui să fie accesibil doar pentru o singură companie într-o bază de date multi-companie, selectați-o din lista derulantă a câmpului :guilabel:`Companie`. Utilizați meniul derulant :guilabel:`Site web` pentru a restricționa publicarea acestui contact la un singur site web (dacă lucrați pe o bază de date cu mai multe site-uri web). Selectați una sau mai multe :guilabel:`Etichete site web` pentru a facilita filtrarea clienților publicați pe pagina `/customers` a site-ului web. Selectați o :guilabel:`Industrie` pentru acest contact din meniul derulant."
 
 #~ msgid ":icon:`fa-pencil-square-o` :guilabel:`(request signature)` icon: a signature request is scheduled."
 #~ msgstr "Pictograma :icon:`fa-pencil-square-o` :guilabel:`(solicitare semnătură)`: o solicitare de semnătură este programată."

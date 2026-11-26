@@ -687,7 +687,10 @@ database:
 
 - The checkbox of an application or feature whose module is **not part of eYssen ERP** (or cannot be
   installed) is hidden. If the option was its only field, the whole setting disappears; if every
-  setting of a block is hidden, the block title disappears too.
+  setting of a block is hidden, the block title disappears too. If every setting of an application
+  is hidden, the application does not appear in the left-hand list of the :guilabel:`Settings` page
+  at all; when a link opens the page on an application that is not displayed, the first application
+  of the list is shown instead.
 - The checkbox of a module that **is available** is a plain checkbox: tick it and click
   :guilabel:`Save` to install the module.
 - A few options that only exist as placeholders, without any behavior in eYssen ERP, are hidden as

@@ -142,6 +142,12 @@ be retried with :guilabel:`Try again`. When a proposal is applied, the previous
 folder and tags are kept on it, and a note in the document chatter says who
 confirmed it, or that it was filed automatically.
 
+A document keeps one open proposal at a time in practice: when a proposal is applied, the other open
+proposals of the same document (waiting or to decide) are closed with the status
+:guilabel:`Superseded`, and a note on them says that another proposal was applied. A waiting proposal
+is also skipped, with the same status, when the document was filed by a newer proposal before it was
+processed.
+
 .. note::
    The AI reads the first part of a document's text only when the AI read policy
    allows documents, or when the folder has AI filing turned on, and never when

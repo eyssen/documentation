@@ -130,6 +130,18 @@ Payment Mode` and the :guilabel:`Supplier Payment Mode`. They are proposed on th
 bills of the contact, in the :guilabel:`Payment Mode` field, which can be changed on a draft
 invoice. For SEPA payments and debits, the contact must also have a bank account (IBAN).
 
+When the Sales app is installed, the :guilabel:`Payment Mode` field is also shown on the quotations
+and sales orders, below the payment terms. It is filled in with the :guilabel:`Customer Payment
+Mode` of the customer and can be changed. The invoices created from the order take its payment mode
+(and, for a manual payment mode linked to a fixed bank journal, the bank account of that journal).
+Orders with different payment modes are invoiced separately. The note of the payment mode, if any,
+is printed on the quotation below the payment terms.
+
+An optional extension for direct debit mandates on sales orders adds the :guilabel:`Direct Debit
+Mandate` field to the order, shown when the payment mode requires a mandate. It proposes a valid
+:ref:`mandate <accounting/payment-orders/mandates>` of the invoiced company, and the invoices of the
+order take this mandate.
+
 .. _accounting/payment-orders/formats:
 
 SEPA file formats

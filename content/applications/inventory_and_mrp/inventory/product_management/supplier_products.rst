@@ -290,13 +290,15 @@ Barcodes and manufacturer part numbers from supplier feeds
 ==========================================================
 
 Supplier catalogs mix real barcodes with supplier SKUs and manufacturer codes in the same column.
-SPM therefore validates every incoming code before it is written to a product:
+The :doc:`supplier connector <supplier_connectors>` therefore validates every incoming barcode before
+it is written to a product:
 
-- a value that is a valid **GTIN** — EAN-8, UPC-A (12 digits), EAN-13 or GTIN-14, with a correct
-  check digit — is stored as the product's :guilabel:`Barcode`; and
-- anything else is stored as the product's :guilabel:`Manufacturer Part Number` instead.
+- only a value that is a valid **GTIN** — EAN-8, UPC-A (12 digits), EAN-13 or GTIN-14, with a
+  correct check digit — is stored as the product's :guilabel:`Barcode`; and
+- the manufacturer's own code is stored in the product's :guilabel:`Manufacturer Part Number`, from
+  the field of the feed mapped to it.
 
-Only a valid GTIN is used to match a supplier's product to an existing product, so a
+Only a valid GTIN is used to match a supplier's product to an existing product by barcode, so a
 non-barcode code can neither end up in the barcode field nor merge two unrelated products onto one
 product record.
 
@@ -310,6 +312,7 @@ product record.
    :notes: English UI, light theme, 1440px width, crop to the two fields.
 
 .. note::
-   The individual supplier connectors that fetch these catalogs are separate modules, each with its
-   own settings and import log; they all feed the same supplier stock and the shared **SPM
-   Statisztika** dashboard under :menuselection:`Purchase --> SPM`.
+   The supplier catalogs are fetched by the configurable :doc:`supplier connector
+   <supplier_connectors>`: every connection has its own feeds, settings, and run log, and they all
+   feed the same supplier stock and the shared **SPM Statisztika** dashboard under
+   :menuselection:`Purchase --> SPM`.

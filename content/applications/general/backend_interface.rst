@@ -15,9 +15,9 @@ The *eYssen Backend Theme* module (`eyssen_backend_theme`) replaces the standard
 back end and lets each company use its own colors.
 
 .. note::
-   To install the theme, go to :menuselection:`Settings --> eYssen ERP`, and, in the
-   :guilabel:`General Modules` section, enable :guilabel:`eYssen ERP Backend Theme`. The theme
-   installs along with it the :ref:`dialog size <backend-interface/dialog-size>` and :ref:`column
+   The theme is installed automatically on every new database. On an existing database, go to
+   :menuselection:`Settings --> eYssen ERP`, and, in the :guilabel:`General Modules` section, enable
+   :guilabel:`eYssen ERP Backend Theme`. The theme installs along with it the :ref:`dialog size <backend-interface/dialog-size>` and :ref:`column
    width <backend-interface/column-width>` modules described below, the :doc:`chatter position
    <../productivity/discuss/chatter>` preference (`muk_web_chatter`), and the calculator
    (`odoo_calculator_tool`).
@@ -25,12 +25,25 @@ back end and lets each company use its own colors.
 Home menu
 ---------
 
-Click the :icon:`oi-apps` (:guilabel:`Home Menu`) icon, in the top-left corner, to open the home
-menu: a full-screen panel showing the icon and the name of every application the user has access
-to. Click an application to open it, or click outside the icons to close the panel.
+Click the home menu icon (the colorful grid of squares), in the top-left corner, or press
+:kbd:`Alt` + :kbd:`H`, to open the home menu: a panel showing the icon and the name of every application the
+user has access to. Click an application to open it, or click outside the icons to close the panel.
 
-While the home menu is open, start typing to search: the command palette opens in menu search mode
-(`/`), and lists the matching menu items of all applications.
+A search field is displayed at the top of the home menu and is ready for typing as soon as the menu
+opens: start typing, wherever the cursor is, to list, live, the matching applications and the menu
+items of all applications (with their path, e.g., *Sales / Orders / Quotations*). Use the
+:kbd:`Up` and :kbd:`Down` arrow keys to move through the results, and press :kbd:`Enter` to open the
+highlighted one. The first press of :kbd:`Esc` clears the search, the next one closes the home menu.
+
+.. screenshot:: general-backend-interface-home-menu-search
+   :menu: Home menu
+   :shows: The home menu open with the search field at the top, the text "quo" typed, and the list of matching applications and menu items below it, with the first result highlighted.
+   :highlight: The search field and the first result (red frames).
+   :data: Demo company "YourCompany HU", Sales app installed.
+   :notes: English UI, dark theme, 1440px width, full window.
+
+The eYssen logo is displayed in the middle of the navigation bar. It disappears when the menus of the
+current application or the icons on the right of the bar need the room.
 
 Apps bar
 --------
@@ -48,15 +61,23 @@ the following values:
   the home menu is open;
 - :guilabel:`Left Small`: a narrow vertical bar on the left, with icons only;
 - :guilabel:`Left Large`: a wide vertical bar on the left, with the icon and the name of each
-  application, and the company's apps bar image at the bottom. On tablets, the bar shrinks to the
-  icons; on mobile phones, it is hidden;
+  application, and the company's apps bar image at the bottom;
+- :guilabel:`Right Small` and :guilabel:`Right Large`: the same two bars, on the right of the
+  screen;
 - :guilabel:`Invisible`: no apps bar.
 
 Reload the page to apply the change.
 
+.. note::
+   - If the :guilabel:`Bottom Dock` is wider than the window, it is replaced by a single button
+     (the grid of squares) in the bottom corner, which opens the home menu.
+   - On tablets, the large bars shrink to the icons. On mobile phones, the large bars and the dock
+     are hidden, and the applications are reached with the home menu button of the navigation bar.
+   - The apps bar is not displayed around the website when it is opened for preview or edition.
+
 .. screenshot:: general-backend-interface-appsbar-positions
    :menu: Avatar ‣ Preferences
-   :shows: The Preferences dialog with the "Appsbar Position" selection open (Invisible, Bottom Dock, Left Small, Left Large) and, underneath, the "Color Scheme", "Dialog Size" and "Chatter Position" fields.
+   :shows: The Preferences dialog with the "Appsbar Position" selection open (Invisible, Bottom Dock, Left Small, Left Large, Right Small, Right Large) and, underneath, the "Color Scheme", "Dialog Size" and "Chatter Position" fields.
    :highlight: The "Appsbar Position" field (red frame).
    :module: eyssen_backend_theme, muk_web_dialog, muk_web_chatter
    :notes: English UI, light theme, crop to the dialog.
@@ -76,13 +97,16 @@ To adapt the theme to the company, go to :menuselection:`Settings --> General Se
 down to the :guilabel:`Companies` section:
 
 - :guilabel:`Backend Theme Appearance`: upload the :guilabel:`Appsbar Image`, displayed at the
-  bottom of the apps bar in the :guilabel:`Left Large` position. The setting is company-specific;
-  when the module is installed, the image of each company is initialized with a default image.
+  bottom of the apps bar in the :guilabel:`Left Large` and :guilabel:`Right Large` positions. The
+  setting is company-specific; when the theme is installed, the image and the :guilabel:`Favicon` of
+  each company are initialized with the eYssen default images.
 - :guilabel:`Backend ThemeColors`: pick the :guilabel:`Brand`, :guilabel:`Primary`,
   :guilabel:`Success`, :guilabel:`Info`, :guilabel:`Warning`, and :guilabel:`Danger` colors. The
   brand color replaces the standard Odoo brand color (e.g., in the navigation bar), the primary
   color is used for the main buttons and the links, and the four others for the corresponding
-  badges, alerts, and buttons.
+  badges, alerts, and buttons. By default, the brand color is a dark ink color (`#111827`) and the
+  primary color is a deep blue (`#093f7d`); databases that were using the former red primary color
+  switched to the blue one, unless the color had been customized.
 
 Click :guilabel:`Save`. The style sheets of the back end are regenerated with the new colors, and
 the page reloads.
@@ -91,6 +115,9 @@ the page reloads.
    - The colors are stored on the company, but they are applied to the whole database: the colors
      saved last are the ones in use for all companies.
    - The :guilabel:`Favicon` field is not used yet.
+   - On a new database, the colors of the email layout (:guilabel:`Document Layout`) are also set
+     to the theme: ink for the header, deep blue for the buttons. They can be changed afterwards
+     in the same settings.
 
 .. screenshot:: general-backend-interface-theme-settings
    :menu: Settings ‣ General Settings ‣ Companies section
@@ -113,20 +140,22 @@ The back end comes in a light and a dark version. Each user chooses their own:
   field to :guilabel:`Light`, :guilabel:`Dark`, or :guilabel:`System`. With :guilabel:`System`, the
   back end follows the light or dark setting of the operating system or the browser.
 
-The choice is stored on the user, so it follows them from one computer to the other. On a new
-database, the dark version is the default for every user; on a database that already existed before
-the theme was installed or updated, the users keep the light version until they change it. New users
-get the default of their database.
+The choice is stored on the user, so it follows them from one computer to the other. When the theme
+is installed on a database, the dark version is set for all the existing users and becomes the
+default for the new users. On a database where the theme was already running before the dark version
+became the default, the users keep the light version until they change it, and so do the new users.
 
 The dark version also covers the dashboards and spreadsheets, the manual reconciliation tools, the
-bill of materials selector, the knowledge editor, the tooltips and the calendar colors. The body of
+bill of materials selector, the knowledge editor, the pop-ups of the HTML editor (command menu, table picker, link pop-up), the
+tooltips and the calendar colors. The body of
 an email template is displayed on a light "paper", so that the text and the colors of the message
 stay readable, as the recipient will see them.
 
 .. note::
    The theme only styles the back end (the web client opened at :guilabel:`/odoo`). The website,
-   the customer portal, the login page and the PDF reports always keep their own, light
-   appearance, and are not affected by the theme colors nor by the color scheme.
+   the customer portal and the PDF reports always keep their own, light appearance, and are not
+   affected by the theme colors nor by the color scheme. The :ref:`login page and the database
+   manager <backend-interface/login>` have their own dark design.
 
 .. screenshot:: general-backend-interface-dark-mode
    :menu: Sales ‣ Orders ‣ Quotations
@@ -135,6 +164,22 @@ stay readable, as the recipient will see them.
    :data: Demo company "YourCompany HU".
    :module: eyssen_backend_theme
    :notes: English UI, dark theme, 1440px width, full window.
+
+.. _backend-interface/login:
+
+Login page and database manager
+-------------------------------
+
+The login page and the database manager (the screen listing the databases of the server, with the
+buttons to create, duplicate, back up, restore, and delete a database) use a dark design with the
+eYssen logo, whatever the color scheme chosen by the users. On a database with the website, the
+login page is the one of the website and keeps the design of the website.
+
+.. screenshot:: general-backend-interface-login
+   :menu: /web/login
+   :shows: The login page with the dark background, the eYssen logo above the card, the login and password fields and the Log in button.
+   :highlight: The whole login card (red frame).
+   :notes: English UI, 1440px width, database without the website.
 
 Recipients of a message
 -----------------------

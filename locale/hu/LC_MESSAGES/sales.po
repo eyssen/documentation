@@ -14754,47 +14754,47 @@ msgstr "A :guilabel:`Lezárt` keretek megtartják a már rájuk osztott órákat
 msgid "Timesheets that were invoiced separately through ``sale_timesheet`` (linked to a non-cancelled customer invoice) are skipped and do not consume the credit."
 msgstr "A ``sale_timesheet`` modulon keresztül külön kiszámlázott munkaidő-bejegyzések (nem törölt vevőszámlához kapcsolva) kimaradnak, és nem fogyasztják a keretet."
 
-#: ../../content/applications/sales/sales/service_credits.rst:88
+#: ../../content/applications/sales/sales/service_credits.rst:93
 msgid "Usage reports"
 msgstr "Felhasználási jelentések"
 
-#: ../../content/applications/sales/sales/service_credits.rst:90
+#: ../../content/applications/sales/sales/service_credits.rst:95
 msgid "**Credit Usage Detail.** On a credit form, :guilabel:`Print Detail` produces the :guilabel:`Credit Usage Detail` report: A4 portrait using the company paper format, rendered in the customer's language. It shows KPI tiles (purchased / used / remaining) with a progress bar, sections for earlier work versus work in the credit period, grey rows for non-billable timesheets, and a closing summary that reconciles the listed lines with :guilabel:`Hours Used` and :guilabel:`Hours Remaining`."
 msgstr "**Keretfelhasználási részletező.** A keret űrlapján a :guilabel:`Részletező nyomtatása` a :guilabel:`Keretfelhasználási részletező` jelentést készíti: A4 álló, a vállalat papírformátumával, az ügyfél nyelvén. KPI-csempéket mutat (vásárolt / felhasznált / maradék) folyamatjelzővel, szekciókat a korábbi munka és a keret időszaka szerinti munka között, szürke sorokat a nem számlázható munkaidőkhöz, valamint egy záró összesítőt, amely a listázott sorokat a :guilabel:`Felhasznált órák` és a :guilabel:`Maradék órák` értékekkel egyezteti."
 
-#: ../../content/applications/sales/sales/service_credits.rst:98
+#: ../../content/applications/sales/sales/service_credits.rst:103
 msgid "**Credit Usage Summary.** From a customer that has service credits, open the :guilabel:`Credit Summary` smart button. The :guilabel:`Credit Usage Summary` wizard asks for the :guilabel:`Customer`, :guilabel:`From Date` and :guilabel:`To Date`; :guilabel:`Print PDF` builds a period summary across that customer's credits."
 msgstr "**Keretfelhasználási összesítő.** Olyan ügyfélnél, akinek van szolgáltatási kerete, nyissa meg a :guilabel:`Keretösszesítő` gombot. A :guilabel:`Keretfelhasználási összesítő` varázsló a :guilabel:`Ügyfél`, a :guilabel:`Dátumtól` és a :guilabel:`Dátumig` mezőket kéri; a :guilabel:`PDF nyomtatása` időszakos összesítőt készít az ügyfél kereteiről."
 
-#: ../../content/applications/sales/sales/service_credits.rst:113
+#: ../../content/applications/sales/sales/service_credits.rst:118
 msgid "Consumption and warnings"
 msgstr "Fogyasztás és figyelmeztetések"
 
-#: ../../content/applications/sales/sales/service_credits.rst:115
+#: ../../content/applications/sales/sales/service_credits.rst:120
 msgid "Every timesheet entry recorded on a project linked to a credit reduces the remaining hours. The project itself shows :guilabel:`Total Credit Hours`, :guilabel:`Credit Hours Used` and :guilabel:`Credit Hours Remaining`, plus a traffic-light :guilabel:`Credit Status`:"
 msgstr "A kredithez kapcsolt projekten rögzített minden munkaidő-bejegyzés csökkenti a hátralévő órákat. Maga a projekt mutatja a :guilabel:`Összes keretóra`, :guilabel:`Felhasznált keretórák` és :guilabel:`Maradék keretórák` értéket, valamint egy jelzőlámpaszerű :guilabel:`Keret állapota`:"
 
-#: ../../content/applications/sales/sales/service_credits.rst:119
+#: ../../content/applications/sales/sales/service_credits.rst:124
 msgid "green: enough hours left;"
 msgstr "zöld: elegendő óra maradt;"
 
-#: ../../content/applications/sales/sales/service_credits.rst:120
+#: ../../content/applications/sales/sales/service_credits.rst:125
 msgid "yellow: the remaining hours have fallen under the warning threshold;"
 msgstr "sárga: a hátralévő órák a figyelmeztetési küszöb alá estek;"
 
-#: ../../content/applications/sales/sales/service_credits.rst:121
+#: ../../content/applications/sales/sales/service_credits.rst:126
 msgid "red: the credit is depleted."
 msgstr "piros: a kredit kimerült."
 
-#: ../../content/applications/sales/sales/service_credits.rst:123
+#: ../../content/applications/sales/sales/service_credits.rst:128
 msgid "A warning message is shown on the project when the status is yellow or red, so the team notices before working unpaid hours."
 msgstr "Sárga vagy piros állapotnál figyelmeztető üzenet jelenik meg a projekten, így a csapat még azelőtt észreveszi, mielőtt kifizetetlen órákat dolgozna le."
 
-#: ../../content/applications/sales/sales/service_credits.rst:126
+#: ../../content/applications/sales/sales/service_credits.rst:131
 msgid "The customer contact also carries the totals: a :guilabel:`Service Credits` smart button, the :guilabel:`Credit Hours Remaining` and the same traffic-light status. The :guilabel:`Has Service Credits` filter on the contact list finds the customers who have any."
 msgstr "Az ügyfél kapcsolata is hordozza az összesítést: egy :guilabel:`Szolgáltatási keretek` gyorsgombot, a :guilabel:`Maradék keretórák` értéket és ugyanazt a jelzőlámpa-állapotot. A kapcsolatlistán a :guilabel:`Van szolgáltatási kerete` szűrő azokat az ügyfeleket keresi meg, akiknek van."
 
-#: ../../content/applications/sales/sales/service_credits.rst:131
+#: ../../content/applications/sales/sales/service_credits.rst:136
 msgid "Consuming credits requires the timesheet-invoicing module the service credit builds on (``eyssen_invoice_from_timesheet``)."
 msgstr "A kreditek fogyasztásához szükséges az a munkaidő-számlázási modul, amelyre a szolgáltatási kredit épül (``eyssen_invoice_from_timesheet``)."
 
@@ -17998,38 +17998,6 @@ msgstr "A jelölőnégyzet és a gomb csak akkor jelenik meg, ha a VIES-ellenőr
 msgid "Show contacts and opportunities on a map"
 msgstr "Kapcsolatok és lehetőségek megjelenítése térképen"
 
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:5
-msgid "The **map view** pins your contacts and your leads and opportunities on a map, so you can see where your customers are before planning a visit or a delivery round. It is one of the view switcher buttons in:"
-msgstr "A **térképnézet** térképen jelöli a kapcsolatokat, a leadeket és a lehetőségeket, így látható, hol vannak a vevői, mielőtt útvonalat vagy kiszállítási kört tervez. A nézetváltó gombjai között található a következő helyeken:"
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:9
-msgid "the :guilabel:`Contacts` app and the :guilabel:`Customers` list of the *CRM* app: each pin is a contact;"
-msgstr "a :guilabel:`Kapcsolatok` alkalmazásban és a *CRM* alkalmazás :guilabel:`Ügyfelek` listájában: minden jelölő egy kapcsolat;"
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:11
-msgid "the :guilabel:`My Pipeline`, :guilabel:`Leads` and :guilabel:`Opportunities` views of the *CRM* app: each pin is the :guilabel:`Customer` of the lead or opportunity."
-msgstr "a *CRM* alkalmazás :guilabel:`Folyamatom`, :guilabel:`Érdeklődések` és :guilabel:`Lehetőségek` nézeteiben: minden jelölő a lead vagy a lehetőség :guilabel:`Ügyfél` mezőjében szereplő vevő."
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:14
-msgid "The map is drawn with OpenStreetMap, so nothing has to be configured. It follows the search bar: filter or group the records first, and the map shows what is left."
-msgstr "A térképet az OpenStreetMap rajzolja, ezért semmit nem kell beállítani. Követi a keresősávot: először szűrje vagy csoportosítsa a rekordokat, és a térkép a megmaradtakat mutatja."
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:26
-msgid "The side panel next to the map lists the pinned customers with their address and, under each, the records (contacts, opportunities) found there; click a name to open the record."
-msgstr "A térkép melletti oldalsó panel felsorolja a megjelölt vevőket a címükkel, alattuk pedig az ott található rekordokat (kapcsolatok, lehetőségek); egy névre kattintva megnyílik a rekord."
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:30
-msgid "Contacts without coordinates"
-msgstr "Koordináták nélküli kapcsolatok"
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:32
-msgid "A contact can only be pinned when its address has coordinates. The panel shows how many records are shown :guilabel:`without coordinates`. Click :guilabel:`Geolocate addresses` to look the coordinates up from the addresses. One click processes at most 40 contacts that have no coordinates yet; contacts that already have coordinates are not changed. Click the button again to continue with the rest."
-msgstr "Egy kapcsolat csak akkor jelölhető meg a térképen, ha a címéhez tartoznak koordináták. A panel kiírja, hány rekord látható :guilabel:`koordináta nélkül`. A koordinátákat a :guilabel:`Címek geokódolása` gombra kattintva kérheti le a címek alapján. Egy kattintás legfeljebb 40 olyan kapcsolatot dolgoz fel, amelynek még nincs koordinátája; a már koordinátával rendelkező kapcsolatok nem változnak. A többi feldolgozásához kattintson újra a gombra."
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:38
-msgid "If the map library cannot be loaded, the map area shows a message instead of the map."
-msgstr "Ha a térképkönyvtár nem tölthető be, a térkép helyén egy üzenet jelenik meg."
-
 #: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:67
 msgid ":guilabel:`Unit Price (gross)`"
 msgstr ":guilabel:`Egységár (bruttó)`"
@@ -18069,6 +18037,58 @@ msgstr "A katalógus listaként is megjeleníthető: használja a katalógus job
 #: ../../content/applications/sales/withdrawal/backend.rst:186
 msgid "The :guilabel:`Bulk Reason` field above the lines sets one reason (and its destination location) on all draft lines at once: the moment you select a reason, it is written on every draft line already on the form, and new lines you add afterwards start with that reason. Clearing the field leaves the line reasons as they are. When a line reason was changed by hand, the :guilabel:`Set reason on all lines` button next to the field applies the bulk reason to the draft lines again."
 msgstr "A sorok feletti :guilabel:`Tömeges indok` mező egyszerre állít be egy indokot (és annak célhelyét) az összes piszkozat soron: amint kiválaszt egy indokot, az az űrlapon már szereplő minden piszkozat sorra bekerül, és a később hozzáadott új sorok is ezzel az indokkal indulnak. A mező törlése a sorok indokait változatlanul hagyja. Ha egy sor indokát kézzel módosították, a mező melletti :guilabel:`Indok alkalmazása az összes sorra` gomb újra alkalmazza a tömeges indokot a piszkozat sorokon."
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:5
+msgid "The **map view** pins your contacts and your leads and opportunities on a map, so you can see where your customers are before planning a visit or a delivery round. How the map works (the pins, the pop-ups, the side panel, the :guilabel:`Geolocate addresses` button and the map provider) is described on the general :doc:`map view </applications/general/map_view>` page. This page only lists what is specific to the CRM."
+msgstr "A **térképnézet** térképen jelöli a kapcsolatokat, valamint a leadeket és a lehetőségeket, így látható, hol vannak az ügyfelei, mielőtt látogatást vagy kiszállítási kört tervez. A térkép működését (a jelölőket, a felugró ablakokat, az oldalsó panelt, a :guilabel:`Címek geokódolása` gombot és a térképszolgáltatót) az általános :doc:`térképnézet </applications/general/map_view>` oldal ismerteti. Ez az oldal csak a CRM sajátosságait sorolja fel."
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:11
+msgid "In the CRM, the map is one of the view switcher buttons in:"
+msgstr "A CRM-ben a térkép a nézetváltó egyik gombja a következő helyeken:"
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:13
+msgid "the :guilabel:`Customers` list of the *CRM* app: each pin is a contact;"
+msgstr "a *CRM* alkalmazás :guilabel:`Ügyfelek` listája: minden jelölő egy kapcsolat;"
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:14
+msgid "the :guilabel:`My Pipeline`, :guilabel:`Leads` and :guilabel:`Opportunities` views of the *CRM* app: each pin is the :guilabel:`Customer` of the lead or opportunity. In the side panel, the customers are listed with their opportunities under them."
+msgstr "a *CRM* alkalmazás :guilabel:`Folyamatom`, :guilabel:`Érdeklődések` és :guilabel:`Lehetőségek` nézetei: minden jelölő a lead vagy a lehetőség :guilabel:`Ügyfél` mezőjében szereplő ügyfél. Az oldalsó panelen az ügyfelek alatt a hozzájuk tartozó lehetőségek láthatók."
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:18
+msgid "The map follows the search bar: filter or group the opportunities first (by salesperson, stage or sales team, for example), and the map shows what is left."
+msgstr "A térkép követi a keresősávot: először szűrje vagy csoportosítsa a lehetőségeket (például értékesítő, szakasz vagy értékesítési csapat szerint), és a térkép a megmaradtakat mutatja."
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:30
+msgid "An opportunity is pinned only when its customer has coordinates. If the panel shows records :guilabel:`without coordinates`, click :guilabel:`Geolocate addresses`; see :doc:`/applications/general/map_view` for how it works and its limits."
+msgstr "Egy lehetőség csak akkor jelenik meg a térképen, ha az ügyfelének vannak koordinátái. Ha a panel :guilabel:`koordináta nélkül` jelölt rekordokat mutat, kattintson a :guilabel:`Címek geokódolása` gombra; a működését és a korlátait az :doc:`/applications/general/map_view` oldal ismerteti."
+
+#: ../../content/applications/sales/sales/service_credits.rst:84
+msgid "Non-billable timesheets (zero billed hours) never consume hours. They are shown on the newest credit whose period has already started, so when two credits overlap, the non-billable work done after the newer credit started appears in the :guilabel:`Credit Usage Detail` and in the :guilabel:`Non-billable` total of that newer credit, not of the older one. A non-billable timesheet dated before every credit started is shown on the oldest eligible credit."
+msgstr "A nem számlázható munkaidő-nyilvántartások (nulla számlázott óra) soha nem használnak fel órát. A legújabb olyan kereten jelennek meg, amelynek az időszaka már elkezdődött; így két keret átfedése esetén az újabb keret kezdete után végzett nem számlázható munka az újabb keret :guilabel:`Keretfelhasználási részletező` jelentésében és :guilabel:`Nem számlázható` összesenében szerepel, nem a régebbiében. Az összes keret kezdete előtti dátumú nem számlázható munkaidő-nyilvántartás a legrégebbi jogosult kereten jelenik meg."
+
+#~ msgid "The **map view** pins your contacts and your leads and opportunities on a map, so you can see where your customers are before planning a visit or a delivery round. It is one of the view switcher buttons in:"
+#~ msgstr "A **térképnézet** térképen jelöli a kapcsolatokat, a leadeket és a lehetőségeket, így látható, hol vannak a vevői, mielőtt útvonalat vagy kiszállítási kört tervez. A nézetváltó gombjai között található a következő helyeken:"
+
+#~ msgid "the :guilabel:`Contacts` app and the :guilabel:`Customers` list of the *CRM* app: each pin is a contact;"
+#~ msgstr "a :guilabel:`Kapcsolatok` alkalmazásban és a *CRM* alkalmazás :guilabel:`Ügyfelek` listájában: minden jelölő egy kapcsolat;"
+
+#~ msgid "the :guilabel:`My Pipeline`, :guilabel:`Leads` and :guilabel:`Opportunities` views of the *CRM* app: each pin is the :guilabel:`Customer` of the lead or opportunity."
+#~ msgstr "a *CRM* alkalmazás :guilabel:`Folyamatom`, :guilabel:`Érdeklődések` és :guilabel:`Lehetőségek` nézeteiben: minden jelölő a lead vagy a lehetőség :guilabel:`Ügyfél` mezőjében szereplő vevő."
+
+#~ msgid "The map is drawn with OpenStreetMap, so nothing has to be configured. It follows the search bar: filter or group the records first, and the map shows what is left."
+#~ msgstr "A térképet az OpenStreetMap rajzolja, ezért semmit nem kell beállítani. Követi a keresősávot: először szűrje vagy csoportosítsa a rekordokat, és a térkép a megmaradtakat mutatja."
+
+#~ msgid "The side panel next to the map lists the pinned customers with their address and, under each, the records (contacts, opportunities) found there; click a name to open the record."
+#~ msgstr "A térkép melletti oldalsó panel felsorolja a megjelölt vevőket a címükkel, alattuk pedig az ott található rekordokat (kapcsolatok, lehetőségek); egy névre kattintva megnyílik a rekord."
+
+#~ msgid "Contacts without coordinates"
+#~ msgstr "Koordináták nélküli kapcsolatok"
+
+#~ msgid "A contact can only be pinned when its address has coordinates. The panel shows how many records are shown :guilabel:`without coordinates`. Click :guilabel:`Geolocate addresses` to look the coordinates up from the addresses. One click processes at most 40 contacts that have no coordinates yet; contacts that already have coordinates are not changed. Click the button again to continue with the rest."
+#~ msgstr "Egy kapcsolat csak akkor jelölhető meg a térképen, ha a címéhez tartoznak koordináták. A panel kiírja, hány rekord látható :guilabel:`koordináta nélkül`. A koordinátákat a :guilabel:`Címek geokódolása` gombra kattintva kérheti le a címek alapján. Egy kattintás legfeljebb 40 olyan kapcsolatot dolgoz fel, amelynek még nincs koordinátája; a már koordinátával rendelkező kapcsolatok nem változnak. A többi feldolgozásához kattintson újra a gombra."
+
+#~ msgid "If the map library cannot be loaded, the map area shows a message instead of the map."
+#~ msgstr "Ha a térképkönyvtár nem tölthető be, a térkép helyén egy üzenet jelenik meg."
 
 #~ msgid "Two eYssen modules extend what the database records about a contact: *eYssen Partner* (``eyssen_partner``) adds company background and a VAT re-check, and *Partner Group Category* (``partner_group_category``) adds a hierarchical grouping that also becomes a reporting dimension."
 #~ msgstr "Két eYssen modul bővíti azt, amit az adatbázis egy kapcsolatról nyilvántart: az *eYssen Partner* (``eyssen_partner``) céges háttéradatokkal és VIES-újraellenőrzéssel, a *Partner Group Category* (``partner_group_category``) pedig hierarchikus csoportosítással, amely egyben kimutatási dimenzióvá is válik."

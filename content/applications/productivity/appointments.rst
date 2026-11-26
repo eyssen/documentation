@@ -26,6 +26,9 @@ The :guilabel:`Appointments` category of the :ref:`access rights <access-rights/
 - :guilabel:`User`: sees and manages their own bookings;
 - :guilabel:`Manager`: sees all bookings, and configures appointment types and resources.
 
+Every internal user gets the :guilabel:`User` level automatically; :guilabel:`Manager` is granted by
+hand.
+
 .. _appointments/types:
 
 Appointment types

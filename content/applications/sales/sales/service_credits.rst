@@ -81,6 +81,11 @@ In practice:
   absorb overflow from other credits.
 - Timesheets that were invoiced separately through ``sale_timesheet`` (linked to
   a non-cancelled customer invoice) are skipped and do not consume the credit.
+- Non-billable timesheets (zero billed hours) never consume hours. They are shown on the newest
+  credit whose period has already started, so when two credits overlap, the non-billable work done
+  after the newer credit started appears in the :guilabel:`Credit Usage Detail` and in the
+  :guilabel:`Non-billable` total of that newer credit, not of the older one. A non-billable
+  timesheet dated before every credit started is shown on the oldest eligible credit.
 
 .. _sales/service-credits/reports:
 

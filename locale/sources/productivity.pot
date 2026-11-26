@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 13:44+0000\n"
+"POT-Creation-Date: 2026-11-26 15:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -35,9 +35,10 @@ msgstr ""
 #: ../../content/applications/productivity/activities.rst:14
 #: ../../content/applications/productivity/appointments.rst:22
 #: ../../content/applications/productivity/dashboards/custom_dashboards.rst:19
-#: ../../content/applications/productivity/discuss/mailbox.rst:110
+#: ../../content/applications/productivity/discuss/mailbox.rst:118
 #: ../../content/applications/productivity/documents.rst:15
 #: ../../content/applications/productivity/knowledge.rst:13
+#: ../../content/applications/productivity/spreadsheets.rst:16
 msgid "Access rights"
 msgstr ""
 
@@ -57,129 +58,133 @@ msgstr ""
 msgid ":guilabel:`Manager`: sees all activities and configures the app."
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:24
+#: ../../content/applications/productivity/activities.rst:23
+msgid "Every internal user gets the :guilabel:`User` level automatically, so everybody has their own board and history. :guilabel:`Supervisor` and :guilabel:`Manager` are granted by hand."
+msgstr ""
+
+#: ../../content/applications/productivity/activities.rst:27
 msgid "The activity board"
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:26
+#: ../../content/applications/productivity/activities.rst:29
 msgid "The app groups the activities of the database in a single place:"
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:28
+#: ../../content/applications/productivity/activities.rst:31
 msgid ":menuselection:`Activities --> My Activities`: the activities assigned to the user;"
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:29
+#: ../../content/applications/productivity/activities.rst:32
 msgid ":menuselection:`Activities --> Supervised Activities`: the activities whose :guilabel:`Supervisor` is the user;"
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:31
+#: ../../content/applications/productivity/activities.rst:34
 msgid ":menuselection:`Activities --> All Activities`: every activity (managers only)."
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:33
+#: ../../content/applications/productivity/activities.rst:36
 msgid "Besides the standard fields, an activity carries a :guilabel:`Supervisor`, :guilabel:`Tags`, a :guilabel:`Priority`, a :guilabel:`Feedback` and, when it is cancelled, a :guilabel:`Cancel Reason`. Its status is shown as :guilabel:`Overdue`, :guilabel:`Today`, :guilabel:`Planned`, :guilabel:`Done`, or :guilabel:`Cancelled`."
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:46
+#: ../../content/applications/productivity/activities.rst:49
 msgid "Multiple assignees"
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:48
+#: ../../content/applications/productivity/activities.rst:51
 msgid "When :guilabel:`Multiple Assignees` is enabled in :menuselection:`Settings --> Activities`, an activity can be assigned to several users at once. Each of them then gets their own copy of the activity, so everyone can complete their part separately."
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:53
+#: ../../content/applications/productivity/activities.rst:56
 #: ../../content/applications/productivity/documents.rst:87
 msgid "Tags"
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:55
+#: ../../content/applications/productivity/activities.rst:58
 msgid "Tags classify activities across models. Manage them in :menuselection:`Activities --> Configuration --> Tags`, where each tag has a :guilabel:`Name` and a :guilabel:`Color`."
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:59
+#: ../../content/applications/productivity/activities.rst:62
 #: ../../content/applications/productivity/sign.rst:472
 msgid "Reminders"
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:61
+#: ../../content/applications/productivity/activities.rst:64
 msgid "A **reminder** notifies the assignee before the activity is due. Create reminders in :menuselection:`Activities --> Configuration --> Reminders`, with a :guilabel:`Type` (e-mail or notification), a :guilabel:`Remind Before` value and its :guilabel:`Reminder Unit`, and optionally a :guilabel:`Custom Notification Template`. Then add the reminders to an activity in its :guilabel:`Alarms` field."
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:67
+#: ../../content/applications/productivity/activities.rst:70
 msgid "Reminders are sent by a scheduled action, and only when :guilabel:`Activity Reminders` is enabled in :menuselection:`Settings --> Activities`."
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:71
+#: ../../content/applications/productivity/activities.rst:74
 msgid "Due date notifications"
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:73
+#: ../../content/applications/productivity/activities.rst:76
 msgid "In :menuselection:`Settings --> Activities`, the :guilabel:`Due Activity Notifications` block sends daily mails around the due date of the activities: on the due date, one or two notices before it, and one or two notices after it, each with the number of days to apply. Each notice can also be copied to the user who created the activity."
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:78
+#: ../../content/applications/productivity/activities.rst:81
 msgid ":guilabel:`Overdue Activity Escalation` notifies the supervisor when an activity stays overdue longer than the configured number of days."
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:89
+#: ../../content/applications/productivity/activities.rst:92
 msgid "Recurring activities"
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:91
+#: ../../content/applications/productivity/activities.rst:94
 msgid "A recurring activity recreates itself on a schedule. Configure them in :menuselection:`Activities --> Configuration --> Recurring Activities`:"
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:94
+#: ../../content/applications/productivity/activities.rst:97
 msgid ":guilabel:`Repeat Every`: the interval and its unit;"
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:95
+#: ../../content/applications/productivity/activities.rst:98
 msgid "the days of the week, the :guilabel:`Date of Month`, or the month, depending on the recurrence type chosen;"
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:97
+#: ../../content/applications/productivity/activities.rst:100
 msgid ":guilabel:`Repeat` or :guilabel:`End Date`: how the recurrence ends;"
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:98
+#: ../../content/applications/productivity/activities.rst:101
 msgid "the :guilabel:`Summary`, :guilabel:`Description`, :guilabel:`Tags`, the assignee, and the :guilabel:`Supervisor` given to each generated activity;"
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:100
+#: ../../content/applications/productivity/activities.rst:103
 msgid ":guilabel:`Start After Days`: the delay before the first activity is created."
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:103
+#: ../../content/applications/productivity/activities.rst:106
 msgid "Activity history"
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:105
+#: ../../content/applications/productivity/activities.rst:108
 msgid ":menuselection:`Activities --> Activity History` gives a 360° view of every activity — open and completed — with its :guilabel:`Customer`, :guilabel:`Company`, :guilabel:`Assigned To`, :guilabel:`Supervisor`, :guilabel:`Activity Type`, :guilabel:`Due Date`, :guilabel:`Summary`, and :guilabel:`Feedback`. The same history is available from a contact, in :menuselection:`Contacts --> Activity History`."
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:112
+#: ../../content/applications/productivity/activities.rst:115
 msgid "Reporting"
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:114
+#: ../../content/applications/productivity/activities.rst:117
 msgid ":guilabel:`My Reporting` and :guilabel:`Reporting` analyze the activities of the user, or of everyone, by type, assignee, supervisor, or period."
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:118
+#: ../../content/applications/productivity/activities.rst:121
 msgid "Deletion log"
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:120
+#: ../../content/applications/productivity/activities.rst:123
 msgid "Every deleted activity leaves a trace in :menuselection:`Activities --> Configuration --> Deletion Log`, with the document it belonged to, its summary, its assignee, its due date, who deleted it, when, and the :guilabel:`Removal Reason`. This makes it possible to see what was planned on a record even after the activity is gone."
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:126
+#: ../../content/applications/productivity/activities.rst:129
 msgid "In a multi-company database, the *Activity Multi-Company Fix* (``activity_multicompany``) module prevents access errors on activities belonging to another company."
 msgstr ""
 
-#: ../../content/applications/productivity/activities.rst:130
+#: ../../content/applications/productivity/activities.rst:133
 msgid ":doc:`../essentials/activities`"
 msgstr ""
 
@@ -1546,6 +1551,7 @@ msgstr ""
 
 #: ../../content/applications/productivity/ai/agents.rst:48
 #: ../../content/applications/productivity/ai/skills_and_memory.rst:19
+#: ../../content/applications/productivity/spreadsheets.rst:113
 msgid ":guilabel:`Name`"
 msgstr ""
 
@@ -2744,6 +2750,7 @@ msgstr ""
 #: ../../content/applications/productivity/ai/competitor_prices.rst:38
 #: ../../content/applications/productivity/ai/configuration.rst:26
 #: ../../content/applications/productivity/ai/configuration.rst:41
+#: ../../content/applications/productivity/ai/configuration.rst:159
 msgid "Setting"
 msgstr ""
 
@@ -2751,6 +2758,7 @@ msgstr ""
 #: ../../content/applications/productivity/ai/competitor_prices.rst:136
 #: ../../content/applications/productivity/ai/configuration.rst:26
 #: ../../content/applications/productivity/ai/configuration.rst:41
+#: ../../content/applications/productivity/ai/configuration.rst:159
 msgid "Meaning"
 msgstr ""
 
@@ -3057,396 +3065,472 @@ msgid "**Interactive chat only** — auto / confirm / hybrid. Agent runs use eac
 msgstr ""
 
 #: ../../content/applications/productivity/ai/configuration.rst:67
-msgid ":guilabel:`Chat write-proposal lifetime (minutes)`"
+msgid ":guilabel:`Users may switch a conversation to apply changes directly`"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/configuration.rst:67
+msgid "Offers :guilabel:`Apply without asking` in the panel, so a user can skip the confirmation step for one conversation. Access rules still apply."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:72
+msgid ":guilabel:`Chat write-proposal lifetime (minutes)`"
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:72
 msgid "Minutes until a chat proposal expires; 0 = never."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:70
+#: ../../content/applications/productivity/ai/configuration.rst:75
 msgid ":guilabel:`Agent write-proposal lifetime (minutes)`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:70
+#: ../../content/applications/productivity/ai/configuration.rst:75
 msgid "Minutes until an agent proposal expires (default 1440); 0 = never."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:75
+#: ../../content/applications/productivity/ai/configuration.rst:80
 msgid "Logging"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:77
+#: ../../content/applications/productivity/ai/configuration.rst:82
 msgid ":guilabel:`Ai Log Level` — *Metadata only* (default, recommended) or *Full payload* (stores message/tool content; high sensitivity)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:79
+#: ../../content/applications/productivity/ai/configuration.rst:84
 msgid ":guilabel:`Run Step Retention (Days)` — purge horizon for ``ai.agent.run.step`` journal rows (default 90; 0 disables). Does **not** auto-purge ``ai.log`` or run headers."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:84
+#: ../../content/applications/productivity/ai/configuration.rst:89
 msgid "Model"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:86
+#: ../../content/applications/productivity/ai/configuration.rst:91
 msgid ":guilabel:`AI Model` — the model used by the interactive assistant. Its provider is used automatically."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:89
+#: ../../content/applications/productivity/ai/configuration.rst:94
 msgid ":guilabel:`Embedding Model` — turns text into vectors, to pick the skills a message needs, to recall memories and to search knowledge sources. Empty: the :guilabel:`AI Model` is used, when it can create embeddings (the ``eyssen/auto`` model of the eYssen AI Gate can). Otherwise there are no embeddings, and skills and memories match on words only; choose an embedding model then (recommended: the eYssen AI Gate). Nothing is picked automatically. A line under the field states what is in use and who bills it. :guilabel:`Embedding Dimensions` (0 is the model's own size), :guilabel:`Texts per Embedding Request` and :guilabel:`Embedding Requests per Minute` tune the indexing."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:99
+#: ../../content/applications/productivity/ai/configuration.rst:104
 msgid ":guilabel:`Image Model` — empty means the :guilabel:`AI Model`, when it can make images. If not, image generation is unavailable and the image buttons are hidden. A line under the field says what makes the images and who bills them."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:102
+#: ../../content/applications/productivity/ai/configuration.rst:107
 msgid ":guilabel:`External image/video tools in the chat` — off by default. When on, the tools of the MCP servers flagged as an external image or video service are offered to the chat and the agents; they bill your own account at that service. The image buttons always use the :guilabel:`Image Model`."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:106
+#: ../../content/applications/productivity/ai/configuration.rst:111
 msgid ":guilabel:`Compact conversations longer than (characters)` (200000) and :guilabel:`Latest turns kept in full when compacting` (4) — when the history of a conversation grows past the size, the older part is summarised once, and the newest turns are never summarised."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:114
+#: ../../content/applications/productivity/ai/configuration.rst:119
 msgid "AI Search"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:116
+#: ../../content/applications/productivity/ai/configuration.rst:121
 msgid ":guilabel:`AI Search Model` — answers the AI search of the search bar (see :doc:`search_and_commands`). Empty: the :guilabel:`AI Model`. A fast, cheap model is enough."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:119
+#: ../../content/applications/productivity/ai/configuration.rst:124
 msgid ":guilabel:`AI Search Index` — the lists whose records are indexed (text and embedding) so that the search can pick the records closest to a request when more are on screen than the AI reads. It needs an embedding model; new and changed records are indexed in the background, and a line shows how many are indexed. The text of sensitive fields and of fields hidden by an AI access rule is not indexed."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:126
+#: ../../content/applications/productivity/ai/configuration.rst:131
 msgid "This setting covers the interactive assistant only. A per-agent completion cap is set on the agent itself (:doc:`agents`) and depends on the model record — see :ref:`ai/config/completion-caps`."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:131
-#: ../../content/applications/productivity/ai/getting_started.rst:70
+#: ../../content/applications/productivity/ai/configuration.rst:136
+#: ../../content/applications/productivity/ai/getting_started.rst:72
 msgid "Access policy defaults"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:133
+#: ../../content/applications/productivity/ai/configuration.rst:138
 msgid "Applied when no more specific ``ai.access.rule`` decides:"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:135
+#: ../../content/applications/productivity/ai/configuration.rst:140
 msgid "Default **read**: Allow"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:136
+#: ../../content/applications/productivity/ai/configuration.rst:141
 msgid "Default **create** / **write** / **delete**: Deny"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:138
+#: ../../content/applications/productivity/ai/configuration.rst:143
 msgid "See :doc:`access_policy` for rules and groups."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:141
+#: ../../content/applications/productivity/ai/configuration.rst:146
 msgid "Runtime introspection"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:143
+#: ../../content/applications/productivity/ai/configuration.rst:148
 msgid ":guilabel:`Publish Installed Modules` — whether environment facts may include the installed module list (still subject to the user's ``ir.module.module`` ACL). Denying makes the assistant more cautious, not magically more accurate. Version, edition, company and user facts remain."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:149
+#: ../../content/applications/productivity/ai/configuration.rst:154
 msgid "Web access and files"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:151
+#: ../../content/applications/productivity/ai/configuration.rst:156
 msgid "Requires the **Web access** capability to be enabled for tools to be offered."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:180
+#: ../../content/applications/productivity/ai/configuration.rst:161
+msgid ":guilabel:`Search Backend`"
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:161
+msgid "``ai.web.provider`` used by ``web_search``. Empty = search off."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:164
+msgid ":guilabel:`Fetch Backend`"
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:164
+msgid "Provider for ``web_fetch``; empty falls back to built-in Direct fetch."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:167
+msgid ":guilabel:`Allowed Domains`"
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:167
+msgid "Comma-separated allow-list; empty = any public host (SSRF protections still apply to private ranges)."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:171
+msgid ":guilabel:`Daily Limit`"
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:171
+msgid "Max web calls per user per company; 0 = unlimited."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:174
+msgid ":guilabel:`Max Page Text`"
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:174
+msgid "Characters retained from a fetched page."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:176
+msgid ":guilabel:`Max Query Length`"
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:176
+msgid "Cap on search query size."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:178
+msgid ":guilabel:`Allowed Image Types`, :guilabel:`Allowed Document Types`"
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:178
+msgid "MIME allow-lists for ingest."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:182
+msgid ":guilabel:`Max File Size`"
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:182
+msgid "Bytes (default 10 MiB)."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:185
 msgid "By default the documents accepted are PDF, text, XML (UBL and CII e-invoices) and Office files. In a conversation, the documents of the current message are read first within the budget of original documents per request, and the history gets what is left."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:186
+#: ../../content/applications/productivity/ai/configuration.rst:191
 msgid "System parameters and scheduled actions"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:188
+#: ../../content/applications/productivity/ai/configuration.rst:193
 msgid "A few platform switches have no field on the Settings page. They live in the Technical menus, which require :doc:`developer mode <../../general/developer_mode>`."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:193
+#: ../../content/applications/productivity/ai/configuration.rst:198
 #: ../../content/applications/productivity/ai/website/setup.rst:56
 msgid "System parameters"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:195
+#: ../../content/applications/productivity/ai/configuration.rst:200
 msgid ":menuselection:`Settings --> Technical --> Parameters --> System Parameters`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:197
+#: ../../content/applications/productivity/ai/configuration.rst:202
 msgid "``ai.triage_enabled`` — global off switch for stage-1 triage, covering both the inbound check and a task's :guilabel:`Triage On Dispatch` (default ``True``). Set it to ``False`` and every instruction is executed unassessed."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:200
+#: ../../content/applications/productivity/ai/configuration.rst:205
 msgid "``ai.waiting_approval_ttl_minutes`` — how long a run may sit waiting for a supervisor's answer before it is failed (default ``1440``; ``0`` means never expire by age)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:203
+#: ../../content/applications/productivity/ai/configuration.rst:208
 msgid "``ai.run_reaper_grace_seconds`` — how long past a task's own time limit the stuck-run reaper waits before it declares a run abandoned (default ``600``, i.e. 10 minutes). This is not a kill switch: to stop reaping altogether, deactivate the scheduled action instead."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:209
+#: ../../content/applications/productivity/ai/configuration.rst:214
 msgid "Scheduled actions"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:211
+#: ../../content/applications/productivity/ai/configuration.rst:216
 msgid ":menuselection:`Settings --> Technical --> Automation --> Scheduled Actions`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:213
+#: ../../content/applications/productivity/ai/configuration.rst:218
 msgid "The module ships seven scheduled actions, all active after install:"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:215
+#: ../../content/applications/productivity/ai/configuration.rst:220
 msgid "**AI: Expire user bans** (hourly) — lifts the temporary bans whose end time has passed."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:217
+#: ../../content/applications/productivity/ai/configuration.rst:222
 msgid "**AI: Expire pending writes** (every 15 minutes) — expires write proposals older than their configured lifetime. It first releases the proposals left behind by a run that has already finished, so a lifetime of ``0`` does not also disable that sweep."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:221
+#: ../../content/applications/productivity/ai/configuration.rst:226
 msgid "**AI: dispatch scheduled agent tasks** (every 5 minutes) — starts the agent tasks that are due. This is only how often the dispatcher itself wakes; each task's own interval decides its cadence, so the cron has to wake at least as often as the shortest interval configured on a task."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:225
+#: ../../content/applications/productivity/ai/configuration.rst:230
 msgid "**AI: drain inbound addressing requests** (every minute) — starts the runs queued when somebody addresses an agent through a Discuss message, a chatter mention, an activity or an assignment. It is deliberately more frequent than the dispatcher, because somebody is waiting for the reply."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:229
+#: ../../content/applications/productivity/ai/configuration.rst:234
 msgid "**AI: expire waiting-approval agent runs** (every 15 minutes) — fails the runs that have waited for a supervisor's answer longer than ``ai.waiting_approval_ttl_minutes``, and expires the proposals they were waiting on."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:233
+#: ../../content/applications/productivity/ai/configuration.rst:238
 msgid "**AI: reap stuck agent runs** (every 15 minutes) — closes runs whose worker died, and also frees runs parked for approval with nothing left to approve. Both jobs, their cadence and their batch limit are described in :ref:`ai/agents/reaper`."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:237
+#: ../../content/applications/productivity/ai/configuration.rst:242
 msgid "**AI: memory maintenance** (every 6 hours) — archives working memories past their expiry date, lets the salience of untouched entries decay, and flags high-salience personal entries as promotion candidates for an administrator."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:242
+#: ../../content/applications/productivity/ai/configuration.rst:247
 msgid "LLM providers and models"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:244
+#: ../../content/applications/productivity/ai/configuration.rst:249
 msgid ":menuselection:`AI --> Configuration --> Providers --> LLM Providers`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:246
+#: ../../content/applications/productivity/ai/configuration.rst:251
 msgid "Fields of interest:"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:248
+#: ../../content/applications/productivity/ai/configuration.rst:253
 msgid "Provider type and API key (system parameter storage)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:249
+#: ../../content/applications/productivity/ai/configuration.rst:254
 msgid ":guilabel:`Base Url` — only override when you understand the trust boundary (a writable base URL can be an SSRF risk if pointed at internal services)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:251
+#: ../../content/applications/productivity/ai/configuration.rst:256
 msgid ":guilabel:`Timeout`, :guilabel:`Max Retries`, :guilabel:`Call Deadline` — wall-clock budget for one provider call including retries."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:254
+#: ../../content/applications/productivity/ai/configuration.rst:259
 msgid ":menuselection:`AI --> Configuration --> Providers --> Models`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:256
+#: ../../content/applications/productivity/ai/configuration.rst:261
 msgid ":guilabel:`Model` — exact vendor id."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:257
+#: ../../content/applications/productivity/ai/configuration.rst:262
 msgid ":guilabel:`Context Window`, :guilabel:`Max Output Tokens`, tool and temperature support flags."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:259
+#: ../../content/applications/productivity/ai/configuration.rst:264
 msgid "Prompt / completion unit prices and price source (provider API, curated catalog, or manual — manual is not overwritten by refresh)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:265
+#: ../../content/applications/productivity/ai/configuration.rst:270
 msgid "Completion caps"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:267
+#: ../../content/applications/productivity/ai/configuration.rst:272
 msgid ":guilabel:`Max Output Tokens` on the model is what the assistant caps its completions at, and it is also the precondition for a per-agent cap. Only providers that publish a completion limit fill it in; ``0`` means *unknown*."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:271
+#: ../../content/applications/productivity/ai/configuration.rst:276
 msgid "An agent's own :guilabel:`Max Tokens (0 = no override)` (:doc:`agents`) reaches every provider — OpenAI, OpenRouter, xAI, Google Gemini and Anthropic — each under the parameter name its API expects. It is put on the wire **only** for a model that publishes a :guilabel:`Max Output Tokens` of its own. Point an agent at a model that still reads ``0`` and the agent's value is dropped: the model writes to its own limit, and nothing on the agent form says why. Fill in :guilabel:`Max Output Tokens` on the model if you want the per-agent cap to bite."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:279
+#: ../../content/applications/productivity/ai/configuration.rst:284
 msgid "``0`` on the agent — the default — means *no override*: the model's own output cap applies, exactly as for a turn with no agent at all. Set a positive value only where you deliberately want that agent to be terser or cheaper, and remember that on reasoning models the cap counts thinking tokens too, so a low value truncates answers."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:286
+#: ../../content/applications/productivity/ai/configuration.rst:291
 msgid "Anthropic is the exception, in the other direction: its API always requires the parameter. An Anthropic model whose :guilabel:`Max Output Tokens` is still ``0`` therefore falls back to a conservative built-in value of 1024 tokens, not to the model's real limit."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:292
+#: ../../content/applications/productivity/ai/configuration.rst:297
 msgid ":guilabel:`Max Output Tokens` on a catalogue row is often almost the whole :guilabel:`Context Window` (for example 450 000 of 500 000). Providers such as OpenRouter reject the call when *prompt + tools + max_tokens* exceeds the window, even if the prompt itself still fits. The platform therefore clamps the completion cap on every call to whatever still fits after an overestimate of the prompt. A small first turn still gets the published output limit; a large tool round gets a smaller leftover. This cannot help when the **prompt alone** already exceeds the window — split the work (see :ref:`ai/agents/work-items`)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:303
+#: ../../content/applications/productivity/ai/configuration.rst:308
 msgid "Upgrading from an earlier version changes how agents that are already configured behave."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:306
+#: ../../content/applications/productivity/ai/configuration.rst:311
 msgid "A cap an administrator had already typed on an agent used to reach Anthropic only. It now applies on every provider, so a low value that was inert on OpenAI, OpenRouter, xAI or Gemini starts truncating answers there."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:309
+#: ../../content/applications/productivity/ai/configuration.rst:314
 msgid "The upgrade resets the old shipped default of ``2048`` to ``0`` on every agent still carrying it, so that no database keeps a cap nobody chose. On an Anthropic model that publishes a cap of its own, that 2048 was genuinely in force: those agents may now write up to the model's full :guilabel:`Max Output Tokens` — more tokens, more cost and more time, and an answer long enough to exhaust the provider's :guilabel:`Call Deadline` fails with an error instead of stopping at 2048 tokens."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:317
+#: ../../content/applications/productivity/ai/configuration.rst:322
 msgid "Any other value you typed is kept. Re-enter a cap on every agent you meant to limit, including one you had deliberately set to 2048."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:323
+#: ../../content/applications/productivity/ai/configuration.rst:328
 msgid "Web providers"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:325
+#: ../../content/applications/productivity/ai/configuration.rst:330
 msgid ":menuselection:`AI --> Configuration --> Providers --> Web Providers`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:327
+#: ../../content/applications/productivity/ai/configuration.rst:332
 msgid "Configure search/fetch backends (factory rows may ship for common engines). Assign them in Settings as search/fetch backends. The supported types are:"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:330
+#: ../../content/applications/productivity/ai/configuration.rst:335
 msgid ":guilabel:`eYssen AI Gate`: searches the web with your eYssen AI API key; each search is charged to your eYssen AI balance and its cost is recorded in the AI log. Leave the :guilabel:`API Key` empty to use the key of the eYssen AI Gate provider. A record exists after installation and is only used once you choose it as the :guilabel:`Web Search Backend`. It searches only, it cannot read a page."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:335
+#: ../../content/applications/productivity/ai/configuration.rst:340
 msgid ":guilabel:`Tavily`, :guilabel:`Brave Search` and :guilabel:`Firecrawl`."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:336
+#: ../../content/applications/productivity/ai/configuration.rst:341
 msgid ":guilabel:`Perplexity (page reading)`: reads a page whose address is already known, and cannot search. It always reads the page live, and gets through many protections that stop the direct download. It is also offered to the competitor prices feature (see :doc:`competitor_prices`)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:340
+#: ../../content/applications/productivity/ai/configuration.rst:345
 msgid ":guilabel:`Direct (no API key, static HTML only)`: downloads the page itself."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:342
+#: ../../content/applications/productivity/ai/configuration.rst:347
 msgid "Each backend shows its :guilabel:`Capabilities`: whether it can search, can fetch a page, and renders JavaScript."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:346
+#: ../../content/applications/productivity/ai/configuration.rst:351
 msgid "MCP servers"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:348
+#: ../../content/applications/productivity/ai/configuration.rst:353
 msgid ":menuselection:`AI --> Configuration --> Providers --> MCP Servers`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:350
+#: ../../content/applications/productivity/ai/configuration.rst:355
 msgid "Model Context Protocol servers expose **external** tools to the assistant when the **MCP tools** capability is enabled. Factory MCP definitions may ship inactive or empty of secrets."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:354
+#: ../../content/applications/productivity/ai/configuration.rst:359
 msgid "Per server, typically configure:"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:356
-msgid "endpoint / transport;"
-msgstr ""
-
-#: ../../content/applications/productivity/ai/configuration.rst:357
-msgid "authentication secrets (never commit them to docs or git);"
-msgstr ""
-
-#: ../../content/applications/productivity/ai/configuration.rst:358
-msgid "which users/groups may use the server's tools;"
-msgstr ""
-
-#: ../../content/applications/productivity/ai/configuration.rst:359
-msgid "enable/disable."
-msgstr ""
-
 #: ../../content/applications/productivity/ai/configuration.rst:361
-msgid "Every MCP call still re-checks capability and server audience. Treat MCP like installing untrusted plugins: least privilege, no production secrets in tool responses you do not need."
+msgid "the :guilabel:`Transport`: :guilabel:`HTTP (JSON-RPC)` or :guilabel:`SSE / Streamable HTTP` for a remote server (:guilabel:`Url` and an optional :guilabel:`Api Key`), or :guilabel:`Local process (stdio)` for a program started on the server (:guilabel:`Command`, :guilabel:`Args (JSON array)` and :guilabel:`Environment (JSON object)`, the same shape as the ``mcpServers`` entries of Claude Desktop);"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/configuration.rst:366
-msgid "Prompt layers"
+msgid "authentication secrets (never commit them to docs or git);"
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:367
+msgid "which users/groups may use the server's tools;"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/configuration.rst:368
-msgid ":menuselection:`AI --> Configuration --> Behavior --> Prompt Layers`"
+msgid "enable/disable."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:370
-msgid "Layered system prompts (core, global, module, …) shape behaviour. Core safety layers are not meant for casual editing. Global operational layers may be adjusted by AI administrators; migrations may refresh factory content only when still pristine."
+#: ../../content/applications/productivity/ai/configuration.rst:371
+msgid "The stdio transport starts a program inside the server's environment. On a shared server the hosting administrator can switch it off with the server option ``ai_mcp_allow_stdio``: a stdio server then cannot be saved and its calls fail with \"The stdio MCP transport is disabled on this server.\""
 msgstr ""
 
 #: ../../content/applications/productivity/ai/configuration.rst:376
-msgid "A layer's :guilabel:`Body` is **English only** and not translatable. These are the rails the model is steered by, not user-facing text: rails that switched language with the interface would leave the instructions in one language and the tool names in another. The assistant still answers in the language of the conversation — that is decided by the user's messages, never by this text."
+msgid "Every MCP call still re-checks capability and server audience. Treat MCP like installing untrusted plugins: least privilege, no production secrets in tool responses you do not need."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:382
-msgid "On a database upgraded from an earlier version, each layer keeps its English body and any translated bodies are discarded. Re-check every global and per-module layer whose body you had edited in a translated interface."
+#: ../../content/applications/productivity/ai/configuration.rst:381
+msgid "Prompt layers"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:387
-msgid "Blocked patterns"
+#: ../../content/applications/productivity/ai/configuration.rst:383
+msgid ":menuselection:`AI --> Configuration --> Behavior --> Prompt Layers`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:389
-msgid ":menuselection:`AI --> Configuration --> Security --> Blocked Patterns`"
+#: ../../content/applications/productivity/ai/configuration.rst:385
+msgid "Layered system prompts (core, global, module, …) shape behaviour. Core safety layers are not meant for casual editing. Global operational layers may be adjusted by AI administrators; migrations may refresh factory content only when still pristine."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/configuration.rst:391
-msgid "Regex (or pattern) rules on input/output that raise violations when matched (e.g. classic \"ignore previous instructions\" probes). Extend carefully — over-broad patterns create false positives and strike noise."
+msgid "A layer's :guilabel:`Body` is **English only** and not translatable. These are the rails the model is steered by, not user-facing text: rails that switched language with the interface would leave the instructions in one language and the tool names in another. The assistant still answers in the language of the conversation — that is decided by the user's messages, never by this text."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:396
-msgid "Allowed actions"
+#: ../../content/applications/productivity/ai/configuration.rst:397
+msgid "On a database upgraded from an earlier version, each layer keeps its English body and any translated bodies are discarded. Re-check every global and per-module layer whose body you had edited in a translated interface."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:398
-msgid ":menuselection:`AI --> Configuration --> Security --> Allowed Actions`"
+#: ../../content/applications/productivity/ai/configuration.rst:402
+msgid "Blocked patterns"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:400
-msgid "Allow-list of business methods the **Action** capability may invoke via ``call_action`` (e.g. mark activity done). Methods not listed cannot be called through AI even if Write is on. Prefer allow-listed actions over raw field writes for lifecycle transitions."
+#: ../../content/applications/productivity/ai/configuration.rst:404
+msgid ":menuselection:`AI --> Configuration --> Security --> Blocked Patterns`"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/configuration.rst:406
-msgid "Customizations ledger"
+msgid "Regex (or pattern) rules on input/output that raise violations when matched (e.g. classic \"ignore previous instructions\" probes). Extend carefully — over-broad patterns create false positives and strike noise."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:408
-msgid ":menuselection:`AI --> Configuration --> Customizations`"
+#: ../../content/applications/productivity/ai/configuration.rst:411
+msgid "Allowed actions"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:410
-msgid "When **Customize UI & schema** is used, changes are tracked in a ledger with import/export for recovery. Primary UX is still chat tools for admins; the ledger is the admin recovery path."
+#: ../../content/applications/productivity/ai/configuration.rst:413
+msgid ":menuselection:`AI --> Configuration --> Security --> Allowed Actions`"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/configuration.rst:415
+msgid "Allow-list of business methods the **Action** capability may invoke via ``call_action`` (e.g. mark activity done). Methods not listed cannot be called through AI even if Write is on. Prefer allow-listed actions over raw field writes for lifecycle transitions."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:421
+msgid "Customizations ledger"
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:423
+msgid ":menuselection:`AI --> Configuration --> Customizations`"
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:425
+msgid "When **Customize UI & schema** is used, changes are tracked in a ledger with import/export for recovery. Primary UX is still chat tools for admins; the ledger is the admin recovery path."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:430
 msgid "Setup plans"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:417
+#: ../../content/applications/productivity/ai/configuration.rst:432
 msgid ":menuselection:`AI --> Configuration --> Setup Plans` (Settings users)"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:419
+#: ../../content/applications/productivity/ai/configuration.rst:434
 msgid "Plans proposed by the guided setup flow for module installation / configuration steps that require explicit confirmation."
 msgstr ""
 
@@ -3464,70 +3548,70 @@ msgid "The three layers"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/feature_access.rst:12
-msgid "Groups. :guilabel:`AI: User` lets a person use the assistant and the one-click features. :guilabel:`AI: Administrator` lets a person configure providers, policies, agents and sources. Both are set on the user form under the AI category."
+msgid "Groups. :guilabel:`AI: User` lets a person use the assistant and the one-click features. :guilabel:`AI: Administrator` lets a person configure providers, policies, agents and sources. Both are set on the user form under the AI category. Every internal user is :guilabel:`AI: User` automatically, and every user with the :guilabel:`Settings` right is :guilabel:`AI: Administrator`; portal and public users get neither. Which tools a person really gets is then decided by the two layers below."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/feature_access.rst:16
+#: ../../content/applications/productivity/ai/feature_access.rst:19
 msgid "Capabilities. Master switches under :menuselection:`AI --> Configuration --> Behavior --> Capabilities` decide which classes of tools exist at all: :guilabel:`Ask (Q&A)`, :guilabel:`Read data`, :guilabel:`Navigate UI`, :guilabel:`Write data`, :guilabel:`Delete data`, :guilabel:`Web access`, :guilabel:`MCP tools`, :guilabel:`Business actions`, :guilabel:`Customize UI & schema` and :guilabel:`Guided system setup`. Write, delete, web, MCP, actions and customization are off after installation. A capability can be limited to groups."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/feature_access.rst:24
+#: ../../content/applications/productivity/ai/feature_access.rst:27
 msgid "Access rules. Under :menuselection:`AI --> Configuration --> Security --> Access Rules`, per-model and per-field allow and deny rules sit on top of Odoo's own rights. By default reading is allowed and creating, writing and deleting are denied. See :doc:`access_policy`."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/feature_access.rst:30
+#: ../../content/applications/productivity/ai/feature_access.rst:33
 msgid "What each feature needs"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/feature_access.rst:32
+#: ../../content/applications/productivity/ai/feature_access.rst:35
 msgid "AI panel, writing assistant, AI search, command palette, dictation: :guilabel:`AI: User`, a chat model, the :guilabel:`Ask (Q&A)` capability. The assistant sees record data only if :guilabel:`Read data` and the access rules allow reading that model for you."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/feature_access.rst:36
+#: ../../content/applications/productivity/ai/feature_access.rst:39
 msgid "Changes made by the assistant in chat: :guilabel:`Write data` or :guilabel:`Delete data`, plus an allow rule for the model and fields, plus the write mode. Keep confirmation on."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/feature_access.rst:39
+#: ../../content/applications/productivity/ai/feature_access.rst:42
 msgid "One-click buttons in apps (assign a lead, describe a product, draft timesheets, file a document): the click is your decision, so they do not need the write capability, but they read data through the same access rules. If the AI is not allowed to read the model, you get a clear message instead of a result."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/feature_access.rst:44
+#: ../../content/applications/productivity/ai/feature_access.rst:47
 msgid "AI fields and AI server actions: the user chosen in :guilabel:`Acts as` (or the agent task's agent user). See :doc:`fields_and_automation`."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/feature_access.rst:46
+#: ../../content/applications/productivity/ai/feature_access.rst:49
 msgid "Knowledge sources: sources are managed by AI administrators; each person only gets excerpts from sources and records they may read themselves (:doc:`knowledge_sources`)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/feature_access.rst:49
+#: ../../content/applications/productivity/ai/feature_access.rst:52
 msgid "MCP server: internal users in :guilabel:`AI: User`; only an allow-list of tools; changes always wait for your confirmation (:doc:`mcp_server`)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/feature_access.rst:51
+#: ../../content/applications/productivity/ai/feature_access.rst:54
 msgid "Live chat agent: a dedicated service user that can only ask, read the data sources you list and hand over; it gets no write rights beyond creating a lead, if you turn that on (:doc:`livechat`)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/feature_access.rst:54
+#: ../../content/applications/productivity/ai/feature_access.rst:57
 msgid "Website builder tools: :guilabel:`Customize UI & schema` and the website designer group; every change is a confirmation card and can be undone (:doc:`website`). Importing a website also needs the Settings administrator right (:doc:`website/import`)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/feature_access.rst:58
+#: ../../content/applications/productivity/ai/feature_access.rst:61
 msgid "AI triage of project tasks: reviewer in :guilabel:`AI: User`, the :guilabel:`Write data` capability and an allow rule for writing the task fields it changes (:doc:`project_sla`)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/feature_access.rst:63
+#: ../../content/applications/productivity/ai/feature_access.rst:66
 msgid "Limits and traces"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/feature_access.rst:65
+#: ../../content/applications/productivity/ai/feature_access.rst:68
 msgid "Rate and cost limits per person and per day are under :menuselection:`AI --> Configuration --> Settings` (see :doc:`configuration`). Repeated policy violations earn strikes and a temporary ban."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/feature_access.rst:68
+#: ../../content/applications/productivity/ai/feature_access.rst:71
 msgid "Every model call is written to the AI log and every applied change to the change log, both under :menuselection:`AI --> Monitoring --> Logs` and :menuselection:`AI --> Monitoring --> Mutation Logs` (see :doc:`monitoring`)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/feature_access.rst:73
+#: ../../content/applications/productivity/ai/feature_access.rst:76
 msgid "Roll out in steps: start with the assistant and the writing features for a pilot group, add knowledge sources, then enable one write path at a time and read the logs for a couple of weeks before widening it."
 msgstr ""
 
@@ -3660,178 +3744,178 @@ msgid "Open :menuselection:`Settings --> Users & Companies --> Users`."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/getting_started.rst:20
-msgid "For each person who may use the assistant, enable **AI: User** under the **AI** category."
-msgstr ""
-
-#: ../../content/applications/productivity/ai/getting_started.rst:22
-msgid "For administrators who configure providers, policies and agents, enable **AI: Administrator**."
+msgid "Every internal user is **AI: User** automatically (and users with the **Settings** right are **AI: Administrator**), so nothing is needed for them. Portal and public users never have the group. What the assistant may do for each person is limited by the capabilities and the access rules."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/getting_started.rst:24
+msgid "For administrators who configure providers, policies and agents, enable **AI: Administrator**."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/getting_started.rst:26
 msgid "System settings (API keys, global defaults, guided setup) still require **Settings** / Administration rights."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:28
+#: ../../content/applications/productivity/ai/getting_started.rst:30
 msgid "Supervisors of autonomous agents must be **AI: User** (so they can open write proposals). They do not need AI Administrator unless they also configure the platform."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:33
+#: ../../content/applications/productivity/ai/getting_started.rst:35
 msgid "Connect a provider"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:35
+#: ../../content/applications/productivity/ai/getting_started.rst:37
 msgid "Open :menuselection:`AI --> Configuration --> Providers --> LLM Providers`."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:36
+#: ../../content/applications/productivity/ai/getting_started.rst:38
 msgid "Create or open a provider and set:"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:38
+#: ../../content/applications/productivity/ai/getting_started.rst:40
 msgid ":guilabel:`Provider type` — OpenRouter, OpenAI, Anthropic, xAI or Google Gemini."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:40
+#: ../../content/applications/productivity/ai/getting_started.rst:42
 msgid ":guilabel:`API key` — write-only; stored in system parameters, never shown again in clear text."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:42
+#: ../../content/applications/productivity/ai/getting_started.rst:44
 msgid "Optional :guilabel:`Base Url` override for compatible gateways."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:43
+#: ../../content/applications/productivity/ai/getting_started.rst:45
 msgid "Timeouts / retries / call deadline as needed for your workers."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:45
+#: ../../content/applications/productivity/ai/getting_started.rst:47
 msgid "Use the provider's **Refresh models** (or equivalent) action to import the model catalogue and prices where available."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:47
+#: ../../content/applications/productivity/ai/getting_started.rst:49
 msgid "Open :menuselection:`AI --> Configuration --> Settings` and set :guilabel:`AI Model` to the model the interactive assistant should use."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:51
+#: ../../content/applications/productivity/ai/getting_started.rst:53
 msgid "The assistant is a **tool-calling** loop. Choose a model with tool / function support enabled on the :guilabel:`Models` form (``supports_tools``)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:55
+#: ../../content/applications/productivity/ai/getting_started.rst:57
 msgid "Safe defaults after install"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:57
+#: ../../content/applications/productivity/ai/getting_started.rst:59
 msgid "Out of the box the platform is intentionally cautious:"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:60
+#: ../../content/applications/productivity/ai/getting_started.rst:62
 msgid "Area"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:60
+#: ../../content/applications/productivity/ai/getting_started.rst:62
 msgid "Default"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:62
+#: ../../content/applications/productivity/ai/getting_started.rst:64
 msgid "Capabilities **ask**, **read**, **navigate**, **setup** (admins only)"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:62
+#: ../../content/applications/productivity/ai/getting_started.rst:64
 msgid "Enabled for AI users"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:66
+#: ../../content/applications/productivity/ai/getting_started.rst:68
 msgid "**write**, **delete**, **web**, **mcp**, **customize**, **action**"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:66
+#: ../../content/applications/productivity/ai/getting_started.rst:68
 msgid "**Disabled**"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:70
+#: ../../content/applications/productivity/ai/getting_started.rst:72
 msgid "read **allow**; create / write / delete **deny** at model level"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:73
+#: ../../content/applications/productivity/ai/getting_started.rst:75
 msgid "Field-level write allows"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:73
+#: ../../content/applications/productivity/ai/getting_started.rst:75
 msgid "Ten field-scoped write rules on ``account.move`` / ``account.move.line`` (:doc:`access_policy`)"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:77
+#: ../../content/applications/productivity/ai/getting_started.rst:79
 msgid "Chat write mode"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:77
+#: ../../content/applications/productivity/ai/getting_started.rst:79
 msgid "**hybrid** (auto-create; confirm update / delete / file attach)"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:80
+#: ../../content/applications/productivity/ai/getting_started.rst:82
 msgid "Default agent"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:80
+#: ../../content/applications/productivity/ai/getting_started.rst:82
 msgid "**Jarvis** (chat persona, no linked user)"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:82
+#: ../../content/applications/productivity/ai/getting_started.rst:84
 msgid "Support Assistant agent"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:82
+#: ../../content/applications/productivity/ai/getting_started.rst:84
 msgid "Present but **inactive** until you link a user and open channel audiences"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:86
+#: ../../content/applications/productivity/ai/getting_started.rst:88
 msgid "Those ten field-level rules exist so the invoice / vendor-bill flow keeps working, and they are seeded only where **Accounting** is installed. Nothing writes while the Write capability is off, so they take effect only once you enable it."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:92
+#: ../../content/applications/productivity/ai/getting_started.rst:94
 msgid "Once Write is on, expect some ordinary fields to be refused anyway, because writing them also writes a second model. The refusal names the model and the fields it would not write, but not the reason — read :ref:`ai/policy/cross-model` before you conclude that policy is broken."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:98
+#: ../../content/applications/productivity/ai/getting_started.rst:100
 msgid "First conversation"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:100
+#: ../../content/applications/productivity/ai/getting_started.rst:102
 msgid "Ensure your user has **AI: User** and a main model is set."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:101
+#: ../../content/applications/productivity/ai/getting_started.rst:103
 msgid "Click the AI bubble in the systray (backend), or open :menuselection:`AI --> Conversations` and start a chat."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:103
+#: ../../content/applications/productivity/ai/getting_started.rst:105
 msgid "Ask something that needs this database, for example: \"Which modules are installed?\" or \"Search partners named Acme\"."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:105
+#: ../../content/applications/productivity/ai/getting_started.rst:107
 msgid "The assistant should call tools (``get_environment``, ``search``, …) rather than inventing schema."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:108
+#: ../../content/applications/productivity/ai/getting_started.rst:110
 msgid "If nothing answers, check: provider active, API key set, main model set, user not banned, rate limits not exhausted (:doc:`monitoring`)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:113
+#: ../../content/applications/productivity/ai/getting_started.rst:115
 msgid "Optional next steps"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:115
+#: ../../content/applications/productivity/ai/getting_started.rst:117
 msgid "Tighten read policy for HR / accounting models — :doc:`access_policy`."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:116
+#: ../../content/applications/productivity/ai/getting_started.rst:118
 msgid "Enable Write only for a pilot group — :doc:`capabilities_and_tools`."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:117
+#: ../../content/applications/productivity/ai/getting_started.rst:119
 msgid "Activate **Support Assistant** or design domain agents — :doc:`agents` and :doc:`agent_recipes`."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/getting_started.rst:119
+#: ../../content/applications/productivity/ai/getting_started.rst:121
 msgid "Review the full security checklist — :doc:`security`."
 msgstr ""
 
@@ -3959,23 +4043,27 @@ msgstr ""
 msgid "Open :menuselection:`Documents --> AI filing` to see the proposals (the filter :guilabel:`To decide` is on by default), with the filters :guilabel:`Applied`, :guilabel:`Failed` and :guilabel:`Applied automatically`. A failed proposal can be retried with :guilabel:`Try again`. When a proposal is applied, the previous folder and tags are kept on it, and a note in the document chatter says who confirmed it, or that it was filed automatically."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/knowledge_documents.rst:146
+#: ../../content/applications/productivity/ai/knowledge_documents.rst:145
+msgid "A document keeps one open proposal at a time in practice: when a proposal is applied, the other open proposals of the same document (waiting or to decide) are closed with the status :guilabel:`Superseded`, and a note on them says that another proposal was applied. A waiting proposal is also skipped, with the same status, when the document was filed by a newer proposal before it was processed."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/knowledge_documents.rst:152
 msgid "The AI reads the first part of a document's text only when the AI read policy allows documents, or when the folder has AI filing turned on, and never when an explicit AI deny rule applies to you. Filing runs with the uploader's AI rights, so uploads made by technical users, such as the mail gateway, usually fail with a recorded error."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/knowledge_documents.rst:153
+#: ../../content/applications/productivity/ai/knowledge_documents.rst:159
 msgid "Files in cloud storage"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/knowledge_documents.rst:155
+#: ../../content/applications/productivity/ai/knowledge_documents.rst:161
 msgid "With AI Cloud Storage installed, files that are stored with the cloud storage provider can be indexed like local files, wherever the knowledge sources read attachments: file sources, record sources, document folders and AI filing. The server downloads the file through the signed download link of the configured provider."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/knowledge_documents.rst:161
+#: ../../content/applications/productivity/ai/knowledge_documents.rst:167
 msgid "Only secure (https) links are followed and redirects are not. A file larger than 25 MB by default (100 MB at most) is skipped, and each file has a time budget, so a failed or too large download skips that file only."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/knowledge_documents.rst:164
+#: ../../content/applications/productivity/ai/knowledge_documents.rst:170
 msgid "Cloud files are downloaded completely every time the source is indexed again; there is no local cache. If cloud storage is not configured, the source fails with a clear message."
 msgstr ""
 
@@ -5107,7 +5195,7 @@ msgid "Open the project form and find the setting :guilabel:`AI triage` in the A
 msgstr ""
 
 #: ../../content/applications/productivity/ai/project_sla.rst:47
-msgid "Choose the :guilabel:`Triage reviewer` (by default the project manager). The reviewer must be an AI user, and the project cannot be saved with triage on otherwise."
+msgid "Choose the :guilabel:`Reviewer` (by default the project manager). The reviewer must be an AI user, and the project cannot be saved with triage on otherwise."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/project_sla.rst:50
@@ -5339,7 +5427,7 @@ msgid "Questions asked this way are ordinary assistant conversations: they appea
 msgstr ""
 
 #: ../../content/applications/productivity/ai/security.rst:3
-#: ../../content/applications/productivity/sign.rst:995
+#: ../../content/applications/productivity/sign.rst:998
 msgid "Security"
 msgstr ""
 
@@ -7148,7 +7236,7 @@ msgid "What you state clearly in the instructions is never asked again."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/import.rst:80
-#: ../../content/applications/productivity/appointments.rst:87
+#: ../../content/applications/productivity/appointments.rst:90
 msgid "Questions"
 msgstr ""
 
@@ -7589,11 +7677,19 @@ msgid "No AI is involved: the data comes from your company, your website and the
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/seo.rst:60
+msgid "The website also has its own :guilabel:`Structured Data` tab (see :doc:`/applications/websites/website/structure/seo`) with the :guilabel:`Structured Data (JSON-LD)` switch, which is on by default. The two features do not know about each other: when both are on, every page carries two JSON-LD blocks, each with an organisation (with the same identifier, ``/#organization``) and a website node, and a page with an FAQ block carries the FAQ twice. Search engines usually merge nodes with the same identifier, but to keep the markup clean, use only one source: turn off :guilabel:`Structured data` here, or :guilabel:`Structured Data (JSON-LD)` on the website tab. Only the website tab offers a main entity (service or application), an offer and a blog post markup."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/seo.rst:69
 msgid "llms.txt"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/website/seo.rst:62
+#: ../../content/applications/productivity/ai/website/seo.rst:71
 msgid "With :guilabel:`Publish /llms.txt` on (same place), the website answers at ``/llms.txt`` with a short text file for AI assistants and search tools: the website name, the description of the homepage and the list of published pages, each with its title and description. Only pages that everybody may see and that search engines may index are listed. The setting is off by default."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/seo.rst:77
+msgid "If the website record has its own text on its :guilabel:`llms.txt` tab (:menuselection:`Website --> Configuration --> Websites`), that text is served at ``/llms.txt`` as it is, whatever the language, and the generated list is only used while the tab is empty (see :ref:`website/seo/llms-txt`)."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/setup.rst:3
@@ -7949,251 +8045,255 @@ msgstr ""
 msgid ":guilabel:`Manager`: sees all bookings, and configures appointment types and resources."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:32
+#: ../../content/applications/productivity/appointments.rst:29
+msgid "Every internal user gets the :guilabel:`User` level automatically; :guilabel:`Manager` is granted by hand."
+msgstr ""
+
+#: ../../content/applications/productivity/appointments.rst:35
 msgid "Appointment types"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:34
+#: ../../content/applications/productivity/appointments.rst:37
 msgid "Go to :menuselection:`Appointments --> Configuration --> Appointment Types` to create a type. Fill in the :guilabel:`Name`, a :guilabel:`Description` shown to the customer, the :guilabel:`Location`, and the :guilabel:`Time Zone` the slots are published in."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:39
+#: ../../content/applications/productivity/appointments.rst:42
 msgid "Availability"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:41
+#: ../../content/applications/productivity/appointments.rst:44
 msgid "The :guilabel:`Availability` tab defines when the type can be booked:"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:43
+#: ../../content/applications/productivity/appointments.rst:46
 msgid ":guilabel:`Allowed Providers`: the users who can be booked for this type. :guilabel:`Default Working Hours` sets the working schedule used to compute the slots, and, under :guilabel:`Per-provider Working Hours`, a different schedule can be set for individual providers."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:46
+#: ../../content/applications/productivity/appointments.rst:49
 msgid ":guilabel:`Required Resources`: resources (rooms, equipment) that must be free for the booking to be possible."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:48
+#: ../../content/applications/productivity/appointments.rst:51
 msgid ":guilabel:`Weekly Slots`: the recurring time ranges of the week when bookings are accepted, with an optional capacity or gap override per slot."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:50
+#: ../../content/applications/productivity/appointments.rst:53
 msgid ":guilabel:`Duration`: the :guilabel:`Min Duration (min)`, :guilabel:`Max Duration (min)`, :guilabel:`Duration Step (min)`, and :guilabel:`Default Duration (min)` a customer can choose from, and the :guilabel:`Slot Increment (min)` used to generate the proposed start times."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:53
+#: ../../content/applications/productivity/appointments.rst:56
 msgid ":guilabel:`Buffers & Gaps`: :guilabel:`Buffer Before (min)` and :guilabel:`Buffer After (min)` keep time free around a booking, and :guilabel:`Gap Between Meetings (min)` enforces a pause between two consecutive bookings."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:56
+#: ../../content/applications/productivity/appointments.rst:59
 msgid ":guilabel:`Limits`: how far ahead bookings are possible (:guilabel:`Max Days Ahead`), the :guilabel:`Min Notice Hours` before the start, the :guilabel:`Cancel Notice Hours` until which a customer may cancel, the :guilabel:`Max Future Bookings Per Person`, and the :guilabel:`Capacity Per Slot` when several people may book the same slot."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:61
+#: ../../content/applications/productivity/appointments.rst:64
 msgid "Odoo computes the free slots from the working hours, the existing bookings, the providers' calendar events, and their :ref:`leaves <appointments/leaves>`."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:73
+#: ../../content/applications/productivity/appointments.rst:76
 msgid "Assignment and approval"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:75
+#: ../../content/applications/productivity/appointments.rst:78
 msgid "When several providers are allowed, the :guilabel:`Assign Strategy` decides who gets the booking: :guilabel:`Least Assigned`, :guilabel:`Round Robin`, or :guilabel:`Random`."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:78
+#: ../../content/applications/productivity/appointments.rst:81
 msgid "Enable :guilabel:`Require Approval` to hold new bookings in the :guilabel:`Requested` state until they are approved. The approval policy is either :guilabel:`Single Approval (Manager)` or :guilabel:`All Providers Must Approve`; in the latter case, each provider gets an approval line on the booking, and can approve or reject it from the booking form or from the link in the approval email."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:84
+#: ../../content/applications/productivity/appointments.rst:87
 msgid ":guilabel:`Unconfirmed Expiry (hours)` automatically cancels bookings that are never confirmed."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:89
+#: ../../content/applications/productivity/appointments.rst:92
 msgid "The :guilabel:`Form` tab lists the questions asked when booking. Each question has a :guilabel:`Name`, a :guilabel:`Type` (:guilabel:`Short Text`, :guilabel:`Long Text`, :guilabel:`Number`, :guilabel:`Date`, :guilabel:`Select`, :guilabel:`Checkbox`, or :guilabel:`File`), and can be marked :guilabel:`Required`. For a :guilabel:`Select` question, list the options one per line. A question can also block the booking when a given answer is given, with the :guilabel:`Error Message` shown to the customer."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:96
+#: ../../content/applications/productivity/appointments.rst:99
 msgid "The answers are stored on the booking, in its :guilabel:`Answers` tab."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:99
+#: ../../content/applications/productivity/appointments.rst:102
 msgid "Notifications"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:101
+#: ../../content/applications/productivity/appointments.rst:104
 msgid "In the :guilabel:`Notifications` tab, select the email template used for each step: :guilabel:`Email on Request`, :guilabel:`Email on Confirm`, :guilabel:`Email on Reject`, :guilabel:`Email on Cancel`, :guilabel:`Email on Approval Request`, and :guilabel:`Email on Waitlist Offer`. An :guilabel:`Additional email message` is appended to these emails. The emails sent for a booking are kept in the chatter of that booking, so the team can see what the customer received."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:107
+#: ../../content/applications/productivity/appointments.rst:110
 msgid ":guilabel:`Event reminders` send a reminder to the requester a given time before the appointment (e.g., `1` :guilabel:`Days`), while :guilabel:`Calendar alarms` are the reminders set on the provider's calendar event."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:112
+#: ../../content/applications/productivity/appointments.rst:115
 msgid "Waitlist"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:114
+#: ../../content/applications/productivity/appointments.rst:117
 msgid "Enable :guilabel:`Waitlist` in the corresponding tab to let customers queue for a fully booked slot. When a slot frees up, Odoo offers it to the first customers in the queue (:guilabel:`Waitlist Notify Batch`), who then have :guilabel:`Waitlist Hold Minutes` to confirm before the offer expires and the next customers are notified."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:120
+#: ../../content/applications/productivity/appointments.rst:123
 msgid "Visibility and restrictions"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:122
+#: ../../content/applications/productivity/appointments.rst:125
 msgid ":guilabel:`Visibility`: :guilabel:`Public`, :guilabel:`Unlisted` (only reachable with the link), or :guilabel:`Private`."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:124
+#: ../../content/applications/productivity/appointments.rst:127
 msgid "In the :guilabel:`Restrictions` tab, :guilabel:`Allowed Domains` limits public booking to a comma-separated list of email domains."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:126
+#: ../../content/applications/productivity/appointments.rst:129
 msgid "Click :guilabel:`Generate share link` to obtain a :guilabel:`Share URL` that can be sent to customers. :guilabel:`Regenerate` invalidates the previous link."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:130
+#: ../../content/applications/productivity/appointments.rst:133
 msgid "Pricing and payment"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:132
+#: ../../content/applications/productivity/appointments.rst:135
 msgid "A type can be free, or priced with a :guilabel:`Pricing Mode`:"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:134
+#: ../../content/applications/productivity/appointments.rst:137
 msgid ":guilabel:`Fixed`: the :guilabel:`Fixed Amount` is charged per booking;"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:135
+#: ../../content/applications/productivity/appointments.rst:138
 msgid ":guilabel:`Hourly`: the :guilabel:`Hourly Rate` is applied to the booked duration, rounded up to the :guilabel:`Billing Increment (min)`."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:138
+#: ../../content/applications/productivity/appointments.rst:141
 msgid "Enable :guilabel:`Payment Required` to make the payment part of the booking flow. :guilabel:`Allow Refund Until Hours` defines until when a cancellation is refundable."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:144
+#: ../../content/applications/productivity/appointments.rst:147
 msgid "Bookings"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:146
+#: ../../content/applications/productivity/appointments.rst:149
 msgid ":menuselection:`Appointments --> Bookings` lists all bookings, in list or calendar view. A booking records:"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:149
+#: ../../content/applications/productivity/appointments.rst:152
 msgid "the :guilabel:`Appointment Type`, the :guilabel:`Providers`, and the :guilabel:`Resources`;"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:150
+#: ../../content/applications/productivity/appointments.rst:153
 msgid "the :guilabel:`Customer`, or, for a public booking, the visitor's name, email, phone, and language;"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:152
+#: ../../content/applications/productivity/appointments.rst:155
 msgid "the start, the end, and the :guilabel:`Duration (min)`;"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:153
+#: ../../content/applications/productivity/appointments.rst:156
 msgid "the :guilabel:`Status`: :guilabel:`Requested`, :guilabel:`Approved`, :guilabel:`Rejected`, or :guilabel:`Cancelled`;"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:155
+#: ../../content/applications/productivity/appointments.rst:158
 msgid "the :guilabel:`Pricing` and the payment status (:guilabel:`Pending`, :guilabel:`Authorized`, :guilabel:`Paid`, :guilabel:`Refunded`, or :guilabel:`Failed`)."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:158
+#: ../../content/applications/productivity/appointments.rst:161
 msgid "Use the buttons in the header to :guilabel:`Approve`, :guilabel:`Reject`, or :guilabel:`Cancel` a booking, and, after the appointment, to :guilabel:`Mark Show` or :guilabel:`Mark No-show`. :guilabel:`Force Approve` lets a manager approve a booking that is still waiting for other providers."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:163
+#: ../../content/applications/productivity/appointments.rst:166
 msgid "An approved booking creates the calendar event of its providers, and the customer receives the confirmation email with a link to their booking."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:177
+#: ../../content/applications/productivity/appointments.rst:180
 msgid "Export bookings"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:179
+#: ../../content/applications/productivity/appointments.rst:182
 msgid "With the *eYssen Appointment (Reports & Export)* module (`appointment_reports`), appointment managers can download the bookings from the :guilabel:`Export` menu of the application:"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:182
+#: ../../content/applications/productivity/appointments.rst:185
 msgid ":menuselection:`Appointments --> Export --> Export Bookings (CSV, max 10,000)` downloads the `appointments.csv` file, with one row per booking: name, type, start, end, duration in minutes, customer (or the visitor's name for a public booking), amount, status, and attendance;"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:185
+#: ../../content/applications/productivity/appointments.rst:188
 msgid ":menuselection:`Appointments --> Export --> Export Bookings (iCal, max 10,000)` downloads the `appointments.ics` calendar file, which can be imported in any calendar application. Each booking is an event titled with the appointment type and the booking name, with its location and description; approved bookings are marked as confirmed, the others as tentative."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:190
+#: ../../content/applications/productivity/appointments.rst:193
 msgid "Both files contain the 10,000 most recent bookings at most, of all statuses. The dates and times are expressed in UTC."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:194
+#: ../../content/applications/productivity/appointments.rst:197
 msgid "The export can be narrowed by adding parameters to the address of the download, e.g., `/appointment/export/csv?state=approved&date_from=2026-01-01&date_to=2026-03-31`. The available parameters are `type_id` (the ID of an appointment type), `state` (`requested`, `approved`, `rejected`, or `cancelled`), `date_from`, and `date_to` (`YYYY-MM-DD`)."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:200
+#: ../../content/applications/productivity/appointments.rst:203
 msgid "To install the module, enable :guilabel:`Reports` under :guilabel:`Appointment` in :menuselection:`Settings --> eYssen ERP`. The menu and the downloads are reserved for the users with the :guilabel:`Manager` access level of the Appointments app."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:207
+#: ../../content/applications/productivity/appointments.rst:210
 msgid "Provider unavailability"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:209
+#: ../../content/applications/productivity/appointments.rst:212
 msgid "Providers can be made unavailable for a period of time with an **appointment leave**, which has a :guilabel:`User`, a start and an end, a :guilabel:`Reason`, and a state (:guilabel:`Draft`, :guilabel:`Approved`, :guilabel:`Cancelled`). Only approved leaves block the slots."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:214
+#: ../../content/applications/productivity/appointments.rst:217
 msgid "With the *Appointment (HR Holidays)* (``appointment_hr``) module, validated time off of the employees linked to the providers also blocks the corresponding slots, so time off does not have to be entered twice."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:219
+#: ../../content/applications/productivity/appointments.rst:222
 msgid "Passes"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:221
+#: ../../content/applications/productivity/appointments.rst:224
 msgid "The *Appointment (Passes)* (``appointment_pass``) module sells packages of appointments. In :menuselection:`Appointments --> Passes --> Pass Products`, define a pass with a :guilabel:`Name`, a :guilabel:`Mode` (a number of :guilabel:`Occurrences` or a balance of minutes), the :guilabel:`Validity (days)`, and the :guilabel:`Price`."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:226
+#: ../../content/applications/productivity/appointments.rst:229
 msgid ":menuselection:`Appointments --> Passes --> Pass Holders` lists the passes owned by customers, with their :guilabel:`Occurrences Remaining` or :guilabel:`Minutes Remaining` and the :guilabel:`Valid Until` date. When a customer with a valid pass books an appointment, the booking is redeemed against the pass instead of being paid."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:232
+#: ../../content/applications/productivity/appointments.rst:235
 msgid "Coupons and gift cards"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:234
+#: ../../content/applications/productivity/appointments.rst:237
 msgid "The *Appointment (Payment)* (``appointment_payment``) module adds discounts to the booking flow:"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:236
+#: ../../content/applications/productivity/appointments.rst:239
 msgid ":menuselection:`Appointments --> Configuration --> Payments & Discounts --> Coupons`: a coupon has a :guilabel:`Code`, a :guilabel:`Discount Type` (percentage or fixed amount), an :guilabel:`Amount`, a validity period, and a :guilabel:`Max Uses` limit (`0` = unlimited)."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:239
+#: ../../content/applications/productivity/appointments.rst:242
 msgid ":menuselection:`Appointments --> Configuration --> Payments & Discounts --> Gift Cards`: a gift card has a :guilabel:`Code`, a :guilabel:`Balance`, and an expiry date. The balance is deducted from the amount due of the booking."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:243
+#: ../../content/applications/productivity/appointments.rst:246
 msgid "The remaining :guilabel:`Amount Due` is then paid with one of the configured :doc:`payment providers <../finance/payment_providers>`."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:247
+#: ../../content/applications/productivity/appointments.rst:250
 msgid "Other integrations"
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:249
+#: ../../content/applications/productivity/appointments.rst:252
 msgid "**Project**: with the *Appointment (Project Tasks)* (``appointment_project``) module, select a :guilabel:`Target Project` on the appointment type to create a task there when a booking is approved."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:252
+#: ../../content/applications/productivity/appointments.rst:255
 msgid "**eLearning**: with the *Appointment (eLearning)* (``appointment_elearning``) module, select a :guilabel:`Course to Enroll` on the appointment type to enroll the customer in that course when the booking is approved."
 msgstr ""
 
-#: ../../content/applications/productivity/appointments.rst:255
+#: ../../content/applications/productivity/appointments.rst:258
 msgid "**CRM**: see :doc:`appointments/create-opps`."
 msgstr ""
 
@@ -9652,7 +9752,7 @@ msgid "Click the :icon:`fa-bars` :guilabel:`Records` smart button to :ref:`manag
 msgstr ""
 
 #: ../../content/applications/productivity/discuss.rst:6
-#: ../../content/applications/productivity/discuss/mailbox.rst:101
+#: ../../content/applications/productivity/discuss/mailbox.rst:109
 msgid "Discuss"
 msgstr ""
 
@@ -10728,67 +10828,75 @@ msgid "The list loads the next page of messages automatically when it is scrolle
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/mailbox.rst:49
-msgid "Display order"
+msgid "Phones and tablets"
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/mailbox.rst:51
-msgid "By default the list is sorted with the newest message first. The sort button above the list opens a menu, similar to the :guilabel:`Sort by` menu of macOS Mail, to order the messages by :guilabel:`Attachments`, :guilabel:`Date`, :guilabel:`Send Later`, :guilabel:`Flags`, :guilabel:`From`, :guilabel:`Size`, :guilabel:`Subject`, :guilabel:`To`, or :guilabel:`Unread`. The same menu switches between the oldest and the newest message first. Two buttons next to it switch the list between a chronological list and a list threaded by record."
+msgid "On a phone the screen shows one pane at a time. The sidebar opens as a drawer with the :icon:`fa-bars` button above the list (the :guilabel:`Folders` button), and selecting a message opens it full screen, with a :guilabel:`Back` button that returns to the list. A tablet shows the folders and the list side by side, and a selected message also opens full screen."
+msgstr ""
+
+#: ../../content/applications/productivity/discuss/mailbox.rst:57
+msgid "Display order"
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/mailbox.rst:59
+msgid "By default the list is sorted with the newest message first. The sort button above the list opens a menu, similar to the :guilabel:`Sort by` menu of macOS Mail, to order the messages by :guilabel:`Attachments`, :guilabel:`Date`, :guilabel:`Send Later`, :guilabel:`Flags`, :guilabel:`From`, :guilabel:`Size`, :guilabel:`Subject`, :guilabel:`To`, or :guilabel:`Unread`. The same menu switches between the oldest and the newest message first. Two buttons next to it switch the list between a chronological list and a list threaded by record."
+msgstr ""
+
+#: ../../content/applications/productivity/discuss/mailbox.rst:67
 msgid "Work with messages"
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:61
+#: ../../content/applications/productivity/discuss/mailbox.rst:69
 msgid "From the message list, several messages can be selected to act on them at once with the bulk toolbar: mark them as read or unread, apply a label, flag them with a mark, archive them, or delete them. Moving messages to another record is reserved to users with the :guilabel:`Settings` access right. Deletion is a soft delete: the message is hidden but kept, together with who deleted it and when. When a document or a channel is deleted, its messages are not lost: they stay available under :guilabel:`Lost messages` for the :guilabel:`Settings` users."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:68
+#: ../../content/applications/productivity/discuss/mailbox.rst:76
 msgid "The reply composer offers :guilabel:`Send as e-mail` to send the answer as an email instead of an internal message, and supports :guilabel:`CC` and :guilabel:`BCC` recipients."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:74
+#: ../../content/applications/productivity/discuss/mailbox.rst:82
 msgid "Labels"
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:76
+#: ../../content/applications/productivity/discuss/mailbox.rst:84
 msgid "Labels classify messages across records. Labels are personal: every user creates, edits, and sees only their own labels, in :menuselection:`Mailbox --> Mailbox Settings --> Labels`. Each label has a :guilabel:`Name`, a color, an optional :guilabel:`Description`, a :guilabel:`Sequence`, and, in a multi-company database, a :guilabel:`Company`. The list also shows the number of messages carrying the label."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:84
+#: ../../content/applications/productivity/discuss/mailbox.rst:92
 msgid "Marks"
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:86
+#: ../../content/applications/productivity/discuss/mailbox.rst:94
 msgid "Marks are personal flags, similar to the flags of an email client. Users with the :guilabel:`Settings` access right manage the available marks in :menuselection:`Mailbox --> Mailbox Settings --> Marks`, where each mark has a :guilabel:`Name`, a color, and an icon. A mark is applied per user, so two users can flag the same message differently."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:92
+#: ../../content/applications/productivity/discuss/mailbox.rst:100
 msgid "Audit log"
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:94
+#: ../../content/applications/productivity/discuss/mailbox.rst:102
 msgid ":menuselection:`Mailbox --> Mailbox Settings --> Audit Log` records the actions performed on the messages (edition, deletion, restoration), with their author and date. It is only available to users with the :guilabel:`Settings` access right."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:103
+#: ../../content/applications/productivity/discuss/mailbox.rst:111
 msgid "The *Discuss* app no longer appears in the app switcher: it is opened from the :guilabel:`Mailbox` menu with :menuselection:`Mailbox --> Discuss`, while :menuselection:`Mailbox --> Inbox` shows the mailbox. The Discuss configuration entries (notification settings, call settings, canned responses, and, for :guilabel:`Settings` users, the channel integrations) moved to :menuselection:`Mailbox --> Mailbox Settings`."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:112
+#: ../../content/applications/productivity/discuss/mailbox.rst:120
 msgid "The Mailbox has no access rights of its own on the user form. Every internal user opens it, as they open Discuss, reads and labels their messages, flags them with marks, edits and deletes their own messages, and can send an answer as an email."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:116
+#: ../../content/applications/productivity/discuss/mailbox.rst:124
 msgid "Everything else requires the :guilabel:`Settings` access right: moving messages between records, the :guilabel:`Lost messages` section, the :guilabel:`Marks` and :guilabel:`Audit Log` menus, the channel integrations, and the deletion of any message."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:121
+#: ../../content/applications/productivity/discuss/mailbox.rst:129
 #: ../../content/applications/productivity/discuss/team_communication.rst:121
 msgid ":doc:`../discuss`"
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:122
+#: ../../content/applications/productivity/discuss/mailbox.rst:130
 msgid ":doc:`chatter`"
 msgstr ""
 
@@ -12529,48 +12637,212 @@ msgstr ""
 msgid "**eYssen Sign Manager**: full access to all templates, requests, and configuration, including roles, field types, workflows, webhooks, and settings."
 msgstr ""
 
-#: ../../content/applications/productivity/sign.rst:997
+#: ../../content/applications/productivity/sign.rst:992
+msgid "Every internal user gets the *eYssen Sign User* level automatically; *eYssen Sign Manager* is granted by hand."
+msgstr ""
+
+#: ../../content/applications/productivity/sign.rst:1000
 msgid "eYssen Sign implements multiple layers of security:"
 msgstr ""
 
-#: ../../content/applications/productivity/sign.rst:999
+#: ../../content/applications/productivity/sign.rst:1002
 msgid "**Role-based access**: the *eYssen Sign User* and *eYssen Sign Manager* groups control access levels. Users can only see requests they created, are assigned to sign, or are following."
 msgstr ""
 
-#: ../../content/applications/productivity/sign.rst:1001
+#: ../../content/applications/productivity/sign.rst:1004
 msgid "**Record rules**: enforce row-level security so users cannot access requests belonging to others unless they are a participant."
 msgstr ""
 
-#: ../../content/applications/productivity/sign.rst:1003
+#: ../../content/applications/productivity/sign.rst:1006
 msgid "**Rate limiting**: the shared signing endpoint implements rate limiting to prevent abuse."
 msgstr ""
 
-#: ../../content/applications/productivity/sign.rst:1004
+#: ../../content/applications/productivity/sign.rst:1007
 msgid "**SSRF protection**: webhook URLs are validated to block requests to private or internal network addresses."
 msgstr ""
 
-#: ../../content/applications/productivity/sign.rst:1006
+#: ../../content/applications/productivity/sign.rst:1009
 msgid "**XSS protection**: chatter messages and user-supplied content are sanitized to prevent cross-site scripting attacks."
 msgstr ""
 
-#: ../../content/applications/productivity/sign.rst:1008
+#: ../../content/applications/productivity/sign.rst:1011
 msgid "**State machine enforcement**: terminal states (*Signed*, *Refused*, *Canceled*, *Expired*) cannot be reversed, preventing unauthorized state manipulation."
 msgstr ""
 
-#: ../../content/applications/productivity/sign.rst:1014
+#: ../../content/applications/productivity/sign.rst:1017
 msgid "Digitally signed PDF reports"
 msgstr ""
 
-#: ../../content/applications/productivity/sign.rst:1016
+#: ../../content/applications/productivity/sign.rst:1019
 msgid "The *E-Sign* (``eyssen_esign``) module is a separate feature: instead of collecting handwritten signatures, it applies a **digital signature** to the PDF files Odoo generates, so that the recipient can verify that the document was issued by the company and has not been altered."
 msgstr ""
 
-#: ../../content/applications/productivity/sign.rst:1020
+#: ../../content/applications/productivity/sign.rst:1023
 msgid "To enable it for a report, activate the :ref:`developer mode <developer-mode>`, go to :menuselection:`Settings --> Technical --> Reports`, open the report (e.g., the customer invoice), and enable :guilabel:`E-sign report`. From then on, every PDF generated from that report is signed before it is downloaded, printed, or sent."
 msgstr ""
 
-#: ../../content/applications/productivity/sign.rst:1026
+#: ../../content/applications/productivity/sign.rst:1029
 msgid "The signature is applied by the eYssen signing service, so the database must be able to reach it. Each signed report is recorded in the technical logs."
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:3
+msgid "Spreadsheets"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:5
+msgid "The **Spreadsheets** app lets users create and edit spreadsheets inside the database, with the usual functions (``SUM``, ``AVERAGE``...), formatting, charts and filters, and fill them with live data from the other apps. A spreadsheet is stored as a record: it has an owner, contributors, readers, tags and a chatter, and it can be downloaded as an Excel file."
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:11
+msgid "The app is not the same as the :doc:`Dashboards <dashboards>` app. Dashboards shows prepared reports that are only consulted; Spreadsheets is for sheets that users build and edit themselves."
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:18
+msgid "The :guilabel:`Spreadsheet` category of the :ref:`access rights <access-rights/users>` offers:"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:20
+msgid ":guilabel:`User`: sees the :guilabel:`Spreadsheets` app, creates spreadsheets and works on those they own, on those where they are a contributor and on those they may read;"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:22
+msgid ":guilabel:`Manager`: sees and edits all spreadsheets, and manages the tags."
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:24
+msgid "On a spreadsheet, the person or group has one of three levels:"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:26
+msgid "the **owner** (by default the user who created it) can read, edit and delete it;"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:27
+msgid "**contributors** can read and edit it, but cannot create or delete spreadsheets;"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:28
+msgid "**readers** can only read it."
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:30
+msgid "If a company is set on a spreadsheet, it is only available when that company is among the active companies of the user."
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:34
+msgid "Create a spreadsheet"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:36
+msgid "Go to :menuselection:`Spreadsheets`, click :guilabel:`New`, enter a name (for example *Sales KPI*) and click :guilabel:`Edit` to open the editor. The list shows :guilabel:`My Sheets` by default; the :guilabel:`Archived` filter shows the archived ones. The app opens as kanban cards, and the list view is also available."
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:41
+msgid "To start from an existing Excel file, click :guilabel:`Upload` in the list view and select one or several ``.xlsx`` files: each file becomes a spreadsheet. A single file opens directly in the editor."
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:52
+msgid "On the form, fill in:"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:54
+msgid ":guilabel:`Ownership`: the :guilabel:`Owner` and, optionally, the :guilabel:`Company`;"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:55
+msgid ":guilabel:`Context`: the :guilabel:`Tags` used to filter the spreadsheets;"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:56
+msgid ":guilabel:`Write Access`: the :guilabel:`Contributors` and the :guilabel:`Contributors Groups` that may edit the spreadsheet;"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:58
+msgid ":guilabel:`Read Access`: the :guilabel:`Readers` and the :guilabel:`Readers Groups` that may only read it."
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:61
+msgid "The tags are created in :menuselection:`Spreadsheets --> Configuration --> Spreadsheets Tags` (users only read them; managers create them)."
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:65
+msgid "Work in the editor"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:67
+msgid "The editor opens full screen and works like other web spreadsheet editors. Besides the usual :guilabel:`Insert`, :guilabel:`Format` and :guilabel:`Data` menus, the :guilabel:`File` menu offers:"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:70
+msgid ":guilabel:`Save`: stores the spreadsheet in the database;"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:71
+msgid ":guilabel:`Download XLSX`: downloads the spreadsheet as an Excel file;"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:72
+msgid ":guilabel:`Settings`: opens the settings panel of the spreadsheet;"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:73
+msgid ":guilabel:`Filters`: opens the filters panel, to add and edit filters (:guilabel:`Add date`, :guilabel:`Add relation`, :guilabel:`Add text`). A date filter works by :guilabel:`Month / Quarter`, :guilabel:`Relative Period` or :guilabel:`From / To`. A filter is applied to the data that comes from the database."
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:78
+msgid "When the accounting is installed, the accounting functions ``ODOO.CREDIT``, ``ODOO.DEBIT``, ``ODOO.BALANCE``, ``ODOO.FISCALYEAR.START``, ``ODOO.FISCALYEAR.END`` and ``ODOO.ACCOUNT.GROUP`` are available in the cells to read the balances of the accounts of a period."
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:90
+msgid "Add data from the database"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:92
+msgid "Any list, pivot or graph view of the database can be sent to a spreadsheet. Click the :icon:`fa-table` :guilabel:`Add to spreadsheet` button of the view (in the list view next to the :guilabel:`New` button; in the pivot view next to the download button; in the graph view next to the chart type buttons). The button is not available when the view shows no data, in a list on a small screen, and in a pivot view that has no measure, that uses the same field in rows and columns or that compares periods."
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:106
+msgid "A window asks what to do:"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:110
+msgid ":guilabel:`Mode`"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:109
+msgid ":guilabel:`Create spreadsheet` creates a new spreadsheet with the data, :guilabel:`Add to spreadsheet` adds it to an existing one."
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:113
+msgid "The name of the new spreadsheet (only for :guilabel:`Create spreadsheet`)."
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:117
+msgid ":guilabel:`Spreadsheet`"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:116
+msgid "The spreadsheet to add the data to (only for :guilabel:`Add to spreadsheet`). Only the spreadsheets you own or contribute to are offered."
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:120
+msgid ":guilabel:`Datasource Name`"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:120
+msgid "The name of the inserted list, pivot or chart in the spreadsheet."
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:124
+msgid ":guilabel:`Dynamic Rows` and :guilabel:`Number of Rows`"
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:123
+msgid "For a pivot, makes the table follow the filters of the spreadsheet, with the given number of rows. In a list the number of rows is always set."
+msgstr ""
+
+#: ../../content/applications/productivity/spreadsheets.rst:126
+msgid "Click :guilabel:`OK`: the spreadsheet opens with the data inserted. The data are live: the editor shows when each list or pivot was last updated, :guilabel:`Refresh all data` reloads all of them, and a list or a pivot can be deleted from the side panel. A chart can be linked to an Odoo menu with the :guilabel:`Link to Odoo menu` option, so that a click on it opens the matching screen."
 msgstr ""
 
 #: ../../content/applications/productivity/to_do.rst:3

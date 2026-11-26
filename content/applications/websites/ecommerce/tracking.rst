@@ -43,6 +43,13 @@ Events
 The products of the events carry their identifier, name, brand, category, variant, price, quantity, and
 discount.
 
+.. note::
+   The **Theme Prime** theme uses its own shop controls, which do not send the standard events. With
+   the Theme Prime add-on of the website tracking installed on a database that uses this theme, the
+   following are reported as well: add to cart and add to wishlist from product blocks and product
+   grids (also when the cart opens the quick view instead of adding at once), the product view in the
+   quick view, and add to cart from the wishlist page. Without the theme, the add-on does nothing.
+
 .. _ecommerce/tracking/settings:
 
 eCommerce Tracking settings

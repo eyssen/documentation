@@ -234,6 +234,10 @@ The list view shows all equipment with optional columns that can be toggled:
 - Name, Equipment ID, Serial Number, Internal ID, Customer, Manufacturer, Model, Tags, Projects,
   Product Family
 
+In a field that selects an equipment (for example, :guilabel:`Equipment` on a repair order or on a
+task), typing a serial number, an internal ID, or an equipment ID in the drop-down menu finds the
+equipment as well, not only its name.
+
 **Search filters:**
 
 - **General**: Equipment of the :guilabel:`General` category.

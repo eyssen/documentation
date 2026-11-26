@@ -246,6 +246,18 @@ Every sitemap entry has three attributes that are computed automatically:
         :module: website
         :notes: English UI, light theme, 1440px width.
 
+.. _website/seo/shop-sitemap:
+
+Shop pages in the sitemap
+-------------------------
+
+If you keep the shop out of search results (for example with a `noindex` tag), you can also leave it
+out of the sitemap. Open the website form (:menuselection:`Website --> Configuration --> Websites`,
+in :doc:`developer mode </applications/general/developer_mode>`), select the website, and enable
+:guilabel:`Exclude Shop from Sitemap` (next to :guilabel:`Domain`). The `/shop` page and the shop
+category pages (`/shop/category/...`) are then no longer listed in `/sitemap.xml`. The product pages
+stay listed. The option applies to this website only.
+
 robots.txt
 ==========
 
@@ -307,6 +319,67 @@ like the price and rating of a product:
 .. seealso::
    :doc:`/applications/productivity/ai/website/seo` for AI-written titles and descriptions, the SEO
    audit, structured data (JSON-LD) for the organisation and FAQ blocks, and ``/llms.txt``.
+
+.. _website/seo/jsonld:
+
+Structured data of the website (JSON-LD)
+----------------------------------------
+
+Besides microdata, every page of your website can carry structured data in the JSON-LD format that
+describes your organization. It is set on the website form (:menuselection:`Website --> Configuration
+--> Websites`, in :doc:`developer mode </applications/general/developer_mode>`), on the :guilabel:`Structured
+Data` tab.
+
+Under :guilabel:`Organization`:
+
+- :guilabel:`Structured Data (JSON-LD)`: turns the structured data of the website on or off. It is
+  on by default.
+- :guilabel:`Organization Name`: the name of the organization. If empty, the website name is used.
+- :guilabel:`Organization Description`: a short description, translatable per language.
+- :guilabel:`Organization E-mail` and :guilabel:`Organization Phone`: contact data. If empty, the
+  e-mail address and phone number of the company are used.
+- :guilabel:`Profiles (sameAs)`: one address per line for your profiles on other sites (LinkedIn, X,
+  GitHub, and so on). The social network links of the website are added automatically.
+- :guilabel:`FAQPage from FAQ blocks`: builds question and answer data from the FAQ blocks of a page
+  (accordion, details or FAQ blocks), unless the page already contains its own FAQ data.
+
+Under :guilabel:`Main Entity` you can describe what the website offers:
+
+- :guilabel:`Main Entity`: :guilabel:`None`, :guilabel:`SoftwareApplication` or
+  :guilabel:`Service`.
+- :guilabel:`Main Entity Pages`: the paths, separated by commas and without the language prefix,
+  where the entity is published (for example `/, /pricing`). The default is `/`.
+- :guilabel:`Entity Name`, :guilabel:`Entity Description` and :guilabel:`Category / Service Type`:
+  translatable. If the name is empty, the organization name is used. For a software application the
+  category is the application category (for example `BusinessApplication`); for a service it is the
+  service type.
+- :guilabel:`Offer Price`, :guilabel:`Offer Currency` and :guilabel:`Offer Page`: if you enter a
+  price (for example `0` or `29.00`), the entity also states an offer. The offer page is the path or
+  address of your pricing page.
+
+Every page also states the website itself. Blog posts additionally carry the data of the post
+(title, dates, author, image) and a breadcrumb trail. Only information that visitors can already
+see is published.
+
+.. seealso::
+   The AI website assistant has its own :guilabel:`Structured data` setting. See
+   :doc:`/applications/productivity/ai/website/seo`.
+
+.. _website/seo/llms-txt:
+
+llms.txt
+--------
+
+The `llms.txt` file is a text file in Markdown for AI assistants and search tools. On the website
+form, the :guilabel:`llms.txt` tab holds two texts that your website serves exactly as you write
+them, for all languages in one file:
+
+- :guilabel:`llms.txt`: served at `/llms.txt`.
+- :guilabel:`llms-full.txt`: served at `/llms-full.txt`.
+
+If a text is empty, the address answers with a "not found" page. The files are marked `noindex`, so
+search engines do not list them. When the AI website assistant publishes its own `/llms.txt`, the
+text you enter here takes precedence at `/llms.txt`; if it is empty, the generated file is served.
 
 .. _website/seo/hreflang:
 

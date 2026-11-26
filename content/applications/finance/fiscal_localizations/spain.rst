@@ -664,6 +664,11 @@ Environment`, send the same posted invoice again: the new record goes to the pro
 and the test record stays. If the registry currently selected on the company has already accepted
 the invoice, :guilabel:`Send` skips it and does not create a second record.
 
+The record contains a description of the operation (*DescripcionOperacion*). It is made of the
+labels of the invoice lines (each label once); if the invoice has no line label, the source
+document is used, and otherwise the invoice number. The description is limited to 500 characters.
+Write meaningful line labels, as the AEAT receives them.
+
 .. tip::
    To download a JSON file, click on its document in the :guilabel:`Veri*Factu` tab. Then, in
    the :guilabel:`Open: Veri*Factu Documents` window, click the link in the :guilabel:`JSON` field.
@@ -673,8 +678,9 @@ the invoice, :guilabel:`Send` skips it and does not create a second record.
      immediately. However, it may be delayed due to mandatory waiting periods between submissions
      required by the :abbr:`AEAT (Agencia Estatal de Administración Tributaria)`. In such cases,
      the document is automatically sent the next time a scheduled action runs.
-   - A Veri\*Factu **QR code** appears on the invoice PDF. It points to the verification page of
-     the registry selected on the company. Scan this code to verify that the invoice has been
+   - A Veri\*Factu **QR code** appears on the invoice PDF, printed at about 35 mm, within the
+     30-40 mm size required by the regulation. It points to the verification page of the registry
+     selected on the company. Scan this code to verify that the invoice has been
      received and recognized by the :abbr:`AEAT (Agencia Estatal de Administración Tributaria)`.
 
 .. _localizations/spain/veri-factu-cancellation:

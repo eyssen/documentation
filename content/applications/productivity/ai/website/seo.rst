@@ -56,6 +56,15 @@ With :guilabel:`Structured data` on (:menuselection:`Website --> Configuration -
 No AI is involved: the data comes from your company, your website and the page. The setting is on
 for new installations and off for databases upgraded to this version.
 
+.. warning::
+   The website also has its own :guilabel:`Structured Data` tab (see :doc:`/applications/websites/website/structure/seo`)
+   with the :guilabel:`Structured Data (JSON-LD)` switch, which is on by default. The two features do not know about each other: when both are on, every
+   page carries two JSON-LD blocks, each with an organisation (with the same identifier, ``/#organization``)
+   and a website node, and a page with an FAQ block carries the FAQ twice. Search engines
+   usually merge nodes with the same identifier, but to keep the markup clean, use only one source:
+   turn off :guilabel:`Structured data` here, or :guilabel:`Structured Data (JSON-LD)` on the website tab.
+   Only the website tab offers a main entity (service or application), an offer and a blog post markup.
+
 llms.txt
 ========
 
@@ -63,3 +72,9 @@ With :guilabel:`Publish /llms.txt` on (same place), the website answers at ``/ll
 short text file for AI assistants and search tools: the website name, the description of the
 homepage and the list of published pages, each with its title and description. Only pages that
 everybody may see and that search engines may index are listed. The setting is off by default.
+
+.. note::
+   If the website record has its own text on its :guilabel:`llms.txt` tab (:menuselection:`Website
+   --> Configuration --> Websites`), that text is served at ``/llms.txt`` as it is, whatever the
+   language, and the generated list is only used while the tab is empty (see
+   :ref:`website/seo/llms-txt`).

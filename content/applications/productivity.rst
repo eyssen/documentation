@@ -11,6 +11,7 @@ Productivity
     productivity/sign
     productivity/knowledge
     productivity/dashboards
+    productivity/spreadsheets
     productivity/calendar
     productivity/appointments
     productivity/discuss

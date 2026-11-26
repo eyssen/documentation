@@ -3641,7 +3641,7 @@ msgstr "Odoo define un *usuario* como alguien que tiene acceso a una base de dat
 msgid ":doc:`users/language`"
 msgstr ":doc:`users/language`"
 
-#: ../../content/applications/general/audit_log.rst:133 ../../content/applications/general/eyssen_erp_settings.rst:732 ../../content/applications/general/users.rst:15
+#: ../../content/applications/general/audit_log.rst:133 ../../content/applications/general/eyssen_erp_settings.rst:735 ../../content/applications/general/users.rst:15
 msgid ":doc:`users/access_rights`"
 msgstr ":doc:`users/access_rights`"
 
@@ -3969,163 +3969,163 @@ msgstr "Para cada aplicación, use el menú desplegable para seleccionar qué ni
 msgid "The :guilabel:`Administration` field in the :guilabel:`Access Rights` tab has the following options: :guilabel:`Settings` or :guilabel:`Access Rights`."
 msgstr "El campo :guilabel:`Administración` en la pestaña :guilabel:`Permisos de acceso` tiene las siguientes opciones: :guilabel:`Ajustes` o :guilabel:`Permisos de acceso`."
 
-#: ../../content/applications/general/users/access_rights.rst:69
+#: ../../content/applications/general/users/access_rights.rst:78
 msgid "Create and modify groups"
 msgstr "Crear y modificar grupos"
 
-#: ../../content/applications/general/users/access_rights.rst:71
+#: ../../content/applications/general/users/access_rights.rst:80
 msgid "*Groups* are app-specific sets of permissions that are used to manage common access rights for a large amount of users. Administrators can modify the existing groups in Odoo, or create new ones to define rules for models within an application."
 msgstr "*Grupos* son permisos específicos que se usan para gestionar los permisos de acceso comunes para una gran cantidad de usuarios. Los administradores pueden modificar los grupos existentes en Odoo, o crear nuevos para definir las reglas para modelos dentro de una aplicación."
 
-#: ../../content/applications/general/users/access_rights.rst:75
+#: ../../content/applications/general/users/access_rights.rst:84
 msgid "To access groups, first activate Odoo's :ref:`developer mode <developer-mode>`, then go to :menuselection:`Settings app --> Users & Companies --> Groups`."
 msgstr "Para acceder a grupos, primero active el :ref:`modo de desarrollador <developer-mode>` de Odoo, después diríjase a :menuselection:`Ajustes --> Usuarios y empresas --> Grupos`."
 
-#: ../../content/applications/general/users/access_rights.rst:85
+#: ../../content/applications/general/users/access_rights.rst:94
 msgid "To create a new group from the :guilabel:`Groups` page, click :guilabel:`Create`. Then, from the blank group form, select an :guilabel:`Application`, and complete the group form (detailed below)."
 msgstr "Para crear un nuevo grupo, haga clic en :guilabel:`Crear` en la página :guilabel:`Grupos`. Después, en el formulario en blanco de grupo, seleccione una :guilabel:`Aplicación` y complete el formulario del grupo (como se detalla más adelante)."
 
-#: ../../content/applications/general/users/access_rights.rst:88
+#: ../../content/applications/general/users/access_rights.rst:97
 msgid "To modify existing groups, click on an existing group from the list displayed on the :guilabel:`Groups` page, and edit the contents of the form."
 msgstr "Para modificar grupos existentes, haga clic en un grupo existente de la lista que se muestra en la página :guilabel:`Grupos` y edite los contenidos del formulario."
 
-#: ../../content/applications/general/users/access_rights.rst:91
+#: ../../content/applications/general/users/access_rights.rst:100
 msgid "Enter a :guilabel:`Name` for the group and tick the checkbox next to :guilabel:`Share Group`, if this group was created to set access rights for sharing data with some users."
 msgstr "Escriba un :guilabel:`nombre` para el grupo y seleccione la casilla junto a :guilabel:`Compartir grupo` en caso de que haya creado el grupo para configurar permisos de acceso para compartir datos con otros usuarios."
 
-#: ../../content/applications/general/users/access_rights.rst:95
+#: ../../content/applications/general/users/access_rights.rst:104
 msgid "Always test the settings being changed to ensure they are being applied to the correct users."
 msgstr "Siempre pruebe los ajustes que se están cambiando para asegurarse de que se están aplicando a los usuarios correctos."
 
-#: ../../content/applications/general/users/access_rights.rst:97
+#: ../../content/applications/general/users/access_rights.rst:106
 msgid "The group form contains multiple tabs for managing all elements of the group. In each tab, click :guilabel:`Add a line` to add a new row for users or rules, and click the :icon:`fa-times` :guilabel:`(cancel)` icon to remove a row."
 msgstr "El formulario del grupo contiene varias pestañas para gestionar todos los elementos del grupo. En cada pestaña, haga clic en :guilabel:`Añadir una línea` para agregar una nueva fila de usuarios o reglas, y haga clic en el icono :icon:`fa-times` :guilabel:`(cancelar)` para eliminar una fila."
 
-#: ../../content/applications/general/users/access_rights.rst:109
+#: ../../content/applications/general/users/access_rights.rst:118
 msgid ":guilabel:`Users` tab: lists the current users in the group. Users listed in black have administrative rights. Users without administrative access appear in blue. Click :guilabel:`Add a line` to add users to this group."
 msgstr "La pestaña :guilabel:`Usuarios`: enlista los usuarios que actualmente están en el grupo. Los usuarios que aparezcan en negro son aquellos que tienen permisos de administrador, mientras que los usuarios sin permisos de administrador aparecerán en azul. Haga clic en :guilabel:`Agregar una línea` para agregar usuarios a este grupo."
 
-#: ../../content/applications/general/users/access_rights.rst:112
+#: ../../content/applications/general/users/access_rights.rst:121
 msgid ":guilabel:`Inherited` tab: Inherited means that users added to this group are automatically added to the groups listed on this tab. Click :guilabel:`Add a line` to add inherited groups."
 msgstr "Pestaña :guilabel:`Heredado`: heredado significa que los usuarios añadidos a este grupo se agregan automáticamente a los grupos indicados en esta pestaña. Haga clic en :guilabel:`Añadir una línea` para agregar grupos heredados."
 
-#: ../../content/applications/general/users/access_rights.rst:116
+#: ../../content/applications/general/users/access_rights.rst:125
 msgid "For example, if the group *Sales/Administrator* lists the group *Website/Restricted Editor* in its :guilabel:`Inherited` tab, then any users added to the *Sales/Administrator* group automatically receive access to the *Website/Restricted Editor* group, as well."
 msgstr "Por ejemplo, si el grupo *Ventas/Administrador* tiene al grupo *Sitio web/Editor restringido* en su pestaña :guilabel:`Heredado`, entonces cualquier usuario que se agregue al grupo  *Ventas/Administrador* también recibirá acceso al grupo *Sitio web/Editor restringido* en automático."
 
-#: ../../content/applications/general/users/access_rights.rst:120
+#: ../../content/applications/general/users/access_rights.rst:129
 msgid ":guilabel:`Menus` tab: defines which models the group can have access to. Click :guilabel:`Add a line` to add a specific menu."
 msgstr "Pestaña :guilabel:`Menús`: define a qué modelos puede acceder el grupo. Haga clic en :guilabel:`Añadir una línea` para agregar un menú específico."
 
-#: ../../content/applications/general/users/access_rights.rst:122
+#: ../../content/applications/general/users/access_rights.rst:131
 msgid ":guilabel:`Views` tab: lists which views in Odoo the group has access to. Click :guilabel:`Add a line` to add a view to the group."
 msgstr "La pestaña :guilabel:`Vistas`: define a qué vistas en Odoo puede acceder el grupo. Haga clic en :guilabel:`Agregar una línea` para agregar una vista al grupo."
 
-#: ../../content/applications/general/users/access_rights.rst:124
+#: ../../content/applications/general/users/access_rights.rst:133
 msgid ":guilabel:`Access Rights` tab: lists the first level of rights (models) that this group has. The :guilabel:`Name` column represents the name for the current group's access to the model selected in the :guilabel:`Model` column."
 msgstr "Pestaña :guilabel:`Derechos de acceso`: enumera el primer nivel de derechos (modelos) que tiene este grupo. La columna :guilabel:`Nombre` representa el nombre del acceso del grupo actual al modelo seleccionado en la columna :guilabel:`Modelo`."
 
-#: ../../content/applications/general/users/access_rights.rst:128
+#: ../../content/applications/general/users/access_rights.rst:137
 msgid "To link a new access right to a group, click :guilabel:`Add a line`. Select the appropriate model from the :guilabel:`Model` drop-down, then enter a name for the access right in the :guilabel:`Name` column. For each model, enable the following options as appropriate:"
 msgstr "Para vincular un nuevo derecho de acceso a un grupo, haga clic en :guilabel:`Añadir una línea`. Seleccione el modelo correspondiente en el menú desplegable :guilabel:`Modelo` y, a continuación, introduzca un nombre para el derecho de acceso en la columna :guilabel:`Nombre`. Para cada modelo, habilite las siguientes opciones según corresponda:"
 
-#: ../../content/applications/general/users/access_rights.rst:132
+#: ../../content/applications/general/users/access_rights.rst:141
 msgid ":guilabel:`Read`: Users can see the object's existing values."
 msgstr ":guilabel:`Lectura`: los usuarios pueden ver los valores existentes del objeto."
 
-#: ../../content/applications/general/users/access_rights.rst:133
+#: ../../content/applications/general/users/access_rights.rst:142
 msgid ":guilabel:`Write`: Users can edit the object's existing values."
 msgstr ":guilabel:`Escritura`: los usuarios pueden editar los valores existentes del objeto."
 
-#: ../../content/applications/general/users/access_rights.rst:134
+#: ../../content/applications/general/users/access_rights.rst:143
 msgid ":guilabel:`Create`: Users can create new values for the object."
 msgstr ":guilabel:`Creación`: los usuarios pueden crear nuevos valores para el objeto."
 
-#: ../../content/applications/general/users/access_rights.rst:135
+#: ../../content/applications/general/users/access_rights.rst:144
 msgid ":guilabel:`Delete`: Users can delete values for the object."
 msgstr ":guilabel:`Eliminación`: los usuarios pueden eliminar valores del objeto."
 
-#: ../../content/applications/general/users/access_rights.rst:138
+#: ../../content/applications/general/users/access_rights.rst:147
 msgid "While there are no conventions for naming access rights, it is advisable to choose a name that identifies its purpose."
 msgstr "Aunque no existen convenciones para nombrar los derechos de acceso, se recomienda elegir un nombre que identifique su finalidad."
 
-#: ../../content/applications/general/users/access_rights.rst:141
+#: ../../content/applications/general/users/access_rights.rst:150
 msgid "For example, the access that purchase managers have to the :guilabel:`Contact` model could be named `res.partner.purchase.manager`. This consists of the technical name of the model, followed by a name identifying the group of users in question."
 msgstr "Por ejemplo, el acceso que los gestores de compras tienen al modelo :guilabel:`Contacto` podría denominarse `res.partner.purchase.manager`. Esto consiste en el nombre técnico del modelo, seguido de un nombre que identifique al grupo de usuarios en cuestión."
 
-#: ../../content/applications/general/users/access_rights.rst:152
+#: ../../content/applications/general/users/access_rights.rst:161
 msgid "To find the model's technical name from the current view, first enter a placeholder text in the :guilabel:`Name` field, then click the :guilabel:`Model` name, then the :icon:`fa-arrow-right` :guilabel:`(Internal link)` icon."
 msgstr "Para encontrar el nombre técnico del modelo desde la vista actual, primero introduzca un texto provisional en el campo :guilabel:`Nombre`, luego haga clic en el nombre del :guilabel:`Modelo` y, a continuación, en el icono :icon:`fa-arrow-right` :guilabel:`(Enlace interno)`."
 
-#: ../../content/applications/general/users/access_rights.rst:156
+#: ../../content/applications/general/users/access_rights.rst:165
 msgid ":guilabel:`Record Rules`: lists the second layer of editing and visibility rights. :guilabel:`Record Rules` overwrite, or refine, the group's access rights. Click :guilabel:`Add a line` to add a record rule to this group. For each rule, choose values for the following options:"
 msgstr ":guilabel:`Reglas de registro`: enlista la segunda capa de edición y permisos de visualización. Las :guilabel:`reglas de registro` sobreescriben, o hacen más precisos, los permisos de acceso del grupo. Haga clic en :guilabel:`Agregar una línea` para agregar una regla de registro a este grupo. Por cada regla, seleccione los valores para las siguientes opciones:"
 
-#: ../../content/applications/general/users/access_rights.rst:160
+#: ../../content/applications/general/users/access_rights.rst:169
 msgid ":guilabel:`Apply for Read`."
 msgstr ":guilabel:`Postúlate para lectura`."
 
-#: ../../content/applications/general/users/access_rights.rst:161
+#: ../../content/applications/general/users/access_rights.rst:170
 msgid ":guilabel:`Apply for Write`."
 msgstr ":guilabel:`Aplicar para edición`."
 
-#: ../../content/applications/general/users/access_rights.rst:162
+#: ../../content/applications/general/users/access_rights.rst:171
 msgid ":guilabel:`Apply for Create`."
 msgstr ":guilabel:`Aplicar para crear`."
 
-#: ../../content/applications/general/users/access_rights.rst:163
+#: ../../content/applications/general/users/access_rights.rst:172
 msgid ":guilabel:`Apply for Delete`."
 msgstr ":guilabel:`Aplicar para borrar`."
 
-#: ../../content/applications/general/users/access_rights.rst:166
+#: ../../content/applications/general/users/access_rights.rst:175
 msgid "Record rules are written using a *domain*, or conditions that filter data. A domain expression is a list of such conditions. For example:"
 msgstr "Las reglas de registro se escriben usando un *dominio* o condiciones que filtran la información. Una expresión de dominio es una lista de estas condiciones, por ejemplo:"
 
-#: ../../content/applications/general/users/access_rights.rst:169
+#: ../../content/applications/general/users/access_rights.rst:178
 msgid "`[('mrp_production_ids', 'in', user.partner_id.commercial_partner_id.production_ids.ids)]`"
 msgstr "`[('mrp_production_ids', 'in', user.partner_id.commercial_partner_id.production_ids.ids)]`"
 
-#: ../../content/applications/general/users/access_rights.rst:171
+#: ../../content/applications/general/users/access_rights.rst:180
 msgid "This record rule is to enable MRP consumption warnings for subcontractors."
 msgstr "Esta regla de registro existe ara activar las advertencias de consumo de MRP para subcontratistas."
 
-#: ../../content/applications/general/users/access_rights.rst:173
+#: ../../content/applications/general/users/access_rights.rst:182
 msgid "Odoo has a library of preconfigured record rules for ease of use. Users without knowledge of domains (and domain expressions) should consult an Odoo Business Analyst, or the Odoo Support Team, before making changes."
 msgstr "Odoo tiene una librería de reglas de registro preconfiguradas para facilitar el uso. Los usuarios que no sepan de dominos (o expresiones de dominos) deben ponerse en contacto con un consultor de Odoo o con el equipo de soporte de Odoo antes de hacer estos cambios."
 
-#: ../../content/applications/general/users/access_rights.rst:180
+#: ../../content/applications/general/users/access_rights.rst:189
 msgid "Superuser mode"
 msgstr "Modo de superusuario"
 
-#: ../../content/applications/general/users/access_rights.rst:182
+#: ../../content/applications/general/users/access_rights.rst:191
 msgid "*Superuser mode* allows the user to bypass record rules and access rights. To activate *Superuser mode*, first, activate :ref:`developer mode <developer-mode>`. Then, navigate to the *debug* menu, represented by a :icon:`fa-bug` :guilabel:`(debug)` icon, located in the top banner."
 msgstr "El *modo superusuario* permite al usuario omitir las reglas de registro y los derechos de acceso. Para activar el *modo superusuario*, primero active el :ref:`modo desarrollador <developer-mode>`. A continuación, vaya al menú de *depuración*, representado por el icono :icon:`fa-bug` :guilabel:`(depuración)` ubicado en la barra superior."
 
-#: ../../content/applications/general/users/access_rights.rst:186
+#: ../../content/applications/general/users/access_rights.rst:195
 msgid "Finally, towards the bottom of the menu, click :guilabel:`Become Superuser`."
 msgstr "Finalmente, en la parte inferior del menú, haga clic en :guilabel:`Convertirse en superusuario`."
 
-#: ../../content/applications/general/users/access_rights.rst:189
+#: ../../content/applications/general/users/access_rights.rst:198
 msgid "Only users with *Settings* access for the *Administration* section of the *Access Rights* (in their user profile) are allowed to log in to *Superuser mode*."
 msgstr "Solo los usuarios que tengan el permiso de acceso *Ajustes* en la sección *Administración* de los *Permisos de acceso* (en su perfil de usuario) tienen permitido ingresar al *modo de superusuario*."
 
-#: ../../content/applications/general/users/access_rights.rst:193
+#: ../../content/applications/general/users/access_rights.rst:202
 msgid "*Superuser mode* allows for circumvention of record rules and access rights, and therefore, should be exercised with extreme caution."
 msgstr "*El modo de superusuario* permite saltarse las reglas de registro y los derechos de acceso, por lo que debe usarse con mucha precaución."
 
-#: ../../content/applications/general/users/access_rights.rst:196
+#: ../../content/applications/general/users/access_rights.rst:205
 msgid "Upon exiting *Superuser mode*, users may be locked out of the database, due to changes that were made. This can cause *impotent admin*, or an administrator without the ability to change access rights/settings."
 msgstr "Es probable que al salir del *modo de superusuario* los usuarios no puedan ingresar a la base de datos debido a los cambios realizados. Esto puede causar un *admin impotente*, o un admin que no puede cambiar los permisos de acceso o los ajustes."
 
-#: ../../content/applications/general/users/access_rights.rst:203
+#: ../../content/applications/general/users/access_rights.rst:212
 msgid "To leave *Superuser mode*, log out of the account, by navigating to the upper-right corner, and clicking on the :guilabel:`OdooBot` username. Then, select the :guilabel:`Log out` option."
 msgstr "Para salir del *modo de superusuario* cierre a sesión de la cuenta haciendo clic en el nombre de usuario :guilabel:`OdooBot` que se encuentra en la esquina superior derecha. Después, seleccione la opción :guilabel:`Cerrar sesión`."
 
-#: ../../content/applications/general/users/access_rights.rst:207
+#: ../../content/applications/general/users/access_rights.rst:216
 msgid "An alternative way to activate *Superuser mode* is to login as a superuser. To do that, navigate to the login screen, and enter the appropriate :guilabel:`Email` and :guilabel:`Password`."
 msgstr "Otra forma de activar el *modo superusuario* es iniciar sesión como un superusuario. Para hacerlo, vaya a la pantalla de inicio de sesión e ingrese el :guilabel:`correo electrónicol` y la :guilabel:`contraseña` adecuados."
 
-#: ../../content/applications/general/users/access_rights.rst:210
+#: ../../content/applications/general/users/access_rights.rst:219
 msgid "Instead of clicking :guilabel:`Login`, click :guilabel:`Log in as superuser`."
 msgstr "En lugar de hacer clic en :guilabel:`iniciar sesión`, haga clic en :guilabel:`iniciar sesión como superusuario`."
 
@@ -5757,143 +5757,119 @@ msgstr "Tema de backend de eYssen"
 msgid "The *eYssen Backend Theme* module (`eyssen_backend_theme`) replaces the standard navigation of the back end and lets each company use its own colors."
 msgstr "El módulo *eYssen Backend Theme* (`eyssen_backend_theme`) sustituye la navegación estándar del backend y permite que cada empresa utilice sus propios colores."
 
-#: ../../content/applications/general/backend_interface.rst:18
-msgid "To install the theme, go to :menuselection:`Settings --> eYssen ERP`, and, in the :guilabel:`General Modules` section, enable :guilabel:`eYssen ERP Backend Theme`. The theme installs along with it the :ref:`dialog size <backend-interface/dialog-size>` and :ref:`column width <backend-interface/column-width>` modules described below, the :doc:`chatter position <../productivity/discuss/chatter>` preference (`muk_web_chatter`), and the calculator (`odoo_calculator_tool`)."
-msgstr "Para instalar el tema, vaya a :menuselection:`Ajustes --> eYssen ERP` y, en la sección :guilabel:`General Modules`, active :guilabel:`eYssen ERP Backend Theme`. Junto con el tema se instalan los módulos de :ref:`tamaño de los diálogos <backend-interface/dialog-size>` y :ref:`ancho de las columnas <backend-interface/column-width>` descritos a continuación, la preferencia de :doc:`posición del chatter <../productivity/discuss/chatter>` (`muk_web_chatter`) y la calculadora (`odoo_calculator_tool`)."
-
 #: ../../content/applications/general/backend_interface.rst:26
 msgid "Home menu"
 msgstr "Menú de inicio"
 
-#: ../../content/applications/general/backend_interface.rst:28
-msgid "Click the :icon:`oi-apps` (:guilabel:`Home Menu`) icon, in the top-left corner, to open the home menu: a full-screen panel showing the icon and the name of every application the user has access to. Click an application to open it, or click outside the icons to close the panel."
-msgstr "Haga clic en el icono :icon:`oi-apps` (:guilabel:`Menú de inicio`), situado en la esquina superior izquierda, para abrir el menú de inicio: un panel a pantalla completa que muestra el icono y el nombre de todas las aplicaciones a las que el usuario tiene acceso. Haga clic en una aplicación para abrirla, o haga clic fuera de los iconos para cerrar el panel."
-
-#: ../../content/applications/general/backend_interface.rst:32
-msgid "While the home menu is open, start typing to search: the command palette opens in menu search mode (`/`), and lists the matching menu items of all applications."
-msgstr "Mientras el menú de inicio está abierto, empiece a escribir para buscar: la paleta de comandos se abre en el modo de búsqueda de menús (`/`) y enumera los elementos de menú coincidentes de todas las aplicaciones."
-
-#: ../../content/applications/general/backend_interface.rst:36
+#: ../../content/applications/general/backend_interface.rst:49
 msgid "Apps bar"
 msgstr "Barra de aplicaciones"
 
-#: ../../content/applications/general/backend_interface.rst:38
+#: ../../content/applications/general/backend_interface.rst:51
 msgid "The apps bar is a permanent shortcut bar listing the applications, so that the user can switch from one application to another with a single click, without opening the home menu. The current application is highlighted."
 msgstr "La barra de aplicaciones es una barra de accesos directos permanente que enumera las aplicaciones, de manera que el usuario puede pasar de una aplicación a otra con un solo clic, sin necesidad de abrir el menú de inicio. La aplicación actual aparece resaltada."
 
-#: ../../content/applications/general/backend_interface.rst:42
+#: ../../content/applications/general/backend_interface.rst:55
 msgid "Each user chooses where the apps bar is displayed: click the profile avatar in the top-right corner, select :guilabel:`Preferences`, and set the :guilabel:`Appsbar Position` field to one of the following values:"
 msgstr "Cada usuario elige dónde se muestra la barra de aplicaciones: haga clic en el avatar del perfil situado en la esquina superior derecha, seleccione :guilabel:`Preferencias` y establezca el campo :guilabel:`Posición de la barra de aplicaciones` en uno de los siguientes valores:"
 
-#: ../../content/applications/general/backend_interface.rst:46
+#: ../../content/applications/general/backend_interface.rst:59
 msgid ":guilabel:`Bottom Dock` (default): a floating dock centered at the bottom of the screen. Hover over an icon to enlarge it and display the name of the application. The dock hides itself while the home menu is open;"
 msgstr ":guilabel:`Anclaje inferior` (predeterminado): un dock flotante centrado en la parte inferior de la pantalla. Pase el cursor sobre un icono para ampliarlo y mostrar el nombre de la aplicación. El dock se oculta mientras el menú de inicio está abierto;"
 
-#: ../../content/applications/general/backend_interface.rst:49
+#: ../../content/applications/general/backend_interface.rst:62
 msgid ":guilabel:`Left Small`: a narrow vertical bar on the left, with icons only;"
 msgstr ":guilabel:`Izquierda pequeña`: una barra vertical estrecha a la izquierda, únicamente con iconos;"
 
-#: ../../content/applications/general/backend_interface.rst:50
-msgid ":guilabel:`Left Large`: a wide vertical bar on the left, with the icon and the name of each application, and the company's apps bar image at the bottom. On tablets, the bar shrinks to the icons; on mobile phones, it is hidden;"
-msgstr ":guilabel:`Izquierda grande`: una barra vertical ancha a la izquierda, con el icono y el nombre de cada aplicación, y la imagen de la barra de aplicaciones de la empresa en la parte inferior. En tablets, la barra se reduce a los iconos; en teléfonos móviles, se oculta;"
-
-#: ../../content/applications/general/backend_interface.rst:53
+#: ../../content/applications/general/backend_interface.rst:67
 msgid ":guilabel:`Invisible`: no apps bar."
 msgstr ":guilabel:`Invisible`: sin barra de aplicaciones."
 
-#: ../../content/applications/general/backend_interface.rst:55
+#: ../../content/applications/general/backend_interface.rst:69
 msgid "Reload the page to apply the change."
 msgstr "Vuelva a cargar la página para aplicar el cambio."
 
-#: ../../content/applications/general/backend_interface.rst:73
+#: ../../content/applications/general/backend_interface.rst:94
 msgid "Company appearance"
 msgstr "Apariencia de la empresa"
 
-#: ../../content/applications/general/backend_interface.rst:75
+#: ../../content/applications/general/backend_interface.rst:96
 msgid "To adapt the theme to the company, go to :menuselection:`Settings --> General Settings`, and scroll down to the :guilabel:`Companies` section:"
 msgstr "Para adaptar el tema a la empresa, vaya a :menuselection:`Ajustes --> Ajustes generales` y desplácese hasta la sección :guilabel:`Empresas`:"
 
-#: ../../content/applications/general/backend_interface.rst:78
-msgid ":guilabel:`Backend Theme Appearance`: upload the :guilabel:`Appsbar Image`, displayed at the bottom of the apps bar in the :guilabel:`Left Large` position. The setting is company-specific; when the module is installed, the image of each company is initialized with a default image."
-msgstr ":guilabel:`Apariencia del tema del backend`: suba la :guilabel:`Imagen de la barra de aplicaciones`, que se muestra en la parte inferior de la barra de aplicaciones en la posición :guilabel:`Izquierda grande`. Este ajuste es específico de cada empresa; cuando se instala el módulo, la imagen de cada empresa se inicializa con una imagen predeterminada."
-
-#: ../../content/applications/general/backend_interface.rst:81
-msgid ":guilabel:`Backend ThemeColors`: pick the :guilabel:`Brand`, :guilabel:`Primary`, :guilabel:`Success`, :guilabel:`Info`, :guilabel:`Warning`, and :guilabel:`Danger` colors. The brand color replaces the standard Odoo brand color (e.g., in the navigation bar), the primary color is used for the main buttons and the links, and the four others for the corresponding badges, alerts, and buttons."
-msgstr ":guilabel:`Colores del tema del backend`: elija los colores :guilabel:`Marca`, :guilabel:`Primario`, :guilabel:`Éxito`, :guilabel:`Información`, :guilabel:`Advertencia` y :guilabel:`Peligro`. El color de marca sustituye al color de marca estándar de Odoo (por ejemplo, en la barra de navegación), el color primario se utiliza para los botones principales y los enlaces, y los otros cuatro para las insignias, alertas y botones correspondientes."
-
-#: ../../content/applications/general/backend_interface.rst:87
+#: ../../content/applications/general/backend_interface.rst:111
 msgid "Click :guilabel:`Save`. The style sheets of the back end are regenerated with the new colors, and the page reloads."
 msgstr "Haga clic en :guilabel:`Guardar`. Las hojas de estilo del backend se regeneran con los nuevos colores y la página se vuelve a cargar."
 
-#: ../../content/applications/general/backend_interface.rst:91
+#: ../../content/applications/general/backend_interface.rst:115
 msgid "The colors are stored on the company, but they are applied to the whole database: the colors saved last are the ones in use for all companies."
 msgstr "Los colores se almacenan en la empresa, pero se aplican a toda la base de datos: los últimos colores guardados son los que se utilizan para todas las empresas."
 
-#: ../../content/applications/general/backend_interface.rst:93
+#: ../../content/applications/general/backend_interface.rst:117
 msgid "The :guilabel:`Favicon` field is not used yet."
 msgstr "El campo :guilabel:`Favicon` aún no se utiliza."
 
-#: ../../content/applications/general/backend_interface.rst:140
+#: ../../content/applications/general/backend_interface.rst:185
 msgid "Recipients of a message"
 msgstr "Destinatarios de un mensaje"
 
-#: ../../content/applications/general/backend_interface.rst:142
+#: ../../content/applications/general/backend_interface.rst:187
 msgid "In the chatter, clicking the :icon:`fa-envelope-o` (:guilabel:`envelope`) icon of a message lists the recipients who were notified by email. With the theme installed, the email address of each recipient is displayed next to their name."
 msgstr "En el chatter, al hacer clic en el icono :icon:`fa-envelope-o` (:guilabel:`sobre`) de un mensaje se muestra la lista de destinatarios que fueron notificados por correo electrónico. Con el tema instalado, la dirección de correo electrónico de cada destinatario se muestra junto a su nombre."
 
-#: ../../content/applications/general/backend_interface.rst:149
+#: ../../content/applications/general/backend_interface.rst:194
 msgid "Dialog size"
 msgstr "Tamaño de los diálogos"
 
-#: ../../content/applications/general/backend_interface.rst:151
+#: ../../content/applications/general/backend_interface.rst:196
 msgid "With the *MuK Dialog* module (`muk_web_dialog`), pop-up windows (dialogs) can be displayed in full-screen mode:"
 msgstr "Con el módulo *MuK Dialog* (`muk_web_dialog`), las ventanas emergentes (diálogos) se pueden mostrar en modo de pantalla completa:"
 
-#: ../../content/applications/general/backend_interface.rst:154
+#: ../../content/applications/general/backend_interface.rst:199
 msgid "click the :icon:`fa-expand` (:guilabel:`expand`) icon in the header of a dialog to enlarge it to the whole window, and the :icon:`fa-compress` (:guilabel:`compress`) icon to restore it;"
 msgstr "haga clic en el icono :icon:`fa-expand` (:guilabel:`expandir`) del encabezado de un diálogo para ampliarlo a toda la ventana, y en el icono :icon:`fa-compress` (:guilabel:`contraer`) para restaurarlo;"
 
-#: ../../content/applications/general/backend_interface.rst:156
+#: ../../content/applications/general/backend_interface.rst:201
 msgid "to choose the initial state of all dialogs, click the profile avatar, select :guilabel:`Preferences`, and set :guilabel:`Dialog Size` to :guilabel:`Minimize` (default) or :guilabel:`Maximize`."
 msgstr "para elegir el estado inicial de todos los diálogos, haga clic en el avatar del perfil, seleccione :guilabel:`Preferencias` y establezca :guilabel:`Tamaño del diálogo` en :guilabel:`Minimizar` (predeterminado) o :guilabel:`Maximizar`."
 
-#: ../../content/applications/general/backend_interface.rst:163
+#: ../../content/applications/general/backend_interface.rst:208
 msgid "Column widths in list views"
 msgstr "Anchos de columna en las vistas de lista"
 
-#: ../../content/applications/general/backend_interface.rst:165
+#: ../../content/applications/general/backend_interface.rst:210
 msgid "With the *List View Column width Adjustment* module (`web_listview_column_width_cr`), the width given to a column of a list view is remembered: drag the right border of a column header to resize the column, and the same width is applied the next time a list of the same model is displayed."
 msgstr "Con el módulo *List View Column width Adjustment* (`web_listview_column_width_cr`), se recuerda el ancho asignado a una columna de una vista de lista: arrastre el borde derecho de un encabezado de columna para redimensionar la columna, y se aplicará el mismo ancho la próxima vez que se muestre una lista del mismo modelo."
 
-#: ../../content/applications/general/backend_interface.rst:170
+#: ../../content/applications/general/backend_interface.rst:215
 msgid "The widths are stored in the browser, per model and per field. They are therefore specific to the computer and the browser in use, and are lost when the browsing data of the site is cleared."
 msgstr "Los anchos se almacenan en el navegador, por modelo y por campo. Por lo tanto, son específicos del ordenador y del navegador utilizados, y se pierden cuando se borran los datos de navegación del sitio."
 
-#: ../../content/applications/general/backend_interface.rst:176
+#: ../../content/applications/general/backend_interface.rst:221
 msgid "Quick creation disabled in many2one fields"
 msgstr "Creación rápida desactivada en los campos many2one"
 
-#: ../../content/applications/general/backend_interface.rst:178
+#: ../../content/applications/general/backend_interface.rst:223
 msgid "When typing a new value in a many2one field (e.g., a customer on a quotation), Odoo normally offers :guilabel:`Create \"value\"`, which creates the record at once with just a name. With the *Disable Many2one Quick Create* module (`web_no_quick_create`), this option is removed from many2one fields, to avoid incomplete contacts, products, etc. Only :guilabel:`Create and edit...` remains, which opens the full creation form."
 msgstr "Al escribir un nuevo valor en un campo many2one (por ejemplo, un cliente en un presupuesto), Odoo normalmente ofrece la opción :guilabel:`Crear \"valor\"`, que crea el registro de inmediato con solo un nombre. Con el módulo *Disable Many2one Quick Create* (`web_no_quick_create`), esta opción se elimina de los campos many2one para evitar contactos, productos, etc. incompletos. Solo queda :guilabel:`Crear y editar...`, que abre el formulario de creación completo."
 
-#: ../../content/applications/general/backend_interface.rst:187
+#: ../../content/applications/general/backend_interface.rst:232
 msgid "Clickable tags"
 msgstr "Etiquetas en las que se puede hacer clic"
 
-#: ../../content/applications/general/backend_interface.rst:189
+#: ../../content/applications/general/backend_interface.rst:234
 msgid "The *Clickable Many2many Tags Widget* module (`widget_many2many_clickable`) provides a variant of the tags field in which clicking a tag opens the form of the corresponding record. It is used, for example, by the eYssen return merchandise (RMA) forms to jump from a tag to the linked document. In other tags fields, clicking a tag keeps its standard behavior."
 msgstr "El módulo *Clickable Many2many Tags Widget* (`widget_many2many_clickable`) proporciona una variante del campo de etiquetas en la que al hacer clic en una etiqueta se abre el formulario del registro correspondiente. Se utiliza, por ejemplo, en los formularios de devolución de mercancía (RMA) de eYssen para pasar de una etiqueta al documento vinculado. En otros campos de etiquetas, al hacer clic en una etiqueta se mantiene su comportamiento estándar."
 
-#: ../../content/applications/general/backend_interface.rst:195
+#: ../../content/applications/general/backend_interface.rst:240
 msgid ":doc:`eyssen_erp_settings`"
 msgstr ":doc:`eyssen_erp_settings`"
 
-#: ../../content/applications/general/backend_interface.rst:196 ../../content/applications/general/eyssen_erp_settings.rst:94 ../../content/applications/general/eyssen_erp_settings.rst:97 ../../content/applications/general/eyssen_erp_settings.rst:100
+#: ../../content/applications/general/backend_interface.rst:241 ../../content/applications/general/eyssen_erp_settings.rst:94 ../../content/applications/general/eyssen_erp_settings.rst:97 ../../content/applications/general/eyssen_erp_settings.rst:100
 msgid ":doc:`../productivity/discuss/chatter`"
 msgstr ":doc:`../productivity/discuss/chatter`"
 
-#: ../../content/applications/general/backend_interface.rst:197
+#: ../../content/applications/general/backend_interface.rst:242
 msgid ":doc:`../essentials/keyboard_shortcuts`"
 msgstr ":doc:`../essentials/keyboard_shortcuts`"
 
@@ -6661,7 +6637,7 @@ msgstr "Módulos generales"
 msgid "Features that are not tied to one application: interface, access control, documents, signature, and chatter."
 msgstr "Funciones que no están vinculadas a una sola aplicación: interfaz, control de acceso, documentos, firma y chatter."
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:65 ../../content/applications/general/eyssen_erp_settings.rst:114 ../../content/applications/general/eyssen_erp_settings.rst:130 ../../content/applications/general/eyssen_erp_settings.rst:200 ../../content/applications/general/eyssen_erp_settings.rst:246 ../../content/applications/general/eyssen_erp_settings.rst:262 ../../content/applications/general/eyssen_erp_settings.rst:278 ../../content/applications/general/eyssen_erp_settings.rst:306 ../../content/applications/general/eyssen_erp_settings.rst:376 ../../content/applications/general/eyssen_erp_settings.rst:413 ../../content/applications/general/eyssen_erp_settings.rst:477 ../../content/applications/general/eyssen_erp_settings.rst:514 ../../content/applications/general/eyssen_erp_settings.rst:530 ../../content/applications/general/eyssen_erp_settings.rst:552 ../../content/applications/general/eyssen_erp_settings.rst:580 ../../content/applications/general/eyssen_erp_settings.rst:611
+#: ../../content/applications/general/eyssen_erp_settings.rst:65 ../../content/applications/general/eyssen_erp_settings.rst:114 ../../content/applications/general/eyssen_erp_settings.rst:130 ../../content/applications/general/eyssen_erp_settings.rst:200 ../../content/applications/general/eyssen_erp_settings.rst:246 ../../content/applications/general/eyssen_erp_settings.rst:262 ../../content/applications/general/eyssen_erp_settings.rst:278 ../../content/applications/general/eyssen_erp_settings.rst:306 ../../content/applications/general/eyssen_erp_settings.rst:376 ../../content/applications/general/eyssen_erp_settings.rst:413 ../../content/applications/general/eyssen_erp_settings.rst:477 ../../content/applications/general/eyssen_erp_settings.rst:514 ../../content/applications/general/eyssen_erp_settings.rst:530 ../../content/applications/general/eyssen_erp_settings.rst:552 ../../content/applications/general/eyssen_erp_settings.rst:580 ../../content/applications/general/eyssen_erp_settings.rst:611 ../../content/applications/general/integrations/cloud_storage.rst:331
 msgid "Option"
 msgstr "Opción"
 
@@ -8045,11 +8021,11 @@ msgstr "El módulo requiere la aplicación *Sitio web* y no tiene ningún menú 
 msgid "Enable this option only if you agree that your hosting provider or support provider can log in on behalf of your users. To withdraw the permission, untick the option and click :guilabel:`Save`."
 msgstr "Active esta opción solo si acepta que su proveedor de alojamiento o de soporte pueda iniciar sesión en nombre de sus usuarios. Para retirar el permiso, desmarque la opción y haga clic en :guilabel:`Guardar`."
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:709
+#: ../../content/applications/general/eyssen_erp_settings.rst:712
 msgid "About"
 msgstr "Acerca de"
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:731
+#: ../../content/applications/general/eyssen_erp_settings.rst:734
 msgid ":doc:`apps_modules`"
 msgstr ":doc:`apps_modules`"
 
@@ -8301,7 +8277,7 @@ msgstr ":menuselection:`Ajustes --> Bróker de seguimiento --> Autorizaciones de
 msgid "Status"
 msgstr "Estado"
 
-#: ../../content/applications/general/tracking_broker.rst:160
+#: ../../content/applications/general/integrations/cloud_storage.rst:332 ../../content/applications/general/tracking_broker.rst:160
 msgid "Meaning"
 msgstr "Significado"
 
@@ -8721,7 +8697,7 @@ msgstr ":doc:`access_rights`"
 msgid ":doc:`2fa`"
 msgstr ":doc:`2fa`"
 
-#: ../../content/applications/general/users/access_rights.rst:200
+#: ../../content/applications/general/users/access_rights.rst:209
 msgid "In this case, contact your system administrator or hosting provider, who can restore access from the server."
 msgstr "En este caso, póngase en contacto con su administrador del sistema o proveedor de alojamiento, que puede restaurar el acceso desde el servidor."
 
@@ -9033,39 +9009,35 @@ msgstr "Opciones que no aparecen en Ajustes"
 msgid "eYssen ERP is based on the Community edition of Odoo and contains no Enterprise code. The general :guilabel:`Settings` screens therefore only offer what can actually be installed and used in your database:"
 msgstr "eYssen ERP se basa en la edición Community de Odoo y no contiene código Enterprise. Por ello, las pantallas generales de :guilabel:`Ajustes` solo ofrecen lo que realmente se puede instalar y utilizar en su base de datos:"
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:688
-msgid "The checkbox of an application or feature whose module is **not part of eYssen ERP** (or cannot be installed) is hidden. If the option was its only field, the whole setting disappears; if every setting of a block is hidden, the block title disappears too."
-msgstr "La casilla de una aplicación o función cuyo módulo **no forma parte de eYssen ERP** (o no se puede instalar) permanece oculta. Si la opción era el único campo del ajuste, desaparece el ajuste completo; si todos los ajustes de un bloque están ocultos, también desaparece el título del bloque."
-
-#: ../../content/applications/general/eyssen_erp_settings.rst:691
+#: ../../content/applications/general/eyssen_erp_settings.rst:694
 msgid "The checkbox of a module that **is available** is a plain checkbox: tick it and click :guilabel:`Save` to install the module."
 msgstr "La casilla de un módulo que **está disponible** es una casilla normal: márquela y haga clic en :guilabel:`Guardar` para instalar el módulo."
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:693
+#: ../../content/applications/general/eyssen_erp_settings.rst:696
 msgid "A few options that only exist as placeholders, without any behavior in eYssen ERP, are hidden as well. This is the case, for example, of the timesheet reminders, the invoicing policy placeholder of *Timesheets*, and of the resulting *Timesheets Control* block."
 msgstr "También se ocultan algunas opciones que solo existen como marcadores de posición, sin ningún comportamiento en eYssen ERP. Es el caso, por ejemplo, de los recordatorios de partes de horas, del marcador de posición de la política de facturación de *Partes de horas* y del bloque resultante *Control de partes de horas*."
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:696
+#: ../../content/applications/general/eyssen_erp_settings.rst:699
 msgid "No option shows an edition badge or offers to upgrade to another edition. Should an option that is not available still be triggered (e.g., from a custom view), a :guilabel:`Not available` dialog with the message *This option is not available in this database.* is displayed instead. Click :guilabel:`Close` to dismiss it; the option is reset."
 msgstr "Ninguna opción muestra una insignia de edición ni ofrece actualizar a otra edición. Si aun así se activa una opción que no está disponible (p. ej., desde una vista personalizada), en su lugar se muestra un cuadro de diálogo :guilabel:`No disponible` con el mensaje *This option is not available in this database.* Haga clic en :guilabel:`Cerrar` para descartarlo; la opción se restablece."
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:702
+#: ../../content/applications/general/eyssen_erp_settings.rst:705
 msgid "The Odoo documentation describes some options that are not available in eYssen ERP. If an option mentioned in the Odoo documentation is missing from your :guilabel:`Settings`, it belongs to a module that is not part of this distribution. The :ref:`eYssen ERP options <eyssen-erp-settings/options>` and the :doc:`Apps <apps_modules>` dashboard list what is installable."
 msgstr "La documentación de Odoo describe algunas opciones que no están disponibles en eYssen ERP. Si una opción mencionada en la documentación de Odoo no aparece en sus :guilabel:`Ajustes`, pertenece a un módulo que no forma parte de esta distribución. Las :ref:`opciones de eYssen ERP <eyssen-erp-settings/options>` y el panel de :doc:`Aplicaciones <apps_modules>` indican qué se puede instalar."
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:711
+#: ../../content/applications/general/eyssen_erp_settings.rst:714
 msgid "The :guilabel:`About` section, at the bottom of the page, displays the version and the publisher of eYssen ERP. It shows the Odoo version line (e.g., *Version: 18.0*) without any edition mention."
 msgstr "La sección :guilabel:`Sobre`, en la parte inferior de la página, muestra la versión y el editor de eYssen ERP. Muestra la línea de versión de Odoo (p. ej., *Version: 18.0*) sin ninguna mención a la edición."
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:717
+#: ../../content/applications/general/eyssen_erp_settings.rst:720
 msgid "Version and edition reported to external tools"
 msgstr "Versión y edición comunicadas a herramientas externas"
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:719
+#: ../../content/applications/general/eyssen_erp_settings.rst:722
 msgid "The version of the server is published, without authentication, at `/web/webclient/version_info` and through the `version` method of the `/xmlrpc/2/common` and `/jsonrpc` endpoints. It ends with the suffix `+eyssen`. In the `server_version_info` list, the last element is the *edition marker*: Odoo uses an empty value for Community and `e` for Enterprise. eYssen ERP reports `eyssen`, which all Odoo clients read as **not Enterprise**."
 msgstr "La versión del servidor se publica, sin autenticación, en `/web/webclient/version_info` y a través del método `version` de los endpoints `/xmlrpc/2/common` y `/jsonrpc`. Termina con el sufijo `+eyssen`. En la lista `server_version_info`, el último elemento es el *marcador de edición*: Odoo usa un valor vacío para Community y `e` para Enterprise. eYssen ERP comunica `eyssen`, que todos los clientes de Odoo interpretan como **no Enterprise**."
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:725
+#: ../../content/applications/general/eyssen_erp_settings.rst:728
 msgid "Integrators and monitoring tools that test the edition should therefore compare the marker with `e` (Enterprise) and treat any other value as a non-Enterprise edition. Testing for an empty value only would wrongly classify eYssen ERP as a different edition. The web client, the Point of Sale, and the spreadsheet features no longer behave as on an Enterprise database."
 msgstr "Por lo tanto, los integradores y las herramientas de monitorización que comprueben la edición deben comparar el marcador con `e` (Enterprise) y tratar cualquier otro valor como una edición no Enterprise. Comprobar únicamente si el valor está vacío clasificaría erróneamente eYssen ERP como otra edición. El cliente web, el Punto de venta y las funciones de hoja de cálculo ya no se comportan como en una base de datos Enterprise."
 
@@ -9145,33 +9117,21 @@ msgstr "Vaya a :menuselection:`Ajustes --> Aplicaciones` y, en la aplicación qu
 msgid "The :guilabel:`Show All` checkbox is ticked when the window opens, so that all the module dependencies (technical modules included) are displayed. Untick it to only list the applications."
 msgstr "La casilla :guilabel:`Mostrar todo` está marcada al abrir la ventana, de modo que se muestran todas las dependencias de módulos (incluidos los módulos técnicos). Desmárquela para listar solo las aplicaciones."
 
-#: ../../content/applications/general/backend_interface.rst:105
+#: ../../content/applications/general/backend_interface.rst:132
 msgid "Color scheme (dark mode)"
 msgstr "Esquema de color (modo oscuro)"
 
-#: ../../content/applications/general/backend_interface.rst:107
+#: ../../content/applications/general/backend_interface.rst:134
 msgid "The back end comes in a light and a dark version. Each user chooses their own:"
 msgstr "El back end existe en una versión clara y otra oscura. Cada usuario elige la suya:"
 
-#: ../../content/applications/general/backend_interface.rst:109
+#: ../../content/applications/general/backend_interface.rst:136
 msgid "click the color scheme button in the top bar (its tooltip reads :guilabel:`Switch to dark mode`) to switch to the dark version, and the same button (:guilabel:`Switch to light mode`) to return to the light one. The page reloads to apply the change;"
 msgstr "haga clic en el botón de esquema de color de la barra superior (su información sobre herramientas dice :guilabel:`Cambiar a modo oscuro`) para pasar a la versión oscura, y en el mismo botón (:guilabel:`Cambiar a modo claro`) para volver a la clara. La página se recarga para aplicar el cambio;"
 
-#: ../../content/applications/general/backend_interface.rst:112
+#: ../../content/applications/general/backend_interface.rst:139
 msgid "or click the profile avatar, select :guilabel:`Preferences`, and set the :guilabel:`Color Scheme` field to :guilabel:`Light`, :guilabel:`Dark`, or :guilabel:`System`. With :guilabel:`System`, the back end follows the light or dark setting of the operating system or the browser."
 msgstr "o haga clic en el avatar del perfil, seleccione :guilabel:`Preferencias` y establezca el campo :guilabel:`Esquema de color` en :guilabel:`Claro`, :guilabel:`Oscuro` o :guilabel:`Sistema`. Con :guilabel:`Sistema`, el back end sigue el ajuste claro u oscuro del sistema operativo o del navegador."
-
-#: ../../content/applications/general/backend_interface.rst:116
-msgid "The choice is stored on the user, so it follows them from one computer to the other. On a new database, the dark version is the default for every user; on a database that already existed before the theme was installed or updated, the users keep the light version until they change it. New users get the default of their database."
-msgstr "La elección se guarda en el usuario, por lo que lo acompaña de un ordenador a otro. En una base de datos nueva, la versión oscura es la predeterminada para todos los usuarios; en una base de datos que ya existía antes de instalar o actualizar el tema, los usuarios mantienen la versión clara hasta que la cambien. Los usuarios nuevos reciben el valor predeterminado de su base de datos."
-
-#: ../../content/applications/general/backend_interface.rst:121
-msgid "The dark version also covers the dashboards and spreadsheets, the manual reconciliation tools, the bill of materials selector, the knowledge editor, the tooltips and the calendar colors. The body of an email template is displayed on a light \"paper\", so that the text and the colors of the message stay readable, as the recipient will see them."
-msgstr "La versión oscura también cubre los paneles y las hojas de cálculo, las herramientas de conciliación manual, el selector de lista de materiales, el editor de conocimiento, las descripciones emergentes y los colores del calendario. El cuerpo de una plantilla de correo se muestra sobre un «papel» claro, para que el texto y los colores del mensaje sigan siendo legibles, tal como los verá el destinatario."
-
-#: ../../content/applications/general/backend_interface.rst:127
-msgid "The theme only styles the back end (the web client opened at :guilabel:`/odoo`). The website, the customer portal, the login page and the PDF reports always keep their own, light appearance, and are not affected by the theme colors nor by the color scheme."
-msgstr "El tema solo da estilo al back end (el cliente web que se abre en :guilabel:`/odoo`). El sitio web, el portal de clientes, la página de inicio de sesión y los informes PDF conservan siempre su propia apariencia clara, y no les afectan los colores del tema ni el esquema de color."
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:283
 msgid "When an automatic fetch fails (e.g., because of a wrong password, an expired OAuth token or an unreachable server), the failure is kept on the server, and the other servers are fetched as usual:"
@@ -9572,6 +9532,188 @@ msgstr ":guilabel:`Cancelar` cancela un trabajo que sigue en espera;"
 #: ../../content/applications/general/printnode.rst:209
 msgid ":guilabel:`Open Document` opens the record the report was printed from."
 msgstr ":guilabel:`Abrir documento` abre el registro desde el que se imprimió el informe."
+
+#: ../../content/applications/general/backend_interface.rst:18
+msgid "The theme is installed automatically on every new database. On an existing database, go to :menuselection:`Settings --> eYssen ERP`, and, in the :guilabel:`General Modules` section, enable :guilabel:`eYssen ERP Backend Theme`. The theme installs along with it the :ref:`dialog size <backend-interface/dialog-size>` and :ref:`column width <backend-interface/column-width>` modules described below, the :doc:`chatter position <../productivity/discuss/chatter>` preference (`muk_web_chatter`), and the calculator (`odoo_calculator_tool`)."
+msgstr "El tema se instala automáticamente en cada base de datos nueva. En una base de datos existente, vaya a :menuselection:`Ajustes --> eYssen ERP` y, en la sección :guilabel:`General Modules`, active :guilabel:`eYssen ERP Backend Theme`. Junto con el tema se instalan los módulos de :ref:`tamaño de los diálogos <backend-interface/dialog-size>` y :ref:`ancho de las columnas <backend-interface/column-width>` descritos a continuación, la preferencia de :doc:`posición del chatter <../productivity/discuss/chatter>` (`muk_web_chatter`) y la calculadora (`odoo_calculator_tool`)."
+
+#: ../../content/applications/general/backend_interface.rst:28
+msgid "Click the home menu icon (the colorful grid of squares), in the top-left corner, or press :kbd:`Alt` + :kbd:`H`, to open the home menu: a panel showing the icon and the name of every application the user has access to. Click an application to open it, or click outside the icons to close the panel."
+msgstr "Haga clic en el icono del menú de inicio (la cuadrícula de cuadrados de colores), en la esquina superior izquierda, o pulse :kbd:`Alt` + :kbd:`H`, para abrir el menú de inicio: un panel que muestra el icono y el nombre de todas las aplicaciones a las que el usuario tiene acceso. Haga clic en una aplicación para abrirla o haga clic fuera de los iconos para cerrar el panel."
+
+#: ../../content/applications/general/backend_interface.rst:32
+msgid "A search field is displayed at the top of the home menu and is ready for typing as soon as the menu opens: start typing, wherever the cursor is, to list, live, the matching applications and the menu items of all applications (with their path, e.g., *Sales / Orders / Quotations*). Use the :kbd:`Up` and :kbd:`Down` arrow keys to move through the results, and press :kbd:`Enter` to open the highlighted one. The first press of :kbd:`Esc` clears the search, the next one closes the home menu."
+msgstr "En la parte superior del menú de inicio se muestra un campo de búsqueda, listo para escribir en cuanto se abre el menú: empiece a escribir, esté donde esté el cursor, para listar al instante las aplicaciones y los elementos de menú de todas las aplicaciones que coinciden (con su ruta, p. ej., *Sales / Orders / Quotations*). Use las flechas :kbd:`Arriba` y :kbd:`Abajo` para moverse por los resultados y pulse :kbd:`Intro` para abrir el resaltado. La primera pulsación de :kbd:`Esc` borra la búsqueda y la siguiente cierra el menú de inicio."
+
+#: ../../content/applications/general/backend_interface.rst:45
+msgid "The eYssen logo is displayed in the middle of the navigation bar. It disappears when the menus of the current application or the icons on the right of the bar need the room."
+msgstr "El logotipo de eYssen se muestra en el centro de la barra de navegación. Desaparece cuando los menús de la aplicación actual o los iconos de la derecha de la barra necesitan ese espacio."
+
+#: ../../content/applications/general/backend_interface.rst:63
+msgid ":guilabel:`Left Large`: a wide vertical bar on the left, with the icon and the name of each application, and the company's apps bar image at the bottom;"
+msgstr ":guilabel:`Izquierda grande`: una barra vertical ancha a la izquierda, con el icono y el nombre de cada aplicación, y la imagen de la barra de aplicaciones de la empresa en la parte inferior;"
+
+#: ../../content/applications/general/backend_interface.rst:65
+msgid ":guilabel:`Right Small` and :guilabel:`Right Large`: the same two bars, on the right of the screen;"
+msgstr ":guilabel:`Derecha pequeña` y :guilabel:`Derecha grande`: las mismas dos barras, a la derecha de la pantalla;"
+
+#: ../../content/applications/general/backend_interface.rst:72
+msgid "If the :guilabel:`Bottom Dock` is wider than the window, it is replaced by a single button (the grid of squares) in the bottom corner, which opens the home menu."
+msgstr "Si el :guilabel:`Anclaje inferior` es más ancho que la ventana, se sustituye por un único botón (la cuadrícula de cuadrados) en la esquina inferior, que abre el menú de inicio."
+
+#: ../../content/applications/general/backend_interface.rst:74
+msgid "On tablets, the large bars shrink to the icons. On mobile phones, the large bars and the dock are hidden, and the applications are reached with the home menu button of the navigation bar."
+msgstr "En las tabletas, las barras grandes se reducen a los iconos. En los teléfonos móviles, las barras grandes y el anclaje están ocultos, y se accede a las aplicaciones con el botón del menú de inicio de la barra de navegación."
+
+#: ../../content/applications/general/backend_interface.rst:76
+msgid "The apps bar is not displayed around the website when it is opened for preview or edition."
+msgstr "La barra de aplicaciones no se muestra alrededor del sitio web cuando se abre en vista previa o en edición."
+
+#: ../../content/applications/general/backend_interface.rst:99
+msgid ":guilabel:`Backend Theme Appearance`: upload the :guilabel:`Appsbar Image`, displayed at the bottom of the apps bar in the :guilabel:`Left Large` and :guilabel:`Right Large` positions. The setting is company-specific; when the theme is installed, the image and the :guilabel:`Favicon` of each company are initialized with the eYssen default images."
+msgstr ":guilabel:`Backend Theme Appearance`: cargue la :guilabel:`Imagen de la barra de aplicaciones`, que se muestra en la parte inferior de la barra de aplicaciones en las posiciones :guilabel:`Izquierda grande` y :guilabel:`Derecha grande`. El ajuste es específico de cada empresa; al instalar el tema, la imagen y el :guilabel:`Favicon` de cada empresa se inicializan con las imágenes predeterminadas de eYssen."
+
+#: ../../content/applications/general/backend_interface.rst:103
+msgid ":guilabel:`Backend ThemeColors`: pick the :guilabel:`Brand`, :guilabel:`Primary`, :guilabel:`Success`, :guilabel:`Info`, :guilabel:`Warning`, and :guilabel:`Danger` colors. The brand color replaces the standard Odoo brand color (e.g., in the navigation bar), the primary color is used for the main buttons and the links, and the four others for the corresponding badges, alerts, and buttons. By default, the brand color is a dark ink color (`#111827`) and the primary color is a deep blue (`#093f7d`); databases that were using the former red primary color switched to the blue one, unless the color had been customized."
+msgstr ":guilabel:`Backend ThemeColors`: elija los colores :guilabel:`Marca`, :guilabel:`Primario`, :guilabel:`Éxito`, :guilabel:`Información`, :guilabel:`Advertencia` y :guilabel:`Peligro`. El color de marca sustituye al color de marca estándar de Odoo (p. ej., en la barra de navegación), el color primario se usa para los botones principales y los enlaces, y los otros cuatro para las insignias, alertas y botones correspondientes. De forma predeterminada, el color de marca es un color tinta oscuro (`#111827`) y el color primario es un azul intenso (`#093f7d`); las bases de datos que usaban el antiguo color primario rojo pasaron al azul, salvo que el color estuviera personalizado."
+
+#: ../../content/applications/general/backend_interface.rst:118
+msgid "On a new database, the colors of the email layout (:guilabel:`Document Layout`) are also set to the theme: ink for the header, deep blue for the buttons. They can be changed afterwards in the same settings."
+msgstr "En una base de datos nueva, los colores del diseño del correo electrónico (:guilabel:`Diseño del documento`) también se ajustan al tema: tinta para el encabezado y azul intenso para los botones. Se pueden cambiar después en los mismos ajustes."
+
+#: ../../content/applications/general/backend_interface.rst:143
+msgid "The choice is stored on the user, so it follows them from one computer to the other. When the theme is installed on a database, the dark version is set for all the existing users and becomes the default for the new users. On a database where the theme was already running before the dark version became the default, the users keep the light version until they change it, and so do the new users."
+msgstr "La elección se guarda en el usuario, por lo que lo acompaña de un ordenador a otro. Cuando el tema se instala en una base de datos, la versión oscura se aplica a todos los usuarios existentes y pasa a ser la predeterminada para los usuarios nuevos. En una base de datos en la que el tema ya funcionaba antes de que la versión oscura fuera la predeterminada, los usuarios mantienen la versión clara hasta que la cambien, y los usuarios nuevos también."
+
+#: ../../content/applications/general/backend_interface.rst:148
+msgid "The dark version also covers the dashboards and spreadsheets, the manual reconciliation tools, the bill of materials selector, the knowledge editor, the pop-ups of the HTML editor (command menu, table picker, link pop-up), the tooltips and the calendar colors. The body of an email template is displayed on a light \"paper\", so that the text and the colors of the message stay readable, as the recipient will see them."
+msgstr "La versión oscura también abarca los paneles y las hojas de cálculo, las herramientas de conciliación manual, el selector de listas de materiales, el editor de conocimiento, las ventanas emergentes del editor HTML (menú de comandos, selector de tablas, ventana de enlaces), las descripciones emergentes y los colores del calendario. El cuerpo de una plantilla de correo electrónico se muestra sobre un «papel» claro, para que el texto y los colores del mensaje sigan siendo legibles, tal como los verá el destinatario."
+
+#: ../../content/applications/general/backend_interface.rst:155
+msgid "The theme only styles the back end (the web client opened at :guilabel:`/odoo`). The website, the customer portal and the PDF reports always keep their own, light appearance, and are not affected by the theme colors nor by the color scheme. The :ref:`login page and the database manager <backend-interface/login>` have their own dark design."
+msgstr "El tema solo da estilo al back end (el cliente web que se abre en :guilabel:`/odoo`). El sitio web, el portal de clientes y los informes PDF conservan siempre su propia apariencia clara, y no les afectan los colores del tema ni el esquema de color. La :ref:`página de inicio de sesión y el administrador de bases de datos <backend-interface/login>` tienen su propio diseño oscuro."
+
+#: ../../content/applications/general/backend_interface.rst:171
+msgid "Login page and database manager"
+msgstr "Página de inicio de sesión y administrador de bases de datos"
+
+#: ../../content/applications/general/backend_interface.rst:173
+msgid "The login page and the database manager (the screen listing the databases of the server, with the buttons to create, duplicate, back up, restore, and delete a database) use a dark design with the eYssen logo, whatever the color scheme chosen by the users. On a database with the website, the login page is the one of the website and keeps the design of the website."
+msgstr "La página de inicio de sesión y el administrador de bases de datos (la pantalla que lista las bases de datos del servidor, con los botones para crear, duplicar, respaldar, restaurar y eliminar una base de datos) usan un diseño oscuro con el logotipo de eYssen, sea cual sea el esquema de color elegido por los usuarios. En una base de datos con sitio web, la página de inicio de sesión es la del sitio web y conserva el diseño del sitio web."
+
+#: ../../content/applications/general/eyssen_erp_settings.rst:688
+msgid "The checkbox of an application or feature whose module is **not part of eYssen ERP** (or cannot be installed) is hidden. If the option was its only field, the whole setting disappears; if every setting of a block is hidden, the block title disappears too. If every setting of an application is hidden, the application does not appear in the left-hand list of the :guilabel:`Settings` page at all; when a link opens the page on an application that is not displayed, the first application of the list is shown instead."
+msgstr "La casilla de una aplicación o función cuyo módulo **no forma parte de eYssen ERP** (o no se puede instalar) está oculta. Si la opción era el único campo del ajuste, el ajuste completo desaparece; si todos los ajustes de un bloque están ocultos, el título del bloque también desaparece. Si todos los ajustes de una aplicación están ocultos, la aplicación no aparece en absoluto en la lista de la izquierda de la página de :guilabel:`Ajustes`; cuando un enlace abre la página en una aplicación que no se muestra, se muestra en su lugar la primera aplicación de la lista."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:311
+msgid "Attachment object storage (server-wide)"
+msgstr "Almacenamiento de objetos de adjuntos (a nivel de servidor)"
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:313
+msgid "The *Attachment Object Storage* module stores **all** the attachment files of a database in an S3-compatible bucket (for example, OCI Object Storage, Amazon S3, or MinIO), whatever the application, instead of the cloud storage providers above. It is meant for installations where the server has no durable file storage, so that a server restart cannot lose any file. It has no menu or setting in the database: it is configured by the system administrator or the hosting provider in the configuration file of the server, and, without that configuration, the module changes nothing."
+msgstr "El módulo *Attachment Object Storage* almacena **todos** los archivos adjuntos de una base de datos en un bucket compatible con S3 (por ejemplo, OCI Object Storage, Amazon S3 o MinIO), sea cual sea la aplicación, en lugar de los proveedores de almacenamiento en la nube descritos arriba. Está pensado para instalaciones en las que el servidor no dispone de almacenamiento de archivos duradero, de modo que un reinicio del servidor no pueda perder ningún archivo. No tiene menú ni ajuste en la base de datos: lo configura el administrador del sistema o el proveedor de alojamiento en el archivo de configuración del servidor y, sin esa configuración, el módulo no cambia nada."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:320
+msgid "The files are stored in the bucket under the name of the database. The local file storage of the server stays in use as a cache: the files are written to both places, and read from the bucket when they are not in the cache. A file that is no longer used by any attachment is deleted from the bucket by the regular cleaning of the attachments, one hour after it was marked."
+msgstr "Los archivos se guardan en el bucket bajo el nombre de la base de datos. El almacenamiento local de archivos del servidor sigue usándose como caché: los archivos se escriben en ambos sitios y se leen del bucket cuando no están en la caché. Un archivo que ya no usa ningún adjunto se elimina del bucket mediante la limpieza periódica de los adjuntos, una hora después de haber sido marcado."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:325
+msgid "The following options are set in the configuration file of the server (`odoo.conf`):"
+msgstr "Las siguientes opciones se definen en el archivo de configuración del servidor (`odoo.conf`):"
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:333
+msgid "`object_storage_endpoint`, `object_storage_bucket`"
+msgstr "`object_storage_endpoint`, `object_storage_bucket`"
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:334
+msgid "The address of the S3-compatible service and the name of the bucket. Both are required to enable the storage."
+msgstr "La dirección del servicio compatible con S3 y el nombre del bucket. Ambos son obligatorios para activar el almacenamiento."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:336
+msgid "`object_storage_region`"
+msgstr "`object_storage_region`"
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:337
+msgid "The region of the bucket (`eu-frankfurt-1` if empty)."
+msgstr "La región del bucket (`eu-frankfurt-1` si está vacía)."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:338
+msgid "`object_storage_access_key_id`, `object_storage_secret_access_key`"
+msgstr "`object_storage_access_key_id`, `object_storage_secret_access_key`"
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:339
+msgid "The credentials used to access the bucket."
+msgstr "Las credenciales utilizadas para acceder al bucket."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:340
+msgid "`object_storage_db_max_size`"
+msgstr "`object_storage_db_max_size`"
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:341
+msgid "Optional. The files up to this size, in bytes, stay in the database instead of the bucket, so that a new server does not have to fetch them. `0` (default) disables the option."
+msgstr "Opcional. Los archivos de hasta este tamaño, en bytes, permanecen en la base de datos en lugar del bucket, para que un servidor nuevo no tenga que descargarlos. `0` (valor predeterminado) desactiva la opción."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:343
+msgid "`object_storage_db_exclude_mimetypes`"
+msgstr "`object_storage_db_exclude_mimetypes`"
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:344
+msgid "Optional. The file types (patterns separated by commas, e.g., `image/*,application/pdf`) that always go to the bucket, even when they are small enough to stay in the database."
+msgstr "Opcional. Los tipos de archivo (patrones separados por comas, p. ej., `image/*,application/pdf`) que siempre van al bucket, incluso cuando son lo bastante pequeños para permanecer en la base de datos."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:346
+msgid "`object_storage_db_assets`"
+msgstr "`object_storage_db_assets`"
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:347
+msgid "Optional. When set to `True`, the generated style sheets and scripts of the interface stay in the database, and do not need a round trip to the bucket at each page load."
+msgstr "Opcional. Cuando se establece en `True`, las hojas de estilo y los scripts generados de la interfaz permanecen en la base de datos y no necesitan un viaje de ida y vuelta al bucket en cada carga de página."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:351
+msgid "After a change of the size or file type options, the existing attachments stay where they are until the system administrator moves them with the rebalance function of the module (run from the server shell, in batches that can be interrupted and run again)."
+msgstr "Tras un cambio de las opciones de tamaño o de tipo de archivo, los adjuntos existentes permanecen donde están hasta que el administrador del sistema los mueva con la función de reequilibrado del módulo (ejecutada desde la consola del servidor, por lotes que se pueden interrumpir y volver a ejecutar)."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:354
+msgid "The module cannot be uninstalled while the object storage is configured, as the attachment files of the database are in the bucket: an error message says so."
+msgstr "El módulo no se puede desinstalar mientras el almacenamiento de objetos esté configurado, ya que los archivos adjuntos de la base de datos están en el bucket: un mensaje de error lo indica."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:356
+msgid "The standard backup of a database from the database manager copies the local file storage, which may be only a partial cache. The module provides a backup function that writes the usual backup archive (database dump and file storage) with the files read from the bucket; the archive can be restored in the standard way. The function reads the database through a read-only connection, so it can be run against a standby database server."
+msgstr "La copia de seguridad estándar de una base de datos desde el administrador de bases de datos copia el almacenamiento local de archivos, que puede ser solo una caché parcial. El módulo proporciona una función de copia de seguridad que escribe el archivo de copia habitual (volcado de la base de datos y almacenamiento de archivos) con los archivos leídos del bucket; el archivo se puede restaurar de la forma estándar. La función lee la base de datos mediante una conexión de solo lectura, por lo que se puede ejecutar contra un servidor de base de datos en espera."
+
+#: ../../content/applications/general/users/access_rights.rst:67
+msgid "Every internal user automatically receives the lowest access level of some apps, so that they can work with their own records without any action from the administrator: :guilabel:`User` in :guilabel:`Activities`, :guilabel:`eYssen Sign User` in :guilabel:`eYssen Sign`, :guilabel:`User` in :guilabel:`Appointments`, and :guilabel:`AI: User` in :guilabel:`AI`. Users who belong to the :guilabel:`Settings` administration group also receive :guilabel:`AI: Administrator`. The higher levels (supervisor and manager of the activities, manager of the signatures and of the appointments) remain manual, and portal users never receive these groups."
+msgstr "Cada usuario interno recibe automáticamente el nivel de acceso más bajo de algunas aplicaciones, para poder trabajar con sus propios registros sin ninguna acción del administrador: :guilabel:`Usuario` en :guilabel:`Actividades`, :guilabel:`Usuario de eYssen Sign` en :guilabel:`eYssen Sign`, :guilabel:`Usuario` en :guilabel:`Citas` y :guilabel:`IA: Usuario` en :guilabel:`IA`. Los usuarios que pertenecen al grupo de administración de :guilabel:`Ajustes` reciben además :guilabel:`IA: Administrador`. Los niveles superiores (supervisor y gestor de las actividades, gestor de las firmas y de las citas) siguen siendo manuales, y los usuarios del portal nunca reciben estos grupos."
+
+#~ msgid "To install the theme, go to :menuselection:`Settings --> eYssen ERP`, and, in the :guilabel:`General Modules` section, enable :guilabel:`eYssen ERP Backend Theme`. The theme installs along with it the :ref:`dialog size <backend-interface/dialog-size>` and :ref:`column width <backend-interface/column-width>` modules described below, the :doc:`chatter position <../productivity/discuss/chatter>` preference (`muk_web_chatter`), and the calculator (`odoo_calculator_tool`)."
+#~ msgstr "Para instalar el tema, vaya a :menuselection:`Ajustes --> eYssen ERP` y, en la sección :guilabel:`General Modules`, active :guilabel:`eYssen ERP Backend Theme`. Junto con el tema se instalan los módulos de :ref:`tamaño de los diálogos <backend-interface/dialog-size>` y :ref:`ancho de las columnas <backend-interface/column-width>` descritos a continuación, la preferencia de :doc:`posición del chatter <../productivity/discuss/chatter>` (`muk_web_chatter`) y la calculadora (`odoo_calculator_tool`)."
+
+#~ msgid "Click the :icon:`oi-apps` (:guilabel:`Home Menu`) icon, in the top-left corner, to open the home menu: a full-screen panel showing the icon and the name of every application the user has access to. Click an application to open it, or click outside the icons to close the panel."
+#~ msgstr "Haga clic en el icono :icon:`oi-apps` (:guilabel:`Menú de inicio`), situado en la esquina superior izquierda, para abrir el menú de inicio: un panel a pantalla completa que muestra el icono y el nombre de todas las aplicaciones a las que el usuario tiene acceso. Haga clic en una aplicación para abrirla, o haga clic fuera de los iconos para cerrar el panel."
+
+#~ msgid "While the home menu is open, start typing to search: the command palette opens in menu search mode (`/`), and lists the matching menu items of all applications."
+#~ msgstr "Mientras el menú de inicio está abierto, empiece a escribir para buscar: la paleta de comandos se abre en el modo de búsqueda de menús (`/`) y enumera los elementos de menú coincidentes de todas las aplicaciones."
+
+#~ msgid ":guilabel:`Left Large`: a wide vertical bar on the left, with the icon and the name of each application, and the company's apps bar image at the bottom. On tablets, the bar shrinks to the icons; on mobile phones, it is hidden;"
+#~ msgstr ":guilabel:`Izquierda grande`: una barra vertical ancha a la izquierda, con el icono y el nombre de cada aplicación, y la imagen de la barra de aplicaciones de la empresa en la parte inferior. En tablets, la barra se reduce a los iconos; en teléfonos móviles, se oculta;"
+
+#~ msgid ":guilabel:`Backend Theme Appearance`: upload the :guilabel:`Appsbar Image`, displayed at the bottom of the apps bar in the :guilabel:`Left Large` position. The setting is company-specific; when the module is installed, the image of each company is initialized with a default image."
+#~ msgstr ":guilabel:`Apariencia del tema del backend`: suba la :guilabel:`Imagen de la barra de aplicaciones`, que se muestra en la parte inferior de la barra de aplicaciones en la posición :guilabel:`Izquierda grande`. Este ajuste es específico de cada empresa; cuando se instala el módulo, la imagen de cada empresa se inicializa con una imagen predeterminada."
+
+#~ msgid ":guilabel:`Backend ThemeColors`: pick the :guilabel:`Brand`, :guilabel:`Primary`, :guilabel:`Success`, :guilabel:`Info`, :guilabel:`Warning`, and :guilabel:`Danger` colors. The brand color replaces the standard Odoo brand color (e.g., in the navigation bar), the primary color is used for the main buttons and the links, and the four others for the corresponding badges, alerts, and buttons."
+#~ msgstr ":guilabel:`Colores del tema del backend`: elija los colores :guilabel:`Marca`, :guilabel:`Primario`, :guilabel:`Éxito`, :guilabel:`Información`, :guilabel:`Advertencia` y :guilabel:`Peligro`. El color de marca sustituye al color de marca estándar de Odoo (por ejemplo, en la barra de navegación), el color primario se utiliza para los botones principales y los enlaces, y los otros cuatro para las insignias, alertas y botones correspondientes."
+
+#~ msgid "The checkbox of an application or feature whose module is **not part of eYssen ERP** (or cannot be installed) is hidden. If the option was its only field, the whole setting disappears; if every setting of a block is hidden, the block title disappears too."
+#~ msgstr "La casilla de una aplicación o función cuyo módulo **no forma parte de eYssen ERP** (o no se puede instalar) permanece oculta. Si la opción era el único campo del ajuste, desaparece el ajuste completo; si todos los ajustes de un bloque están ocultos, también desaparece el título del bloque."
+
+#~ msgid "The choice is stored on the user, so it follows them from one computer to the other. On a new database, the dark version is the default for every user; on a database that already existed before the theme was installed or updated, the users keep the light version until they change it. New users get the default of their database."
+#~ msgstr "La elección se guarda en el usuario, por lo que lo acompaña de un ordenador a otro. En una base de datos nueva, la versión oscura es la predeterminada para todos los usuarios; en una base de datos que ya existía antes de instalar o actualizar el tema, los usuarios mantienen la versión clara hasta que la cambien. Los usuarios nuevos reciben el valor predeterminado de su base de datos."
+
+#~ msgid "The dark version also covers the dashboards and spreadsheets, the manual reconciliation tools, the bill of materials selector, the knowledge editor, the tooltips and the calendar colors. The body of an email template is displayed on a light \"paper\", so that the text and the colors of the message stay readable, as the recipient will see them."
+#~ msgstr "La versión oscura también cubre los paneles y las hojas de cálculo, las herramientas de conciliación manual, el selector de lista de materiales, el editor de conocimiento, las descripciones emergentes y los colores del calendario. El cuerpo de una plantilla de correo se muestra sobre un «papel» claro, para que el texto y los colores del mensaje sigan siendo legibles, tal como los verá el destinatario."
+
+#~ msgid "The theme only styles the back end (the web client opened at :guilabel:`/odoo`). The website, the customer portal, the login page and the PDF reports always keep their own, light appearance, and are not affected by the theme colors nor by the color scheme."
+#~ msgstr "El tema solo da estilo al back end (el cliente web que se abre en :guilabel:`/odoo`). El sitio web, el portal de clientes, la página de inicio de sesión y los informes PDF conservan siempre su propia apariencia clara, y no les afectan los colores del tema ni el esquema de color."
 
 #~ msgid ":ref:`Install <general/install>`, :ref:`upgrade <general/upgrade>` and :ref:`uninstall <general/uninstall>` any needed apps and modules from the :menuselection:`Apps` dashboard."
 #~ msgstr ":ref:`Instale <general/install>`, :ref:`actualice <general/upgrade>` y :ref:`desinstale <general/uninstall>` las aplicaciones y módulos necesarios desde el tablero de :menuselection:`Aplicaciones`."

@@ -237,6 +237,27 @@ pages of your blogs:
 .. note::
    Tag pages with several tags at once (e.g., `/tag/a,b`) keep the standard Odoo behavior.
 
+.. _blog/index-seo:
+
+SEO of the blog index
+=====================
+
+The page that lists all blogs (`/blog`) can have its own title and description for search engines
+and social networks, separately for each website and language. Open the website form
+(:menuselection:`Website --> Configuration --> Websites`, in :doc:`developer mode
+</applications/general/developer_mode>`), select the website, and fill in the :guilabel:`Blog Index
+SEO` tab:
+
+- :guilabel:`Blog Index Meta Title`: the full title of the page. It is used as written, so include
+  the name of the website yourself (for example `AI blog: news and guides | My Website`). If empty,
+  the standard title is kept.
+- :guilabel:`Blog Index Meta Description`: the description of the page. If empty, the page has none.
+
+The values also fill the title and description used when the page is shared on social networks. They
+apply to the list of all blogs and its further pages, not to a single blog, a tag, a search or a
+date filter. SEO values saved on the page itself with the :guilabel:`Optimize SEO` dialog take
+precedence.
+
 .. _blog/contents-landing:
 
 Contents landing page

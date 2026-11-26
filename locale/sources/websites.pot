@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 13:44+0000\n"
+"POT-Creation-Date: 2026-11-26 15:04+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -77,7 +77,7 @@ msgid "To create a tag, go to :menuselection:`Website --> Configuration --> Blog
 msgstr ""
 
 #: ../../content/applications/websites/blog.rst:49
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:151
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:160
 #: ../../content/applications/websites/google/ads.rst:48
 #: ../../content/applications/websites/google/consent_mode.rst:81
 #: ../../content/applications/websites/google/offline_conversions.rst:89
@@ -334,34 +334,54 @@ msgid "Tag pages with several tags at once (e.g., `/tag/a,b`) keep the standard 
 msgstr ""
 
 #: ../../content/applications/websites/blog.rst:243
-msgid "Contents landing page"
+msgid "SEO of the blog index"
 msgstr ""
 
 #: ../../content/applications/websites/blog.rst:245
+msgid "The page that lists all blogs (`/blog`) can have its own title and description for search engines and social networks, separately for each website and language. Open the website form (:menuselection:`Website --> Configuration --> Websites`, in :doc:`developer mode </applications/general/developer_mode>`), select the website, and fill in the :guilabel:`Blog Index SEO` tab:"
+msgstr ""
+
+#: ../../content/applications/websites/blog.rst:251
+msgid ":guilabel:`Blog Index Meta Title`: the full title of the page. It is used as written, so include the name of the website yourself (for example `AI blog: news and guides | My Website`). If empty, the standard title is kept."
+msgstr ""
+
+#: ../../content/applications/websites/blog.rst:254
+msgid ":guilabel:`Blog Index Meta Description`: the description of the page. If empty, the page has none."
+msgstr ""
+
+#: ../../content/applications/websites/blog.rst:256
+msgid "The values also fill the title and description used when the page is shared on social networks. They apply to the list of all blogs and its further pages, not to a single blog, a tag, a search or a date filter. SEO values saved on the page itself with the :guilabel:`Optimize SEO` dialog take precedence."
+msgstr ""
+
+#: ../../content/applications/websites/blog.rst:264
+msgid "Contents landing page"
+msgstr ""
+
+#: ../../content/applications/websites/blog.rst:266
 msgid "By default, a blog's landing page lists the posts in reverse chronological order, which suits news but not reference content such as a handbook or a knowledge base. The *Blog Contents Landing* module (`website_blog_contents`) replaces that list with a generated table of contents."
 msgstr ""
 
-#: ../../content/applications/websites/blog.rst:249
+#: ../../content/applications/websites/blog.rst:270
 msgid "Enable it per blog under :menuselection:`Website --> Configuration --> Blog --> Blogs`, with the :guilabel:`Contents Landing` option. The blog header designed in the website editor stays above the generated tree. The other options are:"
 msgstr ""
 
-#: ../../content/applications/websites/blog.rst:253
+#: ../../content/applications/websites/blog.rst:274
 msgid ":guilabel:`Contents Sort` and :guilabel:`Contents Sort Direction`: the order of the posts within a section — by :guilabel:`Title`, :guilabel:`Publishing date`, :guilabel:`Created on`, :guilabel:`Last Updated on`, :guilabel:`Published Date` or by internal :guilabel:`ID`, ascending or descending."
 msgstr ""
 
-#: ../../content/applications/websites/blog.rst:257
+#: ../../content/applications/websites/blog.rst:278
 msgid ":guilabel:`Show Teaser`: shows each post's teaser or subtitle under its title."
 msgstr ""
 
-#: ../../content/applications/websites/blog.rst:258
+#: ../../content/applications/websites/blog.rst:279
 msgid ":guilabel:`Grouping Levels`: the tag categories used as nested grouping levels, in order. With the category *Chapter* as the first level and *Section* as the second, the contents page is grouped into chapters and, inside them, into sections. Leave it empty to simply list every published post in the sort order."
 msgstr ""
 
-#: ../../content/applications/websites/blog.rst:262
+#: ../../content/applications/websites/blog.rst:283
 msgid ":guilabel:`Section Order`: the order of the sections on the page, set by dragging. This writes the sequence of the corresponding tags."
 msgstr ""
 
-#: ../../content/applications/websites/blog.rst:282
+#: ../../content/applications/websites/blog.rst:303
 msgid "Only published posts appear on the contents page, and posts scheduled for a future date are left out until their publishing date."
 msgstr ""
 
@@ -746,66 +766,66 @@ msgid "The *Website Sale Partner Type* module (`website_sale_partner_type`) adds
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/checkout.rst:264
-msgid "When the Hungarian localization is installed, a Hungarian tax number rule is available for the checkout. It applies when the website belongs to a Hungarian company, the customer selects :guilabel:`Hungary` as the :guilabel:`Country`, and fills in a company name on the billing address. The international :guilabel:`VAT` field is then replaced by the :guilabel:`Tax Number` field, which is required:"
+msgid "A Hungarian tax number rule is available for the checkout when the Hungarian localization is installed together with the add-on for the Hungarian tax number of the webshop. The add-on is not installed automatically. The rule applies when the website belongs to a Hungarian company, the customer selects :guilabel:`Hungary` as the :guilabel:`Country`, and fills in a company name on the billing address. The international :guilabel:`VAT` field is then replaced by the :guilabel:`Tax Number` field, which is required:"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:269
+#: ../../content/applications/websites/ecommerce/checkout.rst:271
 msgid "The domestic tax number is checked (eight digits with a valid check digit, the VAT code 1 to 5 and the two-digit county code) and saved in the format `12345678-1-23`. A leading `HU` is accepted and dropped. If the number is not valid, the customer is asked to enter a Hungarian tax number, for example `12345678-1-23`. A Hungarian EU VAT number (`HU` followed by eight digits) does not count as a domestic tax number."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:274
+#: ../../content/applications/websites/ecommerce/checkout.rst:276
 msgid "The number is stored in the Hungarian tax number of the contact and never mixed with the EU VAT number, which stays untouched. When the company contact is created for the order, both numbers are copied to it."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:277
+#: ../../content/applications/websites/ecommerce/checkout.rst:279
 msgid "In any other case (another country, no company name, or a delivery address that is not also used for billing) the standard :guilabel:`VAT` field is shown."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:279
+#: ../../content/applications/websites/ecommerce/checkout.rst:281
 msgid "Once documents have been issued for a customer, the tax number can no longer be changed in the checkout; the customer is asked to contact you."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:282
+#: ../../content/applications/websites/ecommerce/checkout.rst:284
 msgid "A logged-in customer who adds or edits an extra billing address can enter a tax number on that address too; with a company name, the address is kept as its own company and the number stays on that billing address, while the order customer remains the logged-in contact."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:294
+#: ../../content/applications/websites/ecommerce/checkout.rst:296
 msgid "When the visitor fills in a company name, the *Website Sale Company* module (`website_sale_company`) automatically creates the company contact and links the ordering person to it as a child contact, so that the order is placed on behalf of the company."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:301
+#: ../../content/applications/websites/ecommerce/checkout.rst:303
 msgid "Signing the order"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:303
+#: ../../content/applications/websites/ecommerce/checkout.rst:305
 msgid "The *Website Sale Order Sign* module (`website_sale_order_sign`) requires customers to accept and sign the order before they can pay. At the :guilabel:`Payment` step, an :guilabel:`Accept & Sign` button is displayed instead of the payment button; clicking it opens a dialog with the order summary and the signature field. Once the order is signed, the payment button appears and the signature and signing date are stored on the sales order."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:320
+#: ../../content/applications/websites/ecommerce/checkout.rst:322
 msgid "Order confirmation"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:322
+#: ../../content/applications/websites/ecommerce/checkout.rst:324
 msgid "The final step of the checkout process is the :guilabel:`Order confirmation`, which provides a summary of the customer's purchase details."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:328
+#: ../../content/applications/websites/ecommerce/checkout.rst:330
 msgid "Árukereső Trusted Shop"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:330
+#: ../../content/applications/websites/ecommerce/checkout.rst:332
 msgid "The *Árukereső Trusted Shop* module (`website_sale_arukereso_trusted`) sends confirmed webshop orders to the Árukereső Trusted Shop program from the order confirmation page."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:333
+#: ../../content/applications/websites/ecommerce/checkout.rst:335
 msgid "To configure it, go to :menuselection:`Website --> Configuration --> Settings`, scroll to the :guilabel:`Árukereső` section, and enter the :guilabel:`WebAPI Key` under :guilabel:`Trusted Shop`. Leave the key empty to disable the integration."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:337
+#: ../../content/applications/websites/ecommerce/checkout.rst:339
 msgid "When the key is set and the customer has finished checkout (payment transaction pending, authorized, or done, or the sales order confirmed; cancelled or failed checkouts are skipped), the confirmation page injects an HTML snippet that sends the customer email and the purchased product names to Árukereső. If a product has an internal reference (:guilabel:`Internal Reference`), it is sent as the product Id as well."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:352
+#: ../../content/applications/websites/ecommerce/checkout.rst:354
 msgid ":doc:`Order handling documentation <order_handling>`"
 msgstr ""
 
@@ -1661,9 +1681,9 @@ msgid "Click :guilabel:`Preview` to check the first items, then :guilabel:`Gener
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/product_feeds.rst:63
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:86
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:149
-#: ../../content/applications/websites/ecommerce/tracking.rst:58
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:95
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:158
+#: ../../content/applications/websites/ecommerce/tracking.rst:65
 #: ../../content/applications/websites/google/ads.rst:46
 #: ../../content/applications/websites/google/consent_mode.rst:79
 #: ../../content/applications/websites/google/lead_forms.rst:24
@@ -1688,9 +1708,9 @@ msgid "Field"
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/product_feeds.rst:64
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:87
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:150
-#: ../../content/applications/websites/ecommerce/tracking.rst:59
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:96
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:159
+#: ../../content/applications/websites/ecommerce/tracking.rst:66
 #: ../../content/applications/websites/forum.rst:71
 #: ../../content/applications/websites/forum.rst:129
 #: ../../content/applications/websites/google/ads.rst:47
@@ -1749,324 +1769,332 @@ msgid ":guilabel:`Out of Stock Products`"
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/product_feeds.rst:73
-msgid ":guilabel:`List as out of stock` or :guilabel:`Leave out of the feed`."
+msgid ":guilabel:`List as out of stock` or :guilabel:`Leave out of the feed`. With the *Stock* management of the eCommerce, there is a third choice, :guilabel:`List as backorder`: a storable product that has no stock and cannot be ordered when out of stock is then listed as *backorder* in the feed."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:74
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:77
 msgid ":guilabel:`Stock Quantity`, :guilabel:`Stock Locations`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:75
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:78
 msgid "With the *Stock* management of the eCommerce: the quantity sent in the feed (on hand, forecasted, or free to use, which is the default) and the locations that are counted (by default the warehouse of the website)."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:80
-msgid "Output and prices"
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:81
+msgid ":guilabel:`Availability Date from Lead Time`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:88
-msgid ":guilabel:`Language`"
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:82
+msgid "With the *Stock* management of the eCommerce: when a storable product has no stock, the availability date of the item is today plus the customer lead time of the product. A date set on the product still takes precedence. A product in stock keeps an empty date, unless it has its own. Off by default, so existing feeds keep their output. Not available for the Google reviews feed."
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/product_feeds.rst:89
-msgid "The language of the texts and links. Defaults to the language of the website."
-msgstr ""
-
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:90
-msgid ":guilabel:`Format`"
-msgstr ""
-
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:91
-msgid ":guilabel:`CSV`, :guilabel:`TSV (tab separated)`, :guilabel:`XML (RSS 2.0)` (default), or :guilabel:`XML (Atom 1.0)`. Use the format that the destination accepts. For a CSV, choose the :guilabel:`CSV Separator`."
-msgstr ""
-
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:94
-msgid ":guilabel:`Gzip Compression`"
-msgstr ""
-
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:95
-msgid "Compresses the file."
-msgstr ""
-
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:96
-msgid ":guilabel:`Image Size`"
+msgid "Output and prices"
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/product_feeds.rst:97
-msgid ":guilabel:`1920 px`, :guilabel:`1024 px` (default) or :guilabel:`512 px`."
+msgid ":guilabel:`Language`"
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/product_feeds.rst:98
-msgid ":guilabel:`Refresh Every (hours)`"
+msgid "The language of the texts and links. Defaults to the language of the website."
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/product_feeds.rst:99
+msgid ":guilabel:`Format`"
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:100
+msgid ":guilabel:`CSV`, :guilabel:`TSV (tab separated)`, :guilabel:`XML (RSS 2.0)` (default), or :guilabel:`XML (Atom 1.0)`. Use the format that the destination accepts. For a CSV, choose the :guilabel:`CSV Separator`."
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:103
+msgid ":guilabel:`Gzip Compression`"
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:104
+msgid "Compresses the file."
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:105
+msgid ":guilabel:`Image Size`"
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:106
+msgid ":guilabel:`1920 px`, :guilabel:`1024 px` (default) or :guilabel:`512 px`."
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:107
+msgid ":guilabel:`Refresh Every (hours)`"
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:108
 msgid "The file is regenerated when it is older than this. 6 hours by default. `0`: only when you click :guilabel:`Generate Now`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:101
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:110
 msgid ":guilabel:`Background Refresh Only`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:102
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:111
 msgid "Off by default. When enabled, the feed address only serves the last complete file and never builds a new one while the destination is downloading. The scheduled action rebuilds the file in the background, in several parts when the catalog is large, and replaces the public file when the whole run is finished. Use it for large catalogs whose feed takes too long to generate on request. :guilabel:`Generate Now` still builds the file immediately. With :guilabel:`Refresh Every (hours)` set to `0`, the scheduled refresh is disabled and :guilabel:`Generate Now` is the only way to build the file. As long as no file exists, the address answers with a *503 Service Unavailable* error."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:110
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:119
 msgid ":guilabel:`Pricelist`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:111
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:120
 msgid "The prices of the feed. Defaults to the pricelist of the website, with its discounts."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:112
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:121
 msgid ":guilabel:`Prices`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:113
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:122
 msgid ":guilabel:`Tax included` (default) or :guilabel:`Tax excluded`. Most countries expect prices with taxes; use tax excluded in the US and Canada."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:115
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:124
 msgid ":guilabel:`Tax Country`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:116
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:125
 msgid "The taxes are mapped with the fiscal position applied to the customers of this country."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:121
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:130
 msgid "Feed URL"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:123
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:132
 msgid "The :guilabel:`Feed URL` is the address that the destination downloads. It contains a **secret key**: whoever knows the address can read the feed, but nobody can guess it. Click the refresh button next to it to generate a new secret address if it leaked: the old address stops working immediately, and you have to give the new one to the destinations."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:128
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:137
 msgid "The file is cached. It is regenerated by a scheduled action (every hour for the feeds that are due), and when the destination fetches a file that is too old (not with :guilabel:`Background Refresh Only`, see above). While a background build runs, the :guilabel:`Cache Build` status shows *Running* with the number of :guilabel:`Products Processed` and :guilabel:`Products to Process`. The last generation date, the number of items, the generation time, and the number of warnings are displayed in the :guilabel:`Last Generation` group."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:135
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:144
 msgid "Columns"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:137
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:146
 msgid "The :guilabel:`Columns` tab lists the attributes written in the file, and where their value comes from. The default columns of each channel contain all the main attributes of Merchant Center and of the Meta catalog: identifier, title, description, link, images, availability, price and sale price, brand, GTIN, MPN, condition, Google product category, product type, color, size, gender, age group, material, pattern, shipping, custom labels, and so on."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:143
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:152
 msgid "You can add, remove, or reorder the columns, and change for each one:"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:152
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:161
 msgid "The name of the attribute in the file."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:153
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:162
 msgid ":guilabel:`Value`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:154
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:163
 msgid ":guilabel:`Standard value` (computed by Odoo), :guilabel:`Product field` (any field of the product, for example `categ_id.name`), :guilabel:`Fixed text`, :guilabel:`Product attribute` (a variant attribute), or :guilabel:`Mapped value` (a value replaced according to a table)."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:157
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:166
 msgid ":guilabel:`Prefix`, :guilabel:`Suffix`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:158
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:167
 msgid "Text added before or after the value."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:159
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:168
 msgid ":guilabel:`Max. Length`, :guilabel:`Strip HTML`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:160
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:169
 msgid "Truncates the value and removes the HTML markup of the descriptions."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:161
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:170
 msgid ":guilabel:`Default Value`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:162
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:171
 msgid "Used when the product has no value."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:163
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:172
 msgid ":guilabel:`Required`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:164
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:173
 msgid "The items without a value are **left out** of the feed and reported as warnings."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:167
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:176
 msgid "Do not change the standard value of the item identifier column. It uses the :ref:`product identifier <ecommerce/tracking/identifier>` of the eCommerce tracking, so that the items of the feed and the events of the website have the same ID."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:172
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:181
 msgid "Shipping"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:174
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:183
 msgid "In the :guilabel:`Shipping` tab, add one line per destination (country, region or postal code), with the service, the price, and the handling and transit times. They are added to the items."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:178
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:187
 msgid "Attribute mapping"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:180
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:189
 msgid "In the :guilabel:`Attribute Mapping` tab, select the variant attributes of your products that provide the color, size, material, pattern, gender, and age group, when the product has no value of its own in its :guilabel:`Marketing` tab."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:185
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:194
 msgid "Warnings"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:187
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:196
 msgid "After each generation, the feed lists the problems in the :guilabel:`Warnings` tab: a barcode that is not a valid GTIN (it is left out), a required value that is missing (the product is left out), and so on. Fix them on the products and generate the feed again. The number of warnings is displayed in the list of feeds. Merchant Center and the Meta catalog report their own checks as well."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:193
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:202
 msgid "Marketing data of the products"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:195
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:204
 msgid "Open a product and go to the :guilabel:`Marketing` tab. These fields enrich the items; fill in at least the brand and the identifiers."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:202
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:211
 msgid "Group"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:203
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:212
 #: ../../content/applications/websites/website/web_design/building_blocks.rst:104
 msgid "Fields"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:204
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:213
 msgid ":guilabel:`Identifiers`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:205
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:214
 msgid ":guilabel:`Brand`, :guilabel:`MPN`, :guilabel:`Has Unique Identifiers` (uncheck it for custom-made or vintage products without GTIN or MPN), :guilabel:`Condition`. The GTIN is the :guilabel:`Barcode` of the product; its check digit is verified."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:208
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:217
 #: ../../content/applications/websites/website/tracking/cookie_consent.rst:207
 msgid ":guilabel:`Category`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:209
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:218
 msgid ":guilabel:`Google Product Category`, :guilabel:`Facebook Product Category`, :guilabel:`Adult`, :guilabel:`Multipack`, :guilabel:`Bundle`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:211
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:220
 msgid ":guilabel:`Apparel`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:212
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:221
 msgid ":guilabel:`Gender`, :guilabel:`Age Group`, :guilabel:`Color`, :guilabel:`Size`, size type and system, :guilabel:`Material`, :guilabel:`Pattern`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:214
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:223
 msgid ":guilabel:`Energy and Unit Price`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:215
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:224
 msgid "Energy efficiency classes, :guilabel:`Unit Pricing Measure` (for example `750 ml`) and :guilabel:`Unit Pricing Base Measure` (for example `100 ml`)."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:217
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:226
 msgid ":guilabel:`Availability`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:218
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:227
 msgid ":guilabel:`Feed Availability`: :guilabel:`Automatic` (default), :guilabel:`In stock`, :guilabel:`Out of stock`, :guilabel:`Preorder`, or :guilabel:`Backorder`, with the availability date, and the :guilabel:`Feed Expiration Date`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:221
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:230
 msgid ":guilabel:`Shipping`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:222
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:231
 msgid "Shipping label, package dimensions, country the product ships from, handling days, and transit time label."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:224
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:233
 msgid ":guilabel:`Ads`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:225
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:234
 msgid "Five custom labels, the included and excluded destinations, :guilabel:`Pause Ads`, and the :guilabel:`Ads Redirect URL`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:227
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:236
 msgid ":guilabel:`Highlights`, :guilabel:`Product Details`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:228
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:237
 msgid "One highlight per line (ten at most), and the detail lines (section, attribute, value)."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:230
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:239
 msgid "The :guilabel:`Marketing` section of a product variant overrides the MPN, color, size, material, and pattern of the product for this variant."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:233
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:242
 msgid "With the *Stock* management, :guilabel:`Automatic` availability means *in stock* if the product is available, and *out of stock* if a stored product has no stock and cannot be ordered when out of stock."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:238
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:247
 msgid "Reference data"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:240
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:249
 msgid "The following lists are in :menuselection:`Website --> eCommerce --> Configuration`:"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:242
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:251
 msgid ":guilabel:`Brands`: the brands that you select on the products."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:243
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:252
 msgid ":guilabel:`Google Product Categories`: the Google taxonomy. Click :guilabel:`Import` to download it from Google (in English, and in Hungarian, Spanish, and Romanian when these languages are installed) or to import a file. You can set a Google product category on an eCommerce category: the products of the category inherit it."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:247
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:256
 msgid ":guilabel:`Feed Destinations`: the Google destinations (shopping ads, display ads, free listings, local inventory ads, and so on) that you can include or exclude on a product."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:259
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:268
 msgid "Connect a feed to a platform"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:261
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:270
 msgid "**Google Merchant Center**: see :doc:`/applications/websites/google/merchant_center`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:262
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:271
 msgid "**Meta catalog**: see :doc:`/applications/websites/meta/catalog`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:263
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:272
 msgid "**A comparison site**: create a :guilabel:`Custom` feed, choose the format that the site expects, and give it the :guilabel:`Feed URL`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:267
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:276
 msgid ":doc:`tracking`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:268
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:277
 msgid ":doc:`/applications/websites/google/merchant_center`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:269
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:278
 msgid ":doc:`/applications/websites/meta/catalog`"
 msgstr ""
 
@@ -3598,131 +3626,135 @@ msgstr ""
 msgid "The products of the events carry their identifier, name, brand, category, variant, price, quantity, and discount."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:49
+#: ../../content/applications/websites/ecommerce/tracking.rst:47
+msgid "The **Theme Prime** theme uses its own shop controls, which do not send the standard events. With the Theme Prime add-on of the website tracking installed on a database that uses this theme, the following are reported as well: add to cart and add to wishlist from product blocks and product grids (also when the cart opens the quick view instead of adding at once), the product view in the quick view, and add to cart from the wishlist page. Without the theme, the add-on does nothing."
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/tracking.rst:56
 msgid "eCommerce Tracking settings"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:51
+#: ../../content/applications/websites/ecommerce/tracking.rst:58
 msgid "Go to :menuselection:`Website --> Configuration --> Settings` and scroll down to the :guilabel:`Tracking` block. The :guilabel:`eCommerce Tracking` setting contains:"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:60
+#: ../../content/applications/websites/ecommerce/tracking.rst:67
 msgid ":guilabel:`Product Identifier`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:61
+#: ../../content/applications/websites/ecommerce/tracking.rst:68
 msgid "The identifier of the products in the events **and** in the :doc:`product feeds <product_feeds>`. See :ref:`ecommerce/tracking/identifier`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:63
+#: ../../content/applications/websites/ecommerce/tracking.rst:70
 msgid ":guilabel:`Conversion Value`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:64
+#: ../../content/applications/websites/ecommerce/tracking.rst:71
 msgid "The value reported for a purchase: the :guilabel:`Untaxed amount` (default) or the :guilabel:`Total amount (taxes included)`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:66
+#: ../../content/applications/websites/ecommerce/tracking.rst:73
 msgid ":guilabel:`Report Purchases`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:67
+#: ../../content/applications/websites/ecommerce/tracking.rst:74
 msgid "When the purchase is reported. See :ref:`ecommerce/tracking/purchase`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:68
+#: ../../content/applications/websites/ecommerce/tracking.rst:75
 msgid ":guilabel:`Exclude Shipping Lines`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:69
+#: ../../content/applications/websites/ecommerce/tracking.rst:76
 msgid "Enabled by default. The delivery lines are not sent as purchased items. The shipping amount is sent separately."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:71
+#: ../../content/applications/websites/ecommerce/tracking.rst:78
 msgid ":guilabel:`Exclude Discount Lines`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:72
+#: ../../content/applications/websites/ecommerce/tracking.rst:79
 msgid "Enabled by default. The discount and gift card lines are not sent as purchased items."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:84
+#: ../../content/applications/websites/ecommerce/tracking.rst:91
 msgid "These settings apply to one website. Select the website in the :guilabel:`Settings of Website` field at the top of the page."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:90
+#: ../../content/applications/websites/ecommerce/tracking.rst:97
 msgid "Product identifier"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:92
+#: ../../content/applications/websites/ecommerce/tracking.rst:99
 msgid "Dynamic remarketing (Google) and catalog ads (Meta) work only if the product IDs of the events are **identical** to the IDs of the product feed. Both use the same setting, so they always match as long as you do not change it by hand in a feed column. Choose:"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:96
+#: ../../content/applications/websites/ecommerce/tracking.rst:103
 msgid ":guilabel:`Product variant ID`: the technical ID of the variant (default). Always unique."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:97
+#: ../../content/applications/websites/ecommerce/tracking.rst:104
 msgid ":guilabel:`Internal reference (variant ID when empty)`: the internal reference of the variant, or its ID when it has none. Use it if the platform already knows your references."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:99
+#: ../../content/applications/websites/ecommerce/tracking.rst:106
 msgid ":guilabel:`Product template ID`: one identifier per product, whatever the variant. Use it with the feeds at product level."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:103
+#: ../../content/applications/websites/ecommerce/tracking.rst:110
 msgid "If you change the identifier, update the product feeds in Merchant Center and in the Meta catalog. The products registered with the previous identifiers are not matched anymore."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:109
+#: ../../content/applications/websites/ecommerce/tracking.rst:116
 msgid "When is a purchase reported?"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:115
+#: ../../content/applications/websites/ecommerce/tracking.rst:122
 msgid "Value"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:116
+#: ../../content/applications/websites/ecommerce/tracking.rst:123
 msgid "Behavior"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:117
+#: ../../content/applications/websites/ecommerce/tracking.rst:124
 msgid ":guilabel:`When the order is placed`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:118
+#: ../../content/applications/websites/ecommerce/tracking.rst:125
 msgid "As soon as the customer reaches the confirmation page, even if the payment is pending (for example a wire transfer). Choose it if you want to measure all the orders, including those paid later."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:121
+#: ../../content/applications/websites/ecommerce/tracking.rst:128
 msgid ":guilabel:`When the order is confirmed`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:122
+#: ../../content/applications/websites/ecommerce/tracking.rst:129
 msgid "Once the payment is received or the order is confirmed manually. Choose it if you only want to report the real sales."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:125
+#: ../../content/applications/websites/ecommerce/tracking.rst:132
 msgid "Each order is reported **once**, whatever the number of times the customer reloads the page. The click identifiers (Google Ads, Meta) and the consent of the visitor are stored on the order at the time of the visit, so the later server events and the :doc:`offline conversions </applications/websites/google/offline_conversions>` can use them."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:131
+#: ../../content/applications/websites/ecommerce/tracking.rst:138
 msgid "In developer mode, the :guilabel:`Ad Tracking` section of the :guilabel:`Other Info` tab of the order shows the stored identifiers (GCLID, GBRAID, WBRAID, GA client ID, Meta browser and click IDs), the consent, and whether the purchase was already sent."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:136
+#: ../../content/applications/websites/ecommerce/tracking.rst:143
 msgid ":doc:`product_feeds`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:137
+#: ../../content/applications/websites/ecommerce/tracking.rst:144
 msgid ":doc:`/applications/websites/google/ads`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:138
+#: ../../content/applications/websites/ecommerce/tracking.rst:145
 msgid ":doc:`/applications/websites/meta/pixel`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/tracking.rst:139
+#: ../../content/applications/websites/ecommerce/tracking.rst:146
 #: ../../content/applications/websites/google/merchant_center.rst:177
 msgid ":doc:`/applications/websites/website/tracking/troubleshooting`"
 msgstr ""
@@ -8323,6 +8355,22 @@ msgstr ""
 msgid "When there is nothing to pay — the amount is zero, or a pass or a code covers it in full — the payment step is skipped and the booking is confirmed directly."
 msgstr ""
 
+#: ../../content/applications/websites/website/appointments.rst:135
+msgid "Tracking bookings"
+msgstr ""
+
+#: ../../content/applications/websites/website/appointments.rst:137
+msgid "With appointment tracking installed, the booking page sends an `appointment_booked` event to Google Analytics 4 when the confirmation of a booking is shown to the visitor. The event contains the appointment type, the language of the page, and the status (*confirmed*, or *requested* when the booking needs approval). It contains no personal data."
+msgstr ""
+
+#: ../../content/applications/websites/website/appointments.rst:142
+msgid "The event is not sent when a visitor joins the waitlist or reschedules an existing booking. It is only sent when the Google tag is loaded on the page; whether Google may store it depends on the consent of the visitor (see :doc:`/applications/websites/google/consent_mode`)."
+msgstr ""
+
+#: ../../content/applications/websites/website/appointments.rst:146
+msgid "Appointment tracking does not create CRM leads for bookings. On the booking form, sales users see the :guilabel:`Related Lead` of bookings that have one, for example when the appointment type creates leads (see :doc:`/applications/productivity/appointments/create-opps`)."
+msgstr ""
+
 #: ../../content/applications/websites/website/configuration/address_autocomplete.rst:3
 msgid "Address autocomplete"
 msgstr ""
@@ -8571,159 +8619,167 @@ msgid "The landing page, the `gclid` and the referrer of the first page reach Go
 msgstr ""
 
 #: ../../content/applications/websites/website/configuration/cookies_bar.rst:82
+msgid "A returning visitor who already accepted the optional cookies sends one normal page view: the consent update is sent before the Google Analytics configuration, so the first page view is not reduced to a cookieless ping."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:85
+msgid "A visitor who accepts all optional cookies on the page produces one additional page view per configured Google Analytics 4 property, right after the consent update, with the landing address (including the campaign parameters and the `gclid`), the title and the referrer. If the cookies were already accepted when the page loaded, or if the visitor declines, nothing extra is sent."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:89
 msgid "If you added `googletagmanager.com` or `google-analytics.com` yourself with :guilabel:`Add domains to the block list`, they stay blocked."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:86
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:93
 msgid "This is Google's *advanced* consent mode: while consent is denied, Google may receive cookieless pings from the visitor's browser. Check that this fits your data protection requirements and mention it in your :ref:`cookies policy <cookies-bar/policy>`."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:91
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:98
 msgid "Check that it works"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:92
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:99
 msgid "Open your website in a private browsing window and open the developer tools of your browser (:kbd:`F12`), :guilabel:`Network` tab."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:95
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:102
 msgid "Reload the page, without answering the cookies bar. A request to `googletagmanager.com/gtag/js` must appear on this first page. Without the module, the script is rendered with the address `about:blank` and no request is made."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:98
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:105
 msgid "Click :guilabel:`I agree` or :guilabel:`Only essentials` in the cookies bar. In the browser console, the `dataLayer` object receives a `consent` `update` entry (*granted* or *denied*) on the same page, without a reload."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:103
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:110
 msgid "The module has no effect on other trackers: the other third-party services of the block list (social networks, video platforms, Google Maps, etc.) are still blocked until the visitor accepts optional cookies."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:110
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:117
 msgid "Cookies policy"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:112
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:119
 msgid "When you enable the cookies bar for your website, Odoo creates the **Cookie Policy** page (`/cookie-policy`) containing a list of cookies set by default, with their purpose and examples."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:121
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:128
 #: ../../content/applications/websites/website/tracking/cookie_consent.rst:31
 msgid "Category"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:122
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:129
 msgid "Role"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:123
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:130
 msgid "Name"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:124
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:131
 msgid "Essential - Session & Security"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:125
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:132
 msgid "Authenticate visitors, protect visitor data and allow the website to deliver the services visitors expects, such as maintaining the content of their cart, or allowing file uploads. The website will not work properly without these cookies."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:128
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:135
 msgid "session_id (Odoo)"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:129
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:136
 msgid "Essential - Preferences"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:130
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:137
 msgid "Remember information about the preferred look or behavior of the website, such as the preferred language or region. The website will continue to function without these cookies, but the visitor’s experience may be affected."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:133
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:140
 msgid "frontend_lang (Odoo)"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:134
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:141
 msgid "Optional - Interaction History"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:135
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:142
 msgid "Collect information about your interactions with the website, the pages you've seen, and any specific marketing campaign that brought you to the website. The website will work without these cookies, but some features or services may not perform optimally."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:138
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:145
 msgid "im_livechat_previous_operator (Odoo), utm_campaign (Odoo), utm_source (Odoo), utm_medium (Odoo)"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:142
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:149
 msgid "Optional - Advertising & Marketing"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:143
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:150
 msgid "Make advertising more engaging to visitors and more valuable to publishers and advertisers, such as providing more relevant ads when you visit other websites that display ads or to improve reporting on ad campaign performance. Note that some third-party services may install additional cookies on your browser in order to identify you."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:147
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:154
 msgid "__gads (Google), __gac (Google)"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:149
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:156
 msgid "Optional - Analytics"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:150
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:157
 msgid "Understand how visitors engage with the website, via Google Analytics. The website will still work without these cookies."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:152
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:159
 msgid "_ga (Google), _gat (Google), _gid (Google), _gac_* (Google)"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:158
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:165
 msgid "It is not possible to let visitors customize or select which optional cookies they want to allow."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:161
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:168
 msgid "You could add a link to this page in your website's footer, for example."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:166
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:173
 msgid "Edit the Cookies policy page"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:168
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:175
 msgid "To access it, click the :guilabel:`Cookie Policy` hyperlink in the cookies bar or open the page from :menuselection:`Website --> Site --> Pages`."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:171
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:178
 msgid "To adapt the content of the page according to your needs, click the :guilabel:`Edit` button."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:174
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:181
 msgid "You have to list every cookie you added yourself on the `/cookie-policy` page including their name, role, category and duration."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:178
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:185
 msgid "To check the duration of cookies, use your browser’s developer tools."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:181
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:188
 msgid ":doc:`Pages <../structure/pages>`"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:186
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:193
 msgid "Customization"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:188
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:195
 msgid "To adapt the display of the cookies bar on your website, click :guilabel:`Edit` on the website editor, go to the :guilabel:`Invisible Elements` section at the bottom of the panel, and click :guilabel:`Cookies Bar`. You can modify the :guilabel:`Layout` and :guilabel:`Size` of the cookies bar, and enable :guilabel:`Backdrop` to gray out the page in the background when the cookies bar is displayed on the screen."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:194
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:201
 msgid "Click anywhere in the building block to further customize the appearance of the cookies bar using :guilabel:`Block`, :guilabel:`Column` and/or :guilabel:`Inline Text` customization options."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/cookies_bar.rst:197
+#: ../../content/applications/websites/website/configuration/cookies_bar.rst:204
 msgid "To edit the contents of the cookies bar (i.e., the consent message), click directly in the building block."
 msgstr ""
 
@@ -11088,63 +11144,71 @@ msgstr ""
 msgid "To prevent pages from appearing in a sitemap, go to :menuselection:`Site --> Properties`, and toggle off the :guilabel:`Indexed` feature."
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:250
+#: ../../content/applications/websites/website/structure/seo.rst:252
+msgid "Shop pages in the sitemap"
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:254
+msgid "If you keep the shop out of search results (for example with a `noindex` tag), you can also leave it out of the sitemap. Open the website form (:menuselection:`Website --> Configuration --> Websites`, in :doc:`developer mode </applications/general/developer_mode>`), select the website, and enable :guilabel:`Exclude Shop from Sitemap` (next to :guilabel:`Domain`). The `/shop` page and the shop category pages (`/shop/category/...`) are then no longer listed in `/sitemap.xml`. The product pages stay listed. The option applies to this website only."
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:262
 msgid "robots.txt"
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:252
+#: ../../content/applications/websites/website/structure/seo.rst:264
 msgid "A `robots.txt` file instructs search engine crawlers which parts of a website they are permitted to access. Its primary purpose is to:"
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:255
+#: ../../content/applications/websites/website/structure/seo.rst:267
 msgid "**Prevent overloading the website:** By guiding crawlers away from certain sections, robots.txt helps manage server load."
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:257
+#: ../../content/applications/websites/website/structure/seo.rst:269
 msgid "**Control access to resources and detailed descriptions:** It can prevent crawlers from accessing media files (images, videos), CSS stylesheets, and JavaScript files, and from reading the content (text) of specific pages."
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:261
+#: ../../content/applications/websites/website/structure/seo.rst:273
 msgid "When indexing your website, search engines first look at the robots.txt file. Odoo automatically creates one robot.txt file available on `mydatabase.example.com/robots.txt`."
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:265
+#: ../../content/applications/websites/website/structure/seo.rst:277
 msgid "Reputable bots adhere to robots.txt; others may require blocking via :ref:`Cloudflare <domain-name/naked/cloudflare>` on your custom domain."
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:269
+#: ../../content/applications/websites/website/structure/seo.rst:281
 msgid "Edit robots.txt"
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:271
+#: ../../content/applications/websites/website/structure/seo.rst:283
 msgid "By editing a robots.txt file, you can control which site pages are accessible to search engine crawlers. To add custom instructions to the file, go to :menuselection:`Website --> Configuration --> Settings`, scroll down to the :guilabel:`SEO` section, and click :guilabel:`Edit robots.txt`."
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:276
+#: ../../content/applications/websites/website/structure/seo.rst:288
 msgid "If you do not want robots to crawl the `/about-us` page of your site, you can edit the robots.txt file to add `Disallow: /about-us`."
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:280
+#: ../../content/applications/websites/website/structure/seo.rst:292
 msgid "While `robots.txt` prevents content from being crawled, **it does not guarantee that a page will not be indexed**. A page can still appear in search results if it is linked to from other crawled pages (indexed by \"reference\"). Google generally does not recommend using robots.txt to block webpages that you wish to keep out of search results entirely."
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:286
+#: ../../content/applications/websites/website/structure/seo.rst:298
 msgid "Advanced features"
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:289
+#: ../../content/applications/websites/website/structure/seo.rst:301
 msgid "Structured data markup"
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:291
+#: ../../content/applications/websites/website/structure/seo.rst:303
 msgid "Structured data markup is used to generate rich snippets in search engine results. It is a way for websites to send structured data to search engine crawlers, helping them understand your content and create well-presented search results."
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:295
+#: ../../content/applications/websites/website/structure/seo.rst:307
 msgid "By default, Google supports many `rich snippets <https://developers.google.com/search/blog/2009/05/introducing-rich-snippets>`_ for content types, including Reviews, People, Products, Businesses, Events, and Organizations."
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:298
+#: ../../content/applications/websites/website/structure/seo.rst:310
 msgid "Microdata is a set of tags, introduced with HTML5, that help search engines better understand your content and display it in a relevant way. Odoo implements microdata as defined in the schema.org `specification <https://schema.org/docs/gs.html>`_ for events, eCommerce products, forum posts, and contact addresses. This allows your product pages to be displayed in Google using extra information like the price and rating of a product:"
 msgstr ""
 
@@ -11152,47 +11216,131 @@ msgstr ""
 msgid "snippets in search engine results"
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:308
+#: ../../content/applications/websites/website/structure/seo.rst:320
 msgid ":doc:`/applications/productivity/ai/website/seo` for AI-written titles and descriptions, the SEO audit, structured data (JSON-LD) for the organisation and FAQ blocks, and ``/llms.txt``."
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:314
-msgid "Hreflang HTML tags"
+#: ../../content/applications/websites/website/structure/seo.rst:326
+msgid "Structured data of the website (JSON-LD)"
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:316
-msgid "Odoo automatically includes `hreflang` and `x-default` tags in the code of your website's multilingual pages. These HTML attributes are crucial in informing search engines about a specific page's language and geographical targeting."
+#: ../../content/applications/websites/website/structure/seo.rst:328
+msgid "Besides microdata, every page of your website can carry structured data in the JSON-LD format that describes your organization. It is set on the website form (:menuselection:`Website --> Configuration --> Websites`, in :doc:`developer mode </applications/general/developer_mode>`), on the :guilabel:`Structured Data` tab."
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:320
-msgid "The tags are generated for each request, so the variant shown to a search engine is always the right one for the URL it requested:"
+#: ../../content/applications/websites/website/structure/seo.rst:333
+msgid "Under :guilabel:`Organization`:"
 msgstr ""
 
-#: ../../content/applications/websites/website/structure/seo.rst:323
-msgid "On the canonical URL of a page, the `hreflang` and `x-default` tags point to every language version of the page."
-msgstr ""
-
-#: ../../content/applications/websites/website/structure/seo.rst:325
-msgid "On a URL with a query string (e.g., `?utm_source=...` or `?gclid=...`), the page is not the canonical URL, and the `hreflang` block is omitted."
-msgstr ""
-
-#: ../../content/applications/websites/website/structure/seo.rst:327
-msgid "The `noindex` robots tag that depends on the requested domain (added when the request does not come from the website's indexable domain) is only rendered for that domain."
-msgstr ""
-
-#: ../../content/applications/websites/website/structure/seo.rst:331
-msgid "In earlier versions, the first variant rendered after a restart was kept in a cache and served to every visitor. This is no longer the case."
+#: ../../content/applications/websites/website/structure/seo.rst:335
+msgid ":guilabel:`Structured Data (JSON-LD)`: turns the structured data of the website on or off. It is on by default."
 msgstr ""
 
 #: ../../content/applications/websites/website/structure/seo.rst:337
-msgid "Blog tags"
+msgid ":guilabel:`Organization Name`: the name of the organization. If empty, the website name is used."
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:338
+msgid ":guilabel:`Organization Description`: a short description, translatable per language."
 msgstr ""
 
 #: ../../content/applications/websites/website/structure/seo.rst:339
-msgid "With the *Blog Sitemap SEO* module (`website_blog_sitemap_seo`), the tag pages of the blog (`/blog/<blog>/tag/<tag>`) also get the slug of the tag translated into each language in the `hreflang` and canonical URLs. For example, the Hungarian version of a tag page links to the English page with the English tag slug, and the English page links back to the Hungarian tag slug. See :ref:`Blog SEO <blog/seo>` for the redirects applied when the address contains a wrong slug."
+msgid ":guilabel:`Organization E-mail` and :guilabel:`Organization Phone`: contact data. If empty, the e-mail address and phone number of the company are used."
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:341
+msgid ":guilabel:`Profiles (sameAs)`: one address per line for your profiles on other sites (LinkedIn, X, GitHub, and so on). The social network links of the website are added automatically."
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:343
+msgid ":guilabel:`FAQPage from FAQ blocks`: builds question and answer data from the FAQ blocks of a page (accordion, details or FAQ blocks), unless the page already contains its own FAQ data."
 msgstr ""
 
 #: ../../content/applications/websites/website/structure/seo.rst:346
+msgid "Under :guilabel:`Main Entity` you can describe what the website offers:"
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:348
+msgid ":guilabel:`Main Entity`: :guilabel:`None`, :guilabel:`SoftwareApplication` or :guilabel:`Service`."
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:350
+msgid ":guilabel:`Main Entity Pages`: the paths, separated by commas and without the language prefix, where the entity is published (for example `/, /pricing`). The default is `/`."
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:352
+msgid ":guilabel:`Entity Name`, :guilabel:`Entity Description` and :guilabel:`Category / Service Type`: translatable. If the name is empty, the organization name is used. For a software application the category is the application category (for example `BusinessApplication`); for a service it is the service type."
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:356
+msgid ":guilabel:`Offer Price`, :guilabel:`Offer Currency` and :guilabel:`Offer Page`: if you enter a price (for example `0` or `29.00`), the entity also states an offer. The offer page is the path or address of your pricing page."
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:360
+msgid "Every page also states the website itself. Blog posts additionally carry the data of the post (title, dates, author, image) and a breadcrumb trail. Only information that visitors can already see is published."
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:365
+msgid "The AI website assistant has its own :guilabel:`Structured data` setting. See :doc:`/applications/productivity/ai/website/seo`."
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:371
+msgid "llms.txt"
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:373
+msgid "The `llms.txt` file is a text file in Markdown for AI assistants and search tools. On the website form, the :guilabel:`llms.txt` tab holds two texts that your website serves exactly as you write them, for all languages in one file:"
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:377
+msgid ":guilabel:`llms.txt`: served at `/llms.txt`."
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:378
+msgid ":guilabel:`llms-full.txt`: served at `/llms-full.txt`."
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:380
+msgid "If a text is empty, the address answers with a \"not found\" page. The files are marked `noindex`, so search engines do not list them. When the AI website assistant publishes its own `/llms.txt`, the text you enter here takes precedence at `/llms.txt`; if it is empty, the generated file is served."
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:387
+msgid "Hreflang HTML tags"
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:389
+msgid "Odoo automatically includes `hreflang` and `x-default` tags in the code of your website's multilingual pages. These HTML attributes are crucial in informing search engines about a specific page's language and geographical targeting."
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:393
+msgid "The tags are generated for each request, so the variant shown to a search engine is always the right one for the URL it requested:"
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:396
+msgid "On the canonical URL of a page, the `hreflang` and `x-default` tags point to every language version of the page."
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:398
+msgid "On a URL with a query string (e.g., `?utm_source=...` or `?gclid=...`), the page is not the canonical URL, and the `hreflang` block is omitted."
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:400
+msgid "The `noindex` robots tag that depends on the requested domain (added when the request does not come from the website's indexable domain) is only rendered for that domain."
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:404
+msgid "In earlier versions, the first variant rendered after a restart was kept in a cache and served to every visitor. This is no longer the case."
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:410
+msgid "Blog tags"
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:412
+msgid "With the *Blog Sitemap SEO* module (`website_blog_sitemap_seo`), the tag pages of the blog (`/blog/<blog>/tag/<tag>`) also get the slug of the tag translated into each language in the `hreflang` and canonical URLs. For example, the Hungarian version of a tag page links to the English page with the English tag slug, and the English page links back to the Hungarian tag slug. See :ref:`Blog SEO <blog/seo>` for the redirects applied when the address contains a wrong slug."
+msgstr ""
+
+#: ../../content/applications/websites/website/structure/seo.rst:419
 msgid ":doc:`../configuration/translate`"
 msgstr ""
 

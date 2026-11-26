@@ -44,7 +44,7 @@ Set it up
 1. Open the project form and find the setting :guilabel:`AI triage` in the AI
    block. Choose :guilabel:`Off`, :guilabel:`Propose for review` or
    :guilabel:`Apply automatically`.
-2. Choose the :guilabel:`Triage reviewer` (by default the project manager). The
+2. Choose the :guilabel:`Reviewer` (by default the project manager). The
    reviewer must be an AI user, and the project cannot be saved with triage on
    otherwise.
 3. Optionally list the tags that stand for ticket types in :guilabel:`Ticket

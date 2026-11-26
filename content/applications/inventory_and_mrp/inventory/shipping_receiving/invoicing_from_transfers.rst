@@ -120,6 +120,12 @@ month, and every invoice line must belong to delivery notes of a single day. Whe
 each line without a :guilabel:`Fulfillment Date / End of Period` receives the date of its delivery
 note.
 
+.. note::
+   In a database with several companies, these Hungarian rules only apply to the companies that are
+   Hungarian: the fiscal country of the company is Hungary, or, without a fiscal country, its address
+   is in Hungary or it uses the Hungarian chart of accounts. The transfers of the other companies
+   follow the standard behavior.
+
 Picking–invoice traceability
 ================================
 

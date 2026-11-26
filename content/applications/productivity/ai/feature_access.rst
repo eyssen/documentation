@@ -12,7 +12,10 @@ The three layers
 1. Groups. :guilabel:`AI: User` lets a person use the assistant and the
    one-click features. :guilabel:`AI: Administrator` lets a person configure
    providers, policies, agents and sources. Both are set on the user form under
-   the AI category.
+   the AI category. Every internal user is :guilabel:`AI: User` automatically,
+   and every user with the :guilabel:`Settings` right is :guilabel:`AI:
+   Administrator`; portal and public users get neither. Which tools a person
+   really gets is then decided by the two layers below.
 2. Capabilities. Master switches under :menuselection:`AI --> Configuration -->
    Behavior --> Capabilities` decide which classes of tools exist at all:
    :guilabel:`Ask (Q&A)`, :guilabel:`Read data`, :guilabel:`Navigate UI`,

@@ -64,6 +64,11 @@ Rate and usage limits
 |                                          | :doc:`using_the_assistant` and           |
 |                                          | :ref:`ai/agents/task-write-mode`.        |
 +------------------------------------------+------------------------------------------+
+| :guilabel:`Users may switch a            | Offers :guilabel:`Apply without asking`  |
+| conversation to apply changes            | in the panel, so a user can skip the     |
+| directly`                                | confirmation step for one conversation.  |
+|                                          | Access rules still apply.                |
++------------------------------------------+------------------------------------------+
 | :guilabel:`Chat write-proposal           | Minutes until a chat proposal expires; 0 |
 | lifetime (minutes)`                      | = never.                                 |
 +------------------------------------------+------------------------------------------+
@@ -153,7 +158,7 @@ Requires the **Web access** capability to be enabled for tools to be offered.
 +----------------------------------+-------------------------------------------+
 | Setting                          | Meaning                                   |
 +==================================+===========================================+
-| :guilabel:`Web Search Backend`   | ``ai.web.provider`` used by               |
+| :guilabel:`Search Backend`       | ``ai.web.provider`` used by               |
 |                                  | ``web_search``. Empty = search off.       |
 +----------------------------------+-------------------------------------------+
 | :guilabel:`Fetch Backend`        | Provider for ``web_fetch``; empty falls   |
@@ -353,10 +358,20 @@ inactive or empty of secrets.
 
 Per server, typically configure:
 
-- endpoint / transport;
+- the :guilabel:`Transport`: :guilabel:`HTTP (JSON-RPC)` or :guilabel:`SSE / Streamable HTTP` for a
+  remote server (:guilabel:`Url` and an optional :guilabel:`Api Key`), or :guilabel:`Local process
+  (stdio)` for a program started on the server (:guilabel:`Command`, :guilabel:`Args (JSON array)`
+  and :guilabel:`Environment (JSON object)`, the same shape as the ``mcpServers`` entries of Claude
+  Desktop);
 - authentication secrets (never commit them to docs or git);
 - which users/groups may use the server's tools;
 - enable/disable.
+
+.. note::
+   The stdio transport starts a program inside the server's environment. On a shared server the
+   hosting administrator can switch it off with the server option ``ai_mcp_allow_stdio``: a stdio
+   server then cannot be saved and its calls fail with "The stdio MCP transport is disabled on this
+   server."
 
 Every MCP call still re-checks capability and server audience. Treat MCP like
 installing untrusted plugins: least privilege, no production secrets in tool

@@ -15040,47 +15040,47 @@ msgstr "Creditele :guilabel:`Închis` păstrează orele deja alocate lor și nu 
 msgid "Timesheets that were invoiced separately through ``sale_timesheet`` (linked to a non-cancelled customer invoice) are skipped and do not consume the credit."
 msgstr "Pontajele care au fost facturate separat prin ``sale_timesheet`` (legate de o factură client neanulată) sunt omise și nu consumă creditul."
 
-#: ../../content/applications/sales/sales/service_credits.rst:88
+#: ../../content/applications/sales/sales/service_credits.rst:93
 msgid "Usage reports"
 msgstr "Rapoarte de utilizare"
 
-#: ../../content/applications/sales/sales/service_credits.rst:90
+#: ../../content/applications/sales/sales/service_credits.rst:95
 msgid "**Credit Usage Detail.** On a credit form, :guilabel:`Print Detail` produces the :guilabel:`Credit Usage Detail` report: A4 portrait using the company paper format, rendered in the customer's language. It shows KPI tiles (purchased / used / remaining) with a progress bar, sections for earlier work versus work in the credit period, grey rows for non-billable timesheets, and a closing summary that reconciles the listed lines with :guilabel:`Hours Used` and :guilabel:`Hours Remaining`."
 msgstr "**Detalii utilizare credit.** Pe formularul unui credit, :guilabel:`Tipărește detalii` produce raportul :guilabel:`Detalii utilizare credit`: A4 portret, folosind formatul de hârtie al companiei, redat în limba clientului. Acesta afișează casete KPI (cumpărat / utilizat / rămas) cu o bară de progres, secțiuni pentru munca anterioară față de munca din perioada creditului, rânduri gri pentru pontajele nefacturabile și un rezumat final care reconciliază liniile listate cu :guilabel:`Ore utilizate` și :guilabel:`Ore rămase`."
 
-#: ../../content/applications/sales/sales/service_credits.rst:98
+#: ../../content/applications/sales/sales/service_credits.rst:103
 msgid "**Credit Usage Summary.** From a customer that has service credits, open the :guilabel:`Credit Summary` smart button. The :guilabel:`Credit Usage Summary` wizard asks for the :guilabel:`Customer`, :guilabel:`From Date` and :guilabel:`To Date`; :guilabel:`Print PDF` builds a period summary across that customer's credits."
 msgstr "**Sumar utilizare credit.** Dintr-un client care are credite de servicii, deschideți butonul inteligent :guilabel:`Credit Summary`. Asistentul :guilabel:`Sumar utilizare credit` solicită :guilabel:`Client`, :guilabel:`De la data` și :guilabel:`Până la data`; :guilabel:`Tipărește PDF` construiește un rezumat pe perioadă al creditelor clientului respectiv."
 
-#: ../../content/applications/sales/sales/service_credits.rst:113
+#: ../../content/applications/sales/sales/service_credits.rst:118
 msgid "Consumption and warnings"
 msgstr "Consum și avertizări"
 
-#: ../../content/applications/sales/sales/service_credits.rst:115
+#: ../../content/applications/sales/sales/service_credits.rst:120
 msgid "Every timesheet entry recorded on a project linked to a credit reduces the remaining hours. The project itself shows :guilabel:`Total Credit Hours`, :guilabel:`Credit Hours Used` and :guilabel:`Credit Hours Remaining`, plus a traffic-light :guilabel:`Credit Status`:"
 msgstr "Fiecare înregistrare de pontaj consemnată pe un proiect legat de un credit reduce orele rămase. Proiectul însuși afișează :guilabel:`Total ore de credit`, :guilabel:`Ore de credit utilizate` și :guilabel:`Ore de credit rămase`, plus un indicator de tip semafor :guilabel:`Stare credit`:"
 
-#: ../../content/applications/sales/sales/service_credits.rst:119
+#: ../../content/applications/sales/sales/service_credits.rst:124
 msgid "green: enough hours left;"
 msgstr "verde: au rămas suficiente ore;"
 
-#: ../../content/applications/sales/sales/service_credits.rst:120
+#: ../../content/applications/sales/sales/service_credits.rst:125
 msgid "yellow: the remaining hours have fallen under the warning threshold;"
 msgstr "galben: orele rămase au scăzut sub pragul de avertizare;"
 
-#: ../../content/applications/sales/sales/service_credits.rst:121
+#: ../../content/applications/sales/sales/service_credits.rst:126
 msgid "red: the credit is depleted."
 msgstr "roșu: creditul este epuizat."
 
-#: ../../content/applications/sales/sales/service_credits.rst:123
+#: ../../content/applications/sales/sales/service_credits.rst:128
 msgid "A warning message is shown on the project when the status is yellow or red, so the team notices before working unpaid hours."
 msgstr "Un mesaj de avertizare este afișat pe proiect când starea este galbenă sau roșie, astfel încât echipa să observe înainte de a lucra ore neplătite."
 
-#: ../../content/applications/sales/sales/service_credits.rst:126
+#: ../../content/applications/sales/sales/service_credits.rst:131
 msgid "The customer contact also carries the totals: a :guilabel:`Service Credits` smart button, the :guilabel:`Credit Hours Remaining` and the same traffic-light status. The :guilabel:`Has Service Credits` filter on the contact list finds the customers who have any."
 msgstr "Contactul clientului conține, de asemenea, totalurile: un buton inteligent :guilabel:`Credite de servicii`, :guilabel:`Ore de credit rămase` și același indicator de tip semafor. Filtrul :guilabel:`Are credite de servicii` din lista de contacte găsește clienții care au astfel de credite."
 
-#: ../../content/applications/sales/sales/service_credits.rst:131
+#: ../../content/applications/sales/sales/service_credits.rst:136
 msgid "Consuming credits requires the timesheet-invoicing module the service credit builds on (``eyssen_invoice_from_timesheet``)."
 msgstr "Consumul de credite necesită modulul de facturare a pontajelor pe care se bazează creditul de servicii (``eyssen_invoice_from_timesheet``)."
 
@@ -18012,38 +18012,6 @@ msgstr "Caseta și butonul apar doar când validarea VIES este activată pentru 
 msgid "Show contacts and opportunities on a map"
 msgstr "Afișarea contactelor și a oportunităților pe hartă"
 
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:5
-msgid "The **map view** pins your contacts and your leads and opportunities on a map, so you can see where your customers are before planning a visit or a delivery round. It is one of the view switcher buttons in:"
-msgstr "**Vizualizarea hartă** marchează pe hartă contactele, clienții potențiali și oportunitățile dvs., astfel încât să vedeți unde se află clienții înainte de a planifica o vizită sau un tur de livrări. Este unul dintre butoanele de comutare a vizualizărilor în:"
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:9
-msgid "the :guilabel:`Contacts` app and the :guilabel:`Customers` list of the *CRM* app: each pin is a contact;"
-msgstr "aplicația :guilabel:`Contacte` și lista :guilabel:`Clienți` din aplicația *CRM*: fiecare marcaj este un contact;"
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:11
-msgid "the :guilabel:`My Pipeline`, :guilabel:`Leads` and :guilabel:`Opportunities` views of the *CRM* app: each pin is the :guilabel:`Customer` of the lead or opportunity."
-msgstr "vizualizările :guilabel:`Fluxul meu de activitate`, :guilabel:`Piste` și :guilabel:`Oportunități` din aplicația *CRM*: fiecare marcaj este :guilabel:`Clientul` pistei sau al oportunității."
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:14
-msgid "The map is drawn with OpenStreetMap, so nothing has to be configured. It follows the search bar: filter or group the records first, and the map shows what is left."
-msgstr "Harta este desenată cu OpenStreetMap, deci nu trebuie configurat nimic. Urmează bara de căutare: filtrați sau grupați mai întâi înregistrările, iar harta arată ce a rămas."
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:26
-msgid "The side panel next to the map lists the pinned customers with their address and, under each, the records (contacts, opportunities) found there; click a name to open the record."
-msgstr "Panoul lateral de lângă hartă listează clienții marcați cu adresa lor și, sub fiecare, înregistrările (contacte, oportunități) găsite acolo; faceți clic pe un nume pentru a deschide înregistrarea."
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:30
-msgid "Contacts without coordinates"
-msgstr "Contacte fără coordonate"
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:32
-msgid "A contact can only be pinned when its address has coordinates. The panel shows how many records are shown :guilabel:`without coordinates`. Click :guilabel:`Geolocate addresses` to look the coordinates up from the addresses. One click processes at most 40 contacts that have no coordinates yet; contacts that already have coordinates are not changed. Click the button again to continue with the rest."
-msgstr "Un contact poate fi marcat pe hartă doar dacă adresa sa are coordonate. Panoul arată câte înregistrări sunt afișate :guilabel:`fără coordonate`. Faceți clic pe :guilabel:`Geolocalizează adresele` pentru a căuta coordonatele pe baza adreselor. Un clic procesează cel mult 40 de contacte care nu au încă coordonate; contactele care au deja coordonate nu sunt modificate. Faceți clic din nou pe buton pentru a continua cu restul."
-
-#: ../../content/applications/sales/crm/pipeline/map_view.rst:38
-msgid "If the map library cannot be loaded, the map area shows a message instead of the map."
-msgstr "Dacă biblioteca hărții nu poate fi încărcată, zona hărții afișează un mesaj în locul hărții."
-
 #: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:67
 msgid ":guilabel:`Unit Price (gross)`"
 msgstr ":guilabel:`Preț unitar (brut)`"
@@ -18083,6 +18051,58 @@ msgstr "Catalogul poate fi afișat și ca listă: folosiți comutatorul de vizua
 #: ../../content/applications/sales/withdrawal/backend.rst:186
 msgid "The :guilabel:`Bulk Reason` field above the lines sets one reason (and its destination location) on all draft lines at once: the moment you select a reason, it is written on every draft line already on the form, and new lines you add afterwards start with that reason. Clearing the field leaves the line reasons as they are. When a line reason was changed by hand, the :guilabel:`Set reason on all lines` button next to the field applies the bulk reason to the draft lines again."
 msgstr "Câmpul :guilabel:`Motiv în masă` de deasupra liniilor stabilește un motiv (și locația sa de destinație) pe toate liniile ciornă deodată: în clipa în care selectați un motiv, acesta este scris pe fiecare linie ciornă aflată deja în formular, iar liniile noi pe care le adăugați ulterior pornesc cu acel motiv. Golirea câmpului lasă motivele liniilor neschimbate. Când motivul unei linii a fost schimbat manual, butonul :guilabel:`Setează motivul pe toate liniile` de lângă câmp aplică din nou motivul în masă liniilor ciornă."
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:5
+msgid "The **map view** pins your contacts and your leads and opportunities on a map, so you can see where your customers are before planning a visit or a delivery round. How the map works (the pins, the pop-ups, the side panel, the :guilabel:`Geolocate addresses` button and the map provider) is described on the general :doc:`map view </applications/general/map_view>` page. This page only lists what is specific to the CRM."
+msgstr "**Vizualizarea hartă** marchează pe hartă contactele, clienții potențiali și oportunitățile dvs., astfel încât să vedeți unde se află clienții înainte de a planifica o vizită sau un tur de livrări. Modul de funcționare a hărții (marcajele, ferestrele pop-up, panoul lateral, butonul :guilabel:`Geolocalizează adresele` și furnizorul de hărți) este descris în pagina generală despre :doc:`vizualizarea hartă </applications/general/map_view>`. Această pagină enumeră doar ceea ce este specific CRM-ului."
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:11
+msgid "In the CRM, the map is one of the view switcher buttons in:"
+msgstr "În CRM, harta este unul dintre butoanele de comutare a vizualizărilor în:"
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:13
+msgid "the :guilabel:`Customers` list of the *CRM* app: each pin is a contact;"
+msgstr "lista :guilabel:`Clienți` din aplicația *CRM*: fiecare marcaj este un contact;"
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:14
+msgid "the :guilabel:`My Pipeline`, :guilabel:`Leads` and :guilabel:`Opportunities` views of the *CRM* app: each pin is the :guilabel:`Customer` of the lead or opportunity. In the side panel, the customers are listed with their opportunities under them."
+msgstr "vizualizările :guilabel:`Fluxul meu de activitate`, :guilabel:`Piste` și :guilabel:`Oportunități` din aplicația *CRM*: fiecare marcaj este :guilabel:`Clientul` pistei sau al oportunității. În panoul lateral, clienții sunt listați cu oportunitățile lor dedesubt."
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:18
+msgid "The map follows the search bar: filter or group the opportunities first (by salesperson, stage or sales team, for example), and the map shows what is left."
+msgstr "Harta urmează bara de căutare: filtrați sau grupați mai întâi oportunitățile (de exemplu după agent de vânzări, etapă sau echipă de vânzări), iar harta arată ce a rămas."
+
+#: ../../content/applications/sales/crm/pipeline/map_view.rst:30
+msgid "An opportunity is pinned only when its customer has coordinates. If the panel shows records :guilabel:`without coordinates`, click :guilabel:`Geolocate addresses`; see :doc:`/applications/general/map_view` for how it works and its limits."
+msgstr "O oportunitate este marcată pe hartă doar dacă clientul ei are coordonate. Dacă panoul arată înregistrări :guilabel:`fără coordonate`, faceți clic pe :guilabel:`Geolocalizează adresele`; consultați :doc:`/applications/general/map_view` pentru modul de funcționare și limitele acestuia."
+
+#: ../../content/applications/sales/sales/service_credits.rst:84
+msgid "Non-billable timesheets (zero billed hours) never consume hours. They are shown on the newest credit whose period has already started, so when two credits overlap, the non-billable work done after the newer credit started appears in the :guilabel:`Credit Usage Detail` and in the :guilabel:`Non-billable` total of that newer credit, not of the older one. A non-billable timesheet dated before every credit started is shown on the oldest eligible credit."
+msgstr "Pontajele nefacturabile (zero ore facturate) nu consumă niciodată ore. Ele sunt afișate pe cel mai recent credit al cărui interval a început deja, astfel că, atunci când două credite se suprapun, munca nefacturabilă efectuată după începutul creditului mai nou apare în :guilabel:`Detalii utilizare credit` și în totalul :guilabel:`Nefacturabil` al acelui credit mai nou, nu al celui mai vechi. Un pontaj nefacturabil cu data anterioară începutului tuturor creditelor este afișat pe cel mai vechi credit eligibil."
+
+#~ msgid "The **map view** pins your contacts and your leads and opportunities on a map, so you can see where your customers are before planning a visit or a delivery round. It is one of the view switcher buttons in:"
+#~ msgstr "**Vizualizarea hartă** marchează pe hartă contactele, clienții potențiali și oportunitățile dvs., astfel încât să vedeți unde se află clienții înainte de a planifica o vizită sau un tur de livrări. Este unul dintre butoanele de comutare a vizualizărilor în:"
+
+#~ msgid "the :guilabel:`Contacts` app and the :guilabel:`Customers` list of the *CRM* app: each pin is a contact;"
+#~ msgstr "aplicația :guilabel:`Contacte` și lista :guilabel:`Clienți` din aplicația *CRM*: fiecare marcaj este un contact;"
+
+#~ msgid "the :guilabel:`My Pipeline`, :guilabel:`Leads` and :guilabel:`Opportunities` views of the *CRM* app: each pin is the :guilabel:`Customer` of the lead or opportunity."
+#~ msgstr "vizualizările :guilabel:`Fluxul meu de activitate`, :guilabel:`Piste` și :guilabel:`Oportunități` din aplicația *CRM*: fiecare marcaj este :guilabel:`Clientul` pistei sau al oportunității."
+
+#~ msgid "The map is drawn with OpenStreetMap, so nothing has to be configured. It follows the search bar: filter or group the records first, and the map shows what is left."
+#~ msgstr "Harta este desenată cu OpenStreetMap, deci nu trebuie configurat nimic. Urmează bara de căutare: filtrați sau grupați mai întâi înregistrările, iar harta arată ce a rămas."
+
+#~ msgid "The side panel next to the map lists the pinned customers with their address and, under each, the records (contacts, opportunities) found there; click a name to open the record."
+#~ msgstr "Panoul lateral de lângă hartă listează clienții marcați cu adresa lor și, sub fiecare, înregistrările (contacte, oportunități) găsite acolo; faceți clic pe un nume pentru a deschide înregistrarea."
+
+#~ msgid "Contacts without coordinates"
+#~ msgstr "Contacte fără coordonate"
+
+#~ msgid "A contact can only be pinned when its address has coordinates. The panel shows how many records are shown :guilabel:`without coordinates`. Click :guilabel:`Geolocate addresses` to look the coordinates up from the addresses. One click processes at most 40 contacts that have no coordinates yet; contacts that already have coordinates are not changed. Click the button again to continue with the rest."
+#~ msgstr "Un contact poate fi marcat pe hartă doar dacă adresa sa are coordonate. Panoul arată câte înregistrări sunt afișate :guilabel:`fără coordonate`. Faceți clic pe :guilabel:`Geolocalizează adresele` pentru a căuta coordonatele pe baza adreselor. Un clic procesează cel mult 40 de contacte care nu au încă coordonate; contactele care au deja coordonate nu sunt modificate. Faceți clic din nou pe buton pentru a continua cu restul."
+
+#~ msgid "If the map library cannot be loaded, the map area shows a message instead of the map."
+#~ msgstr "Dacă biblioteca hărții nu poate fi încărcată, zona hărții afișează un mesaj în locul hărții."
 
 #~ msgid "Two eYssen modules extend what the database records about a contact: *eYssen Partner* (``eyssen_partner``) adds company background and a VAT re-check, and *Partner Group Category* (``partner_group_category``) adds a hierarchical grouping that also becomes a reporting dimension."
 #~ msgstr "Două module eYssen extind ceea ce înregistrează baza de date despre un contact: *eYssen Partner* (``eyssen_partner``) adaugă informații despre firmă și o reverificare a TVA, iar *Partner Group Category* (``partner_group_category``) adaugă o grupare ierarhică care devine și o dimensiune de raportare."

@@ -70,11 +70,20 @@ Products
    * - Filter (domain)
      - Restricts the products of the feed, for example to one category or brand.
    * - :guilabel:`Out of Stock Products`
-     - :guilabel:`List as out of stock` or :guilabel:`Leave out of the feed`.
+     - :guilabel:`List as out of stock` or :guilabel:`Leave out of the feed`. With the *Stock*
+       management of the eCommerce, there is a third choice, :guilabel:`List as backorder`: a
+       storable product that has no stock and cannot be ordered when out of stock is then listed as
+       *backorder* in the feed.
    * - :guilabel:`Stock Quantity`, :guilabel:`Stock Locations`
      - With the *Stock* management of the eCommerce: the quantity sent in the feed (on hand,
        forecasted, or free to use, which is the default) and the locations that are counted
        (by default the warehouse of the website).
+   * - :guilabel:`Availability Date from Lead Time`
+     - With the *Stock* management of the eCommerce: when a storable product has no stock, the
+       availability date of the item is today plus the customer lead time of the product. A date set
+       on the product still takes precedence. A product in stock keeps an empty date, unless it has
+       its own. Off by default, so existing feeds keep their output. Not available for the Google
+       reviews feed.
 
 Output and prices
 -----------------

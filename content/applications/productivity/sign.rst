@@ -989,6 +989,9 @@ Control who can create, edit, and use templates:
 - **eYssen Sign Manager**: full access to all templates, requests, and configuration, including
   roles, field types, workflows, webhooks, and settings.
 
+Every internal user gets the *eYssen Sign User* level automatically; *eYssen Sign Manager* is granted
+by hand.
+
 .. _sign/security:
 
 Security

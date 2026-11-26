@@ -228,7 +228,7 @@ msgstr "Acțiunea programată *Golire automată jurnale de audit* șterge jurnal
 msgid "To enable it, go to :menuselection:`Settings --> Technical --> Automation --> Scheduled Actions`, open :guilabel:`Auto-vacuum audit logs`, and turn on the :guilabel:`Active` toggle. To keep the logs for a different period, change the number of days in the code of the action, e.g., `model.autovacuum(365)` for one year."
 msgstr "Pentru a o activa, accesați :menuselection:`Setări --> Tehnic --> Automatizare --> Acțiuni programate`, deschideți :guilabel:`Golire automată jurnale de audit` și activați comutatorul :guilabel:`Activ`. Pentru a păstra jurnalele pe o altă perioadă, modificați numărul de zile din codul acțiunii, de ex. `model.autovacuum(365)` pentru un an."
 
-#: ../../content/applications/general/audit_log.rst:133 ../../content/applications/general/eyssen_erp_settings.rst:732 ../../content/applications/general/users.rst:15
+#: ../../content/applications/general/audit_log.rst:133 ../../content/applications/general/eyssen_erp_settings.rst:735 ../../content/applications/general/users.rst:15
 msgid ":doc:`users/access_rights`"
 msgstr ":doc:`users/access_rights`"
 
@@ -1040,143 +1040,119 @@ msgstr "Tema backend eYssen"
 msgid "The *eYssen Backend Theme* module (`eyssen_backend_theme`) replaces the standard navigation of the back end and lets each company use its own colors."
 msgstr "Modulul *eYssen Backend Theme* (`eyssen_backend_theme`) înlocuiește navigarea standard a back end-ului și permite fiecărei companii să-și utilizeze propriile culori."
 
-#: ../../content/applications/general/backend_interface.rst:18
-msgid "To install the theme, go to :menuselection:`Settings --> eYssen ERP`, and, in the :guilabel:`General Modules` section, enable :guilabel:`eYssen ERP Backend Theme`. The theme installs along with it the :ref:`dialog size <backend-interface/dialog-size>` and :ref:`column width <backend-interface/column-width>` modules described below, the :doc:`chatter position <../productivity/discuss/chatter>` preference (`muk_web_chatter`), and the calculator (`odoo_calculator_tool`)."
-msgstr "Pentru a instala tema, accesați :menuselection:`Setări --> eYssen ERP` și, în secțiunea :guilabel:`Module generale`, activați :guilabel:`Temă backend eYssen ERP`. Odată cu tema se instalează modulele pentru :ref:`dimensiunea ferestrelor de dialog <backend-interface/dialog-size>` și :ref:`lățimea coloanelor <backend-interface/column-width>` descrise mai jos, preferința privind :doc:`poziția chatter-ului <../productivity/discuss/chatter>` (`muk_web_chatter`) și calculatorul (`odoo_calculator_tool`)."
-
 #: ../../content/applications/general/backend_interface.rst:26
 msgid "Home menu"
 msgstr "Meniul principal"
 
-#: ../../content/applications/general/backend_interface.rst:28
-msgid "Click the :icon:`oi-apps` (:guilabel:`Home Menu`) icon, in the top-left corner, to open the home menu: a full-screen panel showing the icon and the name of every application the user has access to. Click an application to open it, or click outside the icons to close the panel."
-msgstr "Faceți clic pe pictograma :icon:`oi-apps` (:guilabel:`Meniu principal`), din colțul din stânga sus, pentru a deschide meniul principal: un panou pe tot ecranul care afișează pictograma și numele fiecărei aplicații la care utilizatorul are acces. Faceți clic pe o aplicație pentru a o deschide sau faceți clic în afara pictogramelor pentru a închide panoul."
-
-#: ../../content/applications/general/backend_interface.rst:32
-msgid "While the home menu is open, start typing to search: the command palette opens in menu search mode (`/`), and lists the matching menu items of all applications."
-msgstr "Cât timp meniul principal este deschis, începeți să tastați pentru a căuta: paleta de comenzi se deschide în modul de căutare în meniuri (`/`) și listează elementele de meniu corespunzătoare din toate aplicațiile."
-
-#: ../../content/applications/general/backend_interface.rst:36
+#: ../../content/applications/general/backend_interface.rst:49
 msgid "Apps bar"
 msgstr "Bara de aplicații"
 
-#: ../../content/applications/general/backend_interface.rst:38
+#: ../../content/applications/general/backend_interface.rst:51
 msgid "The apps bar is a permanent shortcut bar listing the applications, so that the user can switch from one application to another with a single click, without opening the home menu. The current application is highlighted."
 msgstr "Bara de aplicații este o bară permanentă de comenzi rapide care listează aplicațiile, astfel încât utilizatorul să poată trece de la o aplicație la alta cu un singur clic, fără a deschide meniul principal. Aplicația curentă este evidențiată."
 
-#: ../../content/applications/general/backend_interface.rst:42
+#: ../../content/applications/general/backend_interface.rst:55
 msgid "Each user chooses where the apps bar is displayed: click the profile avatar in the top-right corner, select :guilabel:`Preferences`, and set the :guilabel:`Appsbar Position` field to one of the following values:"
 msgstr "Fiecare utilizator alege unde este afișată bara de aplicații: faceți clic pe avatarul de profil din colțul din dreapta sus, selectați :guilabel:`Preferințe` și setați câmpul :guilabel:`Poziție bară de aplicații` la una dintre următoarele valori:"
 
-#: ../../content/applications/general/backend_interface.rst:46
+#: ../../content/applications/general/backend_interface.rst:59
 msgid ":guilabel:`Bottom Dock` (default): a floating dock centered at the bottom of the screen. Hover over an icon to enlarge it and display the name of the application. The dock hides itself while the home menu is open;"
 msgstr ":guilabel:`Dock jos` (implicit): un dock plutitor centrat în partea de jos a ecranului. Plasați cursorul peste o pictogramă pentru a o mări și a afișa numele aplicației. Dock-ul se ascunde cât timp meniul principal este deschis;"
 
-#: ../../content/applications/general/backend_interface.rst:49
+#: ../../content/applications/general/backend_interface.rst:62
 msgid ":guilabel:`Left Small`: a narrow vertical bar on the left, with icons only;"
 msgstr ":guilabel:`Stânga mică`: o bară verticală îngustă în stânga, doar cu pictograme;"
 
-#: ../../content/applications/general/backend_interface.rst:50
-msgid ":guilabel:`Left Large`: a wide vertical bar on the left, with the icon and the name of each application, and the company's apps bar image at the bottom. On tablets, the bar shrinks to the icons; on mobile phones, it is hidden;"
-msgstr ":guilabel:`Stânga mare`: o bară verticală lată în stânga, cu pictograma și numele fiecărei aplicații, precum și imaginea barei de aplicații a companiei în partea de jos. Pe tablete, bara se reduce la pictograme; pe telefoanele mobile, este ascunsă;"
-
-#: ../../content/applications/general/backend_interface.rst:53
+#: ../../content/applications/general/backend_interface.rst:67
 msgid ":guilabel:`Invisible`: no apps bar."
 msgstr ":guilabel:`Invizibil`: fără bară de aplicații."
 
-#: ../../content/applications/general/backend_interface.rst:55
+#: ../../content/applications/general/backend_interface.rst:69
 msgid "Reload the page to apply the change."
 msgstr "Reîncărcați pagina pentru a aplica modificarea."
 
-#: ../../content/applications/general/backend_interface.rst:73
+#: ../../content/applications/general/backend_interface.rst:94
 msgid "Company appearance"
 msgstr "Aspectul companiei"
 
-#: ../../content/applications/general/backend_interface.rst:75
+#: ../../content/applications/general/backend_interface.rst:96
 msgid "To adapt the theme to the company, go to :menuselection:`Settings --> General Settings`, and scroll down to the :guilabel:`Companies` section:"
 msgstr "Pentru a adapta tema la companie, accesați :menuselection:`Setări --> Setări generale` și derulați până la secțiunea :guilabel:`Companii`:"
 
-#: ../../content/applications/general/backend_interface.rst:78
-msgid ":guilabel:`Backend Theme Appearance`: upload the :guilabel:`Appsbar Image`, displayed at the bottom of the apps bar in the :guilabel:`Left Large` position. The setting is company-specific; when the module is installed, the image of each company is initialized with a default image."
-msgstr ":guilabel:`Aspect temă backend`: încărcați :guilabel:`Imagine bară de aplicații`, afișată în partea de jos a barei de aplicații în poziția :guilabel:`Stânga mare`. Setarea este specifică companiei; la instalarea modulului, imaginea fiecărei companii este inițializată cu o imagine implicită."
-
-#: ../../content/applications/general/backend_interface.rst:81
-msgid ":guilabel:`Backend ThemeColors`: pick the :guilabel:`Brand`, :guilabel:`Primary`, :guilabel:`Success`, :guilabel:`Info`, :guilabel:`Warning`, and :guilabel:`Danger` colors. The brand color replaces the standard Odoo brand color (e.g., in the navigation bar), the primary color is used for the main buttons and the links, and the four others for the corresponding badges, alerts, and buttons."
-msgstr ":guilabel:`Culori temă backend`: alegeți culorile :guilabel:`Marcă`, :guilabel:`Primar`, :guilabel:`Succes`, :guilabel:`Informații`, :guilabel:`Avertizare` și :guilabel:`Periculos`. Culoarea mărcii înlocuiește culoarea standard a mărcii Odoo (de ex. în bara de navigare), culoarea primară este utilizată pentru butoanele principale și linkuri, iar celelalte patru pentru insignele, alertele și butoanele corespunzătoare."
-
-#: ../../content/applications/general/backend_interface.rst:87
+#: ../../content/applications/general/backend_interface.rst:111
 msgid "Click :guilabel:`Save`. The style sheets of the back end are regenerated with the new colors, and the page reloads."
 msgstr "Faceți clic pe :guilabel:`Salvează`. Foile de stil ale back end-ului sunt regenerate cu noile culori, iar pagina se reîncarcă."
 
-#: ../../content/applications/general/backend_interface.rst:91
+#: ../../content/applications/general/backend_interface.rst:115
 msgid "The colors are stored on the company, but they are applied to the whole database: the colors saved last are the ones in use for all companies."
 msgstr "Culorile sunt stocate pe companie, dar sunt aplicate întregii baze de date: culorile salvate ultimele sunt cele utilizate pentru toate companiile."
 
-#: ../../content/applications/general/backend_interface.rst:93
+#: ../../content/applications/general/backend_interface.rst:117
 msgid "The :guilabel:`Favicon` field is not used yet."
 msgstr "Câmpul :guilabel:`Favicon` nu este încă utilizat."
 
-#: ../../content/applications/general/backend_interface.rst:140
+#: ../../content/applications/general/backend_interface.rst:185
 msgid "Recipients of a message"
 msgstr "Destinatarii unui mesaj"
 
-#: ../../content/applications/general/backend_interface.rst:142
+#: ../../content/applications/general/backend_interface.rst:187
 msgid "In the chatter, clicking the :icon:`fa-envelope-o` (:guilabel:`envelope`) icon of a message lists the recipients who were notified by email. With the theme installed, the email address of each recipient is displayed next to their name."
 msgstr "În chatter, un clic pe pictograma :icon:`fa-envelope-o` (:guilabel:`plic`) a unui mesaj listează destinatarii care au fost notificați prin e-mail. Cu tema instalată, adresa de e-mail a fiecărui destinatar este afișată lângă numele acestuia."
 
-#: ../../content/applications/general/backend_interface.rst:149
+#: ../../content/applications/general/backend_interface.rst:194
 msgid "Dialog size"
 msgstr "Dimensiunea ferestrelor de dialog"
 
-#: ../../content/applications/general/backend_interface.rst:151
+#: ../../content/applications/general/backend_interface.rst:196
 msgid "With the *MuK Dialog* module (`muk_web_dialog`), pop-up windows (dialogs) can be displayed in full-screen mode:"
 msgstr "Cu modulul *MuK Dialog* (`muk_web_dialog`), ferestrele pop-up (dialogurile) pot fi afișate în modul ecran complet:"
 
-#: ../../content/applications/general/backend_interface.rst:154
+#: ../../content/applications/general/backend_interface.rst:199
 msgid "click the :icon:`fa-expand` (:guilabel:`expand`) icon in the header of a dialog to enlarge it to the whole window, and the :icon:`fa-compress` (:guilabel:`compress`) icon to restore it;"
 msgstr "faceți clic pe pictograma :icon:`fa-expand` (:guilabel:`extinde`) din antetul unui dialog pentru a-l mări la dimensiunea întregii ferestre și pe pictograma :icon:`fa-compress` (:guilabel:`comprimă`) pentru a-l restaura;"
 
-#: ../../content/applications/general/backend_interface.rst:156
+#: ../../content/applications/general/backend_interface.rst:201
 msgid "to choose the initial state of all dialogs, click the profile avatar, select :guilabel:`Preferences`, and set :guilabel:`Dialog Size` to :guilabel:`Minimize` (default) or :guilabel:`Maximize`."
 msgstr "pentru a alege starea inițială a tuturor dialogurilor, faceți clic pe avatarul de profil, selectați :guilabel:`Preferințe` și setați :guilabel:`Dimensiunea dialogului` la :guilabel:`Minimizează` (implicit) sau :guilabel:`Maximizează`."
 
-#: ../../content/applications/general/backend_interface.rst:163
+#: ../../content/applications/general/backend_interface.rst:208
 msgid "Column widths in list views"
 msgstr "Lățimea coloanelor în vizualizările listă"
 
-#: ../../content/applications/general/backend_interface.rst:165
+#: ../../content/applications/general/backend_interface.rst:210
 msgid "With the *List View Column width Adjustment* module (`web_listview_column_width_cr`), the width given to a column of a list view is remembered: drag the right border of a column header to resize the column, and the same width is applied the next time a list of the same model is displayed."
 msgstr "Cu modulul *List View Column width Adjustment* (`web_listview_column_width_cr`), lățimea dată unei coloane dintr-o vizualizare listă este memorată: trageți marginea dreaptă a antetului unei coloane pentru a o redimensiona, iar aceeași lățime este aplicată data viitoare când este afișată o listă a aceluiași model."
 
-#: ../../content/applications/general/backend_interface.rst:170
+#: ../../content/applications/general/backend_interface.rst:215
 msgid "The widths are stored in the browser, per model and per field. They are therefore specific to the computer and the browser in use, and are lost when the browsing data of the site is cleared."
 msgstr "Lățimile sunt stocate în browser, pe model și pe câmp. Prin urmare, sunt specifice computerului și browserului utilizat și se pierd atunci când datele de navigare ale site-ului sunt șterse."
 
-#: ../../content/applications/general/backend_interface.rst:176
+#: ../../content/applications/general/backend_interface.rst:221
 msgid "Quick creation disabled in many2one fields"
 msgstr "Creare rapidă dezactivată în câmpurile many2one"
 
-#: ../../content/applications/general/backend_interface.rst:178
+#: ../../content/applications/general/backend_interface.rst:223
 msgid "When typing a new value in a many2one field (e.g., a customer on a quotation), Odoo normally offers :guilabel:`Create \"value\"`, which creates the record at once with just a name. With the *Disable Many2one Quick Create* module (`web_no_quick_create`), this option is removed from many2one fields, to avoid incomplete contacts, products, etc. Only :guilabel:`Create and edit...` remains, which opens the full creation form."
 msgstr "Când tastați o valoare nouă într-un câmp many2one (de ex. un client pe o ofertă), Odoo oferă în mod normal :guilabel:`Creează \"valoare\"`, care creează imediat înregistrarea doar cu un nume. Cu modulul *Disable Many2one Quick Create* (`web_no_quick_create`), această opțiune este eliminată din câmpurile many2one, pentru a evita contacte, produse etc. incomplete. Rămâne doar :guilabel:`Creează și editează...`, care deschide formularul complet de creare."
 
-#: ../../content/applications/general/backend_interface.rst:187
+#: ../../content/applications/general/backend_interface.rst:232
 msgid "Clickable tags"
 msgstr "Etichete pe care se poate face clic"
 
-#: ../../content/applications/general/backend_interface.rst:189
+#: ../../content/applications/general/backend_interface.rst:234
 msgid "The *Clickable Many2many Tags Widget* module (`widget_many2many_clickable`) provides a variant of the tags field in which clicking a tag opens the form of the corresponding record. It is used, for example, by the eYssen return merchandise (RMA) forms to jump from a tag to the linked document. In other tags fields, clicking a tag keeps its standard behavior."
 msgstr "Modulul *Clickable Many2many Tags Widget* (`widget_many2many_clickable`) oferă o variantă a câmpului de etichete în care un clic pe o etichetă deschide formularul înregistrării corespunzătoare. Este utilizat, de exemplu, de formularele eYssen pentru returul mărfurilor (RMA), pentru a trece de la o etichetă la documentul legat. În celelalte câmpuri de etichete, un clic pe o etichetă păstrează comportamentul standard."
 
-#: ../../content/applications/general/backend_interface.rst:195
+#: ../../content/applications/general/backend_interface.rst:240
 msgid ":doc:`eyssen_erp_settings`"
 msgstr ":doc:`eyssen_erp_settings`"
 
-#: ../../content/applications/general/backend_interface.rst:196 ../../content/applications/general/eyssen_erp_settings.rst:94 ../../content/applications/general/eyssen_erp_settings.rst:97 ../../content/applications/general/eyssen_erp_settings.rst:100
+#: ../../content/applications/general/backend_interface.rst:241 ../../content/applications/general/eyssen_erp_settings.rst:94 ../../content/applications/general/eyssen_erp_settings.rst:97 ../../content/applications/general/eyssen_erp_settings.rst:100
 msgid ":doc:`../productivity/discuss/chatter`"
 msgstr ":doc:`../productivity/discuss/chatter`"
 
-#: ../../content/applications/general/backend_interface.rst:197
+#: ../../content/applications/general/backend_interface.rst:242
 msgid ":doc:`../essentials/keyboard_shortcuts`"
 msgstr ":doc:`../essentials/keyboard_shortcuts`"
 
@@ -4706,7 +4682,7 @@ msgstr "Module generale"
 msgid "Features that are not tied to one application: interface, access control, documents, signature, and chatter."
 msgstr "Funcționalități care nu sunt legate de o singură aplicație: interfață, controlul accesului, documente, semnătură și chatter."
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:65 ../../content/applications/general/eyssen_erp_settings.rst:114 ../../content/applications/general/eyssen_erp_settings.rst:130 ../../content/applications/general/eyssen_erp_settings.rst:200 ../../content/applications/general/eyssen_erp_settings.rst:246 ../../content/applications/general/eyssen_erp_settings.rst:262 ../../content/applications/general/eyssen_erp_settings.rst:278 ../../content/applications/general/eyssen_erp_settings.rst:306 ../../content/applications/general/eyssen_erp_settings.rst:376 ../../content/applications/general/eyssen_erp_settings.rst:413 ../../content/applications/general/eyssen_erp_settings.rst:477 ../../content/applications/general/eyssen_erp_settings.rst:514 ../../content/applications/general/eyssen_erp_settings.rst:530 ../../content/applications/general/eyssen_erp_settings.rst:552 ../../content/applications/general/eyssen_erp_settings.rst:580 ../../content/applications/general/eyssen_erp_settings.rst:611
+#: ../../content/applications/general/eyssen_erp_settings.rst:65 ../../content/applications/general/eyssen_erp_settings.rst:114 ../../content/applications/general/eyssen_erp_settings.rst:130 ../../content/applications/general/eyssen_erp_settings.rst:200 ../../content/applications/general/eyssen_erp_settings.rst:246 ../../content/applications/general/eyssen_erp_settings.rst:262 ../../content/applications/general/eyssen_erp_settings.rst:278 ../../content/applications/general/eyssen_erp_settings.rst:306 ../../content/applications/general/eyssen_erp_settings.rst:376 ../../content/applications/general/eyssen_erp_settings.rst:413 ../../content/applications/general/eyssen_erp_settings.rst:477 ../../content/applications/general/eyssen_erp_settings.rst:514 ../../content/applications/general/eyssen_erp_settings.rst:530 ../../content/applications/general/eyssen_erp_settings.rst:552 ../../content/applications/general/eyssen_erp_settings.rst:580 ../../content/applications/general/eyssen_erp_settings.rst:611 ../../content/applications/general/integrations/cloud_storage.rst:331
 msgid "Option"
 msgstr "Opțiune"
 
@@ -6098,47 +6074,43 @@ msgstr "Opțiuni pe care nu le vedeți în Setări"
 msgid "eYssen ERP is based on the Community edition of Odoo and contains no Enterprise code. The general :guilabel:`Settings` screens therefore only offer what can actually be installed and used in your database:"
 msgstr "eYssen ERP se bazează pe ediția Community a Odoo și nu conține cod Enterprise. Ecranele generale :guilabel:`Setări` oferă, prin urmare, doar ceea ce poate fi efectiv instalat și utilizat în baza dumneavoastră de date:"
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:688
-msgid "The checkbox of an application or feature whose module is **not part of eYssen ERP** (or cannot be installed) is hidden. If the option was its only field, the whole setting disappears; if every setting of a block is hidden, the block title disappears too."
-msgstr "Caseta de selectare a unei aplicații sau funcționalități al cărei modul **nu face parte din eYssen ERP** (sau nu poate fi instalat) este ascunsă. Dacă opțiunea era singurul ei câmp, întreaga setare dispare; dacă toate setările unui bloc sunt ascunse, dispare și titlul blocului."
-
-#: ../../content/applications/general/eyssen_erp_settings.rst:691
+#: ../../content/applications/general/eyssen_erp_settings.rst:694
 msgid "The checkbox of a module that **is available** is a plain checkbox: tick it and click :guilabel:`Save` to install the module."
 msgstr "Caseta de selectare a unui modul **disponibil** este o simplă casetă de selectare: bifați-o și faceți clic pe :guilabel:`Salvează` pentru a instala modulul."
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:693
+#: ../../content/applications/general/eyssen_erp_settings.rst:696
 msgid "A few options that only exist as placeholders, without any behavior in eYssen ERP, are hidden as well. This is the case, for example, of the timesheet reminders, the invoicing policy placeholder of *Timesheets*, and of the resulting *Timesheets Control* block."
 msgstr "Câteva opțiuni care există doar ca substituenți, fără niciun comportament în eYssen ERP, sunt de asemenea ascunse. Este cazul, de exemplu, al memento-urilor pentru pontaje, al substituentului pentru politica de facturare din *Pontaje* și al blocului rezultat *Control pontaje*."
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:696
+#: ../../content/applications/general/eyssen_erp_settings.rst:699
 msgid "No option shows an edition badge or offers to upgrade to another edition. Should an option that is not available still be triggered (e.g., from a custom view), a :guilabel:`Not available` dialog with the message *This option is not available in this database.* is displayed instead. Click :guilabel:`Close` to dismiss it; the option is reset."
 msgstr "Nicio opțiune nu afișează o insignă de ediție și nu oferă trecerea la o altă ediție. Dacă o opțiune care nu este disponibilă ar fi totuși declanșată (de ex. dintr-o vizualizare personalizată), este afișat în schimb un dialog :guilabel:`Nu este disponibil` cu mesajul *Această opțiune nu este disponibilă în această bază de date.* Faceți clic pe :guilabel:`Închide` pentru a-l închide; opțiunea este resetată."
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:702
+#: ../../content/applications/general/eyssen_erp_settings.rst:705
 msgid "The Odoo documentation describes some options that are not available in eYssen ERP. If an option mentioned in the Odoo documentation is missing from your :guilabel:`Settings`, it belongs to a module that is not part of this distribution. The :ref:`eYssen ERP options <eyssen-erp-settings/options>` and the :doc:`Apps <apps_modules>` dashboard list what is installable."
 msgstr "Documentația Odoo descrie unele opțiuni care nu sunt disponibile în eYssen ERP. Dacă o opțiune menționată în documentația Odoo lipsește din :guilabel:`Setări`, ea aparține unui modul care nu face parte din această distribuție. :ref:`Opțiunile eYssen ERP <eyssen-erp-settings/options>` și tabloul de bord :doc:`Aplicații <apps_modules>` listează ceea ce poate fi instalat."
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:709
+#: ../../content/applications/general/eyssen_erp_settings.rst:712
 msgid "About"
 msgstr "Despre"
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:711
+#: ../../content/applications/general/eyssen_erp_settings.rst:714
 msgid "The :guilabel:`About` section, at the bottom of the page, displays the version and the publisher of eYssen ERP. It shows the Odoo version line (e.g., *Version: 18.0*) without any edition mention."
 msgstr "Secțiunea :guilabel:`Despre`, din partea de jos a paginii, afișează versiunea și editorul eYssen ERP. Aceasta afișează linia cu versiunea Odoo (de ex. *Versiune: 18.0*) fără nicio mențiune de ediție."
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:717
+#: ../../content/applications/general/eyssen_erp_settings.rst:720
 msgid "Version and edition reported to external tools"
 msgstr "Versiunea și ediția raportate către instrumentele externe"
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:719
+#: ../../content/applications/general/eyssen_erp_settings.rst:722
 msgid "The version of the server is published, without authentication, at `/web/webclient/version_info` and through the `version` method of the `/xmlrpc/2/common` and `/jsonrpc` endpoints. It ends with the suffix `+eyssen`. In the `server_version_info` list, the last element is the *edition marker*: Odoo uses an empty value for Community and `e` for Enterprise. eYssen ERP reports `eyssen`, which all Odoo clients read as **not Enterprise**."
 msgstr "Versiunea serverului este publicată, fără autentificare, la `/web/webclient/version_info` și prin metoda `version` a endpoint-urilor `/xmlrpc/2/common` și `/jsonrpc`. Aceasta se încheie cu sufixul `+eyssen`. În lista `server_version_info`, ultimul element este *marcajul ediției*: Odoo folosește o valoare goală pentru Community și `e` pentru Enterprise. eYssen ERP raportează `eyssen`, pe care toți clienții Odoo îl interpretează ca **nefiind Enterprise**."
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:725
+#: ../../content/applications/general/eyssen_erp_settings.rst:728
 msgid "Integrators and monitoring tools that test the edition should therefore compare the marker with `e` (Enterprise) and treat any other value as a non-Enterprise edition. Testing for an empty value only would wrongly classify eYssen ERP as a different edition. The web client, the Point of Sale, and the spreadsheet features no longer behave as on an Enterprise database."
 msgstr "Integratorii și instrumentele de monitorizare care testează ediția ar trebui, prin urmare, să compare marcajul cu `e` (Enterprise) și să trateze orice altă valoare ca pe o ediție non-Enterprise. Testarea doar a unei valori goale ar clasifica greșit eYssen ERP ca pe o altă ediție. Clientul web, Punctul de vânzare și funcționalitățile de foi de calcul nu se mai comportă ca pe o bază de date Enterprise."
 
-#: ../../content/applications/general/eyssen_erp_settings.rst:731
+#: ../../content/applications/general/eyssen_erp_settings.rst:734
 msgid ":doc:`apps_modules`"
 msgstr ":doc:`apps_modules`"
 
@@ -7162,7 +7134,7 @@ msgstr ":menuselection:`Setări --> Broker de urmărire --> Autorizări broker` 
 msgid "Status"
 msgstr "Stare"
 
-#: ../../content/applications/general/tracking_broker.rst:160
+#: ../../content/applications/general/integrations/cloud_storage.rst:332 ../../content/applications/general/tracking_broker.rst:160
 msgid "Meaning"
 msgstr "Semnificație"
 
@@ -7910,167 +7882,167 @@ msgstr "Pentru fiecare aplicație, utilizați meniul derulant pentru a selecta c
 msgid "The :guilabel:`Administration` field in the :guilabel:`Access Rights` tab has the following options: :guilabel:`Settings` or :guilabel:`Access Rights`."
 msgstr "Câmpul :guilabel:`Administrare` din fila :guilabel:`Drepturi de acces` are următoarele opțiuni: :guilabel:`Setări` sau :guilabel:`Drepturi de acces`."
 
-#: ../../content/applications/general/users/access_rights.rst:69
+#: ../../content/applications/general/users/access_rights.rst:78
 msgid "Create and modify groups"
 msgstr "Creați și modificați grupuri"
 
-#: ../../content/applications/general/users/access_rights.rst:71
+#: ../../content/applications/general/users/access_rights.rst:80
 msgid "*Groups* are app-specific sets of permissions that are used to manage common access rights for a large amount of users. Administrators can modify the existing groups in Odoo, or create new ones to define rules for models within an application."
 msgstr "*Grupurile* sunt seturi de permisiuni specifice aplicației care sunt utilizate pentru a gestiona drepturile de acces comune pentru un număr mare de utilizatori. Administratorii pot modifica grupurile existente în Odoo sau pot crea altele noi pentru a defini reguli pentru modele din cadrul unei aplicații."
 
-#: ../../content/applications/general/users/access_rights.rst:75
+#: ../../content/applications/general/users/access_rights.rst:84
 msgid "To access groups, first activate Odoo's :ref:`developer mode <developer-mode>`, then go to :menuselection:`Settings app --> Users & Companies --> Groups`."
 msgstr "Pentru a accesa grupuri, mai întâi activați :ref:`modul dezvoltator al Odoo <developer-mode>`, apoi accesați :menuselection:`Settings app --> Users & Companies --> Groups`."
 
-#: ../../content/applications/general/users/access_rights.rst:85
+#: ../../content/applications/general/users/access_rights.rst:94
 msgid "To create a new group from the :guilabel:`Groups` page, click :guilabel:`Create`. Then, from the blank group form, select an :guilabel:`Application`, and complete the group form (detailed below)."
 msgstr "Pentru a crea un grup nou din pagina :guilabel:`Grupuri`, faceți clic pe :guilabel:`Creați`. Apoi, din formularul de grup gol, selectați o :guilabel:`Application` și completați formularul de grup (detaliat mai jos)."
 
-#: ../../content/applications/general/users/access_rights.rst:88
+#: ../../content/applications/general/users/access_rights.rst:97
 msgid "To modify existing groups, click on an existing group from the list displayed on the :guilabel:`Groups` page, and edit the contents of the form."
 msgstr "Pentru a modifica grupurile existente, faceți clic pe un grup existent din lista afișată pe pagina :guilabel:`Grupuri` și editați conținutul formularului."
 
-#: ../../content/applications/general/users/access_rights.rst:91
+#: ../../content/applications/general/users/access_rights.rst:100
 msgid "Enter a :guilabel:`Name` for the group and tick the checkbox next to :guilabel:`Share Group`, if this group was created to set access rights for sharing data with some users."
 msgstr "Introduceți un :guilabel:`Nume` pentru grup și bifați caseta de selectare de lângă :guilabel:`Partajare grup`, dacă acest grup a fost creat pentru a seta drepturi de acces pentru partajarea datelor cu unii utilizatori."
 
-#: ../../content/applications/general/users/access_rights.rst:95
+#: ../../content/applications/general/users/access_rights.rst:104
 msgid "Always test the settings being changed to ensure they are being applied to the correct users."
 msgstr "Testați întotdeauna setările modificate pentru a vă asigura că sunt aplicate utilizatorilor corecti."
 
-#: ../../content/applications/general/users/access_rights.rst:97
+#: ../../content/applications/general/users/access_rights.rst:106
 msgid "The group form contains multiple tabs for managing all elements of the group. In each tab, click :guilabel:`Add a line` to add a new row for users or rules, and click the :icon:`fa-times` :guilabel:`(cancel)` icon to remove a row."
 msgstr "Formularul grupului conține mai multe file pentru gestionarea tuturor elementelor grupului. În fiecare filă, faceți clic pe :guilabel:`Add a line` pentru a adăuga un rând nou pentru utilizatori sau reguli și pe pictograma :icon:`fa-times` :guilabel:`(cancel)` pentru a elimina un rând."
 
-#: ../../content/applications/general/users/access_rights.rst:109
+#: ../../content/applications/general/users/access_rights.rst:118
 msgid ":guilabel:`Users` tab: lists the current users in the group. Users listed in black have administrative rights. Users without administrative access appear in blue. Click :guilabel:`Add a line` to add users to this group."
 msgstr ":guilabel:Fila „:guilabel:`Utilizatori`”: listează utilizatorii actuali din grup. Utilizatorii enumerați cu negru au drepturi administrative. Utilizatorii fără acces administrativ apar în albastru. Faceți clic pe :guilabel:`Adăugați o linie` pentru a adăuga utilizatori la acest grup."
 
-#: ../../content/applications/general/users/access_rights.rst:112
+#: ../../content/applications/general/users/access_rights.rst:121
 msgid ":guilabel:`Inherited` tab: Inherited means that users added to this group are automatically added to the groups listed on this tab. Click :guilabel:`Add a line` to add inherited groups."
 msgstr "Fila :guilabel:`Inherited`: Înseamnă că utilizatorii adăugați în acest grup sunt adăugați automat și în grupurile listate în această filă. Faceți clic pe :guilabel:`Add a line` pentru a adăuga grupuri moștenite."
 
-#: ../../content/applications/general/users/access_rights.rst:116
+#: ../../content/applications/general/users/access_rights.rst:125
 msgid "For example, if the group *Sales/Administrator* lists the group *Website/Restricted Editor* in its :guilabel:`Inherited` tab, then any users added to the *Sales/Administrator* group automatically receive access to the *Website/Restricted Editor* group, as well."
 msgstr "De exemplu, dacă grupul *Vânzări/Administrator* listează grupul *Website/Restricted Editor* în fila sa :guilabel:`Moștenit`, atunci orice utilizator adăugat la grupul *Vânzări/Administrator* primește automat acces la *Site-ul Web/ De asemenea, grupul Editor restricționat*."
 
-#: ../../content/applications/general/users/access_rights.rst:120
+#: ../../content/applications/general/users/access_rights.rst:129
 msgid ":guilabel:`Menus` tab: defines which models the group can have access to. Click :guilabel:`Add a line` to add a specific menu."
 msgstr "Fila :guilabel:`Menus`: definește la ce modele poate avea acces grupul. Faceți clic pe :guilabel:`Add a line` pentru a adăuga un meniu specific."
 
-#: ../../content/applications/general/users/access_rights.rst:122
+#: ../../content/applications/general/users/access_rights.rst:131
 msgid ":guilabel:`Views` tab: lists which views in Odoo the group has access to. Click :guilabel:`Add a line` to add a view to the group."
 msgstr "Fila :guilabel:`Views`: listează vizualizările din Odoo la care grupul are acces. Faceți clic pe :guilabel:`Adăugați o linie` pentru a adăuga o vizualizare la grup."
 
-#: ../../content/applications/general/users/access_rights.rst:124
+#: ../../content/applications/general/users/access_rights.rst:133
 msgid ":guilabel:`Access Rights` tab: lists the first level of rights (models) that this group has. The :guilabel:`Name` column represents the name for the current group's access to the model selected in the :guilabel:`Model` column."
 msgstr "Fila :guilabel:`Access Rights`: listează primul nivel de drepturi (modele) pe care acest grup le are. Coloana :guilabel:`Name` reprezintă denumirea pentru accesul grupului curent la modelul selectat în coloana :guilabel:`Model`."
 
-#: ../../content/applications/general/users/access_rights.rst:128
+#: ../../content/applications/general/users/access_rights.rst:137
 msgid "To link a new access right to a group, click :guilabel:`Add a line`. Select the appropriate model from the :guilabel:`Model` drop-down, then enter a name for the access right in the :guilabel:`Name` column. For each model, enable the following options as appropriate:"
 msgstr "Pentru a asocia un nou drept de acces unui grup, faceți clic pe :guilabel:`Add a line`. Selectați modelul potrivit din lista derulantă :guilabel:`Model`, apoi introduceți o denumire pentru dreptul de acces în coloana :guilabel:`Name`. Pentru fiecare model, activați opțiunile corespunzătoare:"
 
-#: ../../content/applications/general/users/access_rights.rst:132
+#: ../../content/applications/general/users/access_rights.rst:141
 msgid ":guilabel:`Read`: Users can see the object's existing values."
 msgstr ":guilabel:`Read`: Utilizatorii pot vedea valorile existente ale obiectului."
 
-#: ../../content/applications/general/users/access_rights.rst:133
+#: ../../content/applications/general/users/access_rights.rst:142
 msgid ":guilabel:`Write`: Users can edit the object's existing values."
 msgstr ":guilabel:`Write`: Utilizatorii pot edita valorile existente ale obiectului."
 
-#: ../../content/applications/general/users/access_rights.rst:134
+#: ../../content/applications/general/users/access_rights.rst:143
 msgid ":guilabel:`Create`: Users can create new values for the object."
 msgstr ":guilabel:`Create`: Utilizatorii pot crea valori noi pentru obiect."
 
-#: ../../content/applications/general/users/access_rights.rst:135
+#: ../../content/applications/general/users/access_rights.rst:144
 msgid ":guilabel:`Delete`: Users can delete values for the object."
 msgstr ":guilabel:`Delete`: Utilizatorii pot șterge valorile obiectului."
 
-#: ../../content/applications/general/users/access_rights.rst:138
+#: ../../content/applications/general/users/access_rights.rst:147
 msgid "While there are no conventions for naming access rights, it is advisable to choose a name that identifies its purpose."
 msgstr "Deși nu există convenții pentru denumirea drepturilor de acces, este recomandat să alegeți o denumire care să identifice scopul acestora."
 
-#: ../../content/applications/general/users/access_rights.rst:141
+#: ../../content/applications/general/users/access_rights.rst:150
 msgid "For example, the access that purchase managers have to the :guilabel:`Contact` model could be named `res.partner.purchase.manager`. This consists of the technical name of the model, followed by a name identifying the group of users in question."
 msgstr "De exemplu, accesul pe care managerii de achiziții îl au la modelul :guilabel:`Contact` poate fi denumit `res.partner.purchase.manager`. Acesta constă în denumirea tehnică a modelului, urmată de o denumire care identifică grupul de utilizatori în cauză."
 
-#: ../../content/applications/general/users/access_rights.rst:152
+#: ../../content/applications/general/users/access_rights.rst:161
 msgid "To find the model's technical name from the current view, first enter a placeholder text in the :guilabel:`Name` field, then click the :guilabel:`Model` name, then the :icon:`fa-arrow-right` :guilabel:`(Internal link)` icon."
 msgstr "Pentru a găsi denumirea tehnică a modelului din vizualizarea curentă, introduceți mai întâi un text temporar în câmpul :guilabel:`Name`, apoi faceți clic pe denumirea :guilabel:`Model`, apoi pe pictograma :icon:`fa-arrow-right` :guilabel:`(Internal link)`."
 
-#: ../../content/applications/general/users/access_rights.rst:156
+#: ../../content/applications/general/users/access_rights.rst:165
 msgid ":guilabel:`Record Rules`: lists the second layer of editing and visibility rights. :guilabel:`Record Rules` overwrite, or refine, the group's access rights. Click :guilabel:`Add a line` to add a record rule to this group. For each rule, choose values for the following options:"
 msgstr ":guilabel:`Reguli de înregistrare`: listează al doilea strat de drepturi de editare și vizibilitate. :guilabel:`Regulile de înregistrare` suprascrie sau rafinează drepturile de acces ale grupului. Faceți clic pe :guilabel:`Adăugați o linie` pentru a adăuga o regulă de înregistrare la acest grup. Pentru fiecare regulă, alegeți valori pentru următoarele opțiuni:"
 
-#: ../../content/applications/general/users/access_rights.rst:160
+#: ../../content/applications/general/users/access_rights.rst:169
 msgid ":guilabel:`Apply for Read`."
 msgstr ":guilabel:`Aplicați pentru Citire`."
 
-#: ../../content/applications/general/users/access_rights.rst:161
+#: ../../content/applications/general/users/access_rights.rst:170
 msgid ":guilabel:`Apply for Write`."
 msgstr ":guilabel:`Aplicați pentru Scriere`."
 
-#: ../../content/applications/general/users/access_rights.rst:162
+#: ../../content/applications/general/users/access_rights.rst:171
 msgid ":guilabel:`Apply for Create`."
 msgstr ":guilabel:`Aplicați pentru Creare`."
 
-#: ../../content/applications/general/users/access_rights.rst:163
+#: ../../content/applications/general/users/access_rights.rst:172
 msgid ":guilabel:`Apply for Delete`."
 msgstr ":guilabel:`Aplicați pentru ștergere`."
 
-#: ../../content/applications/general/users/access_rights.rst:166
+#: ../../content/applications/general/users/access_rights.rst:175
 msgid "Record rules are written using a *domain*, or conditions that filter data. A domain expression is a list of such conditions. For example:"
 msgstr "Regulile de înregistrare sunt scrise folosind un *domeniu* sau condiții care filtrează datele. O expresie de domeniu este o listă de astfel de condiții. De exemplu:"
 
-#: ../../content/applications/general/users/access_rights.rst:169
+#: ../../content/applications/general/users/access_rights.rst:178
 msgid "`[('mrp_production_ids', 'in', user.partner_id.commercial_partner_id.production_ids.ids)]`"
 msgstr "`[(\\'mrp_production_ids\\', \\'in\\', user.partner_id.commercial_partner_id.production_ids.ids)]`"
 
-#: ../../content/applications/general/users/access_rights.rst:171
+#: ../../content/applications/general/users/access_rights.rst:180
 msgid "This record rule is to enable MRP consumption warnings for subcontractors."
 msgstr "Această regulă de înregistrare este de a activa avertismentele de consum MRP pentru sub-contractanți."
 
-#: ../../content/applications/general/users/access_rights.rst:173
+#: ../../content/applications/general/users/access_rights.rst:182
 msgid "Odoo has a library of preconfigured record rules for ease of use. Users without knowledge of domains (and domain expressions) should consult an Odoo Business Analyst, or the Odoo Support Team, before making changes."
 msgstr "Odoo are o bibliotecă de reguli de înregistrare preconfigurate pentru ușurință în utilizare. Utilizatorii fără cunoștințe de domenii (și expresii de domenii) ar trebui să consulte un analist de afaceri Odoo sau echipa de asistență Odoo înainte de a face modificări."
 
-#: ../../content/applications/general/users/access_rights.rst:180
+#: ../../content/applications/general/users/access_rights.rst:189
 msgid "Superuser mode"
 msgstr "Modul super-utilizator"
 
-#: ../../content/applications/general/users/access_rights.rst:182
+#: ../../content/applications/general/users/access_rights.rst:191
 msgid "*Superuser mode* allows the user to bypass record rules and access rights. To activate *Superuser mode*, first, activate :ref:`developer mode <developer-mode>`. Then, navigate to the *debug* menu, represented by a :icon:`fa-bug` :guilabel:`(debug)` icon, located in the top banner."
 msgstr "Modul *Superuser* permite utilizatorului să ocolească regulile de înregistrare și drepturile de acces. Pentru a activa modul *Superuser*, activați mai întâi :ref:`developer mode <developer-mode>`. Apoi, accesați meniul *debug*, reprezentat de pictograma :icon:`fa-bug` :guilabel:`(debug)` situată în bannerul de sus."
 
-#: ../../content/applications/general/users/access_rights.rst:186
+#: ../../content/applications/general/users/access_rights.rst:195
 msgid "Finally, towards the bottom of the menu, click :guilabel:`Become Superuser`."
 msgstr "În cele din urmă, în partea de jos a meniului, faceți clic pe :guilabel:`Deveniți super-utilizator`."
 
-#: ../../content/applications/general/users/access_rights.rst:189
+#: ../../content/applications/general/users/access_rights.rst:198
 msgid "Only users with *Settings* access for the *Administration* section of the *Access Rights* (in their user profile) are allowed to log in to *Superuser mode*."
 msgstr "Numai utilizatorii cu acces *Setări* pentru secțiunea *Administrare* din *Drepturi de acces* (în profilul lor de utilizator) au voie să se autentifice în *Modul Super-utilizator*."
 
-#: ../../content/applications/general/users/access_rights.rst:193
+#: ../../content/applications/general/users/access_rights.rst:202
 msgid "*Superuser mode* allows for circumvention of record rules and access rights, and therefore, should be exercised with extreme caution."
 msgstr "*Modul Super-utilizator* permite eludarea regulilor de înregistrare și a drepturilor de acces și, prin urmare, ar trebui să fie exercitat cu precauție extremă."
 
-#: ../../content/applications/general/users/access_rights.rst:196
+#: ../../content/applications/general/users/access_rights.rst:205
 msgid "Upon exiting *Superuser mode*, users may be locked out of the database, due to changes that were made. This can cause *impotent admin*, or an administrator without the ability to change access rights/settings."
 msgstr "La ieșirea din *modul Super-utilizator*, utilizatorii pot fi blocați din baza de date, din cauza modificărilor care au fost făcute. Acest lucru poate cauza *administrator impotent* sau un administrator fără posibilitatea de a schimba drepturile/setările de acces."
 
-#: ../../content/applications/general/users/access_rights.rst:200
+#: ../../content/applications/general/users/access_rights.rst:209
 msgid "In this case, contact your system administrator or hosting provider, who can restore access from the server."
 msgstr "În acest caz, contactați administratorul de sistem sau furnizorul de găzduire, care poate restabili accesul de pe server."
 
-#: ../../content/applications/general/users/access_rights.rst:203
+#: ../../content/applications/general/users/access_rights.rst:212
 msgid "To leave *Superuser mode*, log out of the account, by navigating to the upper-right corner, and clicking on the :guilabel:`OdooBot` username. Then, select the :guilabel:`Log out` option."
 msgstr "Pentru a părăsi *modul Super-utilizator*, deconectați-vă din cont, navigând în colțul din dreapta sus și făcând clic pe numele de utilizator :guilabel:`OdooBot`. Apoi, selectați opțiunea :guilabel:`Deconectați`."
 
-#: ../../content/applications/general/users/access_rights.rst:207
+#: ../../content/applications/general/users/access_rights.rst:216
 msgid "An alternative way to activate *Superuser mode* is to login as a superuser. To do that, navigate to the login screen, and enter the appropriate :guilabel:`Email` and :guilabel:`Password`."
 msgstr "O modalitate alternativă de a activa *Modul Superutilizator* este să vă autentificați ca superutilizator. Pentru a face acest lucru, navigați la ecranul de conectare și introduceți :guilabel:`E-mail` și :guilabel:`Parola` corespunzătoare."
 
-#: ../../content/applications/general/users/access_rights.rst:210
+#: ../../content/applications/general/users/access_rights.rst:219
 msgid "Instead of clicking :guilabel:`Login`, click :guilabel:`Log in as superuser`."
 msgstr "În loc să faceți clic pe :guilabel:`Login`, faceți clic pe :guilabel:`Log in as superuser`."
 
@@ -9134,33 +9106,21 @@ msgstr "Mergeți la :menuselection:`Setări --> Aplicații` și, la aplicația d
 msgid "The :guilabel:`Show All` checkbox is ticked when the window opens, so that all the module dependencies (technical modules included) are displayed. Untick it to only list the applications."
 msgstr "Caseta :guilabel:`Afișează tot` este bifată la deschiderea ferestrei, astfel încât sunt afișate toate dependențele modulelor (inclusiv modulele tehnice). Debifați-o pentru a lista doar aplicațiile."
 
-#: ../../content/applications/general/backend_interface.rst:105
+#: ../../content/applications/general/backend_interface.rst:132
 msgid "Color scheme (dark mode)"
 msgstr "Schema de culori (modul întunecat)"
 
-#: ../../content/applications/general/backend_interface.rst:107
+#: ../../content/applications/general/backend_interface.rst:134
 msgid "The back end comes in a light and a dark version. Each user chooses their own:"
 msgstr "Interfața de lucru există într-o versiune luminoasă și una întunecată. Fiecare utilizator o alege pe a sa:"
 
-#: ../../content/applications/general/backend_interface.rst:109
+#: ../../content/applications/general/backend_interface.rst:136
 msgid "click the color scheme button in the top bar (its tooltip reads :guilabel:`Switch to dark mode`) to switch to the dark version, and the same button (:guilabel:`Switch to light mode`) to return to the light one. The page reloads to apply the change;"
 msgstr "faceți clic pe butonul schemei de culori din bara de sus (descrierea sa este :guilabel:`Comută la modul întunecat`) pentru a trece la versiunea întunecată și pe același buton (:guilabel:`Comută la modul luminos`) pentru a reveni la cea luminoasă. Pagina se reîncarcă pentru a aplica schimbarea;"
 
-#: ../../content/applications/general/backend_interface.rst:112
+#: ../../content/applications/general/backend_interface.rst:139
 msgid "or click the profile avatar, select :guilabel:`Preferences`, and set the :guilabel:`Color Scheme` field to :guilabel:`Light`, :guilabel:`Dark`, or :guilabel:`System`. With :guilabel:`System`, the back end follows the light or dark setting of the operating system or the browser."
 msgstr "sau faceți clic pe avatarul profilului, selectați :guilabel:`Preferințe` și setați câmpul :guilabel:`Schemă de culori` la :guilabel:`Luminos`, :guilabel:`Întunecat` sau :guilabel:`Sistem`. Cu :guilabel:`Sistem`, interfața urmează setarea luminoasă sau întunecată a sistemului de operare sau a browserului."
-
-#: ../../content/applications/general/backend_interface.rst:116
-msgid "The choice is stored on the user, so it follows them from one computer to the other. On a new database, the dark version is the default for every user; on a database that already existed before the theme was installed or updated, the users keep the light version until they change it. New users get the default of their database."
-msgstr "Alegerea este memorată la nivelul utilizatorului, deci îl urmează de la un calculator la altul. Într-o bază de date nouă, versiunea întunecată este cea implicită pentru toți utilizatorii; într-o bază de date care exista înainte de instalarea sau actualizarea temei, utilizatorii păstrează versiunea luminoasă până o schimbă. Utilizatorii noi primesc valoarea implicită a bazei de date."
-
-#: ../../content/applications/general/backend_interface.rst:121
-msgid "The dark version also covers the dashboards and spreadsheets, the manual reconciliation tools, the bill of materials selector, the knowledge editor, the tooltips and the calendar colors. The body of an email template is displayed on a light \"paper\", so that the text and the colors of the message stay readable, as the recipient will see them."
-msgstr "Versiunea întunecată acoperă și tablourile de bord și foile de calcul, instrumentele de reconciliere manuală, selectorul listei de materiale, editorul de cunoștințe, sfaturile text și culorile calendarului. Corpul unui șablon de e-mail este afișat pe o „hârtie” luminoasă, astfel încât textul și culorile mesajului rămân lizibile, așa cum le va vedea destinatarul."
-
-#: ../../content/applications/general/backend_interface.rst:127
-msgid "The theme only styles the back end (the web client opened at :guilabel:`/odoo`). The website, the customer portal, the login page and the PDF reports always keep their own, light appearance, and are not affected by the theme colors nor by the color scheme."
-msgstr "Tema stilizează doar interfața de lucru (clientul web deschis la :guilabel:`/odoo`). Site-ul web, portalul clienților, pagina de autentificare și rapoartele PDF își păstrează întotdeauna aspectul propriu, luminos, și nu sunt afectate de culorile temei sau de schema de culori."
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:283
 msgid "When an automatic fetch fails (e.g., because of a wrong password, an expired OAuth token or an unreachable server), the failure is kept on the server, and the other servers are fetched as usual:"
@@ -9561,6 +9521,188 @@ msgstr ":guilabel:`Anulează` anulează o lucrare aflată încă în așteptare;
 #: ../../content/applications/general/printnode.rst:209
 msgid ":guilabel:`Open Document` opens the record the report was printed from."
 msgstr ":guilabel:`Deschide documentul` deschide înregistrarea din care a fost tipărit raportul."
+
+#: ../../content/applications/general/backend_interface.rst:18
+msgid "The theme is installed automatically on every new database. On an existing database, go to :menuselection:`Settings --> eYssen ERP`, and, in the :guilabel:`General Modules` section, enable :guilabel:`eYssen ERP Backend Theme`. The theme installs along with it the :ref:`dialog size <backend-interface/dialog-size>` and :ref:`column width <backend-interface/column-width>` modules described below, the :doc:`chatter position <../productivity/discuss/chatter>` preference (`muk_web_chatter`), and the calculator (`odoo_calculator_tool`)."
+msgstr "Tema se instalează automat pe fiecare bază de date nouă. Pe o bază de date existentă, accesați :menuselection:`Setări --> eYssen ERP` și, în secțiunea :guilabel:`Module generale`, activați :guilabel:`Temă backend eYssen ERP`. Odată cu tema se instalează modulele pentru :ref:`dimensiunea ferestrelor de dialog <backend-interface/dialog-size>` și :ref:`lățimea coloanelor <backend-interface/column-width>` descrise mai jos, preferința privind :doc:`poziția chatter-ului <../productivity/discuss/chatter>` (`muk_web_chatter`) și calculatorul (`odoo_calculator_tool`)."
+
+#: ../../content/applications/general/backend_interface.rst:28
+msgid "Click the home menu icon (the colorful grid of squares), in the top-left corner, or press :kbd:`Alt` + :kbd:`H`, to open the home menu: a panel showing the icon and the name of every application the user has access to. Click an application to open it, or click outside the icons to close the panel."
+msgstr "Faceți clic pe pictograma meniului principal (grila de pătrate colorate), din colțul din stânga sus, sau apăsați :kbd:`Alt` + :kbd:`H`, pentru a deschide meniul principal: un panou care afișează pictograma și numele fiecărei aplicații la care utilizatorul are acces. Faceți clic pe o aplicație pentru a o deschide sau faceți clic în afara pictogramelor pentru a închide panoul."
+
+#: ../../content/applications/general/backend_interface.rst:32
+msgid "A search field is displayed at the top of the home menu and is ready for typing as soon as the menu opens: start typing, wherever the cursor is, to list, live, the matching applications and the menu items of all applications (with their path, e.g., *Sales / Orders / Quotations*). Use the :kbd:`Up` and :kbd:`Down` arrow keys to move through the results, and press :kbd:`Enter` to open the highlighted one. The first press of :kbd:`Esc` clears the search, the next one closes the home menu."
+msgstr "În partea de sus a meniului principal este afișat un câmp de căutare, gata de scris imediat ce se deschide meniul: începeți să tastați, oriunde s-ar afla cursorul, pentru a lista în timp real aplicațiile și elementele de meniu ale tuturor aplicațiilor care se potrivesc (cu calea lor, de ex. *Sales / Orders / Quotations*). Folosiți tastele săgeți :kbd:`Sus` și :kbd:`Jos` pentru a parcurge rezultatele și apăsați :kbd:`Enter` pentru a deschide rezultatul evidențiat. Prima apăsare a tastei :kbd:`Esc` șterge căutarea, următoarea închide meniul principal."
+
+#: ../../content/applications/general/backend_interface.rst:45
+msgid "The eYssen logo is displayed in the middle of the navigation bar. It disappears when the menus of the current application or the icons on the right of the bar need the room."
+msgstr "Sigla eYssen este afișată în mijlocul barei de navigare. Dispare atunci când meniurile aplicației curente sau pictogramele din dreapta barei au nevoie de spațiu."
+
+#: ../../content/applications/general/backend_interface.rst:63
+msgid ":guilabel:`Left Large`: a wide vertical bar on the left, with the icon and the name of each application, and the company's apps bar image at the bottom;"
+msgstr ":guilabel:`Stânga mare`: o bară verticală lată în stânga, cu pictograma și numele fiecărei aplicații, și imaginea barei de aplicații a companiei în partea de jos;"
+
+#: ../../content/applications/general/backend_interface.rst:65
+msgid ":guilabel:`Right Small` and :guilabel:`Right Large`: the same two bars, on the right of the screen;"
+msgstr ":guilabel:`Dreapta mic` și :guilabel:`Dreapta mare`: aceleași două bare, în dreapta ecranului;"
+
+#: ../../content/applications/general/backend_interface.rst:72
+msgid "If the :guilabel:`Bottom Dock` is wider than the window, it is replaced by a single button (the grid of squares) in the bottom corner, which opens the home menu."
+msgstr "Dacă :guilabel:`Dock jos` este mai lat decât fereastra, este înlocuit cu un singur buton (grila de pătrate) în colțul de jos, care deschide meniul principal."
+
+#: ../../content/applications/general/backend_interface.rst:74
+msgid "On tablets, the large bars shrink to the icons. On mobile phones, the large bars and the dock are hidden, and the applications are reached with the home menu button of the navigation bar."
+msgstr "Pe tablete, barele mari se reduc la pictograme. Pe telefoanele mobile, barele mari și dock-ul sunt ascunse, iar aplicațiile se accesează cu butonul meniului principal din bara de navigare."
+
+#: ../../content/applications/general/backend_interface.rst:76
+msgid "The apps bar is not displayed around the website when it is opened for preview or edition."
+msgstr "Bara de aplicații nu este afișată în jurul site-ului web atunci când acesta este deschis pentru previzualizare sau editare."
+
+#: ../../content/applications/general/backend_interface.rst:99
+msgid ":guilabel:`Backend Theme Appearance`: upload the :guilabel:`Appsbar Image`, displayed at the bottom of the apps bar in the :guilabel:`Left Large` and :guilabel:`Right Large` positions. The setting is company-specific; when the theme is installed, the image and the :guilabel:`Favicon` of each company are initialized with the eYssen default images."
+msgstr ":guilabel:`Backend Theme Appearance`: încărcați :guilabel:`Imagine bară de aplicații`, afișată în partea de jos a barei de aplicații în pozițiile :guilabel:`Stânga mare` și :guilabel:`Dreapta mare`. Setarea este specifică fiecărei companii; la instalarea temei, imaginea și :guilabel:`Favicon` ale fiecărei companii sunt inițializate cu imaginile implicite eYssen."
+
+#: ../../content/applications/general/backend_interface.rst:103
+msgid ":guilabel:`Backend ThemeColors`: pick the :guilabel:`Brand`, :guilabel:`Primary`, :guilabel:`Success`, :guilabel:`Info`, :guilabel:`Warning`, and :guilabel:`Danger` colors. The brand color replaces the standard Odoo brand color (e.g., in the navigation bar), the primary color is used for the main buttons and the links, and the four others for the corresponding badges, alerts, and buttons. By default, the brand color is a dark ink color (`#111827`) and the primary color is a deep blue (`#093f7d`); databases that were using the former red primary color switched to the blue one, unless the color had been customized."
+msgstr ":guilabel:`Backend ThemeColors`: alegeți culorile :guilabel:`Marcă`, :guilabel:`Primar`, :guilabel:`Succes`, :guilabel:`Informații`, :guilabel:`Avertizare` și :guilabel:`Periculos`. Culoarea mărcii înlocuiește culoarea standard Odoo a mărcii (de ex., în bara de navigare), culoarea primară este folosită pentru butoanele principale și linkuri, iar celelalte patru pentru insignele, alertele și butoanele corespunzătoare. În mod implicit, culoarea mărcii este o culoare închisă, de cerneală (`#111827`), iar culoarea primară este un albastru intens (`#093f7d`); bazele de date care foloseau fosta culoare primară roșie au trecut la albastru, cu excepția cazului în care culoarea fusese personalizată."
+
+#: ../../content/applications/general/backend_interface.rst:118
+msgid "On a new database, the colors of the email layout (:guilabel:`Document Layout`) are also set to the theme: ink for the header, deep blue for the buttons. They can be changed afterwards in the same settings."
+msgstr "Pe o bază de date nouă, culorile machetei e-mailurilor (:guilabel:`Aspect document`) sunt de asemenea setate conform temei: culoarea cernelii pentru antet și albastru intens pentru butoane. Ele pot fi modificate ulterior în aceleași setări."
+
+#: ../../content/applications/general/backend_interface.rst:143
+msgid "The choice is stored on the user, so it follows them from one computer to the other. When the theme is installed on a database, the dark version is set for all the existing users and becomes the default for the new users. On a database where the theme was already running before the dark version became the default, the users keep the light version until they change it, and so do the new users."
+msgstr "Alegerea este memorată la nivelul utilizatorului, deci îl urmează de la un calculator la altul. Când tema este instalată pe o bază de date, versiunea întunecată este aplicată tuturor utilizatorilor existenți și devine cea implicită pentru utilizatorii noi. Pe o bază de date în care tema funcționa deja înainte ca versiunea întunecată să devină cea implicită, utilizatorii păstrează versiunea luminoasă până o schimbă, la fel și utilizatorii noi."
+
+#: ../../content/applications/general/backend_interface.rst:148
+msgid "The dark version also covers the dashboards and spreadsheets, the manual reconciliation tools, the bill of materials selector, the knowledge editor, the pop-ups of the HTML editor (command menu, table picker, link pop-up), the tooltips and the calendar colors. The body of an email template is displayed on a light \"paper\", so that the text and the colors of the message stay readable, as the recipient will see them."
+msgstr "Versiunea întunecată acoperă și tablourile de bord și foile de calcul, instrumentele de reconciliere manuală, selectorul listei de materiale, editorul de cunoștințe, ferestrele pop-up ale editorului HTML (meniul de comenzi, selectorul de tabele, fereastra de link), descrierile de tip tooltip și culorile calendarului. Corpul unui șablon de e-mail este afișat pe o „hârtie” luminoasă, astfel încât textul și culorile mesajului să rămână lizibile, așa cum le va vedea destinatarul."
+
+#: ../../content/applications/general/backend_interface.rst:155
+msgid "The theme only styles the back end (the web client opened at :guilabel:`/odoo`). The website, the customer portal and the PDF reports always keep their own, light appearance, and are not affected by the theme colors nor by the color scheme. The :ref:`login page and the database manager <backend-interface/login>` have their own dark design."
+msgstr "Tema stilizează doar interfața de lucru (clientul web deschis la :guilabel:`/odoo`). Site-ul web, portalul clienților și rapoartele PDF își păstrează întotdeauna aspectul propriu, luminos, și nu sunt afectate de culorile temei sau de schema de culori. :ref:`Pagina de autentificare și managerul de baze de date <backend-interface/login>` au propriul design întunecat."
+
+#: ../../content/applications/general/backend_interface.rst:171
+msgid "Login page and database manager"
+msgstr "Pagina de autentificare și managerul de baze de date"
+
+#: ../../content/applications/general/backend_interface.rst:173
+msgid "The login page and the database manager (the screen listing the databases of the server, with the buttons to create, duplicate, back up, restore, and delete a database) use a dark design with the eYssen logo, whatever the color scheme chosen by the users. On a database with the website, the login page is the one of the website and keeps the design of the website."
+msgstr "Pagina de autentificare și managerul de baze de date (ecranul care listează bazele de date ale serverului, cu butoanele pentru crearea, duplicarea, salvarea, restaurarea și ștergerea unei baze de date) folosesc un design întunecat cu sigla eYssen, indiferent de schema de culori aleasă de utilizatori. Pe o bază de date cu site web, pagina de autentificare este cea a site-ului web și păstrează designul site-ului web."
+
+#: ../../content/applications/general/eyssen_erp_settings.rst:688
+msgid "The checkbox of an application or feature whose module is **not part of eYssen ERP** (or cannot be installed) is hidden. If the option was its only field, the whole setting disappears; if every setting of a block is hidden, the block title disappears too. If every setting of an application is hidden, the application does not appear in the left-hand list of the :guilabel:`Settings` page at all; when a link opens the page on an application that is not displayed, the first application of the list is shown instead."
+msgstr "Caseta de selectare a unei aplicații sau funcții al cărei modul **nu face parte din eYssen ERP** (sau nu poate fi instalat) este ascunsă. Dacă opțiunea era singurul câmp al setării, întreaga setare dispare; dacă toate setările unui bloc sunt ascunse, dispare și titlul blocului. Dacă toate setările unei aplicații sunt ascunse, aplicația nu apare deloc în lista din stânga a paginii :guilabel:`Setări`; atunci când un link deschide pagina pe o aplicație care nu este afișată, se afișează în schimb prima aplicație din listă."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:311
+msgid "Attachment object storage (server-wide)"
+msgstr "Stocarea de obiecte pentru atașamente (la nivel de server)"
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:313
+msgid "The *Attachment Object Storage* module stores **all** the attachment files of a database in an S3-compatible bucket (for example, OCI Object Storage, Amazon S3, or MinIO), whatever the application, instead of the cloud storage providers above. It is meant for installations where the server has no durable file storage, so that a server restart cannot lose any file. It has no menu or setting in the database: it is configured by the system administrator or the hosting provider in the configuration file of the server, and, without that configuration, the module changes nothing."
+msgstr "Modulul *Attachment Object Storage* stochează **toate** fișierele atașate ale unei baze de date într-un bucket compatibil S3 (de exemplu, OCI Object Storage, Amazon S3 sau MinIO), indiferent de aplicație, în locul furnizorilor de stocare în cloud de mai sus. Este destinat instalărilor în care serverul nu are stocare durabilă a fișierelor, astfel încât o repornire a serverului să nu poată pierde niciun fișier. Nu are meniu sau setare în baza de date: este configurat de administratorul de sistem sau de furnizorul de găzduire în fișierul de configurare al serverului și, fără această configurare, modulul nu modifică nimic."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:320
+msgid "The files are stored in the bucket under the name of the database. The local file storage of the server stays in use as a cache: the files are written to both places, and read from the bucket when they are not in the cache. A file that is no longer used by any attachment is deleted from the bucket by the regular cleaning of the attachments, one hour after it was marked."
+msgstr "Fișierele sunt stocate în bucket sub numele bazei de date. Stocarea locală de fișiere a serverului rămâne în uz ca memorie cache: fișierele sunt scrise în ambele locuri și citite din bucket atunci când nu se află în cache. Un fișier care nu mai este folosit de niciun atașament este șters din bucket prin curățarea periodică a atașamentelor, la o oră după ce a fost marcat."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:325
+msgid "The following options are set in the configuration file of the server (`odoo.conf`):"
+msgstr "Următoarele opțiuni se setează în fișierul de configurare al serverului (`odoo.conf`):"
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:333
+msgid "`object_storage_endpoint`, `object_storage_bucket`"
+msgstr "`object_storage_endpoint`, `object_storage_bucket`"
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:334
+msgid "The address of the S3-compatible service and the name of the bucket. Both are required to enable the storage."
+msgstr "Adresa serviciului compatibil S3 și numele bucket-ului. Ambele sunt obligatorii pentru activarea stocării."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:336
+msgid "`object_storage_region`"
+msgstr "`object_storage_region`"
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:337
+msgid "The region of the bucket (`eu-frankfurt-1` if empty)."
+msgstr "Regiunea bucket-ului (`eu-frankfurt-1` dacă este goală)."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:338
+msgid "`object_storage_access_key_id`, `object_storage_secret_access_key`"
+msgstr "`object_storage_access_key_id`, `object_storage_secret_access_key`"
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:339
+msgid "The credentials used to access the bucket."
+msgstr "Datele de autentificare folosite pentru accesarea bucket-ului."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:340
+msgid "`object_storage_db_max_size`"
+msgstr "`object_storage_db_max_size`"
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:341
+msgid "Optional. The files up to this size, in bytes, stay in the database instead of the bucket, so that a new server does not have to fetch them. `0` (default) disables the option."
+msgstr "Opțional. Fișierele de până la această dimensiune, în octeți, rămân în baza de date în loc de bucket, astfel încât un server nou să nu trebuiască să le descarce. `0` (implicit) dezactivează opțiunea."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:343
+msgid "`object_storage_db_exclude_mimetypes`"
+msgstr "`object_storage_db_exclude_mimetypes`"
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:344
+msgid "Optional. The file types (patterns separated by commas, e.g., `image/*,application/pdf`) that always go to the bucket, even when they are small enough to stay in the database."
+msgstr "Opțional. Tipurile de fișiere (modele separate prin virgulă, de ex. `image/*,application/pdf`) care merg întotdeauna în bucket, chiar și atunci când sunt suficient de mici pentru a rămâne în baza de date."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:346
+msgid "`object_storage_db_assets`"
+msgstr "`object_storage_db_assets`"
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:347
+msgid "Optional. When set to `True`, the generated style sheets and scripts of the interface stay in the database, and do not need a round trip to the bucket at each page load."
+msgstr "Opțional. Când este setat la `True`, foile de stil și scripturile generate ale interfeței rămân în baza de date și nu necesită un drum către bucket la fiecare încărcare de pagină."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:351
+msgid "After a change of the size or file type options, the existing attachments stay where they are until the system administrator moves them with the rebalance function of the module (run from the server shell, in batches that can be interrupted and run again)."
+msgstr "După o modificare a opțiunilor de dimensiune sau de tip de fișier, atașamentele existente rămân unde sunt până când administratorul de sistem le mută cu funcția de reechilibrare a modulului (rulată din consola serverului, în loturi care pot fi întrerupte și rulate din nou)."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:354
+msgid "The module cannot be uninstalled while the object storage is configured, as the attachment files of the database are in the bucket: an error message says so."
+msgstr "Modulul nu poate fi dezinstalat cât timp stocarea de obiecte este configurată, deoarece fișierele atașate ale bazei de date se află în bucket: un mesaj de eroare o indică."
+
+#: ../../content/applications/general/integrations/cloud_storage.rst:356
+msgid "The standard backup of a database from the database manager copies the local file storage, which may be only a partial cache. The module provides a backup function that writes the usual backup archive (database dump and file storage) with the files read from the bucket; the archive can be restored in the standard way. The function reads the database through a read-only connection, so it can be run against a standby database server."
+msgstr "Copia de rezervă standard a unei baze de date din managerul de baze de date copiază stocarea locală de fișiere, care poate fi doar o memorie cache parțială. Modulul oferă o funcție de copie de rezervă care scrie arhiva obișnuită (exportul bazei de date și stocarea de fișiere) cu fișierele citite din bucket; arhiva poate fi restaurată în modul standard. Funcția citește baza de date printr-o conexiune doar în citire, deci poate fi rulată pe un server de baze de date în așteptare (standby)."
+
+#: ../../content/applications/general/users/access_rights.rst:67
+msgid "Every internal user automatically receives the lowest access level of some apps, so that they can work with their own records without any action from the administrator: :guilabel:`User` in :guilabel:`Activities`, :guilabel:`eYssen Sign User` in :guilabel:`eYssen Sign`, :guilabel:`User` in :guilabel:`Appointments`, and :guilabel:`AI: User` in :guilabel:`AI`. Users who belong to the :guilabel:`Settings` administration group also receive :guilabel:`AI: Administrator`. The higher levels (supervisor and manager of the activities, manager of the signatures and of the appointments) remain manual, and portal users never receive these groups."
+msgstr "Fiecare utilizator intern primește automat cel mai scăzut nivel de acces al unor aplicații, pentru a putea lucra cu propriile înregistrări fără nicio acțiune din partea administratorului: :guilabel:`Utilizator` în :guilabel:`Activități`, :guilabel:`Utilizator eYssen Sign` în :guilabel:`eYssen Sign`, :guilabel:`Utilizator` în :guilabel:`Întâlniri` și :guilabel:`AI: Utilizator` în :guilabel:`AI`. Utilizatorii care aparțin grupului de administrare :guilabel:`Setări` primesc, de asemenea, :guilabel:`AI: Administrator`. Nivelurile superioare (supervizor și manager al activităților, manager al semnăturilor și al întâlnirilor) rămân manuale, iar utilizatorii de portal nu primesc niciodată aceste grupuri."
+
+#~ msgid "To install the theme, go to :menuselection:`Settings --> eYssen ERP`, and, in the :guilabel:`General Modules` section, enable :guilabel:`eYssen ERP Backend Theme`. The theme installs along with it the :ref:`dialog size <backend-interface/dialog-size>` and :ref:`column width <backend-interface/column-width>` modules described below, the :doc:`chatter position <../productivity/discuss/chatter>` preference (`muk_web_chatter`), and the calculator (`odoo_calculator_tool`)."
+#~ msgstr "Pentru a instala tema, accesați :menuselection:`Setări --> eYssen ERP` și, în secțiunea :guilabel:`Module generale`, activați :guilabel:`Temă backend eYssen ERP`. Odată cu tema se instalează modulele pentru :ref:`dimensiunea ferestrelor de dialog <backend-interface/dialog-size>` și :ref:`lățimea coloanelor <backend-interface/column-width>` descrise mai jos, preferința privind :doc:`poziția chatter-ului <../productivity/discuss/chatter>` (`muk_web_chatter`) și calculatorul (`odoo_calculator_tool`)."
+
+#~ msgid "Click the :icon:`oi-apps` (:guilabel:`Home Menu`) icon, in the top-left corner, to open the home menu: a full-screen panel showing the icon and the name of every application the user has access to. Click an application to open it, or click outside the icons to close the panel."
+#~ msgstr "Faceți clic pe pictograma :icon:`oi-apps` (:guilabel:`Meniu principal`), din colțul din stânga sus, pentru a deschide meniul principal: un panou pe tot ecranul care afișează pictograma și numele fiecărei aplicații la care utilizatorul are acces. Faceți clic pe o aplicație pentru a o deschide sau faceți clic în afara pictogramelor pentru a închide panoul."
+
+#~ msgid "While the home menu is open, start typing to search: the command palette opens in menu search mode (`/`), and lists the matching menu items of all applications."
+#~ msgstr "Cât timp meniul principal este deschis, începeți să tastați pentru a căuta: paleta de comenzi se deschide în modul de căutare în meniuri (`/`) și listează elementele de meniu corespunzătoare din toate aplicațiile."
+
+#~ msgid ":guilabel:`Left Large`: a wide vertical bar on the left, with the icon and the name of each application, and the company's apps bar image at the bottom. On tablets, the bar shrinks to the icons; on mobile phones, it is hidden;"
+#~ msgstr ":guilabel:`Stânga mare`: o bară verticală lată în stânga, cu pictograma și numele fiecărei aplicații, precum și imaginea barei de aplicații a companiei în partea de jos. Pe tablete, bara se reduce la pictograme; pe telefoanele mobile, este ascunsă;"
+
+#~ msgid ":guilabel:`Backend Theme Appearance`: upload the :guilabel:`Appsbar Image`, displayed at the bottom of the apps bar in the :guilabel:`Left Large` position. The setting is company-specific; when the module is installed, the image of each company is initialized with a default image."
+#~ msgstr ":guilabel:`Aspect temă backend`: încărcați :guilabel:`Imagine bară de aplicații`, afișată în partea de jos a barei de aplicații în poziția :guilabel:`Stânga mare`. Setarea este specifică companiei; la instalarea modulului, imaginea fiecărei companii este inițializată cu o imagine implicită."
+
+#~ msgid ":guilabel:`Backend ThemeColors`: pick the :guilabel:`Brand`, :guilabel:`Primary`, :guilabel:`Success`, :guilabel:`Info`, :guilabel:`Warning`, and :guilabel:`Danger` colors. The brand color replaces the standard Odoo brand color (e.g., in the navigation bar), the primary color is used for the main buttons and the links, and the four others for the corresponding badges, alerts, and buttons."
+#~ msgstr ":guilabel:`Culori temă backend`: alegeți culorile :guilabel:`Marcă`, :guilabel:`Primar`, :guilabel:`Succes`, :guilabel:`Informații`, :guilabel:`Avertizare` și :guilabel:`Periculos`. Culoarea mărcii înlocuiește culoarea standard a mărcii Odoo (de ex. în bara de navigare), culoarea primară este utilizată pentru butoanele principale și linkuri, iar celelalte patru pentru insignele, alertele și butoanele corespunzătoare."
+
+#~ msgid "The checkbox of an application or feature whose module is **not part of eYssen ERP** (or cannot be installed) is hidden. If the option was its only field, the whole setting disappears; if every setting of a block is hidden, the block title disappears too."
+#~ msgstr "Caseta de selectare a unei aplicații sau funcționalități al cărei modul **nu face parte din eYssen ERP** (sau nu poate fi instalat) este ascunsă. Dacă opțiunea era singurul ei câmp, întreaga setare dispare; dacă toate setările unui bloc sunt ascunse, dispare și titlul blocului."
+
+#~ msgid "The choice is stored on the user, so it follows them from one computer to the other. On a new database, the dark version is the default for every user; on a database that already existed before the theme was installed or updated, the users keep the light version until they change it. New users get the default of their database."
+#~ msgstr "Alegerea este memorată la nivelul utilizatorului, deci îl urmează de la un calculator la altul. Într-o bază de date nouă, versiunea întunecată este cea implicită pentru toți utilizatorii; într-o bază de date care exista înainte de instalarea sau actualizarea temei, utilizatorii păstrează versiunea luminoasă până o schimbă. Utilizatorii noi primesc valoarea implicită a bazei de date."
+
+#~ msgid "The dark version also covers the dashboards and spreadsheets, the manual reconciliation tools, the bill of materials selector, the knowledge editor, the tooltips and the calendar colors. The body of an email template is displayed on a light \"paper\", so that the text and the colors of the message stay readable, as the recipient will see them."
+#~ msgstr "Versiunea întunecată acoperă și tablourile de bord și foile de calcul, instrumentele de reconciliere manuală, selectorul listei de materiale, editorul de cunoștințe, sfaturile text și culorile calendarului. Corpul unui șablon de e-mail este afișat pe o „hârtie” luminoasă, astfel încât textul și culorile mesajului rămân lizibile, așa cum le va vedea destinatarul."
+
+#~ msgid "The theme only styles the back end (the web client opened at :guilabel:`/odoo`). The website, the customer portal, the login page and the PDF reports always keep their own, light appearance, and are not affected by the theme colors nor by the color scheme."
+#~ msgstr "Tema stilizează doar interfața de lucru (clientul web deschis la :guilabel:`/odoo`). Site-ul web, portalul clienților, pagina de autentificare și rapoartele PDF își păstrează întotdeauna aspectul propriu, luminos, și nu sunt afectate de culorile temei sau de schema de culori."
 
 #~ msgid ":ref:`Install <general/install>`, :ref:`upgrade <general/upgrade>` and :ref:`uninstall <general/uninstall>` any needed apps and modules from the :menuselection:`Apps` dashboard."
 #~ msgstr ":ref:`Instalați <general/install>`, :ref:`actualizați <general/upgrade>` și :ref:`dezinstalați <general/uninstall>` orice aplicații și module necesare din tabloul de bord :menuselection:`Aplicații`."

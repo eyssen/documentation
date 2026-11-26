@@ -128,3 +128,21 @@ On that page, the visitor can also:
 
 When there is nothing to pay — the amount is zero, or a pass or a code covers it in full — the
 payment step is skipped and the booking is confirmed directly.
+
+.. _website/appointments/tracking:
+
+Tracking bookings
+=================
+
+With appointment tracking installed, the booking
+page sends an `appointment_booked` event to Google Analytics 4 when the confirmation of a booking is
+shown to the visitor. The event contains the appointment type, the language of the page, and the
+status (*confirmed*, or *requested* when the booking needs approval). It contains no personal data.
+
+The event is not sent when a visitor joins the waitlist or reschedules an existing booking. It is
+only sent when the Google tag is loaded on the page; whether Google may store it depends on the
+consent of the visitor (see :doc:`/applications/websites/google/consent_mode`).
+
+Appointment tracking does not create CRM leads for bookings. On the booking form, sales users see the
+:guilabel:`Related Lead` of bookings that have one, for example when the appointment type creates
+leads (see :doc:`/applications/productivity/appointments/create-opps`).

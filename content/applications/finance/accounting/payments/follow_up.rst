@@ -303,6 +303,22 @@ invoices covered, and a note. Log entries cannot be edited or deleted.
    :module: account_payment_followup
    :notes: English UI, light theme, 1440px width, crop tightly to the relevant panel.
 
+.. _accounting/follow_up/replies:
+
+Customer replies to a reminder
+------------------------------
+
+The reminder email is posted on the customer, so the customer's answer arrives in the chatter of
+the contact. To keep the answer next to the invoices it is about, an incoming email reply to a
+reminder email is also copied, as an internal note, onto **each invoice listed in that reminder**,
+also when one reminder covered several invoices. The note starts with *Reply to the payment
+reminder sent on* and the date of the reminder, followed by the text and the attachments of the
+reply.
+
+Only real incoming emails are copied: a note typed on the contact stays on the contact, and replies
+to a reminder sent by SMS, letter or activity are not copied. A reply to a reply is also copied to
+the invoices of the original reminder.
+
 .. _accounting/follow_up/payment_warning:
 
 Payment risk banner on invoices

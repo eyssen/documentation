@@ -1213,7 +1213,7 @@ msgstr "Mező"
 msgid "Purpose"
 msgstr "Cél"
 
-#: ../../content/applications/productivity/ai/agents.rst:48 ../../content/applications/productivity/ai/skills_and_memory.rst:19
+#: ../../content/applications/productivity/ai/agents.rst:48 ../../content/applications/productivity/ai/skills_and_memory.rst:19 ../../content/applications/productivity/spreadsheets.rst:113
 msgid ":guilabel:`Name`"
 msgstr ":guilabel:`Név`"
 
@@ -2017,11 +2017,11 @@ msgstr ":guilabel:`Beállítási asszisztens indítása` – csevegést nyit meg
 msgid "Abuse guardrails"
 msgstr "Visszaélés elleni korlátok"
 
-#: ../../content/applications/productivity/ai/competitor_prices.rst:38 ../../content/applications/productivity/ai/configuration.rst:26 ../../content/applications/productivity/ai/configuration.rst:41
+#: ../../content/applications/productivity/ai/competitor_prices.rst:38 ../../content/applications/productivity/ai/configuration.rst:26 ../../content/applications/productivity/ai/configuration.rst:41 ../../content/applications/productivity/ai/configuration.rst:159
 msgid "Setting"
 msgstr "Beállítás"
 
-#: ../../content/applications/productivity/ai/competitor_prices.rst:39 ../../content/applications/productivity/ai/competitor_prices.rst:136 ../../content/applications/productivity/ai/configuration.rst:26 ../../content/applications/productivity/ai/configuration.rst:41
+#: ../../content/applications/productivity/ai/competitor_prices.rst:39 ../../content/applications/productivity/ai/competitor_prices.rst:136 ../../content/applications/productivity/ai/configuration.rst:26 ../../content/applications/productivity/ai/configuration.rst:41 ../../content/applications/productivity/ai/configuration.rst:159
 msgid "Meaning"
 msgstr "Jelentés"
 
@@ -2105,339 +2105,335 @@ msgstr ":guilabel:`AI írási mód`"
 msgid "**Interactive chat only** — auto / confirm / hybrid. Agent runs use each task's own :guilabel:`Write Mode` instead (default confirm). See :doc:`using_the_assistant` and :ref:`ai/agents/task-write-mode`."
 msgstr "**Csak interaktív chat** — auto / confirm / hybrid. Az ügynök-futtatások ehelyett minden feladat saját :guilabel:`Write Mode` beállítását használják (alap: confirm). Lásd :doc:`using_the_assistant` és :ref:`ai/agents/task-write-mode`."
 
-#: ../../content/applications/productivity/ai/configuration.rst:67
+#: ../../content/applications/productivity/ai/configuration.rst:72
 msgid ":guilabel:`Chat write-proposal lifetime (minutes)`"
 msgstr ":guilabel:`Csevegés írási javaslat élettartama (perc)`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:67
+#: ../../content/applications/productivity/ai/configuration.rst:72
 msgid "Minutes until a chat proposal expires; 0 = never."
 msgstr "Percek, amíg a csevegési javaslat lejár; 0 = soha."
 
-#: ../../content/applications/productivity/ai/configuration.rst:70
+#: ../../content/applications/productivity/ai/configuration.rst:75
 msgid ":guilabel:`Agent write-proposal lifetime (minutes)`"
 msgstr ":guilabel:`Ügynök írási javaslat élettartama (perc)`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:70
+#: ../../content/applications/productivity/ai/configuration.rst:75
 msgid "Minutes until an agent proposal expires (default 1440); 0 = never."
 msgstr "Percek az ügynökajánlat lejártáig (alapértelmezett 1440); 0 = soha."
 
-#: ../../content/applications/productivity/ai/configuration.rst:75
+#: ../../content/applications/productivity/ai/configuration.rst:80
 msgid "Logging"
 msgstr "Naplózás"
 
-#: ../../content/applications/productivity/ai/configuration.rst:77
+#: ../../content/applications/productivity/ai/configuration.rst:82
 msgid ":guilabel:`Ai Log Level` — *Metadata only* (default, recommended) or *Full payload* (stores message/tool content; high sensitivity)."
 msgstr ":guilabel:`AI napló szint` — *Csak metaadat* (alapértelmezett, ajánlott) vagy *Teljes payload* (üzenet- és eszköztartalmat tárol; magas érzékenység)."
 
-#: ../../content/applications/productivity/ai/configuration.rst:79
+#: ../../content/applications/productivity/ai/configuration.rst:84
 msgid ":guilabel:`Run Step Retention (Days)` — purge horizon for ``ai.agent.run.step`` journal rows (default 90; 0 disables). Does **not** auto-purge ``ai.log`` or run headers."
 msgstr ":guilabel:`Futtatási lépések megőrzési ideje (nap)` — az ``ai.agent.run.step`` naplósorok tisztítási horizontja (alapértelmezés 90; a 0 kikapcsolja). Az ``ai.log`` bejegyzéseket és a futásfejléceket **nem** törli automatikusan."
 
-#: ../../content/applications/productivity/ai/configuration.rst:84
+#: ../../content/applications/productivity/ai/configuration.rst:89
 msgid "Model"
 msgstr "Modell"
 
-#: ../../content/applications/productivity/ai/configuration.rst:86
+#: ../../content/applications/productivity/ai/configuration.rst:91
 msgid ":guilabel:`AI Model` — the model used by the interactive assistant. Its provider is used automatically."
 msgstr ":guilabel:`AI modell` — az interaktív asszisztens által használt modell. A szolgáltató automatikusan használatos."
 
-#: ../../content/applications/productivity/ai/configuration.rst:126
+#: ../../content/applications/productivity/ai/configuration.rst:131
 msgid "This setting covers the interactive assistant only. A per-agent completion cap is set on the agent itself (:doc:`agents`) and depends on the model record — see :ref:`ai/config/completion-caps`."
 msgstr "Ez a beállítás csak az interaktív asszisztensre vonatkozik. Az ügynökönkénti válaszhossz-korlátot magán az ügynökön kell beállítani (:doc:`agents`), és a modell rekordjától függ — lásd :ref:`ai/config/completion-caps`."
 
-#: ../../content/applications/productivity/ai/configuration.rst:131 ../../content/applications/productivity/ai/getting_started.rst:70
+#: ../../content/applications/productivity/ai/configuration.rst:136 ../../content/applications/productivity/ai/getting_started.rst:72
 msgid "Access policy defaults"
 msgstr "Hozzáférési házirend alapértelmezések"
 
-#: ../../content/applications/productivity/ai/configuration.rst:133
+#: ../../content/applications/productivity/ai/configuration.rst:138
 msgid "Applied when no more specific ``ai.access.rule`` decides:"
 msgstr "Akkor alkalmazzák, amikor nem specifikusabb ``ai.access.rule`` dönt:"
 
-#: ../../content/applications/productivity/ai/configuration.rst:135
+#: ../../content/applications/productivity/ai/configuration.rst:140
 msgid "Default **read**: Allow"
 msgstr "Alapértelmezett **read**: Engedélyezés"
 
-#: ../../content/applications/productivity/ai/configuration.rst:136
+#: ../../content/applications/productivity/ai/configuration.rst:141
 msgid "Default **create** / **write** / **delete**: Deny"
 msgstr "Alapértelmezett **create** / **write** / **delete**: Megtagadás"
 
-#: ../../content/applications/productivity/ai/configuration.rst:138
+#: ../../content/applications/productivity/ai/configuration.rst:143
 msgid "See :doc:`access_policy` for rules and groups."
 msgstr "A szabályokat és csoportokat lásd a :doc:`access_policy` oldalon."
 
-#: ../../content/applications/productivity/ai/configuration.rst:141
+#: ../../content/applications/productivity/ai/configuration.rst:146
 msgid "Runtime introspection"
 msgstr "Futásidejű introspekció"
 
-#: ../../content/applications/productivity/ai/configuration.rst:143
+#: ../../content/applications/productivity/ai/configuration.rst:148
 msgid ":guilabel:`Publish Installed Modules` — whether environment facts may include the installed module list (still subject to the user's ``ir.module.module`` ACL). Denying makes the assistant more cautious, not magically more accurate. Version, edition, company and user facts remain."
 msgstr ":guilabel:`Telepített modulok közzététele` — a környezeti tények tartalmazhatják-e a telepített modulok listáját (továbbra is a felhasználó ``ir.module.module`` ACL-jének megfelelően). A megtagadás óvatosabbá teszi az asszisztenst, nem pedig varázsütésre pontosabbá. A verzióra, a kiadásra, a cégre és a felhasználóra vonatkozó tények megmaradnak."
 
-#: ../../content/applications/productivity/ai/configuration.rst:149
+#: ../../content/applications/productivity/ai/configuration.rst:154
 msgid "Web access and files"
 msgstr "Webhozzáférés és fájlok"
 
-#: ../../content/applications/productivity/ai/configuration.rst:151
+#: ../../content/applications/productivity/ai/configuration.rst:156
 msgid "Requires the **Web access** capability to be enabled for tools to be offered."
 msgstr "A kínált eszközökhöz engedélyezni kell a **Webhozzáférés** képességet."
 
-#: ../../content/applications/productivity/ai/configuration.rst:186
+#: ../../content/applications/productivity/ai/configuration.rst:191
 msgid "System parameters and scheduled actions"
 msgstr "Rendszerparaméterek és ütemezett műveletek"
 
-#: ../../content/applications/productivity/ai/configuration.rst:188
+#: ../../content/applications/productivity/ai/configuration.rst:193
 msgid "A few platform switches have no field on the Settings page. They live in the Technical menus, which require :doc:`developer mode <../../general/developer_mode>`."
 msgstr "Néhány platformkapcsolónak nincs mezője a Beállítások oldalon. Ezek a Technikai menükben találhatók, amelyekhez :doc:`fejlesztői mód <../../general/developer_mode>` szükséges."
 
-#: ../../content/applications/productivity/ai/configuration.rst:193 ../../content/applications/productivity/ai/website/setup.rst:56
+#: ../../content/applications/productivity/ai/configuration.rst:198 ../../content/applications/productivity/ai/website/setup.rst:56
 msgid "System parameters"
 msgstr "Rendszerparaméterek"
 
-#: ../../content/applications/productivity/ai/configuration.rst:195
+#: ../../content/applications/productivity/ai/configuration.rst:200
 msgid ":menuselection:`Settings --> Technical --> Parameters --> System Parameters`"
 msgstr ":menuselection:`Beállítások --> Technikai --> Paraméterek --> Rendszerparaméterek`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:197
+#: ../../content/applications/productivity/ai/configuration.rst:202
 msgid "``ai.triage_enabled`` — global off switch for stage-1 triage, covering both the inbound check and a task's :guilabel:`Triage On Dispatch` (default ``True``). Set it to ``False`` and every instruction is executed unassessed."
 msgstr "``ai.triage_enabled`` — az 1. szintű triázs globális kikapcsolója, amely a bejövő kérések ellenőrzésére és a feladatok :guilabel:`Triázs indításkor` beállítására egyaránt kiterjed (alapértelmezés: ``True``). Ha ``False``-ra állítja, minden utasítás értékelés nélkül fut le."
 
-#: ../../content/applications/productivity/ai/configuration.rst:200
+#: ../../content/applications/productivity/ai/configuration.rst:205
 msgid "``ai.waiting_approval_ttl_minutes`` — how long a run may sit waiting for a supervisor's answer before it is failed (default ``1440``; ``0`` means never expire by age)."
 msgstr "``ai.waiting_approval_ttl_minutes`` — meddig várhat egy futás a felügyelő válaszára, mielőtt sikertelenné válik (alapértelmezés: ``1440``; a ``0`` azt jelenti, hogy az eltelt idő miatt soha nem jár le)."
 
-#: ../../content/applications/productivity/ai/configuration.rst:203
+#: ../../content/applications/productivity/ai/configuration.rst:208
 msgid "``ai.run_reaper_grace_seconds`` — how long past a task's own time limit the stuck-run reaper waits before it declares a run abandoned (default ``600``, i.e. 10 minutes). This is not a kill switch: to stop reaping altogether, deactivate the scheduled action instead."
 msgstr "``ai.run_reaper_grace_seconds`` — mennyit vár még a feladat saját időkorlátján túl az elakadt futásokat begyűjtő művelet, mielőtt egy futást elhagyottnak minősít (alapértelmezés: ``600``, azaz 10 perc). Ez nem vészleállító kapcsoló: ha egyáltalán nem szeretne begyűjtést, inkább az ütemezett műveletet kapcsolja ki."
 
-#: ../../content/applications/productivity/ai/configuration.rst:209
+#: ../../content/applications/productivity/ai/configuration.rst:214
 msgid "Scheduled actions"
 msgstr "Ütemezett műveletek"
 
-#: ../../content/applications/productivity/ai/configuration.rst:211
+#: ../../content/applications/productivity/ai/configuration.rst:216
 msgid ":menuselection:`Settings --> Technical --> Automation --> Scheduled Actions`"
 msgstr ":menuselection:`Beállítások --> Technikai --> Automatizálás --> Ütemezett műveletek`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:213
+#: ../../content/applications/productivity/ai/configuration.rst:218
 msgid "The module ships seven scheduled actions, all active after install:"
 msgstr "A modul hét ütemezett műveletet szállít, amelyek telepítés után mind aktívak:"
 
-#: ../../content/applications/productivity/ai/configuration.rst:215
+#: ../../content/applications/productivity/ai/configuration.rst:220
 msgid "**AI: Expire user bans** (hourly) — lifts the temporary bans whose end time has passed."
 msgstr "**AI: Felhasználói tiltások lejáratása** (óránként) — feloldja azokat az ideiglenes tiltásokat, amelyek lejárati ideje elmúlt."
 
-#: ../../content/applications/productivity/ai/configuration.rst:217
+#: ../../content/applications/productivity/ai/configuration.rst:222
 msgid "**AI: Expire pending writes** (every 15 minutes) — expires write proposals older than their configured lifetime. It first releases the proposals left behind by a run that has already finished, so a lifetime of ``0`` does not also disable that sweep."
 msgstr "**AI: Függőben lévő írások lejáratása** (15 percenként) — lejáratja a beállított élettartamuknál régebbi írási javaslatokat. Először a már befejeződött futások által hátrahagyott javaslatokat szabadítja fel, így a ``0`` élettartam ezt a takarítást nem kapcsolja ki."
 
-#: ../../content/applications/productivity/ai/configuration.rst:221
+#: ../../content/applications/productivity/ai/configuration.rst:226
 msgid "**AI: dispatch scheduled agent tasks** (every 5 minutes) — starts the agent tasks that are due. This is only how often the dispatcher itself wakes; each task's own interval decides its cadence, so the cron has to wake at least as often as the shortest interval configured on a task."
 msgstr "**AI: Ütemezett ügynökfeladatok indítása** (5 percenként) — elindítja az esedékes ügynökfeladatokat. Ez csak azt szabja meg, milyen gyakran ébred fel maga az indító; az ütemezést minden feladat saját intervalluma dönti el, ezért a cronnak legalább olyan gyakran kell felébrednie, mint a feladatokon beállított legrövidebb intervallum."
 
-#: ../../content/applications/productivity/ai/configuration.rst:225
+#: ../../content/applications/productivity/ai/configuration.rst:230
 msgid "**AI: drain inbound addressing requests** (every minute) — starts the runs queued when somebody addresses an agent through a Discuss message, a chatter mention, an activity or an assignment. It is deliberately more frequent than the dispatcher, because somebody is waiting for the reply."
 msgstr "**AI: drain inbound addressing requests** (percenként) — elindítja azokat a futásokat, amelyek akkor kerültek sorba, amikor valaki Discuss-üzenettel, chatter-említéssel, tevékenységgel vagy hozzárendeléssel szólított meg egy ügynököt. Szándékosan gyakoribb az indítónál, mert valaki válaszra vár."
 
-#: ../../content/applications/productivity/ai/configuration.rst:229
+#: ../../content/applications/productivity/ai/configuration.rst:234
 msgid "**AI: expire waiting-approval agent runs** (every 15 minutes) — fails the runs that have waited for a supervisor's answer longer than ``ai.waiting_approval_ttl_minutes``, and expires the proposals they were waiting on."
 msgstr "**AI: expire waiting-approval agent runs** (15 percenként) — meghiúsultnak jelöli azokat a futásokat, amelyek az ``ai.waiting_approval_ttl_minutes`` értéknél tovább vártak a felügyelő válaszára, és lejáratja azokat a javaslatokat, amelyekre vártak."
 
-#: ../../content/applications/productivity/ai/configuration.rst:233
+#: ../../content/applications/productivity/ai/configuration.rst:238
 msgid "**AI: reap stuck agent runs** (every 15 minutes) — closes runs whose worker died, and also frees runs parked for approval with nothing left to approve. Both jobs, their cadence and their batch limit are described in :ref:`ai/agents/reaper`."
 msgstr "**AI: elakadt ügynökfutások begyűjtése** (15 percenként) — lezárja azokat a futásokat, amelyek kiszolgálófolyamata megszakadt, és felszabadítja azokat is, amelyek jóváhagyásra várnak, de már nincs mit jóváhagyni. Mindkét feladatot, azok gyakoriságát és kötegkorlátját a :ref:`ai/agents/reaper` szakasz írja le."
 
-#: ../../content/applications/productivity/ai/configuration.rst:237
+#: ../../content/applications/productivity/ai/configuration.rst:242
 msgid "**AI: memory maintenance** (every 6 hours) — archives working memories past their expiry date, lets the salience of untouched entries decay, and flags high-salience personal entries as promotion candidates for an administrator."
 msgstr "**AI: memory maintenance** (6 óránként) — archiválja a lejárati dátumukon túli munkamemóriákat, hagyja csökkenni az érintetlen bejegyzések relevanciáját, és az adminisztrátor számára előléptetési jelöltként jelöli meg a nagy relevanciájú személyes bejegyzéseket."
 
-#: ../../content/applications/productivity/ai/configuration.rst:242
+#: ../../content/applications/productivity/ai/configuration.rst:247
 msgid "LLM providers and models"
 msgstr "LLM szolgáltatók és modellek"
 
-#: ../../content/applications/productivity/ai/configuration.rst:244
+#: ../../content/applications/productivity/ai/configuration.rst:249
 msgid ":menuselection:`AI --> Configuration --> Providers --> LLM Providers`"
 msgstr ":menuselection:`AI --> Konfiguráció --> Szolgáltatók --> LLM szolgáltatók`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:246
+#: ../../content/applications/productivity/ai/configuration.rst:251
 msgid "Fields of interest:"
 msgstr "Érdeklődési területek:"
 
-#: ../../content/applications/productivity/ai/configuration.rst:248
+#: ../../content/applications/productivity/ai/configuration.rst:253
 msgid "Provider type and API key (system parameter storage)."
 msgstr "Szolgáltató típusa és API kulcs (rendszerparaméterek tárolása)."
 
-#: ../../content/applications/productivity/ai/configuration.rst:249
+#: ../../content/applications/productivity/ai/configuration.rst:254
 msgid ":guilabel:`Base Url` — only override when you understand the trust boundary (a writable base URL can be an SSRF risk if pointed at internal services)."
 msgstr ":guilabel:`Alap URL` — csak akkor írja felül, ha érti a megbízhatósági határt (az írható alap URL SSRF-kockázatot jelenthet, ha belső szolgáltatásokra mutat)."
 
-#: ../../content/applications/productivity/ai/configuration.rst:251
+#: ../../content/applications/productivity/ai/configuration.rst:256
 msgid ":guilabel:`Timeout`, :guilabel:`Max Retries`, :guilabel:`Call Deadline` — wall-clock budget for one provider call including retries."
 msgstr ":guilabel:`Időtúllépés`, :guilabel:`Max. újrapróbálkozás`, :guilabel:`Hívási határidő` — egyetlen szolgáltatói hívás falióra szerinti időkerete, az újrapróbálkozásokkal együtt."
 
-#: ../../content/applications/productivity/ai/configuration.rst:254
+#: ../../content/applications/productivity/ai/configuration.rst:259
 msgid ":menuselection:`AI --> Configuration --> Providers --> Models`"
 msgstr ":menuselection:`AI --> Konfiguráció --> Szolgáltatók --> Modellek`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:256
+#: ../../content/applications/productivity/ai/configuration.rst:261
 msgid ":guilabel:`Model` — exact vendor id."
 msgstr ":guilabel:`Modell` — pontos szállítói azonosító."
 
-#: ../../content/applications/productivity/ai/configuration.rst:257
+#: ../../content/applications/productivity/ai/configuration.rst:262
 msgid ":guilabel:`Context Window`, :guilabel:`Max Output Tokens`, tool and temperature support flags."
 msgstr ":guilabel:`Kontextus ablak`, :guilabel:`Max. kimeneti tokenek`, eszköz- és temperature-támogatási jelzők."
 
-#: ../../content/applications/productivity/ai/configuration.rst:259
+#: ../../content/applications/productivity/ai/configuration.rst:264
 msgid "Prompt / completion unit prices and price source (provider API, curated catalog, or manual — manual is not overwritten by refresh)."
 msgstr "Ajánlati/kitöltési egységárak és árforrás (szolgáltató API, válogatott katalógus vagy kézikönyv – a kézikönyvet a frissítés nem írja felül)."
 
-#: ../../content/applications/productivity/ai/configuration.rst:265
+#: ../../content/applications/productivity/ai/configuration.rst:270
 msgid "Completion caps"
 msgstr "Válaszhossz-korlátok"
 
-#: ../../content/applications/productivity/ai/configuration.rst:267
+#: ../../content/applications/productivity/ai/configuration.rst:272
 msgid ":guilabel:`Max Output Tokens` on the model is what the assistant caps its completions at, and it is also the precondition for a per-agent cap. Only providers that publish a completion limit fill it in; ``0`` means *unknown*."
 msgstr "A modellen beállított :guilabel:`Max. kimeneti tokenek` érték az, amelynél az asszisztens korlátozza a válaszait, és egyben az ügynökönkénti korlát előfeltétele is. Csak azok a szolgáltatók töltik ki, amelyek közzéteszik a válaszhossz-korlátjukat; a ``0`` jelentése *ismeretlen*."
 
-#: ../../content/applications/productivity/ai/configuration.rst:271
+#: ../../content/applications/productivity/ai/configuration.rst:276
 msgid "An agent's own :guilabel:`Max Tokens (0 = no override)` (:doc:`agents`) reaches every provider — OpenAI, OpenRouter, xAI, Google Gemini and Anthropic — each under the parameter name its API expects. It is put on the wire **only** for a model that publishes a :guilabel:`Max Output Tokens` of its own. Point an agent at a model that still reads ``0`` and the agent's value is dropped: the model writes to its own limit, and nothing on the agent form says why. Fill in :guilabel:`Max Output Tokens` on the model if you want the per-agent cap to bite."
 msgstr "Az ügynök saját :guilabel:`Max. token (0 = nincs felülírás)` beállítása (:doc:`agents`) minden szolgáltatóhoz eljut — OpenAI, OpenRouter, xAI, Google Gemini és Anthropic —, mindegyiknél az adott API által várt paraméternév alatt. A hálózatra azonban **csak** olyan modellnél kerül ki, amely saját :guilabel:`Max. kimeneti tokenek` értéket közöl. Ha egy ügynököt olyan modellre állít, amelynél ez még ``0``, az ügynök értéke elveszik: a modell a saját korlátjáig ír, és az ügynök űrlapján semmi nem jelzi, miért. Töltse ki a modellen a :guilabel:`Max. kimeneti tokenek` mezőt, ha azt szeretné, hogy az ügynökönkénti korlát érvényesüljön."
 
-#: ../../content/applications/productivity/ai/configuration.rst:279
+#: ../../content/applications/productivity/ai/configuration.rst:284
 msgid "``0`` on the agent — the default — means *no override*: the model's own output cap applies, exactly as for a turn with no agent at all. Set a positive value only where you deliberately want that agent to be terser or cheaper, and remember that on reasoning models the cap counts thinking tokens too, so a low value truncates answers."
 msgstr "Az ügynökön beállított ``0`` — az alapértelmezés — azt jelenti, hogy *nincs felülírás*: a modell saját kimeneti korlátja érvényes, pontosan úgy, mint egy ügynök nélküli körnél. Pozitív értéket csak akkor állítson be, ha tudatosan azt szeretné, hogy az adott ügynök tömörebb vagy költséghatékonyabb legyen, és vegye figyelembe, hogy gondolkodó modelleknél a korlát a gondolkodási tokeneket is beleszámolja, így az alacsony érték csonkolja a válaszokat."
 
-#: ../../content/applications/productivity/ai/configuration.rst:286
+#: ../../content/applications/productivity/ai/configuration.rst:291
 msgid "Anthropic is the exception, in the other direction: its API always requires the parameter. An Anthropic model whose :guilabel:`Max Output Tokens` is still ``0`` therefore falls back to a conservative built-in value of 1024 tokens, not to the model's real limit."
 msgstr "Az Anthropic a kivétel, épp az ellenkező irányban: az API-ja mindig megköveteli ezt a paramétert. Ezért az olyan Anthropic modell, amelynek :guilabel:`Max. kimeneti tokenek` értéke még ``0``, egy óvatos, beépített 1024 tokenes értékre esik vissza, nem a modell valódi korlátjára."
 
-#: ../../content/applications/productivity/ai/configuration.rst:292
+#: ../../content/applications/productivity/ai/configuration.rst:297
 msgid ":guilabel:`Max Output Tokens` on a catalogue row is often almost the whole :guilabel:`Context Window` (for example 450 000 of 500 000). Providers such as OpenRouter reject the call when *prompt + tools + max_tokens* exceeds the window, even if the prompt itself still fits. The platform therefore clamps the completion cap on every call to whatever still fits after an overestimate of the prompt. A small first turn still gets the published output limit; a large tool round gets a smaller leftover. This cannot help when the **prompt alone** already exceeds the window — split the work (see :ref:`ai/agents/work-items`)."
 msgstr "A katalógussor :guilabel:`Max. kimeneti tokenek` értéke gyakran majdnem az egész :guilabel:`Kontextus ablak` (például 450 000 a 500 000-ből). Az olyan szolgáltatók, mint az OpenRouter, elutasítják a hívást, ha a *prompt + eszközök + max_tokens* meghaladja az ablakot, még akkor is, ha maga a prompt belefér. A platform ezért minden hívásnál a prompt felülbecslése után megmaradó helyre szorítja a válaszkorlátot. Egy kis első kör még megkapja a közzétett kimeneti korlátot; egy nagy tool-kör kisebb maradékot. Ez nem segít, ha **önmagában a prompt** már túlcsordul — bontsa a munkát (lásd :ref:`ai/agents/work-items`)."
 
-#: ../../content/applications/productivity/ai/configuration.rst:303
+#: ../../content/applications/productivity/ai/configuration.rst:308
 msgid "Upgrading from an earlier version changes how agents that are already configured behave."
 msgstr "Egy korábbi verzióról való frissítés megváltoztatja a már beállított ügynökök viselkedését."
 
-#: ../../content/applications/productivity/ai/configuration.rst:306
+#: ../../content/applications/productivity/ai/configuration.rst:311
 msgid "A cap an administrator had already typed on an agent used to reach Anthropic only. It now applies on every provider, so a low value that was inert on OpenAI, OpenRouter, xAI or Gemini starts truncating answers there."
 msgstr "Az a korlát, amelyet egy adminisztrátor korábban beírt egy ügynökön, eddig csak az Anthropichoz jutott el. Mostantól minden szolgáltatónál érvényes, így egy alacsony érték, amely az OpenAI, OpenRouter, xAI vagy Gemini esetén hatástalan volt, ott is csonkolni kezdi a válaszokat."
 
-#: ../../content/applications/productivity/ai/configuration.rst:309
+#: ../../content/applications/productivity/ai/configuration.rst:314
 msgid "The upgrade resets the old shipped default of ``2048`` to ``0`` on every agent still carrying it, so that no database keeps a cap nobody chose. On an Anthropic model that publishes a cap of its own, that 2048 was genuinely in force: those agents may now write up to the model's full :guilabel:`Max Output Tokens` — more tokens, more cost and more time, and an answer long enough to exhaust the provider's :guilabel:`Call Deadline` fails with an error instead of stopping at 2048 tokens."
 msgstr "A frissítés a régi, gyári ``2048`` alapértéket ``0``-ra állítja vissza minden olyan ügynökön, amely még ezt hordozza, hogy egyetlen adatbázisban se maradjon olyan korlát, amelyet senki nem választott. Olyan Anthropic modellen, amely saját korlátot közöl, ez a 2048 valóban érvényben volt: ezek az ügynökök mostantól a modell teljes :guilabel:`Max. kimeneti tokenek` értékéig írhatnak — több token, több költség és több idő, és az olyan válasz, amely elég hosszú ahhoz, hogy kimerítse a szolgáltató :guilabel:`Hívási határidő` beállítását, hibával elszáll, nem pedig 2048 tokennél áll meg."
 
-#: ../../content/applications/productivity/ai/configuration.rst:317
+#: ../../content/applications/productivity/ai/configuration.rst:322
 msgid "Any other value you typed is kept. Re-enter a cap on every agent you meant to limit, including one you had deliberately set to 2048."
 msgstr "Minden más beírt érték megmarad. Írja be újra a korlátot minden olyan ügynökön, amelyet korlátozni szándékozott, azt is beleértve, amelyen tudatosan 2048-at állított be."
 
-#: ../../content/applications/productivity/ai/configuration.rst:323
+#: ../../content/applications/productivity/ai/configuration.rst:328
 msgid "Web providers"
 msgstr "Webszolgáltatók"
 
-#: ../../content/applications/productivity/ai/configuration.rst:325
+#: ../../content/applications/productivity/ai/configuration.rst:330
 msgid ":menuselection:`AI --> Configuration --> Providers --> Web Providers`"
 msgstr ":menuselection:`AI --> Konfiguráció --> Szolgáltatók --> Webszolgáltatók`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:346
+#: ../../content/applications/productivity/ai/configuration.rst:351
 msgid "MCP servers"
 msgstr "MCP szerverek"
 
-#: ../../content/applications/productivity/ai/configuration.rst:348
+#: ../../content/applications/productivity/ai/configuration.rst:353
 msgid ":menuselection:`AI --> Configuration --> Providers --> MCP Servers`"
 msgstr ":menuselection:`AI --> Konfiguráció --> Szolgáltatók --> MCP szerverek`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:350
+#: ../../content/applications/productivity/ai/configuration.rst:355
 msgid "Model Context Protocol servers expose **external** tools to the assistant when the **MCP tools** capability is enabled. Factory MCP definitions may ship inactive or empty of secrets."
 msgstr "A Model Context Protocol szerverek **external** eszközöket tesznek elérhetővé az asszisztens számára, ha az **MCP eszközök** képesség engedélyezett. A gyári MCP definíciók inaktívak vagy titkoktól mentesek lehetnek."
 
-#: ../../content/applications/productivity/ai/configuration.rst:354
+#: ../../content/applications/productivity/ai/configuration.rst:359
 msgid "Per server, typically configure:"
 msgstr "Szerverenként, általában konfigurálja:"
 
-#: ../../content/applications/productivity/ai/configuration.rst:356
-msgid "endpoint / transport;"
-msgstr "végpont / szállítás;"
-
-#: ../../content/applications/productivity/ai/configuration.rst:357
+#: ../../content/applications/productivity/ai/configuration.rst:366
 msgid "authentication secrets (never commit them to docs or git);"
 msgstr "hitelesítési titkok (soha ne tárold őket docs-ban vagy git-ben);"
 
-#: ../../content/applications/productivity/ai/configuration.rst:358
+#: ../../content/applications/productivity/ai/configuration.rst:367
 msgid "which users/groups may use the server's tools;"
 msgstr "mely felhasználók/csoportok használhatják a szerver eszközeit;"
 
-#: ../../content/applications/productivity/ai/configuration.rst:359
+#: ../../content/applications/productivity/ai/configuration.rst:368
 msgid "enable/disable."
 msgstr "engedélyezés/letiltás."
 
-#: ../../content/applications/productivity/ai/configuration.rst:361
+#: ../../content/applications/productivity/ai/configuration.rst:376
 msgid "Every MCP call still re-checks capability and server audience. Treat MCP like installing untrusted plugins: least privilege, no production secrets in tool responses you do not need."
 msgstr "Minden MCP-hívás továbbra is újraellenőrzi a képességet és a szerver közönségét. Kezelje az MCP-t úgy, mint a nem megbízható beépülő modulok telepítését: a legkevesebb privilégium, nincsenek gyártási titkok az eszközválaszokban, amelyekre nincs szükség."
 
-#: ../../content/applications/productivity/ai/configuration.rst:366
+#: ../../content/applications/productivity/ai/configuration.rst:381
 msgid "Prompt layers"
 msgstr "Prompt rétegek"
 
-#: ../../content/applications/productivity/ai/configuration.rst:368
+#: ../../content/applications/productivity/ai/configuration.rst:383
 msgid ":menuselection:`AI --> Configuration --> Behavior --> Prompt Layers`"
 msgstr ":menuselection:`AI --> Konfiguráció --> Viselkedés --> Prompt rétegek`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:370
+#: ../../content/applications/productivity/ai/configuration.rst:385
 msgid "Layered system prompts (core, global, module, …) shape behaviour. Core safety layers are not meant for casual editing. Global operational layers may be adjusted by AI administrators; migrations may refresh factory content only when still pristine."
 msgstr "Réteges rendszerkérdések (mag, globális, modul stb.) alakviselkedést alakítanak ki. Az alapvető biztonsági rétegek nem alkalmi szerkesztésre szolgálnak. A globális működési rétegeket az AI-rendszergazdák módosíthatják; a migrációk csak akkor frissíthetik a gyári tartalmat, ha még érintetlenek."
 
-#: ../../content/applications/productivity/ai/configuration.rst:376
+#: ../../content/applications/productivity/ai/configuration.rst:391
 msgid "A layer's :guilabel:`Body` is **English only** and not translatable. These are the rails the model is steered by, not user-facing text: rails that switched language with the interface would leave the instructions in one language and the tool names in another. The assistant still answers in the language of the conversation — that is decided by the user's messages, never by this text."
 msgstr "A réteg :guilabel:`Utasítások` mezője **kizárólag angol**, és nem fordítható. Ezek a vezetősínek irányítják a modellt, nem a felhasználónak szánt szövegek: az a vezetősín, amely a felület nyelvével együtt váltana nyelvet, az utasításokat az egyik nyelven, az eszközneveket egy másikon hagyná. Az asszisztens ettől függetlenül a beszélgetés nyelvén válaszol — ezt a felhasználó üzenetei döntik el, soha nem ez a szöveg."
 
-#: ../../content/applications/productivity/ai/configuration.rst:382
+#: ../../content/applications/productivity/ai/configuration.rst:397
 msgid "On a database upgraded from an earlier version, each layer keeps its English body and any translated bodies are discarded. Re-check every global and per-module layer whose body you had edited in a translated interface."
 msgstr "Korábbi verzióról frissített adatbázisban minden réteg megtartja az angol szövegét, a lefordított szövegek pedig elvesznek. Ellenőrizze újra minden olyan globális és modulszintű réteget, amelynek a szövegét lefordított felületen szerkesztette."
 
-#: ../../content/applications/productivity/ai/configuration.rst:387
+#: ../../content/applications/productivity/ai/configuration.rst:402
 msgid "Blocked patterns"
 msgstr "Blokkolt minták"
 
-#: ../../content/applications/productivity/ai/configuration.rst:389
+#: ../../content/applications/productivity/ai/configuration.rst:404
 msgid ":menuselection:`AI --> Configuration --> Security --> Blocked Patterns`"
 msgstr ":menuselection:`AI --> Konfiguráció --> Biztonság --> Blokkolt minták`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:391
+#: ../../content/applications/productivity/ai/configuration.rst:406
 msgid "Regex (or pattern) rules on input/output that raise violations when matched (e.g. classic \"ignore previous instructions\" probes). Extend carefully — over-broad patterns create false positives and strike noise."
 msgstr "Regex (vagy minta) szabályok a bemenetre/kimenetre vonatkozóan, amelyek egyeztetéskor szabálysértéseket okoznak (például a klasszikus „korábbi utasítások figyelmen kívül hagyása” próbák). Óvatosan terjessze ki – a túl széles minták téves pozitív eredményt adnak, és zajt keltenek."
 
-#: ../../content/applications/productivity/ai/configuration.rst:396
+#: ../../content/applications/productivity/ai/configuration.rst:411
 msgid "Allowed actions"
 msgstr "Engedélyezett műveletek"
 
-#: ../../content/applications/productivity/ai/configuration.rst:398
+#: ../../content/applications/productivity/ai/configuration.rst:413
 msgid ":menuselection:`AI --> Configuration --> Security --> Allowed Actions`"
 msgstr ":menuselection:`AI --> Konfiguráció --> Biztonság --> Engedélyezett műveletek`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:400
+#: ../../content/applications/productivity/ai/configuration.rst:415
 msgid "Allow-list of business methods the **Action** capability may invoke via ``call_action`` (e.g. mark activity done). Methods not listed cannot be called through AI even if Write is on. Prefer allow-listed actions over raw field writes for lifecycle transitions."
 msgstr "Azon üzleti módszerek engedélyezési listája, amelyeket a **Action** képesség ``call_action``-en keresztül hívhat meg (pl. tevékenység megjelölése készként). A listán nem szereplő metódusok nem hívhatók AI-n keresztül, még akkor sem, ha az írás be van kapcsolva. Az életciklus-átmenetekhez előnyben részesítse az engedélyezési listás műveleteket a nyers mezőírásokkal szemben."
 
-#: ../../content/applications/productivity/ai/configuration.rst:406
+#: ../../content/applications/productivity/ai/configuration.rst:421
 msgid "Customizations ledger"
 msgstr "Testreszabások naplója"
 
-#: ../../content/applications/productivity/ai/configuration.rst:408
+#: ../../content/applications/productivity/ai/configuration.rst:423
 msgid ":menuselection:`AI --> Configuration --> Customizations`"
 msgstr ":menuselection:`AI --> Konfiguráció --> Testreszabások`"
 
-#: ../../content/applications/productivity/ai/configuration.rst:410
+#: ../../content/applications/productivity/ai/configuration.rst:425
 msgid "When **Customize UI & schema** is used, changes are tracked in a ledger with import/export for recovery. Primary UX is still chat tools for admins; the ledger is the admin recovery path."
 msgstr "A **UI és séma testreszabása** használatakor a változásokat a rendszer egy főkönyvben követi nyomon, a helyreállításhoz import/exportálva. Az elsődleges UX továbbra is a rendszergazdák csevegőeszközei; a főkönyv az adminisztrátori helyreállítási útvonal."
 
-#: ../../content/applications/productivity/ai/configuration.rst:415
+#: ../../content/applications/productivity/ai/configuration.rst:430
 msgid "Setup plans"
 msgstr "Beállítási tervek"
 
-#: ../../content/applications/productivity/ai/configuration.rst:417
+#: ../../content/applications/productivity/ai/configuration.rst:432
 msgid ":menuselection:`AI --> Configuration --> Setup Plans` (Settings users)"
 msgstr ":menuselection:`AI --> Konfiguráció --> Beállítási tervek` (Beállítások felhasználói)"
 
-#: ../../content/applications/productivity/ai/configuration.rst:419
+#: ../../content/applications/productivity/ai/configuration.rst:434
 msgid "Plans proposed by the guided setup flow for module installation / configuration steps that require explicit confirmation."
 msgstr "Az irányított telepítési folyamat által javasolt tervek a modul telepítési/konfigurálási lépéseihez, amelyek kifejezett megerősítést igényelnek."
 
@@ -2473,179 +2469,175 @@ msgstr "Hozzáférési jogok kiosztása"
 msgid "Open :menuselection:`Settings --> Users & Companies --> Users`."
 msgstr "Nyissa meg a :menuselection:`Beállítások --> Felhasználók & Vállalatok --> Felhasználók`-t."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:20
-msgid "For each person who may use the assistant, enable **AI: User** under the **AI** category."
-msgstr "Minden személynél, aki használhatja az asszisztenst, engedélyezze az **AI: Felhasználó** értéket az **AI** kategóriában."
-
-#: ../../content/applications/productivity/ai/getting_started.rst:22
+#: ../../content/applications/productivity/ai/getting_started.rst:24
 msgid "For administrators who configure providers, policies and agents, enable **AI: Administrator**."
 msgstr "A szolgáltatókat, házirendeket és ügynököket konfiguráló rendszergazdák számára engedélyezze a **AI: Adminisztrátor** értéket."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:24
+#: ../../content/applications/productivity/ai/getting_started.rst:26
 msgid "System settings (API keys, global defaults, guided setup) still require **Settings** / Administration rights."
 msgstr "A rendszerbeállításokhoz (API kulcsok, globális alapértelmezések, irányított beállítás) továbbra is **Beállítások** / adminisztrációs jogok szükségesek."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:28
+#: ../../content/applications/productivity/ai/getting_started.rst:30
 msgid "Supervisors of autonomous agents must be **AI: User** (so they can open write proposals). They do not need AI Administrator unless they also configure the platform."
 msgstr "Az autonóm ügynökök felügyelőinek **AI: Felhasználó**-nek kell lenniük (hogy meg tudják nyitni az írási javaslatokat). Nincs szükségük AI: Adminisztrátorra, hacsak nem konfigurálják a platformot."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:33
+#: ../../content/applications/productivity/ai/getting_started.rst:35
 msgid "Connect a provider"
 msgstr "Szolgáltató csatlakoztatása"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:35
+#: ../../content/applications/productivity/ai/getting_started.rst:37
 msgid "Open :menuselection:`AI --> Configuration --> Providers --> LLM Providers`."
 msgstr "Nyissa meg a :menuselection:`AI --> Konfiguráció --> Szolgáltatók --> LLM szolgáltatók`."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:36
+#: ../../content/applications/productivity/ai/getting_started.rst:38
 msgid "Create or open a provider and set:"
 msgstr "Hozzon létre vagy nyisson meg egy szolgáltatót, és állítsa be:"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:38
+#: ../../content/applications/productivity/ai/getting_started.rst:40
 msgid ":guilabel:`Provider type` — OpenRouter, OpenAI, Anthropic, xAI or Google Gemini."
 msgstr ":guilabel:`Szolgáltató típusa` — OpenRouter, OpenAI, Anthropic, xAI vagy Google Gemini."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:40
+#: ../../content/applications/productivity/ai/getting_started.rst:42
 msgid ":guilabel:`API key` — write-only; stored in system parameters, never shown again in clear text."
 msgstr ":guilabel:`API kulcs` — csak írható; rendszerparaméterekben tárolva, soha többé nem jelenik meg tiszta szövegben."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:42
+#: ../../content/applications/productivity/ai/getting_started.rst:44
 msgid "Optional :guilabel:`Base Url` override for compatible gateways."
 msgstr "Opcionális :guilabel:`Alap URL` felülírás a kompatibilis átjárókhoz."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:43
+#: ../../content/applications/productivity/ai/getting_started.rst:45
 msgid "Timeouts / retries / call deadline as needed for your workers."
 msgstr "Időtúllépések / újrapróbálkozások / hívási határidő a dolgozói számára szükség szerint."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:45
+#: ../../content/applications/productivity/ai/getting_started.rst:47
 msgid "Use the provider's **Refresh models** (or equivalent) action to import the model catalogue and prices where available."
 msgstr "Használja a szolgáltató **Modellek frissítése** (vagy azzal egyenértékű) műveletét a modellkatalógus és az árak importálásához, ahol elérhetők."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:47
+#: ../../content/applications/productivity/ai/getting_started.rst:49
 msgid "Open :menuselection:`AI --> Configuration --> Settings` and set :guilabel:`AI Model` to the model the interactive assistant should use."
 msgstr "Nyissa meg a :menuselection:`AI --> Konfiguráció --> Beállítások`-t, és állítsa be az :guilabel:`AI modell`-t az interaktív asszisztens által használni kívánt modellre."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:51
+#: ../../content/applications/productivity/ai/getting_started.rst:53
 msgid "The assistant is a **tool-calling** loop. Choose a model with tool / function support enabled on the :guilabel:`Models` form (``supports_tools``)."
 msgstr "Az asszisztens egy **tool-calling** hurok. Válasszon egy olyan modellt, amelyen engedélyezve van az eszköz/funkció támogatása az :guilabel:`Modellek` űrlapon (``supports_tools``)."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:55
+#: ../../content/applications/productivity/ai/getting_started.rst:57
 msgid "Safe defaults after install"
 msgstr "Biztonságos alapértelmezések telepítés után"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:57
+#: ../../content/applications/productivity/ai/getting_started.rst:59
 msgid "Out of the box the platform is intentionally cautious:"
 msgstr "A dobozból a platform szándékosan óvatos:"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:60
+#: ../../content/applications/productivity/ai/getting_started.rst:62
 msgid "Area"
 msgstr "Terület"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:60
+#: ../../content/applications/productivity/ai/getting_started.rst:62
 msgid "Default"
 msgstr "Alapértelmezett"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:62
+#: ../../content/applications/productivity/ai/getting_started.rst:64
 msgid "Capabilities **ask**, **read**, **navigate**, **setup** (admins only)"
 msgstr "Képességek **ask**, **read**, **navigate**, **setup** (csak rendszergazdáknak)"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:62
+#: ../../content/applications/productivity/ai/getting_started.rst:64
 msgid "Enabled for AI users"
 msgstr "Engedélyezve az AI-felhasználók számára"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:66
+#: ../../content/applications/productivity/ai/getting_started.rst:68
 msgid "**write**, **delete**, **web**, **mcp**, **customize**, **action**"
 msgstr "**write**, **delete**, **web**, **mcp**, **customize**, **action**"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:66
+#: ../../content/applications/productivity/ai/getting_started.rst:68
 msgid "**Disabled**"
 msgstr "**Disabled**"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:70
+#: ../../content/applications/productivity/ai/getting_started.rst:72
 msgid "read **allow**; create / write / delete **deny** at model level"
 msgstr "olvasás **engedélyezés**; létrehozás / írás / törlés **megtagadás** modellszinten"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:73
+#: ../../content/applications/productivity/ai/getting_started.rst:75
 msgid "Field-level write allows"
 msgstr "Mezőszintű írási engedélyek"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:73
+#: ../../content/applications/productivity/ai/getting_started.rst:75
 msgid "Ten field-scoped write rules on ``account.move`` / ``account.move.line`` (:doc:`access_policy`)"
 msgstr "Tíz mezőszintű írási szabály az ``account.move`` / ``account.move.line`` modellen (:doc:`access_policy`)"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:77
+#: ../../content/applications/productivity/ai/getting_started.rst:79
 msgid "Chat write mode"
 msgstr "Csevegés írási mód"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:77
+#: ../../content/applications/productivity/ai/getting_started.rst:79
 msgid "**hybrid** (auto-create; confirm update / delete / file attach)"
 msgstr "**hibrid** (automatikus létrehozás; frissítés megerősítése / törlés / fájl csatolása)"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:80
+#: ../../content/applications/productivity/ai/getting_started.rst:82
 msgid "Default agent"
 msgstr "Alapértelmezett ügynök"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:80
+#: ../../content/applications/productivity/ai/getting_started.rst:82
 msgid "**Jarvis** (chat persona, no linked user)"
 msgstr "**Jarvis** (csevegő személy, nincs társított felhasználó)"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:82
+#: ../../content/applications/productivity/ai/getting_started.rst:84
 msgid "Support Assistant agent"
 msgstr "Support asszisztens ügynök"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:82
+#: ../../content/applications/productivity/ai/getting_started.rst:84
 msgid "Present but **inactive** until you link a user and open channel audiences"
 msgstr "Prezentálás, de **inactive**, amíg nem kapcsol egy felhasználót, és nem nyit meg csatornaközönségeket"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:86
+#: ../../content/applications/productivity/ai/getting_started.rst:88
 msgid "Those ten field-level rules exist so the invoice / vendor-bill flow keeps working, and they are seeded only where **Accounting** is installed. Nothing writes while the Write capability is off, so they take effect only once you enable it."
 msgstr "Ez a tíz mezőszintű szabály azért létezik, hogy a kimenő és a bejövő számlák folyamata továbbra is működjön, és csak ott jön létre, ahol a **Könyvelés** telepítve van. Amíg az Írás képesség ki van kapcsolva, semmi nem ír, így ezek is csak akkor lépnek életbe, ha bekapcsolja."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:92
+#: ../../content/applications/productivity/ai/getting_started.rst:94
 msgid "Once Write is on, expect some ordinary fields to be refused anyway, because writing them also writes a second model. The refusal names the model and the fields it would not write, but not the reason — read :ref:`ai/policy/cross-model` before you conclude that policy is broken."
 msgstr "Ha az Írás be van kapcsolva, számítson rá, hogy néhány hétköznapi mező írását a rendszer mégis elutasítja, mert azok írása egy második modellbe is ír. Az elutasítás megnevezi a modellt és azokat a mezőket, amelyeket nem írt volna, az okát viszont nem — olvassa el a :ref:`ai/policy/cross-model` szakaszt, mielőtt arra jutna, hogy a házirend hibás."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:98
+#: ../../content/applications/productivity/ai/getting_started.rst:100
 msgid "First conversation"
 msgstr "Első beszélgetés"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:100
+#: ../../content/applications/productivity/ai/getting_started.rst:102
 msgid "Ensure your user has **AI: User** and a main model is set."
 msgstr "Győződjön meg arról, hogy a felhasználó rendelkezik **AI: Felhasználó**-vel, és be van állítva egy fő modell."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:101
+#: ../../content/applications/productivity/ai/getting_started.rst:103
 msgid "Click the AI bubble in the systray (backend), or open :menuselection:`AI --> Conversations` and start a chat."
 msgstr "Kattintson az AI-buborékra a rendszertálcán (backend), vagy nyissa meg a :menuselection:`AI --> Beszélgetések`-t, és indítson csevegést."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:103
+#: ../../content/applications/productivity/ai/getting_started.rst:105
 msgid "Ask something that needs this database, for example: \"Which modules are installed?\" or \"Search partners named Acme\"."
 msgstr "Kérdezzen valamit, aminek szüksége van erre az adatbázisra, például: \"Melyik modulok vannak telepítve?\" vagy \"Acme nevű keresési partnerek\"."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:105
+#: ../../content/applications/productivity/ai/getting_started.rst:107
 msgid "The assistant should call tools (``get_environment``, ``search``, …) rather than inventing schema."
 msgstr "Az asszisztensnek inkább eszközöket kell hívnia (``get_environment``, ``search``, …), nem pedig sémát találni."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:108
+#: ../../content/applications/productivity/ai/getting_started.rst:110
 msgid "If nothing answers, check: provider active, API key set, main model set, user not banned, rate limits not exhausted (:doc:`monitoring`)."
 msgstr "Ha semmi sem válaszol, ellenőrizze: szolgáltató aktív, API kulcs beállítva, fő modell beállítva, felhasználó nincs kitiltva, a díjkorlátok nincsenek kimerítve (:doc:`monitoring`)."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:113
+#: ../../content/applications/productivity/ai/getting_started.rst:115
 msgid "Optional next steps"
 msgstr "Opcionális következő lépések"
 
-#: ../../content/applications/productivity/ai/getting_started.rst:115
+#: ../../content/applications/productivity/ai/getting_started.rst:117
 msgid "Tighten read policy for HR / accounting models — :doc:`access_policy`."
 msgstr "Az HR / számviteli modellek – :doc:`access_policy` olvasási szabályzatának szigorítása."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:116
+#: ../../content/applications/productivity/ai/getting_started.rst:118
 msgid "Enable Write only for a pilot group — :doc:`capabilities_and_tools`."
 msgstr "Csak a Write engedélyezése egy kísérleti csoportnál – :doc:`capabilities_and_tools`."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:117
+#: ../../content/applications/productivity/ai/getting_started.rst:119
 msgid "Activate **Support Assistant** or design domain agents — :doc:`agents` and :doc:`agent_recipes`."
 msgstr "A **Support asszisztens** aktiválása vagy tartományügynökök tervezése – :doc:`agents` és :doc:`agent_recipes`."
 
-#: ../../content/applications/productivity/ai/getting_started.rst:119
+#: ../../content/applications/productivity/ai/getting_started.rst:121
 msgid "Review the full security checklist — :doc:`security`."
 msgstr "Tekintse át a teljes biztonsági ellenőrzőlistát – :doc:`security`."
 
@@ -2881,7 +2873,7 @@ msgstr "Kapcsolódó beállítások"
 msgid "Rate limits, strike thresholds and retention: :doc:`configuration`. Policy and capabilities: :doc:`access_policy`, :doc:`capabilities_and_tools`."
 msgstr "Díjkorlátok, támadási küszöbök és visszatartás: :doc:`configuration`. Szabályzat és képességek: :doc:`access_policy`, :doc:`capabilities_and_tools`."
 
-#: ../../content/applications/productivity/ai/security.rst:3 ../../content/applications/productivity/sign.rst:995
+#: ../../content/applications/productivity/ai/security.rst:3 ../../content/applications/productivity/sign.rst:998
 msgid "Security"
 msgstr "Biztonság"
 
@@ -4813,7 +4805,7 @@ msgstr "Újrahasznosítási szabály kézi futtatása"
 msgid "Click the :icon:`fa-bars` :guilabel:`Records` smart button to :ref:`manage these records <data_cleaning/recycle>`."
 msgstr "Kattintson a :icon:`fa-bars` :guilabel:`Rekordok` intelligens gombra, hogy :ref:`ezeket a rekordokat kezelje <data_cleaning/recycle>`."
 
-#: ../../content/applications/productivity/discuss.rst:6 ../../content/applications/productivity/discuss/mailbox.rst:101
+#: ../../content/applications/productivity/discuss.rst:6 ../../content/applications/productivity/discuss/mailbox.rst:109
 msgid "Discuss"
 msgstr "Megbeszélés"
 
@@ -5909,7 +5901,7 @@ msgstr "A csatornák összekapcsolhatók egy rekord *csevegőjében* a releváns
 msgid "Users are able to contribute to this group channel by typing messages in window and pressing *enter*."
 msgstr "A felhasználók hozzájárulhatnak ehhez a csoportos csatornához üzenetek írásával az ablakban és az *enter* megnyomásával."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:121 ../../content/applications/productivity/discuss/team_communication.rst:121
+#: ../../content/applications/productivity/discuss/mailbox.rst:129 ../../content/applications/productivity/discuss/team_communication.rst:121
 msgid ":doc:`../discuss`"
 msgstr ":doc:`../discuss`"
 
@@ -5921,7 +5913,7 @@ msgstr "Dokumentumok"
 msgid "Folders"
 msgstr "Mappák"
 
-#: ../../content/applications/productivity/activities.rst:53 ../../content/applications/productivity/documents.rst:87
+#: ../../content/applications/productivity/activities.rst:56 ../../content/applications/productivity/documents.rst:87
 msgid "Tags"
 msgstr "Címkék"
 
@@ -6509,7 +6501,7 @@ msgstr "Lejárati dátum"
 msgid "Set an expiry date on a request to enforce a deadline. If all signatures are not collected by the expiry date, the request automatically moves to the *Expired* state. A scheduled action (cron job) runs periodically to check and expire overdue requests."
 msgstr "Állítson be lejárati dátumot egy kérelemre a határidő érvényesítéséhez. Ha a lejárati dátumig nem gyűlnek össze az összes aláírások, a kérelem automatikusan az *Lejárt* állapotba kerül. Egy ütemezett művelet (cron job) rendszeres időközönként ellenőrzi és lejárttá nyilvánítja a késedelmes kérelmeket."
 
-#: ../../content/applications/productivity/activities.rst:59 ../../content/applications/productivity/sign.rst:472
+#: ../../content/applications/productivity/activities.rst:62 ../../content/applications/productivity/sign.rst:472
 msgid "Reminders"
 msgstr "Emlékeztetők"
 
@@ -7129,27 +7121,27 @@ msgstr "Adja meg az általános szerződési feltételek szövegét, amely az al
 msgid "Control who can create, edit, and use templates:"
 msgstr "Szabályozza, hogy ki hozhat létre, szerkeszthet és használhat sablonokat:"
 
-#: ../../content/applications/productivity/sign.rst:997
+#: ../../content/applications/productivity/sign.rst:1000
 msgid "eYssen Sign implements multiple layers of security:"
 msgstr "Az eYssen Sign többrétegű biztonsági védelmet alkalmaz:"
 
-#: ../../content/applications/productivity/sign.rst:1001
+#: ../../content/applications/productivity/sign.rst:1004
 msgid "**Record rules**: enforce row-level security so users cannot access requests belonging to others unless they are a participant."
 msgstr "**Rekordszabályok**: sor szintű biztonságot érvényesítenek, így a felhasználók nem férhetnek hozzá mások kérelmeihez, kivéve ha résztvevők."
 
-#: ../../content/applications/productivity/sign.rst:1003
+#: ../../content/applications/productivity/sign.rst:1006
 msgid "**Rate limiting**: the shared signing endpoint implements rate limiting to prevent abuse."
 msgstr "**Sebességkorlátozás**: a megosztott aláírási végpont sebességkorlátozást alkalmaz a visszaélések megelőzése érdekében."
 
-#: ../../content/applications/productivity/sign.rst:1004
+#: ../../content/applications/productivity/sign.rst:1007
 msgid "**SSRF protection**: webhook URLs are validated to block requests to private or internal network addresses."
 msgstr "**SSRF-védelem**: a webhook URL-ek ellenőrzésre kerülnek, hogy blokkolják a privát vagy belső hálózati címekre irányuló kéréseket."
 
-#: ../../content/applications/productivity/sign.rst:1006
+#: ../../content/applications/productivity/sign.rst:1009
 msgid "**XSS protection**: chatter messages and user-supplied content are sanitized to prevent cross-site scripting attacks."
 msgstr "**XSS-védelem**: a chatter üzenetek és a felhasználó által megadott tartalmak szűrésre kerülnek a cross-site scripting támadások megelőzése érdekében."
 
-#: ../../content/applications/productivity/sign.rst:1008
+#: ../../content/applications/productivity/sign.rst:1011
 msgid "**State machine enforcement**: terminal states (*Signed*, *Refused*, *Canceled*, *Expired*) cannot be reversed, preventing unauthorized state manipulation."
 msgstr "**Állapotgép-kényszer**: a terminális állapotok (*Aláírt*, *Visszautasított*, *Visszavont*, *Lejárt*) nem vonhatók vissza, megakadályozva az illetéktelen állapot-manipulációt."
 
@@ -7269,7 +7261,7 @@ msgstr "Ha a :doc:`Projekt alkalmazást <../services/project>` használja, a tee
 msgid "A padlock icon is visible on your private tasks to quickly identify them among your project tasks."
 msgstr "Egy lakat ikon látható a privát feladatain, hogy gyorsan azonosíthassa őket a projekt feladatai között."
 
-#: ../../content/applications/productivity/appointments.rst:99
+#: ../../content/applications/productivity/appointments.rst:102
 msgid "Notifications"
 msgstr "Értesítések"
 
@@ -7285,7 +7277,7 @@ msgstr "A **Tevékenységek** alkalmazás kibővíti a rekordokon ütemezett :do
 msgid "The app is provided by the *Activities* (``activity``) module, with bridge modules for the other apps: *Activities - CRM* (``activity_crm``), *Activities - Repair* (``activity_repair``), *Activities - Calendar* (``activity_calendar``)."
 msgstr "Az alkalmazást az *Activities* (``activity``) modul biztosítja, a többi alkalmazáshoz tartozó összekötő modulokkal együtt: *Activities - CRM* (``activity_crm``), *Activities - Repair* (``activity_repair``), *Activities - Calendar* (``activity_calendar``)."
 
-#: ../../content/applications/productivity/activities.rst:14 ../../content/applications/productivity/appointments.rst:22 ../../content/applications/productivity/dashboards/custom_dashboards.rst:19 ../../content/applications/productivity/discuss/mailbox.rst:110 ../../content/applications/productivity/documents.rst:15 ../../content/applications/productivity/knowledge.rst:13
+#: ../../content/applications/productivity/activities.rst:14 ../../content/applications/productivity/appointments.rst:22 ../../content/applications/productivity/dashboards/custom_dashboards.rst:19 ../../content/applications/productivity/discuss/mailbox.rst:118 ../../content/applications/productivity/documents.rst:15 ../../content/applications/productivity/knowledge.rst:13 ../../content/applications/productivity/spreadsheets.rst:16
 msgid "Access rights"
 msgstr "Hozzáférési jogosultságok"
 
@@ -7305,119 +7297,119 @@ msgstr ":guilabel:`Felügyelő`: ezen felül az általa felügyelt tevékenység
 msgid ":guilabel:`Manager`: sees all activities and configures the app."
 msgstr ":guilabel:`Menedzser`: minden tevékenységet lát, és beállítja az alkalmazást."
 
-#: ../../content/applications/productivity/activities.rst:24
+#: ../../content/applications/productivity/activities.rst:27
 msgid "The activity board"
 msgstr "A tevékenységtábla"
 
-#: ../../content/applications/productivity/activities.rst:26
+#: ../../content/applications/productivity/activities.rst:29
 msgid "The app groups the activities of the database in a single place:"
 msgstr "Az alkalmazás egy helyen gyűjti össze az adatbázis tevékenységeit:"
 
-#: ../../content/applications/productivity/activities.rst:28
+#: ../../content/applications/productivity/activities.rst:31
 msgid ":menuselection:`Activities --> My Activities`: the activities assigned to the user;"
 msgstr ":menuselection:`Tevékenységek --> Saját tevékenységek`: a felhasználóhoz rendelt tevékenységek;"
 
-#: ../../content/applications/productivity/activities.rst:29
+#: ../../content/applications/productivity/activities.rst:32
 msgid ":menuselection:`Activities --> Supervised Activities`: the activities whose :guilabel:`Supervisor` is the user;"
 msgstr ":menuselection:`Tevékenységek --> Felügyelt tevékenységek`: azok a tevékenységek, amelyek :guilabel:`Felügyelő`-je a felhasználó;"
 
-#: ../../content/applications/productivity/activities.rst:31
+#: ../../content/applications/productivity/activities.rst:34
 msgid ":menuselection:`Activities --> All Activities`: every activity (managers only)."
 msgstr ":menuselection:`Tevékenységek --> Összes tevékenység`: minden tevékenység (csak menedzsereknek)."
 
-#: ../../content/applications/productivity/activities.rst:33
+#: ../../content/applications/productivity/activities.rst:36
 msgid "Besides the standard fields, an activity carries a :guilabel:`Supervisor`, :guilabel:`Tags`, a :guilabel:`Priority`, a :guilabel:`Feedback` and, when it is cancelled, a :guilabel:`Cancel Reason`. Its status is shown as :guilabel:`Overdue`, :guilabel:`Today`, :guilabel:`Planned`, :guilabel:`Done`, or :guilabel:`Cancelled`."
 msgstr "A szokásos mezőkön túl a tevékenységhez tartozik egy :guilabel:`Felügyelő`, :guilabel:`Címkék`, egy :guilabel:`Prioritás`, egy :guilabel:`Visszajelzés`, visszavonás esetén pedig egy :guilabel:`Megszakítás indoka`. Az állapota :guilabel:`Lejárt`, :guilabel:`Ma`, :guilabel:`Tervezett`, :guilabel:`Elvégezve` vagy :guilabel:`Visszavont` lehet."
 
-#: ../../content/applications/productivity/activities.rst:46
+#: ../../content/applications/productivity/activities.rst:49
 msgid "Multiple assignees"
 msgstr "Több felelős"
 
-#: ../../content/applications/productivity/activities.rst:48
+#: ../../content/applications/productivity/activities.rst:51
 msgid "When :guilabel:`Multiple Assignees` is enabled in :menuselection:`Settings --> Activities`, an activity can be assigned to several users at once. Each of them then gets their own copy of the activity, so everyone can complete their part separately."
 msgstr "Ha a :menuselection:`Beállítások --> Tevékenységek` menüpontban be van kapcsolva a :guilabel:`Több felelős`, egy tevékenység egyszerre több felhasználóhoz is rendelhető. Mindegyikük saját másolatot kap a tevékenységről, így külön-külön végezhetik el a rájuk eső részt."
 
-#: ../../content/applications/productivity/activities.rst:55
+#: ../../content/applications/productivity/activities.rst:58
 msgid "Tags classify activities across models. Manage them in :menuselection:`Activities --> Configuration --> Tags`, where each tag has a :guilabel:`Name` and a :guilabel:`Color`."
 msgstr "A címkék modellektől függetlenül csoportosítják a tevékenységeket. A :menuselection:`Tevékenységek --> Konfiguráció --> Címkék` menüpontban kezelheti őket; minden címkének van :guilabel:`Név` és :guilabel:`Szín` mezője."
 
-#: ../../content/applications/productivity/activities.rst:61
+#: ../../content/applications/productivity/activities.rst:64
 msgid "A **reminder** notifies the assignee before the activity is due. Create reminders in :menuselection:`Activities --> Configuration --> Reminders`, with a :guilabel:`Type` (e-mail or notification), a :guilabel:`Remind Before` value and its :guilabel:`Reminder Unit`, and optionally a :guilabel:`Custom Notification Template`. Then add the reminders to an activity in its :guilabel:`Alarms` field."
 msgstr "Az **emlékeztető** a határidő előtt értesíti a felelőst. Az emlékeztetőket a :menuselection:`Tevékenységek --> Konfiguráció --> Emlékeztetők` menüpontban hozza létre: adja meg a :guilabel:`Típus` (e-mail vagy értesítés) mezőt, az :guilabel:`Emlékeztetés ennyivel korábban` értéket és az :guilabel:`Emlékeztető egysége` mezőt, valamint igény szerint egy :guilabel:`Egyéni értesítési sablon`-t. Ezután adja hozzá az emlékeztetőket a tevékenység :guilabel:`Riasztások` mezőjében."
 
-#: ../../content/applications/productivity/activities.rst:67
+#: ../../content/applications/productivity/activities.rst:70
 msgid "Reminders are sent by a scheduled action, and only when :guilabel:`Activity Reminders` is enabled in :menuselection:`Settings --> Activities`."
 msgstr "Az emlékeztetőket ütemezett művelet küldi ki, és csak akkor, ha a :menuselection:`Beállítások --> Tevékenységek` menüpontban be van kapcsolva a :guilabel:`Tevékenység-emlékeztetők`."
 
-#: ../../content/applications/productivity/activities.rst:71
+#: ../../content/applications/productivity/activities.rst:74
 msgid "Due date notifications"
 msgstr "Határidős értesítések"
 
-#: ../../content/applications/productivity/activities.rst:73
+#: ../../content/applications/productivity/activities.rst:76
 msgid "In :menuselection:`Settings --> Activities`, the :guilabel:`Due Activity Notifications` block sends daily mails around the due date of the activities: on the due date, one or two notices before it, and one or two notices after it, each with the number of days to apply. Each notice can also be copied to the user who created the activity."
 msgstr "A :menuselection:`Beállítások --> Tevékenységek` menüpont :guilabel:`Esedékes tevékenység értesítések` blokkja naponta küld leveleket a tevékenységek határideje körül: a határidő napján, egy vagy két értesítést előtte, és egy vagy két értesítést utána, mindegyikhez megadva a napok számát. Minden értesítés másolatban a tevékenységet létrehozó felhasználónak is elküldhető."
 
-#: ../../content/applications/productivity/activities.rst:78
+#: ../../content/applications/productivity/activities.rst:81
 msgid ":guilabel:`Overdue Activity Escalation` notifies the supervisor when an activity stays overdue longer than the configured number of days."
 msgstr "A :guilabel:`Lejárt tevékenység eszkaláció` értesíti a felügyelőt, ha egy tevékenység a beállított napszámnál hosszabb ideig marad lejárt állapotban."
 
-#: ../../content/applications/productivity/activities.rst:89
+#: ../../content/applications/productivity/activities.rst:92
 msgid "Recurring activities"
 msgstr "Ismétlődő tevékenységek"
 
-#: ../../content/applications/productivity/activities.rst:91
+#: ../../content/applications/productivity/activities.rst:94
 msgid "A recurring activity recreates itself on a schedule. Configure them in :menuselection:`Activities --> Configuration --> Recurring Activities`:"
 msgstr "Az ismétlődő tevékenység ütemezés szerint újra létrejön. A :menuselection:`Tevékenységek --> Konfiguráció --> Ismétlődő tevékenységek` menüpontban állítható be:"
 
-#: ../../content/applications/productivity/activities.rst:94
+#: ../../content/applications/productivity/activities.rst:97
 msgid ":guilabel:`Repeat Every`: the interval and its unit;"
 msgstr ":guilabel:`Ismétlés gyakorisága`: az időköz és annak egysége;"
 
-#: ../../content/applications/productivity/activities.rst:95
+#: ../../content/applications/productivity/activities.rst:98
 msgid "the days of the week, the :guilabel:`Date of Month`, or the month, depending on the recurrence type chosen;"
 msgstr "a hét napjai, a :guilabel:`A hónap napja` vagy a hónap – a választott ismétlődési típustól függően;"
 
-#: ../../content/applications/productivity/activities.rst:97
+#: ../../content/applications/productivity/activities.rst:100
 msgid ":guilabel:`Repeat` or :guilabel:`End Date`: how the recurrence ends;"
 msgstr ":guilabel:`Ismétlések száma` vagy :guilabel:`Záró dátum`: az ismétlődés vége;"
 
-#: ../../content/applications/productivity/activities.rst:98
+#: ../../content/applications/productivity/activities.rst:101
 msgid "the :guilabel:`Summary`, :guilabel:`Description`, :guilabel:`Tags`, the assignee, and the :guilabel:`Supervisor` given to each generated activity;"
 msgstr "az :guilabel:`Összefoglaló`, :guilabel:`Leírás`, :guilabel:`Címkék`, a felelős és a :guilabel:`Felügyelő`, amelyet minden létrejövő tevékenység megkap;"
 
-#: ../../content/applications/productivity/activities.rst:100
+#: ../../content/applications/productivity/activities.rst:103
 msgid ":guilabel:`Start After Days`: the delay before the first activity is created."
 msgstr ":guilabel:`Indítás ennyi nap után`: az első tevékenység létrehozása előtti késleltetés."
 
-#: ../../content/applications/productivity/activities.rst:103
+#: ../../content/applications/productivity/activities.rst:106
 msgid "Activity history"
 msgstr "Tevékenységelőzmények"
 
-#: ../../content/applications/productivity/activities.rst:105
+#: ../../content/applications/productivity/activities.rst:108
 msgid ":menuselection:`Activities --> Activity History` gives a 360° view of every activity — open and completed — with its :guilabel:`Customer`, :guilabel:`Company`, :guilabel:`Assigned To`, :guilabel:`Supervisor`, :guilabel:`Activity Type`, :guilabel:`Due Date`, :guilabel:`Summary`, and :guilabel:`Feedback`. The same history is available from a contact, in :menuselection:`Contacts --> Activity History`."
 msgstr "A :menuselection:`Tevékenységek --> Tevékenység-előzmények` menüpont 360°-os képet ad minden tevékenységről – a nyitottakról és a lezártakról egyaránt –, az :guilabel:`Ügyfél`, :guilabel:`Vállalat`, :guilabel:`Felelős`, :guilabel:`Felügyelő`, :guilabel:`Tevékenység típus`, :guilabel:`Határidő`, :guilabel:`Összefoglaló` és :guilabel:`Visszajelzés` adatokkal. Ugyanez az előzmény elérhető a partnerről is, a :menuselection:`Kapcsolatok --> Tevékenység-előzmények` menüpontban."
 
-#: ../../content/applications/productivity/activities.rst:112
+#: ../../content/applications/productivity/activities.rst:115
 msgid "Reporting"
 msgstr "Kimutatások"
 
-#: ../../content/applications/productivity/activities.rst:114
+#: ../../content/applications/productivity/activities.rst:117
 msgid ":guilabel:`My Reporting` and :guilabel:`Reporting` analyze the activities of the user, or of everyone, by type, assignee, supervisor, or period."
 msgstr "A :guilabel:`Saját kimutatások` és a :guilabel:`Kimutatások` a felhasználó, illetve mindenki tevékenységeit elemzi típus, felelős, felügyelő vagy időszak szerint."
 
-#: ../../content/applications/productivity/activities.rst:118
+#: ../../content/applications/productivity/activities.rst:121
 msgid "Deletion log"
 msgstr "Törlési napló"
 
-#: ../../content/applications/productivity/activities.rst:120
+#: ../../content/applications/productivity/activities.rst:123
 msgid "Every deleted activity leaves a trace in :menuselection:`Activities --> Configuration --> Deletion Log`, with the document it belonged to, its summary, its assignee, its due date, who deleted it, when, and the :guilabel:`Removal Reason`. This makes it possible to see what was planned on a record even after the activity is gone."
 msgstr "Minden törölt tevékenység nyomot hagy a :menuselection:`Tevékenységek --> Konfiguráció --> Törlési napló` menüpontban: a dokumentum, amelyhez tartozott, az összefoglalója, a felelőse, a határideje, ki törölte, mikor, és a :guilabel:`Eltávolítás indoka`. Így az is látszik, mi volt betervezve egy rekordhoz, miután a tevékenység már nincs meg."
 
-#: ../../content/applications/productivity/activities.rst:126
+#: ../../content/applications/productivity/activities.rst:129
 msgid "In a multi-company database, the *Activity Multi-Company Fix* (``activity_multicompany``) module prevents access errors on activities belonging to another company."
 msgstr "Több vállalatot kezelő adatbázisban az *Activity Multi-Company Fix* (``activity_multicompany``) modul megakadályozza a más vállalathoz tartozó tevékenységeknél fellépő hozzáférési hibákat."
 
-#: ../../content/applications/productivity/activities.rst:130
+#: ../../content/applications/productivity/activities.rst:133
 msgid ":doc:`../essentials/activities`"
 msgstr ":doc:`../essentials/activities`"
 
@@ -7441,67 +7433,67 @@ msgstr ":guilabel:`Felhasználó`: a saját foglalásait látja és kezeli;"
 msgid ":guilabel:`Manager`: sees all bookings, and configures appointment types and resources."
 msgstr ":guilabel:`Menedzser`: minden foglalást lát, és beállítja az időponttípusokat és az erőforrásokat."
 
-#: ../../content/applications/productivity/appointments.rst:32
+#: ../../content/applications/productivity/appointments.rst:35
 msgid "Appointment types"
 msgstr "Időponttípusok"
 
-#: ../../content/applications/productivity/appointments.rst:34
+#: ../../content/applications/productivity/appointments.rst:37
 msgid "Go to :menuselection:`Appointments --> Configuration --> Appointment Types` to create a type. Fill in the :guilabel:`Name`, a :guilabel:`Description` shown to the customer, the :guilabel:`Location`, and the :guilabel:`Time Zone` the slots are published in."
 msgstr "Új típust a :menuselection:`Időpontok --> Beállítások --> Időponttípusok` menüpontban hozhat létre. Töltse ki a :guilabel:`Név` mezőt, az ügyfélnek megjelenő :guilabel:`Leírás`-t, a :guilabel:`Helyszín`-t és az :guilabel:`Időzóna` mezőt, amelyben az időpontok megjelennek."
 
-#: ../../content/applications/productivity/appointments.rst:39
+#: ../../content/applications/productivity/appointments.rst:42
 msgid "Availability"
 msgstr "Elérhetőség"
 
-#: ../../content/applications/productivity/appointments.rst:41
+#: ../../content/applications/productivity/appointments.rst:44
 msgid "The :guilabel:`Availability` tab defines when the type can be booked:"
 msgstr "Az :guilabel:`Elérhetőség` fül határozza meg, mikor foglalható a típus:"
 
-#: ../../content/applications/productivity/appointments.rst:43
+#: ../../content/applications/productivity/appointments.rst:46
 msgid ":guilabel:`Allowed Providers`: the users who can be booked for this type. :guilabel:`Default Working Hours` sets the working schedule used to compute the slots, and, under :guilabel:`Per-provider Working Hours`, a different schedule can be set for individual providers."
 msgstr ":guilabel:`Engedélyezett szolgáltatók`: azok a felhasználók, akikhez ehhez a típushoz foglalni lehet. Az :guilabel:`Alapértelmezett munkaidő` adja meg az időpontok számításához használt munkaidő-beosztást, a :guilabel:`Szolgáltatónkénti munkaidő` alatt pedig az egyes szolgáltatókhoz külön beosztás állítható be."
 
-#: ../../content/applications/productivity/appointments.rst:46
+#: ../../content/applications/productivity/appointments.rst:49
 msgid ":guilabel:`Required Resources`: resources (rooms, equipment) that must be free for the booking to be possible."
 msgstr ":guilabel:`Szükséges erőforrások`: azok az erőforrások (termek, eszközök), amelyeknek szabadnak kell lenniük a foglaláshoz."
 
-#: ../../content/applications/productivity/appointments.rst:48
+#: ../../content/applications/productivity/appointments.rst:51
 msgid ":guilabel:`Weekly Slots`: the recurring time ranges of the week when bookings are accepted, with an optional capacity or gap override per slot."
 msgstr ":guilabel:`Heti időszeletek`: a hét ismétlődő időszakai, amikor a foglalás lehetséges; idősávonként a kapacitás vagy a szünet felülírható."
 
-#: ../../content/applications/productivity/appointments.rst:50
+#: ../../content/applications/productivity/appointments.rst:53
 msgid ":guilabel:`Duration`: the :guilabel:`Min Duration (min)`, :guilabel:`Max Duration (min)`, :guilabel:`Duration Step (min)`, and :guilabel:`Default Duration (min)` a customer can choose from, and the :guilabel:`Slot Increment (min)` used to generate the proposed start times."
 msgstr ":guilabel:`Időtartam`: a :guilabel:`Min. időtartam (perc)`, :guilabel:`Max. időtartam (perc)`, :guilabel:`Időtartam lépés (perc)` és :guilabel:`Alapértelmezett időtartam (perc)`, amelyek közül az ügyfél választhat, valamint az :guilabel:`Kezdőidőpont-lépésköz (perc)`, amely a felkínált kezdési időpontokat állítja elő."
 
-#: ../../content/applications/productivity/appointments.rst:53
+#: ../../content/applications/productivity/appointments.rst:56
 msgid ":guilabel:`Buffers & Gaps`: :guilabel:`Buffer Before (min)` and :guilabel:`Buffer After (min)` keep time free around a booking, and :guilabel:`Gap Between Meetings (min)` enforces a pause between two consecutive bookings."
 msgstr ":guilabel:`Pufferek és szünetek`: a :guilabel:`Puffer előtte (perc)` és a :guilabel:`Puffer utána (perc)` szabadon hagyja az időt a foglalás körül, a :guilabel:`Szünet találkozók között (perc)` pedig két egymást követő foglalás közé szünetet iktat."
 
-#: ../../content/applications/productivity/appointments.rst:56
+#: ../../content/applications/productivity/appointments.rst:59
 msgid ":guilabel:`Limits`: how far ahead bookings are possible (:guilabel:`Max Days Ahead`), the :guilabel:`Min Notice Hours` before the start, the :guilabel:`Cancel Notice Hours` until which a customer may cancel, the :guilabel:`Max Future Bookings Per Person`, and the :guilabel:`Capacity Per Slot` when several people may book the same slot."
 msgstr ":guilabel:`Korlátok`: milyen messzire előre lehet foglalni (:guilabel:`Max. napok előre`), a kezdés előtti :guilabel:`Min. értesítési idő (óra)`, a :guilabel:`Lemondási idő (óra)`, ameddig az ügyfél lemondhat, a :guilabel:`Max. jövőbeli foglalás személyenként`, valamint az :guilabel:`Kapacitás időszeletenként`, ha ugyanarra az idősávra többen is foglalhatnak."
 
-#: ../../content/applications/productivity/appointments.rst:61
+#: ../../content/applications/productivity/appointments.rst:64
 msgid "Odoo computes the free slots from the working hours, the existing bookings, the providers' calendar events, and their :ref:`leaves <appointments/leaves>`."
 msgstr "Az Odoo a szabad idősávokat a munkaidőből, a meglévő foglalásokból, a szolgáltatók naptárbejegyzéseiből és a :ref:`távolléteikből <appointments/leaves>` számítja ki."
 
-#: ../../content/applications/productivity/appointments.rst:73
+#: ../../content/applications/productivity/appointments.rst:76
 msgid "Assignment and approval"
 msgstr "Kiosztás és jóváhagyás"
 
-#: ../../content/applications/productivity/appointments.rst:75
+#: ../../content/applications/productivity/appointments.rst:78
 msgid "When several providers are allowed, the :guilabel:`Assign Strategy` decides who gets the booking: :guilabel:`Least Assigned`, :guilabel:`Round Robin`, or :guilabel:`Random`."
 msgstr "Ha több szolgáltató is engedélyezett, a :guilabel:`Hozzárendelési stratégia` dönti el, ki kapja a foglalást: :guilabel:`Legkevesebb hozzárendelés`, :guilabel:`Körbeforgó` vagy :guilabel:`Véletlenszerű`."
 
-#: ../../content/applications/productivity/appointments.rst:78
+#: ../../content/applications/productivity/appointments.rst:81
 msgid "Enable :guilabel:`Require Approval` to hold new bookings in the :guilabel:`Requested` state until they are approved. The approval policy is either :guilabel:`Single Approval (Manager)` or :guilabel:`All Providers Must Approve`; in the latter case, each provider gets an approval line on the booking, and can approve or reject it from the booking form or from the link in the approval email."
 msgstr "Kapcsolja be a :guilabel:`Jóváhagyás szükséges` beállítást, hogy az új foglalások a jóváhagyásukig :guilabel:`Kérelmezett` állapotban maradjanak. A jóváhagyási szabály vagy :guilabel:`Egyszeri jóváhagyás (vezető)`, vagy :guilabel:`Minden szolgáltatónak jóvá kell hagynia`; utóbbi esetben minden szolgáltató jóváhagyási sort kap a foglaláson, és a foglalás űrlapjáról vagy a jóváhagyó e-mail hivatkozásáról hagyhatja jóvá vagy utasíthatja el."
 
-#: ../../content/applications/productivity/appointments.rst:84
+#: ../../content/applications/productivity/appointments.rst:87
 msgid ":guilabel:`Unconfirmed Expiry (hours)` automatically cancels bookings that are never confirmed."
 msgstr "A :guilabel:`Visszaigazolatlan foglalás lejárata (óra)` automatikusan visszavonja a soha meg nem erősített foglalásokat."
 
-#: ../../content/applications/productivity/ai/website/import.rst:80 ../../content/applications/productivity/appointments.rst:87
+#: ../../content/applications/productivity/ai/website/import.rst:80 ../../content/applications/productivity/appointments.rst:90
 msgid "Questions"
 msgstr "Kérdések"
 
@@ -7937,11 +7929,11 @@ msgstr "az oldal látható GYIK-blokkjainak kérdései és válaszai. A rejtett 
 msgid "No AI is involved: the data comes from your company, your website and the page. The setting is on for new installations and off for databases upgraded to this version."
 msgstr "Ebben nincs AI: az adatok a cégedből, a weboldaladból és az oldalból származnak. A beállítás új telepítéseknél be van kapcsolva, az erre a verzióra frissített adatbázisoknál ki."
 
-#: ../../content/applications/productivity/ai/website/seo.rst:60
+#: ../../content/applications/productivity/ai/website/seo.rst:69
 msgid "llms.txt"
 msgstr "llms.txt"
 
-#: ../../content/applications/productivity/ai/website/seo.rst:62
+#: ../../content/applications/productivity/ai/website/seo.rst:71
 msgid "With :guilabel:`Publish /llms.txt` on (same place), the website answers at ``/llms.txt`` with a short text file for AI assistants and search tools: the website name, the description of the homepage and the list of published pages, each with its title and description. Only pages that everybody may see and that search engines may index are listed. The setting is off by default."
 msgstr "Ha a :guilabel:`/llms.txt közzététele` be van kapcsolva (ugyanott), a weboldal a ``/llms.txt`` címen egy rövid szöveges fájllal válaszol az AI-asszisztenseknek és keresőeszközöknek: a weboldal neve, a kezdőlap leírása és a közzétett oldalak listája, mindegyik a címével és leírásával. Csak azok az oldalak szerepelnek, amelyeket mindenki láthat, és amelyeket a keresőmotorok indexelhetnek. A beállítás alapértelmezés szerint ki van kapcsolva."
 
@@ -8033,155 +8025,155 @@ msgstr "Ezeket a nem kötelező paramétereket a :menuselection:`Beállítások 
 msgid "Parameter"
 msgstr "Paraméter"
 
-#: ../../content/applications/productivity/appointments.rst:89
+#: ../../content/applications/productivity/appointments.rst:92
 msgid "The :guilabel:`Form` tab lists the questions asked when booking. Each question has a :guilabel:`Name`, a :guilabel:`Type` (:guilabel:`Short Text`, :guilabel:`Long Text`, :guilabel:`Number`, :guilabel:`Date`, :guilabel:`Select`, :guilabel:`Checkbox`, or :guilabel:`File`), and can be marked :guilabel:`Required`. For a :guilabel:`Select` question, list the options one per line. A question can also block the booking when a given answer is given, with the :guilabel:`Error Message` shown to the customer."
 msgstr "Az :guilabel:`Űrlap` fül sorolja fel a foglaláskor feltett kérdéseket. Minden kérdésnek van :guilabel:`Név` és :guilabel:`Típus` mezője (:guilabel:`Rövid szöveg`, :guilabel:`Hosszú szöveg`, :guilabel:`Szám`, :guilabel:`Dátum`, :guilabel:`Kiválasztás`, :guilabel:`Jelölőnégyzet` vagy :guilabel:`Fájl`), és :guilabel:`Kötelező`-nek jelölhető. :guilabel:`Kiválasztás` típusú kérdésnél soronként egy választási lehetőséget adjon meg. A kérdés meg is akadályozhatja a foglalást egy adott válasz esetén; ilyenkor az ügyfél a :guilabel:`Hibaüzenet` mezőben megadott szöveget látja."
 
-#: ../../content/applications/productivity/appointments.rst:96
+#: ../../content/applications/productivity/appointments.rst:99
 msgid "The answers are stored on the booking, in its :guilabel:`Answers` tab."
 msgstr "A válaszok a foglaláson, annak :guilabel:`Válaszok` fülén tárolódnak."
 
-#: ../../content/applications/productivity/appointments.rst:107
+#: ../../content/applications/productivity/appointments.rst:110
 msgid ":guilabel:`Event reminders` send a reminder to the requester a given time before the appointment (e.g., `1` :guilabel:`Days`), while :guilabel:`Calendar alarms` are the reminders set on the provider's calendar event."
 msgstr "Az :guilabel:`Esemény-emlékeztetők` a megadott idővel az időpont előtt emlékeztetőt küldenek az igénylőnek (például `1` :guilabel:`nappal` előtte), a :guilabel:`Naptári riasztások` pedig a szolgáltató naptárbejegyzésén beállított emlékeztetők."
 
-#: ../../content/applications/productivity/appointments.rst:112
+#: ../../content/applications/productivity/appointments.rst:115
 msgid "Waitlist"
 msgstr "Várólista"
 
-#: ../../content/applications/productivity/appointments.rst:114
+#: ../../content/applications/productivity/appointments.rst:117
 msgid "Enable :guilabel:`Waitlist` in the corresponding tab to let customers queue for a fully booked slot. When a slot frees up, Odoo offers it to the first customers in the queue (:guilabel:`Waitlist Notify Batch`), who then have :guilabel:`Waitlist Hold Minutes` to confirm before the offer expires and the next customers are notified."
 msgstr "Kapcsolja be a :guilabel:`Várólistá`-t a megfelelő fülön, hogy az ügyfelek egy betelt idősávra is sorba állhassanak. Ha felszabadul egy idősáv, az Odoo felkínálja a sor elején álló ügyfeleknek (:guilabel:`Várólista értesítési köteg`), akiknek a :guilabel:`Várólista tartási idő (perc)` áll rendelkezésükre a megerősítésre, mielőtt az ajánlat lejár, és a következő ügyfelek kapnak értesítést."
 
-#: ../../content/applications/productivity/appointments.rst:120
+#: ../../content/applications/productivity/appointments.rst:123
 msgid "Visibility and restrictions"
 msgstr "Láthatóság és korlátozások"
 
-#: ../../content/applications/productivity/appointments.rst:122
+#: ../../content/applications/productivity/appointments.rst:125
 msgid ":guilabel:`Visibility`: :guilabel:`Public`, :guilabel:`Unlisted` (only reachable with the link), or :guilabel:`Private`."
 msgstr ":guilabel:`Láthatóság`: :guilabel:`Nyilvános`, :guilabel:`Nem listázott` (csak a hivatkozással érhető el) vagy :guilabel:`Privát`."
 
-#: ../../content/applications/productivity/appointments.rst:124
+#: ../../content/applications/productivity/appointments.rst:127
 msgid "In the :guilabel:`Restrictions` tab, :guilabel:`Allowed Domains` limits public booking to a comma-separated list of email domains."
 msgstr "A :guilabel:`Korlátozások` fülön az :guilabel:`Engedélyezett domének` mező a nyilvános foglalást az e-mail-domainek vesszővel elválasztott listájára korlátozza."
 
-#: ../../content/applications/productivity/appointments.rst:126
+#: ../../content/applications/productivity/appointments.rst:129
 msgid "Click :guilabel:`Generate share link` to obtain a :guilabel:`Share URL` that can be sent to customers. :guilabel:`Regenerate` invalidates the previous link."
 msgstr "A :guilabel:`Megosztási link generálása` gombbal olyan :guilabel:`Megosztási URL` jön létre, amely elküldhető az ügyfeleknek. Az :guilabel:`Újragenerálás` érvényteleníti a korábbi hivatkozást."
 
-#: ../../content/applications/productivity/appointments.rst:130
+#: ../../content/applications/productivity/appointments.rst:133
 msgid "Pricing and payment"
 msgstr "Árazás és fizetés"
 
-#: ../../content/applications/productivity/appointments.rst:132
+#: ../../content/applications/productivity/appointments.rst:135
 msgid "A type can be free, or priced with a :guilabel:`Pricing Mode`:"
 msgstr "A típus lehet ingyenes, vagy árazható az :guilabel:`Árazási mód` beállításával:"
 
-#: ../../content/applications/productivity/appointments.rst:134
+#: ../../content/applications/productivity/appointments.rst:137
 msgid ":guilabel:`Fixed`: the :guilabel:`Fixed Amount` is charged per booking;"
 msgstr ":guilabel:`Fix`: a :guilabel:`Fix összeg` kerül felszámításra foglalásonként;"
 
-#: ../../content/applications/productivity/appointments.rst:135
+#: ../../content/applications/productivity/appointments.rst:138
 msgid ":guilabel:`Hourly`: the :guilabel:`Hourly Rate` is applied to the booked duration, rounded up to the :guilabel:`Billing Increment (min)`."
 msgstr ":guilabel:`Óradíjas`: az :guilabel:`Óradíj` a lefoglalt időtartamra vonatkozik, a :guilabel:`Számlázási egység (perc)` értékre felkerekítve."
 
-#: ../../content/applications/productivity/appointments.rst:138
+#: ../../content/applications/productivity/appointments.rst:141
 msgid "Enable :guilabel:`Payment Required` to make the payment part of the booking flow. :guilabel:`Allow Refund Until Hours` defines until when a cancellation is refundable."
 msgstr "Kapcsolja be a :guilabel:`Fizetés szükséges` beállítást, hogy a fizetés a foglalási folyamat része legyen. A :guilabel:`Visszatérítés határideje (óra)` adja meg, meddig téríthető vissza a lemondás."
 
-#: ../../content/applications/productivity/appointments.rst:144
+#: ../../content/applications/productivity/appointments.rst:147
 msgid "Bookings"
 msgstr "Foglalások"
 
-#: ../../content/applications/productivity/appointments.rst:146
+#: ../../content/applications/productivity/appointments.rst:149
 msgid ":menuselection:`Appointments --> Bookings` lists all bookings, in list or calendar view. A booking records:"
 msgstr "Az :menuselection:`Időpontok --> Foglalások` menüpont lista- vagy naptárnézetben sorolja fel az összes foglalást. A foglalás a következőket rögzíti:"
 
-#: ../../content/applications/productivity/appointments.rst:149
+#: ../../content/applications/productivity/appointments.rst:152
 msgid "the :guilabel:`Appointment Type`, the :guilabel:`Providers`, and the :guilabel:`Resources`;"
 msgstr "az :guilabel:`Időponttípus`, a :guilabel:`Szolgáltatók` és az :guilabel:`Erőforrások`;"
 
-#: ../../content/applications/productivity/appointments.rst:150
+#: ../../content/applications/productivity/appointments.rst:153
 msgid "the :guilabel:`Customer`, or, for a public booking, the visitor's name, email, phone, and language;"
 msgstr "az :guilabel:`Ügyfél`, nyilvános foglalás esetén pedig a látogató neve, e-mail-címe, telefonszáma és nyelve;"
 
-#: ../../content/applications/productivity/appointments.rst:152
+#: ../../content/applications/productivity/appointments.rst:155
 msgid "the start, the end, and the :guilabel:`Duration (min)`;"
 msgstr "a kezdés, a befejezés és az :guilabel:`Időtartam (perc)`;"
 
-#: ../../content/applications/productivity/appointments.rst:153
+#: ../../content/applications/productivity/appointments.rst:156
 msgid "the :guilabel:`Status`: :guilabel:`Requested`, :guilabel:`Approved`, :guilabel:`Rejected`, or :guilabel:`Cancelled`;"
 msgstr "az :guilabel:`Állapot`: :guilabel:`Kérelmezett`, :guilabel:`Jóváhagyott`, :guilabel:`Elutasított` vagy :guilabel:`Visszavont`;"
 
-#: ../../content/applications/productivity/appointments.rst:155
+#: ../../content/applications/productivity/appointments.rst:158
 msgid "the :guilabel:`Pricing` and the payment status (:guilabel:`Pending`, :guilabel:`Authorized`, :guilabel:`Paid`, :guilabel:`Refunded`, or :guilabel:`Failed`)."
 msgstr "az :guilabel:`Árazás` és a fizetési állapot (:guilabel:`Függőben`, :guilabel:`Engedélyezett`, :guilabel:`Fizetve`, :guilabel:`Visszatérítve` vagy :guilabel:`Sikertelen`)."
 
-#: ../../content/applications/productivity/appointments.rst:158
+#: ../../content/applications/productivity/appointments.rst:161
 msgid "Use the buttons in the header to :guilabel:`Approve`, :guilabel:`Reject`, or :guilabel:`Cancel` a booking, and, after the appointment, to :guilabel:`Mark Show` or :guilabel:`Mark No-show`. :guilabel:`Force Approve` lets a manager approve a booking that is still waiting for other providers."
 msgstr "A fejlécben lévő gombokkal hagyhatja :guilabel:`Jóvá` a foglalást, :guilabel:`Utasíthatja el` vagy :guilabel:`Vonhatja vissza`, az időpont után pedig a :guilabel:`Megjelent`, illetve a :guilabel:`Nem jelent meg` gombbal jelölheti. A :guilabel:`Kényszerített jóváhagyás` lehetővé teszi, hogy a menedzser jóváhagyja a még más szolgáltatókra váró foglalást is."
 
-#: ../../content/applications/productivity/appointments.rst:163
+#: ../../content/applications/productivity/appointments.rst:166
 msgid "An approved booking creates the calendar event of its providers, and the customer receives the confirmation email with a link to their booking."
 msgstr "A jóváhagyott foglalás létrehozza a szolgáltatók naptárbejegyzését, az ügyfél pedig megkapja a megerősítő e-mailt a foglalására mutató hivatkozással."
 
-#: ../../content/applications/productivity/appointments.rst:207
+#: ../../content/applications/productivity/appointments.rst:210
 msgid "Provider unavailability"
 msgstr "Szolgáltatók elérhetetlensége"
 
-#: ../../content/applications/productivity/appointments.rst:209
+#: ../../content/applications/productivity/appointments.rst:212
 msgid "Providers can be made unavailable for a period of time with an **appointment leave**, which has a :guilabel:`User`, a start and an end, a :guilabel:`Reason`, and a state (:guilabel:`Draft`, :guilabel:`Approved`, :guilabel:`Cancelled`). Only approved leaves block the slots."
 msgstr "A szolgáltatók egy időszakra **időpontfoglalási távolléttel** tehetők elérhetetlenné; ennek van :guilabel:`Felhasználó` mezője, kezdete és vége, :guilabel:`Ok` és állapota (:guilabel:`Tervezet`, :guilabel:`Jóváhagyott`, :guilabel:`Visszavont`). Csak a jóváhagyott távollétek zárják ki az idősávokat."
 
-#: ../../content/applications/productivity/appointments.rst:214
+#: ../../content/applications/productivity/appointments.rst:217
 msgid "With the *Appointment (HR Holidays)* (``appointment_hr``) module, validated time off of the employees linked to the providers also blocks the corresponding slots, so time off does not have to be entered twice."
 msgstr "Az *Appointment (HR Holidays)* (``appointment_hr``) modullal a szolgáltatókhoz tartozó alkalmazottak jóváhagyott szabadsága is kizárja a megfelelő idősávokat, így a távollétet nem kell kétszer rögzíteni."
 
-#: ../../content/applications/productivity/appointments.rst:219
+#: ../../content/applications/productivity/appointments.rst:222
 msgid "Passes"
 msgstr "Bérletek"
 
-#: ../../content/applications/productivity/appointments.rst:221
+#: ../../content/applications/productivity/appointments.rst:224
 msgid "The *Appointment (Passes)* (``appointment_pass``) module sells packages of appointments. In :menuselection:`Appointments --> Passes --> Pass Products`, define a pass with a :guilabel:`Name`, a :guilabel:`Mode` (a number of :guilabel:`Occurrences` or a balance of minutes), the :guilabel:`Validity (days)`, and the :guilabel:`Price`."
 msgstr "Az *Appointment (Passes)* (``appointment_pass``) modul időpontcsomagokat értékesít. Az :menuselection:`Időpontok --> Bérletek --> Bérlet termékek` menüpontban adja meg a bérlet :guilabel:`Név` mezőjét, a :guilabel:`Mód`-ot (:guilabel:`Alkalmak` száma vagy percegyenleg), az :guilabel:`Érvényesség (nap)` és az :guilabel:`Ár` mezőt."
 
-#: ../../content/applications/productivity/appointments.rst:226
+#: ../../content/applications/productivity/appointments.rst:229
 msgid ":menuselection:`Appointments --> Passes --> Pass Holders` lists the passes owned by customers, with their :guilabel:`Occurrences Remaining` or :guilabel:`Minutes Remaining` and the :guilabel:`Valid Until` date. When a customer with a valid pass books an appointment, the booking is redeemed against the pass instead of being paid."
 msgstr "Az :menuselection:`Időpontok --> Bérletek --> Bérlet tulajdonosok` menüpont sorolja fel az ügyfelek bérleteit a :guilabel:`Hátralévő alkalmak` vagy :guilabel:`Hátralévő percek` és az :guilabel:`Érvényes eddig` dátummal. Ha egy érvényes bérlettel rendelkező ügyfél időpontot foglal, a foglalást a bérlet terhére számolja el a rendszer fizetés helyett."
 
-#: ../../content/applications/productivity/appointments.rst:232
+#: ../../content/applications/productivity/appointments.rst:235
 msgid "Coupons and gift cards"
 msgstr "Kuponok és ajándékkártyák"
 
-#: ../../content/applications/productivity/appointments.rst:234
+#: ../../content/applications/productivity/appointments.rst:237
 msgid "The *Appointment (Payment)* (``appointment_payment``) module adds discounts to the booking flow:"
 msgstr "Az *Appointment (Payment)* (``appointment_payment``) modul kedvezményekkel egészíti ki a foglalási folyamatot:"
 
-#: ../../content/applications/productivity/appointments.rst:236
+#: ../../content/applications/productivity/appointments.rst:239
 msgid ":menuselection:`Appointments --> Configuration --> Payments & Discounts --> Coupons`: a coupon has a :guilabel:`Code`, a :guilabel:`Discount Type` (percentage or fixed amount), an :guilabel:`Amount`, a validity period, and a :guilabel:`Max Uses` limit (`0` = unlimited)."
 msgstr ":menuselection:`Időpontok --> Beállítások --> Fizetés és kedvezmények --> Kuponok`: a kuponnak van :guilabel:`Kód`, :guilabel:`Kedvezmény típusa` (százalék vagy fix összeg), :guilabel:`Összeg`, érvényességi időszak és :guilabel:`Max. felhasználás` korlát (`0` = korlátlan)."
 
-#: ../../content/applications/productivity/appointments.rst:239
+#: ../../content/applications/productivity/appointments.rst:242
 msgid ":menuselection:`Appointments --> Configuration --> Payments & Discounts --> Gift Cards`: a gift card has a :guilabel:`Code`, a :guilabel:`Balance`, and an expiry date. The balance is deducted from the amount due of the booking."
 msgstr ":menuselection:`Időpontok --> Beállítások --> Fizetés és kedvezmények --> Ajándékkártyák`: az ajándékkártyának van :guilabel:`Kód`, :guilabel:`Egyenleg` és lejárati dátuma. Az egyenleget a rendszer levonja a foglalás fizetendő összegéből."
 
-#: ../../content/applications/productivity/appointments.rst:243
+#: ../../content/applications/productivity/appointments.rst:246
 msgid "The remaining :guilabel:`Amount Due` is then paid with one of the configured :doc:`payment providers <../finance/payment_providers>`."
 msgstr "A fennmaradó :guilabel:`Fizetendő összeg` ezután a beállított :doc:`fizetési szolgáltatók <../finance/payment_providers>` egyikével fizethető ki."
 
-#: ../../content/applications/productivity/appointments.rst:247
+#: ../../content/applications/productivity/appointments.rst:250
 msgid "Other integrations"
 msgstr "További integrációk"
 
-#: ../../content/applications/productivity/appointments.rst:249
+#: ../../content/applications/productivity/appointments.rst:252
 msgid "**Project**: with the *Appointment (Project Tasks)* (``appointment_project``) module, select a :guilabel:`Target Project` on the appointment type to create a task there when a booking is approved."
 msgstr "**Projekt**: az *Appointment (Project Tasks)* (``appointment_project``) modullal az időponttípuson kiválasztható egy :guilabel:`Célprojekt`, amelyben a foglalás jóváhagyásakor feladat jön létre."
 
-#: ../../content/applications/productivity/appointments.rst:252
+#: ../../content/applications/productivity/appointments.rst:255
 msgid "**eLearning**: with the *Appointment (eLearning)* (``appointment_elearning``) module, select a :guilabel:`Course to Enroll` on the appointment type to enroll the customer in that course when the booking is approved."
 msgstr "**E-learning**: az *Appointment (eLearning)* (``appointment_elearning``) modullal az időponttípuson kiválasztható egy :guilabel:`Beiratkozási kurzus`, amelyre a foglalás jóváhagyásakor beiratkozik az ügyfél."
 
-#: ../../content/applications/productivity/appointments.rst:255
+#: ../../content/applications/productivity/appointments.rst:258
 msgid "**CRM**: see :doc:`appointments/create-opps`."
 msgstr "**CRM**: lásd: :doc:`appointments/create-opps`."
 
@@ -8753,27 +8745,27 @@ msgstr ":guilabel:`Címkék`: a felhasználó saját :ref:`címkéi <mailbox/lab
 msgid "Each entry shows the number of unread messages. The middle pane lists the messages of the selected section, with their subject, author, and date; selecting one opens it in the preview pane on the right, where the message, its attachments, and the thread it belongs to are displayed, and where it can be answered directly."
 msgstr "Minden bejegyzés mutatja az olvasatlan üzenetek számát. A középső hasáb a kiválasztott szekció üzeneteit sorolja fel tárggyal, szerzővel és dátummal; ha kiválaszt egyet, az a jobb oldali előnézeti hasábban nyílik meg, ahol az üzenet, a mellékletei és a hozzá tartozó szál is látszik, és ahonnan közvetlenül válaszolhat."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:59
+#: ../../content/applications/productivity/discuss/mailbox.rst:67
 msgid "Work with messages"
 msgstr "Munka az üzenetekkel"
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:68
+#: ../../content/applications/productivity/discuss/mailbox.rst:76
 msgid "The reply composer offers :guilabel:`Send as e-mail` to send the answer as an email instead of an internal message, and supports :guilabel:`CC` and :guilabel:`BCC` recipients."
 msgstr "A válaszszerkesztőben a :guilabel:`Küldés e-mailként` lehetőséggel a válasz belső üzenet helyett e-mailként megy ki, és :guilabel:`Másolat (CC)` és :guilabel:`Titkos másolat (BCC)` címzettek is megadhatók."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:74
+#: ../../content/applications/productivity/discuss/mailbox.rst:82
 msgid "Labels"
 msgstr "Címkék"
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:84
+#: ../../content/applications/productivity/discuss/mailbox.rst:92
 msgid "Marks"
 msgstr "Jelölések"
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:92
+#: ../../content/applications/productivity/discuss/mailbox.rst:100
 msgid "Audit log"
 msgstr "Naplózás"
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:122
+#: ../../content/applications/productivity/discuss/mailbox.rst:130
 msgid ":doc:`chatter`"
 msgstr ":doc:`chatter`"
 
@@ -9197,23 +9189,23 @@ msgstr "**eYssen Sign User**: sablonokból aláírási kérelmeket hozhat létre
 msgid "**eYssen Sign Manager**: full access to all templates, requests, and configuration, including roles, field types, workflows, webhooks, and settings."
 msgstr "**eYssen Sign Manager**: teljes hozzáférés minden sablonhoz, kérelemhez és beállításhoz, beleértve a szerepköröket, a mezőtípusokat, a folyamatokat, a webhookokat és a beállításokat."
 
-#: ../../content/applications/productivity/sign.rst:999
+#: ../../content/applications/productivity/sign.rst:1002
 msgid "**Role-based access**: the *eYssen Sign User* and *eYssen Sign Manager* groups control access levels. Users can only see requests they created, are assigned to sign, or are following."
 msgstr "**Szerepkör alapú hozzáférés**: az *eYssen Sign User* és az *eYssen Sign Manager* csoport szabályozza a hozzáférési szinteket. A felhasználók csak azokat a kérelmeket látják, amelyeket ők hoztak létre, amelyekben aláírók, vagy amelyeket követnek."
 
-#: ../../content/applications/productivity/sign.rst:1014
+#: ../../content/applications/productivity/sign.rst:1017
 msgid "Digitally signed PDF reports"
 msgstr "Digitálisan aláírt PDF-jelentések"
 
-#: ../../content/applications/productivity/sign.rst:1016
+#: ../../content/applications/productivity/sign.rst:1019
 msgid "The *E-Sign* (``eyssen_esign``) module is a separate feature: instead of collecting handwritten signatures, it applies a **digital signature** to the PDF files Odoo generates, so that the recipient can verify that the document was issued by the company and has not been altered."
 msgstr "Az *E-Sign* (``eyssen_esign``) modul külön funkció: kézi aláírások gyűjtése helyett **digitális aláírással** látja el az Odoo által előállított PDF-fájlokat, így a címzett ellenőrizni tudja, hogy a dokumentumot a vállalat állította ki, és nem módosították."
 
-#: ../../content/applications/productivity/sign.rst:1020
+#: ../../content/applications/productivity/sign.rst:1023
 msgid "To enable it for a report, activate the :ref:`developer mode <developer-mode>`, go to :menuselection:`Settings --> Technical --> Reports`, open the report (e.g., the customer invoice), and enable :guilabel:`E-sign report`. From then on, every PDF generated from that report is signed before it is downloaded, printed, or sent."
 msgstr "Egy jelentéshez való engedélyezéséhez kapcsolja be a :ref:`fejlesztői módot <developer-mode>`, lépjen a :menuselection:`Beállítások --> Technikai --> Jelentések` menüpontra, nyissa meg a jelentést (például a vevői számlát), és kapcsolja be az :guilabel:`E-sign report` beállítást. Ettől kezdve az adott jelentésből előálló minden PDF aláírásra kerül, mielőtt letöltik, kinyomtatják vagy elküldik."
 
-#: ../../content/applications/productivity/sign.rst:1026
+#: ../../content/applications/productivity/sign.rst:1029
 msgid "The signature is applied by the eYssen signing service, so the database must be able to reach it. Each signed report is recorded in the technical logs."
 msgstr "Az aláírást az eYssen aláíró szolgáltatása végzi, ezért az adatbázisnak el kell érnie azt. Minden aláírt jelentés bekerül a technikai naplókba."
 
@@ -9321,31 +9313,31 @@ msgstr "Rendszertálca-parancsikonok"
 msgid "Two icons are added to the top-right systray area: one opens the :guilabel:`Compose Whatsapp Message` window for any number, the other opens a blank email composition form."
 msgstr "A jobb felső rendszertálca-területre két ikon kerül: az egyik a :guilabel:`Whatsapp-üzenet írása` ablakot nyitja meg tetszőleges számhoz, a másik egy üres e-mail-szerkesztő űrlapot."
 
-#: ../../content/applications/productivity/appointments.rst:177
+#: ../../content/applications/productivity/appointments.rst:180
 msgid "Export bookings"
 msgstr "Foglalások exportálása"
 
-#: ../../content/applications/productivity/appointments.rst:179
+#: ../../content/applications/productivity/appointments.rst:182
 msgid "With the *eYssen Appointment (Reports & Export)* module (`appointment_reports`), appointment managers can download the bookings from the :guilabel:`Export` menu of the application:"
 msgstr "Az *eYssen Appointment (Reports & Export)* modullal (`appointment_reports`) az időpontfoglalás menedzserei az alkalmazás :guilabel:`Exportálás` menüjéből tölthetik le a foglalásokat:"
 
-#: ../../content/applications/productivity/appointments.rst:182
+#: ../../content/applications/productivity/appointments.rst:185
 msgid ":menuselection:`Appointments --> Export --> Export Bookings (CSV, max 10,000)` downloads the `appointments.csv` file, with one row per booking: name, type, start, end, duration in minutes, customer (or the visitor's name for a public booking), amount, status, and attendance;"
 msgstr "Az :menuselection:`Időpontok --> Exportálás --> Foglalások exportálása (CSV, legfeljebb 10 000)` menüpont az `appointments.csv` fájlt tölti le, foglalásonként egy sorral: név, típus, kezdés, befejezés, időtartam percben, ügyfél (nyilvános foglalásnál a látogató neve), összeg, állapot és megjelenés;"
 
-#: ../../content/applications/productivity/appointments.rst:185
+#: ../../content/applications/productivity/appointments.rst:188
 msgid ":menuselection:`Appointments --> Export --> Export Bookings (iCal, max 10,000)` downloads the `appointments.ics` calendar file, which can be imported in any calendar application. Each booking is an event titled with the appointment type and the booking name, with its location and description; approved bookings are marked as confirmed, the others as tentative."
 msgstr "Az :menuselection:`Időpontok --> Exportálás --> Foglalások exportálása (iCal, legfeljebb 10 000)` menüpont az `appointments.ics` naptárfájlt tölti le, amely bármely naptáralkalmazásba importálható. Minden foglalás egy esemény, amelynek címe az időponttípusból és a foglalás nevéből áll, a helyszínnel és a leírással együtt; a jóváhagyott foglalások megerősítettként, a többi feltételesként szerepel."
 
-#: ../../content/applications/productivity/appointments.rst:190
+#: ../../content/applications/productivity/appointments.rst:193
 msgid "Both files contain the 10,000 most recent bookings at most, of all statuses. The dates and times are expressed in UTC."
 msgstr "Mindkét fájl legfeljebb a 10 000 legutóbbi foglalást tartalmazza, állapottól függetlenül. A dátumok és időpontok UTC szerint szerepelnek."
 
-#: ../../content/applications/productivity/appointments.rst:194
+#: ../../content/applications/productivity/appointments.rst:197
 msgid "The export can be narrowed by adding parameters to the address of the download, e.g., `/appointment/export/csv?state=approved&date_from=2026-01-01&date_to=2026-03-31`. The available parameters are `type_id` (the ID of an appointment type), `state` (`requested`, `approved`, `rejected`, or `cancelled`), `date_from`, and `date_to` (`YYYY-MM-DD`)."
 msgstr "Az export szűkíthető, ha a letöltés címéhez paramétereket ad, pl. `/appointment/export/csv?state=approved&date_from=2026-01-01&date_to=2026-03-31`. Az elérhető paraméterek: `type_id` (egy időponttípus azonosítója), `state` (`requested`, `approved`, `rejected` vagy `cancelled`), `date_from` és `date_to` (`YYYY-MM-DD`)."
 
-#: ../../content/applications/productivity/appointments.rst:200
+#: ../../content/applications/productivity/appointments.rst:203
 msgid "To install the module, enable :guilabel:`Reports` under :guilabel:`Appointment` in :menuselection:`Settings --> eYssen ERP`. The menu and the downloads are reserved for the users with the :guilabel:`Manager` access level of the Appointments app."
 msgstr "A modul telepítéséhez a :menuselection:`Beállítások --> eYssen ERP` menüpontban, az :guilabel:`Appointment` alatt kapcsolja be a :guilabel:`Reports` beállítást. A menüt és a letöltéseket csak az Időpontfoglalás alkalmazás :guilabel:`Menedzser` hozzáférési szintjével rendelkező felhasználók használhatják."
 
@@ -10273,71 +10265,67 @@ msgstr "Ez az oldal áttekintés az adminisztrátoroknak: melyik AI-funkció mel
 msgid "The three layers"
 msgstr "A három réteg"
 
-#: ../../content/applications/productivity/ai/feature_access.rst:12
-msgid "Groups. :guilabel:`AI: User` lets a person use the assistant and the one-click features. :guilabel:`AI: Administrator` lets a person configure providers, policies, agents and sources. Both are set on the user form under the AI category."
-msgstr "Csoportok. Az :guilabel:`AI: Felhasználó` lehetővé teszi, hogy valaki használja az asszisztenst és az egykattintásos funkciókat. Az :guilabel:`AI: Adminisztrátor` lehetővé teszi a szolgáltatók, szabályzatok, ügynökök és források beállítását. Mindkettő a felhasználói űrlapon, az AI kategória alatt állítható be."
-
-#: ../../content/applications/productivity/ai/feature_access.rst:16
+#: ../../content/applications/productivity/ai/feature_access.rst:19
 msgid "Capabilities. Master switches under :menuselection:`AI --> Configuration --> Behavior --> Capabilities` decide which classes of tools exist at all: :guilabel:`Ask (Q&A)`, :guilabel:`Read data`, :guilabel:`Navigate UI`, :guilabel:`Write data`, :guilabel:`Delete data`, :guilabel:`Web access`, :guilabel:`MCP tools`, :guilabel:`Business actions`, :guilabel:`Customize UI & schema` and :guilabel:`Guided system setup`. Write, delete, web, MCP, actions and customization are off after installation. A capability can be limited to groups."
 msgstr "Képességek. Az :menuselection:`AI --> Konfiguráció --> Viselkedés --> Képességek` alatti főkapcsolók döntik el, hogy az eszközök mely osztályai léteznek egyáltalán: :guilabel:`Kérdezés (Q&A)`, :guilabel:`Adatok olvasása`, :guilabel:`Felület navigáció`, :guilabel:`Adatírás`, :guilabel:`Adattörlés`, :guilabel:`Webhozzáférés`, :guilabel:`MCP eszközök`, :guilabel:`Üzleti műveletek`, :guilabel:`Felület és séma testreszabása` és :guilabel:`Vezetett rendszerbeállítás`. Az írás, törlés, web, MCP, műveletek és testreszabás telepítés után ki van kapcsolva. Egy képesség csoportokra korlátozható."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:24
+#: ../../content/applications/productivity/ai/feature_access.rst:27
 msgid "Access rules. Under :menuselection:`AI --> Configuration --> Security --> Access Rules`, per-model and per-field allow and deny rules sit on top of Odoo's own rights. By default reading is allowed and creating, writing and deleting are denied. See :doc:`access_policy`."
 msgstr "Hozzáférési szabályok. Az :menuselection:`AI --> Konfiguráció --> Biztonság --> Hozzáférési szabályok` alatt a modellenkénti és mezőnkénti engedélyező és tiltó szabályok az Odoo saját jogosultságai fölött működnek. Alapértelmezés szerint az olvasás engedélyezett, a létrehozás, írás és törlés tiltott. Lásd: :doc:`access_policy`."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:30
+#: ../../content/applications/productivity/ai/feature_access.rst:33
 msgid "What each feature needs"
 msgstr "Mire van szüksége az egyes funkcióknak"
 
-#: ../../content/applications/productivity/ai/feature_access.rst:32
+#: ../../content/applications/productivity/ai/feature_access.rst:35
 msgid "AI panel, writing assistant, AI search, command palette, dictation: :guilabel:`AI: User`, a chat model, the :guilabel:`Ask (Q&A)` capability. The assistant sees record data only if :guilabel:`Read data` and the access rules allow reading that model for you."
 msgstr "AI panel, íróasszisztens, AI-keresés, parancspaletta, diktálás: :guilabel:`AI: Felhasználó`, csevegőmodell, az :guilabel:`Kérdezés (Q&A)` képesség. Az asszisztens csak akkor lát rekordadatot, ha az :guilabel:`Adatok olvasása` és a hozzáférési szabályok engedik számodra az adott modell olvasását."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:36
+#: ../../content/applications/productivity/ai/feature_access.rst:39
 msgid "Changes made by the assistant in chat: :guilabel:`Write data` or :guilabel:`Delete data`, plus an allow rule for the model and fields, plus the write mode. Keep confirmation on."
 msgstr "Az asszisztens által a csevegésben végzett módosítások: :guilabel:`Adatírás` vagy :guilabel:`Adattörlés`, plusz egy engedélyező szabály a modellre és a mezőkre, plusz az írási mód. Hagyd bekapcsolva a megerősítést."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:39
+#: ../../content/applications/productivity/ai/feature_access.rst:42
 msgid "One-click buttons in apps (assign a lead, describe a product, draft timesheets, file a document): the click is your decision, so they do not need the write capability, but they read data through the same access rules. If the AI is not allowed to read the model, you get a clear message instead of a result."
 msgstr "Egykattintásos gombok az alkalmazásokban (érdeklődő hozzárendelése, termék leírása, munkaidő-bejegyzések vázlata, dokumentum iktatása): a kattintás a te döntésed, ezért nem kell hozzájuk az írási képesség, de az adatokat ugyanazokon a hozzáférési szabályokon keresztül olvassák. Ha az AI nem olvashatja az adott modellt, eredmény helyett érthető üzenetet kapsz."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:44
+#: ../../content/applications/productivity/ai/feature_access.rst:47
 msgid "AI fields and AI server actions: the user chosen in :guilabel:`Acts as` (or the agent task's agent user). See :doc:`fields_and_automation`."
 msgstr "AI-mezők és AI szerveroldali műveletek: az :guilabel:`Nevében jár el` mezőben kiválasztott felhasználó (vagy az ügynökfeladat ügynökfelhasználója). Lásd: :doc:`fields_and_automation`."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:46
+#: ../../content/applications/productivity/ai/feature_access.rst:49
 msgid "Knowledge sources: sources are managed by AI administrators; each person only gets excerpts from sources and records they may read themselves (:doc:`knowledge_sources`)."
 msgstr "Tudásforrások: a forrásokat az AI-adminisztrátorok kezelik; mindenki csak olyan források és rekordok részleteit kapja meg, amelyeket maga is olvashat (:doc:`knowledge_sources`)."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:49
+#: ../../content/applications/productivity/ai/feature_access.rst:52
 msgid "MCP server: internal users in :guilabel:`AI: User`; only an allow-list of tools; changes always wait for your confirmation (:doc:`mcp_server`)."
 msgstr "MCP-szerver: az :guilabel:`AI: Felhasználó` csoportba tartozó belső felhasználók; csak egy engedélyezett eszközlista; a módosítások mindig a megerősítésedre várnak (:doc:`mcp_server`)."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:51
+#: ../../content/applications/productivity/ai/feature_access.rst:54
 msgid "Live chat agent: a dedicated service user that can only ask, read the data sources you list and hand over; it gets no write rights beyond creating a lead, if you turn that on (:doc:`livechat`)."
 msgstr "Élő chat ügynök: egy dedikált szolgáltatásfelhasználó, aki csak kérdezhet, az általad felsorolt adatforrásokat olvashatja és átadhatja a beszélgetést; írási jogot nem kap, legfeljebb érdeklődő létrehozását, ha azt bekapcsolod (:doc:`livechat`)."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:54
+#: ../../content/applications/productivity/ai/feature_access.rst:57
 msgid "Website builder tools: :guilabel:`Customize UI & schema` and the website designer group; every change is a confirmation card and can be undone (:doc:`website`). Importing a website also needs the Settings administrator right (:doc:`website/import`)."
 msgstr "Weboldalépítő eszközök: :guilabel:`Felület és séma testreszabása` és a weboldaltervező csoport; minden módosítás megerősítő kártya, és visszavonható (:doc:`website`). Weboldal importálásához a Beállítások adminisztrátori jog is kell (:doc:`website/import`)."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:58
+#: ../../content/applications/productivity/ai/feature_access.rst:61
 msgid "AI triage of project tasks: reviewer in :guilabel:`AI: User`, the :guilabel:`Write data` capability and an allow rule for writing the task fields it changes (:doc:`project_sla`)."
 msgstr "Projektfeladatok AI-osztályozása: :guilabel:`AI: Felhasználó` csoportba tartozó jóváhagyó, az :guilabel:`Adatírás` képesség és egy engedélyező szabály az általa módosított feladatmezők írására (:doc:`project_sla`)."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:63
+#: ../../content/applications/productivity/ai/feature_access.rst:66
 msgid "Limits and traces"
 msgstr "Korlátok és nyomok"
 
-#: ../../content/applications/productivity/ai/feature_access.rst:65
+#: ../../content/applications/productivity/ai/feature_access.rst:68
 msgid "Rate and cost limits per person and per day are under :menuselection:`AI --> Configuration --> Settings` (see :doc:`configuration`). Repeated policy violations earn strikes and a temporary ban."
 msgstr "A személyenkénti és napi sebesség- és költségkorlátok az :menuselection:`AI --> Konfiguráció --> Beállítások` oldalon találhatók (lásd: :doc:`configuration`). Az ismételt szabálysértések figyelmeztetést, majd ideiglenes tiltást eredményeznek."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:68
+#: ../../content/applications/productivity/ai/feature_access.rst:71
 msgid "Every model call is written to the AI log and every applied change to the change log, both under :menuselection:`AI --> Monitoring --> Logs` and :menuselection:`AI --> Monitoring --> Mutation Logs` (see :doc:`monitoring`)."
 msgstr "Minden modellhívás bekerül az AI naplójába, és minden végrehajtott módosítás a módosítási naplóba, az :menuselection:`AI --> Monitoring --> Naplók` és az :menuselection:`AI --> Monitoring --> Módosítási naplók` menüben (lásd: :doc:`monitoring`)."
 
-#: ../../content/applications/productivity/ai/feature_access.rst:73
+#: ../../content/applications/productivity/ai/feature_access.rst:76
 msgid "Roll out in steps: start with the assistant and the writing features for a pilot group, add knowledge sources, then enable one write path at a time and read the logs for a couple of weeks before widening it."
 msgstr "Fokozatosan vezesd be: kezdd az asszisztenssel és az íróasszisztenssel egy kísérleti csoportnál, add hozzá a tudásforrásokat, majd egyszerre egy írási útvonalat engedélyezz, és a bővítés előtt néhány hétig olvasd a naplókat."
 
@@ -10533,23 +10521,23 @@ msgstr "Nyiss meg egy mappát, és nézd meg az :guilabel:`AI-iktatás` csoporto
 msgid "Open :menuselection:`Documents --> AI filing` to see the proposals (the filter :guilabel:`To decide` is on by default), with the filters :guilabel:`Applied`, :guilabel:`Failed` and :guilabel:`Applied automatically`. A failed proposal can be retried with :guilabel:`Try again`. When a proposal is applied, the previous folder and tags are kept on it, and a note in the document chatter says who confirmed it, or that it was filed automatically."
 msgstr "Az :menuselection:`Dokumentumok --> AI-iktatás` menüben láthatod a javaslatokat (a :guilabel:`Döntésre vár` szűrő alapértelmezés szerint be van kapcsolva), az :guilabel:`Alkalmazva`, :guilabel:`Sikertelen` és :guilabel:`Automatikusan alkalmazva` szűrőkkel. A sikertelen javaslatot a :guilabel:`Újra` gombbal újra lehet próbálni. Egy javaslat alkalmazásakor az előző mappa és címkék megmaradnak rajta, és a dokumentum chatterében egy megjegyzés mondja meg, ki erősítette meg, vagy hogy automatikusan lett iktatva."
 
-#: ../../content/applications/productivity/ai/knowledge_documents.rst:146
+#: ../../content/applications/productivity/ai/knowledge_documents.rst:152
 msgid "The AI reads the first part of a document's text only when the AI read policy allows documents, or when the folder has AI filing turned on, and never when an explicit AI deny rule applies to you. Filing runs with the uploader's AI rights, so uploads made by technical users, such as the mail gateway, usually fail with a recorded error."
 msgstr "Az AI egy dokumentum szövegének elejét csak akkor olvassa, ha az AI olvasási szabályzata engedélyezi a dokumentumokat, vagy ha a mappán be van kapcsolva az AI-iktatás, és soha, ha rád explicit AI tiltó szabály vonatkozik. Az iktatás a feltöltő AI-jogaival fut, ezért a technikai felhasználók, például a levelezőátjáró feltöltései általában rögzített hibával meghiúsulnak."
 
-#: ../../content/applications/productivity/ai/knowledge_documents.rst:153
+#: ../../content/applications/productivity/ai/knowledge_documents.rst:159
 msgid "Files in cloud storage"
 msgstr "Felhőtárhelyen lévő fájlok"
 
-#: ../../content/applications/productivity/ai/knowledge_documents.rst:155
+#: ../../content/applications/productivity/ai/knowledge_documents.rst:161
 msgid "With AI Cloud Storage installed, files that are stored with the cloud storage provider can be indexed like local files, wherever the knowledge sources read attachments: file sources, record sources, document folders and AI filing. The server downloads the file through the signed download link of the configured provider."
 msgstr "Az AI Cloud Storage telepítésekor a felhőtárhely-szolgáltatónál tárolt fájlok ugyanúgy indexelhetők, mint a helyi fájlok, mindenhol, ahol a tudásforrások mellékleteket olvasnak: fájlforrások, rekordforrások, dokumentummappák és AI-iktatás. A szerver a beállított szolgáltató aláírt letöltési hivatkozásán keresztül tölti le a fájlt."
 
-#: ../../content/applications/productivity/ai/knowledge_documents.rst:161
+#: ../../content/applications/productivity/ai/knowledge_documents.rst:167
 msgid "Only secure (https) links are followed and redirects are not. A file larger than 25 MB by default (100 MB at most) is skipped, and each file has a time budget, so a failed or too large download skips that file only."
 msgstr "Csak biztonságos (https) hivatkozásokat követ, az átirányításokat nem. Az alapértelmezés szerint 25 MB-nál (legfeljebb 100 MB-nál) nagyobb fájlt kihagyja, és minden fájlra időkeret vonatkozik, így egy sikertelen vagy túl nagy letöltés csak azt az egy fájlt hagyja ki."
 
-#: ../../content/applications/productivity/ai/knowledge_documents.rst:164
+#: ../../content/applications/productivity/ai/knowledge_documents.rst:170
 msgid "Cloud files are downloaded completely every time the source is indexed again; there is no local cache. If cloud storage is not configured, the source fails with a clear message."
 msgstr "A felhőfájlokat a rendszer minden újraindexeléskor teljesen letölti; nincs helyi gyorsítótár. Ha a felhőtárhely nincs beállítva, a forrás érthető üzenettel hibára fut."
 
@@ -11164,10 +11152,6 @@ msgstr "Beállítás"
 #: ../../content/applications/productivity/ai/project_sla.rst:44
 msgid "Open the project form and find the setting :guilabel:`AI triage` in the AI block. Choose :guilabel:`Off`, :guilabel:`Propose for review` or :guilabel:`Apply automatically`."
 msgstr "Nyisd meg a projekt űrlapját, és keresd meg az :guilabel:`AI osztályozás` beállítást az AI blokkban. Válaszd az :guilabel:`Kikapcsolva`, a :guilabel:`Javaslat jóváhagyásra` vagy az :guilabel:`Automatikus alkalmazás` értéket."
-
-#: ../../content/applications/productivity/ai/project_sla.rst:47
-msgid "Choose the :guilabel:`Triage reviewer` (by default the project manager). The reviewer must be an AI user, and the project cannot be saved with triage on otherwise."
-msgstr "Válaszd ki a :guilabel:`Osztályozási jóváhagyó` ellenőrzőt (alapértelmezés szerint a projektmenedzser). Az ellenőrzőnek AI-felhasználónak kell lennie, különben a projekt nem menthető bekapcsolt besorolással."
 
 #: ../../content/applications/productivity/ai/project_sla.rst:50
 msgid "Optionally list the tags that stand for ticket types in :guilabel:`Ticket types`, for example Bug and Question."
@@ -12057,59 +12041,59 @@ msgstr "A :guilabel:`Termékkeresés` lap a webhely oldaltérképének állapot�
 msgid "When the website has no better address, a page address built from the brand, the model and the size of the product (without the internal reference) is also tried. Candidate pages are downloaded politely, within the limits of the website, and the page's identity is compared with your product. A page of the same brand but of another model is dropped. A page with the **same GTIN** is confirmed at once (if :guilabel:`Confirm Matches with the Same GTIN` is on). A page with the same manufacturer part number and brand, or one the AI judges to be the same product (also checking the model, variant and pack size, which sets :guilabel:`Units per Listing`), is **proposed**: it becomes a listing :guilabel:`To Review`."
 msgstr "Ha a webhelyen nincs jobb cím, a termék márkájából, modelljéből és méretéből (a belső cikkszám nélkül) képzett oldalcímet is kipróbálja a rendszer. A jelölt oldalakat udvariasan, a webhely korlátain belül tölti le, és az oldal azonosságát összeveti a termékével. A márkájában azonos, de más modellhez tartozó oldalt elveti. Az **azonos GTIN** kódú oldal azonnal megerősítésre kerül (ha a :guilabel:`Azonos GTIN-ű egyezések megerősítése` be van kapcsolva). Az azonos gyártói cikkszámú és márkájú oldalt, vagy azt, amelyet az AI ugyanannak a terméknek ítél (a modell, a változat és a kiszerelés ellenőrzésével is, ami a :guilabel:`Egység hivatkozásonként` értékét adja), a rendszer **javasolja**: :guilabel:`Ellenőrizendő` állapotú listázás lesz belőle."
 
-#: ../../content/applications/productivity/ai/configuration.rst:89
+#: ../../content/applications/productivity/ai/configuration.rst:94
 msgid ":guilabel:`Embedding Model` — turns text into vectors, to pick the skills a message needs, to recall memories and to search knowledge sources. Empty: the :guilabel:`AI Model` is used, when it can create embeddings (the ``eyssen/auto`` model of the eYssen AI Gate can). Otherwise there are no embeddings, and skills and memories match on words only; choose an embedding model then (recommended: the eYssen AI Gate). Nothing is picked automatically. A line under the field states what is in use and who bills it. :guilabel:`Embedding Dimensions` (0 is the model's own size), :guilabel:`Texts per Embedding Request` and :guilabel:`Embedding Requests per Minute` tune the indexing."
 msgstr ":guilabel:`Beágyazási modell` — a szöveget vektorokká alakítja, hogy kiválassza az üzenethez szükséges készségeket, felidézze az emlékeket és keressen a tudásforrásokban. Üresen az :guilabel:`AI modell` kerül felhasználásra, ha az képes beágyazásokat készíteni (az eYssen AI Gate ``eyssen/auto`` modellje képes). Egyébként nincsenek beágyazások, a készségek és az emlékek csak szavak alapján egyeznek; ilyenkor válasszon beágyazási modellt (ajánlott: az eYssen AI Gate). Semmi nem kerül kiválasztásra automatikusan. A mező alatti sor megmondja, mi van használatban és ki számláz. Az :guilabel:`Beágyazási dimenziók` (a 0 a modell saját mérete), a :guilabel:`Szövegek beágyazási kérésenként` és az :guilabel:`Beágyazási kérések percenként` az indexelést hangolja."
 
-#: ../../content/applications/productivity/ai/configuration.rst:99
+#: ../../content/applications/productivity/ai/configuration.rst:104
 msgid ":guilabel:`Image Model` — empty means the :guilabel:`AI Model`, when it can make images. If not, image generation is unavailable and the image buttons are hidden. A line under the field says what makes the images and who bills them."
 msgstr ":guilabel:`Képmodell` — üresen az :guilabel:`AI modell` kerül felhasználásra, ha az képes képeket készíteni. Ha nem, a képgenerálás nem érhető el, és a képgombok rejtve maradnak. A mező alatti sor megmondja, mi készíti a képeket és ki számláz."
 
-#: ../../content/applications/productivity/ai/configuration.rst:102
+#: ../../content/applications/productivity/ai/configuration.rst:107
 msgid ":guilabel:`External image/video tools in the chat` — off by default. When on, the tools of the MCP servers flagged as an external image or video service are offered to the chat and the agents; they bill your own account at that service. The image buttons always use the :guilabel:`Image Model`."
 msgstr ":guilabel:`Külső kép-/videóeszközök a csevegésben` — alapértelmezés szerint ki van kapcsolva. Bekapcsolva a külső kép- vagy videószolgáltatásként megjelölt MCP-kiszolgálók eszközei elérhetővé válnak a csevegésben és az ügynököknél; ezek az Ön saját fiókját terhelik az adott szolgáltatónál. A képgombok mindig az :guilabel:`Képmodell` modellt használják."
 
-#: ../../content/applications/productivity/ai/configuration.rst:106
+#: ../../content/applications/productivity/ai/configuration.rst:111
 msgid ":guilabel:`Compact conversations longer than (characters)` (200000) and :guilabel:`Latest turns kept in full when compacting` (4) — when the history of a conversation grows past the size, the older part is summarised once, and the newest turns are never summarised."
 msgstr ":guilabel:`Ennél hosszabb beszélgetések tömörítése (karakter)` (200000) és :guilabel:`Tömörítéskor teljes egészében megtartott utolsó körök` (4) — ha egy beszélgetés előzménye túllépi a megadott méretet, a régebbi részét a rendszer egyszer összefoglalja, a legújabb fordulókat pedig soha nem foglalja össze."
 
-#: ../../content/applications/productivity/ai/configuration.rst:114
+#: ../../content/applications/productivity/ai/configuration.rst:119
 msgid "AI Search"
 msgstr "AI Search"
 
-#: ../../content/applications/productivity/ai/configuration.rst:116
+#: ../../content/applications/productivity/ai/configuration.rst:121
 msgid ":guilabel:`AI Search Model` — answers the AI search of the search bar (see :doc:`search_and_commands`). Empty: the :guilabel:`AI Model`. A fast, cheap model is enough."
 msgstr ":guilabel:`AI-keresés modellje` — ez válaszol a keresősáv AI-keresésére (lásd: :doc:`search_and_commands`). Üresen az :guilabel:`AI modell`. Egy gyors, olcsó modell elegendő."
 
-#: ../../content/applications/productivity/ai/configuration.rst:119
+#: ../../content/applications/productivity/ai/configuration.rst:124
 msgid ":guilabel:`AI Search Index` — the lists whose records are indexed (text and embedding) so that the search can pick the records closest to a request when more are on screen than the AI reads. It needs an embedding model; new and changed records are indexed in the background, and a line shows how many are indexed. The text of sensitive fields and of fields hidden by an AI access rule is not indexed."
 msgstr ":guilabel:`AI-keresés indexe` — azok a listák, amelyek rekordjait a rendszer indexeli (szöveg és beágyazás), hogy a keresés a kéréshez legközelebbi rekordokat tudja kiválasztani, ha több rekord van a képernyőn, mint amennyit az AI elolvas. Beágyazási modellt igényel; az új és módosított rekordok indexelése a háttérben történik, és egy sor mutatja, hány rekord van indexelve. Az érzékeny mezők és az AI-hozzáférési szabály által elrejtett mezők szövege nem kerül indexelésre."
 
-#: ../../content/applications/productivity/ai/configuration.rst:180
+#: ../../content/applications/productivity/ai/configuration.rst:185
 msgid "By default the documents accepted are PDF, text, XML (UBL and CII e-invoices) and Office files. In a conversation, the documents of the current message are read first within the budget of original documents per request, and the history gets what is left."
 msgstr "Alapértelmezés szerint az elfogadott dokumentumok a PDF-, szöveg-, XML- (UBL és CII e-számlák) és Office-fájlok. Egy beszélgetésben az aktuális üzenet dokumentumait olvassa be először a rendszer, az eredeti dokumentumokra kérésenként megengedett keretből, az előzmények pedig a maradékot kapják."
 
-#: ../../content/applications/productivity/ai/configuration.rst:327
+#: ../../content/applications/productivity/ai/configuration.rst:332
 msgid "Configure search/fetch backends (factory rows may ship for common engines). Assign them in Settings as search/fetch backends. The supported types are:"
 msgstr "Keresési/letöltési háttérszolgáltatások beállítása (a gyári sorok gyakori keresőmotorokhoz is érkezhetnek). A Beállításokban rendelje őket keresési/letöltési háttérszolgáltatásként. A támogatott típusok:"
 
-#: ../../content/applications/productivity/ai/configuration.rst:330
+#: ../../content/applications/productivity/ai/configuration.rst:335
 msgid ":guilabel:`eYssen AI Gate`: searches the web with your eYssen AI API key; each search is charged to your eYssen AI balance and its cost is recorded in the AI log. Leave the :guilabel:`API Key` empty to use the key of the eYssen AI Gate provider. A record exists after installation and is only used once you choose it as the :guilabel:`Web Search Backend`. It searches only, it cannot read a page."
 msgstr ":guilabel:`eYssen AI Gate`: az eYssen AI API-kulcsával keres a weben; minden keresés az eYssen AI egyenlegét terheli, költségét az AI-napló rögzíti. Hagyja üresen az :guilabel:`API-kulcs` mezőt, hogy az eYssen AI Gate szolgáltató kulcsa legyen használatban. A telepítés után létrejön egy rekord, amely csak akkor lép életbe, ha :guilabel:`Webkeresési háttér` háttérszolgáltatásnak kiválasztja. Csak keres, oldalt olvasni nem tud."
 
-#: ../../content/applications/productivity/ai/configuration.rst:335
+#: ../../content/applications/productivity/ai/configuration.rst:340
 msgid ":guilabel:`Tavily`, :guilabel:`Brave Search` and :guilabel:`Firecrawl`."
 msgstr ":guilabel:`Tavily`, :guilabel:`Brave Search` és :guilabel:`Firecrawl`."
 
-#: ../../content/applications/productivity/ai/configuration.rst:336
+#: ../../content/applications/productivity/ai/configuration.rst:341
 msgid ":guilabel:`Perplexity (page reading)`: reads a page whose address is already known, and cannot search. It always reads the page live, and gets through many protections that stop the direct download. It is also offered to the competitor prices feature (see :doc:`competitor_prices`)."
 msgstr ":guilabel:`Perplexity (oldalolvasás)`: egy már ismert című oldalt olvas be, keresni nem tud. Az oldalt mindig élőben olvassa, és számos olyan védelmen átjut, amely a közvetlen letöltést megállítja. A versenytárs-árak funkcióhoz is felajánlásra kerül (lásd: :doc:`competitor_prices`)."
 
-#: ../../content/applications/productivity/ai/configuration.rst:340
+#: ../../content/applications/productivity/ai/configuration.rst:345
 msgid ":guilabel:`Direct (no API key, static HTML only)`: downloads the page itself."
 msgstr ":guilabel:`Közvetlen (API-kulcs nélkül, csak statikus HTML)`: maga tölti le az oldalt."
 
-#: ../../content/applications/productivity/ai/configuration.rst:342
+#: ../../content/applications/productivity/ai/configuration.rst:347
 msgid "Each backend shows its :guilabel:`Capabilities`: whether it can search, can fetch a page, and renders JavaScript."
 msgstr "Minden háttérszolgáltatás mutatja a :guilabel:`Képességek` adatait: tud-e keresni, tud-e oldalt letölteni, és futtat-e JavaScriptet."
 
@@ -12629,7 +12613,7 @@ msgstr "**Az AI adatot ír, nem kódot.** Szövegeket, hivatkozásokat, képeket
 msgid "**Website code goes through a card.** The custom code of the head and the footer, ``robots.txt``, the CDN address and its filters, and the HTML that may hold code (mega menus, blog posts, product and category descriptions) can only be changed with the :guilabel:`Website code` capability, which is off by default and open to website designers. The AI then proposes the change as a card in the AI panel, with the new value and its differences, and a person applies it (see :doc:`../runtime_development`). The AI tab of the website editor does not offer these tools, and the switch of the CDN itself is only changed by hand."
 msgstr "**A webhelykód kártyán keresztül megy.** A fejléc és a lábléc egyéni kódja, a ``robots.txt``, a CDN címe és szűrői, valamint a kódot hordozható HTML (mega menük, blogbejegyzések, termék- és kategórialeírások) csak a :guilabel:`Weboldalkód` képességgel módosítható, amely alapból ki van kapcsolva, és a webhelytervezők számára érhető el. Az AI ilyenkor a módosítást kártyaként javasolja az AI panelen, az új értékkel és az eltérésekkel, és egy személy alkalmazza (lásd: :doc:`../runtime_development`). A webhelyszerkesztő AI lapja nem kínálja ezeket az eszközöket, a CDN kapcsolóját pedig csak kézzel lehet átállítani."
 
-#: ../../content/applications/productivity/appointments.rst:101
+#: ../../content/applications/productivity/appointments.rst:104
 msgid "In the :guilabel:`Notifications` tab, select the email template used for each step: :guilabel:`Email on Request`, :guilabel:`Email on Confirm`, :guilabel:`Email on Reject`, :guilabel:`Email on Cancel`, :guilabel:`Email on Approval Request`, and :guilabel:`Email on Waitlist Offer`. An :guilabel:`Additional email message` is appended to these emails. The emails sent for a booking are kept in the chatter of that booking, so the team can see what the customer received."
 msgstr "Az :guilabel:`Értesítések` lapon válassza ki az egyes lépésekhez használt e-mail-sablont: :guilabel:`E-mail kéréskor`, :guilabel:`E-mail jóváhagyáskor`, :guilabel:`E-mail elutasításkor`, :guilabel:`E-mail lemondáskor`, :guilabel:`E-mail jóváhagyási kéréskor` és :guilabel:`E-mail várólistás ajánlatkor`. Az :guilabel:`További e-mail üzenet` hozzáfűződik ezekhez az e-mailekhez. A foglaláshoz küldött e-mailek a foglalás chatterében megmaradnak, így a csapat láthatja, mit kapott az ügyfél."
 
@@ -12653,39 +12637,39 @@ msgstr "A Beérkezett üzenetek értesítései a címzettek sorát, az üzenet a
 msgid "The list loads the next page of messages automatically when it is scrolled to the bottom, and new messages that arrive in the inbox appear without refreshing the page."
 msgstr "A lista automatikusan betölti az üzenetek következő oldalát, amikor az aljára görgetnek, a Beérkezett üzenetek közé érkező új üzenetek pedig az oldal frissítése nélkül megjelennek."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:49
+#: ../../content/applications/productivity/discuss/mailbox.rst:57
 msgid "Display order"
 msgstr "Megjelenítési sorrend"
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:51
+#: ../../content/applications/productivity/discuss/mailbox.rst:59
 msgid "By default the list is sorted with the newest message first. The sort button above the list opens a menu, similar to the :guilabel:`Sort by` menu of macOS Mail, to order the messages by :guilabel:`Attachments`, :guilabel:`Date`, :guilabel:`Send Later`, :guilabel:`Flags`, :guilabel:`From`, :guilabel:`Size`, :guilabel:`Subject`, :guilabel:`To`, or :guilabel:`Unread`. The same menu switches between the oldest and the newest message first. Two buttons next to it switch the list between a chronological list and a list threaded by record."
 msgstr "Alapértelmezés szerint a lista a legújabb üzenettel kezdődik. A lista feletti rendezés gomb egy menüt nyit, amely hasonló a macOS Mail :guilabel:`Rendezés` menüjéhez, és az üzeneteket :guilabel:`Csatolmányok`, :guilabel:`Dátum`, :guilabel:`Küldés később`, :guilabel:`Jelölések`, :guilabel:`Kezdete`, :guilabel:`Méret`, :guilabel:`Tárgy`, :guilabel:`Címzett` vagy :guilabel:`Olvasatlan` szerint rendezi. Ugyanez a menü vált a legrégebbi és a legújabb üzenet elöl állása között. Mellette két gomb a lista között vált: időrendi lista vagy rekordonként szálakba rendezett lista."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:61
+#: ../../content/applications/productivity/discuss/mailbox.rst:69
 msgid "From the message list, several messages can be selected to act on them at once with the bulk toolbar: mark them as read or unread, apply a label, flag them with a mark, archive them, or delete them. Moving messages to another record is reserved to users with the :guilabel:`Settings` access right. Deletion is a soft delete: the message is hidden but kept, together with who deleted it and when. When a document or a channel is deleted, its messages are not lost: they stay available under :guilabel:`Lost messages` for the :guilabel:`Settings` users."
 msgstr "Az üzenetlistából több üzenet jelölhető ki, hogy az eszköztárral egyszerre lehessen műveletet végezni rajtuk: olvasottnak vagy olvasatlannak jelölés, címke alkalmazása, jelölés megjelöléssel, archiválás vagy törlés. Az üzenetek másik rekordhoz helyezése a :guilabel:`Beállítások` hozzáférési joggal rendelkező felhasználóknak van fenntartva. A törlés puha törlés: az üzenet rejtett, de megmarad, azzal együtt, hogy ki törölte és mikor. Ha egy dokumentumot vagy csatornát törölnek, az üzenetei nem vesznek el: a :guilabel:`Beállítások` felhasználók számára a :guilabel:`Elveszett üzenetek` alatt elérhetők maradnak."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:76
+#: ../../content/applications/productivity/discuss/mailbox.rst:84
 msgid "Labels classify messages across records. Labels are personal: every user creates, edits, and sees only their own labels, in :menuselection:`Mailbox --> Mailbox Settings --> Labels`. Each label has a :guilabel:`Name`, a color, an optional :guilabel:`Description`, a :guilabel:`Sequence`, and, in a multi-company database, a :guilabel:`Company`. The list also shows the number of messages carrying the label."
 msgstr "A címkék rekordokon átívelően osztályozzák az üzeneteket. A címkék személyesek: minden felhasználó csak a saját címkéit hozza létre, szerkeszti és látja, a :menuselection:`Postaláda --> Postaláda beállításai --> Címkék` menüben. Minden címkénél megadható a :guilabel:`Név`, a szín, egy opcionális :guilabel:`Leírás`, a :guilabel:`Sorrend`, több vállalatos adatbázisban pedig a :guilabel:`Vállalat`. A lista a címkét hordozó üzenetek számát is mutatja."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:86
+#: ../../content/applications/productivity/discuss/mailbox.rst:94
 msgid "Marks are personal flags, similar to the flags of an email client. Users with the :guilabel:`Settings` access right manage the available marks in :menuselection:`Mailbox --> Mailbox Settings --> Marks`, where each mark has a :guilabel:`Name`, a color, and an icon. A mark is applied per user, so two users can flag the same message differently."
 msgstr "A megjelölések személyes zászlók, hasonlóan egy e-mail-kliens zászlóihoz. A :guilabel:`Beállítások` hozzáférési joggal rendelkező felhasználók kezelik az elérhető megjelöléseket a :menuselection:`Postaláda --> Postaláda beállításai --> Jelölések` menüben, ahol minden megjelöléshez tartozik :guilabel:`Név`, szín és ikon. A megjelölés felhasználónként érvényes, így két felhasználó ugyanazt az üzenetet másképp jelölheti meg."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:94
+#: ../../content/applications/productivity/discuss/mailbox.rst:102
 msgid ":menuselection:`Mailbox --> Mailbox Settings --> Audit Log` records the actions performed on the messages (edition, deletion, restoration), with their author and date. It is only available to users with the :guilabel:`Settings` access right."
 msgstr "A :menuselection:`Postaláda --> Postaláda beállításai --> Audit napló` rögzíti az üzeneteken végzett műveleteket (szerkesztés, törlés, visszaállítás), a szerzővel és a dátummal. Csak a :guilabel:`Beállítások` hozzáférési joggal rendelkező felhasználóknak érhető el."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:103
+#: ../../content/applications/productivity/discuss/mailbox.rst:111
 msgid "The *Discuss* app no longer appears in the app switcher: it is opened from the :guilabel:`Mailbox` menu with :menuselection:`Mailbox --> Discuss`, while :menuselection:`Mailbox --> Inbox` shows the mailbox. The Discuss configuration entries (notification settings, call settings, canned responses, and, for :guilabel:`Settings` users, the channel integrations) moved to :menuselection:`Mailbox --> Mailbox Settings`."
 msgstr "A *Discuss* alkalmazás már nem jelenik meg az alkalmazásváltóban: a :guilabel:`Postaláda` menüből nyitható meg a :menuselection:`Postaláda --> Kommunikáció` menüvel, míg a :menuselection:`Postaláda --> Beérkezett` a postafiókot mutatja. A Discuss beállítási tételei (értesítési beállítások, hívásbeállítások, előre elkészített válaszok és a :guilabel:`Beállítások` felhasználók számára a csatornaintegrációk) átkerültek a :menuselection:`Postaláda --> Postaláda beállításai` menü alá."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:112
+#: ../../content/applications/productivity/discuss/mailbox.rst:120
 msgid "The Mailbox has no access rights of its own on the user form. Every internal user opens it, as they open Discuss, reads and labels their messages, flags them with marks, edits and deletes their own messages, and can send an answer as an email."
 msgstr "A Mailboxnak nincsenek saját hozzáférési jogai a felhasználói űrlapon. Minden belső felhasználó megnyithatja, ahogyan a Discuss-t is, olvashatja és címkézheti az üzeneteit, megjelölésekkel jelölheti, szerkesztheti és törölheti a saját üzeneteit, és e-mailként is küldhet választ."
 
-#: ../../content/applications/productivity/discuss/mailbox.rst:116
+#: ../../content/applications/productivity/discuss/mailbox.rst:124
 msgid "Everything else requires the :guilabel:`Settings` access right: moving messages between records, the :guilabel:`Lost messages` section, the :guilabel:`Marks` and :guilabel:`Audit Log` menus, the channel integrations, and the deletion of any message."
 msgstr "Minden máshoz a :guilabel:`Beállítások` hozzáférési jog szükséges: üzenetek rekordok közötti áthelyezése, a :guilabel:`Elveszett üzenetek` szakasz, a :guilabel:`Jelölések` és az :guilabel:`Audit napló` menü, a csatornaintegrációk és bármely üzenet törlése."
 
@@ -12717,6 +12701,305 @@ msgstr "Nyisson meg egy feldolgozott importot, és kattintson az űrlap fejléc�
 msgid "Leads are created on approval, so bookings that stay :guilabel:`Requested`, or that are rejected, do not generate a lead. A website booking does not create a lead on its own: only the :guilabel:`Create CRM Lead` setting of the appointment type does, and a lead already stored on a booking stays linked to it."
 msgstr "A foglalások akkor jönnek létre jóváhagyáskor, így a :guilabel:`Kérelmezett` állapotban maradó vagy elutasított foglalások nem hoznak létre érdeklődőt. Egy webhelyes foglalás magától nem hoz létre érdeklődőt: csak a foglalástípus :guilabel:`Create CRM Lead` beállítása teszi, és a foglaláshoz már eltárolt érdeklődő továbbra is kapcsolva marad hozzá."
 
+#: ../../content/applications/productivity/ai/configuration.rst:161
+msgid ":guilabel:`Search Backend`"
+msgstr ":guilabel:`Keresési háttér`"
+
+#: ../../content/applications/productivity/ai/configuration.rst:161
+msgid "``ai.web.provider`` used by ``web_search``. Empty = search off."
+msgstr "``ai.web.provider`` használja: ``web_search``. Üres = keresés kikapcsolva."
+
+#: ../../content/applications/productivity/ai/configuration.rst:164
+msgid ":guilabel:`Fetch Backend`"
+msgstr ":guilabel:`Letöltési háttér`"
+
+#: ../../content/applications/productivity/ai/configuration.rst:164
+msgid "Provider for ``web_fetch``; empty falls back to built-in Direct fetch."
+msgstr "A ``web_fetch`` szolgáltatója; Az üres visszaáll a beépített közvetlen lekérésre."
+
+#: ../../content/applications/productivity/ai/configuration.rst:167
+msgid ":guilabel:`Allowed Domains`"
+msgstr ":guilabel:`Engedélyezett domainek`"
+
+#: ../../content/applications/productivity/ai/configuration.rst:167
+msgid "Comma-separated allow-list; empty = any public host (SSRF protections still apply to private ranges)."
+msgstr "Vesszővel elválasztott engedélyezési lista; üres = bármely nyilvános gazdagép (a SSRF védelme továbbra is érvényes a privát tartományokra)."
+
+#: ../../content/applications/productivity/ai/configuration.rst:171
+msgid ":guilabel:`Daily Limit`"
+msgstr ":guilabel:`Napi korlát`"
+
+#: ../../content/applications/productivity/ai/configuration.rst:171
+msgid "Max web calls per user per company; 0 = unlimited."
+msgstr "Maximális webhívások száma felhasználónként és vállalatonként; 0 = korlátlan."
+
+#: ../../content/applications/productivity/ai/configuration.rst:174
+msgid ":guilabel:`Max Page Text`"
+msgstr ":guilabel:`Max. oldalszöveg`"
+
+#: ../../content/applications/productivity/ai/configuration.rst:174
+msgid "Characters retained from a fetched page."
+msgstr "A lekért oldalról megőrzött karakterek."
+
+#: ../../content/applications/productivity/ai/configuration.rst:176
+msgid ":guilabel:`Max Query Length`"
+msgstr ":guilabel:`Max. keresési hossz`"
+
+#: ../../content/applications/productivity/ai/configuration.rst:176
+msgid "Cap on search query size."
+msgstr "A keresési lekérdezés méretének korlátozása."
+
+#: ../../content/applications/productivity/ai/configuration.rst:178
+msgid ":guilabel:`Allowed Image Types`, :guilabel:`Allowed Document Types`"
+msgstr ":guilabel:`Engedélyezett képtípusok`, :guilabel:`Engedélyezett dokumentumtípusok`"
+
+#: ../../content/applications/productivity/ai/configuration.rst:178
+msgid "MIME allow-lists for ingest."
+msgstr "MIME engedélyezési listák a feldolgozáshoz."
+
+#: ../../content/applications/productivity/ai/configuration.rst:182
+msgid ":guilabel:`Max File Size`"
+msgstr ":guilabel:`Max. fájlméret`"
+
+#: ../../content/applications/productivity/ai/configuration.rst:182
+msgid "Bytes (default 10 MiB)."
+msgstr "Bájtok (alapértelmezett 10 MiB)."
+
+#: ../../content/applications/productivity/spreadsheets.rst:3
+msgid "Spreadsheets"
+msgstr "Táblázatok"
+
+#: ../../content/applications/productivity/activities.rst:23
+msgid "Every internal user gets the :guilabel:`User` level automatically, so everybody has their own board and history. :guilabel:`Supervisor` and :guilabel:`Manager` are granted by hand."
+msgstr "Minden belső felhasználó automatikusan megkapja a :guilabel:`Felhasználó` szintet, így mindenkinek saját táblája és előzményei vannak. A :guilabel:`Supervisor` és a :guilabel:`Menedzser` szintet kézzel kell megadni."
+
+#: ../../content/applications/productivity/ai/configuration.rst:67
+msgid ":guilabel:`Users may switch a conversation to apply changes directly`"
+msgstr ":guilabel:`A felhasználók átállíthatnak egy beszélgetést a módosítások közvetlen alkalmazására`"
+
+#: ../../content/applications/productivity/ai/configuration.rst:67
+msgid "Offers :guilabel:`Apply without asking` in the panel, so a user can skip the confirmation step for one conversation. Access rules still apply."
+msgstr "Megjeleníti az :guilabel:`Alkalmazás kérdezés nélkül` lehetőséget a panelen, így a felhasználó egy beszélgetésnél kihagyhatja a jóváhagyási lépést. A hozzáférési szabályok továbbra is érvényesek."
+
+#: ../../content/applications/productivity/ai/configuration.rst:361
+msgid "the :guilabel:`Transport`: :guilabel:`HTTP (JSON-RPC)` or :guilabel:`SSE / Streamable HTTP` for a remote server (:guilabel:`Url` and an optional :guilabel:`Api Key`), or :guilabel:`Local process (stdio)` for a program started on the server (:guilabel:`Command`, :guilabel:`Args (JSON array)` and :guilabel:`Environment (JSON object)`, the same shape as the ``mcpServers`` entries of Claude Desktop);"
+msgstr "az :guilabel:`Átvitel`: :guilabel:`HTTP (JSON-RPC)` vagy :guilabel:`SSE / Streamable HTTP` távoli szerverhez (:guilabel:`URL` és opcionálisan :guilabel:`API kulcs`), illetve :guilabel:`Helyi folyamat (stdio)` a szerveren indított programhoz (:guilabel:`Parancs`, :guilabel:`Argumentumok (JSON tömb)` és :guilabel:`Környezet (JSON objektum)`, ugyanabban a formában, mint a Claude Desktop ``mcpServers`` bejegyzései);"
+
+#: ../../content/applications/productivity/ai/configuration.rst:371
+msgid "The stdio transport starts a program inside the server's environment. On a shared server the hosting administrator can switch it off with the server option ``ai_mcp_allow_stdio``: a stdio server then cannot be saved and its calls fail with \"The stdio MCP transport is disabled on this server.\""
+msgstr "Az stdio átvitel egy programot indít a szerver környezetében. Megosztott szerveren a tárhelyszolgáltató rendszergazdája kikapcsolhatja a ``ai_mcp_allow_stdio`` szerverbeállítással: ilyenkor az stdio szerver nem menthető, hívásai pedig a „The stdio MCP transport is disabled on this server.” üzenettel hiúsulnak meg."
+
+#: ../../content/applications/productivity/ai/feature_access.rst:12
+msgid "Groups. :guilabel:`AI: User` lets a person use the assistant and the one-click features. :guilabel:`AI: Administrator` lets a person configure providers, policies, agents and sources. Both are set on the user form under the AI category. Every internal user is :guilabel:`AI: User` automatically, and every user with the :guilabel:`Settings` right is :guilabel:`AI: Administrator`; portal and public users get neither. Which tools a person really gets is then decided by the two layers below."
+msgstr "Csoportok. Az :guilabel:`AI: Felhasználó` lehetővé teszi, hogy valaki használja az asszisztenst és az egykattintásos funkciókat. Az :guilabel:`AI: Adminisztrátor` lehetővé teszi a szolgáltatók, szabályzatok, ügynökök és források beállítását. Mindkettő a felhasználói űrlapon, az AI kategóriában állítható. Minden belső felhasználó automatikusan :guilabel:`AI: Felhasználó`, és minden, a :guilabel:`Beállítások` jogosultsággal rendelkező felhasználó :guilabel:`AI: Adminisztrátor`; a portál- és nyilvános felhasználók egyiket sem kapják meg. Hogy valaki ténylegesen mely eszközöket kapja, azt az alábbi két réteg dönti el."
+
+#: ../../content/applications/productivity/ai/getting_started.rst:20
+msgid "Every internal user is **AI: User** automatically (and users with the **Settings** right are **AI: Administrator**), so nothing is needed for them. Portal and public users never have the group. What the assistant may do for each person is limited by the capabilities and the access rules."
+msgstr "Minden belső felhasználó automatikusan **AI: Felhasználó** (a **Beállítások** jogosultsággal rendelkezők pedig **AI: Adminisztrátor**), így náluk nincs teendő. A portál- és nyilvános felhasználók sosem tagjai a csoportnak. Hogy az asszisztens mit tehet az egyes személyek számára, azt a képességek és a hozzáférési szabályok korlátozzák."
+
+#: ../../content/applications/productivity/ai/knowledge_documents.rst:145
+msgid "A document keeps one open proposal at a time in practice: when a proposal is applied, the other open proposals of the same document (waiting or to decide) are closed with the status :guilabel:`Superseded`, and a note on them says that another proposal was applied. A waiting proposal is also skipped, with the same status, when the document was filed by a newer proposal before it was processed."
+msgstr "Egy dokumentumnak a gyakorlatban egyszerre egy nyitott javaslata van: ha egy javaslatot alkalmaznak, a dokumentum többi nyitott javaslata (a várakozók és a döntésre várók) :guilabel:`Elavult` állapottal lezárul, és egy megjegyzés jelzi rajtuk, hogy másik javaslatot alkalmaztak. A várakozó javaslat szintén kimarad ugyanezzel az állapottal, ha a dokumentumot még a feldolgozása előtt egy újabb javaslat alapján iktatták."
+
+#: ../../content/applications/productivity/ai/project_sla.rst:47
+msgid "Choose the :guilabel:`Reviewer` (by default the project manager). The reviewer must be an AI user, and the project cannot be saved with triage on otherwise."
+msgstr "Válassza ki a :guilabel:`Jóváhagyó` személyt (alapértelmezés szerint a projektvezető). A jóváhagyónak AI-felhasználónak kell lennie, különben a projekt nem menthető bekapcsolt osztályozással."
+
+#: ../../content/applications/productivity/appointments.rst:29
+msgid "Every internal user gets the :guilabel:`User` level automatically; :guilabel:`Manager` is granted by hand."
+msgstr "Minden belső felhasználó automatikusan megkapja a :guilabel:`Felhasználó` szintet; a :guilabel:`Menedzser` szintet kézzel kell megadni."
+
+#: ../../content/applications/productivity/discuss/mailbox.rst:49
+msgid "Phones and tablets"
+msgstr "Telefonok és táblagépek"
+
+#: ../../content/applications/productivity/discuss/mailbox.rst:51
+msgid "On a phone the screen shows one pane at a time. The sidebar opens as a drawer with the :icon:`fa-bars` button above the list (the :guilabel:`Folders` button), and selecting a message opens it full screen, with a :guilabel:`Back` button that returns to the list. A tablet shows the folders and the list side by side, and a selected message also opens full screen."
+msgstr "Telefonon a képernyő egyszerre egy panelt mutat. Az oldalsáv a lista feletti :icon:`fa-bars` gombbal (a :guilabel:`Mappák` gombbal) kihúzható fiókként nyílik meg, egy üzenet kiválasztásakor pedig teljes képernyőn nyílik meg, a listához egy :guilabel:`Vissza` gomb viszi vissza. Táblagépen a mappák és a lista egymás mellett jelenik meg, a kiválasztott üzenet pedig szintén teljes képernyőn nyílik meg."
+
+#: ../../content/applications/productivity/sign.rst:992
+msgid "Every internal user gets the *eYssen Sign User* level automatically; *eYssen Sign Manager* is granted by hand."
+msgstr "Minden belső felhasználó automatikusan megkapja az *eYssen Sign User* szintet; az *eYssen Sign Manager* szintet kézzel kell megadni."
+
+#: ../../content/applications/productivity/spreadsheets.rst:5
+msgid "The **Spreadsheets** app lets users create and edit spreadsheets inside the database, with the usual functions (``SUM``, ``AVERAGE``...), formatting, charts and filters, and fill them with live data from the other apps. A spreadsheet is stored as a record: it has an owner, contributors, readers, tags and a chatter, and it can be downloaded as an Excel file."
+msgstr "A **Táblázatok** alkalmazással a felhasználók az adatbázison belül hozhatnak létre és szerkeszthetnek táblázatokat a szokásos függvényekkel (``SUM``, ``AVERAGE``...), formázással, diagramokkal és szűrőkkel, és feltölthetik őket a többi alkalmazás élő adataival. A táblázat rekordként tárolódik: van tulajdonosa, közreműködői, olvasói, címkéi és csevegőablaka (chatter), és Excel-fájlként letölthető."
+
+#: ../../content/applications/productivity/spreadsheets.rst:11
+msgid "The app is not the same as the :doc:`Dashboards <dashboards>` app. Dashboards shows prepared reports that are only consulted; Spreadsheets is for sheets that users build and edit themselves."
+msgstr "Az alkalmazás nem azonos az :doc:`Irányítópultok <dashboards>` alkalmazással. Az Irányítópultok előre elkészített, csak megtekinthető jelentéseket mutat; a Táblázatok a felhasználók által maguk készített és szerkesztett táblákra való."
+
+#: ../../content/applications/productivity/spreadsheets.rst:18
+msgid "The :guilabel:`Spreadsheet` category of the :ref:`access rights <access-rights/users>` offers:"
+msgstr "A :ref:`hozzáférési jogosultságok <access-rights/users>` :guilabel:`Spreadsheet` kategóriája a következőket kínálja:"
+
+#: ../../content/applications/productivity/spreadsheets.rst:20
+msgid ":guilabel:`User`: sees the :guilabel:`Spreadsheets` app, creates spreadsheets and works on those they own, on those where they are a contributor and on those they may read;"
+msgstr ":guilabel:`Felhasználó`: látja a :guilabel:`Spreadsheets` alkalmazást, létrehoz táblázatokat, és dolgozhat azokon, amelyeknek ő a tulajdonosa, amelyeken közreműködő, illetve amelyeket olvashat;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:22
+msgid ":guilabel:`Manager`: sees and edits all spreadsheets, and manages the tags."
+msgstr ":guilabel:`Menedzser`: minden táblázatot lát és szerkeszthet, és kezeli a címkéket."
+
+#: ../../content/applications/productivity/spreadsheets.rst:24
+msgid "On a spreadsheet, the person or group has one of three levels:"
+msgstr "Egy táblázaton a személy vagy a csoport a három szint egyikén áll:"
+
+#: ../../content/applications/productivity/spreadsheets.rst:26
+msgid "the **owner** (by default the user who created it) can read, edit and delete it;"
+msgstr "a **tulajdonos** (alapértelmezés szerint a létrehozó felhasználó) olvashatja, szerkesztheti és törölheti;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:27
+msgid "**contributors** can read and edit it, but cannot create or delete spreadsheets;"
+msgstr "a **közreműködők** olvashatják és szerkeszthetik, de táblázatot nem hozhatnak létre és nem törölhetnek;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:28
+msgid "**readers** can only read it."
+msgstr "az **olvasók** csak olvashatják."
+
+#: ../../content/applications/productivity/spreadsheets.rst:30
+msgid "If a company is set on a spreadsheet, it is only available when that company is among the active companies of the user."
+msgstr "Ha egy táblázaton cég van megadva, az csak akkor érhető el, ha ez a cég a felhasználó aktív cégei között van."
+
+#: ../../content/applications/productivity/spreadsheets.rst:34
+msgid "Create a spreadsheet"
+msgstr "Táblázat létrehozása"
+
+#: ../../content/applications/productivity/spreadsheets.rst:36
+msgid "Go to :menuselection:`Spreadsheets`, click :guilabel:`New`, enter a name (for example *Sales KPI*) and click :guilabel:`Edit` to open the editor. The list shows :guilabel:`My Sheets` by default; the :guilabel:`Archived` filter shows the archived ones. The app opens as kanban cards, and the list view is also available."
+msgstr "Lépjen a :menuselection:`Spreadsheets` alkalmazásra, kattintson az :guilabel:`Új` gombra, adjon nevet (például *Sales KPI*), majd a szerkesztő megnyitásához kattintson a :guilabel:`Szerkesztés` gombra. A lista alapértelmezés szerint a :guilabel:`My Sheets` szűrőt mutatja; az :guilabel:`Archived` szűrő az archiváltakat jeleníti meg. Az alkalmazás kanbankártyákkal nyílik meg, a listanézet is elérhető."
+
+#: ../../content/applications/productivity/spreadsheets.rst:41
+msgid "To start from an existing Excel file, click :guilabel:`Upload` in the list view and select one or several ``.xlsx`` files: each file becomes a spreadsheet. A single file opens directly in the editor."
+msgstr "Meglévő Excel-fájlból az induláshoz kattintson a listanézetben az :guilabel:`Upload` gombra, és válasszon ki egy vagy több ``.xlsx`` fájlt: minden fájlból egy táblázat lesz. Egyetlen fájl közvetlenül a szerkesztőben nyílik meg."
+
+#: ../../content/applications/productivity/spreadsheets.rst:52
+msgid "On the form, fill in:"
+msgstr "Az űrlapon töltse ki a következőket:"
+
+#: ../../content/applications/productivity/spreadsheets.rst:54
+msgid ":guilabel:`Ownership`: the :guilabel:`Owner` and, optionally, the :guilabel:`Company`;"
+msgstr ":guilabel:`Ownership`: az :guilabel:`Owner` és szükség esetén a :guilabel:`Company`;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:55
+msgid ":guilabel:`Context`: the :guilabel:`Tags` used to filter the spreadsheets;"
+msgstr ":guilabel:`Context`: a táblázatok szűrésére szolgáló :guilabel:`Tags`;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:56
+msgid ":guilabel:`Write Access`: the :guilabel:`Contributors` and the :guilabel:`Contributors Groups` that may edit the spreadsheet;"
+msgstr ":guilabel:`Write Access`: a :guilabel:`Contributors` és a :guilabel:`Contributors Groups`, akik szerkeszthetik a táblázatot;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:58
+msgid ":guilabel:`Read Access`: the :guilabel:`Readers` and the :guilabel:`Readers Groups` that may only read it."
+msgstr ":guilabel:`Read Access`: a :guilabel:`Readers` és a :guilabel:`Readers Groups`, akik csak olvashatják;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:61
+msgid "The tags are created in :menuselection:`Spreadsheets --> Configuration --> Spreadsheets Tags` (users only read them; managers create them)."
+msgstr "A címkéket a :menuselection:`Spreadsheets --> Configuration --> Spreadsheets Tags` menüben lehet létrehozni (a felhasználók csak olvassák őket, a menedzserek létrehozzák)."
+
+#: ../../content/applications/productivity/spreadsheets.rst:65
+msgid "Work in the editor"
+msgstr "Munka a szerkesztőben"
+
+#: ../../content/applications/productivity/spreadsheets.rst:67
+msgid "The editor opens full screen and works like other web spreadsheet editors. Besides the usual :guilabel:`Insert`, :guilabel:`Format` and :guilabel:`Data` menus, the :guilabel:`File` menu offers:"
+msgstr "A szerkesztő teljes képernyőn nyílik meg, és úgy működik, mint a többi webes táblázatkezelő. A szokásos :guilabel:`Insert`, :guilabel:`Format` és :guilabel:`Data` menük mellett a :guilabel:`File` menü a következőket kínálja:"
+
+#: ../../content/applications/productivity/spreadsheets.rst:70
+msgid ":guilabel:`Save`: stores the spreadsheet in the database;"
+msgstr ":guilabel:`Save`: a táblázatot az adatbázisban tárolja;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:71
+msgid ":guilabel:`Download XLSX`: downloads the spreadsheet as an Excel file;"
+msgstr ":guilabel:`Download XLSX`: a táblázatot Excel-fájlként letölti;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:72
+msgid ":guilabel:`Settings`: opens the settings panel of the spreadsheet;"
+msgstr ":guilabel:`Settings`: megnyitja a táblázat beállítópaneljét;"
+
+#: ../../content/applications/productivity/spreadsheets.rst:73
+msgid ":guilabel:`Filters`: opens the filters panel, to add and edit filters (:guilabel:`Add date`, :guilabel:`Add relation`, :guilabel:`Add text`). A date filter works by :guilabel:`Month / Quarter`, :guilabel:`Relative Period` or :guilabel:`From / To`. A filter is applied to the data that comes from the database."
+msgstr ":guilabel:`Filters`: megnyitja a szűrők panelt szűrők hozzáadásához és szerkesztéséhez (:guilabel:`Add date`, :guilabel:`Add relation`, :guilabel:`Add text`). A dátumszűrő működhet :guilabel:`Month / Quarter`, :guilabel:`Relative Period` vagy :guilabel:`From / To` alapon. A szűrő az adatbázisból érkező adatokra érvényesül."
+
+#: ../../content/applications/productivity/spreadsheets.rst:78
+msgid "When the accounting is installed, the accounting functions ``ODOO.CREDIT``, ``ODOO.DEBIT``, ``ODOO.BALANCE``, ``ODOO.FISCALYEAR.START``, ``ODOO.FISCALYEAR.END`` and ``ODOO.ACCOUNT.GROUP`` are available in the cells to read the balances of the accounts of a period."
+msgstr "Ha a könyvelés telepítve van, a cellákban használhatók a ``ODOO.CREDIT``, ``ODOO.DEBIT``, ``ODOO.BALANCE``, ``ODOO.FISCALYEAR.START``, ``ODOO.FISCALYEAR.END`` és ``ODOO.ACCOUNT.GROUP`` könyvelési függvények egy időszak számlaegyenlegeinek lekérdezéséhez."
+
+#: ../../content/applications/productivity/spreadsheets.rst:90
+msgid "Add data from the database"
+msgstr "Adatok hozzáadása az adatbázisból"
+
+#: ../../content/applications/productivity/spreadsheets.rst:92
+msgid "Any list, pivot or graph view of the database can be sent to a spreadsheet. Click the :icon:`fa-table` :guilabel:`Add to spreadsheet` button of the view (in the list view next to the :guilabel:`New` button; in the pivot view next to the download button; in the graph view next to the chart type buttons). The button is not available when the view shows no data, in a list on a small screen, and in a pivot view that has no measure, that uses the same field in rows and columns or that compares periods."
+msgstr "Az adatbázis bármely lista-, kimutatás- vagy grafikonnézete elküldhető egy táblázatba. Kattintson a nézet :icon:`fa-table` :guilabel:`Add to spreadsheet` gombjára (listanézetben az :guilabel:`Új` gomb mellett; kimutatásnézetben a letöltés gomb mellett; grafikonnézetben a diagramtípus-gombok mellett). A gomb nem érhető el, ha a nézetben nincs adat, listában kis képernyőn, valamint olyan kimutatásnézetben, amelynek nincs mérőszáma, amely ugyanazt a mezőt használja sorokban és oszlopokban, vagy amely időszakokat hasonlít össze."
+
+#: ../../content/applications/productivity/spreadsheets.rst:106
+msgid "A window asks what to do:"
+msgstr "Egy ablak megkérdezi, mi legyen:"
+
+#: ../../content/applications/productivity/spreadsheets.rst:110
+msgid ":guilabel:`Mode`"
+msgstr ":guilabel:`Mode`"
+
+#: ../../content/applications/productivity/spreadsheets.rst:109
+msgid ":guilabel:`Create spreadsheet` creates a new spreadsheet with the data, :guilabel:`Add to spreadsheet` adds it to an existing one."
+msgstr "A :guilabel:`Create spreadsheet` új táblázatot hoz létre az adatokkal, az :guilabel:`Add to spreadsheet` egy meglévőhöz adja hozzá."
+
+#: ../../content/applications/productivity/spreadsheets.rst:113
+msgid "The name of the new spreadsheet (only for :guilabel:`Create spreadsheet`)."
+msgstr "Az új táblázat neve (csak a :guilabel:`Create spreadsheet` esetén)."
+
+#: ../../content/applications/productivity/spreadsheets.rst:117
+msgid ":guilabel:`Spreadsheet`"
+msgstr ":guilabel:`Spreadsheet`"
+
+#: ../../content/applications/productivity/spreadsheets.rst:116
+msgid "The spreadsheet to add the data to (only for :guilabel:`Add to spreadsheet`). Only the spreadsheets you own or contribute to are offered."
+msgstr "A táblázat, amelyhez az adatokat hozzáadja (csak az :guilabel:`Add to spreadsheet` esetén). Csak azok a táblázatok jelennek meg, amelyeknek Ön a tulajdonosa vagy közreműködője."
+
+#: ../../content/applications/productivity/spreadsheets.rst:120
+msgid ":guilabel:`Datasource Name`"
+msgstr ":guilabel:`Datasource Name`"
+
+#: ../../content/applications/productivity/spreadsheets.rst:120
+msgid "The name of the inserted list, pivot or chart in the spreadsheet."
+msgstr "A beillesztett lista, kimutatás vagy diagram neve a táblázatban."
+
+#: ../../content/applications/productivity/spreadsheets.rst:124
+msgid ":guilabel:`Dynamic Rows` and :guilabel:`Number of Rows`"
+msgstr ":guilabel:`Dynamic Rows` és :guilabel:`Number of Rows`"
+
+#: ../../content/applications/productivity/spreadsheets.rst:123
+msgid "For a pivot, makes the table follow the filters of the spreadsheet, with the given number of rows. In a list the number of rows is always set."
+msgstr "Kimutatásnál a táblázat követi a táblázat szűrőit a megadott számú sorral. Listánál a sorok száma mindig meg van adva."
+
+#: ../../content/applications/productivity/spreadsheets.rst:126
+msgid "Click :guilabel:`OK`: the spreadsheet opens with the data inserted. The data are live: the editor shows when each list or pivot was last updated, :guilabel:`Refresh all data` reloads all of them, and a list or a pivot can be deleted from the side panel. A chart can be linked to an Odoo menu with the :guilabel:`Link to Odoo menu` option, so that a click on it opens the matching screen."
+msgstr "Kattintson az :guilabel:`OK` gombra: a táblázat megnyílik a beillesztett adatokkal. Az adatok élők: a szerkesztő megmutatja, mikor frissült utoljára az egyes lista vagy kimutatás, a :guilabel:`Refresh all data` mindet újratölti, és egy lista vagy kimutatás törölhető az oldalsó panelről. Egy diagram összekapcsolható egy Odoo-menüvel a :guilabel:`Link to Odoo menu` lehetőséggel, így rákattintva megnyílik a megfelelő képernyő."
+
+#: ../../content/applications/productivity/ai/website/seo.rst:60
+msgid "The website also has its own :guilabel:`Structured Data` tab (see :doc:`/applications/websites/website/structure/seo`) with the :guilabel:`Structured Data (JSON-LD)` switch, which is on by default. The two features do not know about each other: when both are on, every page carries two JSON-LD blocks, each with an organisation (with the same identifier, ``/#organization``) and a website node, and a page with an FAQ block carries the FAQ twice. Search engines usually merge nodes with the same identifier, but to keep the markup clean, use only one source: turn off :guilabel:`Structured data` here, or :guilabel:`Structured Data (JSON-LD)` on the website tab. Only the website tab offers a main entity (service or application), an offer and a blog post markup."
+msgstr "A weboldalnak saját :guilabel:`Structured Data` lapja is van (lásd :doc:`/applications/websites/website/structure/seo`) a :guilabel:`Structured Data (JSON-LD)` kapcsolóval, amely alapértelmezés szerint be van kapcsolva. A két funkció nem tud egymásról: ha mindkettő be van kapcsolva, minden oldal két JSON-LD blokkot tartalmaz, mindegyikben egy szervezettel (azonos, ``/#organization`` azonosítóval) és egy weboldal-csomóponttal, az FAQ blokkot tartalmazó oldalon pedig a GYIK kétszer szerepel. A keresőmotorok az azonos azonosítójú csomópontokat általában összevonják, de a tiszta jelölés érdekében csak egy forrást használjon: kapcsolja ki itt a :guilabel:`Structured data` beállítást, vagy a weboldal lapján a :guilabel:`Structured Data (JSON-LD)` kapcsolót. Fő entitást (szolgáltatás vagy alkalmazás), ajánlatot és blogbejegyzés-jelölést csak a weboldal lapja kínál."
+
+#: ../../content/applications/productivity/ai/website/seo.rst:77
+msgid "If the website record has its own text on its :guilabel:`llms.txt` tab (:menuselection:`Website --> Configuration --> Websites`), that text is served at ``/llms.txt`` as it is, whatever the language, and the generated list is only used while the tab is empty (see :ref:`website/seo/llms-txt`)."
+msgstr "Ha a weboldal rekordjának :guilabel:`llms.txt` lapján (:menuselection:`Website --> Configuration --> Websites`) saját szöveg szerepel, azt a rendszer változtatás nélkül, nyelvtől függetlenül szolgálja ki a ``/llms.txt`` címen, a generált lista pedig csak addig él, amíg a lap üres (lásd :ref:`website/seo/llms-txt`)."
+
+#~ msgid "If the website record has its own text on its :guilabel:`llms.txt` tab (:menuselection:`Website --> Configuration --> Websites`), that text is served at ``/llms.txt`` as it is, whatever the language, and the generated list is only used while the tab is empty."
+#~ msgstr ""
+
+#~ msgid "endpoint / transport;"
+#~ msgstr "végpont / szállítás;"
+
+#~ msgid "For each person who may use the assistant, enable **AI: User** under the **AI** category."
+#~ msgstr "Minden személynél, aki használhatja az asszisztenst, engedélyezze az **AI: Felhasználó** értéket az **AI** kategóriában."
+
+#~ msgid "Groups. :guilabel:`AI: User` lets a person use the assistant and the one-click features. :guilabel:`AI: Administrator` lets a person configure providers, policies, agents and sources. Both are set on the user form under the AI category."
+#~ msgstr "Csoportok. Az :guilabel:`AI: Felhasználó` lehetővé teszi, hogy valaki használja az asszisztenst és az egykattintásos funkciókat. Az :guilabel:`AI: Adminisztrátor` lehetővé teszi a szolgáltatók, szabályzatok, ügynökök és források beállítását. Mindkettő a felhasználói űrlapon, az AI kategória alatt állítható be."
+
+#~ msgid "Choose the :guilabel:`Triage reviewer` (by default the project manager). The reviewer must be an AI user, and the project cannot be saved with triage on otherwise."
+#~ msgstr "Válaszd ki a :guilabel:`Osztályozási jóváhagyó` ellenőrzőt (alapértelmezés szerint a projektmenedzser). Az ellenőrzőnek AI-felhasználónak kell lennie, különben a projekt nem menthető bekapcsolt besorolással."
+
 #~ msgid "Leads are created on approval, so bookings that stay :guilabel:`Requested`, or that are rejected, do not generate a lead."
 #~ msgstr "Az érdeklődők a jóváhagyáskor jönnek létre, így az :guilabel:`Kérelmezett` állapotban maradó vagy elutasított foglalások nem hoznak létre érdeklődőt."
 
@@ -12728,54 +13011,6 @@ msgstr "A foglalások akkor jönnek létre jóváhagyáskor, így a :guilabel:`K
 
 #~ msgid "Customize tools — inspect/apply view chain, custom fields/models, undo, import/export customizations (admin)."
 #~ msgstr "Eszközök testreszabása – nézetlánc ellenőrzése/alkalmazása, egyéni mezők/modellek, visszavonás, testreszabások importálása/exportálása (adminisztrátor)."
-
-#~ msgid ":guilabel:`Search Backend`"
-#~ msgstr ":guilabel:`Keresési háttér`"
-
-#~ msgid "``ai.web.provider`` used by ``web_search``. Empty = search off."
-#~ msgstr "``ai.web.provider`` használja: ``web_search``. Üres = keresés kikapcsolva."
-
-#~ msgid ":guilabel:`Fetch Backend`"
-#~ msgstr ":guilabel:`Letöltési háttér`"
-
-#~ msgid "Provider for ``web_fetch``; empty falls back to built-in Direct fetch."
-#~ msgstr "A ``web_fetch`` szolgáltatója; Az üres visszaáll a beépített közvetlen lekérésre."
-
-#~ msgid ":guilabel:`Allowed Domains`"
-#~ msgstr ":guilabel:`Engedélyezett domainek`"
-
-#~ msgid "Comma-separated allow-list; empty = any public host (SSRF protections still apply to private ranges)."
-#~ msgstr "Vesszővel elválasztott engedélyezési lista; üres = bármely nyilvános gazdagép (a SSRF védelme továbbra is érvényes a privát tartományokra)."
-
-#~ msgid ":guilabel:`Daily Limit`"
-#~ msgstr ":guilabel:`Napi korlát`"
-
-#~ msgid "Max web calls per user per company; 0 = unlimited."
-#~ msgstr "Maximális webhívások száma felhasználónként és vállalatonként; 0 = korlátlan."
-
-#~ msgid ":guilabel:`Max Page Text`"
-#~ msgstr ":guilabel:`Max. oldalszöveg`"
-
-#~ msgid "Characters retained from a fetched page."
-#~ msgstr "A lekért oldalról megőrzött karakterek."
-
-#~ msgid ":guilabel:`Max Query Length`"
-#~ msgstr ":guilabel:`Max. keresési hossz`"
-
-#~ msgid "Cap on search query size."
-#~ msgstr "A keresési lekérdezés méretének korlátozása."
-
-#~ msgid ":guilabel:`Allowed Image Types`, :guilabel:`Allowed Document Types`"
-#~ msgstr ":guilabel:`Engedélyezett képtípusok`, :guilabel:`Engedélyezett dokumentumtípusok`"
-
-#~ msgid "MIME allow-lists for ingest."
-#~ msgstr "MIME engedélyezési listák a feldolgozáshoz."
-
-#~ msgid ":guilabel:`Max File Size`"
-#~ msgstr ":guilabel:`Max. fájlméret`"
-
-#~ msgid "Bytes (default 10 MiB)."
-#~ msgstr "Bájtok (alapértelmezett 10 MiB)."
 
 #~ msgid "Configure search/fetch backends (factory rows may ship for common engines). Assign them in Settings as search/fetch backends."
 #~ msgstr "Konfigurálja a keresési/lekérési háttérprogramokat (a gyári sorokat a gyakori motorokhoz szállítjuk). Rendelje hozzá őket a Beállításokban keresési/lekérési háttérként."
@@ -14303,9 +14538,6 @@ msgstr "A foglalások akkor jönnek létre jóváhagyáskor, így a :guilabel:`K
 
 #~ msgid "To add a link to a URL (e.g., a video) and make it accessible from a folder, click :guilabel:`New` and select :guilabel:`Link`. Enter the :guilabel:`URL`, add a :guilabel:`Name`, and select the appropriate :guilabel:`Folder`."
 #~ msgstr "Ha egy URL-re (pl. egy videóra) szeretne hivatkozást hozzáadni, és azt egy mappából elérhetővé tenni, kattintson a :guilabel:`Új` gombra, majd válassza a :guilabel:`Hivatkozás` lehetőséget. Adja meg a :guilabel:`URL`-t, adjon hozzá egy :guilabel:`Nevet`, és válassza ki a megfelelő :guilabel:`Mappát`."
-
-#~ msgid "Spreadsheets"
-#~ msgstr "Táblázatok"
 
 #~ msgid "To create a spreadsheet, click :guilabel:`New` and select :guilabel:`Spreadsheet`."
 #~ msgstr "Táblázat létrehozásához kattintson a :guilabel:`Új` gombra, majd válassza a :guilabel:`Táblázat` lehetőséget."

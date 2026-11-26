@@ -487,43 +487,43 @@ msgstr "**Keresőmezők:**"
 msgid "Name, Equipment ID, Serial Number, Internal ID, Customer, Manufacturer, Model, Tags, Projects, Product Family"
 msgstr "Név, Eszközazonosító, Sorozatszám, Belső azonosító, Ügyfél, Gyártó, Modell, Címkék, Projektek, Termékcsalád"
 
-#: ../../content/applications/services/equipment/equipment_form.rst:237
+#: ../../content/applications/services/equipment/equipment_form.rst:241
 msgid "**Search filters:**"
 msgstr "**Keresési szűrők:**"
 
-#: ../../content/applications/services/equipment/equipment_form.rst:239
+#: ../../content/applications/services/equipment/equipment_form.rst:243
 msgid "**General**: Equipment of the :guilabel:`General` category."
 msgstr "**Általános**: Az :guilabel:`Általános` kategóriájú eszközök."
 
-#: ../../content/applications/services/equipment/equipment_form.rst:240
+#: ../../content/applications/services/equipment/equipment_form.rst:244
 msgid "**Draft**, **Active**, **Inactive**, **Scrapped**: Equipment in the given state."
 msgstr "**Piszkozat**, **Aktív**, **Inaktív**, **Selejtezett**: Az adott állapotú eszközök."
 
-#: ../../content/applications/services/equipment/equipment_form.rst:241
+#: ../../content/applications/services/equipment/equipment_form.rst:245
 msgid "**Archived**: Archived equipment."
 msgstr "**Archivált**: Az archivált eszközök."
 
-#: ../../content/applications/services/equipment/equipment_form.rst:242
+#: ../../content/applications/services/equipment/equipment_form.rst:246
 msgid "**Open Maintenance**: Equipment with open maintenance requests."
 msgstr "**Nyitott karbantartás**: Nyitott karbantartási igénnyel rendelkező eszközök."
 
-#: ../../content/applications/services/equipment/equipment_form.rst:243
+#: ../../content/applications/services/equipment/equipment_form.rst:247
 msgid "**Expiring Documents**: Equipment with documents expiring within 30 days."
 msgstr "**Lejáró dokumentumok**: 30 napon belül lejáró dokumentumokkal rendelkező eszközök."
 
-#: ../../content/applications/services/equipment/equipment_form.rst:244
+#: ../../content/applications/services/equipment/equipment_form.rst:248
 msgid "**Calibration Due** / **Calibration Overdue**: Available with the Measuring Devices sub-module; they only return measuring devices."
 msgstr "**Esedékes kalibráció** / **Lejárt kalibráció**: A Mérőeszközök almodullal érhetők el; csak mérőeszközöket jelenítenek meg."
 
-#: ../../content/applications/services/equipment/equipment_form.rst:247
+#: ../../content/applications/services/equipment/equipment_form.rst:251
 msgid "**Group By options:**"
 msgstr "**Csoportosítási lehetőségek:**"
 
-#: ../../content/applications/services/equipment/equipment_form.rst:249
+#: ../../content/applications/services/equipment/equipment_form.rst:253
 msgid "Category, State, Customer, Brand, Model, Product, Tag, Project"
 msgstr "Kategória, Állapot, Ügyfél, Márka, Modell, Termék, Címke, Projekt"
 
-#: ../../content/applications/services/equipment/equipment_form.rst:250
+#: ../../content/applications/services/equipment/equipment_form.rst:254
 msgid "Product Family, Analytic Account"
 msgstr "Termékcsalád, Analitikus számla"
 
@@ -4362,6 +4362,10 @@ msgstr "A rendszergazdák módosíthatják ezt az alapértelmezést az új rész
 #: ../../content/applications/services/project/tasks/sub-tasks.rst:68
 msgid "The setting does not change the existing sub-tasks. To apply the choice to them, click :guilabel:`Apply to all existing sub-tasks`. A window shows how many sub-tasks exist and how many will change, and warns that **every** sub-task of the database is changed, in every company, with no automatic undo. Tasks without a parent are not changed, and the sub-tasks that belong to another project than their parent stay visible, because they always are. Click :guilabel:`Apply to all sub-tasks` to confirm. Only the administrators of the :guilabel:`Settings` can do this."
 msgstr "A beállítás nem módosítja a meglévő részfeladatokat. Ha rájuk is alkalmazni szeretné, kattintson az :guilabel:`Alkalmazás minden meglévő alfeladatra` gombra. Egy ablak megmutatja, hány részfeladat van, és hánynál változna a beállítás, és figyelmeztet, hogy az adatbázis **minden** részfeladata módosul, minden vállalatnál, automatikus visszavonás nélkül. A szülő nélküli feladatok nem változnak, a szülőjüktől eltérő projektben lévő részfeladatok pedig látszanak, mert azok mindig láthatók. A megerősítéshez kattintson az :guilabel:`Alkalmazás minden alfeladatra` gombra. Ezt csak a :guilabel:`Beállítások` rendszergazdái tehetik meg."
+
+#: ../../content/applications/services/equipment/equipment_form.rst:237
+msgid "In a field that selects an equipment (for example, :guilabel:`Equipment` on a repair order or on a task), typing a serial number, an internal ID, or an equipment ID in the drop-down menu finds the equipment as well, not only its name."
+msgstr "Egy eszközt kiválasztó mezőben (például a javítási megrendelés vagy a feladat :guilabel:`Eszköz` mezőjében) a legördülő menübe írt sorozatszám, belső azonosító vagy eszközazonosító is megtalálja az eszközt, nem csak a neve."
 
 #~ msgid ":menuselection:`Equipment Management --> Measuring Devices --> Measuring Devices`: shows only the equipment of the :guilabel:`Measuring Device` category. The list has no name column: each device is identified by its :guilabel:`Manufacturer`, :guilabel:`Product Family`, :guilabel:`Model`, and :guilabel:`Serial Number`, followed by the :guilabel:`Customer`, :guilabel:`Product`, :guilabel:`Calibration`, :guilabel:`Next Calibration Date`, :guilabel:`Software Serial Number`, :guilabel:`Assignees`, :guilabel:`Activities`, :guilabel:`Tags`, and :guilabel:`State` columns. :guilabel:`Internal ID`, :guilabel:`Software Version`, and :guilabel:`Sensors` are optional columns, hidden by default."
 #~ msgstr ":menuselection:`Eszközkezelés --> Mérőeszközök --> Mérőeszközök`: csak a :guilabel:`Mérőeszköz` kategóriájú eszközöket jeleníti meg. A listában nincs névoszlop: az egyes eszközöket a :guilabel:`Gyártó`, a :guilabel:`Termékcsalád`, a :guilabel:`Modell` és a :guilabel:`Sorozatszám` azonosítja, ezeket az :guilabel:`Ügyfél`, a :guilabel:`Termék`, a :guilabel:`Kalibráció`, a :guilabel:`Következő kalibráció dátuma`, a :guilabel:`Szoftver sorozatszáma`, a :guilabel:`Hozzárendelések`, a :guilabel:`Tevékenységek`, a :guilabel:`Címkék` és az :guilabel:`Állapot` oszlop követi. A :guilabel:`Belső azonosító`, a :guilabel:`Szoftververzió` és az :guilabel:`Érzékelők` oszlop választható, alapértelmezés szerint rejtett."

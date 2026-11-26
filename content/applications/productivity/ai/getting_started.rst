@@ -17,8 +17,10 @@ Assign access rights
 ====================
 
 1. Open :menuselection:`Settings --> Users & Companies --> Users`.
-2. For each person who may use the assistant, enable **AI: User** under the
-   **AI** category.
+2. Every internal user is **AI: User** automatically (and users with the
+   **Settings** right are **AI: Administrator**), so nothing is needed for
+   them. Portal and public users never have the group. What the assistant may
+   do for each person is limited by the capabilities and the access rules.
 3. For administrators who configure providers, policies and agents, enable
    **AI: Administrator**.
 4. System settings (API keys, global defaults, guided setup) still require

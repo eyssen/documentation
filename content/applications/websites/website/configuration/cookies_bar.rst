@@ -79,6 +79,13 @@ removing these two domains, and only these two, from the block list.
 - When the visitor accepts or refuses optional cookies, the cookies bar sends the consent update
   (*granted* or *denied*) on the **same page**, without a reload.
 - The landing page, the `gclid` and the referrer of the first page reach Google Analytics 4.
+- A returning visitor who already accepted the optional cookies sends one normal page view: the
+  consent update is sent before the Google Analytics configuration, so the first page view is not
+  reduced to a cookieless ping.
+- A visitor who accepts all optional cookies on the page produces one additional page view per
+  configured Google Analytics 4 property, right after the consent update, with the landing address
+  (including the campaign parameters and the `gclid`), the title and the referrer. If the cookies were
+  already accepted when the page loaded, or if the visitor declines, nothing extra is sent.
 - If you added `googletagmanager.com` or `google-analytics.com` yourself with :guilabel:`Add domains
   to the block list`, they stay blocked.
 

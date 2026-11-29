@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 15:02+0000\n"
+"POT-Creation-Date: 2026-11-28 22:25+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1597,7 +1597,7 @@ msgid "Reader users see all the data and tabs but cannot see or modify these con
 msgstr ""
 
 #: ../../content/applications/services/equipment/settings.rst:3
-#: ../../content/applications/services/planning/configuration.rst:122
+#: ../../content/applications/services/planning/configuration.rst:111
 msgid "Settings"
 msgstr ""
 
@@ -2061,199 +2061,644 @@ msgid "The work is organized in two layers:"
 msgstr ""
 
 #: ../../content/applications/services/planning.rst:13
-msgid "the **plan** layer is the roster: draft shifts that planners create, change and then *publish*, so that the employees are told;"
+msgid "the **plan** layer is the roster: draft shifts that planners create on the :doc:`planner <planning/planner>`, change and then *publish*, so that the employees are told. Shifts can be drawn one by one or generated from :doc:`rotation patterns <planning/rotation>`;"
 msgstr ""
 
-#: ../../content/applications/services/planning.rst:15
-msgid "the **actual** layer records what happened. When a shift starts, a shift leader opens a *shift session* for the site: the published plan of the session is copied into the actual layer, and the leader marks who came, who was late or absent, who moved to another workplace and who was called in. The *Planned versus actual* report compares the two layers."
+#: ../../content/applications/services/planning.rst:16
+msgid "the **actual** layer records what happened. When a shift starts, a shift leader opens a :doc:`shift session <planning/shift_sessions>` for the site: the published plan of the session is copied into the actual layer, and the leader marks who came, who was late or absent, who moved to another workplace and who was called in. The *Planned versus actual* report compares the two layers. The actual layer is optional: it exists only while :guilabel:`Keep plan and actual apart` is switched on in the :ref:`settings <planning/settings>`. It is off on a new database."
 msgstr ""
 
-#: ../../content/applications/services/planning.rst:20
-msgid "The planner warns, but never blocks: a missing skill, a double booking, work outside the working time of the employee (or during a time off) is displayed as a warning on the shift."
+#: ../../content/applications/services/planning.rst:23
+msgid "The planner warns, but never blocks a change: a missing skill, a double booking, work outside the working time of the employee (or during a time off) is displayed as a warning on the shift. :doc:`Working-time rules <planning/working_time_rules>` go further: they check rest, hours and consecutive days, and show their breaches on the planner. A breach of a rule set to :guilabel:`Blocking` stops the *publishing* of the shifts concerned, until the shifts are changed or a planning administrator overrides the breach. No rule exists until an administrator creates one or loads a rule set."
 msgstr ""
 
-#: ../../content/applications/services/planning.rst:32
+#: ../../content/applications/services/planning.rst:31
+msgid "On employee rows, the planner also shows the :doc:`hour quota <planning/hour_quota>` of the people who work with flexible hours: the hours planned against the hours due in each week, month or frame of weeks. With the :doc:`Time Off <planning/time_off>` application, time off shows on the planner and lowers the hours due; with the :doc:`Attendances <planning/attendance>` application, check-ins and check-outs fill the actual layer."
+msgstr ""
+
+#: ../../content/applications/services/planning.rst:37
+msgid "Start with the :doc:`configuration <planning/configuration>`: workplaces, roles, shift types and settings."
+msgstr ""
+
+#: ../../content/applications/services/planning.rst:48
 msgid "Access rights"
 msgstr ""
 
-#: ../../content/applications/services/planning.rst:34
+#: ../../content/applications/services/planning.rst:50
 msgid "The access rights of the application are set in :menuselection:`Settings --> Users & Companies --> Users`, in the :guilabel:`Planning` section. Each level includes the previous one."
 msgstr ""
 
-#: ../../content/applications/services/planning.rst:41
+#: ../../content/applications/services/planning.rst:57
+#: ../../content/applications/services/planning/working_time_rules.rst:320
 msgid "Access right"
 msgstr ""
 
-#: ../../content/applications/services/planning.rst:42
+#: ../../content/applications/services/planning.rst:58
 msgid "What the user can do"
 msgstr ""
 
-#: ../../content/applications/services/planning.rst:43
+#: ../../content/applications/services/planning.rst:59
 msgid ":guilabel:`User: own shifts`"
 msgstr ""
 
-#: ../../content/applications/services/planning.rst:44
+#: ../../content/applications/services/planning.rst:60
 msgid "See the :guilabel:`My shifts` menu, and, depending on the :ref:`setting <planning/settings>`, the published shifts of the company or only their own."
 msgstr ""
 
-#: ../../content/applications/services/planning.rst:46
+#: ../../content/applications/services/planning.rst:62
 msgid ":guilabel:`Shift leader`"
 msgstr ""
 
-#: ../../content/applications/services/planning.rst:47
-msgid "Open and run the :doc:`shift sessions <planning/shift_sessions>` of the sites they lead, read the sessions of the sites they work in, read the :guilabel:`Actual` layer and the reports of their sites, and read the rotation patterns of their people."
+#: ../../content/applications/services/planning.rst:63
+msgid "Read the :guilabel:`Planner` of the workplaces they lead, and the rotation patterns of their people. When the plan and the actual are kept apart: open and run the :doc:`shift sessions <planning/shift_sessions>` of the sites they lead, read the sessions of the sites they work in, and read the :guilabel:`Actual` layer and the :guilabel:`Planned versus actual` report of their sites."
 msgstr ""
 
-#: ../../content/applications/services/planning.rst:50
+#: ../../content/applications/services/planning.rst:68
+#: ../../content/applications/services/planning/working_time_rules.rst:325
 msgid ":guilabel:`Planner`"
 msgstr ""
 
-#: ../../content/applications/services/planning.rst:51
-msgid "Use the :guilabel:`Planner`, create, change and :ref:`publish <planning/publish>` the shifts, configure the workplaces, roles, shift types and rotation patterns, and read every session of their companies."
+#: ../../content/applications/services/planning.rst:69
+msgid "Use the :guilabel:`Planner`, create, change and :ref:`publish <planning/publish>` the shifts, configure the workplaces, roles, shift types, :doc:`rotation patterns <planning/rotation>` and the people on them, and generate their shifts. Read the :doc:`working-time rules <planning/working_time_rules>` and the :guilabel:`Rule breaches`, the :doc:`Hour quota <planning/hour_quota>` report, and every session of their companies."
 msgstr ""
 
-#: ../../content/applications/services/planning.rst:54
+#: ../../content/applications/services/planning.rst:74
+#: ../../content/applications/services/planning/working_time_rules.rst:328
 msgid ":guilabel:`Administrator`"
 msgstr ""
 
-#: ../../content/applications/services/planning.rst:55
-msgid "Everything above, plus the :guilabel:`Settings` of the application, reopening a closed session and deleting an empty one."
+#: ../../content/applications/services/planning.rst:75
+msgid "Everything above, plus the :guilabel:`Settings` of the application, creating and changing the working-time rules, loading a rule set, overriding rule breaches, reopening a closed session and deleting an empty one."
 msgstr ""
 
-#: ../../content/applications/services/planning.rst:58
+#: ../../content/applications/services/planning.rst:79
 msgid "All the data is limited to the companies the user is working in."
 msgstr ""
 
-#: ../../content/applications/services/planning/configuration.rst:5
-msgid "Set the application up in :menuselection:`Planning --> Configuration`. The menus are available to the planners; :guilabel:`Settings` is for the administrators."
+#: ../../content/applications/services/planning/attendance.rst:3
+msgid "Attendances"
 msgstr ""
 
-#: ../../content/applications/services/planning/configuration.rst:11
-msgid "Workplaces"
+#: ../../content/applications/services/planning/attendance.rst:5
+msgid "When both **Planning** and **Attendances** are installed, the check-ins and check-outs of the employees fill the shift start board: a person who checks in at the kiosk or in the database is marked present or late on their shift, and their check-out records when they left. The shift leader marks by hand only the exceptions, and the worked hours follow the real times."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:11
+msgid "The link works only while :guilabel:`Keep plan and actual apart` is switched on in the :ref:`settings <planning/settings>`, and only for the shifts of a :doc:`shift session <shift_sessions>` that was opened."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:16
+msgid "What a check-in does"
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:18
+msgid "A check-in marks the person's shift in the open session of their site:"
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:20
+msgid ":guilabel:`Present` when the check-in is no later than the planned start plus the site's :guilabel:`Grace Period for Late Arrival (minutes)` (5 minutes by default). The worked hours then count from the planned start: an arrival inside the grace period loses nothing, and an early check-in adds nothing;"
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:24
+msgid ":guilabel:`Late` when the check-in is later. The worked hours count from the check-in."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:26
+msgid "Set the grace period on the site, in :menuselection:`Planning --> Configuration --> Workplaces` (see :ref:`planning/workplaces`). The workplaces below the site use the site's value; `0` means no grace."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:30
+msgid "A check-out records the leaving (:guilabel:`Left at` on the actual shift). The worked hours run up to it: leaving early shortens them, and staying late counts, up to the start of the person's next shift. While the person is still checked in, the card shows the arrival followed by a dash (`06:55 → –`), and :guilabel:`attendance` tells that the values come from the check-ins."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:35
+msgid "Check-ins made before the session is opened are read when it opens: someone who checked in at 05:45 for a shift at 06:00 is marked as soon as the leader opens the session."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:38
+msgid "The board shows a check-in at its next refresh; at busy moments it can take a few minutes."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:41
+msgid "Which shift a check-in belongs to"
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:43
+msgid "A check-in belongs to one shift only: the earliest shift of the person whose window holds it. The window of a shift runs from two hours before its start to its end. If the person does not check out, the check-in continues into their next shift of the same session (a split shift with a gap, for example): that shift is marked present too, and the leaving is recorded on the last one."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:48
+msgid "Only the shifts of the person's own company count."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:51
+msgid "What is not a leaving"
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:53
+msgid "Some check-outs are not taken as the moment the person left:"
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:55
+msgid "an automatic check-out, made by the **Attendances** application after the working hours;"
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:56
+msgid "a check-out within a minute of the check-in (a double tap at the kiosk): the check-in still gives the arrival;"
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:58
+msgid "a check-out more than 16 hours after the check-in (a forgotten check-out)."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:60
+msgid "In these cases :guilabel:`Left at` stays empty, and the shift counts to its planned end."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:63
+msgid "Marks made by hand win"
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:65
+msgid "A shift leader can always mark a person on the board. A mark made by hand wins over the check-ins for the presence and the arrival: a person marked absent stays absent when they check in, and a late arrival set by hand is kept. The leaving always follows the check-out, whoever marked the person. The source is shown on the card (:guilabel:`attendance` or :guilabel:`manual`) and on the actual shift (:guilabel:`Set by`: :guilabel:`Automatically` or :guilabel:`By hand`)."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:71
+msgid "To hand a person back to the check-ins, tap their card and choose :guilabel:`Reset to attendance` (the item reads :guilabel:`Not marked` while the person has not checked in)."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:74
+msgid "A wrong time is corrected in **Attendances**: change or delete the attendance there, and the board follows."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:78
+msgid "Checked in, not planned"
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:80
+msgid "The board lists, under :guilabel:`Checked in, not planned`, the employees of the company who checked in between two hours before the start of the session and its end, or are still checked in, but have no shift that day. Only the name and the check-in time are shown. People are left off the list when they:"
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:85
+msgid "are already on the board of an open session;"
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:86
+msgid "have a published shift that starts that day, on any site;"
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:87
+msgid "are on time off (with the **Time Off** application);"
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:88
+msgid "have a check-in that already counts on one of their shifts (staying late after a shift, for example)."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:91
+msgid "Click :guilabel:`Call in` on a line: the call-in window opens with the person picked; choose the :guilabel:`Workplace` and click :guilabel:`Call in`. The call-in starts at their check-in time (not before the start of the session), and its leaving follows their check-out. Once called in, the person leaves the list on every board."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:96
+msgid "The list is shown to the people who run the open session: the shift leaders of the site and of its workplaces, and the planning administrators. It is not shown on a closed session nor on a read-only board."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:108
+msgid "Closing a session while people are checked in"
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:110
+msgid "When the leader closes a session, its people are brought up to date with their check-ins once more, and the close window says how many are still checked in. Their leaving is still recorded when they check out within 12 hours after the session's end. After that, or for any other change, the closed session no longer follows the check-ins."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:116
+msgid "Rules and hour quota"
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:118
+msgid "The worked hours that come from the check-ins are the ones the :doc:`working-time rules <working_time_rules>` check on the hours really worked, and the ones the :doc:`hour quota <hour_quota>` counts on the actual layer."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:123
+msgid "Limits"
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:125
+msgid "**No shift session, nothing recorded.** A check-in is written only on a shift of an open session (or, for the leaving, of a session that ended less than 12 hours ago). If nobody opens a session for a site, its check-ins stay in **Attendances** only."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:128
+msgid "**Two sites in one day.** A check-in belongs to one shift, and continues only within the same session. A person who works on two sites in a row must check out at the first site and check in again at the second; otherwise the leader of the second site marks them by hand."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:131
+msgid "**A closed session takes the leaving only.** A check-in after the session is closed does not mark the person; an administrator can reopen the session."
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:135
+#: ../../content/applications/services/planning/working_time_rules.rst:334
+msgid ":doc:`shift_sessions`"
+msgstr ""
+
+#: ../../content/applications/services/planning/attendance.rst:136
+msgid ":doc:`/applications/hr/attendances`"
+msgstr ""
+
+#: ../../content/applications/services/planning/configuration.rst:5
+msgid "Set the application up in :menuselection:`Planning --> Configuration`. The menus are available to the planners. :guilabel:`Rule sets` and :guilabel:`Settings` are for the administrators, and the :guilabel:`Working-time rules` are read by the planners and changed by the administrators (see :doc:`working_time_rules`)."
 msgstr ""
 
 #: ../../content/applications/services/planning/configuration.rst:13
+msgid "Workplaces"
+msgstr ""
+
+#: ../../content/applications/services/planning/configuration.rst:15
 msgid "A workplace is a place where people work: a shop, a warehouse, a loading dock, a restaurant room. Workplaces are organized in a tree: a *site* is a top-level workplace, and its sub-workplaces are the places inside it. Go to :menuselection:`Planning --> Configuration --> Workplaces`, click :guilabel:`New`, and fill in:"
 msgstr ""
 
-#: ../../content/applications/services/planning/configuration.rst:18
+#: ../../content/applications/services/planning/configuration.rst:20
 msgid ":guilabel:`Name` (e.g., `Warehouse`);"
 msgstr ""
 
-#: ../../content/applications/services/planning/configuration.rst:19
+#: ../../content/applications/services/planning/configuration.rst:21
 msgid ":guilabel:`Part of`: the parent workplace. Leave it empty for a site;"
 msgstr ""
 
-#: ../../content/applications/services/planning/configuration.rst:20
-msgid ":guilabel:`Shift Leaders`: the users who lead the workplace. A leader of a site also leads the workplaces below it, which are listed as :guilabel:`Inherited Shift Leaders`. They run the shift start of the site;"
-msgstr ""
-
-#: ../../content/applications/services/planning/configuration.rst:23
-msgid ":guilabel:`Time Zone`: set on the site only; its sub-workplaces use the same one. The shifts of a site are read in this time zone (e.g., a shift starting at 6:00 is 6:00 on the site, whatever the time zone of the user);"
+#: ../../content/applications/services/planning/configuration.rst:22
+msgid ":guilabel:`Shift Leaders`: the users who lead the workplace. A leader of a site also leads the workplaces below it: on a sub-workplace, they are listed under *Also led by, from the workplaces above*. When the plan and the actual are kept apart, they run the :doc:`shift start <shift_sessions>` of the site;"
 msgstr ""
 
 #: ../../content/applications/services/planning/configuration.rst:26
-msgid ":guilabel:`Colour`, used on the bars of the planner;"
-msgstr ""
-
-#: ../../content/applications/services/planning/configuration.rst:27
-msgid ":guilabel:`Company`, when several companies are used."
+msgid ":guilabel:`Time Zone`: set on the site only; its sub-workplaces use the same one. The shifts of a site are read in this time zone (e.g., a shift starting at 6:00 is 6:00 on the site, whatever the time zone of the user);"
 msgstr ""
 
 #: ../../content/applications/services/planning/configuration.rst:29
-msgid "In the :guilabel:`Required skills` list, add the skills that a person needs to work there, with a :guilabel:`Minimum Level` (leave it empty for any level). Skills are those of the employees (see :doc:`/applications/hr/employees`). A workplace without required skill is suitable for anyone; a sub-workplace also inherits the skills required by its parents (:guilabel:`From` shows where they come from)."
+msgid ":guilabel:`Grace Period for Late Arrival (minutes)`: set on the site only (default 5): an arrival up to this many minutes after the start of a shift counts as on time. It is used at the shift start and with :doc:`Attendances <attendance>`;"
+msgstr ""
+
+#: ../../content/applications/services/planning/configuration.rst:32
+msgid ":guilabel:`Colour`, used on the bars of the planner;"
+msgstr ""
+
+#: ../../content/applications/services/planning/configuration.rst:33
+msgid ":guilabel:`Company`, when several companies are used."
 msgstr ""
 
 #: ../../content/applications/services/planning/configuration.rst:35
+msgid "In the :guilabel:`Required skills` list, add the skills that a person needs to work there, with a :guilabel:`Minimum Level` (leave it empty for any level). Skills are those of the employees (see :doc:`/applications/hr/employees`). A workplace without required skill is suitable for anyone; a sub-workplace also inherits the skills required by its parents (:guilabel:`From` shows where they come from)."
+msgstr ""
+
+#: ../../content/applications/services/planning/configuration.rst:41
 msgid "Archive a workplace that is no longer used."
 msgstr ""
 
-#: ../../content/applications/services/planning/configuration.rst:46
+#: ../../content/applications/services/planning/configuration.rst:51
 msgid "Roles"
 msgstr ""
 
-#: ../../content/applications/services/planning/configuration.rst:48
+#: ../../content/applications/services/planning/configuration.rst:53
 msgid "A role is a function that a person fills during a shift (e.g., cashier, picker, driver). Go to :menuselection:`Planning --> Configuration --> Roles` and add the roles directly in the list: the :guilabel:`Name`, a :guilabel:`Colour`, the :guilabel:`Company`, and the :guilabel:`Employees` who can fill the role. The first role an employee gets becomes their default role."
 msgstr ""
 
-#: ../../content/applications/services/planning/configuration.rst:53
-msgid "The roles of an employee can also be set on the employee form, in the :guilabel:`Public Information` tab, in the :guilabel:`Planning` group: :guilabel:`Planning Roles` and :guilabel:`Default Planning Role`, the role proposed when a shift is planned for this person."
-msgstr ""
-
 #: ../../content/applications/services/planning/configuration.rst:58
-msgid "Shift types"
-msgstr ""
-
-#: ../../content/applications/services/planning/configuration.rst:60
-msgid "A shift type is a template of shift: a time of the day and a length. Go to :menuselection:`Planning --> Configuration --> Shift types`, and set:"
+msgid "The roles of an employee can also be set on the employee form, in the :guilabel:`Work Information` tab, in the :guilabel:`Planning` group: :guilabel:`Planning Roles` and :guilabel:`Default Planning Role`, the role proposed when a shift is planned for this person."
 msgstr ""
 
 #: ../../content/applications/services/planning/configuration.rst:63
-msgid ":guilabel:`Name`, :guilabel:`Colour`, :guilabel:`Company`, and the :guilabel:`Default Role` proposed when the shift type is picked;"
+msgid "Shift types"
 msgstr ""
 
 #: ../../content/applications/services/planning/configuration.rst:65
-msgid ":guilabel:`Starts at`: the local start time;"
-msgstr ""
-
-#: ../../content/applications/services/planning/configuration.rst:66
-msgid ":guilabel:`Lasts`: the length in hours of real elapsed time (up to 24), so that a night shift crossing midnight is possible. The :guilabel:`End` is displayed;"
+msgid "A shift type is a template of shift: a time of the day and a length. Go to :menuselection:`Planning --> Configuration --> Shift types`, and set:"
 msgstr ""
 
 #: ../../content/applications/services/planning/configuration.rst:68
-msgid ":guilabel:`Unpaid Break`: the part of the shift that is not counted as worked time;"
-msgstr ""
-
-#: ../../content/applications/services/planning/configuration.rst:69
-msgid ":guilabel:`Counts on the Start Day`: a shift crossing midnight is counted on the day it starts;"
+msgid ":guilabel:`Name`, :guilabel:`Colour`, :guilabel:`Company`, and the :guilabel:`Default Role` proposed when the shift type is picked;"
 msgstr ""
 
 #: ../../content/applications/services/planning/configuration.rst:70
-msgid ":guilabel:`Kind of Time`: :guilabel:`Work`, :guilabel:`On duty` or :guilabel:`Standby`. The :guilabel:`Counts as Hours` percentage is the share of the time that counts as hours (100% for work and on duty time, 0% for standby by default). A person on standby is not considered double-booked by another shift."
+msgid ":guilabel:`Starts at`: the local start time;"
 msgstr ""
 
-#: ../../content/applications/services/planning/configuration.rst:75
-msgid "The hours of a shift are the real elapsed time, minus the unpaid break, times the :guilabel:`Counts as Hours` share."
+#: ../../content/applications/services/planning/configuration.rst:71
+msgid ":guilabel:`Lasts`: the length in hours of real elapsed time (up to 24), so that a night shift crossing midnight is possible. The end time is shown next to it;"
 msgstr ""
 
-#: ../../content/applications/services/planning/configuration.rst:81
-msgid "Rotation patterns"
+#: ../../content/applications/services/planning/configuration.rst:73
+msgid ":guilabel:`Unpaid Break`: the part of the shift that is not counted as worked time;"
+msgstr ""
+
+#: ../../content/applications/services/planning/configuration.rst:74
+msgid ":guilabel:`Kind of Time`: :guilabel:`Work`, :guilabel:`On duty` or :guilabel:`Standby`. The :guilabel:`Counts as Hours` percentage is the share of the time that counts as hours (100% for work and on duty time, 0% for standby by default)."
+msgstr ""
+
+#: ../../content/applications/services/planning/configuration.rst:78
+msgid "In the :guilabel:`Advanced` group:"
+msgstr ""
+
+#: ../../content/applications/services/planning/configuration.rst:80
+msgid ":guilabel:`Counts on the Start Day` (on by default): a shift crossing midnight is counted on the day it starts, in the hours of the planner, in the working-time rules and in the working time of a :doc:`rotation <rotation>`. Switched off, its hours are split at midnight;"
 msgstr ""
 
 #: ../../content/applications/services/planning/configuration.rst:83
-msgid "A rotation pattern repeats a cycle of shifts, for example four days of morning shifts, then three days of rest. Planners use it to generate the shifts of many weeks at once instead of drawing them one by one. Go to :menuselection:`Planning --> Configuration --> Rotation patterns`, click :guilabel:`New`, and fill in:"
+msgid ":guilabel:`Night Shift`: the shift counts for the working-time rule on consecutive night shifts. Only a shift of a type marked here is a night shift; a shift drawn by hand without a shift type never is."
 msgstr ""
 
-#: ../../content/applications/services/planning/configuration.rst:88
-msgid ":guilabel:`Cycle Length`: the number of days after which the pattern repeats (1 to 366), and :guilabel:`Day 1 of the Cycle`: the calendar day that is day 1 of the cycle for a person without offset;"
+#: ../../content/applications/services/planning/configuration.rst:87
+msgid "The hours of a shift are the real elapsed time, minus the unpaid break, times the :guilabel:`Counts as Hours` share."
 msgstr ""
 
-#: ../../content/applications/services/planning/configuration.rst:91
-msgid ":guilabel:`Public Holidays`: whether shifts are generated (:guilabel:`Generate shifts`) or not (:guilabel:`Skip the day`) on public holidays;"
+#: ../../content/applications/services/planning/configuration.rst:90
+msgid "The kind of time decides how a shift counts:"
 msgstr ""
 
-#: ../../content/applications/services/planning/configuration.rst:93
-msgid "in the :guilabel:`Shifts` tab, a line per working :guilabel:`Day` of the cycle with its :guilabel:`Shift Type`. The days without line are rest days. The :guilabel:`Hours per Week`, :guilabel:`Work Days` and :guilabel:`Rest Days` are computed;"
+#: ../../content/applications/services/planning/configuration.rst:92
+msgid "**work** and **on duty** time is working time: it makes a person busy (a second work or on-duty shift at the same time is a double booking), and it is the working time of the people on a :doc:`rotation pattern <rotation>`;"
 msgstr ""
 
-#: ../../content/applications/services/planning/configuration.rst:96
-msgid "in the :guilabel:`People` tab, the employees who follow the pattern, with their :guilabel:`From` and :guilabel:`To` dates, the :guilabel:`Workplace`, the :guilabel:`Role`, and the :guilabel:`Offset`: the number of days their cycle starts after day 1. People with different offsets form crews that alternate on the same pattern. :guilabel:`Add several people` adds a list of employees at once. The patterns of a person are also listed on the employee form."
+#: ../../content/applications/services/planning/configuration.rst:95
+msgid "**standby** time is shown muted in the planner. A person on standby is not considered double-booked by another shift, and standby is not working time. A standby shift can last at most seven days."
 msgstr ""
 
-#: ../../content/applications/services/planning/configuration.rst:103
-msgid "Generate the shifts"
+#: ../../content/applications/services/planning/configuration.rst:99
+msgid "The hours of each kind are shown apart in the :doc:`hour quota <hour_quota>`."
 msgstr ""
 
-#: ../../content/applications/services/planning/configuration.rst:105
-msgid "Click :guilabel:`Generate…` on the pattern and choose the last day to generate (:guilabel:`Until`), and, optionally, the :guilabel:`Patterns` and the :guilabel:`Employees` (empty means every active pattern, and everybody on it). The window shows how many shifts will be created, how many are skipped for time off or for public holidays, how many days are already generated, and, if some shifts cannot be created, why. The new shifts are drafts in the plan layer, which continue after the last day generated for each person, and are never created in the past. Click :guilabel:`Generate` to confirm."
+#: ../../content/applications/services/planning/configuration.rst:102
+#: ../../content/applications/services/planning/rotation.rst:5
+msgid "Rotation patterns"
+msgstr ""
+
+#: ../../content/applications/services/planning/configuration.rst:104
+msgid ":menuselection:`Planning --> Configuration --> Rotation patterns` holds the cycles of shifts that repeat, and :menuselection:`Planning --> Configuration --> Rotation people` the people who follow them. See :doc:`rotation`."
 msgstr ""
 
 #: ../../content/applications/services/planning/configuration.rst:113
-msgid "If the pattern or the rotation of a person changes after the shifts were generated, the pattern is marked :guilabel:`Generated from an older version`. Click :guilabel:`Regenerate from…`, choose the people and the first day to rebuild (not before today); the window shows the number of days rebuilt, left alone (a shift that was changed or published since it was generated is left alone) and the emptied days coming back."
+msgid "Go to :menuselection:`Planning --> Configuration --> Settings`. The menu is shown to the users who may change the settings of the database; the :guilabel:`Planning` section needs the :guilabel:`Administrator` access right of Planning."
 msgstr ""
 
-#: ../../content/applications/services/planning/configuration.rst:124
-msgid "Go to :menuselection:`Planning --> Configuration --> Settings` (administrators only). The :guilabel:`Shifts users see` setting, specific to each company, decides which published shifts the users without planner rights can read: :guilabel:`All published shifts` of the company, or :guilabel:`Own shifts only` (default)."
+#: ../../content/applications/services/planning/configuration.rst:117
+msgid ":guilabel:`Keep plan and actual apart`: shift leaders open a shift session at shift start, mark who came and move people; the plan stays as published, and a report compares the two. It is off on a new database: leave it off if you only plan. While it is off, the :guilabel:`Actual`, :guilabel:`Shift start` and :guilabel:`Planned versus actual` menus are hidden and no session can be opened or changed. Switching it off deletes nothing: switched on again, the sessions are back. The setting applies to the whole database, not to one company. See :doc:`shift_sessions`."
+msgstr ""
+
+#: ../../content/applications/services/planning/configuration.rst:123
+msgid ":guilabel:`Shifts users see`, specific to each company: which published shifts the users without planner rights can read: :guilabel:`All published shifts` of the company, or :guilabel:`Own shifts only` (default)."
+msgstr ""
+
+#: ../../content/applications/services/planning/configuration.rst:126
+msgid ":guilabel:`Generate rotations ahead`, specific to each company: the draft shifts of the rotation patterns are generated every day this many weeks ahead (0 to 52). 0, the default, switches it off. See :doc:`rotation`."
+msgstr ""
+
+#: ../../content/applications/services/planning/configuration.rst:129
+msgid ":guilabel:`Working-time rules`: rules on rest, hours and consecutive days. Their breaches show on the planner, and blocking ones stop publishing. :guilabel:`Rules` opens the rules of the company, :guilabel:`Load a rule set` the ready-made groups of rules that can be loaded into your company and then edited. See :doc:`working_time_rules`."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:3
+#: ../../content/applications/services/planning/time_off.rst:64
+msgid "Hour quota"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:5
+msgid "An *hour quota* is the number of hours a person with flexible hours must work in a period: a week, a month, or a frame of several weeks. The planner shows, for each period, how the planned hours stand against the quota, and the :guilabel:`Hour quota` report lists the balances. The quota informs only: it never blocks saving or publishing a shift."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:13
+msgid "Set the quota on a working schedule"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:15
+msgid "The quota is part of the employee's working schedule. Go to :menuselection:`Employees --> Configuration --> Working Schedules`, open the schedule (or create one), tick :guilabel:`Flexible Hours` and set:"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:19
+msgid ":guilabel:`Quota Period`: :guilabel:`Week`, :guilabel:`Month` or :guilabel:`Frame of Weeks`;"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:20
+msgid ":guilabel:`Hours per Period`: the hours required in each period (hours/week, hours/month or hours/frame);"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:22
+msgid "for a frame, :guilabel:`Weeks per Frame` (1 to 52, 4 by default) and :guilabel:`Frames Start On`, a Monday. The frames repeat from that day, before and after it."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:25
+msgid "Weeks run from Monday to Sunday, and months are calendar months. For a month or a frame, the form shows the :guilabel:`Weekly Equivalent`, read only. See :doc:`/applications/hr/employees/working_schedules` for the rest of the form."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:30
+msgid "`160` hours per frame of `4` weeks starting on Monday, 5 January 2026: the frames run from 5 January to 1 February, from 2 February to 1 March, and so on. The weekly equivalent is 40 hours."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:34
+msgid "Who has a quota"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:36
+msgid "A person has an hour quota when their current working schedule has :guilabel:`Flexible Hours` and hours per period. A flexible schedule without hours has no quota, and neither has a person without a working schedule."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:40
+msgid "The quota of every period follows the schedule as it is now, also for past periods."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:41
+msgid "A period that a :doc:`rotation pattern <rotation>` of the person touches (between its :guilabel:`From` and :guilabel:`To`) is left out: people on a rotation follow the rotation instead."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:48
+#: ../../content/applications/services/planning/time_off.rst:9
+msgid "In the planner"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:50
+msgid "When the rows of the :doc:`planner <planner>` are grouped by :guilabel:`Employee`, each person on a quota gets one chip per quota period under their name, for every period that holds a day of the visible window. A period is always counted whole, also when only part of it is visible."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:54
+msgid "The chip reads the counted hours against the due hours, for example `32 / 40 h`. Its color gives the status:"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:57
+msgid "yellow: under the quota;"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:58
+msgid "green: the quota is met;"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:59
+msgid "red: over the quota."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:61
+msgid "The hours are compared as shown, to a tenth of an hour. The tooltip of the chip gives:"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:63
+msgid "the period and its dates, for example `Week 12, 2026` or `March 2026`;"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:64
+msgid "`Quota … h, time off … h, due … h`;"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:65
+msgid "`Work … h, on duty … h, standby … h`: the time of each kind, minus the unpaid breaks;"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:66
+msgid "`Counted … h`: the hours that count against the quota;"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:67
+msgid "`Under by … h`, `Met` or `Over by … h`."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:69
+msgid "The chips are shown to planners and administrators on every row. Users without planner rights who may read the employee records (the Employees right :guilabel:`Officer: Manage all employees`) see them on their own row only."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:81
+msgid "How hours count"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:83
+msgid "The shifts of the plan count, drafts and published ones alike. Open shifts never count."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:84
+msgid "A shift counts its :guilabel:`Hours`: the real elapsed time minus the unpaid break, times the :guilabel:`Counts as Hours` share of its kind of time (by default 100% for work and on duty time and 0% for standby; set it on the :doc:`shift type <configuration>`). Hours a planner entered by hand on the shift count as entered."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:88
+msgid "A shift across the boundary of two periods is split between them by the real time on each side, whatever :guilabel:`Counts on the Start Day` says."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:90
+msgid "Only the shifts you may see are counted."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:93
+#: ../../content/applications/services/planning/time_off.rst:3
+msgid "Time off"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:95
+msgid "With the **Time Off** application, validated time off lowers the hours due in its period (see :doc:`time_off`):"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:98
+msgid "the credit is the time off's duration in hours, as Time Off counts it, in the period it falls in. A time off across the boundary of two periods is shared between them by its days;"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:100
+msgid "only time off whose :guilabel:`Kind of Time Off` is :guilabel:`Absence` counts, not :guilabel:`Worked Time`. Requests to approve and refused requests change nothing, and a public holiday credits nothing of its own;"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:103
+msgid "the credit is never more than the quota, and :guilabel:`Due` is the quota minus the time off, never below zero."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:107
+msgid "On the actual layer"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:109
+msgid "Only when :guilabel:`Keep plan and actual apart` is switched on (see :doc:`shift_sessions`), the :menuselection:`Planning --> Actual` view shows the same chips with the rows by :guilabel:`Employee`, counted on the hours really worked: from the arrival that counts to the real leaving, for the people marked present or late. The tooltip then reads `Worked … h`. These chips are shown to planners and administrators only."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:118
+msgid "The Hour quota report"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:120
+msgid "Go to :menuselection:`Planning --> Reporting --> Hour quota` (planners and administrators). In the :guilabel:`Hour quota` window:"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:123
+msgid ":guilabel:`From` and :guilabel:`To`: the range of days, by default the current month, at most 366 days. Every period of a person's schedule that holds a day of the range is reported whole;"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:125
+msgid ":guilabel:`Employees`: leave it empty for :guilabel:`Everybody on an hour quota`, the people of the enabled companies whose schedule has flexible hours with a quota and who have a planning role or a planned shift in the range."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:129
+msgid "Click :guilabel:`Show`. The report opens as a list, one row per person and period, with:"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:131
+msgid ":guilabel:`Employee`, :guilabel:`Period`, :guilabel:`Period Start` and :guilabel:`Period End`;"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:132
+msgid ":guilabel:`Quota`: the hours the schedule requires in the period;"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:133
+msgid ":guilabel:`Time Off`: the hours of validated time off credited;"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:134
+msgid ":guilabel:`Due`: the quota minus the time off;"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:135
+msgid ":guilabel:`Work`, :guilabel:`On Duty` and :guilabel:`Standby`: the planned time of each kind, unpaid breaks left out;"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:137
+msgid ":guilabel:`Counted`: the planned hours that count against the quota;"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:138
+msgid ":guilabel:`Balance`: counted minus due;"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:139
+msgid ":guilabel:`Status`: :guilabel:`Under`, :guilabel:`Met` or :guilabel:`Over`, as on the planner's chips. Rows under the quota are shown in the warning color, rows over it in red."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:142
+msgid "When :guilabel:`Keep plan and actual apart` is on, the list also shows :guilabel:`Actual Counted` and :guilabel:`Actual Balance`, the hours really worked against the due hours; :guilabel:`Actual Work`, :guilabel:`Actual On Duty` and :guilabel:`Actual Standby` can be added from the optional columns. The :guilabel:`Status` compares the planned hours."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:147
+msgid "The pivot view sums the figures per person. Filters: :guilabel:`Under`, :guilabel:`Met`, :guilabel:`Over`, :guilabel:`Weekly quota`, :guilabel:`Monthly quota` and :guilabel:`Quota per frame of weeks`. Group by :guilabel:`Employee`, :guilabel:`Period start`, :guilabel:`Week`, :guilabel:`Month` or :guilabel:`Working schedule`."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:152
+msgid "The report is calculated when you click :guilabel:`Show`; open the menu again for fresh figures."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:155
+msgid "What the quota does not do"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:157
+msgid "It never blocks: a shift beyond the quota is saved and published like any other. Use a :doc:`working-time rule <working_time_rules>` for a limit that must be respected."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:159
+msgid "It does not carry hours over: each period is compared with its own quota, and hours over or under the quota in one period do not change the next one."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:161
+msgid "It does not follow earlier schedules: a change of the working schedule changes the quota of the past periods too."
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:165
+msgid ":doc:`/applications/hr/employees/working_schedules`"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:166
+#: ../../content/applications/services/planning/working_time_rules.rst:333
+msgid ":doc:`planner`"
+msgstr ""
+
+#: ../../content/applications/services/planning/hour_quota.rst:167
+msgid ":doc:`time_off`"
 msgstr ""
 
 #: ../../content/applications/services/planning/planner.rst:3
@@ -2261,7 +2706,7 @@ msgid "Planner"
 msgstr ""
 
 #: ../../content/applications/services/planning/planner.rst:5
-msgid "The :guilabel:`Planner` (:menuselection:`Planning --> Planner`, for shift leaders and planners) is a :doc:`scheduler view </applications/essentials/scheduler_view>` of the plan layer. By default, it shows one row per employee in the week scale; the :guilabel:`Day`, :guilabel:`Week` and :guilabel:`Month` buttons change the scale, and :guilabel:`Rows` regroups the rows by :guilabel:`Employee`, :guilabel:`Workplace` or :guilabel:`Role`. The total number of hours of each row is displayed. A :guilabel:`List` view of the shifts is available too."
+msgid "The :guilabel:`Planner` (:menuselection:`Planning --> Planner`, for shift leaders and planners) is a :doc:`scheduler view </applications/essentials/scheduler_view>` of the plan layer. By default, it shows one row per employee in the week scale, with an :guilabel:`Open shifts` row at the top for the shifts nobody holds yet. The :guilabel:`Day`, :guilabel:`Week` and :guilabel:`Month` buttons change the scale, and :guilabel:`Rows` regroups the rows by :guilabel:`Employee`, :guilabel:`Workplace` or :guilabel:`Role`. A :guilabel:`List` view of the shifts is available too."
 msgstr ""
 
 #: ../../content/applications/services/planning/planner.rst:13
@@ -2297,96 +2742,424 @@ msgid "Shifts can also be moved, resized, copied, split and deleted directly on 
 msgstr ""
 
 #: ../../content/applications/services/planning/planner.rst:34
-msgid "In the search bar, the :guilabel:`Suitable and free for` field, filled with a workplace, keeps only the rows of the people who hold the skills of that workplace and have at least one day without work or on-duty shifts in the visible period. Other filters: :guilabel:`My shifts`, :guilabel:`Open shifts`, :guilabel:`Drafts`, :guilabel:`Changed since publication`, :guilabel:`With warnings`, and the kind of time (:guilabel:`Work`, :guilabel:`On duty`, :guilabel:`Standby`)."
+msgid "Planners also find :guilabel:`Generate from patterns` in the toolbar: it opens the window that generates the shifts of the :doc:`rotation patterns <rotation>`, with the end of the visible period as the last day to generate."
 msgstr ""
 
-#: ../../content/applications/services/planning/planner.rst:41
-msgid "How to read the bars"
-msgstr ""
-
-#: ../../content/applications/services/planning/planner.rst:43
-msgid "a **striped** bar is a draft;"
-msgstr ""
-
-#: ../../content/applications/services/planning/planner.rst:44
-msgid "an **outlined** bar was changed since it was published;"
-msgstr ""
-
-#: ../../content/applications/services/planning/planner.rst:45
-msgid "a **warning** colored bar has warnings (see below);"
+#: ../../content/applications/services/planning/planner.rst:38
+msgid "In the search bar, the :guilabel:`Suitable and free for` field, filled with a workplace, keeps only the rows of the people who hold the skills of that workplace and have at least one day without work or on-duty shifts in the visible period. Other filters: :guilabel:`My shifts`, :guilabel:`Open shifts`, :guilabel:`Drafts`, :guilabel:`Changed since publication`, :guilabel:`With warnings`, :guilabel:`With rule breaches` (planners), :guilabel:`Generated from a pattern`, and the kind of time (:guilabel:`Work`, :guilabel:`On duty`, :guilabel:`Standby`)."
 msgstr ""
 
 #: ../../content/applications/services/planning/planner.rst:46
-msgid "a **muted** bar is a standby shift;"
+msgid "How to read the bars"
 msgstr ""
 
-#: ../../content/applications/services/planning/planner.rst:47
-msgid "the color of the bar is the one of the shift type or of the workplace."
+#: ../../content/applications/services/planning/planner.rst:48
+msgid "a **striped** bar is a draft;"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:49
+msgid "an **outlined** bar was changed since it was published;"
 msgstr ""
 
 #: ../../content/applications/services/planning/planner.rst:50
+msgid "a **warning** colored bar has warnings (see below);"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:51
+msgid "a **muted** bar is a standby shift;"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:52
+msgid "a **marker** on the bar shows a breach of a working-time rule (see below);"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:53
+msgid "the color of the bar is the one of the shift type or of the workplace."
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:56
+msgid "Row information"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:58
+msgid "On the employee rows:"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:60
+msgid "the time outside the working time of the person is shaded :guilabel:`Not working`. In the month scale, only whole days without working time are shaded. People who work with flexible hours get no shading;"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:63
+msgid "next to the name, the planned hours of the visible period, followed by the contractual hours of the person when they are known (e.g., `32 / 40`). The figures are in red when the plan exceeds the contractual hours. A row with hour quota chips shows the planned hours alone;"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:66
+msgid "under the name, *chips*: one per period of the person's :doc:`hour quota <hour_quota>`, with the hours counted against the hours due (e.g., `36 / 40 h`), and one per strictness of the open :doc:`working-time rule <working_time_rules>` breaches (e.g., `1 blocking`, `2 warnings`, `3 info`). Hover over a chip for the details."
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:71
+msgid "For a person on a rotation pattern, the shading and the contractual hours follow the shifts of the pattern (see :ref:`planning/rotation-working-time`)."
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:74
+msgid "Under the time line, the :guilabel:`People` line counts, per column, the people with a work or on-duty shift."
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:77
+msgid "Planners see this information on every row. Users without planner rights see the shading and the planned hours of their own row only; the contractual hours and the hour quota chips also need the right to read the employees. The rule breach chips are for the planners only."
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:82
 #: ../../content/applications/services/project/sla.rst:55
 msgid "Warnings"
 msgstr ""
 
-#: ../../content/applications/services/planning/planner.rst:52
-msgid "A shift is never blocked, but it is flagged when:"
-msgstr ""
-
-#: ../../content/applications/services/planning/planner.rst:54
-msgid ":guilabel:`Missing Skill`: the employee does not hold every skill the workplace requires;"
-msgstr ""
-
-#: ../../content/applications/services/planning/planner.rst:55
-msgid ":guilabel:`Double Booked`: the employee has another shift at the same time;"
-msgstr ""
-
-#: ../../content/applications/services/planning/planner.rst:56
-msgid ":guilabel:`Outside Working Time`: the shift is outside the employee's working time;"
-msgstr ""
-
-#: ../../content/applications/services/planning/planner.rst:57
-msgid ":guilabel:`Time Off`: the employee is off during the shift (see :doc:`time_off`)."
-msgstr ""
-
-#: ../../content/applications/services/planning/planner.rst:59
-msgid "The warnings are written at the top of the shift form."
-msgstr ""
-
-#: ../../content/applications/services/planning/planner.rst:64
-msgid "Publish"
-msgstr ""
-
-#: ../../content/applications/services/planning/planner.rst:66
-msgid "Shifts stay :guilabel:`Draft` until a planner publishes them. Click :guilabel:`Publish` on a shift form, or open :menuselection:`Planning --> Publish` for a whole period. In the :guilabel:`Publish shifts` window:"
-msgstr ""
-
-#: ../../content/applications/services/planning/planner.rst:70
-msgid "choose the period (:guilabel:`From`, :guilabel:`To`) and the :guilabel:`Workplaces` (their sub-workplaces included; empty means all the workplaces you may see);"
-msgstr ""
-
-#: ../../content/applications/services/planning/planner.rst:72
-msgid "tick :guilabel:`Include open shifts` to also publish the shifts nobody holds yet;"
-msgstr ""
-
-#: ../../content/applications/services/planning/planner.rst:73
-msgid "tick :guilabel:`Email each person their shifts` to send each person one email that lists all their published shifts of the period (with the changes since the last publication). The people with no work email are listed in a warning;"
-msgstr ""
-
-#: ../../content/applications/services/planning/planner.rst:76
-msgid "the counters show the :guilabel:`Drafts to publish`, the shifts :guilabel:`Changed since last publish`, and the number of :guilabel:`People notified`."
-msgstr ""
-
-#: ../../content/applications/services/planning/planner.rst:79
-msgid "A published shift that is changed afterwards shows :guilabel:`Changed since publication` until it is published again. The published data (times, employee, workplace) is what the employees see and what a shift session starts from."
-msgstr ""
-
 #: ../../content/applications/services/planning/planner.rst:84
-msgid "My shifts"
+msgid "A shift is never blocked when it is saved, but it is flagged when:"
 msgstr ""
 
 #: ../../content/applications/services/planning/planner.rst:86
+msgid ":guilabel:`Missing Skill`: the employee does not hold every skill the workplace requires;"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:87
+msgid ":guilabel:`Double Booked`: the employee has another shift at the same time;"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:88
+msgid ":guilabel:`Outside Working Time`: the shift is outside the employee's working time. For a person on a :doc:`rotation pattern <rotation>`, the working time is the shifts of the pattern. People who work with flexible hours never get this warning;"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:91
+msgid ":guilabel:`Time Off`: the employee is off during the shift (see :doc:`time_off`)."
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:93
+msgid "The warnings are written at the top of the shift form."
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:96
+msgid "Working-time rules on the planner"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:98
+msgid "When working-time rules are set up (see :doc:`working_time_rules`), planners see their breaches on the plan:"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:101
+msgid "a shift involved in a breach gets a marker in the color of the rule's strictness: information, warning, or danger for a blocking rule;"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:103
+msgid "the tooltip of the bar lists the breaches as \"rule: what is wrong\", at most ten, followed by \"…and N more\";"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:105
+msgid "the chips under the name count the breaches of the person;"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:106
+msgid "the :guilabel:`With rule breaches` filter keeps the shifts involved in an open breach."
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:108
+msgid "Breaches never stop you from saving a shift. A breach of a blocking rule stops publishing (see below)."
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:114
+msgid "Publish"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:116
+msgid "Shifts stay :guilabel:`Draft` until a planner publishes them. Click :guilabel:`Publish` on a shift form, or open :menuselection:`Planning --> Publish` for a whole period. In the :guilabel:`Publish shifts` window:"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:120
+msgid "choose the period (:guilabel:`From`, :guilabel:`To`) and the :guilabel:`Workplaces` (their sub-workplaces included; empty means all the workplaces you may see);"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:122
+msgid "tick :guilabel:`Include open shifts` to also publish the shifts nobody holds yet;"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:123
+msgid "tick :guilabel:`Email each person their shifts` to send each person one email that lists all their published shifts of the period (with the changes since the last publication). The people with no work email are listed in a warning;"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:126
+msgid "the counters show the :guilabel:`Drafts to publish`, the shifts :guilabel:`Changed since last publish`, the number of :guilabel:`People notified` and, when the shifts are involved in open breaches of working-time rules, the :guilabel:`Rule breaches` (e.g., `1 blocking · 2 warnings`)."
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:130
+msgid "While a breach of a **blocking** rule is open, the window says that publishing is not possible and :guilabel:`Publish` cannot be clicked. :guilabel:`Show rule breaches` lists the breaches concerned: change the shifts, or ask a planning administrator to override the breaches (see :doc:`working_time_rules`). Warnings and information never stop publishing. If the rules of some people could not be checked yet, the window names them: try again in a moment. The :guilabel:`Publish` button of a shift form applies the same check, and tells which breaches stop it."
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:138
+msgid "A published shift that is changed afterwards shows :guilabel:`Changed since publication` until it is published again. The published data (times, employee, workplace) is what the employees see and what a shift session starts from."
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:143
+msgid "My shifts"
+msgstr ""
+
+#: ../../content/applications/services/planning/planner.rst:145
 msgid "Every user finds their published shifts in :menuselection:`Planning --> My shifts`, as a time line (grouped by workplace) or as a list, read only, with the shift type, workplace, role, times, break and hours."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:7
+msgid "A rotation pattern repeats a cycle of shifts and rest days, for example two day shifts, two night shifts and four days off. Planners put people on a pattern and then generate their shifts for many weeks at once, instead of drawing them one by one. While a person is on a pattern, its shifts are also their working time in the other applications (see :ref:`planning/rotation-working-time`)."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:13
+msgid "Rotation patterns and the people on them are managed by the planners. Shift leaders read the rotations of the people of the workplaces they lead, on the employee form, but change nothing."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:17
+msgid "Create a pattern"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:19
+msgid "Go to :menuselection:`Planning --> Configuration --> Rotation patterns`, click :guilabel:`New`, and fill in:"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:22
+msgid ":guilabel:`Name` (e.g., `Two days, two nights, four off`);"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:23
+msgid ":guilabel:`Cycle Length`: the number of days after which the pattern repeats (1 to 366);"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:24
+msgid ":guilabel:`Day 1 of the Cycle`: the calendar day that is day 1 of the cycle for a person without offset;"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:26
+msgid ":guilabel:`Public Holidays`: :guilabel:`Generate shifts` keeps the shifts of the pattern on public holidays, :guilabel:`Skip the day` leaves them out;"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:28
+msgid ":guilabel:`Company`, when several companies are used. Leave it empty to share the pattern between all companies."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:31
+msgid "The :guilabel:`Shifts` tab shows the cycle as a grid, one column per day (:guilabel:`Day 1`, :guilabel:`Day 2`, and so on):"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:34
+msgid "click :guilabel:`Add shift` under a day and pick a shift type in the list (type to search). A day can hold several shifts, as long as they do not overlap;"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:36
+msgid "remove a shift with the :icon:`fa-times` (:guilabel:`Remove`) button of its chip;"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:37
+msgid "a day without a shift shows :guilabel:`Rest`;"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:38
+msgid "a shift of a standby shift type is marked :guilabel:`Standby`;"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:39
+msgid "when the cycle is made shorter, the shifts of the days beyond it are listed in a last column, :guilabel:`Outside the cycle`, so that you can remove them."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:42
+msgid "The cycle repeats without a break: a night shift on the last day may run into the morning of day 1 of the next cycle, so it must not overlap a shift of day 1."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:45
+msgid "Under the grid, the :guilabel:`Hours per Week` (the counted hours of one cycle, brought to a week), the :guilabel:`Work Days` and the :guilabel:`Rest Days` of the cycle are computed."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:48
+msgid "Archive a pattern that is no longer used. A pattern with people on it cannot be deleted."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:58
+msgid "People on a pattern"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:60
+msgid "In the :guilabel:`People` tab of the pattern, add a line per person:"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:62
+msgid ":guilabel:`Workplace`: where the generated shifts take place. Choose it first: it decides the company the employee and the role are offered in;"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:64
+msgid ":guilabel:`Employee`;"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:65
+msgid ":guilabel:`Role`: leave it empty to let each shift take the role of its shift type or of the employee;"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:67
+msgid ":guilabel:`From` and :guilabel:`To`: the first and the last day on the pattern. Leave :guilabel:`To` empty for no end;"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:69
+msgid ":guilabel:`Offset`: the number of days the person's cycle starts after day 1 (from 0 to the cycle length minus one). People on the same pattern with different offsets form crews that take turns;"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:71
+msgid ":guilabel:`Generated Until` (read only): the last day whose shifts were generated for the person, within their :guilabel:`From` and :guilabel:`To` dates."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:74
+msgid ":guilabel:`Add several people` adds a list of :guilabel:`Employees` at once, with the same :guilabel:`Workplace`, :guilabel:`Role`, :guilabel:`From`, :guilabel:`To` and :guilabel:`Offset`."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:77
+msgid "A person is on one pattern at a time: the periods of two patterns of the same person cannot overlap. Once shifts were generated for a person, the employee and the pattern of the line cannot be changed any more; end the line with a :guilabel:`To` date and add a new one."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:81
+msgid "The patterns of a person are also listed on the employee form, in the :guilabel:`Work Information` tab, under :guilabel:`Rotation patterns`."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:84
+msgid ":menuselection:`Planning --> Configuration --> Rotation people` lists everybody on a pattern, across the patterns, with the same columns and the :guilabel:`Pattern`. Lines can be added and changed there too. The filters :guilabel:`Current`, :guilabel:`Ended` and :guilabel:`Generated from an older version` and the groupings by :guilabel:`Pattern`, :guilabel:`Employee` and :guilabel:`Workplace` are available."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:91
+msgid "Generate the shifts"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:93
+msgid "Open the :guilabel:`Generate from patterns` window in one of two ways:"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:95
+msgid "click :guilabel:`Generate…` on a pattern: the window is limited to that pattern;"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:96
+msgid "click :guilabel:`Generate from patterns` in the toolbar of the :doc:`Planner <planner>`: the :guilabel:`Until` day is the last day of the visible period (or today, for a past period)."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:99
+msgid "In the window, set:"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:101
+msgid ":guilabel:`Until`: the last day to generate (at most a year ahead). Opened from a pattern, it is four weeks ahead;"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:103
+msgid ":guilabel:`Patterns`: leave it empty for all active patterns;"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:104
+msgid ":guilabel:`Employees`: leave it empty for everybody on the chosen patterns."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:106
+msgid ":guilabel:`Continues From` tells the first day that will be generated: for each person, the day after their last generated day, never before today. The counters show the :guilabel:`Shifts to create`, the :guilabel:`Shifts skipped for time off`, the :guilabel:`Shifts skipped for public holidays` and the :guilabel:`Days already generated`. :guilabel:`Shifts that cannot be created` appears with the reasons when something stands in the way, for example an archived employee, workplace, role or shift type."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:113
+msgid "Click :guilabel:`Generate` to confirm (the button is shown when there is something to create). The new shifts are drafts of the plan layer: check them and :ref:`publish <planning/publish>` them as any other shift. The :guilabel:`Generated from a pattern` filter of the planner lists them."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:119
+msgid "One run of the window creates at most 30,000 shifts. When the selection would create more, the window says so and :guilabel:`Generate` is not shown: choose fewer patterns or people, an earlier :guilabel:`Until` day, or switch the automatic generation on (below). The same limit applies to :guilabel:`Regenerate from…`."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:125
+msgid "What is skipped"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:127
+msgid "A shift that the person's own **validated** time off covers in full is not created. Pending requests do not count. See :doc:`time_off`."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:129
+msgid "On public holidays, the pattern decides: with :guilabel:`Skip the day`, the shifts that start on a public holiday are not created; with :guilabel:`Generate shifts`, they are created (and carry the :guilabel:`Time Off` warning with the **Time Off** application)."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:132
+msgid "Shifts are never generated in the past, and a day already generated is not generated again."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:135
+msgid "Generate automatically"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:137
+msgid "In :ref:`the settings <planning/settings>`, :guilabel:`Generate rotations ahead` sets a number of weeks for the company (0 to 52, default 0). With a value above 0, the draft shifts of the rotation patterns are generated every day that many weeks ahead, without anybody opening the window. 0 switches it off."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:143
+msgid "Change a pattern or a person"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:145
+msgid "Generating always continues after the last generated day: a change of the pattern (its cycle, its first day, its shifts, or the times of their shift types) or of a person's line (offset, workplace, role) does not rebuild the shifts already generated ahead. The pattern then shows a warning, and the person is listed by the :guilabel:`Generated from an older version` filter of :menuselection:`Rotation people`."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:151
+msgid "To rebuild them, click :guilabel:`Regenerate from…` on the warning of the pattern, or select people in :menuselection:`Rotation people` and click :guilabel:`Regenerate from…`. Choose the :guilabel:`People` and the first day to rebuild (:guilabel:`From`, not before today). The window shows:"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:156
+msgid ":guilabel:`Days rebuilt`: the days rebuilt from the current pattern, up to the last generated day;"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:157
+msgid ":guilabel:`Days left alone`: days with a shift that was changed by hand or published since it was generated. They are kept as they are;"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:159
+msgid ":guilabel:`Emptied days coming back`: days whose generated shifts were deleted by hand, which get them again;"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:161
+msgid ":guilabel:`Shifts to create`."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:163
+msgid "Click :guilabel:`Regenerate` to confirm."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:165
+msgid "When the :guilabel:`From` or :guilabel:`To` date of a person changes, or a line is deleted, the generated drafts that fall outside the new period from today on, and are still as generated, are deleted. Every other shift (changed, published or in the past) stays in the plan as an ordinary shift."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:173
+msgid "A rotation is the working time of its people"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:175
+msgid "While a person is on a pattern (between :guilabel:`From` and :guilabel:`To`), the work and on-duty shifts of the pattern are their working time, instead of the lines of their working schedule. A standby shift is not working time. A shift over midnight is one piece of working time on the day it starts, when its shift type counts on the start day."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:180
+msgid "What follows the rotation:"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:182
+msgid "**Planner**: the :guilabel:`Not working` shading behind the row, the contractual hours next to the name, and the :guilabel:`Outside Working Time` warning (see :doc:`planner`);"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:184
+msgid "**Time Off**: the duration of a request, its dates (a day off on a night shift runs to the next morning), the hours per day, and the rest days greyed in the calendar (see :doc:`time_off`);"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:186
+msgid "**Attendances**: the expected hours, the extra hours and the automatic check-out follow the shifts; the attendance of a night shift belongs to the day the shift starts;"
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:188
+msgid "**Work entries**, where they are used: they are made from the shifts. A public holiday on the start of a shift applies to the whole shift."
+msgstr ""
+
+#: ../../content/applications/services/planning/rotation.rst:191
+msgid "On the other days, and for people who are not on a pattern, the working schedule applies as before. People who work with flexible hours, or without a working schedule, keep their working time: a rotation does not change it."
 msgstr ""
 
 #: ../../content/applications/services/planning/shift_sessions.rst:3
@@ -2398,155 +3171,778 @@ msgid "A *shift session* is the start of a shift on a site, as it really takes p
 msgstr ""
 
 #: ../../content/applications/services/planning/shift_sessions.rst:10
-msgid "Open a session"
-msgstr ""
-
-#: ../../content/applications/services/planning/shift_sessions.rst:12
-msgid "Go to :menuselection:`Planning --> Shift start`. The list shows the sessions that are open or of today, with, for each, the site, the day, the time, the person responsible, the state, and the number of people planned, present and absent. Click :guilabel:`Open shift session`, and fill in:"
+msgid "The actual layer is optional: this page applies only when :guilabel:`Keep plan and actual apart` is switched on in the :ref:`settings <planning/settings>`, which is off on a new database and otherwise hides the :guilabel:`Actual`, :guilabel:`Shift start` and :guilabel:`Planned versus actual` menus."
 msgstr ""
 
 #: ../../content/applications/services/planning/shift_sessions.rst:16
-msgid ":guilabel:`Site`: a site you lead (administrators may open any site of their companies). The session covers the site and every workplace below it;"
+msgid "Open a session"
 msgstr ""
 
 #: ../../content/applications/services/planning/shift_sessions.rst:18
-msgid ":guilabel:`Day` and the window: the :guilabel:`From` and :guilabel:`To` times, in the time zone of the site. Pick a :guilabel:`Shift type` to fill them for the chosen day. A :guilabel:`To` time that is before or equal to the :guilabel:`From` time is the next day;"
+msgid "Go to :menuselection:`Planning --> Shift start`. The list shows the sessions that are open or of today, with, for each, the site, the day, the time, the person responsible, the state, and the number of people planned, present and absent. Click :guilabel:`Open shift session`, and fill in:"
 msgstr ""
 
-#: ../../content/applications/services/planning/shift_sessions.rst:21
-msgid ":guilabel:`Responsible`: the person in charge of the session."
+#: ../../content/applications/services/planning/shift_sessions.rst:22
+msgid ":guilabel:`Site`: a site you lead (administrators may open any site of their companies). The session covers the site and every workplace below it;"
 msgstr ""
 
-#: ../../content/applications/services/planning/shift_sessions.rst:23
-msgid "The window shows :guilabel:`Published shifts to load`, the :guilabel:`Open shifts not filled` and the :guilabel:`Drafts left out`. Drafts are never loaded: publish the plan first (see :ref:`planning/publish`). A warning is displayed if a session already exists for the window. Click :guilabel:`Open and go to board`."
+#: ../../content/applications/services/planning/shift_sessions.rst:24
+msgid ":guilabel:`Day` and the window: the :guilabel:`From` and :guilabel:`To` times, in the time zone of the site. Pick a :guilabel:`Shift Type` to fill them for the chosen day. A :guilabel:`To` time that is before or equal to the :guilabel:`From` time is the next day. The :guilabel:`Window` shows the resulting start and end. A session lasts at most 24 hours, and two sessions of one site cannot overlap;"
 msgstr ""
 
-#: ../../content/applications/services/planning/shift_sessions.rst:28
+#: ../../content/applications/services/planning/shift_sessions.rst:29
+msgid ":guilabel:`Responsible`: the person in charge of the session (you, by default)."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:31
+msgid "The window shows :guilabel:`Published shifts to load`, the :guilabel:`Open shifts not filled` and the :guilabel:`Drafts left out`. Only the published shifts that have an employee and start inside the window are loaded; drafts are never loaded: publish the plan first (see :ref:`planning/publish`). A warning is displayed if a session already exists for the window. Click :guilabel:`Open and go to board`."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:37
 msgid "Published shifts of the window that cannot be loaded are counted as :guilabel:`Left Out` on the session: their employee or workplace is archived, the employee works for another company now, or the shift overlaps an earlier one of the same employee."
 msgstr ""
 
 #: ../../content/applications/services/planning/shift_sessions.rst:41
+msgid "When the **Attendances** application is installed, the people who already checked in are marked at once when the session opens (see :doc:`attendance`)."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:52
 msgid "The shift start board"
 msgstr ""
 
-#: ../../content/applications/services/planning/shift_sessions.rst:43
-msgid "The board shows the session as a header (site, day, time window, and whether the session is :guilabel:`Open` or :guilabel:`Closed`), counters (:guilabel:`Planned`, :guilabel:`Present`, :guilabel:`Absent`, :guilabel:`Not marked`), and one column per workplace of the site. In each column, every person is a card with their name and state, and the number present out of the number planned is displayed in the header. Open shifts not filled are shown as :guilabel:`Open shift`, and the skills the workplace requires as :guilabel:`Needs: ...`. The board refreshes itself every 30 seconds, and says when it is :guilabel:`Offline`, displaying the time of the last data."
-msgstr ""
-
-#: ../../content/applications/services/planning/shift_sessions.rst:51
-msgid "Only the shift leaders of the site change the board; the other users can read it. A closed session is read only."
-msgstr ""
-
-#: ../../content/applications/services/planning/shift_sessions.rst:55
-msgid "Mark the people"
-msgstr ""
-
-#: ../../content/applications/services/planning/shift_sessions.rst:57
-msgid "Tap a card to open its menu:"
-msgstr ""
-
-#: ../../content/applications/services/planning/shift_sessions.rst:59
-msgid ":guilabel:`Present`;"
-msgstr ""
-
-#: ../../content/applications/services/planning/shift_sessions.rst:60
-msgid ":guilabel:`Late…`: asks the :guilabel:`Arrived at` time and :guilabel:`Mark late`. The worked hours count from the arrival;"
+#: ../../content/applications/services/planning/shift_sessions.rst:54
+msgid "The board shows the session as a header (site, day, time window, and whether the session is :guilabel:`Open` or :guilabel:`Closed`), counters (:guilabel:`Planned`, :guilabel:`Present`, :guilabel:`Absent`, :guilabel:`Not marked`), and one column per workplace of the site. In each column, every person is a card, and the number present out of the number planned is displayed in the header. Open shifts not filled are shown as :guilabel:`Open shift`, and the skills the workplace requires as :guilabel:`Needs: ...`. The board refreshes itself every 30 seconds, and says when it is :guilabel:`Offline`, displaying the time of the last data."
 msgstr ""
 
 #: ../../content/applications/services/planning/shift_sessions.rst:62
-msgid ":guilabel:`Absent`: the person moves to the :guilabel:`Absent` list;"
-msgstr ""
-
-#: ../../content/applications/services/planning/shift_sessions.rst:63
-msgid ":guilabel:`Not marked`: back to the initial state;"
-msgstr ""
-
-#: ../../content/applications/services/planning/shift_sessions.rst:64
-msgid ":guilabel:`Move to…`: sends the person to another workplace of the site (the shift is then :guilabel:`Moved`, and the card shows :guilabel:`Moved from ...`). A card can also be dragged to another column;"
+msgid "The shift leaders of the site and of its workplaces, and the planning administrators, change the board; planners and the other readers of the session can only read it. Opening and closing a session is for the shift leaders of the site and the administrators. A closed session is read only."
 msgstr ""
 
 #: ../../content/applications/services/planning/shift_sessions.rst:67
-msgid ":guilabel:`Remove`: for people who were called in."
+msgid "Read the cards"
 msgstr ""
 
 #: ../../content/applications/services/planning/shift_sessions.rst:69
-msgid ":guilabel:`Mark all present` at the bottom of a column marks the people still not marked; those already marked late, present or absent are kept. A person marked absent is listed under :guilabel:`Absent`: tap them to :guilabel:`Mark present` or reset them."
+msgid "A card shows the name of the person and their state:"
 msgstr ""
 
-#: ../../content/applications/services/planning/shift_sessions.rst:73
-msgid "When a workplace requires skills, the board tells which workplaces suit a person, with :guilabel:`Suitable for this workplace` or :guilabel:`Required skill missing` while moving or calling them in."
+#: ../../content/applications/services/planning/shift_sessions.rst:71
+msgid ":guilabel:`Present` or :guilabel:`Late` for a person who came, with the real times below the name: the arrival and the leaving, as `06:55 → 14:10`. While the person is still checked in, the leaving is a dash (`06:55 → –`). The times come from the check-ins of the **Attendances** application (see :doc:`attendance`) or from the marks made on the board;"
 msgstr ""
 
-#: ../../content/applications/services/planning/shift_sessions.rst:78
-msgid "Call in someone"
+#: ../../content/applications/services/planning/shift_sessions.rst:75
+msgid "the source of these values: :guilabel:`attendance` (from the check-ins) or :guilabel:`manual` (set by hand on the board);"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:77
+msgid ":guilabel:`not arrived`, in red, for a person still not marked once the start of their shift plus the site's :guilabel:`Grace Period for Late Arrival (minutes)` has passed, with the planned start (`planned 06:00`). The grace period is set on the site (see :ref:`planning/workplaces`);"
 msgstr ""
 
 #: ../../content/applications/services/planning/shift_sessions.rst:80
-msgid "The :guilabel:`Free now` list shows the employees who have no shift in the window of the session (and, with the time off feature, are not off for the whole window). Tap one, or click :guilabel:`Call in` and search the :guilabel:`Person`, then choose the :guilabel:`Workplace` and click :guilabel:`Call in`: a shift is added to the actual layer, with the origin :guilabel:`Called in`."
+msgid ":guilabel:`called in` for a person called in, and :guilabel:`Moved from ...` for a person moved to another workplace;"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:82
+msgid ":guilabel:`Skill missing` when the person does not hold the skills of the workplace, and :guilabel:`also elsewhere` when they have another shift at the same time in another session;"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:84
+msgid "a rule breach marker, see :ref:`planning/board-rules`."
 msgstr ""
 
 #: ../../content/applications/services/planning/shift_sessions.rst:87
-msgid "Close the session"
+msgid "Mark the people"
 msgstr ""
 
 #: ../../content/applications/services/planning/shift_sessions.rst:89
-msgid "Click :guilabel:`Close session`. If people are still not marked, the window tells how many. A closed session becomes read only; only a planning administrator can reopen it (:guilabel:`Reopen`)."
+msgid "Tap a card to open its menu:"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:91
+msgid ":guilabel:`Present`: the worked hours count from the start of the shift;"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:92
+msgid ":guilabel:`Late…`: asks the :guilabel:`Arrived at` time (now, by default) and :guilabel:`Mark late`. The worked hours count from the arrival;"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:94
+msgid ":guilabel:`Absent`: the person moves to the :guilabel:`Absent` list;"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:95
+msgid ":guilabel:`Not marked`: back to the initial state. When the **Attendances** application is linked and the person has checked in, this item is :guilabel:`Reset to attendance`: the mark made by hand is dropped, and the person is marked again from their check-ins;"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:98
+msgid ":guilabel:`Move to…`: sends the person to another workplace of the site (the shift is then :guilabel:`Moved`, and the card shows :guilabel:`Moved from ...`). A card can also be dragged to another column;"
 msgstr ""
 
 #: ../../content/applications/services/planning/shift_sessions.rst:101
+msgid ":guilabel:`Remove`: for people who were called in only. It removes the call-in from the session; a planned person is marked absent instead."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:104
+msgid ":guilabel:`Mark all present` at the bottom of a column marks the people still not marked; those already marked late, present or absent are kept. A person marked absent is listed under :guilabel:`Absent` (with the check-in time if they checked in all the same): tap them to :guilabel:`Mark present` or reset them."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:109
+msgid "A mark made on the board always wins over the check-ins for the presence and the arrival; the leaving still follows the check-out (see :doc:`attendance`)."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:112
+msgid "When a workplace requires skills, the board tells which workplaces suit a person, with :guilabel:`Suitable for this workplace` or :guilabel:`Required skill missing` while moving or calling them in."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:117
+msgid "Call in someone"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:119
+msgid "The :guilabel:`Free now` list shows the employees with a planning role who have no shift in the window of the session (and, with the time off feature, are not off for the whole window). Tap one, drag them to a column, or click :guilabel:`Call in` and search the :guilabel:`Person`, then choose the :guilabel:`Workplace` and click :guilabel:`Call in`: a shift is added to the actual layer from now to the end of the session (or to the person's next shift in it), with the origin :guilabel:`Called in`. To undo it, tap the card and choose :guilabel:`Remove`."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:126
+msgid "With the **Attendances** application, the board also lists the people who checked in without a shift, under :guilabel:`Checked in, not planned` (see :doc:`attendance`)."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:132
+msgid "Rule breaches on the board"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:134
+msgid "When a person who came works against a :doc:`working-time rule <working_time_rules>` that checks the hours really worked, their card gets a marker: :guilabel:`Rule breach`, or :guilabel:`Severe rule breach` for a rule set to :guilabel:`Blocking`. Hover or tap the marker to read the breaches in words (the rule, the day or period, the measured value and the limit)."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:139
+msgid "The marker is shown to the people who run the board and to the planners, and only when an active rule of the company checks the hours really worked. It informs only: nothing is blocked on the actual layer."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:144
+msgid "Close the session"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:146
+msgid "Click :guilabel:`Close session`. If people are still not marked, the window tells how many; confirm to close anyway. With the **Attendances** application, the window also says how many people are still checked in: \"Still checked in: N. Their leaving is recorded when they check out within 12 hours after the session's end.\" Within these 12 hours, a check-out still records the leaving on the closed session; nothing else changes on it."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:152
+msgid "A closed session becomes read only. Only a planning administrator can reopen it, with :guilabel:`Reopen` in the :guilabel:`Shift start` list or on the session; the shifts can then be changed again until the session is closed again."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:164
 msgid "Actual layer and reports"
 msgstr ""
 
-#: ../../content/applications/services/planning/shift_sessions.rst:103
-msgid ":menuselection:`Planning --> Actual` (shift leaders and planners) is a read-only scheduler of what happened, by default grouped by workplace in the day scale. The bar of a person who did not come is shown in the warning color, a person not marked yet is muted, and a shift that was moved or called in is outlined; the planned shift stays visible behind as a ghost. An actual shift records the :guilabel:`Attendance` (:guilabel:`Expected`, :guilabel:`Present`, :guilabel:`Late`, :guilabel:`Absent`), the :guilabel:`Origin` (:guilabel:`Planned`, :guilabel:`Moved`, :guilabel:`Called in`), the :guilabel:`Arrived at` time and the :guilabel:`Worked Hours` (zero while expected and when absent). Filters: :guilabel:`Present`, :guilabel:`Late`, :guilabel:`Absent`, :guilabel:`Not marked`, :guilabel:`Moved`, :guilabel:`Called in`, and :guilabel:`My sites`."
+#: ../../content/applications/services/planning/shift_sessions.rst:167
+msgid "The Actual view"
 msgstr ""
 
-#: ../../content/applications/services/planning/shift_sessions.rst:114
-msgid ":menuselection:`Planning --> Reporting --> Planned versus actual` compares, per shift, the :guilabel:`Planned Hours` with the :guilabel:`Worked Hours`, and gives the :guilabel:`Variance Hours`, with the counts of :guilabel:`Planned`, :guilabel:`Present`, :guilabel:`Absent`, :guilabel:`Late`, :guilabel:`Moved` and :guilabel:`Called in` people and the :guilabel:`Late Minutes`, in a pivot, a graph or a list. The :guilabel:`Not loaded` filter finds the published shifts that a session covered but did not load (left out at the opening, or published after it). Group the data by site, workplace, role, employee, shift type, or day, week and month. Shift leaders see the sites they lead, planners everything in their companies."
+#: ../../content/applications/services/planning/shift_sessions.rst:169
+msgid ":menuselection:`Planning --> Actual` (shift leaders and planners) is a read-only scheduler of what happened, by default grouped by workplace in the day scale. The bar of a person who did not come is shown in the warning color, a person not marked yet is muted, and a shift that was moved or called in is outlined; the planned shift stays visible behind the bar as a faded ghost, with the planned values in its tooltip. Each row displays the worked hours, and the :guilabel:`People` line under the time line counts the people who came."
 msgstr ""
 
-#: ../../content/applications/services/planning/time_off.rst:3
-msgid "Time off"
+#: ../../content/applications/services/planning/shift_sessions.rst:176
+msgid "For planners and administrators, the Actual view also shows:"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:178
+msgid "a marker on the bars that break a :doc:`working-time rule <working_time_rules>` on the hours really worked;"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:180
+msgid "with the rows by :guilabel:`Employee` (the :guilabel:`Rows` switch), chips under the name: the :doc:`hour quota <hour_quota>` of each period as worked hours against the due hours (`36 / 40 h`, the tooltip reads `Worked … h`), and the rule breaches counted by strictness (`1 severe`, `2 warnings`, `3 info`). A breach of a :guilabel:`Blocking` rule reads *severe* here, as nothing is blocked on the actual layer."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:186
+msgid "Click a bar to open the actual shift. It records the :guilabel:`Attendance` (:guilabel:`Expected`, :guilabel:`Present`, :guilabel:`Late`, :guilabel:`Absent`), the :guilabel:`Origin` (:guilabel:`Planned`, :guilabel:`Moved`, :guilabel:`Called in`), and the times:"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:190
+msgid ":guilabel:`Arrived at`: the arrival that counts for the worked hours;"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:191
+msgid ":guilabel:`Checked in at`: the first check-in of the person for this shift, from Attendances;"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:192
+msgid ":guilabel:`Left at`: when the person really left, from their check-out. Empty: no leaving is recorded, and the shift counts to its end;"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:194
+msgid ":guilabel:`Set by`: :guilabel:`Automatically` when the attendance and the arrival follow Attendances, :guilabel:`By hand` when they were set on the board;"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:196
+msgid ":guilabel:`Worked until`: where the counted time ends when the person left early or stayed late;"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:197
+msgid ":guilabel:`Worked Hours`, see below."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:199
+msgid "Filters: :guilabel:`Present`, :guilabel:`Late`, :guilabel:`Absent`, :guilabel:`Not marked`, :guilabel:`Moved`, :guilabel:`Called in`, :guilabel:`Set by hand` and :guilabel:`My sites`."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:203
+msgid "How worked hours are counted"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:205
+msgid "The :guilabel:`Worked Hours` of an actual shift run from the counted arrival to the real leaving:"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:207
+msgid "the counted arrival is the start of the shift for a person present (an arrival within the site's grace period counts as on time), and the arrival time for a person late. Worked hours never start before the planned start;"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:210
+msgid "the end is the :guilabel:`Left at` time when a leaving is recorded, earlier or later than the planned end: leaving early shortens the hours, and staying late counts, up to the start of the person's next shift (and at most 24 hours after the start). Without a leaving, the shift counts to its planned end;"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:214
+msgid "the unpaid break is deducted (never more than the time worked), and the result is multiplied by the :guilabel:`Counts as Hours` share of the shift."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:217
+msgid "The worked hours are zero while the person is not marked and when they are absent."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:220
+msgid "Planned versus actual"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:222
+msgid ":menuselection:`Planning --> Reporting --> Planned versus actual` compares, per shift, the :guilabel:`Planned Hours` with the :guilabel:`Worked Hours`, and gives the :guilabel:`Variance Hours`, with the counts of :guilabel:`Planned`, :guilabel:`Present`, :guilabel:`Absent`, :guilabel:`Late`, :guilabel:`Moved` and :guilabel:`Called in` people, in a pivot, a graph or a list. Three measures give the minutes against the planned shift:"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:228
+msgid ":guilabel:`Late Minutes`: how long after the planned start a late person arrived;"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:229
+msgid ":guilabel:`Left Early Minutes`: how long before the end of the planned shift the person left;"
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:230
+msgid ":guilabel:`Stayed Late Minutes`: how long after the end of the planned shift the person left."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:232
+msgid "The last two are given for planned shifts only (not for call-ins); with no leaving recorded, they are zero. The worked hours are counted as described above."
+msgstr ""
+
+#: ../../content/applications/services/planning/shift_sessions.rst:235
+msgid "The :guilabel:`Not loaded` filter finds the published shifts that a session covered but did not load (left out at the opening, or published after it); :guilabel:`Session opened` keeps the shifts of an opened session. Group the data by site, planned or actual workplace, role, employee, shift type, or day, week and month. Shift leaders see the sites they lead, planners everything in their companies."
 msgstr ""
 
 #: ../../content/applications/services/planning/time_off.rst:5
 msgid "When the *Time Off* application is installed, the planning takes the time off and the public holidays of the employees into account. The link is installed automatically with both applications."
 msgstr ""
 
-#: ../../content/applications/services/planning/time_off.rst:9
-msgid "In the planner"
-msgstr ""
-
 #: ../../content/applications/services/planning/time_off.rst:11
-msgid "Validated time off, pending time off requests and public holidays are shaded behind the shifts of the employee, with the name of the time off type (or :guilabel:`Time off` when the user may not read the type, and :guilabel:`Public holiday`). The people who work with flexible hours get no shading;"
+msgid "Validated time off, pending time off requests and public holidays are shaded behind the shifts of the employee, with the name of the time off type (or :guilabel:`Time off` when the user may not read the type, and :guilabel:`Public holiday`);"
 msgstr ""
 
-#: ../../content/applications/services/planning/time_off.rst:15
+#: ../../content/applications/services/planning/time_off.rst:14
 msgid "a shift that overlaps a validated time off of its employee, or a public holiday that applies to them, carries the :guilabel:`Time Off` warning, on the plan layer as well as on the actual layer. The :guilabel:`On time off` filter of the search bar lists these shifts;"
 msgstr ""
 
-#: ../../content/applications/services/planning/time_off.rst:18
+#: ../../content/applications/services/planning/time_off.rst:17
 msgid "nothing is unassigned or changed: the warning is the only effect."
 msgstr ""
 
-#: ../../content/applications/services/planning/time_off.rst:20
-msgid "Rotation patterns skip the days of time off when they generate shifts (see :ref:`planning/rotations`)."
+#: ../../content/applications/services/planning/time_off.rst:19
+msgid "When shifts are generated from :doc:`rotation patterns <rotation>`, a shift that the person's own validated time off covers in full is not created; pending requests do not count. Public holidays follow the :guilabel:`Public Holidays` setting of the pattern instead."
 msgstr ""
 
-#: ../../content/applications/services/planning/time_off.rst:23
+#: ../../content/applications/services/planning/time_off.rst:24
 msgid "Time off approved after the publication"
 msgstr ""
 
-#: ../../content/applications/services/planning/time_off.rst:25
+#: ../../content/applications/services/planning/time_off.rst:26
 msgid "When a time off is validated, or a public holiday is added, after shifts were planned and published, the planner who published them receives **one** summary notification, :guilabel:`Time off overlaps published shifts`, with the people and the shifts concerned, and the reminder that the shifts have not been changed. Each of the shifts shows, in the :guilabel:`Time off notices` list at the bottom of its form (visible to the planners only), the date of the notice, its :guilabel:`Kind` (:guilabel:`Time off` or :guilabel:`Public holiday`), the name, and the dates :guilabel:`Off From` and :guilabel:`Off Until`."
 msgstr ""
 
-#: ../../content/applications/services/planning/time_off.rst:34
+#: ../../content/applications/services/planning/time_off.rst:35
 msgid "On the shift start board"
 msgstr ""
 
-#: ../../content/applications/services/planning/time_off.rst:36
+#: ../../content/applications/services/planning/time_off.rst:37
 msgid "People whose validated time off, or public holiday, covers the whole window of a :doc:`shift session <shift_sessions>` are not listed as :guilabel:`Free now`. A time off over a part of the window leaves the person in the list: if they are called in, the shift carries the :guilabel:`Time Off` warning. Pending requests do not count."
+msgstr ""
+
+#: ../../content/applications/services/planning/time_off.rst:43
+msgid "People on a rotation pattern"
+msgstr ""
+
+#: ../../content/applications/services/planning/time_off.rst:45
+msgid "While a person is on a rotation pattern, the shifts of the pattern are their working time in the *Time Off* application too, instead of their working schedule:"
+msgstr ""
+
+#: ../../content/applications/services/planning/time_off.rst:48
+msgid "a day of time off covers the shifts that start on that day, whole: a day off on a night shift runs to the end of the shift, the next morning, and the calendar shows it on both dates. A day without a shift (a rest day) costs nothing;"
+msgstr ""
+
+#: ../../content/applications/services/planning/time_off.rst:51
+msgid "a half day is the first or the second half of the hours of that day's shifts;"
+msgstr ""
+
+#: ../../content/applications/services/planning/time_off.rst:52
+msgid "the hours of a day, used to turn days into hours, are the average hours of a worked day of the pattern;"
+msgstr ""
+
+#: ../../content/applications/services/planning/time_off.rst:54
+msgid "in the calendars of the *Time Off* application, the rest days of the person are greyed instead of the weekends;"
+msgstr ""
+
+#: ../../content/applications/services/planning/time_off.rst:56
+msgid "a public holiday is a day off when the pattern skips public holidays. When the pattern generates shifts on public holidays, it is a working day, and time off on it costs."
+msgstr ""
+
+#: ../../content/applications/services/planning/time_off.rst:59
+msgid "A request that is already validated keeps its duration when the pattern or the person's rotation changes later. People who work with flexible hours keep the usual rules. See :ref:`planning/rotation-working-time`."
+msgstr ""
+
+#: ../../content/applications/services/planning/time_off.rst:66
+msgid "A validated time off lowers the hours due in the :doc:`hour quota <hour_quota>` period it falls in, by its hours as the *Time Off* application counts them."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:3
+#: ../../content/applications/services/planning/working_time_rules.rst:321
+msgid "Working-time rules"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:5
+msgid "*Working-time rules* check the shifts of each person against limits on rest, hours and consecutive days: for example at least 11 hours of rest between two shifts, or at most 6 working days in a row. Every value is set by your company. A breach of a rule is shown on the planner and in a list; depending on the rule's strictness, it only informs or it stops publishing the shifts involved."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:10
+msgid "No rule exists on a new database. Create your rules by hand, or load a :ref:`rule set <planning/rule-sets>` and then adapt its rules."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:13
+msgid "Planners read the rules and their breaches; planning administrators create and change the rules, load rule sets and override breaches. Shift leaders and users see no rule and no breach on the planner."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:20
+msgid "Rule types"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:22
+msgid "A rule has one of six types. The limit field of the form is named after the type:"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:28
+msgid "Type"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:29
+msgid "Limit"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:30
+msgid "What is measured"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:31
+msgid ":guilabel:`Rest between shifts`"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:32
+#: ../../content/applications/services/planning/working_time_rules.rst:47
+msgid ":guilabel:`At least (hours)`"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:33
+msgid "The time from the end of the last shift of a day to the start of the first shift of the next day worked, in real elapsed time. Shifts that start on the same day (a split shift) are not compared with each other. The breach is dated on the day of the second shift."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:36
+msgid ":guilabel:`Maximum hours per day`"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:37
+msgid ":guilabel:`At most (hours)`"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:38
+msgid "The hours of the shifts of each day."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:39
+msgid ":guilabel:`Maximum hours per week`"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:40
+msgid ":guilabel:`At most (hours)`, :guilabel:`Averaged over (weeks)`, :guilabel:`Counted from`"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:41
+msgid "The hours of each calendar week. With :guilabel:`Averaged over (weeks)` above 1, the average of fixed windows of that many weeks: the hours of the window divided by its number of weeks. The windows repeat from the :guilabel:`Counted from` day, also before it; set it to the first day of your working-time frame. The average is not reduced for a person who joins or leaves within a window."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:46
+msgid ":guilabel:`Minimum weekly rest`"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:48
+msgid "The longest uninterrupted rest of each calendar week. A rest belongs to the week it starts in and counts in full, also when it runs into the next week; the free time from the start of the week to its first shift counts too. The rest after the last planned shift satisfies the rule, and a week with no shift has no breach."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:52
+msgid ":guilabel:`Maximum consecutive working days`"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:53
+msgid ":guilabel:`At most (days)`"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:54
+msgid "The number of days in a row with at least one shift."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:55
+msgid ":guilabel:`Maximum consecutive night shifts`"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:56
+msgid ":guilabel:`At most (night shifts)`"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:57
+msgid "The number of night shifts on consecutive days. A shift is a night shift only when its shift type is marked :guilabel:`Night Shift` (see :doc:`configuration`). A shift drawn by hand without a shift type is never a night shift."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:61
+msgid "The limit of a type in hours must be more than 0 and at most 48 (rest between shifts), 24 (hours per day) or 168 hours (hours per week, weekly rest). Days and night shifts are whole numbers from 1 to 31, and an average covers 1 to 52 weeks. Next to the limit, the form repeats it in words, for example `at most 48 h a week on average over 16 weeks`."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:67
+msgid "What counts"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:69
+msgid "The shifts of the plan layer count, drafts and published ones alike, with their current values. Open shifts, which nobody holds yet, do not count."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:71
+msgid "Only **work** and **on duty** time counts. A standby shift is rest for every rule."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:72
+msgid "The hours of a shift are its :guilabel:`Hours`: the real elapsed time minus the unpaid break, times the :guilabel:`Counts as Hours` share, or the hours a planner entered by hand."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:74
+msgid "Days are the local days of the shift's site. Calendar weeks start on the first day of the week of the company's language."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:76
+msgid "A rule checks the shifts of its own company."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:78
+msgid "A shift over midnight counts on the day it starts when its shift type has :guilabel:`Counts on the Start Day` (the default), or when it has no shift type. Otherwise its hours are split between the days it touches, by the real time on each side of midnight; it then also counts as a working day on each of these days. A night shift always counts as one night, on the day it starts."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:86
+msgid "Create a rule"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:88
+msgid "Go to :menuselection:`Planning --> Configuration --> Working-time rules` (also reachable from the :guilabel:`Rules` link of the :guilabel:`Working-time rules` setting) and click :guilabel:`New`:"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:91
+msgid ":guilabel:`Name`: the name the planner and the list of breaches show, for example `Rest between shifts`;"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:93
+msgid ":guilabel:`Type`: see :ref:`planning/rule-types`. The form shows the fields of the chosen type only;"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:95
+msgid "the limit, and for :guilabel:`Maximum hours per week` the :guilabel:`Averaged over (weeks)` (1 checks every calendar week) and, above 1, the :guilabel:`Counted from` day;"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:97
+msgid ":guilabel:`Strictness`: see :ref:`planning/rule-strictness`;"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:98
+msgid ":guilabel:`Also check the hours really worked`: see :ref:`planning/rules-actual`. It is ticked by default;"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:100
+msgid ":guilabel:`Roles` and :guilabel:`Workplaces`, in the :guilabel:`Scope` group: see below;"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:101
+msgid ":guilabel:`Legal Reference` and :guilabel:`Note`, in the :guilabel:`Reference` group: free text, for example where a value comes from and why it was chosen. They are notes for the reader; nothing checks them."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:105
+msgid "In a multi-company database, the :guilabel:`Company` of a rule cannot be changed once it is saved; duplicate the rule into the other company instead."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:108
+msgid "The breaches are listed strictest first, then in the order of the rules in the list (drag the handle to change it). Filters of the rules list: :guilabel:`Blocking`, :guilabel:`Warning`, :guilabel:`Info`, :guilabel:`Loaded from a rule set` and :guilabel:`Archived`."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:112
+msgid "Archive a rule to stop checking it: its breaches are deleted, overridden ones included. A restored rule checks the shifts again."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:116
+#: ../../content/applications/services/project/sla.rst:47
+msgid "Scope"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:118
+msgid "The scope only chooses whom and where a rule reports:"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:120
+msgid ":guilabel:`Roles`: only the people who hold one of these roles are reported. Empty (:guilabel:`Everyone`) means everyone;"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:122
+msgid ":guilabel:`Workplaces`: only a breach with at least one shift at one of these workplaces, or below them, is reported. Empty (:guilabel:`Every workplace`) means every workplace."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:125
+msgid "All of a person's work counts, wherever it takes place: a rule scoped to one workplace still adds up the hours the person works elsewhere."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:131
+msgid "Strictness"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:133
+msgid ":guilabel:`Info` and :guilabel:`Warning`: the breaches are shown, nothing more;"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:134
+msgid ":guilabel:`Blocking`: the breaches are shown, and the shifts they involve cannot be :ref:`published <planning/rules-publish>` until a planning administrator overrides the breach."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:137
+msgid "Saving a shift is never blocked, whatever the strictness. On the hours really worked, every breach only shows."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:148
+msgid "After a change"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:150
+msgid "When a rule is created, changed, archived or restored, the breaches of the company are calculated again in the background. This may take a few minutes; until then the planner may still show the former breaches. A change of the strictness alone relabels the existing breaches at once."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:154
+msgid "The breaches of a person are also checked again when their shifts change, and on the hours really worked when an arrival, a leaving, a move or a call-in is recorded."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:160
+msgid "Rule sets"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:162
+msgid "A *rule set* is a ready-made group of rules that you can load into your company and then edit. Rule sets are optional: you can also create every rule by hand."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:165
+msgid "Go to :menuselection:`Planning --> Configuration --> Rule sets`, or click :guilabel:`Load a rule set` in the :guilabel:`Working-time rules` setting (administrators only). The list shows the sets with their :guilabel:`Country`, their :guilabel:`Number of Rules`, and whether they are :guilabel:`In this company`. Open a set to read its rules, their limits and strictness."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:170
+msgid "To load a set, click :guilabel:`Load into this company` and confirm. Only planning administrators can load a set, into the company they are working in:"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:173
+msgid "the message tells how many rules were loaded, then the list of the rules opens. Check every value, the scope and the strictness before you rely on them;"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:175
+msgid "a loaded rule is the company's own rule. Change, archive or delete it like any other rule; it never changes when the set changes. The filter :guilabel:`Loaded from a rule set` finds these rules, and their form shows :guilabel:`Loaded From`;"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:178
+msgid "loading a set twice does not duplicate its rules: only the rules that are not in the company yet are added, and a rule you archived counts as being there. When every rule of the set is in the company, :guilabel:`Load into this company` is hidden and the set says so;"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:181
+msgid "a rule averaged over several weeks is counted from the first day of the current week: set :guilabel:`Counted from` to the first day of your own working-time frame."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:184
+msgid "The sets that come with the application are the same for every company and cannot be changed. Change the rules you loaded from them instead."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:190
+msgid "Breaches on the planner"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:192
+msgid "For planners and administrators, the :doc:`planner <planner>` shows the open breaches of the plan:"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:194
+msgid "a **marker** on each bar that takes part in a breach. Its shape and color give the level of the strictest breach of the shift (:guilabel:`Info`, :guilabel:`Warning` or :guilabel:`Blocking`). The bar's tooltip lists the breaches as \"rule: breach\", for example `Rest between shifts: Rest before the first shift of 3/12/2026: 9 h; at least 11 h required.`, at most ten lines and then \"…and N more\";"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:199
+msgid "**chips** under the name of each employee row, one per strictness, with the number of breaches of the visible period: `1 blocking`, `2 warnings`, `3 info`. Their tooltip lists the breaches;"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:201
+msgid "the :guilabel:`With rule breaches` filter in the search, which keeps the shifts with an open breach."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:204
+msgid "The shifts a breach marks are those to change to fix it: the two shifts around a short rest, the shifts of a long day, the shift that passes the weekly limit and the later ones of the week, the two shifts around the longest weekly rest, and the first day or night beyond the limit of a run."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:211
+msgid "The Rule breaches list"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:213
+msgid "Go to :menuselection:`Planning --> Reporting --> Rule breaches` (planners and administrators). The list opens on the :guilabel:`Open` breaches, with the :guilabel:`Employee`, the :guilabel:`Rule`, the :guilabel:`Layer` (:guilabel:`Plan` for the planned shifts, :guilabel:`Actual` for the hours really worked), the :guilabel:`Strictness`, the period (:guilabel:`From`, :guilabel:`To`), the :guilabel:`Measured` value, the :guilabel:`Limit`, the :guilabel:`Breach` in words and the :guilabel:`Status` (:guilabel:`Open` or :guilabel:`Overridden`). The override columns can be added from the optional columns."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:221
+msgid "Filters: :guilabel:`Open`, :guilabel:`Overridden`, :guilabel:`Blocking`, :guilabel:`Warning`, :guilabel:`Info`, :guilabel:`Plan`, :guilabel:`Actual` and :guilabel:`Period`. Group by :guilabel:`Person`, :guilabel:`Rule`, :guilabel:`Layer`, :guilabel:`Strictness` or :guilabel:`Status`."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:226
+msgid "Open a breach to see its shifts; :guilabel:`Open shifts` lists them, so that you can change them. Breaches are written by the application only: nobody creates, edits or deletes them by hand. A breach disappears by itself when the shifts no longer break the rule."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:240
+msgid "Blocking rules and publishing"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:242
+msgid "An open breach of a :guilabel:`Blocking` rule stops the publication of the shifts it involves, for every user, administrators included. The involved shifts are the ones the breach measures, for example the shifts of the week for a weekly limit."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:246
+msgid "In the :guilabel:`Publish shifts` window (see :ref:`planning/publish`):"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:248
+msgid "the :guilabel:`Rule breaches` counter shows the breaches of the shifts in scope by strictness, for example `1 blocking · 2 warnings`;"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:250
+msgid "with a blocking breach, a red alert reads \"Publishing is not possible while blocking rule breaches are open. A planning administrator can override them.\", with :guilabel:`Show rule breaches`, and :guilabel:`Publish` cannot be clicked;"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:253
+msgid "right after a change, the rules of some people may not have been checked yet: the window names them and asks to try again in a moment. Nothing is published meanwhile."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:256
+msgid "The :guilabel:`Publish` button of a single shift follows the same rule: nothing is published, and the message lists the blocking breaches."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:259
+msgid "Breaches of :guilabel:`Info` and :guilabel:`Warning` rules never stop publishing."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:264
+msgid "Override a breach"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:266
+msgid "A planning administrator can accept a breach of the plan with a reason. In the :guilabel:`Rule breaches` list, select the breaches and click :guilabel:`Override`, or click :guilabel:`Override` on an open breach. The :guilabel:`Override rule breaches` window lists them; type the :guilabel:`Reason` (why these breaches are accepted) and click :guilabel:`Override`."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:271
+msgid "An overridden breach no longer stops publishing and is no longer shown on the planner. Its form keeps :guilabel:`Overridden By`, :guilabel:`Overridden On`, :guilabel:`Measured When Overridden` and the :guilabel:`Override Reason`."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:274
+msgid "If the breaches changed between opening the window and confirming it (a planner moved a shift meanwhile), nothing is overridden: review them again."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:276
+msgid "If the shifts change later so that the breach gets worse than when it was overridden, it opens again; the earlier override stays on it as history. A breach that stays the same or gets better stays overridden."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:279
+msgid "Breaches of the hours really worked cannot be overridden: they only show."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:284
+msgid "Rules on the hours really worked"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:286
+msgid "Only when :guilabel:`Keep plan and actual apart` is switched on in the :ref:`settings <planning/settings>`, the rules can also check what people really worked on the actual layer (see :doc:`shift_sessions`). A rule does so while :guilabel:`Also check the hours really worked` is ticked on it."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:291
+msgid "The hours are counted from the arrival that counts to the real leaving (or the :guilabel:`Worked until` time), for the people marked present or late. A shift whose person moved to another workplace counts as one shift."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:294
+msgid "Hours at a site that opens no shift sessions are not counted."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:295
+msgid "Nothing is blocked on the actual layer, and these breaches cannot be overridden. A breach of a :guilabel:`Blocking` rule is called **severe** there."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:298
+msgid "These breaches show:"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:300
+msgid "in the :guilabel:`Rule breaches` list, with the :guilabel:`Layer` :guilabel:`Actual`;"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:301
+msgid "on the :menuselection:`Planning --> Actual` view, for planners and administrators: a marker on the bars, and with the rows by :guilabel:`Employee` the chips under the name, for example `1 severe` or `2 warnings`;"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:304
+msgid "on the :doc:`shift start board <shift_sessions>`: a marker on the card of a person who came, :guilabel:`Rule breach` or :guilabel:`Severe rule breach`, shown to the people who run the board and to the planners, and only while an active rule of the company checks the hours really worked."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:309
+msgid "Unticking :guilabel:`Also check the hours really worked` on a rule, or switching :guilabel:`Keep plan and actual apart` off, removes the breaches of the hours really worked; the breaches of the plan stay."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:314
+msgid "Who can do what"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:322
+msgid ":guilabel:`User: own shifts`, :guilabel:`Shift leader`"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:323
+msgid "No rule, breach, marker or chip. Shift leaders who run a shift start board see its rule markers."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:326
+msgid "Read the rules and the :guilabel:`Rule breaches`, see the markers and the chips, and publish what no blocking breach stops."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:329
+msgid "Everything above, plus create, change and archive the rules, load a rule set, and override breaches."
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:335
+msgid ":doc:`configuration`"
+msgstr ""
+
+#: ../../content/applications/services/planning/working_time_rules.rst:336
+msgid ":doc:`hour_quota`"
 msgstr ""
 
 #: ../../content/applications/services/project.rst:8
@@ -3362,10 +4758,6 @@ msgstr ""
 
 #: ../../content/applications/services/project/sla.rst:43
 msgid ":guilabel:`Freeze Stages` pause the timer. While the task sits in one of these stages — waiting for a customer answer, for instance — the clock does not run, and the deadline moves accordingly."
-msgstr ""
-
-#: ../../content/applications/services/project/sla.rst:47
-msgid "Scope"
 msgstr ""
 
 #: ../../content/applications/services/project/sla.rst:49

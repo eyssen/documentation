@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-18 17:28+0000\n"
+"POT-Creation-Date: 2026-11-28 22:25+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -158,256 +158,268 @@ msgid "Approved extra hours can be :ref:`deducted from an approved time off requ
 msgstr ""
 
 #: ../../content/applications/hr/attendances.rst:143
+msgid "For an employee on a **Planning** rotation pattern, the expected hours, the extra hours and the :guilabel:`Automatic Check-Out` follow the shifts of the pattern instead of the working schedule. A shift that crosses midnight counts on the day it starts. See :doc:`/applications/services/planning/rotation`."
+msgstr ""
+
+#: ../../content/applications/hr/attendances.rst:149
+msgid "When the **Planning** application is installed and its :guilabel:`Keep plan and actual apart` setting is on, check-ins and check-outs also fill the shift start board of the open shift sessions: a check-in marks the employee present or late on their shift, and the check-out records when they left. See :doc:`/applications/services/planning/attendance`."
+msgstr ""
+
+#: ../../content/applications/hr/attendances.rst:156
 #: ../../content/applications/hr/time_off.rst:559
 msgid "Overview"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:145
+#: ../../content/applications/hr/attendances.rst:158
 msgid "When entering the **Attendances** application, the :guilabel:`Overview` dashboard is presented, containing all the user's check in and check out information. If the user has the required :ref:`access rights <attendances/access-rights>` or is an :ref:`approver <attendances/approvers>` for specific employees, those employeess' check-in and check-out information also appears on the :guilabel:`Overview` dashboard."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:151
+#: ../../content/applications/hr/attendances.rst:164
 msgid "The **Attendance** dashboard allows switching between :icon:`fa-tasks` :guilabel:`(Gantt)` and :icon:`oi-view-list` :guilabel:`(List)` views, and selecting a period to analyze. The current period is automatically highlighted in yellow for real-time attendance records, while the :icon:`fa-crosshairs` :guilabel:`(Focus Today)` button instantly returns the dashboard to the present date."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:166
+#: ../../content/applications/hr/attendances.rst:178
 msgid "Any entries that have errors appear in red, indicating they need to be resolved by a user with the proper :ref:`access rights <attendances/access-rights>` and/or are :ref:`approvers <attendances/approvers>` for the employees with the errors."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:173
+#: ../../content/applications/hr/attendances.rst:185
 msgid "Filters and groups"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:175
+#: ../../content/applications/hr/attendances.rst:187
 msgid "Sometimes, attendance officers and managers need to view specific records, such as all automatic checkouts to determine which employees chronically forget to check-out, or by department, to determine which team is working the most overtime."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:179
+#: ../../content/applications/hr/attendances.rst:191
 msgid "For these cases, use the search bar to select a :icon:`fa-filter` :guilabel:`Filters` or :icon:`oi-group` :guilabel:`Group By`, or combine these both to present the desired information."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:183
+#: ../../content/applications/hr/attendances.rst:195
 msgid ":doc:`../essentials/search`"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:186
+#: ../../content/applications/hr/attendances.rst:198
 msgid "High-value filters"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:193
+#: ../../content/applications/hr/attendances.rst:205
 #: ../../content/applications/hr/performance/reporting.rst:36
 msgid "Filter"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:194
+#: ../../content/applications/hr/attendances.rst:206
 msgid "Common use case"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:195
+#: ../../content/applications/hr/attendances.rst:207
 msgid "At Work"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:196
+#: ../../content/applications/hr/attendances.rst:208
 msgid "Verify employees still on-site before shutting down the building for the night, or to perform a head count."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:198
+#: ../../content/applications/hr/attendances.rst:210
 #: ../../content/applications/hr/lunch/orders.rst:96
 msgid "Errors"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:199
+#: ../../content/applications/hr/attendances.rst:211
 msgid "View all errors to correct them prior to payroll processing."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:200
+#: ../../content/applications/hr/attendances.rst:212
 msgid "Automatically Checked-Out"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:201
+#: ../../content/applications/hr/attendances.rst:213
 msgid "Perform an audit to determine employees who chronically forget to check-out of work."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:202
+#: ../../content/applications/hr/attendances.rst:214
 msgid "Date"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:203
+#: ../../content/applications/hr/attendances.rst:215
 msgid "Limit results to a specific pay-period or audit window."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:204
+#: ../../content/applications/hr/attendances.rst:216
 msgid "Active/Archived Employees"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:205
+#: ../../content/applications/hr/attendances.rst:217
 msgid "Switch between current staff and former employees when auditing historical data."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:208
+#: ../../content/applications/hr/attendances.rst:220
 msgid "Insightful groupings"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:215
+#: ../../content/applications/hr/attendances.rst:227
 msgid "Group by"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:216
+#: ../../content/applications/hr/attendances.rst:228
 msgid "When it helps"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:217
+#: ../../content/applications/hr/attendances.rst:229
 #: ../../content/applications/hr/performance/confidentiality.rst:18
 #: ../../content/applications/hr/performance/reporting.rst:136
 msgid "Employee"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:218
+#: ../../content/applications/hr/attendances.rst:230
 msgid "Review individual attendance records during a 1:1 meeting."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:219
+#: ../../content/applications/hr/attendances.rst:231
 msgid "Department"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:220
+#: ../../content/applications/hr/attendances.rst:232
 msgid "Compare staffing levels and working hours to determine over-working and under-working teams."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:221
+#: ../../content/applications/hr/attendances.rst:233
 msgid "Manager"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:222
+#: ../../content/applications/hr/attendances.rst:234
 msgid "Determine where attendance follow-up questions can be directed to for an employee."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:223
+#: ../../content/applications/hr/attendances.rst:235
 msgid "Method"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:224
+#: ../../content/applications/hr/attendances.rst:236
 msgid "Spot trends in attendance methods to potentially resolve hardware issues."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:225
+#: ../../content/applications/hr/attendances.rst:237
 msgid "Date (Day/Week/Month)"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:226
+#: ../../content/applications/hr/attendances.rst:238
 msgid "Identify absenteeism spikes or seasonal patterns."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:231
+#: ../../content/applications/hr/attendances.rst:243
 msgid "Attendance log details"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:233
+#: ../../content/applications/hr/attendances.rst:245
 msgid "Odoo records both the time and location for every check-in and check-out, with fields varying by the method used. These detailed attendance logs can confirm where an employee was on any given work day. This can be useful for companies with hybrid working schedules, who may need to perform audits to ensure proper compliance."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:238
+#: ../../content/applications/hr/attendances.rst:250
 msgid "The detailed attendance log contains the following information:"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:241
+#: ../../content/applications/hr/attendances.rst:253
 msgid "Main details"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:243
+#: ../../content/applications/hr/attendances.rst:255
 msgid ":guilabel:`Employee`: the name of the employee."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:244
+#: ../../content/applications/hr/attendances.rst:256
 msgid ":guilabel:`Check In`: the date and time the employee checked in."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:245
+#: ../../content/applications/hr/attendances.rst:257
 msgid ":guilabel:`Check Out`: the date and time the employee checked out. This **only** appears if the employee has checked out."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:247
+#: ../../content/applications/hr/attendances.rst:259
 msgid ":guilabel:`Worked Time`: the total amount of time the employee logged for the day, across multiple check-ins and outs. In an hour and minute format (HH:MM)."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:249
+#: ../../content/applications/hr/attendances.rst:261
 msgid ":guilabel:`Worked Extra Hours`: unpaid overtime hours worked beyond the expected working schedule (shows **only** when present for the employee)."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:251
+#: ../../content/applications/hr/attendances.rst:263
 msgid ":guilabel:`Extra Hours`: approved overtime (the :guilabel:`Worked Time` minus the approved :guilabel:`Worked Extra Hours`."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:255
+#: ../../content/applications/hr/attendances.rst:267
 msgid "Check in/check out details"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:257
+#: ../../content/applications/hr/attendances.rst:269
 msgid "The following information appears for both the :guilabel:`Check In` and :guilabel:`Check Out` sections."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:260
+#: ../../content/applications/hr/attendances.rst:272
 msgid ":guilabel:`Mode`: attendance submission method. Can be :ref:`Systray <attendances/check-in>`, :ref:`Kiosk <attendances/kiosk-mode-entry>`, or :guilabel:`Manual` entry."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:262
+#: ../../content/applications/hr/attendances.rst:274
 msgid ":guilabel:`IP Address`: the device's IP address used to log in or out."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:263
+#: ../../content/applications/hr/attendances.rst:275
 msgid ":guilabel:`Browser`: the web browser the employee used to log in or out."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:264
+#: ../../content/applications/hr/attendances.rst:276
 msgid ":guilabel:`Localisation`: the city and country associated with the computer's IP address."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:265
+#: ../../content/applications/hr/attendances.rst:277
 msgid ":guilabel:`GPS Coordinates`: the specific coordinates when the user logged in or out. To view the specific coordinates on a map, click the :icon:`oi-arrow-right` :guilabel:`View on Maps` button beneath the :guilabel:`GPS Coordinates`. This opens a map in a new browser tab, with the specific location pointed out."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:279
+#: ../../content/applications/hr/attendances.rst:290
 msgid "Attendance errors"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:281
+#: ../../content/applications/hr/attendances.rst:292
 msgid "Entries that contain an error appear on the overview dashboard in red. In the :icon:`fa-tasks` :guilabel:`(Gantt)` view, the entry appears with a red background. If in the :icon:`oi-view-list` :guilabel:`(List)` view, the entry text appears in red."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:285
+#: ../../content/applications/hr/attendances.rst:296
 msgid "An error occurs when an employee has checked in but not checked out within 24 hours, or when a single check-in period exceeds 16 hours."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:288
+#: ../../content/applications/hr/attendances.rst:299
 msgid "To fix the error, the attendance entry must be modified or deleted. Click on the entry to reveal a pop-up containing the details for that particular entry. To modify the :guilabel:`Check In` and/or :guilabel:`Check Out` information, click on the :guilabel:`Check In` or :guilabel:`Check Out` field and a calendar selector appears. Click on the desired date, then use the time selector beneath the calendar to select the specific time for the entry. When the information is correct, click :guilabel:`Apply.`"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:295
+#: ../../content/applications/hr/attendances.rst:306
 msgid "When all the information on the pop-up is correct, click :guilabel:`Save & Close`. When the entry no longer has an error, the entry appears in gray instead of red."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:298
+#: ../../content/applications/hr/attendances.rst:309
 msgid "To delete an entry, click the red :guilabel:`Delete` button on the pop-up window instead of making modifications to the entry."
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:302
+#: ../../content/applications/hr/attendances.rst:313
 msgid ":doc:`attendances/check_in_check_out`"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:303
+#: ../../content/applications/hr/attendances.rst:314
 msgid ":doc:`attendances/kiosks`"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:304
+#: ../../content/applications/hr/attendances.rst:315
 msgid ":doc:`attendances/management`"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:305
+#: ../../content/applications/hr/attendances.rst:316
 msgid ":doc:`attendances/hardware`"
 msgstr ""
 
-#: ../../content/applications/hr/attendances.rst:306
+#: ../../content/applications/hr/attendances.rst:317
 msgid ":doc:`attendances/attendance_reporting`"
+msgstr ""
+
+#: ../../content/applications/hr/attendances.rst:318
+msgid ":doc:`/applications/services/planning/attendance`"
 msgstr ""
 
 #: ../../content/applications/hr/attendances/attendance_reporting.rst:3
@@ -2608,7 +2620,7 @@ msgstr ""
 #: ../../content/applications/hr/employees/offboarding.rst:86
 #: ../../content/applications/hr/fleet/accidents.rst:48
 #: ../../content/applications/hr/lunch/products.rst:12
-#: ../../content/applications/hr/time_off.rst:265
+#: ../../content/applications/hr/time_off.rst:263
 msgid "Enter the following information on the form:"
 msgstr ""
 
@@ -2701,7 +2713,7 @@ msgid "The employee form loads, displaying all their information. Click the :ico
 msgstr ""
 
 #: ../../content/applications/hr/employees/offboarding.rst:183
-#: ../../content/applications/hr/time_off.rst:327
+#: ../../content/applications/hr/time_off.rst:324
 msgid "Fill out the following fields on the form:"
 msgstr ""
 
@@ -2965,64 +2977,100 @@ msgstr ""
 msgid "A database with five companies that all work a standard 40-hour week needs five separate 40-hour working schedules, one per company."
 msgstr ""
 
-#: ../../content/applications/hr/employees/working_schedules.rst:30
+#: ../../content/applications/hr/employees/working_schedules.rst:29
 msgid "Create a working schedule"
 msgstr ""
 
-#: ../../content/applications/hr/employees/working_schedules.rst:32
+#: ../../content/applications/hr/employees/working_schedules.rst:31
 msgid "Click :guilabel:`New` and fill in the form. The form has a general information section and a :guilabel:`Working Hours` tab listing the individual time ranges per day."
 msgstr ""
 
-#: ../../content/applications/hr/employees/working_schedules.rst:35
+#: ../../content/applications/hr/employees/working_schedules.rst:34
 msgid ":guilabel:`Name`: a descriptive name, such as `Standard 20 Hours/Week`."
 msgstr ""
 
-#: ../../content/applications/hr/employees/working_schedules.rst:36
+#: ../../content/applications/hr/employees/working_schedules.rst:35
 msgid ":guilabel:`Company`: the company the schedule belongs to. An empty field makes it available to all companies."
 msgstr ""
 
-#: ../../content/applications/hr/employees/working_schedules.rst:38
+#: ../../content/applications/hr/employees/working_schedules.rst:37
 msgid ":guilabel:`Timezone`: the time zone the hours are expressed in."
 msgstr ""
 
-#: ../../content/applications/hr/employees/working_schedules.rst:39
-msgid ":guilabel:`Flexible Hours`: tick this checkbox when employees may work their hours freely rather than at fixed times. The :guilabel:`Working Hours` tab then disappears, the :guilabel:`Company Full Time` field is relabeled :guilabel:`Hours per Week`, and :guilabel:`Average Hour per Day` becomes editable."
+#: ../../content/applications/hr/employees/working_schedules.rst:38
+msgid ":guilabel:`Flexible Hours`: tick this checkbox when employees may work their hours freely rather than at fixed times. The :guilabel:`Working Hours` tab then disappears, the hours are set per period (see :ref:`employees/flexible-hours`), and :guilabel:`Average Hour per Day` becomes editable."
 msgstr ""
 
-#: ../../content/applications/hr/employees/working_schedules.rst:43
-msgid ":guilabel:`Company Full Time`: the number of hours per week that counts as full time in the company, typically `40`."
+#: ../../content/applications/hr/employees/working_schedules.rst:42
+msgid ":guilabel:`Company Full Time`: on a schedule with fixed hours, the number of hours per week that counts as full time in the company, typically `40`."
 msgstr ""
 
-#: ../../content/applications/hr/employees/working_schedules.rst:45
+#: ../../content/applications/hr/employees/working_schedules.rst:44
 msgid ":guilabel:`Average Hour per Day`: computed from the :guilabel:`Working Hours` tab, and editable on a flexible schedule. It is used wherever a day has to be converted into hours, for example when a day of time off is deducted."
 msgstr ""
 
-#: ../../content/applications/hr/employees/working_schedules.rst:49
+#: ../../content/applications/hr/employees/working_schedules.rst:48
 msgid "Next, configure the :guilabel:`Working Hours` tab. Each line has a :guilabel:`Day of Week`, a :guilabel:`Day Period` (:guilabel:`Morning`, :guilabel:`Lunch`, or :guilabel:`Afternoon`), and a :guilabel:`Work from` and :guilabel:`Work to` time. A default 40-hour week is pre-filled with morning (8:00-12:00), lunch (12:00-13:00), and afternoon (13:00-17:00) lines."
 msgstr ""
 
-#: ../../content/applications/hr/employees/working_schedules.rst:55
+#: ../../content/applications/hr/employees/working_schedules.rst:54
 msgid ":guilabel:`Work from` and :guilabel:`Work to` use the 24-hour format: `2:00 PM` is entered as `14:00`."
 msgstr ""
 
-#: ../../content/applications/hr/employees/working_schedules.rst:59
+#: ../../content/applications/hr/employees/working_schedules.rst:58
 msgid "If the hours alternate between two weeks, click :guilabel:`Switch to 2 weeks calendar` at the top of the form. The :guilabel:`Working Hours` tab then shows an even and an odd week that can be configured separately."
 msgstr ""
 
-#: ../../content/applications/hr/employees/working_schedules.rst:72
+#: ../../content/applications/hr/employees/working_schedules.rst:70
 msgid "Working schedules cannot be shared between companies. Each company needs its own set."
 msgstr ""
 
-#: ../../content/applications/hr/employees/working_schedules.rst:74
+#: ../../content/applications/hr/employees/working_schedules.rst:72
 msgid "The company's default schedule for new employees is selected as :guilabel:`Company Working Hours` in :menuselection:`Employees app --> Configuration --> Settings`."
 msgstr ""
 
 #: ../../content/applications/hr/employees/working_schedules.rst:78
+msgid "Hours of a flexible schedule"
+msgstr ""
+
+#: ../../content/applications/hr/employees/working_schedules.rst:80
+msgid "On a schedule with :guilabel:`Flexible Hours`, the required hours are set for a period:"
+msgstr ""
+
+#: ../../content/applications/hr/employees/working_schedules.rst:82
+msgid ":guilabel:`Quota Period`: :guilabel:`Week`, :guilabel:`Month` (calendar months) or :guilabel:`Frame of Weeks`. Weeks run from Monday to Sunday;"
+msgstr ""
+
+#: ../../content/applications/hr/employees/working_schedules.rst:84
+msgid ":guilabel:`Hours per Period`: the hours required in each period, in hours/week, hours/month or hours/frame;"
+msgstr ""
+
+#: ../../content/applications/hr/employees/working_schedules.rst:86
+msgid ":guilabel:`Weeks per Frame` and :guilabel:`Frames Start On`, for a frame only: the length of a frame (1 to 52 weeks) and the Monday one of the frames starts on. The frames repeat from that day, before and after it;"
+msgstr ""
+
+#: ../../content/applications/hr/employees/working_schedules.rst:89
+msgid ":guilabel:`Weekly Equivalent`, for a month or a frame: the hours per week this gives, read only (hours per month × 12 ÷ 52, or hours per frame ÷ weeks per frame). It is the weekly figure used wherever the hours of a week are needed."
+msgstr ""
+
+#: ../../content/applications/hr/employees/working_schedules.rst:93
+msgid "Changing the :guilabel:`Quota Period` converts the hours so that the workload stays the same: 40 hours/week becomes 173.33 hours/month, or 160 hours/frame for a frame of 4 weeks. When :guilabel:`Flexible Hours` is unticked, the schedule returns to a weekly figure, its weekly equivalent."
+msgstr ""
+
+#: ../../content/applications/hr/employees/working_schedules.rst:98
+msgid "The **Planning** application compares the planned and worked hours of each person with this quota (see :doc:`/applications/services/planning/hour_quota`). A flexible schedule without hours has no quota."
+msgstr ""
+
+#: ../../content/applications/hr/employees/working_schedules.rst:103
 msgid ":doc:`contracts`"
 msgstr ""
 
-#: ../../content/applications/hr/employees/working_schedules.rst:79
+#: ../../content/applications/hr/employees/working_schedules.rst:104
 msgid ":doc:`../attendances`"
+msgstr ""
+
+#: ../../content/applications/hr/employees/working_schedules.rst:105
+msgid ":doc:`/applications/services/planning/hour_quota`"
 msgstr ""
 
 #: ../../content/applications/hr/fleet.rst:5
@@ -11119,388 +11167,392 @@ msgstr ""
 msgid "These settings allow Sara to submit a request for five days of the `Vacation` time off type. If approved, her `Vacation` time off balance will be negative two (-2) days."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:208
+#: ../../content/applications/hr/time_off.rst:207
 msgid "Salary section"
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:210
+#: ../../content/applications/hr/time_off.rst:209
 msgid "If the **Salary** application is installed, two fields decide how absences of this type reach the :doc:`salary sheet <salary/salary_sheets>`:"
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:213
+#: ../../content/applications/hr/time_off.rst:212
 msgid ":guilabel:`Suspends the Engagement`: a validated time off of this type suspends the employment relationship while it lasts."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:215
+#: ../../content/applications/hr/time_off.rst:214
 msgid ":guilabel:`Salary Component`: the day component the absence is counted under. Its day type decides which day bucket of the salary sheet — worked, paid leave, sick or unpaid — the days are added to."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:219
+#: ../../content/applications/hr/time_off.rst:218
 msgid "Timesheets section"
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:222
+#: ../../content/applications/hr/time_off.rst:221
 msgid "The :guilabel:`Timesheets` section only appears if the user is in developer mode. Refer to the :ref:`developer-mode` document for details on how to access the developer mode."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:225
+#: ../../content/applications/hr/time_off.rst:224
 msgid "When an employee takes time off, and is also using timesheets, Odoo creates entries in the **Timesheets** app for the time off. This section defines how they are entered."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:228
+#: ../../content/applications/hr/time_off.rst:227
 msgid ":guilabel:`Project`: Select the project the time off type entries appear in."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:229
+#: ../../content/applications/hr/time_off.rst:228
 msgid ":guilabel:`Task`: Select the task that appears in the timesheet for this time off type. The default options are: :guilabel:`Time Off`, :guilabel:`Meeting`, or :guilabel:`Training`."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:233
+#: ../../content/applications/hr/time_off.rst:232
 msgid "Display option section"
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:235
+#: ../../content/applications/hr/time_off.rst:234
 msgid ":guilabel:`Color`: Select a color to be used in the **Time Off** app dashboard."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:236
+#: ../../content/applications/hr/time_off.rst:235
 msgid ":guilabel:`Cover Image`: Select an icon to be used in the **Time Off** app dashboard."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:249
+#: ../../content/applications/hr/time_off.rst:247
 msgid "Accrual plans"
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:251
+#: ../../content/applications/hr/time_off.rst:249
 msgid "Some time off is earned through an accrual plan, meaning that for every specified amount of time an employee works (hour, day, week, etc), they earn or *accrue* a specified amount of time off."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:255
+#: ../../content/applications/hr/time_off.rst:253
 msgid "If an employee accrues a vacation day for every week they work, they would earn 0.2 vacation days for each hour they work. At the end of a forty hour work week, they would earn one whole vacation day (8 hours)."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:260
+#: ../../content/applications/hr/time_off.rst:258
 msgid "Create accrual plan"
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:262
+#: ../../content/applications/hr/time_off.rst:260
 msgid "To create a new accrual plan, navigate to :menuselection:`Time Off app --> Configuration --> Accrual Plans`. Then, click the :guilabel:`New` button, which reveals a blank accrual plan form."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:267
+#: ../../content/applications/hr/time_off.rst:265
 msgid ":guilabel:`Name`: Enter the accrual plan name."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:268
+#: ../../content/applications/hr/time_off.rst:266
 msgid ":guilabel:`Accrued Gain Time`: Select when the employee begins to accrue time off, either :guilabel:`At the start of the accrual period` or :guilabel:`At the end of the accrual period`."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:270
+#: ../../content/applications/hr/time_off.rst:268
 msgid ":guilabel:`Carry-Over Time`: Select when the employee received previously earned time. The options are:"
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:273
+#: ../../content/applications/hr/time_off.rst:271
 msgid ":guilabel:`At the start of the year`: Select this if the accrual rolls over on January 1 of the upcoming year."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:275
+#: ../../content/applications/hr/time_off.rst:273
 msgid ":guilabel:`At the allocation date`: Select this if the accrual rolls over as soon as time is allocated to the employee."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:277
+#: ../../content/applications/hr/time_off.rst:275
 msgid ":guilabel:`Other`: Select this option if neither of the other two options are applicable. When selected, a :guilabel:`Carry-Over Date` field appears. Select the date using the two drop-down menus, one for the day and one for the month."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:281
+#: ../../content/applications/hr/time_off.rst:279
 msgid ":guilabel:`Based on worked time`: Enable this option if time off accrual is determined by the employee's worked hours. Days **not** considered as worked time do **not** contribute to the accrual plan in Odoo."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:286
+#: ../../content/applications/hr/time_off.rst:284
 msgid "An employee is granted time off from an accrual plan configured to accrue one day of vacation for every five days worked. The accrual plan is based on the employee's worked time (the :guilabel:`Based on worked time` checkbox is ticked), which means they **only** earn vacation time for the five weekdays they work, *not* the entire seven day week period."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:291
+#: ../../content/applications/hr/time_off.rst:289
 msgid "The employee works standard 40-hour weeks. According to the accrual plan, they should earn four vacation days per month."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:294
+#: ../../content/applications/hr/time_off.rst:292
 msgid "The employee takes five days off using a :ref:`time off type <time_off/time-off-types>` with the :guilabel:`Kind of Time Off` set as an :guilabel:`Absence`. Because the plan grants vacation only for worked time, those five days do not count toward accrual."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:298
+#: ../../content/applications/hr/time_off.rst:296
 msgid "As a result, the employee accrues only three vacation days that month instead of four."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:300
+#: ../../content/applications/hr/time_off.rst:298
 msgid ":guilabel:`Milestone Transition`: This field is **only** visible after a minimum of two :ref:`rules <time_off/rules>` have been configured on the accrual plan. This selection determines when employees move up to a new milestone. If they qualify to change milestones in the middle of a pay period, decide whether the employee changes milestones :guilabel:`Immediately` or :guilabel:`After this accrual's period` (after the current pay period)."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:305
+#: ../../content/applications/hr/time_off.rst:303
 msgid ":guilabel:`Company`: This field **only** appears in a multi-company database. Using the drop-down menu, select the company the accrual plan applies to. If left blank, the accrual plan is available for all companies."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:320
+#: ../../content/applications/hr/time_off.rst:317
 msgid "Rules"
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:322
+#: ../../content/applications/hr/time_off.rst:319
 msgid "Rules must be created in order for employees to accrue time off from the accrual plan."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:324
+#: ../../content/applications/hr/time_off.rst:321
 msgid "To create a new rule, click the :guilabel:`New Milestone` button in the gray :guilabel:`Rules` section, and a :guilabel:`Create Milestone` modal form appears."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:331
+#: ../../content/applications/hr/time_off.rst:328
 msgid ":guilabel:`Employee accrue`: Select the parameters for earned time off in this section."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:333
+#: ../../content/applications/hr/time_off.rst:330
 msgid "First, select either :guilabel:`Days` or :guilabel:`Hours` for the increment of accrued time using the drop-down menu."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:336
+#: ../../content/applications/hr/time_off.rst:333
 msgid "Next, enter the numerical amount of the selected parameter that is accrued. The numerical format is `X.XXXX`, so that partial days or hours can also be configured."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:339
+#: ../../content/applications/hr/time_off.rst:336
 msgid "Last, select how often the time is accrued using the drop-down menu. The default options are :guilabel:`Hourly`, :guilabel:`Daily`, :guilabel:`Weekly`, :guilabel:`Twice a month`, :guilabel:`Monthly`, :guilabel:`Twice a year`, and :guilabel:`Yearly`."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:343
+#: ../../content/applications/hr/time_off.rst:340
 msgid "Depending on which option is selected, additional fields may appear. For example, if :guilabel:`Twice a month` is selected, two additional fields appear, to specify the two days of each month the milestone occurs."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:346
+#: ../../content/applications/hr/time_off.rst:343
 msgid ":guilabel:`Cap accrued time`: If there is a maximum amount of time the employee can accrue with this plan, enable this option."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:349
+#: ../../content/applications/hr/time_off.rst:346
 msgid "When enabled, two additional fields appear to the right of the checkbox. The second field is populated with either :guilabel:`Days` or :guilabel:`Hours`, matching the selection made in the :ref:`Employee Accrue <time_off/accrue>` section."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:353
+#: ../../content/applications/hr/time_off.rst:350
 msgid "Enter a numerical value in the first field to specify the maximum amount of time that can be accrued, in the specified increments."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:355
+#: ../../content/applications/hr/time_off.rst:352
 msgid ":guilabel:`Start Accruing`: Enter the number and value of the time period that must pass before the employee starts to accumulate time off."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:358
+#: ../../content/applications/hr/time_off.rst:355
 msgid "Use the first field to enter a numerical value, then set the second field to the desired time increment (either :guilabel:`Days`, :guilabel:`Months`, or :guilabel:`Years`)."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:360
+#: ../../content/applications/hr/time_off.rst:357
 msgid ":guilabel:`Carry over`: select how any unused time off is handled. The options are either:"
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:362
+#: ../../content/applications/hr/time_off.rst:359
 msgid ":guilabel:`None. Accrued time reset to 0`: Any unused time off is lost."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:363
+#: ../../content/applications/hr/time_off.rst:360
 msgid ":guilabel:`All accrued time carried over`: All unused time off is rolled over to the next calendar year."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:365
+#: ../../content/applications/hr/time_off.rst:362
 msgid ":guilabel:`Carry over with a maximum`: Unused time off is rolled over to the next calendar year, but there is a cap. An :guilabel:`Up to` field appears if this is selected."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:368
+#: ../../content/applications/hr/time_off.rst:365
 msgid "Enter the maximum number of :guilabel:`Hours` or :guilabel:`Days` that can roll over to the following year. The presented time increment is determined by how the :ref:`Employee Accrue <time_off/accrue>` section is configured."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:372
+#: ../../content/applications/hr/time_off.rst:369
 msgid "Any time off beyond this parameter is lost."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:375
+#: ../../content/applications/hr/time_off.rst:372
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrued time reset to 0`, that rule *overrides* the :guilabel:`Carry-Over Time` set on the accrual plan."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:378
+#: ../../content/applications/hr/time_off.rst:375
 msgid "If a company creates an accrual plan, granting employees time off :guilabel:`At the start of the accrual period` (i.e., the beginning of the year), and sets the :guilabel:`Carry-Over Time` on the *accrual plan* to :guilabel:`At the start of the year`, it allows unused vacation time to rollover to the following year."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:383
+#: ../../content/applications/hr/time_off.rst:380
 msgid "Then, the company adds rules to the accrual plan, allocating five days of vacation, annually, on the first of the year (one week of vacation allocated on January 1st)."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:386
+#: ../../content/applications/hr/time_off.rst:383
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrual time reset to 0` on the :guilabel:`Create Milestone` pop-up for, any unused vacation time *does not* carry over, even though on the :guilabel:`Accrual Plan` form, the :guilabel:`Carry-Over Time` is set to :guilabel:`At the start of the year`."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:391
+#: ../../content/applications/hr/time_off.rst:388
 msgid "The carry over set on the *rule* takes precedence over the carry over set on the *accrual plan form*."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:394
+#: ../../content/applications/hr/time_off.rst:391
 msgid ":guilabel:`Milestone cap`: Tick this checkbox to set a limit on the total amount of time that can be accrued every calendar year. Enter the total maximum number of :guilabel:`Hours` or :guilabel:`Days` the employee can accrue during a year. The presented time increment is determined by how the :ref:`Employee Accrue <time_off/accrue>`  section is configured."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:399
+#: ../../content/applications/hr/time_off.rst:396
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrued time reset to 0`, the :guilabel:`Milestone cap` field does not appear."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:401
+#: ../../content/applications/hr/time_off.rst:398
 msgid ":guilabel:`Carry Over Validity`: Tick this checkbox to set a time-limit on how long the employee has to use any rolled over time off. First, set the second field to the desired time-period using the drop-down menu, either :guilabel:`Days` or :guilabel:`Months`."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:405
+#: ../../content/applications/hr/time_off.rst:402
 msgid "Next, enter the maximum number of :guilabel:`Days` or :guilabel:`Months` the employee has to use their rolled over time off. After that time period passes, any unused rolled over time will expire."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:409
+#: ../../content/applications/hr/time_off.rst:406
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrued time reset to 0`, the :guilabel:`Carry Over Validity` field does not appear."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:412
+#: ../../content/applications/hr/time_off.rst:409
 msgid "Once the form is completed, click :guilabel:`Save & Close` to save the :guilabel:`Create Milestone` form, and close the modal, or click :guilabel:`Save & New` to save the form and create another milestone. Add as many milestones as desired."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:417
+#: ../../content/applications/hr/time_off.rst:414
 msgid "This milestone form is configured so the employee earns five days a year. They start to earn this time yearly, on January 1st."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:420
+#: ../../content/applications/hr/time_off.rst:417
 msgid "The employee can never accrue more than 120 days of time off with this accrual plan. Anytime they have 120 days banked, they will stop accruing more time off."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:423
+#: ../../content/applications/hr/time_off.rst:420
 msgid "Additionally, they can roll over up to 100 days of time off to the next year, and they have three months to use that rollover time."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:426
+#: ../../content/applications/hr/time_off.rst:423
 msgid "Note that due to the :guilabel:`Capped accrued time` of 120 days, the employee cannot carry over any time off that exceeds 120 days in total."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:440
+#: ../../content/applications/hr/time_off.rst:436
 msgid "Public holidays"
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:442
+#: ../../content/applications/hr/time_off.rst:438
 msgid "Since holidays vary from country to country, or even city to city, there are no public holidays preconfigured in Odoo. To observe public or national holidays, and provide extra days off as holidays to employees, configure the observed public holidays in Odoo."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:446
+#: ../../content/applications/hr/time_off.rst:442
 msgid "It is important to configure public holidays in Odoo, so employees are aware of the days they have off, and do not request time off on days that are already set as a public holiday (non-working days)."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:450
+#: ../../content/applications/hr/time_off.rst:446
 msgid "Additionally, all public holidays configured in the **Time Off** app are also reflected in any app that uses working schedules, such as **Calendar**, **Planning**, **Manufacturing**, and more."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:453
+#: ../../content/applications/hr/time_off.rst:449
 msgid "Due to Odoo's integration with other apps that use working schedules, it is considered best practice to ensure *all* public holidays are configured."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:457
-msgid "Create public holidays"
+#: ../../content/applications/hr/time_off.rst:453
+msgid "For an employee on a **Planning** rotation pattern, the shifts of the pattern replace the working schedule while they are on it: a day of time off covers the shifts that start on that day, the rest days of the pattern are greyed in the calendar, and the pattern decides whether a public holiday is a working day. See :doc:`/applications/services/planning/time_off`."
 msgstr ""
 
 #: ../../content/applications/hr/time_off.rst:459
+msgid "Create public holidays"
+msgstr ""
+
+#: ../../content/applications/hr/time_off.rst:461
 msgid "To create a public holiday, navigate to :menuselection:`Time Off app --> Configuration --> Public Holidays`. All currently configured public holidays appear in a default list view."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:462
+#: ../../content/applications/hr/time_off.rst:464
 msgid "Click the :guilabel:`New` button, and a new line appears at the bottom of the list."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:464
-#: ../../content/applications/hr/time_off.rst:528
+#: ../../content/applications/hr/time_off.rst:466
+#: ../../content/applications/hr/time_off.rst:529
 msgid "Enter the following information on that new line:"
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:466
+#: ../../content/applications/hr/time_off.rst:468
 msgid ":guilabel:`Name`: Enter the name of the holiday."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:467
+#: ../../content/applications/hr/time_off.rst:469
 msgid ":guilabel:`Company`: If in a multi-company database, the current company populates this field by default. It is **not** possible to edit this field."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:471
+#: ../../content/applications/hr/time_off.rst:473
 msgid "The :guilabel:`Company` field is hidden, by default. To view this field, click the :icon:`oi-settings-adjust` :guilabel:`(settings adjusts)` icon in the top-right corner of the list, to the far-right of the column titles, and activate the :guilabel:`Company` selection from the drop-down menu that appears."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:476
+#: ../../content/applications/hr/time_off.rst:478
 msgid ":guilabel:`Start Date`: Using the date and time picker, select the date and time the holiday starts, then click :icon:`fa-check` :guilabel:`Apply`. By default, this field is configured for the current date. The start time is set according to the start time for the company (according to the :doc:`working schedules <employees/working_schedules>`). If the user's computer is set to a different time zone, the start time is adjusted accordingly, compared to the company's time zone."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:481
+#: ../../content/applications/hr/time_off.rst:483
 msgid ":guilabel:`End Date`: Using the date and time picker, select the date and time the holiday ends, then click :icon:`fa-check` :guilabel:`Apply`. By default, this field is configured for the current date, and the time is set to the end time for the company (according to the :doc:`working schedules <employees/working_schedules>`). If the user's computer is set to a different time zone, the start time is adjusted accordingly, compared to the company's time zone."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:488
+#: ../../content/applications/hr/time_off.rst:490
 msgid "A company located in San Francisco operates from 9:00 AM - 6:00 PM, with an eight hour work day and one hour lunch break."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:491
+#: ../../content/applications/hr/time_off.rst:493
 msgid "For a user in New York, with a computer time zone set to Eastern Standard Time, a created public holiday displays a start time of 12:00 PM - 9:00 PM, accounting for the three hour time zone difference."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:495
+#: ../../content/applications/hr/time_off.rst:497
 msgid "Similarly, a user located in Los Angeles, with a computer time zone set to Pacific Standard Time, sees a public holiday time as 9:00 AM - 6:00 PM."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:498
+#: ../../content/applications/hr/time_off.rst:500
 msgid ":guilabel:`Working Hours`: If the holiday should only apply to employees who have a specific set of working hours, select the working hours from the drop-down menu. If left blank, the holiday applies to all employees."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:511
+#: ../../content/applications/hr/time_off.rst:512
 msgid "Mandatory days"
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:513
+#: ../../content/applications/hr/time_off.rst:514
 msgid "Some companies have special days where specific departments, or the entire staff, is required to be present, and time off is not allowed on those specific days."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:516
+#: ../../content/applications/hr/time_off.rst:517
 msgid "These types of days are called *mandatory days* in Odoo. These can be configured to be company-wide, or department specific. When configured, employees in the specified department or company are unable to submit time off requests for these mandatory days."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:521
+#: ../../content/applications/hr/time_off.rst:522
 msgid "Create mandatory days"
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:523
+#: ../../content/applications/hr/time_off.rst:524
 msgid "No mandatory days are configured in Odoo by default. To create a mandatory day, navigate to :menuselection:`Time Off app --> Configuration --> Mandatory Days`."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:526
+#: ../../content/applications/hr/time_off.rst:527
 msgid "Click the :guilabel:`New` button in the top-left corner, and a blank line appears in the list."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:530
+#: ../../content/applications/hr/time_off.rst:531
 msgid ":guilabel:`Name`: Enter the name of the mandatory day."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:531
+#: ../../content/applications/hr/time_off.rst:532
 msgid ":guilabel:`Company`: If in a multi-company database, this field is visible, and the current company populates this field, by default. Using the drop-down menu, select the company the mandatory day is for."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:534
+#: ../../content/applications/hr/time_off.rst:535
 msgid ":guilabel:`Departments`: This column is hidden by default. First, click the :icon:`oi-settings-adjust` :guilabel:`(additional options)` icon in the top-right corner, next to :guilabel:`Color`, and then tick the checkbox next to :guilabel:`Departments` to reveal that column."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:539
+#: ../../content/applications/hr/time_off.rst:540
 msgid "Next, select the desired departments from the drop-down menu. Multiple departments can be selected, and there is no limit to the amount of departments that can be added."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:542
+#: ../../content/applications/hr/time_off.rst:543
 msgid "If this field is left blank, the mandatory day applies to the entire company."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:543
+#: ../../content/applications/hr/time_off.rst:544
 msgid ":guilabel:`Start Date`: Using the calendar picker, select the date the mandatory day starts."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:544
+#: ../../content/applications/hr/time_off.rst:545
 msgid ":guilabel:`End Date`: Using the calendar picker, select the date the mandatory day ends. If creating a single mandatory day, the end date should be the same as the start date."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:546
+#: ../../content/applications/hr/time_off.rst:547
 msgid ":guilabel:`Color`: If desired, select a color from the available presented options. If no color is desired, select the `No color` option, represented by a white box with. The selected color appears on the main **Time Off** app dashboard, in both the calendar and in the legend."
 msgstr ""
 
@@ -11544,24 +11596,28 @@ msgstr ""
 msgid "Click on a time off entry to view the details for the specific time off entry. The total number of hours or days are listed, along with the start and end time of the time off. To view the details of the time off request in a modal, click the :guilabel:`View` button."
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:607
+#: ../../content/applications/hr/time_off.rst:606
 msgid ":doc:`time_off/allocations`"
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:608
+#: ../../content/applications/hr/time_off.rst:607
 msgid ":doc:`time_off/request_time_off`"
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:609
+#: ../../content/applications/hr/time_off.rst:608
 msgid ":doc:`time_off/my_time`"
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:610
+#: ../../content/applications/hr/time_off.rst:609
 msgid ":doc:`time_off/management`"
 msgstr ""
 
-#: ../../content/applications/hr/time_off.rst:611
+#: ../../content/applications/hr/time_off.rst:610
 msgid ":doc:`time_off/reporting`"
+msgstr ""
+
+#: ../../content/applications/hr/time_off.rst:611
+msgid ":doc:`/applications/services/planning/time_off`"
 msgstr ""
 
 #: ../../content/applications/hr/time_off/allocations.rst:3

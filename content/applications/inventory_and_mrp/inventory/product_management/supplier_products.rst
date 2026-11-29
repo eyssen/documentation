@@ -1,13 +1,13 @@
-=========================
+=======================
 Supplier stock and data
-=========================
+=======================
 
 Odoo tracks what *your own* warehouses hold. When a large part of the catalog is drop-shipped or
 bought to order, the decisive question is a different one: **how much does the supplier have?** The
-eYssen *Supplier Product Management* module (``supplier_product_management``, usually shortened to
-*SPM*) records the supplier's own stock next to each vendor line of a product, uses it to warn on
-purchase and sales orders, and calculates the expected cost of the next purchase and the expected
-margin of the product.
+eYssen *Supplier Product Management* module (usually shortened to *SPM*) records the supplier's own
+stock next to each vendor line of a product, uses it to warn on purchase and sales orders, and
+calculates the expected cost of the next purchase and the expected margin of the product and of
+every sales order line.
 
 .. note::
    An earlier module, ``eyssen_supplier_product_management``, implements the same supplier-location
@@ -36,7 +36,6 @@ shows a :guilabel:`Warehouse Stocks` summary of what that vendor currently holds
       counter of its stock lines.
    :highlight: The "Supplier" and "Location Address" fields (red frame).
    :data: Supplier "Azure Interior", location "Central depot".
-   :module: supplier_product_management
    :notes: English UI, light theme, 1440px width, full form.
 
 Supplier stock
@@ -59,7 +58,6 @@ available under :menuselection:`Purchase --> SPM --> Supplier Stocks`.
       Expected), Quantity, unit of measure and Expected Date columns.
    :highlight: The "Type" column (red frame).
    :data: Three suppliers with free and expected quantities for several products.
-   :module: supplier_product_management
    :notes: English UI, light theme, 1440px width, full list view.
 
 Where supplier stock is shown
@@ -79,7 +77,6 @@ Where supplier stock is shown
       "Supplier Quantities" breakdown next to a line.
    :highlight: The "Supplier Quantity" column (red frame).
    :data: Two vendors, one with 40 free and 100 expected units.
-   :module: supplier_product_management
    :notes: English UI, light theme, 1440px width, crop to the Purchase tab.
 
 .. _inventory/supplier-products/expected-cost:
@@ -120,7 +117,6 @@ recommended sales price never goes below the expected purchase cost plus the min
    :highlight: The "Expected Cost" and "Expected Cost (Company Currency)" fields (red frame).
    :data: Steel plate from a Chinese vendor at 95.00 EUR, shipping 8%, rebate 2%, import duty from the
       customs tariff, safety margin 5%.
-   :module: supplier_product_management
    :notes: English UI, light theme, 1440px width, crop to the Expected Cost section.
 
 Shipping and rebate
@@ -179,29 +175,61 @@ Expected purchase cost on the product
 
 On the product form, :guilabel:`General Information` tab, :guilabel:`Expected Purchase Cost` under
 the :guilabel:`Cost` shows the expected cost of one unit, in the company currency and in the unit of
-measure of the product. It is taken from the vendor pricelist line with the **lowest expected cost**
-among the lines that are valid today (a line outside its start and end dates is ignored). This is
-not always the line a purchase order uses: purchase orders still choose the vendor and the price
-after the discount, whereas the expected cost also counts the shipping, the import duty, the EPR fee
-and the rebate. A line with a higher price but a rebate can therefore be the expected cost without
-changing the vendor a purchase order selects. In the product list, :guilabel:`Expected Purchase
-Cost` can be added from the optional columns menu (purchase users).
+measure of the product. Purchase users see it, and only for a product that has a vendor pricelist
+line. It is taken from the vendor pricelist line with the **lowest expected cost** among the lines
+that are valid today (a line outside its start and end dates is ignored). This is not always the
+line a purchase order uses: purchase orders still choose the vendor and the price after the
+discount, whereas the expected cost also counts the shipping, the import duty, the EPR fee and the
+rebate. A line with a higher price but a rebate can therefore be the expected cost without changing
+the vendor a purchase order selects.
+
+.. _inventory/supplier-products/net-gross:
+
+Net and gross expected purchase cost
+------------------------------------
+
+The price on a vendor pricelist line is either a net amount or a gross amount, depending on the
+:guilabel:`Included in Price` setting of the :guilabel:`Purchase Taxes` of the product. The tax
+form can set it to :guilabel:`Tax Included` or :guilabel:`Tax Excluded`; when the tax leaves it
+empty, the :guilabel:`Prices` setting of the company applies (:menuselection:`Accounting -->
+Configuration --> Settings`, section :guilabel:`Taxes`, :guilabel:`Default Taxes`). The expected
+cost is calculated from the amount as entered, and the purchase taxes of the product give the other
+figure.
+
+The :guilabel:`Prices` setting of the company decides which figure the product form shows first:
+
+- with :guilabel:`Tax Excluded`, :guilabel:`Expected Purchase Cost` is the net amount, followed by
+  the gross amount in brackets, for example `(= 125.00 Incl. Taxes)`;
+- with :guilabel:`Tax Included`, it is the gross amount, followed by the net amount, for example
+  `(= 100.00 Excl. Taxes)`.
+
+The figure in brackets is left out when both amounts are the same, for example when the product has
+no purchase tax.
+
+In the product list, both amounts can be added from the optional columns menu, next to the
+:guilabel:`Cost` (purchase users; hidden by default): :guilabel:`Expected Purchase Cost (Net)` and
+:guilabel:`Expected Purchase Cost (Gross)`.
+
+.. example::
+   A vendor line costs 100.00 and the product has a 25% purchase tax that is :guilabel:`Tax
+   Excluded`. The net amount is 100.00 and the gross amount 125.00. With the :guilabel:`Prices`
+   setting :guilabel:`Tax Excluded`, the product form shows `100.00 (= 125.00 Incl. Taxes)`.
 
 .. _inventory/supplier-products/expected-margin:
 
 Expected margin
 ---------------
 
-The *Supplier Product Management - Expected Margin* module (``supplier_product_expected_margin``)
-compares the sales price of a product with its expected purchase cost, before anything is bought or
-sold:
+The expected margin compares the sales price of a product with its expected purchase cost, before
+anything is bought or sold:
 
 | expected margin = sales price without taxes − expected purchase cost
 | expected margin (%) = expected margin ÷ sales price without taxes × 100
 
 The sales price is the :guilabel:`Sales Price` of the product without the taxes included in it; the
-cost is the :guilabel:`Expected Purchase Cost` above. Both are per unit of the product and in the
-company currency. The percentage is a margin on the sales price, not a markup on the cost.
+cost is the expected purchase cost above, as entered on the vendor line. Both are per unit of the
+product and in the company currency. The percentage is a margin on the sales price, not a markup on
+the cost.
 
 On the product form, :guilabel:`Expected Margin` is shown under the :guilabel:`Expected Purchase
 Cost`, with the percentage in brackets; a negative margin is shown in red. Products without a vendor
@@ -220,7 +248,6 @@ visible to sales and purchase users.
       Negative Expected Margin filter in the search.
    :highlight: The two margin columns (red frame).
    :data: A few products with vendor pricelist lines; one of them with a negative margin in red.
-   :module: supplier_product_expected_margin
    :notes: English UI, light theme, 1440px width.
 
 The values are stored, so products can be sorted, filtered and grouped by them. They are
@@ -232,6 +259,59 @@ expected margins for exchange rates and vendor line dates`, so that a vendor lin
 valid or expires today is taken into account. Archived sales taxes that are still linked to a
 product are ignored. To refresh the values by hand, select the products in the list and use
 :menuselection:`Actions --> Recompute Expected Margin`.
+
+.. _inventory/supplier-products/expected-margin-sales:
+
+Expected margin on quotations and sales orders
+----------------------------------------------
+
+Every line of a quotation or sales order shows the expected cost of its product and the margin the
+line leaves, so a salesperson sees at once whether a price or a discount is still above the cost.
+All internal users see these figures.
+
+In the :guilabel:`Order Lines` tab, three columns are available from the optional columns menu:
+
+- :guilabel:`Expected Cost`: the expected cost of one unit, in the currency of the order and in the
+  unit of measure of the line. Shown by default.
+- :guilabel:`Expected Margin (%)`: the margin as a percentage of the untaxed subtotal of the line.
+  Shown by default, in red when it is negative, and empty when the subtotal is 0.
+- :guilabel:`Expected Margin`: the margin as an amount in the currency of the order, in red when it
+  is negative. Hidden by default: tick it in the optional columns menu to show it.
+
+The form of an order line shows :guilabel:`Expected Cost` and :guilabel:`Expected Margin`, with the
+percentage in brackets.
+
+| expected margin = untaxed subtotal after discount − expected cost × quantity
+| expected margin (%) = expected margin ÷ untaxed subtotal × 100
+
+.. example::
+   A line sells 10 units at 20.00 with a 10% discount: the untaxed subtotal is 180.00. The expected
+   cost of the product is 12.00 per unit. The expected margin is 180.00 − 12.00 × 10 = 60.00, that
+   is 33.33%.
+
+The expected cost of a line is the expected purchase cost of the product described above, as
+entered on the vendor line. It is taken when the product is set on the line, and again when the
+product of the line is changed. A new line, also on a duplicated quotation, takes the cost of the
+day. A change of the discount, the unit price, the quantity, the unit of measure or the currency
+recalculates the margin from the cost saved on the line.
+
+The saved cost does not follow later changes: a new vendor price, a new exchange rate or the
+daily refresh of the product margins leave the lines of existing quotations and orders as they
+are. Lines of orders that were already confirmed when the feature was installed show no cost.
+
+A line has no expected cost and no margin when its product has no vendor pricelist line. The
+columns stay empty instead of showing a margin of 100%.
+
+.. seealso::
+   :doc:`/applications/sales/sales/sales_quotations/margin`
+
+.. screenshot:: inventory-supplier-products-sale-line-margin
+   :menu: Sales ‣ Orders ‣ Quotations ‣ (a quotation) ‣ Order Lines tab
+   :shows: The order lines of a quotation with the Expected Cost and Expected Margin (%) columns,
+      and the optional columns menu with the Expected Margin column.
+   :highlight: The two margin columns (red frame).
+   :data: Two lines with vendor pricelist lines; one with a negative margin in red.
+   :notes: English UI, light theme, 1440px width, crop to the order lines.
 
 Purchase order warnings
 =======================
@@ -257,7 +337,6 @@ into the minimum-order currency with the rate of the order date.
    :highlight: The warning (red frame).
    :data: Supplier with a minimum order amount of 500.00 EUR and policy "Block Below Minimum"; order total
       320.00 EUR.
-   :module: supplier_product_management
    :notes: English UI, light theme, 1440px width, crop to the warning and the totals.
 
 Supplier stock shortage
@@ -283,7 +362,6 @@ one has cleared.
       the supplier's free stock, and the "Supplier Available" quantity shown on those lines.
    :highlight: The warning and the "Supplier Available" column (red frames).
    :data: One line for 50 units where the supplier has 40 free.
-   :module: supplier_product_management
    :notes: English UI, light theme, 1440px width, crop to the warning and the order lines.
 
 Barcodes and manufacturer part numbers from supplier feeds
@@ -308,7 +386,6 @@ product record.
       Number" field with the supplier's own code.
    :highlight: The "Manufacturer Part Number" field (red frame).
    :data: A product imported from a supplier feed.
-   :module: supplier_product_management
    :notes: English UI, light theme, 1440px width, crop to the two fields.
 
 .. note::

@@ -20,7 +20,6 @@ Settings`. In the :guilabel:`Pricing` section, tick the :guilabel:`Margins` chec
    :shows: The Settings page scrolled to the "Pricing" section with the "Margins" checkbox enabled.
    :highlight: The "Margins" setting (red frame).
    :data: Demo company.
-   :module: sale_margin
    :notes: English UI, light theme, 1440px width, crop to the setting block.
 
 .. _sales_quotations/margin/configure-price-and-cost:
@@ -47,7 +46,6 @@ The margin percentage is calculated by:
    :shows: A product form showing the Sales Price and the Cost fields filled in.
    :highlight: The Sales Price and Cost fields (red frame).
    :data: Product "Cable Management Box"; Sales Price 100.00, Cost 70.00.
-   :module: product
    :notes: English UI, light theme, 1440px width, crop to the General Information tab.
 
 Compute margins on sales orders
@@ -64,7 +62,6 @@ percentage.
    :shows: The totals block at the bottom of a quotation, with the Margin amount displayed under the total.
    :highlight: The Margin line (red frame).
    :data: Quotation with one line: "Cable Management Box", 10 units at 100.00; margin 300.00.
-   :module: sale_margin
    :notes: English UI, light theme, 1440px width, crop to the totals block.
 
 To display a product's margin and the margin percentage per line item, click the
@@ -83,7 +80,6 @@ enabled, the columns appear on all new and existing quotations and :abbr:`SOs (s
    :shows: The Order Lines tab with the optional "Margin" and "Margin (%)" columns switched on through the column-options toggle.
    :highlight: The optional-columns drop-down and the two margin columns (red frame).
    :data: Two order lines with different margins.
-   :module: sale_margin
    :notes: English UI, light theme, 1440px width, crop to the order-lines table.
 
 .. note::
@@ -116,7 +112,6 @@ product. Follow these steps:
       :shows: A pricelist rule line with a percentage discount applied to a product.
       :highlight: The discount rule row (red frame).
       :data: Pricelist "Wholesale"; 20% discount on "Cable Management Box".
-      :module: product
       :notes: English UI, light theme, 1440px width, crop to the price-rules list.
 
    After saving the pricelist, go to the desired :abbr:`SO (sales order)` and select the newly
@@ -127,7 +122,6 @@ product. Follow these steps:
       :shows: A quotation with the Pricelist field set to the discount pricelist, before the prices are updated.
       :highlight: The Pricelist field (red frame).
       :data: Quotation with pricelist "Wholesale" selected.
-      :module: sale
       :notes: English UI, light theme, 1440px width, crop to the customer block.
 
    After the changes are made, click :icon:`fa-refresh` :guilabel:`Update Prices` to update the
@@ -139,7 +133,6 @@ product. Follow these steps:
       :shows: The order lines after the pricelist was applied: reduced unit prices and correspondingly smaller Margin and Margin (%) values.
       :highlight: The recalculated Margin column (red frame).
       :data: Same quotation after applying the "Wholesale" pricelist.
-      :module: sale_margin
       :notes: English UI, light theme, 1440px width, crop to the order-lines table and totals.
 
 .. tip::
@@ -148,3 +141,7 @@ product. Follow these steps:
    :icon:`oi-view-pivot` :guilabel:`(pivot)` icon, click :guilabel:`Measures` button and change it
    to :guilabel:`Margin` to see margin contributions across the customer base.
 
+.. seealso::
+   If your vendors' prices are recorded in Odoo, an expected cost and an expected margin can also be
+   shown on each order line. See :ref:`Expected margin on quotations and sales orders
+   <inventory/supplier-products/expected-margin-sales>`.

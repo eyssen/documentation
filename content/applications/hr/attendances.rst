@@ -139,6 +139,19 @@ when extra time is counted and what time is not logged.
    Approved extra hours can be :ref:`deducted from an approved time off request
    <time_off/deduct-extra-hours>`.
 
+.. note::
+   For an employee on a **Planning** rotation pattern, the expected hours, the extra hours and the
+   :guilabel:`Automatic Check-Out` follow the shifts of the pattern instead of the working schedule.
+   A shift that crosses midnight counts on the day it starts. See
+   :doc:`/applications/services/planning/rotation`.
+
+.. note::
+   When the **Planning** application is installed and its :guilabel:`Keep plan and actual apart`
+   setting is on, check-ins and check-outs also fill the shift start board of the open shift
+   sessions: a check-in marks the employee present or late on their shift, and the check-out
+   records when they left. See
+   :doc:`/applications/services/planning/attendance`.
+
 Overview
 ========
 
@@ -159,7 +172,6 @@ present date.
    :shows: The Overview dashboard in Gantt view for the current week, with one bar per employee per day and the total hours of the week.
    :highlight: The current day column (red frame).
    :data: Demo company "YourCompany HU"; five employees with attendances on every weekday.
-   :module: hr_attendance
    :notes: English UI, light theme, 1440px width.
 
 .. note::
@@ -272,7 +284,6 @@ sections.
    :shows: The detail pop-up of one attendance entry, with the employee, check in and check out times, worked hours and extra hours.
    :highlight: The Worked Hours and Extra Hours fields (red frame).
    :data: Employee "Anita Kovács", check in 08:02, check out 17:05.
-   :module: hr_attendance
    :notes: English UI, light theme, 1440px width.
 
 Attendance errors
@@ -304,6 +315,7 @@ modifications to the entry.
    - :doc:`attendances/management`
    - :doc:`attendances/hardware`
    - :doc:`attendances/attendance_reporting`
+   - :doc:`/applications/services/planning/attendance`
 
 .. toctree::
    :titlesonly:

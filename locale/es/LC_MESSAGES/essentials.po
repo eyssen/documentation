@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-18 11:05+0000\n"
+"POT-Creation-Date: 2026-11-28 22:25+0100\n"
 "PO-Revision-Date: 2025-11-19 20:10+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-18-doc/essentials/es/>\n"
@@ -108,7 +108,8 @@ msgstr "Para ello, haga clic en el icono de reloj situado en la parte inferior d
 msgid "Click :guilabel:`+ Schedule An Activity`, then proceed to :ref:`fill out the Schedule Activity form <activities/form>`."
 msgstr "Haga clic en :guilabel:`+ Programar una actividad` y después :ref:`llene el formulario de Actividad programada <activities/form>`."
 
-#: ../../content/applications/essentials/activities.rst:70 ../../content/applications/essentials/activities.rst:88
+#: ../../content/applications/essentials/activities.rst:70
+#: ../../content/applications/essentials/activities.rst:88
 msgid "If a record already has a scheduled activity, the |clock| is replaced by the icon that represents the existing scheduled activity. Click on the activity type's icon to schedule another activity."
 msgstr "Si un registro ya tiene una actividad programada, el icono con forma de reloj cambiará por un icono que represente a la actividad que se programó. Para programar otra solo haga clic en el icono del tipo de actividad."
 
@@ -175,6 +176,10 @@ msgstr "Es posible programar actividades desde varios lugares, como el :ref:`cha
 #: ../../content/applications/essentials/activities.rst:157
 msgid "Enter the following information on the form:"
 msgstr "Proporcione la siguiente información en el formulario:"
+
+#: ../../content/applications/essentials/activities.rst:159
+msgid ":guilabel:`Plan`: optionally, select an :ref:`activity plan <activities/plans>` to schedule several predefined activities at once instead of a single activity. When a plan is selected, set the :guilabel:`Plan Date` the activities' deadlines are computed from and, if the plan requires it, the user to assign them to. This field only appears if at least one activity plan exists for the record's model."
+msgstr ":guilabel:`Plan`: opcionalmente, seleccione un :ref:`plan de actividades <activities/plans>` para programar varias actividades predefinidas a la vez en lugar de una sola actividad. Al seleccionar un plan, establezca la :guilabel:`Fecha del plan` a partir de la cual se calculan los plazos de las actividades y, si el plan lo requiere, el usuario al que se asignarán. Este campo solo aparece si existe al menos un plan de actividades para el modelo del registro."
 
 #: ../../content/applications/essentials/activities.rst:164
 msgid ":guilabel:`Activity Type`: select the type of activity from the drop-down menu. The default options are: :guilabel:`Email`, :guilabel:`Call`, :guilabel:`Meeting`, or :guilabel:`To-Do`. Depending on what other applications are installed, additional options may be available."
@@ -304,9 +309,21 @@ msgstr "Sección de ajustes de actividad"
 msgid ":guilabel:`Action`: Using the drop-down menu, select an action associated with this new activity type. Some actions trigger specific behaviors after an activity is scheduled, such as:"
 msgstr ":guilabel:`Acción`: Con el menú desplegable podrá seleccionar una acción relacionada a este nuevo tipo de actividad. Algunas acciones activan comportamientos específicos una vez que se programa una actividad, como:"
 
+#: ../../content/applications/essentials/activities.rst:295
+msgid ":guilabel:`Upload Document`: If selected, a link to upload a document is automatically added to the planned activity in the chatter. Uploading the document marks the activity as done."
+msgstr ":guilabel:`Subir documento`: si se selecciona, se añade automáticamente un enlace para subir un documento a la actividad planificada en el chatter. Subir el documento marca la actividad como hecha."
+
+#: ../../content/applications/essentials/activities.rst:297
+msgid ":guilabel:`Phonecall` or :guilabel:`Meeting`: If selected, users have the option to open their calendar to select a date and time for the activity. The :guilabel:`Meeting` action requires the **Calendar** app."
+msgstr ":guilabel:`Llamada telefónica` o :guilabel:`Reunión`: si se selecciona, los usuarios tienen la opción de abrir su calendario para seleccionar una fecha y hora para la actividad. La acción :guilabel:`Reunión` requiere la aplicación **Calendario**."
+
 #: ../../content/applications/essentials/activities.rst:302
 msgid "Available activity types vary based on the installed applications in the database."
 msgstr "Los tipos de actividades disponibles dependen de las aplicaciones que tenga instaladas en la base de datos."
+
+#: ../../content/applications/essentials/activities.rst:304
+msgid ":guilabel:`Model`: optionally, restrict the activity type to a specific model, e.g., :guilabel:`Lead/Opportunity`. If left empty, the activity type is available on all records."
+msgstr ":guilabel:`Modelo`: opcionalmente, restrinja el tipo de actividad a un modelo específico, por ejemplo, :guilabel:`Iniciativa/oportunidad`. Si se deja vacío, el tipo de actividad está disponible en todos los registros."
 
 #: ../../content/applications/essentials/activities.rst:306
 msgid ":guilabel:`Default User`: Select a user from the drop-down menu to automatically assign this activity to the selected user when this activity type is scheduled. If this field is left blank, the activity is assigned to the user who creates the activity."
@@ -327,6 +344,10 @@ msgstr ":guilabel:`Mantener actividades hechas`: Marque esta casilla si quiere q
 #: ../../content/applications/essentials/activities.rst:318
 msgid ":guilabel:`Default Note`: enter any notes to appear with the activity."
 msgstr ":guilabel:`Nota predeterminada`: ingrese cualquier nota que deba aparecer con la actividad."
+
+#: ../../content/applications/essentials/activities.rst:319
+msgid ":guilabel:`Email templates`: select the email templates that can be used with this activity type. They are proposed as quick actions on the planned activity in the chatter."
+msgstr ":guilabel:`Plantillas de correo electrónico`: seleccione las plantillas de correo electrónico que se pueden utilizar con este tipo de actividad. Se proponen como acciones rápidas en la actividad planificada dentro del chatter."
 
 #: ../../content/applications/essentials/activities.rst:323
 msgid "Next Activity section"
@@ -364,6 +385,38 @@ msgstr "A un lado de este campo encontrará el campo :guilabel:`Días`, esta es 
 msgid "Lastly, using the drop-down menu, select whether the activity is scheduled or triggered either :guilabel:`after previous activity deadline` or :guilabel:`after completion date`."
 msgstr "Por último, con el menú desplegable seleccione si una actividad está programada o se activará :guilabel:`después de la fecha límite de la actividad anterior` o :guilabel:`después de la fecha de finalización`."
 
+#: ../../content/applications/essentials/activities.rst:362
+msgid "Activity plans"
+msgstr "Planes de actividades"
+
+#: ../../content/applications/essentials/activities.rst:364
+msgid "*Activity plans* are predefined sets of activities that can be scheduled on a record in one go, e.g., an onboarding checklist, or the standard follow-up steps of a new opportunity."
+msgstr "Los *planes de actividades* son conjuntos predefinidos de actividades que se pueden programar en un registro de una sola vez, por ejemplo, una lista de verificación de incorporación o los pasos de seguimiento estándar de una nueva oportunidad."
+
+#: ../../content/applications/essentials/activities.rst:367
+msgid "To manage activity plans, go to the :guilabel:`Configuration` menu of an app that supports them, e.g., :menuselection:`CRM --> Configuration --> Activity Plans`, :menuselection:`Sales --> Configuration --> Activity Plans`, or :menuselection:`Project --> Configuration --> Activity Plans`. With :ref:`developer mode <developer-mode>` activated, all plans are also available under :menuselection:`Settings --> Technical --> Activities --> Activity Plans`."
+msgstr "Para gestionar los planes de actividades, vaya al menú :guilabel:`Configuración` de una aplicación que los admita, por ejemplo, :menuselection:`CRM --> Configuración --> Planes de actividades`, :menuselection:`Ventas --> Configuración --> Planes de actividades` o :menuselection:`Proyecto --> Configuración --> Planes de actividades`. Con el :ref:`modo de desarrollador <developer-mode>` activado, todos los planes también están disponibles en :menuselection:`Ajustes --> Técnico --> Actividades --> Planes de actividades`."
+
+#: ../../content/applications/essentials/activities.rst:373
+msgid "Click :guilabel:`New`, enter the :guilabel:`Plan Name`, select the :guilabel:`Model` the plan applies to (if the field is displayed), then add one line per activity in the :guilabel:`Activities To Create` tab:"
+msgstr "Haga clic en :guilabel:`Nuevo`, introduzca el :guilabel:`Nombre del plan`, seleccione el :guilabel:`Modelo` al que se aplica el plan (si se muestra el campo) y, después, añada una línea por actividad en la pestaña :guilabel:`Actividades a crear`:"
+
+#: ../../content/applications/essentials/activities.rst:377
+msgid ":guilabel:`Activity Type` and :guilabel:`Summary`: the activity to create."
+msgstr ":guilabel:`Tipo de actividad` y :guilabel:`Resumen`: la actividad que se va a crear."
+
+#: ../../content/applications/essentials/activities.rst:378
+msgid ":guilabel:`Assignment`: :guilabel:`Ask at launch` to choose the responsible user when the plan is scheduled, or :guilabel:`Default user` to always assign the activity to the user selected in the :guilabel:`Assigned to` field."
+msgstr ":guilabel:`Asignación`: :guilabel:`Preguntar al iniciar` para elegir al usuario responsable cuando se programa el plan, o :guilabel:`Usuario predeterminado` para asignar siempre la actividad al usuario seleccionado en el campo :guilabel:`Asignado a`."
+
+#: ../../content/applications/essentials/activities.rst:381
+msgid ":guilabel:`Interval`, :guilabel:`Unit`, and :guilabel:`Trigger`: when the activity's deadline is set, relative to the plan date (:guilabel:`Before Plan Date` or :guilabel:`After Plan Date`)."
+msgstr ":guilabel:`Intervalo`, :guilabel:`Unidad` y :guilabel:`Activador`: cuándo se establece el plazo de la actividad en relación con la fecha del plan (:guilabel:`Antes de la fecha del plan` o :guilabel:`Después de la fecha del plan`)."
+
+#: ../../content/applications/essentials/activities.rst:384
+msgid "To launch a plan, open the :ref:`Schedule Activity form <activities/form>` on a record, select the plan in the :guilabel:`Plan` field, set the :guilabel:`Plan Date`, and click :guilabel:`Schedule`. A summary of the activities to be created is displayed in the form before scheduling."
+msgstr "Para iniciar un plan, abra el :ref:`formulario de programar actividad <activities/form>` en un registro, seleccione el plan en el campo :guilabel:`Plan`, establezca la :guilabel:`Fecha del plan` y haga clic en :guilabel:`Programar`. En el formulario se muestra un resumen de las actividades que se van a crear antes de programarlas."
+
 #: ../../content/applications/essentials/activities.rst:397
 msgid ":doc:`../productivity/discuss`"
 msgstr ":doc:`../productivity/discuss`"
@@ -375,6 +428,171 @@ msgstr ":doc:`../productivity/discuss/team_communication`"
 #: ../../content/applications/essentials/activities.rst:399
 msgid ":doc:`../sales/crm/optimize/utilize_activities`"
 msgstr ":doc:`../sales/crm/optimize/utilize_activities`"
+
+#: ../../content/applications/essentials/background_jobs.rst:3
+msgid "Background printing and export"
+msgstr "Impresión y exportación en segundo plano"
+
+#: ../../content/applications/essentials/background_jobs.rst:5
+msgid "Printing hundreds of invoices in one go, or exporting tens of thousands of lines, can take longer than a web page is allowed to wait: the browser then shows an error although the server is still working. To avoid this, large print and export requests are executed **in the background**: the user keeps working, and is notified when the file is ready to download."
+msgstr "Imprimir cientos de facturas de una sola vez o exportar decenas de miles de líneas puede tardar más de lo que una página web puede esperar: el navegador muestra entonces un error aunque el servidor siga trabajando. Para evitarlo, las solicitudes de impresión y exportación grandes se ejecutan **en segundo plano**: el usuario sigue trabajando y recibe una notificación cuando el archivo está listo para descargar."
+
+#: ../../content/applications/essentials/background_jobs.rst:10
+msgid "Two modules provide this behavior:"
+msgstr "Dos módulos ofrecen este comportamiento:"
+
+#: ../../content/applications/essentials/background_jobs.rst:12
+msgid "*Asynchronous Report Printing* (`report_async_print`), for PDF reports;"
+msgstr "*Impresión asíncrona de informes* (`report_async_print`), para informes en PDF;"
+
+#: ../../content/applications/essentials/background_jobs.rst:13
+msgid "*Asynchronous List Export* (`export_async`), for the exports of list views."
+msgstr "*Exportación asíncrona de listas* (`export_async`), para las exportaciones de vistas de lista."
+
+#: ../../content/applications/essentials/background_jobs.rst:15
+msgid "Both rely on the *Job Queue* module (`queue_job`) to execute the jobs."
+msgstr "Ambos dependen del módulo *Cola de trabajos* (`queue_job`) para ejecutar las tareas."
+
+#: ../../content/applications/essentials/background_jobs.rst:20
+msgid "Background printing"
+msgstr "Impresión en segundo plano"
+
+#: ../../content/applications/essentials/background_jobs.rst:22
+msgid "Select the records in a list view, and print a report from the :icon:`fa-print` :guilabel:`Print` menu, as usual. When the number of selected records reaches the :ref:`threshold <background-jobs/print-settings>` (20 by default), the report is not downloaded directly. Instead:"
+msgstr "Seleccione los registros en una vista de lista e imprima un informe desde el menú :icon:`fa-print` :guilabel:`Imprimir` como de costumbre. Cuando el número de registros seleccionados alcanza el :ref:`umbral <background-jobs/print-settings>` (20 de forma predeterminada), el informe no se descarga directamente. En su lugar:"
+
+#: ../../content/applications/essentials/background_jobs.rst:26
+msgid "a notification confirms that the documents are being prepared in the background;"
+msgstr "una notificación confirma que los documentos se están preparando en segundo plano;"
+
+#: ../../content/applications/essentials/background_jobs.rst:27
+msgid "once the PDF is ready, a sticky notification with a :guilabel:`Download` button is displayed, and a *Report ready* message with a link to the file is sent to the user's :doc:`inbox <../productivity/discuss>`. If the generation failed, the notification and the message contain the error instead."
+msgstr "una vez que el PDF está listo, se muestra una notificación persistente con un botón :guilabel:`Descargar`, y se envía un mensaje de *Informe listo* con un enlace al archivo a la :doc:`bandeja de entrada <../productivity/discuss>` del usuario. Si la generación falla, la notificación y el mensaje contienen el error en su lugar."
+
+#: ../../content/applications/essentials/background_jobs.rst:32
+msgid "The file can also be downloaded later from :menuselection:`Print Jobs --> My Print Jobs`, where each job shows the report, the model, the number of records, and its :guilabel:`Status` (:guilabel:`Queued`, :guilabel:`Processing`, :guilabel:`Done`, or :guilabel:`Failed`). Click :guilabel:`Download` on a done job to get the file."
+msgstr "El archivo también se puede descargar más tarde desde :menuselection:`Trabajos de impresión --> Mis trabajos de impresión`, donde cada trabajo muestra el informe, el modelo, el número de registros y su :guilabel:`Estado` (:guilabel:`En cola`, :guilabel:`Procesando`, :guilabel:`Hecho` o :guilabel:`Fallido`). Haga clic en :guilabel:`Descargar` en un trabajo hecho para obtener el archivo."
+
+#: ../../content/applications/essentials/background_jobs.rst:38
+msgid "Only PDF reports are concerned. Smaller selections, and other report types, are downloaded directly as before."
+msgstr "Esto solo afecta a los informes en PDF. Las selecciones más pequeñas y otros tipos de informes se siguen descargando directamente como antes."
+
+#: ../../content/applications/essentials/background_jobs.rst:40
+msgid "The report is generated with the access rights of the user who requested it."
+msgstr "El informe se genera con los derechos de acceso del usuario que lo solicitó."
+
+#: ../../content/applications/essentials/background_jobs.rst:41
+msgid "Users only see their own jobs; administrators (:guilabel:`Administration: Settings`) see the jobs of all users."
+msgstr "Los usuarios solo ven sus propios trabajos; los administradores (:guilabel:`Administración: Ajustes`) ven los trabajos de todos los usuarios."
+
+#: ../../content/applications/essentials/background_jobs.rst:43
+msgid "Jobs and their files are deleted automatically after seven days. Download the file again, or print again, if needed later."
+msgstr "Los trabajos y sus archivos se eliminan automáticamente después de siete días. Descargue el archivo de nuevo o vuelva a imprimir si lo necesita más tarde."
+
+#: ../../content/applications/essentials/background_jobs.rst:57
+#: ../../content/applications/essentials/background_jobs.rst:110
+msgid "Configuration"
+msgstr "Configuración"
+
+#: ../../content/applications/essentials/background_jobs.rst:59
+msgid "Go to :menuselection:`Settings --> General Settings`, and scroll down to the :guilabel:`Background Printing` section. In :guilabel:`Bulk print threshold`, enter the number of records from which printing runs in the background. Enter `0` to disable background printing."
+msgstr "Vaya a :menuselection:`Ajustes --> Ajustes generales` y desplácese hasta la sección :guilabel:`Impresión en segundo plano`. En :guilabel:`Umbral de impresión masiva`, introduzca el número de registros a partir del cual la impresión se ejecuta en segundo plano. Introduzca `0` para desactivar la impresión en segundo plano."
+
+#: ../../content/applications/essentials/background_jobs.rst:63
+msgid "The threshold can be overridden report by report: in :ref:`developer mode <developer-mode>`, go to :menuselection:`Settings --> Technical --> Actions --> Reports`, open the report, and set the :guilabel:`Async Print Threshold` field:"
+msgstr "El umbral se puede anular informe por informe: en :ref:`modo de desarrollador <developer-mode>`, vaya a :menuselection:`Ajustes --> Técnico --> Acciones --> Informes`, abra el informe y establezca el campo :guilabel:`Umbral de impresión asíncrona`:"
+
+#: ../../content/applications/essentials/background_jobs.rst:67
+msgid "`0`: use the global threshold;"
+msgstr "`0`: utiliza el umbral global;"
+
+#: ../../content/applications/essentials/background_jobs.rst:68
+msgid "a positive number: use this threshold for this report, e.g., a lower one for a report that is slow to generate;"
+msgstr "un número positivo: utiliza este umbral para este informe, por ejemplo, uno más bajo para un informe que tarda en generarse;"
+
+#: ../../content/applications/essentials/background_jobs.rst:70
+msgid "`-1`: never print this report in the background."
+msgstr "`-1`: nunca imprime este informe en segundo plano."
+
+#: ../../content/applications/essentials/background_jobs.rst:73
+msgid "The global threshold is read by the browser when the page is loaded. After changing it, the users have to reload the page for the new value to be taken into account."
+msgstr "El navegador lee el umbral global al cargar la página. Después de cambiarlo, los usuarios deben recargar la página para que se tenga en cuenta el nuevo valor."
+
+#: ../../content/applications/essentials/background_jobs.rst:79
+msgid "Background export"
+msgstr "Exportación en segundo plano"
+
+#: ../../content/applications/essentials/background_jobs.rst:81
+msgid ":ref:`Export <essentials/export_import_data/export-data>` the records of a list view as usual: select the records (or all the records of the search), click :menuselection:`Action --> Export`, choose the fields and the format, and click :guilabel:`Export`. When the number of records reaches the :ref:`threshold <background-jobs/export-settings>` (2,000 by default), the export runs in the background:"
+msgstr ":ref:`Exporte <essentials/export_import_data/export-data>` los registros de una vista de lista como de costumbre: seleccione los registros (o todos los registros de la búsqueda), haga clic en :menuselection:`Acción --> Exportar`, elija los campos y el formato, y haga clic en :guilabel:`Exportar`. Cuando el número de registros alcanza el :ref:`umbral <background-jobs/export-settings>` (2000 de forma predeterminada), la exportación se ejecuta en segundo plano:"
+
+#: ../../content/applications/essentials/background_jobs.rst:86
+msgid "a notification confirms that the export is being prepared;"
+msgstr "una notificación confirma que la exportación se está preparando;"
+
+#: ../../content/applications/essentials/background_jobs.rst:87
+msgid "the records are exported in successive batches. When the file is complete, a sticky notification with a :guilabel:`Download` button is displayed, and an *Export ready* message with a link to the file is sent to the user's inbox."
+msgstr "los registros se exportan en lotes sucesivos. Cuando el archivo está completo, se muestra una notificación persistente con un botón :guilabel:`Descargar`, y se envía un mensaje de *Exportación lista* con un enlace al archivo a la bandeja de entrada del usuario."
+
+#: ../../content/applications/essentials/background_jobs.rst:91
+msgid "The progress of an export can be followed in :menuselection:`Export Jobs --> My Export Jobs`: the :guilabel:`Progress Offset` column shows how many of the :guilabel:`Records` have been exported so far. Click :guilabel:`Download` on a done job to get the file."
+msgstr "El progreso de una exportación se puede seguir en :menuselection:`Tareas de exportación --> Mis trabajos de exportación`: la columna :guilabel:`Desplazamiento de progreso` muestra cuántos :guilabel:`Registros` se han exportado hasta el momento. Haga clic en :guilabel:`Descargar` en un trabajo hecho para obtener el archivo."
+
+#: ../../content/applications/essentials/background_jobs.rst:96
+msgid "Both the XLSX and the CSV formats are supported, as well as the :guilabel:`I want to update data (import-compatible export)` option."
+msgstr "Se admiten tanto el formato XLSX como el CSV, así como la opción :guilabel:`Quiero actualizar datos (exportación compatible con la importación)`."
+
+#: ../../content/applications/essentials/background_jobs.rst:98
+msgid "The export of a **grouped** list always runs directly, whatever the number of records, unless the import-compatible option is ticked."
+msgstr "La exportación de una lista **agrupada** siempre se ejecuta directamente, sea cual sea el número de registros, a menos que se marque la opción compatible con la importación."
+
+#: ../../content/applications/essentials/background_jobs.rst:100
+msgid "The visibility of the jobs and their automatic deletion after seven days follow the same rules as for the print jobs."
+msgstr "La visibilidad de los trabajos y su eliminación automática después de siete días siguen las mismas reglas que los trabajos de impresión."
+
+#: ../../content/applications/essentials/background_jobs.rst:103
+msgid "If the server restarts while a large export is running, the temporary file of the export may be lost. The job then fails with the message *The partial export file was lost (the server restarted during the export). Start the export again.*: start the export again."
+msgstr "Si el servidor se reinicia mientras se ejecuta una exportación grande, el archivo temporal de la exportación puede perderse. La tarea falla entonces con el mensaje *The partial export file was lost (the server restarted during the export). Start the export again.*: inicie la exportación de nuevo."
+
+#: ../../content/applications/essentials/background_jobs.rst:112
+msgid "Go to :menuselection:`Settings --> General Settings`, and scroll down to the :guilabel:`Background Export` section:"
+msgstr "Vaya a :menuselection:`Ajustes --> Ajustes generales` y desplácese hasta la sección :guilabel:`Exportación en segundo plano`:"
+
+#: ../../content/applications/essentials/background_jobs.rst:115
+msgid ":guilabel:`Bulk export threshold`: the number of records from which an export runs in the background (2,000 by default). Enter `0` to disable background export;"
+msgstr ":guilabel:`Umbral de exportación masiva`: el número de registros a partir del cual una exportación se ejecuta en segundo plano (2000 de forma predeterminada). Introduzca `0` para desactivar la exportación en segundo plano;"
+
+#: ../../content/applications/essentials/background_jobs.rst:117
+msgid ":guilabel:`Chunk batch size`: the number of records processed per batch (200 by default). Lower it if exports containing heavy computed columns, such as price list prices, fail or take too long."
+msgstr ":guilabel:`Tamaño de lote`: el número de registros procesados por lote (200 de forma predeterminada). Redúzcalo si las exportaciones que contienen columnas calculadas pesadas, como los precios de las tarifas, fallan o tardan demasiado."
+
+#: ../../content/applications/essentials/background_jobs.rst:120
+msgid "As for printing, the users have to reload the page after a change of the threshold."
+msgstr "Al igual que con la impresión, los usuarios deben recargar la página después de cambiar el umbral."
+
+#: ../../content/applications/essentials/background_jobs.rst:125
+msgid "Job queue"
+msgstr "Cola de trabajos"
+
+#: ../../content/applications/essentials/background_jobs.rst:127
+msgid "Background jobs are executed by the *Job Queue* module (`queue_job`), a technical module that is also used by other features to defer long operations."
+msgstr "Los trabajos en segundo plano se ejecutan mediante el módulo *Cola de trabajos* (`queue_job`), un módulo técnico que también utilizan otras funciones para aplazar operaciones largas."
+
+#: ../../content/applications/essentials/background_jobs.rst:130
+msgid "Users who belong to the :guilabel:`Job Queue Manager` group have access to the :menuselection:`Job Queue --> Queue --> Jobs` menu, which lists all the jobs of the database with their state, their execution time, and, for a failed job, the error. From a job, the :guilabel:`Requeue Job`, :guilabel:`Set to 'Done'`, and :guilabel:`Cancel job` buttons allow to run a failed job again, or to discard it."
+msgstr "Los usuarios que pertenecen al grupo :guilabel:`Gestor de la cola de trabajos` tienen acceso al menú :menuselection:`Cola de trabajos --> Cola --> Trabajos`, que enumera todos los trabajos de la base de datos con su estado, su tiempo de ejecución y, en el caso de un trabajo fallido, el error. Desde un trabajo, los botones :guilabel:`Volver a poner el trabajo en la cola`, :guilabel:`Marcar como 'Hecho'` y :guilabel:`Cancelar trabajo` permiten volver a ejecutar un trabajo fallido o descartarlo."
+
+#: ../../content/applications/essentials/background_jobs.rst:137
+msgid "The jobs are only executed if the job runner is enabled in the configuration of the server. If the print or export jobs stay in the :guilabel:`Queued` status, contact your system administrator or your hosting provider."
+msgstr "Los trabajos solo se ejecutan si el ejecutor de trabajos está habilitado en la configuración del servidor. Si los trabajos de impresión o exportación permanecen en el estado :guilabel:`En cola`, póngase en contacto con su administrador de sistemas o su proveedor de alojamiento."
+
+#: ../../content/applications/essentials/background_jobs.rst:142
+msgid ":doc:`export_import_data`"
+msgstr ":doc:`export_import_data`"
+
+#: ../../content/applications/essentials/background_jobs.rst:143
+msgid ":doc:`reporting`"
+msgstr ":doc:`reporting`"
 
 #: ../../content/applications/essentials/contacts.rst:5
 msgid "Contacts"
@@ -420,6 +638,10 @@ msgstr "Dirección"
 msgid "Next, enter the :guilabel:`Address` of the :guilabel:`Company` or :guilabel:`Individual`."
 msgstr "Después, ingrese la :guilabel:`dirección` de la :guilabel:`empresa` o :guilabel:`individual`."
 
+#: ../../content/applications/essentials/contacts.rst:40
+msgid "If the :guilabel:`Individual` option is chosen, then the *type of address* can be chosen from a drop-down menu. Options for this drop-down menu include: :guilabel:`Contact`, :guilabel:`Invoice Address`, :guilabel:`Delivery Address`, and :guilabel:`Other Address`."
+msgstr "Si se elige la opción :guilabel:`Individual`, se puede elegir el *tipo de dirección* en un menú desplegable. Las opciones de este menú desplegable incluyen: :guilabel:`Contacto`, :guilabel:`Dirección de factura`, :guilabel:`Dirección de entrega` y :guilabel:`Otra dirección`."
+
 #: ../../content/applications/essentials/contacts.rst:45
 msgid "Additional fields"
 msgstr "Campos adicionales"
@@ -436,6 +658,14 @@ msgstr ":guilabel:`RFC`: RFC, CUIT, NIT, RUT, TIN, RUC, CIF, NIF, etc."
 msgid ":guilabel:`Job Position`: list the job position of the :guilabel:`Individual` (only available on :guilabel:`Individual`)."
 msgstr ":guilabel:`Puesto de trabajo`: el puesto de trabajo del :guilabel:`Individual` (solo disponible en :guilabel:`Individual`)."
 
+#: ../../content/applications/essentials/contacts.rst:52
+msgid ":guilabel:`Phone`: list phone number (with country code). Make a call or send an SMS by hovering over the field on the saved form, and clicking the desired option."
+msgstr ":guilabel:`Teléfono`: número de teléfono de la lista (con código de país). Realice una llamada o envíe un SMS colocando el cursor sobre el campo en el formulario guardado y haciendo clic en la opción deseada."
+
+#: ../../content/applications/essentials/contacts.rst:54
+msgid ":guilabel:`Mobile`: list mobile phone number (with country code). Make a call or send an SMS by hovering over the field on the saved form, and clicking on the desired option."
+msgstr ":guilabel:`Móvil`: número de teléfono móvil de la lista (con código de país). Realice una llamada o envíe un SMS colocando el cursor sobre el campo en el formulario guardado y haciendo clic en la opción deseada."
+
 #: ../../content/applications/essentials/contacts.rst:56
 msgid ":guilabel:`Email`: enter the email address with the domain."
 msgstr ":guilabel:`Correo electrónico`: ingrese el correo electrónico con el dominio."
@@ -451,6 +681,30 @@ msgstr ":guilabel:`Título`: seleccione :guilabel:`Doctor`, :guilabel:`Sra.`, :g
 #: ../../content/applications/essentials/contacts.rst:60
 msgid ":guilabel:`Tags`: enter preconfigured tags by typing them in the field, or clicking the drop-down menu, and selecting one. To create a new one, type the new tag in the field, and click :guilabel:`Create` from the resulting drop-down menu."
 msgstr ":guilabel:`Etiquetas`: para agregar etiquetas configuradas empiece a escribir en el campo, o haga clic en el menú desplegable y seleccione una de las opciones. Para crear una etiqueta nueva comience a escribir en el campo y haga clic en :guilabel:`Crear` en el menú desplegable que aparecerá."
+
+#: ../../content/applications/essentials/contacts.rst:67
+msgid "Customer and supplier"
+msgstr "Cliente y proveedor"
+
+#: ../../content/applications/essentials/contacts.rst:69
+msgid "Below the name, the :guilabel:`Customer` and :guilabel:`Supplier` checkboxes state the role of the contact. They are filled in on purpose, they are not deduced from the documents of the contact:"
+msgstr "Debajo del nombre, las casillas :guilabel:`Cliente` y :guilabel:`Proveedor` indican el papel del contacto. Se rellenan a propósito, no se deducen de los documentos del contacto:"
+
+#: ../../content/applications/essentials/contacts.rst:72
+msgid "the :guilabel:`Customers` and :guilabel:`Suppliers` filters of the contact list return the contacts with the corresponding checkbox ticked;"
+msgstr "los filtros :guilabel:`Clientes` y :guilabel:`Proveedores` de la lista de contactos devuelven los contactos con la casilla correspondiente marcada;"
+
+#: ../../content/applications/essentials/contacts.rst:74
+msgid "the :guilabel:`Sales` and :guilabel:`Purchase` groups of the :ref:`Sales & Purchase tab <essentials/contacts/sales-section>` are only displayed while the matching checkbox is ticked. Otherwise, the form states that the contact is not marked as a customer (or a supplier), so the values cannot be managed."
+msgstr "los grupos :guilabel:`Ventas` y :guilabel:`Compra` de la :ref:`pestaña Ventas y compras <essentials/contacts/sales-section>` solo se muestran mientras la casilla correspondiente esté marcada. En caso contrario, el formulario indica que el contacto no está marcado como cliente (o como proveedor), por lo que los valores no se pueden gestionar."
+
+#: ../../content/applications/essentials/contacts.rst:79
+msgid "The checkboxes do not block anything: a contact that is not marked as a customer can still be used on a quotation or an invoice, for instance."
+msgstr "Las casillas no bloquean nada: un contacto que no está marcado como cliente se puede usar igualmente en un presupuesto o una factura, por ejemplo."
+
+#: ../../content/applications/essentials/contacts.rst:83
+msgid ":doc:`../sales/crm/optimize/contact_data`"
+msgstr ":doc:`../sales/crm/optimize/contact_data`"
 
 #: ../../content/applications/essentials/contacts.rst:86
 msgid "Contacts & Addresses tab"
@@ -548,13 +802,33 @@ msgstr "En el encabezado :guilabel:`Punto de venta` ingrese el :guilabel:`Códig
 msgid "Purchase section"
 msgstr "Sección de compra"
 
+#: ../../content/applications/essentials/contacts.rst:174
+msgid "Specify the :guilabel:`Payment Terms` and a preferred :guilabel:`Payment Method` here. A :guilabel:`Receipt Reminder` can be set here, as well."
+msgstr "Especifique aquí las :guilabel:`Condiciones de pago` y un :guilabel:`Método de pago` preferido. Aquí también se puede establecer un :guilabel:`Recordatorio de recibo`."
+
 #: ../../content/applications/essentials/contacts.rst:178
 msgid "Misc section"
 msgstr "Sección varios"
 
+#: ../../content/applications/essentials/contacts.rst:180
+msgid "Under the :guilabel:`Misc.` heading, use :guilabel:`Reference` field to add any additional information for this contact (the reference is also shown in square brackets on the kanban cards, and it can be displayed as an optional column of the list). If this contact should only be accessible for one company in a multi-company database, select it from the :guilabel:`Company` field drop-down list. Use the :guilabel:`Website` drop-down menu to restrict the publishing of this contact to one website (if working on a database with multiple websites). Select one or more :guilabel:`Website Tags` to assist in filtering published customers on the `/customers` website page. Select an :guilabel:`Industry` for this contact from the drop-down menu."
+msgstr "En el encabezado :guilabel:`Varios`, utilice el campo :guilabel:`Referencia` para añadir información adicional sobre este contacto (la referencia también se muestra entre corchetes en las tarjetas kanban y se puede mostrar como columna opcional de la lista). Si este contacto solo debe ser accesible para una empresa en una base de datos multiempresa, selecciónela en la lista desplegable del campo :guilabel:`Empresa`. Utilice el menú desplegable :guilabel:`Sitio web` para restringir la publicación de este contacto a un sitio web (si trabaja en una base de datos con varios sitios web). Seleccione una o más :guilabel:`Etiquetas de sitio web` para ayudar a filtrar los clientes publicados en la página del sitio web `/customers`. Seleccione un :guilabel:`Sector` para este contacto en el menú desplegable."
+
 #: ../../content/applications/essentials/contacts.rst:190
 msgid "Accounting tab"
 msgstr "Pestaña de contabilidad"
+
+#: ../../content/applications/essentials/contacts.rst:192
+msgid "The :guilabel:`Accounting` tab (:guilabel:`Invoicing` tab for users without accounting rights) appears when the *Invoicing* or *Accounting* application is installed. Here, a user can add any related :guilabel:`Bank Accounts`, or set the default :guilabel:`Account Receivable` and :guilabel:`Account Payable` of the contact."
+msgstr "La pestaña :guilabel:`Contabilidad` (pestaña :guilabel:`Facturación` para los usuarios sin derechos de contabilidad) aparece cuando la aplicación *Facturación* o *Contabilidad* está instalada. Aquí, un usuario puede añadir las :guilabel:`Cuentas bancarias` relacionadas o establecer la :guilabel:`Cuenta por cobrar` y la :guilabel:`Cuenta por pagar` predeterminadas del contacto."
+
+#: ../../content/applications/essentials/contacts.rst:198
+msgid "Business Info tab"
+msgstr "Pestaña Información de la empresa"
+
+#: ../../content/applications/essentials/contacts.rst:200
+msgid "The :guilabel:`Business Info` tab holds the background of a company: the :guilabel:`Company Profile` (:guilabel:`Year of Foundation`, :guilabel:`Number of Employees`, :guilabel:`Risk Rating`) and the :guilabel:`Financials` (:guilabel:`Yearly Revenue`, :guilabel:`Registered Capital`). See :doc:`../sales/crm/optimize/contact_data`."
+msgstr "La pestaña :guilabel:`Información de la empresa` contiene los datos de contexto de una empresa: el :guilabel:`Perfil de la empresa` (:guilabel:`Año de fundación`, :guilabel:`Número de empleados`, :guilabel:`Calificación de riesgo`) y las :guilabel:`Finanzas` (:guilabel:`Ingresos anuales`, :guilabel:`Capital social`). Véase :doc:`../sales/crm/optimize/contact_data`."
 
 #: ../../content/applications/essentials/contacts.rst:206
 msgid "Internal Notes tab"
@@ -620,6 +894,14 @@ msgstr "Por ejemplo, está el botón inteligente :guilabel:`Oportunidades`, dond
 msgid "If the corresponding applications are installed, their related smart buttons appear automatically on a contact form."
 msgstr "Si tiene las aplicaciones correspondientes instaladas, sus botones inteligentes relacionados aparecerán de forma automática en el formulario de contacto."
 
+#: ../../content/applications/essentials/contacts.rst:261
+msgid "A user can see any :guilabel:`Meetings`, :guilabel:`Sales`, :guilabel:`POS Orders`, project :guilabel:`Tasks`, and the :guilabel:`More` smart button reveals additional options, via a drop-down menu. A user can even quickly access :guilabel:`Purchases`, :guilabel:`On-time Rate` for deliveries, :guilabel:`Invoiced` information, and :guilabel:`Vendor Bills` connected to this contact."
+msgstr "Un usuario puede ver cualquier :guilabel:`Reunión`, :guilabel:`Venta`, :guilabel:`Orden de PdV`, :guilabel:`Tarea` de proyecto, y el botón inteligente :guilabel:`Más` revela opciones adicionales mediante un menú desplegable. Un usuario incluso puede acceder rápidamente a :guilabel:`Compras`, la :guilabel:`Tasa de puntualidad` de las entregas, la información :guilabel:`Facturado` y las :guilabel:`Facturas de proveedor` relacionadas con este contacto."
+
+#: ../../content/applications/essentials/contacts.rst:267
+msgid "Deliveries and loyalty cards are *also* linked to smart buttons, like this, should there be any outstanding/on-file for this contact."
+msgstr "Las entregas y las tarjetas de fidelización *también* están vinculadas a botones inteligentes de este tipo, en caso de que haya alguna pendiente o registrada para este contacto."
+
 #: ../../content/applications/essentials/contacts.rst:270
 msgid "If the contact is a partner, the user can visit their partner page on the Odoo-built website by clicking the :guilabel:`Go to Website` smart button."
 msgstr "El usuario puede visitar la página del contacto en el sitio web creado con Odoo si hace clic en el botón inteligente :guilabel:`Ir a sitio web`."
@@ -643,6 +925,14 @@ msgstr "Cuando haya archivado el contacto se agregará un listón en la parte su
 #: ../../content/applications/essentials/contacts.rst:286
 msgid "A contact can be *unarchived*, if the user decides to work with them again. To do that, just click the :icon:`fa-cog` :guilabel:`Action` menu again at the top of the archived contact form, and click :guilabel:`Unarchive`. Upon doing so, the :guilabel:`Archived` banner is removed, and the contact is restored."
 msgstr "Para *desarchivar* un contacto solo haga clic en el menú de :icon:`fa-cog` :guilabel:`acción` otra vez en la parte superior del contacto afirmado y haga clic en :guilabel:`Desarchivar`. El listón que tenía antes se quitará y el contacto estará restaurado."
+
+#: ../../content/applications/essentials/contacts.rst:292
+msgid "Map view"
+msgstr "Vista de mapa"
+
+#: ../../content/applications/essentials/contacts.rst:294
+msgid "The contacts can be displayed on a map: click the :icon:`fa-map-marker` (:guilabel:`Map`) icon of the view switcher, next to the kanban, list and activity views. Each contact with known coordinates is pinned at its address; the contacts without coordinates are counted in the side panel, and the :guilabel:`Geolocate addresses` button computes them. See :doc:`../general/map_view`."
+msgstr "Los contactos se pueden mostrar en un mapa: haga clic en el icono :icon:`fa-map-marker` (:guilabel:`Mapa`) del selector de vistas, junto a las vistas kanban, lista y actividad. Cada contacto con coordenadas conocidas se marca en su dirección; los contactos sin coordenadas se cuentan en el panel lateral y el botón :guilabel:`Geolocalizar direcciones` las calcula. Consulte :doc:`../general/map_view`."
 
 #: ../../content/applications/essentials/contacts.rst:300
 msgid ":doc:`Add different addresses in CRM <../sales/sales/sales_quotations/different_addresses>`"
@@ -760,13 +1050,53 @@ msgstr "Es posible que los usuarios obtengan un error de 'tiempo de espera agota
 msgid "Export data from Odoo"
 msgstr "Exportar datos desde Odoo"
 
+#: ../../content/applications/essentials/export_import_data.rst:18
+msgid "When working with a database, it is sometimes necessary to export data in a distinct file. Doing so can aid in reporting on activities, although, Odoo provides a precise reporting tool with each available application."
+msgstr "Al trabajar con una base de datos, a veces es necesario exportar datos en un archivo aparte. Hacerlo puede ayudar a generar informes sobre las actividades, aunque Odoo proporciona una herramienta de informes precisa en cada aplicación disponible."
+
+#: ../../content/applications/essentials/export_import_data.rst:22
+msgid "With Odoo, the values can be exported from any field in any record. To do so, activate the list view :icon:`fa-list` :guilabel:`(List)` icon, on the items that need to be exported, and then select the records that should be exported. To select a record, tick the checkbox next to the corresponding record. Finally, click the :guilabel:`Action` button, and select :icon:`fa-upload` :guilabel:`Export`."
+msgstr "Con Odoo, los valores se pueden exportar desde cualquier campo de cualquier registro. Para ello, active el icono de vista de lista :icon:`fa-list` :guilabel:`(Lista)` en los elementos que necesita exportar y, después, seleccione los registros que desea exportar. Para seleccionar un registro, marque la casilla junto al registro correspondiente. Por último, haga clic en el botón :guilabel:`Acción` y seleccione :icon:`fa-upload` :guilabel:`Exportar`."
+
+#: ../../content/applications/essentials/export_import_data.rst:36
+msgid "When clicking on :icon:`fa-upload` :guilabel:`Export`, a :guilabel:`Export Data` pop-over window appears, with several options for the data to export:"
+msgstr "Al hacer clic en :icon:`fa-upload` :guilabel:`Exportar`, aparece una ventana emergente :guilabel:`Exportar datos` con varias opciones para los datos que se van a exportar:"
+
+#: ../../content/applications/essentials/export_import_data.rst:46
+msgid "With the :guilabel:`I want to update data (import-compatable export)` option ticked, the system only shows the fields that can be imported. This is helpful in the case where the :ref:`existing records need to be updated <essentials/update-data>`. This works like a filter. Leaving the box unticked, gives many more field options because it shows all the fields, not only the ones that can be imported."
+msgstr "Con la opción :guilabel:`Quiero actualizar datos (exportación compatible con la importación)` marcada, el sistema solo muestra los campos que se pueden importar. Esto es útil en el caso de que :ref:`los registros existentes deban actualizarse <essentials/update-data>`. Esto funciona como un filtro. Si deja la casilla sin marcar, obtiene muchas más opciones de campos porque se muestran todos los campos, no solo los que se pueden importar."
+
 #: ../../content/applications/essentials/export_import_data.rst:51
 msgid "When exporting, there is the option to export in two formats: `.csv` and `.xls`. With `.csv`, items are separated by a comma, while `.xls` holds information about all the worksheets in a file, including both content and formatting."
 msgstr "Al exportar puede elegir dos formatos: `.csv` y `.xls`. Con `.csv`, los elementos se separan con una coma, mientras que `.xls` almacena información sobre todas las hojas de trabajo en un archivo e incluye tanto el contenido como el formato."
 
+#: ../../content/applications/essentials/export_import_data.rst:54
+msgid "These are the items that can be exported. Use the :icon:`fa-chevron-right` :guilabel:`(Show sub-fields)` icon to display more sub-field options. Use the :guilabel:`Search` bar to find specific fields. To use the :guilabel:`Search` option more efficiently, click on all the :icon:`fa-chevron-right` :guilabel:`(Show sub-fields)` icon to display all fields."
+msgstr "Estos son los elementos que se pueden exportar. Utilice el icono :icon:`fa-chevron-right` :guilabel:`(Mostrar subcampos)` para mostrar más opciones de subcampos. Utilice la barra de :guilabel:`Búsqueda` para encontrar campos específicos. Para usar la opción :guilabel:`Búsqueda` de forma más eficiente, haga clic en todos los iconos :icon:`fa-chevron-right` :guilabel:`(Mostrar subcampos)` para mostrar todos los campos."
+
+#: ../../content/applications/essentials/export_import_data.rst:58
+msgid "The :icon:`fa-plus` :guilabel:`(Select field)` icon button is present to add fields to the :guilabel:`Fields to export` list."
+msgstr "El botón con el icono :icon:`fa-plus` :guilabel:`(Seleccionar campo)` está disponible para añadir campos a la lista :guilabel:`Campos a exportar`."
+
+#: ../../content/applications/essentials/export_import_data.rst:60
+msgid "The :icon:`fa-sort` :guilabel:`(Sort)` icon to the left of the selected fields can be used to move the fields up and down, to change the order in which they are displayed in the exported file. Drag-and-drop using the :icon:`fa-sort` :guilabel:`(Sort)` icon."
+msgstr "El icono :icon:`fa-sort` :guilabel:`(Ordenar)` situado a la izquierda de los campos seleccionados se puede usar para mover los campos hacia arriba y hacia abajo, cambiando así el orden en que se muestran en el archivo exportado. Arrastre y suelte usando el icono :icon:`fa-sort` :guilabel:`(Ordenar)`."
+
+#: ../../content/applications/essentials/export_import_data.rst:63
+msgid "The :icon:`fa-trash` :guilabel:`(Remove field)` icon is used to remove fields. Click the :icon:`fa-trash` :guilabel:`(Remove field)` icon to remove the field."
+msgstr "El icono :icon:`fa-trash` :guilabel:`(Eliminar campo)` se utiliza para eliminar campos. Haga clic en el icono :icon:`fa-trash` :guilabel:`(Eliminar campo)` para eliminar el campo."
+
+#: ../../content/applications/essentials/export_import_data.rst:65
+msgid "For recurring reports, it is helpful to save export presets. Select all the needed fields, and click on the template drop-down menu. Once there, click on :guilabel:`New template`, and give a unique name to the export template. Click the :icon:`fa-floppy-o` :guilabel:`(floppy drive)` icon to save the configuration. The next time the same list needs to be exported, select the related template that was previously saved from the drop-down menu."
+msgstr "Para informes recurrentes, resulta útil guardar plantillas de exportación predefinidas. Seleccione todos los campos necesarios y haga clic en el menú desplegable de plantillas. Una vez allí, haga clic en :guilabel:`Nueva plantilla` y asigne un nombre único a la plantilla de exportación. Haga clic en el icono :icon:`fa-floppy-o` :guilabel:`(disquete)` para guardar la configuración. La próxima vez que se necesite exportar la misma lista, seleccione la plantilla relacionada previamente guardada en el menú desplegable."
+
 #: ../../content/applications/essentials/export_import_data.rst:72
 msgid "It is helpful to know the field's external identifier. For example, :guilabel:`Related Company` in the export user interface is equal to *parent_id* (external identifier). This is helpful because then, the only data exported is what should be modified and re-imported."
 msgstr "Es útil saber el identificador externo del campo. Por ejemplo, :guilabel:`Empresa relacionada` en la interfaz de exportación del usuario es igual que el identificador externo *parent_id*. Esto es útil porque así los únicos datos exportados serán los que se deban modificar y volver a importar."
+
+#: ../../content/applications/essentials/export_import_data.rst:77
+msgid "With the *Asynchronous List Export* module (`export_async`), large exports (2,000 records or more by default) are prepared in the background, and a notification with a download link is sent when the file is ready. See :ref:`background-jobs/export`."
+msgstr "Con el módulo *Exportación asíncrona de listas* (`export_async`), las exportaciones grandes (2000 registros o más de forma predeterminada) se preparan en segundo plano y se envía una notificación con un enlace de descarga cuando el archivo está listo. Consulte :ref:`background-jobs/export`."
 
 #: ../../content/applications/essentials/export_import_data.rst:84
 msgid "Import data into Odoo"
@@ -799,6 +1129,18 @@ msgstr "Empezar"
 #: ../../content/applications/essentials/export_import_data.rst:117
 msgid "Data can be imported on any Odoo business object using either Excel (`.xlsx`) or :abbr:`CSV (Comma-separated Values)` (`.csv`) formats. This includes: contacts, products, bank statements, journal entries, and orders."
 msgstr "Los datos pueden ser importados en cualquier objeto empresarial de Odoo usando formatos Excel (`.xlsx`) o :abbr:`CSV (Comma-separated Values)` (`.csv`). Esto incluye: contactos, productos, extractos bancarios, asientos y pedidos."
+
+#: ../../content/applications/essentials/export_import_data.rst:121
+msgid "Open the view of the object to which the data should be imported/populated, click on :icon:`fa-cog` :guilabel:`(Action)` icon, and in the drop-down menu select :icon:`fa-upload` :guilabel:`(Import records)`."
+msgstr "Abra la vista del objeto en el que se deben importar o completar los datos, haga clic en el icono :icon:`fa-cog` :guilabel:`(Acción)` y, en el menú desplegable, seleccione :icon:`fa-upload` :guilabel:`(Importar registros)`."
+
+#: ../../content/applications/essentials/export_import_data.rst:132
+msgid "Click :icon:`fa-upload`:guilabel:`Import Template for Customers` at the center of the page to download a :ref:`template <essentials/export_import_data/adapt-a-template>` and populate it with the company's own data. Such templates can be imported in one click since the data mapping is already preconfigured."
+msgstr "Haga clic en :icon:`fa-upload`:guilabel:`Plantilla de importación para clientes` en el centro de la página para descargar una :ref:`plantilla <essentials/export_import_data/adapt-a-template>` y completarla con los datos propios de la empresa. Estas plantillas se pueden importar con un solo clic, ya que la asignación de datos ya está preconfigurada."
+
+#: ../../content/applications/essentials/export_import_data.rst:137
+msgid "To upload the downloaded template or an existing file, follow the next steps:"
+msgstr "Para cargar la plantilla descargada o un archivo existente, siga estos pasos:"
 
 #: ../../content/applications/essentials/export_import_data.rst:139
 msgid "Click :guilabel:`Upload Data File` and select the desired file."
@@ -860,9 +1202,17 @@ msgstr "Al agregar una nueva columna, es posible que Odoo no pueda mapearla auto
 msgid "Then, use this field's label in the import file to ensure future imports are successful."
 msgstr "Después, use la etiqueta de este campo para asegurar que las importaciones futuras serán exitosas."
 
+#: ../../content/applications/essentials/export_import_data.rst:189
+msgid "Another useful way to find out the proper column names to import is to export a sample file using the fields to be imported. This way, if there is not a sample import template, the names are accurate."
+msgstr "Otra forma útil de averiguar los nombres de columna correctos para la importación es exportar un archivo de muestra utilizando los campos que se van a importar. De esta manera, si no hay una plantilla de importación de muestra, los nombres serán precisos."
+
 #: ../../content/applications/essentials/export_import_data.rst:197
 msgid "Import from another application"
 msgstr "Importar desde otra aplicación"
+
+#: ../../content/applications/essentials/export_import_data.rst:199
+msgid "The :guilabel:`External ID` (ID) is a unique identifier for a line item. It is possible to use an :guilabel:`External ID` (ID) from previous software to facilitate the transition to Odoo."
+msgstr "El :guilabel:`ID externo` (ID) es un identificador único para una línea de detalle. Es posible utilizar un :guilabel:`ID externo` (ID) de un software anterior para facilitar la transición a Odoo."
 
 #: ../../content/applications/essentials/export_import_data.rst:202
 msgid "Setting an ID is not mandatory when importing, but it helps in many cases:"
@@ -923,6 +1273,10 @@ msgstr "Al importar un archivo :abbr:`CSV (Comma-separated Values)` file, Odoo l
 #: ../../content/applications/essentials/export_import_data.rst:252
 msgid "To view which date format Odoo has found from the file, check the :guilabel:`Date Format` that is shown when clicking on options under the file selector. If this format is incorrect, change it to the preferred format using *ISO 8601* to define the format."
 msgstr "Para ver qué formato de fecha encontró Odoo en el archivo, puede revisar el :guilabel:`formato de fecha` que aparece al hacer clic en las opciones en el selector de archivos. Si este formato no es correcto, puede cambiarlo usando la *ISO 8601* para definir el formato."
+
+#: ../../content/applications/essentials/export_import_data.rst:257
+msgid "*ISO 8601* is an international standard, covering the worldwide exchange, along with the communication of date and time-related data. For example, the date format should be `YYYY-MM-DD`. In the case of July 24th 1981, it should be written as `1981-07-24`."
+msgstr "*ISO 8601* es una norma internacional que abarca el intercambio y la comunicación de datos relacionados con la fecha y la hora a nivel mundial. Por ejemplo, el formato de fecha debe ser `YYYY-MM-DD`. En el caso del 24 de julio de 1981, se debe escribir como `1981-07-24`."
 
 #: ../../content/applications/essentials/export_import_data.rst:262
 msgid "When importing Excel files (`.xls`, `.xlsx`), consider using *date cells* to store dates. This maintains locale date formats for display, regardless of how the date is formatted in Odoo. When importing a :abbr:`CSV (Comma-separated Values)` file, use Odoo's :guilabel:`Formatting` section to select the date format columns to import."
@@ -1116,6 +1470,10 @@ msgstr "Importar campos de relación many2many"
 msgid "The tags should be separated by a comma, without any spacing. For example, if a customer needs to be linked to both tags: `Manufacturer` and `Retailer` then 'Manufacturer,Retailer' needs to be encoded in the same column of the :abbr:`CSV (Comma-separated Values)` file."
 msgstr "Las etiquetas se deben separar con coma y sin espacios. Por ejemplo, si un cliente debe vincularse a las etiquetas `Fabricante` y `Vendedor minorista` entonces debe poner las etiquetas 'Fabricante,Vendedor minorista' en la misma columna del archivo :abbr:`CSV (Comma-separated Values)`."
 
+#: ../../content/applications/essentials/export_import_data.rst:406
+msgid ":download:`CSV file for Manufacturer, Retailer <export_import_data/m2m-customers-tags.csv>`"
+msgstr ":download:`Archivo CSV para fabricante, minorista <export_import_data/m2m-customers-tags.csv>`"
+
 #: ../../content/applications/essentials/export_import_data.rst:409
 msgid "Import one2many relationships"
 msgstr "Importar relaciones one2many"
@@ -1123,6 +1481,30 @@ msgstr "Importar relaciones one2many"
 #: ../../content/applications/essentials/export_import_data.rst:411
 msgid "If a company wants to import a sales order with several order lines, a specific row **must** be reserved in the :abbr:`CSV (Comma-separated Values)` file for each order line. The first order line is imported on the same row as the information relative to order. Any additional lines need an additional row that does not have any information in the fields relative to the order."
 msgstr "Si una empresa desea importar un pedido de venta con varias líneas de pedido es **necesario** que reserven una fila específica en el archivo :abbr:`CSV (Valores separados por comas)` para cada línea del pedido. La primera línea del pedido se importa en la misma fila que la información relacionada al pedido. Las líneas adicionales necesitan otras filas que no tengan información en los campos relacionados a ese pedido."
+
+#: ../../content/applications/essentials/export_import_data.rst:417
+msgid "A company imports quotations using a :abbr:`CSV (Comma-separated Values)` file, based on demo data:"
+msgstr "Una empresa importa presupuestos con un archivo :abbr:`CSV (valores separados por comas)` basado en datos de muestra:"
+
+#: ../../content/applications/essentials/export_import_data.rst:420
+msgid ":download:`File for some quotations <export_import_data/o2m-quotations-order-lines.csv>`"
+msgstr ":download:`Archivo con algunos presupuestos <export_import_data/o2m-quotations-order-lines.csv>`"
+
+#: ../../content/applications/essentials/export_import_data.rst:422
+msgid "A company imports purchase orders with their respective purchase order lines using a :abbr:`CSV (Comma-separated Values)` file:"
+msgstr "Una empresa importa órdenes de compra con sus respectivas líneas de orden de compra mediante un archivo :abbr:`CSV (valores separados por comas)`:"
+
+#: ../../content/applications/essentials/export_import_data.rst:425
+msgid ":download:`Purchase orders with their respective purchase order lines <export_import_data/o2m-purchase-order-lines.csv>`"
+msgstr ":download:`Órdenes de compra con sus respectivas líneas de orden de compra <export_import_data/o2m-purchase-order-lines.csv>`"
+
+#: ../../content/applications/essentials/export_import_data.rst:428
+msgid "A company imports customers and their respective contacts using a :abbr:`CSV (Comma-separated Values)` file:"
+msgstr "Una empresa importa clientes y sus respectivos contactos mediante un archivo :abbr:`CSV (valores separados por comas)`:"
+
+#: ../../content/applications/essentials/export_import_data.rst:431
+msgid ":download:`Customers and their respective contacts <export_import_data/o2m-customers-contacts.csv>`"
+msgstr ":download:`Clientes y sus respectivos contactos <export_import_data/o2m-customers-contacts.csv>`"
 
 #: ../../content/applications/essentials/export_import_data.rst:436
 msgid "Import image files"
@@ -1156,9 +1538,17 @@ msgstr "Haga clic en :guilabel:`Probar` para verificar que todos los datos sean 
 msgid "Click :guilabel:`Import`. During the import process, Odoo performs a file check to automatically link the uploaded images to the imported data file. If there is no match, the data file is imported without any image."
 msgstr "Haga clic en :guilabel:`Importar`. Durante el proceso de importación, Odoo realiza una revisión de archivo para vincular automáticamente las imágenes subidas con el archivo de datos importado. Si no encuentra una coincidencia, el archivo de datos se importará sin la imagen."
 
+#: ../../content/applications/essentials/export_import_data.rst:453
+msgid "The :guilabel:`Files to import` section is enabled if the product template has an :guilabel:`Image` column with all fields populated."
+msgstr "La sección :guilabel:`Archivos a importar` se habilita si la plantilla de producto tiene una columna :guilabel:`Imagen` con todos los campos completados."
+
 #: ../../content/applications/essentials/export_import_data.rst:455
 msgid "The image file names in the data file must correspond to the uploaded image files."
 msgstr "El nombre de los archivos de imágenes en el campo de datos deben corresponder a los archivos de imágenes subidos."
+
+#: ../../content/applications/essentials/export_import_data.rst:456
+msgid "When importing a large number of images, specify the maximum batch size in megabytes and set a delay to prevent the system from becoming overloaded. To do so, :doc:`enable the developer mode <../general/developer_mode>` and fill in the :guilabel:`Max size per batch` and the :guilabel:`Delay after each batch` fields in the :guilabel:`Files to import` section."
+msgstr "Al importar una gran cantidad de imágenes, especifique el tamaño máximo del lote en megabytes y configure un retraso para evitar que el sistema se sobrecargue. Para ello, :doc:`active el modo de desarrollador <../general/developer_mode>` y complete los campos :guilabel:`Tamaño máximo por lote` y :guilabel:`Retraso después de cada lote` en la sección :guilabel:`Archivos a importar`."
 
 #: ../../content/applications/essentials/export_import_data.rst:462
 msgid "Import records several times"
@@ -1179,6 +1569,10 @@ msgstr "Esta función permite que la empresa use la *herramienta de importación
 #: ../../content/applications/essentials/export_import_data.rst:475
 msgid "Value not provided for a specific field"
 msgstr "Valor no dado para un campo en específico"
+
+#: ../../content/applications/essentials/export_import_data.rst:477
+msgid "If all fields are not set in the CSV file, Odoo assigns the default value for every non-defined field. However, if fields are set with empty values in the :abbr:`CSV (Comma-separated Values)` file, Odoo sets the empty value in the field, instead of assigning the default value."
+msgstr "Si no se establecen todos los campos en el archivo CSV, Odoo asigna el valor predeterminado a cada campo no definido. Sin embargo, si los campos se establecen con valores vacíos en el archivo :abbr:`CSV (valores separados por comas)`, Odoo asigna el valor vacío al campo, en lugar de asignar el valor predeterminado."
 
 #: ../../content/applications/essentials/export_import_data.rst:482
 msgid "Export/import different tables from an SQL application to Odoo"
@@ -1236,6 +1630,10 @@ msgstr "Es posible actualizar los datos existentes en lote con una importación 
 msgid "Prepare data export"
 msgstr "Preparar la exportación de datos"
 
+#: ../../content/applications/essentials/export_import_data.rst:554
+msgid "To update data through an import, first navigate to the data to be updated, and select the :icon:`oi-view-list` :guilabel:`(List)` icon to activate list view. On the far-left side of the list, tick the checkbox for any record to be updated. Then, click :guilabel:`Actions` button, and select :icon:`fa-upload` :guilabel:`Export` from the drop-down menu."
+msgstr "Para actualizar datos mediante una importación, primero vaya a los datos que se deben actualizar y seleccione el icono :icon:`oi-view-list` :guilabel:`(Lista)` para activar la vista de lista. En el extremo izquierdo de la lista, marque la casilla de los registros que se deben actualizar. A continuación, haga clic en el botón :guilabel:`Acciones` y seleccione :icon:`fa-upload` :guilabel:`Exportar` en el menú desplegable."
+
 #: ../../content/applications/essentials/export_import_data.rst:559
 msgid "On the resulting :guilabel:`Export Data` pop-up window, tick the checkbox labeled, :guilabel:`I want to update data (import-compatible export)`. This automatically includes the *External ID* in the export. Additionally, it limits the :guilabel:`Fields to export` list to **only** include fields that are able to be imported."
 msgstr "En la ventana emergente :guilabel:`Exportar datos` seleccione la casilla etiquetada como :guilabel:`Deseo actualizar datos (exportación compatible con importación)`. Esta acción incluye el *ID externo* de forma automática en la exportación y limita la lista de :guilabel:`campos a exportar` para incluir **solo** los campos que se pueden importar."
@@ -1263,6 +1661,14 @@ msgstr "Al actualizar los datos es muy importante que conserven su *ID externo*,
 #: ../../content/applications/essentials/html_editor.rst:5
 msgid "Odoo rich-text editor"
 msgstr "Editor de texto enriquecido de Odoo"
+
+#: ../../content/applications/essentials/html_editor.rst:7
+msgid "The Odoo rich-text editor allows creating and editing rich-text content in HTML fields, such as the :guilabel:`Internal Notes` and :guilabel:`Description` fields, email templates, and the chatter's full composer, among others. Start typing or use the :ref:`toolbar <essentials/html_editor/toolbar>` or :ref:`powerbox <essentials/html_editor/commands>` for formatting and structuring text."
+msgstr "El editor de texto enriquecido de Odoo permite crear y editar contenido de texto enriquecido en campos HTML, como los campos :guilabel:`Notas internas` y :guilabel:`Descripción`, plantillas de correo electrónico y el editor completo del chatter, entre otros. Empiece a escribir o utilice la :ref:`barra de herramientas <essentials/html_editor/toolbar>` o la :ref:`caja de comandos <essentials/html_editor/commands>` para dar formato y estructurar el texto."
+
+#: ../../content/applications/essentials/html_editor.rst:13
+msgid "Hover over any element in the text (header, table, banner, etc.) to reveal the :icon:`fa-sort` :guilabel:`(drag)` icon. Click and hold the icon to drag and drop the element elsewhere in the text."
+msgstr "Pase el cursor sobre cualquier elemento del texto (encabezado, tabla, banner, etc.) para mostrar el icono :icon:`fa-sort` :guilabel:`(arrastrar)`. Haga clic y mantenga presionado el icono para arrastrar y soltar el elemento en otra parte del texto."
 
 #: ../../content/applications/essentials/html_editor.rst:20
 msgid "Text editor toolbar"
@@ -1328,9 +1734,17 @@ msgstr ":icon:`fa-check-square-o` (:guilabel:`lista de verificación`): Conviert
 msgid ":icon:`fa-link` (:guilabel:`link`): Insert or edit a URL link to a selected text, and optionally upload an image using its file URL."
 msgstr ":icon:`fa-link` (:guilabel:`enlace`): Inserte o edite un enlace URL en el texto seleccionado. También puede subir una imagen con la URL del archivo."
 
+#: ../../content/applications/essentials/html_editor.rst:46
+msgid ":guilabel:`Translate`: Translate the selected text with AI into one of the :doc:`installed languages </applications/general/users/language>`."
+msgstr ":guilabel:`Traducir`: traduce el texto seleccionado con IA a uno de los :doc:`idiomas instalados </applications/general/users/language>`."
+
 #: ../../content/applications/essentials/html_editor.rst:48
 msgid ":icon:`fa-magic` :guilabel:`AI` (:guilabel:`ChatGPT`): Get AI-generated suggestions and adjust the tone by clicking buttons such as :guilabel:`Correct, Shorten, Lengthen, Friendly, Professional`, and :guilabel:`Persuasive`."
 msgstr ":icon:`fa-magic` :guilabel:`IA` (:guilabel:`ChatGPT`): Obtenga sugerencias generadas por inteligencia artificial. Use los botones :guilabel:`Corregir, Acortar, Alargar, Amigable, Profesional` y :guilabel:`Persuasivo` para ajustar el tono."
+
+#: ../../content/applications/essentials/html_editor.rst:53
+msgid "The :guilabel:`Translate` and :guilabel:`AI` options use Odoo SA's AI text generation service (an :doc:`In-App Purchase <in_app_purchase>` service), so they require an internet connection from the server to Odoo SA's services."
+msgstr "Las opciones :guilabel:`Traducir` y :guilabel:`IA` utilizan el servicio de generación de texto con IA de Odoo SA (un servicio de :doc:`compra dentro de la aplicación <in_app_purchase>`), por lo que requieren una conexión a internet entre el servidor y los servicios de Odoo SA."
 
 #: ../../content/applications/essentials/html_editor.rst:72
 msgid "Use the following keyboard shortcuts to apply formatting:"
@@ -1368,15 +1782,31 @@ msgstr "La descripción a continuación no incluye comandos que solo aparecen en
 msgid "Structure"
 msgstr "Estructura"
 
-#: ../../content/applications/essentials/html_editor.rst:99 ../../content/applications/essentials/html_editor.rst:134 ../../content/applications/essentials/html_editor.rst:152 ../../content/applications/essentials/html_editor.rst:172 ../../content/applications/essentials/html_editor.rst:188 ../../content/applications/essentials/html_editor.rst:208 ../../content/applications/essentials/html_editor.rst:224 ../../content/applications/essentials/html_editor.rst:236
+#: ../../content/applications/essentials/html_editor.rst:99
+#: ../../content/applications/essentials/html_editor.rst:134
+#: ../../content/applications/essentials/html_editor.rst:152
+#: ../../content/applications/essentials/html_editor.rst:172
+#: ../../content/applications/essentials/html_editor.rst:188
+#: ../../content/applications/essentials/html_editor.rst:208
+#: ../../content/applications/essentials/html_editor.rst:224
+#: ../../content/applications/essentials/html_editor.rst:236
 msgid "Command"
 msgstr "Comando"
 
-#: ../../content/applications/essentials/html_editor.rst:100 ../../content/applications/essentials/html_editor.rst:135 ../../content/applications/essentials/html_editor.rst:153 ../../content/applications/essentials/html_editor.rst:173 ../../content/applications/essentials/html_editor.rst:189 ../../content/applications/essentials/html_editor.rst:209 ../../content/applications/essentials/html_editor.rst:225 ../../content/applications/essentials/html_editor.rst:237 ../../content/applications/essentials/property_fields.rst:34
+#: ../../content/applications/essentials/html_editor.rst:100
+#: ../../content/applications/essentials/html_editor.rst:135
+#: ../../content/applications/essentials/html_editor.rst:153
+#: ../../content/applications/essentials/html_editor.rst:173
+#: ../../content/applications/essentials/html_editor.rst:189
+#: ../../content/applications/essentials/html_editor.rst:209
+#: ../../content/applications/essentials/html_editor.rst:225
+#: ../../content/applications/essentials/html_editor.rst:237
+#: ../../content/applications/essentials/property_fields.rst:34
 msgid "Use"
 msgstr "Uso"
 
-#: ../../content/applications/essentials/html_editor.rst:101 ../../content/applications/essentials/property_fields.rst:83
+#: ../../content/applications/essentials/html_editor.rst:101
+#: ../../content/applications/essentials/property_fields.rst:83
 msgid ":guilabel:`Separator`"
 msgstr ":guilabel:`Separador`"
 
@@ -1792,9 +2222,17 @@ msgstr "Compras dentro de la aplicación (IAP)"
 msgid "In-app purchases (IAP) are optional services that enhance Odoo databases. Each service provides its own specific features and functionality. A full list of services is available on the `Odoo IAP Catalog <https://iap.odoo.com/iap/all-in-app-services>`_."
 msgstr "Las compras dentro de la aplicación (conocidas como IAP por sus siglas en inglés) son servicios opcionales que mejoran las bases de datos de Odoo y cada uno de ellos proporciona sus propias funciones. Consulte la lista completa de servicios en el `catálogo de IAP de Odoo <https://iap.odoo.com/iap/all-in-app-services>`_."
 
+#: ../../content/applications/essentials/in_app_purchase.rst:18
+msgid "The :guilabel:`SMS` service sends text messages to contacts directly from the database, and the :guilabel:`Snailmail` service sends invoices by post."
+msgstr "El servicio :guilabel:`SMS` envía mensajes de texto a los contactos directamente desde la base de datos, y el servicio :guilabel:`Correo postal` envía facturas por correo postal."
+
 #: ../../content/applications/essentials/in_app_purchase.rst:21
 msgid "|IAP| services do **not** need to be configured or set up before use. Odoo users can click on the service in the app to activate it. However, each service requires its own prepaid credits, and when they run out, users **must** :ref:`buy more <iap/buying_credits>` in order to keep using it."
 msgstr "**No** necesita configurar los servicios de IAP antes de usarlos, basta con hacer clic en el servicio dentro de la aplicación para activarlo. Sin embargo, cada servicio necesita de créditos prepagados y, si se acaban, **debe** :ref:`comprar más <iap/buying_credits>` para poder seguir utilizándolo."
+
+#: ../../content/applications/essentials/in_app_purchase.rst:26
+msgid "IAP services are provided by Odoo SA (or third parties) and are paid separately from the database: the credits are bought on Odoo SA's IAP platform, independently of the hosting of the database."
+msgstr "Los servicios de compras dentro de la aplicación (IAP) son proporcionados por Odoo SA (o terceros) y se pagan por separado de la base de datos: los créditos se compran en la plataforma de IAP de Odoo SA, independientemente del alojamiento de la base de datos."
 
 #: ../../content/applications/essentials/in_app_purchase.rst:33
 msgid "IAP services"
@@ -1803,6 +2241,10 @@ msgstr "Servicios de compras dentro de la aplicación"
 #: ../../content/applications/essentials/in_app_purchase.rst:35
 msgid "|IAP| services are provided by Odoo, as well as third-parties, and have a wide range of uses."
 msgstr "Odoo y proveedores de servicios externos proporcionan los servicios de compras dentro de la aplicación y tienen una gran variedad de usos."
+
+#: ../../content/applications/essentials/in_app_purchase.rst:37
+msgid "The following |IAP| services are used by Community modules:"
+msgstr "Los siguientes servicios de |IAP| son utilizados por los módulos de la versión Community:"
 
 #: ../../content/applications/essentials/in_app_purchase.rst:39
 msgid ":guilabel:`Partner Autocomplete`: automatically populates contact records with corporate data."
@@ -1819,6 +2261,10 @@ msgstr ":guilabel:`Generación de leads`: genera leads según un conjunto de cri
 #: ../../content/applications/essentials/in_app_purchase.rst:43
 msgid ":guilabel:`Snailmail`: sends customer invoices and follow-up reports by post, worldwide."
 msgstr ":guilabel:`Correo postal`: envía facturas de clientes e informes de seguimiento por correo postal a todo el mundo."
+
+#: ../../content/applications/essentials/in_app_purchase.rst:46
+msgid "Some |IAP| services, such as document digitization (OCR), are only used by Enterprise modules and are therefore not available in this edition."
+msgstr "Algunos servicios de |IAP|, como la digitalización de documentos (OCR), solo se utilizan en los módulos de la versión Enterprise, por lo que no están disponibles en esta edición."
 
 #: ../../content/applications/essentials/in_app_purchase.rst:49
 msgid "For more information on every service currently available (offered from developers other than Odoo), visit the `Odoo IAP Catalog <https://iap.odoo.com/iap/all-in-app-services>`_."
@@ -2168,6 +2614,10 @@ msgstr "Escriba un nombre (o término) en la barra de búsqueda o use las teclas
 msgid "Property fields"
 msgstr "Campos de propiedad"
 
+#: ../../content/applications/essentials/property_fields.rst:5
+msgid "Property fields, or properties, enable the customization of a form view by adding various :ref:`field types <property_field/add>`. These fields allow information storage and management by adding values."
+msgstr "Los campos de propiedad, o propiedades, permiten personalizar una vista de formulario al añadir varios :ref:`tipos de campo <property_field/add>`. Estos campos permiten almacenar y gestionar información mediante la adición de valores."
+
 #: ../../content/applications/essentials/property_fields.rst:9
 msgid "Property vs. regular fields"
 msgstr "Propiedades frente a campos habituales"
@@ -2184,6 +2634,10 @@ msgstr "Añadir una propiedad a una *tarea* inserta un campo en *todas las tarea
 msgid "Add property fields"
 msgstr "Agregar campos de propiedad"
 
+#: ../../content/applications/essentials/property_fields.rst:23
+msgid "To add a first property field to a form view, click the :icon:`fa-cog` (:guilabel:`Actions`) icon, then select :icon:`fa-cogs` :guilabel:`Add Properties`."
+msgstr "Para añadir un primer campo de propiedad a una vista de formulario, haga clic en el icono :icon:`fa-cog` (:guilabel:`Acciones`) y luego seleccione :icon:`fa-cogs` :guilabel:`Añadir propiedades`."
+
 #: ../../content/applications/essentials/property_fields.rst:26
 msgid "In the popover, enter the property's :guilabel:`Label`, choose a :guilabel:`Field Type`, and then configure the field based on the selected type:"
 msgstr "En la ventana emergente, introduzca la :guilabel:`Etiqueta` de la propiedad, elija un :guilabel:`Tipo de campo` y, después, configure el campo según el tipo seleccionado:"
@@ -2196,13 +2650,23 @@ msgstr "Tipo de campo"
 msgid "Options"
 msgstr "Opciones"
 
+#: ../../content/applications/essentials/property_fields.rst:36
+msgid "Text"
+msgstr "Texto"
+
 #: ../../content/applications/essentials/property_fields.rst:37
 msgid "Short text on a single line"
 msgstr "Texto corto en una sola línea"
 
-#: ../../content/applications/essentials/property_fields.rst:38 ../../content/applications/essentials/property_fields.rst:44 ../../content/applications/essentials/property_fields.rst:47
+#: ../../content/applications/essentials/property_fields.rst:38
+#: ../../content/applications/essentials/property_fields.rst:44
+#: ../../content/applications/essentials/property_fields.rst:47
 msgid "Enter a :guilabel:`Default Value` if desired."
 msgstr "Introduzca un :guilabel:`Valor predeterminado` si lo desea."
+
+#: ../../content/applications/essentials/property_fields.rst:39
+msgid "Checkbox"
+msgstr "Casilla de verificación"
 
 #: ../../content/applications/essentials/property_fields.rst:40
 msgid "Checked or unchecked status"
@@ -2212,25 +2676,48 @@ msgstr "Estado marcado o sin marcar"
 msgid "Choose the :guilabel:`Default State`."
 msgstr "Elija el :guilabel:`Estado predeterminado`."
 
+#: ../../content/applications/essentials/property_fields.rst:42
+msgid "Integer"
+msgstr "Entero"
+
 #: ../../content/applications/essentials/property_fields.rst:43
 msgid "Integer numbers (:dfn:`positive, negative, or zero, without a decimal`)"
 msgstr "Números enteros (:dfn:`positivos, negativos o cero, sin decimales`)"
+
+#: ../../content/applications/essentials/property_fields.rst:45
+msgid "Decimal"
+msgstr "Decimal"
 
 #: ../../content/applications/essentials/property_fields.rst:46
 msgid "Decimal numbers (:dfn:`positive, negative, or zero, with a decimal`)"
 msgstr "Números decimales (:dfn:`positivos, negativos o cero, con decimales`)"
 
+#: ../../content/applications/essentials/property_fields.rst:48
+msgid "Date"
+msgstr "Fecha"
+
 #: ../../content/applications/essentials/property_fields.rst:49
 msgid "Selection of a date on a calendar"
 msgstr "Selección de una fecha en un calendario"
 
-#: ../../content/applications/essentials/property_fields.rst:50 ../../content/applications/essentials/property_fields.rst:53 ../../content/applications/essentials/property_fields.rst:76 ../../content/applications/essentials/property_fields.rst:82
+#: ../../content/applications/essentials/property_fields.rst:50
+#: ../../content/applications/essentials/property_fields.rst:53
+#: ../../content/applications/essentials/property_fields.rst:76
+#: ../../content/applications/essentials/property_fields.rst:82
 msgid "Select a :guilabel:`Default Value` if desired."
 msgstr "Seleccione un :guilabel:`Valor predeterminado` si lo desea."
+
+#: ../../content/applications/essentials/property_fields.rst:51
+msgid "Date & Time"
+msgstr "Fecha y hora"
 
 #: ../../content/applications/essentials/property_fields.rst:52
 msgid "Selection of a date on a calendar and a time on a clock"
 msgstr "Selección de una fecha en un calendario y una hora en un reloj"
+
+#: ../../content/applications/essentials/property_fields.rst:54
+msgid "Selection"
+msgstr "Selección"
 
 #: ../../content/applications/essentials/property_fields.rst:55
 msgid "Selection of a value from a group of predefined values"
@@ -2252,6 +2739,10 @@ msgstr "Reordene las opciones arrastrándolas y soltándolas con el botón :icon
 msgid "Delete an option by clicking the :icon:`fa-trash-o` (:guilabel:`Remove Property`) button."
 msgstr "Elimine una opción haciendo clic en el botón :icon:`fa-trash-o` (:guilabel:`Eliminar propiedad`)."
 
+#: ../../content/applications/essentials/property_fields.rst:66
+msgid "Tags"
+msgstr "Etiquetas"
+
 #: ../../content/applications/essentials/property_fields.rst:67
 msgid "Selection of multiple values in the form of tags"
 msgstr "Selección de varios valores en forma de etiquetas"
@@ -2264,13 +2755,22 @@ msgstr "Introduzca un nombre de :guilabel:`Etiqueta` y pulse `Enter` para guarda
 msgid "Change a tag's color by clicking it and selecting another one."
 msgstr "Cambie el color de una etiqueta haciendo clic en ella y seleccionando otro."
 
+#: ../../content/applications/essentials/property_fields.rst:71
+msgid "Many2one"
+msgstr "Many2one"
+
 #: ../../content/applications/essentials/property_fields.rst:72
 msgid "Selection of a single record from another model"
 msgstr "Selección de un único registro de otro modelo"
 
-#: ../../content/applications/essentials/property_fields.rst:73 ../../content/applications/essentials/property_fields.rst:79
+#: ../../content/applications/essentials/property_fields.rst:73
+#: ../../content/applications/essentials/property_fields.rst:79
 msgid "Enter the :guilabel:`Model` name. Configure its :ref:`Domain <search/custom-filters>` to filter records if needed."
 msgstr "Introduzca el nombre del :guilabel:`Modelo`. Configure su :ref:`Dominio <search/custom-filters>` para filtrar registros si es necesario."
+
+#: ../../content/applications/essentials/property_fields.rst:77
+msgid "Many2many"
+msgstr "Many2many"
 
 #: ../../content/applications/essentials/property_fields.rst:78
 msgid "Selection of multiple records from another model"
@@ -2311,6 +2811,10 @@ msgstr "Utilice el icono :icon:`oi-draggable` (:guilabel:`tirador de arrastre`) 
 #: ../../content/applications/essentials/property_fields.rst:109
 msgid "Properties across apps"
 msgstr "Propiedades en las distintas aplicaciones"
+
+#: ../../content/applications/essentials/property_fields.rst:111
+msgid "Property fields can be defined in the form view of multiple models. Once set, the property is shared by all records that are linked to the same *parent*."
+msgstr "Los campos de propiedad se pueden definir en la vista de formulario de varios modelos. Una vez configurada, la propiedad se comparte entre todos los registros vinculados al mismo *padre*."
 
 #: ../../content/applications/essentials/property_fields.rst:119
 msgid "App"
@@ -2392,7 +2896,8 @@ msgstr ":ref:`Traslado por lotes <inventory/misc/batch_picking>`"
 msgid ":ref:`Product variant <product-variants/add-product-variants>`"
 msgstr ":ref:`Variante de producto <product-variants/add-product-variants>`"
 
-#: ../../content/applications/essentials/property_fields.rst:143 ../../content/applications/essentials/property_fields.rst:145
+#: ../../content/applications/essentials/property_fields.rst:143
+#: ../../content/applications/essentials/property_fields.rst:145
 msgid ":ref:`Operation type <inventory/product_management/operation-type-setting>`"
 msgstr ":ref:`Tipo de operación <inventory/product_management/operation-type-setting>`"
 
@@ -2407,6 +2912,10 @@ msgstr ":ref:`Equipo de mantenimiento <maintenance/equipment_management/add_new_
 #: ../../content/applications/essentials/property_fields.rst:148
 msgid ":ref:`Equipment category <maintenance/equipment_management/add_new_equipment>`"
 msgstr ":ref:`Categoría de equipo <maintenance/equipment_management/add_new_equipment>`"
+
+#: ../../content/applications/essentials/property_fields.rst:149
+msgid ":guilabel:`Project`"
+msgstr ":guilabel:`Proyecto`"
 
 #: ../../content/applications/essentials/property_fields.rst:150
 msgid ":ref:`Task <task_creation/task-configuration>`"
@@ -2436,7 +2945,9 @@ msgstr "Candidato"
 msgid ":ref:`Job position <job-position/create-job-position>`"
 msgstr ":ref:`Puesto de trabajo <job-position/create-job-position>`"
 
-#: ../../content/applications/essentials/property_fields.rst:160 ../../content/applications/essentials/property_fields.rst:162 ../../content/applications/essentials/property_fields.rst:165
+#: ../../content/applications/essentials/property_fields.rst:160
+#: ../../content/applications/essentials/property_fields.rst:162
+#: ../../content/applications/essentials/property_fields.rst:165
 msgid ":ref:`Company <general/companies/company>`"
 msgstr ":ref:`Empresa <general/companies/company>`"
 
@@ -2500,6 +3011,10 @@ msgstr "Elegir medidas"
 msgid "After selecting a view, you should ensure only the relevant records are :doc:`filtered <search>`. Next, you should choose what is measured. By default, a measure is always selected. If you wish to edit it, click :guilabel:`Measures` and choose one or, only for pivots, multiple measures."
 msgstr "Tras seleccionar una vista, debe asegurarse de que solo se :doc:`filtran <search>` los registros relevantes. A continuación, debe elegir lo que se medirá. Siempre hay una medida seleccionada de forma predeterminada, si desea editarla haga clic en :guilabel:`medidas` y elija una, o varias en el caso de las tablas dinámicas."
 
+#: ../../content/applications/essentials/reporting.rst:60
+msgid "When you select a measure, Odoo aggregates the values recorded on that field for the filtered records. Only numerical fields (integer, decimal, monetary) can be measured. In addition, the :guilabel:`Count` option is used to count the total number of filtered records."
+msgstr "Al seleccionar una medida, Odoo agrega los valores registrados en ese campo para los registros filtrados. Solo se pueden medir campos numéricos (entero, decimal, monetario). Además, la opción :guilabel:`Recuento` se utiliza para contar el número total de registros filtrados."
+
 #: ../../content/applications/essentials/reporting.rst:64
 msgid "After choosing what you want to measure, you can define how the data should be :ref:`grouped <search/group>` depending on the dimension you want to analyze. By default, the data is often grouped by *Date > Month*, which is used to analyze the evolution of a measure over the months."
 msgstr "Después de elegir qué desea medir, puede definir cómo se deben :ref:`agrupar <search/group>` los datos según la dimensión que desea analizar. De forma predeterminada, los datos se agrupan por *Fecha > Mes* para analizar la evolución de las medidas a lo largo de los meses."
@@ -2547,6 +3062,14 @@ msgstr "Puede cambiar los grupos de las filas y columnas al hacer clic en el bot
 #: ../../content/applications/essentials/reporting.rst:137
 msgid "Click on a measure's label to sort the values by ascending (⏶) or descending (⏷) order."
 msgstr "Puede hacer clic en la etiqueta de una medida para ordenar los valores en orden ascendente (⏶) o descendente (⏷)."
+
+#: ../../content/applications/essentials/reporting.rst:138
+msgid "Click the :guilabel:`Expand all` button to open all groups defined in the search. Click an expanded header, e.g., :guilabel:`Total`, to collapse it."
+msgstr "Haga clic en el botón :guilabel:`Expandir todo` para abrir todos los grupos definidos en la búsqueda. Haga clic en un encabezado expandido, por ejemplo, :guilabel:`Total`, para contraerlo."
+
+#: ../../content/applications/essentials/reporting.rst:140
+msgid "Click a cell to open the list of the records it aggregates."
+msgstr "Haga clic en una celda para abrir la lista de los registros que agrega."
 
 #: ../../content/applications/essentials/reporting.rst:141
 msgid "Download a `.xlsx` version of the pivot by clicking the download button (:guilabel:`⭳`)."
@@ -2600,7 +3123,8 @@ msgstr "Gráfico de barras regular"
 msgid "Stacked line chart"
 msgstr "Gráfico de líneas apiladas"
 
-#: ../../content/applications/essentials/reporting.rst:226 ../../content/applications/essentials/reporting.rst:251
+#: ../../content/applications/essentials/reporting.rst:226
+#: ../../content/applications/essentials/reporting.rst:251
 msgid "Regular line chart"
 msgstr "Gráfico de líneas regular"
 
@@ -2611,6 +3135,210 @@ msgstr "Para los gráficos de **líneas** puede usar la opción de acumulativo p
 #: ../../content/applications/essentials/reporting.rst:241
 msgid "Cumulative line chart"
 msgstr "Gráfico de líneas acumulativo"
+
+#: ../../content/applications/essentials/scheduler_view.rst:3
+msgid "Scheduler view"
+msgstr "Vista de planificador"
+
+#: ../../content/applications/essentials/scheduler_view.rst:5
+msgid "The *scheduler* view displays records as time bars, laid out on a time line, in one row per resource: for example, one row per employee, per workplace, or per role. It is used by the :doc:`Planning </applications/services/planning>` application, to plan shifts, and appears in the view switcher of the lists that offer it."
+msgstr "La vista de *planificador* muestra los registros como barras de tiempo, dispuestas en una línea temporal, en una fila por recurso: por ejemplo, una fila por empleado, por lugar de trabajo o por rol. La utiliza la aplicación :doc:`Planning </applications/services/planning>` para planificar turnos y aparece en el selector de vistas de las listas que la ofrecen."
+
+#: ../../content/applications/essentials/scheduler_view.rst:18
+msgid "Navigate"
+msgstr "Navegar"
+
+#: ../../content/applications/essentials/scheduler_view.rst:20
+msgid "Above the time line:"
+msgstr "Sobre la línea temporal:"
+
+#: ../../content/applications/essentials/scheduler_view.rst:22
+msgid "the :icon:`oi-arrow-left` and :icon:`oi-arrow-right` buttons move to the previous or the next period, and :guilabel:`Today` comes back to the current one;"
+msgstr "los botones :icon:`oi-arrow-left` y :icon:`oi-arrow-right` pasan al período anterior o siguiente, y :guilabel:`Hoy` vuelve al actual;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:24
+msgid "the :guilabel:`Day`, :guilabel:`Week` and :guilabel:`Month` buttons change the scale, when the view offers several;"
+msgstr "los botones :guilabel:`Día`, :guilabel:`Semana` y :guilabel:`Mes` cambian la escala, cuando la vista ofrece varias;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:26
+msgid ":guilabel:`Rows` switches the grouping of the rows, when the view offers several (for example between employees, workplaces and roles);"
+msgstr ":guilabel:`Filas` cambia la agrupación de las filas, cuando la vista ofrece varias (por ejemplo, entre empleados, lugares de trabajo y roles);"
+
+#: ../../content/applications/essentials/scheduler_view.rst:28
+msgid "the :icon:`fa-compress` (:guilabel:`Compact rows`) button reduces the height of the rows;"
+msgstr "el botón :icon:`fa-compress` (:guilabel:`Filas compactas`) reduce la altura de las filas;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:29
+msgid "the search bar filters the records, as in any other view."
+msgstr "la barra de búsqueda filtra los registros, como en cualquier otra vista."
+
+#: ../../content/applications/essentials/scheduler_view.rst:31
+msgid "The title next to these buttons tells which period is displayed. Day and month names, and the order of the day, the month and the year, follow the language of your user. The hours of the time line and of the tooltips follow your time format (24-hour or 12-hour clock)."
+msgstr "El título junto a estos botones indica el período que se muestra. Los nombres de los días y de los meses, y el orden del día, el mes y el año, siguen el idioma de su usuario. Las horas de la línea temporal y de los tooltips siguen su formato de hora (reloj de 24 o de 12 horas)."
+
+#: ../../content/applications/essentials/scheduler_view.rst:35
+msgid "A row that holds many bars shows their number next to its name, and a message warns when too many records are found and only the first ones are displayed."
+msgstr "Una fila que contiene muchas barras muestra su número junto a su nombre, y un mensaje avisa cuando se encuentran demasiados registros y solo se muestran los primeros."
+
+#: ../../content/applications/essentials/scheduler_view.rst:41
+msgid "Action buttons of the view"
+msgstr "Botones de acción de la vista"
+
+#: ../../content/applications/essentials/scheduler_view.rst:43
+msgid "A view can add its own action buttons to the toolbar, next to the title of the period and before :guilabel:`Compact rows`. Which buttons you see depends on the view and on your access rights. In :doc:`Planning </applications/services/planning>`, for example, planners get the :guilabel:`Generate from patterns` button."
+msgstr "Una vista puede añadir sus propios botones de acción a la barra de herramientas, junto al título del período y antes de :guilabel:`Filas compactas`. Los botones que ve dependen de la vista y de sus derechos de acceso. En :doc:`Planning </applications/services/planning>`, por ejemplo, los planificadores disponen del botón :guilabel:`Generar desde patrones`."
+
+#: ../../content/applications/essentials/scheduler_view.rst:48
+msgid "These buttons work on the period that is displayed: the action receives the first and the last day of the time line and the current scale, so a button can pre-fill a period in its dialog. The buttons are disabled while the view is loading. When the action is done or its dialog is closed, the view reloads and shows what changed."
+msgstr "Estos botones actúan sobre el período que se muestra: la acción recibe el primer y el último día de la línea temporal y la escala actual, de modo que un botón puede rellenar de antemano un período en su cuadro de diálogo. Los botones están desactivados mientras la vista se carga. Cuando la acción termina o se cierra su cuadro de diálogo, la vista se recarga y muestra lo que ha cambiado."
+
+#: ../../content/applications/essentials/scheduler_view.rst:54
+msgid "Read the rows"
+msgstr "Leer las filas"
+
+#: ../../content/applications/essentials/scheduler_view.rst:63
+msgid "Besides its name, a row can show more information:"
+msgstr "Además de su nombre, una fila puede mostrar más información:"
+
+#: ../../content/applications/essentials/scheduler_view.rst:65
+msgid "**A load**: a figure under the name, such as ``36 / 40``, compares what is planned in the row with its capacity. It turns red and bold when the row is over its capacity. A row without a capacity shows the load alone."
+msgstr "**Una carga**: una cifra bajo el nombre, como ``36 / 40``, compara lo que está planificado en la fila con su capacidad. Se pone en rojo y en negrita cuando la fila supera su capacidad. Una fila sin capacidad muestra solo la carga."
+
+#: ../../content/applications/essentials/scheduler_view.rst:68
+msgid "**Chips**: small colored labels under the name. The color tells the state: green is fine, yellow asks for attention, red is a problem and grey is neutral. Hover a chip to read its full text and its details; a chip that is too long for the row is cut, and the tooltip shows it whole. A row with chips is taller than the others."
+msgstr "**Chips**: pequeñas etiquetas de color bajo el nombre. El color indica el estado: el verde es correcto, el amarillo pide atención, el rojo es un problema y el gris es neutro. Pase el cursor sobre un chip para leer su texto completo y sus detalles; un chip demasiado largo para la fila se corta, y el tooltip lo muestra entero. Una fila con chips es más alta que las demás."
+
+#: ../../content/applications/essentials/scheduler_view.rst:72
+msgid "**Shaded periods**: a colored background behind the bars, for example for time off or for the hours outside the working time of the row. Hover the shading to read its name."
+msgstr "**Períodos sombreados**: un fondo de color detrás de las barras, por ejemplo para las ausencias o para las horas fuera del horario laboral de la fila. Pase el cursor sobre el sombreado para leer su nombre."
+
+#: ../../content/applications/essentials/scheduler_view.rst:75
+msgid "Under the time line, a **summary line** adds one figure per column, for example the number of people who work each day. Its name is shown at the left, like a row name."
+msgstr "Bajo la línea temporal, una **línea de resumen** añade una cifra por columna, por ejemplo el número de personas que trabajan cada día. Su nombre se muestra a la izquierda, como el nombre de una fila."
+
+#: ../../content/applications/essentials/scheduler_view.rst:79
+msgid "Bar markers and notes"
+msgstr "Marcadores y notas de las barras"
+
+#: ../../content/applications/essentials/scheduler_view.rst:81
+msgid "A bar can carry a **marker**, which tells you that the record needs a look. The marker has three levels. Each level has its own shape and color, so that you can tell them apart even without the color:"
+msgstr "Una barra puede llevar un **marcador**, que indica que el registro requiere revisión. El marcador tiene tres niveles. Cada nivel tiene su propia forma y su propio color, de modo que se pueden distinguir incluso sin el color:"
+
+#: ../../content/applications/essentials/scheduler_view.rst:89
+msgid "Level"
+msgstr "Nivel"
+
+#: ../../content/applications/essentials/scheduler_view.rst:90
+msgid "Mark at the end of the bar"
+msgstr "Marca al final de la barra"
+
+#: ../../content/applications/essentials/scheduler_view.rst:91
+msgid "Meaning"
+msgstr "Significado"
+
+#: ../../content/applications/essentials/scheduler_view.rst:92
+msgid "Info"
+msgstr "Información"
+
+#: ../../content/applications/essentials/scheduler_view.rst:93
+msgid "Teal dot"
+msgstr "Punto verde azulado"
+
+#: ../../content/applications/essentials/scheduler_view.rst:94
+msgid "A remark; nothing is wrong."
+msgstr "Una observación; no hay ningún problema."
+
+#: ../../content/applications/essentials/scheduler_view.rst:95
+msgid "Warning"
+msgstr "Advertencia"
+
+#: ../../content/applications/essentials/scheduler_view.rst:96
+msgid "Amber triangle"
+msgstr "Triángulo ámbar"
+
+#: ../../content/applications/essentials/scheduler_view.rst:97
+msgid "Something deserves attention."
+msgstr "Algo merece atención."
+
+#: ../../content/applications/essentials/scheduler_view.rst:98
+msgid "Danger"
+msgstr "Peligro"
+
+#: ../../content/applications/essentials/scheduler_view.rst:99
+msgid "Red diamond"
+msgstr "Rombo rojo"
+
+#: ../../content/applications/essentials/scheduler_view.rst:100
+msgid "A problem; the strictest level."
+msgstr "Un problema; el nivel más estricto."
+
+#: ../../content/applications/essentials/scheduler_view.rst:102
+msgid "A colored ring in the color of the level is drawn around the whole bar. On a bar that is too narrow for the mark, for example a short record on the month scale, only the ring and a colored border are shown. When several levels apply to a record, the strictest one is displayed."
+msgstr "Alrededor de toda la barra se dibuja un anillo de color, del color del nivel. En una barra demasiado estrecha para la marca, por ejemplo un registro corto en la escala de mes, solo se muestran el anillo y un borde de color. Cuando a un registro le corresponden varios niveles, se muestra el más estricto."
+
+#: ../../content/applications/essentials/scheduler_view.rst:106
+msgid "Hover a bar to read its tooltip: the full text of the bar and its period. When the record has **notes**, they are listed in the tooltip, one line per note, with a stripe in the color of their level. Screen readers announce the level and the notes together with the bar, so they do not depend on the tooltip."
+msgstr "Pase el cursor sobre una barra para leer su tooltip: el texto completo de la barra y su período. Cuando el registro tiene **notas**, aparecen en el tooltip, una línea por nota, con una franja del color de su nivel. Los lectores de pantalla anuncian el nivel y las notas junto con la barra, de modo que no dependen del tooltip."
+
+#: ../../content/applications/essentials/scheduler_view.rst:119
+msgid "Ghost bars"
+msgstr "Barras fantasma"
+
+#: ../../content/applications/essentials/scheduler_view.rst:121
+msgid "When a record is related to another one that the view does not display, the other one is drawn as a **ghost**: a faded bar with a dashed outline, behind the bars of the row. In Planning, for example, the planned shift of a person can show behind the shift that was really worked."
+msgstr "Cuando un registro está relacionado con otro que la vista no muestra, el otro se dibuja como un **fantasma**: una barra atenuada con contorno discontinuo, detrás de las barras de la fila. En Planning, por ejemplo, el turno planificado de una persona puede aparecer detrás del turno que realmente se trabajó."
+
+#: ../../content/applications/essentials/scheduler_view.rst:125
+msgid "Hover a ghost to read a tooltip with its text and its period, and the name of the shaded periods that it overlaps. A ghost is only there to compare: you cannot click, move or resize it, and dragging over it does not create a record. A bar that lies over a ghost is handled as usual."
+msgstr "Pase el cursor sobre un fantasma para leer un tooltip con su texto y su período, y el nombre de los períodos sombreados con los que se solapa. Un fantasma solo sirve para comparar: no se puede hacer clic en él, moverlo ni cambiar su tamaño, y arrastrar sobre él no crea ningún registro. Una barra que se encuentra sobre un fantasma se gestiona como de costumbre."
+
+#: ../../content/applications/essentials/scheduler_view.rst:130
+msgid "Work with the bars"
+msgstr "Trabajar con las barras"
+
+#: ../../content/applications/essentials/scheduler_view.rst:132
+msgid "The bars are handled with the mouse (or the finger):"
+msgstr "Las barras se manejan con el ratón (o con el dedo):"
+
+#: ../../content/applications/essentials/scheduler_view.rst:134
+msgid "click a bar to open it in a dialog;"
+msgstr "haga clic en una barra para abrirla en un cuadro de diálogo;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:135
+msgid "drag a bar to move it in time, or to another row (which reassigns it, e.g., to another employee);"
+msgstr "arrastre una barra para moverla en el tiempo o a otra fila (lo que la reasigna, p. ej., a otro empleado);"
+
+#: ../../content/applications/essentials/scheduler_view.rst:136
+msgid "drag the edges of a bar to change its start or its end;"
+msgstr "arrastre los bordes de una barra para cambiar su inicio o su final;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:137
+msgid "drag over an empty space of a row to create a record for the selected period;"
+msgstr "arrastre sobre un espacio vacío de una fila para crear un registro para el período seleccionado;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:138
+msgid "select several bars to move, copy or delete them together;"
+msgstr "seleccione varias barras para moverlas, copiarlas o eliminarlas juntas;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:139
+msgid "right-click a bar to open a menu with :guilabel:`Split here`, :guilabel:`Duplicate` and :guilabel:`Delete`; copy and paste bars to duplicate them elsewhere on the time line;"
+msgstr "haga clic con el botón derecho en una barra para abrir un menú con :guilabel:`Dividir aquí`, :guilabel:`Duplicar` y :guilabel:`Eliminar`; copie y pegue barras para duplicarlas en otro lugar de la línea temporal;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:141
+msgid "press :kbd:`Esc` during a drag to cancel it."
+msgstr "pulse :kbd:`Esc` durante un arrastre para cancelarlo."
+
+#: ../../content/applications/essentials/scheduler_view.rst:143
+msgid "A change that is not allowed is refused with a message and the bar returns to its place; when the change needs a confirmation, a :guilabel:`Confirmation` dialog asks for it (:guilabel:`Apply`). Deleting asks :guilabel:`Delete this record?`."
+msgstr "Un cambio no permitido se rechaza con un mensaje y la barra vuelve a su sitio; cuando el cambio necesita confirmación, un cuadro de diálogo :guilabel:`Confirmación` la solicita (:guilabel:`Aplicar`). Al eliminar se pregunta :guilabel:`¿Eliminar este registro?`."
+
+#: ../../content/applications/essentials/scheduler_view.rst:148
+msgid "Copy a period"
+msgstr "Copiar un período"
+
+#: ../../content/applications/essentials/scheduler_view.rst:150
+msgid "When the view allows it, the :guilabel:`Copy period` button copies all the records of a period to another: select the :guilabel:`Source period`, the :guilabel:`Target start date` (which must lie outside the period to copy), and click :guilabel:`Copy`. A notification tells how many records were copied, or that there are :guilabel:`No records to copy in this period.`"
+msgstr "Cuando la vista lo permite, el botón :guilabel:`Copiar período` copia todos los registros de un período a otro: seleccione el :guilabel:`Período de origen`, la :guilabel:`Fecha de inicio de destino` (que debe quedar fuera del período que se copia) y haga clic en :guilabel:`Copiar`. Una notificación indica cuántos registros se copiaron, o que :guilabel:`No hay registros para copiar en este período.`"
 
 #: ../../content/applications/essentials/search.rst:3
 msgid "Search, filter, and group records"
@@ -2792,6 +3520,10 @@ msgstr "Puede usar varios grupos al mismo tiempo. El primer grupo que se selecci
 msgid "Comparison"
 msgstr "Comparación"
 
+#: ../../content/applications/essentials/search.rst:208
+msgid "Certain reporting dashboards include a :guilabel:`Comparison` section in the drop-down menus of their search bars. This includes the :guilabel:`Sales Analysis` report of the **Sales** app and the :doc:`Purchase <../inventory_and_mrp/purchase/advanced/analyze>` report for the **Purchase** app, among others."
+msgstr "Algunos tableros de reportes incluyen una sección de :guilabel:`Comparación` en los menús desplegables de sus barras de búsqueda. Esto incluye el reporte de :guilabel:`Análisis de ventas` de la aplicación **Ventas** y el reporte de :doc:`Compra <../inventory_and_mrp/purchase/advanced/analyze>` de la aplicación **Compra**, entre otros."
+
 #: ../../content/applications/essentials/search.rst:213
 msgid "The options in the :icon:`fa-adjust` :guilabel:`Comparison` section are used to compare data from two different time periods. Pick between the two comparison options: :guilabel:`(Time Filter): Previous Period` and :guilabel:`(Time Filter): Previous Year`."
 msgstr "Las opciones en la sección :icon:`fa-adjust` :guilabel:`Comparación` sirven para comparar datos de dos periodos distintos. Elija entre las opciones :guilabel:`(Filtro de tiempo): Periodo anterior` y :guilabel:`(Filtro de tiempo): Año anterior`."
@@ -2832,9 +3564,17 @@ msgstr "La :guilabel:`gráfica circular` :icon:`fa-pie-chart` es un círculo gra
 msgid "The :icon:`oi-view-pivot` :guilabel:`(Pivot)` is displayed with each column split into two smaller columns. The right column represents the selected time period, while the left column represents the previous time period."
 msgstr "La :guilabel:`tabla dinámica` :icon:`oi-view-pivot` muestra cada columna dividida en dos columnas más pequeñas. La columna derecha representa el periodo seleccionado, mientras que la columna izquierda representa el periodo anterior."
 
+#: ../../content/applications/essentials/search.rst:257
+msgid "In the :guilabel:`Purchase Analysis` report of the :menuselection:`Purchase` app, data for the second quarter of 2024 is compared to data for the second quarter of 2023, using the :icon:`fa-pie-chart` :guilabel:`(Pie Chart)` graph type. :guilabel:`Q2` is selected in the :guilabel:`Order Date` filter section of the search bar drop-down menu. In the :guilabel:`Comparison` section, :guilabel:`Order Date: Previous Year` is selected."
+msgstr "En el reporte de :guilabel:`Análisis de compra` de la aplicación :menuselection:`Compra`, los datos del segundo trimestre de 2024 se comparan con los datos del segundo trimestre de 2023, utilizando el tipo de gráfico :icon:`fa-pie-chart` :guilabel:`(gráfico circular)`. Se selecciona :guilabel:`T2` en la sección de filtro :guilabel:`Fecha de la orden` del menú desplegable de la barra de búsqueda. En la sección :guilabel:`Comparación`, se selecciona :guilabel:`Fecha de la orden: año anterior`."
+
 #: ../../content/applications/essentials/search.rst:263
 msgid "The current year is 2024, so the larger circle shows data for the second quarter (Q2) of 2024. The smaller circle shows data for the second quarter (Q2) of 2023, which is the same time period, but one *year* prior."
 msgstr "El año actual es 2024, por lo que el círculo más grande muestra los datos del segundo trimestre (Q2) de 2024 y el círculo más pequeño muestra los datos del segundo trimestre (Q2) de 2023, que es el mismo periodo, pero un *año* antes."
+
+#: ../../content/applications/essentials/search.rst:267
+msgid "If :guilabel:`Order Date: Previous Period` is selected instead, the smaller circle shows data for the first quarter (Q1) of 2024, which is the same time period, but one *period* prior."
+msgstr "Si en su lugar se selecciona :guilabel:`Fecha de la orden: periodo anterior`, el círculo más pequeño muestra los datos del primer trimestre (T1) de 2024, que corresponde al mismo periodo de tiempo, pero un *periodo* antes."
 
 #: ../../content/applications/essentials/search.rst:281
 msgid "Favorites"
@@ -2884,6 +3624,10 @@ msgstr "Etapas"
 msgid "*Stages* are used to organize an app's pipeline and track the progress of configured items, from now on are referred to as cards."
 msgstr "Las *etapas* se utilizan para organizar el flujo de una aplicación y hacer seguimiento del progreso de los elementos configurados, a los que a partir de ahora se hace referencia como tarjetas."
 
+#: ../../content/applications/essentials/stages.rst:8
+msgid "In apps these cards represent specific items, for example, in the **Project** app, stages track tasks, and in the **CRM** app, stages track opportunities. Stages are customizable, and can be renamed to fit the needs of each team."
+msgstr "En las aplicaciones, estas tarjetas representan elementos específicos. Por ejemplo, en la aplicación **Proyecto**, las etapas hacen seguimiento de las tareas, y en la aplicación **CRM**, las etapas hacen seguimiento de las oportunidades. Las etapas son personalizables y se pueden renombrar según las necesidades de cada equipo."
+
 #: ../../content/applications/essentials/stages.rst:13
 msgid "Create or modify stages"
 msgstr "Crear o modificar etapas"
@@ -2891,6 +3635,10 @@ msgstr "Crear o modificar etapas"
 #: ../../content/applications/essentials/stages.rst:16
 msgid ":ref:`Developer mode <developer-mode>` **must** be activated to access the stages menu. To activate developer mode, go to :menuselection:`Settings app --> General Settings --> Developer Tools`, and click :guilabel:`Activate the developer mode`."
 msgstr "**Debe** habilitar el :ref:`modo de desarrollador <developer-mode>` para acceder al menú de etapas. Para activar el modo de desarrollador vaya a :menuselection:`Ajustes --> Ajustes generales --> Herramientas de desarrollador` y haga clic en :guilabel:`Activar modo de desarrollador`."
+
+#: ../../content/applications/essentials/stages.rst:20
+msgid "To view or modify stages, go to the desired app and go to its stage configuration menu, for example :menuselection:`Project --> Configuration --> Task Stages` or :menuselection:`CRM --> Configuration --> Stages`."
+msgstr "Para ver o modificar las etapas, vaya a la aplicación deseada y acceda a su menú de configuración de etapas, por ejemplo :menuselection:`Proyecto --> Configuración --> Etapas de tareas` o :menuselection:`CRM --> Configuración --> Etapas`."
 
 #: ../../content/applications/essentials/stages.rst:24
 msgid "The default list view on the :guilabel:`Stages` page displays the stages currently available in the app. They are listed in the order they appear in the pipeline."
@@ -2920,6 +3668,10 @@ msgstr "Barra de progreso"
 msgid "The progress bar is visible above each stage, displaying the percentage breakdown of every status type for all the cards within that stage. Each status type has an assigned color that appears within the bar."
 msgstr "La barra de progreso es visible encima de cada etapa y muestra el desglose porcentual de cada tipo de estado para todas las tarjetas de esa etapa. Cada tipo de estado tiene un color asignado que aparece dentro de la barra."
 
+#: ../../content/applications/essentials/stages.rst:65
+msgid "The specific definition of these statuses changes depending on the app. For example, in the **Project** app, the progress bar of a task stage consists of the :guilabel:`In Progress`, :guilabel:`Changes Requested`, :guilabel:`Approved`, :guilabel:`Waiting`, :guilabel:`Done`, and :guilabel:`Cancelled` task states. In the **CRM** app, the progress bar shows the status of the activities planned on the opportunities."
+msgstr "La definición específica de estos estados cambia según la aplicación. Por ejemplo, en la aplicación **Proyecto**, la barra de progreso de una etapa de tarea consta de los estados :guilabel:`En progreso`, :guilabel:`Cambios solicitados`, :guilabel:`Aprobado`, :guilabel:`En espera`, :guilabel:`Hecho` y :guilabel:`Cancelado`. En la aplicación **CRM**, la barra de progreso muestra el estado de las actividades planificadas en las oportunidades."
+
 #: ../../content/applications/essentials/stages.rst:71
 msgid "To see a detailed count, hover over a representative color, which activates a notification detailing the number of cards in the stage of that specific status."
 msgstr "Para ver un recuento detallado, coloque el cursor sobre un color representativo, lo que activa una notificación que detalla el número de tarjetas en la etapa con ese estado específico."
@@ -2931,6 +3683,14 @@ msgstr "Al hacer clic en un color de estado, la etapa se filtra para mostrar sol
 #: ../../content/applications/essentials/stages.rst:87
 msgid "Add email and SMS templates to stages"
 msgstr "Agregar plantillas de correo electrónico y SMS a las etapas"
+
+#: ../../content/applications/essentials/stages.rst:89
+msgid "When an :guilabel:`Email Template` is added to a stage, a preconfigured email is automatically sent to the customer when a card (e.g., a task) reaches that specific stage in the pipeline. Likewise, adding an :guilabel:`SMS Template` triggers a preconfigured SMS text message to send to the customer."
+msgstr "Cuando se añade una :guilabel:`Plantilla de correo electrónico` a una etapa, se envía automáticamente un correo electrónico preconfigurado al cliente cuando una tarjeta (por ejemplo, una tarea) llega a esa etapa específica del flujo. Del mismo modo, añadir una :guilabel:`Plantilla de SMS` activa el envío de un mensaje de texto SMS preconfigurado al cliente."
+
+#: ../../content/applications/essentials/stages.rst:96
+msgid "The :guilabel:`SMS Template` field is available when the *Project - SMS* module (`project_sms`) is installed. SMS text messaging is an :doc:`In-App Purchase (IAP) </applications/essentials/in_app_purchase>` service that requires prepaid credits to work."
+msgstr "El campo :guilabel:`Plantilla de SMS` está disponible cuando el módulo *Proyecto - SMS* (`project_sms`) está instalado. El envío de mensajes de texto SMS es un servicio de :doc:`compra dentro de la aplicación (IAP) </applications/essentials/in_app_purchase>` que requiere créditos prepagados para funcionar."
 
 #: ../../content/applications/essentials/stages.rst:100
 msgid "To select an existing email template, select it from the :guilabel:`Email Template` field. After choosing a template, click on the :icon:`oi-arrow-right` :guilabel:`(right arrow)` icon to the right of the field to edit the chosen template."
@@ -2984,6 +3744,10 @@ msgstr "Plegar una etapa temporalmente"
 msgid "Stages can be temporarily folded in the Kanban view of the pipeline, as well."
 msgstr "Las etapas también se pueden plegar temporalmente en la vista de Kanban del flujo."
 
+#: ../../content/applications/essentials/stages.rst:146
+msgid "Open the pipeline in the desired app, e.g., a project's Kanban view in the **Project** app."
+msgstr "Abra el flujo en la aplicación deseada, por ejemplo, la vista de kanban de un proyecto en la aplicación **Proyecto**."
+
 #: ../../content/applications/essentials/stages.rst:148
 msgid "Hover the cursor at the top of the desired stage to fold temporarily, then click the :icon:`fa-gear` :guilabel:`(gear)` icon that appears, and select :guilabel:`Fold` from the drop-down menu."
 msgstr "Coloque el cursor en la parte superior de la etapa que desea plegar temporalmente, haga clic en el icono :icon:`fa-gear` :guilabel:`(engranaje)` que aparece y seleccione :guilabel:`Plegar` en el menú desplegable."
@@ -2991,490 +3755,6 @@ msgstr "Coloque el cursor en la parte superior de la etapa que desea plegar temp
 #: ../../content/applications/essentials/stages.rst:161
 msgid "Manually folding a stage from the Kanban view is temporary and does **not** close the cards in the stage."
 msgstr "Plegar manualmente una etapa desde la vista de Kanban es algo temporal y **no** cierra las tarjetas de la etapa."
-
-#: ../../content/applications/essentials/activities.rst:159
-msgid ":guilabel:`Plan`: optionally, select an :ref:`activity plan <activities/plans>` to schedule several predefined activities at once instead of a single activity. When a plan is selected, set the :guilabel:`Plan Date` the activities' deadlines are computed from and, if the plan requires it, the user to assign them to. This field only appears if at least one activity plan exists for the record's model."
-msgstr ":guilabel:`Plan`: opcionalmente, seleccione un :ref:`plan de actividades <activities/plans>` para programar varias actividades predefinidas a la vez en lugar de una sola actividad. Al seleccionar un plan, establezca la :guilabel:`Fecha del plan` a partir de la cual se calculan los plazos de las actividades y, si el plan lo requiere, el usuario al que se asignarán. Este campo solo aparece si existe al menos un plan de actividades para el modelo del registro."
-
-#: ../../content/applications/essentials/activities.rst:295
-msgid ":guilabel:`Upload Document`: If selected, a link to upload a document is automatically added to the planned activity in the chatter. Uploading the document marks the activity as done."
-msgstr ":guilabel:`Subir documento`: si se selecciona, se añade automáticamente un enlace para subir un documento a la actividad planificada en el chatter. Subir el documento marca la actividad como hecha."
-
-#: ../../content/applications/essentials/activities.rst:297
-msgid ":guilabel:`Phonecall` or :guilabel:`Meeting`: If selected, users have the option to open their calendar to select a date and time for the activity. The :guilabel:`Meeting` action requires the **Calendar** app."
-msgstr ":guilabel:`Llamada telefónica` o :guilabel:`Reunión`: si se selecciona, los usuarios tienen la opción de abrir su calendario para seleccionar una fecha y hora para la actividad. La acción :guilabel:`Reunión` requiere la aplicación **Calendario**."
-
-#: ../../content/applications/essentials/activities.rst:304
-msgid ":guilabel:`Model`: optionally, restrict the activity type to a specific model, e.g., :guilabel:`Lead/Opportunity`. If left empty, the activity type is available on all records."
-msgstr ":guilabel:`Modelo`: opcionalmente, restrinja el tipo de actividad a un modelo específico, por ejemplo, :guilabel:`Iniciativa/oportunidad`. Si se deja vacío, el tipo de actividad está disponible en todos los registros."
-
-#: ../../content/applications/essentials/activities.rst:319
-msgid ":guilabel:`Email templates`: select the email templates that can be used with this activity type. They are proposed as quick actions on the planned activity in the chatter."
-msgstr ":guilabel:`Plantillas de correo electrónico`: seleccione las plantillas de correo electrónico que se pueden utilizar con este tipo de actividad. Se proponen como acciones rápidas en la actividad planificada dentro del chatter."
-
-#: ../../content/applications/essentials/activities.rst:362
-msgid "Activity plans"
-msgstr "Planes de actividades"
-
-#: ../../content/applications/essentials/activities.rst:364
-msgid "*Activity plans* are predefined sets of activities that can be scheduled on a record in one go, e.g., an onboarding checklist, or the standard follow-up steps of a new opportunity."
-msgstr "Los *planes de actividades* son conjuntos predefinidos de actividades que se pueden programar en un registro de una sola vez, por ejemplo, una lista de verificación de incorporación o los pasos de seguimiento estándar de una nueva oportunidad."
-
-#: ../../content/applications/essentials/activities.rst:367
-msgid "To manage activity plans, go to the :guilabel:`Configuration` menu of an app that supports them, e.g., :menuselection:`CRM --> Configuration --> Activity Plans`, :menuselection:`Sales --> Configuration --> Activity Plans`, or :menuselection:`Project --> Configuration --> Activity Plans`. With :ref:`developer mode <developer-mode>` activated, all plans are also available under :menuselection:`Settings --> Technical --> Activities --> Activity Plans`."
-msgstr "Para gestionar los planes de actividades, vaya al menú :guilabel:`Configuración` de una aplicación que los admita, por ejemplo, :menuselection:`CRM --> Configuración --> Planes de actividades`, :menuselection:`Ventas --> Configuración --> Planes de actividades` o :menuselection:`Proyecto --> Configuración --> Planes de actividades`. Con el :ref:`modo de desarrollador <developer-mode>` activado, todos los planes también están disponibles en :menuselection:`Ajustes --> Técnico --> Actividades --> Planes de actividades`."
-
-#: ../../content/applications/essentials/activities.rst:373
-msgid "Click :guilabel:`New`, enter the :guilabel:`Plan Name`, select the :guilabel:`Model` the plan applies to (if the field is displayed), then add one line per activity in the :guilabel:`Activities To Create` tab:"
-msgstr "Haga clic en :guilabel:`Nuevo`, introduzca el :guilabel:`Nombre del plan`, seleccione el :guilabel:`Modelo` al que se aplica el plan (si se muestra el campo) y, después, añada una línea por actividad en la pestaña :guilabel:`Actividades a crear`:"
-
-#: ../../content/applications/essentials/activities.rst:377
-msgid ":guilabel:`Activity Type` and :guilabel:`Summary`: the activity to create."
-msgstr ":guilabel:`Tipo de actividad` y :guilabel:`Resumen`: la actividad que se va a crear."
-
-#: ../../content/applications/essentials/activities.rst:378
-msgid ":guilabel:`Assignment`: :guilabel:`Ask at launch` to choose the responsible user when the plan is scheduled, or :guilabel:`Default user` to always assign the activity to the user selected in the :guilabel:`Assigned to` field."
-msgstr ":guilabel:`Asignación`: :guilabel:`Preguntar al iniciar` para elegir al usuario responsable cuando se programa el plan, o :guilabel:`Usuario predeterminado` para asignar siempre la actividad al usuario seleccionado en el campo :guilabel:`Asignado a`."
-
-#: ../../content/applications/essentials/activities.rst:381
-msgid ":guilabel:`Interval`, :guilabel:`Unit`, and :guilabel:`Trigger`: when the activity's deadline is set, relative to the plan date (:guilabel:`Before Plan Date` or :guilabel:`After Plan Date`)."
-msgstr ":guilabel:`Intervalo`, :guilabel:`Unidad` y :guilabel:`Activador`: cuándo se establece el plazo de la actividad en relación con la fecha del plan (:guilabel:`Antes de la fecha del plan` o :guilabel:`Después de la fecha del plan`)."
-
-#: ../../content/applications/essentials/activities.rst:384
-msgid "To launch a plan, open the :ref:`Schedule Activity form <activities/form>` on a record, select the plan in the :guilabel:`Plan` field, set the :guilabel:`Plan Date`, and click :guilabel:`Schedule`. A summary of the activities to be created is displayed in the form before scheduling."
-msgstr "Para iniciar un plan, abra el :ref:`formulario de programar actividad <activities/form>` en un registro, seleccione el plan en el campo :guilabel:`Plan`, establezca la :guilabel:`Fecha del plan` y haga clic en :guilabel:`Programar`. En el formulario se muestra un resumen de las actividades que se van a crear antes de programarlas."
-
-#: ../../content/applications/essentials/background_jobs.rst:3
-msgid "Background printing and export"
-msgstr "Impresión y exportación en segundo plano"
-
-#: ../../content/applications/essentials/background_jobs.rst:5
-msgid "Printing hundreds of invoices in one go, or exporting tens of thousands of lines, can take longer than a web page is allowed to wait: the browser then shows an error although the server is still working. To avoid this, large print and export requests are executed **in the background**: the user keeps working, and is notified when the file is ready to download."
-msgstr "Imprimir cientos de facturas de una sola vez o exportar decenas de miles de líneas puede tardar más de lo que una página web puede esperar: el navegador muestra entonces un error aunque el servidor siga trabajando. Para evitarlo, las solicitudes de impresión y exportación grandes se ejecutan **en segundo plano**: el usuario sigue trabajando y recibe una notificación cuando el archivo está listo para descargar."
-
-#: ../../content/applications/essentials/background_jobs.rst:10
-msgid "Two modules provide this behavior:"
-msgstr "Dos módulos ofrecen este comportamiento:"
-
-#: ../../content/applications/essentials/background_jobs.rst:12
-msgid "*Asynchronous Report Printing* (`report_async_print`), for PDF reports;"
-msgstr "*Impresión asíncrona de informes* (`report_async_print`), para informes en PDF;"
-
-#: ../../content/applications/essentials/background_jobs.rst:13
-msgid "*Asynchronous List Export* (`export_async`), for the exports of list views."
-msgstr "*Exportación asíncrona de listas* (`export_async`), para las exportaciones de vistas de lista."
-
-#: ../../content/applications/essentials/background_jobs.rst:15
-msgid "Both rely on the *Job Queue* module (`queue_job`) to execute the jobs."
-msgstr "Ambos dependen del módulo *Cola de trabajos* (`queue_job`) para ejecutar las tareas."
-
-#: ../../content/applications/essentials/background_jobs.rst:20
-msgid "Background printing"
-msgstr "Impresión en segundo plano"
-
-#: ../../content/applications/essentials/background_jobs.rst:22
-msgid "Select the records in a list view, and print a report from the :icon:`fa-print` :guilabel:`Print` menu, as usual. When the number of selected records reaches the :ref:`threshold <background-jobs/print-settings>` (20 by default), the report is not downloaded directly. Instead:"
-msgstr "Seleccione los registros en una vista de lista e imprima un informe desde el menú :icon:`fa-print` :guilabel:`Imprimir` como de costumbre. Cuando el número de registros seleccionados alcanza el :ref:`umbral <background-jobs/print-settings>` (20 de forma predeterminada), el informe no se descarga directamente. En su lugar:"
-
-#: ../../content/applications/essentials/background_jobs.rst:26
-msgid "a notification confirms that the documents are being prepared in the background;"
-msgstr "una notificación confirma que los documentos se están preparando en segundo plano;"
-
-#: ../../content/applications/essentials/background_jobs.rst:27
-msgid "once the PDF is ready, a sticky notification with a :guilabel:`Download` button is displayed, and a *Report ready* message with a link to the file is sent to the user's :doc:`inbox <../productivity/discuss>`. If the generation failed, the notification and the message contain the error instead."
-msgstr "una vez que el PDF está listo, se muestra una notificación persistente con un botón :guilabel:`Descargar`, y se envía un mensaje de *Informe listo* con un enlace al archivo a la :doc:`bandeja de entrada <../productivity/discuss>` del usuario. Si la generación falla, la notificación y el mensaje contienen el error en su lugar."
-
-#: ../../content/applications/essentials/background_jobs.rst:32
-msgid "The file can also be downloaded later from :menuselection:`Print Jobs --> My Print Jobs`, where each job shows the report, the model, the number of records, and its :guilabel:`Status` (:guilabel:`Queued`, :guilabel:`Processing`, :guilabel:`Done`, or :guilabel:`Failed`). Click :guilabel:`Download` on a done job to get the file."
-msgstr "El archivo también se puede descargar más tarde desde :menuselection:`Trabajos de impresión --> Mis trabajos de impresión`, donde cada trabajo muestra el informe, el modelo, el número de registros y su :guilabel:`Estado` (:guilabel:`En cola`, :guilabel:`Procesando`, :guilabel:`Hecho` o :guilabel:`Fallido`). Haga clic en :guilabel:`Descargar` en un trabajo hecho para obtener el archivo."
-
-#: ../../content/applications/essentials/background_jobs.rst:38
-msgid "Only PDF reports are concerned. Smaller selections, and other report types, are downloaded directly as before."
-msgstr "Esto solo afecta a los informes en PDF. Las selecciones más pequeñas y otros tipos de informes se siguen descargando directamente como antes."
-
-#: ../../content/applications/essentials/background_jobs.rst:40
-msgid "The report is generated with the access rights of the user who requested it."
-msgstr "El informe se genera con los derechos de acceso del usuario que lo solicitó."
-
-#: ../../content/applications/essentials/background_jobs.rst:41
-msgid "Users only see their own jobs; administrators (:guilabel:`Administration: Settings`) see the jobs of all users."
-msgstr "Los usuarios solo ven sus propios trabajos; los administradores (:guilabel:`Administración: Ajustes`) ven los trabajos de todos los usuarios."
-
-#: ../../content/applications/essentials/background_jobs.rst:43
-msgid "Jobs and their files are deleted automatically after seven days. Download the file again, or print again, if needed later."
-msgstr "Los trabajos y sus archivos se eliminan automáticamente después de siete días. Descargue el archivo de nuevo o vuelva a imprimir si lo necesita más tarde."
-
-#: ../../content/applications/essentials/background_jobs.rst:57 ../../content/applications/essentials/background_jobs.rst:110
-msgid "Configuration"
-msgstr "Configuración"
-
-#: ../../content/applications/essentials/background_jobs.rst:59
-msgid "Go to :menuselection:`Settings --> General Settings`, and scroll down to the :guilabel:`Background Printing` section. In :guilabel:`Bulk print threshold`, enter the number of records from which printing runs in the background. Enter `0` to disable background printing."
-msgstr "Vaya a :menuselection:`Ajustes --> Ajustes generales` y desplácese hasta la sección :guilabel:`Impresión en segundo plano`. En :guilabel:`Umbral de impresión masiva`, introduzca el número de registros a partir del cual la impresión se ejecuta en segundo plano. Introduzca `0` para desactivar la impresión en segundo plano."
-
-#: ../../content/applications/essentials/background_jobs.rst:63
-msgid "The threshold can be overridden report by report: in :ref:`developer mode <developer-mode>`, go to :menuselection:`Settings --> Technical --> Actions --> Reports`, open the report, and set the :guilabel:`Async Print Threshold` field:"
-msgstr "El umbral se puede anular informe por informe: en :ref:`modo de desarrollador <developer-mode>`, vaya a :menuselection:`Ajustes --> Técnico --> Acciones --> Informes`, abra el informe y establezca el campo :guilabel:`Umbral de impresión asíncrona`:"
-
-#: ../../content/applications/essentials/background_jobs.rst:67
-msgid "`0`: use the global threshold;"
-msgstr "`0`: utiliza el umbral global;"
-
-#: ../../content/applications/essentials/background_jobs.rst:68
-msgid "a positive number: use this threshold for this report, e.g., a lower one for a report that is slow to generate;"
-msgstr "un número positivo: utiliza este umbral para este informe, por ejemplo, uno más bajo para un informe que tarda en generarse;"
-
-#: ../../content/applications/essentials/background_jobs.rst:70
-msgid "`-1`: never print this report in the background."
-msgstr "`-1`: nunca imprime este informe en segundo plano."
-
-#: ../../content/applications/essentials/background_jobs.rst:73
-msgid "The global threshold is read by the browser when the page is loaded. After changing it, the users have to reload the page for the new value to be taken into account."
-msgstr "El navegador lee el umbral global al cargar la página. Después de cambiarlo, los usuarios deben recargar la página para que se tenga en cuenta el nuevo valor."
-
-#: ../../content/applications/essentials/background_jobs.rst:79
-msgid "Background export"
-msgstr "Exportación en segundo plano"
-
-#: ../../content/applications/essentials/background_jobs.rst:81
-msgid ":ref:`Export <essentials/export_import_data/export-data>` the records of a list view as usual: select the records (or all the records of the search), click :menuselection:`Action --> Export`, choose the fields and the format, and click :guilabel:`Export`. When the number of records reaches the :ref:`threshold <background-jobs/export-settings>` (2,000 by default), the export runs in the background:"
-msgstr ":ref:`Exporte <essentials/export_import_data/export-data>` los registros de una vista de lista como de costumbre: seleccione los registros (o todos los registros de la búsqueda), haga clic en :menuselection:`Acción --> Exportar`, elija los campos y el formato, y haga clic en :guilabel:`Exportar`. Cuando el número de registros alcanza el :ref:`umbral <background-jobs/export-settings>` (2000 de forma predeterminada), la exportación se ejecuta en segundo plano:"
-
-#: ../../content/applications/essentials/background_jobs.rst:86
-msgid "a notification confirms that the export is being prepared;"
-msgstr "una notificación confirma que la exportación se está preparando;"
-
-#: ../../content/applications/essentials/background_jobs.rst:87
-msgid "the records are exported in successive batches. When the file is complete, a sticky notification with a :guilabel:`Download` button is displayed, and an *Export ready* message with a link to the file is sent to the user's inbox."
-msgstr "los registros se exportan en lotes sucesivos. Cuando el archivo está completo, se muestra una notificación persistente con un botón :guilabel:`Descargar`, y se envía un mensaje de *Exportación lista* con un enlace al archivo a la bandeja de entrada del usuario."
-
-#: ../../content/applications/essentials/background_jobs.rst:91
-msgid "The progress of an export can be followed in :menuselection:`Export Jobs --> My Export Jobs`: the :guilabel:`Progress Offset` column shows how many of the :guilabel:`Records` have been exported so far. Click :guilabel:`Download` on a done job to get the file."
-msgstr "El progreso de una exportación se puede seguir en :menuselection:`Tareas de exportación --> Mis trabajos de exportación`: la columna :guilabel:`Desplazamiento de progreso` muestra cuántos :guilabel:`Registros` se han exportado hasta el momento. Haga clic en :guilabel:`Descargar` en un trabajo hecho para obtener el archivo."
-
-#: ../../content/applications/essentials/background_jobs.rst:96
-msgid "Both the XLSX and the CSV formats are supported, as well as the :guilabel:`I want to update data (import-compatible export)` option."
-msgstr "Se admiten tanto el formato XLSX como el CSV, así como la opción :guilabel:`Quiero actualizar datos (exportación compatible con la importación)`."
-
-#: ../../content/applications/essentials/background_jobs.rst:98
-msgid "The export of a **grouped** list always runs directly, whatever the number of records, unless the import-compatible option is ticked."
-msgstr "La exportación de una lista **agrupada** siempre se ejecuta directamente, sea cual sea el número de registros, a menos que se marque la opción compatible con la importación."
-
-#: ../../content/applications/essentials/background_jobs.rst:100
-msgid "The visibility of the jobs and their automatic deletion after seven days follow the same rules as for the print jobs."
-msgstr "La visibilidad de los trabajos y su eliminación automática después de siete días siguen las mismas reglas que los trabajos de impresión."
-
-#: ../../content/applications/essentials/background_jobs.rst:112
-msgid "Go to :menuselection:`Settings --> General Settings`, and scroll down to the :guilabel:`Background Export` section:"
-msgstr "Vaya a :menuselection:`Ajustes --> Ajustes generales` y desplácese hasta la sección :guilabel:`Exportación en segundo plano`:"
-
-#: ../../content/applications/essentials/background_jobs.rst:115
-msgid ":guilabel:`Bulk export threshold`: the number of records from which an export runs in the background (2,000 by default). Enter `0` to disable background export;"
-msgstr ":guilabel:`Umbral de exportación masiva`: el número de registros a partir del cual una exportación se ejecuta en segundo plano (2000 de forma predeterminada). Introduzca `0` para desactivar la exportación en segundo plano;"
-
-#: ../../content/applications/essentials/background_jobs.rst:117
-msgid ":guilabel:`Chunk batch size`: the number of records processed per batch (200 by default). Lower it if exports containing heavy computed columns, such as price list prices, fail or take too long."
-msgstr ":guilabel:`Tamaño de lote`: el número de registros procesados por lote (200 de forma predeterminada). Redúzcalo si las exportaciones que contienen columnas calculadas pesadas, como los precios de las tarifas, fallan o tardan demasiado."
-
-#: ../../content/applications/essentials/background_jobs.rst:120
-msgid "As for printing, the users have to reload the page after a change of the threshold."
-msgstr "Al igual que con la impresión, los usuarios deben recargar la página después de cambiar el umbral."
-
-#: ../../content/applications/essentials/background_jobs.rst:125
-msgid "Job queue"
-msgstr "Cola de trabajos"
-
-#: ../../content/applications/essentials/background_jobs.rst:127
-msgid "Background jobs are executed by the *Job Queue* module (`queue_job`), a technical module that is also used by other features to defer long operations."
-msgstr "Los trabajos en segundo plano se ejecutan mediante el módulo *Cola de trabajos* (`queue_job`), un módulo técnico que también utilizan otras funciones para aplazar operaciones largas."
-
-#: ../../content/applications/essentials/background_jobs.rst:130
-msgid "Users who belong to the :guilabel:`Job Queue Manager` group have access to the :menuselection:`Job Queue --> Queue --> Jobs` menu, which lists all the jobs of the database with their state, their execution time, and, for a failed job, the error. From a job, the :guilabel:`Requeue Job`, :guilabel:`Set to 'Done'`, and :guilabel:`Cancel job` buttons allow to run a failed job again, or to discard it."
-msgstr "Los usuarios que pertenecen al grupo :guilabel:`Gestor de la cola de trabajos` tienen acceso al menú :menuselection:`Cola de trabajos --> Cola --> Trabajos`, que enumera todos los trabajos de la base de datos con su estado, su tiempo de ejecución y, en el caso de un trabajo fallido, el error. Desde un trabajo, los botones :guilabel:`Volver a poner el trabajo en la cola`, :guilabel:`Marcar como 'Hecho'` y :guilabel:`Cancelar trabajo` permiten volver a ejecutar un trabajo fallido o descartarlo."
-
-#: ../../content/applications/essentials/background_jobs.rst:137
-msgid "The jobs are only executed if the job runner is enabled in the configuration of the server. If the print or export jobs stay in the :guilabel:`Queued` status, contact your system administrator or your hosting provider."
-msgstr "Los trabajos solo se ejecutan si el ejecutor de trabajos está habilitado en la configuración del servidor. Si los trabajos de impresión o exportación permanecen en el estado :guilabel:`En cola`, póngase en contacto con su administrador de sistemas o su proveedor de alojamiento."
-
-#: ../../content/applications/essentials/background_jobs.rst:142
-msgid ":doc:`export_import_data`"
-msgstr ":doc:`export_import_data`"
-
-#: ../../content/applications/essentials/background_jobs.rst:143
-msgid ":doc:`reporting`"
-msgstr ":doc:`reporting`"
-
-#: ../../content/applications/essentials/contacts.rst:40
-msgid "If the :guilabel:`Individual` option is chosen, then the *type of address* can be chosen from a drop-down menu. Options for this drop-down menu include: :guilabel:`Contact`, :guilabel:`Invoice Address`, :guilabel:`Delivery Address`, and :guilabel:`Other Address`."
-msgstr "Si se elige la opción :guilabel:`Individual`, se puede elegir el *tipo de dirección* en un menú desplegable. Las opciones de este menú desplegable incluyen: :guilabel:`Contacto`, :guilabel:`Dirección de factura`, :guilabel:`Dirección de entrega` y :guilabel:`Otra dirección`."
-
-#: ../../content/applications/essentials/contacts.rst:52
-msgid ":guilabel:`Phone`: list phone number (with country code). Make a call or send an SMS by hovering over the field on the saved form, and clicking the desired option."
-msgstr ":guilabel:`Teléfono`: número de teléfono de la lista (con código de país). Realice una llamada o envíe un SMS colocando el cursor sobre el campo en el formulario guardado y haciendo clic en la opción deseada."
-
-#: ../../content/applications/essentials/contacts.rst:54
-msgid ":guilabel:`Mobile`: list mobile phone number (with country code). Make a call or send an SMS by hovering over the field on the saved form, and clicking on the desired option."
-msgstr ":guilabel:`Móvil`: número de teléfono móvil de la lista (con código de país). Realice una llamada o envíe un SMS colocando el cursor sobre el campo en el formulario guardado y haciendo clic en la opción deseada."
-
-#: ../../content/applications/essentials/contacts.rst:174
-msgid "Specify the :guilabel:`Payment Terms` and a preferred :guilabel:`Payment Method` here. A :guilabel:`Receipt Reminder` can be set here, as well."
-msgstr "Especifique aquí las :guilabel:`Condiciones de pago` y un :guilabel:`Método de pago` preferido. Aquí también se puede establecer un :guilabel:`Recordatorio de recibo`."
-
-#: ../../content/applications/essentials/contacts.rst:192
-msgid "The :guilabel:`Accounting` tab (:guilabel:`Invoicing` tab for users without accounting rights) appears when the *Invoicing* or *Accounting* application is installed. Here, a user can add any related :guilabel:`Bank Accounts`, or set the default :guilabel:`Account Receivable` and :guilabel:`Account Payable` of the contact."
-msgstr "La pestaña :guilabel:`Contabilidad` (pestaña :guilabel:`Facturación` para los usuarios sin derechos de contabilidad) aparece cuando la aplicación *Facturación* o *Contabilidad* está instalada. Aquí, un usuario puede añadir las :guilabel:`Cuentas bancarias` relacionadas o establecer la :guilabel:`Cuenta por cobrar` y la :guilabel:`Cuenta por pagar` predeterminadas del contacto."
-
-#: ../../content/applications/essentials/contacts.rst:261
-msgid "A user can see any :guilabel:`Meetings`, :guilabel:`Sales`, :guilabel:`POS Orders`, project :guilabel:`Tasks`, and the :guilabel:`More` smart button reveals additional options, via a drop-down menu. A user can even quickly access :guilabel:`Purchases`, :guilabel:`On-time Rate` for deliveries, :guilabel:`Invoiced` information, and :guilabel:`Vendor Bills` connected to this contact."
-msgstr "Un usuario puede ver cualquier :guilabel:`Reunión`, :guilabel:`Venta`, :guilabel:`Orden de PdV`, :guilabel:`Tarea` de proyecto, y el botón inteligente :guilabel:`Más` revela opciones adicionales mediante un menú desplegable. Un usuario incluso puede acceder rápidamente a :guilabel:`Compras`, la :guilabel:`Tasa de puntualidad` de las entregas, la información :guilabel:`Facturado` y las :guilabel:`Facturas de proveedor` relacionadas con este contacto."
-
-#: ../../content/applications/essentials/contacts.rst:267
-msgid "Deliveries and loyalty cards are *also* linked to smart buttons, like this, should there be any outstanding/on-file for this contact."
-msgstr "Las entregas y las tarjetas de fidelización *también* están vinculadas a botones inteligentes de este tipo, en caso de que haya alguna pendiente o registrada para este contacto."
-
-#: ../../content/applications/essentials/export_import_data.rst:18
-msgid "When working with a database, it is sometimes necessary to export data in a distinct file. Doing so can aid in reporting on activities, although, Odoo provides a precise reporting tool with each available application."
-msgstr "Al trabajar con una base de datos, a veces es necesario exportar datos en un archivo aparte. Hacerlo puede ayudar a generar informes sobre las actividades, aunque Odoo proporciona una herramienta de informes precisa en cada aplicación disponible."
-
-#: ../../content/applications/essentials/export_import_data.rst:22
-msgid "With Odoo, the values can be exported from any field in any record. To do so, activate the list view :icon:`fa-list` :guilabel:`(List)` icon, on the items that need to be exported, and then select the records that should be exported. To select a record, tick the checkbox next to the corresponding record. Finally, click the :guilabel:`Action` button, and select :icon:`fa-upload` :guilabel:`Export`."
-msgstr "Con Odoo, los valores se pueden exportar desde cualquier campo de cualquier registro. Para ello, active el icono de vista de lista :icon:`fa-list` :guilabel:`(Lista)` en los elementos que necesita exportar y, después, seleccione los registros que desea exportar. Para seleccionar un registro, marque la casilla junto al registro correspondiente. Por último, haga clic en el botón :guilabel:`Acción` y seleccione :icon:`fa-upload` :guilabel:`Exportar`."
-
-#: ../../content/applications/essentials/export_import_data.rst:36
-msgid "When clicking on :icon:`fa-upload` :guilabel:`Export`, a :guilabel:`Export Data` pop-over window appears, with several options for the data to export:"
-msgstr "Al hacer clic en :icon:`fa-upload` :guilabel:`Exportar`, aparece una ventana emergente :guilabel:`Exportar datos` con varias opciones para los datos que se van a exportar:"
-
-#: ../../content/applications/essentials/export_import_data.rst:46
-msgid "With the :guilabel:`I want to update data (import-compatable export)` option ticked, the system only shows the fields that can be imported. This is helpful in the case where the :ref:`existing records need to be updated <essentials/update-data>`. This works like a filter. Leaving the box unticked, gives many more field options because it shows all the fields, not only the ones that can be imported."
-msgstr "Con la opción :guilabel:`Quiero actualizar datos (exportación compatible con la importación)` marcada, el sistema solo muestra los campos que se pueden importar. Esto es útil en el caso de que :ref:`los registros existentes deban actualizarse <essentials/update-data>`. Esto funciona como un filtro. Si deja la casilla sin marcar, obtiene muchas más opciones de campos porque se muestran todos los campos, no solo los que se pueden importar."
-
-#: ../../content/applications/essentials/export_import_data.rst:54
-msgid "These are the items that can be exported. Use the :icon:`fa-chevron-right` :guilabel:`(Show sub-fields)` icon to display more sub-field options. Use the :guilabel:`Search` bar to find specific fields. To use the :guilabel:`Search` option more efficiently, click on all the :icon:`fa-chevron-right` :guilabel:`(Show sub-fields)` icon to display all fields."
-msgstr "Estos son los elementos que se pueden exportar. Utilice el icono :icon:`fa-chevron-right` :guilabel:`(Mostrar subcampos)` para mostrar más opciones de subcampos. Utilice la barra de :guilabel:`Búsqueda` para encontrar campos específicos. Para usar la opción :guilabel:`Búsqueda` de forma más eficiente, haga clic en todos los iconos :icon:`fa-chevron-right` :guilabel:`(Mostrar subcampos)` para mostrar todos los campos."
-
-#: ../../content/applications/essentials/export_import_data.rst:58
-msgid "The :icon:`fa-plus` :guilabel:`(Select field)` icon button is present to add fields to the :guilabel:`Fields to export` list."
-msgstr "El botón con el icono :icon:`fa-plus` :guilabel:`(Seleccionar campo)` está disponible para añadir campos a la lista :guilabel:`Campos a exportar`."
-
-#: ../../content/applications/essentials/export_import_data.rst:60
-msgid "The :icon:`fa-sort` :guilabel:`(Sort)` icon to the left of the selected fields can be used to move the fields up and down, to change the order in which they are displayed in the exported file. Drag-and-drop using the :icon:`fa-sort` :guilabel:`(Sort)` icon."
-msgstr "El icono :icon:`fa-sort` :guilabel:`(Ordenar)` situado a la izquierda de los campos seleccionados se puede usar para mover los campos hacia arriba y hacia abajo, cambiando así el orden en que se muestran en el archivo exportado. Arrastre y suelte usando el icono :icon:`fa-sort` :guilabel:`(Ordenar)`."
-
-#: ../../content/applications/essentials/export_import_data.rst:63
-msgid "The :icon:`fa-trash` :guilabel:`(Remove field)` icon is used to remove fields. Click the :icon:`fa-trash` :guilabel:`(Remove field)` icon to remove the field."
-msgstr "El icono :icon:`fa-trash` :guilabel:`(Eliminar campo)` se utiliza para eliminar campos. Haga clic en el icono :icon:`fa-trash` :guilabel:`(Eliminar campo)` para eliminar el campo."
-
-#: ../../content/applications/essentials/export_import_data.rst:65
-msgid "For recurring reports, it is helpful to save export presets. Select all the needed fields, and click on the template drop-down menu. Once there, click on :guilabel:`New template`, and give a unique name to the export template. Click the :icon:`fa-floppy-o` :guilabel:`(floppy drive)` icon to save the configuration. The next time the same list needs to be exported, select the related template that was previously saved from the drop-down menu."
-msgstr "Para informes recurrentes, resulta útil guardar plantillas de exportación predefinidas. Seleccione todos los campos necesarios y haga clic en el menú desplegable de plantillas. Una vez allí, haga clic en :guilabel:`Nueva plantilla` y asigne un nombre único a la plantilla de exportación. Haga clic en el icono :icon:`fa-floppy-o` :guilabel:`(disquete)` para guardar la configuración. La próxima vez que se necesite exportar la misma lista, seleccione la plantilla relacionada previamente guardada en el menú desplegable."
-
-#: ../../content/applications/essentials/export_import_data.rst:77
-msgid "With the *Asynchronous List Export* module (`export_async`), large exports (2,000 records or more by default) are prepared in the background, and a notification with a download link is sent when the file is ready. See :ref:`background-jobs/export`."
-msgstr "Con el módulo *Exportación asíncrona de listas* (`export_async`), las exportaciones grandes (2000 registros o más de forma predeterminada) se preparan en segundo plano y se envía una notificación con un enlace de descarga cuando el archivo está listo. Consulte :ref:`background-jobs/export`."
-
-#: ../../content/applications/essentials/export_import_data.rst:121
-msgid "Open the view of the object to which the data should be imported/populated, click on :icon:`fa-cog` :guilabel:`(Action)` icon, and in the drop-down menu select :icon:`fa-upload` :guilabel:`(Import records)`."
-msgstr "Abra la vista del objeto en el que se deben importar o completar los datos, haga clic en el icono :icon:`fa-cog` :guilabel:`(Acción)` y, en el menú desplegable, seleccione :icon:`fa-upload` :guilabel:`(Importar registros)`."
-
-#: ../../content/applications/essentials/export_import_data.rst:132
-msgid "Click :icon:`fa-upload`:guilabel:`Import Template for Customers` at the center of the page to download a :ref:`template <essentials/export_import_data/adapt-a-template>` and populate it with the company's own data. Such templates can be imported in one click since the data mapping is already preconfigured."
-msgstr "Haga clic en :icon:`fa-upload`:guilabel:`Plantilla de importación para clientes` en el centro de la página para descargar una :ref:`plantilla <essentials/export_import_data/adapt-a-template>` y completarla con los datos propios de la empresa. Estas plantillas se pueden importar con un solo clic, ya que la asignación de datos ya está preconfigurada."
-
-#: ../../content/applications/essentials/export_import_data.rst:137
-msgid "To upload the downloaded template or an existing file, follow the next steps:"
-msgstr "Para cargar la plantilla descargada o un archivo existente, siga estos pasos:"
-
-#: ../../content/applications/essentials/export_import_data.rst:189
-msgid "Another useful way to find out the proper column names to import is to export a sample file using the fields to be imported. This way, if there is not a sample import template, the names are accurate."
-msgstr "Otra forma útil de averiguar los nombres de columna correctos para la importación es exportar un archivo de muestra utilizando los campos que se van a importar. De esta manera, si no hay una plantilla de importación de muestra, los nombres serán precisos."
-
-#: ../../content/applications/essentials/export_import_data.rst:199
-msgid "The :guilabel:`External ID` (ID) is a unique identifier for a line item. It is possible to use an :guilabel:`External ID` (ID) from previous software to facilitate the transition to Odoo."
-msgstr "El :guilabel:`ID externo` (ID) es un identificador único para una línea de detalle. Es posible utilizar un :guilabel:`ID externo` (ID) de un software anterior para facilitar la transición a Odoo."
-
-#: ../../content/applications/essentials/export_import_data.rst:257
-msgid "*ISO 8601* is an international standard, covering the worldwide exchange, along with the communication of date and time-related data. For example, the date format should be `YYYY-MM-DD`. In the case of July 24th 1981, it should be written as `1981-07-24`."
-msgstr "*ISO 8601* es una norma internacional que abarca el intercambio y la comunicación de datos relacionados con la fecha y la hora a nivel mundial. Por ejemplo, el formato de fecha debe ser `YYYY-MM-DD`. En el caso del 24 de julio de 1981, se debe escribir como `1981-07-24`."
-
-#: ../../content/applications/essentials/export_import_data.rst:406
-msgid ":download:`CSV file for Manufacturer, Retailer <export_import_data/m2m-customers-tags.csv>`"
-msgstr ":download:`Archivo CSV para fabricante, minorista <export_import_data/m2m-customers-tags.csv>`"
-
-#: ../../content/applications/essentials/export_import_data.rst:417
-msgid "A company imports quotations using a :abbr:`CSV (Comma-separated Values)` file, based on demo data:"
-msgstr "Una empresa importa presupuestos con un archivo :abbr:`CSV (valores separados por comas)` basado en datos de muestra:"
-
-#: ../../content/applications/essentials/export_import_data.rst:420
-msgid ":download:`File for some quotations <export_import_data/o2m-quotations-order-lines.csv>`"
-msgstr ":download:`Archivo con algunos presupuestos <export_import_data/o2m-quotations-order-lines.csv>`"
-
-#: ../../content/applications/essentials/export_import_data.rst:422
-msgid "A company imports purchase orders with their respective purchase order lines using a :abbr:`CSV (Comma-separated Values)` file:"
-msgstr "Una empresa importa órdenes de compra con sus respectivas líneas de orden de compra mediante un archivo :abbr:`CSV (valores separados por comas)`:"
-
-#: ../../content/applications/essentials/export_import_data.rst:425
-msgid ":download:`Purchase orders with their respective purchase order lines <export_import_data/o2m-purchase-order-lines.csv>`"
-msgstr ":download:`Órdenes de compra con sus respectivas líneas de orden de compra <export_import_data/o2m-purchase-order-lines.csv>`"
-
-#: ../../content/applications/essentials/export_import_data.rst:428
-msgid "A company imports customers and their respective contacts using a :abbr:`CSV (Comma-separated Values)` file:"
-msgstr "Una empresa importa clientes y sus respectivos contactos mediante un archivo :abbr:`CSV (valores separados por comas)`:"
-
-#: ../../content/applications/essentials/export_import_data.rst:431
-msgid ":download:`Customers and their respective contacts <export_import_data/o2m-customers-contacts.csv>`"
-msgstr ":download:`Clientes y sus respectivos contactos <export_import_data/o2m-customers-contacts.csv>`"
-
-#: ../../content/applications/essentials/export_import_data.rst:453
-msgid "The :guilabel:`Files to import` section is enabled if the product template has an :guilabel:`Image` column with all fields populated."
-msgstr "La sección :guilabel:`Archivos a importar` se habilita si la plantilla de producto tiene una columna :guilabel:`Imagen` con todos los campos completados."
-
-#: ../../content/applications/essentials/export_import_data.rst:456
-msgid "When importing a large number of images, specify the maximum batch size in megabytes and set a delay to prevent the system from becoming overloaded. To do so, :doc:`enable the developer mode <../general/developer_mode>` and fill in the :guilabel:`Max size per batch` and the :guilabel:`Delay after each batch` fields in the :guilabel:`Files to import` section."
-msgstr "Al importar una gran cantidad de imágenes, especifique el tamaño máximo del lote en megabytes y configure un retraso para evitar que el sistema se sobrecargue. Para ello, :doc:`active el modo de desarrollador <../general/developer_mode>` y complete los campos :guilabel:`Tamaño máximo por lote` y :guilabel:`Retraso después de cada lote` en la sección :guilabel:`Archivos a importar`."
-
-#: ../../content/applications/essentials/export_import_data.rst:477
-msgid "If all fields are not set in the CSV file, Odoo assigns the default value for every non-defined field. However, if fields are set with empty values in the :abbr:`CSV (Comma-separated Values)` file, Odoo sets the empty value in the field, instead of assigning the default value."
-msgstr "Si no se establecen todos los campos en el archivo CSV, Odoo asigna el valor predeterminado a cada campo no definido. Sin embargo, si los campos se establecen con valores vacíos en el archivo :abbr:`CSV (valores separados por comas)`, Odoo asigna el valor vacío al campo, en lugar de asignar el valor predeterminado."
-
-#: ../../content/applications/essentials/export_import_data.rst:554
-msgid "To update data through an import, first navigate to the data to be updated, and select the :icon:`oi-view-list` :guilabel:`(List)` icon to activate list view. On the far-left side of the list, tick the checkbox for any record to be updated. Then, click :guilabel:`Actions` button, and select :icon:`fa-upload` :guilabel:`Export` from the drop-down menu."
-msgstr "Para actualizar datos mediante una importación, primero vaya a los datos que se deben actualizar y seleccione el icono :icon:`oi-view-list` :guilabel:`(Lista)` para activar la vista de lista. En el extremo izquierdo de la lista, marque la casilla de los registros que se deben actualizar. A continuación, haga clic en el botón :guilabel:`Acciones` y seleccione :icon:`fa-upload` :guilabel:`Exportar` en el menú desplegable."
-
-#: ../../content/applications/essentials/html_editor.rst:7
-msgid "The Odoo rich-text editor allows creating and editing rich-text content in HTML fields, such as the :guilabel:`Internal Notes` and :guilabel:`Description` fields, email templates, and the chatter's full composer, among others. Start typing or use the :ref:`toolbar <essentials/html_editor/toolbar>` or :ref:`powerbox <essentials/html_editor/commands>` for formatting and structuring text."
-msgstr "El editor de texto enriquecido de Odoo permite crear y editar contenido de texto enriquecido en campos HTML, como los campos :guilabel:`Notas internas` y :guilabel:`Descripción`, plantillas de correo electrónico y el editor completo del chatter, entre otros. Empiece a escribir o utilice la :ref:`barra de herramientas <essentials/html_editor/toolbar>` o la :ref:`caja de comandos <essentials/html_editor/commands>` para dar formato y estructurar el texto."
-
-#: ../../content/applications/essentials/html_editor.rst:13
-msgid "Hover over any element in the text (header, table, banner, etc.) to reveal the :icon:`fa-sort` :guilabel:`(drag)` icon. Click and hold the icon to drag and drop the element elsewhere in the text."
-msgstr "Pase el cursor sobre cualquier elemento del texto (encabezado, tabla, banner, etc.) para mostrar el icono :icon:`fa-sort` :guilabel:`(arrastrar)`. Haga clic y mantenga presionado el icono para arrastrar y soltar el elemento en otra parte del texto."
-
-#: ../../content/applications/essentials/html_editor.rst:46
-msgid ":guilabel:`Translate`: Translate the selected text with AI into one of the :doc:`installed languages </applications/general/users/language>`."
-msgstr ":guilabel:`Traducir`: traduce el texto seleccionado con IA a uno de los :doc:`idiomas instalados </applications/general/users/language>`."
-
-#: ../../content/applications/essentials/html_editor.rst:53
-msgid "The :guilabel:`Translate` and :guilabel:`AI` options use Odoo SA's AI text generation service (an :doc:`In-App Purchase <in_app_purchase>` service), so they require an internet connection from the server to Odoo SA's services."
-msgstr "Las opciones :guilabel:`Traducir` y :guilabel:`IA` utilizan el servicio de generación de texto con IA de Odoo SA (un servicio de :doc:`compra dentro de la aplicación <in_app_purchase>`), por lo que requieren una conexión a internet entre el servidor y los servicios de Odoo SA."
-
-#: ../../content/applications/essentials/in_app_purchase.rst:18
-msgid "The :guilabel:`SMS` service sends text messages to contacts directly from the database, and the :guilabel:`Snailmail` service sends invoices by post."
-msgstr "El servicio :guilabel:`SMS` envía mensajes de texto a los contactos directamente desde la base de datos, y el servicio :guilabel:`Correo postal` envía facturas por correo postal."
-
-#: ../../content/applications/essentials/in_app_purchase.rst:26
-msgid "IAP services are provided by Odoo SA (or third parties) and are paid separately from the database: the credits are bought on Odoo SA's IAP platform, independently of the hosting of the database."
-msgstr "Los servicios de compras dentro de la aplicación (IAP) son proporcionados por Odoo SA (o terceros) y se pagan por separado de la base de datos: los créditos se compran en la plataforma de IAP de Odoo SA, independientemente del alojamiento de la base de datos."
-
-#: ../../content/applications/essentials/in_app_purchase.rst:37
-msgid "The following |IAP| services are used by Community modules:"
-msgstr "Los siguientes servicios de |IAP| son utilizados por los módulos de la versión Community:"
-
-#: ../../content/applications/essentials/in_app_purchase.rst:46
-msgid "Some |IAP| services, such as document digitization (OCR), are only used by Enterprise modules and are therefore not available in this edition."
-msgstr "Algunos servicios de |IAP|, como la digitalización de documentos (OCR), solo se utilizan en los módulos de la versión Enterprise, por lo que no están disponibles en esta edición."
-
-#: ../../content/applications/essentials/property_fields.rst:5
-msgid "Property fields, or properties, enable the customization of a form view by adding various :ref:`field types <property_field/add>`. These fields allow information storage and management by adding values."
-msgstr "Los campos de propiedad, o propiedades, permiten personalizar una vista de formulario al añadir varios :ref:`tipos de campo <property_field/add>`. Estos campos permiten almacenar y gestionar información mediante la adición de valores."
-
-#: ../../content/applications/essentials/property_fields.rst:23
-msgid "To add a first property field to a form view, click the :icon:`fa-cog` (:guilabel:`Actions`) icon, then select :icon:`fa-cogs` :guilabel:`Add Properties`."
-msgstr "Para añadir un primer campo de propiedad a una vista de formulario, haga clic en el icono :icon:`fa-cog` (:guilabel:`Acciones`) y luego seleccione :icon:`fa-cogs` :guilabel:`Añadir propiedades`."
-
-#: ../../content/applications/essentials/property_fields.rst:36
-msgid "Text"
-msgstr "Texto"
-
-#: ../../content/applications/essentials/property_fields.rst:39
-msgid "Checkbox"
-msgstr "Casilla de verificación"
-
-#: ../../content/applications/essentials/property_fields.rst:42
-msgid "Integer"
-msgstr "Entero"
-
-#: ../../content/applications/essentials/property_fields.rst:45
-msgid "Decimal"
-msgstr "Decimal"
-
-#: ../../content/applications/essentials/property_fields.rst:48
-msgid "Date"
-msgstr "Fecha"
-
-#: ../../content/applications/essentials/property_fields.rst:51
-msgid "Date & Time"
-msgstr "Fecha y hora"
-
-#: ../../content/applications/essentials/property_fields.rst:54
-msgid "Selection"
-msgstr "Selección"
-
-#: ../../content/applications/essentials/property_fields.rst:66
-msgid "Tags"
-msgstr "Etiquetas"
-
-#: ../../content/applications/essentials/property_fields.rst:71
-msgid "Many2one"
-msgstr "Many2one"
-
-#: ../../content/applications/essentials/property_fields.rst:77
-msgid "Many2many"
-msgstr "Many2many"
-
-#: ../../content/applications/essentials/property_fields.rst:111
-msgid "Property fields can be defined in the form view of multiple models. Once set, the property is shared by all records that are linked to the same *parent*."
-msgstr "Los campos de propiedad se pueden definir en la vista de formulario de varios modelos. Una vez configurada, la propiedad se comparte entre todos los registros vinculados al mismo *padre*."
-
-#: ../../content/applications/essentials/property_fields.rst:149
-msgid ":guilabel:`Project`"
-msgstr ":guilabel:`Proyecto`"
-
-#: ../../content/applications/essentials/reporting.rst:60
-msgid "When you select a measure, Odoo aggregates the values recorded on that field for the filtered records. Only numerical fields (integer, decimal, monetary) can be measured. In addition, the :guilabel:`Count` option is used to count the total number of filtered records."
-msgstr "Al seleccionar una medida, Odoo agrega los valores registrados en ese campo para los registros filtrados. Solo se pueden medir campos numéricos (entero, decimal, monetario). Además, la opción :guilabel:`Recuento` se utiliza para contar el número total de registros filtrados."
-
-#: ../../content/applications/essentials/reporting.rst:138
-msgid "Click the :guilabel:`Expand all` button to open all groups defined in the search. Click an expanded header, e.g., :guilabel:`Total`, to collapse it."
-msgstr "Haga clic en el botón :guilabel:`Expandir todo` para abrir todos los grupos definidos en la búsqueda. Haga clic en un encabezado expandido, por ejemplo, :guilabel:`Total`, para contraerlo."
-
-#: ../../content/applications/essentials/reporting.rst:140
-msgid "Click a cell to open the list of the records it aggregates."
-msgstr "Haga clic en una celda para abrir la lista de los registros que agrega."
-
-#: ../../content/applications/essentials/search.rst:208
-msgid "Certain reporting dashboards include a :guilabel:`Comparison` section in the drop-down menus of their search bars. This includes the :guilabel:`Sales Analysis` report of the **Sales** app and the :doc:`Purchase <../inventory_and_mrp/purchase/advanced/analyze>` report for the **Purchase** app, among others."
-msgstr "Algunos tableros de reportes incluyen una sección de :guilabel:`Comparación` en los menús desplegables de sus barras de búsqueda. Esto incluye el reporte de :guilabel:`Análisis de ventas` de la aplicación **Ventas** y el reporte de :doc:`Compra <../inventory_and_mrp/purchase/advanced/analyze>` de la aplicación **Compra**, entre otros."
-
-#: ../../content/applications/essentials/search.rst:257
-msgid "In the :guilabel:`Purchase Analysis` report of the :menuselection:`Purchase` app, data for the second quarter of 2024 is compared to data for the second quarter of 2023, using the :icon:`fa-pie-chart` :guilabel:`(Pie Chart)` graph type. :guilabel:`Q2` is selected in the :guilabel:`Order Date` filter section of the search bar drop-down menu. In the :guilabel:`Comparison` section, :guilabel:`Order Date: Previous Year` is selected."
-msgstr "En el reporte de :guilabel:`Análisis de compra` de la aplicación :menuselection:`Compra`, los datos del segundo trimestre de 2024 se comparan con los datos del segundo trimestre de 2023, utilizando el tipo de gráfico :icon:`fa-pie-chart` :guilabel:`(gráfico circular)`. Se selecciona :guilabel:`T2` en la sección de filtro :guilabel:`Fecha de la orden` del menú desplegable de la barra de búsqueda. En la sección :guilabel:`Comparación`, se selecciona :guilabel:`Fecha de la orden: año anterior`."
-
-#: ../../content/applications/essentials/search.rst:267
-msgid "If :guilabel:`Order Date: Previous Period` is selected instead, the smaller circle shows data for the first quarter (Q1) of 2024, which is the same time period, but one *period* prior."
-msgstr "Si en su lugar se selecciona :guilabel:`Fecha de la orden: periodo anterior`, el círculo más pequeño muestra los datos del primer trimestre (T1) de 2024, que corresponde al mismo periodo de tiempo, pero un *periodo* antes."
-
-#: ../../content/applications/essentials/stages.rst:8
-msgid "In apps these cards represent specific items, for example, in the **Project** app, stages track tasks, and in the **CRM** app, stages track opportunities. Stages are customizable, and can be renamed to fit the needs of each team."
-msgstr "En las aplicaciones, estas tarjetas representan elementos específicos. Por ejemplo, en la aplicación **Proyecto**, las etapas hacen seguimiento de las tareas, y en la aplicación **CRM**, las etapas hacen seguimiento de las oportunidades. Las etapas son personalizables y se pueden renombrar según las necesidades de cada equipo."
-
-#: ../../content/applications/essentials/stages.rst:20
-msgid "To view or modify stages, go to the desired app and go to its stage configuration menu, for example :menuselection:`Project --> Configuration --> Task Stages` or :menuselection:`CRM --> Configuration --> Stages`."
-msgstr "Para ver o modificar las etapas, vaya a la aplicación deseada y acceda a su menú de configuración de etapas, por ejemplo :menuselection:`Proyecto --> Configuración --> Etapas de tareas` o :menuselection:`CRM --> Configuración --> Etapas`."
-
-#: ../../content/applications/essentials/stages.rst:65
-msgid "The specific definition of these statuses changes depending on the app. For example, in the **Project** app, the progress bar of a task stage consists of the :guilabel:`In Progress`, :guilabel:`Changes Requested`, :guilabel:`Approved`, :guilabel:`Waiting`, :guilabel:`Done`, and :guilabel:`Cancelled` task states. In the **CRM** app, the progress bar shows the status of the activities planned on the opportunities."
-msgstr "La definición específica de estos estados cambia según la aplicación. Por ejemplo, en la aplicación **Proyecto**, la barra de progreso de una etapa de tarea consta de los estados :guilabel:`En progreso`, :guilabel:`Cambios solicitados`, :guilabel:`Aprobado`, :guilabel:`En espera`, :guilabel:`Hecho` y :guilabel:`Cancelado`. En la aplicación **CRM**, la barra de progreso muestra el estado de las actividades planificadas en las oportunidades."
-
-#: ../../content/applications/essentials/stages.rst:89
-msgid "When an :guilabel:`Email Template` is added to a stage, a preconfigured email is automatically sent to the customer when a card (e.g., a task) reaches that specific stage in the pipeline. Likewise, adding an :guilabel:`SMS Template` triggers a preconfigured SMS text message to send to the customer."
-msgstr "Cuando se añade una :guilabel:`Plantilla de correo electrónico` a una etapa, se envía automáticamente un correo electrónico preconfigurado al cliente cuando una tarjeta (por ejemplo, una tarea) llega a esa etapa específica del flujo. Del mismo modo, añadir una :guilabel:`Plantilla de SMS` activa el envío de un mensaje de texto SMS preconfigurado al cliente."
-
-#: ../../content/applications/essentials/stages.rst:96
-msgid "The :guilabel:`SMS Template` field is available when the *Project - SMS* module (`project_sms`) is installed. SMS text messaging is an :doc:`In-App Purchase (IAP) </applications/essentials/in_app_purchase>` service that requires prepaid credits to work."
-msgstr "El campo :guilabel:`Plantilla de SMS` está disponible cuando el módulo *Proyecto - SMS* (`project_sms`) está instalado. El envío de mensajes de texto SMS es un servicio de :doc:`compra dentro de la aplicación (IAP) </applications/essentials/in_app_purchase>` que requiere créditos prepagados para funcionar."
-
-#: ../../content/applications/essentials/stages.rst:146
-msgid "Open the pipeline in the desired app, e.g., a project's Kanban view in the **Project** app."
-msgstr "Abra el flujo en la aplicación deseada, por ejemplo, la vista de kanban de un proyecto en la aplicación **Proyecto**."
 
 #: ../../content/applications/essentials/stages.rst:165
 msgid "Assign stages to projects or teams"
@@ -3492,141 +3772,8 @@ msgstr "En la aplicación **Proyecto**, haga una selección en el campo :guilabe
 msgid "In the **CRM** app, select a :guilabel:`Sales Team` on the stage form. If the field is left empty, the stage is available for all sales teams."
 msgstr "En la aplicación **CRM**, seleccione un :guilabel:`Equipo de ventas` en el formulario de etapa. Si el campo se deja vacío, la etapa está disponible para todos los equipos de ventas."
 
-#: ../../content/applications/essentials/contacts.rst:292
-msgid "Map view"
-msgstr "Vista de mapa"
-
-#: ../../content/applications/essentials/contacts.rst:294
-msgid "The contacts can be displayed on a map: click the :icon:`fa-map-marker` (:guilabel:`Map`) icon of the view switcher, next to the kanban, list and activity views. Each contact with known coordinates is pinned at its address; the contacts without coordinates are counted in the side panel, and the :guilabel:`Geolocate addresses` button computes them. See :doc:`../general/map_view`."
-msgstr "Los contactos se pueden mostrar en un mapa: haga clic en el icono :icon:`fa-map-marker` (:guilabel:`Mapa`) del selector de vistas, junto a las vistas kanban, lista y actividad. Cada contacto con coordenadas conocidas se marca en su dirección; los contactos sin coordenadas se cuentan en el panel lateral y el botón :guilabel:`Geolocalizar direcciones` las calcula. Consulte :doc:`../general/map_view`."
-
-#: ../../content/applications/essentials/scheduler_view.rst:3
-msgid "Scheduler view"
-msgstr "Vista de planificador"
-
-#: ../../content/applications/essentials/scheduler_view.rst:5
-msgid "The *scheduler* view displays records as time bars, laid out on a time line, in one row per resource: for example, one row per employee, per workplace, or per role. It is used by the :doc:`Planning </applications/services/planning>` application, to plan shifts, and appears in the view switcher of the lists that offer it."
-msgstr "La vista de *planificador* muestra los registros como barras de tiempo, dispuestas en una línea temporal, en una fila por recurso: por ejemplo, una fila por empleado, por lugar de trabajo o por rol. La utiliza la aplicación :doc:`Planning </applications/services/planning>` para planificar turnos y aparece en el selector de vistas de las listas que la ofrecen."
-
-#: ../../content/applications/essentials/scheduler_view.rst:19
-msgid "Navigate"
-msgstr "Navegar"
-
-#: ../../content/applications/essentials/scheduler_view.rst:21
-msgid "Above the time line:"
-msgstr "Sobre la línea temporal:"
-
-#: ../../content/applications/essentials/scheduler_view.rst:23
-msgid "the :icon:`oi-arrow-left` and :icon:`oi-arrow-right` buttons move to the previous or the next period, and :guilabel:`Today` comes back to the current one;"
-msgstr "los botones :icon:`oi-arrow-left` y :icon:`oi-arrow-right` pasan al período anterior o siguiente, y :guilabel:`Hoy` vuelve al actual;"
-
-#: ../../content/applications/essentials/scheduler_view.rst:25
-msgid "the :guilabel:`Day`, :guilabel:`Week` and :guilabel:`Month` buttons change the scale, when the view offers several;"
-msgstr "los botones :guilabel:`Día`, :guilabel:`Semana` y :guilabel:`Mes` cambian la escala, cuando la vista ofrece varias;"
-
-#: ../../content/applications/essentials/scheduler_view.rst:27
-msgid ":guilabel:`Rows` switches the grouping of the rows, when the view offers several (for example between employees, workplaces and roles);"
-msgstr ":guilabel:`Filas` cambia la agrupación de las filas, cuando la vista ofrece varias (por ejemplo, entre empleados, lugares de trabajo y roles);"
-
-#: ../../content/applications/essentials/scheduler_view.rst:29
-msgid "the :icon:`fa-compress` (:guilabel:`Compact rows`) button reduces the height of the rows;"
-msgstr "el botón :icon:`fa-compress` (:guilabel:`Filas compactas`) reduce la altura de las filas;"
-
-#: ../../content/applications/essentials/scheduler_view.rst:30
-msgid "the search bar filters the records, as in any other view."
-msgstr "la barra de búsqueda filtra los registros, como en cualquier otra vista."
-
-#: ../../content/applications/essentials/scheduler_view.rst:32
-msgid "A row that holds many bars shows their number next to its name, and a message warns when too many records are found and only the first ones are displayed."
-msgstr "Una fila que contiene muchas barras muestra su número junto a su nombre, y un mensaje avisa cuando se encuentran demasiados registros y solo se muestran los primeros."
-
-#: ../../content/applications/essentials/scheduler_view.rst:36
-msgid "Work with the bars"
-msgstr "Trabajar con las barras"
-
-#: ../../content/applications/essentials/scheduler_view.rst:38
-msgid "The bars are handled with the mouse (or the finger):"
-msgstr "Las barras se manejan con el ratón (o con el dedo):"
-
-#: ../../content/applications/essentials/scheduler_view.rst:40
-msgid "click a bar to open it in a dialog;"
-msgstr "haga clic en una barra para abrirla en un cuadro de diálogo;"
-
-#: ../../content/applications/essentials/scheduler_view.rst:41
-msgid "drag a bar to move it in time, or to another row (which reassigns it, e.g., to another employee);"
-msgstr "arrastre una barra para moverla en el tiempo o a otra fila (lo que la reasigna, p. ej., a otro empleado);"
-
-#: ../../content/applications/essentials/scheduler_view.rst:42
-msgid "drag the edges of a bar to change its start or its end;"
-msgstr "arrastre los bordes de una barra para cambiar su inicio o su final;"
-
-#: ../../content/applications/essentials/scheduler_view.rst:43
-msgid "drag over an empty space of a row to create a record for the selected period;"
-msgstr "arrastre sobre un espacio vacío de una fila para crear un registro para el período seleccionado;"
-
-#: ../../content/applications/essentials/scheduler_view.rst:44
-msgid "select several bars to move, copy or delete them together;"
-msgstr "seleccione varias barras para moverlas, copiarlas o eliminarlas juntas;"
-
-#: ../../content/applications/essentials/scheduler_view.rst:45
-msgid "right-click a bar to open a menu with :guilabel:`Split`, :guilabel:`Duplicate` and :guilabel:`Delete`; copy and paste bars to duplicate them elsewhere on the time line;"
-msgstr "haga clic con el botón derecho en una barra para abrir un menú con :guilabel:`Split`, :guilabel:`Duplicar` y :guilabel:`Eliminar`; copie y pegue barras para duplicarlas en otro lugar de la línea temporal;"
-
-#: ../../content/applications/essentials/scheduler_view.rst:47
-msgid "press :kbd:`Esc` during a drag to cancel it."
-msgstr "pulse :kbd:`Esc` durante un arrastre para cancelarlo."
-
-#: ../../content/applications/essentials/scheduler_view.rst:49
-msgid "A change that is not allowed is refused with a message and the bar returns to its place; when the change needs a confirmation, a :guilabel:`Confirmation` dialog asks for it (:guilabel:`Apply`). Deleting asks :guilabel:`Delete this record?`."
-msgstr "Un cambio no permitido se rechaza con un mensaje y la barra vuelve a su sitio; cuando el cambio necesita confirmación, un cuadro de diálogo :guilabel:`Confirmación` la solicita (:guilabel:`Aplicar`). Al eliminar se pregunta :guilabel:`¿Eliminar este registro?`."
-
-#: ../../content/applications/essentials/scheduler_view.rst:54
-msgid "Copy a period"
-msgstr "Copiar un período"
-
-#: ../../content/applications/essentials/scheduler_view.rst:56
-msgid "When the view allows it, the :guilabel:`Copy period` button copies all the records of a period to another: select the :guilabel:`Source period`, the :guilabel:`Target start date` (which must lie outside the period to copy), and click :guilabel:`Copy`. A notification tells how many records were copied, or that there are :guilabel:`No records to copy in this period.`"
-msgstr "Cuando la vista lo permite, el botón :guilabel:`Copiar período` copia todos los registros de un período a otro: seleccione el :guilabel:`Período de origen`, la :guilabel:`Fecha de inicio de destino` (que debe quedar fuera del período que se copia) y haga clic en :guilabel:`Copiar`. Una notificación indica cuántos registros se copiaron, o que :guilabel:`No hay registros para copiar en este período.`"
-
-#: ../../content/applications/essentials/background_jobs.rst:103
-msgid "If the server restarts while a large export is running, the temporary file of the export may be lost. The job then fails with the message *The partial export file was lost (the server restarted during the export). Start the export again.*: start the export again."
-msgstr "Si el servidor se reinicia mientras se ejecuta una exportación grande, el archivo temporal de la exportación puede perderse. La tarea falla entonces con el mensaje *The partial export file was lost (the server restarted during the export). Start the export again.*: inicie la exportación de nuevo."
-
-#: ../../content/applications/essentials/contacts.rst:67
-msgid "Customer and supplier"
-msgstr "Cliente y proveedor"
-
-#: ../../content/applications/essentials/contacts.rst:69
-msgid "Below the name, the :guilabel:`Customer` and :guilabel:`Supplier` checkboxes state the role of the contact. They are filled in on purpose, they are not deduced from the documents of the contact:"
-msgstr "Debajo del nombre, las casillas :guilabel:`Cliente` y :guilabel:`Proveedor` indican el papel del contacto. Se rellenan a propósito, no se deducen de los documentos del contacto:"
-
-#: ../../content/applications/essentials/contacts.rst:72
-msgid "the :guilabel:`Customers` and :guilabel:`Suppliers` filters of the contact list return the contacts with the corresponding checkbox ticked;"
-msgstr "los filtros :guilabel:`Clientes` y :guilabel:`Proveedores` de la lista de contactos devuelven los contactos con la casilla correspondiente marcada;"
-
-#: ../../content/applications/essentials/contacts.rst:74
-msgid "the :guilabel:`Sales` and :guilabel:`Purchase` groups of the :ref:`Sales & Purchase tab <essentials/contacts/sales-section>` are only displayed while the matching checkbox is ticked. Otherwise, the form states that the contact is not marked as a customer (or a supplier), so the values cannot be managed."
-msgstr "los grupos :guilabel:`Ventas` y :guilabel:`Compra` de la :ref:`pestaña Ventas y compras <essentials/contacts/sales-section>` solo se muestran mientras la casilla correspondiente esté marcada. En caso contrario, el formulario indica que el contacto no está marcado como cliente (o como proveedor), por lo que los valores no se pueden gestionar."
-
-#: ../../content/applications/essentials/contacts.rst:79
-msgid "The checkboxes do not block anything: a contact that is not marked as a customer can still be used on a quotation or an invoice, for instance."
-msgstr "Las casillas no bloquean nada: un contacto que no está marcado como cliente se puede usar igualmente en un presupuesto o una factura, por ejemplo."
-
-#: ../../content/applications/essentials/contacts.rst:83
-msgid ":doc:`../sales/crm/optimize/contact_data`"
-msgstr ":doc:`../sales/crm/optimize/contact_data`"
-
-#: ../../content/applications/essentials/contacts.rst:180
-msgid "Under the :guilabel:`Misc.` heading, use :guilabel:`Reference` field to add any additional information for this contact (the reference is also shown in square brackets on the kanban cards, and it can be displayed as an optional column of the list). If this contact should only be accessible for one company in a multi-company database, select it from the :guilabel:`Company` field drop-down list. Use the :guilabel:`Website` drop-down menu to restrict the publishing of this contact to one website (if working on a database with multiple websites). Select one or more :guilabel:`Website Tags` to assist in filtering published customers on the `/customers` website page. Select an :guilabel:`Industry` for this contact from the drop-down menu."
-msgstr "En el encabezado :guilabel:`Varios`, utilice el campo :guilabel:`Referencia` para añadir información adicional sobre este contacto (la referencia también se muestra entre corchetes en las tarjetas kanban y se puede mostrar como columna opcional de la lista). Si este contacto solo debe ser accesible para una empresa en una base de datos multiempresa, selecciónela en la lista desplegable del campo :guilabel:`Empresa`. Utilice el menú desplegable :guilabel:`Sitio web` para restringir la publicación de este contacto a un sitio web (si trabaja en una base de datos con varios sitios web). Seleccione una o más :guilabel:`Etiquetas de sitio web` para ayudar a filtrar los clientes publicados en la página del sitio web `/customers`. Seleccione un :guilabel:`Sector` para este contacto en el menú desplegable."
-
-#: ../../content/applications/essentials/contacts.rst:198
-msgid "Business Info tab"
-msgstr "Pestaña Información de la empresa"
-
-#: ../../content/applications/essentials/contacts.rst:200
-msgid "The :guilabel:`Business Info` tab holds the background of a company: the :guilabel:`Company Profile` (:guilabel:`Year of Foundation`, :guilabel:`Number of Employees`, :guilabel:`Risk Rating`) and the :guilabel:`Financials` (:guilabel:`Yearly Revenue`, :guilabel:`Registered Capital`). See :doc:`../sales/crm/optimize/contact_data`."
-msgstr "La pestaña :guilabel:`Información de la empresa` contiene los datos de contexto de una empresa: el :guilabel:`Perfil de la empresa` (:guilabel:`Año de fundación`, :guilabel:`Número de empleados`, :guilabel:`Calificación de riesgo`) y las :guilabel:`Finanzas` (:guilabel:`Ingresos anuales`, :guilabel:`Capital social`). Véase :doc:`../sales/crm/optimize/contact_data`."
+#~ msgid "right-click a bar to open a menu with :guilabel:`Split`, :guilabel:`Duplicate` and :guilabel:`Delete`; copy and paste bars to duplicate them elsewhere on the time line;"
+#~ msgstr "haga clic con el botón derecho en una barra para abrir un menú con :guilabel:`Split`, :guilabel:`Duplicar` y :guilabel:`Eliminar`; copie y pegue barras para duplicarlas en otro lugar de la línea temporal;"
 
 #~ msgid "Under the :guilabel:`Misc.` heading, use :guilabel:`Reference` field to add any additional information for this contact. If this contact should only be accessible for one company in a multi-company database, select it from the :guilabel:`Company` field drop-down list. Use the :guilabel:`Website` drop-down menu to restrict the publishing of this contact to one website (if working on a database with multiple websites). Select one or more :guilabel:`Website Tags` to assist in filtering published customers on the `/customers` website page. Select an :guilabel:`Industry` for this contact from the drop-down menu."
 #~ msgstr "En el encabezado :guilabel:`Varios`, utilice el campo :guilabel:`Referencia` para añadir información adicional sobre este contacto. Si este contacto solo debe ser accesible para una empresa en una base de datos multiempresa, selecciónela en la lista desplegable del campo :guilabel:`Empresa`. Utilice el menú desplegable :guilabel:`Sitio web` para restringir la publicación de este contacto a un sitio web (si trabaja en una base de datos con varios sitios web). Seleccione una o más :guilabel:`Etiquetas de sitio web` para ayudar a filtrar los clientes publicados en la página del sitio web `/customers`. Seleccione un :guilabel:`Sector` para este contacto en el menú desplegable."
@@ -3830,9 +3977,6 @@ msgstr "La pestaña :guilabel:`Información de la empresa` contiene los datos de
 #~ msgid "To update data through an import, first navigate to the data to be updated, and select the |list| to activate list view. On the far-left side of the list, tick the checkbox for any record to be updated. Then, click |actions|, and select :icon:`fa-upload` :guilabel:`Export` from the drop-down menu."
 #~ msgstr "Para actualizar los datos mediante una importación, primero busque los datos que desea actualizar y seleccione el icono :guilabel:`⦙≣ (lista con viñetas)` para activar la vista de lista. Del lado izquierdo de la lista, seleccione las casillas junto a los registros a actualizar, haga clic en :guilabel:`⚙️ Acciones` y seleccione :icon:`fa-upload` :guilabel:`Exportar` en el menú desplegable."
 
-#~ msgid "The Odoo rich-text editor allows creating and editing rich-text content in HTML fields, such as the :guilabel:`Internal Notes` and :guilabel:`Description` fields, as well as in the :ref:`Knowledge articles <knowledge/articles_editing/edit-article>` and the :ref:`Studio report editor <studio/pdf-reports/report-editor>`, among others. Start typing or use the :ref:`toolbar <essentials/html_editor/toolbar>` or :ref:`powerbox <essentials/html_editor/commands>` for formatting and structuring text."
-#~ msgstr ""
-
 #~ msgid "Hover over any element in the text (header, table, clipboard, etc.) to reveal the :icon:`fa-sort` :guilabel:`(drag)` icon. Click and hold the icon to drag and drop the element elsewhere in the text."
 #~ msgstr "Pase el cursor sobre cualquier elemento del texto (encabezado, tabla, portapapeles, etc.) para que aparezca el icono :icon:`fa-sort` :guilabel:`(arrastrar)`. Haga clic en él y manténgalo presionado para arrastrar y soltar el elemento en otra parte del texto."
 
@@ -3917,116 +4061,14 @@ msgstr "La pestaña :guilabel:`Información de la empresa` contiene los datos de
 #~ msgid "The command palette in Odoo, with the menu search option selected."
 #~ msgstr "La paleta de comandos en Odoo, con la opción de búsqueda del menú seleccionada."
 
-#~ msgid "Property fields, or properties, enable the customization of a :ref:`form <studio/views/general/form>` view by adding various :ref:`field types <property_field/add>`. These fields allow information storage and management by adding values."
-#~ msgstr ""
-
-#~ msgid "To add a first property field to a :ref:`form view <studio/views/general/form>`, click the :icon:`fa-cog` (:guilabel:`Actions`) icon, then select :icon:`fa-cogs` :guilabel:`Add Properties`."
-#~ msgstr ""
-
-#~ msgid ":ref:`Text <studio/fields/simple-fields-text>`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Checkbox <studio/fields/simple-fields-checkbox>`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Integer <studio/fields/simple-fields-integer>`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Decimal <studio/fields/simple-fields-decimal>`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Date <studio/fields/simple-fields-date>`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Date & Time <studio/fields/simple-fields-date-time>`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Selection <studio/fields/simple-fields-selection>`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Tags <studio/fields/relational-fields-tags>`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Many2one <studio/fields/relational-fields-many2one>`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Many2many <studio/fields/relational-fields-many2many>`"
-#~ msgstr ""
-
-#~ msgid "Property fields can be defined in the :ref:`form view <studio/views/general/form>` of multiple models. Once set, the property is shared by all records that are linked to the same *parent*."
-#~ msgstr ""
-
-#~ msgid ":guilabel:`Accounting`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Asset/Revenue Recognition <create-assets-entry>`"
-#~ msgstr ""
-
-#~ msgid ":doc:`Loan </applications/finance/accounting/bank/loans>`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Asset model <assets/asset-model>`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Journal <cheat_sheet/journals>`"
-#~ msgstr ""
-
-#~ msgid ":guilabel:`Appraisals`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Employee Appraisal <appraisals/manual>`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Department <employee/create-departments>`"
-#~ msgstr ""
-
-#~ msgid ":guilabel:`Frontdesk`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Frontdesk Visitors <frontdesk/list>`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Station <frontdesk/stations>`"
-#~ msgstr ""
-
 #~ msgid ":guilabel:`Helpdesk`"
 #~ msgstr ":guilabel:`Soporte al cliente`"
-
-#~ msgid ":ref:`Ticket <helpdesk/follow>`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Helpdesk team <helpdesk/create-team>`"
-#~ msgstr ""
-
-#~ msgid ":guilabel:`Knowledge`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Knowledge Article <knowledge/articles_editing/create-article>`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Parent article <knowledge/articles_editing/create-article>`"
-#~ msgstr ""
-
-#~ msgid ":guilabel:`Meeting Rooms`"
-#~ msgstr ""
 
 #~ msgid "Room"
 #~ msgstr "Sala"
 
 #~ msgid "Office"
 #~ msgstr "Oficina"
-
-#~ msgid ":guilabel:`Planning`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Shift <planning/roles>`"
-#~ msgstr ""
-
-#~ msgid ":ref:`Role <planning/roles>`"
-#~ msgstr ""
-
-#~ msgid ":guilabel:`Project` / :guilabel:`Field Service`"
-#~ msgstr ""
 
 #~ msgid "Selecting the graph view"
 #~ msgstr "Seleccionar la vista de gráfico"
@@ -4109,12 +4151,6 @@ msgstr "La pestaña :guilabel:`Información de la empresa` contiene los datos de
 #~ msgid "Saving a favorite search on the Sales Analysis report."
 #~ msgstr "Guardar una búsqueda en favoritos en el informe de Análisis de ventas."
 
-#~ msgid "In apps these cards represent specific items, for example, in the **Helpdesk** app, stages track tickets. Stages are customizable, and can be renamed to fit the needs of each team."
-#~ msgstr ""
-
-#~ msgid "To view or modify stages, go to the desired app and go to :menuselection:`Configuration --> Stages`."
-#~ msgstr ""
-
 #~ msgid ""
 #~ "View of the stage list page emphasizing the buttons used to change the order the stages\n"
 #~ "appear in the list."
@@ -4125,32 +4161,11 @@ msgstr "La pestaña :guilabel:`Información de la empresa` contiene los datos de
 #~ msgid "View of a stage's settings page in Odoo Helpdesk."
 #~ msgstr "Vista de la página de ajustes de una etapa en la aplicación Soporte al cliente de Odoo."
 
-#~ msgid "The specific definition of these statuses changes depending on the app. For example, in the **Helpdesk** app, the progress bar for a stage consists of the :guilabel:`In progress`, :guilabel:`Ready`, and :guilabel:`Blocked` statuses by default."
-#~ msgstr ""
-
-#~ msgid "View of a stage's progress highlighting the activities that are due today."
-#~ msgstr ""
-
-#~ msgid "When an :guilabel:`Email Template` is added to a stage, a preconfigured email is automatically sent to the customer when a ticket reaches that specific stage in the pipeline. Likewise, adding an :guilabel:`SMS Template` triggers a preconfigured SMS text message to send to the customer."
-#~ msgstr ""
-
-#~ msgid "SMS text messaging is an :doc:`In-App Purchase (IAP) </applications/essentials/in_app_purchase/>` service that requires prepaid credits to work. Refer to `SMS Pricing FAQ <https://iap-services.odoo.com/iap/sms/pricing>`_ for additional information."
-#~ msgstr ""
-
-#~ msgid "View of an SMS template setup page in Odoo Helpdesk."
-#~ msgstr ""
-
-#~ msgid "View a specific team's pipeline by navigating to the desired app, and clicking the team's Kanban card."
-#~ msgstr ""
-
 #~ msgid "Kanban view of a Helpdesk stage, with the temporary fold option emphasized."
 #~ msgstr "Vista de kanban de una etapa de Soporte al cliente donde se destaca la opción para plegar la etapa de forma temporal."
 
 #~ msgid "Assign stages to a team"
 #~ msgstr "Asignar etapas a un equipo"
-
-#~ msgid "Make a selection in the :guilabel:`Teams` field on the :guilabel:`Stages` form. More than one team may be selected, since the same stage can be assigned to multiple teams."
-#~ msgstr ""
 
 #~ msgid "To view *all* favorited searches, first activate :ref:`developer-mode`, and navigate to :menuselection:`Settings app --> Technical --> User Interface: User-defined Filters`. From here, all favorited searches can be viewed, edited, archived, or deleted."
 #~ msgstr "Para ver *todas* las búsquedas favoritas, primero active el :ref:`modo de desarrollador` y vaya a :menuselection:`Ajustes --> Técnico --> Interfaz del usuario: Filtros de usuario`. Desde aquí, todas las búsquedas en favoritos se pueden ver, editar, archivar o borrar."

@@ -29,7 +29,6 @@ You can choose from:
          :menu: Point of Sale ‣ Configuration ‣ Settings
          :shows: The "Self Ordering" section of the POS settings with the QR menu self-ordering mode selected and the "Print QR Codes" button below it.
          :highlight: The self-ordering mode selector (red frame).
-         :module: point_of_sale, pos_self_order
          :notes: English UI, light theme, 1440px width, crop to the settings block.
 
       - Click :icon:`fa-arrow-right` :guilabel:`Print QR Codes` to download a .pdf document with the
@@ -40,6 +39,12 @@ You can choose from:
       .. note::
          In **restaurants**, printing or downloading QR codes generates as many QR codes as the
          number of available tables. In **shops**, it generates only one generic QR code.
+
+      .. note::
+         In restaurants, each QR code is headed by the :ref:`name of its table
+         <pos/restaurant/floors/table-name>`, or by its number when the table has no name. The files
+         of the downloaded codes are named after the floor and the table in the same way. Customers
+         who choose their table in the self-ordering interface also see the table names.
 
       .. tip::
          To customize QR codes,
@@ -57,7 +62,6 @@ You can choose from:
          :menu: Point of Sale ‣ Configuration ‣ Settings
          :shows: The "Self Ordering" section of the POS settings with the kiosk self-ordering mode selected.
          :highlight: The "Kiosk" option (red frame).
-         :module: point_of_sale, pos_self_order
          :notes: English UI, light theme, 1440px width, crop to the settings block.
 
 Once a self-ordering type is selected, the :ref:`additional settings <pos/self_order/add-settings>`
@@ -206,7 +210,6 @@ Usage guidelines
       .. screenshot:: pos-self-order-kiosk-popup
          :menu: Point of Sale ‣ Dashboard ‣ (POS card) ‣ Start Kiosk
          :shows: The popup window showing the kiosk URL, with the link to open the kiosk in a new tab and the "Install App" button.
-         :module: point_of_sale, pos_self_order
          :notes: English UI, light theme, crop to the popup window.
 
       .. note::
@@ -225,7 +228,6 @@ Usage guidelines
       .. screenshot:: pos-self-order-kiosk-endscreen
          :menu: (Kiosk interface) ‣ End screen
          :shows: The customer-facing kiosk end screen confirming that the order was placed, with the order number displayed.
-         :module: point_of_sale, pos_self_order
          :notes: English UI, light theme; scale down to about 65 % of the page width.
 
 .. important::

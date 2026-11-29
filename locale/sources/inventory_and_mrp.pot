@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 15:30+0000\n"
+"POT-Creation-Date: 2026-11-28 22:25+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -126,7 +126,7 @@ msgstr ""
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:377
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/invoicing.rst:17
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/labels.rst:13
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:346
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:375
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/multipack.rst:11
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:13
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/third_party_shipper.rst:49
@@ -4622,7 +4622,7 @@ msgstr ""
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/custom.rst:180
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:309
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:433
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:373
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:403
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/consignment.rst:302
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/locations_and_picking.rst:198
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/multi_warehouse.rst:404
@@ -4669,7 +4669,7 @@ msgstr ""
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/custom.rst:196
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:328
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:462
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:388
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:418
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/consignment.rst:326
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/locations_and_picking.rst:226
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/multi_warehouse.rst:446
@@ -6904,7 +6904,7 @@ msgid "The supplier connector brings the catalog, the purchase prices, the stock
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:12
-msgid "Ready-made templates are available for the suppliers *DRO*, *Hurtel*, *Partner Telekom*, *Thomax*, and *Vision Software* (see :ref:`supplier-connectors/templates`). These suppliers used to have a connector of their own each; they are now ordinary connections created from a template."
+msgid "Ready-made templates are available for the suppliers *Audiospecialista*, *DRO*, *Hurtel*, *Partner Telekom*, *Rodeshop*, *Thomax*, and *Vision Software* (see :ref:`supplier-connectors/templates`). Each of them is an ordinary connection created from a template."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:17
@@ -6932,846 +6932,874 @@ msgid "The :menuselection:`Purchase --> SPM --> Connector` menu contains:"
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:32
-msgid ":guilabel:`Connections`: the suppliers connected, with their settings;"
-msgstr ""
-
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:33
-msgid ":guilabel:`Supplier Items`: the products of the suppliers as their feeds describe them (the *staging* data);"
+msgid ":guilabel:`Connections`: the suppliers connected, with their settings. The list also shows the archived connections, greyed, with an :guilabel:`Active` column; the :guilabel:`Active` and :guilabel:`Archived` filters narrow it down;"
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:35
-msgid ":guilabel:`Runs`: the log of every feed load and product synchronization;"
-msgstr ""
-
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:36
-msgid ":guilabel:`Supplier Categories`: the categories of the suppliers, and where they are mapped;"
+msgid ":guilabel:`Supplier Items`: the products of the suppliers as their feeds describe them (the *staging* data);"
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:37
-msgid ":guilabel:`Supplier Documents`: the order confirmations, shipping notices, and invoices received;"
+msgid ":guilabel:`Runs`: the log of every feed load and product synchronization;"
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:38
-msgid ":guilabel:`Sent Messages`: the purchase orders and product listings sent to the suppliers;"
+msgid ":guilabel:`Supplier Categories`: the categories of the suppliers, and where they are mapped;"
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:39
+msgid ":guilabel:`Supplier Documents`: the order confirmations, shipping notices, and invoices received;"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:40
+msgid ":guilabel:`Sent Messages`: the purchase orders and product listings sent to the suppliers;"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:41
 msgid ":guilabel:`Value Maps` and :guilabel:`Load Template` (managers only)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:44
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:46
 msgid "How the connector works"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:46
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:48
 msgid "**Feed load.** An incoming *feed* of a connection downloads a file or calls a web service, reads its records, and turns each of them into an *item* according to its :ref:`field mapping <supplier-connectors/mapping>`. The items are stored in :menuselection:`Purchase --> SPM --> Connector --> Supplier Items`; the products are not touched at this stage. An item that did not change since the previous load is not written again, and a source that did not change at all (same file) is not read: the run ends with the :guilabel:`Source Unchanged` status."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:52
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:54
 msgid "**Product synchronization.** The changed items are carried over to the products: the item is matched with an existing product or a new product is created, then the product data, the vendor line, and the supplier stock are updated, according to the settings of the :ref:`Products <supplier-connectors/products>` and :ref:`Pricing <supplier-connectors/pricing>` tabs."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:57
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:59
 msgid "**Images.** The pictures of the items are downloaded in the background into the main image and the extra images of the products."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:60
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:62
 msgid "All of this is driven by one scheduled action, :guilabel:`Supplier Connector: run due feeds`, which runs every five minutes. At each call, it starts the first feed whose :guilabel:`Next Run` is due, sends the waiting purchase orders and listings, synchronizes the changed items, and downloads images, within a fixed time budget; it calls itself again as long as work remains. Two feeds of the same connection never run at the same time."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:69
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:71
 msgid "Create a connection from a template"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:71
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:73
 msgid "Go to :menuselection:`Purchase --> SPM --> Connector --> Load Template`. In the dialog:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:73
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:75
 msgid "select a :guilabel:`Template`, or upload a :guilabel:`Template File` (a template exported from another connection or database);"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:75
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:77
 msgid "choose the :guilabel:`Supplier` of the new connection;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:76
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:78
 msgid "optionally, enter a :guilabel:`Connection Name` (empty: the name of the template)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:78
-msgid "Click :guilabel:`Create Connection`. The new connection is created **archived**: fill in its access data, its purchase currency, and its default supplier location, then activate it with the :guilabel:`Active` toggle. The :guilabel:`Notes` tab of the connection repeats the instructions of the template, i.e., what has to be filled in."
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:80
+msgid "Click :guilabel:`Create Connection`. The new connection is created **archived**: it appears greyed in the :guilabel:`Connections` list. Fill in its access data, its purchase currency, and its default supplier location, then activate it with the :guilabel:`Active` toggle. The :guilabel:`Notes` tab of the connection repeats the instructions of the template, i.e., what has to be filled in."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:83
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:86
 msgid "The templates delivered with the connector:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:89
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:92
 msgid "Template"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:90
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:93
 msgid "Content"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:91
-msgid ":guilabel:`DRO`"
-msgstr ""
-
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:92
-msgid "One combined XML file (master data, price, and stock), downloaded over FTP. The CN code of the feed is written to the HS code of the new products, and the producer becomes the brand."
-msgstr ""
-
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:94
-msgid ":guilabel:`Hurtel`"
+msgid ":guilabel:`Audiospecialista`"
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:95
-msgid "A full XML file (master data, prices, images, and stock per size) and a light XML file that refreshes the stock only. Every size is an item, and the sizes of one product are variants told apart by the *Size* attribute. The names and descriptions are read in English; Polish, Hungarian, and German are stored as translations when those languages are installed."
+msgid "One XML file loaded over HTTP, with the master data, the net prices, and the stock. The feed has no images and no categories. Fill in the address of your feed (the :guilabel:`Location` of the feed), the purchase currency, and the default supplier location. The purchase price is the promotional transfer price when the feed gives one, otherwise the transfer price."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:99
-msgid ":guilabel:`Partner Telekom`"
+msgid ":guilabel:`DRO`"
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:100
-msgid "One XML file with the master data, price, stock, and images. The names and descriptions are read in English."
+msgid "One combined XML file (master data, price, and stock), downloaded over FTP. The CN code of the feed is written to the HS code of the new products, and the producer becomes the brand."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:102
-msgid ":guilabel:`Thomax`"
+msgid ":guilabel:`Hurtel`"
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:103
-msgid "A master / price CSV file and a separate stock CSV file, joined on the product ID."
+msgid "A full XML file (master data, prices, images, and stock per size) and a light XML file that refreshes the stock only. Every size is an item, and the sizes of one product are variants told apart by the *Size* attribute. The names and descriptions are read in English; Polish, Hungarian, and German are stored as translations when those languages are installed."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:104
-msgid ":guilabel:`Vision Software`"
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:107
+msgid ":guilabel:`Partner Telekom`"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:105
-msgid "The SOAP web service of the supplier's *Vision Software* system: products, price list, stock changes, barcodes, images, and invoices, plus the sending of purchase orders and of the product listing. The product, stock, and barcode feeds ask for the changes since their last successful run. The *Vision prices by payment class* feed is archived: activate it instead of the price list when the prices depend on the payment class."
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:108
+msgid "One XML file with the master data, price, stock, and images. The names and descriptions are read in English."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:110
+msgid ":guilabel:`Rodeshop`"
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:111
+msgid "A JSON web service: a feed of the products (master data, prices, stock, and the main image) and a feed that sends purchase orders. Fill in the :guilabel:`API Key / Token` of the connection, the e-mail address of your webshop as the value of the `email` parameter in the :guilabel:`Request Parameters` tab of both feeds, the purchase currency, and the default supplier location. The :guilabel:`Message Template` of the order feed needs the shipping and payment method numbers and the first and last name of the contact (only a system administrator can edit it). The supplier gives no order confirmation, shipping notice, or invoice."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:119
+msgid ":guilabel:`Thomax`"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:120
+msgid "A master / price CSV file and a separate stock CSV file, joined on the product ID."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:121
+msgid ":guilabel:`Vision Software`"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:122
+msgid "The SOAP web service of the supplier's *Vision Software* system: products, price list, stock changes, barcodes, images, and invoices, plus the sending of purchase orders and of the product listing. The product, stock, and barcode feeds ask for the changes since their last successful run. The *Vision prices by payment class* feed is archived: activate it instead of the price list when the prices depend on the payment class."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:129
+msgid "The :guilabel:`Rodeshop` template follows the supplier's API documentation and has not been run against the live service. Check the first product load and the first purchase order it sends."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:132
 msgid "To reuse a connection elsewhere, click :guilabel:`Export Template` on the connection form and download the file. The template holds the structure of the connection; the credentials, the company, the supplier, the currencies, the locations, the markup bands, the schedules, and the users are left out."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:117
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:138
 msgid "Check the feed locations before sharing an exported template: an address may carry a customer-specific part."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:130
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:150
 msgid "A connection can also be created from scratch with :guilabel:`New` in :menuselection:`Purchase --> SPM --> Connector --> Connections`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:136
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:156
 msgid "The connection"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:138
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:158
 msgid "The header of the connection form contains :guilabel:`Name`, :guilabel:`Active`, :guilabel:`Supplier`, :guilabel:`Company`, and the :guilabel:`Last Run Status` and :guilabel:`Last Run Date`. The smart buttons open the :guilabel:`Items` of the connection, the items :guilabel:`Without Product`, and the :guilabel:`Runs`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:143
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:163
 msgid "The :guilabel:`Access` group holds what the feeds of the connection use to log in (visible to the managers only):"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:146
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:166
 msgid ":guilabel:`Base URL`: the prefix of the HTTP feeds whose location is not a full URL; for SOAP feeds, the WSDL address when the feed has none;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:148
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:168
 msgid ":guilabel:`HTTP Authentication`: :guilabel:`User and password`, :guilabel:`API key in a header`, :guilabel:`API key in the URL`, :guilabel:`Bearer token`, or empty when the HTTP feeds need no authentication, with the matching :guilabel:`User` and :guilabel:`Password`, or :guilabel:`Key Name` (the name of the header or URL parameter) and :guilabel:`API Key / Token`;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:152
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:172
 msgid ":guilabel:`FTP / SFTP Host`, :guilabel:`FTP / SFTP Port` (empty: the standard port), and :guilabel:`FTP over TLS`. FTP and SFTP always log in with the :guilabel:`User` and :guilabel:`Password`;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:155
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:175
 msgid ":guilabel:`SFTP Host Key Fingerprint`: the `SHA256:...` fingerprint of the SFTP server's key. A connection attempt without it fails and reports the fingerprint the server presented;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:157
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:177
 msgid ":guilabel:`Our Customer Number`: how the supplier identifies the company. It can be sent as a request parameter and used in the order templates."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:160
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:180
 msgid "The header buttons:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:162
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:182
 msgid ":guilabel:`Synchronise Products`: queues the product synchronization of the changed items (see :ref:`supplier-connectors/products`);"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:164
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:184
 msgid ":guilabel:`Synchronise Everything Again`: marks every item of the connection as changed, and queues the synchronization, e.g., after changing the pricing or the field policies;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:166
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:186
 msgid ":guilabel:`Send Listing`: see :ref:`supplier-connectors/listing`;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:167
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:187
 msgid ":guilabel:`Export Template`: see :ref:`supplier-connectors/templates`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:172
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:192
 msgid "Feeds"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:174
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:194
 msgid "A connection has one or more feeds, listed in its :guilabel:`Feeds` tab. An *incoming* feed reads data from the supplier; an *outgoing* feed sends a message to the supplier."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:188
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:207
 msgid "Source"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:190
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:209
 msgid ":guilabel:`Direction`: :guilabel:`Incoming` or :guilabel:`Outgoing`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:191
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:210
 msgid ":guilabel:`Carries`: what the feed holds: :guilabel:`Products, prices, stock`, :guilabel:`Purchase order`, :guilabel:`Order confirmation / status`, :guilabel:`Shipping notice`, :guilabel:`Invoice`, or :guilabel:`Product listing (which items we sell)`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:194
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:213
 msgid ":guilabel:`Transport`: :guilabel:`HTTP(S)`, :guilabel:`FTP / FTPS`, :guilabel:`SFTP`, :guilabel:`SOAP web service`, :guilabel:`File on the server`, :guilabel:`E-mail to the supplier`, or :guilabel:`Sent by hand (status tracking only)`. The last two are meant for outgoing feeds."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:198
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:217
 msgid ":guilabel:`Location`: for HTTP, a full URL or a path appended to the :guilabel:`Base URL` of the connection; for FTP / SFTP, the path of the file on the server (for an outgoing feed: the directory); for SOAP, the WSDL address (empty: the :guilabel:`Base URL`); for a file on the server, its absolute path."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:202
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:221
 msgid ":guilabel:`SOAP Method`: the method called (SOAP only, required)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:203
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:222
 msgid ":guilabel:`Error Element`: where the answer carries an error message, when it has one (e.g., `error/message`). An answer with a value there fails the run with that message."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:207
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:226
 msgid "Format"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:209
-msgid ":guilabel:`Format`: :guilabel:`CSV`, :guilabel:`XML`, or :guilabel:`JSON`."
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:228
+msgid ":guilabel:`Format`: :guilabel:`CSV`, :guilabel:`XML`, :guilabel:`JSON`, or :guilabel:`Form fields`. :guilabel:`Form fields` is only for an outgoing HTTP feed: the :guilabel:`Message Template` gives one `name=value` per line, and the request parameters are sent as form fields together with them."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:210
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:232
 msgid "CSV: :guilabel:`Encoding` (e.g., `utf-8`, `utf-8-sig`, `cp1250`, `iso-8859-2`), :guilabel:`Delimiter` (a single character; write `tab` for a tabulator), :guilabel:`Quote Character` (empty when the file does not quote its values), and :guilabel:`First Row Is a Header` (the mapping then refers to the columns by their name)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:214
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:236
 msgid "XML: :guilabel:`Record Element`, the name of the element holding one record, or a path ending in it (e.g., `offer/products/product`)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:216
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:238
 msgid "JSON: :guilabel:`Record List`, the dotted path of the list holding the records (e.g., `data.items`); empty when the document itself is the list."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:218
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:240
 msgid ":guilabel:`Split Records On` (XML and JSON product feeds): the path of a repeating element inside a record (e.g., `sizes/size`). The record then gives one item per such element; a mapping source starting with `>` is read from that element, any other from the record."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:223
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:245
 msgid "Role"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:225
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:247
 msgid "For a product feed:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:227
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:249
 msgid ":guilabel:`Creates Items`: records with an unknown key become new items. When not set (e.g., a stock-only feed), such records are only counted (:guilabel:`Unknown Items` on the run)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:229
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:251
 msgid ":guilabel:`Decides Which Items Exist`: the items of the connection that this feed no longer lists are marked as :guilabel:`Vanished` (see :ref:`supplier-connectors/safeguards`). A vanished item that comes back in the feed is :guilabel:`Present` again."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:233
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:255
 msgid "For every incoming feed, :guilabel:`Runs Only After` names another feed: this feed is not started until the other one has completed at least once (e.g., a stock feed after the master data feed)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:237
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:259
 msgid "Paging and request parameters"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:239
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:261
 msgid "For paged HTTP sources, :guilabel:`Page Parameter` is the request parameter carrying the page number; the pages are requested from the :guilabel:`First Page Number` until one holds no record. :guilabel:`Page Size Parameter` and :guilabel:`Page Size` optionally set the number of records per page."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:244
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:266
 msgid "The :guilabel:`Request Parameters` tab (HTTP and SOAP) lists the parameters sent with the request. Each :guilabel:`Parameter` takes its value from:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:247
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:269
 msgid ":guilabel:`Fixed value`: the :guilabel:`Value` entered;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:248
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:270
 msgid ":guilabel:`API key / token of the connection`;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:249
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:271
 msgid ":guilabel:`Our customer number at the supplier`;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:250
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:272
 msgid ":guilabel:`Time of the last successful run (UTC)`: to ask for the changes since the previous run. The :guilabel:`Value` is sent until the feed has succeeded once, and :guilabel:`Date Format` is the `strftime` format of the time (e.g., `%Y-%m-%d %H:%M:%S`; empty: ISO 8601)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:255
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:277
 msgid "Schedule"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:257
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:279
 msgid ":guilabel:`Run Every` and the unit (:guilabel:`Minutes`, :guilabel:`Hours`, or :guilabel:`Days`). Leave it empty to run the feed only by hand."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:259
-msgid ":guilabel:`Next Run`: when the feed is started next. It is set again after every run."
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:281
+msgid ":guilabel:`Next Run`: when the feed is started next. It moves on as soon as a run starts, and again when the run ends."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:260
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:283
 msgid ":guilabel:`Maximum Runs` within a number of hours: a limit on the number of runs, e.g., when the supplier limits the number of calls per day. Empty: no limit."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:262
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:285
 msgid ":guilabel:`Last Successful Run`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:264
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:287
 msgid "The feeds of an archived connection, and archived feeds, are never started by the schedule."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:269
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:292
 msgid "Run and test a feed"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:271
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:294
 msgid ":guilabel:`Run Now` queues the feed: it starts within a few minutes in the background, even if the source did not change since the previous run. It is refused when the feed it depends on has not completed yet, or when its run limit is reached."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:274
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:297
 msgid ":guilabel:`Test Run` downloads the beginning of the source (at most 2 MB) and shows its first ten records, raw and mapped, without storing anything. Use it to check a new field mapping."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:277
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:300
 msgid "Before a run, the feed checks its configuration. A missing setting stops it with the message *Feed (name) cannot run yet. Missing: ...*, followed by what is missing, e.g., the location of the source, the encoding or the delimiter of the CSV file, the record element of the XML file, the field mapping, a mapping line for the external key, the host or the credentials of the connection."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:285
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:308
 msgid "Field mapping"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:287
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:310
 msgid "The :guilabel:`Field Mapping` tab of an incoming feed tells where each value is read in a record. Each line has:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:290
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:313
 msgid ":guilabel:`Source`: for CSV, the column name of the header row, or `#3` for the third column; for XML, a path relative to the record, e.g., `price/@net` or `name[@lang='hu']`. Leave it empty for a constant (set by a transform);"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:293
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:316
 msgid ":guilabel:`Target`: where the value goes (see below);"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:294
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:317
 msgid ":guilabel:`Extra Key`: for the :guilabel:`Extra data` target, the name under which the value is kept;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:296
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:319
 msgid ":guilabel:`Language`: for the name and the description, the language the line carries. Lines without a language give the product's own name and description; the others are stored as translations, for the languages installed in the database;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:299
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:322
 msgid ":guilabel:`Required`: the record is rejected when this value is empty;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:300
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:323
 msgid ":guilabel:`Repeating Path`: for image, stock line, and attribute targets read from a repeating element, the path of that element relative to the record; the source is then relative to each such element;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:303
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:326
 msgid ":guilabel:`Group`: for image, stock line, and attribute targets read from flat columns, the lines sharing the same group build one entry together (e.g., the name and the value columns of an attribute);"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:306
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:329
 msgid ":guilabel:`Transforms`: the steps applied to the value, in order (see below)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:308
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:331
 msgid "Every product feed needs a line for the :guilabel:`External key`, the identifier of the item at the supplier. The main targets of a product feed are:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:311
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:334
 msgid "identification: :guilabel:`External key`, :guilabel:`Parent key (variants)`, :guilabel:`Supplier product code`, :guilabel:`Barcode`, :guilabel:`Manufacturer part number`, :guilabel:`Brand`;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:313
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:336
 msgid "description: :guilabel:`Name`, :guilabel:`Description`, :guilabel:`Category`, :guilabel:`Unit of measure`, :guilabel:`VAT rate`, :guilabel:`Weight`, :guilabel:`Length`, :guilabel:`Width`, :guilabel:`Height`;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:316
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:339
 msgid "price and stock: :guilabel:`Currency`, :guilabel:`Purchase price`, :guilabel:`Recommended sales price`, :guilabel:`Stock quantity (total)`, and, for a stock detailed per location, :guilabel:`Stock line: location`, :guilabel:`Stock line: type`, :guilabel:`Stock line: quantity`, :guilabel:`Stock line: expected date`;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:320
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:343
 msgid "media and attributes: :guilabel:`Image: URL`, :guilabel:`Image: sequence`, :guilabel:`Attribute: name`, :guilabel:`Attribute: value`;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:322
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:345
 msgid ":guilabel:`Extra data`: any other value, kept under its :guilabel:`Extra Key` (see :guilabel:`Extra Product Fields` below)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:325
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:348
 msgid "The document feeds use the :guilabel:`Document: ...` and :guilabel:`Document line: ...` targets (see :ref:`supplier-connectors/documents`)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:328
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:351
 msgid "A record that cannot be read (e.g., an empty required value) is skipped and reported in the log of the run; the other records are loaded."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:334
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:357
 msgid "Transforms"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:336
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:359
 msgid "The :guilabel:`How To Fill In` column of a transform explains its arguments."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:342
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:365
 msgid "Transform"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:343
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:366
 msgid "Arguments"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:344
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:367
 msgid ":guilabel:`Trim spaces`, :guilabel:`Lower case`, :guilabel:`Upper case`, :guilabel:`Clean HTML`, :guilabel:`Read a number (comma or point decimals)`, :guilabel:`Keep only a valid barcode (GTIN)`"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:347
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:370
 msgid "None."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:348
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:371
 msgid ":guilabel:`Replace text`"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:349
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:372
 msgid ":guilabel:`Argument 1`: the text to find; :guilabel:`Argument 2`: its replacement."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:350
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:373
 msgid ":guilabel:`Extract with a regular expression`"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:351
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:374
 msgid "The pattern. The first group is kept, or the whole match when the pattern has no group."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:352
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:375
 msgid ":guilabel:`Add a prefix`, :guilabel:`Add a suffix`"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:353
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:376
 msgid "The text put in front of or after the value."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:354
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:377
 msgid ":guilabel:`Read a number`"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:355
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:378
 msgid "The decimal separator of the source, and its thousands separator."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:356
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:379
 msgid ":guilabel:`Append another field`"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:357
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:380
 msgid "The source expression of the other field, and the separator."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:358
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:381
 msgid ":guilabel:`Multiply`, :guilabel:`Divide`, :guilabel:`Round`"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:359
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:382
 msgid "The multiplier, the divisor, or the number of decimals."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:360
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:383
 msgid ":guilabel:`Read a date`"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:361
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:384
 msgid "The format of the source, e.g., `%Y.%m.%d`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:362
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:385
 msgid ":guilabel:`Read a yes/no value`"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:363
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:386
 msgid "The values meaning yes, comma separated, and the values meaning no."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:364
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:387
 msgid ":guilabel:`Look up in a value map`"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:365
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:388
 msgid "The code of the value map, and what to do with a value that is not in the map: `keep`, `empty` (the default), or `error`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:367
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:390
 msgid ":guilabel:`Constant`, :guilabel:`Default when empty`"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:368
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:391
 msgid "The value used whatever the source holds, or only when the source is empty."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:369
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:392
+msgid ":guilabel:`Take another field when empty`"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:393
+msgid "The source expression of the other field, read when the source is empty (e.g., a promotional price, otherwise the regular price)."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:395
 msgid ":guilabel:`Python expression`"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:370
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:396
 msgid "An expression: `value` is the current value, and `get('expression')` reads another field of the record. Only a system administrator can create or change it."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:373
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:399
 msgid "The value maps are maintained in :menuselection:`Purchase --> SPM --> Connector --> Value Maps`: each line has a :guilabel:`Map` (the code that the transform refers to), a :guilabel:`Source Value`, and a :guilabel:`Target Value`. A source value can only appear once in a map."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:380
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:406
 #: ../../content/applications/inventory_and_mrp/purchase/products.rst:5
 msgid "Products"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:382
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:408
 msgid "The product synchronization runs after every feed load when :guilabel:`Synchronise Products Automatically` is ticked in the :guilabel:`Products` tab of the connection; otherwise, only when :guilabel:`Synchronise Products` is clicked. Only the items that changed are processed."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:387
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:413
 msgid "Matching and creation"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:389
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:415
 msgid "An item that is not linked to a product yet is looked up among the existing products with the :guilabel:`Matching Rules (in this order)`. Each rule matches on:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:392
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:418
 msgid ":guilabel:`The supplier's product code on a vendor line`: a vendor line of the connection's supplier with the same product code;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:394
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:420
 msgid ":guilabel:`Barcode`: only when the code of the feed is a valid GTIN;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:395
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:421
 msgid ":guilabel:`Manufacturer part number`;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:396
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:422
 msgid ":guilabel:`Internal reference`: the supplier product code of the item compared with the internal reference of the products."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:399
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:425
 msgid "A rule only matches when exactly one product has the code: when two products share it, the item is left for a person to decide. A connection without matching rules does not look up existing products. The same article sold by several wholesalers can thus be a single product with several vendor lines, when the connections match it, e.g., on the barcode."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:404
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:430
 msgid "When no product matches, :guilabel:`Create Missing Products` decides: :guilabel:`Always`, :guilabel:`Only when the supplier has it in stock`, or empty to never create a product (the item waits until a product is chosen by hand). A new product is a storable goods product that can be sold and purchased. An item is not created as a product either when it has no name, or when :guilabel:`Create Only With A Markup Band` is ticked and no markup band covers its price; the reason is shown on the item in :guilabel:`Synchronisation Problem`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:411
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:437
 msgid "To link an item by hand, open it in :menuselection:`Purchase --> SPM --> Connector --> Supplier Items` (filter :guilabel:`Without Product`) and choose its :guilabel:`Product Variant`: the item is then synchronized again with that product."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:416
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:442
 msgid "Field policies"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:418
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:444
 msgid "The :guilabel:`Field Policies` say when a product field is written from the feed: :guilabel:`Always` (at every synchronization), :guilabel:`Only when the product is created`, or :guilabel:`Never`. The fields are :guilabel:`Name`, :guilabel:`Website description`, :guilabel:`Internal reference`, :guilabel:`Barcode`, :guilabel:`Manufacturer part number`, :guilabel:`Weight`, :guilabel:`Sales price`, :guilabel:`Cost`, :guilabel:`Categories`, :guilabel:`Attributes`, and :guilabel:`Images`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:425
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:451
 msgid "A field without a policy is written when the connector creates the product and left alone afterwards. To keep, e.g., the sales price or the cost in step with the supplier's prices, give these fields the :guilabel:`Always` policy. A product matched with an existing one only receives the fields with the :guilabel:`Always` policy."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:430
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:456
 msgid "The barcode is only written when it is a valid GTIN. An empty value of the feed never clears a field of the product."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:434
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:460
 msgid "Other product settings"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:436
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:462
 msgid ":guilabel:`Delivery Lead Time (days)`: written on the vendor lines. Empty: left as it is."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:437
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:463
 msgid ":guilabel:`When An Item Vanishes`: what happens when an item disappears from the feed: :guilabel:`Set the supplier stock to zero`, :guilabel:`Archive the vendor line` (and zero the stock), :guilabel:`Archive the product when it has no other vendor and no stock` (the vendor line is archived too), or empty to do nothing."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:441
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:467
 msgid ":guilabel:`Variants`: :guilabel:`Items sharing a parent key are variants` turns the items with the same :guilabel:`Parent key (variants)` into the variants of one product; the :guilabel:`Variant Attributes` (comma separated, e.g., `Size, Colour`) are the item attributes that tell the variants apart. Empty: every item is a product of its own."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:445
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:471
 msgid ":guilabel:`Brand Attribute`: the name of the product attribute that receives the brand of the item (e.g., `Brand`). Empty: the brand is not put on the product. The other attributes of the item become attributes of the product."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:448
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:474
 msgid ":guilabel:`Set The Unit Of Measure`: a new product gets the unit of measure whose name matches the feed's. Units cannot be changed on existing products."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:450
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:476
 msgid ":guilabel:`Set Taxes From The VAT Rate`: a new product gets the customer and vendor tax of the company whose percentage equals the feed's VAT rate. Only meaningful when the supplier's rate is the one of your own country."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:453
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:479
 msgid ":guilabel:`Extra Product Fields`: writes a value of the :guilabel:`Extra data` of the item (:guilabel:`Extra Key`) into a :guilabel:`Product Field`, :guilabel:`Always` or :guilabel:`Only when the product is created`. Only text, number, and yes/no fields of the product can receive extra data."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:459
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:485
 msgid "Vendor line and supplier stock"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:461
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:487
 msgid "Every linked item keeps a vendor line of the connection's supplier on its product, with the supplier product code (or the external key), the supplier's product name, the purchase price and its currency, and the delivery lead time."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:465
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:491
 msgid "The stock of the item is recorded as :doc:`supplier stock <supplier_products>` on this vendor line:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:467
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:493
 msgid "a stock detailed per location goes to the supplier location of the supplier whose name is the location of the feed. When there is no such location, it is created if :guilabel:`Create Unknown Supplier Locations` is ticked, otherwise the stock goes to the default location;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:470
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:496
 msgid "a single total goes to the :guilabel:`Default Supplier Location`. Without a default location, the stock is not stored, and the item reports *Stock not stored: the connection has no default supplier location.*;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:473
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:499
 msgid "the stock lines that the feed no longer lists are archived."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:476
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:502
 msgid "Images"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:478
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:504
 msgid "An image is downloaded into the main image of the product when it has none, otherwise into its extra images. With the default policy of the :guilabel:`Images` field, only the products created by the connector receive images. :guilabel:`Remove Images That Left The Feed` also deletes the extra image of a picture that is no longer in the feed. :guilabel:`Retry Failed Images` (tab :guilabel:`Categories, Stock, Images`) tries the failed downloads again."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:487
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:513
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:132
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:133
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:130
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:129
 msgid "Pricing"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:489
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:515
 msgid "The :guilabel:`Pricing` tab defines the prices written on the products:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:491
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:517
 msgid ":guilabel:`Purchase Currency`: the currency of the purchase prices when the feed does not name one (or names one that is not active). The prices are converted to the company currency at the rate of the day;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:494
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:520
 msgid ":guilabel:`Sales Price From`: :guilabel:`The supplier's recommended price`, :guilabel:`Purchase price plus the markup bands`, or empty to never touch the sales price;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:496
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:522
 msgid ":guilabel:`Create Only With A Markup Band`: an item whose purchase price falls into no band is not created as a product;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:498
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:524
 msgid ":guilabel:`Round Sales Price To` (e.g., `10` or `0.05`; empty: no rounding), with the :guilabel:`Rounding Direction` (:guilabel:`Nearest`, :guilabel:`Up`, or :guilabel:`Down`) and the :guilabel:`Rounding Shift`, added after rounding: rounding to `100` with a shift of `-10` gives prices ending in 90;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:502
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:528
 msgid "the :guilabel:`Markup Bands`: :guilabel:`Purchase Price Below` (the upper bound of the band, exclusive, in the company currency; empty on the open-ended top band), :guilabel:`Markup Type` (:guilabel:`Percent` or :guilabel:`Fixed amount`), and :guilabel:`Markup`. The band with the lowest bound above the purchase price applies."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:507
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:533
 msgid "The :guilabel:`Cost` of the product is the purchase price converted to the company currency, without markup."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:511
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:537
 msgid "With the bands *below 5,000: fixed 1,500*, *below 50,000: 35%*, and *(empty): 20%*, rounding to `100` :guilabel:`Up` with a shift of `-10`, a product bought for the equivalent of 12,000 gets a sales price of 12,000 × 1.35 = 16,200 → **16,290**."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:527
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:552
 msgid "Categories"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:529
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:554
 msgid "The categories of the items are listed in :menuselection:`Purchase --> SPM --> Connector --> Supplier Categories`, one line per :guilabel:`Supplier's Category` and connection, with the number of its :guilabel:`Items`. In the :guilabel:`Categories, Stock, Images` tab of the connection:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:533
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:558
 msgid ":guilabel:`Create eCommerce Categories Automatically`: the first time a category is met, an eCommerce category with the same name is created (with its parents, when a separator is set) and mapped;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:536
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:561
 msgid ":guilabel:`Category Path Separator`: the text between the levels of the supplier's category path, e.g., ``>`` with a space on each side;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:538
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:563
 msgid ":guilabel:`New Categories Reviewed By`: this user gets an activity *Map the new supplier category* for every new category that has no mapping."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:541
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:566
 msgid "In the list, choose the :guilabel:`eCommerce Category` and the :guilabel:`Product Category` of each supplier category. A category without a mapping of its own uses the one of its parent; the :guilabel:`eCommerce Category Used` and :guilabel:`Product Category Used` columns show the result, and :guilabel:`Mapping` whether it is :guilabel:`Mapped` or :guilabel:`Not mapped` (filter :guilabel:`Not Mapped`). Changing a mapping queues the products of the category, and of the categories below it, for the next synchronization, and marks the review activities as done. The eCommerce categories are added to the products; the ones added by hand are kept. The categories are written according to the :guilabel:`Categories` field policy."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:553
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:578
 msgid "Safeguards and log"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:555
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:580
 msgid "A feed that :guilabel:`Decides Which Items Exist` marks the items it no longer lists as vanished. To protect against a truncated or broken file, the :guilabel:`Safeguards` tab of the connection skips this step when:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:559
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:584
 msgid "the feed holds fewer items than the :guilabel:`Minimum Share of Items Seen (%)` (default `50`) of the items currently present (`0`: no such check);"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:561
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:586
 msgid "more records than the :guilabel:`Maximum Share of Failed Records (%)` (default `5`) of the items currently present could not be read (`0`: no such check);"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:563
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:588
 msgid "the feed is empty (always)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:565
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:590
 msgid "The run then ends :guilabel:`Done With Warnings` with the message *Missing items were not marked as vanished*, followed by the reason."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:568
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:593
 msgid "Every feed load (:guilabel:`Feed load`) and product synchronization (:guilabel:`Product synchronisation`) creates a run in :menuselection:`Purchase --> SPM --> Connector --> Runs`, with its feed, who started it (:guilabel:`Manual` or :guilabel:`Scheduled`), its status (:guilabel:`Running`, :guilabel:`Done`, :guilabel:`Source Unchanged`, :guilabel:`Done With Warnings`, or :guilabel:`Failed`), its duration, and counters: records read and failed, items created, updated, unchanged, unknown, and vanished, products created, matched, and updated, prices and stock lines updated, items left without product, and the documents received. The :guilabel:`Log` lists the warnings and errors of individual records. A run cut short (e.g., by a server restart) is marked :guilabel:`Failed` with *Interrupted before it could finish.* at the next run of the connection."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:579
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:604
 msgid ":guilabel:`Keep Runs For (days)` deletes the finished runs older than this; empty keeps them forever."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:592
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:616
 msgid "Supplier items"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:594
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:618
 msgid ":menuselection:`Purchase --> SPM --> Connector --> Supplier Items` shows the data of the suppliers as read from the feeds: identification, price and stock, measures, the linked :guilabel:`Product`, :guilabel:`Product Variant`, and :guilabel:`Vendor Line`, the :guilabel:`Stock Lines`, the :guilabel:`Images` with their download status, and the :guilabel:`Extra Data`. The :guilabel:`Waiting To Be Synchronised` group shows which parts changed since the last synchronization. The filters :guilabel:`Present`, :guilabel:`Vanished`, :guilabel:`Without Product`, :guilabel:`With A Problem`, :guilabel:`In Stock`, and :guilabel:`Waiting To Be Synchronised` help to work through them."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:606
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:630
 msgid "Sending purchase orders"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:608
-msgid "A connection sends purchase orders through its outgoing feed carrying :guilabel:`Purchase order`. Such a feed has, in its :guilabel:`Sending` group, depending on the transport: :guilabel:`HTTP Method` (:guilabel:`POST` or :guilabel:`PUT`), :guilabel:`Payload Parameter` (HTTP: the form field carrying the message, empty sends it as the request body; SOAP: the argument carrying the message), :guilabel:`File Name` and :guilabel:`E-mail Subject` (`{order}` stands for the order number), and :guilabel:`Order Number In The Answer` (where the answer carries the supplier's own order number, e.g., `order/id`). The :guilabel:`Message Template` tab holds the QWeb template of the message."
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:632
+msgid "A connection sends purchase orders through its outgoing feed carrying :guilabel:`Purchase order`. Such a feed has, in its :guilabel:`Sending` group, depending on the transport: :guilabel:`HTTP Method` (:guilabel:`POST` or :guilabel:`PUT`), :guilabel:`Payload Parameter` (HTTP: the form field carrying the message, empty sends it as the request body; SOAP: the argument carrying the message; not shown for the :guilabel:`Form fields` format), :guilabel:`File Name` and :guilabel:`E-mail Subject` (`{order}` stands for the order number), and :guilabel:`Order Number In The Answer` (where the answer carries the supplier's own order number, e.g., `order/id`). The :guilabel:`Message Template` tab holds the QWeb template of the message."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:616
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:641
 msgid "In the :guilabel:`Orders` tab of the connection:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:618
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:643
 msgid ":guilabel:`Send Orders`: :guilabel:`When the purchase order is confirmed`, or empty to send the orders only with the button on the purchase order;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:620
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:645
 msgid ":guilabel:`Sending Attempts`: how many times a failed sending is tried (empty: once). The attempts are spaced out, from five minutes on, doubling each time;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:622
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:647
 msgid ":guilabel:`Order E-mail Address`: where e-mailed orders go (empty: the supplier's own address)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:624
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:649
 msgid "On a purchase order of a supplier that has an active connection with an order feed, the :guilabel:`Supplier Order Status` is displayed under the vendor reference: :guilabel:`Not sent`, :guilabel:`Waiting to be sent`, :guilabel:`Sent`, :guilabel:`Confirmed`, :guilabel:`Partly confirmed`, :guilabel:`Rejected`, or :guilabel:`Sending failed`, with the :guilabel:`Supplier's Order Number` returned by the supplier. The :guilabel:`Send to Supplier` button queues the order; :guilabel:`Send Again` sends an order already received by the supplier once more, after a confirmation (this may create a second order on the supplier's side)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:632
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:657
 msgid "The order cannot be sent when a product has no product code at the supplier (*... has no product code at ...: the order cannot be sent.*), when it was already sent (use :guilabel:`Send Again`), or when it does not reach the supplier's :doc:`minimum order <supplier_products>`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:636
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:661
 msgid "When the sending finally fails, the order gets the :guilabel:`Sending failed` status, and an activity *The order could not be sent to the supplier* is created for the purchase representative of the order, or else for the :guilabel:`Supplier Stock Manager` of the vendor. When the order was sent but no answer arrived, it is **not** sent again automatically: the message is marked :guilabel:`No answer: check with the supplier`, and the activity *Check whether the supplier received the order* asks to check it with the supplier."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:643
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:668
 msgid "Every sending is listed in :menuselection:`Purchase --> SPM --> Connector --> Sent Messages`, with its :guilabel:`Status` (:guilabel:`Waiting`, :guilabel:`Sent`, :guilabel:`No answer: check with the supplier`, :guilabel:`Failed`, or :guilabel:`Cancelled`), its :guilabel:`Attempts`, the :guilabel:`Message` sent, and the :guilabel:`Answer`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:651
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:676
 msgid "Order confirmations, shipping notices, and invoices"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:653
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:678
 msgid "Incoming feeds carrying :guilabel:`Order confirmation / status`, :guilabel:`Shipping notice`, or :guilabel:`Invoice` read documents, with the targets :guilabel:`Document: number` (required), :guilabel:`Document: our order number or theirs`, :guilabel:`Document: status (confirmed, partial, rejected)`, :guilabel:`Document: date`, :guilabel:`Document: tracking number`, :guilabel:`Document: currency`, and the lines: :guilabel:`Document line: supplier's product code`, :guilabel:`Document line: description`, :guilabel:`Document line: quantity`, :guilabel:`Document line: unit price`, and :guilabel:`Document line: delivery date`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:661
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:686
 msgid "The documents are listed in :menuselection:`Purchase --> SPM --> Connector --> Supplier Documents`. Each one is matched with a purchase order of the supplier whose reference, supplier's order number, or vendor reference is the order number of the document, then applied:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:665
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:690
 msgid "an **order confirmation** writes the :guilabel:`Confirmed Quantity`, :guilabel:`Confirmed Price`, and :guilabel:`Confirmed Delivery` on the order lines (optional columns of the order lines), and sets the :guilabel:`Supplier Order Status`. Without a status in the document, the order is :guilabel:`Confirmed` when every line was confirmed as ordered, otherwise :guilabel:`Partly confirmed`;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:670
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:695
 msgid "a **shipping notice** writes the confirmed figures too, moves the scheduled date of the open receipts of the order to the date of the notice, and posts a message with the tracking number on the order;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:673
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:698
 msgid "an **invoice** creates a draft vendor bill for the order with the lines and prices of the document, or links the existing vendor bill with the same reference."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:676
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:701
 msgid "When the supplier's answer differs from the order (other quantity or price, unknown product, not fully confirmed), a message is posted on the order and its purchase representative gets an activity *The supplier's answer differs from the order*."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:680
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:705
 msgid "A document gets the :guilabel:`Status` :guilabel:`Applied`, :guilabel:`No purchase order found`, or :guilabel:`Problem`, with a :guilabel:`Note`. For a document without an order, select the :guilabel:`Purchase Order` by hand and click :guilabel:`Apply To The Order`. A document that comes again unchanged is ignored; a changed one is applied again."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:688
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:713
 msgid "Product listing"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:690
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:715
 msgid "Some suppliers want to know which of their products are sold. Tick :guilabel:`We Sell It` on the supplier items concerned (the column can be shown in the list), then click :guilabel:`Send Listing` on the connection: the items whose mark changed are sent through the outgoing feed carrying :guilabel:`Product listing (which items we sell)`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:696
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:721
 msgid "The connections also feed the dashboard of :menuselection:`Purchase --> SPM`: the products per supplier, the image progress, the recent runs, the run statuses of the last 30 days, and the categories still to be mapped."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:701
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:726
 msgid ":doc:`supplier_products`"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:702
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_connectors.rst:727
 msgid ":doc:`../../../websites/ecommerce/products`"
 msgstr ""
 
@@ -7780,7 +7808,7 @@ msgid "Supplier stock and data"
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:5
-msgid "Odoo tracks what *your own* warehouses hold. When a large part of the catalog is drop-shipped or bought to order, the decisive question is a different one: **how much does the supplier have?** The eYssen *Supplier Product Management* module (``supplier_product_management``, usually shortened to *SPM*) records the supplier's own stock next to each vendor line of a product, uses it to warn on purchase and sales orders, and calculates the expected cost of the next purchase and the expected margin of the product."
+msgid "Odoo tracks what *your own* warehouses hold. When a large part of the catalog is drop-shipped or bought to order, the decisive question is a different one: **how much does the supplier have?** The eYssen *Supplier Product Management* module (usually shortened to *SPM*) records the supplier's own stock next to each vendor line of a product, uses it to warn on purchase and sales orders, and calculates the expected cost of the next purchase and the expected margin of the product and of every sales order line."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:13
@@ -7815,243 +7843,331 @@ msgstr ""
 msgid "A vendor's own contact form lists its :guilabel:`Locations` and its :guilabel:`Supplier Stocks`, and shows a :guilabel:`Warehouse Stocks` summary of what that vendor currently holds."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:43
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:42
 msgid "Supplier stock"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:45
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:44
 msgid "Supplier stock is recorded per **vendor line** of a product (the lines on a product's :guilabel:`Purchase` tab), per supplier location, and per kind:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:48
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:47
 msgid ":guilabel:`Free` — what the supplier can ship right now;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:49
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:48
 msgid ":guilabel:`On-hand` — what the supplier physically holds; and"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:50
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:49
 msgid ":guilabel:`Expected` — what the supplier expects to receive, with an :guilabel:`Expected Date` and an :guilabel:`Expected Note`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:53
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:52
 msgid "Every line carries its :guilabel:`Quantity` in the supplier's own unit of measure. The full list is available under :menuselection:`Purchase --> SPM --> Supplier Stocks`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:66
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:64
 msgid "Where supplier stock is shown"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:68
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:66
 msgid "On a **vendor line** of a product: a :guilabel:`Supplier Quantity` total and a :guilabel:`Supplier Quantities` breakdown per location and kind; the form of the vendor pricelist line lists the stock lines in its :guilabel:`Supplier Stock` section."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:71
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:69
 msgid "On a **product** (and product variant): a :guilabel:`Supplier Quantity` total across every vendor, and a :guilabel:`Supplier Stocks` action that opens the underlying lines."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:73
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:71
 msgid "On a **sales order line**: the stock available at the supplier for that product, so a salesperson can promise a date for something that is not in the company's own stock."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:88
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:85
 msgid "Expected cost"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:90
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:87
 msgid "The :guilabel:`Cost` of a product follows past purchases: it is right for accounting, but it says little about the next purchase. The price on a vendor pricelist line is only the price of the goods: shipping, import duty, the EPR fee and the vendor's later rebates come on top or are deducted. SPM therefore calculates an **expected cost** on every vendor pricelist line:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:95
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:92
 msgid "price after discount"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:96
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:93
 msgid "+ shipping"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:97
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:94
 msgid "+ import duty"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:98
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:95
 msgid "+ EPR fee"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:99
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:96
 msgid "− rebate"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:100
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:97
 msgid "+ safety margin (a percentage of the sum above)"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:102
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:99
 msgid "The vendor pricelist form shows the inputs in its :guilabel:`Expected Cost` section on the left and the result on the right: :guilabel:`Price after Discount`, :guilabel:`Expected Shipping`, :guilabel:`Expected Import Duty`, :guilabel:`Expected EPR Fee`, :guilabel:`Expected Rebate`, :guilabel:`Safety Margin`, and the :guilabel:`Expected Cost` in the vendor currency and, with several currencies, :guilabel:`Expected Cost (Company Currency)` converted at today's rate. All amounts are per unit of the pricelist line. The :guilabel:`Expected Cost` column can also be shown in the vendor lists of the product, together with the optional :guilabel:`Shipping Cost Type`, :guilabel:`Shipping Cost`, :guilabel:`Rebate Type`, :guilabel:`Rebate` and :guilabel:`EPR Fee per Unit` columns, so the inputs of several vendor lines can be compared at a glance."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:112
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:109
 msgid "The expected cost can also be the cost basis of a pricing rule of the *Competitor Prices* app, so that a recommended sales price never goes below the expected purchase cost plus the minimum margin (see :ref:`pricing rules <sales/competitor-prices/pricing-rules>`)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:127
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:123
 msgid "Shipping and rebate"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:129
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:125
 msgid ":guilabel:`Shipping Cost` and :guilabel:`Rebate` are each either a percentage of the price (:guilabel:`% of Price`) or an :guilabel:`Amount per Unit` in the vendor currency. The rebate is a later credit from the vendor, for example a monthly volume rebate that is used up in the next month."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:133
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:129
 msgid "Defaults per vendor are set on the vendor's contact form, :guilabel:`Sales & Purchase` tab, section :guilabel:`Expected Cost Defaults`: :guilabel:`Default Shipping Cost`, :guilabel:`Default Rebate` and :guilabel:`Preferential Origin`. New pricelist lines of the vendor take these values; existing lines keep their own. :guilabel:`Apply to all pricelist lines of this vendor` overwrites the shipping, rebate and preferential origin on every pricelist line of the vendor."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:140
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:136
 msgid "Import duty"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:142
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:138
 msgid ":guilabel:`Import Duty` sets how the duty is estimated:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:144
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:140
 msgid ":guilabel:`From Customs Tariff` (default): the EU duty of the product's customs tariff code for the origin of goods, see :doc:`../../purchase/products/customs_tariff`. The origin is the product's :guilabel:`Origin of Goods`, or the vendor's country if the product has none."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:147
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:143
 msgid ":guilabel:`Manual Rate`: a fixed percentage of the customs value."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:148
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:144
 msgid ":guilabel:`No Import Duty`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:150
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:146
 msgid "The duty is calculated on the customs value, the price after discount plus the shipping, as customs value includes the transport to the EU border. With :guilabel:`Preferential Origin` (the vendor provides a proof of preferential origin, such as a statement on origin under a free trade agreement), the lower preferential duty applies. Specific duties (per kg, per 100 kg, per piece, per litre) use the :guilabel:`Weight` and :guilabel:`Volume` of the product; EUR amounts are converted into the vendor currency."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:157
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:153
 msgid "No duty is estimated when the vendor is in the EU, when the vendor has no country, when the product has no tariff code, or when the company is outside the EU. :guilabel:`Import Duty Details` explains the rate and these cases, and warns when a rate is only an estimate (conditions, quotas, minimum or maximum amounts)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:163
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:159
 msgid "EPR fee"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:165
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:161
 msgid ":guilabel:`EPR Fee per Unit` is the extended producer responsibility fee of one unit in the company currency. It can be entered by hand. With the Hungarian EPR module installed, it is filled from the EPR components of the product, see :ref:`EPR fee in the expected cost <l10n_hu/epr/expected-cost>`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:171
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:167
 msgid "Safety margin"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:173
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:169
 msgid "The safety margin covers price, freight and exchange rate changes. It is set for the company in :menuselection:`Purchase --> Configuration --> Settings`, section :guilabel:`Expected Cost`, :guilabel:`Safety Margin`, as a percentage."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:178
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:174
 msgid "Expected purchase cost on the product"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:180
-msgid "On the product form, :guilabel:`General Information` tab, :guilabel:`Expected Purchase Cost` under the :guilabel:`Cost` shows the expected cost of one unit, in the company currency and in the unit of measure of the product. It is taken from the vendor pricelist line with the **lowest expected cost** among the lines that are valid today (a line outside its start and end dates is ignored). This is not always the line a purchase order uses: purchase orders still choose the vendor and the price after the discount, whereas the expected cost also counts the shipping, the import duty, the EPR fee and the rebate. A line with a higher price but a rebate can therefore be the expected cost without changing the vendor a purchase order selects. In the product list, :guilabel:`Expected Purchase Cost` can be added from the optional columns menu (purchase users)."
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:176
+msgid "On the product form, :guilabel:`General Information` tab, :guilabel:`Expected Purchase Cost` under the :guilabel:`Cost` shows the expected cost of one unit, in the company currency and in the unit of measure of the product. Purchase users see it, and only for a product that has a vendor pricelist line. It is taken from the vendor pricelist line with the **lowest expected cost** among the lines that are valid today (a line outside its start and end dates is ignored). This is not always the line a purchase order uses: purchase orders still choose the vendor and the price after the discount, whereas the expected cost also counts the shipping, the import duty, the EPR fee and the rebate. A line with a higher price but a rebate can therefore be the expected cost without changing the vendor a purchase order selects."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:193
-msgid "Expected margin"
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:189
+msgid "Net and gross expected purchase cost"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:195
-msgid "The *Supplier Product Management - Expected Margin* module (``supplier_product_expected_margin``) compares the sales price of a product with its expected purchase cost, before anything is bought or sold:"
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:191
+msgid "The price on a vendor pricelist line is either a net amount or a gross amount, depending on the :guilabel:`Included in Price` setting of the :guilabel:`Purchase Taxes` of the product. The tax form can set it to :guilabel:`Tax Included` or :guilabel:`Tax Excluded`; when the tax leaves it empty, the :guilabel:`Prices` setting of the company applies (:menuselection:`Accounting --> Configuration --> Settings`, section :guilabel:`Taxes`, :guilabel:`Default Taxes`). The expected cost is calculated from the amount as entered, and the purchase taxes of the product give the other figure."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:199
-msgid "expected margin = sales price without taxes − expected purchase cost"
+msgid "The :guilabel:`Prices` setting of the company decides which figure the product form shows first:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:200
-msgid "expected margin (%) = expected margin ÷ sales price without taxes × 100"
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:201
+msgid "with :guilabel:`Tax Excluded`, :guilabel:`Expected Purchase Cost` is the net amount, followed by the gross amount in brackets, for example `(= 125.00 Incl. Taxes)`;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:202
-msgid "The sales price is the :guilabel:`Sales Price` of the product without the taxes included in it; the cost is the :guilabel:`Expected Purchase Cost` above. Both are per unit of the product and in the company currency. The percentage is a margin on the sales price, not a markup on the cost."
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:203
+msgid "with :guilabel:`Tax Included`, it is the gross amount, followed by the net amount, for example `(= 100.00 Excl. Taxes)`."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:206
-msgid "On the product form, :guilabel:`Expected Margin` is shown under the :guilabel:`Expected Purchase Cost`, with the percentage in brackets; a negative margin is shown in red. Products without a vendor pricelist line have no expected margin, and the field is hidden. The expected purchase cost described above is used, that is, the vendor pricelist line with the lowest expected cost valid today. For a product with several variants, only the lines that are not limited to one variant are considered."
+msgid "The figure in brackets is left out when both amounts are the same, for example when the product has no purchase tax."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:212
-msgid "In the product list, the :guilabel:`Expected Margin` and :guilabel:`Expected Margin (%)` columns can be added from the optional columns menu; grouped lists show the average percentage. The search has two filters: :guilabel:`Negative Expected Margin` and :guilabel:`No Expected Margin`. The fields are visible to sales and purchase users."
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:209
+msgid "In the product list, both amounts can be added from the optional columns menu, next to the :guilabel:`Cost` (purchase users; hidden by default): :guilabel:`Expected Purchase Cost (Net)` and :guilabel:`Expected Purchase Cost (Gross)`."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:214
+msgid "A vendor line costs 100.00 and the product has a 25% purchase tax that is :guilabel:`Tax Excluded`. The net amount is 100.00 and the gross amount 125.00. With the :guilabel:`Prices` setting :guilabel:`Tax Excluded`, the product form shows `100.00 (= 125.00 Incl. Taxes)`."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:221
+msgid "Expected margin"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:223
+msgid "The expected margin compares the sales price of a product with its expected purchase cost, before anything is bought or sold:"
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:226
-msgid "The values are stored, so products can be sorted, filtered and grouped by them. They are recalculated when the sales price, the taxes or the product change, when a vendor pricelist line or one of its expected cost inputs changes, when the safety margin of the company changes, and after a customs tariff update. They are also refreshed when an exchange rate is added or changed (for example by the automatic rate update), and once a day by a scheduled action, :guilabel:`Refresh expected margins for exchange rates and vendor line dates`, so that a vendor line that becomes valid or expires today is taken into account. Archived sales taxes that are still linked to a product are ignored. To refresh the values by hand, select the products in the list and use :menuselection:`Actions --> Recompute Expected Margin`."
+msgid "expected margin = sales price without taxes − expected purchase cost"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:237
-msgid "Purchase order warnings"
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:227
+msgid "expected margin (%) = expected margin ÷ sales price without taxes × 100"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:229
+msgid "The sales price is the :guilabel:`Sales Price` of the product without the taxes included in it; the cost is the expected purchase cost above, as entered on the vendor line. Both are per unit of the product and in the company currency. The percentage is a margin on the sales price, not a markup on the cost."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:234
+msgid "On the product form, :guilabel:`Expected Margin` is shown under the :guilabel:`Expected Purchase Cost`, with the percentage in brackets; a negative margin is shown in red. Products without a vendor pricelist line have no expected margin, and the field is hidden. The expected purchase cost described above is used, that is, the vendor pricelist line with the lowest expected cost valid today. For a product with several variants, only the lines that are not limited to one variant are considered."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:240
-msgid "Minimum order amount"
+msgid "In the product list, the :guilabel:`Expected Margin` and :guilabel:`Expected Margin (%)` columns can be added from the optional columns menu; grouped lists show the average percentage. The search has two filters: :guilabel:`Negative Expected Margin` and :guilabel:`No Expected Margin`. The fields are visible to sales and purchase users."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:242
-msgid "On a vendor's contact form, a minimum order value can be agreed:"
-msgstr ""
-
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:244
-msgid ":guilabel:`Minimum Order Amount` with its :guilabel:`Minimum Order Currency`; and"
-msgstr ""
-
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:245
-msgid ":guilabel:`Minimum Order Policy` — :guilabel:`No Minimum`, :guilabel:`Warn Below Minimum` or :guilabel:`Block Below Minimum`."
-msgstr ""
-
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:248
-msgid "A purchase order whose total falls under the agreed minimum shows a warning naming the missing amount. With :guilabel:`Block Below Minimum` the order cannot be confirmed until the total reaches the minimum; with :guilabel:`Warn Below Minimum` it is only a warning. The order total is converted into the minimum-order currency with the rate of the order date."
-msgstr ""
-
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:264
-msgid "Supplier stock shortage"
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:253
+msgid "The values are stored, so products can be sorted, filtered and grouped by them. They are recalculated when the sales price, the taxes or the product change, when a vendor pricelist line or one of its expected cost inputs changes, when the safety margin of the company changes, and after a customs tariff update. They are also refreshed when an exchange rate is added or changed (for example by the automatic rate update), and once a day by a scheduled action, :guilabel:`Refresh expected margins for exchange rates and vendor line dates`, so that a vendor line that becomes valid or expires today is taken into account. Archived sales taxes that are still linked to a product are ignored. To refresh the values by hand, select the products in the list and use :menuselection:`Actions --> Recompute Expected Margin`."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:266
-msgid "While a purchase order is a :guilabel:`Draft` or :guilabel:`Sent`, each line compares its quantity against the supplier's :guilabel:`Free` stock for that product, converted into the line's purchase unit of measure, and flags a shortage when the order asks for more than the supplier has. A :guilabel:`Supplier Stock Warning` on the order summarises the shortages."
+msgid "Expected margin on quotations and sales orders"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:268
+msgid "Every line of a quotation or sales order shows the expected cost of its product and the margin the line leaves, so a salesperson sees at once whether a price or a discount is still above the cost. All internal users see these figures."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:272
-msgid "When the supplier has **no** stock line at all for a product, its stock is treated as *unknown* rather than zero, so no shortage is reported."
+msgid "In the :guilabel:`Order Lines` tab, three columns are available from the optional columns menu:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:275
-msgid "A vendor's contact form can name a :guilabel:`Supplier Stock Manager`. When a draft order for that vendor exceeds the available supplier stock, an activity is scheduled for that user. The activity is not recreated while the same shortage persists, and a new shortage notifies again once the previous one has cleared."
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:274
+msgid ":guilabel:`Expected Cost`: the expected cost of one unit, in the currency of the order and in the unit of measure of the line. Shown by default."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:290
-msgid "Barcodes and manufacturer part numbers from supplier feeds"
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:276
+msgid ":guilabel:`Expected Margin (%)`: the margin as a percentage of the untaxed subtotal of the line. Shown by default, in red when it is negative, and empty when the subtotal is 0."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:278
+msgid ":guilabel:`Expected Margin`: the margin as an amount in the currency of the order, in red when it is negative. Hidden by default: tick it in the optional columns menu to show it."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:281
+msgid "The form of an order line shows :guilabel:`Expected Cost` and :guilabel:`Expected Margin`, with the percentage in brackets."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:284
+msgid "expected margin = untaxed subtotal after discount − expected cost × quantity"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:285
+msgid "expected margin (%) = expected margin ÷ untaxed subtotal × 100"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:288
+msgid "A line sells 10 units at 20.00 with a 10% discount: the untaxed subtotal is 180.00. The expected cost of the product is 12.00 per unit. The expected margin is 180.00 − 12.00 × 10 = 60.00, that is 33.33%."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:292
-msgid "Supplier catalogs mix real barcodes with supplier SKUs and manufacturer codes in the same column. The :doc:`supplier connector <supplier_connectors>` therefore validates every incoming barcode before it is written to a product:"
-msgstr ""
-
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:296
-msgid "only a value that is a valid **GTIN** — EAN-8, UPC-A (12 digits), EAN-13 or GTIN-14, with a correct check digit — is stored as the product's :guilabel:`Barcode`; and"
+msgid "The expected cost of a line is the expected purchase cost of the product described above, as entered on the vendor line. It is taken when the product is set on the line, and again when the product of the line is changed. A new line, also on a duplicated quotation, takes the cost of the day. A change of the discount, the unit price, the quantity, the unit of measure or the currency recalculates the margin from the cost saved on the line."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:298
+msgid "The saved cost does not follow later changes: a new vendor price, a new exchange rate or the daily refresh of the product margins leave the lines of existing quotations and orders as they are. Lines of orders that were already confirmed when the feature was installed show no cost."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:302
+msgid "A line has no expected cost and no margin when its product has no vendor pricelist line. The columns stay empty instead of showing a margin of 100%."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:306
+msgid ":doc:`/applications/sales/sales/sales_quotations/margin`"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:317
+msgid "Purchase order warnings"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:320
+msgid "Minimum order amount"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:322
+msgid "On a vendor's contact form, a minimum order value can be agreed:"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:324
+msgid ":guilabel:`Minimum Order Amount` with its :guilabel:`Minimum Order Currency`; and"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:325
+msgid ":guilabel:`Minimum Order Policy` — :guilabel:`No Minimum`, :guilabel:`Warn Below Minimum` or :guilabel:`Block Below Minimum`."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:328
+msgid "A purchase order whose total falls under the agreed minimum shows a warning naming the missing amount. With :guilabel:`Block Below Minimum` the order cannot be confirmed until the total reaches the minimum; with :guilabel:`Warn Below Minimum` it is only a warning. The order total is converted into the minimum-order currency with the rate of the order date."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:343
+msgid "Supplier stock shortage"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:345
+msgid "While a purchase order is a :guilabel:`Draft` or :guilabel:`Sent`, each line compares its quantity against the supplier's :guilabel:`Free` stock for that product, converted into the line's purchase unit of measure, and flags a shortage when the order asks for more than the supplier has. A :guilabel:`Supplier Stock Warning` on the order summarises the shortages."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:351
+msgid "When the supplier has **no** stock line at all for a product, its stock is treated as *unknown* rather than zero, so no shortage is reported."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:354
+msgid "A vendor's contact form can name a :guilabel:`Supplier Stock Manager`. When a draft order for that vendor exceeds the available supplier stock, an activity is scheduled for that user. The activity is not recreated while the same shortage persists, and a new shortage notifies again once the previous one has cleared."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:368
+msgid "Barcodes and manufacturer part numbers from supplier feeds"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:370
+msgid "Supplier catalogs mix real barcodes with supplier SKUs and manufacturer codes in the same column. The :doc:`supplier connector <supplier_connectors>` therefore validates every incoming barcode before it is written to a product:"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:374
+msgid "only a value that is a valid **GTIN** — EAN-8, UPC-A (12 digits), EAN-13 or GTIN-14, with a correct check digit — is stored as the product's :guilabel:`Barcode`; and"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:376
 msgid "the manufacturer's own code is stored in the product's :guilabel:`Manufacturer Part Number`, from the field of the feed mapped to it."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:301
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:379
 msgid "Only a valid GTIN is used to match a supplier's product to an existing product by barcode, so a non-barcode code can neither end up in the barcode field nor merge two unrelated products onto one product record."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:315
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:392
 msgid "The supplier catalogs are fetched by the configurable :doc:`supplier connector <supplier_connectors>`: every connection has its own feeds, settings, and run log, and they all feed the same supplier stock and the shared **SPM Statisztika** dashboard under :menuselection:`Purchase --> SPM`."
 msgstr ""
 
@@ -14085,7 +14201,7 @@ msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:77
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:66
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:70
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:69
 msgid "Credentials"
 msgstr ""
 
@@ -14111,7 +14227,7 @@ msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:95
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:87
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:89
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:88
 msgid "Delivery types"
 msgstr ""
 
@@ -14129,12 +14245,12 @@ msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:107
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:98
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:99
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:98
 msgid ":guilabel:`Home delivery`"
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:108
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:101
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:100
 msgid "Destination"
 msgstr ""
 
@@ -14212,7 +14328,7 @@ msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:159
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:158
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:154
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:153
 msgid "Cash on delivery"
 msgstr ""
 
@@ -14270,7 +14386,7 @@ msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:233
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:232
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:261
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:290
 msgid "Shipping labels"
 msgstr ""
 
@@ -14304,7 +14420,7 @@ msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:261
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:262
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:294
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:323
 msgid "Tracking and statuses"
 msgstr ""
 
@@ -14633,7 +14749,7 @@ msgid "Tracking is synchronised automatically by two scheduled actions that run 
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:276
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:314
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:343
 msgid "Two automations build on the state catalogue:"
 msgstr ""
 
@@ -14694,7 +14810,7 @@ msgid "The customer drops the parcel in a GLS locker; when GLS issues a locker P
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:336
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:100
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:99
 msgid ":guilabel:`Parcel Shop`"
 msgstr ""
 
@@ -15158,168 +15274,168 @@ msgstr ""
 msgid "To generate MPL shipping labels when a delivery order is validated, set the :guilabel:`Integration Level` option to :guilabel:`Get Rate and Create Shipment`. Labels can also be created manually at any time with the :guilabel:`Print MPL Label` button on the transfer."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:72
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:71
 msgid "The fields on the :guilabel:`MPL Configuration` tab are only visible to users with :guilabel:`Administration: Settings` rights:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:75
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:74
 msgid ":guilabel:`Test Client ID` / :guilabel:`Test Client Secret`: the sandbox credential pair, used while the carrier's :guilabel:`Environment` is set to *Test*."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:77
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:76
 msgid ":guilabel:`Production Client ID` / :guilabel:`Production Client Secret`: the live credential pair, used in *Production*. The secrets are masked on screen."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:79
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:78
 msgid ":guilabel:`Accounting Code (Vevőkód)`: the Magyar Posta customer accounting code, transmitted as a header with shipment registrations and parcel-point catalog queries."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:81
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:80
 msgid ":guilabel:`Agreement Number (Megállapodásszám)`: the eight-character contract number, transmitted as the sender's agreement on every shipment."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:84
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:83
 msgid "If a label is created, or a synchronization is triggered manually, without credentials for the active environment, the operation stops with an explicit error message. The scheduled catalog synchronization logs the failure and retries on its next run."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:91
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:90
 msgid "The :guilabel:`Delivery type` field on the :guilabel:`MPL Configuration` tab decides how the carrier behaves:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:102
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:101
 msgid "The customer's delivery address."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:103
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:102
 msgid "An MPL parcel point chosen by the customer."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:104
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:103
 msgid "Checkout"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:105
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:104
 msgid "Behaves like any other carrier."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:106
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:105
 msgid "Opens the parcel-point selector; the order cannot be confirmed until a point is chosen."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:107
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:106
 msgid "Label"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:108
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:107
 msgid "Registered as a home-delivery shipment."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:109
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:108
 msgid "Registered for pickup at the selected point, using the point's service type."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:111
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:110
 msgid "A parcel point is one of three MPL service point types, all offered together in the selector:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:113
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:112
 msgid "**Csomagautomata** (parcel locker) — an automated locker, typically available around the clock;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:114
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:113
 msgid "**Postán maradó** (post office hold) — the parcel is held for collection at a post office;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:115
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:114
 msgid "**PostaPont** — a staffed pickup location, usually operated by Magyar Posta's retail partners."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:117
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:116
 msgid "The type of the point the customer picks is stored on the sales order together with the point's identifier and name, and is transmitted to MPL when the label is created."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:120
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:119
 msgid "The :guilabel:`Create Delivery Address for PS` option (off by default, parcel-point carriers only) makes the webshop create a separate delivery address under the customer for the chosen parcel point and set it as the order's shipping address. The same happens when staff pick the point with the :guilabel:`Select on map` button in the back office, so the label carries the point's street address. When the customer later switches to another delivery method, or picks another point, the shipping address reverts to the customer and the previous parcel-point address is archived rather than deleted, so posted documents keep their address; archived points are never proposed as the default delivery address of the next quotation."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:132
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:131
 msgid "The module-added :guilabel:`Pricing` tab supports two pricing modes:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:134
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:133
 msgid "**Banded pricing**: add one or more :guilabel:`Pricing Rules` (by weight, volume, price or quantity). Rules are evaluated in order and the *first* matching rule sets the shipping price; if no rule matches, the method remains listed at checkout but cannot be selected — Odoo shows *Not available for current order*."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:138
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:137
 msgid "**Fixed fallback**: when no pricing rule is defined, the shipping price is the sales price of the method's :guilabel:`Delivery Product`, resolved through the order's pricelist; the :guilabel:`Fixed Price` field edits that product's base sales price, and pricelist rules on the delivery product override it per pricelist."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:143
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:142
 msgid "Standard carrier mechanics — the free-over threshold, margins and taxes — are applied on top of both modes, exactly as for any other shipping method."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:147
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:146
 msgid "Selecting *any* MPL method at checkout also adds a :guilabel:`Handling service` product line to the order (default sales price: 2 000 in the company currency — i.e. 2 000 HUF on a Hungarian database — priced through the order's pricelist). The line is removed automatically when the customer switches to a non-MPL method. To disable this surcharge, set the sales price of the *Handling service* product to ``0``."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:156
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:155
 msgid "The module ships a payment provider named :guilabel:`MPL COD, with credit card at parcelshop or at delivery`. Like every provider, it must be enabled and published before it appears at checkout, and it is only offered when the website has a published MPL shipping method and the cart contains physical products."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:161
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:160
 msgid "The amount to collect is computed per outgoing delivery (transfer) — partial shipments, service lines and invoiced down payments are all handled by the shared computation described in :doc:`../cash_on_delivery`, and the result is stored in the :guilabel:`COD Amount` field of the transfer."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:165
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:164
 msgid "The amount is transmitted as a whole number: orders in HUF are sent as-is; orders in another currency are converted to HUF at the current exchange rate when the label is created, and the order's currency code is transmitted alongside the amount. Verify foreign-currency COD orders with Magyar Posta before relying on this."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:169
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:168
 msgid "The :guilabel:`COD Bank Account` field on the :guilabel:`MPL Configuration` tab is sent as the payout account for collected amounts."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:171
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:170
 msgid "Which payment methods are offered together with each MPL shipping method — and the COD-specific checkout experience — is controlled by the per-carrier payment filtering described in :doc:`../delivery_payment`. Out of the box, the shipped MPL carriers only allow their own COD provider — as long as no other carrier's COD provider is enabled, since COD providers are validated on their own track (see :doc:`../delivery_payment`) — so add the shop's card or wire-transfer providers to the carriers to offer a choice."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:179
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:178
 msgid "When a COD shipment is split into several packages, the current integration transmits the *full* COD amount with every package. Ship COD orders as a single package, or verify with Magyar Posta how multi-package COD dispatches are collected, to avoid over-charging the customer."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:184
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:183
 msgid "Phone number validation"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:186
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:185
 msgid "MPL requires a valid **Hungarian mobile or phone number** for every shipment. When a label is created, the module takes the delivery address's :guilabel:`Mobile` number, then its :guilabel:`Phone` number, then falls back to the parent contact, and normalizes the result to the international ``+36`` format (numbers entered with the domestic ``06`` prefix are converted automatically). If no number is found, or the number is not Hungarian, label creation stops with a blocking error — the integration is domestic-only in this respect."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:196
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:195
 msgid "Parcel-point catalog"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:198
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:197
 msgid "The webshop selector does not query Magyar Posta on every page view. Instead, the module keeps a **local catalog** of all MPL parcel points (name, address, coordinates and service point type), kept up to date by the daily scheduled action :guilabel:`MPL: Sync Delivery Places`:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:202
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:201
 msgid "the full list of Csomagautomata, Postán maradó and PostaPont locations is downloaded from the MPL API, using the credentials of a configured MPL shipping method;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:204
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:203
 msgid "existing entries are updated in place, new ones are added, and points that no longer exist at Magyar Posta are removed;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:206
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:205
 msgid "each entry records when it was last synchronized."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:208
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:207
 msgid "An order that already stores a chosen point keeps working even if that point later disappears from the catalog — the point's identifier and name are copied onto the order at selection time."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:212
-msgid "Right after installation the catalog is empty until the scheduled action first runs. The backend selector helps out in this state: searching by ZIP code or city fetches matching points live from the MPL API and stores them locally."
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:211
+msgid "Right after installation the catalog is empty until the scheduled action first runs, so the searchable list of the website has nothing to show until then. The selector of the back office does not depend on the catalog: it always asks Magyar Posta (see :ref:`below <inventory/shipping_receiving/mpl-backend-search>`)."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:217
@@ -15395,138 +15511,170 @@ msgid "To enable the map mode, go to :menuselection:`Website --> Configuration -
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:254
-msgid "Back-office users can pick or change the point without the webshop: the sales order and the transfer both show an :guilabel:`MPL parcel point` field with a :guilabel:`Select on map` button that opens the :guilabel:`Select MPL parcel point` dialog — a searchable list with :guilabel:`Parcel locker`, :guilabel:`Post office hold` and :guilabel:`PostaPont` filters. The field locks once the shipment has been registered with MPL or the order is done or cancelled."
+msgid "Back-office users can pick or change the point without the webshop: the sales order and the transfer both show an :guilabel:`MPL parcel point` field with a :guilabel:`Select on map` button that opens the :guilabel:`Select MPL parcel point` dialog. The field locks once the shipment has been registered with MPL or the order is done or cancelled."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:263
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:262
+msgid "Searching for a parcel point in the back office"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:264
+msgid "The :guilabel:`Select MPL parcel point` dialog has the :guilabel:`Parcel locker`, :guilabel:`Post office hold` and :guilabel:`PostaPont` filters above a search box. All three types are selected; click one to leave it out (at least one stays selected)."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:268
+msgid "The box starts empty and the list shows *Type a ZIP or a city.* Type one of these:"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:270
+msgid "a **ZIP code** of exactly four digits, for example `1051`;"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:271
+msgid "the **name of a city** of at least three characters, written in full, for example `Szeged`."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:273
+msgid "Every search asks Magyar Posta, using the credentials of a configured MPL shipping method, and the list shows only that answer: the points with that ZIP code, or the points of the city with exactly that name, sorted by city and name. Each line gives the name of the point, its ZIP code, city and address, and its type. Fifty points are listed at a time; click :guilabel:`Load more…` for the next ones. Under the list, the count shows how many points are listed out of how many were found. Changing a type filter searches again."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:280
+msgid "Anything else finds nothing and the list shows *No parcel points match the search.* This is the case for a number that is not four digits long, a city of one or two characters, and a part of a city name. A search by street address or by the name of a point is not possible. If Magyar Posta cannot be reached or refuses the request, the message it sent is shown in the list and as a notification."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:286
+msgid "Click a point to select it. The dialog closes and the point is stored on the order or on the transfer."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:292
 msgid "Labels are generated in **A6 PDF** format, ready for label printers:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:265
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:294
 msgid "With the :guilabel:`Integration Level` set to :guilabel:`Get Rate and Create Shipment`, validating the delivery order registers the shipment with MPL automatically."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:267
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:296
 msgid "The :guilabel:`Print MPL Label` button on the transfer creates the shipment manually at any time; it disappears once a label exists."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:269
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:298
 msgid "On success, the transfer stores the :guilabel:`MPL parcel ID`, the :guilabel:`MPL parcel number` (when the shipment is registered by validating the transfer, the number is also copied to the standard tracking reference; the manual :guilabel:`Print MPL Label` button fills only the MPL fields) and the downloadable :guilabel:`MPL label`, and the label PDF is attached to the transfer's chatter together with the tracking number."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:275
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:304
 msgid "When the products are packed into several packages, one parcel is registered per package, and each package's shipping weight is transmitted individually (weights are sent in grams, with a minimum of 100 g and a default of 1 kg when no weight is set). When MPL returns per-package tracking numbers, each package record stores its own number so parcels can be followed one by one; otherwise, the packages share the shipment's tracking number."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:282
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:311
 msgid ":guilabel:`Print MPL Label` is not a reprint button. Pressing it clears the stored parcel data and registers a **new** shipment with MPL. For this reason it is hidden once a label exists; re-registering a shipment is only offered to users with developer mode enabled. To reprint an existing label, download the stored :guilabel:`MPL label` file or the chatter attachment instead."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:289
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:318
 msgid "The sender address transmitted to MPL is always the **company address**, not the warehouse address. Merchants shipping from several warehouses appear towards MPL under the company's registered address."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:296
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:325
 msgid "The module ships MPL's tracking-event catalogue — 46 states across the pickup, processing, transport and delivery phases — as editable records under :menuselection:`Inventory app --> Configuration --> MPL Delivery States`, each with a :guilabel:`State Code`, :guilabel:`State Category`, :guilabel:`MPL State Name` and a :guilabel:`Delivered State` checkbox."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:302
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:331
 msgid "Statuses are refreshed automatically by two scheduled actions, each running every three hours:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:304
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:333
 msgid ":guilabel:`Picking: Update MPL tracking information` polls every transfer that has an MPL parcel number and is not yet done or cancelled;"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:306
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:335
 msgid ":guilabel:`Package: Update MPL tracking information` polls individual packages, up to 50 per run, spacing repeat checks of the same package by the configured :guilabel:`Tracking Check Interval` (default: 60 minutes)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:310
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:339
 msgid "The latest state, its code and its timestamp are shown on the transfer (:guilabel:`Parcel state`, :guilabel:`Parcel state code`, :guilabel:`Parcel state date`) and on each package; the transfer also has an :guilabel:`Update MPL Status` button for an on-demand refresh."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:316
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:345
 msgid "**Delivered date**: when a tracking event maps to a state whose :guilabel:`Delivered State` box is checked, the date the customer actually received the goods is stamped on the transfer (the actual customer receipt date), using the delivery timestamp reported by MPL. This feeds the order-level delivery progress described in :doc:`../delivery_status_and_dates`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:320
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:349
 msgid "**Auto-validation**: on the operation type (:menuselection:`Inventory app --> Configuration --> Operations Types`), the :guilabel:`Validation on MPL Delivery` group offers :guilabel:`Validate Picking on Delivery` together with a :guilabel:`Validate on MPL States` list. Once *every* package of a transfer reaches one of the selected states, the transfer is validated automatically. This enables a deferred-validation flow: leave the delivery order open after printing the label, let the scheduled actions follow the parcel, and have Odoo close the transfer when MPL reports delivery."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:329
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:358
 msgid "When using the deferred-validation flow, set the shipping method's :guilabel:`Integration Level` to :guilabel:`Get Rate` (or untick :guilabel:`Generate Shipping Labels` on the operation type). With :guilabel:`Get Rate and Create Shipment`, the automatic validation registers the shipment with MPL a *second* time, because the :guilabel:`Print MPL Label` button does not fill the standard tracking reference that suppresses the validation-time registration."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:336
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:365
 msgid "None of the 46 shipped states is pre-flagged as delivered. Tick :guilabel:`Delivered State` on the terminal *Kézbesített* (delivered) rows after installation — otherwise neither the delivered-date stamping nor a delivery-based auto-validation setup has any effect."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:341
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:370
 msgid "The transfer-level scheduled action deliberately skips transfers that are already done. If deliveries are validated immediately at shipping time, tracking keeps refreshing only through the package-level action and the manual :guilabel:`Update MPL Status` button."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:348
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:377
 msgid "Checklist to take MPL live:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:350
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:379
 msgid "Install ``eyssen_delivery_mpl``."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:351
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:380
 msgid "On each MPL shipping method (:menuselection:`Inventory app --> Configuration --> Delivery Methods`), fill in the :guilabel:`MPL Configuration` tab: credentials for the chosen :guilabel:`Environment`, :guilabel:`Accounting Code (Vevőkód)`, :guilabel:`Agreement Number (Megállapodásszám)` and — for COD — the :guilabel:`COD Bank Account`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:355
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:384
 msgid "Choose the :guilabel:`Delivery type` per method, set up the :guilabel:`Pricing` tab, and publish the methods on the website."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:357
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:386
 msgid "Enable and publish the :guilabel:`MPL COD, with credit card at parcelshop or at delivery` payment provider, and review each carrier's enabled payment providers (see :doc:`../delivery_payment`)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:360
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:389
 msgid "In :menuselection:`Website --> Configuration --> Settings`, :guilabel:`MPL` block: optionally set a :guilabel:`Google Maps API Key` for the map selector, and adjust the :guilabel:`Tracking Check Interval` if needed."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:363
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:392
 msgid "Under :menuselection:`Inventory app --> Configuration --> MPL Delivery States`, tick :guilabel:`Delivered State` on the delivered rows."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:365
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:394
 msgid "Optionally configure auto-validation on the outgoing operation type (:guilabel:`Validate Picking on Delivery` + :guilabel:`Validate on MPL States`)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:367
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:396
 msgid "Set the sales price of the :guilabel:`Handling service` product (``0`` disables the checkout surcharge)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:369
-msgid "Let the daily :guilabel:`MPL: Sync Delivery Places` scheduled action populate the parcel-point catalog, or trigger an initial ZIP-code search from the backend selector."
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:398
+msgid "Let the daily :guilabel:`MPL: Sync Delivery Places` scheduled action populate the parcel-point catalog that the website list uses, or run the scheduled action by hand. The back-office selector needs no catalog: it searches by ZIP code or city."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:375
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:405
 msgid "A customer checks out on the website and picks an MPL shipping method. For a parcel-point method, the selector opens and the customer chooses a Csomagautomata, Postán maradó or PostaPont location; the checkout is blocked until a point is selected."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:378
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:408
 msgid "The customer pays — with the *MPL COD* method, or any other provider enabled for the carrier — and the chosen parcel point is stored on the sales order."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:380
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:410
 msgid "The warehouse processes the delivery order. Validating it (or pressing :guilabel:`Print MPL Label`) registers the shipment with MPL, computes the COD amount when applicable, and attaches the A6 PDF label — with per-package tracking numbers when MPL provides them."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:383
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:413
 msgid "The scheduled actions follow the parcel through MPL's tracking states. When a state flagged as :guilabel:`Delivered State` is reached, the customer receipt date is stamped, and — if configured on the operation type — the transfer is validated automatically."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:390
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:420
 msgid "``eyssen_delivery_mpl`` — the MPL carrier connector: the *MPL* shipping method type with home delivery and parcel-point flavours, the parcel-point catalog and selectors, A6 PDF label generation, tracking synchronization with auto-validation, and the *MPL COD* payment provider."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:394
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:424
 msgid "The COD amount computation, the per-carrier payment filtering and the delivery-status fields the connector plugs into are shared building blocks documented in :doc:`../cash_on_delivery`, :doc:`../delivery_payment` and :doc:`../delivery_status_and_dates`."
 msgstr ""
 

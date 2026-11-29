@@ -24,8 +24,9 @@ always visible.
   fulfillment dates are set to the date of the latest delivery. With the
   `eyssen_l10n_hu_sale_stock_delivery_date` module, this also works together with the standard
   *effective date* logic of the Inventory app; the dates of posted invoices are never recomputed.
-- Corrective invoices and credit notes always inherit the fulfillment date and the accounting date
-  of the original invoice.
+- Corrective invoices and credit notes inherit the fulfillment date and the accounting date of the
+  original invoice, when the original has a fulfillment date. Otherwise the dates already entered
+  on the corrective invoice stay as they are.
 - The exchange rate of foreign-currency invoices is the rate of the fulfillment date (today's rate
   if the fulfillment date is in the future). The printed invoice repeats the VAT summary in HUF and
   shows the exchange rate.
@@ -38,7 +39,6 @@ warns when the selected customer is a child contact of a company.
    :shows: Draft customer invoice of a Hungarian company: "Invoice Date", "Fulfillment Date", "Accounting Date", "Payment terms", "Recipient Bank" on the right; "Continuous Fulfillment", "Aggregate Invoice" and "The invoice includes an intermediated service" checkboxes under "Reference"; the tabs "Invoice Lines", "Payment Dates", "Other Info", "Related Invoices".
    :highlight: The "Fulfillment Date" field and the three checkboxes (red frames).
    :data: Customer "Minta Kft." (with aggregate invoice agreement), one line "Consulting", 100,000 HUF + 27% VAT.
-   :module: eyssen_l10n_hu
    :notes: English UI, light theme, 1440px width, crop to the form sheet.
 
 .. _localizations/hungary/invoice-checks:
@@ -183,7 +183,6 @@ invoice completely, so delete the lines that need no correction.
    :shows: Draft corrective invoice: title "Corrective Invoice", the red explanation box above the lines, section "Helyesbített tételek" with a negative-quantity line and its note about the original data, section "Új tételek", and the lock toggle above the lines.
    :highlight: The quantity cell of the corrected line (red frame).
    :data: Original invoice "KI/2026/00012": 10 pcs "Office Chair" at 25,000 HUF; corrective quantity -5.
-   :module: eyssen_l10n_hu
    :notes: English UI, light theme, 1440px width, crop to the lines area. The explanation box and section names are Hungarian.
 
 When the corrective invoice is confirmed and its total is negative, it is converted into a
@@ -285,5 +284,4 @@ a journal cannot be removed once the journal contains such invoices.
    :shows: Sales journal form with the "Foreign VAT (Külföldi adószám)" section: "Foreign VAT Journal" ticked and one fiscal position tag in "Allowed Foreign VAT Fiscal Positions"; the "Invoice Format" section below.
    :highlight: The "Foreign VAT (Külföldi adószám)" section (red frame).
    :data: Journal "Customer Invoices SK" (code KISK); fiscal position "Slovakia (SK VAT)".
-   :module: eyssen_l10n_hu
    :notes: English UI, light theme, 1440px width, crop to the tab. Normal (non-developer) mode.

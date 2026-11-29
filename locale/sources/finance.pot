@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 15:05+0000\n"
+"POT-Creation-Date: 2026-11-28 22:25+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1040,7 +1040,7 @@ msgid "Field"
 msgstr ""
 
 #: ../../content/applications/finance/accounting/bank/cash_register/configuration.rst:30
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:133
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:131
 #: ../../content/applications/finance/fiscal_localizations/romania/bank_statements.rst:37
 #: ../../content/applications/finance/fiscal_localizations/romania/base.rst:35
 msgid "Purpose"
@@ -15541,7 +15541,7 @@ msgstr ""
 #: ../../content/applications/finance/fiscal_localizations/guatemala.rst:47
 #: ../../content/applications/finance/fiscal_localizations/hong_kong.rst:14
 #: ../../content/applications/finance/fiscal_localizations/hungary.rst:30
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:131
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:129
 #: ../../content/applications/finance/fiscal_localizations/india.rst:16
 #: ../../content/applications/finance/fiscal_localizations/indonesia.rst:16
 #: ../../content/applications/finance/fiscal_localizations/italy.rst:17
@@ -21926,14 +21926,14 @@ msgid "When a sales order with *delivered quantities* products is invoiced, the 
 msgstr ""
 
 #: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:27
-msgid "Corrective invoices and credit notes always inherit the fulfillment date and the accounting date of the original invoice."
+msgid "Corrective invoices and credit notes inherit the fulfillment date and the accounting date of the original invoice, when the original has a fulfillment date. Otherwise the dates already entered on the corrective invoice stay as they are."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:29
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:30
 msgid "The exchange rate of foreign-currency invoices is the rate of the fulfillment date (today's rate if the fulfillment date is in the future). The printed invoice repeats the VAT summary in HUF and shows the exchange rate."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:33
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:34
 msgid "A yellow banner *The invoice is not made out to the company, but to a contact or delivery address!* warns when the selected customer is a child contact of a company."
 msgstr ""
 
@@ -22122,107 +22122,107 @@ msgstr ""
 msgid "On the corrected lines only the :guilabel:`Quantity` and the :guilabel:`Label` can be edited. Enter the quantity **by which** the original line changes: if 10 pieces were invoiced and 5 were delivered, enter `-5`; to invoice 15 instead of 10, enter `5`. The pre-filled quantities reverse the original invoice completely, so delete the lines that need no correction."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:189
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:188
 msgid "When the corrective invoice is confirmed and its total is negative, it is converted into a *Corrective Credit Note* automatically. The printed titles are *Correction Invoice* and *Correction Credit Note*."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:193
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:192
 msgid ":guilabel:`Corrective Invoice to Zero` is available on invoices that are already (partially) paid. It creates a corrective invoice that reverses the original invoice **and** all its previous corrections, while the payments stay reconciled with the original invoice."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:197
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:196
 msgid "The :guilabel:`Related Invoices` tab links the documents of a chain: :guilabel:`Original Invoice`, :guilabel:`Correction Serial Number`, the list of posted :guilabel:`Corrective Invoice` documents, the :guilabel:`Final Invoice` and the :guilabel:`Down Payment Invoices` (see :doc:`proforma`)."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:202
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:201
 msgid "The lock toggle above the invoice lines prevents the label, unit price and discount of the lines from being recomputed when the product or unit changes. It is enabled automatically on corrective invoices and on bills imported from NAV."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:207
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:206
 msgid "Advance and final invoices"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:209
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:208
 msgid "When the final invoice of a sales order is created with :guilabel:`Create Invoice` --> *Regular invoice*, the option :guilabel:`Előleg levonása a számlázandó összegig` limits the deducted advance to the value of the products being invoiced; the rest of the advance remains on the order and is deducted from a later invoice."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:217
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:216
 msgid "Paper-based and electronic invoices"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:219
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:218
 msgid "The :guilabel:`Invoice Format` field (:guilabel:`Other Info` tab) is :guilabel:`Paper-based` or :guilabel:`Electronic`. It defaults to *Electronic* for customers with an :guilabel:`Electronic Invoice Aggreement`, otherwise to the format of the journal. Electronic invoices are titled *E-Invoice* (*E-Credit Note*, …), are reported to NAV as electronic, and are digitally signed when printed; the sentence *The invoice is valid without signature and stamp!* is printed on paper-based invoices only."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:227
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:226
 msgid "Electronic invoices require the *eYssen E-sign* (`eyssen_esign`) module. Selecting :guilabel:`Electronic` on an invoice also records the electronic invoice agreement on the customer."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:232
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:231
 msgid "Other invoice features"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:234
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:233
 msgid ":guilabel:`Payment Dates` tab: the installments of the invoice (due date, label, amount). They can be edited on the draft; on a posted invoice, accountants can move a due date with the :guilabel:`Change Payment Date` button."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:237
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:236
 msgid ":guilabel:`Custom Fields` (:guilabel:`Other Info` tab): up to three name–value pairs that are printed in the information row of the invoice."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:239
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:238
 msgid ":guilabel:`Last Seller`: keeps the name of the salesperson even if the user is later removed."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:240
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:239
 msgid ":guilabel:`Address for sending an Invoice`: filled in with the *follow-up* address of the customer, when :guilabel:`Customer Addresses` is enabled."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:242
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:241
 msgid ":guilabel:`Delete all lines`: removes every line of a draft invoice."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:243
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:242
 msgid "**Vendor bills**: the link icon on a draft bill line opens the :guilabel:`Change Purchase Order Line Account` dialog, where the line can be linked to a not yet invoiced purchase order line of the vendor, or unlinked with :guilabel:`Clear purchase order line`."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:246
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:245
 msgid "**Lists**: the :guilabel:`Fulfillment Date` column, amounts in the document currency and in the company currency, and grouping by :guilabel:`Currency`."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:248
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:247
 msgid "**Sales orders**: :guilabel:`Delivery Deadline` (free text printed on the quotation) and :guilabel:`Bank Account` (the company account printed on the pro-forma and the invoice). The quotation shows net, VAT and gross amounts per line, and the name of the payment terms in its header whenever payment terms are set."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:252
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:251
 msgid "**Numbering**: invoice numbers of the hash-secured customer invoice journal cannot be resequenced."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:254
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:253
 msgid "The printed invoice contains the data required by the VAT Act: the tax numbers of both parties (the group VAT number if applicable), the payment method, the invoice, fulfillment and due dates, the VTSZ/KN/SZJ/TESZOR code of the items, net amount, VAT rate, VAT amount and gross amount per line, totals per VAT rate (also in HUF for foreign-currency invoices), and the declaration that the invoicing software complies with Decree 23/2014 (VI. 30.) NGM."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:263
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:262
 msgid "Invoicing under a foreign VAT registration"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:265
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:264
 msgid "A company that is registered for VAT in another country (for example, because of a local warehouse) issues those invoices under its foreign tax number. They belong to the tax jurisdiction of the other country: they are **not reported to NAV** and must be numbered separately from the Hungarian invoices."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:270
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:269
 msgid "Create a :doc:`fiscal position <../../accounting/taxes/fiscal_positions>` for the country with the :guilabel:`Foreign Tax ID` of the company and the taxes of that country."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:272
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:271
 msgid "Create a dedicated sales journal. In its :guilabel:`Journal Entries` tab, tick :guilabel:`Foreign VAT Journal` and select the fiscal position in :guilabel:`Allowed Foreign VAT Fiscal Positions`."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:275
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:274
 msgid "Create the invoice in this journal. Only the allowed fiscal positions can be selected (a single allowed position is set automatically). An invoice created with a foreign VAT fiscal position is placed in the matching journal automatically."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:279
+#: ../../content/applications/finance/fiscal_localizations/hungary/invoicing.rst:278
 msgid "On regular journals, fiscal positions with a foreign tax ID cannot be selected; if the customer would normally get one, a warning suggests switching to the foreign VAT journal. The foreign VAT setting of a journal cannot be removed once the journal contains such invoices."
 msgstr ""
 
@@ -22788,227 +22788,227 @@ msgstr ""
 msgid ":guilabel:`Test User Name`, :guilabel:`Test Password`, :guilabel:`Test Sign Key` and :guilabel:`Test Exchange Key` of the technical user created on the test website."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:60
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:59
 msgid "The reporting only works if the company's :ref:`VAT Number <localizations/hungary/company>` is valid and all four credentials of the selected mode are filled in; otherwise confirming a customer invoice is refused."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:63
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:62
 msgid "A copied (neutralized) database should always run in :guilabel:`Test` mode or with the *Do not send invoices to the NAV* switch enabled."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:66
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:65
 msgid ":guilabel:`Other Settings`"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:68
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:67
 msgid ":guilabel:`Automatically post Credit Note`: credit notes created with the :guilabel:`Credit Note` button are confirmed (and therefore reported) immediately."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:72
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:71
 msgid "Reporting invoices"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:74
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:73
 msgid "When a customer invoice, corrective invoice or credit note is **confirmed**, Odoo first checks the :ref:`mandatory data <localizations/hungary/invoice-checks>`, then queues the data report. The report is sent by a background job about one minute later and is retried every five minutes until NAV accepts it. Nothing else has to be done by the user."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:79
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:78
 msgid "The :guilabel:`NAV` tab of the invoice shows the result:"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:81
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:80
 msgid ":guilabel:`NAV Sending Date` and :guilabel:`NAV Sending State` (*Beküldés folyamatban* while the report is waiting to be sent);"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:83
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:82
 msgid ":guilabel:`NAV Processing State`: `RECEIVED`, `PROCESSING`, `SAVED`, `DONE` (accepted) or `ABORTED` (rejected);"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:85
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:84
 msgid ":guilabel:`NAV Transaction ID` and :guilabel:`NAV Response` (warnings and error messages of NAV);"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:86
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:85
 msgid ":guilabel:`NAV Submitted XML`: the data that was sent;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:87
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:86
 msgid ":guilabel:`No need to hand it over to the NAV!` and :guilabel:`It did not have to be submitted to the NAV for the following reasons:` if the invoice was not reported."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:90
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:89
 msgid "The :guilabel:`NAV Processing State` is also displayed as a colored badge in the customer invoice and credit note lists, so rejected reports are easy to find."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:101
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:99
 msgid "An `ABORTED` report means that NAV refused the data (the reason is in :guilabel:`NAV Response`). Correct the cause (typically master data such as the tax number or address of the customer, or the NAV settings of a tax group); the report is sent again automatically. In :ref:`developer mode <developer-mode>`, the :guilabel:`NAV` tab also offers the buttons :guilabel:`Send to NAV`, :guilabel:`Immediately Send to NAV`, :guilabel:`Check State`, :guilabel:`Get from NAV`, :guilabel:`Get Invoice Chain from NAV` and :guilabel:`Link storno to original` for administrators."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:109
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:107
 msgid "Invoices that are not reported"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:111
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:109
 msgid "No data report is sent, and the reason is recorded on the :guilabel:`NAV` tab, for"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:113
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:111
 msgid "vendor bills and other non-customer documents;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:114
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:112
 msgid "invoices of journals marked :guilabel:`No need to hand it over to the NAV!` (see :ref:`below <localizations/hungary/external-journal>`), and invoices imported from NAV;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:116
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:114
 msgid "invoices issued :ref:`under a foreign VAT registration <localizations/hungary/foreign-vat>` and :doc:`EU OSS invoices <oss>`;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:118
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:116
 msgid "any invoice while :guilabel:`Do not send invoices to the NAV. FOR TESTING PURPOSES ONLY!` is enabled."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:122
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:120
 msgid "Scheduled actions"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:124
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:122
 msgid "The following scheduled actions are created (:menuselection:`Settings --> Technical --> Scheduled Actions`, in :ref:`developer mode <developer-mode>`):"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:132
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:130
 msgid "Interval"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:134
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:132
 msgid "*NAV beküldetlen számlák beküldése*"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:135
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:133
 msgid "5 minutes"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:136
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:134
 msgid "Queues posted customer invoices that were not sent yet."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:137
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:135
 msgid "*NAV beküldött számlák ellenőrzése*"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:138
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:136
 msgid "30 minutes"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:139
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:137
 msgid "Refreshes the processing state of reports not yet `DONE`."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:140
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:138
 msgid "*NAV sikeresen elvégzett adatküldés műveletek törlése*"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:141
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:139
 msgid "1 hour"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:142
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:140
 msgid "Removes the finished per-invoice sending jobs (*NAV adatszolgáltatás: <number>*)."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:143
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:141
 msgid "*NAV számlák importálása (aktuális nap)*"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:144
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:142
 msgid "1 hour, inactive"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:145
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:143
 msgid "Imports the vendor bills reported to NAV today."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:146
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:144
 msgid "*NAV számlák importálása (utolsó 30 nap)*"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:147
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:145
 msgid "2 days, inactive"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:148
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:146
 msgid "Imports the vendor bills reported to NAV in the last 30 days."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:153
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:151
 msgid "Journals for invoices issued in another system"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:155
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:153
 msgid "Invoices that were issued and reported by another invoicing program (or in a previous system) can be recorded in a dedicated sales journal. In :ref:`developer mode <developer-mode>`, open the journal and set, in the :guilabel:`Hungarian Invoicing` section of the :guilabel:`Journal Entries` tab:"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:159
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:157
 msgid ":guilabel:`No need to hand it over to the NAV!`: the invoices of the journal are never reported and their :guilabel:`NAV` tab is hidden;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:161
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:159
 msgid ":guilabel:`No automatic serial number`: the invoice number can be typed in on the draft invoice;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:162
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:160
 msgid ":guilabel:`Backdated date can be set`: the invoice date may differ from today;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:163
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:161
 msgid ":guilabel:`Accept externally-issued foreign VAT invoices`: the journal may also record invoices that were issued elsewhere under a foreign VAT registration (requires the first two options)."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:167
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:165
 msgid "Never use such a journal for invoices issued from Odoo: the continuous numbering and the data reporting obligation apply to every invoice issued by the company."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:173
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:171
 msgid "Importing invoices from NAV"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:175
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:173
 msgid "Vendor bills reported by suppliers on the company's tax number can be downloaded from NAV as draft bills. Set the :guilabel:`Import Default Journal` in the :ref:`settings <localizations/hungary/nav-settings>` first (its default account is the :guilabel:`Import Default Account` used on lines for which no better account is found)."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:180
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:178
 msgid "**By period**: go to :menuselection:`Accounting --> Vendors --> NAV Inbound Invoice Import`, set the :guilabel:`Start Date` and :guilabel:`End Date` (the dates on which the invoices were reported to NAV), and click :guilabel:`Import`. The two inactive scheduled actions listed above can do the same automatically."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:184
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:182
 msgid "**By invoice number**: in the settings, click :guilabel:`NAV Import`, choose the :guilabel:`Direction` (:guilabel:`Inbound` or :guilabel:`Outbound`) and the :guilabel:`Journal`, and list the :guilabel:`Invoice Numbers`, one per line. For inbound invoices, type the first eight digits of the supplier's tax number, a space, then the invoice number (`12345678 INV-2026-001`)."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:189
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:187
 msgid "For every invoice that does not exist yet (an invoice with the same number is skipped, even if it is cancelled), a **draft** bill is created:"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:192
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:190
 msgid "the supplier is found by tax number (or name and city); if there is no match, a new company contact is created from the NAV data;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:194
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:192
 msgid "the supplier's invoice number becomes the :guilabel:`Bill Reference`; the invoice, fulfillment and due dates, the currency and the exchange rate are taken from the report;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:196
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:194
 msgid "the lines are created with the product found by name, the unit of measure and a tax matching the reported VAT rate or exemption code. **If no matching tax exists, a new tax is created**, so review the taxes of imported bills;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:199
-msgid "storno invoices become credit notes linked to the original bill, modifying invoices become :ref:`corrective invoices <localizations/hungary/corrective>`;"
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:197
+msgid "storno invoices become credit notes linked to the original bill, modifying invoices become :ref:`corrective invoices <localizations/hungary/corrective>`. The original is looked up among the vendor bills and vendor credit notes of the company by the supplier's invoice number (for outbound invoices: among the customer invoices and credit notes, by number). Other entries, such as a bank payment with the same reference, are never linked;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:201
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:202
 msgid "the bill is marked :guilabel:`No need to hand it over to the NAV!`, its line data is locked against recomputation, and the downloaded XML is stored on the :guilabel:`NAV` tab."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:204
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:205
 msgid "Check the accounts, taxes and analytic distribution of the draft, then confirm it as usual."
 msgstr ""
 
@@ -23096,39 +23096,39 @@ msgstr ""
 msgid "The export file is kept only for the user who created it."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:274
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:273
 msgid "Technical annulment"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:276
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:275
 msgid "A data report that was sent with wrong data because of a technical error can be withdrawn with a *technical annulment* (*technikai érvénytelenítés*). It does not cancel the invoice itself, only the data report, and nothing changes on the invoice in Odoo."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:280
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:279
 msgid "In the :ref:`settings <localizations/hungary/nav-settings>`, click :guilabel:`NAV Technikai érvénytelenítés` and fill in:"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:283
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:282
 msgid ":guilabel:`Számla sorszáma`: the number of the invoice whose report is annulled;"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:284
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:283
 msgid ":guilabel:`Érvénytelenítés kódja`: the reason code (wrong data content, wrong invoice number, wrong issue date, or wrong electronic invoice hash);"
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:286
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:285
 msgid ":guilabel:`Érvénytelenítés oka`: a free-text explanation."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:288
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:287
 msgid "Click :guilabel:`Érvénytelenítés`. A notification shows the NAV transaction ID and the status of the request."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:292
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:291
 msgid "According to the rules of the Online Számla system, a technical annulment takes effect only after it has been approved on the Online Számla website by a user of the taxpayer."
 msgstr ""
 
-#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:296
+#: ../../content/applications/finance/fiscal_localizations/hungary/nav_online_invoice.rst:295
 msgid "The labels of this dialog are displayed in Hungarian in the current module version."
 msgstr ""
 

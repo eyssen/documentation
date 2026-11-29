@@ -18,7 +18,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-19 10:40+0000\n"
+"POT-Creation-Date: 2026-11-28 22:25+0100\n"
 "PO-Revision-Date: 2025-11-19 20:10+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Romanian <https://translate.odoo.com/projects/odoo-18-doc/essentials/ro/>\n"
@@ -105,7 +105,8 @@ msgstr "Pentru aceasta, faceți clic pe |clock| situat în partea de jos a unei 
 msgid "Click :guilabel:`+ Schedule An Activity`, then proceed to :ref:`fill out the Schedule Activity form <activities/form>`."
 msgstr "Faceți clic pe :guilabel:`+ Programați o activitate`, apoi continuați la :ref:`completați formularul de programare a activității <activities/form>`."
 
-#: ../../content/applications/essentials/activities.rst:70 ../../content/applications/essentials/activities.rst:88
+#: ../../content/applications/essentials/activities.rst:70
+#: ../../content/applications/essentials/activities.rst:88
 msgid "If a record already has a scheduled activity, the |clock| is replaced by the icon that represents the existing scheduled activity. Click on the activity type's icon to schedule another activity."
 msgstr "Dacă o înregistrare are deja o activitate programată, |clock| este înlocuit cu pictograma care reprezintă activitatea programată existentă. Faceți clic pe pictograma tipului de activitate pentru a programa o altă activitate."
 
@@ -485,7 +486,8 @@ msgstr "Utilizatorii văd doar propriile sarcini; administratorii (:guilabel:`Ad
 msgid "Jobs and their files are deleted automatically after seven days. Download the file again, or print again, if needed later."
 msgstr "Sarcinile și fișierele lor sunt șterse automat după șapte zile. Descărcați din nou fișierul sau tipăriți din nou, dacă este necesar mai târziu."
 
-#: ../../content/applications/essentials/background_jobs.rst:57 ../../content/applications/essentials/background_jobs.rst:110
+#: ../../content/applications/essentials/background_jobs.rst:57
+#: ../../content/applications/essentials/background_jobs.rst:110
 msgid "Configuration"
 msgstr "Configurare"
 
@@ -544,6 +546,10 @@ msgstr "Exportul unei liste **grupate** se execută întotdeauna direct, indifer
 #: ../../content/applications/essentials/background_jobs.rst:100
 msgid "The visibility of the jobs and their automatic deletion after seven days follow the same rules as for the print jobs."
 msgstr "Vizibilitatea sarcinilor și ștergerea lor automată după șapte zile respectă aceleași reguli ca în cazul sarcinilor de tipărire."
+
+#: ../../content/applications/essentials/background_jobs.rst:103
+msgid "If the server restarts while a large export is running, the temporary file of the export may be lost. The job then fails with the message *The partial export file was lost (the server restarted during the export). Start the export again.*: start the export again."
+msgstr "Dacă serverul se repornește în timp ce rulează o exportare mare, fișierul temporar al exportului se poate pierde. Sarcina eșuează atunci cu mesajul *The partial export file was lost (the server restarted during the export). Start the export again.*: porniți din nou exportul."
 
 #: ../../content/applications/essentials/background_jobs.rst:112
 msgid "Go to :menuselection:`Settings --> General Settings`, and scroll down to the :guilabel:`Background Export` section:"
@@ -673,6 +679,30 @@ msgstr ":guilabel:`Titlu`: selectați :guilabel:`Doctor`, :guilabel:`Doamnă`, :
 msgid ":guilabel:`Tags`: enter preconfigured tags by typing them in the field, or clicking the drop-down menu, and selecting one. To create a new one, type the new tag in the field, and click :guilabel:`Create` from the resulting drop-down menu."
 msgstr ":guilabel:`Etichete`: introduceți etichete preconfigurate tastându-le în câmp sau făcând clic pe meniul derulant și selectând una. Pentru a crea una nouă, tastați noua etichetă în câmp și faceți clic pe :guilabel:`Creare` din meniul derulant rezultat."
 
+#: ../../content/applications/essentials/contacts.rst:67
+msgid "Customer and supplier"
+msgstr "Client și furnizor"
+
+#: ../../content/applications/essentials/contacts.rst:69
+msgid "Below the name, the :guilabel:`Customer` and :guilabel:`Supplier` checkboxes state the role of the contact. They are filled in on purpose, they are not deduced from the documents of the contact:"
+msgstr "Sub nume, casetele :guilabel:`Client` și :guilabel:`Furnizor` indică rolul contactului. Acestea se completează în mod deliberat, nu sunt deduse din documentele contactului:"
+
+#: ../../content/applications/essentials/contacts.rst:72
+msgid "the :guilabel:`Customers` and :guilabel:`Suppliers` filters of the contact list return the contacts with the corresponding checkbox ticked;"
+msgstr "filtrele :guilabel:`Clienți` și :guilabel:`Furnizori` din lista de contacte returnează contactele cu caseta corespunzătoare bifată;"
+
+#: ../../content/applications/essentials/contacts.rst:74
+msgid "the :guilabel:`Sales` and :guilabel:`Purchase` groups of the :ref:`Sales & Purchase tab <essentials/contacts/sales-section>` are only displayed while the matching checkbox is ticked. Otherwise, the form states that the contact is not marked as a customer (or a supplier), so the values cannot be managed."
+msgstr "grupurile :guilabel:`Vânzări` și :guilabel:`Achiziție` din :ref:`fila Vânzări & Achiziții <essentials/contacts/sales-section>` sunt afișate doar cât timp caseta corespunzătoare este bifată. În caz contrar, formularul indică faptul că contactul nu este marcat ca client (sau ca furnizor), astfel încât valorile nu pot fi gestionate."
+
+#: ../../content/applications/essentials/contacts.rst:79
+msgid "The checkboxes do not block anything: a contact that is not marked as a customer can still be used on a quotation or an invoice, for instance."
+msgstr "Casetele nu blochează nimic: un contact care nu este marcat ca client poate fi folosit în continuare, de exemplu, pe o ofertă sau pe o factură."
+
+#: ../../content/applications/essentials/contacts.rst:83
+msgid ":doc:`../sales/crm/optimize/contact_data`"
+msgstr ":doc:`../sales/crm/optimize/contact_data`"
+
 #: ../../content/applications/essentials/contacts.rst:86
 msgid "Contacts & Addresses tab"
 msgstr "Fila Contacte și Adrese"
@@ -777,6 +807,10 @@ msgstr "Specificați aici :guilabel:`Termene de plată` și o :guilabel:`Metodă
 msgid "Misc section"
 msgstr "Secțiunea Diverse"
 
+#: ../../content/applications/essentials/contacts.rst:180
+msgid "Under the :guilabel:`Misc.` heading, use :guilabel:`Reference` field to add any additional information for this contact (the reference is also shown in square brackets on the kanban cards, and it can be displayed as an optional column of the list). If this contact should only be accessible for one company in a multi-company database, select it from the :guilabel:`Company` field drop-down list. Use the :guilabel:`Website` drop-down menu to restrict the publishing of this contact to one website (if working on a database with multiple websites). Select one or more :guilabel:`Website Tags` to assist in filtering published customers on the `/customers` website page. Select an :guilabel:`Industry` for this contact from the drop-down menu."
+msgstr "Sub titlul :guilabel:`Diverse`, folosiți câmpul :guilabel:`Referință` pentru a adăuga informații suplimentare despre acest contact (referința este afișată și între paranteze drepte pe cardurile kanban și poate fi afișată ca coloană opțională a listei). Dacă acest contact trebuie să fie accesibil doar unei companii într-o bază de date multi-companie, selectați-o din lista derulantă a câmpului :guilabel:`Companie`. Folosiți meniul derulant :guilabel:`Site web` pentru a restricționa publicarea acestui contact pe un singur site web (dacă lucrați pe o bază de date cu mai multe site-uri web). Selectați una sau mai multe :guilabel:`Etichete site web` pentru a ajuta la filtrarea clienților publicați pe pagina `/customers` a site-ului web. Selectați un :guilabel:`Domeniu` pentru acest contact din meniul derulant."
+
 #: ../../content/applications/essentials/contacts.rst:190
 msgid "Accounting tab"
 msgstr "Fila Contabilitate"
@@ -784,6 +818,14 @@ msgstr "Fila Contabilitate"
 #: ../../content/applications/essentials/contacts.rst:192
 msgid "The :guilabel:`Accounting` tab (:guilabel:`Invoicing` tab for users without accounting rights) appears when the *Invoicing* or *Accounting* application is installed. Here, a user can add any related :guilabel:`Bank Accounts`, or set the default :guilabel:`Account Receivable` and :guilabel:`Account Payable` of the contact."
 msgstr "Fila :guilabel:`Contabilitate` (fila :guilabel:`Facturare` pentru utilizatorii fără drepturi de contabilitate) apare atunci când aplicația *Facturare* sau *Contabilitate* este instalată. Aici, un utilizator poate adăuga orice :guilabel:`Conturi bancare` aferente sau poate seta implicit :guilabel:`Cont creanțe` și :guilabel:`Cont datorii` ale contactului."
+
+#: ../../content/applications/essentials/contacts.rst:198
+msgid "Business Info tab"
+msgstr "Fila Informații firmă"
+
+#: ../../content/applications/essentials/contacts.rst:200
+msgid "The :guilabel:`Business Info` tab holds the background of a company: the :guilabel:`Company Profile` (:guilabel:`Year of Foundation`, :guilabel:`Number of Employees`, :guilabel:`Risk Rating`) and the :guilabel:`Financials` (:guilabel:`Yearly Revenue`, :guilabel:`Registered Capital`). See :doc:`../sales/crm/optimize/contact_data`."
+msgstr "Fila :guilabel:`Informații firmă` conține informațiile de context ale unei companii: :guilabel:`Profil companie` (:guilabel:`Anul înființării`, :guilabel:`Număr de angajați`, :guilabel:`Evaluare risc`) și :guilabel:`Financiare` (:guilabel:`Venit anual`, :guilabel:`Capital social`). Vezi :doc:`../sales/crm/optimize/contact_data`."
 
 #: ../../content/applications/essentials/contacts.rst:206
 msgid "Internal Notes tab"
@@ -880,6 +922,14 @@ msgstr "Cu acest contact arhivat cu succes, așa cum este indicat de un banner �
 #: ../../content/applications/essentials/contacts.rst:286
 msgid "A contact can be *unarchived*, if the user decides to work with them again. To do that, just click the :icon:`fa-cog` :guilabel:`Action` menu again at the top of the archived contact form, and click :guilabel:`Unarchive`. Upon doing so, the :guilabel:`Archived` banner is removed, and the contact is restored."
 msgstr "Un contact poate fi *dezarhivat*, dacă utilizatorul decide să lucreze din nou cu acesta. Pentru aceasta, faceți clic din nou pe meniul :icon:`fa-cog` :guilabel:`Acțiune` din partea de sus a formularului de contact arhivat și faceți clic pe :guilabel:`Dezarhivare`. Făcând acest lucru, bannerul :guilabel:`Arhivat` este eliminat și contactul este restaurat."
+
+#: ../../content/applications/essentials/contacts.rst:292
+msgid "Map view"
+msgstr "Vizualizare hartă"
+
+#: ../../content/applications/essentials/contacts.rst:294
+msgid "The contacts can be displayed on a map: click the :icon:`fa-map-marker` (:guilabel:`Map`) icon of the view switcher, next to the kanban, list and activity views. Each contact with known coordinates is pinned at its address; the contacts without coordinates are counted in the side panel, and the :guilabel:`Geolocate addresses` button computes them. See :doc:`../general/map_view`."
+msgstr "Contactele pot fi afișate pe o hartă: faceți clic pe pictograma :icon:`fa-map-marker` (:guilabel:`Hartă`) din selectorul de vizualizări, lângă vizualizările kanban, listă și activități. Fiecare contact cu coordonate cunoscute este marcat la adresa sa; contactele fără coordonate sunt numărate în panoul lateral, iar butonul :guilabel:`Geolocalizează adresele` le calculează. Consultați :doc:`../general/map_view`."
 
 #: ../../content/applications/essentials/contacts.rst:300
 msgid ":doc:`Add different addresses in CRM <../sales/sales/sales_quotations/different_addresses>`"
@@ -1729,15 +1779,31 @@ msgstr "Comenzile specifice anumitor aplicații sunt excluse din această descri
 msgid "Structure"
 msgstr "Structură"
 
-#: ../../content/applications/essentials/html_editor.rst:99 ../../content/applications/essentials/html_editor.rst:134 ../../content/applications/essentials/html_editor.rst:152 ../../content/applications/essentials/html_editor.rst:172 ../../content/applications/essentials/html_editor.rst:188 ../../content/applications/essentials/html_editor.rst:208 ../../content/applications/essentials/html_editor.rst:224 ../../content/applications/essentials/html_editor.rst:236
+#: ../../content/applications/essentials/html_editor.rst:99
+#: ../../content/applications/essentials/html_editor.rst:134
+#: ../../content/applications/essentials/html_editor.rst:152
+#: ../../content/applications/essentials/html_editor.rst:172
+#: ../../content/applications/essentials/html_editor.rst:188
+#: ../../content/applications/essentials/html_editor.rst:208
+#: ../../content/applications/essentials/html_editor.rst:224
+#: ../../content/applications/essentials/html_editor.rst:236
 msgid "Command"
 msgstr "Comandă"
 
-#: ../../content/applications/essentials/html_editor.rst:100 ../../content/applications/essentials/html_editor.rst:135 ../../content/applications/essentials/html_editor.rst:153 ../../content/applications/essentials/html_editor.rst:173 ../../content/applications/essentials/html_editor.rst:189 ../../content/applications/essentials/html_editor.rst:209 ../../content/applications/essentials/html_editor.rst:225 ../../content/applications/essentials/html_editor.rst:237 ../../content/applications/essentials/property_fields.rst:34
+#: ../../content/applications/essentials/html_editor.rst:100
+#: ../../content/applications/essentials/html_editor.rst:135
+#: ../../content/applications/essentials/html_editor.rst:153
+#: ../../content/applications/essentials/html_editor.rst:173
+#: ../../content/applications/essentials/html_editor.rst:189
+#: ../../content/applications/essentials/html_editor.rst:209
+#: ../../content/applications/essentials/html_editor.rst:225
+#: ../../content/applications/essentials/html_editor.rst:237
+#: ../../content/applications/essentials/property_fields.rst:34
 msgid "Use"
 msgstr "Utilizare"
 
-#: ../../content/applications/essentials/html_editor.rst:101 ../../content/applications/essentials/property_fields.rst:83
+#: ../../content/applications/essentials/html_editor.rst:101
+#: ../../content/applications/essentials/property_fields.rst:83
 msgid ":guilabel:`Separator`"
 msgstr ":guilabel:`Separator`"
 
@@ -2589,7 +2655,9 @@ msgstr "Text (simplu)"
 msgid "Short text on a single line"
 msgstr "Text scurt pe o singură linie"
 
-#: ../../content/applications/essentials/property_fields.rst:38 ../../content/applications/essentials/property_fields.rst:44 ../../content/applications/essentials/property_fields.rst:47
+#: ../../content/applications/essentials/property_fields.rst:38
+#: ../../content/applications/essentials/property_fields.rst:44
+#: ../../content/applications/essentials/property_fields.rst:47
 msgid "Enter a :guilabel:`Default Value` if desired."
 msgstr "Introduceți o :guilabel:`Valoare implicită` dacă doriți."
 
@@ -2629,7 +2697,10 @@ msgstr "Dată"
 msgid "Selection of a date on a calendar"
 msgstr "Selectarea unei date pe un calendar"
 
-#: ../../content/applications/essentials/property_fields.rst:50 ../../content/applications/essentials/property_fields.rst:53 ../../content/applications/essentials/property_fields.rst:76 ../../content/applications/essentials/property_fields.rst:82
+#: ../../content/applications/essentials/property_fields.rst:50
+#: ../../content/applications/essentials/property_fields.rst:53
+#: ../../content/applications/essentials/property_fields.rst:76
+#: ../../content/applications/essentials/property_fields.rst:82
 msgid "Select a :guilabel:`Default Value` if desired."
 msgstr "Selectați o :guilabel:`Valoare implicită` dacă doriți."
 
@@ -2689,7 +2760,8 @@ msgstr "Many2one (relație către o singură înregistrare)"
 msgid "Selection of a single record from another model"
 msgstr "Selectarea unei înregistrări unice dintr-un alt model"
 
-#: ../../content/applications/essentials/property_fields.rst:73 ../../content/applications/essentials/property_fields.rst:79
+#: ../../content/applications/essentials/property_fields.rst:73
+#: ../../content/applications/essentials/property_fields.rst:79
 msgid "Enter the :guilabel:`Model` name. Configure its :ref:`Domain <search/custom-filters>` to filter records if needed."
 msgstr "Introduceți numele :guilabel:`Modelului`. Configurați :ref:`Domeniul <search/custom-filters>` acestuia pentru a filtra înregistrările dacă este necesar."
 
@@ -2821,7 +2893,8 @@ msgstr ":ref:`Transfer în lot <inventory/misc/batch_picking>`"
 msgid ":ref:`Product variant <product-variants/add-product-variants>`"
 msgstr ":ref:`Varianta de produs <product-variants/add-product-variants>`"
 
-#: ../../content/applications/essentials/property_fields.rst:143 ../../content/applications/essentials/property_fields.rst:145
+#: ../../content/applications/essentials/property_fields.rst:143
+#: ../../content/applications/essentials/property_fields.rst:145
 msgid ":ref:`Operation type <inventory/product_management/operation-type-setting>`"
 msgstr ":ref:`Tipul operațiunii <inventory/product_management/operation-type-setting>`"
 
@@ -2869,7 +2942,9 @@ msgstr "Candidat"
 msgid ":ref:`Job position <job-position/create-job-position>`"
 msgstr ":ref:`Poziția de muncă <job-position/create-job-position>`"
 
-#: ../../content/applications/essentials/property_fields.rst:160 ../../content/applications/essentials/property_fields.rst:162 ../../content/applications/essentials/property_fields.rst:165
+#: ../../content/applications/essentials/property_fields.rst:160
+#: ../../content/applications/essentials/property_fields.rst:162
+#: ../../content/applications/essentials/property_fields.rst:165
 msgid ":ref:`Company <general/companies/company>`"
 msgstr ":ref:`Companie <general/companies/company>`"
 
@@ -3045,7 +3120,8 @@ msgstr "Diagramă cu bare obișnuită"
 msgid "Stacked line chart"
 msgstr "Diagramă cu linii stivuite"
 
-#: ../../content/applications/essentials/reporting.rst:226 ../../content/applications/essentials/reporting.rst:251
+#: ../../content/applications/essentials/reporting.rst:226
+#: ../../content/applications/essentials/reporting.rst:251
 msgid "Regular line chart"
 msgstr "Diagramă cu linii regulate"
 
@@ -3056,6 +3132,210 @@ msgstr "Pentru diagramele cu **linie**, puteți utiliza opțiunea cumulativă pe
 #: ../../content/applications/essentials/reporting.rst:241
 msgid "Cumulative line chart"
 msgstr "Diagramă cu linii cumulate"
+
+#: ../../content/applications/essentials/scheduler_view.rst:3
+msgid "Scheduler view"
+msgstr "Vizualizare planificator"
+
+#: ../../content/applications/essentials/scheduler_view.rst:5
+msgid "The *scheduler* view displays records as time bars, laid out on a time line, in one row per resource: for example, one row per employee, per workplace, or per role. It is used by the :doc:`Planning </applications/services/planning>` application, to plan shifts, and appears in the view switcher of the lists that offer it."
+msgstr "Vizualizarea *planificator* afișează înregistrările ca bare de timp, dispuse pe o axă a timpului, într-un rând pe resursă: de exemplu, un rând pe angajat, pe loc de muncă sau pe rol. Este folosită de aplicația :doc:`Planning </applications/services/planning>` pentru planificarea turelor și apare în selectorul de vizualizări al listelor care o oferă."
+
+#: ../../content/applications/essentials/scheduler_view.rst:18
+msgid "Navigate"
+msgstr "Navigare"
+
+#: ../../content/applications/essentials/scheduler_view.rst:20
+msgid "Above the time line:"
+msgstr "Deasupra axei timpului:"
+
+#: ../../content/applications/essentials/scheduler_view.rst:22
+msgid "the :icon:`oi-arrow-left` and :icon:`oi-arrow-right` buttons move to the previous or the next period, and :guilabel:`Today` comes back to the current one;"
+msgstr "butoanele :icon:`oi-arrow-left` și :icon:`oi-arrow-right` trec la perioada anterioară sau următoare, iar :guilabel:`Astăzi` revine la cea curentă;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:24
+msgid "the :guilabel:`Day`, :guilabel:`Week` and :guilabel:`Month` buttons change the scale, when the view offers several;"
+msgstr "butoanele :guilabel:`Zi`, :guilabel:`Săptămână` și :guilabel:`Lună` schimbă scara, când vizualizarea oferă mai multe;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:26
+msgid ":guilabel:`Rows` switches the grouping of the rows, when the view offers several (for example between employees, workplaces and roles);"
+msgstr ":guilabel:`Rânduri` schimbă gruparea rândurilor, când vizualizarea oferă mai multe (de exemplu, între angajați, locuri de muncă și roluri);"
+
+#: ../../content/applications/essentials/scheduler_view.rst:28
+msgid "the :icon:`fa-compress` (:guilabel:`Compact rows`) button reduces the height of the rows;"
+msgstr "butonul :icon:`fa-compress` (:guilabel:`Rânduri compacte`) reduce înălțimea rândurilor;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:29
+msgid "the search bar filters the records, as in any other view."
+msgstr "bara de căutare filtrează înregistrările, ca în orice altă vizualizare."
+
+#: ../../content/applications/essentials/scheduler_view.rst:31
+msgid "The title next to these buttons tells which period is displayed. Day and month names, and the order of the day, the month and the year, follow the language of your user. The hours of the time line and of the tooltips follow your time format (24-hour or 12-hour clock)."
+msgstr "Titlul de lângă aceste butoane arată perioada afișată. Numele zilelor și ale lunilor, precum și ordinea zilei, a lunii și a anului, urmează limba utilizatorului dumneavoastră. Orele de pe axa timpului și din baloanele informative urmează formatul orei dumneavoastră (ceas de 24 de ore sau de 12 ore)."
+
+#: ../../content/applications/essentials/scheduler_view.rst:35
+msgid "A row that holds many bars shows their number next to its name, and a message warns when too many records are found and only the first ones are displayed."
+msgstr "Un rând care conține multe bare afișează numărul lor lângă nume, iar un mesaj avertizează când sunt găsite prea multe înregistrări și sunt afișate doar primele."
+
+#: ../../content/applications/essentials/scheduler_view.rst:41
+msgid "Action buttons of the view"
+msgstr "Butoanele de acțiune ale vizualizării"
+
+#: ../../content/applications/essentials/scheduler_view.rst:43
+msgid "A view can add its own action buttons to the toolbar, next to the title of the period and before :guilabel:`Compact rows`. Which buttons you see depends on the view and on your access rights. In :doc:`Planning </applications/services/planning>`, for example, planners get the :guilabel:`Generate from patterns` button."
+msgstr "O vizualizare își poate adăuga propriile butoane de acțiune în bara de instrumente, lângă titlul perioadei și înainte de :guilabel:`Rânduri compacte`. Butoanele pe care le vedeți depind de vizualizare și de drepturile dumneavoastră de acces. În :doc:`Planning </applications/services/planning>`, de exemplu, planificatorii primesc butonul :guilabel:`Generează din modele`."
+
+#: ../../content/applications/essentials/scheduler_view.rst:48
+msgid "These buttons work on the period that is displayed: the action receives the first and the last day of the time line and the current scale, so a button can pre-fill a period in its dialog. The buttons are disabled while the view is loading. When the action is done or its dialog is closed, the view reloads and shows what changed."
+msgstr "Aceste butoane acționează asupra perioadei afișate: acțiunea primește prima și ultima zi a axei timpului și scara curentă, astfel încât un buton poate precompleta o perioadă în fereastra sa de dialog. Butoanele sunt dezactivate cât timp se încarcă vizualizarea. Când acțiunea s-a încheiat sau fereastra sa de dialog a fost închisă, vizualizarea se reîncarcă și afișează ce s-a schimbat."
+
+#: ../../content/applications/essentials/scheduler_view.rst:54
+msgid "Read the rows"
+msgstr "Citirea rândurilor"
+
+#: ../../content/applications/essentials/scheduler_view.rst:63
+msgid "Besides its name, a row can show more information:"
+msgstr "În afară de nume, un rând poate afișa mai multe informații:"
+
+#: ../../content/applications/essentials/scheduler_view.rst:65
+msgid "**A load**: a figure under the name, such as ``36 / 40``, compares what is planned in the row with its capacity. It turns red and bold when the row is over its capacity. A row without a capacity shows the load alone."
+msgstr "**O încărcare**: o cifră sub nume, de exemplu ``36 / 40``, compară ceea ce este planificat în rând cu capacitatea acestuia. Devine roșie și îngroșată când rândul depășește capacitatea. Un rând fără capacitate afișează doar încărcarea."
+
+#: ../../content/applications/essentials/scheduler_view.rst:68
+msgid "**Chips**: small colored labels under the name. The color tells the state: green is fine, yellow asks for attention, red is a problem and grey is neutral. Hover a chip to read its full text and its details; a chip that is too long for the row is cut, and the tooltip shows it whole. A row with chips is taller than the others."
+msgstr "**Etichete**: mici etichete colorate sub nume. Culoarea indică starea: verde înseamnă că totul este în regulă, galben cere atenție, roșu este o problemă, iar gri este neutru. Treceți cursorul peste o etichetă pentru a citi textul complet și detaliile ei; o etichetă prea lungă pentru rând este tăiată, iar balonul informativ o arată integral. Un rând cu etichete este mai înalt decât celelalte."
+
+#: ../../content/applications/essentials/scheduler_view.rst:72
+msgid "**Shaded periods**: a colored background behind the bars, for example for time off or for the hours outside the working time of the row. Hover the shading to read its name."
+msgstr "**Perioade umbrite**: un fundal colorat în spatele barelor, de exemplu pentru concediu sau pentru orele din afara timpului de lucru al rândului. Treceți cursorul peste umbră pentru a-i citi numele."
+
+#: ../../content/applications/essentials/scheduler_view.rst:75
+msgid "Under the time line, a **summary line** adds one figure per column, for example the number of people who work each day. Its name is shown at the left, like a row name."
+msgstr "Sub axa timpului, un **rând de sinteză** adaugă o cifră pe coloană, de exemplu numărul de persoane care lucrează în fiecare zi. Numele său este afișat în stânga, ca numele unui rând."
+
+#: ../../content/applications/essentials/scheduler_view.rst:79
+msgid "Bar markers and notes"
+msgstr "Marcaje și note pe bare"
+
+#: ../../content/applications/essentials/scheduler_view.rst:81
+msgid "A bar can carry a **marker**, which tells you that the record needs a look. The marker has three levels. Each level has its own shape and color, so that you can tell them apart even without the color:"
+msgstr "O bară poate purta un **marcaj**, care vă spune că înregistrarea merită o privire. Marcajul are trei niveluri. Fiecare nivel are propria formă și culoare, astfel încât să le puteți deosebi chiar și fără culoare:"
+
+#: ../../content/applications/essentials/scheduler_view.rst:89
+msgid "Level"
+msgstr "Nivel"
+
+#: ../../content/applications/essentials/scheduler_view.rst:90
+msgid "Mark at the end of the bar"
+msgstr "Semn la capătul barei"
+
+#: ../../content/applications/essentials/scheduler_view.rst:91
+msgid "Meaning"
+msgstr "Semnificație"
+
+#: ../../content/applications/essentials/scheduler_view.rst:92
+msgid "Info"
+msgstr "Informație"
+
+#: ../../content/applications/essentials/scheduler_view.rst:93
+msgid "Teal dot"
+msgstr "Punct turcoaz"
+
+#: ../../content/applications/essentials/scheduler_view.rst:94
+msgid "A remark; nothing is wrong."
+msgstr "O observație; nimic nu este în neregulă."
+
+#: ../../content/applications/essentials/scheduler_view.rst:95
+msgid "Warning"
+msgstr "Avertisment"
+
+#: ../../content/applications/essentials/scheduler_view.rst:96
+msgid "Amber triangle"
+msgstr "Triunghi chihlimbariu"
+
+#: ../../content/applications/essentials/scheduler_view.rst:97
+msgid "Something deserves attention."
+msgstr "Ceva merită atenție."
+
+#: ../../content/applications/essentials/scheduler_view.rst:98
+msgid "Danger"
+msgstr "Pericol"
+
+#: ../../content/applications/essentials/scheduler_view.rst:99
+msgid "Red diamond"
+msgstr "Romb roșu"
+
+#: ../../content/applications/essentials/scheduler_view.rst:100
+msgid "A problem; the strictest level."
+msgstr "O problemă; nivelul cel mai strict."
+
+#: ../../content/applications/essentials/scheduler_view.rst:102
+msgid "A colored ring in the color of the level is drawn around the whole bar. On a bar that is too narrow for the mark, for example a short record on the month scale, only the ring and a colored border are shown. When several levels apply to a record, the strictest one is displayed."
+msgstr "În jurul întregii bare este desenat un inel colorat în culoarea nivelului. Pe o bară prea îngustă pentru semn, de exemplu o înregistrare scurtă la scara lunii, se afișează doar inelul și o margine colorată. Când mai multe niveluri se aplică unei înregistrări, este afișat cel mai strict."
+
+#: ../../content/applications/essentials/scheduler_view.rst:106
+msgid "Hover a bar to read its tooltip: the full text of the bar and its period. When the record has **notes**, they are listed in the tooltip, one line per note, with a stripe in the color of their level. Screen readers announce the level and the notes together with the bar, so they do not depend on the tooltip."
+msgstr "Treceți cursorul peste o bară pentru a citi balonul ei informativ: textul complet al barei și perioada ei. Când înregistrarea are **note**, acestea sunt listate în balon, câte o linie pe notă, cu o dungă în culoarea nivelului lor. Cititoarele de ecran anunță nivelul și notele împreună cu bara, deci nu depind de balonul informativ."
+
+#: ../../content/applications/essentials/scheduler_view.rst:119
+msgid "Ghost bars"
+msgstr "Bare fantomă"
+
+#: ../../content/applications/essentials/scheduler_view.rst:121
+msgid "When a record is related to another one that the view does not display, the other one is drawn as a **ghost**: a faded bar with a dashed outline, behind the bars of the row. In Planning, for example, the planned shift of a person can show behind the shift that was really worked."
+msgstr "Când o înregistrare este legată de alta pe care vizualizarea nu o afișează, cealaltă este desenată ca o **fantomă**: o bară estompată cu contur punctat, în spatele barelor rândului. În Planning, de exemplu, tura planificată a unei persoane poate apărea în spatele turei efectiv lucrate."
+
+#: ../../content/applications/essentials/scheduler_view.rst:125
+msgid "Hover a ghost to read a tooltip with its text and its period, and the name of the shaded periods that it overlaps. A ghost is only there to compare: you cannot click, move or resize it, and dragging over it does not create a record. A bar that lies over a ghost is handled as usual."
+msgstr "Treceți cursorul peste o fantomă pentru a citi un balon informativ cu textul și perioada ei, precum și numele perioadelor umbrite pe care le suprapune. O fantomă există doar pentru comparație: nu puteți face clic pe ea și nici nu o puteți muta sau redimensiona, iar tragerea peste ea nu creează o înregistrare. O bară aflată peste o fantomă se manevrează ca de obicei."
+
+#: ../../content/applications/essentials/scheduler_view.rst:130
+msgid "Work with the bars"
+msgstr "Lucrul cu barele"
+
+#: ../../content/applications/essentials/scheduler_view.rst:132
+msgid "The bars are handled with the mouse (or the finger):"
+msgstr "Barele se manevrează cu mouse-ul (sau cu degetul):"
+
+#: ../../content/applications/essentials/scheduler_view.rst:134
+msgid "click a bar to open it in a dialog;"
+msgstr "faceți clic pe o bară pentru a o deschide într-un dialog;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:135
+msgid "drag a bar to move it in time, or to another row (which reassigns it, e.g., to another employee);"
+msgstr "trageți o bară pentru a o muta în timp sau pe alt rând (ceea ce o realocă, de ex., altui angajat);"
+
+#: ../../content/applications/essentials/scheduler_view.rst:136
+msgid "drag the edges of a bar to change its start or its end;"
+msgstr "trageți marginile unei bare pentru a-i schimba începutul sau sfârșitul;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:137
+msgid "drag over an empty space of a row to create a record for the selected period;"
+msgstr "trageți peste un spațiu gol al unui rând pentru a crea o înregistrare pentru perioada selectată;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:138
+msgid "select several bars to move, copy or delete them together;"
+msgstr "selectați mai multe bare pentru a le muta, copia sau șterge împreună;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:139
+msgid "right-click a bar to open a menu with :guilabel:`Split here`, :guilabel:`Duplicate` and :guilabel:`Delete`; copy and paste bars to duplicate them elsewhere on the time line;"
+msgstr "clic dreapta pe o bară pentru a deschide un meniu cu :guilabel:`Împarte aici`, :guilabel:`Duplică` și :guilabel:`Șterge`; copiați și lipiți barele pentru a le duplica în alt loc pe axa timpului;"
+
+#: ../../content/applications/essentials/scheduler_view.rst:141
+msgid "press :kbd:`Esc` during a drag to cancel it."
+msgstr "apăsați :kbd:`Esc` în timpul tragerii pentru a o anula."
+
+#: ../../content/applications/essentials/scheduler_view.rst:143
+msgid "A change that is not allowed is refused with a message and the bar returns to its place; when the change needs a confirmation, a :guilabel:`Confirmation` dialog asks for it (:guilabel:`Apply`). Deleting asks :guilabel:`Delete this record?`."
+msgstr "O modificare nepermisă este refuzată cu un mesaj, iar bara revine la locul ei; când modificarea necesită confirmare, un dialog :guilabel:`Confirmare` o solicită (:guilabel:`Aplică`). La ștergere se întreabă :guilabel:`Ștergeți această înregistrare?`."
+
+#: ../../content/applications/essentials/scheduler_view.rst:148
+msgid "Copy a period"
+msgstr "Copierea unei perioade"
+
+#: ../../content/applications/essentials/scheduler_view.rst:150
+msgid "When the view allows it, the :guilabel:`Copy period` button copies all the records of a period to another: select the :guilabel:`Source period`, the :guilabel:`Target start date` (which must lie outside the period to copy), and click :guilabel:`Copy`. A notification tells how many records were copied, or that there are :guilabel:`No records to copy in this period.`"
+msgstr "Când vizualizarea o permite, butonul :guilabel:`Copiază perioada` copiază toate înregistrările unei perioade în alta: selectați :guilabel:`Perioada sursă`, :guilabel:`Data de început a destinației` (care trebuie să se afle în afara perioadei copiate) și faceți clic pe :guilabel:`Copiază`. O notificare indică câte înregistrări au fost copiate sau că :guilabel:`Nu există înregistrări de copiat în această perioadă.`"
 
 #: ../../content/applications/essentials/search.rst:3
 msgid "Search, filter, and group records"
@@ -3489,141 +3769,8 @@ msgstr "În aplicația **Proiect**, faceți o selecție în câmpul :guilabel:`P
 msgid "In the **CRM** app, select a :guilabel:`Sales Team` on the stage form. If the field is left empty, the stage is available for all sales teams."
 msgstr "În aplicația **CRM**, selectați o :guilabel:`Echipă de vânzări` în formularul etapei. Dacă câmpul rămâne gol, etapa este disponibilă pentru toate echipele de vânzări."
 
-#: ../../content/applications/essentials/contacts.rst:292
-msgid "Map view"
-msgstr "Vizualizare hartă"
-
-#: ../../content/applications/essentials/contacts.rst:294
-msgid "The contacts can be displayed on a map: click the :icon:`fa-map-marker` (:guilabel:`Map`) icon of the view switcher, next to the kanban, list and activity views. Each contact with known coordinates is pinned at its address; the contacts without coordinates are counted in the side panel, and the :guilabel:`Geolocate addresses` button computes them. See :doc:`../general/map_view`."
-msgstr "Contactele pot fi afișate pe o hartă: faceți clic pe pictograma :icon:`fa-map-marker` (:guilabel:`Hartă`) din selectorul de vizualizări, lângă vizualizările kanban, listă și activități. Fiecare contact cu coordonate cunoscute este marcat la adresa sa; contactele fără coordonate sunt numărate în panoul lateral, iar butonul :guilabel:`Geolocalizează adresele` le calculează. Consultați :doc:`../general/map_view`."
-
-#: ../../content/applications/essentials/scheduler_view.rst:3
-msgid "Scheduler view"
-msgstr "Vizualizare planificator"
-
-#: ../../content/applications/essentials/scheduler_view.rst:5
-msgid "The *scheduler* view displays records as time bars, laid out on a time line, in one row per resource: for example, one row per employee, per workplace, or per role. It is used by the :doc:`Planning </applications/services/planning>` application, to plan shifts, and appears in the view switcher of the lists that offer it."
-msgstr "Vizualizarea *planificator* afișează înregistrările ca bare de timp, dispuse pe o axă a timpului, într-un rând pe resursă: de exemplu, un rând pe angajat, pe loc de muncă sau pe rol. Este folosită de aplicația :doc:`Planning </applications/services/planning>` pentru planificarea turelor și apare în selectorul de vizualizări al listelor care o oferă."
-
-#: ../../content/applications/essentials/scheduler_view.rst:19
-msgid "Navigate"
-msgstr "Navigare"
-
-#: ../../content/applications/essentials/scheduler_view.rst:21
-msgid "Above the time line:"
-msgstr "Deasupra axei timpului:"
-
-#: ../../content/applications/essentials/scheduler_view.rst:23
-msgid "the :icon:`oi-arrow-left` and :icon:`oi-arrow-right` buttons move to the previous or the next period, and :guilabel:`Today` comes back to the current one;"
-msgstr "butoanele :icon:`oi-arrow-left` și :icon:`oi-arrow-right` trec la perioada anterioară sau următoare, iar :guilabel:`Astăzi` revine la cea curentă;"
-
-#: ../../content/applications/essentials/scheduler_view.rst:25
-msgid "the :guilabel:`Day`, :guilabel:`Week` and :guilabel:`Month` buttons change the scale, when the view offers several;"
-msgstr "butoanele :guilabel:`Zi`, :guilabel:`Săptămână` și :guilabel:`Lună` schimbă scara, când vizualizarea oferă mai multe;"
-
-#: ../../content/applications/essentials/scheduler_view.rst:27
-msgid ":guilabel:`Rows` switches the grouping of the rows, when the view offers several (for example between employees, workplaces and roles);"
-msgstr ":guilabel:`Rânduri` schimbă gruparea rândurilor, când vizualizarea oferă mai multe (de exemplu, între angajați, locuri de muncă și roluri);"
-
-#: ../../content/applications/essentials/scheduler_view.rst:29
-msgid "the :icon:`fa-compress` (:guilabel:`Compact rows`) button reduces the height of the rows;"
-msgstr "butonul :icon:`fa-compress` (:guilabel:`Rânduri compacte`) reduce înălțimea rândurilor;"
-
-#: ../../content/applications/essentials/scheduler_view.rst:30
-msgid "the search bar filters the records, as in any other view."
-msgstr "bara de căutare filtrează înregistrările, ca în orice altă vizualizare."
-
-#: ../../content/applications/essentials/scheduler_view.rst:32
-msgid "A row that holds many bars shows their number next to its name, and a message warns when too many records are found and only the first ones are displayed."
-msgstr "Un rând care conține multe bare afișează numărul lor lângă nume, iar un mesaj avertizează când sunt găsite prea multe înregistrări și sunt afișate doar primele."
-
-#: ../../content/applications/essentials/scheduler_view.rst:36
-msgid "Work with the bars"
-msgstr "Lucrul cu barele"
-
-#: ../../content/applications/essentials/scheduler_view.rst:38
-msgid "The bars are handled with the mouse (or the finger):"
-msgstr "Barele se manevrează cu mouse-ul (sau cu degetul):"
-
-#: ../../content/applications/essentials/scheduler_view.rst:40
-msgid "click a bar to open it in a dialog;"
-msgstr "faceți clic pe o bară pentru a o deschide într-un dialog;"
-
-#: ../../content/applications/essentials/scheduler_view.rst:41
-msgid "drag a bar to move it in time, or to another row (which reassigns it, e.g., to another employee);"
-msgstr "trageți o bară pentru a o muta în timp sau pe alt rând (ceea ce o realocă, de ex., altui angajat);"
-
-#: ../../content/applications/essentials/scheduler_view.rst:42
-msgid "drag the edges of a bar to change its start or its end;"
-msgstr "trageți marginile unei bare pentru a-i schimba începutul sau sfârșitul;"
-
-#: ../../content/applications/essentials/scheduler_view.rst:43
-msgid "drag over an empty space of a row to create a record for the selected period;"
-msgstr "trageți peste un spațiu gol al unui rând pentru a crea o înregistrare pentru perioada selectată;"
-
-#: ../../content/applications/essentials/scheduler_view.rst:44
-msgid "select several bars to move, copy or delete them together;"
-msgstr "selectați mai multe bare pentru a le muta, copia sau șterge împreună;"
-
-#: ../../content/applications/essentials/scheduler_view.rst:45
-msgid "right-click a bar to open a menu with :guilabel:`Split`, :guilabel:`Duplicate` and :guilabel:`Delete`; copy and paste bars to duplicate them elsewhere on the time line;"
-msgstr "faceți clic dreapta pe o bară pentru a deschide un meniu cu :guilabel:`Split`, :guilabel:`Duplicare` și :guilabel:`Șterge`; copiați și lipiți bare pentru a le duplica în altă parte a axei timpului;"
-
-#: ../../content/applications/essentials/scheduler_view.rst:47
-msgid "press :kbd:`Esc` during a drag to cancel it."
-msgstr "apăsați :kbd:`Esc` în timpul tragerii pentru a o anula."
-
-#: ../../content/applications/essentials/scheduler_view.rst:49
-msgid "A change that is not allowed is refused with a message and the bar returns to its place; when the change needs a confirmation, a :guilabel:`Confirmation` dialog asks for it (:guilabel:`Apply`). Deleting asks :guilabel:`Delete this record?`."
-msgstr "O modificare nepermisă este refuzată cu un mesaj, iar bara revine la locul ei; când modificarea necesită confirmare, un dialog :guilabel:`Confirmare` o solicită (:guilabel:`Aplică`). La ștergere se întreabă :guilabel:`Ștergeți această înregistrare?`."
-
-#: ../../content/applications/essentials/scheduler_view.rst:54
-msgid "Copy a period"
-msgstr "Copierea unei perioade"
-
-#: ../../content/applications/essentials/scheduler_view.rst:56
-msgid "When the view allows it, the :guilabel:`Copy period` button copies all the records of a period to another: select the :guilabel:`Source period`, the :guilabel:`Target start date` (which must lie outside the period to copy), and click :guilabel:`Copy`. A notification tells how many records were copied, or that there are :guilabel:`No records to copy in this period.`"
-msgstr "Când vizualizarea o permite, butonul :guilabel:`Copiază perioada` copiază toate înregistrările unei perioade în alta: selectați :guilabel:`Perioada sursă`, :guilabel:`Data de început a destinației` (care trebuie să se afle în afara perioadei copiate) și faceți clic pe :guilabel:`Copiază`. O notificare indică câte înregistrări au fost copiate sau că :guilabel:`Nu există înregistrări de copiat în această perioadă.`"
-
-#: ../../content/applications/essentials/background_jobs.rst:103
-msgid "If the server restarts while a large export is running, the temporary file of the export may be lost. The job then fails with the message *The partial export file was lost (the server restarted during the export). Start the export again.*: start the export again."
-msgstr "Dacă serverul se repornește în timp ce rulează o exportare mare, fișierul temporar al exportului se poate pierde. Sarcina eșuează atunci cu mesajul *The partial export file was lost (the server restarted during the export). Start the export again.*: porniți din nou exportul."
-
-#: ../../content/applications/essentials/contacts.rst:67
-msgid "Customer and supplier"
-msgstr "Client și furnizor"
-
-#: ../../content/applications/essentials/contacts.rst:69
-msgid "Below the name, the :guilabel:`Customer` and :guilabel:`Supplier` checkboxes state the role of the contact. They are filled in on purpose, they are not deduced from the documents of the contact:"
-msgstr "Sub nume, casetele :guilabel:`Client` și :guilabel:`Furnizor` indică rolul contactului. Acestea se completează în mod deliberat, nu sunt deduse din documentele contactului:"
-
-#: ../../content/applications/essentials/contacts.rst:72
-msgid "the :guilabel:`Customers` and :guilabel:`Suppliers` filters of the contact list return the contacts with the corresponding checkbox ticked;"
-msgstr "filtrele :guilabel:`Clienți` și :guilabel:`Furnizori` din lista de contacte returnează contactele cu caseta corespunzătoare bifată;"
-
-#: ../../content/applications/essentials/contacts.rst:74
-msgid "the :guilabel:`Sales` and :guilabel:`Purchase` groups of the :ref:`Sales & Purchase tab <essentials/contacts/sales-section>` are only displayed while the matching checkbox is ticked. Otherwise, the form states that the contact is not marked as a customer (or a supplier), so the values cannot be managed."
-msgstr "grupurile :guilabel:`Vânzări` și :guilabel:`Achiziție` din :ref:`fila Vânzări & Achiziții <essentials/contacts/sales-section>` sunt afișate doar cât timp caseta corespunzătoare este bifată. În caz contrar, formularul indică faptul că contactul nu este marcat ca client (sau ca furnizor), astfel încât valorile nu pot fi gestionate."
-
-#: ../../content/applications/essentials/contacts.rst:79
-msgid "The checkboxes do not block anything: a contact that is not marked as a customer can still be used on a quotation or an invoice, for instance."
-msgstr "Casetele nu blochează nimic: un contact care nu este marcat ca client poate fi folosit în continuare, de exemplu, pe o ofertă sau pe o factură."
-
-#: ../../content/applications/essentials/contacts.rst:83
-msgid ":doc:`../sales/crm/optimize/contact_data`"
-msgstr ":doc:`../sales/crm/optimize/contact_data`"
-
-#: ../../content/applications/essentials/contacts.rst:180
-msgid "Under the :guilabel:`Misc.` heading, use :guilabel:`Reference` field to add any additional information for this contact (the reference is also shown in square brackets on the kanban cards, and it can be displayed as an optional column of the list). If this contact should only be accessible for one company in a multi-company database, select it from the :guilabel:`Company` field drop-down list. Use the :guilabel:`Website` drop-down menu to restrict the publishing of this contact to one website (if working on a database with multiple websites). Select one or more :guilabel:`Website Tags` to assist in filtering published customers on the `/customers` website page. Select an :guilabel:`Industry` for this contact from the drop-down menu."
-msgstr "Sub titlul :guilabel:`Diverse`, folosiți câmpul :guilabel:`Referință` pentru a adăuga informații suplimentare despre acest contact (referința este afișată și între paranteze drepte pe cardurile kanban și poate fi afișată ca coloană opțională a listei). Dacă acest contact trebuie să fie accesibil doar unei companii într-o bază de date multi-companie, selectați-o din lista derulantă a câmpului :guilabel:`Companie`. Folosiți meniul derulant :guilabel:`Site web` pentru a restricționa publicarea acestui contact pe un singur site web (dacă lucrați pe o bază de date cu mai multe site-uri web). Selectați una sau mai multe :guilabel:`Etichete site web` pentru a ajuta la filtrarea clienților publicați pe pagina `/customers` a site-ului web. Selectați un :guilabel:`Domeniu` pentru acest contact din meniul derulant."
-
-#: ../../content/applications/essentials/contacts.rst:198
-msgid "Business Info tab"
-msgstr "Fila Informații firmă"
-
-#: ../../content/applications/essentials/contacts.rst:200
-msgid "The :guilabel:`Business Info` tab holds the background of a company: the :guilabel:`Company Profile` (:guilabel:`Year of Foundation`, :guilabel:`Number of Employees`, :guilabel:`Risk Rating`) and the :guilabel:`Financials` (:guilabel:`Yearly Revenue`, :guilabel:`Registered Capital`). See :doc:`../sales/crm/optimize/contact_data`."
-msgstr "Fila :guilabel:`Informații firmă` conține informațiile de context ale unei companii: :guilabel:`Profil companie` (:guilabel:`Anul înființării`, :guilabel:`Număr de angajați`, :guilabel:`Evaluare risc`) și :guilabel:`Financiare` (:guilabel:`Venit anual`, :guilabel:`Capital social`). Vezi :doc:`../sales/crm/optimize/contact_data`."
+#~ msgid "right-click a bar to open a menu with :guilabel:`Split`, :guilabel:`Duplicate` and :guilabel:`Delete`; copy and paste bars to duplicate them elsewhere on the time line;"
+#~ msgstr "faceți clic dreapta pe o bară pentru a deschide un meniu cu :guilabel:`Split`, :guilabel:`Duplicare` și :guilabel:`Șterge`; copiați și lipiți bare pentru a le duplica în altă parte a axei timpului;"
 
 #~ msgid "Under the :guilabel:`Misc.` heading, use :guilabel:`Reference` field to add any additional information for this contact. If this contact should only be accessible for one company in a multi-company database, select it from the :guilabel:`Company` field drop-down list. Use the :guilabel:`Website` drop-down menu to restrict the publishing of this contact to one website (if working on a database with multiple websites). Select one or more :guilabel:`Website Tags` to assist in filtering published customers on the `/customers` website page. Select an :guilabel:`Industry` for this contact from the drop-down menu."
 #~ msgstr "Sub titlul :guilabel:`Diverse`, utilizați câmpul :guilabel:`Referință` pentru a adăuga orice informații suplimentare despre acest contact. Dacă acest contact ar trebui să fie accesibil doar pentru o singură companie într-o bază de date multi-companie, selectați-o din lista derulantă a câmpului :guilabel:`Companie`. Utilizați meniul derulant :guilabel:`Site web` pentru a restricționa publicarea acestui contact la un singur site web (dacă lucrați pe o bază de date cu mai multe site-uri web). Selectați una sau mai multe :guilabel:`Etichete site web` pentru a facilita filtrarea clienților publicați pe pagina `/customers` a site-ului web. Selectați o :guilabel:`Industrie` pentru acest contact din meniul derulant."

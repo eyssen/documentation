@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 15:02+0000\n"
+"POT-Creation-Date: 2026-11-28 22:25+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3128,83 +3128,199 @@ msgstr ""
 msgid "The *scheduler* view displays records as time bars, laid out on a time line, in one row per resource: for example, one row per employee, per workplace, or per role. It is used by the :doc:`Planning </applications/services/planning>` application, to plan shifts, and appears in the view switcher of the lists that offer it."
 msgstr ""
 
-#: ../../content/applications/essentials/scheduler_view.rst:19
+#: ../../content/applications/essentials/scheduler_view.rst:18
 msgid "Navigate"
 msgstr ""
 
-#: ../../content/applications/essentials/scheduler_view.rst:21
+#: ../../content/applications/essentials/scheduler_view.rst:20
 msgid "Above the time line:"
 msgstr ""
 
-#: ../../content/applications/essentials/scheduler_view.rst:23
+#: ../../content/applications/essentials/scheduler_view.rst:22
 msgid "the :icon:`oi-arrow-left` and :icon:`oi-arrow-right` buttons move to the previous or the next period, and :guilabel:`Today` comes back to the current one;"
 msgstr ""
 
-#: ../../content/applications/essentials/scheduler_view.rst:25
+#: ../../content/applications/essentials/scheduler_view.rst:24
 msgid "the :guilabel:`Day`, :guilabel:`Week` and :guilabel:`Month` buttons change the scale, when the view offers several;"
 msgstr ""
 
-#: ../../content/applications/essentials/scheduler_view.rst:27
+#: ../../content/applications/essentials/scheduler_view.rst:26
 msgid ":guilabel:`Rows` switches the grouping of the rows, when the view offers several (for example between employees, workplaces and roles);"
 msgstr ""
 
-#: ../../content/applications/essentials/scheduler_view.rst:29
+#: ../../content/applications/essentials/scheduler_view.rst:28
 msgid "the :icon:`fa-compress` (:guilabel:`Compact rows`) button reduces the height of the rows;"
 msgstr ""
 
-#: ../../content/applications/essentials/scheduler_view.rst:30
+#: ../../content/applications/essentials/scheduler_view.rst:29
 msgid "the search bar filters the records, as in any other view."
 msgstr ""
 
-#: ../../content/applications/essentials/scheduler_view.rst:32
+#: ../../content/applications/essentials/scheduler_view.rst:31
+msgid "The title next to these buttons tells which period is displayed. Day and month names, and the order of the day, the month and the year, follow the language of your user. The hours of the time line and of the tooltips follow your time format (24-hour or 12-hour clock)."
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:35
 msgid "A row that holds many bars shows their number next to its name, and a message warns when too many records are found and only the first ones are displayed."
 msgstr ""
 
-#: ../../content/applications/essentials/scheduler_view.rst:36
-msgid "Work with the bars"
-msgstr ""
-
-#: ../../content/applications/essentials/scheduler_view.rst:38
-msgid "The bars are handled with the mouse (or the finger):"
-msgstr ""
-
-#: ../../content/applications/essentials/scheduler_view.rst:40
-msgid "click a bar to open it in a dialog;"
-msgstr ""
-
 #: ../../content/applications/essentials/scheduler_view.rst:41
-msgid "drag a bar to move it in time, or to another row (which reassigns it, e.g., to another employee);"
-msgstr ""
-
-#: ../../content/applications/essentials/scheduler_view.rst:42
-msgid "drag the edges of a bar to change its start or its end;"
+msgid "Action buttons of the view"
 msgstr ""
 
 #: ../../content/applications/essentials/scheduler_view.rst:43
-msgid "drag over an empty space of a row to create a record for the selected period;"
+msgid "A view can add its own action buttons to the toolbar, next to the title of the period and before :guilabel:`Compact rows`. Which buttons you see depends on the view and on your access rights. In :doc:`Planning </applications/services/planning>`, for example, planners get the :guilabel:`Generate from patterns` button."
 msgstr ""
 
-#: ../../content/applications/essentials/scheduler_view.rst:44
-msgid "select several bars to move, copy or delete them together;"
-msgstr ""
-
-#: ../../content/applications/essentials/scheduler_view.rst:45
-msgid "right-click a bar to open a menu with :guilabel:`Split`, :guilabel:`Duplicate` and :guilabel:`Delete`; copy and paste bars to duplicate them elsewhere on the time line;"
-msgstr ""
-
-#: ../../content/applications/essentials/scheduler_view.rst:47
-msgid "press :kbd:`Esc` during a drag to cancel it."
-msgstr ""
-
-#: ../../content/applications/essentials/scheduler_view.rst:49
-msgid "A change that is not allowed is refused with a message and the bar returns to its place; when the change needs a confirmation, a :guilabel:`Confirmation` dialog asks for it (:guilabel:`Apply`). Deleting asks :guilabel:`Delete this record?`."
+#: ../../content/applications/essentials/scheduler_view.rst:48
+msgid "These buttons work on the period that is displayed: the action receives the first and the last day of the time line and the current scale, so a button can pre-fill a period in its dialog. The buttons are disabled while the view is loading. When the action is done or its dialog is closed, the view reloads and shows what changed."
 msgstr ""
 
 #: ../../content/applications/essentials/scheduler_view.rst:54
+msgid "Read the rows"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:63
+msgid "Besides its name, a row can show more information:"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:65
+msgid "**A load**: a figure under the name, such as ``36 / 40``, compares what is planned in the row with its capacity. It turns red and bold when the row is over its capacity. A row without a capacity shows the load alone."
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:68
+msgid "**Chips**: small colored labels under the name. The color tells the state: green is fine, yellow asks for attention, red is a problem and grey is neutral. Hover a chip to read its full text and its details; a chip that is too long for the row is cut, and the tooltip shows it whole. A row with chips is taller than the others."
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:72
+msgid "**Shaded periods**: a colored background behind the bars, for example for time off or for the hours outside the working time of the row. Hover the shading to read its name."
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:75
+msgid "Under the time line, a **summary line** adds one figure per column, for example the number of people who work each day. Its name is shown at the left, like a row name."
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:79
+msgid "Bar markers and notes"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:81
+msgid "A bar can carry a **marker**, which tells you that the record needs a look. The marker has three levels. Each level has its own shape and color, so that you can tell them apart even without the color:"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:89
+msgid "Level"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:90
+msgid "Mark at the end of the bar"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:91
+msgid "Meaning"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:92
+msgid "Info"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:93
+msgid "Teal dot"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:94
+msgid "A remark; nothing is wrong."
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:95
+msgid "Warning"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:96
+msgid "Amber triangle"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:97
+msgid "Something deserves attention."
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:98
+msgid "Danger"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:99
+msgid "Red diamond"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:100
+msgid "A problem; the strictest level."
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:102
+msgid "A colored ring in the color of the level is drawn around the whole bar. On a bar that is too narrow for the mark, for example a short record on the month scale, only the ring and a colored border are shown. When several levels apply to a record, the strictest one is displayed."
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:106
+msgid "Hover a bar to read its tooltip: the full text of the bar and its period. When the record has **notes**, they are listed in the tooltip, one line per note, with a stripe in the color of their level. Screen readers announce the level and the notes together with the bar, so they do not depend on the tooltip."
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:119
+msgid "Ghost bars"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:121
+msgid "When a record is related to another one that the view does not display, the other one is drawn as a **ghost**: a faded bar with a dashed outline, behind the bars of the row. In Planning, for example, the planned shift of a person can show behind the shift that was really worked."
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:125
+msgid "Hover a ghost to read a tooltip with its text and its period, and the name of the shaded periods that it overlaps. A ghost is only there to compare: you cannot click, move or resize it, and dragging over it does not create a record. A bar that lies over a ghost is handled as usual."
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:130
+msgid "Work with the bars"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:132
+msgid "The bars are handled with the mouse (or the finger):"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:134
+msgid "click a bar to open it in a dialog;"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:135
+msgid "drag a bar to move it in time, or to another row (which reassigns it, e.g., to another employee);"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:136
+msgid "drag the edges of a bar to change its start or its end;"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:137
+msgid "drag over an empty space of a row to create a record for the selected period;"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:138
+msgid "select several bars to move, copy or delete them together;"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:139
+msgid "right-click a bar to open a menu with :guilabel:`Split here`, :guilabel:`Duplicate` and :guilabel:`Delete`; copy and paste bars to duplicate them elsewhere on the time line;"
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:141
+msgid "press :kbd:`Esc` during a drag to cancel it."
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:143
+msgid "A change that is not allowed is refused with a message and the bar returns to its place; when the change needs a confirmation, a :guilabel:`Confirmation` dialog asks for it (:guilabel:`Apply`). Deleting asks :guilabel:`Delete this record?`."
+msgstr ""
+
+#: ../../content/applications/essentials/scheduler_view.rst:148
 msgid "Copy a period"
 msgstr ""
 
-#: ../../content/applications/essentials/scheduler_view.rst:56
+#: ../../content/applications/essentials/scheduler_view.rst:150
 msgid "When the view allows it, the :guilabel:`Copy period` button copies all the records of a period to another: select the :guilabel:`Source period`, the :guilabel:`Target start date` (which must lie outside the period to copy), and click :guilabel:`Copy`. A notification tells how many records were copied, or that there are :guilabel:`No records to copy in this period.`"
 msgstr ""
 

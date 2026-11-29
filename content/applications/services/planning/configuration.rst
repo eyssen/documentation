@@ -3,7 +3,9 @@ Configuration
 =============
 
 Set the application up in :menuselection:`Planning --> Configuration`. The menus are available to
-the planners; :guilabel:`Settings` is for the administrators.
+the planners. :guilabel:`Rule sets` and :guilabel:`Settings` are for the administrators, and the
+:guilabel:`Working-time rules` are read by the planners and changed by the administrators (see
+:doc:`working_time_rules`).
 
 .. _planning/workplaces:
 
@@ -18,11 +20,15 @@ the places inside it. Go to :menuselection:`Planning --> Configuration --> Workp
 - :guilabel:`Name` (e.g., `Warehouse`);
 - :guilabel:`Part of`: the parent workplace. Leave it empty for a site;
 - :guilabel:`Shift Leaders`: the users who lead the workplace. A leader of a site also leads the
-  workplaces below it, which are listed as :guilabel:`Inherited Shift Leaders`. They run the shift
-  start of the site;
+  workplaces below it: on a sub-workplace, they are listed under *Also led by, from the workplaces
+  above*. When the plan and the actual are kept apart, they run the :doc:`shift start
+  <shift_sessions>` of the site;
 - :guilabel:`Time Zone`: set on the site only; its sub-workplaces use the same one. The shifts of a
   site are read in this time zone (e.g., a shift starting at 6:00 is 6:00 on the site, whatever the
   time zone of the user);
+- :guilabel:`Grace Period for Late Arrival (minutes)`: set on the site only (default 5): an arrival
+  up to this many minutes after the start of a shift counts as on time. It is used at the shift
+  start and with :doc:`Attendances <attendance>`;
 - :guilabel:`Colour`, used on the bars of the planner;
 - :guilabel:`Company`, when several companies are used.
 
@@ -39,7 +45,6 @@ Archive a workplace that is no longer used.
    :shows: A workplace form with the name, "Part of" empty, shift leaders, inherited leaders, time zone, colour, and the "Required skills" list with a skill and a minimum level.
    :highlight: The "Shift Leaders" field and the "Required skills" list (red frames).
    :data: Workplace "Warehouse", leader "Mitchell Admin", required skill "Forklift" at level "Intermediate".
-   :module: planning, hr_skills
    :notes: English UI, light theme, 1440px width, crop to the form.
 
 Roles
@@ -50,7 +55,7 @@ A role is a function that a person fills during a shift (e.g., cashier, picker, 
 :guilabel:`Name`, a :guilabel:`Colour`, the :guilabel:`Company`, and the :guilabel:`Employees` who
 can fill the role. The first role an employee gets becomes their default role.
 
-The roles of an employee can also be set on the employee form, in the :guilabel:`Public Information`
+The roles of an employee can also be set on the employee form, in the :guilabel:`Work Information`
 tab, in the :guilabel:`Planning` group: :guilabel:`Planning Roles` and :guilabel:`Default Planning
 Role`, the role proposed when a shift is planned for this person.
 
@@ -64,64 +69,64 @@ A shift type is a template of shift: a time of the day and a length. Go to
   proposed when the shift type is picked;
 - :guilabel:`Starts at`: the local start time;
 - :guilabel:`Lasts`: the length in hours of real elapsed time (up to 24), so that a night shift
-  crossing midnight is possible. The :guilabel:`End` is displayed;
+  crossing midnight is possible. The end time is shown next to it;
 - :guilabel:`Unpaid Break`: the part of the shift that is not counted as worked time;
-- :guilabel:`Counts on the Start Day`: a shift crossing midnight is counted on the day it starts;
 - :guilabel:`Kind of Time`: :guilabel:`Work`, :guilabel:`On duty` or :guilabel:`Standby`. The
   :guilabel:`Counts as Hours` percentage is the share of the time that counts as hours (100% for
-  work and on duty time, 0% for standby by default). A person on standby is not considered
-  double-booked by another shift.
+  work and on duty time, 0% for standby by default).
+
+In the :guilabel:`Advanced` group:
+
+- :guilabel:`Counts on the Start Day` (on by default): a shift crossing midnight is counted on the
+  day it starts, in the hours of the planner, in the working-time rules and in the working time of
+  a :doc:`rotation <rotation>`. Switched off, its hours are split at midnight;
+- :guilabel:`Night Shift`: the shift counts for the working-time rule on consecutive night shifts.
+  Only a shift of a type marked here is a night shift; a shift drawn by hand without a shift type
+  never is.
 
 The hours of a shift are the real elapsed time, minus the unpaid break, times the :guilabel:`Counts
 as Hours` share.
 
-.. _planning/rotations:
+The kind of time decides how a shift counts:
+
+- **work** and **on duty** time is working time: it makes a person busy (a second work or on-duty
+  shift at the same time is a double booking), and it is the working time of the people on a
+  :doc:`rotation pattern <rotation>`;
+- **standby** time is shown muted in the planner. A person on standby is not considered
+  double-booked by another shift, and standby is not working time. A standby shift can last at
+  most seven days.
+
+The hours of each kind are shown apart in the :doc:`hour quota <hour_quota>`.
 
 Rotation patterns
 =================
 
-A rotation pattern repeats a cycle of shifts, for example four days of morning shifts, then three
-days of rest. Planners use it to generate the shifts of many weeks at once instead of drawing them
-one by one. Go to :menuselection:`Planning --> Configuration --> Rotation patterns`, click
-:guilabel:`New`, and fill in:
-
-- :guilabel:`Cycle Length`: the number of days after which the pattern repeats (1 to 366), and
-  :guilabel:`Day 1 of the Cycle`: the calendar day that is day 1 of the cycle for a person without
-  offset;
-- :guilabel:`Public Holidays`: whether shifts are generated (:guilabel:`Generate shifts`) or not
-  (:guilabel:`Skip the day`) on public holidays;
-- in the :guilabel:`Shifts` tab, a line per working :guilabel:`Day` of the cycle with its
-  :guilabel:`Shift Type`. The days without line are rest days. The :guilabel:`Hours per Week`,
-  :guilabel:`Work Days` and :guilabel:`Rest Days` are computed;
-- in the :guilabel:`People` tab, the employees who follow the pattern, with their :guilabel:`From`
-  and :guilabel:`To` dates, the :guilabel:`Workplace`, the :guilabel:`Role`, and the
-  :guilabel:`Offset`: the number of days their cycle starts after day 1. People with different
-  offsets form crews that alternate on the same pattern. :guilabel:`Add several people` adds a list
-  of employees at once. The patterns of a person are also listed on the employee form.
-
-Generate the shifts
--------------------
-
-Click :guilabel:`Generate…` on the pattern and choose the last day to generate
-(:guilabel:`Until`), and, optionally, the :guilabel:`Patterns` and the :guilabel:`Employees` (empty
-means every active pattern, and everybody on it). The window shows how many shifts will be created,
-how many are skipped for time off or for public holidays, how many days are already generated, and,
-if some shifts cannot be created, why. The new shifts are drafts in the plan layer, which continue
-after the last day generated for each person, and are never created in the past. Click
-:guilabel:`Generate` to confirm.
-
-If the pattern or the rotation of a person changes after the shifts were generated, the pattern is
-marked :guilabel:`Generated from an older version`. Click :guilabel:`Regenerate from…`, choose the
-people and the first day to rebuild (not before today); the window shows the number of days rebuilt,
-left alone (a shift that was changed or published since it was generated is left alone) and the
-emptied days coming back.
+:menuselection:`Planning --> Configuration --> Rotation patterns` holds the cycles of shifts that
+repeat, and :menuselection:`Planning --> Configuration --> Rotation people` the people who follow
+them. See :doc:`rotation`.
 
 .. _planning/settings:
 
 Settings
 ========
 
-Go to :menuselection:`Planning --> Configuration --> Settings` (administrators only). The
-:guilabel:`Shifts users see` setting, specific to each company, decides which published shifts the
-users without planner rights can read: :guilabel:`All published shifts` of the company, or
-:guilabel:`Own shifts only` (default).
+Go to :menuselection:`Planning --> Configuration --> Settings`. The menu is shown to the users who
+may change the settings of the database; the :guilabel:`Planning` section needs the
+:guilabel:`Administrator` access right of Planning.
+
+- :guilabel:`Keep plan and actual apart`: shift leaders open a shift session at shift start, mark
+  who came and move people; the plan stays as published, and a report compares the two. It is off
+  on a new database: leave it off if you only plan. While it is off, the :guilabel:`Actual`,
+  :guilabel:`Shift start` and :guilabel:`Planned versus actual` menus are hidden and no session
+  can be opened or changed. Switching it off deletes nothing: switched on again, the sessions are
+  back. The setting applies to the whole database, not to one company. See :doc:`shift_sessions`.
+- :guilabel:`Shifts users see`, specific to each company: which published shifts the users without
+  planner rights can read: :guilabel:`All published shifts` of the company, or :guilabel:`Own
+  shifts only` (default).
+- :guilabel:`Generate rotations ahead`, specific to each company: the draft shifts of the rotation
+  patterns are generated every day this many weeks ahead (0 to 52). 0, the default, switches it
+  off. See :doc:`rotation`.
+- :guilabel:`Working-time rules`: rules on rest, hours and consecutive days. Their breaches show on
+  the planner, and blocking ones stop publishing. :guilabel:`Rules` opens the rules of the company,
+  :guilabel:`Load a rule set` the ready-made groups of rules that can be loaded into your company
+  and then edited. See :doc:`working_time_rules`.

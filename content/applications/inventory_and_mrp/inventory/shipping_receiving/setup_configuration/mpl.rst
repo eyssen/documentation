@@ -63,7 +63,6 @@ For the generic fields shared by every carrier — such as :guilabel:`Delivery P
    :shows: An MPL shipping method form with Provider set to "MPL" and the "MPL Configuration" tab open, showing the Test and Production Client ID/Secret pairs, the Accounting Code and the Agreement Number.
    :highlight: The "MPL Configuration" tab (red frame).
    :data: Shipping method "MPL Home delivery"; use throw-away credentials.
-   :module: eyssen_delivery_mpl
    :notes: English UI, light theme, 1440px width.
 
 Credentials
@@ -209,9 +208,10 @@ An order that already stores a chosen point keeps working even if that point lat
 the catalog — the point's identifier and name are copied onto the order at selection time.
 
 .. tip::
-   Right after installation the catalog is empty until the scheduled action first runs. The backend
-   selector helps out in this state: searching by ZIP code or city fetches matching points live
-   from the MPL API and stores them locally.
+   Right after installation the catalog is empty until the scheduled action first runs, so the
+   searchable list of the website has nothing to show until then. The selector of the back office
+   does not depend on the catalog: it always asks Magyar Posta (see :ref:`below
+   <inventory/shipping_receiving/mpl-backend-search>`).
 
 Website checkout: choosing a parcel point
 =========================================
@@ -253,9 +253,38 @@ searchable list, which needs no external service beyond the daily catalog synchr
 
 Back-office users can pick or change the point without the webshop: the sales order and the
 transfer both show an :guilabel:`MPL parcel point` field with a :guilabel:`Select on map` button
-that opens the :guilabel:`Select MPL parcel point` dialog — a searchable list with
-:guilabel:`Parcel locker`, :guilabel:`Post office hold` and :guilabel:`PostaPont` filters. The
-field locks once the shipment has been registered with MPL or the order is done or cancelled.
+that opens the :guilabel:`Select MPL parcel point` dialog. The field locks once the shipment has
+been registered with MPL or the order is done or cancelled.
+
+.. _inventory/shipping_receiving/mpl-backend-search:
+
+Searching for a parcel point in the back office
+-----------------------------------------------
+
+The :guilabel:`Select MPL parcel point` dialog has the :guilabel:`Parcel locker`, :guilabel:`Post
+office hold` and :guilabel:`PostaPont` filters above a search box. All three types are selected;
+click one to leave it out (at least one stays selected).
+
+The box starts empty and the list shows *Type a ZIP or a city.* Type one of these:
+
+- a **ZIP code** of exactly four digits, for example `1051`;
+- the **name of a city** of at least three characters, written in full, for example `Szeged`.
+
+Every search asks Magyar Posta, using the credentials of a configured MPL shipping method, and the
+list shows only that answer: the points with that ZIP code, or the points of the city with exactly
+that name, sorted by city and name. Each line gives the name of the point, its ZIP code, city and
+address, and its type. Fifty points are listed at a time; click :guilabel:`Load more…` for the
+next ones. Under the list, the count shows how many points are listed out of how many were found.
+Changing a type filter searches again.
+
+Anything else finds nothing and the list shows *No parcel points match the search.* This is the
+case for a number that is not four digits long, a city of one or two characters, and a part of a
+city name. A search by street address or by the name of a point is not possible. If Magyar Posta
+cannot be reached or refuses the request, the message it sent is shown in the list and as a
+notification.
+
+Click a point to select it. The dialog closes and the point is stored on the order or on the
+transfer.
 
 Shipping labels
 ===============
@@ -367,7 +396,8 @@ Checklist to take MPL live:
 #. Set the sales price of the :guilabel:`Handling service` product (``0`` disables the checkout
    surcharge).
 #. Let the daily :guilabel:`MPL: Sync Delivery Places` scheduled action populate the parcel-point
-   catalog, or trigger an initial ZIP-code search from the backend selector.
+   catalog that the website list uses, or run the scheduled action by hand. The back-office
+   selector needs no catalog: it searches by ZIP code or city.
 
 Usage
 =====

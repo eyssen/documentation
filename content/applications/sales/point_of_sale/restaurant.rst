@@ -15,8 +15,9 @@ Three main buttons in the POS register allow for navigating between the :ref:`Fl
 <pos/restaurant/floors>` view, tables, and :ref:`orders <pos/restaurant/orders>`:
 
 - :guilabel:`Plan`: Access the :ref:`Floor plan <pos/restaurant/floors>` view.
-- :guilabel:`Table`: Enter a table or order number, then click :guilabel:`Jump` to access them. The
-  button's label updates to display the selected number. When applicable, click :guilabel:`Book
+- :guilabel:`Table`: Enter a table number, a table name, or an order number, then click
+  :guilabel:`Jump` to access them. The button's label updates to display the selected table; a long
+  name is cut, and hovering the button shows it in full. When applicable, click :guilabel:`Book
   table` to confirm the table's occupancy.
 - :icon:`fa-plus-circle` (:guilabel:`order`): :ref:`Create a direct sales order <pos/restaurant/orders>`
   that is not linked to any table. Each click generates the next order in the sequence. Click
@@ -26,6 +27,8 @@ Three main buttons in the POS register allow for navigating between the :ref:`Fl
 .. note::
    - Entering a number through the :guilabel:`Table` button that does not match an existing table
      number creates a direct sales order.
+   - A table that has a :ref:`name <pos/restaurant/floors/table-name>` is shown by its name
+     everywhere in the POS. A table without a name is shown by its number.
 
 .. important::
    To configure restaurant-specific settings, the :guilabel:`Is a Bar/Restaurant` setting under the
@@ -46,7 +49,6 @@ table status in real time (occupancy, reservations, and kitchen orders).
       :menu: (POS interface) ‣ Floor plan
       :shows: A restaurant floor plan in the POS with tables of different shapes and colors: a free table, an occupied table with an order in progress, and a table whose order is ready to be paid.
       :data: Floor "Main Room" with tables 101 to 105.
-      :module: point_of_sale, pos_restaurant
       :notes: English UI, light theme, 1440px width; scale down to about 90 % of the page width.
 
    - Table 101: The table is currently available but booked for 15:00.
@@ -76,6 +78,8 @@ plan`:
    (:guilabel:`Edit`) icon to add a background image to the restaurant layout.
 #. Click :guilabel:`Add a line` to create and configure a table:
 
+   - Optionally, enter a :guilabel:`Table Name`, such as `Counter 1` or `Terrace 2`. Leave it empty
+     to show the table number.
    - Enter a :guilabel:`Table Number`.
    - Fill in the number of :guilabel:`Seats`.
    - Set the table's :guilabel:`Shape`.
@@ -118,14 +122,49 @@ follow the next steps:
       - :icon:`fa-square-o` (:guilabel:`Square`) or :icon:`fa-circle-o` (:guilabel:`Round`): Change
         the table's shape.
       - :icon:`fa-paint-brush` (:guilabel:`Change Floor Background`): Change the table's color.
-      - :icon:`fa-pencil-square-o` (:guilabel:`Rename`): Change the table number.
+      - :icon:`fa-pencil-square-o` (:guilabel:`Rename`): Name the table or change its number. See
+        :ref:`Name a table <pos/restaurant/floors/table-name>`.
       - :icon:`fa-copy` (:guilabel:`Clone`): Clone the table's attributes using the following table
-        number.
+        number. The copy does not get the name of the source table.
       - :icon:`fa-trash` (:guilabel:`Delete`): Remove the table.
 #. Click :guilabel:`Save`.
 
 .. warning::
    Removing a table or a floor is permanent.
+
+.. _pos/restaurant/floors/table-name:
+
+Name a table
+~~~~~~~~~~~~
+
+A table can have a name, such as `Counter 1` or `Terrace 2`, in addition to its number. When a table
+has a name, the name is shown instead of the number. When it has none, the number is shown.
+
+The name can be set from the backend, in the :guilabel:`Table Name` field of the table, or from the
+POS frontend: in :guilabel:`Edit Plan` mode, select the table and click the
+:icon:`fa-pencil-square-o` (:guilabel:`Rename`) icon. The :guilabel:`Table name?` dialog opens with
+the current name:
+
+- Type a text to name the table.
+- Type a number to change the table number. The table then loses its name and is shown by its new
+  number.
+- Empty the field to remove the name.
+
+The name is shown on:
+
+- the :guilabel:`Floor plan` view and the bar above it while the table is selected in
+  :guilabel:`Edit Plan` mode;
+- the :guilabel:`Table` button at the top of the POS interface;
+- the receipts and the kitchen or bar tickets;
+- the bill splitting screen;
+- the self-ordering interface and the :doc:`QR codes <self_order>` of the table.
+
+To find a table by name, enter its full name in the :guilabel:`Jump` dialog (capital letters do
+not matter). To find orders by table in the POS order list, select :guilabel:`Table` in the search
+and type a part of the name. In both places, a number finds the table by its number.
+
+.. tip::
+   Give each table a different name. The :guilabel:`Jump` dialog opens the first table that matches.
 
 .. _pos/restaurant/orders:
 
@@ -145,8 +184,8 @@ When ready, :ref:`process the order payment <pos/restaurant/bills/payment>`.
    - To cancel a processed order, click :guilabel:`Actions`, then :guilabel:`Cancel Order`. If an
      :ref:`order printer is configured <pos/restaurant/orders-printing>`, a cancellation ticket is
      automatically printed.
-   - To switch to another table order, click the button with the table number at the top of the POS
-     interface, enter a table number, and click :guilabel:`Jump`.
+   - To switch to another table order, click the button with the table number or name at the top of
+     the POS interface, enter a table number or name, and click :guilabel:`Jump`.
    - Click :guilabel:`Release table` to cancel a table's occupancy.
    - :ref:`Configure a printer <pos/restaurant/orders-printing>` to send an order to the kitchen
      printer when clicking :guilabel:`Order`.

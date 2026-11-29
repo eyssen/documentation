@@ -53,7 +53,6 @@ the :guilabel:`NAV Data Reporting` tab of the company form.
    :shows: Settings page scrolled to the "NAV Online invoice data reporting" section: "NAV Enable" ticked, the operation mode, the testing switch, the taxpayer name options, the import journal and account, the "Login Details" block with the eight credential fields, and the "NAV Export", "NAV Technikai érvénytelenítés" and "NAV Import" buttons.
    :highlight: The "NAV Data Reporting" and "Login Details" blocks (red frame).
    :data: Demo company "YourCompany HU"; mode "Test"; test user name "abcdefgh1234567".
-   :module: eyssen_l10n_hu
    :notes: English UI, light theme, 1440px width, crop to the section. Use throw-away secrets; password and keys must not be readable.
 
 .. important::
@@ -95,7 +94,6 @@ and credit note lists, so rejected reports are easy to find.
    :shows: Posted customer invoice with the "NAV" tab open: sending date, sending state, processing state "DONE" in green, transaction ID, empty response, and the submitted XML below.
    :highlight: The "NAV Processing State" field (red frame).
    :data: Invoice "KI/2026/00012" for "Minta Kft.", 127,000 HUF, reported in test mode.
-   :module: eyssen_l10n_hu
    :notes: English UI, light theme, 1440px width, crop to the tab. Normal (non-developer) mode, so the technical buttons are hidden.
 
 An `ABORTED` report means that NAV refused the data (the reason is in :guilabel:`NAV Response`).
@@ -197,7 +195,10 @@ cancelled), a **draft** bill is created:
   reported VAT rate or exemption code. **If no matching tax exists, a new tax is created**, so review
   the taxes of imported bills;
 - storno invoices become credit notes linked to the original bill, modifying invoices become
-  :ref:`corrective invoices <localizations/hungary/corrective>`;
+  :ref:`corrective invoices <localizations/hungary/corrective>`. The original is looked up among
+  the vendor bills and vendor credit notes of the company by the supplier's invoice number (for
+  outbound invoices: among the customer invoices and credit notes, by number). Other entries, such
+  as a bank payment with the same reference, are never linked;
 - the bill is marked :guilabel:`No need to hand it over to the NAV!`, its line data is locked
   against recomputation, and the downloaded XML is stored on the :guilabel:`NAV` tab.
 
@@ -208,7 +209,6 @@ Check the accounts, taxes and analytic distribution of the draft, then confirm i
    :shows: The import dialog with "Direction" (read-only, Inbound), "Start Date", "End Date" and the "Import" and "Cancel" buttons.
    :highlight: The date fields (red frame).
    :data: Start Date = first day of the current month, End Date = today.
-   :module: eyssen_l10n_hu
    :notes: English UI, light theme, 1440px width, crop to the dialog.
 
 Tax audit export
@@ -267,7 +267,6 @@ A few rules of the content:
    :shows: The "NAV Export" dialog after "Export": the read-only "Date from" and "Date to" fields, the yellow warning "The export file has been created, but some checks found problems…", the list of warnings (for example one credit note whose original invoice number is unknown, and one numbered draft invoice), and the "Download" and "Close" buttons.
    :highlight: The warning block and the "Download" button.
    :data: Demo company "YourCompany HU", period of one quarter with a few posted invoices, one credit note without an original invoice and one numbered draft.
-   :module: eyssen_l10n_hu
    :notes: English UI, light theme, 1440px width, crop to the dialog.
 
 Technical annulment

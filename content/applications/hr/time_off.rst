@@ -201,7 +201,6 @@ field appears. In this field, enter the maximum amount of negative time allowed,
    :shows: The upper half of a time off type form filled in for sick time off, with the approval mode, the allocation requirement and the negative cap.
    :highlight: The Allow Negative Cap setting (red frame).
    :data: Time off type "Sick Time Off", approved by Time Off Officer, no allocation needed.
-   :module: hr_holidays
    :notes: English UI, light theme, 1440px width.
 
 Salary section
@@ -240,7 +239,6 @@ Display option section
    :shows: The lower half of the same time off type form, with the display colour, the cover image and the notified time off officer.
    :highlight: The colour and cover image options (red frame).
    :data: Time off type "Sick Time Off".
-   :module: hr_holidays
    :notes: English UI, light theme, 1440px width.
 
 .. _time_off/accrual-plans:
@@ -311,7 +309,6 @@ Enter the following information on the form:
    :shows: An accrual plan form with its name, the accrued gain time, the carry-over settings and its milestone rules.
    :highlight: The rules list (red frame).
    :data: Plan "Annual leave accrual", one rule granting 1.75 days per month.
-   :module: hr_holidays
    :notes: English UI, light theme, 1440px width.
 
 .. _time_off/rules:
@@ -431,7 +428,6 @@ milestone. Add as many milestones as desired.
       :shows: An accrual rule dialog with the frequency, the accrued amount, the cap and the milestone start.
       :highlight: The frequency and the accrued amount (red frame).
       :data: Rule: 1.75 days per month, starting after 12 months of employment.
-      :module: hr_holidays
       :notes: English UI, light theme, 1440px width.
 
 .. _time_off/public-holidays:
@@ -452,6 +448,12 @@ that uses working schedules, such as **Calendar**, **Planning**, **Manufacturing
 
 Due to Odoo's integration with other apps that use working schedules, it is considered best practice
 to ensure *all* public holidays are configured.
+
+.. note::
+   For an employee on a **Planning** rotation pattern, the shifts of the pattern replace the working
+   schedule while they are on it: a day of time off covers the shifts that start on that day, the
+   rest days of the pattern are greyed in the calendar, and the pattern decides whether a public
+   holiday is a working day. See :doc:`/applications/services/planning/time_off`.
 
 Create public holidays
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -504,7 +506,6 @@ Enter the following information on that new line:
    :shows: The Public Holidays list with the name, the start and end dates, the company and the working hours columns.
    :highlight: The date columns (red frame).
    :data: Hungarian public holidays of 2026 for the demo company "YourCompany HU".
-   :module: hr_holidays
    :notes: English UI, light theme, 1440px width.
 
 Mandatory days
@@ -552,7 +553,6 @@ Enter the following information on that new line:
    :shows: The Mandatory Days list with three configured days, their dates, companies and departments.
    :highlight: The date columns (red frame).
    :data: Three mandatory days around the year-end stock count.
-   :module: hr_holidays
    :notes: English UI, light theme, 1440px width.
 
 Overview
@@ -600,7 +600,6 @@ the time off request in a modal, click the :guilabel:`View` button.
    :shows: The Time Off overview in Gantt view for one month, one row per team member, with the approved and the requested absences in different colours.
    :highlight: A pending request (red frame).
    :data: Five team members with a mix of approved and pending time off.
-   :module: hr_holidays
    :notes: English UI, light theme, 1440px width.
 
 .. seealso::
@@ -609,6 +608,7 @@ the time off request in a modal, click the :guilabel:`View` button.
    - :doc:`time_off/my_time`
    - :doc:`time_off/management`
    - :doc:`time_off/reporting`
+   - :doc:`/applications/services/planning/time_off`
 
 .. toctree::
    :titlesonly:

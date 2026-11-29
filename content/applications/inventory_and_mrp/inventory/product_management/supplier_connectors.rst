@@ -9,9 +9,9 @@ connector: the connections, their feeds, and the field mappings are set up on th
 for any supplier. It works on top of :doc:`Supplier stock and data <supplier_products>`: the
 connector fills the same vendor lines and supplier stock that are described on that page.
 
-Ready-made templates are available for the suppliers *DRO*, *Hurtel*, *Partner Telekom*, *Thomax*,
-and *Vision Software* (see :ref:`supplier-connectors/templates`). These suppliers used to have a
-connector of their own each; they are now ordinary connections created from a template.
+Ready-made templates are available for the suppliers *Audiospecialista*, *DRO*, *Hurtel*, *Partner
+Telekom*, *Rodeshop*, *Thomax*, and *Vision Software* (see :ref:`supplier-connectors/templates`).
+Each of them is an ordinary connection created from a template.
 
 .. note::
    - The connector requires the *Purchase*, *Inventory*, and *eCommerce* apps.
@@ -29,7 +29,9 @@ connector of their own each; they are now ordinary connections created from a te
 
 The :menuselection:`Purchase --> SPM --> Connector` menu contains:
 
-- :guilabel:`Connections`: the suppliers connected, with their settings;
+- :guilabel:`Connections`: the suppliers connected, with their settings. The list also shows the
+  archived connections, greyed, with an :guilabel:`Active` column; the :guilabel:`Active` and
+  :guilabel:`Archived` filters narrow it down;
 - :guilabel:`Supplier Items`: the products of the suppliers as their feeds describe them (the
   *staging* data);
 - :guilabel:`Runs`: the log of every feed load and product synchronization;
@@ -75,10 +77,11 @@ Go to :menuselection:`Purchase --> SPM --> Connector --> Load Template`. In the 
 - choose the :guilabel:`Supplier` of the new connection;
 - optionally, enter a :guilabel:`Connection Name` (empty: the name of the template).
 
-Click :guilabel:`Create Connection`. The new connection is created **archived**: fill in its access
-data, its purchase currency, and its default supplier location, then activate it with the
-:guilabel:`Active` toggle. The :guilabel:`Notes` tab of the connection repeats the instructions of
-the template, i.e., what has to be filled in.
+Click :guilabel:`Create Connection`. The new connection is created **archived**: it appears greyed
+in the :guilabel:`Connections` list. Fill in its access data, its purchase currency, and its
+default supplier location, then activate it with the :guilabel:`Active` toggle. The
+:guilabel:`Notes` tab of the connection repeats the instructions of the template, i.e., what has to
+be filled in.
 
 The templates delivered with the connector:
 
@@ -88,6 +91,11 @@ The templates delivered with the connector:
 
    * - Template
      - Content
+   * - :guilabel:`Audiospecialista`
+     - One XML file loaded over HTTP, with the master data, the net prices, and the stock. The feed
+       has no images and no categories. Fill in the address of your feed (the :guilabel:`Location`
+       of the feed), the purchase currency, and the default supplier location. The purchase price is
+       the promotional transfer price when the feed gives one, otherwise the transfer price.
    * - :guilabel:`DRO`
      - One combined XML file (master data, price, and stock), downloaded over FTP. The CN code of the
        feed is written to the HS code of the new products, and the producer becomes the brand.
@@ -99,6 +107,15 @@ The templates delivered with the connector:
    * - :guilabel:`Partner Telekom`
      - One XML file with the master data, price, stock, and images. The names and descriptions are
        read in English.
+   * - :guilabel:`Rodeshop`
+     - A JSON web service: a feed of the products (master data, prices, stock, and the main image)
+       and a feed that sends purchase orders. Fill in the :guilabel:`API Key / Token` of the
+       connection, the e-mail address of your webshop as the value of the `email` parameter in the
+       :guilabel:`Request Parameters` tab of both feeds, the purchase currency, and the default
+       supplier location. The :guilabel:`Message Template` of the order feed needs the shipping and
+       payment method numbers and the first and last name of the contact (only a system
+       administrator can edit it). The supplier gives no order confirmation, shipping notice, or
+       invoice.
    * - :guilabel:`Thomax`
      - A master / price CSV file and a separate stock CSV file, joined on the product ID.
    * - :guilabel:`Vision Software`
@@ -107,6 +124,10 @@ The templates delivered with the connector:
        product listing. The product, stock, and barcode feeds ask for the changes since their last
        successful run. The *Vision prices by payment class* feed is archived: activate it instead of
        the price list when the prices depend on the payment class.
+
+.. caution::
+   The :guilabel:`Rodeshop` template follows the supplier's API documentation and has not been run
+   against the live service. Check the first product load and the first purchase order it sends.
 
 To reuse a connection elsewhere, click :guilabel:`Export Template` on the connection form and
 download the file. The template holds the structure of the connection; the credentials, the
@@ -124,7 +145,6 @@ users are left out.
       connection is created archived, and the "Create Connection" button.
    :highlight: The "Template" and "Supplier" fields (red frame).
    :data: Template "Hurtel", supplier "Hurtel Sp. z o.o.".
-   :module: supplier_product_management_connector
    :notes: English UI, light theme, crop to the dialog.
 
 A connection can also be created from scratch with :guilabel:`New` in :menuselection:`Purchase -->
@@ -181,7 +201,6 @@ data from the supplier; an *outgoing* feed sends a message to the supplier.
       few mapping lines (External key, Name, Purchase price, Stock quantity (total)).
    :highlight: The "Run Now" and "Test Run" buttons and the "Schedule" group (red frames).
    :data: Feed "Thomax stock", CSV, Encoding cp1250, Delimiter ";", Run Every 2 Hours.
-   :module: supplier_product_management_connector
    :notes: English UI, light theme, 1440px width.
 
 Source
@@ -206,7 +225,10 @@ Source
 Format
 ------
 
-- :guilabel:`Format`: :guilabel:`CSV`, :guilabel:`XML`, or :guilabel:`JSON`.
+- :guilabel:`Format`: :guilabel:`CSV`, :guilabel:`XML`, :guilabel:`JSON`, or :guilabel:`Form
+  fields`. :guilabel:`Form fields` is only for an outgoing HTTP feed: the :guilabel:`Message
+  Template` gives one `name=value` per line, and the request parameters are sent as form fields
+  together with them.
 - CSV: :guilabel:`Encoding` (e.g., `utf-8`, `utf-8-sig`, `cp1250`, `iso-8859-2`),
   :guilabel:`Delimiter` (a single character; write `tab` for a tabulator), :guilabel:`Quote
   Character` (empty when the file does not quote its values), and :guilabel:`First Row Is a
@@ -256,7 +278,8 @@ Schedule
 
 - :guilabel:`Run Every` and the unit (:guilabel:`Minutes`, :guilabel:`Hours`, or
   :guilabel:`Days`). Leave it empty to run the feed only by hand.
-- :guilabel:`Next Run`: when the feed is started next. It is set again after every run.
+- :guilabel:`Next Run`: when the feed is started next. It moves on as soon as a run starts, and
+  again when the run ends.
 - :guilabel:`Maximum Runs` within a number of hours: a limit on the number of runs, e.g., when the
   supplier limits the number of calls per day. Empty: no limit.
 - :guilabel:`Last Successful Run`.
@@ -366,6 +389,9 @@ The :guilabel:`How To Fill In` column of a transform explains its arguments.
        `empty` (the default), or `error`.
    * - :guilabel:`Constant`, :guilabel:`Default when empty`
      - The value used whatever the source holds, or only when the source is empty.
+   * - :guilabel:`Take another field when empty`
+     - The source expression of the other field, read when the source is empty (e.g., a promotional
+       price, otherwise the regular price).
    * - :guilabel:`Python expression`
      - An expression: `value` is the current value, and `get('expression')` reads another field of
        the record. Only a system administrator can create or change it.
@@ -518,7 +544,6 @@ markup.
       plus the markup bands", the Rounding group (100, Up, -10), and three markup bands.
    :highlight: The markup bands list (red frame).
    :data: Bands: below 5,000 fixed 1,500; below 50,000 percent 35; empty percent 20.
-   :module: supplier_product_management_connector
    :notes: English UI, light theme, 1440px width.
 
 .. _supplier-connectors/categories:
@@ -585,7 +610,6 @@ run of the connection.
       warning lines in the Log.
    :highlight: The status and the counters (red frames).
    :data: A run "Done With Warnings": 5,214 records read, 3 failed, 12 items created, 340 updated.
-   :module: supplier_product_management_connector
    :notes: English UI, light theme, 1440px width.
 
 Supplier items
@@ -608,7 +632,8 @@ Sending purchase orders
 A connection sends purchase orders through its outgoing feed carrying :guilabel:`Purchase order`.
 Such a feed has, in its :guilabel:`Sending` group, depending on the transport: :guilabel:`HTTP
 Method` (:guilabel:`POST` or :guilabel:`PUT`), :guilabel:`Payload Parameter` (HTTP: the form field
-carrying the message, empty sends it as the request body; SOAP: the argument carrying the message),
+carrying the message, empty sends it as the request body; SOAP: the argument carrying the message;
+not shown for the :guilabel:`Form fields` format),
 :guilabel:`File Name` and :guilabel:`E-mail Subject` (`{order}` stands for the order number), and
 :guilabel:`Order Number In The Answer` (where the answer carries the supplier's own order number,
 e.g., `order/id`). The :guilabel:`Message Template` tab holds the QWeb template of the message.

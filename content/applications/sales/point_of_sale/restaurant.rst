@@ -9,7 +9,8 @@ Odoo Point of Sale provides various features to manage a restaurant or a bar:
 - :ref:`Communicating with the kitchen or bar through the POS <pos/restaurant/orders-printing>`;
 - :ref:`Printing and splitting bills <pos/restaurant/bills>`;
 - :ref:`Collecting tips <pos/restaurant/tips>`;
-- :doc:`Setting different taxes for takeaway food <pricing/fiscal_position>`.
+- :doc:`Setting different taxes for takeaway food <pricing/fiscal_position>`;
+- :doc:`Taking table bookings and managing a walk-in queue <restaurant/table_booking>`.
 
 Three main buttons in the POS register allow for navigating between the :ref:`Floor plan
 <pos/restaurant/floors>` view, tables, and :ref:`orders <pos/restaurant/orders>`:
@@ -42,20 +43,24 @@ Floors and tables
 
 The :guilabel:`Floor plan` view is the first screen displayed when :ref:`accessing the POS register
 <pos/session-start>`. It enables managing restaurant floors and tables, and monitoring
-table status in real time (occupancy, reservations, and kitchen orders).
+table status in real time (occupancy, kitchen orders and, with :doc:`table booking
+<restaurant/table_booking>`, reservations).
 
 .. example::
    .. screenshot:: pos-restaurant-floor-plan
       :menu: (POS interface) ‣ Floor plan
-      :shows: A restaurant floor plan in the POS with tables of different shapes and colors: a free table, an occupied table with an order in progress, and a table whose order is ready to be paid.
+      :shows: A restaurant floor plan in the POS with tables of different shapes and colors: a free table with a booking badge "15:00", a seated table with a green booking badge and an order sent to the kitchen, a table with an orange booking badge, a table with a pending order, and a free table.
+      :module: pos_restaurant, pos_restaurant_appointment
       :data: Floor "Main Room" with tables 101 to 105.
       :notes: English UI, light theme, 1440px width; scale down to about 90 % of the page width.
 
-   - Table 101: The table is currently available but booked for 15:00.
-   - Table 102: The table is booked, and an order is sent to the kitchen.
-   - Table 103: The 12:00 table is running late.
+   - Table 101: The table is currently available; its badge shows the next booking at 15:00.
+   - Table 102: A booked party is seated (green badge), and an order is sent to the kitchen.
+   - Table 103: The booked guests are expected within the hour (orange badge).
    - Table 104: The table has a pending order.
    - Table 105: The table is available.
+
+   The booking badges are shown when :ref:`table booking <pos/table-booking/floor>` is enabled.
 
 Configuration
 -------------
@@ -217,9 +222,12 @@ follow these steps:
 #. Scroll down to the :guilabel:`Preparation` section and enable the :guilabel:`Preparation
    Printers` setting.
 #. Type the printer's name in the :guilabel:`Printers` field and click :guilabel:`Create and edit`.
-#. On the printer setup form, set the :guilabel:`Printer Type` to :guilabel:`Use an Epson printer`
-   and enter the :guilabel:`Epson Printer IP Address`. See :doc:`ePOS printers
-   <configuration/epos_printers>` for the list of compatible models.
+#. On the printer setup form, set the :guilabel:`Printer Type`:
+
+   - :guilabel:`Use an Epson printer`, and enter the :guilabel:`Epson Printer IP Address`. See
+     :doc:`ePOS printers <configuration/epos_printers>` for the list of compatible models.
+   - :guilabel:`Use a PrintNode printer`, and select the :guilabel:`PrintNode Printer`. See
+     :ref:`pos/printnode`.
 #. Define the product categories to be printed by clicking :guilabel:`Add a line` in the
    :guilabel:`Printed Product Categories` field and selecting the preferred category from the
    popover.
@@ -359,3 +367,8 @@ process tips after payment, follow these steps:
    - :guilabel:`No Tip`.
    - :guilabel:`Tip Amount`: Enter the relevant amount in the field.
 #. Click :guilabel:`Settle` to validate.
+
+.. toctree::
+   :titlesonly:
+
+   restaurant/table_booking

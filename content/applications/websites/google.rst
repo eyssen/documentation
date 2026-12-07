@@ -56,6 +56,11 @@ Search Console, Business Profile, and Merchant Center. All its settings are in o
 
       Create CRM leads from lead form assets and report the lead stages.
 
+   .. card:: Table reservations
+      :target: google/table_booking
+
+      Reservation link on the Business Profile, and bookings on Google through the Actions Center.
+
 The Google app is based on the :doc:`shared tracking base </applications/websites/website/tracking/overview>`: read
 the pages about :doc:`consent </applications/websites/website/tracking/cookie_consent>`, :doc:`privacy
 </applications/websites/website/tracking/privacy>`, and :doc:`testing </applications/websites/website/tracking/troubleshooting>`.
@@ -73,3 +78,4 @@ the pages about :doc:`consent </applications/websites/website/tracking/cookie_co
    google/merchant_center
    google/offline_conversions
    google/lead_forms
+   google/table_booking

@@ -207,3 +207,6 @@ the day. On a job:
 - :guilabel:`Refresh State` reads the current state from PrintNode;
 - :guilabel:`Cancel` cancels a job that is still waiting;
 - :guilabel:`Open Document` opens the record the report was printed from.
+
+.. seealso::
+   :ref:`pos/printnode`

@@ -205,12 +205,57 @@ scope.
    Only users in the **Invoicing/Accounting Manager** group (``account.group_account_manager``) are
    allowed to set or clear this flag; anyone else attempting to edit it gets a permission error.
 
+Delivery notes on the printed invoice
+=====================================
+
+.. screenshot:: invoicing-from-transfers-delivery-note-on-invoice
+   :menu: Invoicing ‣ Configuration ‣ Settings ‣ Customer Invoices
+   :shows: The "Display Delivery Notes on Invoices" setting enabled in the "Customer Invoices" block, next to a printed invoice whose lines show "Delivery Note: " followed by the delivery note number in small print under the product name.
+   :highlight: The "Display Delivery Notes on Invoices" setting and the delivery note line on the PDF (red frames).
+   :module: eyssen_stock_picking_invoice
+   :notes: English UI, light theme, 1440px width; two crops side by side.
+
+The :guilabel:`Delivery Note` column of the invoice lines can also be printed. Go to
+:menuselection:`Invoicing --> Configuration --> Settings`, and in the :guilabel:`Customer Invoices`
+block enable :guilabel:`Display Delivery Notes on Invoices` (*Show the delivery note numbers on each
+invoice line*). The setting is per company. The printed invoice then shows, under the description of
+each invoice line that has a delivery note, the text :guilabel:`Delivery Note:` followed by the
+delivery note number(s) in a smaller font. Lines without a delivery note are printed as usual.
+
+Blocking the invoicing of undelivered quantities
+================================================
+
+.. screenshot:: invoicing-from-transfers-prevent-undelivered
+   :menu: Inventory ‣ Products ‣ Products ‣ open a product ‣ Accounting tab
+   :shows: The Accounting tab of a product form with the "Prevent Invoicing of Undelivered Quantity" toggle enabled.
+   :highlight: The "Prevent Invoicing of Undelivered Quantity" toggle (red frame).
+   :module: eyssen_stock_picking_invoice
+   :notes: English UI, light theme, 1440px width, crop to the tab.
+
+On the :guilabel:`Accounting` tab of a product, the :guilabel:`Prevent Invoicing of Undelivered
+Quantity` toggle stops customer invoices from running ahead of the warehouse: when a customer
+invoice is posted, and one of its lines for such a product belongs to a sales order line, the
+quantity invoiced on that sales order line must not exceed the quantity delivered. The quantity
+invoiced counts all posted customer invoices of the sales order line minus its posted credit notes,
+converted to the unit of measure of the sales order line.
+
+If the limit is exceeded, posting is refused with the message *The following products cannot be
+invoiced above their delivered quantity:*, followed by one line per product with the sales order,
+the invoiced quantity and the delivered quantity. Deliver the goods first (or reduce the invoiced
+quantity) and post the invoice again.
+
+.. note::
+   Credit notes are never blocked. Invoice lines that are not linked to a sales order line, and
+   down payment lines, are not checked, because there is no delivered quantity to compare them
+   with.
+
 Configuration
 ================
 
-The feature requires no dedicated settings screen — it activates automatically once the modules
-described below are installed on top of ``sale_stock`` and/or ``purchase``. It does rely on a couple
-of fields owned by other eYssen modules:
+The feature has no dedicated settings screen of its own, apart from the printing of delivery notes
+on invoices and the per-product blocking described above. It activates automatically once the
+modules described below are installed on top of ``sale_stock`` and/or ``purchase``. It does rely on
+a couple of fields owned by other eYssen modules:
 
 - with the Hungarian localization, the customer's :guilabel:`Aggregate Invoice Agreement` checkbox
   must be enabled on :menuselection:`Contacts` before that customer's transfers with different
@@ -264,3 +309,6 @@ The feature is delivered by the following modules:
 - ``eyssen_stock_picking_invoice_l10n_hu`` — the Hungarian rules (aggregate invoice agreement,
   fulfillment date of the invoice lines, unchanged dates of aggregate and corrective invoices);
   installed automatically when the Hungarian localization is installed.
+
+.. seealso::
+   :ref:`accounting/invoice-from-delivery/options`

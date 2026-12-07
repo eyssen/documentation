@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:25+0100\n"
+"POT-Creation-Date: 2026-12-07 12:38+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -66,10 +66,10 @@ msgstr ""
 #: ../../content/applications/sales/point_of_sale/pricing/fiscal_position.rst:16
 #: ../../content/applications/sales/point_of_sale/pricing/loyalty.rst:10
 #: ../../content/applications/sales/point_of_sale/pricing/pricelists.rst:12
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:97
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:61
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:211
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:310
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:150
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:66
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:216
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:318
 #: ../../content/applications/sales/point_of_sale/self_order.rst:9
 #: ../../content/applications/sales/point_of_sale/shop/barcode.rst:10
 #: ../../content/applications/sales/point_of_sale/shop/ship_later.rst:10
@@ -6278,7 +6278,8 @@ msgstr ""
 #: ../../content/applications/sales/point_of_sale/payment_methods/terminals/viva_com.rst:80
 #: ../../content/applications/sales/point_of_sale/pos_hardware.rst:50
 #: ../../content/applications/sales/point_of_sale/pricing/loyalty.rst:15
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:130
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:135
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:55
 #: ../../content/applications/sales/point_of_sale/store_sales_tracking.rst:34
 #: ../../content/applications/sales/sales/products_prices/products/product_images.rst:151
 msgid "Click :guilabel:`Save`."
@@ -6453,7 +6454,7 @@ msgid "Finally, fill in the mandatory fields with your :ref:`Adyen API key <adye
 msgstr ""
 
 #: ../../content/applications/sales/point_of_sale/payment_methods/terminals/adyen.rst:94
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:307
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:315
 msgid "Tips"
 msgstr ""
 
@@ -7853,127 +7854,184 @@ msgstr ""
 msgid ":doc:`configuration/epos_printers`"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:33
-msgid "Reprint a receipt"
-msgstr ""
-
 #: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:35
-msgid "From the POS interface, click :guilabel:`Orders`, open the dropdown selection menu next to the search bar, and change the default :guilabel:`All active orders` filter to :guilabel:`Paid`. Then, select the corresponding order and click :guilabel:`Print Receipt`."
+msgid "Receipt language"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:48
-msgid "You can filter the list of orders using the search bar. Type in your reference and click :guilabel:`Receipt Number`, :guilabel:`Date`, or :guilabel:`Customer`."
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:37
+msgid "By default, the receipt is printed in the language of the user logged in to the POS. To print the customer receipt in one language whatever the language of the cashier, for example the official language of the country, go to :menuselection:`Point of Sale --> Configuration --> Settings`, select the POS, and, in the :guilabel:`Bills & Receipts` section, set :guilabel:`Receipt Language`:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:42
+msgid ":guilabel:`User Language`: the receipt follows the language of the user (default);"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:43
+msgid ":guilabel:`Fixed Language`: select the :guilabel:`Language` of the receipt. The field is required with this option and offers the active languages."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:46
+msgid "With a fixed language, the whole customer receipt is printed in that language: the labels (taxes, totals, amount to pay, change, discounts, the *Served by* line, the invoice request line), the tax names, the VAT label of the company's country, the product names, the units, the attribute values and the payment methods. In restaurant mode, the pro forma bill, the table line and the gratuity note follow it too; with the Spanish localization, the *Simplified invoice* title and the customer line. The cashier screen and the kitchen and bar tickets keep the language of the user."
 msgstr ""
 
 #: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:54
-msgid "Receipt designs"
-msgstr ""
-
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:56
-msgid "The *POS Receipt Design* module (`custom_receipts_for_pos`) replaces the standard receipt layout with a custom one, so the receipt can be adapted to the shop's branding or to local requirements without touching the source code."
+msgid "Reload the POS after changing the receipt language. A name that has no translation in the chosen language is printed as it is."
 msgstr ""
 
 #: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:60
+msgid "Print with PrintNode"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:62
+msgid "When the database is connected to :doc:`PrintNode </applications/general/printnode>`, the POS can send the customer receipts and the kitchen orders to PrintNode printers. The PrintNode printer must belong to the company of the POS or to no company."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:66
+msgid "**Customer receipts**: go to :menuselection:`Point of Sale --> Configuration --> Settings`, select the POS, and, in the :guilabel:`Bills & Receipts` section, select the :guilabel:`PrintNode Receipt Printer`. The receipts are then sent to this printer instead of the browser. With :guilabel:`Automatic Receipt Printing`, the receipt is printed once the payment is registered, and :guilabel:`Skip Preview Screen` can be enabled."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:71
+msgid "**Kitchen and bar orders**: on a :ref:`preparation printer <pos/restaurant/orders-printing>`, set the :guilabel:`Printer Type` to :guilabel:`Use a PrintNode printer` and select the :guilabel:`PrintNode Printer`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:75
+msgid "The receipt is printed as an image as wide as the paper selected on the PrintNode printer: set the :guilabel:`Paper` (for example the 80 mm roll) in the :guilabel:`Print Options` tab of the printer, under :menuselection:`PrintNode --> Devices --> Printers`. Without a paper size, the POS shows an error. The other print options of the printer apply as well."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:81
+msgid "A cashier can only print on the receipt printer and the preparation printers of the POS."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:82
+msgid "PrintNode does not open the cash drawer."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:83
+msgid "If the receipt cannot be sent, the POS shows :guilabel:`Printing failed` with the reason."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:86
+msgid "Reprint a receipt"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:88
+msgid "From the POS interface, click :guilabel:`Orders`, open the dropdown selection menu next to the search bar, and change the default :guilabel:`All active orders` filter to :guilabel:`Paid`. Then, select the corresponding order and click :guilabel:`Print Receipt`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:101
+msgid "You can filter the list of orders using the search bar. Type in your reference and click :guilabel:`Receipt Number`, :guilabel:`Date`, or :guilabel:`Customer`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:107
+msgid "Receipt designs"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:109
+msgid "The *POS Receipt Design* module (`custom_receipts_for_pos`) replaces the standard receipt layout with a custom one, so the receipt can be adapted to the shop's branding or to local requirements without touching the source code."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:113
 msgid "To manage the available layouts, go to :menuselection:`Point of Sale --> Configuration --> Receipt Designs`. Each record holds a :guilabel:`Name` and the :guilabel:`Receipt XML` field containing the QWeb template of the receipt. Two ready-made designs are installed with the module and can be duplicated as a starting point."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:65
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:118
 msgid "To apply a design to a point of sale, go to :menuselection:`Point of Sale --> Configuration --> Point of Sale`, open the POS, enable :guilabel:`Custom Receipt` in the :guilabel:`Bills & Receipts` section, and select the layout in the :guilabel:`Receipt Design` field."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:78
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:131
 msgid "The :guilabel:`Receipt XML` field expects a valid QWeb template. An invalid template prevents the receipt from being rendered, so test a new design on a test point of sale before using it in the shop."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:85
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:138
 msgid "Invoices"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:87
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:140
 msgid "Point of Sale allows you to issue and print invoices for :ref:`registered customers <pos/customers>` upon payment and retrieve all past invoiced orders."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:91
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:144
 msgid "An invoice created in a POS creates an entry into the corresponding :ref:`accounting journal <cheat_sheet/journals>`, previously :ref:`set up <receipts_invoices/invoice_configuration>`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:99
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:152
 msgid "To define what journals will be used for a specific POS, go to the :ref:`POS' settings <configuration/settings>` and scroll down to the accounting section. Then, you can determine the accounting journals used by default for orders and invoices in the :guilabel:`Default Journals` section."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:112
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:165
 msgid "Invoice a customer"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:114
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:167
 msgid "Upon processing a payment, click :guilabel:`Invoice` underneath the customer's name to issue an invoice for that order."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:117
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:170
 msgid "Select the payment method and click :guilabel:`Validate`. The **invoice** is automatically issued and ready to be downloaded and/or printed."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:121
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:174
 msgid "To be able to issue an invoice, a :ref:`customer <pos/customers>` must be selected."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:124
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:177
 msgid "Retrieve invoices"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:126
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:179
 msgid "To retrieve invoices from the **POS dashboard**,"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:128
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:181
 msgid "access all orders made through your POS by going to :menuselection:`Point of Sale --> Orders --> Orders`;"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:130
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:183
 msgid "to access an order's invoice, open the **order form** by selecting the order, then click :guilabel:`Invoice`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:141
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:194
 msgid "**Invoiced orders** can be identified by the :guilabel:`Invoiced` status in the :guilabel:`Status` column."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:143
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:196
 msgid "You can filter the list of orders to invoiced orders by clicking :guilabel:`Filters` and :guilabel:`Invoiced`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:147
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:200
 msgid "QR codes to generate invoices"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:149
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:202
 msgid "Customers can also request an invoice by scanning the **QR code** printed on their receipt. Upon scanning, they must fill in a form with their billing information and click :guilabel:`Get my invoice`. On the one hand, doing so generates an invoice available for download. On the other hand, the order status goes from :guilabel:`Paid` or :guilabel:`Posted` to :guilabel:`Invoiced` in the Odoo backend."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:161
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:214
 msgid "To use this feature, you have to enable QR codes on receipts by going to :menuselection:`Point of Sale --> Configuration --> Settings`. Then, select the POS in the :guilabel:`Point of Sale` field, scroll down to the :guilabel:`Bills & Receipts` section and enable :guilabel:`Use QR code on ticket`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:169
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:222
 msgid "Payment terms on POS invoices"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:171
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:224
 msgid "By default, an invoice issued from the POS carries no payment term, which is inconvenient when the POS is also used for deferred-payment sales. The *PoS Invoice* module (`eyssen_pos_invoice`) links a payment term to each :doc:`payment method <payment_methods>`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:175
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:228
 msgid "To set it, go to :menuselection:`Point of Sale --> Configuration --> Payment Methods`, open a payment method, and fill in the :guilabel:`Payment Term` field. The field is required; it defaults to a payment term due immediately. When an order paid with that payment method is invoiced, the invoice is created with the payment term of the method."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:180
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:233
 msgid "The module also checks the customer's invoicing address while the order is being registered: if the street, city, ZIP code or country is missing, the missing fields are listed next to the customer in the POS customer list, so the cashier can complete them before issuing the invoice. With the Hungarian localization, a Hungarian company must also have a valid Hungarian tax number."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:194
+#: ../../content/applications/sales/point_of_sale/receipts_invoices.rst:247
 msgid "The module can be used in any country. The Hungarian tax number check is added by the *PoS Invoice - Hungary* module (`l10n_hu_pos_invoice`), which is installed automatically when the Hungarian localization is installed."
 msgstr ""
 
 #: ../../content/applications/sales/point_of_sale/reporting.rst:3
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:127
 #: ../../content/applications/sales/subscriptions/reports.rst:3
 msgid "Reporting"
 msgstr ""
@@ -8080,512 +8138,1770 @@ msgid ":ref:`Collecting tips <pos/restaurant/tips>`;"
 msgstr ""
 
 #: ../../content/applications/sales/point_of_sale/restaurant.rst:12
-msgid ":doc:`Setting different taxes for takeaway food <pricing/fiscal_position>`."
+msgid ":doc:`Setting different taxes for takeaway food <pricing/fiscal_position>`;"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:14
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:13
+msgid ":doc:`Taking table bookings and managing a walk-in queue <restaurant/table_booking>`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:15
 msgid "Three main buttons in the POS register allow for navigating between the :ref:`Floor plan <pos/restaurant/floors>` view, tables, and :ref:`orders <pos/restaurant/orders>`:"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:17
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:18
 msgid ":guilabel:`Plan`: Access the :ref:`Floor plan <pos/restaurant/floors>` view."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:18
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:19
 msgid ":guilabel:`Table`: Enter a table number, a table name, or an order number, then click :guilabel:`Jump` to access them. The button's label updates to display the selected table; a long name is cut, and hovering the button shows it in full. When applicable, click :guilabel:`Book table` to confirm the table's occupancy."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:22
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:23
 msgid ":icon:`fa-plus-circle` (:guilabel:`order`): :ref:`Create a direct sales order <pos/restaurant/orders>` that is not linked to any table. Each click generates the next order in the sequence. Click :guilabel:`Release Order` to cancel the order (if no products have been added) and return to the :ref:`Floor plan <pos/restaurant/floors>` view."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:28
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:29
 msgid "Entering a number through the :guilabel:`Table` button that does not match an existing table number creates a direct sales order."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:30
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:31
 msgid "A table that has a :ref:`name <pos/restaurant/floors/table-name>` is shown by its name everywhere in the POS. A table without a name is shown by its number."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:34
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:35
 msgid "To configure restaurant-specific settings, the :guilabel:`Is a Bar/Restaurant` setting under the :guilabel:`Restaurant Mode` section must be enabled in the :ref:`POS settings <configuration/settings>`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:41
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:42
 msgid "Floors and tables"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:43
-msgid "The :guilabel:`Floor plan` view is the first screen displayed when :ref:`accessing the POS register <pos/session-start>`. It enables managing restaurant floors and tables, and monitoring table status in real time (occupancy, reservations, and kitchen orders)."
-msgstr ""
-
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:54
-msgid "Table 101: The table is currently available but booked for 15:00."
-msgstr ""
-
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:55
-msgid "Table 102: The table is booked, and an order is sent to the kitchen."
-msgstr ""
-
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:56
-msgid "Table 103: The 12:00 table is running late."
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:44
+msgid "The :guilabel:`Floor plan` view is the first screen displayed when :ref:`accessing the POS register <pos/session-start>`. It enables managing restaurant floors and tables, and monitoring table status in real time (occupancy, kitchen orders and, with :doc:`table booking <restaurant/table_booking>`, reservations)."
 msgstr ""
 
 #: ../../content/applications/sales/point_of_sale/restaurant.rst:57
-msgid "Table 104: The table has a pending order."
+msgid "Table 101: The table is currently available; its badge shows the next booking at 15:00."
 msgstr ""
 
 #: ../../content/applications/sales/point_of_sale/restaurant.rst:58
+msgid "Table 102: A booked party is seated (green badge), and an order is sent to the kitchen."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:59
+msgid "Table 103: The booked guests are expected within the hour (orange badge)."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:60
+msgid "Table 104: The table has a pending order."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:61
 msgid "Table 105: The table is available."
 msgstr ""
 
 #: ../../content/applications/sales/point_of_sale/restaurant.rst:63
+msgid "The booking badges are shown when :ref:`table booking <pos/table-booking/floor>` is enabled."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:68
 msgid "Creating floors and tables allows managing table selection and :ref:`orders <pos/restaurant/orders>`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:69
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:74
 msgid "From the POS backend"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:71
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:76
 msgid "To create floors and tables from the backend, go to :menuselection:`Point of Sale --> Configuration --> Floor Plans`, and click :guilabel:`New`. Follow the next steps to configure the :guilabel:`Floor plan`:"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:75
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:80
 msgid "Enter a :guilabel:`Floor Name`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:76
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:81
 msgid "Select the related :guilabel:`Point of Sales`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:77
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:82
 msgid "Optionally, hover the mouse over the placeholder image and click the :icon:`fa-pencil` (:guilabel:`Edit`) icon to add a background image to the restaurant layout."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:79
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:84
 msgid "Click :guilabel:`Add a line` to create and configure a table:"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:81
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:86
 msgid "Optionally, enter a :guilabel:`Table Name`, such as `Counter 1` or `Terrace 2`. Leave it empty to show the table number."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:83
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:88
 msgid "Enter a :guilabel:`Table Number`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:84
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:89
 msgid "Fill in the number of :guilabel:`Seats`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:85
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:90
 msgid "Set the table's :guilabel:`Shape`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:86
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:91
 msgid "Optionally, activate additional settings by clicking the :icon:`oi-settings-adjust` (:guilabel:`settings`) icon:"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:89
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:94
 msgid "Adjust the :guilabel:`Height`, :guilabel:`Width`, and :guilabel:`Color`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:90
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:95
 msgid "Tick the :guilabel:`Active` checkbox to make a table available or not."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:91
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:96
 msgid "Save."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:94
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:99
 msgid "Click the :icon:`fa-trash-o` (:guilabel:`trash`) icon to delete a table."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:97
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:102
 msgid "To create a :guilabel:`Floor plan` quickly, go to the :guilabel:`Restaurant Mode` section of the :ref:`POS settings <configuration/settings>`. Under :guilabel:`Floors & Tables Map`, type the floor name in the :guilabel:`Floors` field, and press `Enter`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:104
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:109
 msgid "From the POS frontend"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:106
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:111
 msgid "To create floors and tables from the frontend, :ref:`open the POS register <pos/session-start>`, click the :icon:`fa-bars` (:guilabel:`hamburger menu`) icon in the top right corner of the :guilabel:`Floor plan` view, then :guilabel:`Edit Plan`. To configure the :guilabel:`Floor plan`, follow the next steps:"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:111
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:116
 msgid "Click the :icon:`fa-plus` (:guilabel:`Add Floor`) icon to add a floor."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:112
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:117
 msgid "Enter a :guilabel:`Floor name` and click :guilabel:`Apply`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:113
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:118
 msgid "Click the :icon:`fa-paint-brush` (:guilabel:`Change Floor Background`) icon to select a background color, or click :icon:`fa-camera` :guilabel:`File` to upload an image."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:115
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:120
 msgid "Optionally, click the :icon:`fa-pencil-square-o` (:guilabel:`Rename`) icon to rename the :guilabel:`Floor plan`, the :icon:`fa-files-o` (:guilabel:`Clone`) icon to create a copy, or the :icon:`fa-trash` (:guilabel:`Delete`) icon to delete it."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:118
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:123
 msgid "Click :icon:`fa-plus-circle` :guilabel:`Table` to add a new table. To edit a table, select it and click one of the following icons:"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:121
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:126
 msgid ":icon:`fa-user` (:guilabel:`Seats`): Add or change the number of seats."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:122
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:127
 msgid ":icon:`fa-square-o` (:guilabel:`Square`) or :icon:`fa-circle-o` (:guilabel:`Round`): Change the table's shape."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:124
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:129
 msgid ":icon:`fa-paint-brush` (:guilabel:`Change Floor Background`): Change the table's color."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:125
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:130
 msgid ":icon:`fa-pencil-square-o` (:guilabel:`Rename`): Name the table or change its number. See :ref:`Name a table <pos/restaurant/floors/table-name>`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:127
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:132
 msgid ":icon:`fa-copy` (:guilabel:`Clone`): Clone the table's attributes using the following table number. The copy does not get the name of the source table."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:129
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:134
 msgid ":icon:`fa-trash` (:guilabel:`Delete`): Remove the table."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:133
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:138
 msgid "Removing a table or a floor is permanent."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:138
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:143
 msgid "Name a table"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:140
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:145
 msgid "A table can have a name, such as `Counter 1` or `Terrace 2`, in addition to its number. When a table has a name, the name is shown instead of the number. When it has none, the number is shown."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:143
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:148
 msgid "The name can be set from the backend, in the :guilabel:`Table Name` field of the table, or from the POS frontend: in :guilabel:`Edit Plan` mode, select the table and click the :icon:`fa-pencil-square-o` (:guilabel:`Rename`) icon. The :guilabel:`Table name?` dialog opens with the current name:"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:148
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:153
 msgid "Type a text to name the table."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:149
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:154
 msgid "Type a number to change the table number. The table then loses its name and is shown by its new number."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:151
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:156
 msgid "Empty the field to remove the name."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:153
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:158
 msgid "The name is shown on:"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:155
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:160
 msgid "the :guilabel:`Floor plan` view and the bar above it while the table is selected in :guilabel:`Edit Plan` mode;"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:157
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:162
 msgid "the :guilabel:`Table` button at the top of the POS interface;"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:158
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:163
 msgid "the receipts and the kitchen or bar tickets;"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:159
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:164
 msgid "the bill splitting screen;"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:160
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:165
 msgid "the self-ordering interface and the :doc:`QR codes <self_order>` of the table."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:162
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:167
 msgid "To find a table by name, enter its full name in the :guilabel:`Jump` dialog (capital letters do not matter). To find orders by table in the POS order list, select :guilabel:`Table` in the search and type a part of the name. In both places, a number finds the table by its number."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:167
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:172
 msgid "Give each table a different name. The :guilabel:`Jump` dialog opens the first table that matches."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:172
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:177
 msgid "Order management"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:174
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:179
 msgid "To take an order, :ref:`open the POS register <pos/session-start>` and follow these steps:"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:176
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:181
 msgid "Select a :ref:`floor plan <pos/restaurant/floors>` and click a table or click the :icon:`fa-plus-circle` (:guilabel:`order`) button at the top to create a direct sales order."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:178
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:183
 msgid "Add products to the order."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:179
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:184
 msgid "Click :guilabel:`Order` to validate the order."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:181
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:186
 msgid "When ready, :ref:`process the order payment <pos/restaurant/bills/payment>`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:184
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:189
 msgid "To cancel a processed order, click :guilabel:`Actions`, then :guilabel:`Cancel Order`. If an :ref:`order printer is configured <pos/restaurant/orders-printing>`, a cancellation ticket is automatically printed."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:187
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:192
 msgid "To switch to another table order, click the button with the table number or name at the top of the POS interface, enter a table number or name, and click :guilabel:`Jump`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:189
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:194
 msgid "Click :guilabel:`Release table` to cancel a table's occupancy."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:190
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:195
 msgid ":ref:`Configure a printer <pos/restaurant/orders-printing>` to send an order to the kitchen printer when clicking :guilabel:`Order`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:196
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:201
 msgid "Order transfer"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:198
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:203
 msgid "To transfer an order to another table from the :ref:`POS interface <pos/restaurant/orders>`, click :guilabel:`Actions`, then :guilabel:`Transfer/Merge`, and choose the target table in the :ref:`Floor plan <pos/restaurant/floors>` view:"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:202
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:207
 msgid "Select an available table to transfer customers and their orders."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:203
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:208
 msgid "Select an occupied table to merge customers and their orders."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:208
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:213
 msgid "Order printing"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:213
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:218
 msgid "To enable sending orders to a kitchen or a bar printer, :doc:`connect a printer <configuration/epos_printers>` to Odoo, go to the :ref:`POS settings <configuration/settings>`, and follow these steps:"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:217
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:222
 msgid "Scroll down to the :guilabel:`Preparation` section and enable the :guilabel:`Preparation Printers` setting."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:219
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:224
 msgid "Type the printer's name in the :guilabel:`Printers` field and click :guilabel:`Create and edit`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:220
-msgid "On the printer setup form, set the :guilabel:`Printer Type` to :guilabel:`Use an Epson printer` and enter the :guilabel:`Epson Printer IP Address`. See :doc:`ePOS printers <configuration/epos_printers>` for the list of compatible models."
-msgstr ""
-
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:223
-msgid "Define the product categories to be printed by clicking :guilabel:`Add a line` in the :guilabel:`Printed Product Categories` field and selecting the preferred category from the popover."
-msgstr ""
-
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:226
-msgid "Click :guilabel:`Save & Close`."
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:225
+msgid "On the printer setup form, set the :guilabel:`Printer Type`:"
 msgstr ""
 
 #: ../../content/applications/sales/point_of_sale/restaurant.rst:227
-msgid "In the :ref:`POS settings <configuration/settings>`, click :guilabel:`Save`."
+msgid ":guilabel:`Use an Epson printer`, and enter the :guilabel:`Epson Printer IP Address`. See :doc:`ePOS printers <configuration/epos_printers>` for the list of compatible models."
 msgstr ""
 
 #: ../../content/applications/sales/point_of_sale/restaurant.rst:229
+msgid ":guilabel:`Use a PrintNode printer`, and select the :guilabel:`PrintNode Printer`. See :ref:`pos/printnode`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:231
+msgid "Define the product categories to be printed by clicking :guilabel:`Add a line` in the :guilabel:`Printed Product Categories` field and selecting the preferred category from the popover."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:234
+msgid "Click :guilabel:`Save & Close`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:235
+msgid "In the :ref:`POS settings <configuration/settings>`, click :guilabel:`Save`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:237
 msgid "The printer is then connected to the point of sale and can print kitchen orders and order receipts."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:232
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:240
 msgid "Printing kitchen orders requires assigning a :guilabel:`PoS Product Category`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:233
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:241
 msgid "To create a :guilabel:`Printed Product Category` on the :guilabel:`Add: Printed Product Categories` popover, click :guilabel:`New`. Enter a name, select a :guilabel:`Parent Category`, choose a :guilabel:`Color`, click the :icon:`fa-pencil` (:guilabel:`Edit`) icon to add an image, determine the product availability, then click :guilabel:`Save & Close`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:239
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:247
 msgid "To access all preparation printers from the :ref:`POS settings <configuration/settings>`, scroll down to the :guilabel:`Preparation` section, and click :icon:`oi-arrow-right` :guilabel:`Printers`. Alternatively, go to :menuselection:`Point of Sale --> Orders --> Preparations Printers`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:247
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:255
 msgid "Bills and payment"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:252
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:260
 msgid "Bill splitting"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:254
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:262
 msgid "To allow bill splitting, go to :menuselection:`Point of Sale --> Configuration --> Settings`, and enable :guilabel:`Allow Bill Splitting` under the :guilabel:`Restaurant Mode` section."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:257
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:265
 msgid "To split a bill from the :ref:`POS interface <pos/restaurant/orders>`, follow these steps:"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:259
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:267
 msgid "Click :guilabel:`Actions`, then :guilabel:`Split`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:260
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:268
 msgid "Select at least one product and click :guilabel:`Split Order`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:261
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:269
 msgid "Proceed with the :ref:`payment <pos/restaurant/bills/payment>`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:262
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:270
 msgid "Click :icon:`fa-chevron-right` :guilabel:`Continue` and repeat the process for each guest."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:265
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:273
 msgid "Splitting a bill requires ordering at least two products and creates a sub-order, which must be paid before returning to the main order."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:267
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:275
 msgid "Clicking :guilabel:`Split Order` without selecting any product creates an empty sub-order."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:272
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:280
 msgid "Order payment"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:274
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:282
 msgid "To proceed with the order payment from the :ref:`POS interface <pos/restaurant/orders>`, follow these steps:"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:277
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:285
 msgid "Click :guilabel:`Payment`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:278
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:286
 msgid "Select a :doc:`payment method <payment_methods>`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:279
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:287
 msgid "Optionally, select a customer and send an invoice to them:"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:281
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:289
 msgid "Click :icon:`fa-user` :guilabel:`Customer` to select or create a customer account."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:282
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:290
 msgid "Enable :icon:`fa-file-text-o` :guilabel:`Invoice` to allow sending an invoice to the customer."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:284
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:338
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:292
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:346
 msgid "Click :guilabel:`Validate`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:289
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:297
 msgid "Receipt printing"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:291
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:299
 msgid "To allow receipt printing, go to :menuselection:`Point of Sale --> Configuration --> Settings`, and enable :guilabel:`Early Receipt Printing` under the :guilabel:`Restaurant Mode` section."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:294
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:302
 msgid "After a successful :ref:`order payment <pos/restaurant/bills/payment>`, click :icon:`fa-print` :guilabel:`Print Full Receipt` to generate and print a bill."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:298
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:306
 msgid "If a printer is :doc:`configured and linked <configuration/epos_printers>` to a point of sale, the receipt is automatically printed upon payment confirmation."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:302
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:310
 msgid ":doc:`/applications/sales/point_of_sale/receipts_invoices`"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:312
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:320
 msgid "To allow tipping in a POS, go to the :ref:`POS settings <configuration/settings>`, scroll down to the :guilabel:`Payment` section, enable :guilabel:`Tips`,  and click :guilabel:`Save`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:316
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:324
 msgid "The :guilabel:`Add tip after payment` setting only works for a POS in the United States of America with an :doc:`Adyen <payment_methods/terminals/adyen>` or a :doc:`Stripe <payment_methods/terminals/stripe>` :ref:`payment terminal <pos/terminals/configuration>`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:319
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:327
 msgid "The :guilabel:`Add tip through payment terminal (Adyen)` setting only works with an :ref:`Adyen <adyen/tips>` terminal."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:323
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:331
 msgid "Saving the :guilabel:`Tips` setting automatically fills the :guilabel:`Tip product` field with the preconfigured :guilabel:`[TIPS] Tips` product, which is only used for tips. When selecting another product in the :guilabel:`Tip product` field, the chosen product is no longer available on the :ref:`POS interface <pos/restaurant/orders>`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:327
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:335
 msgid "Choose only one tip product per POS."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:332
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:340
 msgid "Tip and payment"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:334
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:342
 msgid "To process a tip during :ref:`payment <pos/restaurant/bills/payment>`, follow these steps:"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:336
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:344
 msgid "Click :icon:`fa-heart` :guilabel:`Tip`, add the amount, then click :guilabel:`Ok`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:337
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:345
 msgid "Select a :doc:`payment method <payment_methods>` for the order and the tip."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:341
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:349
 msgid "If the order and the tip are paid using different payment methods, select a :doc:`payment method <payment_methods>` for the order, click :icon:`fa-heart` :guilabel:`Tip`, add the tip amount, and click :guilabel:`Ok`. Then, select a payment method for the tip and :guilabel:`Validate` the payment."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:347
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:355
 msgid "Tip after payment (US only)"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:349
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:357
 msgid "To allow tipping after payment for a POS in the United States of America, ensure the :guilabel:`Add tip after payment` setting is enabled in the :ref:`POS settings <configuration/settings>`. To process tips after payment, follow these steps:"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:353
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:361
 msgid "On the :guilabel:`Payment` screen, select a :guilabel:`Card` payment method linked to a :doc:`Stripe <payment_methods/terminals/stripe>` or :doc:`Adyen <payment_methods/terminals/adyen>` terminal."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:356
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:364
 msgid "Click :guilabel:`Close Tab` and select the relevant option in the :guilabel:`Add a tip` screen:"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:358
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:366
 msgid ":guilabel:`15%`, :guilabel:`20%`, or :guilabel:`25%`: Tip rates based on order total."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:359
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:367
 msgid ":guilabel:`No Tip`."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:360
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:368
 msgid ":guilabel:`Tip Amount`: Enter the relevant amount in the field."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/restaurant.rst:361
+#: ../../content/applications/sales/point_of_sale/restaurant.rst:369
 msgid "Click :guilabel:`Settle` to validate."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:3
+msgid "Table booking"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:5
+msgid "**Table booking** lets a restaurant take reservations for its tables and run the service from the Point of Sale. Bookings are made by the staff in the POS or in the backend, and by guests through the online channels. The POS shows the bookings of the day, seats the parties, opens their orders, and keeps a queue of the walk-in guests."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:10
+msgid "How it works:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:12
+msgid "A **restaurant** is the unit that is booked. It names the :ref:`floors <pos/restaurant/floors>` whose tables can be booked and the points of sale that handle its bookings."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:14
+msgid "The restaurant is open during its **opening periods** (for example *Lunch* and *Dinner*). **Special days** close it or give it other hours on given dates."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:16
+msgid "A party holds its table for a **turn time** that depends on the number of guests. Odoo assigns the best fitting free table, or a **table combination** for a larger party."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:18
+msgid "**Rules** limit the online bookings: party size, the number of guests that may arrive at the same time, the maximum number of guests in the restaurant, a **deposit** or a prepaid **experience**."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:20
+msgid "Every change of a booking reaches the points of sale of the restaurant at once."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:22
+msgid "Bookings arrive from several channels; the :guilabel:`Source` of each booking shows where it came from:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:25
+msgid ":guilabel:`Point of Sale` and :guilabel:`Phone`: entered by the staff in the POS;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:26
+msgid ":guilabel:`Backend`: entered in :menuselection:`Point of Sale --> Table Booking --> Reservations`;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:27
+msgid ":guilabel:`Website` and :guilabel:`Website Widget`: the online booking page and the booking widget, see :doc:`/applications/websites/website/table_booking`;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:29
+msgid ":guilabel:`Google`: bookings made from the restaurant's Google listing, see :doc:`/applications/websites/google/table_booking`;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:31
+msgid ":guilabel:`AI Phone`: bookings taken by the AI phone host, see :doc:`/applications/productivity/ai/phone_host`;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:33
+msgid ":guilabel:`Walk-in`: parties added to the :doc:`walk-in queue <table_booking/walk_ins>`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:36
+msgid "Table booking is built on the :doc:`Appointments </applications/productivity/appointments>` application, which is installed with it. Unlike other appointments, a table booking creates no calendar event. The emails sent to the guests are set on the restaurant; text messages and WhatsApp messages are described in :doc:`/applications/productivity/appointments/guest_messages`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:44
+msgid "Enable table booking"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:46
+msgid "Go to :menuselection:`Point of Sale --> Configuration --> Settings` and select the point of sale in the :guilabel:`Point of Sale` field."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:48
+msgid "In the :guilabel:`Restaurant Mode` section, make sure :guilabel:`Is a Bar/Restaurant` is enabled, then enable :guilabel:`Table Booking`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:50
+msgid "Click :guilabel:`Save`. The message :guilabel:`Save this page and come back here to set up the feature.` is shown until the page is saved."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:52
+msgid "Back in the :guilabel:`Table Booking` setting, select the restaurants handled by this point of sale in the :guilabel:`Restaurants` field. Click :icon:`oi-arrow-right` :guilabel:`Restaurants` to create or open a restaurant (see :doc:`table_booking/setup`)."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:65
+msgid "The link between a point of sale and a restaurant can also be set from the restaurant, in its :guilabel:`Points of Sale` field: both fields show the same link. A point of sale shows the bookings only when it is in restaurant mode, :guilabel:`Table Booking` is enabled, and at least one restaurant is selected."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:70
+msgid "The :menuselection:`Point of Sale --> Table Booking` menu gives access to:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:72
+msgid ":guilabel:`Reservations` and :guilabel:`Walk-in Queue`: the bookings, see :doc:`table_booking/backend` and :doc:`table_booking/walk_ins`;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:74
+msgid ":guilabel:`Reporting`: the booking analysis, see :ref:`pos/table-booking/reporting`;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:75
+msgid ":guilabel:`Configuration`: :guilabel:`Restaurants`, :guilabel:`Experiences`, :guilabel:`Table Combinations` and :guilabel:`Guest Tags`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:81
+#: ../../content/applications/sales/sales/products_prices/competitor_prices.rst:87
+msgid "Access rights"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:83
+msgid "The :guilabel:`Table Booking` category of the :ref:`access rights <access-rights/users>` has two levels:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:86
+msgid ":guilabel:`Host`: the front-of-house staff. A host sees and edits every table booking, runs the service in the POS and in the backend, manages the walk-in queue, and edits the guest tags and preferences. The restaurants, experiences and table combinations are read-only for a host."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:89
+msgid ":guilabel:`Manager`: configures the restaurants, their opening periods and rules, the experiences, the table combinations and the guest tags, opens the :guilabel:`Reporting` menu, uses the :guilabel:`Reset Status` button of a booking and the :guilabel:`Sharing` tab of a restaurant."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:93
+msgid "The levels follow the Point of Sale rights: every Point of Sale :guilabel:`User` is a host and every Point of Sale :guilabel:`Administrator` is a table booking manager. The administrator is a manager from the installation. A table booking manager can edit restaurants only, not the other appointment types of the Appointments application."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking.rst:99
+msgid "A user without the host rights does not see the :guilabel:`Bookings` button in the POS. If the rights cannot be checked when the POS starts (no connection to the server), the button stays visible and the booking screen explains the situation."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:3
+msgid "Reservations, guests and reporting"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:8
+msgid "Reservations"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:10
+msgid "Go to :menuselection:`Point of Sale --> Table Booking --> Reservations` to see the table bookings of all channels. The list opens with the :guilabel:`Upcoming` filter; the walk-in parties that are still waiting are in :menuselection:`Point of Sale --> Table Booking --> Walk-in Queue`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:14
+msgid "The views:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:16
+msgid "**list**: :guilabel:`Date & Time`, :guilabel:`Guest`, phone, :guilabel:`Guests` (with the total of covers), :guilabel:`Tables`, :guilabel:`Source`, the status and the :guilabel:`Service Status`. Requests are shown in blue, no-shows in orange, cancelled and finished bookings in grey. More columns (restaurant, experience, occasion, payment, amount spent) can be added with the optional columns toggle;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:21
+msgid "**kanban**: one column per :guilabel:`Service Status`;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:22
+msgid "**calendar**: the bookings of the day by time, coloured by restaurant;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:23
+msgid "**pivot** and **graph**: see :ref:`pos/table-booking/reporting`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:25
+msgid "Search by guest name, phone, email or contact, by :guilabel:`Restaurant`, table or experience. The filters are :guilabel:`Today`, :guilabel:`Upcoming`, :guilabel:`Requests`, :guilabel:`Active`, :guilabel:`No-shows`, :guilabel:`Cancelled`, :guilabel:`Waitlist`, :guilabel:`Walk-ins` and :guilabel:`Deposit Due`; the bookings can be grouped by :guilabel:`Restaurant`, :guilabel:`Source`, :guilabel:`Service Status`, :guilabel:`Status` or :guilabel:`Day`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:39
+msgid "The booking form"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:41
+msgid "Click :guilabel:`New` or open a booking. The form shows:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:43
+msgid ":guilabel:`Guest`: the name of the guest;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:44
+msgid ":guilabel:`Booking`: the :guilabel:`Restaurant`, the :guilabel:`Date & Time`, the end time (:guilabel:`Until`), the number of :guilabel:`Guests`, the :guilabel:`Experience`, the :guilabel:`Tables` (and the :guilabel:`Table Combination` used), the :guilabel:`Source` and the :guilabel:`Occasion`;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:48
+msgid "the guest details: the contact (:guilabel:`Partner`), phone, email and :guilabel:`Language`, and, for a known contact, the guest tags and the number of :guilabel:`Visits` and :guilabel:`No-shows`;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:51
+msgid ":guilabel:`Service`: the :guilabel:`Arrived At`, :guilabel:`Seated At` and :guilabel:`Finished At` times, the :guilabel:`Quoted Wait (min)` of a walk-in party, and the waitlist position;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:53
+msgid ":guilabel:`Deposit` (when the restaurant asks for one): the :guilabel:`Deposit / Prepayment`, the :guilabel:`Amount Due` and the payment state;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:55
+msgid "the :guilabel:`Notes` tab: the :guilabel:`Guest Note` (the message of the guest), the :guilabel:`Internal Note` (staff only) and the :guilabel:`Guest Preferences` of the contact;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:57
+msgid "the :guilabel:`POS Orders` tab: the orders of the party, the :guilabel:`Amount Spent` and the :guilabel:`Spend per Cover`;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:59
+msgid "the :guilabel:`Answers` tab: the answers to the questions of the booking form."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:61
+msgid "A booking entered in the backend gets the :guilabel:`Backend` source and follows the staff rules (see :ref:`pos/table-booking/rules`). On save, Odoo checks the time and assigns the tables like in the POS; if the time cannot be booked, the reason is shown."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:65
+msgid "The buttons in the header follow the service:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:67
+msgid ":guilabel:`Confirm` and :guilabel:`Decline`: for a request. :guilabel:`Confirm` also works when the deposit is not paid;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:69
+msgid ":guilabel:`Arrived`, :guilabel:`Seat` and :guilabel:`Finish`: move the booking through the :guilabel:`Expected`, :guilabel:`Arrived`, :guilabel:`Seated` and :guilabel:`Finished` steps of the status bar. :guilabel:`Seat` uses the tables of the booking or, if the tables are assigned automatically, the best free ones; it does not open a POS order;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:73
+msgid ":guilabel:`No-show`: the guests did not come; the tables are released;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:74
+msgid ":guilabel:`Notify Guest`: for a waiting walk-in party or a waitlist offer, sends the table-ready message by text message or WhatsApp;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:76
+msgid ":guilabel:`Reset Status` (managers only): back to :guilabel:`Expected`, for a status set by mistake;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:78
+msgid ":guilabel:`Cancel Booking`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:80
+msgid "Ribbons mark the :guilabel:`Request`, :guilabel:`No-show` and :guilabel:`Cancelled` bookings. The chatter keeps the history: forced overbookings, confirmations without deposit, automatic no-shows and waitlist offers."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:85
+msgid "The :guilabel:`Upcoming` smart button of a :doc:`restaurant <setup>` opens its upcoming bookings, and the :guilabel:`View Table Bookings` button of a contact opens the bookings of that guest."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:92
+msgid "Automatic no-shows"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:94
+msgid "When the restaurant has a :guilabel:`Hold Late Guests (min)` time, the scheduled action :guilabel:`Table Booking: Mark Late Guests as No-show` runs every five minutes. It marks the expected bookings whose start is that many minutes past as no-shows, releases their tables (which can then be offered to the waitlist), and writes a note on each booking. Bookings of guests who have arrived or are seated are not touched."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:103
+msgid "Guests"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:105
+msgid "The contact form has a :guilabel:`Restaurant Guest` tab for the users with the table booking access rights:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:108
+msgid ":guilabel:`Statistics`: the number of :guilabel:`Table Bookings`, :guilabel:`Visits`, :guilabel:`No-shows` and :guilabel:`Cancellations`, the :guilabel:`Last Visit` and the :guilabel:`Total Spent` in the POS orders of the bookings. A visit is a confirmed booking whose party was seated or marked as present. Waitlist entries are not counted."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:112
+msgid ":guilabel:`Staff Notes`: the :guilabel:`Guest Tags` and the :guilabel:`Guest Preferences`, for example a favourite table or the allergies the guest told you about."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:114
+msgid ":guilabel:`View Table Bookings`: the bookings of the guest."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:116
+msgid "The statistics are computed from the bookings. The tags and the preferences are entered only by the staff, here or in the :ref:`POS booking panel <pos/table-booking/guest>`: Odoo infers nothing automatically."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:120
+msgid "To manage the tags, go to :menuselection:`Point of Sale --> Table Booking --> Configuration --> Guest Tags`. Each tag has a name and a colour, for example *Regular* or *Wheelchair*. Hosts can create and edit tags; only managers can delete them."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:129
+msgid "Go to :menuselection:`Point of Sale --> Table Booking --> Reporting` (managers only). The :guilabel:`Table Booking Analysis` opens in the pivot view, grouped by :guilabel:`Source`, with the bookings of all statuses. The measures are:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:133
+msgid ":guilabel:`Covers`: the number of guests;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:134
+msgid ":guilabel:`No-show Rate (%)`: the share of no-shows;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:135
+msgid ":guilabel:`Amount Spent` and :guilabel:`Spend per Cover`: from the POS orders linked to the bookings;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:137
+msgid ":guilabel:`Lead Time (h)`: the average number of hours between the booking and its start;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:138
+msgid ":guilabel:`Turn (min)`: the average number of minutes between seating and finishing."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/backend.rst:140
+msgid "The graph view shows the covers per day. Use the filters of the :ref:`reservations <pos/table-booking/reservations>`, for example :guilabel:`No-shows` or :guilabel:`Walk-ins`, to analyse a part of the bookings."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:3
+msgid "Deposits and experiences"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:8
+msgid "Deposits"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:10
+msgid "A deposit protects the restaurant against no-shows: the guest pays it online when booking. Open the :doc:`restaurant <setup>` and go to the :guilabel:`Deposit` tab:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:13
+msgid ":guilabel:`Deposit`:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:15
+msgid ":guilabel:`No deposit`;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:16
+msgid ":guilabel:`Per guest`: the :guilabel:`Deposit Amount` is charged for every guest of the party;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:17
+msgid ":guilabel:`Fixed amount`: the :guilabel:`Deposit Amount` is charged once per booking."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:18
+msgid ":guilabel:`Deposit Amount`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:19
+msgid ":guilabel:`Deposit From Guests`: the deposit is only asked from parties of this size or larger. `0` means always."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:21
+msgid ":guilabel:`Allow Refund Until Hours`: a paid deposit is refunded automatically when the booking is cancelled at least this many hours before its start (`0`: until the start). After that, no automatic refund is made and a note on the booking asks for a manual follow-up."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:24
+msgid ":guilabel:`Payment Required`: read-only. Odoo enables it when the restaurant asks for a deposit or has a prepaid experience."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:26
+msgid ":guilabel:`Currency`: in a multi-currency database."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:28
+msgid "A booking with a deposit to pay stays a **request** until the payment is done. In the POS, its deposit chip shows :guilabel:`Deposit due`, :guilabel:`Deposit authorized`, :guilabel:`Deposit paid`, :guilabel:`Deposit refunded` or :guilabel:`Deposit failed`, with the amount. The staff can confirm the request without the deposit (:guilabel:`Confirm`); Odoo then writes in the chatter who confirmed it without the online deposit. The :guilabel:`Deposit Due` filter of the :doc:`reservations <backend>` lists the bookings whose deposit is not paid."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:35
+msgid "Walk-in parties never pay a deposit."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:38
+msgid "The online payment uses the payment providers of the database and the payment flow of the :doc:`Appointments </applications/productivity/appointments>` application. When the staff enters a booking that needs a deposit in the POS, the booking dialog shows the amount, and the booking stays a request until it is paid or confirmed by the staff."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:46
+msgid "Experiences"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:48
+msgid "An experience is a bookable offer of the restaurant, such as a tasting menu, a themed evening or a brunch. The guests book it together with their table: the tables are reserved by the same rules as for a plain table booking."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:52
+msgid "Go to :menuselection:`Point of Sale --> Table Booking --> Configuration --> Experiences`, or to the :guilabel:`Experiences` tab of the restaurant, and click :guilabel:`New`:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:55
+msgid "the name and an image;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:56
+msgid ":guilabel:`Restaurant`;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:57
+msgid ":guilabel:`Price per Guest`;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:58
+msgid ":guilabel:`Prepayment Required`: the guests pay the full price (price per guest × guests) when they book online. A prepaid experience makes the booking a request until it is paid, like a deposit;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:61
+msgid ":guilabel:`Duration (min)`: how long the tables are held. `0` uses the turn time of the restaurant;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:63
+msgid ":guilabel:`Available From` and :guilabel:`Available Until`: the dates the experience is offered;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:64
+msgid ":guilabel:`Min Guests` and :guilabel:`Max Guests`: the party sizes that can book the experience online (`0` in :guilabel:`Max Guests`: the limit of the restaurant);"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:66
+msgid ":guilabel:`Max Covers per Day`: the number of guests who can book the experience on one day (`0`: no limit);"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:68
+msgid ":guilabel:`Time Windows` tab: the weekdays and the local times at which the experience can start (:guilabel:`Start Time`) and by which the seating must end (:guilabel:`End Time`). Leave it empty to use the opening periods of the restaurant. On a day with special hours, the windows are cut to those hours; on a closed day, the experience is not offered;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:72
+msgid ":guilabel:`Description` tab: what the guests can expect."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:74
+msgid "The order of the experiences in the list (drag the handle) is the order shown to the guests. An experience that is no longer offered can be archived."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/deposits_experiences.rst:84
+msgid "In the POS booking dialog, the :guilabel:`Experience` field lists the experiences of the restaurant with their price; :guilabel:`None (regular table)` books a plain table."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:3
+msgid "Handle bookings in the POS"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:5
+msgid "When :ref:`table booking is enabled <pos/table-booking/enable>` on a restaurant point of sale, a :guilabel:`Bookings` button appears at the top of the :ref:`POS register <pos/session-start>` for the users with the :guilabel:`Host` level of the :ref:`table booking access rights <pos/table-booking/access-rights>` (every POS user by default). Its badge counts the bookings of today that are still expected, arrived or seated. On a small screen, the button shows the :icon:`fa-calendar-check-o` icon."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:12
+msgid "Every change of a booking, wherever it is made (another POS, the backend, the website), appears on all the points of sale of the restaurant at once."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:16
+msgid "The bookings need a connection to the server. When the server cannot be reached, the :icon:`fa-chain-broken` icon appears on the :guilabel:`Bookings` button, the booking screen keeps the last known data with the message :guilabel:`The booking server cannot be reached.` and a :guilabel:`Retry` button, and the booking actions are unavailable. Taking orders and payments are not affected."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:25
+msgid "Booking screen"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:27
+msgid "Click :guilabel:`Bookings` to open the booking screen."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:37
+msgid "The toolbar:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:39
+msgid ":guilabel:`Floor`: back to the :ref:`floor plan <pos/restaurant/floors>`;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:40
+msgid "the day: the previous and next day arrows, the date (click it to pick a date), and :guilabel:`Today`;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:42
+msgid "the restaurant selector, when the point of sale handles several restaurants (:guilabel:`All restaurants` or one of them);"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:44
+msgid "the search field (:guilabel:`Name, phone, table...`): filters the bookings of the day by guest name, phone or table. Matching upcoming bookings of other days are listed under :guilabel:`Other days`;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:47
+msgid "the :icon:`fa-list` (:guilabel:`List`) and :icon:`fa-align-left` (:guilabel:`Timeline`) views (not on small screens);"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:49
+msgid ":guilabel:`Walk-ins`: opens the :doc:`walk-in queue <walk_ins>`; the badge counts the waiting parties;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:51
+msgid ":guilabel:`New booking`: see :ref:`pos/table-booking/new`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:53
+msgid "Below the toolbar, the tabs filter the day by opening period: :guilabel:`All day` or one period, with the number of booked guests and, if the period has a :guilabel:`Max Covers` limit, the limit (for example `42/80`). The totals show the :guilabel:`Bookings`, the booked :guilabel:`Covers` (guests), the :guilabel:`Seated` and :guilabel:`Expected` guests, and the :guilabel:`Remaining` capacity (a dash when not every period has a cover limit). :guilabel:`Requests` and :guilabel:`No-shows` appear when there are some. A closed day is announced with its reason."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:60
+msgid "In the **list**, each booking shows its start and end time, the party size, the guest name with the guest tags, and icons for an :icon:`fa-gift` occasion, :icon:`fa-sticky-note-o` notes and :icon:`fa-exclamation-triangle` previous no-shows of the guest. Below are the tables (or :guilabel:`No table`), the experience and the phone number. On the right, the status chip and the deposit chip. The finished and no-show bookings are hidden: click :guilabel:`Show ... finished or no-show bookings` to show them."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:67
+msgid "The **timeline** shows one row per bookable table with the bookings as bars across the day, a line at the current time, and a :guilabel:`No table` row for the bookings without a table."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:70
+msgid "The status chips:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:76
+msgid "Status"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:77
+#: ../../content/applications/sales/sales/products_prices/competitor_prices.rst:108
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:53
+#: ../../content/applications/sales/sales/products_prices/competitor_prices/reports.rst:19
+#: ../../content/applications/sales/subscriptions/automatic_payments.rst:41
+#: ../../content/applications/sales/subscriptions/contracts.rst:68
+msgid "Meaning"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:78
+msgid ":guilabel:`Expected`"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:79
+msgid "Confirmed, the guests have not arrived yet."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:80
+msgid ":guilabel:`Late`"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:81
+msgid "Expected, and the start time passed more than five minutes ago."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:82
+msgid ":guilabel:`Request`"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:83
+msgid "Waits for a confirmation (approval, large party or unpaid deposit)."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:84
+msgid ":guilabel:`Arrived`"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:85
+msgid "The guests are here, but not seated yet."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:86
+msgid ":guilabel:`Seated`"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:87
+msgid "The guests are at their table."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:88
+msgid ":guilabel:`Finished`"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:89
+msgid "The guests have left; the tables are free."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:90
+msgid ":guilabel:`No-show`"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:91
+msgid "The guests did not come."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:92
+msgid ":guilabel:`Waiting`"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:93
+msgid "A walk-in party in the queue."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:94
+msgid ":guilabel:`Waitlist` / :guilabel:`Offer sent`"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:95
+msgid "The party is on the waitlist / a freed table was offered to it."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:96
+msgid ":guilabel:`Cancelled` / :guilabel:`Rejected`"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:97
+msgid "The booking was cancelled / the request was declined."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:102
+msgid "Booking panel"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:104
+msgid "Click a booking to open its panel on the right. It shows the time and length of the stay, the party size, the tables (or :guilabel:`No table assigned`), the phone and email, the experience, the occasion, the :guilabel:`Source`, the arrival and seating times, the amount spent, and the :guilabel:`Guest note` and :guilabel:`Internal note`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:109
+msgid "The buttons depend on the status of the booking:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:111
+msgid ":guilabel:`Confirm`: confirms a request, also when its deposit is not paid."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:112
+msgid ":guilabel:`Seat`: seats the party at its tables (if it has none and the tables are assigned automatically, at the best free table) and opens the order of the table, with the guest as the customer and the party size as the number of guests. The order is linked to the booking. A request is confirmed by seating it. If the guests arrive early, their stay starts now."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:116
+msgid ":guilabel:`Arrived`: the guests are here but wait, for example at the bar."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:117
+msgid ":guilabel:`Seat at other table`: choose :guilabel:`Best free table` or one or more tables (busy tables are marked, and the seats are compared with the party size), optionally tick :guilabel:`Allow overbooking if the tables are taken`, then click :guilabel:`Seat`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:120
+msgid ":guilabel:`Open order`: for a seated party, opens the order of its table."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:121
+msgid ":guilabel:`Finish`: the party has left and the tables become free. Paying the last open order of the booking finishes it automatically."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:123
+msgid ":guilabel:`Reschedule` and :guilabel:`Edit`: open the booking dialog (see :ref:`pos/table-booking/new`)."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:125
+msgid ":guilabel:`Notify guest`: sends the guest a message that the restaurant is ready for them, by text message or WhatsApp (see :doc:`/applications/productivity/appointments/guest_messages`). Shown when the booking has a phone number. If no message can be sent, the POS says so."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:128
+msgid ":guilabel:`No-show`: the guests did not come; the tables are released."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:129
+msgid ":guilabel:`Back to expected` and :guilabel:`Undo no-show`: undo a status set by mistake."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:130
+msgid ":guilabel:`Cancel booking`: cancels the booking and releases its tables; the guest receives the usual cancellation message."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:133
+msgid ":guilabel:`Cancel booking`, :guilabel:`No-show` and :guilabel:`Finish` ask for a confirmation first."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:147
+msgid "Guest history and preferences"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:149
+msgid "When a customer is linked to the booking, the :guilabel:`Guest` section of the panel shows the number of :guilabel:`Visits`, :guilabel:`Bookings`, :guilabel:`No-shows` and :guilabel:`Cancellations`, the last visit, the total spent, the guest tags, the preferences, and the other upcoming bookings of the guest. Click the :icon:`fa-pencil` (:guilabel:`Edit guest notes`) icon to select the guest tags and type the preferences (for example allergies or a favourite table), then click :guilabel:`Save`. Odoo does not fill in tags or preferences by itself: only the staff does. See :ref:`pos/table-booking/guests`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:160
+msgid "Create or change a booking"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:162
+msgid "Click :guilabel:`New booking` in the toolbar. The same dialog opens with :guilabel:`Edit` and :guilabel:`Reschedule`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:173
+msgid ":guilabel:`Restaurant`: shown when the point of sale handles several restaurants."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:174
+msgid ":guilabel:`Guest`: click :guilabel:`Find customer` to choose an existing customer, or type the :guilabel:`Name`, :guilabel:`Phone` and :guilabel:`Email`. When no customer matches the email or the phone, Odoo creates one from these details."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:177
+msgid ":guilabel:`Party size`: use the :icon:`fa-minus` and :icon:`fa-plus` buttons, type the number, or click a quick size. A hint tells when the party is outside the online limits or is a large party; the staff can still book it."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:180
+msgid ":guilabel:`Date`: the day arrows, the date field or :guilabel:`Today`. Below the date, the dialog shows how long the table is held for this party."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:182
+msgid ":guilabel:`Experience`: shown when the restaurant has experiences; :guilabel:`None (regular table)` by default."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:184
+msgid ":guilabel:`Time`: the free start times, grouped by opening period. Hover a time to see the proposed tables. :guilabel:`No service period on this day.` means the restaurant is closed. When the day is full for this party size, click :guilabel:`Show full times`: the full times are shown with their reason (see :ref:`pos/table-booking/availability`). Selecting a full time shows a checkbox to book it anyway as an overbooking."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:189
+msgid ":guilabel:`Tables`: the proposed tables, or :guilabel:`Assigned automatically on save.` Click :guilabel:`Choose tables` to pick the tables yourself (tables marked :icon:`fa-ban` are not bookable online) and, if needed, tick :guilabel:`Allow overbooking if these tables are taken`. :guilabel:`Automatic` goes back to the automatic choice."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:193
+msgid ":guilabel:`Occasion`: :guilabel:`Birthday`, :guilabel:`Anniversary`, :guilabel:`Date Night`, :guilabel:`Business`, :guilabel:`Celebration` or :guilabel:`Other`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:195
+msgid ":guilabel:`Booked by`: :guilabel:`In person` or :guilabel:`Phone`; it sets the source of the booking."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:197
+msgid ":guilabel:`Guest note` (the request of the guest) and :guilabel:`Internal note` (for the team only)."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:199
+msgid "Click :guilabel:`Book` (or :guilabel:`Save` when editing)."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:201
+msgid "If a deposit or a prepaid experience applies, the dialog shows the amount: the booking stays a request until it is paid or confirmed. If the time cannot be booked, the dialog shows the reason, the :guilabel:`Nearest free times` of that day to pick from, and, when the restaurant has a waitlist, :guilabel:`Add to the waitlist`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:206
+msgid "Changing the party size, the time or the experience recalculates the turn time; the tables are assigned again unless they were chosen by hand."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:212
+msgid "Bookings on the floor plan"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:214
+msgid "On the :ref:`floor plan <pos/restaurant/floors>`, a table shows a badge:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:216
+msgid "a green badge with the guest name while a booked party is seated at it;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:217
+msgid "otherwise, the next booking of the next 12 hours, with its time, the guest name and the party size. The badge turns orange when the booking starts within an hour, and blue when the guests have arrived."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:221
+msgid "When a table without an order is clicked and a booking starts on it before a new party would normally leave, the :guilabel:`Table booked soon` dialog shows the booking and how long the table is still free:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:225
+msgid ":guilabel:`Seat the booking`: these are the booked guests; the booking is seated and its order opened;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:227
+msgid ":guilabel:`Open for walk-in anyway`: opens the table for other guests;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/pos.rst:228
+msgid ":guilabel:`Discard`: does nothing."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:3
+msgid "Set up the restaurant"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:5
+msgid "A restaurant holds everything that decides when and how its tables can be booked. Go to :menuselection:`Point of Sale --> Table Booking --> Configuration --> Restaurants` and click :guilabel:`New`, or open an existing restaurant. This menu requires the :guilabel:`Manager` level of the :ref:`table booking access rights <pos/table-booking/access-rights>`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:19
+msgid "General information"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:21
+msgid ":guilabel:`Restaurant`: the name shown to the staff and to the guests, for example *Main dining room*."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:23
+msgid ":guilabel:`Time Zone`: required. The opening periods, the special days and the times shown in the POS are in this time zone."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:25
+msgid ":guilabel:`Location`: the address or the place shown to the guests."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:26
+msgid ":guilabel:`Company`: in a multi-company database."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:27
+msgid ":guilabel:`Points of Sale`: the restaurant-mode points of sale that handle the bookings of this restaurant and receive their changes at once. It is the same link as the :guilabel:`Restaurants` field of the :ref:`point of sale settings <pos/table-booking/enable>`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:30
+msgid ":guilabel:`Floors`: the floors whose tables can be booked (see :doc:`tables`)."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:31
+msgid ":guilabel:`Visibility`: :guilabel:`Public`, :guilabel:`Unlisted` or :guilabel:`Private`; it decides whether the restaurant is offered on the online booking pages, see :doc:`/applications/websites/website/table_booking`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:35
+msgid "The :guilabel:`Upcoming` smart button counts the bookings that are requested or confirmed and not over yet; click it to open them."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:41
+msgid "Opening periods and special days"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:43
+msgid "The :guilabel:`Opening Periods` tab sets when the restaurant takes bookings. Add one line per weekday and service period:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:46
+msgid ":guilabel:`Weekday`;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:47
+msgid ":guilabel:`Service Period`: the name shown to the staff and the guests, for example *Lunch* or *Dinner*;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:49
+msgid ":guilabel:`Start Time` and :guilabel:`End Time`: local times. A booking must start and end within the period: the last bookable start time is the end of the period minus the turn time of the party;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:52
+msgid ":guilabel:`Max Covers`: the maximum number of guests whose booking starts in this period on one day. `0` means no limit."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:55
+msgid "Under :guilabel:`Special Days`, add the dates that differ from the usual week:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:57
+msgid ":guilabel:`From` and :guilabel:`To`: the first and the last day (inclusive). Leave :guilabel:`To` empty for a single day."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:59
+msgid ":guilabel:`Kind`:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:61
+msgid ":guilabel:`Closed`: no booking is possible on these dates;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:62
+msgid ":guilabel:`Special Hours`: the :guilabel:`Opens` and :guilabel:`Closes` times replace the opening periods of these dates, with their own :guilabel:`Max Covers` limit (`0` means no limit)."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:65
+msgid ":guilabel:`Reason`: shown to the staff, and to the guests when the date is closed, for example *Holiday* or *Private event*."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:68
+msgid "In the POS, a closed day is announced on the booking screen with its reason."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:73
+msgid "Booking rules"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:75
+msgid "The :guilabel:`Rules` tab holds the limits of the restaurant. Most limits apply to the bookings made by the guests (online, Google, AI phone host). The staff, in the POS and in the backend, is only bound by the opening periods, the free tables and the capacity limits, and can overbook on purpose (see :ref:`pos/table-booking/overbooking`)."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:81
+msgid "Party Size"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:83
+msgid ":guilabel:`Min Guests Online`: the smallest party that can book online."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:84
+msgid ":guilabel:`Max Guests Online`: the largest party that can book online. `0` means that only the tables and combinations limit the party size."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:86
+msgid ":guilabel:`Large Party From`: parties of this size or larger follow the :guilabel:`Large Party Rule`. `0` means no large party rule."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:88
+msgid ":guilabel:`Large Party Rule`:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:90
+msgid ":guilabel:`Request needing approval`: the guest can book, but the booking stays a request until the staff confirms it;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:92
+msgid ":guilabel:`Show \"contact us\"`: the guest cannot book online and is asked to contact the restaurant."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:96
+msgid "Capacity"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:98
+msgid ":guilabel:`Pacing (covers per slot)`: the maximum number of guests whose booking may start within one :guilabel:`Slot Increment (min)`, so that the kitchen is not flooded. `0` means no limit."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:100
+msgid ":guilabel:`Max Guests at Once`: the maximum number of booked guests in the restaurant at the same time. `0` means no limit."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:102
+msgid ":guilabel:`Slot Increment (min)`: the grid of the start times offered, for example every 15 or 30 minutes."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:104
+msgid ":guilabel:`Table Reset (min)`: the time a table stays blocked after each booking to clear and lay it again."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:108
+msgid "Booking Window"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:110
+msgid ":guilabel:`Min Notice Hours`: how many hours in advance a guest must book online."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:111
+msgid ":guilabel:`Max Days Ahead`: how far in advance a guest can book online."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:112
+msgid ":guilabel:`Cancel Notice Hours`: a guest can cancel the booking online until this many hours before it starts. Later, the guest has to contact the restaurant."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:114
+msgid ":guilabel:`Max Future Bookings Per Person`: the number of upcoming bookings one guest may hold. `0` means no limit. This limit also applies to the bookings entered by the staff."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:118
+msgid "Service"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:120
+msgid ":guilabel:`Hold Late Guests (min)`: an expected booking is marked as a no-show this many minutes after its start, and its tables are released. A scheduled action checks it every five minutes and writes a note on the booking. `0` switches it off."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:123
+msgid ":guilabel:`Require Approval`: every new booking stays a request until the staff confirms it."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:124
+msgid ":guilabel:`Unconfirmed Expiry (hours)`: requests that are still not confirmed after this many hours are cancelled automatically. `0` means that they never expire."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:126
+msgid ":guilabel:`Waitlist Enabled`: when a time is full, the party can join the waitlist of that day. When a table is freed (a cancellation, a no-show, a party that leaves early), Odoo offers it to the waiting parties of the same day that fit, in the order they joined: at most :guilabel:`Waitlist Notify Batch` parties at a time, who have :guilabel:`Waitlist Hold Minutes` to take the offer."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:132
+msgid "Turn Times"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:134
+msgid "The turn time is how long a party holds its table. Set the :guilabel:`Default Turn Time (min)` (between 1 and 1440 minutes), then add rules for the party sizes that stay longer or shorter:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:137
+msgid ":guilabel:`From Guests` and :guilabel:`To Guests`: the party sizes of the rule (`0` in :guilabel:`To Guests` means no upper limit);"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:139
+msgid ":guilabel:`Duration (min)`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:141
+msgid "A party without a matching rule uses the default turn time. An :doc:`experience <deposits_experiences>` can have its own duration."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:145
+msgid "With a default turn time of 90 minutes and a rule *From Guests 5, To Guests 0, Duration 150*, a party of 4 holds its table for 90 minutes and a party of 8 for 150 minutes."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:149
+msgid "Other tabs"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:151
+msgid ":guilabel:`Tables`: the bookable tables and the table combinations, see :doc:`tables`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:152
+msgid ":guilabel:`Deposit` and :guilabel:`Experiences`: see :doc:`deposits_experiences`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:153
+msgid ":guilabel:`Booking Form`: the questions asked to the guests when they book online. The answers are stored on the booking, in its :guilabel:`Answers` tab."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:155
+msgid ":guilabel:`Policy`: the :guilabel:`Booking Policy` shown to the guests before they confirm, for example the cancellation, deposit and dress code terms."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:157
+msgid ":guilabel:`Notifications`: the emails sent to the guest (:guilabel:`Email on Request`, :guilabel:`Email on Confirm`, :guilabel:`Email on Reject`, :guilabel:`Email on Cancel` and, with the waitlist, :guilabel:`Email on Waitlist Offer`), the reminders (:guilabel:`Email on Reminder` and the lead times in :guilabel:`Event Reminders`), and an :guilabel:`Additional email message` appended to the emails. An empty template field uses the built-in template. Walk-in parties receive no email."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:163
+msgid ":guilabel:`Sharing`: managers only. Click :guilabel:`Generate share link` to get a :guilabel:`Share URL` to the restaurant's booking page; :guilabel:`Regenerate` invalidates the previous link."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:168
+msgid ":doc:`/applications/productivity/appointments`"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/setup.rst:169
+msgid ":doc:`/applications/productivity/appointments/guest_messages`"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:3
+msgid "Tables and table assignment"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:5
+msgid "The bookable tables of a restaurant come from the :guilabel:`Floors` selected on the :doc:`restaurant <setup>`. The :guilabel:`Tables` tab of the restaurant lists them, read-only, with their :guilabel:`Floor`, :guilabel:`Seats`, :guilabel:`Min Guests` and :guilabel:`Booking Priority`, followed by the table combinations of these floors."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:13
+msgid "Bookable tables"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:15
+msgid "Tables are edited on the floors: go to :menuselection:`Point of Sale --> Configuration --> Floor Plans` (see :ref:`pos/restaurant/floors/backend`) and open a floor. The table lines have three booking columns; :guilabel:`Bookable` is shown by default, the other two can be added with the optional columns toggle. They are also on the form of a table:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:20
+msgid ":guilabel:`Bookable`: guests can be booked on this table. Untick it for the tables kept for walk-in guests. A party in the :doc:`walk-in queue <walk_ins>` can be seated at any table, bookable or not."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:23
+msgid ":guilabel:`Min Guests`: the smallest party Odoo seats at this table (`0` means one guest). The largest party is the number of :guilabel:`Seats`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:25
+msgid ":guilabel:`Booking Priority`: among tables that fit a party equally well, the lower number is assigned first."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:39
+msgid "Table combinations"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:41
+msgid "A combination is a set of tables that can be pushed together for a larger party. Go to :menuselection:`Point of Sale --> Table Booking --> Configuration --> Table Combinations` and click :guilabel:`New`:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:45
+msgid ":guilabel:`Name`: for example *Tables 4 + 5*;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:46
+msgid ":guilabel:`Floor` and :guilabel:`Tables`: at least two tables, all on that floor;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:47
+msgid ":guilabel:`Total Seats`: the sum of the seats of the tables;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:48
+msgid ":guilabel:`Min Guests` and :guilabel:`Max Guests`: the party sizes the combination is used for. `0` in :guilabel:`Max Guests` means the total seats."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:51
+msgid "Odoo uses a combination only when no single table fits the party, and only when all its tables are free. A combination that is no longer used can be archived."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:64
+msgid "Table assignment"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:66
+msgid "When :guilabel:`Assign Tables Automatically` is enabled on the :guilabel:`Tables` tab of the restaurant (the default), every new booking gets a table on save:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:69
+msgid "Odoo takes the free single table that fits the party best: its :guilabel:`Min Guests` and :guilabel:`Seats` include the party size, the fewest seats are left empty, and then the lowest :guilabel:`Booking Priority` wins."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:72
+msgid "If no single table fits, Odoo takes a free table combination for that party size."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:74
+msgid "When the setting is disabled, a booking is accepted only if a table would be free, but no table is written on it: the staff assigns the tables by hand. Such bookings show :guilabel:`No table` in the POS."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:78
+msgid "The staff can always choose the tables of a booking. When a booking is moved to another time, Odoo assigns its tables again, unless they were chosen by hand."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:81
+msgid "A table is busy:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:83
+msgid "while a booking that is not cancelled holds it, from its start to its end plus the :guilabel:`Table Reset (min)` time of the restaurant;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:85
+msgid "while an open POS order is on it: Odoo expects the table to be free one turn time after the order was opened, and at the earliest one slot increment from now;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:87
+msgid "when it is merged with another table in the POS: merged tables are busy together."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:92
+msgid "Available times"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:94
+msgid "For a party size and a day, Odoo offers the start times of each opening period, every :guilabel:`Slot Increment (min)`, as long as the party's turn time ends within the period. A start time is full when one of these is true; the POS shows the reason under the time:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:98
+msgid ":guilabel:`Closed`: no opening period at that time, or a closed special day;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:99
+msgid ":guilabel:`Too many arrivals at this time`: the :guilabel:`Pacing (covers per slot)` limit;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:100
+msgid ":guilabel:`Service period full`: the :guilabel:`Max Covers` of the period or of the special hours;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:102
+msgid ":guilabel:`Restaurant full at this time`: the :guilabel:`Max Guests at Once` limit;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:103
+msgid ":guilabel:`Experience full`: the :guilabel:`Max Covers per Day` of the :doc:`experience <deposits_experiences>`;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:105
+msgid ":guilabel:`No free table`: no table or combination fits the party at that time."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:107
+msgid "Online, the :ref:`booking window and the party size rules <pos/table-booking/rules>` limit the times further."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:113
+msgid "Overbooking"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/tables.rst:115
+msgid "The staff can book a full time or a busy table on purpose. In the POS, show the full times and select one, then tick the overbooking checkbox; or choose the tables by hand and tick :guilabel:`Allow overbooking if these tables are taken`. Odoo saves the booking and writes in its chatter who forced the overbooking and why the time was full. Only users with the :guilabel:`Host` level of the :ref:`table booking access rights <pos/table-booking/access-rights>` can overbook."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:3
+msgid "Walk-in queue and waitlist"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:8
+msgid "Walk-in queue"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:10
+msgid "Guests who come without a booking while every suitable table is taken can wait in the walk-in queue. On the :ref:`booking screen <pos/table-booking/screen>` of the POS, click :guilabel:`Walk-ins` to open the :guilabel:`Walk-in queue` panel."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:14
+msgid "To add a party:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:16
+msgid "Click :guilabel:`Add party`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:17
+msgid "Select the restaurant (when the point of sale handles several), set the number of guests, and type the :guilabel:`Name`, the :guilabel:`Phone (to notify when the table is ready)` and a :guilabel:`Note`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:20
+msgid "Check the :guilabel:`Quoted wait`: :guilabel:`Table free now`, *about N min*, or :guilabel:`No table within 4 hours`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:22
+msgid "Click :guilabel:`Add to queue`."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:24
+msgid "The queue lists the parties in their order, with the time they have been waiting, the wait quoted to them and the current estimate. For each party:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:27
+msgid ":guilabel:`Seat`: seats the party at the best free table and opens its order;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:28
+msgid ":guilabel:`Choose table`: choose the tables, then click :guilabel:`Seat`;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:29
+msgid ":guilabel:`Table ready`: sends the guest a message that the table is ready, by text message or WhatsApp (see :doc:`/applications/productivity/appointments/guest_messages`). Shown when a phone number was given;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:32
+msgid ":icon:`fa-times` (:guilabel:`Remove from queue`): the party has left."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:42
+msgid "How the wait is estimated: Odoo looks for the earliest moment, in five-minute steps over the next four hours, when a table that fits the party is free, taking into account the bookings, the seated parties, the open orders, and the parties ahead in the queue. The result is rounded up to five minutes. The pacing limit is not taken into account."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:47
+msgid "Rules for walk-in parties:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:49
+msgid "they can be seated at any table, also at the tables that are not bookable;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:50
+msgid "they never pay a deposit;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:51
+msgid "they receive no email, and only the messages the staff sends on purpose (:guilabel:`Table ready`)."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:54
+msgid "The parties in the queue are also listed in the backend, in :menuselection:`Point of Sale --> Table Booking --> Walk-in Queue`, where the :guilabel:`Seat` and :guilabel:`Notify Guest` buttons of the :doc:`booking form <backend>` can be used. Once seated, a walk-in party is a booking like the others, with the :guilabel:`Walk-in` source."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:62
+msgid "Waitlist"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:64
+msgid "When :guilabel:`Waitlist Enabled` is set on the :ref:`restaurant <pos/table-booking/rules>`, a party can wait for a full time of a later moment or day:"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:67
+msgid "in the POS, when a booking cannot be saved, click :guilabel:`Add to the waitlist` in the booking dialog;"
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:69
+msgid "online, the guests can join the waitlist from the booking page (see :doc:`/applications/websites/website/table_booking`)."
+msgstr ""
+
+#: ../../content/applications/sales/point_of_sale/restaurant/table_booking/walk_ins.rst:72
+msgid "A waitlisted booking shows the :guilabel:`Waitlist` status and its position. When a table is freed on that day (a cancellation, a no-show, a party that finishes early, or an offer that lapsed), Odoo offers it to the waiting parties that fit, in the order they joined, at most :guilabel:`Waitlist Notify Batch` parties at a time. The guests receive the :guilabel:`Email on Waitlist Offer` (and a text or WhatsApp message if these channels are set up) and have :guilabel:`Waitlist Hold Minutes` to confirm. The booking then shows :guilabel:`Offer sent`. The :guilabel:`Waitlist` filter of the :doc:`reservations <backend>` lists the waiting and offered parties."
 msgstr ""
 
 #: ../../content/applications/sales/point_of_sale/self_order.rst:3
@@ -11407,110 +12723,122 @@ msgid ":guilabel:`Purchase Prices`: the prices actually paid on past purchase or
 msgstr ""
 
 #: ../../content/applications/sales/sales/order_extensions.rst:149
-msgid "Select a reference line, then adjust it with the :guilabel:`Percent Plus` / :guilabel:`Percent Minus`, :guilabel:`Net Plus` / :guilabel:`Net Minus` and :guilabel:`Gross Plus` / :guilabel:`Gross Minus` fields. The calculator shows the resulting :guilabel:`Calculated Net Price` and :guilabel:`Calculated Gross Price`; prices in another currency are converted to the order currency. The :guilabel:`Method` field decides whether :guilabel:`Set Price` writes the result as a :guilabel:`Price` or as a :guilabel:`Discount` on the order line."
+msgid "Select a reference line, then adjust it with the :guilabel:`Percent Plus` / :guilabel:`Percent Minus`, :guilabel:`Net Plus` / :guilabel:`Net Minus` and :guilabel:`Gross Plus` / :guilabel:`Gross Minus` fields. The calculator shows the resulting :guilabel:`Calculated Net Price` and :guilabel:`Calculated Gross Price`; prices in another currency are converted to the order currency. The :guilabel:`Method` field decides whether :guilabel:`Set Price` writes the result as a :guilabel:`Price` or as a :guilabel:`Discount` on the order line:"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:165
-msgid "The vendor and purchase references require the *Purchase* application and the supplier product data (``supplier_product_management``)."
+#: ../../content/applications/sales/sales/order_extensions.rst:156
+msgid ":guilabel:`Price`: the calculated price becomes the unit price of the line, and the discount of the line is cleared, so that a pricelist discount is not added on top of the new price;"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:169
-msgid "Overdue-payment warning"
+#: ../../content/applications/sales/sales/order_extensions.rst:158
+msgid ":guilabel:`Discount`: the unit price stays the sales price, and the discount is computed from the calculated net price and the net sales price."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:171
-msgid "*Sale Payment Warning* (``sale_payment_warning``) shows a banner on the quotation or sales order when the customer has overdue invoices, so the salesperson sees the payment risk before confirming."
+#: ../../content/applications/sales/sales/order_extensions.rst:161
+msgid "The net and gross prices follow the taxes of the order line. When the taxes of the line are included in the price, the sales price and the pricelist prices are taken as gross prices and split into net and gross; the vendor and purchase prices are always net prices."
 msgstr ""
 
 #: ../../content/applications/sales/sales/order_extensions.rst:174
-msgid "The banner has three levels — informational, warning and danger — depending on how much is overdue and for how long."
+msgid "The vendor and purchase references require the *Purchase* application and the supplier product data (``supplier_product_management``)."
 msgstr ""
 
 #: ../../content/applications/sales/sales/order_extensions.rst:178
+msgid "Overdue-payment warning"
+msgstr ""
+
+#: ../../content/applications/sales/sales/order_extensions.rst:180
+msgid "*Sale Payment Warning* (``sale_payment_warning``) shows a banner on the quotation or sales order when the customer has overdue invoices, so the salesperson sees the payment risk before confirming."
+msgstr ""
+
+#: ../../content/applications/sales/sales/order_extensions.rst:183
+msgid "The banner has three levels — informational, warning and danger — depending on how much is overdue and for how long."
+msgstr ""
+
+#: ../../content/applications/sales/sales/order_extensions.rst:187
 msgid "The thresholds come from the *Payment Warning* configuration of the accounting module ``account_payment_warning``."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:182
+#: ../../content/applications/sales/sales/order_extensions.rst:191
 msgid "Warehouse per order line"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:184
+#: ../../content/applications/sales/sales/order_extensions.rst:193
 msgid "*Sale Multiple Warehouse* (``eyssen_sale_multiple_warehouse``) makes the :guilabel:`Warehouse` field editable **per order line** instead of only once for the whole order, so one order can be shipped from several warehouses."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:188
+#: ../../content/applications/sales/sales/order_extensions.rst:197
 msgid "Set the warehouse on each line in the :guilabel:`Order Lines` tab; the delivery orders generated on confirmation are split accordingly."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:192
+#: ../../content/applications/sales/sales/order_extensions.rst:201
 msgid ":doc:`../../inventory_and_mrp/inventory/warehouses_storage/multi_warehouse`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:195
+#: ../../content/applications/sales/sales/order_extensions.rst:204
 msgid "Comment templates"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:197
+#: ../../content/applications/sales/sales/order_extensions.rst:206
 msgid "*Sale Comments* (``sale_comment_template``) lets you keep reusable comment texts and drop them on quotations and sales orders instead of retyping the same conditions."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:200
+#: ../../content/applications/sales/sales/order_extensions.rst:209
 msgid "Maintain the texts in :menuselection:`Sales app --> Configuration --> Document Comments`. Each template has a position (before or after the document lines) and can be set to apply automatically to a partner or a document type."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:205
+#: ../../content/applications/sales/sales/order_extensions.rst:214
 msgid "Requires the base comment-template modules (``base_comment_template``, ``account_comment_template``)."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:209
+#: ../../content/applications/sales/sales/order_extensions.rst:218
 msgid "Order quantity limits"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:211
+#: ../../content/applications/sales/sales/order_extensions.rst:220
 msgid "*Sale Quantity Limitation* (``eyssen_sale_quantity_limit``) enforces per-product ordering rules."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:213
+#: ../../content/applications/sales/sales/order_extensions.rst:222
 msgid "Open a product and fill in the :guilabel:`Quantity Limitation` group of the :guilabel:`Sales` tab:"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:215
+#: ../../content/applications/sales/sales/order_extensions.rst:224
 msgid ":guilabel:`Minimum Quantity`: the smallest quantity that may be ordered."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:216
+#: ../../content/applications/sales/sales/order_extensions.rst:225
 msgid ":guilabel:`Maximum Quantity`: the largest quantity that may be ordered."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:217
+#: ../../content/applications/sales/sales/order_extensions.rst:226
 msgid ":guilabel:`Quantity Multiplier`: the quantity must be a multiple of this number — for example `6` for a product sold by the half-dozen."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:220
+#: ../../content/applications/sales/sales/order_extensions.rst:229
 msgid "A sales order line that breaks one of these rules is refused with an explanatory message."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:231
+#: ../../content/applications/sales/sales/order_extensions.rst:240
 msgid "The companion module *Sale Quantity Limitation - Website Sale* (``eyssen_sale_quantity_limit_ws``) applies the same rules to the online store: the quantity selector on the product page and in the cart respects the minimum, the maximum and the multiplier."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:239
+#: ../../content/applications/sales/sales/order_extensions.rst:248
 msgid "Report logo per sales team"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:241
+#: ../../content/applications/sales/sales/order_extensions.rst:250
 msgid "*Conditional Report Logo* (``report_conditional_logo``) prints the logo of the **sales team** instead of the company logo in the header of the PDF documents, which is useful when several brands or business units sell under the same company."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:245
+#: ../../content/applications/sales/sales/order_extensions.rst:254
 msgid "Go to :menuselection:`Sales --> Configuration --> Sales Teams`, open a team, and upload its image in the :guilabel:`Report Logo` group at the bottom of the form."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:248
+#: ../../content/applications/sales/sales/order_extensions.rst:257
 msgid "From then on, every document that has a :guilabel:`Sales Team` field (quotations, sales orders, and customer invoices) is printed with the logo of its team, in all the document layouts. Documents whose team has no logo, and documents without a sales team (e.g., purchase orders or delivery slips), keep the company logo."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:252
+#: ../../content/applications/sales/sales/order_extensions.rst:261
 msgid "The feature can be switched off without removing the logos: go to :menuselection:`Sales --> Configuration --> Conditional Report Logos`, and turn off the :guilabel:`Active` toggle of the :guilabel:`Sales Team` source. A source can also be limited to one :guilabel:`Company`. The menu is reserved for the users with the :guilabel:`Sales: Administrator` access right."
 msgstr ""
 
@@ -11754,10 +13082,6 @@ msgstr ""
 msgid "The app is a tool and not legal advice. The rules differ by country and by website; every company and user that runs it is responsible for using it lawfully. When in doubt, ask a lawyer first."
 msgstr ""
 
-#: ../../content/applications/sales/sales/products_prices/competitor_prices.rst:87
-msgid "Access rights"
-msgstr ""
-
 #: ../../content/applications/sales/sales/products_prices/competitor_prices.rst:89
 msgid "Two groups are listed under :guilabel:`Competitor Prices` on the user form:"
 msgstr ""
@@ -11790,14 +13114,6 @@ msgstr ""
 #: ../../content/applications/sales/subscriptions/automatic_payments.rst:119
 #: ../../content/applications/sales/withdrawal/configuration.rst:18
 msgid "Setting"
-msgstr ""
-
-#: ../../content/applications/sales/sales/products_prices/competitor_prices.rst:108
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/products.rst:53
-#: ../../content/applications/sales/sales/products_prices/competitor_prices/reports.rst:19
-#: ../../content/applications/sales/subscriptions/automatic_payments.rst:41
-#: ../../content/applications/sales/subscriptions/contracts.rst:68
-msgid "Meaning"
 msgstr ""
 
 #: ../../content/applications/sales/sales/products_prices/competitor_prices.rst:109

@@ -262,8 +262,10 @@ in. The choice sets the contact's :guilabel:`Company Type`, and the address form
 company name and tax ID fields are only required for companies.
 
 A Hungarian tax number rule is available for the checkout when the Hungarian localization is
-installed together with the add-on for the Hungarian tax number of the webshop. The add-on is not
-installed automatically. The rule applies when the website belongs to a Hungarian company, the customer selects
+installed together with the add-on for the Hungarian tax number of the webshop. The add-on is
+installed automatically when the eCommerce and the Hungarian localization are installed. On an
+older database where both were installed earlier, the add-on may be missing: install the
+*Hungary - Webshop Partner Tax Number* app from the :guilabel:`Apps` menu. The rule applies when the website belongs to a Hungarian company, the customer selects
 :guilabel:`Hungary` as the :guilabel:`Country`, and fills in a company name on the billing address.
 The international
 :guilabel:`VAT` field is then replaced by the :guilabel:`Tax Number` field, which is required:
@@ -295,7 +297,9 @@ that billing address, while the order customer remains the logged-in contact.
 
 When the visitor fills in a company name, the *Website Sale Company* module
 (`website_sale_company`) automatically creates the company contact and links the ordering person to
-it as a child contact, so that the order is placed on behalf of the company.
+it as a child contact, so that the order is placed on behalf of the company. It is installed
+automatically with the eCommerce; on an older database where the eCommerce was installed earlier,
+the module may be missing: install the *Website Sale Company* app from the :guilabel:`Apps` menu.
 
 .. _ecommerce/checkout/order-signature:
 

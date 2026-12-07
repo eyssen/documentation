@@ -59,6 +59,12 @@ with other Odoo apps to expand your website's functionality.
 
       Let visitors book an appointment on the website and pay for it online.
 
+   .. card:: Online table booking
+      :target: website/table_booking
+
+      Let guests book a table at your restaurants on the website, or with a widget on another
+      website.
+
 .. note::
    :doc:`Map your own domain name <website/configuration/domain_names>` to the database so that
    visitors can access the website with an address such as `www.example.com`.
@@ -77,3 +83,4 @@ with other Odoo apps to expand your website's functionality.
    website/mail_groups
    website/store_locator
    website/appointments
+   website/table_booking

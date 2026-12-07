@@ -7,7 +7,8 @@ The :guilabel:`eYssen Hungarian Asset Localization` (`eyssen_l10n_hu_asset`) mod
 Hungarian practice:
 
 - rate-based linear depreciation according to the Accounting Act (*Szt.*), prorated by days from the
-  activation date, and a :guilabel:`Lump Sum Depreciation` method;
+  activation date, a :guilabel:`Lump Sum Depreciation` method and a :guilabel:`Performance
+  Proportional` method (*teljesítményarányos értékcsökkenés*);
 - an informative depreciation board according to the Corporate Tax Act (*Tao.*), kept in parallel
   and never posted;
 - an activation (commissioning) date with a draft activation journal entry;
@@ -21,7 +22,7 @@ only) and :guilabel:`Asset Analysis`. The standard asset menus remain available.
 
 .. note::
    The Hungarian calculation applies to purchase-type assets whose :guilabel:`Computation Method` is
-   :guilabel:`Lump Sum Depreciation`, or :guilabel:`Linear` with :guilabel:`Time Method Based On` set
+   :guilabel:`Lump Sum Depreciation` or :guilabel:`Performance Proportional`, or :guilabel:`Linear` with :guilabel:`Time Method Based On` set
    to :guilabel:`Number of Entries`, a depreciation rate greater than zero and a period length of 1,
    3, 6 or 12 months. Every other asset (degressive, ending-date based, or linear with a zero rate)
    keeps the standard behavior described in :doc:`../../accounting/vendor_bills/assets`.
@@ -37,7 +38,9 @@ fields:
 - :guilabel:`Depreciation Rate (Corporate Tax Act)`: the yearly rate of the tax depreciation board
   (20% is used if it is empty);
 - :guilabel:`Computation Method` gains the :guilabel:`Lump Sum Depreciation` option: the whole value
-  is written off in one entry on the activation date (for example, for low-value assets);
+  is written off in one entry on the activation date (for example, for low-value assets), and the
+  :guilabel:`Performance Proportional` option (purchase-type categories only, see
+  :ref:`localizations/hungary/assets/performance`);
 - :guilabel:`Acquisition Account`: the construction-in-progress account (*beruházások*, e.g., `161`)
   credited by the activation entry. It is required to confirm an asset;
 - :guilabel:`Disposal Expense Account`: the expense account (e.g., `86…`) that receives the net book
@@ -94,6 +97,60 @@ How the boards are computed
   board and is never posted.
 - The :guilabel:`Opening Depreciated Amount` reduces the residual value on both boards; lines that
   are fully covered by it are not generated.
+
+.. _localizations/hungary/assets/performance:
+
+Performance-proportional depreciation
+-------------------------------------
+
+With the :guilabel:`Performance Proportional` computation method, the depreciation of a period
+follows the output of the asset (machine hours, kilometers, pieces, etc.) instead of the time. The
+method is available for purchase-type assets of companies using the Hungarian calculation.
+
+On the asset, in the :guilabel:`Depreciation Information` tab:
+
+- :guilabel:`Expected Total Performance`: the total output the asset is expected to deliver over
+  its useful life (required, greater than zero);
+- :guilabel:`Performance Unit`: the unit of measure of the expected total and of the performance
+  entered on the depreciation lines;
+- :guilabel:`Number of Depreciations` and :guilabel:`Number of Months in a Period`: the planned
+  number and length of the periods. The depreciation rate, the time method and the prorata option
+  are hidden: the periods are counted by number of entries.
+
+The expected total performance and its unit can only be changed while the asset is in draft.
+
+The depreciation board has a :guilabel:`Performance` column, editable on the lines that are not
+linked to a journal entry yet:
+
+- The amount of a line is (gross value − salvage value) × performance of the period / expected
+  total performance, rounded to whole currency units.
+- Until the performance of a period is entered, the line is an **estimate** (displayed in gray):
+  whatever the entered lines leave of the residual value is spread evenly over the estimated lines,
+  and the last one takes the rounding difference, so the board always ends at zero. If the
+  residual value is not used up when no estimated period is left, a period is added.
+- Entering the performance of a period recomputes the remaining unposted lines. The entered values
+  are kept by every recomputation (the optional :guilabel:`Performance Entered` column shows them).
+- The performance of a line linked to a journal entry cannot be changed, and a performance cannot
+  be negative.
+
+.. example::
+   A machine of 10,000,000 HUF without salvage value is expected to work 20,000 hours, with yearly
+   periods and 5 planned periods. If it works 3,000 hours in the first year, the first line is
+   10,000,000 × 3,000 / 20,000 = 1,500,000 HUF, and the 8,500,000 HUF left are spread as an
+   estimate of 2,125,000 HUF over each of the four remaining years until their performance is
+   entered.
+
+When such an asset is disposed of, the catch-up line depreciates the performance **entered** on
+the unposted lines up to the period that contains the disposal date; estimated lines and later
+periods are dropped.
+
+.. screenshot:: finance-fl-hungary-asset-performance
+   :menu: Accounting ‣ Fixed Assets ‣ Assets ‣ (asset with the Performance Proportional method)
+   :shows: Asset form with "Computation Method" = Performance Proportional, "Expected Total Performance" 20,000 and "Performance Unit" Hours, and the depreciation board with the "Performance" column: the first line entered (3,000), the following lines estimated (in gray).
+   :highlight: The "Performance" column of the depreciation board (red frame).
+   :data: Asset "CNC machine", gross value 10,000,000 HUF, yearly periods, 5 depreciations, activated on 1 January 2026.
+   :module: eyssen_l10n_hu_asset
+   :notes: English UI, light theme, 1440px width.
 
 Confirm and depreciate
 ----------------------

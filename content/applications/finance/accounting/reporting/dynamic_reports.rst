@@ -116,6 +116,18 @@ comparison columns and the folding state:
 - :guilabel:`XLSX` produces a spreadsheet;
 - :guilabel:`PDF` produces a printable document.
 
+.. _accounting/dynamic-reports/statements:
+
+Financial statements
+====================
+
+Financial statements, such as the :doc:`Hungarian balance sheet and profit and loss account
+<../../fiscal_localizations/hungary/financial_statements>`, are dynamic reports built from lines and
+formulas that accountants can adapt. They add their own filters (:guilabel:`With Closing Entries`,
+:guilabel:`Amounts In`, :guilabel:`Corrections of Previous Years`) and display warnings above the
+lines when a control fails or an account with a balance is not covered by any line. See
+:doc:`financial_statement_definitions`.
+
 .. seealso::
    - :doc:`pdf_reports`
    - :doc:`../reporting`

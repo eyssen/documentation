@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:25+0100\n"
+"POT-Creation-Date: 2026-12-07 12:50+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -109,7 +109,7 @@ msgstr ""
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_slips.rst:153
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_status_and_dates.rst:222
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/ekaer.rst:25
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:209
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:253
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:190
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:21
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:51
@@ -126,7 +126,7 @@ msgstr ""
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:377
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/invoicing.rst:17
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/labels.rst:13
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:375
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:402
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/multipack.rst:11
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:13
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/third_party_shipper.rst:49
@@ -4617,12 +4617,12 @@ msgstr ""
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_payment.rst:211
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_slips.rst:178
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_status_and_dates.rst:242
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:227
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:272
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:211
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/custom.rst:180
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:309
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:433
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:403
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:430
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/consignment.rst:302
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/locations_and_picking.rst:198
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/multi_warehouse.rst:404
@@ -4664,12 +4664,12 @@ msgstr ""
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_payment.rst:226
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_slips.rst:199
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_status_and_dates.rst:341
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:246
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:291
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:231
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/custom.rst:196
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:328
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:462
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:418
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:445
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/consignment.rst:326
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/locations_and_picking.rst:226
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/multi_warehouse.rst:446
@@ -11493,68 +11493,96 @@ msgstr ""
 msgid "Only users in the **Invoicing/Accounting Manager** group (``account.group_account_manager``) are allowed to set or clear this flag; anyone else attempting to edit it gets a permission error."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:211
-msgid "The feature requires no dedicated settings screen — it activates automatically once the modules described below are installed on top of ``sale_stock`` and/or ``purchase``. It does rely on a couple of fields owned by other eYssen modules:"
-msgstr ""
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:215
-msgid "with the Hungarian localization, the customer's :guilabel:`Aggregate Invoice Agreement` checkbox must be enabled on :menuselection:`Contacts` before that customer's transfers with different fulfillment dates can be combined onto one invoice;"
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:209
+msgid "Delivery notes on the printed invoice"
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:218
-msgid "the receipt's own partner document reference (``eyssen_stock_deliveryslip``), when filled in, is appended to the :guilabel:`Delivery Note` label shown on invoice lines."
+msgid "The :guilabel:`Delivery Note` column of the invoice lines can also be printed. Go to :menuselection:`Invoicing --> Configuration --> Settings`, and in the :guilabel:`Customer Invoices` block enable :guilabel:`Display Delivery Notes on Invoices` (*Show the delivery note numbers on each invoice line*). The setting is per company. The printed invoice then shows, under the description of each invoice line that has a delivery note, the text :guilabel:`Delivery Note:` followed by the delivery note number(s) in a smaller font. Lines without a delivery note are printed as usual."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:222
-msgid "Only the **Invoicing/Accounting Manager** group can toggle :guilabel:`No need to invoice` on a transfer; no separate access right needs to be granted for the rest of the feature beyond the normal Inventory and Invoicing access groups."
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:226
+msgid "Blocking the invoicing of undelivered quantities"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:229
-msgid "Validate a delivery or a receipt as usual so it reaches the **Done** state."
-msgstr ""
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:230
-msgid "From the transfer's list view or form, check its :guilabel:`Invoice Status`. If it is :guilabel:`Not invoiced` or :guilabel:`To Invoice`, click :guilabel:`Invoicing` (on the form) or select several same-partner transfers and run the bulk action from the list."
-msgstr ""
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:233
-msgid "Review the draft invoice/bill Odoo opens: it is already filled with one line per unbilled stock move, complete with product, quantity, price and delivery-note reference. Adjust and post it as any other invoice."
-msgstr ""
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:236
-msgid "To add more transfers to an invoice that already exists (for example a partially loaded draft, or an invoice created manually), open it, click :guilabel:`Add Products from Delivery Notes`, select the additional transfers in the wizard and click :guilabel:`Loading Items`."
-msgstr ""
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:239
-msgid "From either side of the link, use the smart buttons to navigate: :guilabel:`Invoices` on a transfer to see what it was billed on, or :guilabel:`Pickings` on an invoice/bill to see which transfers it covers."
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:235
+msgid "On the :guilabel:`Accounting` tab of a product, the :guilabel:`Prevent Invoicing of Undelivered Quantity` toggle stops customer invoices from running ahead of the warehouse: when a customer invoice is posted, and one of its lines for such a product belongs to a sales order line, the quantity invoiced on that sales order line must not exceed the quantity delivered. The quantity invoiced counts all posted customer invoices of the sales order line minus its posted credit notes, converted to the unit of measure of the sales order line."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:242
-msgid "If a transfer should never be invoiced, open it, go to :guilabel:`Other Info`, tick :guilabel:`No need to invoice` and fill in the :guilabel:`Reason`."
+msgid "If the limit is exceeded, posting is refused with the message *The following products cannot be invoiced above their delivered quantity:*, followed by one line per product with the sales order, the invoiced quantity and the delivered quantity. Deliver the goods first (or reduce the invoiced quantity) and post the invoice again."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:248
+msgid "Credit notes are never blocked. Invoice lines that are not linked to a sales order line, and down payment lines, are not checked, because there is no delivered quantity to compare them with."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:255
+msgid "The feature has no dedicated settings screen of its own, apart from the printing of delivery notes on invoices and the per-product blocking described above. It activates automatically once the modules described below are installed on top of ``sale_stock`` and/or ``purchase``. It does rely on a couple of fields owned by other eYssen modules:"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:260
+msgid "with the Hungarian localization, the customer's :guilabel:`Aggregate Invoice Agreement` checkbox must be enabled on :menuselection:`Contacts` before that customer's transfers with different fulfillment dates can be combined onto one invoice;"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:263
+msgid "the receipt's own partner document reference (``eyssen_stock_deliveryslip``), when filled in, is appended to the :guilabel:`Delivery Note` label shown on invoice lines."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:267
+msgid "Only the **Invoicing/Accounting Manager** group can toggle :guilabel:`No need to invoice` on a transfer; no separate access right needs to be granted for the rest of the feature beyond the normal Inventory and Invoicing access groups."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:274
+msgid "Validate a delivery or a receipt as usual so it reaches the **Done** state."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:275
+msgid "From the transfer's list view or form, check its :guilabel:`Invoice Status`. If it is :guilabel:`Not invoiced` or :guilabel:`To Invoice`, click :guilabel:`Invoicing` (on the form) or select several same-partner transfers and run the bulk action from the list."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:278
+msgid "Review the draft invoice/bill Odoo opens: it is already filled with one line per unbilled stock move, complete with product, quantity, price and delivery-note reference. Adjust and post it as any other invoice."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:281
+msgid "To add more transfers to an invoice that already exists (for example a partially loaded draft, or an invoice created manually), open it, click :guilabel:`Add Products from Delivery Notes`, select the additional transfers in the wizard and click :guilabel:`Loading Items`."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:284
+msgid "From either side of the link, use the smart buttons to navigate: :guilabel:`Invoices` on a transfer to see what it was billed on, or :guilabel:`Pickings` on an invoice/bill to see which transfers it covers."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:287
+msgid "If a transfer should never be invoiced, open it, go to :guilabel:`Other Info`, tick :guilabel:`No need to invoice` and fill in the :guilabel:`Reason`."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:293
 msgid "The feature is delivered by the following modules:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:250
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:295
 msgid "``eyssen_stock_picking_invoice`` — the :guilabel:`Invoicing` button and bulk action on transfers, the transfer :guilabel:`Invoice Status`/:guilabel:`No need to invoice` fields, the :guilabel:`Add Products from Delivery Notes` wizard, and the :guilabel:`Delivery Note` / fully-delivered columns on invoice lines."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:254
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:299
 msgid "``eyssen_stock_picking_invoice_link`` — the underlying many-to-many link between stock moves and invoice lines, the :guilabel:`Invoices`/:guilabel:`Pickings` smart buttons, the protection against editing an already-invoiced move, the automatic linking when invoicing from a sale order, and correct re-linking when a credit note is created (fork of the OCA ``stock_picking_invoice_link`` module)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:259
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:304
 msgid "``eyssen_purchase_stock_picking_invoice_link`` — extends the same link to purchase orders and vendor bills, including the retroactive link for goods invoiced before receipt (fork of the OCA ``purchase_stock_picking_invoice_link`` module)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:262
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:307
 msgid "``account_invoice_line_toolbar`` — the toolbar above the invoice lines that holds the :guilabel:`Add Products from Delivery Notes` button; installed automatically."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:264
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:309
 msgid "``eyssen_stock_picking_invoice_l10n_hu`` — the Hungarian rules (aggregate invoice agreement, fulfillment date of the invoice lines, unchanged dates of aggregate and corrective invoices); installed automatically when the Hungarian localization is installed."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:314
+msgid ":ref:`accounting/invoice-from-delivery/options`"
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/payment_gated_delivery.rst:3
@@ -14386,7 +14414,7 @@ msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:233
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:232
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:290
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:317
 msgid "Shipping labels"
 msgstr ""
 
@@ -14420,7 +14448,7 @@ msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:261
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:262
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:323
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:350
 msgid "Tracking and statuses"
 msgstr ""
 
@@ -14749,7 +14777,7 @@ msgid "Tracking is synchronised automatically by two scheduled actions that run 
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:276
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:343
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:370
 msgid "Two automations build on the state catalogue:"
 msgstr ""
 
@@ -15355,7 +15383,7 @@ msgid "The type of the point the customer picks is stored on the sales order tog
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:119
-msgid "The :guilabel:`Create Delivery Address for PS` option (off by default, parcel-point carriers only) makes the webshop create a separate delivery address under the customer for the chosen parcel point and set it as the order's shipping address. The same happens when staff pick the point with the :guilabel:`Select on map` button in the back office, so the label carries the point's street address. When the customer later switches to another delivery method, or picks another point, the shipping address reverts to the customer and the previous parcel-point address is archived rather than deleted, so posted documents keep their address; archived points are never proposed as the default delivery address of the next quotation."
+msgid "The :guilabel:`Create Delivery Address for PS` option (off by default, parcel-point carriers only) makes the webshop create a separate delivery address under the customer for the chosen parcel point and set it as the order's shipping address. The same happens when staff pick the point with the :guilabel:`Select on map` or :guilabel:`Search` button in the back office, so the label carries the point's street address. When the customer later switches to another delivery method, or picks another point, the shipping address reverts to the customer and the previous parcel-point address is archived rather than deleted, so posted documents keep their address; archived points are never proposed as the default delivery address of the next quotation."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:131
@@ -15435,7 +15463,7 @@ msgid "An order that already stores a chosen point keeps working even if that po
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:211
-msgid "Right after installation the catalog is empty until the scheduled action first runs, so the searchable list of the website has nothing to show until then. The selector of the back office does not depend on the catalog: it always asks Magyar Posta (see :ref:`below <inventory/shipping_receiving/mpl-backend-search>`)."
+msgid "Right after installation the catalog is empty until the scheduled action first runs, so the searchable list of the website has nothing to show until then. The search of the back office does not depend on the catalog: it always asks Magyar Posta (see :ref:`below <inventory/shipping_receiving/mpl-backend-search>`)."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:217
@@ -15511,170 +15539,194 @@ msgid "To enable the map mode, go to :menuselection:`Website --> Configuration -
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:254
-msgid "Back-office users can pick or change the point without the webshop: the sales order and the transfer both show an :guilabel:`MPL parcel point` field with a :guilabel:`Select on map` button that opens the :guilabel:`Select MPL parcel point` dialog. The field locks once the shipment has been registered with MPL or the order is done or cancelled."
+msgid "Back-office users can pick or change the point without the webshop: the sales order and the transfer both show an :guilabel:`MPL parcel point` field with two buttons next to it:"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:257
+msgid ":guilabel:`Select on map` opens Magyar Posta's *PostaPont* map in a full-screen :guilabel:`Select MPL parcel point` dialog (see :ref:`below <inventory/shipping_receiving/mpl-backend-map>`);"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:259
+msgid ":guilabel:`Search` opens the same dialog with a search by ZIP code or city (see :ref:`below <inventory/shipping_receiving/mpl-backend-search>`)."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:262
-msgid "Searching for a parcel point in the back office"
+msgid "The field and both buttons lock once the shipment has been registered with MPL or the order is done or cancelled. On the transfer the buttons are shown only when the transfer comes from a sales order."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:264
-msgid "The :guilabel:`Select MPL parcel point` dialog has the :guilabel:`Parcel locker`, :guilabel:`Post office hold` and :guilabel:`PostaPont` filters above a search box. All three types are selected; click one to leave it out (at least one stays selected)."
-msgstr ""
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:268
-msgid "The box starts empty and the list shows *Type a ZIP or a city.* Type one of these:"
-msgstr ""
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:270
-msgid "a **ZIP code** of exactly four digits, for example `1051`;"
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:269
+msgid "Choosing a parcel point on the map in the back office"
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:271
-msgid "the **name of a city** of at least three characters, written in full, for example `Szeged`."
+msgid "The :guilabel:`Select on map` button shows the same *PostaPont* map as the webshop in map mode, so it works only when a :guilabel:`Google Maps API Key` is set in the :guilabel:`MPL` block of the website settings. Sales users do not need access to the website settings: the key of the website of the current company is used, or, if that company has none, the key of any other website that has one. Without a key a warning says that the map needs a Google Maps API key in the website settings and that searching by ZIP or city still works, and the dialog closes."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:273
-msgid "Every search asks Magyar Posta, using the credentials of a configured MPL shipping method, and the list shows only that answer: the points with that ZIP code, or the points of the city with exactly that name, sorted by city and name. Each line gives the name of the point, its ZIP code, city and address, and its type. Fifty points are listed at a time; click :guilabel:`Load more…` for the next ones. Under the list, the count shows how many points are listed out of how many were found. Changing a type filter searches again."
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:278
+msgid "Click a point on the map to select it. The point is saved on the order (the transfer uses the order it comes from), the :guilabel:`MPL parcel point` field shows it, a confirmation is displayed, and the page reloads. If :guilabel:`Create Delivery Address for PS` is on, the delivery address of the order is set to the point as described above. The type of the point is taken from the group the map reports for it: a parcel locker becomes *Csomagautomata*, a post office *Postán maradó*, and anything else *PostaPont*. The ZIP code stored is the street ZIP code of the point, not the PO-box code. If the map cannot be loaded, an error notification is shown."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:280
-msgid "Anything else finds nothing and the list shows *No parcel points match the search.* This is the case for a number that is not four digits long, a city of one or two characters, and a part of a city name. A search by street address or by the name of a point is not possible. If Magyar Posta cannot be reached or refuses the request, the message it sent is shown in the list and as a notification."
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:289
+msgid "Searching for a parcel point in the back office"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:286
-msgid "Click a point to select it. The dialog closes and the point is stored on the order or on the transfer."
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:291
+msgid "The :guilabel:`Select MPL parcel point` dialog has the :guilabel:`Parcel locker`, :guilabel:`Post office hold` and :guilabel:`PostaPont` filters above a search box. All three types are selected; click one to leave it out (at least one stays selected)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:292
-msgid "Labels are generated in **A6 PDF** format, ready for label printers:"
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:295
+msgid "The box starts empty and the list shows *Type a ZIP or a city.* Type one of these:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:294
-msgid "With the :guilabel:`Integration Level` set to :guilabel:`Get Rate and Create Shipment`, validating the delivery order registers the shipment with MPL automatically."
-msgstr ""
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:296
-msgid "The :guilabel:`Print MPL Label` button on the transfer creates the shipment manually at any time; it disappears once a label exists."
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:297
+msgid "a **ZIP code** of exactly four digits, for example `1051`;"
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:298
-msgid "On success, the transfer stores the :guilabel:`MPL parcel ID`, the :guilabel:`MPL parcel number` (when the shipment is registered by validating the transfer, the number is also copied to the standard tracking reference; the manual :guilabel:`Print MPL Label` button fills only the MPL fields) and the downloadable :guilabel:`MPL label`, and the label PDF is attached to the transfer's chatter together with the tracking number."
+msgid "the **name of a city** of at least three characters, written in full, for example `Szeged`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:304
-msgid "When the products are packed into several packages, one parcel is registered per package, and each package's shipping weight is transmitted individually (weights are sent in grams, with a minimum of 100 g and a default of 1 kg when no weight is set). When MPL returns per-package tracking numbers, each package record stores its own number so parcels can be followed one by one; otherwise, the packages share the shipment's tracking number."
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:300
+msgid "Every search asks Magyar Posta, using the credentials of a configured MPL shipping method, and the list shows only that answer: the points with that ZIP code, or the points of the city with exactly that name, sorted by city and name. Each line gives the name of the point, its ZIP code, city and address, and its type. Fifty points are listed at a time; click :guilabel:`Load more…` for the next ones. Under the list, the count shows how many points are listed out of how many were found. Changing a type filter searches again."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:311
-msgid ":guilabel:`Print MPL Label` is not a reprint button. Pressing it clears the stored parcel data and registers a **new** shipment with MPL. For this reason it is hidden once a label exists; re-registering a shipment is only offered to users with developer mode enabled. To reprint an existing label, download the stored :guilabel:`MPL label` file or the chatter attachment instead."
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:307
+msgid "Anything else finds nothing and the list shows *No parcel points match the search.* This is the case for a number that is not four digits long, a city of one or two characters, and a part of a city name. A search by street address or by the name of a point is not possible. If Magyar Posta cannot be reached or refuses the request, the message it sent is shown in the list and as a notification."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:318
-msgid "The sender address transmitted to MPL is always the **company address**, not the warehouse address. Merchants shipping from several warehouses appear towards MPL under the company's registered address."
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:313
+msgid "Click a point to select it. The dialog closes and the point is stored on the order or on the transfer."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:319
+msgid "Labels are generated in **A6 PDF** format, ready for label printers:"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:321
+msgid "With the :guilabel:`Integration Level` set to :guilabel:`Get Rate and Create Shipment`, validating the delivery order registers the shipment with MPL automatically."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:323
+msgid "The :guilabel:`Print MPL Label` button on the transfer creates the shipment manually at any time; it disappears once a label exists."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:325
-msgid "The module ships MPL's tracking-event catalogue — 46 states across the pickup, processing, transport and delivery phases — as editable records under :menuselection:`Inventory app --> Configuration --> MPL Delivery States`, each with a :guilabel:`State Code`, :guilabel:`State Category`, :guilabel:`MPL State Name` and a :guilabel:`Delivered State` checkbox."
+msgid "On success, the transfer stores the :guilabel:`MPL parcel ID`, the :guilabel:`MPL parcel number` (when the shipment is registered by validating the transfer, the number is also copied to the standard tracking reference; the manual :guilabel:`Print MPL Label` button fills only the MPL fields) and the downloadable :guilabel:`MPL label`, and the label PDF is attached to the transfer's chatter together with the tracking number."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:331
-msgid "Statuses are refreshed automatically by two scheduled actions, each running every three hours:"
+msgid "When the products are packed into several packages, one parcel is registered per package, and each package's shipping weight is transmitted individually (weights are sent in grams, with a minimum of 100 g and a default of 1 kg when no weight is set). When MPL returns per-package tracking numbers, each package record stores its own number so parcels can be followed one by one; otherwise, the packages share the shipment's tracking number."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:333
-msgid ":guilabel:`Picking: Update MPL tracking information` polls every transfer that has an MPL parcel number and is not yet done or cancelled;"
-msgstr ""
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:335
-msgid ":guilabel:`Package: Update MPL tracking information` polls individual packages, up to 50 per run, spacing repeat checks of the same package by the configured :guilabel:`Tracking Check Interval` (default: 60 minutes)."
-msgstr ""
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:339
-msgid "The latest state, its code and its timestamp are shown on the transfer (:guilabel:`Parcel state`, :guilabel:`Parcel state code`, :guilabel:`Parcel state date`) and on each package; the transfer also has an :guilabel:`Update MPL Status` button for an on-demand refresh."
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:338
+msgid ":guilabel:`Print MPL Label` is not a reprint button. Pressing it clears the stored parcel data and registers a **new** shipment with MPL. For this reason it is hidden once a label exists; re-registering a shipment is only offered to users with developer mode enabled. To reprint an existing label, download the stored :guilabel:`MPL label` file or the chatter attachment instead."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:345
-msgid "**Delivered date**: when a tracking event maps to a state whose :guilabel:`Delivered State` box is checked, the date the customer actually received the goods is stamped on the transfer (the actual customer receipt date), using the delivery timestamp reported by MPL. This feeds the order-level delivery progress described in :doc:`../delivery_status_and_dates`."
+msgid "The sender address transmitted to MPL is always the **company address**, not the warehouse address. Merchants shipping from several warehouses appear towards MPL under the company's registered address."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:349
-msgid "**Auto-validation**: on the operation type (:menuselection:`Inventory app --> Configuration --> Operations Types`), the :guilabel:`Validation on MPL Delivery` group offers :guilabel:`Validate Picking on Delivery` together with a :guilabel:`Validate on MPL States` list. Once *every* package of a transfer reaches one of the selected states, the transfer is validated automatically. This enables a deferred-validation flow: leave the delivery order open after printing the label, let the scheduled actions follow the parcel, and have Odoo close the transfer when MPL reports delivery."
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:352
+msgid "The module ships MPL's tracking-event catalogue — 46 states across the pickup, processing, transport and delivery phases — as editable records under :menuselection:`Inventory app --> Configuration --> MPL Delivery States`, each with a :guilabel:`State Code`, :guilabel:`State Category`, :guilabel:`MPL State Name` and a :guilabel:`Delivered State` checkbox."
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:358
+msgid "Statuses are refreshed automatically by two scheduled actions, each running every three hours:"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:360
+msgid ":guilabel:`Picking: Update MPL tracking information` polls every transfer that has an MPL parcel number and is not yet done or cancelled;"
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:362
+msgid ":guilabel:`Package: Update MPL tracking information` polls individual packages, up to 50 per run, spacing repeat checks of the same package by the configured :guilabel:`Tracking Check Interval` (default: 60 minutes)."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:366
+msgid "The latest state, its code and its timestamp are shown on the transfer (:guilabel:`Parcel state`, :guilabel:`Parcel state code`, :guilabel:`Parcel state date`) and on each package; the transfer also has an :guilabel:`Update MPL Status` button for an on-demand refresh."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:372
+msgid "**Delivered date**: when a tracking event maps to a state whose :guilabel:`Delivered State` box is checked, the date the customer actually received the goods is stamped on the transfer (the actual customer receipt date), using the delivery timestamp reported by MPL. This feeds the order-level delivery progress described in :doc:`../delivery_status_and_dates`."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:376
+msgid "**Auto-validation**: on the operation type (:menuselection:`Inventory app --> Configuration --> Operations Types`), the :guilabel:`Validation on MPL Delivery` group offers :guilabel:`Validate Picking on Delivery` together with a :guilabel:`Validate on MPL States` list. Once *every* package of a transfer reaches one of the selected states, the transfer is validated automatically. This enables a deferred-validation flow: leave the delivery order open after printing the label, let the scheduled actions follow the parcel, and have Odoo close the transfer when MPL reports delivery."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:385
 msgid "When using the deferred-validation flow, set the shipping method's :guilabel:`Integration Level` to :guilabel:`Get Rate` (or untick :guilabel:`Generate Shipping Labels` on the operation type). With :guilabel:`Get Rate and Create Shipment`, the automatic validation registers the shipment with MPL a *second* time, because the :guilabel:`Print MPL Label` button does not fill the standard tracking reference that suppresses the validation-time registration."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:365
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:392
 msgid "None of the 46 shipped states is pre-flagged as delivered. Tick :guilabel:`Delivered State` on the terminal *Kézbesített* (delivered) rows after installation — otherwise neither the delivered-date stamping nor a delivery-based auto-validation setup has any effect."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:370
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:397
 msgid "The transfer-level scheduled action deliberately skips transfers that are already done. If deliveries are validated immediately at shipping time, tracking keeps refreshing only through the package-level action and the manual :guilabel:`Update MPL Status` button."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:377
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:404
 msgid "Checklist to take MPL live:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:379
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:406
 msgid "Install ``eyssen_delivery_mpl``."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:380
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:407
 msgid "On each MPL shipping method (:menuselection:`Inventory app --> Configuration --> Delivery Methods`), fill in the :guilabel:`MPL Configuration` tab: credentials for the chosen :guilabel:`Environment`, :guilabel:`Accounting Code (Vevőkód)`, :guilabel:`Agreement Number (Megállapodásszám)` and — for COD — the :guilabel:`COD Bank Account`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:384
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:411
 msgid "Choose the :guilabel:`Delivery type` per method, set up the :guilabel:`Pricing` tab, and publish the methods on the website."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:386
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:413
 msgid "Enable and publish the :guilabel:`MPL COD, with credit card at parcelshop or at delivery` payment provider, and review each carrier's enabled payment providers (see :doc:`../delivery_payment`)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:389
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:416
 msgid "In :menuselection:`Website --> Configuration --> Settings`, :guilabel:`MPL` block: optionally set a :guilabel:`Google Maps API Key` for the map selector, and adjust the :guilabel:`Tracking Check Interval` if needed."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:392
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:419
 msgid "Under :menuselection:`Inventory app --> Configuration --> MPL Delivery States`, tick :guilabel:`Delivered State` on the delivered rows."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:394
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:421
 msgid "Optionally configure auto-validation on the outgoing operation type (:guilabel:`Validate Picking on Delivery` + :guilabel:`Validate on MPL States`)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:396
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:423
 msgid "Set the sales price of the :guilabel:`Handling service` product (``0`` disables the checkout surcharge)."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:398
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:425
 msgid "Let the daily :guilabel:`MPL: Sync Delivery Places` scheduled action populate the parcel-point catalog that the website list uses, or run the scheduled action by hand. The back-office selector needs no catalog: it searches by ZIP code or city."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:405
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:432
 msgid "A customer checks out on the website and picks an MPL shipping method. For a parcel-point method, the selector opens and the customer chooses a Csomagautomata, Postán maradó or PostaPont location; the checkout is blocked until a point is selected."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:408
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:435
 msgid "The customer pays — with the *MPL COD* method, or any other provider enabled for the carrier — and the chosen parcel point is stored on the sales order."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:410
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:437
 msgid "The warehouse processes the delivery order. Validating it (or pressing :guilabel:`Print MPL Label`) registers the shipment with MPL, computes the COD amount when applicable, and attaches the A6 PDF label — with per-package tracking numbers when MPL provides them."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:413
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:440
 msgid "The scheduled actions follow the parcel through MPL's tracking states. When a state flagged as :guilabel:`Delivered State` is reached, the customer receipt date is stamped, and — if configured on the operation type — the transfer is validated automatically."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:420
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:447
 msgid "``eyssen_delivery_mpl`` — the MPL carrier connector: the *MPL* shipping method type with home delivery and parcel-point flavours, the parcel-point catalog and selectors, A6 PDF label generation, tracking synchronization with auto-validation, and the *MPL COD* payment provider."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:424
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/mpl.rst:451
 msgid "The COD amount computation, the per-carrier payment filtering and the delivery-status fields the connector plugs into are shared building blocks documented in :doc:`../cash_on_delivery`, :doc:`../delivery_payment` and :doc:`../delivery_status_and_dates`."
 msgstr ""
 

@@ -9,7 +9,8 @@ invoiced quantities of each transfer.
 .. note::
    The module installs the delivery note modules it relies on (e.g., `eyssen_stock_deliveryslip`,
    `eyssen_stock_priced_delivery_note`) and the toolbar above the invoice lines
-   (`account_invoice_line_toolbar`). It does not require the Hungarian localization. When the
+   (`account_invoice_line_toolbar`), as well as the *Sales* and *Inventory* apps. It does not
+   require the Hungarian localization. When the
    Hungarian localization is installed, the *Invoicing from Stock Picking - Hungary* module
    (`eyssen_stock_picking_invoice_l10n_hu`) is installed automatically and adds the :ref:`Hungarian
    rules <accounting/invoice-from-delivery/hungary>` described below.
@@ -97,6 +98,34 @@ line is fully delivered.
    :data: Demo customer with two validated, not invoiced delivery orders.
    :module: eyssen_stock_picking_invoice
    :notes: English UI, light theme, crop to the dialog.
+
+.. _accounting/invoice-from-delivery/options:
+
+Invoicing options
+=================
+
+Delivery notes on the printed invoice
+-------------------------------------
+
+To print the delivery note numbers on the invoices, go to :menuselection:`Accounting -->
+Configuration --> Settings`, enable :guilabel:`Display Delivery Notes on Invoices` in the
+:guilabel:`Customer Invoices` section, and :guilabel:`Save`. The option is set per company. The
+number of the delivery note(s) of each invoice line (and the partner's delivery note number, if
+recorded) is then printed under the description of the line, as *Delivery Note: ...*.
+
+Prevent invoicing undelivered quantities
+----------------------------------------
+
+To make sure a product is never invoiced to a customer before it is delivered, open the product
+form and, in the :guilabel:`Accounting` tab, enable :guilabel:`Prevent Invoicing of Undelivered
+Quantity`.
+
+When a customer invoice is posted, its lines of such products that are linked to a sales order line
+are checked: the quantity invoiced on the sales order line (posted invoices minus posted credit
+notes, in the unit of measure of the sales order) must not exceed its delivered quantity.
+Otherwise, the invoice is not posted and the message *The following products cannot be invoiced
+above their delivered quantity* lists the products with the invoiced and the delivered quantities.
+Credit notes, down payments and invoice lines without a sales order line are not checked.
 
 .. _accounting/invoice-from-delivery/hungary:
 

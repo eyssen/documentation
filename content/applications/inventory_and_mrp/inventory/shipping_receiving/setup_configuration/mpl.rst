@@ -119,8 +119,8 @@ identifier and name, and is transmitted to MPL when the label is created.
 The :guilabel:`Create Delivery Address for PS` option (off by default, parcel-point carriers only)
 makes the webshop create a separate delivery address under the customer for the chosen parcel
 point and set it as the order's shipping address. The same happens when staff pick the point with
-the :guilabel:`Select on map` button in the back office, so the label carries the point's street
-address. When the customer later switches to another delivery method, or picks another point, the
+the :guilabel:`Select on map` or :guilabel:`Search` button in the back office, so the label carries
+the point's street address. When the customer later switches to another delivery method, or picks another point, the
 shipping address reverts to the customer and the previous parcel-point address is archived rather
 than deleted, so posted documents keep their address; archived points are never proposed as the
 default delivery address of the next quotation.
@@ -209,7 +209,7 @@ the catalog — the point's identifier and name are copied onto the order at sel
 
 .. tip::
    Right after installation the catalog is empty until the scheduled action first runs, so the
-   searchable list of the website has nothing to show until then. The selector of the back office
+   searchable list of the website has nothing to show until then. The search of the back office
    does not depend on the catalog: it always asks Magyar Posta (see :ref:`below
    <inventory/shipping_receiving/mpl-backend-search>`).
 
@@ -252,9 +252,36 @@ To enable the map mode, go to :menuselection:`Website --> Configuration --> Sett
 searchable list, which needs no external service beyond the daily catalog synchronization.
 
 Back-office users can pick or change the point without the webshop: the sales order and the
-transfer both show an :guilabel:`MPL parcel point` field with a :guilabel:`Select on map` button
-that opens the :guilabel:`Select MPL parcel point` dialog. The field locks once the shipment has
-been registered with MPL or the order is done or cancelled.
+transfer both show an :guilabel:`MPL parcel point` field with two buttons next to it:
+
+- :guilabel:`Select on map` opens Magyar Posta's *PostaPont* map in a full-screen
+  :guilabel:`Select MPL parcel point` dialog (see :ref:`below <inventory/shipping_receiving/mpl-backend-map>`);
+- :guilabel:`Search` opens the same dialog with a search by ZIP code or city (see :ref:`below
+  <inventory/shipping_receiving/mpl-backend-search>`).
+
+The field and both buttons lock once the shipment has been registered with MPL or the order is done
+or cancelled. On the transfer the buttons are shown only when the transfer comes from a sales
+order.
+
+.. _inventory/shipping_receiving/mpl-backend-map:
+
+Choosing a parcel point on the map in the back office
+-----------------------------------------------------
+
+The :guilabel:`Select on map` button shows the same *PostaPont* map as the webshop in map mode, so
+it works only when a :guilabel:`Google Maps API Key` is set in the :guilabel:`MPL` block of the
+website settings. Sales users do not need access to the website settings: the key of the website of
+the current company is used, or, if that company has none, the key of any other website that has
+one. Without a key a warning says that the map needs a Google Maps API key in the website settings
+and that searching by ZIP or city still works, and the dialog closes.
+
+Click a point on the map to select it. The point is saved on the order (the transfer uses the order
+it comes from), the :guilabel:`MPL parcel point` field shows it, a confirmation is displayed, and
+the page reloads. If :guilabel:`Create Delivery Address for PS` is on, the delivery address of the
+order is set to the point as described above. The type of the point is taken from the group the map
+reports for it: a parcel locker becomes *Csomagautomata*, a post office *Postán maradó*, and
+anything else *PostaPont*. The ZIP code stored is the street ZIP code of the point, not the PO-box
+code. If the map cannot be loaded, an error notification is shown.
 
 .. _inventory/shipping_receiving/mpl-backend-search:
 

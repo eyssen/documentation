@@ -10,7 +10,8 @@ step for paid appointment types.
 .. note::
    This page describes the public booking funnel. The appointment types, their weekly slots,
    providers, durations, questions, approval rules and pricing are configured in the back end; see
-   the Appointments documentation.
+   the Appointments documentation. Restaurant table bookings have their own booking page: see
+   :doc:`table_booking`.
 
 The booking page
 ================

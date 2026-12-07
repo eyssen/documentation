@@ -564,8 +564,11 @@ Extensions of the eCommerce application.
    * - :guilabel:`Company Checkout`
      - `website_sale_company`
      - :doc:`../websites/ecommerce/checkout`
-   * - :guilabel:`Árgép`
-     - `eyssen_website_sale_argep`
+   * - :guilabel:`Argep Feed`
+     - `website_sale_feed_argep`
+     - :doc:`../websites/ecommerce/products`
+   * - :guilabel:`Arukereso Feed`
+     - `website_sale_feed_arukereso`
      - :doc:`../websites/ecommerce/products`
 
 Point of Sale

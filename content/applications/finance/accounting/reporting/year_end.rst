@@ -6,7 +6,9 @@ Year-end closing is vital for maintaining financial accuracy, complying with reg
 informed decisions, and ensuring transparency in reporting.
 
 .. seealso::
-   :doc:`Tax return <tax_returns>`
+   - :doc:`Tax return <tax_returns>`
+   - :doc:`Year-end closing and opening entries for Hungarian companies
+     <../../fiscal_localizations/hungary/year_closing>`
 
 .. _year-end/fiscal-years:
 

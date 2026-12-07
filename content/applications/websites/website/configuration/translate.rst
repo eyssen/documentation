@@ -221,11 +221,18 @@ Which countries are offered, and with which pricelists, is configured on the cou
    :module: website_region_selector
    :notes: English UI, light theme, 1440px width.
 
-At checkout, the delivery address of an anonymous visitor is limited to the delivery countries of
-the selected country (billing addresses are not restricted). A delivery address, a saved address or
-an express checkout (Apple Pay, Google Pay) in another country is refused with the message
-*Delivery to this country is not available for your selected region.* Orders that only contain
-services are not restricted.
+At checkout, the delivery address and the billing address of an anonymous visitor are both limited
+to the delivery countries of the selected country: only those countries are offered in the address
+forms, and only the saved addresses in those countries are listed. A delivery or billing address, a
+saved address or an express checkout (Apple Pay, Google Pay) in another country is refused with the
+message *Delivery to this country is not available for your selected region.* Orders that only
+contain services are not restricted.
+
+Once the cart has a saved delivery address, the visitor cannot switch to a region whose delivery
+countries do not include that address: the region, the pricelist and the cart stay unchanged, and
+the page shows *The shop region was not changed because it does not include your delivery
+address.* This keeps an order that is shipped abroad from being repriced in another region's
+currency.
 
 The visitor has to confirm the dialog: it cannot be closed with the close button, the
 :kbd:`Esc` key or a click outside until a region has been applied with :guilabel:`Apply`. While no

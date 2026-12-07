@@ -8,6 +8,7 @@ Appointments
    :titlesonly:
 
    appointments/create-opps
+   appointments/guest_messages
 
 The **Appointments** app lets customers and colleagues book time with the company: an *appointment
 type* defines who can be booked, when, for how long, and under which conditions, and each booking
@@ -37,6 +38,13 @@ Appointment types
 Go to :menuselection:`Appointments --> Configuration --> Appointment Types` to create a type. Fill
 in the :guilabel:`Name`, a :guilabel:`Description` shown to the customer, the :guilabel:`Location`,
 and the :guilabel:`Time Zone` the slots are published in.
+
+.. note::
+   When :doc:`table booking </applications/sales/point_of_sale/restaurant/table_booking>` is
+   installed, the form also shows the :guilabel:`Scheduling Mode`, which decides how the free slots
+   are computed and the bookings are checked: :guilabel:`Providers` (the allowed providers and the
+   weekly slots described below) or :guilabel:`Restaurant Tables` (the restaurants, set up from the
+   Point of Sale). The restaurants also appear in this list.
 
 Availability
 ------------
@@ -98,6 +106,8 @@ the :guilabel:`Error Message` shown to the customer.
 
 The answers are stored on the booking, in its :guilabel:`Answers` tab.
 
+.. _appointments/notifications:
+
 Notifications
 -------------
 
@@ -110,6 +120,11 @@ booking are kept in the chatter of that booking, so the team can see what the cu
 :guilabel:`Event reminders` send a reminder to the requester a given time before the appointment
 (e.g., `1` :guilabel:`Days`), while :guilabel:`Calendar alarms` are the reminders set on the
 provider's calendar event.
+
+The guests can also receive text messages by SMS and WhatsApp on these events, and WhatsApp guests
+can confirm or cancel with a reply: see :doc:`appointments/guest_messages`.
+
+.. _appointments/waitlist:
 
 Waitlist
 --------

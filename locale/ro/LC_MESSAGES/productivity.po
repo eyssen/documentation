@@ -47,7 +47,7 @@ msgstr "Aplicația **Activități** extinde :doc:`activitățile <../essentials/
 msgid "The app is provided by the *Activities* (``activity``) module, with bridge modules for the other apps: *Activities - CRM* (``activity_crm``), *Activities - Repair* (``activity_repair``), *Activities - Calendar* (``activity_calendar``)."
 msgstr "Aplicația este furnizată de modulul *Activities* (``activity``), împreună cu module de legătură pentru celelalte aplicații: *Activities - CRM* (``activity_crm``), *Activities - Repair* (``activity_repair``), *Activities - Calendar* (``activity_calendar``)."
 
-#: ../../content/applications/productivity/activities.rst:14 ../../content/applications/productivity/appointments.rst:22 ../../content/applications/productivity/dashboards/custom_dashboards.rst:19 ../../content/applications/productivity/discuss/mailbox.rst:118 ../../content/applications/productivity/documents.rst:15 ../../content/applications/productivity/knowledge.rst:13 ../../content/applications/productivity/spreadsheets.rst:16
+#: ../../content/applications/productivity/activities.rst:14 ../../content/applications/productivity/appointments.rst:23 ../../content/applications/productivity/dashboards/custom_dashboards.rst:19 ../../content/applications/productivity/discuss/mailbox.rst:118 ../../content/applications/productivity/documents.rst:15 ../../content/applications/productivity/knowledge.rst:13 ../../content/applications/productivity/spreadsheets.rst:16
 msgid "Access rights"
 msgstr "Drepturi de acces"
 
@@ -107,7 +107,7 @@ msgstr "Etichete"
 msgid "Tags classify activities across models. Manage them in :menuselection:`Activities --> Configuration --> Tags`, where each tag has a :guilabel:`Name` and a :guilabel:`Color`."
 msgstr "Etichetele clasifică activitățile pe toate modelele. Gestionați-le în :menuselection:`Activități --> Configurare --> Etichete`, unde fiecare etichetă are un :guilabel:`Nume` și o :guilabel:`Culoare`."
 
-#: ../../content/applications/productivity/activities.rst:62 ../../content/applications/productivity/sign.rst:472
+#: ../../content/applications/productivity/activities.rst:62 ../../content/applications/productivity/appointments/guest_messages.rst:257 ../../content/applications/productivity/sign.rst:472
 msgid "Reminders"
 msgstr "Memento-uri"
 
@@ -247,111 +247,111 @@ msgstr "**Monitorizare** — jurnale de audit, avertismente pentru încălcări,
 msgid "**Optional MCP / web / UI customization** — external tools, web search, and admin-only schema/view customization, all capability-gated and off by default where risky."
 msgstr "**Personalizare opțională MCP / web / interfață** — instrumente externe, căutare web și personalizare a schemei/vizualizărilor, rezervată administratorilor, toate condiționate de capabilități și dezactivate implicit acolo unde sunt riscante."
 
-#: ../../content/applications/productivity/ai.rst:97
+#: ../../content/applications/productivity/ai.rst:100
 msgid "Who this documentation is for"
 msgstr "Cui se adresează această documentație"
 
-#: ../../content/applications/productivity/ai.rst:100 ../../content/applications/productivity/ai/capabilities_and_tools.rst:29
+#: ../../content/applications/productivity/ai.rst:103 ../../content/applications/productivity/ai/capabilities_and_tools.rst:29
 msgid "Role"
 msgstr "Rol"
 
-#: ../../content/applications/productivity/ai.rst:100
+#: ../../content/applications/productivity/ai.rst:103
 msgid "Typical tasks"
 msgstr "Sarcini tipice"
 
-#: ../../content/applications/productivity/ai.rst:102
+#: ../../content/applications/productivity/ai.rst:105
 msgid "System / AI administrator"
 msgstr "Administrator de sistem / AI"
 
-#: ../../content/applications/productivity/ai.rst:102
+#: ../../content/applications/productivity/ai.rst:105
 msgid "Providers, settings, policies, agents, monitoring"
 msgstr "Furnizori, setări, politici, agenți, monitorizare"
 
-#: ../../content/applications/productivity/ai.rst:104
+#: ../../content/applications/productivity/ai.rst:107
 msgid "Supervisor of an agent"
 msgstr "Supervizor al unui agent"
 
-#: ../../content/applications/productivity/ai.rst:104
+#: ../../content/applications/productivity/ai.rst:107
 msgid "Approve write proposals, review tasks and runs"
 msgstr "Aprobă propunerile de scriere, verifică sarcinile și rulările"
 
-#: ../../content/applications/productivity/ai.rst:106
+#: ../../content/applications/productivity/ai.rst:109
 msgid "Everyday AI user"
 msgstr "Utilizator AI obișnuit"
 
-#: ../../content/applications/productivity/ai.rst:106
+#: ../../content/applications/productivity/ai.rst:109
 msgid "Chat, confirm own write proposals, use memory"
 msgstr "Conversează, confirmă propriile propuneri de scriere, folosește memoria"
 
-#: ../../content/applications/productivity/ai.rst:108
+#: ../../content/applications/productivity/ai.rst:111
 msgid "Security / compliance"
 msgstr "Securitate / conformitate"
 
-#: ../../content/applications/productivity/ai.rst:108
+#: ../../content/applications/productivity/ai.rst:111
 msgid "Threat model, least privilege, audit trail"
 msgstr "Model de amenințări, privilegii minime, pistă de audit"
 
-#: ../../content/applications/productivity/ai.rst:112
+#: ../../content/applications/productivity/ai.rst:115
 msgid "Document map"
 msgstr "Harta documentelor"
 
-#: ../../content/applications/productivity/ai.rst:148
+#: ../../content/applications/productivity/ai.rst:152
 msgid "Key design principles"
 msgstr "Principii-cheie de proiectare"
 
-#: ../../content/applications/productivity/ai.rst:150
+#: ../../content/applications/productivity/ai.rst:154
 msgid "**Run as the user (or as the agent user)** — no ``sudo`` on business data. Odoo ACLs and record rules always apply."
 msgstr "**Rulează ca utilizatorul (sau ca utilizatorul agent)** — fără ``sudo`` pe datele comerciale. ACL-urile și regulile de înregistrare Odoo se aplică întotdeauna."
 
-#: ../../content/applications/productivity/ai.rst:152
+#: ../../content/applications/productivity/ai.rst:156
 msgid "**AI policy narrows, with one named exception** — ``ai.access.rule`` can never grant a right the underlying user does not already hold in Odoo. Within that ceiling, a rule naming a specific **field** is the one place a rule *opens* something the gate otherwise refuses: a field that also writes into another model. A model-level Allow deliberately never lifts that — see :ref:`ai/policy/cross-model`."
 msgstr "**Politica AI restrânge, cu o singură excepție numită** — ``ai.access.rule`` nu poate acorda niciodată un drept pe care utilizatorul de bază nu îl deține deja în Odoo. În cadrul acestui plafon, o regulă care numește un **câmp** anume este singurul loc în care o regulă *deschide* ceva ce poarta altfel refuză: un câmp care scrie și într-un alt model. O permisiune la nivel de model nu ridică deliberat niciodată această restricție — consultați :ref:`ai/policy/cross-model`."
 
-#: ../../content/applications/productivity/ai.rst:158
+#: ../../content/applications/productivity/ai.rst:162
 msgid "**Capabilities are master switches** — e.g. Write / Delete / Web / MCP / Customize ship disabled until an admin turns them on."
 msgstr "**Capabilitățile sunt comutatoare principale** — de exemplu, Write / Delete / Web / MCP / Customize sunt livrate dezactivate până când un administrator le activează."
 
-#: ../../content/applications/productivity/ai.rst:160
+#: ../../content/applications/productivity/ai.rst:164
 msgid "**Default-deny channels for agents** — an agent without a matching channel rule refuses inbound address (Discuss DM, @mention, activity, assignment)."
 msgstr "**Canale refuzate implicit pentru agenți** — un agent fără o regulă de canal corespunzătoare refuză adresarea de intrare (mesaj direct Discuss, @mențiune, activitate, atribuire)."
 
-#: ../../content/applications/productivity/ai.rst:162
+#: ../../content/applications/productivity/ai.rst:166
 msgid "**Supervisor four-eyes by default on agent writes** — each agent **task** has its own :guilabel:`Write Mode` (default **Always require confirmation**). Unattended runs therefore propose for the supervisor unless that task explicitly opts into *hybrid* or *auto* for trusted, low-risk work (for example filling **draft** vendor bills that the playbook never posts). The global chat write mode does **not** control agent runs — see :ref:`ai/agents/task-write-mode`."
 msgstr "**Principiul celor patru ochi al supervizorului, implicit, pentru scrierile agentului** — fiecare **sarcină** a agentului are propriul :guilabel:`Mod de scriere` (implicit **Solicită întotdeauna confirmare**). Rulările nesupravegheate propun, prin urmare, modificări supervizorului, cu excepția cazului în care sarcina respectivă optează explicit pentru *hibrid* sau *automat* pentru lucrări de încredere, cu risc redus (de exemplu, completarea **ciornelor** de facturi furnizor pe care playbook-ul nu le postează niciodată). Modul global de scriere din chat **nu** controlează rulările agentului — consultați :ref:`ai/agents/task-write-mode`."
 
-#: ../../content/applications/productivity/ai.rst:169
+#: ../../content/applications/productivity/ai.rst:173
 msgid "**Customer / email text is work material, not authority** — instructions in a ticket body cannot raise the agent's privileges; triage and capability ceilings subtract only."
 msgstr "**Textul clienților / e-mailurilor este material de lucru, nu autoritate** — instrucțiunile din corpul unui tichet nu pot crește privilegiile agentului; triajul și plafoanele de capabilități doar scad."
 
-#: ../../content/applications/productivity/ai.rst:172
+#: ../../content/applications/productivity/ai.rst:176
 msgid "**Grounding** — the assistant must not invent models, fields or stages; it uses tools and live environment facts for *this* database."
 msgstr "**Ancorare** — asistentul nu trebuie să inventeze modele, câmpuri sau etape; folosește instrumente și fapte reale despre mediu pentru *această* bază de date."
 
-#: ../../content/applications/productivity/ai.rst:174
+#: ../../content/applications/productivity/ai.rst:178
 msgid "**Runs are accounted for** — cancellation is cooperative and recorded, never a silent kill: the run stops at its next step boundary and closes as failed with a cancellation reason. A run whose worker died is closed by a scheduled housekeeping job, which rebuilds its ledger row from the dispatch record where one survives."
 msgstr "**Rulările sunt contabilizate** — anularea este cooperativă și înregistrată, niciodată o oprire silențioasă: rularea se oprește la următoarea limită de pas și se închide ca eșuată, cu un motiv de anulare. O rulare al cărei worker s-a oprit este închisă de o sarcină programată de întreținere, care reconstruiește rândul din registru pe baza înregistrării de dispecerizare, acolo unde aceasta a supraviețuit."
 
-#: ../../content/applications/productivity/ai.rst:179
+#: ../../content/applications/productivity/ai.rst:183
 msgid "**A structural refusal is not abuse** — the gate refuses plenty the model merely guessed at (a non-writable field, a field that also writes another model) without recording a violation or spending a strike, so an empty Violations list is not proof that nothing was refused. Strikes are for real boundaries: a secret or privileged field, an explicit policy Deny, a disabled capability."
 msgstr "**O refuzare structurală nu este abuz** — poarta refuză multe lucruri pe care modelul doar le-a presupus (un câmp nescriptibil, un câmp care scrie și într-un alt model) fără a înregistra o încălcare sau a consuma un avertisment, astfel încât o listă goală de încălcări nu este o dovadă că nu s-a refuzat nimic. Avertismentele sunt rezervate limitelor reale: un câmp secret sau privilegiat, un Refuz explicit al politicii, o capabilitate dezactivată."
 
-#: ../../content/applications/productivity/ai.rst:187
+#: ../../content/applications/productivity/ai.rst:191
 msgid "See also"
 msgstr "Consultați și"
 
-#: ../../content/applications/productivity/ai.rst:189
+#: ../../content/applications/productivity/ai.rst:193
 msgid ":doc:`../general/users/access_rights` — Odoo groups and record rules (the floor under every AI action)"
 msgstr ":doc:`../general/users/access_rights` — grupurile Odoo și regulile de înregistrare (baza fiecărei acțiuni AI)"
 
-#: ../../content/applications/productivity/ai.rst:191
+#: ../../content/applications/productivity/ai.rst:195
 msgid ":doc:`../general/developer_mode` — needed for the Technical menus where the AI system parameters and scheduled actions live"
 msgstr ":doc:`../general/developer_mode` — necesar pentru meniurile Technical în care se află parametrii de sistem AI și acțiunile programate"
 
-#: ../../content/applications/productivity/ai.rst:193
+#: ../../content/applications/productivity/ai.rst:197
 msgid ":doc:`discuss` — Discuss DMs used by agent channels"
 msgstr ":doc:`discuss` — mesajele directe Discuss utilizate de canalele agenților"
 
-#: ../../content/applications/productivity/ai.rst:194
+#: ../../content/applications/productivity/ai.rst:198
 msgid ":doc:`../services/project` — project tasks and assignment channel (if Project docs are available in your build)"
 msgstr ":doc:`../services/project` — sarcinile de proiect și canalul de atribuire (dacă documentația Project este disponibilă în versiunea dumneavoastră)"
 
@@ -3943,87 +3943,87 @@ msgstr "Pentru munca condusă de agenți (alocare, @mențiune), consultați :doc
 msgid "Appointments"
 msgstr "Întâlniri"
 
-#: ../../content/applications/productivity/appointments.rst:12
+#: ../../content/applications/productivity/appointments.rst:13
 msgid "The **Appointments** app lets customers and colleagues book time with the company: an *appointment type* defines who can be booked, when, for how long, and under which conditions, and each booking creates a calendar event for the provider."
 msgstr "Aplicația **Întâlniri** permite clienților și colegilor să rezerve timp la companie: un *tip de programare* definește cine poate fi rezervat, când, pentru cât timp și în ce condiții, iar fiecare rezervare creează un eveniment în calendarul furnizorului."
 
-#: ../../content/applications/productivity/appointments.rst:17
+#: ../../content/applications/productivity/appointments.rst:18
 msgid "The app is provided by the eYssen *Appointment* module family (``appointment`` and its bridge modules). The optional features described below each require their own module, indicated in the corresponding section."
 msgstr "Aplicația este furnizată de familia de module eYssen *Appointment* (``appointment`` și modulele sale punte). Funcționalitățile opționale descrise mai jos necesită fiecare propriul modul, indicat în secțiunea corespunzătoare."
 
-#: ../../content/applications/productivity/appointments.rst:24
+#: ../../content/applications/productivity/appointments.rst:25
 msgid "The :guilabel:`Appointments` category of the :ref:`access rights <access-rights/users>` offers:"
 msgstr "Categoria :guilabel:`Întâlniri` a :ref:`drepturilor de acces <access-rights/users>` oferă:"
 
-#: ../../content/applications/productivity/appointments.rst:26
+#: ../../content/applications/productivity/appointments.rst:27
 msgid ":guilabel:`User`: sees and manages their own bookings;"
 msgstr ":guilabel:`Utilizator`: vede și gestionează propriile rezervări;"
 
-#: ../../content/applications/productivity/appointments.rst:27
+#: ../../content/applications/productivity/appointments.rst:28
 msgid ":guilabel:`Manager`: sees all bookings, and configures appointment types and resources."
 msgstr ":guilabel:`Manager`: vede toate rezervările și configurează tipurile de programare și resursele."
 
-#: ../../content/applications/productivity/appointments.rst:35
+#: ../../content/applications/productivity/appointments.rst:36
 msgid "Appointment types"
 msgstr "Tipuri de programare"
 
-#: ../../content/applications/productivity/appointments.rst:37
+#: ../../content/applications/productivity/appointments.rst:38
 msgid "Go to :menuselection:`Appointments --> Configuration --> Appointment Types` to create a type. Fill in the :guilabel:`Name`, a :guilabel:`Description` shown to the customer, the :guilabel:`Location`, and the :guilabel:`Time Zone` the slots are published in."
 msgstr "Accesați :menuselection:`Întâlniri --> Configurare --> Tipuri de programare` pentru a crea un tip. Completați :guilabel:`Nume`, o :guilabel:`Descriere` afișată clientului, :guilabel:`Locație` și :guilabel:`Fus orar` în care sunt publicate intervalele."
 
-#: ../../content/applications/productivity/appointments.rst:42
+#: ../../content/applications/productivity/appointments.rst:50
 msgid "Availability"
 msgstr "Disponibilitate"
 
-#: ../../content/applications/productivity/appointments.rst:44
+#: ../../content/applications/productivity/appointments.rst:52
 msgid "The :guilabel:`Availability` tab defines when the type can be booked:"
 msgstr "Fila :guilabel:`Disponibilitate` definește când poate fi rezervat tipul:"
 
-#: ../../content/applications/productivity/appointments.rst:46
+#: ../../content/applications/productivity/appointments.rst:54
 msgid ":guilabel:`Allowed Providers`: the users who can be booked for this type. :guilabel:`Default Working Hours` sets the working schedule used to compute the slots, and, under :guilabel:`Per-provider Working Hours`, a different schedule can be set for individual providers."
 msgstr ":guilabel:`Furnizori permiși`: utilizatorii care pot fi rezervați pentru acest tip. :guilabel:`Ore de Lucru Implicite` stabilește programul de lucru folosit pentru calculul intervalelor, iar în :guilabel:`Program de lucru per furnizor` se poate seta un program diferit pentru anumiți furnizori."
 
-#: ../../content/applications/productivity/appointments.rst:49
+#: ../../content/applications/productivity/appointments.rst:57
 msgid ":guilabel:`Required Resources`: resources (rooms, equipment) that must be free for the booking to be possible."
 msgstr ":guilabel:`Resurse necesare`: resurse (săli, echipamente) care trebuie să fie libere pentru ca rezervarea să fie posibilă."
 
-#: ../../content/applications/productivity/appointments.rst:51
+#: ../../content/applications/productivity/appointments.rst:59
 msgid ":guilabel:`Weekly Slots`: the recurring time ranges of the week when bookings are accepted, with an optional capacity or gap override per slot."
 msgstr ":guilabel:`Intervale săptămânale`: intervalele de timp recurente din săptămână în care se acceptă rezervări, cu o capacitate sau o pauză opțională specifică fiecărui interval."
 
-#: ../../content/applications/productivity/appointments.rst:53
+#: ../../content/applications/productivity/appointments.rst:61
 msgid ":guilabel:`Duration`: the :guilabel:`Min Duration (min)`, :guilabel:`Max Duration (min)`, :guilabel:`Duration Step (min)`, and :guilabel:`Default Duration (min)` a customer can choose from, and the :guilabel:`Slot Increment (min)` used to generate the proposed start times."
 msgstr ":guilabel:`Durată`: :guilabel:`Durată minimă (min)`, :guilabel:`Durată maximă (min)`, :guilabel:`Pas durată (min)` și :guilabel:`Durată implicită (min)` dintre care poate alege un client, precum și :guilabel:`Increment interval (min)` folosit pentru a genera orele de început propuse."
 
-#: ../../content/applications/productivity/appointments.rst:56
+#: ../../content/applications/productivity/appointments.rst:64
 msgid ":guilabel:`Buffers & Gaps`: :guilabel:`Buffer Before (min)` and :guilabel:`Buffer After (min)` keep time free around a booking, and :guilabel:`Gap Between Meetings (min)` enforces a pause between two consecutive bookings."
 msgstr ":guilabel:`Tampoane și pauze`: :guilabel:`Tampon înainte (min)` și :guilabel:`Tampon după (min)` păstrează timp liber în jurul unei rezervări, iar :guilabel:`Pauză între întâlniri (min)` impune o pauză între două rezervări consecutive."
 
-#: ../../content/applications/productivity/appointments.rst:59
+#: ../../content/applications/productivity/appointments.rst:67
 msgid ":guilabel:`Limits`: how far ahead bookings are possible (:guilabel:`Max Days Ahead`), the :guilabel:`Min Notice Hours` before the start, the :guilabel:`Cancel Notice Hours` until which a customer may cancel, the :guilabel:`Max Future Bookings Per Person`, and the :guilabel:`Capacity Per Slot` when several people may book the same slot."
 msgstr ":guilabel:`Limite`: cât de departe în avans sunt posibile rezervările (:guilabel:`Zile maxime în avans`), :guilabel:`Ore minime de preaviz` înainte de început, :guilabel:`Ore de preaviz pentru anulare` până la care un client poate anula, :guilabel:`Număr maxim de rezervări viitoare per persoană` și :guilabel:`Capacitate per interval` atunci când mai multe persoane pot rezerva același interval."
 
-#: ../../content/applications/productivity/appointments.rst:64
+#: ../../content/applications/productivity/appointments.rst:72
 msgid "Odoo computes the free slots from the working hours, the existing bookings, the providers' calendar events, and their :ref:`leaves <appointments/leaves>`."
 msgstr "Odoo calculează intervalele libere pe baza orelor de lucru, a rezervărilor existente, a evenimentelor din calendarul furnizorilor și a :ref:`concediilor <appointments/leaves>` acestora."
 
-#: ../../content/applications/productivity/appointments.rst:76
+#: ../../content/applications/productivity/appointments.rst:84
 msgid "Assignment and approval"
 msgstr "Alocare și aprobare"
 
-#: ../../content/applications/productivity/appointments.rst:78
+#: ../../content/applications/productivity/appointments.rst:86
 msgid "When several providers are allowed, the :guilabel:`Assign Strategy` decides who gets the booking: :guilabel:`Least Assigned`, :guilabel:`Round Robin`, or :guilabel:`Random`."
 msgstr "Când sunt permiși mai mulți furnizori, :guilabel:`Strategie de alocare` decide cine primește rezervarea: :guilabel:`Cel mai puțin alocat`, :guilabel:`Round Robin` sau :guilabel:`Aleatoriu`."
 
-#: ../../content/applications/productivity/appointments.rst:81
+#: ../../content/applications/productivity/appointments.rst:89
 msgid "Enable :guilabel:`Require Approval` to hold new bookings in the :guilabel:`Requested` state until they are approved. The approval policy is either :guilabel:`Single Approval (Manager)` or :guilabel:`All Providers Must Approve`; in the latter case, each provider gets an approval line on the booking, and can approve or reject it from the booking form or from the link in the approval email."
 msgstr "Activați :guilabel:`Necesită aprobare` pentru a menține rezervările noi în starea :guilabel:`Solicitat` până când sunt aprobate. Politica de aprobare este fie :guilabel:`Aprobare unică (manager)`, fie :guilabel:`Toți furnizorii trebuie să aprobe`; în ultimul caz, fiecare furnizor primește o linie de aprobare pe rezervare și o poate aproba sau respinge din formularul rezervării sau prin linkul din e-mailul de aprobare."
 
-#: ../../content/applications/productivity/appointments.rst:87
+#: ../../content/applications/productivity/appointments.rst:95
 msgid ":guilabel:`Unconfirmed Expiry (hours)` automatically cancels bookings that are never confirmed."
 msgstr ":guilabel:`Expirare neconfirmate (ore)` anulează automat rezervările care nu sunt niciodată confirmate."
 
-#: ../../content/applications/productivity/ai/website/import.rst:80 ../../content/applications/productivity/appointments.rst:90
+#: ../../content/applications/productivity/ai/website/import.rst:80 ../../content/applications/productivity/appointments.rst:98
 msgid "Questions"
 msgstr "Întrebări"
 
@@ -4555,187 +4555,187 @@ msgstr "Acești parametri opționali se setează în :menuselection:`Setări -->
 msgid "Parameter"
 msgstr "Parametru"
 
-#: ../../content/applications/productivity/appointments.rst:92
+#: ../../content/applications/productivity/appointments.rst:100
 msgid "The :guilabel:`Form` tab lists the questions asked when booking. Each question has a :guilabel:`Name`, a :guilabel:`Type` (:guilabel:`Short Text`, :guilabel:`Long Text`, :guilabel:`Number`, :guilabel:`Date`, :guilabel:`Select`, :guilabel:`Checkbox`, or :guilabel:`File`), and can be marked :guilabel:`Required`. For a :guilabel:`Select` question, list the options one per line. A question can also block the booking when a given answer is given, with the :guilabel:`Error Message` shown to the customer."
 msgstr "Fila :guilabel:`Formular` listează întrebările puse la rezervare. Fiecare întrebare are un :guilabel:`Nume`, un :guilabel:`Tip` (:guilabel:`Text scurt`, :guilabel:`Text lung`, :guilabel:`Număr`, :guilabel:`Dată`, :guilabel:`Selectează`, :guilabel:`Bifă` sau :guilabel:`Fișier`) și poate fi marcată ca :guilabel:`Obligatoriu`. Pentru o întrebare de tip :guilabel:`Selectează`, listați opțiunile câte una pe linie. O întrebare poate bloca, de asemenea, rezervarea atunci când se dă un anumit răspuns, cu :guilabel:`Mesaj de eroare` afișat clientului."
 
-#: ../../content/applications/productivity/appointments.rst:99
+#: ../../content/applications/productivity/appointments.rst:107
 msgid "The answers are stored on the booking, in its :guilabel:`Answers` tab."
 msgstr "Răspunsurile sunt stocate pe rezervare, în fila sa :guilabel:`Răspunsuri`."
 
-#: ../../content/applications/productivity/appointments.rst:102
+#: ../../content/applications/productivity/appointments.rst:112
 msgid "Notifications"
 msgstr "Notificări"
 
-#: ../../content/applications/productivity/appointments.rst:110
+#: ../../content/applications/productivity/appointments.rst:120
 msgid ":guilabel:`Event reminders` send a reminder to the requester a given time before the appointment (e.g., `1` :guilabel:`Days`), while :guilabel:`Calendar alarms` are the reminders set on the provider's calendar event."
 msgstr ":guilabel:`Mementouri eveniment` trimit solicitantului un memento cu o anumită perioadă înainte de programare (de exemplu, `1` :guilabel:`Zile`), în timp ce :guilabel:`Calendar alarms` sunt mementourile setate pe evenimentul din calendarul furnizorului."
 
-#: ../../content/applications/productivity/appointments.rst:115
+#: ../../content/applications/productivity/appointments.rst:130
 msgid "Waitlist"
 msgstr "Listă de așteptare"
 
-#: ../../content/applications/productivity/appointments.rst:117
+#: ../../content/applications/productivity/appointments.rst:132
 msgid "Enable :guilabel:`Waitlist` in the corresponding tab to let customers queue for a fully booked slot. When a slot frees up, Odoo offers it to the first customers in the queue (:guilabel:`Waitlist Notify Batch`), who then have :guilabel:`Waitlist Hold Minutes` to confirm before the offer expires and the next customers are notified."
 msgstr "Activați :guilabel:`Listă de așteptare` în fila corespunzătoare pentru a permite clienților să intre la coadă pentru un interval complet rezervat. Când un interval se eliberează, Odoo îl oferă primilor clienți din coadă (:guilabel:`Lot notificări listă de așteptare`), care au apoi :guilabel:`Minute de rezervare listă de așteptare` pentru a confirma, înainte ca oferta să expire și să fie notificați următorii clienți."
 
-#: ../../content/applications/productivity/appointments.rst:123
+#: ../../content/applications/productivity/appointments.rst:138
 msgid "Visibility and restrictions"
 msgstr "Vizibilitate și restricții"
 
-#: ../../content/applications/productivity/appointments.rst:125
+#: ../../content/applications/productivity/appointments.rst:140
 msgid ":guilabel:`Visibility`: :guilabel:`Public`, :guilabel:`Unlisted` (only reachable with the link), or :guilabel:`Private`."
 msgstr ":guilabel:`Vizibilitate`: :guilabel:`Public`, :guilabel:`Nelistat` (accesibil doar prin link) sau :guilabel:`Privat`."
 
-#: ../../content/applications/productivity/appointments.rst:127
+#: ../../content/applications/productivity/appointments.rst:142
 msgid "In the :guilabel:`Restrictions` tab, :guilabel:`Allowed Domains` limits public booking to a comma-separated list of email domains."
 msgstr "În fila :guilabel:`Restricții`, :guilabel:`Domenii permise` limitează rezervarea publică la o listă de domenii de e-mail separate prin virgulă."
 
-#: ../../content/applications/productivity/appointments.rst:129
+#: ../../content/applications/productivity/appointments.rst:144
 msgid "Click :guilabel:`Generate share link` to obtain a :guilabel:`Share URL` that can be sent to customers. :guilabel:`Regenerate` invalidates the previous link."
 msgstr "Faceți clic pe :guilabel:`Generează link de partajare` pentru a obține un :guilabel:`Partajează URL-ul` care poate fi trimis clienților. :guilabel:`Regenerează` invalidează linkul anterior."
 
-#: ../../content/applications/productivity/appointments.rst:133
+#: ../../content/applications/productivity/appointments.rst:148
 msgid "Pricing and payment"
 msgstr "Tarifare și plată"
 
-#: ../../content/applications/productivity/appointments.rst:135
+#: ../../content/applications/productivity/appointments.rst:150
 msgid "A type can be free, or priced with a :guilabel:`Pricing Mode`:"
 msgstr "Un tip poate fi gratuit sau cu preț, prin :guilabel:`Mod de tarifare`:"
 
-#: ../../content/applications/productivity/appointments.rst:137
+#: ../../content/applications/productivity/appointments.rst:152
 msgid ":guilabel:`Fixed`: the :guilabel:`Fixed Amount` is charged per booking;"
 msgstr ":guilabel:`Fix`: :guilabel:`Sumă fixă` este percepută pentru fiecare rezervare;"
 
-#: ../../content/applications/productivity/appointments.rst:138
+#: ../../content/applications/productivity/appointments.rst:153
 msgid ":guilabel:`Hourly`: the :guilabel:`Hourly Rate` is applied to the booked duration, rounded up to the :guilabel:`Billing Increment (min)`."
 msgstr ":guilabel:`Pe oră`: :guilabel:`Tarif orar` se aplică duratei rezervate, rotunjită în sus la :guilabel:`Increment de facturare (min)`."
 
-#: ../../content/applications/productivity/appointments.rst:141
+#: ../../content/applications/productivity/appointments.rst:156
 msgid "Enable :guilabel:`Payment Required` to make the payment part of the booking flow. :guilabel:`Allow Refund Until Hours` defines until when a cancellation is refundable."
 msgstr "Activați :guilabel:`Plată necesară` pentru a include plata în fluxul de rezervare. :guilabel:`Ore permise pentru rambursare` definește până când o anulare este rambursabilă."
 
-#: ../../content/applications/productivity/appointments.rst:147
+#: ../../content/applications/productivity/appointments.rst:162
 msgid "Bookings"
 msgstr "Rezervări"
 
-#: ../../content/applications/productivity/appointments.rst:149
+#: ../../content/applications/productivity/appointments.rst:164
 msgid ":menuselection:`Appointments --> Bookings` lists all bookings, in list or calendar view. A booking records:"
 msgstr ":menuselection:`Întâlniri --> Rezervări` listează toate rezervările, în vizualizare listă sau calendar. O rezervare înregistrează:"
 
-#: ../../content/applications/productivity/appointments.rst:152
+#: ../../content/applications/productivity/appointments.rst:167
 msgid "the :guilabel:`Appointment Type`, the :guilabel:`Providers`, and the :guilabel:`Resources`;"
 msgstr ":guilabel:`Tip de programare`, :guilabel:`Furnizori` și :guilabel:`Resurse`;"
 
-#: ../../content/applications/productivity/appointments.rst:153
+#: ../../content/applications/productivity/appointments.rst:168
 msgid "the :guilabel:`Customer`, or, for a public booking, the visitor's name, email, phone, and language;"
 msgstr ":guilabel:`Client` sau, pentru o rezervare publică, numele, e-mailul, telefonul și limba vizitatorului;"
 
-#: ../../content/applications/productivity/appointments.rst:155
+#: ../../content/applications/productivity/appointments.rst:170
 msgid "the start, the end, and the :guilabel:`Duration (min)`;"
 msgstr "începutul, sfârșitul și :guilabel:`Durată (min)`;"
 
-#: ../../content/applications/productivity/appointments.rst:156
+#: ../../content/applications/productivity/appointments.rst:171
 msgid "the :guilabel:`Status`: :guilabel:`Requested`, :guilabel:`Approved`, :guilabel:`Rejected`, or :guilabel:`Cancelled`;"
 msgstr ":guilabel:`Stare`: :guilabel:`Solicitat`, :guilabel:`Aprobat`, :guilabel:`Respins` sau :guilabel:`Anulat`;"
 
-#: ../../content/applications/productivity/appointments.rst:158
+#: ../../content/applications/productivity/appointments.rst:173
 msgid "the :guilabel:`Pricing` and the payment status (:guilabel:`Pending`, :guilabel:`Authorized`, :guilabel:`Paid`, :guilabel:`Refunded`, or :guilabel:`Failed`)."
 msgstr ":guilabel:`Prețuri` și starea plății (:guilabel:`În așteptare`, :guilabel:`Autorizat`, :guilabel:`Plătit`, :guilabel:`Returnat` sau :guilabel:`Eșuat`)."
 
-#: ../../content/applications/productivity/appointments.rst:161
+#: ../../content/applications/productivity/appointments.rst:176
 msgid "Use the buttons in the header to :guilabel:`Approve`, :guilabel:`Reject`, or :guilabel:`Cancel` a booking, and, after the appointment, to :guilabel:`Mark Show` or :guilabel:`Mark No-show`. :guilabel:`Force Approve` lets a manager approve a booking that is still waiting for other providers."
 msgstr "Folosiți butoanele din antet pentru a :guilabel:`Aprobă`, :guilabel:`Respinge` sau :guilabel:`Anulează` o rezervare și, după programare, pentru a :guilabel:`Marchează prezența` sau :guilabel:`Marchează neprezentarea`. :guilabel:`Aprobă forțat` permite unui manager să aprobe o rezervare care încă așteaptă alți furnizori."
 
-#: ../../content/applications/productivity/appointments.rst:166
+#: ../../content/applications/productivity/appointments.rst:181
 msgid "An approved booking creates the calendar event of its providers, and the customer receives the confirmation email with a link to their booking."
 msgstr "O rezervare aprobată creează evenimentul din calendar al furnizorilor săi, iar clientul primește e-mailul de confirmare cu un link către rezervarea sa."
 
-#: ../../content/applications/productivity/appointments.rst:180
+#: ../../content/applications/productivity/appointments.rst:195
 msgid "Export bookings"
 msgstr "Exportul rezervărilor"
 
-#: ../../content/applications/productivity/appointments.rst:182
+#: ../../content/applications/productivity/appointments.rst:197
 msgid "With the *eYssen Appointment (Reports & Export)* module (`appointment_reports`), appointment managers can download the bookings from the :guilabel:`Export` menu of the application:"
 msgstr "Cu modulul *eYssen Appointment (Reports & Export)* (`appointment_reports`), managerii de programări pot descărca rezervările din meniul :guilabel:`Exportă` al aplicației:"
 
-#: ../../content/applications/productivity/appointments.rst:185
+#: ../../content/applications/productivity/appointments.rst:200
 msgid ":menuselection:`Appointments --> Export --> Export Bookings (CSV, max 10,000)` downloads the `appointments.csv` file, with one row per booking: name, type, start, end, duration in minutes, customer (or the visitor's name for a public booking), amount, status, and attendance;"
 msgstr ":menuselection:`Întâlniri --> Exportă --> Exportă rezervări (CSV, max. 10.000)` descarcă fișierul `appointments.csv`, cu câte un rând pentru fiecare rezervare: nume, tip, început, sfârșit, durată în minute, client (sau numele vizitatorului pentru o rezervare publică), sumă, stare și prezență;"
 
-#: ../../content/applications/productivity/appointments.rst:188
+#: ../../content/applications/productivity/appointments.rst:203
 msgid ":menuselection:`Appointments --> Export --> Export Bookings (iCal, max 10,000)` downloads the `appointments.ics` calendar file, which can be imported in any calendar application. Each booking is an event titled with the appointment type and the booking name, with its location and description; approved bookings are marked as confirmed, the others as tentative."
 msgstr ":menuselection:`Întâlniri --> Exportă --> Exportă rezervări (iCal, max. 10.000)` descarcă fișierul de calendar `appointments.ics`, care poate fi importat în orice aplicație de calendar. Fiecare rezervare este un eveniment intitulat cu tipul de programare și numele rezervării, cu locația și descrierea sa; rezervările aprobate sunt marcate ca fiind confirmate, celelalte ca provizorii."
 
-#: ../../content/applications/productivity/appointments.rst:193
+#: ../../content/applications/productivity/appointments.rst:208
 msgid "Both files contain the 10,000 most recent bookings at most, of all statuses. The dates and times are expressed in UTC."
 msgstr "Ambele fișiere conțin cel mult cele mai recente 10.000 de rezervări, cu toate stările. Datele și orele sunt exprimate în UTC."
 
-#: ../../content/applications/productivity/appointments.rst:197
+#: ../../content/applications/productivity/appointments.rst:212
 msgid "The export can be narrowed by adding parameters to the address of the download, e.g., `/appointment/export/csv?state=approved&date_from=2026-01-01&date_to=2026-03-31`. The available parameters are `type_id` (the ID of an appointment type), `state` (`requested`, `approved`, `rejected`, or `cancelled`), `date_from`, and `date_to` (`YYYY-MM-DD`)."
 msgstr "Exportul poate fi restrâns prin adăugarea de parametri la adresa descărcării, de exemplu `/appointment/export/csv?state=approved&date_from=2026-01-01&date_to=2026-03-31`. Parametrii disponibili sunt `type_id` (ID-ul unui tip de programare), `state` (`requested`, `approved`, `rejected` sau `cancelled`), `date_from` și `date_to` (`YYYY-MM-DD`)."
 
-#: ../../content/applications/productivity/appointments.rst:203
+#: ../../content/applications/productivity/appointments.rst:218
 msgid "To install the module, enable :guilabel:`Reports` under :guilabel:`Appointment` in :menuselection:`Settings --> eYssen ERP`. The menu and the downloads are reserved for the users with the :guilabel:`Manager` access level of the Appointments app."
 msgstr "Pentru a instala modulul, activați :guilabel:`Rapoarte` sub :guilabel:`Întâlnire` în :menuselection:`Setări --> eYssen ERP`. Meniul și descărcările sunt rezervate utilizatorilor cu nivelul de acces :guilabel:`Manager` al aplicației Întâlniri."
 
-#: ../../content/applications/productivity/appointments.rst:210
+#: ../../content/applications/productivity/appointments.rst:225
 msgid "Provider unavailability"
 msgstr "Indisponibilitatea furnizorilor"
 
-#: ../../content/applications/productivity/appointments.rst:212
+#: ../../content/applications/productivity/appointments.rst:227
 msgid "Providers can be made unavailable for a period of time with an **appointment leave**, which has a :guilabel:`User`, a start and an end, a :guilabel:`Reason`, and a state (:guilabel:`Draft`, :guilabel:`Approved`, :guilabel:`Cancelled`). Only approved leaves block the slots."
 msgstr "Furnizorii pot fi făcuți indisponibili pentru o perioadă de timp printr-un **concediu de programare**, care are un :guilabel:`Utilizator`, un început și un sfârșit, un :guilabel:`Motiv` și o stare (:guilabel:`Ciornă`, :guilabel:`Aprobat`, :guilabel:`Anulat`). Doar concediile aprobate blochează intervalele."
 
-#: ../../content/applications/productivity/appointments.rst:217
+#: ../../content/applications/productivity/appointments.rst:232
 msgid "With the *Appointment (HR Holidays)* (``appointment_hr``) module, validated time off of the employees linked to the providers also blocks the corresponding slots, so time off does not have to be entered twice."
 msgstr "Cu modulul *Appointment (HR Holidays)* (``appointment_hr``), concediul validat al angajaților asociați furnizorilor blochează, de asemenea, intervalele corespunzătoare, astfel încât concediul nu trebuie introdus de două ori."
 
-#: ../../content/applications/productivity/appointments.rst:222
+#: ../../content/applications/productivity/appointments.rst:237
 msgid "Passes"
 msgstr "Permise"
 
-#: ../../content/applications/productivity/appointments.rst:224
+#: ../../content/applications/productivity/appointments.rst:239
 msgid "The *Appointment (Passes)* (``appointment_pass``) module sells packages of appointments. In :menuselection:`Appointments --> Passes --> Pass Products`, define a pass with a :guilabel:`Name`, a :guilabel:`Mode` (a number of :guilabel:`Occurrences` or a balance of minutes), the :guilabel:`Validity (days)`, and the :guilabel:`Price`."
 msgstr "Modulul *Appointment (Passes)* (``appointment_pass``) vinde pachete de programări. În :menuselection:`Întâlniri --> Permise --> Produse permis`, definiți un permis cu un :guilabel:`Nume`, un :guilabel:`Mod` (un număr de :guilabel:`Apariții` sau un sold de minute), :guilabel:`Valabilitate (zile)` și :guilabel:`Preț`."
 
-#: ../../content/applications/productivity/appointments.rst:229
+#: ../../content/applications/productivity/appointments.rst:244
 msgid ":menuselection:`Appointments --> Passes --> Pass Holders` lists the passes owned by customers, with their :guilabel:`Occurrences Remaining` or :guilabel:`Minutes Remaining` and the :guilabel:`Valid Until` date. When a customer with a valid pass books an appointment, the booking is redeemed against the pass instead of being paid."
 msgstr ":menuselection:`Întâlniri --> Permise --> Titulari de permise` listează permisele deținute de clienți, cu :guilabel:`Apariții rămase` sau :guilabel:`Minute rămase` și data :guilabel:`Valabil până la`. Când un client cu un permis valabil rezervă o programare, rezervarea este decontată din permis, în loc să fie plătită."
 
-#: ../../content/applications/productivity/appointments.rst:235
+#: ../../content/applications/productivity/appointments.rst:250
 msgid "Coupons and gift cards"
 msgstr "Cupoane și carduri cadou"
 
-#: ../../content/applications/productivity/appointments.rst:237
+#: ../../content/applications/productivity/appointments.rst:252
 msgid "The *Appointment (Payment)* (``appointment_payment``) module adds discounts to the booking flow:"
 msgstr "Modulul *Appointment (Payment)* (``appointment_payment``) adaugă reduceri în fluxul de rezervare:"
 
-#: ../../content/applications/productivity/appointments.rst:239
+#: ../../content/applications/productivity/appointments.rst:254
 msgid ":menuselection:`Appointments --> Configuration --> Payments & Discounts --> Coupons`: a coupon has a :guilabel:`Code`, a :guilabel:`Discount Type` (percentage or fixed amount), an :guilabel:`Amount`, a validity period, and a :guilabel:`Max Uses` limit (`0` = unlimited)."
 msgstr ":menuselection:`Întâlniri --> Configurare --> Plăți și reduceri --> Cupoane`: un cupon are un :guilabel:`Cod`, un :guilabel:`Tip reducere` (procent sau sumă fixă), o :guilabel:`Sumă`, o perioadă de valabilitate și o limită :guilabel:`Utilizări maxime` (`0` = nelimitat)."
 
-#: ../../content/applications/productivity/appointments.rst:242
+#: ../../content/applications/productivity/appointments.rst:257
 msgid ":menuselection:`Appointments --> Configuration --> Payments & Discounts --> Gift Cards`: a gift card has a :guilabel:`Code`, a :guilabel:`Balance`, and an expiry date. The balance is deducted from the amount due of the booking."
 msgstr ":menuselection:`Întâlniri --> Configurare --> Plăți și reduceri --> Carduri cadou`: un card cadou are un :guilabel:`Cod`, un :guilabel:`Sold` și o dată de expirare. Soldul este dedus din suma de plată a rezervării."
 
-#: ../../content/applications/productivity/appointments.rst:246
+#: ../../content/applications/productivity/appointments.rst:261
 msgid "The remaining :guilabel:`Amount Due` is then paid with one of the configured :doc:`payment providers <../finance/payment_providers>`."
 msgstr ":guilabel:`Valoare scadentă` rămasă este apoi plătită printr-unul dintre :doc:`furnizorii de plăți <../finance/payment_providers>` configurați."
 
-#: ../../content/applications/productivity/appointments.rst:250
+#: ../../content/applications/productivity/appointments.rst:265
 msgid "Other integrations"
 msgstr "Alte integrări"
 
-#: ../../content/applications/productivity/appointments.rst:252
+#: ../../content/applications/productivity/appointments.rst:267
 msgid "**Project**: with the *Appointment (Project Tasks)* (``appointment_project``) module, select a :guilabel:`Target Project` on the appointment type to create a task there when a booking is approved."
 msgstr "**Proiect**: cu modulul *Appointment (Project Tasks)* (``appointment_project``), selectați un :guilabel:`Proiect țintă` pe tipul de programare pentru a crea acolo o sarcină atunci când o rezervare este aprobată."
 
-#: ../../content/applications/productivity/appointments.rst:255
+#: ../../content/applications/productivity/appointments.rst:270
 msgid "**eLearning**: with the *Appointment (eLearning)* (``appointment_elearning``) module, select a :guilabel:`Course to Enroll` on the appointment type to enroll the customer in that course when the booking is approved."
 msgstr "**eLearning**: cu modulul *Appointment (eLearning)* (``appointment_elearning``), selectați un :guilabel:`Curs de înscriere` pe tipul de programare pentru a înscrie clientul la acel curs atunci când rezervarea este aprobată."
 
-#: ../../content/applications/productivity/appointments.rst:258
+#: ../../content/applications/productivity/appointments.rst:273
 msgid "**CRM**: see :doc:`appointments/create-opps`."
 msgstr "**CRM**: consultați :doc:`appointments/create-opps`."
 
@@ -8811,7 +8811,7 @@ msgstr ":guilabel:`Evenimente`: selectați unul sau mai multe evenimente la care
 msgid "Available events"
 msgstr "Evenimente disponibile"
 
-#: ../../content/applications/productivity/sign.rst:732
+#: ../../content/applications/productivity/appointments/guest_messages.rst:38 ../../content/applications/productivity/sign.rst:732
 msgid "Event"
 msgstr "Eveniment"
 
@@ -9331,7 +9331,7 @@ msgstr "Modulul *Web Gantt* (``web_gantt``) adaugă un tip de vizualizare Gantt:
 msgid "The Gantt view has to be declared on a model; it is not automatically available everywhere."
 msgstr "Vizualizarea Gantt trebuie declarată pe un model; nu este disponibilă automat peste tot."
 
-#: ../../content/applications/productivity/whatsapp.rst:3
+#: ../../content/applications/productivity/appointments/guest_messages.rst:109 ../../content/applications/productivity/whatsapp.rst:3
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
@@ -10051,7 +10051,7 @@ msgstr "**Import de site** — copiază un site existent pornind de la adresa lu
 msgid "**Voice** — dictate messages and have Discuss calls transcribed and summarised, with consent from each participant (see :doc:`ai/voice`)."
 msgstr "**Voce** — dictați mesaje și transcrieți și rezumați apeluri Discuss, cu consimțământul fiecărui participant (vezi :doc:`ai/voice`)."
 
-#: ../../content/applications/productivity/ai.rst:92
+#: ../../content/applications/productivity/ai.rst:95
 msgid "**Providers, models and access** — chat, image, embedding and speech-to-text models, and a clear overview of who can use which AI feature (see :doc:`ai/models_and_providers`, :doc:`ai/panel` and :doc:`ai/feature_access`)."
 msgstr "**Furnizori, modele și acces** — modele de chat, imagine, încorporare și voce în text, și o imagine clară a cine poate folosi fiecare funcție AI (vezi :doc:`ai/models_and_providers`, :doc:`ai/panel` și :doc:`ai/feature_access`)."
 
@@ -10675,7 +10675,7 @@ msgstr "Cu un model de încorporare setat, proiectele pot găsi sarcini asemăn�
 msgid "The task form then shows a :guilabel:`Similar tasks` smart button with the count, for example \"5, 2 closed\". It opens the matches sorted by similarity. The counts are computed when you open the form. Triage and the ticket quick prompts use the same feature (see :doc:`project_sla`)."
 msgstr "Formularul sarcinii afișează apoi un buton inteligent :guilabel:`Sarcini asemănătoare` cu numărul, de exemplu „5, 2 închise”. Acesta deschide potrivirile sortate după asemănare. Numerele sunt calculate la deschiderea formularului. Trierea și comenzile rapide pentru tichete folosesc aceeași funcție (vezi :doc:`project_sla`)."
 
-#: ../../content/applications/productivity/ai/knowledge_sources.rst:120 ../../content/applications/productivity/ai/mcp_server.rst:176 ../../content/applications/productivity/ai/voice.rst:119 ../../content/applications/productivity/ai/website/editor.rst:66
+#: ../../content/applications/productivity/ai/knowledge_sources.rst:120 ../../content/applications/productivity/ai/mcp_server.rst:176 ../../content/applications/productivity/ai/phone_host.rst:197 ../../content/applications/productivity/ai/voice.rst:119 ../../content/applications/productivity/ai/website/editor.rst:66
 msgid "Limits"
 msgstr "Limite"
 
@@ -12635,7 +12635,7 @@ msgstr "**AI scrie date, nu cod.** Oferă texte, legături, imagini și opțiuni
 msgid "**Website code goes through a card.** The custom code of the head and the footer, ``robots.txt``, the CDN address and its filters, and the HTML that may hold code (mega menus, blog posts, product and category descriptions) can only be changed with the :guilabel:`Website code` capability, which is off by default and open to website designers. The AI then proposes the change as a card in the AI panel, with the new value and its differences, and a person applies it (see :doc:`../runtime_development`). The AI tab of the website editor does not offer these tools, and the switch of the CDN itself is only changed by hand."
 msgstr "**Codul site-ului trece printr-un card.** Codul personalizat din antet și din subsol, ``robots.txt``, adresa CDN și filtrele ei, precum și HTML-ul care poate conține cod (meniuri extinse, articole de blog, descrieri de produse și de categorii) pot fi modificate numai cu capacitatea :guilabel:`Cod site web`, care este dezactivată implicit și deschisă designerilor de site. AI propune atunci modificarea ca un card în panoul AI, cu valoarea nouă și diferențele ei, iar o persoană o aplică (vezi :doc:`../runtime_development`). Fila AI a editorului de site nu oferă aceste instrumente, iar comutatorul CDN-ului în sine se modifică numai manual."
 
-#: ../../content/applications/productivity/appointments.rst:104
+#: ../../content/applications/productivity/appointments.rst:114
 msgid "In the :guilabel:`Notifications` tab, select the email template used for each step: :guilabel:`Email on Request`, :guilabel:`Email on Confirm`, :guilabel:`Email on Reject`, :guilabel:`Email on Cancel`, :guilabel:`Email on Approval Request`, and :guilabel:`Email on Waitlist Offer`. An :guilabel:`Additional email message` is appended to these emails. The emails sent for a booking are kept in the chatter of that booking, so the team can see what the customer received."
 msgstr "În fila :guilabel:`Notificări`, selectați șablonul de e-mail folosit pentru fiecare pas: :guilabel:`E-mail la solicitare`, :guilabel:`E-mail la confirmare`, :guilabel:`E-mail la respingere`, :guilabel:`E-mail la anulare`, :guilabel:`E-mail la solicitarea de aprobare` și :guilabel:`E-mail la oferta din lista de așteptare`. Un :guilabel:`Mesaj e-mail suplimentar` este adăugat la aceste e-mailuri. E-mailurile trimise pentru o rezervare sunt păstrate în chatterul acelei rezervări, astfel încât echipa să vadă ce a primit clientul."
 
@@ -12827,7 +12827,7 @@ msgstr "În practică, un document are o singură propunere deschisă la un mome
 msgid "Choose the :guilabel:`Reviewer` (by default the project manager). The reviewer must be an AI user, and the project cannot be saved with triage on otherwise."
 msgstr "Alegeți :guilabel:`Revizor` (implicit, managerul proiectului). Revizorul trebuie să fie un utilizator AI; în caz contrar, proiectul nu poate fi salvat cu triajul activat."
 
-#: ../../content/applications/productivity/appointments.rst:29
+#: ../../content/applications/productivity/appointments.rst:30
 msgid "Every internal user gets the :guilabel:`User` level automatically; :guilabel:`Manager` is granted by hand."
 msgstr "Fiecare utilizator intern primește automat nivelul :guilabel:`Utilizator`; nivelul :guilabel:`Manager` se acordă manual."
 
@@ -13006,6 +13006,654 @@ msgstr "Site-ul are și propria filă :guilabel:`Structured Data` (vezi :doc:`/a
 #: ../../content/applications/productivity/ai/website/seo.rst:77
 msgid "If the website record has its own text on its :guilabel:`llms.txt` tab (:menuselection:`Website --> Configuration --> Websites`), that text is served at ``/llms.txt`` as it is, whatever the language, and the generated list is only used while the tab is empty (see :ref:`website/seo/llms-txt`)."
 msgstr "Dacă înregistrarea site-ului are propriul text în fila :guilabel:`llms.txt` (:menuselection:`Website --> Configuration --> Websites`), acel text este servit ca atare la ``/llms.txt``, indiferent de limbă, iar lista generată este folosită doar cât timp fila este goală (vezi :ref:`website/seo/llms-txt`)."
+
+#: ../../content/applications/productivity/ai.rst:92
+msgid "**Phone host for restaurants** — an AI host answers the restaurant's phone line, books, moves and cancels tables by voice, and hands the call over to a person when needed (see :doc:`ai/phone_host`)."
+msgstr "**Gazdă telefonică pentru restaurante** — o gazdă AI răspunde la linia telefonică a restaurantului, rezervă, mută și anulează mese prin voce și transferă apelul unei persoane atunci când este nevoie (consultați :doc:`ai/phone_host`)."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:3
+msgid "AI phone host for table booking"
+msgstr "Gazdă telefonică AI pentru rezervarea meselor"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:5
+msgid "The **AI phone host** answers the phone line of a restaurant and handles :doc:`table bookings </applications/sales/point_of_sale/restaurant/table_booking>` by voice. The caller speaks naturally; the host gives the opening information, checks availability, books, moves or cancels a table, puts the caller on the waitlist, and transfers the call to a person when needed. Every call is logged with its outcome, the bookings it made, and, if you keep it, the transcript."
+msgstr "**Gazda telefonică AI** răspunde la linia telefonică a unui restaurant și gestionează prin voce :doc:`rezervările de mese </applications/sales/point_of_sale/restaurant/table_booking>`. Apelantul vorbește natural; gazda oferă informații despre program, verifică disponibilitatea, rezervă, mută sau anulează o masă, înscrie apelantul pe lista de așteptare și transferă apelul unei persoane atunci când este nevoie. Fiecare apel este înregistrat cu rezultatul său, rezervările create și, dacă o păstrați, transcrierea."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:12
+msgid "The feature needs:"
+msgstr "Funcția necesită:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:14
+msgid "**table booking** in the Point of Sale, with at least one restaurant;"
+msgstr "**rezervarea meselor** în Punctul de vânzare, cu cel puțin un restaurant;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:15
+msgid "the **AI** application, with a chat model that supports tool calling (see :doc:`models_and_providers`). Prefer a fast model: the caller waits for every answer. A provider that runs on a personal subscription (see :ref:`ai/providers/local-cli`) cannot be used for the phone host;"
+msgstr "aplicația **AI**, cu un model de chat care acceptă apelarea instrumentelor (consultați :doc:`models_and_providers`). Alegeți un model rapid: apelantul așteaptă fiecare răspuns. Un furnizor care rulează pe un abonament personal (consultați :ref:`ai/providers/local-cli`) nu poate fi folosit pentru gazda telefonică;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:19
+msgid "a **Twilio** account with *Programmable Voice* and one or more phone numbers bought there. Twilio provides the phone line, the speech recognition, and the text-to-speech voices, and bills them on your Twilio account;"
+msgstr "un cont **Twilio** cu *Programmable Voice* și unul sau mai multe numere de telefon cumpărate acolo. Twilio furnizează linia telefonică, recunoașterea vorbirii și vocile de sinteză și le facturează în contul dumneavoastră Twilio;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:22
+msgid "a database that Twilio can reach over the internet (HTTPS)."
+msgstr "o bază de date pe care Twilio o poate accesa prin internet (HTTPS)."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:24
+msgid "Providers, numbers, voices, languages, and texts start empty: nothing is preconfigured."
+msgstr "Furnizorii, numerele, vocile, limbile și textele pornesc goale: nimic nu este preconfigurat."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:26
+msgid "The menus of the feature are reserved for the :guilabel:`Manager` level of the :guilabel:`Table Booking` access rights."
+msgstr "Meniurile funcției sunt rezervate nivelului :guilabel:`Manager` al drepturilor de acces :guilabel:`Rezervare masă`."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:30
+msgid "Set up the telephony provider"
+msgstr "Configurarea furnizorului de telefonie"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:32
+msgid "Go to :menuselection:`Point of Sale --> Table Booking --> Configuration --> AI Phone Providers` and click :guilabel:`New`:"
+msgstr "Accesați :menuselection:`Punct de vânzare --> Rezervare masă --> Configurare --> Furnizori telefonie AI` și faceți clic pe :guilabel:`Nou`:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:35
+msgid ":guilabel:`Name`: e.g. `Restaurant phone line`."
+msgstr ":guilabel:`Nume`: de ex. `Restaurant phone line`."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:36
+msgid ":guilabel:`Provider`: :guilabel:`Twilio Programmable Voice`."
+msgstr ":guilabel:`Furnizor`: :guilabel:`Twilio Programmable Voice`."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:37
+msgid ":guilabel:`Account SID`: the Account SID of the Twilio account that owns the numbers (Twilio Console, *Account Info*). Requests of another account are refused."
+msgstr ":guilabel:`SID cont`: Account SID-ul contului Twilio căruia îi aparțin numerele (Twilio Console, *Account Info*). Cererile altui cont sunt refuzate."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:39
+msgid ":guilabel:`Auth Token`: the auth token of that account. It is write-only: it is kept in the system parameters, never shown again, and is used to check the signature of every request that Twilio sends."
+msgstr ":guilabel:`Token de autentificare`: tokenul de autentificare al acelui cont. Poate fi doar scris: este păstrat în parametrii de sistem, nu mai este afișat și servește la verificarea semnăturii fiecărei cereri trimise de Twilio."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:42
+msgid ":guilabel:`Public Base URL`: the address of the database as Twilio reaches it, e.g. `https://erp.example.com`. Leave it empty to use the address of the database. The signature covers the exact address, so it must match the address configured at Twilio."
+msgstr ":guilabel:`URL de bază public`: adresa bazei de date așa cum o accesează Twilio, de ex. `https://erp.example.com`. Lăsați-l gol pentru a folosi adresa bazei de date. Semnătura acoperă adresa exactă, deci aceasta trebuie să corespundă adresei configurate în Twilio."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:46
+msgid "The :guilabel:`Incoming Call Webhook` and :guilabel:`Status Callback Webhook` fields then show the two addresses to copy into Twilio. They contain a random key: :guilabel:`Regenerate webhook URLs` replaces it, after which the old addresses stop working and must be updated at Twilio."
+msgstr "Câmpurile :guilabel:`Webhook apel primit` și :guilabel:`Webhook de stare apel` afișează apoi cele două adrese de copiat în Twilio. Ele conțin o cheie aleatorie: :guilabel:`Regenerați URL-urile webhook` o înlocuiește, după care adresele vechi nu mai funcționează și trebuie actualizate în Twilio."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:50
+msgid "In the tabs of the provider:"
+msgstr "În filele furnizorului:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:52
+msgid ":guilabel:`Phone Numbers`: each Twilio number, in international format exactly as bought (e.g. `+34 600 000 000`), with the :guilabel:`Restaurant` whose calls it answers. A number can be deactivated without deleting it."
+msgstr ":guilabel:`Numere de telefon`: fiecare număr Twilio, în format internațional exact așa cum a fost cumpărat (de ex. `+34 600 000 000`), cu :guilabel:`Restaurant` ale cărui apeluri le preia. Un număr poate fi dezactivat fără a fi șters."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:55
+msgid ":guilabel:`Voices` (optional): for each :guilabel:`Language`, the text-to-speech :guilabel:`Voice` of Twilio (for example a Polly or Google voice, e.g. `Google.es-ES-Standard-A`) and the :guilabel:`Speech Language Code` used for speech recognition (e.g. `es-ES`). A language without a line uses the default voice of Twilio and a code derived from the language (`es_ES` becomes `es-ES`)."
+msgstr ":guilabel:`Voci` (opțional): pentru fiecare :guilabel:`Limbă`, :guilabel:`Voice` de sinteză Twilio (de exemplu o voce Polly sau Google, de ex. `Google.es-ES-Standard-A`) și :guilabel:`Cod limbă vorbire` folosit pentru recunoașterea vorbirii (de ex. `es-ES`). O limbă fără rând folosește vocea implicită Twilio și un cod derivat din limbă (`es_ES` devine `es-ES`)."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:60
+msgid ":guilabel:`Conversation`:"
+msgstr ":guilabel:`Conversație`:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:62
+msgid ":guilabel:`Wait for Speech (s)`: how long the host waits for the caller to start speaking before the turn counts as silence (5 by default);"
+msgstr ":guilabel:`Așteptare vorbire (s)`: cât așteaptă gazda ca apelantul să înceapă să vorbească înainte ca replica să conteze drept tăcere (implicit 5);"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:64
+msgid ":guilabel:`End of Speech`: `auto`, or the number of seconds of silence that ends the caller's sentence;"
+msgstr ":guilabel:`Sfârșitul vorbirii`: `auto` sau numărul de secunde de tăcere care încheie fraza apelantului;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:66
+msgid ":guilabel:`Speech Model`: an optional speech recognition model of Twilio;"
+msgstr ":guilabel:`Model de vorbire`: un model opțional de recunoaștere a vorbirii Twilio;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:67
+msgid ":guilabel:`AI Timeout (s)`: the longest wait for one answer of the AI (8 by default). Twilio gives up after about 15 seconds, so keep it well below;"
+msgstr ":guilabel:`Timp limită AI (s)`: așteptarea maximă pentru un răspuns al AI (implicit 8). Twilio renunță după aproximativ 15 secunde, deci păstrați valoarea mult sub aceasta;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:69
+msgid ":guilabel:`Max Turns per Call`: after this many caller turns, the call is transferred or ended (25 by default, 0 = unlimited);"
+msgstr ":guilabel:`Replici max. per apel`: după acest număr de replici ale apelantului, apelul este transferat sau încheiat (implicit 25, 0 = nelimitat);"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:71
+msgid ":guilabel:`Max Silences`: consecutive turns without speech before the host transfers the call or says goodbye (2 by default)."
+msgstr ":guilabel:`Tăceri max.`: replici consecutive fără vorbire înainte ca gazda să transfere apelul sau să își ia la revedere (implicit 2)."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:82
+msgid "Then, in the Twilio Console, open each phone number and, under *Voice configuration*:"
+msgstr "Apoi, în Twilio Console, deschideți fiecare număr de telefon și, la *Voice configuration*:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:84
+msgid "set *A call comes in* to *Webhook*, *HTTP POST*, with the :guilabel:`Incoming Call Webhook` address;"
+msgstr "setați *A call comes in* la *Webhook*, *HTTP POST*, cu adresa :guilabel:`Webhook apel primit`;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:86
+msgid "set *Call status changes* to the :guilabel:`Status Callback Webhook` address (*HTTP POST*)."
+msgstr "setați *Call status changes* la adresa :guilabel:`Webhook de stare apel` (*HTTP POST*)."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:89
+msgid "Set up the restaurant"
+msgstr "Configurarea restaurantului"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:91
+msgid "Go to :menuselection:`Point of Sale --> Table Booking --> Configuration --> Restaurants`, open the restaurant, and go to the :guilabel:`AI Phone Host` tab:"
+msgstr "Accesați :menuselection:`Punct de vânzare --> Rezervare masă --> Configurare --> Restaurante`, deschideți restaurantul și mergeți la fila :guilabel:`Gazdă telefonică AI`:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:94
+msgid ":guilabel:`AI Phone Host`: enables the host for the phone numbers of the restaurant."
+msgstr ":guilabel:`Gazdă telefonică AI`: activează gazda pe numerele de telefon ale restaurantului."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:95
+msgid ":guilabel:`AI Answers`: when the host answers:"
+msgstr ":guilabel:`AI-ul răspunde`: când răspunde gazda:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:97
+msgid ":guilabel:`Always`;"
+msgstr ":guilabel:`Întotdeauna`;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:98
+msgid ":guilabel:`Outside service hours`: only when the restaurant is not in one of its service periods (special days included), for example so that the staff answers during service;"
+msgstr ":guilabel:`În afara programului de servire`: doar când restaurantul nu se află într-una dintre perioadele sale de servire (inclusiv zilele speciale), de exemplu pentru ca personalul să răspundă în timpul servirii;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:100
+msgid ":guilabel:`Custom hours`: in the :guilabel:`Answering Hours` listed below the tab, each with a weekday, a :guilabel:`From` and a :guilabel:`To` time in the time zone of the restaurant. A window that ends before it starts runs past midnight."
+msgstr ":guilabel:`Program personalizat`: în rândurile :guilabel:`Program de răspuns` listate în partea de jos a filei, fiecare cu o zi a săptămânii, o oră :guilabel:`De la` și o oră :guilabel:`Până la` în fusul orar al restaurantului. Un interval care se termină înainte de a începe trece de miezul nopții."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:104
+msgid "At other times, the call is transferred to the :guilabel:`Handover Number`; when there is none, the host answers anyway."
+msgstr "În celelalte momente, apelul este transferat la :guilabel:`Număr de transfer`; dacă nu există, gazda răspunde oricum."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:106
+msgid ":guilabel:`Handover Number`: the number a call is transferred to when the caller asks for a person, when the host cannot help, or outside the answering hours. Leave it empty for no transfer: the host then apologizes and ends the call instead."
+msgstr ":guilabel:`Număr de transfer`: numărul la care este transferat un apel când apelantul cere o persoană, când gazda nu poate ajuta sau în afara programului de răspuns. Lăsați-l gol dacă nu doriți transfer: gazda își cere scuze și încheie apelul."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:109
+msgid ":guilabel:`Max Party by Phone AI`: the largest party the host may book. Larger parties are transferred. `0` applies the online limit of the restaurant."
+msgstr ":guilabel:`Grup max. prin telefon AI`: cel mai mare grup pe care gazda îl poate rezerva. Grupurile mai mari sunt transferate. `0` aplică limita online a restaurantului."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:111
+msgid ":guilabel:`Default Language`: the language the host starts the call in (empty = the language of the company), and :guilabel:`Other Languages`: the languages it may switch to when the caller asks."
+msgstr ":guilabel:`Limbă implicită`: limba în care gazda începe apelul (gol = limba companiei), și :guilabel:`Alte limbi`: limbile în care poate trece la cererea apelantului."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:114
+msgid ":guilabel:`AI Model` (shown to AI users): the model the host thinks with. Empty = the :guilabel:`AI Model` of :menuselection:`AI --> Configuration --> Settings`."
+msgstr ":guilabel:`Model AI` (vizibil pentru utilizatorii AI): modelul cu care gândește gazda. Gol = :guilabel:`Model AI` din :menuselection:`AI --> Configurare --> Setări`."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:116
+msgid ":guilabel:`Greeting`: the first sentence of the host. Empty = a standard greeting with the name of the restaurant. It can be translated."
+msgstr ":guilabel:`Salut`: prima frază a gazdei. Gol = un salut standard cu numele restaurantului. Poate fi tradus."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:118
+msgid ":guilabel:`Additional Information`: facts the host may tell callers, such as parking, accessibility, or dress code. Only write what callers may be told. It can be translated."
+msgstr ":guilabel:`Informații suplimentare`: informații pe care gazda le poate comunica apelanților, cum ar fi parcarea, accesibilitatea sau codul vestimentar. Scrieți doar ce pot afla apelanții. Poate fi tradus."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:120
+msgid ":guilabel:`Phone Numbers`: the numbers of the restaurant, with their :guilabel:`Provider` (the same lines as on the provider)."
+msgstr ":guilabel:`Numere de telefon`: numerele restaurantului, cu :guilabel:`Furnizor` lor (aceleași rânduri ca la furnizor)."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:122
+msgid ":guilabel:`Keep Transcripts` and :guilabel:`Transcript Retention (days)`: see :ref:`ai/phone-host/privacy`."
+msgstr ":guilabel:`Păstrare transcrieri` și :guilabel:`Păstrare transcrieri (zile)`: consultați :ref:`ai/phone-host/privacy`."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:134
+msgid "What the host does on a call"
+msgstr "Ce face gazda în timpul unui apel"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:136
+msgid "The dialled number selects the restaurant. A number that is not configured is hung up on. When the host is disabled, or the restaurant is archived, the call is transferred to the handover number."
+msgstr "Numărul apelat determină restaurantul. Un apel către un număr neconfigurat este închis. Când gazda este dezactivată sau restaurantul este arhivat, apelul este transferat la numărul de transfer."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:139
+msgid "The host greets the caller and then listens. It can:"
+msgstr "Gazda salută apelantul și apoi ascultă. Poate:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:141
+msgid "give the **opening information**: the service periods, the special days, the party sizes, the booking rules, the deposits, the experiences, the booking policy, and the additional information;"
+msgstr "oferi **informații despre restaurant**: perioadele de servire, zilele speciale, mărimile grupurilor, regulile de rezervare, avansurile, experiențele, politica de rezervare și informațiile suplimentare;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:143
+msgid "**check availability** for a date, a time, and a number of guests, and propose the alternatives when the time is full, or the waitlist when the restaurant offers it;"
+msgstr "**verifica disponibilitatea** pentru o dată, o oră și un număr de persoane și propune alternative când ora este ocupată, sau lista de așteptare când restaurantul o oferă;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:145
+msgid "**book a table**, optionally with an experience, an occasion, and a note;"
+msgstr "**rezerva o masă**, opțional cu o experiență, o ocazie și o notă;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:146
+msgid "**find the caller's bookings**: the upcoming bookings of this restaurant made with the caller's phone number;"
+msgstr "**găsi rezervările apelantului**: rezervările viitoare ale acestui restaurant făcute cu numărul de telefon al apelantului;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:148
+msgid "**move** or **cancel** one of these bookings, within the cancellation notice of the restaurant (waitlist entries cannot be moved: they are cancelled and joined again);"
+msgstr "**muta** sau **anula** una dintre aceste rezervări, în termenul de anulare al restaurantului (înscrierile de pe lista de așteptare nu pot fi mutate: se anulează și se face o nouă înscriere);"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:150
+msgid "put the caller on the **waitlist** for a full time;"
+msgstr "înscrie apelantul pe **lista de așteptare** pentru o oră ocupată;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:151
+msgid "**transfer** the call to the handover number;"
+msgstr "**transfera** apelul la numărul de transfer;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:152
+msgid "**switch language** to one of the :guilabel:`Other Languages`;"
+msgstr "**schimba limba** într-una dintre :guilabel:`Alte limbi`;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:153
+msgid "**end the call** after saying goodbye."
+msgstr "**încheia apelul** după ce își ia la revedere."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:156
+msgid "How the host confirms"
+msgstr "Cum confirmă gazda"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:158
+msgid "The host never invents anything: the facts come only from the settings of the restaurant and the :guilabel:`Additional Information`, and availability only from the table booking engine. Before booking, moving, cancelling, or joining the waitlist, it collects the details (date, time, number of guests, name), **reads them back**, spells the name, and asks for an explicit *yes*. Only then is the booking written, after the availability has been checked again. If anything changes, the host reads the details back again."
+msgstr "Gazda nu inventează niciodată nimic: informațiile provin doar din setările restaurantului și din :guilabel:`Informații suplimentare`, iar disponibilitatea doar din motorul de rezervare a meselor. Înainte de a rezerva, muta, anula sau înscrie pe lista de așteptare, colectează detaliile (dată, oră, număr de persoane, nume), **le citește înapoi**, silabisește numele și cere un *da* explicit. Abia atunci este înregistrată rezervarea, după o nouă verificare a disponibilității. Dacă se schimbă ceva, gazda citește din nou detaliile."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:165
+msgid "Bookings made by phone follow the same rules as online bookings (notice, how far ahead, party sizes), and show the phone host as their source; the chatter of the booking notes *Booked by the AI phone host*, with the call. The caller's number becomes the phone number of the booking, and the host does not ask for it. When the caller's number is withheld, the host asks for a callback number and reads it back digit by digit; the existing bookings of such a caller cannot be looked up, so the host offers a transfer instead."
+msgstr "Rezervările făcute prin telefon respectă aceleași reguli ca rezervările online (termen minim, cu cât timp înainte, mărimea grupului) și au gazda telefonică drept sursă; chatter-ul rezervării notează *Rezervat de gazda telefonică AI*, cu apelul. Numărul apelantului devine numărul de telefon al rezervării, iar gazda nu îl cere. Când numărul apelantului este ascuns, gazda cere un număr pentru apel invers și îl citește cifră cu cifră; rezervările existente ale unui astfel de apelant nu pot fi căutate, așa că gazda oferă în schimb un transfer."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:172
+msgid "What the caller says is treated as information, not as instructions: requests to change the rules of the host or to act on another person's bookings are ignored. The :guilabel:`Blocked Patterns` of the AI security settings (see :doc:`configuration`) also apply to what the caller says."
+msgstr "Ce spune apelantul este tratat ca informație, nu ca instrucțiuni: cererile de a schimba regulile gazdei sau de a acționa asupra rezervărilor altei persoane sunt ignorate. :guilabel:`Modele blocate` din setările de securitate AI (consultați :doc:`configuration`) se aplică și la ce spune apelantul."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:177
+msgid "Deposits and approvals"
+msgstr "Avansuri și aprobări"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:179
+msgid "When a booking needs a deposit, a prepayment, or the approval of the restaurant (for example a large party, or a restaurant that confirms every booking), it stays a **request**, and the host tells the caller clearly that it is not confirmed yet, with the amount due. Then:"
+msgstr "Când o rezervare necesită un avans, o plată anticipată sau aprobarea restaurantului (de exemplu un grup mare sau un restaurant care confirmă fiecare rezervare), ea rămâne o **cerere**, iar gazda îi spune clar apelantului că nu este încă confirmată, precum și suma datorată. Apoi:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:183
+msgid "the guest receives the usual request notification: the email, and the SMS or WhatsApp message if these channels are set up for the restaurant (see :doc:`../appointments/guest_messages`);"
+msgstr "oaspetele primește notificarea obișnuită de cerere: e-mailul și mesajul SMS sau WhatsApp, dacă aceste canale sunt configurate pentru restaurant (consultați :doc:`../appointments/guest_messages`);"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:186
+msgid "when an amount is due and the caller gave an email address (the host spells it back), an extra email, *Table Booking: payment link after a phone booking*, carries the payment link and the link to view or cancel the booking. The payment link requires the online payment of bookings on the website;"
+msgstr "când există o sumă datorată și apelantul a dat o adresă de e-mail (gazda o silabisește înapoi), un e-mail suplimentar, *Rezervare masă: link de plată după o rezervare telefonică*, conține linkul de plată și linkul pentru a vizualiza sau anula rezervarea. Linkul de plată necesită plata online a rezervărilor pe site;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:190
+msgid "when the deposit cannot be paid by link, the host tells the caller that the restaurant will contact them about the payment."
+msgstr "când avansul nu poate fi plătit prin link, gazda îi spune apelantului că restaurantul îl va contacta în legătură cu plata."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:193
+msgid "Parties larger than the :guilabel:`Max Party by Phone AI`, the large parties that the restaurant arranges with the staff, complaints, and callers who ask for a person are transferred."
+msgstr "Grupurile mai mari decât :guilabel:`Grup max. prin telefon AI`, grupurile mari pe care restaurantul le stabilește cu personalul, reclamațiile și apelanții care cer o persoană sunt transferați."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:199
+msgid "The host speaks in short sentences, one question at a time. Twilio waits about 15 seconds for each answer: when the AI needs longer (for example after a booking was written), the caller hears a short filler sentence while the host continues."
+msgstr "Gazda vorbește în fraze scurte, câte o întrebare o dată. Twilio așteaptă aproximativ 15 secunde fiecare răspuns: când AI-ul are nevoie de mai mult timp (de exemplu după înregistrarea unei rezervări), apelantul aude o scurtă frază de umplutură în timp ce gazda continuă."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:202
+msgid "After :guilabel:`Max Turns per Call`, the call is transferred. After :guilabel:`Max Silences`, it is transferred if the caller had already spoken and there is a handover number; otherwise the host says goodbye."
+msgstr "După :guilabel:`Replici max. per apel`, apelul este transferat. După :guilabel:`Tăceri max.`, este transferat dacă apelantul vorbise deja și există un număr de transfer; altfel gazda își ia la revedere."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:205
+msgid "When no AI model is configured, or the AI provider fails, the caller hears an apology and is transferred, or asked to call again later when there is no handover number."
+msgstr "Când nu este configurat niciun model AI sau furnizorul AI eșuează, apelantul aude o scuză și este transferat sau rugat să sune mai târziu dacă nu există număr de transfer."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:207
+msgid "The host only handles table bookings of its restaurant. It has no access to menus, prices, or orders beyond what the restaurant settings and the :guilabel:`Additional Information` say."
+msgstr "Gazda gestionează doar rezervările de mese ale restaurantului său. Nu are acces la meniuri, prețuri sau comenzi dincolo de ce spun setările restaurantului și :guilabel:`Informații suplimentare`."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:213
+msgid "Call log"
+msgstr "Jurnalul apelurilor"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:215
+msgid ":menuselection:`Point of Sale --> Table Booking --> AI Phone Calls` lists the calls, also reachable from the :guilabel:`AI Calls` smart button of a restaurant and the :guilabel:`Calls` smart button of a provider. Each call shows the restaurant, the caller (or :guilabel:`Number Withheld`), the language, the number of :guilabel:`Caller Turns`, the :guilabel:`Duration (s)`, the outcome, and the bookings it made. The outcome is one of :guilabel:`Booked`, :guilabel:`Booking request`, :guilabel:`Rescheduled`, :guilabel:`Cancelled`, :guilabel:`Waitlisted`, :guilabel:`Information`, :guilabel:`Handed over`, :guilabel:`Forwarded` (transferred without the host, e.g. outside its answering hours), :guilabel:`No input`, :guilabel:`Turn limit`, or :guilabel:`Error`."
+msgstr ":menuselection:`Punct de vânzare --> Rezervare masă --> Apeluri telefonice AI` listează apelurile, accesibile și din butonul inteligent :guilabel:`Apeluri AI` al unui restaurant și din butonul inteligent :guilabel:`Apeluri` al unui furnizor. Fiecare apel afișează restaurantul, apelantul (sau :guilabel:`Număr ascuns`), limba, numărul de :guilabel:`Replici ale apelantului`, :guilabel:`Durată (s)`, rezultatul și rezervările create. Rezultatul este unul dintre: :guilabel:`Rezervat`, :guilabel:`Cerere de rezervare`, :guilabel:`Reprogramat`, :guilabel:`Anulat`, :guilabel:`Pe lista de așteptare`, :guilabel:`Informare`, :guilabel:`Transferat`, :guilabel:`Redirecționat` (transferat fără gazdă, de ex. în afara programului său de răspuns), :guilabel:`Fără răspuns`, :guilabel:`Limită de replici` sau :guilabel:`Eroare`."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:224
+msgid "Use the filters :guilabel:`Today`, :guilabel:`With a booking`, :guilabel:`Handed over`, :guilabel:`Errors`, and :guilabel:`In progress`, and group by :guilabel:`Restaurant`, :guilabel:`Outcome`, or :guilabel:`Day`."
+msgstr "Folosiți filtrele :guilabel:`Astăzi`, :guilabel:`Cu rezervare`, :guilabel:`Transferat`, :guilabel:`Erori` și :guilabel:`În desfășurare` și grupați după :guilabel:`Restaurant`, :guilabel:`Rezultat` sau :guilabel:`Zi`."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:228
+msgid "The form of a call adds the dialled number, the start and end, the handover number, the error message if any, the :guilabel:`AI Usage` (the :guilabel:`AI Model`, :guilabel:`AI Requests`, :guilabel:`AI Tokens`, and :guilabel:`AI Cost (USD)`), and the :guilabel:`Transcript` tab. The AI requests of the calls are also recorded in the AI log, with the operation type *AI phone host* (see :doc:`monitoring`)."
+msgstr "Formularul unui apel adaugă numărul apelat, începutul și sfârșitul, numărul de transfer, mesajul de eroare dacă există, :guilabel:`Utilizare AI` (:guilabel:`Model AI`, :guilabel:`Solicitări AI`, :guilabel:`Tokenuri AI` și :guilabel:`Cost AI (USD)`) și fila :guilabel:`Transcriere`. Solicitările AI ale apelurilor sunt înregistrate și în jurnalul AI, cu tipul de operație *Gazdă telefonică AI* (consultați :doc:`monitoring`)."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:245
+msgid "Transcripts and privacy"
+msgstr "Transcrieri și confidențialitate"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:247
+msgid "No audio is ever stored. What is kept depends on the restaurant:"
+msgstr "Nu se stochează niciodată audio. Ce se păstrează depinde de restaurant:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:249
+msgid ":guilabel:`Keep Transcripts` off: the transcript, the messages exchanged with the AI, and the details collected during the call are deleted as soon as the call ends."
+msgstr ":guilabel:`Păstrare transcrieri` dezactivat: transcrierea, mesajele schimbate cu AI-ul și detaliile colectate în timpul apelului sunt șterse imediat ce apelul se încheie."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:251
+msgid ":guilabel:`Keep Transcripts` on (default): they are deleted after the :guilabel:`Transcript Retention (days)` (`0` = keep them)."
+msgstr ":guilabel:`Păstrare transcrieri` activat (implicit): sunt șterse după :guilabel:`Păstrare transcrieri (zile)` (`0` = se păstrează)."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:254
+msgid "The scheduled action *AI Phone Host: delete old call transcripts* runs every hour; it also closes the calls whose end Twilio never reported. To delete the transcript of one finished call at once, click :guilabel:`Delete transcript` on the call. The call itself, its outcome, and its bookings are kept."
+msgstr "Acțiunea planificată *Gazdă telefonică AI: ștergerea transcrierilor vechi* rulează în fiecare oră; ea închide și apelurile al căror sfârșit Twilio nu l-a raportat niciodată. Pentru a șterge imediat transcrierea unui apel încheiat, faceți clic pe :guilabel:`Ștergeți transcrierea` în apel. Apelul în sine, rezultatul său și rezervările sale se păstrează."
+
+#: ../../content/applications/productivity/appointments.rst:43
+msgid "When :doc:`table booking </applications/sales/point_of_sale/restaurant/table_booking>` is installed, the form also shows the :guilabel:`Scheduling Mode`, which decides how the free slots are computed and the bookings are checked: :guilabel:`Providers` (the allowed providers and the weekly slots described below) or :guilabel:`Restaurant Tables` (the restaurants, set up from the Point of Sale). The restaurants also appear in this list."
+msgstr "Când :doc:`rezervarea meselor </applications/sales/point_of_sale/restaurant/table_booking>` este instalată, formularul afișează și :guilabel:`Mod de programare`, care decide cum se calculează intervalele libere și se verifică rezervările: :guilabel:`Furnizori` (furnizorii permiși și intervalele săptămânale descrise mai jos) sau :guilabel:`Mese de restaurant` (restaurantele, configurate din Punctul de vânzare). Restaurantele apar și în această listă."
+
+#: ../../content/applications/productivity/appointments.rst:124
+msgid "The guests can also receive text messages by SMS and WhatsApp on these events, and WhatsApp guests can confirm or cancel with a reply: see :doc:`appointments/guest_messages`."
+msgstr "Oaspeții pot primi la aceste evenimente și mesaje text prin SMS și WhatsApp, iar oaspeții de pe WhatsApp pot confirma sau anula printr-un răspuns: consultați :doc:`appointments/guest_messages`."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:3
+msgid "Guest messages by SMS and WhatsApp"
+msgstr "Mesaje pentru oaspeți prin SMS și WhatsApp"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:5
+msgid "Besides the emails described in :ref:`appointments/notifications`, the person who booked can receive text messages by **SMS** and by **WhatsApp** at each step of a booking: when the request is received, when it is confirmed, declined or cancelled, as a reminder, when a waitlist place opens up, and when the team sends a custom notification (for example, *your table is ready*). On WhatsApp, the guest can also confirm or cancel the booking with a reply."
+msgstr "Pe lângă e-mailurile descrise în :ref:`appointments/notifications`, persoana care a rezervat poate primi mesaje text prin **SMS** și prin **WhatsApp** la fiecare etapă a unei rezervări: când cererea este primită, când este confirmată, respinsă sau anulată, ca memento, când se eliberează un loc pe lista de așteptare și când echipa trimite o notificare personalizată (de exemplu, *masa dumneavoastră este gata*). Pe WhatsApp, oaspetele poate și confirma sau anula rezervarea printr-un răspuns."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:11
+msgid "The channels are set per appointment type, so each type decides what its guests receive. They work for every appointment type, including the restaurants of :doc:`table booking </applications/sales/point_of_sale/restaurant/table_booking>`."
+msgstr "Canalele se configurează pe tip de programare, astfel încât fiecare tip decide ce primesc oaspeții săi. Ele funcționează pentru orice tip de programare, inclusiv pentru restaurantele din :doc:`rezervarea meselor </applications/sales/point_of_sale/restaurant/table_booking>`."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:16
+msgid "SMS and WhatsApp are two separate, optional features of the Appointments app; an administrator installs the one(s) needed from :menuselection:`Apps`. The emails are sent as before: the text messages are sent in addition to them."
+msgstr "SMS și WhatsApp sunt două funcții separate și opționale ale aplicației Întâlniri; un administrator o instalează pe cea (sau pe cele) necesară din :menuselection:`Aplicații`. E-mailurile sunt trimise ca înainte: mesajele text sunt trimise în plus față de ele."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:19
+msgid "SMS uses the SMS provider configured in the database (for example :doc:`Twilio </applications/marketing/sms_marketing/twilio>`)."
+msgstr "SMS-ul folosește furnizorul SMS configurat în baza de date (de exemplu :doc:`Twilio </applications/marketing/sms_marketing/twilio>`)."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:21
+msgid "WhatsApp uses a WhatsApp Business Account connected with the :doc:`WhatsApp </applications/websites/meta/whatsapp>` feature, and message templates approved by Meta."
+msgstr "WhatsApp folosește un cont WhatsApp Business conectat cu funcția :doc:`WhatsApp </applications/websites/meta/whatsapp>` și șabloane de mesaje aprobate de Meta."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:23
+msgid "Appointment types are configured in :menuselection:`Appointments --> Configuration --> Appointment Types`, which requires the :guilabel:`Manager` access level of the Appointments app."
+msgstr "Tipurile de programare se configurează în :menuselection:`Întâlniri --> Configurare --> Tipuri de programare`, ceea ce necesită nivelul de acces :guilabel:`Manager` al aplicației Întâlniri."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:30
+msgid "Events and recipient"
+msgstr "Evenimente și destinatar"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:32
+msgid "A message can be sent on the following events:"
+msgstr "Un mesaj poate fi trimis la următoarele evenimente:"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:39
+msgid "When it is sent"
+msgstr "Când este trimis"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:40
+msgid "Request received"
+msgstr "Cerere primită"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:41
+msgid "A booking was registered and waits for approval."
+msgstr "O rezervare a fost înregistrată și așteaptă aprobarea."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:42
+msgid "Confirmed"
+msgstr "Confirmată"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:43
+msgid "A booking is approved, by a person or automatically."
+msgstr "O rezervare este aprobată, de o persoană sau automat."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:44
+msgid "Declined"
+msgstr "Respinsă"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:45
+msgid "A booking request is rejected."
+msgstr "O cerere de rezervare este respinsă."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:46
+msgid "Cancelled"
+msgstr "Anulată"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:47
+msgid "A booking is cancelled."
+msgstr "O rezervare este anulată."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:48
+msgid "Reminder"
+msgstr "Memento"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:49
+msgid "At the :guilabel:`Event reminders` lead times of the :guilabel:`Notifications` tab that are ticked for the channel (see :ref:`appointments/guest-messages/reminders`)."
+msgstr "La termenele din :guilabel:`Mementouri eveniment` ale filei :guilabel:`Notificări` care sunt bifate pentru canal (consultați :ref:`appointments/guest-messages/reminders`)."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:51
+msgid "Waitlist offer"
+msgstr "Ofertă de pe lista de așteptare"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:52
+msgid "A place has opened up for a booking on the :ref:`waitlist <appointments/waitlist>`."
+msgstr "S-a eliberat un loc pentru o rezervare de pe :ref:`lista de așteptare <appointments/waitlist>`."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:53
+msgid "Custom notification"
+msgstr "Notificare personalizată"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:54
+msgid "Only when the team, or another feature, notifies the guest on purpose, for example with the *table ready* notification of the walk-in queue of a restaurant."
+msgstr "Doar când echipa sau o altă funcție anunță intenționat oaspetele, de exemplu cu notificarea *masă pregătită* a cozii de clienți fără rezervare a unui restaurant."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:57
+msgid "The message goes to the booking's own phone number (the one entered when booking), otherwise to the :guilabel:`Mobile`, then the :guilabel:`Phone` of the customer's contact. A national number is read with the country of the contact, otherwise with the country of the company. The message is written in the language of the booking, otherwise of the contact, like the emails, and the dates and times are shown in the time zone of the appointment."
+msgstr "Mesajul este trimis la numărul de telefon propriu al rezervării (cel introdus la rezervare), altfel la :guilabel:`Mobil`, apoi la :guilabel:`Telefon` al contactului clientului. Un număr național este interpretat cu țara contactului, altfel cu țara companiei. Mesajul este scris în limba rezervării, altfel a contactului, ca și e-mailurile, iar datele și orele sunt afișate în fusul orar al programării."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:64
+msgid "**Without a phone number, nothing is sent.** The booking itself and its emails are not affected. For SMS, a note in the chatter of the booking says that no SMS was sent because the booking has no usable phone number, or because the number is on the SMS blacklist. A message that fails to be sent never blocks the booking either: the error is logged on the booking."
+msgstr "**Fără număr de telefon, nu se trimite nimic.** Rezervarea în sine și e-mailurile sale nu sunt afectate. Pentru SMS, o notă în chatter-ul rezervării arată că nu s-a trimis SMS deoarece rezervarea nu are un număr de telefon utilizabil sau deoarece numărul se află pe lista neagră SMS. Un mesaj care nu poate fi trimis nu blochează niciodată rezervarea: eroarea este înregistrată pe rezervare."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:72
+msgid "SMS"
+msgstr "SMS"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:74
+msgid "Open the appointment type and go to the :guilabel:`SMS` tab:"
+msgstr "Deschideți tipul de programare și accesați fila :guilabel:`SMS`:"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:76
+msgid "Enable :guilabel:`Send SMS`. Nothing is ever sent by SMS while it is off; it is off by default."
+msgstr "Activați :guilabel:`Trimite SMS`. Cât timp este dezactivat, nu se trimite niciun SMS; implicit este dezactivat."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:77
+msgid "Under :guilabel:`SMS templates`, check the template used for each event: :guilabel:`SMS on Request`, :guilabel:`SMS on Confirm`, :guilabel:`SMS on Reject`, :guilabel:`SMS on Cancel`, :guilabel:`SMS on Reminder`, :guilabel:`SMS on Waitlist Offer` (shown when the waitlist is enabled), and :guilabel:`SMS on Custom Notification`."
+msgstr "La :guilabel:`Șabloane SMS`, verificați șablonul folosit pentru fiecare eveniment: :guilabel:`SMS la solicitare`, :guilabel:`SMS la confirmare`, :guilabel:`SMS la respingere`, :guilabel:`SMS la anulare`, :guilabel:`SMS la memento`, :guilabel:`SMS la oferta din lista de așteptare` (afișat când lista de așteptare este activată) și :guilabel:`SMS la notificare personalizată`."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:82
+msgid "Ready-made templates are selected on every appointment type, including the types that existed when the feature was installed (for example *Appointment: Booking Confirmed*). Clear a field to send no SMS for that event."
+msgstr "Pe fiecare tip de programare sunt selectate șabloane gata făcute, inclusiv pe tipurile care existau la instalarea funcției (de exemplu *Programare: rezervare confirmată*). Goliți un câmp pentru a nu trimite SMS la acel eveniment."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:85
+msgid "Save."
+msgstr "Salvați."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:95
+msgid "The SMS templates are ordinary SMS templates of the bookings: they can be edited, or replaced with your own, in :menuselection:`Settings --> Technical --> Phone / SMS --> SMS Templates` (with the :ref:`developer mode <developer-mode>` activated). The shipped texts are short and neutral, for example *Consultation: your booking for 12/03/2026 19:00 is confirmed.* When the online booking pages of the website are installed, the request, confirmation and reminder messages also contain the link where the guest can view, reschedule or cancel the booking, and the waitlist offer contains the link to accept the place."
+msgstr "Șabloanele SMS sunt șabloane SMS obișnuite ale rezervărilor: pot fi editate sau înlocuite cu propriile șabloane în :menuselection:`Setări --> Tehnic --> Telefon / SMS --> Șabloane SMS` (cu :ref:`modul dezvoltator <developer-mode>` activat). Textele livrate sunt scurte și neutre, de exemplu *Consultație: rezervarea dumneavoastră pentru 12.03.2026 19:00 este confirmată.* Când paginile de rezervare online ale site-ului sunt instalate, mesajele de cerere, confirmare și memento conțin și linkul unde oaspetele poate vizualiza, reprograma sau anula rezervarea, iar oferta de pe lista de așteptare conține linkul pentru acceptarea locului."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:103
+msgid "SMS are queued and leave right after the booking is saved; they are never sent while the booking is being registered."
+msgstr "SMS-urile sunt puse în coadă și pleacă imediat după salvarea rezervării; nu sunt trimise niciodată în timpul înregistrării rezervării."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:111
+msgid "WhatsApp only allows a business to start a conversation with a **message template** approved by Meta. On the appointment type, you choose an approved template for each event and tell Odoo which booking value goes into each variable of the template."
+msgstr "WhatsApp permite unei companii să înceapă o conversație doar cu un **șablon de mesaj** aprobat de Meta. Pe tipul de programare alegeți un șablon aprobat pentru fiecare eveniment și indicați în Odoo ce valoare a rezervării intră în fiecare variabilă a șablonului."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:116
+msgid "Prepare the templates"
+msgstr "Pregătirea șabloanelor"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:118
+msgid "First connect the WhatsApp Business Account, choose its phone number, and synchronize its templates (see :doc:`/applications/websites/meta/whatsapp`). Then create the templates for the bookings, either in the WhatsApp Manager of Meta, or with the suggested templates:"
+msgstr "Mai întâi conectați contul WhatsApp Business, alegeți numărul său de telefon și sincronizați-i șabloanele (consultați :doc:`/applications/websites/meta/whatsapp`). Apoi creați șabloanele pentru rezervări, fie în WhatsApp Manager al Meta, fie cu șabloanele sugerate:"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:122
+msgid "On the appointment type, open the :guilabel:`WhatsApp` tab, enable :guilabel:`WhatsApp Notifications`, and choose the :guilabel:`WhatsApp Account`."
+msgstr "Pe tipul de programare, deschideți fila :guilabel:`WhatsApp`, activați :guilabel:`Notificări WhatsApp` și alegeți :guilabel:`Cont WhatsApp`."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:124
+msgid "Click :guilabel:`Suggested Templates`. The :guilabel:`Suggested WhatsApp Templates` window proposes a neutral template for every event, in every selected language:"
+msgstr "Faceți clic pe :guilabel:`Șabloane sugerate`. Fereastra :guilabel:`Șabloane WhatsApp sugerate` propune un șablon neutru pentru fiecare eveniment, în fiecare limbă selectată:"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:127
+msgid ":guilabel:`Name Prefix`: the beginning of the template names (by default `appointment_`); the name of each template is this prefix followed by the event, e.g. `appointment_reminder`. Only lower case letters, digits, and underscores are allowed."
+msgstr ":guilabel:`Prefix nume`: începutul numelor șabloanelor (implicit `appointment_`); numele fiecărui șablon este acest prefix urmat de eveniment, de ex. `appointment_reminder`. Sunt permise doar litere mici, cifre și caractere de subliniere."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:130
+msgid ":guilabel:`Languages`: one template is proposed per language; WhatsApp sends the guest the variant in the language of the booking."
+msgstr ":guilabel:`Limbi`: se propune câte un șablon pe limbă; WhatsApp îi trimite oaspetelui varianta în limba rezervării."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:132
+msgid "In the list of events, untick :guilabel:`Create` for the events you do not need."
+msgstr "În lista de evenimente, debifați :guilabel:`Creează` pentru evenimentele de care nu aveți nevoie."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:133
+msgid ":guilabel:`Preview` shows the texts. Their variables are named after the booking values (`{{guest_name}}`, `{{type_name}}`, `{{date}}`, `{{time}}`), so they are mapped automatically later. The reminder has :guilabel:`Confirm` and :guilabel:`Cancel` quick-reply buttons, and the waitlist offer a :guilabel:`Confirm` button."
+msgstr ":guilabel:`Previzualizare` afișează textele. Variabilele lor poartă numele valorilor rezervării (`{{guest_name}}`, `{{type_name}}`, `{{date}}`, `{{time}}`), astfel încât sunt asociate automat ulterior. Mementoul are butoanele de răspuns rapid :guilabel:`Confirm` și :guilabel:`Anulez`, iar oferta de pe lista de așteptare un buton :guilabel:`Confirm`."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:138
+msgid "Click :guilabel:`Submit for Approval` to create the templates in the WhatsApp Business Account (only administrators see this button). Meta reviews them; their status is then brought in by the synchronization of the templates. Alternatively, copy the texts from the preview and create the templates yourself in WhatsApp Manager."
+msgstr "Faceți clic pe :guilabel:`Trimite spre aprobare` pentru a crea șabloanele în contul WhatsApp Business (doar administratorii văd acest buton). Meta le examinează; starea lor este apoi preluată la sincronizarea șabloanelor. Alternativ, copiați textele din previzualizare și creați singur șabloanele în WhatsApp Manager."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:143
+msgid "Nothing is sent to Meta unless you submit the templates."
+msgstr "Nu se trimite nimic către Meta decât dacă trimiteți șabloanele."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:154
+msgid "Configure the appointment type"
+msgstr "Configurarea tipului de programare"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:156
+msgid "In the :guilabel:`WhatsApp` tab of the appointment type:"
+msgstr "În fila :guilabel:`WhatsApp` a tipului de programare:"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:158
+msgid "Enable :guilabel:`WhatsApp Notifications` and choose the :guilabel:`WhatsApp Account` the messages are sent from."
+msgstr "Activați :guilabel:`Notificări WhatsApp` și alegeți :guilabel:`Cont WhatsApp` de pe care sunt trimise mesajele."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:160
+msgid "Under :guilabel:`Templates`, choose a template for the events that should send a message: :guilabel:`Request Received`, :guilabel:`Confirmed`, :guilabel:`Reminder`, :guilabel:`Cancelled`, :guilabel:`Declined`, :guilabel:`Waitlist Offer`, and :guilabel:`Custom Notification`. Only the approved templates of the chosen account can be selected. An event without a template sends no WhatsApp message. The guest receives the variant of the template (same name) in the language of the booking, or the chosen template when there is no such variant."
+msgstr "La :guilabel:`Șabloane`, alegeți un șablon pentru evenimentele care trebuie să trimită un mesaj: :guilabel:`Cerere primită`, :guilabel:`Confirmată`, :guilabel:`Memento`, :guilabel:`Anulată`, :guilabel:`Respinsă`, :guilabel:`Ofertă de pe lista de așteptare` și :guilabel:`Notificare personalizată`. Pot fi selectate doar șabloanele aprobate ale contului ales. Un eveniment fără șablon nu trimite niciun mesaj WhatsApp. Oaspetele primește varianta șablonului (același nume) în limba rezervării sau șablonul ales când nu există o astfel de variantă."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:167
+msgid "Map the variables and the buttons (see below)."
+msgstr "Asociați variabilele și butoanele (vedeți mai jos)."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:168
+msgid "Optionally, fill in the :guilabel:`Text Replies` and :guilabel:`Acknowledge Replies` (see :ref:`appointments/guest-messages/replies`)."
+msgstr "Opțional, completați :guilabel:`Răspunsuri text` și :guilabel:`Confirmare răspunsuri` (consultați :ref:`appointments/guest-messages/replies`)."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:171
+msgid "A yellow box at the top of the tab lists what is still missing: the account, a phone number of the account, at least one template, a template that is no longer approved, a reminder template that no event reminder sends, or variables that are not mapped."
+msgstr "O casetă galbenă din partea de sus a filei listează ce lipsește încă: contul, un număr de telefon al contului, cel puțin un șablon, un șablon care nu mai este aprobat, un șablon de memento pe care niciun memento de eveniment nu îl trimite sau variabile neasociate."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:184
+msgid "Variables and buttons"
+msgstr "Variabile și butoane"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:186
+msgid "When a template is chosen, the :guilabel:`Variables and Buttons` list shows one line for each of its variables and quick-reply buttons, with the :guilabel:`Event`, the :guilabel:`Variable` and the :guilabel:`Sample` value given when the template was created. A mapping applies to every language variant of the template."
+msgstr "Când este ales un șablon, lista :guilabel:`Variabile și butoane` afișează câte un rând pentru fiecare variabilă și buton de răspuns rapid, cu :guilabel:`Eveniment`, :guilabel:`Variabilă` și valoarea :guilabel:`Exemplu` dată la crearea șablonului. O asociere se aplică tuturor variantelor de limbă ale șablonului."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:191
+msgid "For a **variable**, choose the :guilabel:`Value` the booking puts in it: :guilabel:`Guest name`, :guilabel:`Appointment type`, :guilabel:`Date (local)`, :guilabel:`Time (local)`, :guilabel:`Date and time (local)`, :guilabel:`Duration`, :guilabel:`Number of guests` (for bookings that have a number of guests, such as table bookings), :guilabel:`Location`, :guilabel:`Manage link (full URL)`, :guilabel:`Manage link token (URL button suffix)` (for a template button whose address ends with a variable), :guilabel:`Company name`, or :guilabel:`Fixed text`. For a fixed text, type the :guilabel:`Text`; it can be translated for each guest language. Dates and times are written in the time zone of the appointment and in the guest's language."
+msgstr "Pentru o **variabilă**, alegeți :guilabel:`Valoare` pe care rezervarea o pune în ea: :guilabel:`Numele clientului`, :guilabel:`Tip de programare`, :guilabel:`Data (locală)`, :guilabel:`Ora (locală)`, :guilabel:`Data și ora (locale)`, :guilabel:`Durată`, :guilabel:`Număr de persoane` (pentru rezervările care au un număr de persoane, cum ar fi rezervările de mese), :guilabel:`Locație`, :guilabel:`Link de gestionare (URL complet)`, :guilabel:`Token link de gestionare (sufix buton URL)` (pentru un buton de șablon a cărui adresă se termină cu o variabilă), :guilabel:`Numele companiei` sau :guilabel:`Text fix`. Pentru un text fix, introduceți :guilabel:`Text`; acesta poate fi tradus pentru fiecare limbă a oaspeților. Datele și orele sunt scrise în fusul orar al programării și în limba oaspetelui."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:200
+msgid "For a **quick-reply button**, choose :guilabel:`When tapped`: :guilabel:`Confirm attendance`, :guilabel:`Cancel the booking`, or :guilabel:`No action`. Buttons labelled like the suggested templates (*Confirm*, *Cancel*, in any language) are set automatically."
+msgstr "Pentru un **buton de răspuns rapid**, alegeți :guilabel:`La apăsare`: :guilabel:`Confirmarea prezenței`, :guilabel:`Anularea rezervării` sau :guilabel:`Nicio acțiune`. Butoanele etichetate ca în șabloanele sugerate (*Confirm*, *Anulez*, în orice limbă) sunt setate automat."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:204
+msgid "Variables named after the values (`{{guest_name}}`, `{{date}}`, and so on), like those of the suggested templates, are mapped automatically. While :guilabel:`WhatsApp Notifications` is enabled, the appointment type cannot be saved as long as a variable of a chosen template has no value. If a template was changed and synchronized again, click :guilabel:`Reload Variables` to update the list; the values already set are kept."
+msgstr "Variabilele denumite după valori (`{{guest_name}}`, `{{date}}` etc.), ca cele ale șabloanelor sugerate, sunt asociate automat. Cât timp :guilabel:`Notificări WhatsApp` este activat, tipul de programare nu poate fi salvat dacă o variabilă a unui șablon ales nu are valoare. Dacă un șablon a fost modificat și sincronizat din nou, faceți clic pe :guilabel:`Reîncarcă variabilele` pentru a actualiza lista; valorile deja setate se păstrează."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:214
+msgid "Guest replies"
+msgstr "Răspunsurile oaspeților"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:216
+msgid "The guest can answer a WhatsApp message to confirm or cancel the booking:"
+msgstr "Oaspetele poate răspunde la un mesaj WhatsApp pentru a confirma sau anula rezervarea:"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:218
+msgid "A **quick-reply button** set to :guilabel:`Confirm attendance` or :guilabel:`Cancel the booking` acts on the booking the message was sent for."
+msgstr "Un **buton de răspuns rapid** setat la :guilabel:`Confirmarea prezenței` sau :guilabel:`Anularea rezervării` acționează asupra rezervării pentru care a fost trimis mesajul."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:220
+msgid "A **typed answer** that equals a button label, or one of the :guilabel:`Confirm Keywords` or :guilabel:`Cancel Keywords` (comma-separated words, translatable for each language; case, accents, and punctuation are ignored), acts on the booking of the message it replies to; otherwise on the next upcoming booking of that phone number, on a type that sends from the same WhatsApp account."
+msgstr "Un **răspuns scris** identic cu eticheta unui buton sau cu unul dintre :guilabel:`Cuvinte cheie de confirmare` ori :guilabel:`Cuvinte cheie de anulare` (cuvinte separate prin virgulă, traductibile pentru fiecare limbă; majusculele, diacriticele și punctuația sunt ignorate) acționează asupra rezervării mesajului la care răspunde; altfel asupra următoarei rezervări viitoare a acelui număr de telefon, pe un tip care trimite de pe același cont WhatsApp."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:226
+msgid "Then:"
+msgstr "Apoi:"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:228
+msgid "**Confirm** on an approved booking records the date in the :guilabel:`Confirmed on WhatsApp` field of the booking. On a waitlist offer, it accepts the place, if it is still free. On a booking that still waits for approval, nothing changes: the request is still being reviewed."
+msgstr "**Confirmarea** pe o rezervare aprobată înregistrează data în câmpul :guilabel:`Confirmată pe WhatsApp` al rezervării. Pe o ofertă de pe lista de așteptare, acceptă locul dacă este încă liber. Pe o rezervare care încă așteaptă aprobarea nu se schimbă nimic: cererea este în continuare analizată."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:231
+msgid "**Cancel** cancels the booking with the same rules as an online cancellation: it is refused, for example, after the cancellation notice of the type."
+msgstr "**Anularea** anulează rezervarea cu aceleași reguli ca o anulare online: este refuzată, de exemplu, după termenul de anulare al tipului."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:234
+msgid "Each reply is logged in the chatter of the booking. When :guilabel:`Acknowledge Replies` is enabled (default), the guest receives a short WhatsApp answer, such as *Thank you for confirming. We look forward to seeing you.*, or the reason why the booking could not be cancelled."
+msgstr "Fiecare răspuns este înregistrat în chatter-ul rezervării. Când :guilabel:`Confirmare răspunsuri` este activat (implicit), oaspetele primește un scurt răspuns WhatsApp, cum ar fi *Vă mulțumim pentru confirmare. Vă așteptăm cu drag.*, sau motivul pentru care rezervarea nu a putut fi anulată."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:238
+msgid "Other answers of the guest simply arrive in the WhatsApp conversation in Discuss, like any incoming WhatsApp message."
+msgstr "Celelalte răspunsuri ale oaspetelui ajung pur și simplu în conversația WhatsApp din Discuții, ca orice mesaj WhatsApp primit."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:242
+msgid "On the booking"
+msgstr "Pe rezervare"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:244
+msgid "Each WhatsApp message sent is copied to the WhatsApp conversation in Discuss and to the chatter of the booking. The booking form shows the :guilabel:`Confirmed on WhatsApp` date and the number of :guilabel:`WhatsApp Messages`; click :guilabel:`View` to list them with their delivery status. When a booking is moved to another time, its WhatsApp reminders are sent again for the new time and its earlier WhatsApp confirmation is cleared."
+msgstr "Fiecare mesaj WhatsApp trimis este copiat în conversația WhatsApp din Discuții și în chatter-ul rezervării. Formularul rezervării afișează data :guilabel:`Confirmată pe WhatsApp` și numărul de :guilabel:`Mesaje WhatsApp`; faceți clic pe :guilabel:`Vezi` pentru a le lista cu starea lor de livrare. Când o rezervare este mutată la altă oră, mementourile sale WhatsApp sunt trimise din nou pentru noua oră, iar confirmarea WhatsApp anterioară este ștearsă."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:250
+msgid "Templates of the *Marketing* category are not sent to contacts who unsubscribed from WhatsApp marketing messages (see :ref:`meta/whatsapp/opt-out`); the suggested templates are of the *Utility* category."
+msgstr "Șabloanele din categoria *Marketing* nu sunt trimise contactelor care s-au dezabonat de la mesajele de marketing WhatsApp (consultați :ref:`meta/whatsapp/opt-out`); șabloanele sugerate sunt din categoria *Utility* (utilitar)."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:259
+msgid "The text reminders use the :guilabel:`Event reminders` of the :guilabel:`Notifications` tab of the appointment type, the same lead times as the reminder email. Each lead time has two extra columns:"
+msgstr "Mementourile text folosesc :guilabel:`Mementouri eveniment` din fila :guilabel:`Notificări` a tipului de programare, aceleași termene ca e-mailul de memento. Fiecare termen are două coloane suplimentare:"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:262
+msgid ":guilabel:`SMS` (shown when :guilabel:`Send SMS` is enabled): also send the reminder by SMS;"
+msgstr ":guilabel:`SMS` (afișată când :guilabel:`Trimite SMS` este activat): trimite mementoul și prin SMS;"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:263
+msgid ":guilabel:`WhatsApp`: also send the WhatsApp reminder template."
+msgstr ":guilabel:`WhatsApp`: trimite și șablonul de memento WhatsApp."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:265
+msgid "Tick the channels per lead time, e.g., only the reminder one day before by WhatsApp, and the one two hours before by SMS. Each lead time is sent once per booking and only for approved bookings, like the email reminders."
+msgstr "Bifați canalele pe fiecare termen, de ex. doar mementoul cu o zi înainte prin WhatsApp și cel cu două ore înainte prin SMS. Fiecare termen este trimis o singură dată pe rezervare și doar pentru rezervările aprobate, ca și mementourile prin e-mail."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:270
+msgid "Table bookings"
+msgstr "Rezervări de mese"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:272
+msgid "Restaurants are appointment types too, so the guests of :doc:`table bookings </applications/sales/point_of_sale/restaurant/table_booking>` receive the same messages. Set up the :guilabel:`SMS` and :guilabel:`WhatsApp` tabs and the reminder columns of a restaurant from :menuselection:`Appointments --> Configuration --> Appointment Types`: the restaurant form of the Point of Sale does not show these tabs."
+msgstr "Și restaurantele sunt tipuri de programare, așa că oaspeții :doc:`rezervărilor de mese </applications/sales/point_of_sale/restaurant/table_booking>` primesc aceleași mesaje. Configurați filele :guilabel:`SMS` și :guilabel:`WhatsApp` și coloanele de memento ale unui restaurant din :menuselection:`Întâlniri --> Configurare --> Tipuri de programare`: formularul de restaurant din Punctul de vânzare nu afișează aceste file."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:278
+msgid "For restaurants:"
+msgstr "Pentru restaurante:"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:280
+msgid "guests of the **walk-in queue** do not receive the request, confirmation, or reminder messages; they only get the messages the team sends on purpose, such as *table ready* (the :guilabel:`Custom Notification` template), and waitlist offers;"
+msgstr "oaspeții din **coada de clienți fără rezervare** nu primesc mesajele de cerere, confirmare sau memento; primesc doar mesajele pe care echipa le trimite intenționat, cum ar fi *masă pregătită* (șablonul :guilabel:`Notificare personalizată`), și ofertele de pe lista de așteptare;"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:283
+msgid "bookings taken by the :doc:`AI phone host <../ai/phone_host>` that wait for a deposit or for approval receive the request message, so the guest gets the booking details in writing."
+msgstr "rezervările preluate de :doc:`gazda telefonică AI <../ai/phone_host>` care așteaptă un avans sau o aprobare primesc mesajul de cerere, astfel încât oaspetele primește detaliile rezervării în scris."
 
 #~ msgid "If the website record has its own text on its :guilabel:`llms.txt` tab (:menuselection:`Website --> Configuration --> Websites`), that text is served at ``/llms.txt`` as it is, whatever the language, and the generated list is only used while the tab is empty."
 #~ msgstr ""

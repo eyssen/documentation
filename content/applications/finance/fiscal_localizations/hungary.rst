@@ -11,8 +11,9 @@ data reporting to the :abbr:`NAV (Nemzeti Adó- és Vámhivatal, National Tax an
 Administration)` *Online Számla* system, pro-forma and advance invoices, the VAT return (through
 ÁNYK forms or the NAV eÁFA machine-to-machine interface), fixed assets, the auditor data export of
 the Chamber of Hungarian Auditors (MKVK), the environmental product fee (KVTD), the extended producer
-responsibility (EPR), EU OSS sales, the download and posting of the cash register logs from NAV and
-the official exchange rates of the Hungarian National Bank (MNB).
+responsibility (EPR), EU OSS sales, the download and posting of the cash register logs from NAV,
+the statutory financial statements with the e-beszámoló export, the year-end closing and opening
+entries, and the official exchange rates of the Hungarian National Bank (MNB).
 
 .. _localizations/hungary/modules:
 
@@ -66,6 +67,16 @@ needs of the company.
      - :doc:`Batch bank transfers <../accounting/payments/batch_bank_transfers>`: collects the open
        vendor bills in a batch and generates the transfer file in the format of the Hungarian banks
        (UNG, PAY, Electra, CIB).
+   * - :guilabel:`Hungary - Financial Statements`
+     - –
+     - :doc:`Statutory balance sheet "A" and profit and loss account (total cost method "A")
+       <hungary/financial_statements>` as interactive reports, and their export to the e-beszámoló
+       portal (`.obr` file). Installs :guilabel:`Hungary - Year-end Closing`.
+   * - :guilabel:`Hungary - Year-end Closing`
+     - –
+     - :doc:`Year-end closing and opening entries <hungary/year_closing>`: class 5 to 8 transfer,
+       result closing, profit for the year, formal closing and opening balance sheet entries, and
+       the lock dates of the closed year.
    * - :guilabel:`MKVK AuditXML adatexport (főkönyvi tételek)`
      - `l10n_hu_mkvk`
      - :doc:`General ledger data export for auditors <hungary/mkvk>` in the MKVK AuditXML format.
@@ -360,6 +371,20 @@ currency is selected automatically whenever the payment term or the currency cha
 *5 Ft-os kerekítés* (rounding to 5 HUF, for the :guilabel:`Cash` payment term in HUF) is created at
 installation; set its :guilabel:`Profit Account` and :guilabel:`Loss Account` before using it.
 
+.. _localizations/hungary/cash-rounded-collection:
+
+The cash rounding of the payment term also applies to the amounts collected for a sales order, so
+that the customer pays the rounded forint amount:
+
+- the amount to collect on a **cash on delivery** shipment is the rounded running total of the
+  delivered part of the order minus what was already collected, so partial shipments add up to the
+  rounded order total;
+- the :doc:`pro-forma invoices <hungary/proforma>` of an order may together reach the rounded order
+  total (e.g., 5,400 HUF for an order of 5,399.85 HUF);
+- on the final invoice of an order with advance invoices, the rounding line is set so that the
+  invoice matches the rounded remainder of the order: an order paid in full in advance closes at
+  zero. This applies to invoices in the company currency.
+
 .. _localizations/hungary/products:
 
 Products and units of measure
@@ -440,6 +465,8 @@ requested from MNB in yearly parts automatically.
    hungary/vat_return
    hungary/evat
    hungary/accounting_tools
+   hungary/financial_statements
+   hungary/year_closing
    hungary/assets
    hungary/mkvk
    hungary/oss

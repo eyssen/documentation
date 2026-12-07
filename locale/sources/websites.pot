@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 15:04+0000\n"
+"POT-Creation-Date: 2026-12-07 12:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -77,7 +77,7 @@ msgid "To create a tag, go to :menuselection:`Website --> Configuration --> Blog
 msgstr ""
 
 #: ../../content/applications/websites/blog.rst:49
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:160
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:161
 #: ../../content/applications/websites/google/ads.rst:48
 #: ../../content/applications/websites/google/consent_mode.rst:81
 #: ../../content/applications/websites/google/offline_conversions.rst:89
@@ -766,66 +766,66 @@ msgid "The *Website Sale Partner Type* module (`website_sale_partner_type`) adds
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/checkout.rst:264
-msgid "A Hungarian tax number rule is available for the checkout when the Hungarian localization is installed together with the add-on for the Hungarian tax number of the webshop. The add-on is not installed automatically. The rule applies when the website belongs to a Hungarian company, the customer selects :guilabel:`Hungary` as the :guilabel:`Country`, and fills in a company name on the billing address. The international :guilabel:`VAT` field is then replaced by the :guilabel:`Tax Number` field, which is required:"
+msgid "A Hungarian tax number rule is available for the checkout when the Hungarian localization is installed together with the add-on for the Hungarian tax number of the webshop. The add-on is installed automatically when the eCommerce and the Hungarian localization are installed. On an older database where both were installed earlier, the add-on may be missing: install the *Hungary - Webshop Partner Tax Number* app from the :guilabel:`Apps` menu. The rule applies when the website belongs to a Hungarian company, the customer selects :guilabel:`Hungary` as the :guilabel:`Country`, and fills in a company name on the billing address. The international :guilabel:`VAT` field is then replaced by the :guilabel:`Tax Number` field, which is required:"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:271
+#: ../../content/applications/websites/ecommerce/checkout.rst:273
 msgid "The domestic tax number is checked (eight digits with a valid check digit, the VAT code 1 to 5 and the two-digit county code) and saved in the format `12345678-1-23`. A leading `HU` is accepted and dropped. If the number is not valid, the customer is asked to enter a Hungarian tax number, for example `12345678-1-23`. A Hungarian EU VAT number (`HU` followed by eight digits) does not count as a domestic tax number."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:276
+#: ../../content/applications/websites/ecommerce/checkout.rst:278
 msgid "The number is stored in the Hungarian tax number of the contact and never mixed with the EU VAT number, which stays untouched. When the company contact is created for the order, both numbers are copied to it."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:279
+#: ../../content/applications/websites/ecommerce/checkout.rst:281
 msgid "In any other case (another country, no company name, or a delivery address that is not also used for billing) the standard :guilabel:`VAT` field is shown."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:281
+#: ../../content/applications/websites/ecommerce/checkout.rst:283
 msgid "Once documents have been issued for a customer, the tax number can no longer be changed in the checkout; the customer is asked to contact you."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:284
+#: ../../content/applications/websites/ecommerce/checkout.rst:286
 msgid "A logged-in customer who adds or edits an extra billing address can enter a tax number on that address too; with a company name, the address is kept as its own company and the number stays on that billing address, while the order customer remains the logged-in contact."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:296
-msgid "When the visitor fills in a company name, the *Website Sale Company* module (`website_sale_company`) automatically creates the company contact and links the ordering person to it as a child contact, so that the order is placed on behalf of the company."
+#: ../../content/applications/websites/ecommerce/checkout.rst:298
+msgid "When the visitor fills in a company name, the *Website Sale Company* module (`website_sale_company`) automatically creates the company contact and links the ordering person to it as a child contact, so that the order is placed on behalf of the company. It is installed automatically with the eCommerce; on an older database where the eCommerce was installed earlier, the module may be missing: install the *Website Sale Company* app from the :guilabel:`Apps` menu."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:303
+#: ../../content/applications/websites/ecommerce/checkout.rst:307
 msgid "Signing the order"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:305
+#: ../../content/applications/websites/ecommerce/checkout.rst:309
 msgid "The *Website Sale Order Sign* module (`website_sale_order_sign`) requires customers to accept and sign the order before they can pay. At the :guilabel:`Payment` step, an :guilabel:`Accept & Sign` button is displayed instead of the payment button; clicking it opens a dialog with the order summary and the signature field. Once the order is signed, the payment button appears and the signature and signing date are stored on the sales order."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:322
+#: ../../content/applications/websites/ecommerce/checkout.rst:326
 msgid "Order confirmation"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:324
+#: ../../content/applications/websites/ecommerce/checkout.rst:328
 msgid "The final step of the checkout process is the :guilabel:`Order confirmation`, which provides a summary of the customer's purchase details."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:330
+#: ../../content/applications/websites/ecommerce/checkout.rst:334
 msgid "Árukereső Trusted Shop"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:332
+#: ../../content/applications/websites/ecommerce/checkout.rst:336
 msgid "The *Árukereső Trusted Shop* module (`website_sale_arukereso_trusted`) sends confirmed webshop orders to the Árukereső Trusted Shop program from the order confirmation page."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:335
+#: ../../content/applications/websites/ecommerce/checkout.rst:339
 msgid "To configure it, go to :menuselection:`Website --> Configuration --> Settings`, scroll to the :guilabel:`Árukereső` section, and enter the :guilabel:`WebAPI Key` under :guilabel:`Trusted Shop`. Leave the key empty to disable the integration."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:339
+#: ../../content/applications/websites/ecommerce/checkout.rst:343
 msgid "When the key is set and the customer has finished checkout (payment transaction pending, authorized, or done, or the sales order confirmed; cancelled or failed checkouts are skipped), the confirmation page injects an HTML snippet that sends the customer email and the purchased product names to Árukereső. If a product has an internal reference (:guilabel:`Internal Reference`), it is sent as the product Id as well."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:354
+#: ../../content/applications/websites/ecommerce/checkout.rst:358
 msgid ":doc:`Order handling documentation <order_handling>`"
 msgstr ""
 
@@ -1681,8 +1681,8 @@ msgid "Click :guilabel:`Preview` to check the first items, then :guilabel:`Gener
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/product_feeds.rst:63
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:95
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:158
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:96
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:159
 #: ../../content/applications/websites/ecommerce/tracking.rst:65
 #: ../../content/applications/websites/google/ads.rst:46
 #: ../../content/applications/websites/google/consent_mode.rst:79
@@ -1693,6 +1693,7 @@ msgstr ""
 #: ../../content/applications/websites/google/offline_conversions.rst:25
 #: ../../content/applications/websites/google/offline_conversions.rst:87
 #: ../../content/applications/websites/google/search_console_reviews.rst:29
+#: ../../content/applications/websites/google/table_booking.rst:192
 #: ../../content/applications/websites/google/tags.rst:29
 #: ../../content/applications/websites/google/tags.rst:76
 #: ../../content/applications/websites/meta/catalog.rst:34
@@ -1708,8 +1709,8 @@ msgid "Field"
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/product_feeds.rst:64
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:96
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:159
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:97
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:160
 #: ../../content/applications/websites/ecommerce/tracking.rst:66
 #: ../../content/applications/websites/forum.rst:71
 #: ../../content/applications/websites/forum.rst:129
@@ -1722,6 +1723,7 @@ msgstr ""
 #: ../../content/applications/websites/google/offline_conversions.rst:26
 #: ../../content/applications/websites/google/offline_conversions.rst:88
 #: ../../content/applications/websites/google/search_console_reviews.rst:30
+#: ../../content/applications/websites/google/table_booking.rst:193
 #: ../../content/applications/websites/google/tags.rst:30
 #: ../../content/applications/websites/google/tags.rst:77
 #: ../../content/applications/websites/meta/catalog.rst:35
@@ -1769,332 +1771,332 @@ msgid ":guilabel:`Out of Stock Products`"
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/product_feeds.rst:73
-msgid ":guilabel:`List as out of stock` or :guilabel:`Leave out of the feed`. With the *Stock* management of the eCommerce, there is a third choice, :guilabel:`List as backorder`: a storable product that has no stock and cannot be ordered when out of stock is then listed as *backorder* in the feed."
-msgstr ""
-
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:77
-msgid ":guilabel:`Stock Quantity`, :guilabel:`Stock Locations`"
+msgid ":guilabel:`List as out of stock` or :guilabel:`Leave out of the feed`. With the *Stock* management of the eCommerce, there is a third choice, :guilabel:`List as backorder`. The choice applies to every storable product whose counted quantity is zero or less, also when the shop still accepts orders for it (:guilabel:`Continue Selling`). A forced availability on the product still takes precedence."
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/product_feeds.rst:78
+msgid ":guilabel:`Stock Quantity`, :guilabel:`Stock Locations`"
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:79
 msgid "With the *Stock* management of the eCommerce: the quantity sent in the feed (on hand, forecasted, or free to use, which is the default) and the locations that are counted (by default the warehouse of the website)."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:81
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:82
 msgid ":guilabel:`Availability Date from Lead Time`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:82
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:83
 msgid "With the *Stock* management of the eCommerce: when a storable product has no stock, the availability date of the item is today plus the customer lead time of the product. A date set on the product still takes precedence. A product in stock keeps an empty date, unless it has its own. Off by default, so existing feeds keep their output. Not available for the Google reviews feed."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:89
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:90
 msgid "Output and prices"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:97
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:98
 msgid ":guilabel:`Language`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:98
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:99
 msgid "The language of the texts and links. Defaults to the language of the website."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:99
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:100
 msgid ":guilabel:`Format`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:100
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:101
 msgid ":guilabel:`CSV`, :guilabel:`TSV (tab separated)`, :guilabel:`XML (RSS 2.0)` (default), or :guilabel:`XML (Atom 1.0)`. Use the format that the destination accepts. For a CSV, choose the :guilabel:`CSV Separator`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:103
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:104
 msgid ":guilabel:`Gzip Compression`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:104
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:105
 msgid "Compresses the file."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:105
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:106
 msgid ":guilabel:`Image Size`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:106
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:107
 msgid ":guilabel:`1920 px`, :guilabel:`1024 px` (default) or :guilabel:`512 px`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:107
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:108
 msgid ":guilabel:`Refresh Every (hours)`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:108
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:109
 msgid "The file is regenerated when it is older than this. 6 hours by default. `0`: only when you click :guilabel:`Generate Now`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:110
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:111
 msgid ":guilabel:`Background Refresh Only`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:111
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:112
 msgid "Off by default. When enabled, the feed address only serves the last complete file and never builds a new one while the destination is downloading. The scheduled action rebuilds the file in the background, in several parts when the catalog is large, and replaces the public file when the whole run is finished. Use it for large catalogs whose feed takes too long to generate on request. :guilabel:`Generate Now` still builds the file immediately. With :guilabel:`Refresh Every (hours)` set to `0`, the scheduled refresh is disabled and :guilabel:`Generate Now` is the only way to build the file. As long as no file exists, the address answers with a *503 Service Unavailable* error."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:119
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:120
 msgid ":guilabel:`Pricelist`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:120
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:121
 msgid "The prices of the feed. Defaults to the pricelist of the website, with its discounts."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:121
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:122
 msgid ":guilabel:`Prices`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:122
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:123
 msgid ":guilabel:`Tax included` (default) or :guilabel:`Tax excluded`. Most countries expect prices with taxes; use tax excluded in the US and Canada."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:124
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:125
 msgid ":guilabel:`Tax Country`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:125
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:126
 msgid "The taxes are mapped with the fiscal position applied to the customers of this country."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:130
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:131
 msgid "Feed URL"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:132
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:133
 msgid "The :guilabel:`Feed URL` is the address that the destination downloads. It contains a **secret key**: whoever knows the address can read the feed, but nobody can guess it. Click the refresh button next to it to generate a new secret address if it leaked: the old address stops working immediately, and you have to give the new one to the destinations."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:137
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:138
 msgid "The file is cached. It is regenerated by a scheduled action (every hour for the feeds that are due), and when the destination fetches a file that is too old (not with :guilabel:`Background Refresh Only`, see above). While a background build runs, the :guilabel:`Cache Build` status shows *Running* with the number of :guilabel:`Products Processed` and :guilabel:`Products to Process`. The last generation date, the number of items, the generation time, and the number of warnings are displayed in the :guilabel:`Last Generation` group."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:144
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:145
 msgid "Columns"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:146
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:147
 msgid "The :guilabel:`Columns` tab lists the attributes written in the file, and where their value comes from. The default columns of each channel contain all the main attributes of Merchant Center and of the Meta catalog: identifier, title, description, link, images, availability, price and sale price, brand, GTIN, MPN, condition, Google product category, product type, color, size, gender, age group, material, pattern, shipping, custom labels, and so on."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:152
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:153
 msgid "You can add, remove, or reorder the columns, and change for each one:"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:161
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:162
 msgid "The name of the attribute in the file."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:162
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:163
 msgid ":guilabel:`Value`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:163
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:164
 msgid ":guilabel:`Standard value` (computed by Odoo), :guilabel:`Product field` (any field of the product, for example `categ_id.name`), :guilabel:`Fixed text`, :guilabel:`Product attribute` (a variant attribute), or :guilabel:`Mapped value` (a value replaced according to a table)."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:166
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:167
 msgid ":guilabel:`Prefix`, :guilabel:`Suffix`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:167
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:168
 msgid "Text added before or after the value."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:168
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:169
 msgid ":guilabel:`Max. Length`, :guilabel:`Strip HTML`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:169
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:170
 msgid "Truncates the value and removes the HTML markup of the descriptions."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:170
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:171
 msgid ":guilabel:`Default Value`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:171
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:172
 msgid "Used when the product has no value."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:172
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:173
 msgid ":guilabel:`Required`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:173
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:174
 msgid "The items without a value are **left out** of the feed and reported as warnings."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:176
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:177
 msgid "Do not change the standard value of the item identifier column. It uses the :ref:`product identifier <ecommerce/tracking/identifier>` of the eCommerce tracking, so that the items of the feed and the events of the website have the same ID."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:181
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:182
 msgid "Shipping"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:183
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:184
 msgid "In the :guilabel:`Shipping` tab, add one line per destination (country, region or postal code), with the service, the price, and the handling and transit times. They are added to the items."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:187
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:188
 msgid "Attribute mapping"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:189
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:190
 msgid "In the :guilabel:`Attribute Mapping` tab, select the variant attributes of your products that provide the color, size, material, pattern, gender, and age group, when the product has no value of its own in its :guilabel:`Marketing` tab."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:194
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:195
 msgid "Warnings"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:196
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:197
 msgid "After each generation, the feed lists the problems in the :guilabel:`Warnings` tab: a barcode that is not a valid GTIN (it is left out), a required value that is missing (the product is left out), and so on. Fix them on the products and generate the feed again. The number of warnings is displayed in the list of feeds. Merchant Center and the Meta catalog report their own checks as well."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:202
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:203
 msgid "Marketing data of the products"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:204
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:205
 msgid "Open a product and go to the :guilabel:`Marketing` tab. These fields enrich the items; fill in at least the brand and the identifiers."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:211
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:212
 msgid "Group"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:212
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:213
 #: ../../content/applications/websites/website/web_design/building_blocks.rst:104
 msgid "Fields"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:213
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:214
 msgid ":guilabel:`Identifiers`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:214
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:215
 msgid ":guilabel:`Brand`, :guilabel:`MPN`, :guilabel:`Has Unique Identifiers` (uncheck it for custom-made or vintage products without GTIN or MPN), :guilabel:`Condition`. The GTIN is the :guilabel:`Barcode` of the product; its check digit is verified."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:217
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:218
 #: ../../content/applications/websites/website/tracking/cookie_consent.rst:207
 msgid ":guilabel:`Category`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:218
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:219
 msgid ":guilabel:`Google Product Category`, :guilabel:`Facebook Product Category`, :guilabel:`Adult`, :guilabel:`Multipack`, :guilabel:`Bundle`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:220
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:221
 msgid ":guilabel:`Apparel`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:221
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:222
 msgid ":guilabel:`Gender`, :guilabel:`Age Group`, :guilabel:`Color`, :guilabel:`Size`, size type and system, :guilabel:`Material`, :guilabel:`Pattern`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:223
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:224
 msgid ":guilabel:`Energy and Unit Price`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:224
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:225
 msgid "Energy efficiency classes, :guilabel:`Unit Pricing Measure` (for example `750 ml`) and :guilabel:`Unit Pricing Base Measure` (for example `100 ml`)."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:226
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:227
 msgid ":guilabel:`Availability`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:227
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:228
 msgid ":guilabel:`Feed Availability`: :guilabel:`Automatic` (default), :guilabel:`In stock`, :guilabel:`Out of stock`, :guilabel:`Preorder`, or :guilabel:`Backorder`, with the availability date, and the :guilabel:`Feed Expiration Date`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:230
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:231
 msgid ":guilabel:`Shipping`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:231
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:232
 msgid "Shipping label, package dimensions, country the product ships from, handling days, and transit time label."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:233
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:234
 msgid ":guilabel:`Ads`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:234
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:235
 msgid "Five custom labels, the included and excluded destinations, :guilabel:`Pause Ads`, and the :guilabel:`Ads Redirect URL`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:236
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:237
 msgid ":guilabel:`Highlights`, :guilabel:`Product Details`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:237
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:238
 msgid "One highlight per line (ten at most), and the detail lines (section, attribute, value)."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:239
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:240
 msgid "The :guilabel:`Marketing` section of a product variant overrides the MPN, color, size, material, and pattern of the product for this variant."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:242
-msgid "With the *Stock* management, :guilabel:`Automatic` availability means *in stock* if the product is available, and *out of stock* if a stored product has no stock and cannot be ordered when out of stock."
-msgstr ""
-
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:247
-msgid "Reference data"
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:243
+msgid "With the *Stock* management, :guilabel:`Automatic` availability means *in stock* if the product has stock, and, for a storable product with no stock, what the feed's :guilabel:`Out of Stock Products` setting says (out of stock, backorder, or left out of the feed), even if the shop still accepts orders for it with :guilabel:`Continue Selling`."
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/product_feeds.rst:249
-msgid "The following lists are in :menuselection:`Website --> eCommerce --> Configuration`:"
+msgid "Reference data"
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/product_feeds.rst:251
+msgid "The following lists are in :menuselection:`Website --> eCommerce --> Configuration`:"
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:253
 msgid ":guilabel:`Brands`: the brands that you select on the products."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:252
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:254
 msgid ":guilabel:`Google Product Categories`: the Google taxonomy. Click :guilabel:`Import` to download it from Google (in English, and in Hungarian, Spanish, and Romanian when these languages are installed) or to import a file. You can set a Google product category on an eCommerce category: the products of the category inherit it."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:256
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:258
 msgid ":guilabel:`Feed Destinations`: the Google destinations (shopping ads, display ads, free listings, local inventory ads, and so on) that you can include or exclude on a product."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:268
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:270
 msgid "Connect a feed to a platform"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:270
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:272
 msgid "**Google Merchant Center**: see :doc:`/applications/websites/google/merchant_center`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:271
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:273
 msgid "**Meta catalog**: see :doc:`/applications/websites/meta/catalog`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:272
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:274
 msgid "**A comparison site**: create a :guilabel:`Custom` feed, choose the format that the site expects, and give it the :guilabel:`Feed URL`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:276
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:278
 msgid ":doc:`tracking`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:277
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:279
 msgid ":doc:`/applications/websites/google/merchant_center`"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/product_feeds.rst:278
+#: ../../content/applications/websites/ecommerce/product_feeds.rst:280
 msgid ":doc:`/applications/websites/meta/catalog`"
 msgstr ""
 
@@ -2490,110 +2492,134 @@ msgid "A chart is bound to products either *rule-based* — through :guilabel:`P
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/products.rst:391
-msgid "Árgép product feed"
+msgid "Árgép and Árukereső product feeds"
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/products.rst:393
-msgid "The *Árgép* module (`eyssen_website_sale_argep`) publishes the webshop catalog as an XML feed at `/argep.xml`, in the format expected by the Hungarian price comparison site Árgép."
+msgid "The webshop catalog can be published as an XML feed for the Hungarian price comparison sites Árgép and Árukereső. Go to :menuselection:`Website --> Configuration --> Settings`, and in the :guilabel:`Shop - Products` section, enable :guilabel:`Argep Feed`, :guilabel:`Arukereso Feed`, or both. Each setting installs its feed:"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:396
-msgid "The feed is configured under :menuselection:`Website --> Configuration --> Settings`, in the :guilabel:`Árgép` section:"
+#: ../../content/applications/websites/ecommerce/products.rst:398
+msgid "the Árgép feed is published at `/argep.xml`;"
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/products.rst:399
-msgid ":guilabel:`Árgép price source`: whether the prices come from the website's own pricelist or from a dedicated one."
+msgid "the Árukereső feed is published at `/arukereso.xml`."
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/products.rst:401
-msgid ":guilabel:`Árgép pricelist`: the pricelist used when a dedicated one is selected."
+msgid "Give these addresses (for example `https://www.example.com/argep.xml`) to the price comparison site."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:402
-msgid ":guilabel:`Árgép gross prices`: export tax-included prices."
+#: ../../content/applications/websites/ecommerce/products.rst:404
+msgid "While a feed is enabled, its price setting is shown under it:"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:403
-msgid ":guilabel:`Include zero-price products`: keep products without a price in the feed."
+#: ../../content/applications/websites/ecommerce/products.rst:406
+msgid ":guilabel:`Sales Price` (default): the feed contains the sales price of the product."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:405
-msgid "Each product has an :guilabel:`Appearance in Árgép XML` checkbox (:guilabel:`Sales` tab), enabled by default, to exclude individual products from the feed."
+#: ../../content/applications/websites/ecommerce/products.rst:407
+msgid ":guilabel:`Pricelist`: the feed contains the price computed by the selected pricelist (:guilabel:`Argep Pricelist` or :guilabel:`Arukereso Pricelist`), which is then required."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:419
-msgid "Stock management"
+#: ../../content/applications/websites/ecommerce/products.rst:410
+msgid "The Árgép feed sends the price as it is, on the same basis as the sales price: no tax is added. The Árukereső feed sends both a gross and a net price, computed from the chosen price with the customer taxes of the product."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:421
-msgid "To enable and configure inventory management options, go to :menuselection:`Website --> Configuration --> Settings`, scroll down to the :guilabel:`Shop - Products` section and the :guilabel:`Inventory Defaults` sub-section."
+#: ../../content/applications/websites/ecommerce/products.rst:422
+msgid "Which products are in the feeds is set on each product, in the :guilabel:`Sales` tab of the product form:"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:426
-msgid "The **Inventory** app must be installed to see the inventory management options."
+#: ../../content/applications/websites/ecommerce/products.rst:425
+msgid ":guilabel:`Include in Argep Feed`: enabled by default, so every product is in the Árgép feed until you clear it."
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/products.rst:427
-msgid "To display the stock level on the product page, the :guilabel:`Product Type` field must be set to :guilabel:`Storable` in the :ref:`product form <ecommerce/products/product-form>`."
+msgid ":guilabel:`Include in Arukereso Feed`: disabled by default. Only the products that have it enabled and are published on the website are in the Árukereső feed."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:431
-msgid "Inventory"
-msgstr ""
-
-#: ../../content/applications/websites/ecommerce/products.rst:433
-msgid "In the :guilabel:`Inventory Defaults` sub-section, fill in those fields:"
-msgstr ""
-
-#: ../../content/applications/websites/ecommerce/products.rst:435
-msgid ":doc:`Warehouse <../../inventory_and_mrp/inventory/warehouses_storage/inventory_management/warehouses>`."
+#: ../../content/applications/websites/ecommerce/products.rst:430
+msgid "Besides the price, the feeds contain the internal reference, the name, the sales description, the main image and the link to the product page. The Árukereső feed also contains the eCommerce category path, the barcode (as EAN code), the attribute values and the weight."
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/products.rst:436
-msgid ":guilabel:`Out-of-Stock`: Enable :guilabel:`Continue Selling` to allow customers to place orders even when the product is **out of stock**. Leave the box unchecked to **prevent orders**."
-msgstr ""
-
-#: ../../content/applications/websites/ecommerce/products.rst:438
-msgid ":guilabel:`Show Available Qty`: Displays the available quantity left under a specified threshold on the product page. The available quantity is calculated based on the :guilabel:`On hand` quantity minus the quantity already reserved for outgoing transfers."
+msgid "The earlier Árgép module, with its own :guilabel:`Árgép` settings block (price source, gross prices, zero-price products), has been replaced by the :guilabel:`Argep Feed` setting described above."
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/products.rst:443
-msgid "On a company with several websites and warehouses, a visitor's *back in stock* subscription is linked to the website where it was made, and the email is only sent when the product is available in that shop. See :doc:`/applications/inventory_and_mrp/inventory/warehouses_storage/multi_warehouse`."
+msgid "Stock management"
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/products.rst:445
+msgid "To enable and configure inventory management options, go to :menuselection:`Website --> Configuration --> Settings`, scroll down to the :guilabel:`Shop - Products` section and the :guilabel:`Inventory Defaults` sub-section."
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/products.rst:450
+msgid "The **Inventory** app must be installed to see the inventory management options."
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/products.rst:451
+msgid "To display the stock level on the product page, the :guilabel:`Product Type` field must be set to :guilabel:`Storable` in the :ref:`product form <ecommerce/products/product-form>`."
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/products.rst:455
+msgid "Inventory"
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/products.rst:457
+msgid "In the :guilabel:`Inventory Defaults` sub-section, fill in those fields:"
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/products.rst:459
+msgid ":doc:`Warehouse <../../inventory_and_mrp/inventory/warehouses_storage/inventory_management/warehouses>`."
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/products.rst:460
+msgid ":guilabel:`Out-of-Stock`: Enable :guilabel:`Continue Selling` to allow customers to place orders even when the product is **out of stock**. Leave the box unchecked to **prevent orders**."
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/products.rst:462
+msgid ":guilabel:`Show Available Qty`: Displays the available quantity left under a specified threshold on the product page. The available quantity is calculated based on the :guilabel:`On hand` quantity minus the quantity already reserved for outgoing transfers."
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/products.rst:467
+msgid "On a company with several websites and warehouses, a visitor's *back in stock* subscription is linked to the website where it was made, and the email is only sent when the product is available in that shop. See :doc:`/applications/inventory_and_mrp/inventory/warehouses_storage/multi_warehouse`."
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/products.rst:474
 msgid "Product comparison"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:452
+#: ../../content/applications/websites/ecommerce/products.rst:476
 msgid "To allow website visitors to compare products based on their attributes, go to :menuselection:`Website --> Configuration --> Settings`, scroll down to the :guilabel:`Shop - Products` section, and enable :guilabel:`Product Comparison Tool`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:456
+#: ../../content/applications/websites/ecommerce/products.rst:480
 msgid "The :icon:`fa-exchange` (:guilabel:`Compare`) icon is now available on each product card on the main shop page when customers hover their mouse over it. To compare products, customers can click the :icon:`fa-exchange` (:guilabel:`Compare`) option on the products they want to compare, then click :icon:`fa-exchange` :guilabel:`Compare` in the pop-up window at the bottom of the page to reach the comparison summary."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:471
+#: ../../content/applications/websites/ecommerce/products.rst:495
 msgid "The :guilabel:`Product Comparison Tool` is only available for products with :ref:`attributes <ecommerce/products/product-variants>`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:473
+#: ../../content/applications/websites/ecommerce/products.rst:497
 msgid "Selecting the :icon:`fa-exchange` (:guilabel:`Compare`) option from a product page is also possible."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:479
+#: ../../content/applications/websites/ecommerce/products.rst:503
 msgid "Wishlists"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:481
+#: ../../content/applications/websites/ecommerce/products.rst:505
 msgid "The :icon:`fa-heart-o` :guilabel:`Add to wishlist` button allows customers to add products to their wishlist, i.e., save them for later. To enable it, go to :menuselection:`Website --> Configuration --> Settings`, scroll down to the :guilabel:`Shop - Products` section, and enable :guilabel:`Wishlists`. The button is available on each product page and can be disabled in the :ref:`website editor <ecommerce/products/product-page>` if needed."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:496
+#: ../../content/applications/websites/ecommerce/products.rst:520
 msgid "You can also display a :icon:`fa-heart-o` (:guilabel:`Wishlist`) button when hovering the mouse over the product on the :ref:`shop page <ecommerce/catalog/additional-features>`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:498
+#: ../../content/applications/websites/ecommerce/products.rst:522
 msgid "Customers can move products from their cart to their wishlist by clicking the :guilabel:`Save for later` button in the :guilabel:`Order overview` :ref:`checkout step <ecommerce/checkout/review_order>`."
 msgstr ""
 
@@ -4839,7 +4865,7 @@ msgstr ""
 msgid "The **Google** app connects your website to Google Analytics 4, Google Tag Manager, Google Ads, Search Console, Business Profile, and Merchant Center. All its settings are in one place: :menuselection:`Google --> Configuration --> Settings`."
 msgstr ""
 
-#: ../../content/applications/websites/google.rst:59
+#: ../../content/applications/websites/google.rst:64
 msgid "The Google app is based on the :doc:`shared tracking base </applications/websites/website/tracking/overview>`: read the pages about :doc:`consent </applications/websites/website/tracking/cookie_consent>`, :doc:`privacy </applications/websites/website/tracking/privacy>`, and :doc:`testing </applications/websites/website/tracking/troubleshooting>`."
 msgstr ""
 
@@ -5902,6 +5928,467 @@ msgstr ""
 
 #: ../../content/applications/websites/google/search_console_reviews.rst:102
 msgid "The reply is public and visible to everybody on Google. Follow your communication policy."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:3
+msgid "Table reservations on Google"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:5
+msgid "Restaurants that take :doc:`online table bookings </applications/websites/website/table_booking>` can be linked from Google Search and Google Maps. Three levels of integration are available; they differ in what Google shows and, above all, in what Google requires from you:"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:13
+msgid "Integration"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:14
+msgid "What Google shows"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:15
+msgid "What you need"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:16
+msgid ":guilabel:`Business Profile reservation link`"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:17
+msgid "A *Reserve a table* link on the restaurant's Business Profile, which opens the restaurant's booking page on your website."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:19
+msgid "A verified Business Profile, a Google connection, and access to the Business Profile APIs granted by Google."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:21
+msgid ":guilabel:`Actions Center: Reservations Business Link`"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:22
+msgid "A reservation link to the booking page, sent through the feeds of an Actions Center partner."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:23
+msgid "Acceptance as an Actions Center partner by Google, and the feeds."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:24
+msgid ":guilabel:`Actions Center: Reservations End-to-End`"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:25
+msgid "Booking directly on Google (Search and Maps): the guest chooses the party size and the time on Google, and the booking is created in Odoo."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:27
+msgid "Acceptance as an Actions Center partner by Google, the feeds, the booking server, the real-time updates, and Google's review of the integration in a sandbox before production."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:31
+msgid "Google decides who may use the Actions Center integrations. Odoo provides the feeds, the booking server and the real-time updates, but you (or your service provider) must apply to Google, complete the setup in the Actions Center, and pass Google's review. The simplest option, available to any restaurant with a verified Business Profile, is the :ref:`reservation link <google/table-booking/link>`."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:36
+msgid "Payments on Google are not supported: party sizes that need a deposit, and prepaid experiences, are never offered on Google. Experiences are not offered on Google at all."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:42
+msgid "Creating the integration"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:44
+msgid "Go to :menuselection:`Point of Sale --> Table Booking --> Configuration --> Google` (also available as :menuselection:`Google --> Configuration --> Table Reservations`) and create a Google integration. These menus are available to users with the :guilabel:`Manager` access right of :guilabel:`Table Booking`."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:49
+msgid ":guilabel:`Name`: for example *Google Reservations*."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:50
+msgid ":guilabel:`Integration`: one of the three levels above."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:51
+msgid ":guilabel:`Environment` (End-to-End only): :guilabel:`Sandbox` or :guilabel:`Production`. It selects the Google endpoint of the real-time updates. The feeds and the booking server credentials are set separately for each environment in the Actions Center."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:54
+msgid ":guilabel:`Google Connection`: the :doc:`connection <connection>` of a Google account that owns or manages the Business Profiles of the restaurants. Only administrators see and set this field."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:56
+msgid ":guilabel:`Actions Center Partner ID` (Actions Center integrations): the numeric partner ID shown in the Actions Center."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:59
+msgid "Then link the restaurants to the integration: open each restaurant in :menuselection:`Point of Sale --> Table Booking --> Configuration --> Restaurants`, go to its :guilabel:`Google` tab, and select the integration in the :guilabel:`Google Integration` field. The :guilabel:`Restaurants` tab of the integration then lists the linked restaurants with their merchant ID, their feed switch and the state of their reservation link."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:76
+msgid "Business Profile reservation link"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:78
+msgid "With this integration, Odoo publishes a *Reserve a table* link on the Google Business Profile of each restaurant. The link opens the restaurant's booking page on your website, and the bookings made there are recorded with the :guilabel:`Google` source."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:83
+#: ../../content/applications/websites/meta/catalog.rst:17
+#: ../../content/applications/websites/meta/lead_ads.rst:11
+msgid "Prerequisites"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:85
+msgid "Outside Odoo, the restaurant (or its agency) must:"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:87
+msgid "Request access to the Business Profile APIs for the Google Cloud project of the OAuth client used by the connection, with Google's *Business Profile API access* form. Until Google approves the request, these APIs have a quota of zero requests, and Odoo shows a message about the quota."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:90
+msgid "Enable the *My Business Account Management API*, *My Business Business Information API* and *My Business Place Actions API* in that Google Cloud project."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:92
+msgid "Make sure that the Business Profile of the restaurant is verified, and that the Google account of the connection is an owner or a manager of it."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:95
+msgid "In Odoo, the restaurant's online booking must be published, with the visibility :guilabel:`Public` or :guilabel:`Unlisted`, because Google links to its booking page."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:99
+msgid "Publishing the link"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:101
+msgid "Create an integration with the :guilabel:`Business Profile reservation link` level and select its :guilabel:`Google Connection`."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:103
+msgid "On the restaurant's :guilabel:`Google` tab, select the integration."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:104
+msgid "In the :guilabel:`Business Profile Reservation Link` group, click :guilabel:`Select` next to :guilabel:`Business Profile`. The locations managed by the connected Google account are listed with their address and account: click :guilabel:`Select` on the restaurant's location."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:107
+msgid "Leave :guilabel:`Preferred Link` enabled to ask Google to show this link first among the reservation links of the location."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:109
+msgid "Click :guilabel:`Publish Link`."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:119
+msgid "The group shows the :guilabel:`Reservation Link` state (:guilabel:`Not published`, :guilabel:`Published` or :guilabel:`Error`), the :guilabel:`Published Link`, the :guilabel:`Last Synchronisation` and, after a failure, the :guilabel:`Last Error`. Odoo explains the most common errors in plain words: an API that is not enabled, the quota of an API access that is not approved yet, an account that may not manage the profile, an expired authorisation (connect the connection again), or a link that was removed on Google."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:126
+msgid ":guilabel:`Update Link` sends the current address of the booking page again. If the booking page link changes (with :guilabel:`Generate a new link`), the tab warns that *The booking page link changed: update the link on Google.*"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:129
+msgid ":guilabel:`Remove Link` deletes the link from the Business Profile (Odoo asks for confirmation). To move the restaurant to another Business Profile, remove the link first."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:132
+msgid "The reservation link group is available on every restaurant linked to an integration that has a :guilabel:`Google Connection`, whatever its level."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:138
+msgid "Actions Center integrations"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:140
+msgid "The *Reservations Business Link* and *Reservations End-to-End* integrations are for a platform that is, or becomes, a partner of Google's Actions Center. To start:"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:143
+msgid "Fill in Google's interest form for reservations, appointments and online booking. Google decides on the eligibility; for example, the restaurants must have a physical location that Google can match on Maps."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:146
+msgid "In the Actions Center, complete the setup tasks and register the SFTP dropbox credentials (a public SSH key, or a password if Google offers one)."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:148
+msgid "In Odoo, create the integration with the matching level and fill in the :guilabel:`Actions Center Partner ID`."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:152
+msgid "Restaurants in the feeds"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:154
+msgid "On the :guilabel:`Google` tab of each restaurant:"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:156
+msgid ":guilabel:`Google Merchant ID`: the identifier of the restaurant in the feeds. Click :guilabel:`Suggest` to fill in a stable value derived from the database and the restaurant (the :guilabel:`Suggest Missing Merchant IDs` button of the integration does it for all of them). Letters, digits, `.`, `_`, `~` and `-` are allowed."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:160
+msgid ":guilabel:`Include in Google Feeds`: lists the restaurant in the feeds."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:161
+msgid ":guilabel:`Service Name on Google` (End-to-End): the name of the reservation service shown by Google; *Table reservation* when empty."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:165
+msgid "Never change the :guilabel:`Google Merchant ID` of a restaurant once Google knows it."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:167
+msgid "Click :guilabel:`Check Restaurant Data` on the integration to list what is missing for each restaurant: the merchant ID, the street, city, ZIP code and country of the company address, a published booking page (Business Link), or a bookable table (End-to-End). The feeds also contain the company phone and website, its geolocation when it is set, and the restaurant's booking policy as terms."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:174
+msgid "Feeds"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:176
+msgid "Odoo writes the feeds that Google expects, as JSON files, and uploads them to the SFTP dropbox of the Actions Center:"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:179
+msgid "the **merchants** feed: one entry per restaurant, with its address and contact details; with the Business Link integration, it contains the link to the booking page;"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:181
+msgid "with the End-to-End integration, the **services** feed (one table reservation service per restaurant, with the minimum notice and the cancellation notice of the restaurant) and the **availability** feed (one entry per start time and party size, with the turn time of the party size, and whether the booking is confirmed immediately or needs the restaurant's confirmation)."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:186
+msgid "The :guilabel:`Feeds` tab of the integration has the following settings:"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:194
+msgid ":guilabel:`Availability Horizon (days)`"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:195
+msgid "End-to-End. Days of availability in the feed, between 1 and 90; 30 by default, as Google asks for at least 30 days (90 after agreement with Google). The restaurant's own booking window still applies."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:198
+msgid ":guilabel:`Largest Party on Google`"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:199
+msgid "End-to-End. `0` means the restaurant's online maximum, or its largest table or combination."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:200
+msgid ":guilabel:`Compress Feeds (gzip)`"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:201
+msgid "Compresses the files. On by default."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:202
+msgid ":guilabel:`Slots per Availability File`"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:203
+msgid "End-to-End. Above this number of slots (at least 1000), the availability feed is split into several files."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:205
+msgid ":guilabel:`Generate Feeds Automatically`, :guilabel:`Every (hours)`"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:206
+msgid "Generates the feeds on a schedule (24 hours by default, at most once per hour)."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:207
+msgid ":guilabel:`Upload Generated Feeds`"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:208
+msgid "Uploads each automatic generation to the SFTP dropbox."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:209
+msgid ":guilabel:`Next Generation`, :guilabel:`Last Generation`, :guilabel:`Last Upload`"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:210
+msgid "The dates of the schedule."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:211
+msgid ":guilabel:`SFTP Host`, :guilabel:`SFTP Port`, :guilabel:`SFTP Username`, :guilabel:`Remote Folder`"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:213
+msgid "The dropbox shown in the Actions Center. An empty folder means the root of the dropbox."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:214
+msgid ":guilabel:`SFTP Password`, :guilabel:`SFTP Private Key`"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:215
+msgid "Administrators only. The private key (unencrypted RSA, ECDSA or Ed25519) whose public key is registered in the Actions Center; it is used instead of the password when set."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:217
+msgid ":guilabel:`SFTP Server Key`"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:218
+msgid "The key of the SFTP server, recorded at the first connection and checked at every later one. Clear it only if the server key really changed."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:221
+msgid "Click :guilabel:`Generate Feeds` to create the files now, and :guilabel:`Upload Feeds` to send the last generation. The :guilabel:`Last Generation` group shows the report (number of merchants, slots per restaurant, restaurants skipped because of missing data) and the generated files, which can be downloaded."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:226
+msgid "Google expects a complete upload every 24 hours: for the End-to-End integration, enable both :guilabel:`Generate Feeds Automatically` and :guilabel:`Upload Generated Feeds`."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:230
+msgid "Uploading needs the *paramiko* Python library on the server. Without it, Odoo says so: ask your system administrator to install it, or download the generated files and upload them by hand."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:236
+msgid "Bookings on Google (End-to-End)"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:238
+msgid "With the End-to-End integration, Google calls your database as its *booking server* to check the availability and to create, change and cancel bookings, and Odoo informs Google of every change in real time."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:243
+msgid "Booking server"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:245
+msgid "On the :guilabel:`Booking Server` tab of the integration:"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:247
+msgid "Click :guilabel:`Generate Credentials`. A window shows the :guilabel:`Booking Server URL` (`https://<your domain>/google/reserve/<key>`), a username and a password. Copy the password immediately: it cannot be shown again (Odoo only keeps a hash of it)."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:250
+msgid "In the Actions Center, enter the URL and the credentials on the booking server page, separately for Sandbox and Production."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:252
+msgid "Make sure :guilabel:`Booking Server Active` is on. When it is off, Google gets a *service unavailable* answer to every request, including the health check."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:255
+msgid "Generating new credentials stops Google from calling the booking server until the new credentials are entered in the Actions Center. Google asks to change the password every six months; the :guilabel:`Password Set On` date shows when it was last generated."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:260
+msgid "Your database must be reachable over HTTPS with a valid certificate, and the booking server URL must lead to this database (when several databases share a server, check the database filter with your system administrator)."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:273
+msgid "What guests can book on Google"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:275
+msgid "Google offers the party sizes from the restaurant's online minimum up to the :guilabel:`Largest Party on Google`, at the times that the table booking engine offers for that party size. The bookings made on Google go through the same checks as the online bookings (offered time, party size rules, tables and capacity), and are recorded with the :guilabel:`Google` source."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:280
+msgid "Party sizes that need an online payment (a deposit, or a prepaid experience) are never offered. Experiences are not offered either."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:282
+msgid "Party sizes that the restaurant must approve (large party rule, or approval required) are not offered, unless :guilabel:`Requests Through Google` is enabled on the :guilabel:`Booking Server` tab. Then they are offered as requests: the booking is created as requested, and Google is told when the restaurant confirms or declines it. Google may have to enable this asynchronous confirmation for your partner account: ask your Google contact before switching it on."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:287
+msgid "The guest's name, email and phone become the guest details of the booking, and the guest's special request becomes the guest's message. A second booking for the same party size, time and email is refused."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:290
+msgid "From Google, guests can cancel a booking (within the restaurant's cancellation notice), move it to another time, or change the party size; the new values are checked again."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:293
+msgid "On the reservation in the back end, the :guilabel:`Google Booking ID`, the :guilabel:`Google Integration` and :guilabel:`Marketing Consent (Google)` (the guest agreed on Google to receive marketing from the restaurant) are shown for bookings made on Google."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:298
+#: ../../content/applications/websites/meta/catalog.rst:62
+msgid "Real-time updates"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:300
+msgid "Google must know immediately when the availability changes or when the restaurant changes a Google booking. To enable it:"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:303
+msgid "In the Google Cloud project registered in the Actions Center, enable the *Google Maps Booking API* and the *Google Maps Booking API (Dev)*, create a service account and a JSON key for it."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:305
+msgid "On the :guilabel:`Real-time Updates` tab of the integration, paste the key into :guilabel:`Service Account Key (JSON)` (administrators only), and check that the :guilabel:`Actions Center Partner ID` is filled in."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:308
+msgid "Enable :guilabel:`Real-time Updates` and click :guilabel:`Test Service Account`: Odoo asks Google for an access token and confirms that the service account works."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:311
+msgid "From then on, every new, changed or cancelled table booking — whatever the channel — updates the availability of the restaurant's day on Google (both days when a booking is moved), and changes made by the restaurant to a Google booking (status, time, duration, party size) are sent to Google. The updates are sent after the booking is saved and never block it; they appear with the *Google Reservations* provider in the :doc:`server events </applications/websites/website/tracking/server_events>`, which retries them automatically when Google cannot be reached."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:319
+msgid "The real-time updates need the *cryptography* (or *google-auth*) Python library on the server."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:322
+msgid "Going live"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:324
+msgid "Complete Google's milestones in the Actions Center (feeds ready, booking server ready, booking notifications ready), then the review in the :guilabel:`Sandbox` environment, and finally the launch in :guilabel:`Production`: switch the :guilabel:`Environment` of the integration to :guilabel:`Production` and enter the production booking server credentials in the Actions Center."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:332
+msgid "Request log"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:334
+msgid "Every call between Odoo and Google — booking server requests, real-time updates, Business Profile calls and feed uploads — is logged in :menuselection:`Point of Sale --> Table Booking --> Configuration --> Google Request Log` (also with the :guilabel:`Request Log` smart button of the integration), with the type, the direction, the method, the HTTP status, the duration and the merchant. Use the :guilabel:`Failed` filter and the filters by type to troubleshoot, and open a line to see the request, the response and the error."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:341
+msgid "Names, email addresses, phone numbers, addresses, guest messages and languages are removed from the logged requests, and long bodies are shortened. On the :guilabel:`Request Log` tab of the integration, :guilabel:`Log Requests` turns the log on or off, and :guilabel:`Keep Log (days)` sets how long the lines are kept (30 days by default). A daily scheduled action deletes older lines, and the generated feed files older than 7 days, except those of the last generation."
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:348
+msgid ":doc:`/applications/websites/website/table_booking`"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:349
+#: ../../content/applications/websites/website/table_booking.rst:350
+msgid ":doc:`/applications/sales/point_of_sale/restaurant/table_booking`"
+msgstr ""
+
+#: ../../content/applications/websites/google/table_booking.rst:350
+#: ../../content/applications/websites/meta/catalog.rst:113
+#: ../../content/applications/websites/meta/conversions_api.rst:139
+#: ../../content/applications/websites/meta/lead_ads.rst:144
+#: ../../content/applications/websites/meta/social.rst:102
+#: ../../content/applications/websites/meta/whatsapp.rst:160
+msgid ":doc:`connection`"
 msgstr ""
 
 #: ../../content/applications/websites/google/tags.rst:3
@@ -7132,11 +7619,6 @@ msgstr ""
 msgid "The product IDs of the catalog are the same as the ones of the :doc:`pixel events <pixel>`, so Meta can link what a visitor viewed to the catalog item that it shows in the ad."
 msgstr ""
 
-#: ../../content/applications/websites/meta/catalog.rst:17
-#: ../../content/applications/websites/meta/lead_ads.rst:11
-msgid "Prerequisites"
-msgstr ""
-
 #: ../../content/applications/websites/meta/catalog.rst:19
 msgid "A catalog in Meta Commerce Manager. Note its **catalog ID**."
 msgstr ""
@@ -7183,10 +7665,6 @@ msgstr ""
 
 #: ../../content/applications/websites/meta/catalog.rst:46
 msgid "Then click :guilabel:`Register the Feed in Commerce Manager`. Odoo creates the data feed in the catalog, with a **daily** download of the address of the feed. The first download can take a few minutes. You can also register the address of the feed by hand in Commerce Manager (*Data sources > Data feed > Scheduled feed*) and skip this button."
-msgstr ""
-
-#: ../../content/applications/websites/meta/catalog.rst:62
-msgid "Real-time updates"
 msgstr ""
 
 #: ../../content/applications/websites/meta/catalog.rst:64
@@ -7259,14 +7737,6 @@ msgstr ""
 
 #: ../../content/applications/websites/meta/catalog.rst:106
 msgid "Check in Commerce Manager, under *Catalog > Items* and *Diagnostics*, that the products arrive and that Meta does not report issues. The events of the pixel should show a high *match rate* of the content IDs with the catalog in Events Manager."
-msgstr ""
-
-#: ../../content/applications/websites/meta/catalog.rst:113
-#: ../../content/applications/websites/meta/conversions_api.rst:139
-#: ../../content/applications/websites/meta/lead_ads.rst:144
-#: ../../content/applications/websites/meta/social.rst:102
-#: ../../content/applications/websites/meta/whatsapp.rst:160
-msgid ":doc:`connection`"
 msgstr ""
 
 #: ../../content/applications/websites/meta/connection.rst:3
@@ -8247,11 +8717,11 @@ msgstr ""
 msgid "**Odoo Website** offers a user-friendly platform for creating and managing your website. It includes various tools and features to help you design, publish, and maintain web pages without needing advanced technical skills. You can easily customize layouts, add multimedia content, and integrate with other Odoo apps to expand your website's functionality."
 msgstr ""
 
-#: ../../content/applications/websites/website.rst:63
+#: ../../content/applications/websites/website.rst:69
 msgid ":doc:`Map your own domain name <website/configuration/domain_names>` to the database so that visitors can access the website with an address such as `www.example.com`."
 msgstr ""
 
-#: ../../content/applications/websites/website.rst:67
+#: ../../content/applications/websites/website.rst:73
 msgid ":doc:`../general/integrations/unsplash`"
 msgstr ""
 
@@ -8264,110 +8734,113 @@ msgid "The *eYssen Appointment (Website)* module (`appointment_website`) publish
 msgstr ""
 
 #: ../../content/applications/websites/website/appointments.rst:11
-msgid "This page describes the public booking funnel. The appointment types, their weekly slots, providers, durations, questions, approval rules and pricing are configured in the back end; see the Appointments documentation."
+msgid "This page describes the public booking funnel. The appointment types, their weekly slots, providers, durations, questions, approval rules and pricing are configured in the back end; see the Appointments documentation. Restaurant table bookings have their own booking page: see :doc:`table_booking`."
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:16
+#: ../../content/applications/websites/website/appointments.rst:17
+#: ../../content/applications/websites/website/table_booking.rst:73
 msgid "The booking page"
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:18
+#: ../../content/applications/websites/website/appointments.rst:19
 msgid "Public appointment types are listed at `/appointments`, and each type also has its own address (`/appointments/<id>`). The page shows a month grid in which the available days are selectable; picking a day reveals the free time slots of that day, computed from the type's weekly slots, the providers' calendars, the buffers between meetings and the capacity of each slot."
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:23
+#: ../../content/applications/websites/website/appointments.rst:24
 msgid "Visitors choose the slot and the duration — within the minimum, maximum and step configured on the type — enter their name, email and phone number, and answer the questions defined on the appointment type. The booking is created when they confirm."
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:36
+#: ../../content/applications/websites/website/appointments.rst:37
 msgid "Only appointment types whose :guilabel:`Visibility` is *public* appear at `/appointments`. Types that should not be listed publicly are shared through a **share link** (`/appointments/share/<token>`), which opens the booking page for that one type. Share links can be given an expiry date on the appointment type."
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:42
+#: ../../content/applications/websites/website/appointments.rst:43
 msgid "Managing a booking"
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:44
+#: ../../content/applications/websites/website/appointments.rst:45
 msgid "After booking, the visitor receives a link to their own booking page (`/appointment/view/<token>`). The link is tied to the booking, so no account is needed. From that page they can:"
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:47
+#: ../../content/applications/websites/website/appointments.rst:48
 msgid "review the appointment (type, date and time, duration, provider, location, price);"
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:48
+#: ../../content/applications/websites/website/appointments.rst:49
 msgid "add the appointment to their own calendar, by downloading its calendar file;"
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:49
+#: ../../content/applications/websites/website/appointments.rst:50
 msgid "**reschedule** it, which reopens the booking page with the slots of the same type; and"
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:50
+#: ../../content/applications/websites/website/appointments.rst:51
+#: ../../content/applications/websites/website/table_booking.rst:190
 msgid "**cancel** it."
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:60
+#: ../../content/applications/websites/website/appointments.rst:61
 msgid "A booking is created as :guilabel:`Requested`. Depending on the appointment type, it is confirmed immediately or only after approval; until it is :guilabel:`Approved`, the booking page shows that it is still awaiting confirmation. A booking that is not confirmed within the period configured on the type expires automatically."
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:68
+#: ../../content/applications/websites/website/appointments.rst:69
 msgid "Approving a booking"
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:70
+#: ../../content/applications/websites/website/appointments.rst:71
 msgid "When the appointment type requires approval, the providers receive an email with an :guilabel:`Approve` and a :guilabel:`Reject` link. The link opens a decision page where the provider confirms the decision and can add a note, without logging in."
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:74
+#: ../../content/applications/websites/website/appointments.rst:75
 msgid "Depending on the type's approval policy, either a single approval is enough (:guilabel:`Single Approval (Manager)`), or every provider must approve (:guilabel:`All Providers Must Approve`). Once the decision is taken, the booking moves to :guilabel:`Approved` or :guilabel:`Rejected` and the visitor is notified."
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:90
+#: ../../content/applications/websites/website/appointments.rst:91
 msgid "Waiting list"
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:92
+#: ../../content/applications/websites/website/appointments.rst:93
 msgid "When a slot frees up, the visitors waiting for it receive an offer by email with a confirmation link. The first one to confirm on that page gets the slot; the others are told that the slot is no longer available. The offer expires if it is not confirmed in time."
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:107
+#: ../../content/applications/websites/website/appointments.rst:108
 msgid "Paying for an appointment"
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:109
+#: ../../content/applications/websites/website/appointments.rst:110
 msgid "With the *eYssen Appointment (Website Payment)* module (`appointment_website_payment`), a booking made for a paid appointment type leads to a payment page (`/appointment/pay/<token>`), which shows the amount computed from the type's pricing and the booked duration, and the available payment methods."
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:114
+#: ../../content/applications/websites/website/appointments.rst:115
 msgid "On that page, the visitor can also:"
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:116
+#: ../../content/applications/websites/website/appointments.rst:117
 msgid "**enter a code** — a discount or prepaid code — which is applied to the amount to pay; and"
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:117
+#: ../../content/applications/websites/website/appointments.rst:118
 msgid "**use a pass**, if they are logged in to their customer portal and hold a valid pass that covers this appointment type. Passes that are expired, used up or restricted to other types are not offered."
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:129
+#: ../../content/applications/websites/website/appointments.rst:130
 msgid "When there is nothing to pay — the amount is zero, or a pass or a code covers it in full — the payment step is skipped and the booking is confirmed directly."
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:135
+#: ../../content/applications/websites/website/appointments.rst:136
+#: ../../content/applications/websites/website/table_booking.rst:312
 msgid "Tracking bookings"
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:137
+#: ../../content/applications/websites/website/appointments.rst:138
 msgid "With appointment tracking installed, the booking page sends an `appointment_booked` event to Google Analytics 4 when the confirmation of a booking is shown to the visitor. The event contains the appointment type, the language of the page, and the status (*confirmed*, or *requested* when the booking needs approval). It contains no personal data."
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:142
+#: ../../content/applications/websites/website/appointments.rst:143
 msgid "The event is not sent when a visitor joins the waitlist or reschedules an existing booking. It is only sent when the Google tag is loaded on the page; whether Google may store it depends on the consent of the visitor (see :doc:`/applications/websites/google/consent_mode`)."
 msgstr ""
 
-#: ../../content/applications/websites/website/appointments.rst:146
+#: ../../content/applications/websites/website/appointments.rst:147
 msgid "Appointment tracking does not create CRM leads for bookings. On the booking form, sales users see the :guilabel:`Related Lead` of bookings that have one, for example when the appointment type creates leads (see :doc:`/applications/productivity/appointments/create-opps`)."
 msgstr ""
 
@@ -9836,18 +10309,22 @@ msgid ":guilabel:`Delivery Countries`: the countries to which a visitor who sele
 msgstr ""
 
 #: ../../content/applications/websites/website/configuration/translate.rst:224
-msgid "At checkout, the delivery address of an anonymous visitor is limited to the delivery countries of the selected country (billing addresses are not restricted). A delivery address, a saved address or an express checkout (Apple Pay, Google Pay) in another country is refused with the message *Delivery to this country is not available for your selected region.* Orders that only contain services are not restricted."
+msgid "At checkout, the delivery address and the billing address of an anonymous visitor are both limited to the delivery countries of the selected country: only those countries are offered in the address forms, and only the saved addresses in those countries are listed. A delivery or billing address, a saved address or an express checkout (Apple Pay, Google Pay) in another country is refused with the message *Delivery to this country is not available for your selected region.* Orders that only contain services are not restricted."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/translate.rst:230
-msgid "The visitor has to confirm the dialog: it cannot be closed with the close button, the :kbd:`Esc` key or a click outside until a region has been applied with :guilabel:`Apply`. While no region has been chosen, the checkout sends the visitor back to the delivery address step with the message *Choose your region before entering a delivery address.* The chosen region is kept for the next orders of the same session."
+#: ../../content/applications/websites/website/configuration/translate.rst:231
+msgid "Once the cart has a saved delivery address, the visitor cannot switch to a region whose delivery countries do not include that address: the region, the pricelist and the cart stay unchanged, and the page shows *The shop region was not changed because it does not include your delivery address.* This keeps an order that is shipped abroad from being repriced in another region's currency."
 msgstr ""
 
 #: ../../content/applications/websites/website/configuration/translate.rst:237
+msgid "The visitor has to confirm the dialog: it cannot be closed with the close button, the :kbd:`Esc` key or a click outside until a region has been applied with :guilabel:`Apply`. While no region has been chosen, the checkout sends the visitor back to the delivery address step with the message *Choose your region before entering a delivery address.* The chosen region is kept for the next orders of the same session."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/translate.rst:244
 msgid "Logged-in users never see the selector: their language, pricelist and fiscal position come from their contact record."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/translate.rst:239
+#: ../../content/applications/websites/website/configuration/translate.rst:246
 msgid "With the **Theme Prime** theme, install the *Website Region Selector - Theme Prime* module (`website_region_selector_theme_prime`) as well, so that the selector button is rendered in that theme's header."
 msgstr ""
 
@@ -11342,6 +11819,404 @@ msgstr ""
 
 #: ../../content/applications/websites/website/structure/seo.rst:419
 msgid ":doc:`../configuration/translate`"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:3
+msgid "Online table booking"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:5
+msgid "Restaurants that take reservations in the **Point of Sale** can also take them online. Each restaurant gets its own public booking page, which can be published on your website, added to any page with the :guilabel:`Table Booking` building block, embedded in another website with a short piece of code, and linked from Google."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:10
+msgid "This page describes the guest-facing side. The restaurant itself — opening periods, tables and combinations, turn times, party size rules, deposits, experiences, the booking policy, and the handling of the reservations — is configured in the Point of Sale: see :doc:`/applications/sales/point_of_sale/restaurant/table_booking`. For the Google integrations, see :doc:`/applications/websites/google/table_booking`."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:17
+msgid "The online booking settings are only visible to users with the :guilabel:`Manager` access right of :guilabel:`Table Booking`. Every online booking goes through the same availability and validation rules as a booking taken by the staff: guests can only pick a time that is actually offered for their party size."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:25
+msgid "Publishing a restaurant online"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:27
+msgid "Go to :menuselection:`Point of Sale --> Table Booking --> Configuration --> Restaurants`, open the restaurant, and go to the :guilabel:`Online Booking` tab."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:30
+msgid ":guilabel:`Online Booking Published`: guests can book this restaurant on the website, through the building block and through the embedded widget."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:32
+msgid ":guilabel:`Booking Page`: the address of the restaurant's public booking page, with a button to copy it. The address contains a hard-to-guess identifier of the restaurant, for example `https://www.example.com/table-booking/my-bistro-x7Kq2...`."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:35
+msgid ":guilabel:`Phone Required Online`: guests must enter a phone number when booking online."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:36
+msgid ":guilabel:`Generate a new link`: replaces the identifier in the address. The current booking page link, the links published on Google, and every embedded widget stop working, so use it only if the link must be withdrawn (Odoo asks for confirmation)."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:48
+msgid "The :guilabel:`Booking Page` smart button at the top of the form shows whether the page is :guilabel:`Published` or :guilabel:`Not Published`, and opens it in a new tab. While the online booking is not published, table booking managers can still open the page as a preview (a warning says that the restaurant is not published); other visitors get a *page not found* error."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:53
+msgid "The restaurant's :guilabel:`Visibility` still applies:"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:59
+#: ../../content/applications/websites/website/web_design/visibility.rst:3
+msgid "Visibility"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:60
+msgid "Online booking"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:61
+msgid ":guilabel:`Public`"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:62
+msgid "The booking page is listed in the website's sitemap and can be indexed by search engines."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:63
+msgid ":guilabel:`Unlisted`"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:64
+msgid "The booking page works for anyone who has the link, but it is not in the sitemap and asks search engines not to index it."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:66
+msgid ":guilabel:`Private`"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:67
+msgid "The restaurant is never bookable online, even if :guilabel:`Online Booking Published` is on, and it is not offered in the building block."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:75
+msgid "The booking page shows the restaurant name, its location and its description, followed by the booking form. The guest goes through the following steps:"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:78
+msgid "**Number of guests**. Parties are limited by the restaurant's party size rules. For a party at or above the large party size, the form either explains that the booking is a request that the restaurant confirms by email, or asks the guest to contact the restaurant directly and shows the phone number and email address of the company."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:82
+msgid "**Experience** (when the restaurant offers experiences): :guilabel:`Table only` or one of the experiences, with its description, picture, price per guest, and a :guilabel:`Prepaid` mark if it must be paid in advance. An experience that needs a larger party asks the guest to change the number of guests."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:86
+msgid "**Date**. The days of the booking window are shown as buttons; days on which no table is free for the party are marked as fully booked. Guests can book up to the restaurant's maximum number of days ahead, and never more than 90 days ahead."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:89
+msgid "**Time**. The free times of the selected day, in the restaurant's local time (the form says so, with the time zone). If the wanted time is no longer available, the form proposes the nearest available times of the same day. When the restaurant has a waitlist, full times can be offered as :guilabel:`Fully booked at your time? Join the waitlist`."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:93
+msgid "**Your details**: :guilabel:`Name`, :guilabel:`Email`, :guilabel:`Phone` (required when :guilabel:`Phone Required Online` is on), :guilabel:`Occasion`, :guilabel:`Message to the restaurant`, and the questions configured on the restaurant's booking form. A file question accepts files up to 5 MB."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:97
+msgid "**Booking policy**: when the restaurant has a booking policy, it is shown and the guest must tick :guilabel:`I have read and accept the booking policy.` before booking."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:100
+msgid "The summary of the choice (date, time, number of guests, experience) is shown above the submit button. The button reads :guilabel:`Book now`, :guilabel:`Continue to payment` when a deposit or a prepayment is due, or :guilabel:`Join the waitlist`."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:112
+msgid "After booking, the confirmation tells the guest one of the following:"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:114
+msgid ":guilabel:`Your table is booked!` — the booking is confirmed, and the details are sent by email;"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:115
+msgid ":guilabel:`Your booking request has been received.` — the booking needs the restaurant's approval (large party), which is sent by email;"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:117
+msgid ":guilabel:`You are on the waitlist.` — the guest receives an email if a table becomes free;"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:118
+msgid ":guilabel:`Almost done: please pay to confirm your booking.` — see :ref:`website/table-booking/deposit`."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:121
+msgid "The confirmation contains a :guilabel:`View or manage your booking` button that opens the guest's own booking page (see :ref:`website/table-booking/manage`)."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:127
+msgid "Preselecting the party, date and time"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:129
+msgid "The booking page accepts parameters in its address, so a link can open the form with values already chosen, for example from a newsletter or a campaign:"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:136
+msgid "Parameter"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:137
+#: ../../content/applications/websites/website/table_booking.rst:274
+msgid "Effect"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:138
+msgid "`guests`"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:139
+msgid "Number of guests, for example `guests=4`."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:140
+msgid "`date`"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:141
+msgid "Date in the `YYYY-MM-DD` format, for example `date=2026-12-24`. Ignored if it is outside the booking window."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:143
+msgid "`time`"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:144
+msgid "Time in the `HH:MM` format (restaurant local time), for example `time=19:30`. If that time is not available, the nearest available times are proposed."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:146
+msgid "`source`"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:147
+msgid "`google` records the booking with the :guilabel:`Google` source; any other value records it as :guilabel:`Website`."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:150
+msgid "Example: `https://www.example.com/table-booking/my-bistro-x7Kq2...?guests=4&date=2026-12-24&time=19:30`"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:152
+msgid "The :guilabel:`Source` of each booking is visible on the reservation in the back end: :guilabel:`Website` for the booking page and the building block, :guilabel:`Website Widget` for the widget on another website, and :guilabel:`Google` for bookings coming from Google."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:159
+msgid "Deposits and prepayment"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:161
+msgid "When the restaurant asks for a deposit (per guest or a fixed amount, optionally only from a given party size), or when the chosen experience is prepaid, the form shows the amount before booking — *A deposit of … is required to confirm the booking.* or *Prepayment of … is required to confirm the booking.* — and the submit button becomes :guilabel:`Continue to payment`."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:166
+msgid "The booking is created first, then the guest is taken to the payment page, which shows the date, the number of guests and the experience together with the amount and the available payment methods (see :ref:`website/appointments/payment`). Until the payment is received, the guest's booking page says *Your booking will be confirmed once the payment is received.* and offers a :guilabel:`Pay now` button. A guest who joins the waitlist pays nothing at that point."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:175
+msgid "Viewing, cancelling, and rescheduling a booking"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:177
+msgid "The guest's own booking page (the link of the confirmation and of the emails) shows the general booking details of the :doc:`online appointments <appointments>` page, and for a table booking also the number of :guilabel:`Guests`, the :guilabel:`Experience`, the :guilabel:`Occasion`, the guest's message, and the :guilabel:`Deposit` with its status (:guilabel:`Paid`, :guilabel:`Refunded` or :guilabel:`To pay`). Table names and staff details are never shown to the guest. A waitlisted booking shows whether the guest is still waiting or whether a table has been offered."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:184
+msgid "From that page, the guest can:"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:186
+msgid "**add the booking to a calendar**: the calendar file contains the restaurant, the date and time, the number of guests and the experience, but no link to the booking;"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:188
+msgid "**reschedule** it: this reopens the restaurant's booking page with the same number of guests and experience; the guest picks another date and time and clicks :guilabel:`Move my booking`;"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:192
+msgid "Rescheduling and cancelling online are only possible until the restaurant's cancellation notice before the booking starts, while the booking is still requested or confirmed, is not on the waitlist, and the guest has not arrived yet. After that, the page says *This booking can no longer be changed online.* and the guest has to contact the restaurant."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:208
+msgid "The Table Booking building block"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:210
+msgid "To put the booking form on any page of your website, open the website editor, and drag and drop the :guilabel:`Table Booking` building block (in the :guilabel:`Contact & Forms` category) onto the page. Then click the block and set its options:"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:214
+msgid ":guilabel:`Restaurant`: the restaurant whose form is shown. The list contains the restaurants that are not private; those whose online booking is not published yet are marked *(not published)*. The first restaurant is selected when the block is dropped."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:217
+msgid ":guilabel:`Layout`: :guilabel:`Inline form` shows the booking form directly in the page; :guilabel:`Button with pop-up` shows a :guilabel:`Book a table` button that opens the form in a pop-up window."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:220
+msgid ":guilabel:`Show experiences`: offers the restaurant's experiences in the form."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:222
+msgid "In the editor, the block shows a placeholder with the name of the restaurant; the form itself is only displayed on the published page. The title and the text above the form can be edited like any other text."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:235
+msgid "Visitors only see a working form once the restaurant's :guilabel:`Online Booking Published` option is on and its visibility is :guilabel:`Public` or :guilabel:`Unlisted`."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:241
+msgid "The booking widget on other websites"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:243
+msgid "The booking form can also be shown on a website that is not built with Odoo, for example the restaurant's own site. The form runs in a frame served by your Odoo website, so the bookings, availability and payments stay in Odoo."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:247
+msgid "On the restaurant's :guilabel:`Online Booking` tab, list the websites that may show the widget in the :guilabel:`Widget on Other Websites` field, one per line, with the scheme and the host only: for example `https://www.bistro-central.com`. A wildcard is accepted for subdomains (`https://*.bistro-central.com`), and so is a port. Paths are refused."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:251
+msgid "Once a website is listed, the :guilabel:`Widget Code` group appears with two pieces of code to copy:"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:254
+msgid ":guilabel:`Widget Code`: the booking form in the page;"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:255
+msgid ":guilabel:`Button Widget Code`: a floating :guilabel:`Book a table` button that opens the booking form in a pop-up window."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:258
+msgid "Paste the code into the HTML of the other website, where the form should appear."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:260
+msgid "The code is a single script tag, for example:"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:267
+msgid "Optional attributes can be added to the tag:"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:273
+msgid "Attribute"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:275
+msgid "`data-mode`"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:276
+msgid "`inline` (the form in the page, default) or `button` (a button that opens the form in a pop-up window)."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:278
+msgid "`data-lang`"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:279
+msgid "Language of the form, among the languages of the website, for example `en` or `hu`."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:280
+msgid "`data-label`, `data-color`"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:281
+msgid "Text and colour (for example `#1a73e8`) of the button."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:282
+msgid "`data-button=\"inline\"`"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:283
+msgid "Places the button where the code is, instead of floating at the bottom of the page."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:284
+msgid "`data-guests`, `data-date`, `data-time`"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:285
+msgid "Preselection, as for the :ref:`booking page <website/table-booking/preselection>`."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:286
+msgid "`data-target`"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:287
+msgid "CSS selector of the element that receives the form, for example `#booking`."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:289
+msgid "The frame adjusts its height to the form automatically. When a deposit or a prepayment is due, the payment page opens in a new browser tab."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:301
+msgid "The widget is refused on any website that is not listed in :guilabel:`Widget on Other Websites`: browsers do not display the frame there. If the list is empty, the widget cannot be embedded anywhere."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:304
+msgid "The widget only works while the restaurant's online booking is published (there is no preview in the widget)."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:306
+msgid ":guilabel:`Generate a new link` changes the identifier in the code: replace the code on the other websites afterwards."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:314
+msgid "When a booking is completed (not for a waitlist entry or a rescheduling), the form sends an `appointment_booked` event with the restaurant, the language, the status (*confirmed* or *requested*), the number of guests, and the deposit amount and currency. It contains no personal data. On your Odoo website, the event goes to the website's tracking (see :ref:`website/appointments/tracking`). In the widget, the event is fired on the other website instead, so that its own analytics and its own cookie consent apply; the page also receives a `table_booking:booked` browser event that its developers can use."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:325
+msgid "Search engines and structured data"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:327
+msgid "The booking page of a published restaurant contains structured data (schema.org) describing a *Restaurant* that accepts reservations, with a *ReserveAction* pointing to the booking page. The data is built only from what exists in the database — the restaurant name and description, the company phone, email, address and logo, and the opening periods of the restaurant — and missing values are left out rather than invented. To get complete data, fill in the address and contact details of the company."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:334
+msgid "Pages of an :guilabel:`Unlisted` restaurant, preview pages, rescheduling pages and the widget pages ask search engines not to index them. Only the pages of :guilabel:`Public` restaurants are listed in the sitemap."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:341
+msgid "Protection against abuse"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:343
+msgid "The public booking form is protected in several ways: a hidden field that only robots fill in, a limit of 5 successful bookings per hour in the same browser session, and a limit of 10 successful bookings per hour from the same network address (the address itself is not stored, only a keyed fingerprint). Above the limit, the form answers *Too many booking attempts. Please try again later.* A double click or a resent form does not create a second booking."
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:351
+msgid ":doc:`/applications/websites/google/table_booking`"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:352
+msgid ":doc:`/applications/productivity/appointments/guest_messages`"
+msgstr ""
+
+#: ../../content/applications/websites/website/table_booking.rst:353
+msgid ":doc:`appointments`"
 msgstr ""
 
 #: ../../content/applications/websites/website/tracking.rst:5
@@ -13516,10 +14391,6 @@ msgstr ""
 
 #: ../../content/applications/websites/website/web_design/themes.rst:193
 msgid "In the :guilabel:`Link` section, click on :guilabel:`Link Style` to choose the appearance of links on your website. Select :guilabel:`No Underline`, :guilabel:`Underline On Hover`, or :guilabel:`Always Underline` in the dropdown menu."
-msgstr ""
-
-#: ../../content/applications/websites/website/web_design/visibility.rst:3
-msgid "Visibility"
 msgstr ""
 
 #: ../../content/applications/websites/website/web_design/visibility.rst:5

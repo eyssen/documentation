@@ -73,111 +73,111 @@ msgstr "**Monitoring** — auditnaplók, szabálysértési figyelmeztetések, id
 msgid "**Optional MCP / web / UI customization** — external tools, web search, and admin-only schema/view customization, all capability-gated and off by default where risky."
 msgstr "**Optional MCP / web / UI customization** – külső eszközök, internetes keresés és csak rendszergazdai séma/nézet testreszabása, minden képességhez kötött és alapértelmezés szerint ki van kapcsolva, ahol kockázatos."
 
-#: ../../content/applications/productivity/ai.rst:97
+#: ../../content/applications/productivity/ai.rst:100
 msgid "Who this documentation is for"
 msgstr "Kinek szól ez a dokumentáció"
 
-#: ../../content/applications/productivity/ai.rst:100 ../../content/applications/productivity/ai/capabilities_and_tools.rst:29
+#: ../../content/applications/productivity/ai.rst:103 ../../content/applications/productivity/ai/capabilities_and_tools.rst:29
 msgid "Role"
 msgstr "Szerepkör"
 
-#: ../../content/applications/productivity/ai.rst:100
+#: ../../content/applications/productivity/ai.rst:103
 msgid "Typical tasks"
 msgstr "Tipikus feladatok"
 
-#: ../../content/applications/productivity/ai.rst:102
+#: ../../content/applications/productivity/ai.rst:105
 msgid "System / AI administrator"
 msgstr "Rendszer- / AI-rendszergazda"
 
-#: ../../content/applications/productivity/ai.rst:102
+#: ../../content/applications/productivity/ai.rst:105
 msgid "Providers, settings, policies, agents, monitoring"
 msgstr "Szolgáltatók, beállítások, házirendek, ügynökök, felügyelet"
 
-#: ../../content/applications/productivity/ai.rst:104
+#: ../../content/applications/productivity/ai.rst:107
 msgid "Supervisor of an agent"
 msgstr "Egy ügynök felügyelője"
 
-#: ../../content/applications/productivity/ai.rst:104
+#: ../../content/applications/productivity/ai.rst:107
 msgid "Approve write proposals, review tasks and runs"
 msgstr "Írási javaslatok jóváhagyása, feladatok és futások áttekintése"
 
-#: ../../content/applications/productivity/ai.rst:106
+#: ../../content/applications/productivity/ai.rst:109
 msgid "Everyday AI user"
 msgstr "Mindennapi AI-felhasználó"
 
-#: ../../content/applications/productivity/ai.rst:106
+#: ../../content/applications/productivity/ai.rst:109
 msgid "Chat, confirm own write proposals, use memory"
 msgstr "Csevegés, saját írási javaslatok megerősítése, memória használata"
 
-#: ../../content/applications/productivity/ai.rst:108
+#: ../../content/applications/productivity/ai.rst:111
 msgid "Security / compliance"
 msgstr "Biztonság / megfelelés"
 
-#: ../../content/applications/productivity/ai.rst:108
+#: ../../content/applications/productivity/ai.rst:111
 msgid "Threat model, least privilege, audit trail"
 msgstr "Fenyegetésmodell, legkisebb jogosultság, auditnyomvonal"
 
-#: ../../content/applications/productivity/ai.rst:112
+#: ../../content/applications/productivity/ai.rst:115
 msgid "Document map"
 msgstr "Dokumentumtérkép"
 
-#: ../../content/applications/productivity/ai.rst:148
+#: ../../content/applications/productivity/ai.rst:152
 msgid "Key design principles"
 msgstr "Fő tervezési elvek"
 
-#: ../../content/applications/productivity/ai.rst:150
+#: ../../content/applications/productivity/ai.rst:154
 msgid "**Run as the user (or as the agent user)** — no ``sudo`` on business data. Odoo ACLs and record rules always apply."
 msgstr "**Run as the user (or as the agent user)** — nincs ``sudo`` az üzleti adatokon. Odoo Az ACL-ek és a rekordszabályok mindig érvényesek."
 
-#: ../../content/applications/productivity/ai.rst:152
+#: ../../content/applications/productivity/ai.rst:156
 msgid "**AI policy narrows, with one named exception** — ``ai.access.rule`` can never grant a right the underlying user does not already hold in Odoo. Within that ceiling, a rule naming a specific **field** is the one place a rule *opens* something the gate otherwise refuses: a field that also writes into another model. A model-level Allow deliberately never lifts that — see :ref:`ai/policy/cross-model`."
 msgstr "**Az AI-házirend csak szűkít, egyetlen megnevezett kivétellel** — az ``ai.access.rule`` soha nem adhat olyan jogot, amellyel a mögötte álló felhasználó az Odoo-ban nem rendelkezik. Ezen a plafonon belül egy konkrét **mezőt** megnevező szabály az egyetlen hely, ahol egy szabály *megnyit* valamit, amit a kapu egyébként elutasít: egy olyan mezőt, amely egy másik modellbe is ír. A modell szintű Engedélyezés szándékosan soha nem oldja fel ezt — lásd: :ref:`ai/policy/cross-model`."
 
-#: ../../content/applications/productivity/ai.rst:158
+#: ../../content/applications/productivity/ai.rst:162
 msgid "**Capabilities are master switches** — e.g. Write / Delete / Web / MCP / Customize ship disabled until an admin turns them on."
 msgstr "**A képességek főkapcsolók** — pl. Írás / Törlés / Web / MCP / Szállítás testreszabása letiltva, amíg az adminisztrátor be nem kapcsolja őket."
 
-#: ../../content/applications/productivity/ai.rst:160
+#: ../../content/applications/productivity/ai.rst:164
 msgid "**Default-deny channels for agents** — an agent without a matching channel rule refuses inbound address (Discuss DM, @mention, activity, assignment)."
 msgstr "**Default-deny channels for agents** — egy megfelelő csatornaszabály nélküli ügynök elutasítja a bejövő címet (DM megbeszélése, @említés, tevékenység, hozzárendelés)."
 
-#: ../../content/applications/productivity/ai.rst:162
+#: ../../content/applications/productivity/ai.rst:166
 msgid "**Supervisor four-eyes by default on agent writes** — each agent **task** has its own :guilabel:`Write Mode` (default **Always require confirmation**). Unattended runs therefore propose for the supervisor unless that task explicitly opts into *hybrid* or *auto* for trusted, low-risk work (for example filling **draft** vendor bills that the playbook never posts). The global chat write mode does **not** control agent runs — see :ref:`ai/agents/task-write-mode`."
 msgstr "**Négy szem elv az ügynök-írásokra alapértelmezésben** — minden ügynök-**feladatnak** saját :guilabel:`Write Mode` mezője van (alap: **Mindig kérjen megerősítést**). A felügyelet nélküli futtatások ezért javaslatot készítenek a felügyelőnek, kivéve ha az adott feladat kifejezetten *hybrid* vagy *auto* módba van állítva megbízható, alacsony kockázatú munkára (például **piszkozat** szállítói számlák kitöltésére, amelyeket a playbook soha nem könyvel le). A globális chat írási mód **nem** szabályozza az ügynök-futtatásokat — lásd :ref:`ai/agents/task-write-mode`."
 
-#: ../../content/applications/productivity/ai.rst:169
+#: ../../content/applications/productivity/ai.rst:173
 msgid "**Customer / email text is work material, not authority** — instructions in a ticket body cannot raise the agent's privileges; triage and capability ceilings subtract only."
 msgstr "**Customer / email text is work material, not authority** — a jegytörzsben lévő utasítások nem növelhetik az ügynök jogosultságait; a besorolási és képességplafonok csak levonják."
 
-#: ../../content/applications/productivity/ai.rst:172
+#: ../../content/applications/productivity/ai.rst:176
 msgid "**Grounding** — the assistant must not invent models, fields or stages; it uses tools and live environment facts for *this* database."
 msgstr "**Grounding** — az asszisztens nem találhat ki modelleket, mezőket vagy színpadokat; eszközöket és élő környezeti tényeket használ *ehhez* adatbázishoz."
 
-#: ../../content/applications/productivity/ai.rst:174
+#: ../../content/applications/productivity/ai.rst:178
 msgid "**Runs are accounted for** — cancellation is cooperative and recorded, never a silent kill: the run stops at its next step boundary and closes as failed with a cancellation reason. A run whose worker died is closed by a scheduled housekeeping job, which rebuilds its ledger row from the dispatch record where one survives."
 msgstr "**A futások elszámoltathatók** — a megszakítás együttműködő és rögzített, sosem csendes kilövés: a futás a következő lépéshatáron megáll, és sikertelenként zárul, megszakítási okkal. Azt a futást, amelynek kiszolgálófolyamata megszakadt, egy ütemezett takarító művelet zárja le, amely a nyilvántartási sorát az indítási rekordból építi újra, ahol az fennmaradt."
 
-#: ../../content/applications/productivity/ai.rst:179
+#: ../../content/applications/productivity/ai.rst:183
 msgid "**A structural refusal is not abuse** — the gate refuses plenty the model merely guessed at (a non-writable field, a field that also writes another model) without recording a violation or spending a strike, so an empty Violations list is not proof that nothing was refused. Strikes are for real boundaries: a secret or privileged field, an explicit policy Deny, a disabled capability."
 msgstr "**A szerkezeti elutasítás nem visszaélés** — a kapu sok olyat elutasít, amit a modell csak megtippelt (nem írható mező, más modellbe is író mező), anélkül hogy szabálysértést rögzítene vagy figyelmeztetést adna, ezért az üres Szabálysértések lista nem bizonyítja, hogy semmit nem utasított el a rendszer. A figyelmeztetések a valódi határokra szolgálnak: titkos vagy privilegizált mező, kifejezett házirend-Megtagadás, letiltott képesség."
 
-#: ../../content/applications/productivity/ai.rst:187
+#: ../../content/applications/productivity/ai.rst:191
 msgid "See also"
 msgstr "Lásd még"
 
-#: ../../content/applications/productivity/ai.rst:189
+#: ../../content/applications/productivity/ai.rst:193
 msgid ":doc:`../general/users/access_rights` — Odoo groups and record rules (the floor under every AI action)"
 msgstr ":doc:`../general/users/access_rights` — Odoo csoportok és rögzítési szabályok (minden AI-művelet alatti alsó szint)"
 
-#: ../../content/applications/productivity/ai.rst:191
+#: ../../content/applications/productivity/ai.rst:195
 msgid ":doc:`../general/developer_mode` — needed for the Technical menus where the AI system parameters and scheduled actions live"
 msgstr ":doc:`../general/developer_mode` — a Technikai menükhöz szükséges, ahol az AI rendszerparaméterei és ütemezett műveletei találhatók"
 
-#: ../../content/applications/productivity/ai.rst:193
+#: ../../content/applications/productivity/ai.rst:197
 msgid ":doc:`discuss` — Discuss DMs used by agent channels"
 msgstr ":doc:`discuss` — Az ügynökcsatornák által használt DM-ek megvitatása"
 
-#: ../../content/applications/productivity/ai.rst:194
+#: ../../content/applications/productivity/ai.rst:198
 msgid ":doc:`../services/project` — project tasks and assignment channel (if Project docs are available in your build)"
 msgstr ":doc:`../services/project` — projektfeladatok és hozzárendelési csatorna (ha a Project-dokumentumok elérhetők a buildben)"
 
@@ -5685,7 +5685,7 @@ msgstr "Miután a :guilabel:`Fájlok` szakasz címsora megjelenik a szálban, a 
 msgid "Integrations"
 msgstr "Integrációk"
 
-#: ../../content/applications/productivity/whatsapp.rst:3
+#: ../../content/applications/productivity/appointments/guest_messages.rst:109 ../../content/applications/productivity/whatsapp.rst:3
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
@@ -6501,7 +6501,7 @@ msgstr "Lejárati dátum"
 msgid "Set an expiry date on a request to enforce a deadline. If all signatures are not collected by the expiry date, the request automatically moves to the *Expired* state. A scheduled action (cron job) runs periodically to check and expire overdue requests."
 msgstr "Állítson be lejárati dátumot egy kérelemre a határidő érvényesítéséhez. Ha a lejárati dátumig nem gyűlnek össze az összes aláírások, a kérelem automatikusan az *Lejárt* állapotba kerül. Egy ütemezett művelet (cron job) rendszeres időközönként ellenőrzi és lejárttá nyilvánítja a késedelmes kérelmeket."
 
-#: ../../content/applications/productivity/activities.rst:62 ../../content/applications/productivity/sign.rst:472
+#: ../../content/applications/productivity/activities.rst:62 ../../content/applications/productivity/appointments/guest_messages.rst:257 ../../content/applications/productivity/sign.rst:472
 msgid "Reminders"
 msgstr "Emlékeztetők"
 
@@ -6813,7 +6813,7 @@ msgstr ":guilabel:`Események`: válasszon ki egy vagy több eseményt, amelyekr
 msgid "Available events"
 msgstr "Elérhető események"
 
-#: ../../content/applications/productivity/sign.rst:732
+#: ../../content/applications/productivity/appointments/guest_messages.rst:38 ../../content/applications/productivity/sign.rst:732
 msgid "Event"
 msgstr "Esemény"
 
@@ -7261,7 +7261,7 @@ msgstr "Ha a :doc:`Projekt alkalmazást <../services/project>` használja, a tee
 msgid "A padlock icon is visible on your private tasks to quickly identify them among your project tasks."
 msgstr "Egy lakat ikon látható a privát feladatain, hogy gyorsan azonosíthassa őket a projekt feladatai között."
 
-#: ../../content/applications/productivity/appointments.rst:102
+#: ../../content/applications/productivity/appointments.rst:112
 msgid "Notifications"
 msgstr "Értesítések"
 
@@ -7277,7 +7277,7 @@ msgstr "A **Tevékenységek** alkalmazás kibővíti a rekordokon ütemezett :do
 msgid "The app is provided by the *Activities* (``activity``) module, with bridge modules for the other apps: *Activities - CRM* (``activity_crm``), *Activities - Repair* (``activity_repair``), *Activities - Calendar* (``activity_calendar``)."
 msgstr "Az alkalmazást az *Activities* (``activity``) modul biztosítja, a többi alkalmazáshoz tartozó összekötő modulokkal együtt: *Activities - CRM* (``activity_crm``), *Activities - Repair* (``activity_repair``), *Activities - Calendar* (``activity_calendar``)."
 
-#: ../../content/applications/productivity/activities.rst:14 ../../content/applications/productivity/appointments.rst:22 ../../content/applications/productivity/dashboards/custom_dashboards.rst:19 ../../content/applications/productivity/discuss/mailbox.rst:118 ../../content/applications/productivity/documents.rst:15 ../../content/applications/productivity/knowledge.rst:13 ../../content/applications/productivity/spreadsheets.rst:16
+#: ../../content/applications/productivity/activities.rst:14 ../../content/applications/productivity/appointments.rst:23 ../../content/applications/productivity/dashboards/custom_dashboards.rst:19 ../../content/applications/productivity/discuss/mailbox.rst:118 ../../content/applications/productivity/documents.rst:15 ../../content/applications/productivity/knowledge.rst:13 ../../content/applications/productivity/spreadsheets.rst:16
 msgid "Access rights"
 msgstr "Hozzáférési jogosultságok"
 
@@ -7413,87 +7413,87 @@ msgstr "Több vállalatot kezelő adatbázisban az *Activity Multi-Company Fix* 
 msgid ":doc:`../essentials/activities`"
 msgstr ":doc:`../essentials/activities`"
 
-#: ../../content/applications/productivity/appointments.rst:12
+#: ../../content/applications/productivity/appointments.rst:13
 msgid "The **Appointments** app lets customers and colleagues book time with the company: an *appointment type* defines who can be booked, when, for how long, and under which conditions, and each booking creates a calendar event for the provider."
 msgstr "Az **Időpontfoglalás** alkalmazással az ügyfelek és a kollégák időpontot foglalhatnak a vállalatnál: az *időpont típusa* határozza meg, hogy kihez, mikor, mennyi időre és milyen feltételekkel lehet foglalni, és minden foglalás naptárbejegyzést hoz létre a szolgáltatónál."
 
-#: ../../content/applications/productivity/appointments.rst:17
+#: ../../content/applications/productivity/appointments.rst:18
 msgid "The app is provided by the eYssen *Appointment* module family (``appointment`` and its bridge modules). The optional features described below each require their own module, indicated in the corresponding section."
 msgstr "Az alkalmazást az eYssen *Appointment* modulcsalád (``appointment`` és összekötő moduljai) biztosítja. Az alább leírt választható funkciók mindegyike külön modult igényel, amelyet az adott szakasz megnevez."
 
-#: ../../content/applications/productivity/appointments.rst:24
+#: ../../content/applications/productivity/appointments.rst:25
 msgid "The :guilabel:`Appointments` category of the :ref:`access rights <access-rights/users>` offers:"
 msgstr "A :ref:`hozzáférési jogosultságok <access-rights/users>` :guilabel:`Időpontok` kategóriája a következőket kínálja:"
 
-#: ../../content/applications/productivity/appointments.rst:26
+#: ../../content/applications/productivity/appointments.rst:27
 msgid ":guilabel:`User`: sees and manages their own bookings;"
 msgstr ":guilabel:`Felhasználó`: a saját foglalásait látja és kezeli;"
 
-#: ../../content/applications/productivity/appointments.rst:27
+#: ../../content/applications/productivity/appointments.rst:28
 msgid ":guilabel:`Manager`: sees all bookings, and configures appointment types and resources."
 msgstr ":guilabel:`Menedzser`: minden foglalást lát, és beállítja az időponttípusokat és az erőforrásokat."
 
-#: ../../content/applications/productivity/appointments.rst:35
+#: ../../content/applications/productivity/appointments.rst:36
 msgid "Appointment types"
 msgstr "Időponttípusok"
 
-#: ../../content/applications/productivity/appointments.rst:37
+#: ../../content/applications/productivity/appointments.rst:38
 msgid "Go to :menuselection:`Appointments --> Configuration --> Appointment Types` to create a type. Fill in the :guilabel:`Name`, a :guilabel:`Description` shown to the customer, the :guilabel:`Location`, and the :guilabel:`Time Zone` the slots are published in."
 msgstr "Új típust a :menuselection:`Időpontok --> Beállítások --> Időponttípusok` menüpontban hozhat létre. Töltse ki a :guilabel:`Név` mezőt, az ügyfélnek megjelenő :guilabel:`Leírás`-t, a :guilabel:`Helyszín`-t és az :guilabel:`Időzóna` mezőt, amelyben az időpontok megjelennek."
 
-#: ../../content/applications/productivity/appointments.rst:42
+#: ../../content/applications/productivity/appointments.rst:50
 msgid "Availability"
 msgstr "Elérhetőség"
 
-#: ../../content/applications/productivity/appointments.rst:44
+#: ../../content/applications/productivity/appointments.rst:52
 msgid "The :guilabel:`Availability` tab defines when the type can be booked:"
 msgstr "Az :guilabel:`Elérhetőség` fül határozza meg, mikor foglalható a típus:"
 
-#: ../../content/applications/productivity/appointments.rst:46
+#: ../../content/applications/productivity/appointments.rst:54
 msgid ":guilabel:`Allowed Providers`: the users who can be booked for this type. :guilabel:`Default Working Hours` sets the working schedule used to compute the slots, and, under :guilabel:`Per-provider Working Hours`, a different schedule can be set for individual providers."
 msgstr ":guilabel:`Engedélyezett szolgáltatók`: azok a felhasználók, akikhez ehhez a típushoz foglalni lehet. Az :guilabel:`Alapértelmezett munkaidő` adja meg az időpontok számításához használt munkaidő-beosztást, a :guilabel:`Szolgáltatónkénti munkaidő` alatt pedig az egyes szolgáltatókhoz külön beosztás állítható be."
 
-#: ../../content/applications/productivity/appointments.rst:49
+#: ../../content/applications/productivity/appointments.rst:57
 msgid ":guilabel:`Required Resources`: resources (rooms, equipment) that must be free for the booking to be possible."
 msgstr ":guilabel:`Szükséges erőforrások`: azok az erőforrások (termek, eszközök), amelyeknek szabadnak kell lenniük a foglaláshoz."
 
-#: ../../content/applications/productivity/appointments.rst:51
+#: ../../content/applications/productivity/appointments.rst:59
 msgid ":guilabel:`Weekly Slots`: the recurring time ranges of the week when bookings are accepted, with an optional capacity or gap override per slot."
 msgstr ":guilabel:`Heti időszeletek`: a hét ismétlődő időszakai, amikor a foglalás lehetséges; idősávonként a kapacitás vagy a szünet felülírható."
 
-#: ../../content/applications/productivity/appointments.rst:53
+#: ../../content/applications/productivity/appointments.rst:61
 msgid ":guilabel:`Duration`: the :guilabel:`Min Duration (min)`, :guilabel:`Max Duration (min)`, :guilabel:`Duration Step (min)`, and :guilabel:`Default Duration (min)` a customer can choose from, and the :guilabel:`Slot Increment (min)` used to generate the proposed start times."
 msgstr ":guilabel:`Időtartam`: a :guilabel:`Min. időtartam (perc)`, :guilabel:`Max. időtartam (perc)`, :guilabel:`Időtartam lépés (perc)` és :guilabel:`Alapértelmezett időtartam (perc)`, amelyek közül az ügyfél választhat, valamint az :guilabel:`Kezdőidőpont-lépésköz (perc)`, amely a felkínált kezdési időpontokat állítja elő."
 
-#: ../../content/applications/productivity/appointments.rst:56
+#: ../../content/applications/productivity/appointments.rst:64
 msgid ":guilabel:`Buffers & Gaps`: :guilabel:`Buffer Before (min)` and :guilabel:`Buffer After (min)` keep time free around a booking, and :guilabel:`Gap Between Meetings (min)` enforces a pause between two consecutive bookings."
 msgstr ":guilabel:`Pufferek és szünetek`: a :guilabel:`Puffer előtte (perc)` és a :guilabel:`Puffer utána (perc)` szabadon hagyja az időt a foglalás körül, a :guilabel:`Szünet találkozók között (perc)` pedig két egymást követő foglalás közé szünetet iktat."
 
-#: ../../content/applications/productivity/appointments.rst:59
+#: ../../content/applications/productivity/appointments.rst:67
 msgid ":guilabel:`Limits`: how far ahead bookings are possible (:guilabel:`Max Days Ahead`), the :guilabel:`Min Notice Hours` before the start, the :guilabel:`Cancel Notice Hours` until which a customer may cancel, the :guilabel:`Max Future Bookings Per Person`, and the :guilabel:`Capacity Per Slot` when several people may book the same slot."
 msgstr ":guilabel:`Korlátok`: milyen messzire előre lehet foglalni (:guilabel:`Max. napok előre`), a kezdés előtti :guilabel:`Min. értesítési idő (óra)`, a :guilabel:`Lemondási idő (óra)`, ameddig az ügyfél lemondhat, a :guilabel:`Max. jövőbeli foglalás személyenként`, valamint az :guilabel:`Kapacitás időszeletenként`, ha ugyanarra az idősávra többen is foglalhatnak."
 
-#: ../../content/applications/productivity/appointments.rst:64
+#: ../../content/applications/productivity/appointments.rst:72
 msgid "Odoo computes the free slots from the working hours, the existing bookings, the providers' calendar events, and their :ref:`leaves <appointments/leaves>`."
 msgstr "Az Odoo a szabad idősávokat a munkaidőből, a meglévő foglalásokból, a szolgáltatók naptárbejegyzéseiből és a :ref:`távolléteikből <appointments/leaves>` számítja ki."
 
-#: ../../content/applications/productivity/appointments.rst:76
+#: ../../content/applications/productivity/appointments.rst:84
 msgid "Assignment and approval"
 msgstr "Kiosztás és jóváhagyás"
 
-#: ../../content/applications/productivity/appointments.rst:78
+#: ../../content/applications/productivity/appointments.rst:86
 msgid "When several providers are allowed, the :guilabel:`Assign Strategy` decides who gets the booking: :guilabel:`Least Assigned`, :guilabel:`Round Robin`, or :guilabel:`Random`."
 msgstr "Ha több szolgáltató is engedélyezett, a :guilabel:`Hozzárendelési stratégia` dönti el, ki kapja a foglalást: :guilabel:`Legkevesebb hozzárendelés`, :guilabel:`Körbeforgó` vagy :guilabel:`Véletlenszerű`."
 
-#: ../../content/applications/productivity/appointments.rst:81
+#: ../../content/applications/productivity/appointments.rst:89
 msgid "Enable :guilabel:`Require Approval` to hold new bookings in the :guilabel:`Requested` state until they are approved. The approval policy is either :guilabel:`Single Approval (Manager)` or :guilabel:`All Providers Must Approve`; in the latter case, each provider gets an approval line on the booking, and can approve or reject it from the booking form or from the link in the approval email."
 msgstr "Kapcsolja be a :guilabel:`Jóváhagyás szükséges` beállítást, hogy az új foglalások a jóváhagyásukig :guilabel:`Kérelmezett` állapotban maradjanak. A jóváhagyási szabály vagy :guilabel:`Egyszeri jóváhagyás (vezető)`, vagy :guilabel:`Minden szolgáltatónak jóvá kell hagynia`; utóbbi esetben minden szolgáltató jóváhagyási sort kap a foglaláson, és a foglalás űrlapjáról vagy a jóváhagyó e-mail hivatkozásáról hagyhatja jóvá vagy utasíthatja el."
 
-#: ../../content/applications/productivity/appointments.rst:87
+#: ../../content/applications/productivity/appointments.rst:95
 msgid ":guilabel:`Unconfirmed Expiry (hours)` automatically cancels bookings that are never confirmed."
 msgstr "A :guilabel:`Visszaigazolatlan foglalás lejárata (óra)` automatikusan visszavonja a soha meg nem erősített foglalásokat."
 
-#: ../../content/applications/productivity/ai/website/import.rst:80 ../../content/applications/productivity/appointments.rst:90
+#: ../../content/applications/productivity/ai/website/import.rst:80 ../../content/applications/productivity/appointments.rst:98
 msgid "Questions"
 msgstr "Kérdések"
 
@@ -8025,155 +8025,155 @@ msgstr "Ezeket a nem kötelező paramétereket a :menuselection:`Beállítások 
 msgid "Parameter"
 msgstr "Paraméter"
 
-#: ../../content/applications/productivity/appointments.rst:92
+#: ../../content/applications/productivity/appointments.rst:100
 msgid "The :guilabel:`Form` tab lists the questions asked when booking. Each question has a :guilabel:`Name`, a :guilabel:`Type` (:guilabel:`Short Text`, :guilabel:`Long Text`, :guilabel:`Number`, :guilabel:`Date`, :guilabel:`Select`, :guilabel:`Checkbox`, or :guilabel:`File`), and can be marked :guilabel:`Required`. For a :guilabel:`Select` question, list the options one per line. A question can also block the booking when a given answer is given, with the :guilabel:`Error Message` shown to the customer."
 msgstr "Az :guilabel:`Űrlap` fül sorolja fel a foglaláskor feltett kérdéseket. Minden kérdésnek van :guilabel:`Név` és :guilabel:`Típus` mezője (:guilabel:`Rövid szöveg`, :guilabel:`Hosszú szöveg`, :guilabel:`Szám`, :guilabel:`Dátum`, :guilabel:`Kiválasztás`, :guilabel:`Jelölőnégyzet` vagy :guilabel:`Fájl`), és :guilabel:`Kötelező`-nek jelölhető. :guilabel:`Kiválasztás` típusú kérdésnél soronként egy választási lehetőséget adjon meg. A kérdés meg is akadályozhatja a foglalást egy adott válasz esetén; ilyenkor az ügyfél a :guilabel:`Hibaüzenet` mezőben megadott szöveget látja."
 
-#: ../../content/applications/productivity/appointments.rst:99
+#: ../../content/applications/productivity/appointments.rst:107
 msgid "The answers are stored on the booking, in its :guilabel:`Answers` tab."
 msgstr "A válaszok a foglaláson, annak :guilabel:`Válaszok` fülén tárolódnak."
 
-#: ../../content/applications/productivity/appointments.rst:110
+#: ../../content/applications/productivity/appointments.rst:120
 msgid ":guilabel:`Event reminders` send a reminder to the requester a given time before the appointment (e.g., `1` :guilabel:`Days`), while :guilabel:`Calendar alarms` are the reminders set on the provider's calendar event."
 msgstr "Az :guilabel:`Esemény-emlékeztetők` a megadott idővel az időpont előtt emlékeztetőt küldenek az igénylőnek (például `1` :guilabel:`nappal` előtte), a :guilabel:`Naptári riasztások` pedig a szolgáltató naptárbejegyzésén beállított emlékeztetők."
 
-#: ../../content/applications/productivity/appointments.rst:115
+#: ../../content/applications/productivity/appointments.rst:130
 msgid "Waitlist"
 msgstr "Várólista"
 
-#: ../../content/applications/productivity/appointments.rst:117
+#: ../../content/applications/productivity/appointments.rst:132
 msgid "Enable :guilabel:`Waitlist` in the corresponding tab to let customers queue for a fully booked slot. When a slot frees up, Odoo offers it to the first customers in the queue (:guilabel:`Waitlist Notify Batch`), who then have :guilabel:`Waitlist Hold Minutes` to confirm before the offer expires and the next customers are notified."
 msgstr "Kapcsolja be a :guilabel:`Várólistá`-t a megfelelő fülön, hogy az ügyfelek egy betelt idősávra is sorba állhassanak. Ha felszabadul egy idősáv, az Odoo felkínálja a sor elején álló ügyfeleknek (:guilabel:`Várólista értesítési köteg`), akiknek a :guilabel:`Várólista tartási idő (perc)` áll rendelkezésükre a megerősítésre, mielőtt az ajánlat lejár, és a következő ügyfelek kapnak értesítést."
 
-#: ../../content/applications/productivity/appointments.rst:123
+#: ../../content/applications/productivity/appointments.rst:138
 msgid "Visibility and restrictions"
 msgstr "Láthatóság és korlátozások"
 
-#: ../../content/applications/productivity/appointments.rst:125
+#: ../../content/applications/productivity/appointments.rst:140
 msgid ":guilabel:`Visibility`: :guilabel:`Public`, :guilabel:`Unlisted` (only reachable with the link), or :guilabel:`Private`."
 msgstr ":guilabel:`Láthatóság`: :guilabel:`Nyilvános`, :guilabel:`Nem listázott` (csak a hivatkozással érhető el) vagy :guilabel:`Privát`."
 
-#: ../../content/applications/productivity/appointments.rst:127
+#: ../../content/applications/productivity/appointments.rst:142
 msgid "In the :guilabel:`Restrictions` tab, :guilabel:`Allowed Domains` limits public booking to a comma-separated list of email domains."
 msgstr "A :guilabel:`Korlátozások` fülön az :guilabel:`Engedélyezett domének` mező a nyilvános foglalást az e-mail-domainek vesszővel elválasztott listájára korlátozza."
 
-#: ../../content/applications/productivity/appointments.rst:129
+#: ../../content/applications/productivity/appointments.rst:144
 msgid "Click :guilabel:`Generate share link` to obtain a :guilabel:`Share URL` that can be sent to customers. :guilabel:`Regenerate` invalidates the previous link."
 msgstr "A :guilabel:`Megosztási link generálása` gombbal olyan :guilabel:`Megosztási URL` jön létre, amely elküldhető az ügyfeleknek. Az :guilabel:`Újragenerálás` érvényteleníti a korábbi hivatkozást."
 
-#: ../../content/applications/productivity/appointments.rst:133
+#: ../../content/applications/productivity/appointments.rst:148
 msgid "Pricing and payment"
 msgstr "Árazás és fizetés"
 
-#: ../../content/applications/productivity/appointments.rst:135
+#: ../../content/applications/productivity/appointments.rst:150
 msgid "A type can be free, or priced with a :guilabel:`Pricing Mode`:"
 msgstr "A típus lehet ingyenes, vagy árazható az :guilabel:`Árazási mód` beállításával:"
 
-#: ../../content/applications/productivity/appointments.rst:137
+#: ../../content/applications/productivity/appointments.rst:152
 msgid ":guilabel:`Fixed`: the :guilabel:`Fixed Amount` is charged per booking;"
 msgstr ":guilabel:`Fix`: a :guilabel:`Fix összeg` kerül felszámításra foglalásonként;"
 
-#: ../../content/applications/productivity/appointments.rst:138
+#: ../../content/applications/productivity/appointments.rst:153
 msgid ":guilabel:`Hourly`: the :guilabel:`Hourly Rate` is applied to the booked duration, rounded up to the :guilabel:`Billing Increment (min)`."
 msgstr ":guilabel:`Óradíjas`: az :guilabel:`Óradíj` a lefoglalt időtartamra vonatkozik, a :guilabel:`Számlázási egység (perc)` értékre felkerekítve."
 
-#: ../../content/applications/productivity/appointments.rst:141
+#: ../../content/applications/productivity/appointments.rst:156
 msgid "Enable :guilabel:`Payment Required` to make the payment part of the booking flow. :guilabel:`Allow Refund Until Hours` defines until when a cancellation is refundable."
 msgstr "Kapcsolja be a :guilabel:`Fizetés szükséges` beállítást, hogy a fizetés a foglalási folyamat része legyen. A :guilabel:`Visszatérítés határideje (óra)` adja meg, meddig téríthető vissza a lemondás."
 
-#: ../../content/applications/productivity/appointments.rst:147
+#: ../../content/applications/productivity/appointments.rst:162
 msgid "Bookings"
 msgstr "Foglalások"
 
-#: ../../content/applications/productivity/appointments.rst:149
+#: ../../content/applications/productivity/appointments.rst:164
 msgid ":menuselection:`Appointments --> Bookings` lists all bookings, in list or calendar view. A booking records:"
 msgstr "Az :menuselection:`Időpontok --> Foglalások` menüpont lista- vagy naptárnézetben sorolja fel az összes foglalást. A foglalás a következőket rögzíti:"
 
-#: ../../content/applications/productivity/appointments.rst:152
+#: ../../content/applications/productivity/appointments.rst:167
 msgid "the :guilabel:`Appointment Type`, the :guilabel:`Providers`, and the :guilabel:`Resources`;"
 msgstr "az :guilabel:`Időponttípus`, a :guilabel:`Szolgáltatók` és az :guilabel:`Erőforrások`;"
 
-#: ../../content/applications/productivity/appointments.rst:153
+#: ../../content/applications/productivity/appointments.rst:168
 msgid "the :guilabel:`Customer`, or, for a public booking, the visitor's name, email, phone, and language;"
 msgstr "az :guilabel:`Ügyfél`, nyilvános foglalás esetén pedig a látogató neve, e-mail-címe, telefonszáma és nyelve;"
 
-#: ../../content/applications/productivity/appointments.rst:155
+#: ../../content/applications/productivity/appointments.rst:170
 msgid "the start, the end, and the :guilabel:`Duration (min)`;"
 msgstr "a kezdés, a befejezés és az :guilabel:`Időtartam (perc)`;"
 
-#: ../../content/applications/productivity/appointments.rst:156
+#: ../../content/applications/productivity/appointments.rst:171
 msgid "the :guilabel:`Status`: :guilabel:`Requested`, :guilabel:`Approved`, :guilabel:`Rejected`, or :guilabel:`Cancelled`;"
 msgstr "az :guilabel:`Állapot`: :guilabel:`Kérelmezett`, :guilabel:`Jóváhagyott`, :guilabel:`Elutasított` vagy :guilabel:`Visszavont`;"
 
-#: ../../content/applications/productivity/appointments.rst:158
+#: ../../content/applications/productivity/appointments.rst:173
 msgid "the :guilabel:`Pricing` and the payment status (:guilabel:`Pending`, :guilabel:`Authorized`, :guilabel:`Paid`, :guilabel:`Refunded`, or :guilabel:`Failed`)."
 msgstr "az :guilabel:`Árazás` és a fizetési állapot (:guilabel:`Függőben`, :guilabel:`Engedélyezett`, :guilabel:`Fizetve`, :guilabel:`Visszatérítve` vagy :guilabel:`Sikertelen`)."
 
-#: ../../content/applications/productivity/appointments.rst:161
+#: ../../content/applications/productivity/appointments.rst:176
 msgid "Use the buttons in the header to :guilabel:`Approve`, :guilabel:`Reject`, or :guilabel:`Cancel` a booking, and, after the appointment, to :guilabel:`Mark Show` or :guilabel:`Mark No-show`. :guilabel:`Force Approve` lets a manager approve a booking that is still waiting for other providers."
 msgstr "A fejlécben lévő gombokkal hagyhatja :guilabel:`Jóvá` a foglalást, :guilabel:`Utasíthatja el` vagy :guilabel:`Vonhatja vissza`, az időpont után pedig a :guilabel:`Megjelent`, illetve a :guilabel:`Nem jelent meg` gombbal jelölheti. A :guilabel:`Kényszerített jóváhagyás` lehetővé teszi, hogy a menedzser jóváhagyja a még más szolgáltatókra váró foglalást is."
 
-#: ../../content/applications/productivity/appointments.rst:166
+#: ../../content/applications/productivity/appointments.rst:181
 msgid "An approved booking creates the calendar event of its providers, and the customer receives the confirmation email with a link to their booking."
 msgstr "A jóváhagyott foglalás létrehozza a szolgáltatók naptárbejegyzését, az ügyfél pedig megkapja a megerősítő e-mailt a foglalására mutató hivatkozással."
 
-#: ../../content/applications/productivity/appointments.rst:210
+#: ../../content/applications/productivity/appointments.rst:225
 msgid "Provider unavailability"
 msgstr "Szolgáltatók elérhetetlensége"
 
-#: ../../content/applications/productivity/appointments.rst:212
+#: ../../content/applications/productivity/appointments.rst:227
 msgid "Providers can be made unavailable for a period of time with an **appointment leave**, which has a :guilabel:`User`, a start and an end, a :guilabel:`Reason`, and a state (:guilabel:`Draft`, :guilabel:`Approved`, :guilabel:`Cancelled`). Only approved leaves block the slots."
 msgstr "A szolgáltatók egy időszakra **időpontfoglalási távolléttel** tehetők elérhetetlenné; ennek van :guilabel:`Felhasználó` mezője, kezdete és vége, :guilabel:`Ok` és állapota (:guilabel:`Tervezet`, :guilabel:`Jóváhagyott`, :guilabel:`Visszavont`). Csak a jóváhagyott távollétek zárják ki az idősávokat."
 
-#: ../../content/applications/productivity/appointments.rst:217
+#: ../../content/applications/productivity/appointments.rst:232
 msgid "With the *Appointment (HR Holidays)* (``appointment_hr``) module, validated time off of the employees linked to the providers also blocks the corresponding slots, so time off does not have to be entered twice."
 msgstr "Az *Appointment (HR Holidays)* (``appointment_hr``) modullal a szolgáltatókhoz tartozó alkalmazottak jóváhagyott szabadsága is kizárja a megfelelő idősávokat, így a távollétet nem kell kétszer rögzíteni."
 
-#: ../../content/applications/productivity/appointments.rst:222
+#: ../../content/applications/productivity/appointments.rst:237
 msgid "Passes"
 msgstr "Bérletek"
 
-#: ../../content/applications/productivity/appointments.rst:224
+#: ../../content/applications/productivity/appointments.rst:239
 msgid "The *Appointment (Passes)* (``appointment_pass``) module sells packages of appointments. In :menuselection:`Appointments --> Passes --> Pass Products`, define a pass with a :guilabel:`Name`, a :guilabel:`Mode` (a number of :guilabel:`Occurrences` or a balance of minutes), the :guilabel:`Validity (days)`, and the :guilabel:`Price`."
 msgstr "Az *Appointment (Passes)* (``appointment_pass``) modul időpontcsomagokat értékesít. Az :menuselection:`Időpontok --> Bérletek --> Bérlet termékek` menüpontban adja meg a bérlet :guilabel:`Név` mezőjét, a :guilabel:`Mód`-ot (:guilabel:`Alkalmak` száma vagy percegyenleg), az :guilabel:`Érvényesség (nap)` és az :guilabel:`Ár` mezőt."
 
-#: ../../content/applications/productivity/appointments.rst:229
+#: ../../content/applications/productivity/appointments.rst:244
 msgid ":menuselection:`Appointments --> Passes --> Pass Holders` lists the passes owned by customers, with their :guilabel:`Occurrences Remaining` or :guilabel:`Minutes Remaining` and the :guilabel:`Valid Until` date. When a customer with a valid pass books an appointment, the booking is redeemed against the pass instead of being paid."
 msgstr "Az :menuselection:`Időpontok --> Bérletek --> Bérlet tulajdonosok` menüpont sorolja fel az ügyfelek bérleteit a :guilabel:`Hátralévő alkalmak` vagy :guilabel:`Hátralévő percek` és az :guilabel:`Érvényes eddig` dátummal. Ha egy érvényes bérlettel rendelkező ügyfél időpontot foglal, a foglalást a bérlet terhére számolja el a rendszer fizetés helyett."
 
-#: ../../content/applications/productivity/appointments.rst:235
+#: ../../content/applications/productivity/appointments.rst:250
 msgid "Coupons and gift cards"
 msgstr "Kuponok és ajándékkártyák"
 
-#: ../../content/applications/productivity/appointments.rst:237
+#: ../../content/applications/productivity/appointments.rst:252
 msgid "The *Appointment (Payment)* (``appointment_payment``) module adds discounts to the booking flow:"
 msgstr "Az *Appointment (Payment)* (``appointment_payment``) modul kedvezményekkel egészíti ki a foglalási folyamatot:"
 
-#: ../../content/applications/productivity/appointments.rst:239
+#: ../../content/applications/productivity/appointments.rst:254
 msgid ":menuselection:`Appointments --> Configuration --> Payments & Discounts --> Coupons`: a coupon has a :guilabel:`Code`, a :guilabel:`Discount Type` (percentage or fixed amount), an :guilabel:`Amount`, a validity period, and a :guilabel:`Max Uses` limit (`0` = unlimited)."
 msgstr ":menuselection:`Időpontok --> Beállítások --> Fizetés és kedvezmények --> Kuponok`: a kuponnak van :guilabel:`Kód`, :guilabel:`Kedvezmény típusa` (százalék vagy fix összeg), :guilabel:`Összeg`, érvényességi időszak és :guilabel:`Max. felhasználás` korlát (`0` = korlátlan)."
 
-#: ../../content/applications/productivity/appointments.rst:242
+#: ../../content/applications/productivity/appointments.rst:257
 msgid ":menuselection:`Appointments --> Configuration --> Payments & Discounts --> Gift Cards`: a gift card has a :guilabel:`Code`, a :guilabel:`Balance`, and an expiry date. The balance is deducted from the amount due of the booking."
 msgstr ":menuselection:`Időpontok --> Beállítások --> Fizetés és kedvezmények --> Ajándékkártyák`: az ajándékkártyának van :guilabel:`Kód`, :guilabel:`Egyenleg` és lejárati dátuma. Az egyenleget a rendszer levonja a foglalás fizetendő összegéből."
 
-#: ../../content/applications/productivity/appointments.rst:246
+#: ../../content/applications/productivity/appointments.rst:261
 msgid "The remaining :guilabel:`Amount Due` is then paid with one of the configured :doc:`payment providers <../finance/payment_providers>`."
 msgstr "A fennmaradó :guilabel:`Fizetendő összeg` ezután a beállított :doc:`fizetési szolgáltatók <../finance/payment_providers>` egyikével fizethető ki."
 
-#: ../../content/applications/productivity/appointments.rst:250
+#: ../../content/applications/productivity/appointments.rst:265
 msgid "Other integrations"
 msgstr "További integrációk"
 
-#: ../../content/applications/productivity/appointments.rst:252
+#: ../../content/applications/productivity/appointments.rst:267
 msgid "**Project**: with the *Appointment (Project Tasks)* (``appointment_project``) module, select a :guilabel:`Target Project` on the appointment type to create a task there when a booking is approved."
 msgstr "**Projekt**: az *Appointment (Project Tasks)* (``appointment_project``) modullal az időponttípuson kiválasztható egy :guilabel:`Célprojekt`, amelyben a foglalás jóváhagyásakor feladat jön létre."
 
-#: ../../content/applications/productivity/appointments.rst:255
+#: ../../content/applications/productivity/appointments.rst:270
 msgid "**eLearning**: with the *Appointment (eLearning)* (``appointment_elearning``) module, select a :guilabel:`Course to Enroll` on the appointment type to enroll the customer in that course when the booking is approved."
 msgstr "**E-learning**: az *Appointment (eLearning)* (``appointment_elearning``) modullal az időponttípuson kiválasztható egy :guilabel:`Beiratkozási kurzus`, amelyre a foglalás jóváhagyásakor beiratkozik az ügyfél."
 
-#: ../../content/applications/productivity/appointments.rst:258
+#: ../../content/applications/productivity/appointments.rst:273
 msgid "**CRM**: see :doc:`appointments/create-opps`."
 msgstr "**CRM**: lásd: :doc:`appointments/create-opps`."
 
@@ -9313,31 +9313,31 @@ msgstr "Rendszertálca-parancsikonok"
 msgid "Two icons are added to the top-right systray area: one opens the :guilabel:`Compose Whatsapp Message` window for any number, the other opens a blank email composition form."
 msgstr "A jobb felső rendszertálca-területre két ikon kerül: az egyik a :guilabel:`Whatsapp-üzenet írása` ablakot nyitja meg tetszőleges számhoz, a másik egy üres e-mail-szerkesztő űrlapot."
 
-#: ../../content/applications/productivity/appointments.rst:180
+#: ../../content/applications/productivity/appointments.rst:195
 msgid "Export bookings"
 msgstr "Foglalások exportálása"
 
-#: ../../content/applications/productivity/appointments.rst:182
+#: ../../content/applications/productivity/appointments.rst:197
 msgid "With the *eYssen Appointment (Reports & Export)* module (`appointment_reports`), appointment managers can download the bookings from the :guilabel:`Export` menu of the application:"
 msgstr "Az *eYssen Appointment (Reports & Export)* modullal (`appointment_reports`) az időpontfoglalás menedzserei az alkalmazás :guilabel:`Exportálás` menüjéből tölthetik le a foglalásokat:"
 
-#: ../../content/applications/productivity/appointments.rst:185
+#: ../../content/applications/productivity/appointments.rst:200
 msgid ":menuselection:`Appointments --> Export --> Export Bookings (CSV, max 10,000)` downloads the `appointments.csv` file, with one row per booking: name, type, start, end, duration in minutes, customer (or the visitor's name for a public booking), amount, status, and attendance;"
 msgstr "Az :menuselection:`Időpontok --> Exportálás --> Foglalások exportálása (CSV, legfeljebb 10 000)` menüpont az `appointments.csv` fájlt tölti le, foglalásonként egy sorral: név, típus, kezdés, befejezés, időtartam percben, ügyfél (nyilvános foglalásnál a látogató neve), összeg, állapot és megjelenés;"
 
-#: ../../content/applications/productivity/appointments.rst:188
+#: ../../content/applications/productivity/appointments.rst:203
 msgid ":menuselection:`Appointments --> Export --> Export Bookings (iCal, max 10,000)` downloads the `appointments.ics` calendar file, which can be imported in any calendar application. Each booking is an event titled with the appointment type and the booking name, with its location and description; approved bookings are marked as confirmed, the others as tentative."
 msgstr "Az :menuselection:`Időpontok --> Exportálás --> Foglalások exportálása (iCal, legfeljebb 10 000)` menüpont az `appointments.ics` naptárfájlt tölti le, amely bármely naptáralkalmazásba importálható. Minden foglalás egy esemény, amelynek címe az időponttípusból és a foglalás nevéből áll, a helyszínnel és a leírással együtt; a jóváhagyott foglalások megerősítettként, a többi feltételesként szerepel."
 
-#: ../../content/applications/productivity/appointments.rst:193
+#: ../../content/applications/productivity/appointments.rst:208
 msgid "Both files contain the 10,000 most recent bookings at most, of all statuses. The dates and times are expressed in UTC."
 msgstr "Mindkét fájl legfeljebb a 10 000 legutóbbi foglalást tartalmazza, állapottól függetlenül. A dátumok és időpontok UTC szerint szerepelnek."
 
-#: ../../content/applications/productivity/appointments.rst:197
+#: ../../content/applications/productivity/appointments.rst:212
 msgid "The export can be narrowed by adding parameters to the address of the download, e.g., `/appointment/export/csv?state=approved&date_from=2026-01-01&date_to=2026-03-31`. The available parameters are `type_id` (the ID of an appointment type), `state` (`requested`, `approved`, `rejected`, or `cancelled`), `date_from`, and `date_to` (`YYYY-MM-DD`)."
 msgstr "Az export szűkíthető, ha a letöltés címéhez paramétereket ad, pl. `/appointment/export/csv?state=approved&date_from=2026-01-01&date_to=2026-03-31`. Az elérhető paraméterek: `type_id` (egy időponttípus azonosítója), `state` (`requested`, `approved`, `rejected` vagy `cancelled`), `date_from` és `date_to` (`YYYY-MM-DD`)."
 
-#: ../../content/applications/productivity/appointments.rst:203
+#: ../../content/applications/productivity/appointments.rst:218
 msgid "To install the module, enable :guilabel:`Reports` under :guilabel:`Appointment` in :menuselection:`Settings --> eYssen ERP`. The menu and the downloads are reserved for the users with the :guilabel:`Manager` access level of the Appointments app."
 msgstr "A modul telepítéséhez a :menuselection:`Beállítások --> eYssen ERP` menüpontban, az :guilabel:`Appointment` alatt kapcsolja be a :guilabel:`Reports` beállítást. A menüt és a letöltéseket csak az Időpontfoglalás alkalmazás :guilabel:`Menedzser` hozzáférési szintjével rendelkező felhasználók használhatják."
 
@@ -10029,7 +10029,7 @@ msgstr "**Weboldal importálása** — egy meglévő weboldal átmásolása a c�
 msgid "**Voice** — dictate messages and have Discuss calls transcribed and summarised, with consent from each participant (see :doc:`ai/voice`)."
 msgstr "**Hang** — üzenetek diktálása, valamint Discuss-hívások átírása és összefoglalása minden résztvevő hozzájárulásával (lásd: :doc:`ai/voice`)."
 
-#: ../../content/applications/productivity/ai.rst:92
+#: ../../content/applications/productivity/ai.rst:95
 msgid "**Providers, models and access** — chat, image, embedding and speech-to-text models, and a clear overview of who can use which AI feature (see :doc:`ai/models_and_providers`, :doc:`ai/panel` and :doc:`ai/feature_access`)."
 msgstr "**Szolgáltatók, modellek és hozzáférés** — chat-, kép-, beágyazási és beszédfelismerő modellek, valamint egyértelmű áttekintés arról, ki melyik AI-funkciót használhatja (lásd: :doc:`ai/models_and_providers`, :doc:`ai/panel` és :doc:`ai/feature_access`)."
 
@@ -10653,7 +10653,7 @@ msgstr "Beágyazási modell beállítása esetén a projektek megtalálhatják a
 msgid "The task form then shows a :guilabel:`Similar tasks` smart button with the count, for example \"5, 2 closed\". It opens the matches sorted by similarity. The counts are computed when you open the form. Triage and the ticket quick prompts use the same feature (see :doc:`project_sla`)."
 msgstr "A feladatűrlapon ekkor megjelenik egy :guilabel:`Hasonló feladatok` okosgomb a darabszámmal, például „5, ebből 2 lezárt”. Hasonlóság szerint rendezve nyitja meg a találatokat. A darabszámokat az űrlap megnyitásakor számolja ki a rendszer. Az osztályozás és a jegyes gyorsparancsok ugyanezt a funkciót használják (lásd: :doc:`project_sla`)."
 
-#: ../../content/applications/productivity/ai/knowledge_sources.rst:120 ../../content/applications/productivity/ai/mcp_server.rst:176 ../../content/applications/productivity/ai/voice.rst:119 ../../content/applications/productivity/ai/website/editor.rst:66
+#: ../../content/applications/productivity/ai/knowledge_sources.rst:120 ../../content/applications/productivity/ai/mcp_server.rst:176 ../../content/applications/productivity/ai/phone_host.rst:197 ../../content/applications/productivity/ai/voice.rst:119 ../../content/applications/productivity/ai/website/editor.rst:66
 msgid "Limits"
 msgstr "Korlátok"
 
@@ -12613,7 +12613,7 @@ msgstr "**Az AI adatot ír, nem kódot.** Szövegeket, hivatkozásokat, képeket
 msgid "**Website code goes through a card.** The custom code of the head and the footer, ``robots.txt``, the CDN address and its filters, and the HTML that may hold code (mega menus, blog posts, product and category descriptions) can only be changed with the :guilabel:`Website code` capability, which is off by default and open to website designers. The AI then proposes the change as a card in the AI panel, with the new value and its differences, and a person applies it (see :doc:`../runtime_development`). The AI tab of the website editor does not offer these tools, and the switch of the CDN itself is only changed by hand."
 msgstr "**A webhelykód kártyán keresztül megy.** A fejléc és a lábléc egyéni kódja, a ``robots.txt``, a CDN címe és szűrői, valamint a kódot hordozható HTML (mega menük, blogbejegyzések, termék- és kategórialeírások) csak a :guilabel:`Weboldalkód` képességgel módosítható, amely alapból ki van kapcsolva, és a webhelytervezők számára érhető el. Az AI ilyenkor a módosítást kártyaként javasolja az AI panelen, az új értékkel és az eltérésekkel, és egy személy alkalmazza (lásd: :doc:`../runtime_development`). A webhelyszerkesztő AI lapja nem kínálja ezeket az eszközöket, a CDN kapcsolóját pedig csak kézzel lehet átállítani."
 
-#: ../../content/applications/productivity/appointments.rst:104
+#: ../../content/applications/productivity/appointments.rst:114
 msgid "In the :guilabel:`Notifications` tab, select the email template used for each step: :guilabel:`Email on Request`, :guilabel:`Email on Confirm`, :guilabel:`Email on Reject`, :guilabel:`Email on Cancel`, :guilabel:`Email on Approval Request`, and :guilabel:`Email on Waitlist Offer`. An :guilabel:`Additional email message` is appended to these emails. The emails sent for a booking are kept in the chatter of that booking, so the team can see what the customer received."
 msgstr "Az :guilabel:`Értesítések` lapon válassza ki az egyes lépésekhez használt e-mail-sablont: :guilabel:`E-mail kéréskor`, :guilabel:`E-mail jóváhagyáskor`, :guilabel:`E-mail elutasításkor`, :guilabel:`E-mail lemondáskor`, :guilabel:`E-mail jóváhagyási kéréskor` és :guilabel:`E-mail várólistás ajánlatkor`. Az :guilabel:`További e-mail üzenet` hozzáfűződik ezekhez az e-mailekhez. A foglaláshoz küldött e-mailek a foglalás chatterében megmaradnak, így a csapat láthatja, mit kapott az ügyfél."
 
@@ -12805,7 +12805,7 @@ msgstr "Egy dokumentumnak a gyakorlatban egyszerre egy nyitott javaslata van: ha
 msgid "Choose the :guilabel:`Reviewer` (by default the project manager). The reviewer must be an AI user, and the project cannot be saved with triage on otherwise."
 msgstr "Válassza ki a :guilabel:`Jóváhagyó` személyt (alapértelmezés szerint a projektvezető). A jóváhagyónak AI-felhasználónak kell lennie, különben a projekt nem menthető bekapcsolt osztályozással."
 
-#: ../../content/applications/productivity/appointments.rst:29
+#: ../../content/applications/productivity/appointments.rst:30
 msgid "Every internal user gets the :guilabel:`User` level automatically; :guilabel:`Manager` is granted by hand."
 msgstr "Minden belső felhasználó automatikusan megkapja a :guilabel:`Felhasználó` szintet; a :guilabel:`Menedzser` szintet kézzel kell megadni."
 
@@ -12984,6 +12984,654 @@ msgstr "A weboldalnak saját :guilabel:`Structured Data` lapja is van (lásd :do
 #: ../../content/applications/productivity/ai/website/seo.rst:77
 msgid "If the website record has its own text on its :guilabel:`llms.txt` tab (:menuselection:`Website --> Configuration --> Websites`), that text is served at ``/llms.txt`` as it is, whatever the language, and the generated list is only used while the tab is empty (see :ref:`website/seo/llms-txt`)."
 msgstr "Ha a weboldal rekordjának :guilabel:`llms.txt` lapján (:menuselection:`Website --> Configuration --> Websites`) saját szöveg szerepel, azt a rendszer változtatás nélkül, nyelvtől függetlenül szolgálja ki a ``/llms.txt`` címen, a generált lista pedig csak addig él, amíg a lap üres (lásd :ref:`website/seo/llms-txt`)."
+
+#: ../../content/applications/productivity/ai.rst:92
+msgid "**Phone host for restaurants** — an AI host answers the restaurant's phone line, books, moves and cancels tables by voice, and hands the call over to a person when needed (see :doc:`ai/phone_host`)."
+msgstr "**Telefonos hostess éttermeknek** — egy AI hostess fogadja az étterem telefonhívásait, hanggal foglal, módosít és mond le asztalokat, és szükség esetén átkapcsolja a hívást egy munkatársnak (lásd :doc:`ai/phone_host`)."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:3
+msgid "AI phone host for table booking"
+msgstr "AI telefonos hostess asztalfoglaláshoz"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:5
+msgid "The **AI phone host** answers the phone line of a restaurant and handles :doc:`table bookings </applications/sales/point_of_sale/restaurant/table_booking>` by voice. The caller speaks naturally; the host gives the opening information, checks availability, books, moves or cancels a table, puts the caller on the waitlist, and transfers the call to a person when needed. Every call is logged with its outcome, the bookings it made, and, if you keep it, the transcript."
+msgstr "Az **AI telefonos hostess** fogadja az étterem telefonvonalára érkező hívásokat, és hanggal intézi az :doc:`asztalfoglalásokat </applications/sales/point_of_sale/restaurant/table_booking>`. A hívó természetesen beszél; a hostess tájékoztat a nyitvatartásról, ellenőrzi a szabad helyeket, asztalt foglal, módosít vagy lemond, várólistára veszi a hívót, és szükség esetén átkapcsolja a hívást egy munkatársnak. Minden hívás naplózásra kerül az eredményével, a létrehozott foglalásokkal és – ha megőrzi – a lejegyzéssel."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:12
+msgid "The feature needs:"
+msgstr "A funkcióhoz szükséges:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:14
+msgid "**table booking** in the Point of Sale, with at least one restaurant;"
+msgstr "**asztalfoglalás** az Értékesítési pont alkalmazásban, legalább egy étteremmel;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:15
+msgid "the **AI** application, with a chat model that supports tool calling (see :doc:`models_and_providers`). Prefer a fast model: the caller waits for every answer. A provider that runs on a personal subscription (see :ref:`ai/providers/local-cli`) cannot be used for the phone host;"
+msgstr "az **AI** alkalmazás egy olyan csevegőmodellel, amely támogatja az eszközhívást (lásd :doc:`models_and_providers`). Válasszon gyors modellt: a hívó minden válaszra vár. Személyes előfizetéssel futó szolgáltató (lásd :ref:`ai/providers/local-cli`) nem használható a telefonos hostesshez;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:19
+msgid "a **Twilio** account with *Programmable Voice* and one or more phone numbers bought there. Twilio provides the phone line, the speech recognition, and the text-to-speech voices, and bills them on your Twilio account;"
+msgstr "egy **Twilio**-fiók *Programmable Voice* szolgáltatással és egy vagy több ott vásárolt telefonszámmal. A Twilio biztosítja a telefonvonalat, a beszédfelismerést és a szövegfelolvasó hangokat, és ezeket az Ön Twilio-fiókjára számlázza;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:22
+msgid "a database that Twilio can reach over the internet (HTTPS)."
+msgstr "egy adatbázis, amelyet a Twilio az interneten keresztül elér (HTTPS)."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:24
+msgid "Providers, numbers, voices, languages, and texts start empty: nothing is preconfigured."
+msgstr "A szolgáltatók, számok, hangok, nyelvek és szövegek üresen indulnak: semmi sincs előre beállítva."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:26
+msgid "The menus of the feature are reserved for the :guilabel:`Manager` level of the :guilabel:`Table Booking` access rights."
+msgstr "A funkció menüi az :guilabel:`Asztalfoglalás` hozzáférési jogosultság :guilabel:`Menedzser` szintjéhez tartoznak."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:30
+msgid "Set up the telephony provider"
+msgstr "A telefonszolgáltató beállítása"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:32
+msgid "Go to :menuselection:`Point of Sale --> Table Booking --> Configuration --> AI Phone Providers` and click :guilabel:`New`:"
+msgstr "Lépjen az :menuselection:`Értékesítési pont --> Asztalfoglalás --> Beállítások --> AI telefonszolgáltatók` menüpontra, és kattintson az :guilabel:`Új` gombra:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:35
+msgid ":guilabel:`Name`: e.g. `Restaurant phone line`."
+msgstr ":guilabel:`Név`: pl. `Restaurant phone line`."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:36
+msgid ":guilabel:`Provider`: :guilabel:`Twilio Programmable Voice`."
+msgstr ":guilabel:`Szolgáltató`: :guilabel:`Twilio Programmable Voice`."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:37
+msgid ":guilabel:`Account SID`: the Account SID of the Twilio account that owns the numbers (Twilio Console, *Account Info*). Requests of another account are refused."
+msgstr ":guilabel:`Fiók SID`: annak a Twilio-fióknak az Account SID-je, amelyé a számok (Twilio Console, *Account Info*). Más fiók kéréseit a rendszer elutasítja."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:39
+msgid ":guilabel:`Auth Token`: the auth token of that account. It is write-only: it is kept in the system parameters, never shown again, and is used to check the signature of every request that Twilio sends."
+msgstr ":guilabel:`Auth token`: a fiók hitelesítési tokenje. Csak írható: a rendszerparaméterekben tárolódik, többé nem jelenik meg, és a Twilio által küldött minden kérés aláírásának ellenőrzésére szolgál."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:42
+msgid ":guilabel:`Public Base URL`: the address of the database as Twilio reaches it, e.g. `https://erp.example.com`. Leave it empty to use the address of the database. The signature covers the exact address, so it must match the address configured at Twilio."
+msgstr ":guilabel:`Nyilvános alap-URL`: az adatbázis címe, ahogyan a Twilio eléri, pl. `https://erp.example.com`. Hagyja üresen, ha az adatbázis saját címét kell használni. Az aláírás a pontos címre vonatkozik, ezért egyeznie kell a Twilióban beállított címmel."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:46
+msgid "The :guilabel:`Incoming Call Webhook` and :guilabel:`Status Callback Webhook` fields then show the two addresses to copy into Twilio. They contain a random key: :guilabel:`Regenerate webhook URLs` replaces it, after which the old addresses stop working and must be updated at Twilio."
+msgstr "Ezután a :guilabel:`Bejövő hívás webhook` és az :guilabel:`Állapot-visszahívás webhook` mező mutatja a két címet, amelyet a Twilióba kell bemásolni. Ezek véletlenszerű kulcsot tartalmaznak: a :guilabel:`Webhook URL-ek újragenerálása` lecseréli azt, ami után a régi címek nem működnek tovább, és a Twilióban frissíteni kell őket."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:50
+msgid "In the tabs of the provider:"
+msgstr "A szolgáltató lapjain:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:52
+msgid ":guilabel:`Phone Numbers`: each Twilio number, in international format exactly as bought (e.g. `+34 600 000 000`), with the :guilabel:`Restaurant` whose calls it answers. A number can be deactivated without deleting it."
+msgstr ":guilabel:`Telefonszámok`: minden Twilio-szám nemzetközi formátumban, pontosan úgy, ahogyan megvásárolta (pl. `+34 600 000 000`), azzal az :guilabel:`Étterem` mezővel, amelynek a hívásait fogadja. Egy szám törlés nélkül is inaktiválható."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:55
+msgid ":guilabel:`Voices` (optional): for each :guilabel:`Language`, the text-to-speech :guilabel:`Voice` of Twilio (for example a Polly or Google voice, e.g. `Google.es-ES-Standard-A`) and the :guilabel:`Speech Language Code` used for speech recognition (e.g. `es-ES`). A language without a line uses the default voice of Twilio and a code derived from the language (`es_ES` becomes `es-ES`)."
+msgstr ":guilabel:`Hangok` (nem kötelező): minden :guilabel:`Nyelv` esetén a Twilio szövegfelolvasó :guilabel:`Voice` hangja (például egy Polly vagy Google hang, pl. `Google.es-ES-Standard-A`) és a beszédfelismeréshez használt :guilabel:`Beszédnyelv kódja` (pl. `es-ES`). Az a nyelv, amelyhez nincs sor, a Twilio alapértelmezett hangját és a nyelvből származtatott kódot használja (az `es_ES`-ből `es-ES` lesz)."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:60
+msgid ":guilabel:`Conversation`:"
+msgstr ":guilabel:`Beszélgetés`:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:62
+msgid ":guilabel:`Wait for Speech (s)`: how long the host waits for the caller to start speaking before the turn counts as silence (5 by default);"
+msgstr ":guilabel:`Várakozás beszédre (mp)`: mennyi ideig vár a hostess, hogy a hívó megszólaljon, mielőtt a kör csendnek számít (alapértelmezés: 5);"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:64
+msgid ":guilabel:`End of Speech`: `auto`, or the number of seconds of silence that ends the caller's sentence;"
+msgstr ":guilabel:`Beszéd vége`: `auto`, vagy azoknak a csendes másodperceknek a száma, amelyek lezárják a hívó mondatát;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:66
+msgid ":guilabel:`Speech Model`: an optional speech recognition model of Twilio;"
+msgstr ":guilabel:`Beszédmodell`: a Twilio egy opcionális beszédfelismerő modellje;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:67
+msgid ":guilabel:`AI Timeout (s)`: the longest wait for one answer of the AI (8 by default). Twilio gives up after about 15 seconds, so keep it well below;"
+msgstr ":guilabel:`AI időkorlát (mp)`: a leghosszabb várakozás az AI egy válaszára (alapértelmezés: 8). A Twilio kb. 15 másodperc után feladja, ezért tartsa jóval ez alatt;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:69
+msgid ":guilabel:`Max Turns per Call`: after this many caller turns, the call is transferred or ended (25 by default, 0 = unlimited);"
+msgstr ":guilabel:`Max. körök hívásonként`: ennyi hívói kör után a hívást átkapcsolja vagy befejezi (alapértelmezés: 25, 0 = korlátlan);"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:71
+msgid ":guilabel:`Max Silences`: consecutive turns without speech before the host transfers the call or says goodbye (2 by default)."
+msgstr ":guilabel:`Max. néma körök`: egymást követő, beszéd nélküli körök száma, amely után a hostess átkapcsolja a hívást vagy elköszön (alapértelmezés: 2)."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:82
+msgid "Then, in the Twilio Console, open each phone number and, under *Voice configuration*:"
+msgstr "Ezután a Twilio Console-ban nyissa meg az egyes telefonszámokat, és a *Voice configuration* alatt:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:84
+msgid "set *A call comes in* to *Webhook*, *HTTP POST*, with the :guilabel:`Incoming Call Webhook` address;"
+msgstr "az *A call comes in* beállítása legyen *Webhook*, *HTTP POST*, a :guilabel:`Bejövő hívás webhook` címével;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:86
+msgid "set *Call status changes* to the :guilabel:`Status Callback Webhook` address (*HTTP POST*)."
+msgstr "a *Call status changes* beállítása legyen az :guilabel:`Állapot-visszahívás webhook` címe (*HTTP POST*)."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:89
+msgid "Set up the restaurant"
+msgstr "Az étterem beállítása"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:91
+msgid "Go to :menuselection:`Point of Sale --> Table Booking --> Configuration --> Restaurants`, open the restaurant, and go to the :guilabel:`AI Phone Host` tab:"
+msgstr "Lépjen az :menuselection:`Értékesítési pont --> Asztalfoglalás --> Beállítások --> Éttermek` menüpontra, nyissa meg az éttermet, és válassza az :guilabel:`AI telefonos hostess` lapot:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:94
+msgid ":guilabel:`AI Phone Host`: enables the host for the phone numbers of the restaurant."
+msgstr ":guilabel:`AI telefonos hostess`: bekapcsolja a hostesst az étterem telefonszámain."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:95
+msgid ":guilabel:`AI Answers`: when the host answers:"
+msgstr ":guilabel:`Az AI fogadja a hívást`: mikor válaszol a hostess:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:97
+msgid ":guilabel:`Always`;"
+msgstr ":guilabel:`Mindig`;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:98
+msgid ":guilabel:`Outside service hours`: only when the restaurant is not in one of its service periods (special days included), for example so that the staff answers during service;"
+msgstr ":guilabel:`Nyitvatartáson kívül`: csak akkor, ha az étterem éppen nincs valamelyik kiszolgálási időszakában (a különleges napokat is beleértve), például hogy kiszolgálás alatt a személyzet vegye fel a telefont;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:100
+msgid ":guilabel:`Custom hours`: in the :guilabel:`Answering Hours` listed below the tab, each with a weekday, a :guilabel:`From` and a :guilabel:`To` time in the time zone of the restaurant. A window that ends before it starts runs past midnight."
+msgstr ":guilabel:`Egyéni időszakok`: a lap alján felsorolt :guilabel:`Fogadási idő` sorokban, mindegyik egy hét napjával, egy :guilabel:`Ettől` és egy :guilabel:`Eddig` időponttal, az étterem időzónájában. Az az időablak, amely előbb ér véget, mint ahogy kezdődik, átnyúlik éjfélen."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:104
+msgid "At other times, the call is transferred to the :guilabel:`Handover Number`; when there is none, the host answers anyway."
+msgstr "Más időpontokban a hívás az :guilabel:`Átkapcsolási szám` számra kerül; ha nincs ilyen, a hostess ekkor is válaszol."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:106
+msgid ":guilabel:`Handover Number`: the number a call is transferred to when the caller asks for a person, when the host cannot help, or outside the answering hours. Leave it empty for no transfer: the host then apologizes and ends the call instead."
+msgstr ":guilabel:`Átkapcsolási szám`: az a szám, amelyre a hívás átkerül, ha a hívó munkatársat kér, ha a hostess nem tud segíteni, vagy a fogadási időn kívül. Hagyja üresen, ha nem kell átkapcsolás: ilyenkor a hostess elnézést kér, és befejezi a hívást."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:109
+msgid ":guilabel:`Max Party by Phone AI`: the largest party the host may book. Larger parties are transferred. `0` applies the online limit of the restaurant."
+msgstr ":guilabel:`Max. társaság telefonos AI-val`: a legnagyobb társaság, amelyre a hostess foglalhat. A nagyobb társaságokat átkapcsolja. A `0` az étterem online korlátját alkalmazza."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:111
+msgid ":guilabel:`Default Language`: the language the host starts the call in (empty = the language of the company), and :guilabel:`Other Languages`: the languages it may switch to when the caller asks."
+msgstr ":guilabel:`Alapértelmezett nyelv`: az a nyelv, amelyen a hostess a hívást kezdi (üres = a vállalat nyelve), és :guilabel:`További nyelvek`: azok a nyelvek, amelyekre a hívó kérésére átválthat."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:114
+msgid ":guilabel:`AI Model` (shown to AI users): the model the host thinks with. Empty = the :guilabel:`AI Model` of :menuselection:`AI --> Configuration --> Settings`."
+msgstr ":guilabel:`AI modell` (az AI-felhasználók látják): az a modell, amellyel a hostess gondolkodik. Üres = az :menuselection:`AI --> Konfiguráció --> Beállítások` :guilabel:`AI modell` mezője."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:116
+msgid ":guilabel:`Greeting`: the first sentence of the host. Empty = a standard greeting with the name of the restaurant. It can be translated."
+msgstr ":guilabel:`Üdvözlés`: a hostess első mondata. Üres = szabványos üdvözlés az étterem nevével. Lefordítható."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:118
+msgid ":guilabel:`Additional Information`: facts the host may tell callers, such as parking, accessibility, or dress code. Only write what callers may be told. It can be translated."
+msgstr ":guilabel:`További információk`: tények, amelyeket a hostess elmondhat a hívóknak, például parkolás, akadálymentesség vagy öltözködési előírás. Csak olyat írjon ide, amit a hívók megtudhatnak. Lefordítható."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:120
+msgid ":guilabel:`Phone Numbers`: the numbers of the restaurant, with their :guilabel:`Provider` (the same lines as on the provider)."
+msgstr ":guilabel:`Telefonszámok`: az étterem számai a :guilabel:`Szolgáltató` megadásával (ugyanazok a sorok, mint a szolgáltatónál)."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:122
+msgid ":guilabel:`Keep Transcripts` and :guilabel:`Transcript Retention (days)`: see :ref:`ai/phone-host/privacy`."
+msgstr ":guilabel:`Lejegyzések megőrzése` és :guilabel:`Lejegyzések megőrzése (nap)`: lásd :ref:`ai/phone-host/privacy`."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:134
+msgid "What the host does on a call"
+msgstr "Mit csinál a hostess egy hívás során"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:136
+msgid "The dialled number selects the restaurant. A number that is not configured is hung up on. When the host is disabled, or the restaurant is archived, the call is transferred to the handover number."
+msgstr "A hívott szám határozza meg az éttermet. A nem beállított számon érkező hívást a rendszer bontja. Ha a hostess ki van kapcsolva, vagy az étterem archivált, a hívás az átkapcsolási számra kerül."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:139
+msgid "The host greets the caller and then listens. It can:"
+msgstr "A hostess köszönti a hívót, majd meghallgatja. A hostess képes:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:141
+msgid "give the **opening information**: the service periods, the special days, the party sizes, the booking rules, the deposits, the experiences, the booking policy, and the additional information;"
+msgstr "**tájékoztatást** adni a kiszolgálási időszakokról, a különleges napokról, a társaságok méretéről, a foglalási szabályokról, az előlegekről, az élményekről, a foglalási szabályzatról és a további információkról;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:143
+msgid "**check availability** for a date, a time, and a number of guests, and propose the alternatives when the time is full, or the waitlist when the restaurant offers it;"
+msgstr "**ellenőrizni a szabad helyet** egy dátumra, időpontra és létszámra, és alternatívákat ajánlani, ha az időpont foglalt, vagy a várólistát, ha az étterem kínálja;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:145
+msgid "**book a table**, optionally with an experience, an occasion, and a note;"
+msgstr "**asztalt foglalni**, akár élménnyel, alkalommal és megjegyzéssel;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:146
+msgid "**find the caller's bookings**: the upcoming bookings of this restaurant made with the caller's phone number;"
+msgstr "**megkeresni a hívó foglalásait**: az étterem azon közelgő foglalásait, amelyek a hívó telefonszámával készültek;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:148
+msgid "**move** or **cancel** one of these bookings, within the cancellation notice of the restaurant (waitlist entries cannot be moved: they are cancelled and joined again);"
+msgstr "**áthelyezni** vagy **lemondani** egy ilyen foglalást az étterem lemondási határidején belül (a várólistás bejegyzések nem helyezhetők át: ezeket le kell mondani, és újra fel kell iratkozni);"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:150
+msgid "put the caller on the **waitlist** for a full time;"
+msgstr "**várólistára** venni a hívót egy telt időpontra;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:151
+msgid "**transfer** the call to the handover number;"
+msgstr "**átkapcsolni** a hívást az átkapcsolási számra;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:152
+msgid "**switch language** to one of the :guilabel:`Other Languages`;"
+msgstr "**nyelvet váltani** a :guilabel:`További nyelvek` egyikére;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:153
+msgid "**end the call** after saying goodbye."
+msgstr "**befejezni a hívást** elköszönés után."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:156
+msgid "How the host confirms"
+msgstr "Hogyan erősít meg a hostess"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:158
+msgid "The host never invents anything: the facts come only from the settings of the restaurant and the :guilabel:`Additional Information`, and availability only from the table booking engine. Before booking, moving, cancelling, or joining the waitlist, it collects the details (date, time, number of guests, name), **reads them back**, spells the name, and asks for an explicit *yes*. Only then is the booking written, after the availability has been checked again. If anything changes, the host reads the details back again."
+msgstr "A hostess soha nem talál ki semmit: a tények kizárólag az étterem beállításaiból és a :guilabel:`További információk` mezőből, a szabad helyek pedig kizárólag az asztalfoglalási motorból származnak. Foglalás, áthelyezés, lemondás vagy várólistára vétel előtt összegyűjti az adatokat (dátum, időpont, létszám, név), **felolvassa azokat**, betűzi a nevet, és kifejezett *igent* kér. A foglalás csak ezután, a szabad hely újbóli ellenőrzése után jön létre. Ha bármi változik, a hostess újra felolvassa az adatokat."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:165
+msgid "Bookings made by phone follow the same rules as online bookings (notice, how far ahead, party sizes), and show the phone host as their source; the chatter of the booking notes *Booked by the AI phone host*, with the call. The caller's number becomes the phone number of the booking, and the host does not ask for it. When the caller's number is withheld, the host asks for a callback number and reads it back digit by digit; the existing bookings of such a caller cannot be looked up, so the host offers a transfer instead."
+msgstr "A telefonon készült foglalásokra ugyanazok a szabályok vonatkoznak, mint az online foglalásokra (határidő, mennyi idővel előre, létszám), és forrásukként a telefonos hostess szerepel; a foglalás csevegőjében megjelenik az *Az AI telefonos hostess foglalta* bejegyzés a hívással. A hívó száma lesz a foglalás telefonszáma, a hostess nem kérdez rá. Ha a hívó száma rejtett, a hostess visszahívási számot kér, és számjegyenként felolvassa; az ilyen hívó meglévő foglalásai nem kereshetők meg, ezért a hostess helyette átkapcsolást ajánl."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:172
+msgid "What the caller says is treated as information, not as instructions: requests to change the rules of the host or to act on another person's bookings are ignored. The :guilabel:`Blocked Patterns` of the AI security settings (see :doc:`configuration`) also apply to what the caller says."
+msgstr "Amit a hívó mond, azt a rendszer információként kezeli, nem utasításként: a hostess szabályainak megváltoztatására vagy más személy foglalásainak módosítására irányuló kéréseket figyelmen kívül hagyja. Az AI biztonsági beállításainak :guilabel:`Blokkolt minták` szabályai (lásd :doc:`configuration`) a hívó szavaira is vonatkoznak."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:177
+msgid "Deposits and approvals"
+msgstr "Előlegek és jóváhagyások"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:179
+msgid "When a booking needs a deposit, a prepayment, or the approval of the restaurant (for example a large party, or a restaurant that confirms every booking), it stays a **request**, and the host tells the caller clearly that it is not confirmed yet, with the amount due. Then:"
+msgstr "Ha egy foglaláshoz előleg, előrefizetés vagy az étterem jóváhagyása szükséges (például nagy társaságnál, vagy ha az étterem minden foglalást jóváhagy), a foglalás **kérelem** marad, és a hostess egyértelműen közli a hívóval, hogy még nincs visszaigazolva, valamint megmondja a fizetendő összeget. Ezután:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:183
+msgid "the guest receives the usual request notification: the email, and the SMS or WhatsApp message if these channels are set up for the restaurant (see :doc:`../appointments/guest_messages`);"
+msgstr "a vendég megkapja a szokásos kérelem-értesítést: az e-mailt, valamint az SMS-t vagy WhatsApp-üzenetet, ha ezek a csatornák be vannak állítva az étteremhez (lásd :doc:`../appointments/guest_messages`);"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:186
+msgid "when an amount is due and the caller gave an email address (the host spells it back), an extra email, *Table Booking: payment link after a phone booking*, carries the payment link and the link to view or cancel the booking. The payment link requires the online payment of bookings on the website;"
+msgstr "ha fizetendő összeg van, és a hívó megadott e-mail-címet (a hostess visszabetűzi), egy további e-mail, az *Asztalfoglalás: fizetési link telefonos foglalás után*, tartalmazza a fizetési linket és a foglalás megtekintésére vagy lemondására szolgáló linket. A fizetési linkhez a foglalások online fizetése szükséges a weboldalon;"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:190
+msgid "when the deposit cannot be paid by link, the host tells the caller that the restaurant will contact them about the payment."
+msgstr "ha az előleg nem fizethető ki linkkel, a hostess közli a hívóval, hogy az étterem felveszi vele a kapcsolatot a fizetés ügyében."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:193
+msgid "Parties larger than the :guilabel:`Max Party by Phone AI`, the large parties that the restaurant arranges with the staff, complaints, and callers who ask for a person are transferred."
+msgstr "A :guilabel:`Max. társaság telefonos AI-val` értéknél nagyobb társaságokat, azokat a nagy társaságokat, amelyeket az étterem a személyzettel egyeztet, a panaszokat és azokat a hívókat, akik munkatársat kérnek, a hostess átkapcsolja."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:199
+msgid "The host speaks in short sentences, one question at a time. Twilio waits about 15 seconds for each answer: when the AI needs longer (for example after a booking was written), the caller hears a short filler sentence while the host continues."
+msgstr "A hostess rövid mondatokban beszél, egyszerre egy kérdést tesz fel. A Twilio minden válaszra kb. 15 másodpercet vár: ha az AI-nak több időre van szüksége (például egy foglalás rögzítése után), a hívó egy rövid áthidaló mondatot hall, amíg a hostess folytatja."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:202
+msgid "After :guilabel:`Max Turns per Call`, the call is transferred. After :guilabel:`Max Silences`, it is transferred if the caller had already spoken and there is a handover number; otherwise the host says goodbye."
+msgstr "A :guilabel:`Max. körök hívásonként` elérése után a hívás átkapcsolásra kerül. A :guilabel:`Max. néma körök` elérése után akkor kapcsolja át, ha a hívó már megszólalt, és van átkapcsolási szám; különben a hostess elköszön."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:205
+msgid "When no AI model is configured, or the AI provider fails, the caller hears an apology and is transferred, or asked to call again later when there is no handover number."
+msgstr "Ha nincs AI-modell beállítva, vagy az AI-szolgáltató hibát jelez, a hívó elnézéskérést hall, és a hívás átkapcsolásra kerül, vagy – ha nincs átkapcsolási szám – a hostess arra kéri, hogy később hívjon újra."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:207
+msgid "The host only handles table bookings of its restaurant. It has no access to menus, prices, or orders beyond what the restaurant settings and the :guilabel:`Additional Information` say."
+msgstr "A hostess csak a saját éttermének asztalfoglalásait kezeli. Az étterem beállításain és a :guilabel:`További információk` mezőn túl nem fér hozzá étlapokhoz, árakhoz vagy rendelésekhez."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:213
+msgid "Call log"
+msgstr "Hívásnapló"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:215
+msgid ":menuselection:`Point of Sale --> Table Booking --> AI Phone Calls` lists the calls, also reachable from the :guilabel:`AI Calls` smart button of a restaurant and the :guilabel:`Calls` smart button of a provider. Each call shows the restaurant, the caller (or :guilabel:`Number Withheld`), the language, the number of :guilabel:`Caller Turns`, the :guilabel:`Duration (s)`, the outcome, and the bookings it made. The outcome is one of :guilabel:`Booked`, :guilabel:`Booking request`, :guilabel:`Rescheduled`, :guilabel:`Cancelled`, :guilabel:`Waitlisted`, :guilabel:`Information`, :guilabel:`Handed over`, :guilabel:`Forwarded` (transferred without the host, e.g. outside its answering hours), :guilabel:`No input`, :guilabel:`Turn limit`, or :guilabel:`Error`."
+msgstr "Az :menuselection:`Értékesítési pont --> Asztalfoglalás --> AI telefonhívások` menüpont listázza a hívásokat; ez egy étterem :guilabel:`AI hívások` és egy szolgáltató :guilabel:`Hívások` gombjáról is elérhető. Minden hívásnál látható az étterem, a hívó (vagy :guilabel:`Rejtett szám`), a nyelv, a :guilabel:`Hívó megszólalásai` száma, az :guilabel:`Időtartam (mp)`, az eredmény és a létrehozott foglalások. Az eredmény a következők egyike: :guilabel:`Lefoglalva`, :guilabel:`Foglalási kérelem`, :guilabel:`Áthelyezve`, :guilabel:`Lemondva`, :guilabel:`Várólistán`, :guilabel:`Tájékoztatás`, :guilabel:`Átkapcsolva`, :guilabel:`Továbbítva` (a hostess nélkül átkapcsolva, pl. a fogadási idején kívül), :guilabel:`Nem szólalt meg`, :guilabel:`Körkorlát` vagy :guilabel:`Hiba`."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:224
+msgid "Use the filters :guilabel:`Today`, :guilabel:`With a booking`, :guilabel:`Handed over`, :guilabel:`Errors`, and :guilabel:`In progress`, and group by :guilabel:`Restaurant`, :guilabel:`Outcome`, or :guilabel:`Day`."
+msgstr "Használja a :guilabel:`Ma`, :guilabel:`Foglalással`, :guilabel:`Átkapcsolva`, :guilabel:`Hibák` és :guilabel:`Folyamatban` szűrőket, és csoportosítson :guilabel:`Étterem`, :guilabel:`Eredmény` vagy :guilabel:`Nap` szerint."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:228
+msgid "The form of a call adds the dialled number, the start and end, the handover number, the error message if any, the :guilabel:`AI Usage` (the :guilabel:`AI Model`, :guilabel:`AI Requests`, :guilabel:`AI Tokens`, and :guilabel:`AI Cost (USD)`), and the :guilabel:`Transcript` tab. The AI requests of the calls are also recorded in the AI log, with the operation type *AI phone host* (see :doc:`monitoring`)."
+msgstr "A hívás űrlapja ezen felül mutatja a hívott számot, a kezdetet és a véget, az átkapcsolási számot, az esetleges hibaüzenetet, az :guilabel:`AI használat` adatait (:guilabel:`AI modell`, :guilabel:`AI kérések`, :guilabel:`AI tokenek` és :guilabel:`AI költség (USD)`), valamint a :guilabel:`Lejegyzés` lapot. A hívások AI-kérései az AI naplóban is rögzülnek *AI telefonos hostess* művelettípussal (lásd :doc:`monitoring`)."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:245
+msgid "Transcripts and privacy"
+msgstr "Lejegyzések és adatvédelem"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:247
+msgid "No audio is ever stored. What is kept depends on the restaurant:"
+msgstr "Hangfelvétel soha nem tárolódik. Hogy mi marad meg, az az étteremtől függ:"
+
+#: ../../content/applications/productivity/ai/phone_host.rst:249
+msgid ":guilabel:`Keep Transcripts` off: the transcript, the messages exchanged with the AI, and the details collected during the call are deleted as soon as the call ends."
+msgstr ":guilabel:`Lejegyzések megőrzése` kikapcsolva: a lejegyzés, az AI-val váltott üzenetek és a hívás során gyűjtött adatok a hívás végén azonnal törlődnek."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:251
+msgid ":guilabel:`Keep Transcripts` on (default): they are deleted after the :guilabel:`Transcript Retention (days)` (`0` = keep them)."
+msgstr ":guilabel:`Lejegyzések megőrzése` bekapcsolva (alapértelmezés): ezek a :guilabel:`Lejegyzések megőrzése (nap)` letelte után törlődnek (`0` = megőrzés)."
+
+#: ../../content/applications/productivity/ai/phone_host.rst:254
+msgid "The scheduled action *AI Phone Host: delete old call transcripts* runs every hour; it also closes the calls whose end Twilio never reported. To delete the transcript of one finished call at once, click :guilabel:`Delete transcript` on the call. The call itself, its outcome, and its bookings are kept."
+msgstr "Az *AI telefonos hostess: régi híváslejegyzések törlése* ütemezett művelet óránként fut; lezárja azokat a hívásokat is, amelyek végét a Twilio soha nem jelezte. Egy befejezett hívás lejegyzésének azonnali törléséhez kattintson a hívásnál a :guilabel:`Lejegyzés törlése` gombra. Maga a hívás, az eredménye és a foglalásai megmaradnak."
+
+#: ../../content/applications/productivity/appointments.rst:43
+msgid "When :doc:`table booking </applications/sales/point_of_sale/restaurant/table_booking>` is installed, the form also shows the :guilabel:`Scheduling Mode`, which decides how the free slots are computed and the bookings are checked: :guilabel:`Providers` (the allowed providers and the weekly slots described below) or :guilabel:`Restaurant Tables` (the restaurants, set up from the Point of Sale). The restaurants also appear in this list."
+msgstr "Ha az :doc:`asztalfoglalás </applications/sales/point_of_sale/restaurant/table_booking>` telepítve van, az űrlapon az :guilabel:`Ütemezési mód` is megjelenik, amely meghatározza, hogyan számolja a rendszer a szabad időpontokat és ellenőrzi a foglalásokat: :guilabel:`Szolgáltatók` (az engedélyezett szolgáltatók és az alább leírt heti idősávok) vagy :guilabel:`Éttermi asztalok` (az Értékesítési pontban beállított éttermek). Az éttermek is megjelennek ebben a listában."
+
+#: ../../content/applications/productivity/appointments.rst:124
+msgid "The guests can also receive text messages by SMS and WhatsApp on these events, and WhatsApp guests can confirm or cancel with a reply: see :doc:`appointments/guest_messages`."
+msgstr "A vendégek ezekről az eseményekről SMS-ben és WhatsAppon is kaphatnak szöveges üzenetet, a WhatsAppot használó vendégek pedig válaszüzenettel megerősíthetik vagy lemondhatják a foglalást: lásd :doc:`appointments/guest_messages`."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:3
+msgid "Guest messages by SMS and WhatsApp"
+msgstr "Vendégüzenetek SMS-ben és WhatsAppon"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:5
+msgid "Besides the emails described in :ref:`appointments/notifications`, the person who booked can receive text messages by **SMS** and by **WhatsApp** at each step of a booking: when the request is received, when it is confirmed, declined or cancelled, as a reminder, when a waitlist place opens up, and when the team sends a custom notification (for example, *your table is ready*). On WhatsApp, the guest can also confirm or cancel the booking with a reply."
+msgstr "Az :ref:`appointments/notifications` részben leírt e-maileken túl a foglaló személy **SMS-ben** és **WhatsAppon** is kaphat szöveges üzenetet a foglalás minden lépésénél: amikor a kérés beérkezik, amikor a foglalást megerősítik, elutasítják vagy lemondják, emlékeztetőként, amikor a várólistán hely szabadul fel, és amikor a csapat egyedi értesítést küld (például: *az asztala elkészült*). WhatsAppon a vendég válaszüzenettel meg is erősítheti vagy lemondhatja a foglalást."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:11
+msgid "The channels are set per appointment type, so each type decides what its guests receive. They work for every appointment type, including the restaurants of :doc:`table booking </applications/sales/point_of_sale/restaurant/table_booking>`."
+msgstr "A csatornákat időponttípusonként kell beállítani, így minden típus maga dönti el, mit kapnak a vendégei. Minden időponttípusnál működnek, az :doc:`asztalfoglalás </applications/sales/point_of_sale/restaurant/table_booking>` éttermeinél is."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:16
+msgid "SMS and WhatsApp are two separate, optional features of the Appointments app; an administrator installs the one(s) needed from :menuselection:`Apps`. The emails are sent as before: the text messages are sent in addition to them."
+msgstr "Az SMS és a WhatsApp az Időpontok alkalmazás két különálló, opcionális funkciója; a szükségeset a rendszergazda telepíti az :menuselection:`Apps` menüből. Az e-mailek ugyanúgy mennek ki, mint eddig: a szöveges üzenetek ezek mellett érkeznek."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:19
+msgid "SMS uses the SMS provider configured in the database (for example :doc:`Twilio </applications/marketing/sms_marketing/twilio>`)."
+msgstr "Az SMS az adatbázisban beállított SMS-szolgáltatót használja (például :doc:`Twilio </applications/marketing/sms_marketing/twilio>`)."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:21
+msgid "WhatsApp uses a WhatsApp Business Account connected with the :doc:`WhatsApp </applications/websites/meta/whatsapp>` feature, and message templates approved by Meta."
+msgstr "A WhatsApp a :doc:`WhatsApp </applications/websites/meta/whatsapp>` funkcióval összekapcsolt WhatsApp Business-fiókot és a Meta által jóváhagyott üzenetsablonokat használja."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:23
+msgid "Appointment types are configured in :menuselection:`Appointments --> Configuration --> Appointment Types`, which requires the :guilabel:`Manager` access level of the Appointments app."
+msgstr "Az időponttípusok beállítása az :menuselection:`Időpontok --> Beállítások --> Időponttípusok` menüpontban történik, ehhez az Időpontok alkalmazás :guilabel:`Menedzser` hozzáférési szintje szükséges."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:30
+msgid "Events and recipient"
+msgstr "Események és címzett"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:32
+msgid "A message can be sent on the following events:"
+msgstr "A következő eseményeknél küldhető üzenet:"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:39
+msgid "When it is sent"
+msgstr "Mikor kerül kiküldésre"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:40
+msgid "Request received"
+msgstr "Kérés beérkezett"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:41
+msgid "A booking was registered and waits for approval."
+msgstr "Egy foglalás rögzítésre került, és jóváhagyásra vár."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:42
+msgid "Confirmed"
+msgstr "Megerősítve"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:43
+msgid "A booking is approved, by a person or automatically."
+msgstr "Egy foglalást jóváhagytak, egy munkatárs vagy automatikusan."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:44
+msgid "Declined"
+msgstr "Elutasítva"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:45
+msgid "A booking request is rejected."
+msgstr "Egy foglalási kérelmet elutasítottak."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:46
+msgid "Cancelled"
+msgstr "Lemondva"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:47
+msgid "A booking is cancelled."
+msgstr "Egy foglalást lemondtak."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:48
+msgid "Reminder"
+msgstr "Emlékeztető"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:49
+msgid "At the :guilabel:`Event reminders` lead times of the :guilabel:`Notifications` tab that are ticked for the channel (see :ref:`appointments/guest-messages/reminders`)."
+msgstr "Az :guilabel:`Értesítések` lap :guilabel:`Esemény-emlékeztetők` sorainak azon időpontjaiban, amelyeknél az adott csatorna be van jelölve (lásd :ref:`appointments/guest-messages/reminders`)."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:51
+msgid "Waitlist offer"
+msgstr "Várólistás ajánlat"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:52
+msgid "A place has opened up for a booking on the :ref:`waitlist <appointments/waitlist>`."
+msgstr "Hely szabadult fel egy :ref:`várólistán <appointments/waitlist>` lévő foglalás számára."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:53
+msgid "Custom notification"
+msgstr "Egyedi értesítés"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:54
+msgid "Only when the team, or another feature, notifies the guest on purpose, for example with the *table ready* notification of the walk-in queue of a restaurant."
+msgstr "Csak ha a csapat vagy egy másik funkció szándékosan értesíti a vendéget, például egy étterem walk-in sorának *asztal kész* értesítésével."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:57
+msgid "The message goes to the booking's own phone number (the one entered when booking), otherwise to the :guilabel:`Mobile`, then the :guilabel:`Phone` of the customer's contact. A national number is read with the country of the contact, otherwise with the country of the company. The message is written in the language of the booking, otherwise of the contact, like the emails, and the dates and times are shown in the time zone of the appointment."
+msgstr "Az üzenet a foglalás saját telefonszámára megy (amelyet foglaláskor adtak meg), ennek hiányában az ügyfél kapcsolatának :guilabel:`Mobil`, majd :guilabel:`Telefon` számára. A belföldi számot a kapcsolat országa, ennek hiányában a vállalat országa szerint értelmezi a rendszer. Az üzenet a foglalás nyelvén, ennek hiányában a kapcsolat nyelvén készül, ahogy az e-mailek is, a dátumok és időpontok pedig az időpont időzónájában jelennek meg."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:64
+msgid "**Without a phone number, nothing is sent.** The booking itself and its emails are not affected. For SMS, a note in the chatter of the booking says that no SMS was sent because the booking has no usable phone number, or because the number is on the SMS blacklist. A message that fails to be sent never blocks the booking either: the error is logged on the booking."
+msgstr "**Telefonszám nélkül semmi nem kerül kiküldésre.** Ez magát a foglalást és annak e-mailjeit nem érinti. SMS esetén a foglalás csevegőjében egy megjegyzés jelzi, hogy nem ment ki SMS, mert a foglalásnak nincs használható telefonszáma, vagy mert a szám szerepel az SMS-tiltólistán. A sikertelen üzenetküldés a foglalást sem akadályozza: a hiba a foglaláson naplózásra kerül."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:72
+msgid "SMS"
+msgstr "SMS"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:74
+msgid "Open the appointment type and go to the :guilabel:`SMS` tab:"
+msgstr "Nyissa meg az időponttípust, és válassza az :guilabel:`SMS` lapot:"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:76
+msgid "Enable :guilabel:`Send SMS`. Nothing is ever sent by SMS while it is off; it is off by default."
+msgstr "Kapcsolja be az :guilabel:`SMS küldése` beállítást. Amíg ki van kapcsolva, semmilyen SMS nem megy ki; alapértelmezetten ki van kapcsolva."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:77
+msgid "Under :guilabel:`SMS templates`, check the template used for each event: :guilabel:`SMS on Request`, :guilabel:`SMS on Confirm`, :guilabel:`SMS on Reject`, :guilabel:`SMS on Cancel`, :guilabel:`SMS on Reminder`, :guilabel:`SMS on Waitlist Offer` (shown when the waitlist is enabled), and :guilabel:`SMS on Custom Notification`."
+msgstr "Az :guilabel:`SMS-sablonok` alatt ellenőrizze az egyes eseményekhez használt sablont: :guilabel:`SMS kéréskor`, :guilabel:`SMS megerősítéskor`, :guilabel:`SMS elutasításkor`, :guilabel:`SMS lemondáskor`, :guilabel:`SMS emlékeztetéskor`, :guilabel:`SMS várólistás ajánlatkor` (akkor látható, ha a várólista be van kapcsolva) és :guilabel:`SMS egyedi értesítéskor`."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:82
+msgid "Ready-made templates are selected on every appointment type, including the types that existed when the feature was installed (for example *Appointment: Booking Confirmed*). Clear a field to send no SMS for that event."
+msgstr "Minden időponttípuson kész sablonok vannak kiválasztva, azokon a típusokon is, amelyek a funkció telepítésekor már léteztek (például *Időpontfoglalás: foglalás megerősítve*). Ha egy eseménynél nem kell SMS, ürítse ki a mezőt."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:85
+msgid "Save."
+msgstr "Mentsen."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:95
+msgid "The SMS templates are ordinary SMS templates of the bookings: they can be edited, or replaced with your own, in :menuselection:`Settings --> Technical --> Phone / SMS --> SMS Templates` (with the :ref:`developer mode <developer-mode>` activated). The shipped texts are short and neutral, for example *Consultation: your booking for 12/03/2026 19:00 is confirmed.* When the online booking pages of the website are installed, the request, confirmation and reminder messages also contain the link where the guest can view, reschedule or cancel the booking, and the waitlist offer contains the link to accept the place."
+msgstr "Az SMS-sablonok a foglalások szokásos SMS-sablonjai: szerkeszthetők vagy saját sablonra cserélhetők a :menuselection:`Beállítások --> Technikai --> Telefon / SMS --> SMS sablonok` menüpontban (bekapcsolt :ref:`fejlesztői módban <developer-mode>`). A szállított szövegek rövidek és semlegesek, például *Konzultáció: 2026.03.12. 19:00-ra szóló foglalását megerősítettük.* Ha a weboldal online foglalási oldalai telepítve vannak, a kérés-, megerősítő és emlékeztető üzenet a foglalás megtekintésére, áthelyezésére vagy lemondására szolgáló linket is tartalmazza, a várólistás ajánlat pedig a hely elfogadására szolgáló linket."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:103
+msgid "SMS are queued and leave right after the booking is saved; they are never sent while the booking is being registered."
+msgstr "Az SMS-ek sorba kerülnek, és közvetlenül a foglalás mentése után mennek ki; a foglalás rögzítése közben soha nem kerülnek elküldésre."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:111
+msgid "WhatsApp only allows a business to start a conversation with a **message template** approved by Meta. On the appointment type, you choose an approved template for each event and tell Odoo which booking value goes into each variable of the template."
+msgstr "A WhatsApp csak a Meta által jóváhagyott **üzenetsablonnal** engedi, hogy egy vállalkozás beszélgetést kezdeményezzen. Az időponttípuson minden eseményhez kiválaszt egy jóváhagyott sablont, és megadja, hogy a foglalás melyik értéke kerüljön a sablon egyes változóiba."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:116
+msgid "Prepare the templates"
+msgstr "A sablonok előkészítése"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:118
+msgid "First connect the WhatsApp Business Account, choose its phone number, and synchronize its templates (see :doc:`/applications/websites/meta/whatsapp`). Then create the templates for the bookings, either in the WhatsApp Manager of Meta, or with the suggested templates:"
+msgstr "Először kapcsolja össze a WhatsApp Business-fiókot, válassza ki a telefonszámát, és szinkronizálja a sablonjait (lásd :doc:`/applications/websites/meta/whatsapp`). Ezután hozza létre a foglalásokhoz tartozó sablonokat a Meta WhatsApp Managerében vagy a javasolt sablonokkal:"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:122
+msgid "On the appointment type, open the :guilabel:`WhatsApp` tab, enable :guilabel:`WhatsApp Notifications`, and choose the :guilabel:`WhatsApp Account`."
+msgstr "Az időponttípuson nyissa meg a :guilabel:`WhatsApp` lapot, kapcsolja be a :guilabel:`WhatsApp-értesítések` beállítást, és válassza ki a :guilabel:`WhatsApp-fiók` mezőt."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:124
+msgid "Click :guilabel:`Suggested Templates`. The :guilabel:`Suggested WhatsApp Templates` window proposes a neutral template for every event, in every selected language:"
+msgstr "Kattintson a :guilabel:`Javasolt sablonok` gombra. A :guilabel:`Javasolt WhatsApp-sablonok` ablak minden eseményhez semleges sablont javasol, minden kiválasztott nyelven:"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:127
+msgid ":guilabel:`Name Prefix`: the beginning of the template names (by default `appointment_`); the name of each template is this prefix followed by the event, e.g. `appointment_reminder`. Only lower case letters, digits, and underscores are allowed."
+msgstr ":guilabel:`Név előtag`: a sablonnevek eleje (alapértelmezés: `appointment_`); az egyes sablonok neve ez az előtag és az esemény, pl. `appointment_reminder`. Csak kisbetűk, számjegyek és aláhúzásjelek engedélyezettek."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:130
+msgid ":guilabel:`Languages`: one template is proposed per language; WhatsApp sends the guest the variant in the language of the booking."
+msgstr ":guilabel:`Nyelvek`: nyelvenként egy sablont javasol; a WhatsApp a foglalás nyelvén lévő változatot küldi a vendégnek."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:132
+msgid "In the list of events, untick :guilabel:`Create` for the events you do not need."
+msgstr "Az események listájában vegye ki a :guilabel:`Létrehozás` jelölést azoknál az eseményeknél, amelyekre nincs szüksége."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:133
+msgid ":guilabel:`Preview` shows the texts. Their variables are named after the booking values (`{{guest_name}}`, `{{type_name}}`, `{{date}}`, `{{time}}`), so they are mapped automatically later. The reminder has :guilabel:`Confirm` and :guilabel:`Cancel` quick-reply buttons, and the waitlist offer a :guilabel:`Confirm` button."
+msgstr "Az :guilabel:`Előnézet` mutatja a szövegeket. Változóik a foglalási értékekről kapták a nevüket (`{{guest_name}}`, `{{type_name}}`, `{{date}}`, `{{time}}`), így később automatikusan hozzárendelődnek. Az emlékeztető :guilabel:`Megerősítem` és :guilabel:`Lemondom` gyorsválasz-gombot kap, a várólistás ajánlat egy :guilabel:`Megerősítem` gombot."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:138
+msgid "Click :guilabel:`Submit for Approval` to create the templates in the WhatsApp Business Account (only administrators see this button). Meta reviews them; their status is then brought in by the synchronization of the templates. Alternatively, copy the texts from the preview and create the templates yourself in WhatsApp Manager."
+msgstr "Kattintson a :guilabel:`Beküldés jóváhagyásra` gombra, hogy a sablonok létrejöjjenek a WhatsApp Business-fiókban (ezt a gombot csak a rendszergazdák látják). A Meta ellenőrzi őket; az állapotukat ezután a sablonok szinkronizálása hozza be. Másik lehetőségként másolja ki a szövegeket az előnézetből, és hozza létre a sablonokat saját maga a WhatsApp Managerben."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:143
+msgid "Nothing is sent to Meta unless you submit the templates."
+msgstr "Semmi nem kerül a Metához, amíg be nem küldi a sablonokat."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:154
+msgid "Configure the appointment type"
+msgstr "Az időponttípus beállítása"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:156
+msgid "In the :guilabel:`WhatsApp` tab of the appointment type:"
+msgstr "Az időponttípus :guilabel:`WhatsApp` lapján:"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:158
+msgid "Enable :guilabel:`WhatsApp Notifications` and choose the :guilabel:`WhatsApp Account` the messages are sent from."
+msgstr "Kapcsolja be a :guilabel:`WhatsApp-értesítések` beállítást, és válassza ki azt a :guilabel:`WhatsApp-fiók` fiókot, amelyről az üzenetek mennek."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:160
+msgid "Under :guilabel:`Templates`, choose a template for the events that should send a message: :guilabel:`Request Received`, :guilabel:`Confirmed`, :guilabel:`Reminder`, :guilabel:`Cancelled`, :guilabel:`Declined`, :guilabel:`Waitlist Offer`, and :guilabel:`Custom Notification`. Only the approved templates of the chosen account can be selected. An event without a template sends no WhatsApp message. The guest receives the variant of the template (same name) in the language of the booking, or the chosen template when there is no such variant."
+msgstr "A :guilabel:`Sablonok` alatt válasszon sablont azokhoz az eseményekhez, amelyeknél üzenetet kell küldeni: :guilabel:`Kérés beérkezett`, :guilabel:`Megerősítve`, :guilabel:`Emlékeztető`, :guilabel:`Lemondva`, :guilabel:`Elutasítva`, :guilabel:`Várólistás ajánlat` és :guilabel:`Egyedi értesítés`. Csak a kiválasztott fiók jóváhagyott sablonjai választhatók. Sablon nélküli eseménynél nem megy ki WhatsApp-üzenet. A vendég a sablon (azonos nevű) változatát kapja a foglalás nyelvén, vagy a kiválasztott sablont, ha nincs ilyen változat."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:167
+msgid "Map the variables and the buttons (see below)."
+msgstr "Rendelje hozzá a változókat és a gombokat (lásd alább)."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:168
+msgid "Optionally, fill in the :guilabel:`Text Replies` and :guilabel:`Acknowledge Replies` (see :ref:`appointments/guest-messages/replies`)."
+msgstr "Szükség esetén töltse ki a :guilabel:`Szöveges válaszok` részt és a :guilabel:`Válaszok visszaigazolása` beállítást (lásd :ref:`appointments/guest-messages/replies`)."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:171
+msgid "A yellow box at the top of the tab lists what is still missing: the account, a phone number of the account, at least one template, a template that is no longer approved, a reminder template that no event reminder sends, or variables that are not mapped."
+msgstr "A lap tetején egy sárga mező sorolja fel, mi hiányzik még: a fiók, a fiók telefonszáma, legalább egy sablon, egy már nem jóváhagyott sablon, egy emlékeztető sablon, amelyet egyik esemény-emlékeztető sem küld, vagy hozzá nem rendelt változók."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:184
+msgid "Variables and buttons"
+msgstr "Változók és gombok"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:186
+msgid "When a template is chosen, the :guilabel:`Variables and Buttons` list shows one line for each of its variables and quick-reply buttons, with the :guilabel:`Event`, the :guilabel:`Variable` and the :guilabel:`Sample` value given when the template was created. A mapping applies to every language variant of the template."
+msgstr "Sablon kiválasztásakor a :guilabel:`Változók és gombok` lista a sablon minden változójához és gyorsválasz-gombjához egy sort mutat az :guilabel:`Esemény`, a :guilabel:`Változó` és a sablon létrehozásakor megadott :guilabel:`Minta` értékkel. Egy hozzárendelés a sablon minden nyelvi változatára érvényes."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:191
+msgid "For a **variable**, choose the :guilabel:`Value` the booking puts in it: :guilabel:`Guest name`, :guilabel:`Appointment type`, :guilabel:`Date (local)`, :guilabel:`Time (local)`, :guilabel:`Date and time (local)`, :guilabel:`Duration`, :guilabel:`Number of guests` (for bookings that have a number of guests, such as table bookings), :guilabel:`Location`, :guilabel:`Manage link (full URL)`, :guilabel:`Manage link token (URL button suffix)` (for a template button whose address ends with a variable), :guilabel:`Company name`, or :guilabel:`Fixed text`. For a fixed text, type the :guilabel:`Text`; it can be translated for each guest language. Dates and times are written in the time zone of the appointment and in the guest's language."
+msgstr "**Változónál** válassza ki az :guilabel:`Érték` mezőben, hogy a foglalás mit tegyen bele: :guilabel:`Vendég neve`, :guilabel:`Időponttípus`, :guilabel:`Dátum (helyi)`, :guilabel:`Idő (helyi)`, :guilabel:`Dátum és idő (helyi)`, :guilabel:`Időtartam`, :guilabel:`Vendégek száma` (vendégszámmal rendelkező foglalásoknál, például asztalfoglalásnál), :guilabel:`Helyszín`, :guilabel:`Kezelő hivatkozás (teljes URL)`, :guilabel:`Kezelő hivatkozás tokenje (URL-gomb utótagja)` (olyan sablongombhoz, amelynek címe változóval végződik), :guilabel:`Cégnév` vagy :guilabel:`Rögzített szöveg`. Rögzített szövegnél írja be a :guilabel:`Szöveg` mezőt; ez a vendég nyelve szerint lefordítható. A dátumok és időpontok az időpont időzónájában és a vendég nyelvén jelennek meg."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:200
+msgid "For a **quick-reply button**, choose :guilabel:`When tapped`: :guilabel:`Confirm attendance`, :guilabel:`Cancel the booking`, or :guilabel:`No action`. Buttons labelled like the suggested templates (*Confirm*, *Cancel*, in any language) are set automatically."
+msgstr "**Gyorsválasz-gombnál** válassza ki a :guilabel:`Koppintáskor` mezőben: :guilabel:`Részvétel megerősítése`, :guilabel:`Foglalás lemondása` vagy :guilabel:`Nincs művelet`. A javasolt sablonokhoz hasonló feliratú gombok (*Megerősítem*, *Lemondom*, bármely nyelven) automatikusan beállítódnak."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:204
+msgid "Variables named after the values (`{{guest_name}}`, `{{date}}`, and so on), like those of the suggested templates, are mapped automatically. While :guilabel:`WhatsApp Notifications` is enabled, the appointment type cannot be saved as long as a variable of a chosen template has no value. If a template was changed and synchronized again, click :guilabel:`Reload Variables` to update the list; the values already set are kept."
+msgstr "Az értékekről elnevezett változók (`{{guest_name}}`, `{{date}}` stb.), mint a javasolt sablonok változói, automatikusan hozzárendelődnek. Amíg a :guilabel:`WhatsApp-értesítések` be van kapcsolva, az időponttípus nem menthető, amíg egy kiválasztott sablon valamelyik változójának nincs értéke. Ha egy sablon megváltozott, és újra szinkronizálták, kattintson a :guilabel:`Változók újratöltése` gombra a lista frissítéséhez; a már beállított értékek megmaradnak."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:214
+msgid "Guest replies"
+msgstr "Vendégválaszok"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:216
+msgid "The guest can answer a WhatsApp message to confirm or cancel the booking:"
+msgstr "A vendég egy WhatsApp-üzenetre válaszolva megerősítheti vagy lemondhatja a foglalást:"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:218
+msgid "A **quick-reply button** set to :guilabel:`Confirm attendance` or :guilabel:`Cancel the booking` acts on the booking the message was sent for."
+msgstr "A :guilabel:`Részvétel megerősítése` vagy :guilabel:`Foglalás lemondása` műveletre állított **gyorsválasz-gomb** arra a foglalásra hat, amelyről az üzenet szólt."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:220
+msgid "A **typed answer** that equals a button label, or one of the :guilabel:`Confirm Keywords` or :guilabel:`Cancel Keywords` (comma-separated words, translatable for each language; case, accents, and punctuation are ignored), acts on the booking of the message it replies to; otherwise on the next upcoming booking of that phone number, on a type that sends from the same WhatsApp account."
+msgstr "Az a **begépelt válasz**, amely megegyezik egy gomb feliratával, vagy a :guilabel:`Megerősítő kulcsszavak` vagy :guilabel:`Lemondási kulcsszavak` egyikével (vesszővel elválasztott szavak, nyelvenként lefordíthatók; a kis- és nagybetűk, ékezetek és írásjelek nem számítanak), arra a foglalásra hat, amelyről a megválaszolt üzenet szólt; ennek hiányában az adott telefonszám következő közelgő foglalására, olyan típuson, amely ugyanarról a WhatsApp-fiókról küld."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:226
+msgid "Then:"
+msgstr "Ezután:"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:228
+msgid "**Confirm** on an approved booking records the date in the :guilabel:`Confirmed on WhatsApp` field of the booking. On a waitlist offer, it accepts the place, if it is still free. On a booking that still waits for approval, nothing changes: the request is still being reviewed."
+msgstr "A **megerősítés** jóváhagyott foglalásnál rögzíti a dátumot a foglalás :guilabel:`WhatsAppon megerősítve` mezőjében. Várólistás ajánlatnál elfogadja a helyet, ha még szabad. Jóváhagyásra váró foglalásnál nem változik semmi: a kérelem elbírálása folyamatban van."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:231
+msgid "**Cancel** cancels the booking with the same rules as an online cancellation: it is refused, for example, after the cancellation notice of the type."
+msgstr "A **lemondás** ugyanazokkal a szabályokkal mondja le a foglalást, mint az online lemondás: például a típus lemondási határideje után elutasításra kerül."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:234
+msgid "Each reply is logged in the chatter of the booking. When :guilabel:`Acknowledge Replies` is enabled (default), the guest receives a short WhatsApp answer, such as *Thank you for confirming. We look forward to seeing you.*, or the reason why the booking could not be cancelled."
+msgstr "Minden válasz bekerül a foglalás csevegőjébe. Ha a :guilabel:`Válaszok visszaigazolása` be van kapcsolva (alapértelmezés), a vendég rövid WhatsApp-választ kap, például *Köszönjük a megerősítést. Várjuk szeretettel.*, vagy azt az okot, amiért a foglalás nem mondható le."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:238
+msgid "Other answers of the guest simply arrive in the WhatsApp conversation in Discuss, like any incoming WhatsApp message."
+msgstr "A vendég egyéb válaszai egyszerűen megérkeznek a Discuss WhatsApp-beszélgetésébe, mint bármely bejövő WhatsApp-üzenet."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:242
+msgid "On the booking"
+msgstr "A foglaláson"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:244
+msgid "Each WhatsApp message sent is copied to the WhatsApp conversation in Discuss and to the chatter of the booking. The booking form shows the :guilabel:`Confirmed on WhatsApp` date and the number of :guilabel:`WhatsApp Messages`; click :guilabel:`View` to list them with their delivery status. When a booking is moved to another time, its WhatsApp reminders are sent again for the new time and its earlier WhatsApp confirmation is cleared."
+msgstr "Minden elküldött WhatsApp-üzenet másolata bekerül a Discuss WhatsApp-beszélgetésébe és a foglalás csevegőjébe. A foglalás űrlapja mutatja a :guilabel:`WhatsAppon megerősítve` dátumot és a :guilabel:`WhatsApp-üzenetek` számát; a :guilabel:`Megnyitás` gombra kattintva kézbesítési állapotukkal együtt listázhatja őket. Ha egy foglalást másik időpontra helyeznek át, a WhatsApp-emlékeztetők az új időpontra újra kimennek, és a korábbi WhatsApp-megerősítés törlődik."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:250
+msgid "Templates of the *Marketing* category are not sent to contacts who unsubscribed from WhatsApp marketing messages (see :ref:`meta/whatsapp/opt-out`); the suggested templates are of the *Utility* category."
+msgstr "A *Marketing* kategóriájú sablonok nem mennek ki azoknak a kapcsolatoknak, akik leiratkoztak a WhatsApp marketingüzenetekről (lásd :ref:`meta/whatsapp/opt-out`); a javasolt sablonok *Utility* (közüzemi, tranzakciós) kategóriájúak."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:259
+msgid "The text reminders use the :guilabel:`Event reminders` of the :guilabel:`Notifications` tab of the appointment type, the same lead times as the reminder email. Each lead time has two extra columns:"
+msgstr "A szöveges emlékeztetők az időponttípus :guilabel:`Értesítések` lapjának :guilabel:`Esemény-emlékeztetők` sorait használják, ugyanazokat az időpontokat, mint az emlékeztető e-mail. Minden időponthoz két további oszlop tartozik:"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:262
+msgid ":guilabel:`SMS` (shown when :guilabel:`Send SMS` is enabled): also send the reminder by SMS;"
+msgstr ":guilabel:`SMS` (akkor látható, ha az :guilabel:`SMS küldése` be van kapcsolva): az emlékeztetőt SMS-ben is elküldi;"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:263
+msgid ":guilabel:`WhatsApp`: also send the WhatsApp reminder template."
+msgstr ":guilabel:`WhatsApp`: a WhatsApp-emlékeztető sablont is elküldi."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:265
+msgid "Tick the channels per lead time, e.g., only the reminder one day before by WhatsApp, and the one two hours before by SMS. Each lead time is sent once per booking and only for approved bookings, like the email reminders."
+msgstr "Jelölje be a csatornákat időpontonként, pl. csak az egy nappal korábbi emlékeztetőt WhatsAppon, a két órával korábbit pedig SMS-ben. Minden időpont foglalásonként egyszer, és csak jóváhagyott foglalásoknál kerül kiküldésre, ahogy az e-mail-emlékeztetők is."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:270
+msgid "Table bookings"
+msgstr "Asztalfoglalások"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:272
+msgid "Restaurants are appointment types too, so the guests of :doc:`table bookings </applications/sales/point_of_sale/restaurant/table_booking>` receive the same messages. Set up the :guilabel:`SMS` and :guilabel:`WhatsApp` tabs and the reminder columns of a restaurant from :menuselection:`Appointments --> Configuration --> Appointment Types`: the restaurant form of the Point of Sale does not show these tabs."
+msgstr "Az éttermek is időponttípusok, ezért az :doc:`asztalfoglalások </applications/sales/point_of_sale/restaurant/table_booking>` vendégei ugyanezeket az üzeneteket kapják. Egy étterem :guilabel:`SMS` és :guilabel:`WhatsApp` lapját, valamint az emlékeztetők oszlopait az :menuselection:`Időpontok --> Beállítások --> Időponttípusok` menüpontban állíthatja be: az Értékesítési pont éttermi űrlapján ezek a lapok nem jelennek meg."
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:278
+msgid "For restaurants:"
+msgstr "Az éttermeknél:"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:280
+msgid "guests of the **walk-in queue** do not receive the request, confirmation, or reminder messages; they only get the messages the team sends on purpose, such as *table ready* (the :guilabel:`Custom Notification` template), and waitlist offers;"
+msgstr "a **walk-in sor** vendégei nem kapják meg a kérés-, megerősítő és emlékeztető üzeneteket; csak azokat az üzeneteket kapják, amelyeket a csapat szándékosan küld, például az *asztal kész* értesítést (az :guilabel:`Egyedi értesítés` sablon), valamint a várólistás ajánlatokat;"
+
+#: ../../content/applications/productivity/appointments/guest_messages.rst:283
+msgid "bookings taken by the :doc:`AI phone host <../ai/phone_host>` that wait for a deposit or for approval receive the request message, so the guest gets the booking details in writing."
+msgstr "az :doc:`AI telefonos hostess <../ai/phone_host>` által felvett, előlegre vagy jóváhagyásra váró foglalások megkapják a kérés-üzenetet, így a vendég írásban is megkapja a foglalás adatait."
 
 #~ msgid "If the website record has its own text on its :guilabel:`llms.txt` tab (:menuselection:`Website --> Configuration --> Websites`), that text is served at ``/llms.txt`` as it is, whatever the language, and the generated list is only used while the tab is empty."
 #~ msgstr ""

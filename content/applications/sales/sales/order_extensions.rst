@@ -151,7 +151,16 @@ Minus`, :guilabel:`Net Plus` / :guilabel:`Net Minus` and :guilabel:`Gross Plus` 
 Minus` fields. The calculator shows the resulting :guilabel:`Calculated Net Price` and
 :guilabel:`Calculated Gross Price`; prices in another currency are converted to the order currency.
 The :guilabel:`Method` field decides whether :guilabel:`Set Price` writes the result as a
-:guilabel:`Price` or as a :guilabel:`Discount` on the order line.
+:guilabel:`Price` or as a :guilabel:`Discount` on the order line:
+
+- :guilabel:`Price`: the calculated price becomes the unit price of the line, and the discount of
+  the line is cleared, so that a pricelist discount is not added on top of the new price;
+- :guilabel:`Discount`: the unit price stays the sales price, and the discount is computed from the
+  calculated net price and the net sales price.
+
+The net and gross prices follow the taxes of the order line. When the taxes of the line are
+included in the price, the sales price and the pricelist prices are taken as gross prices and split
+into net and gross; the vendor and purchase prices are always net prices.
 
 .. screenshot:: sales-order-extensions-price-calculator
    :menu: Sales ‣ Orders ‣ Quotations ‣ (a quotation) ‣ Order Lines ‣ (a line) ‣ price calculator

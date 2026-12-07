@@ -387,31 +387,55 @@ product page matched by at least one of these.
 
 .. _ecommerce/products/argep:
 
-Árgép product feed
-------------------
+Árgép and Árukereső product feeds
+---------------------------------
 
-The *Árgép* module (`eyssen_website_sale_argep`) publishes the webshop catalog as an XML feed at
-`/argep.xml`, in the format expected by the Hungarian price comparison site Árgép.
+The webshop catalog can be published as an XML feed for the Hungarian price comparison sites Árgép
+and Árukereső. Go to :menuselection:`Website --> Configuration --> Settings`, and in the
+:guilabel:`Shop - Products` section, enable :guilabel:`Argep Feed`, :guilabel:`Arukereso Feed`, or
+both. Each setting installs its feed:
 
-The feed is configured under :menuselection:`Website --> Configuration --> Settings`, in the
-:guilabel:`Árgép` section:
+- the Árgép feed is published at `/argep.xml`;
+- the Árukereső feed is published at `/arukereso.xml`.
 
-- :guilabel:`Árgép price source`: whether the prices come from the website's own pricelist or from a
-  dedicated one.
-- :guilabel:`Árgép pricelist`: the pricelist used when a dedicated one is selected.
-- :guilabel:`Árgép gross prices`: export tax-included prices.
-- :guilabel:`Include zero-price products`: keep products without a price in the feed.
+Give these addresses (for example `https://www.example.com/argep.xml`) to the price comparison
+site.
 
-Each product has an :guilabel:`Appearance in Árgép XML` checkbox (:guilabel:`Sales` tab), enabled by
-default, to exclude individual products from the feed.
+While a feed is enabled, its price setting is shown under it:
+
+- :guilabel:`Sales Price` (default): the feed contains the sales price of the product.
+- :guilabel:`Pricelist`: the feed contains the price computed by the selected pricelist
+  (:guilabel:`Argep Pricelist` or :guilabel:`Arukereso Pricelist`), which is then required.
+
+The Árgép feed sends the price as it is, on the same basis as the sales price: no tax is added. The
+Árukereső feed sends both a gross and a net price, computed from the chosen price with the customer
+taxes of the product.
 
 .. screenshot:: ecommerce-products-argep-settings
    :menu: Website ‣ Configuration ‣ Settings
-   :shows: The Website settings page scrolled to the Árgép block, with the price source, pricelist, gross price and zero-price options.
-   :highlight: The Árgép block (red frame).
-   :data: Price source set to a dedicated pricelist, gross prices enabled.
-   :module: eyssen_website_sale_argep
-   :notes: English UI, light theme, 1440px width, crop to the Árgép block.
+   :shows: The Shop - Products section of the Website settings with the Argep Feed and Arukereso Feed settings enabled; under Argep Feed the price radio buttons with Pricelist selected and the Argep Pricelist field filled in; under Arukereso Feed the price radio buttons with Sales Price selected.
+   :highlight: The Argep Feed and Arukereso Feed settings with their price options (red frame).
+   :data: Argep Feed with the pricelist "Árgép (HUF)", Arukereso Feed with Sales Price.
+   :module: website_sale_feed_argep, website_sale_feed_arukereso
+   :notes: English UI, light theme, 1440px width, crop to the two settings.
+
+Which products are in the feeds is set on each product, in the :guilabel:`Sales` tab of the product
+form:
+
+- :guilabel:`Include in Argep Feed`: enabled by default, so every product is in the Árgép feed until
+  you clear it.
+- :guilabel:`Include in Arukereso Feed`: disabled by default. Only the products that have it
+  enabled and are published on the website are in the Árukereső feed.
+
+Besides the price, the feeds contain the internal reference, the name, the sales description, the
+main image and the link to the product page. The
+Árukereső feed also contains the eCommerce category path, the barcode (as EAN code), the attribute
+values and the weight.
+
+.. note::
+   The earlier Árgép module, with its own :guilabel:`Árgép` settings block (price source, gross
+   prices, zero-price products), has been replaced by the :guilabel:`Argep Feed` setting described
+   above.
 
 .. _ecommerce/products/stock-management:
 

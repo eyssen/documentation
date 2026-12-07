@@ -31,6 +31,7 @@ Reports`:
 -  :ref:`accounting/reporting/profit-and-loss`
 -  :ref:`accounting/reporting/general-ledger`
 -  :ref:`accounting/reporting/partner-ledger`
+-  :ref:`accounting/reporting/partner-balance`
 -  :ref:`accounting/reporting/tax-report`
 -  :ref:`accounting/reporting/journal-audit`
 -  :ref:`accounting/reporting/aged-receivable`
@@ -59,6 +60,12 @@ Balance Sheet
 
 The :guilabel:`Balance Sheet` shows a snapshot of your organization's assets, liabilities, and
 equity at a particular date.
+
+.. tip::
+   Statutory financial statements with the line structure of a national law, such as the
+   :doc:`Hungarian balance sheet and profit and loss account
+   <../fiscal_localizations/hungary/financial_statements>`, are defined with :doc:`rows and formulas
+   <reporting/financial_statement_definitions>`.
 
 .. _accounting/reporting/profit-and-loss:
 
@@ -122,6 +129,15 @@ Partner Ledger
 The :guilabel:`Partner Ledger` shows the same detail as the general ledger, but grouped by customer
 and vendor instead of by account. Use it to reconstruct what a given partner owes you, or what you
 owe them, transaction by transaction.
+
+.. _accounting/reporting/partner-balance:
+
+Partner Balance
+===============
+
+The :guilabel:`Partner Balance` shows the open receivables and payables of each partner at a
+cut-off date, every document with the payments and credit notes matched with it. It is the basis of
+the balance confirmation letters; see :doc:`reporting/partner_balance`.
 
 .. _accounting/reporting/aged-receivable:
 
@@ -205,6 +221,8 @@ customer VAT number, as required for the recapitulative statement.
    :titlesonly:
 
    reporting/dynamic_reports
+   reporting/financial_statement_definitions
+   reporting/partner_balance
    reporting/pdf_reports
    reporting/tax_returns
    reporting/analytic_accounting

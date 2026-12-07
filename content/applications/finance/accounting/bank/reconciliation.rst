@@ -52,6 +52,12 @@ Transactions
    line was reconciled :guilabel:`Automatically` by a rule or :guilabel:`Manually`. Click a
    transaction to open it on the right.
 
+   The header of the pane shows two balances in the currency of the journal: the
+   :guilabel:`Global Balance` of the bank statements, and below it the balance of the journal's
+   bank or cash account in the general ledger (posted entries), labeled with the account and
+   :guilabel:`(General Ledger Balance)`. The general ledger line is highlighted when the two
+   balances differ.
+
    A :guilabel:`Statement` button appears on the separator above the first transaction that does not
    belong to a statement yet; use it to :ref:`create a statement <transactions/statement-list>` from
    that transaction down.

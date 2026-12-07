@@ -29,6 +29,59 @@ Receipt Printing` setting.
    - :ref:`pos/restaurant/bills`
    - :doc:`configuration/epos_printers`
 
+.. _receipts-invoices/receipt-language:
+
+Receipt language
+----------------
+
+By default, the receipt is printed in the language of the user logged in to the POS. To print the
+customer receipt in one language whatever the language of the cashier, for example the official
+language of the country, go to :menuselection:`Point of Sale --> Configuration --> Settings`,
+select the POS, and, in the :guilabel:`Bills & Receipts` section, set :guilabel:`Receipt Language`:
+
+- :guilabel:`User Language`: the receipt follows the language of the user (default);
+- :guilabel:`Fixed Language`: select the :guilabel:`Language` of the receipt. The field is required
+  with this option and offers the active languages.
+
+With a fixed language, the whole customer receipt is printed in that language: the labels (taxes,
+totals, amount to pay, change, discounts, the *Served by* line, the invoice request line), the tax
+names, the VAT label of the company's country, the product names, the units, the attribute values
+and the payment methods. In restaurant mode, the pro forma bill, the table line and the gratuity
+note follow it too; with the Spanish localization, the *Simplified invoice* title and the customer
+line. The cashier screen and the kitchen and bar tickets keep the language of the user.
+
+.. important::
+   Reload the POS after changing the receipt language. A name that has no translation in the
+   chosen language is printed as it is.
+
+.. _pos/printnode:
+
+Print with PrintNode
+--------------------
+
+When the database is connected to :doc:`PrintNode </applications/general/printnode>`, the POS can
+send the customer receipts and the kitchen orders to PrintNode printers. The PrintNode printer must
+belong to the company of the POS or to no company.
+
+- **Customer receipts**: go to :menuselection:`Point of Sale --> Configuration --> Settings`, select
+  the POS, and, in the :guilabel:`Bills & Receipts` section, select the :guilabel:`PrintNode Receipt
+  Printer`. The receipts are then sent to this printer instead of the browser. With
+  :guilabel:`Automatic Receipt Printing`, the receipt is printed once the payment is registered, and
+  :guilabel:`Skip Preview Screen` can be enabled.
+- **Kitchen and bar orders**: on a :ref:`preparation printer <pos/restaurant/orders-printing>`, set
+  the :guilabel:`Printer Type` to :guilabel:`Use a PrintNode printer` and select the
+  :guilabel:`PrintNode Printer`.
+
+The receipt is printed as an image as wide as the paper selected on the PrintNode printer: set the
+:guilabel:`Paper` (for example the 80 mm roll) in the :guilabel:`Print Options` tab of the printer,
+under :menuselection:`PrintNode --> Devices --> Printers`. Without a paper size, the POS shows an
+error. The other print options of the printer apply as well.
+
+.. note::
+   - A cashier can only print on the receipt printer and the preparation printers of the POS.
+   - PrintNode does not open the cash drawer.
+   - If the receipt cannot be sent, the POS shows :guilabel:`Printing failed` with the reason.
+
 Reprint a receipt
 -----------------
 

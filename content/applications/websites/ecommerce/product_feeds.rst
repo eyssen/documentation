@@ -71,9 +71,10 @@ Products
      - Restricts the products of the feed, for example to one category or brand.
    * - :guilabel:`Out of Stock Products`
      - :guilabel:`List as out of stock` or :guilabel:`Leave out of the feed`. With the *Stock*
-       management of the eCommerce, there is a third choice, :guilabel:`List as backorder`: a
-       storable product that has no stock and cannot be ordered when out of stock is then listed as
-       *backorder* in the feed.
+       management of the eCommerce, there is a third choice, :guilabel:`List as backorder`. The
+       choice applies to every storable product whose counted quantity is zero or less, also when
+       the shop still accepts orders for it (:guilabel:`Continue Selling`). A forced availability on
+       the product still takes precedence.
    * - :guilabel:`Stock Quantity`, :guilabel:`Stock Locations`
      - With the *Stock* management of the eCommerce: the quantity sent in the feed (on hand,
        forecasted, or free to use, which is the default) and the locations that are counted
@@ -239,9 +240,10 @@ the brand and the identifiers.
 The :guilabel:`Marketing` section of a product variant overrides the MPN, color, size, material, and
 pattern of the product for this variant.
 
-With the *Stock* management, :guilabel:`Automatic` availability means *in stock* if the product is
-available, and *out of stock* if a stored product has no stock and cannot be ordered when out of
-stock.
+With the *Stock* management, :guilabel:`Automatic` availability means *in stock* if the product has
+stock, and, for a storable product with no stock, what the feed's :guilabel:`Out of Stock Products`
+setting says (out of stock, backorder, or left out of the feed), even if the shop still accepts
+orders for it with :guilabel:`Continue Selling`.
 
 Reference data
 ==============

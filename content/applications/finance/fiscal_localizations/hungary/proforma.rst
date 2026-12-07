@@ -81,12 +81,15 @@ address only.
    :notes: English UI, light theme, 1440px width, crop to the dialog. The dialog labels are Hungarian.
 
 An order can have several pro-forma invoices, but together they cannot exceed the gross total of the
-order. Every pro-forma invoice that is not cancelled counts with its original gross amount, also
+order, rounded with the :ref:`cash rounding <localizations/hungary/cash-rounded-collection>` of its
+payment term. Every pro-forma invoice that is not cancelled counts with its original gross amount, also
 after it has been paid; a cancelled pro-forma invoice frees its amount. When the order total is
 already reached, :guilabel:`Create Proforma` is refused with the message *Proformas on ... already
 reach the order total (...)*: increase the order or revoke a pro-forma invoice first. A pro-forma
 invoice of the order that would exceed the order total (also when its lines are changed later) is
-refused with the remaining amount. The :guilabel:`Díjbekérők` smart button of the sales order opens
+refused with the remaining amount. The check is made only when a change can alter the amount (lines,
+currency, cash rounding, date, order or status), and the pro-forma invoices of a cancelled sales
+order are not checked. The :guilabel:`Díjbekérők` smart button of the sales order opens
 the related pro-forma invoices.
 
 Manually
@@ -183,7 +186,9 @@ Invoice the sales order as usual with :guilabel:`Create Invoice` once the goods 
 service is performed. The advance invoices are deducted automatically; see :ref:`advance and final
 invoices <localizations/hungary/corrective>` for the option limiting the deduction.
 
-The final invoice takes the :guilabel:`Delivery Address` of the sales order.
+The final invoice takes the :guilabel:`Delivery Address` of the sales order. When the payment term
+has a :ref:`cash rounding <localizations/hungary/cash-rounded-collection>`, the rounding line of the
+final invoice is set so that an order paid in full in advance closes at zero.
 
 Reports and customer portal
 ===========================

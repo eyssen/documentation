@@ -89,6 +89,9 @@ What you can do
 - **Customization and runtime development** — the assistant creates fields, views,
   menus and app icons, and proposes automations, scheduled actions and code that a
   person tries and applies from a card (see :doc:`ai/runtime_development`).
+- **Phone host for restaurants** — an AI host answers the restaurant's phone line,
+  books, moves and cancels tables by voice, and hands the call over to a person
+  when needed (see :doc:`ai/phone_host`).
 - **Providers, models and access** — chat, image, embedding and speech-to-text
   models, and a clear overview of who can use which AI feature (see
   :doc:`ai/models_and_providers`, :doc:`ai/panel` and :doc:`ai/feature_access`).
@@ -143,6 +146,7 @@ Document map
    ai/competitor_prices
    ai/vendor_bills
    ai/runtime_development
+   ai/phone_host
 
 Key design principles
 =====================

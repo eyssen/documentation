@@ -171,6 +171,9 @@ handed over to an available operator or the AI stops in that session. A value of
 The live chat also keeps the requests of its service user under 60 per minute;
 the system parameter ``ai_livechat.rate_limit_rpm`` changes this.
 
+The sessions of the visitors do not count in the general :guilabel:`Ai Max Conversations Per Day`
+limit of the AI settings: only the live chat limits above hold them.
+
 .. seealso::
    See :doc:`access_policy` for how access groups and rules work in general, and
    :doc:`website` for the website builder assistant.

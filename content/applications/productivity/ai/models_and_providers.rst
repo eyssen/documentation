@@ -53,7 +53,7 @@ On the provider form:
 
 - The block at the top shows the live status of the key: under :guilabel:`This API
   key`, what it has :guilabel:`Spent`, its :guilabel:`Limit` (or :guilabel:`No
-  limit`) and what is :guilabel:`Available`; under :guilabel:`Account`, the
+  limit`) and what is :guilabel:`Available`; under :guilabel:`Your account`, the
   :guilabel:`Balance` and the date it is :guilabel:`Valid until`. The
   :guilabel:`Refresh` button reloads it and :guilabel:`Top up / Buy` opens the
   page where the balance is bought. The key itself is never sent to the browser.

@@ -52,6 +52,10 @@ Payment method
 A :guilabel:`Payment Method` field is shown under :guilabel:`Payment Terms`. Only the methods
 compatible with the order's company, customer and currency are offered.
 
+The field is only displayed when the company of the order has at least one payment provider that is
+not disabled (enabled or in test mode). Without it, the field is hidden, unless a payment method is
+already set on the order.
+
 .. screenshot:: sales-order-extensions-eyssen-sale
    :menu: Sales ‣ Orders ‣ Quotations ‣ (a quotation)
    :shows: A quotation form showing the Contact Person field under Customer, the Default Settlement Start/End fields, the Payment Method field under Payment Terms, and the padlock "Line Data Locked" toggle above the order lines.

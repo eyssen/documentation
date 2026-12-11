@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 12:50+0000\n"
+"POT-Creation-Date: 2026-12-11 11:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -8060,7 +8060,7 @@ msgid "Every line of a quotation or sales order shows the expected cost of its p
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:272
-msgid "In the :guilabel:`Order Lines` tab, three columns are available from the optional columns menu:"
+msgid "In the :guilabel:`Order Lines` tab, four columns are available from the optional columns menu:"
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:274
@@ -8068,106 +8068,110 @@ msgid ":guilabel:`Expected Cost`: the expected cost of one unit, in the currency
 msgstr ""
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:276
+msgid ":guilabel:`Expected Cost (Gross)`: the current expected purchase cost of one unit of the product including the purchase taxes, in the currency of your company. Hidden by default: tick it in the optional columns menu to show it. It follows the vendor price, so it can differ from the :guilabel:`Expected Cost` of the line, which is saved. It is not used in the margin."
+msgstr ""
+
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:280
 msgid ":guilabel:`Expected Margin (%)`: the margin as a percentage of the untaxed subtotal of the line. Shown by default, in red when it is negative, and empty when the subtotal is 0."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:278
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:282
 msgid ":guilabel:`Expected Margin`: the margin as an amount in the currency of the order, in red when it is negative. Hidden by default: tick it in the optional columns menu to show it."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:281
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:285
 msgid "The form of an order line shows :guilabel:`Expected Cost` and :guilabel:`Expected Margin`, with the percentage in brackets."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:284
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:288
 msgid "expected margin = untaxed subtotal after discount − expected cost × quantity"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:285
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:289
 msgid "expected margin (%) = expected margin ÷ untaxed subtotal × 100"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:288
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:292
 msgid "A line sells 10 units at 20.00 with a 10% discount: the untaxed subtotal is 180.00. The expected cost of the product is 12.00 per unit. The expected margin is 180.00 − 12.00 × 10 = 60.00, that is 33.33%."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:292
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:296
 msgid "The expected cost of a line is the expected purchase cost of the product described above, as entered on the vendor line. It is taken when the product is set on the line, and again when the product of the line is changed. A new line, also on a duplicated quotation, takes the cost of the day. A change of the discount, the unit price, the quantity, the unit of measure or the currency recalculates the margin from the cost saved on the line."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:298
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:302
 msgid "The saved cost does not follow later changes: a new vendor price, a new exchange rate or the daily refresh of the product margins leave the lines of existing quotations and orders as they are. Lines of orders that were already confirmed when the feature was installed show no cost."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:302
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:306
 msgid "A line has no expected cost and no margin when its product has no vendor pricelist line. The columns stay empty instead of showing a margin of 100%."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:306
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:310
 msgid ":doc:`/applications/sales/sales/sales_quotations/margin`"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:317
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:321
 msgid "Purchase order warnings"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:320
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:324
 msgid "Minimum order amount"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:322
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:326
 msgid "On a vendor's contact form, a minimum order value can be agreed:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:324
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:328
 msgid ":guilabel:`Minimum Order Amount` with its :guilabel:`Minimum Order Currency`; and"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:325
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:329
 msgid ":guilabel:`Minimum Order Policy` — :guilabel:`No Minimum`, :guilabel:`Warn Below Minimum` or :guilabel:`Block Below Minimum`."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:328
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:332
 msgid "A purchase order whose total falls under the agreed minimum shows a warning naming the missing amount. With :guilabel:`Block Below Minimum` the order cannot be confirmed until the total reaches the minimum; with :guilabel:`Warn Below Minimum` it is only a warning. The order total is converted into the minimum-order currency with the rate of the order date."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:343
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:347
 msgid "Supplier stock shortage"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:345
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:349
 msgid "While a purchase order is a :guilabel:`Draft` or :guilabel:`Sent`, each line compares its quantity against the supplier's :guilabel:`Free` stock for that product, converted into the line's purchase unit of measure, and flags a shortage when the order asks for more than the supplier has. A :guilabel:`Supplier Stock Warning` on the order summarises the shortages."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:351
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:355
 msgid "When the supplier has **no** stock line at all for a product, its stock is treated as *unknown* rather than zero, so no shortage is reported."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:354
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:358
 msgid "A vendor's contact form can name a :guilabel:`Supplier Stock Manager`. When a draft order for that vendor exceeds the available supplier stock, an activity is scheduled for that user. The activity is not recreated while the same shortage persists, and a new shortage notifies again once the previous one has cleared."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:368
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:372
 msgid "Barcodes and manufacturer part numbers from supplier feeds"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:370
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:374
 msgid "Supplier catalogs mix real barcodes with supplier SKUs and manufacturer codes in the same column. The :doc:`supplier connector <supplier_connectors>` therefore validates every incoming barcode before it is written to a product:"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:374
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:378
 msgid "only a value that is a valid **GTIN** — EAN-8, UPC-A (12 digits), EAN-13 or GTIN-14, with a correct check digit — is stored as the product's :guilabel:`Barcode`; and"
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:376
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:380
 msgid "the manufacturer's own code is stored in the product's :guilabel:`Manufacturer Part Number`, from the field of the feed mapped to it."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:379
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:383
 msgid "Only a valid GTIN is used to match a supplier's product to an existing product by barcode, so a non-barcode code can neither end up in the barcode field nor merge two unrelated products onto one product record."
 msgstr ""
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:392
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:396
 msgid "The supplier catalogs are fetched by the configurable :doc:`supplier connector <supplier_connectors>`: every connection has its own feeds, settings, and run log, and they all feed the same supplier stock and the shared **SPM Statisztika** dashboard under :menuselection:`Purchase --> SPM`."
 msgstr ""
 

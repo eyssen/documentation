@@ -407,9 +407,15 @@ While a feed is enabled, its price setting is shown under it:
 - :guilabel:`Pricelist`: the feed contains the price computed by the selected pricelist
   (:guilabel:`Argep Pricelist` or :guilabel:`Arukereso Pricelist`), which is then required.
 
-The Árgép feed sends the price as it is, on the same basis as the sales price: no tax is added. The
-Árukereső feed sends both a gross and a net price, computed from the chosen price with the customer
-taxes of the product.
+The Árgép feed has two more settings under its price setting:
+
+- :guilabel:`Argep Gross Prices`: enabled by default. The sales taxes of the product are added to
+  the price, so the feed contains the price with tax. Clear it to send the price without tax.
+- :guilabel:`Include Zero-price Products`: disabled by default. Products whose feed price is zero or
+  negative are left out of the feed. Enable it to keep them.
+
+The Árukereső feed sends both a gross and a net price, computed from the chosen price with the
+customer taxes of the product.
 
 .. screenshot:: ecommerce-products-argep-settings
    :menu: Website ‣ Configuration ‣ Settings
@@ -431,6 +437,11 @@ Besides the price, the feeds contain the internal reference, the name, the sales
 main image and the link to the product page. The
 Árukereső feed also contains the eCommerce category path, the barcode (as EAN code), the attribute
 values and the weight.
+
+The Árgép feed has one row for each product variant, not for each product. Each row has the
+internal reference of the variant (also as order code), its barcode, its image, and a name made of
+the product name and the variant values, for example `Shirt (Blue, M)`, with the brand in front when
+the product has one. A value that the variant does not have is left out of its row.
 
 .. note::
    The earlier Árgép module, with its own :guilabel:`Árgép` settings block (price source, gross

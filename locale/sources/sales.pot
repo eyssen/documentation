@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 12:38+0000\n"
+"POT-Creation-Date: 2026-12-11 11:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -12618,227 +12618,231 @@ msgstr ""
 msgid "A :guilabel:`Payment Method` field is shown under :guilabel:`Payment Terms`. Only the methods compatible with the order's company, customer and currency are offered."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:64
+#: ../../content/applications/sales/sales/order_extensions.rst:55
+msgid "The field is only displayed when the company of the order has at least one payment provider that is not disabled (enabled or in test mode). Without it, the field is hidden, unless a payment method is already set on the order."
+msgstr ""
+
+#: ../../content/applications/sales/sales/order_extensions.rst:68
 msgid "Add items from a previous sale"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:66
+#: ../../content/applications/sales/sales/order_extensions.rst:70
 msgid "*Add Items from Previous Sale* (``eyssen_add_item_from_previous_sale``) copies the lines of an earlier order into the current one — useful for customers who reorder the same basket."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:69
+#: ../../content/applications/sales/sales/order_extensions.rst:73
 msgid "On a quotation, click :guilabel:`Add Previous Items`. In the pop-up, pick the :guilabel:`Previous Sale` and choose what to do with products that are already on the current order in the :guilabel:`If Product Duplication` field:"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:73
+#: ../../content/applications/sales/sales/order_extensions.rst:77
 msgid ":guilabel:`Stop`: refuse the copy and report the conflict."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:74
+#: ../../content/applications/sales/sales/order_extensions.rst:78
 msgid ":guilabel:`Skip`: leave the existing line untouched."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:75
+#: ../../content/applications/sales/sales/order_extensions.rst:79
 msgid ":guilabel:`Replace`: overwrite the existing line with the one from the previous order."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:76
+#: ../../content/applications/sales/sales/order_extensions.rst:80
 msgid ":guilabel:`Increase`: add the quantities together."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:78
+#: ../../content/applications/sales/sales/order_extensions.rst:82
 msgid "Click :guilabel:`Add` to copy the lines."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:89
+#: ../../content/applications/sales/sales/order_extensions.rst:93
 msgid "Order versions"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:91
+#: ../../content/applications/sales/sales/order_extensions.rst:95
 msgid "*Sale Versioning* (``eyssen_sale_version``) keeps the successive offers made to a customer instead of overwriting one quotation."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:94
+#: ../../content/applications/sales/sales/order_extensions.rst:98
 msgid "Click :guilabel:`Create Version` on a quotation to produce a copy with the :guilabel:`Version Number` increased by one; the new order keeps a :guilabel:`Parent Version` link to the one it came from. The :guilabel:`Versions` smart button opens the whole family of versions."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:99
+#: ../../content/applications/sales/sales/order_extensions.rst:103
 msgid "Only one version of a family can be confirmed. Confirming a version cancels the sibling versions, so the pipeline never contains two confirmed variants of the same offer."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:111
+#: ../../content/applications/sales/sales/order_extensions.rst:115
 msgid "Quantity totals on the order"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:113
+#: ../../content/applications/sales/sales/order_extensions.rst:117
 msgid "*Add Quantity Total for Sale* (``eyssen_quantity_total_sale``) totals the ordered quantities next to the amount totals at the bottom of the order."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:116
+#: ../../content/applications/sales/sales/order_extensions.rst:120
 msgid "Because quantities of different units cannot simply be added up, the total is shown per unit of measure: a compact :guilabel:`Sum Qty` next to the amounts, and a detailed :guilabel:`Sum Qty (detailed)` breakdown listing each unit separately."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:121
+#: ../../content/applications/sales/sales/order_extensions.rst:125
 msgid "Copying ordered quantity to delivered"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:123
+#: ../../content/applications/sales/sales/order_extensions.rst:127
 msgid "*Sale Copy Qty to Delivered* (``sale_copy_qty_delivered``) speeds up service lines that are delivered manually."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:126
+#: ../../content/applications/sales/sales/order_extensions.rst:130
 msgid "On a confirmed order, a right-arrow button appears between the ordered and the delivered quantity of a **service** line whenever the two differ. Clicking it copies the ordered quantity into :guilabel:`Delivered`."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:131
+#: ../../content/applications/sales/sales/order_extensions.rst:135
 msgid "The button only appears on service lines whose delivery is set manually. Lines delivered through a stock operation or a timesheet keep their computed quantity."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:135
+#: ../../content/applications/sales/sales/order_extensions.rst:139
 msgid "Price calculator"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:137
+#: ../../content/applications/sales/sales/order_extensions.rst:141
 msgid "*Sale Price Calculator* (``eyssen_sale_price_calculator``) helps the salesperson set a line price from every price that is known for the product."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:140
+#: ../../content/applications/sales/sales/order_extensions.rst:144
 msgid "Open it from an order line; the :guilabel:`Sale Price Calculator` pop-up shows four reference groups:"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:143
+#: ../../content/applications/sales/sales/order_extensions.rst:147
 msgid ":guilabel:`Base Prices`: the product's sales price."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:144
+#: ../../content/applications/sales/sales/order_extensions.rst:148
 msgid ":guilabel:`Pricelist Prices`: the price each pricelist would give."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:145
+#: ../../content/applications/sales/sales/order_extensions.rst:149
 msgid ":guilabel:`Vendor Prices`: the supplier prices recorded on the product, with the supplier quantity and its unit."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:147
+#: ../../content/applications/sales/sales/order_extensions.rst:151
 msgid ":guilabel:`Purchase Prices`: the prices actually paid on past purchase orders, with their dates."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:149
+#: ../../content/applications/sales/sales/order_extensions.rst:153
 msgid "Select a reference line, then adjust it with the :guilabel:`Percent Plus` / :guilabel:`Percent Minus`, :guilabel:`Net Plus` / :guilabel:`Net Minus` and :guilabel:`Gross Plus` / :guilabel:`Gross Minus` fields. The calculator shows the resulting :guilabel:`Calculated Net Price` and :guilabel:`Calculated Gross Price`; prices in another currency are converted to the order currency. The :guilabel:`Method` field decides whether :guilabel:`Set Price` writes the result as a :guilabel:`Price` or as a :guilabel:`Discount` on the order line:"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:156
+#: ../../content/applications/sales/sales/order_extensions.rst:160
 msgid ":guilabel:`Price`: the calculated price becomes the unit price of the line, and the discount of the line is cleared, so that a pricelist discount is not added on top of the new price;"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:158
+#: ../../content/applications/sales/sales/order_extensions.rst:162
 msgid ":guilabel:`Discount`: the unit price stays the sales price, and the discount is computed from the calculated net price and the net sales price."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:161
+#: ../../content/applications/sales/sales/order_extensions.rst:165
 msgid "The net and gross prices follow the taxes of the order line. When the taxes of the line are included in the price, the sales price and the pricelist prices are taken as gross prices and split into net and gross; the vendor and purchase prices are always net prices."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:174
+#: ../../content/applications/sales/sales/order_extensions.rst:178
 msgid "The vendor and purchase references require the *Purchase* application and the supplier product data (``supplier_product_management``)."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:178
+#: ../../content/applications/sales/sales/order_extensions.rst:182
 msgid "Overdue-payment warning"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:180
+#: ../../content/applications/sales/sales/order_extensions.rst:184
 msgid "*Sale Payment Warning* (``sale_payment_warning``) shows a banner on the quotation or sales order when the customer has overdue invoices, so the salesperson sees the payment risk before confirming."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:183
+#: ../../content/applications/sales/sales/order_extensions.rst:187
 msgid "The banner has three levels — informational, warning and danger — depending on how much is overdue and for how long."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:187
+#: ../../content/applications/sales/sales/order_extensions.rst:191
 msgid "The thresholds come from the *Payment Warning* configuration of the accounting module ``account_payment_warning``."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:191
+#: ../../content/applications/sales/sales/order_extensions.rst:195
 msgid "Warehouse per order line"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:193
+#: ../../content/applications/sales/sales/order_extensions.rst:197
 msgid "*Sale Multiple Warehouse* (``eyssen_sale_multiple_warehouse``) makes the :guilabel:`Warehouse` field editable **per order line** instead of only once for the whole order, so one order can be shipped from several warehouses."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:197
+#: ../../content/applications/sales/sales/order_extensions.rst:201
 msgid "Set the warehouse on each line in the :guilabel:`Order Lines` tab; the delivery orders generated on confirmation are split accordingly."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:201
+#: ../../content/applications/sales/sales/order_extensions.rst:205
 msgid ":doc:`../../inventory_and_mrp/inventory/warehouses_storage/multi_warehouse`"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:204
+#: ../../content/applications/sales/sales/order_extensions.rst:208
 msgid "Comment templates"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:206
+#: ../../content/applications/sales/sales/order_extensions.rst:210
 msgid "*Sale Comments* (``sale_comment_template``) lets you keep reusable comment texts and drop them on quotations and sales orders instead of retyping the same conditions."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:209
+#: ../../content/applications/sales/sales/order_extensions.rst:213
 msgid "Maintain the texts in :menuselection:`Sales app --> Configuration --> Document Comments`. Each template has a position (before or after the document lines) and can be set to apply automatically to a partner or a document type."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:214
+#: ../../content/applications/sales/sales/order_extensions.rst:218
 msgid "Requires the base comment-template modules (``base_comment_template``, ``account_comment_template``)."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:218
+#: ../../content/applications/sales/sales/order_extensions.rst:222
 msgid "Order quantity limits"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:220
+#: ../../content/applications/sales/sales/order_extensions.rst:224
 msgid "*Sale Quantity Limitation* (``eyssen_sale_quantity_limit``) enforces per-product ordering rules."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:222
+#: ../../content/applications/sales/sales/order_extensions.rst:226
 msgid "Open a product and fill in the :guilabel:`Quantity Limitation` group of the :guilabel:`Sales` tab:"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:224
+#: ../../content/applications/sales/sales/order_extensions.rst:228
 msgid ":guilabel:`Minimum Quantity`: the smallest quantity that may be ordered."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:225
+#: ../../content/applications/sales/sales/order_extensions.rst:229
 msgid ":guilabel:`Maximum Quantity`: the largest quantity that may be ordered."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:226
+#: ../../content/applications/sales/sales/order_extensions.rst:230
 msgid ":guilabel:`Quantity Multiplier`: the quantity must be a multiple of this number — for example `6` for a product sold by the half-dozen."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:229
+#: ../../content/applications/sales/sales/order_extensions.rst:233
 msgid "A sales order line that breaks one of these rules is refused with an explanatory message."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:240
+#: ../../content/applications/sales/sales/order_extensions.rst:244
 msgid "The companion module *Sale Quantity Limitation - Website Sale* (``eyssen_sale_quantity_limit_ws``) applies the same rules to the online store: the quantity selector on the product page and in the cart respects the minimum, the maximum and the multiplier."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:248
+#: ../../content/applications/sales/sales/order_extensions.rst:252
 msgid "Report logo per sales team"
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:250
+#: ../../content/applications/sales/sales/order_extensions.rst:254
 msgid "*Conditional Report Logo* (``report_conditional_logo``) prints the logo of the **sales team** instead of the company logo in the header of the PDF documents, which is useful when several brands or business units sell under the same company."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:254
+#: ../../content/applications/sales/sales/order_extensions.rst:258
 msgid "Go to :menuselection:`Sales --> Configuration --> Sales Teams`, open a team, and upload its image in the :guilabel:`Report Logo` group at the bottom of the form."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:257
+#: ../../content/applications/sales/sales/order_extensions.rst:261
 msgid "From then on, every document that has a :guilabel:`Sales Team` field (quotations, sales orders, and customer invoices) is printed with the logo of its team, in all the document layouts. Documents whose team has no logo, and documents without a sales team (e.g., purchase orders or delivery slips), keep the company logo."
 msgstr ""
 
-#: ../../content/applications/sales/sales/order_extensions.rst:261
+#: ../../content/applications/sales/sales/order_extensions.rst:265
 msgid "The feature can be switched off without removing the logos: go to :menuselection:`Sales --> Configuration --> Conditional Report Logos`, and turn off the :guilabel:`Active` toggle of the :guilabel:`Sales Team` source. A source can also be limited to one :guilabel:`Company`. The menu is reserved for the users with the :guilabel:`Sales: Administrator` access right."
 msgstr ""
 

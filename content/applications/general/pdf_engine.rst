@@ -44,6 +44,12 @@ next to the report type. Leave it empty to follow the default engine of the data
 Printing then uses the selected engine, with the paper format of the report. If the report has no
 paper format, set one first: Paper Muncher refuses to print without it.
 
+When you print several records in one PDF (for example several invoices selected in a list), each
+record has its own header and footer if the :guilabel:`paper-muncher` program is version 0.10 or
+later. With an older version, all the records share one header and one footer, so the footer of
+every record can be printed on every page. Ask your system administrator to update the program in
+that case.
+
 .. tip::
    If a document looks wrong with Paper Muncher, set the :guilabel:`PDF Engine` of that report back
    to :guilabel:`Wkhtmltopdf`, or empty it when the default is :guilabel:`Wkhtmltopdf`.

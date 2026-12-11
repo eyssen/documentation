@@ -49,7 +49,15 @@ Rate and usage limits
 |                                          | = unlimited. Unpriced models may not     |
 |                                          | enforce cost well.                       |
 +------------------------------------------+------------------------------------------+
-| :guilabel:`Ai Max Conversations Per Day` | 0 = unlimited.                           |
+| :guilabel:`Ai Max Conversations Per Day` | New conversations one user may start in  |
+|                                          | a day, in all their companies together;  |
+|                                          | 0 = unlimited. Archived conversations    |
+|                                          | and the sub-tasks that the AI hands to   |
+|                                          | an agent count too; a deleted            |
+|                                          | conversation does not. Past the limit,   |
+|                                          | the AI answers *Daily AI conversation    |
+|                                          | limit reached*; a conversation that is   |
+|                                          | already started can always be continued. |
 +------------------------------------------+------------------------------------------+
 | :guilabel:`Ai Max Successive Calls`      | Bound on chained model turns (default    |
 |                                          | 10).                                     |

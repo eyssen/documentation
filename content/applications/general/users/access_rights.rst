@@ -9,6 +9,10 @@ should not have access to.
 
 **Only** an *administrator* can change access rights.
 
+.. seealso::
+   :doc:`access_roles`: give users their groups through roles, and restrict models, records,
+   fields, menus, buttons, actions and sign-in on top of the groups.
+
 .. danger::
    Making changes to access rights can have a detrimental impact on the database. This includes
    *impotent admin*, which means that no user in the database can make changes to the access rights.

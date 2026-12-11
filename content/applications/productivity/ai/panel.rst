@@ -57,6 +57,11 @@ the change in your name, or :guilabel:`Cancel` to drop it. All open proposals
 are also listed under :menuselection:`AI --> Write Proposals`, and a proposal
 that nobody answers expires after the configured lifetime.
 
+If the database refuses the change when you confirm it (for example a number
+that is too large for its field, a duplicate, a missing required value or a
+broken link), the panel says *The database refused this change, so nothing was
+changed.* The proposal stays pending, and nothing of it is applied.
+
 The :guilabel:`Records created or updated` button lists the records the
 assistant touched in this conversation, with links.
 

@@ -112,12 +112,33 @@ To allow customers to reserve products online and pay for/collect them in-store,
 
 .. note::
    - When the product is in stock, a location selector is displayed on the :doc:`product
-     <products>` and :doc:`checkout <checkout>` pages. Customers cannot select a pickup location
-     if the product is out of stock at that location. The :ref:`Continue selling
-     <ecommerce/products/stock-management>` option for out-of-stock products is not supported.
+     <products>` and :doc:`checkout <checkout>` pages. By default, customers cannot select a pickup
+     location if the product is out of stock at that location. See :ref:`below
+     <ecommerce/shipping/instore-pickup-out-of-stock>` to allow it for the products that you keep
+     selling without stock.
    - If the :ref:`Show Available Qty <ecommerce/products/stock-management>` option is enabled for a
      product, customers can view the stock quantity available for each warehouse in the location
      selector on the product page.
    - Each warehouse must have a **complete address** to ensure its location is accurately displayed
      to customers. Incomplete addresses prevent the warehouse from being shown.
    - The Click & Collect option is not available for services.
+
+.. _ecommerce/shipping/instore-pickup-out-of-stock:
+
+Pickup when a store is out of stock
+-----------------------------------
+
+You can let customers choose a store that has no stock of a product, when you keep selling that
+product without stock. In :menuselection:`Website --> Configuration --> Settings`, in the
+:guilabel:`Delivery` section, under :guilabel:`Click & Collect`, enable :guilabel:`Allow pickup
+when out of stock`, and :guilabel:`Save`. The setting is off by default, and applies to the
+website that you configure.
+
+It only concerns the products that have the :ref:`Continue selling
+<ecommerce/products/stock-management>` option. With it:
+
+- the store still shows the product as out of stock, but the customer can select the store and go on
+  to pay for the order;
+- a product without :guilabel:`Continue Selling` still blocks the pickup at a store that has no
+  stock of it, and the checkout shows *Only X available* for it.
+

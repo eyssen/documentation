@@ -18,7 +18,7 @@ back end and lets each company use its own colors.
    The theme is installed automatically on every new database. On an existing database, go to
    :menuselection:`Settings --> eYssen ERP`, and, in the :guilabel:`General Modules` section, enable
    :guilabel:`eYssen ERP Backend Theme`. The theme installs along with it the :ref:`dialog size <backend-interface/dialog-size>` and :ref:`column
-   width <backend-interface/column-width>` modules described below, the :doc:`chatter position
+   width <backend-interface/column-width>` modules described below, the :doc:`chatter placement
    <../productivity/discuss/chatter>` preference (`muk_web_chatter`), and the calculator
    (`odoo_calculator_tool`).
 
@@ -77,7 +77,7 @@ Reload the page to apply the change.
 
 .. screenshot:: general-backend-interface-appsbar-positions
    :menu: Avatar ‣ Preferences
-   :shows: The Preferences dialog with the "Appsbar Position" selection open (Invisible, Bottom Dock, Left Small, Left Large, Right Small, Right Large) and, underneath, the "Color Scheme", "Dialog Size" and "Chatter Position" fields.
+   :shows: The Preferences dialog with the "Appsbar Position" selection open (Invisible, Bottom Dock, Left Small, Left Large, Right Small, Right Large) and, underneath, the "Color Scheme", "Dialog Size" and "Chatter Placement" fields.
    :highlight: The "Appsbar Position" field (red frame).
    :module: eyssen_backend_theme, muk_web_dialog, muk_web_chatter
    :notes: English UI, light theme, crop to the dialog.

@@ -125,10 +125,10 @@ Menu: :menuselection:`AI --> Memory --> Memories` and :guilabel:`Memory Graph`.
 Types
 -----
 
-- **Working** — short-lived task context  
-- **Episodic** — what happened in a session  
-- **Semantic** — durable facts / preferences  
-- **Archive** — cold storage  
+- **Working memory** — short-lived task context
+- **Episodic** — what happened in a session
+- **Semantic** — durable facts / preferences
+- **Archive** — cold storage
 
 Scopes
 ------

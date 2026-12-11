@@ -114,7 +114,9 @@ Confirmation cards
 
 Website changes are public, so they are always proposed first: the panel shows a card that you
 confirm or cancel (see :doc:`../panel`). Only the :guilabel:`Apply without asking` write mode
-applies them straight away; the mixed mode still asks. The card shows the full content of the
+applies them straight away; the mixed mode still asks. In the website editor, a change that uses a
+picture from an address on the internet, or that removes code, is proposed even in that mode (see
+:doc:`editor`). The card shows the full content of the
 change, not a summary: for page edits every operation with the text before and after, for new blocks
 every block with its title, texts, buttons and their targets, the replaced links, a note when a
 block goes onto an already published page and, for CSS changes, the complete CSS. A link to another

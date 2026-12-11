@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 12:50+0000\n"
+"POT-Creation-Date: 2026-12-11 11:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1083,7 +1083,7 @@ msgid "The *eYssen Backend Theme* module (`eyssen_backend_theme`) replaces the s
 msgstr ""
 
 #: ../../content/applications/general/backend_interface.rst:18
-msgid "The theme is installed automatically on every new database. On an existing database, go to :menuselection:`Settings --> eYssen ERP`, and, in the :guilabel:`General Modules` section, enable :guilabel:`eYssen ERP Backend Theme`. The theme installs along with it the :ref:`dialog size <backend-interface/dialog-size>` and :ref:`column width <backend-interface/column-width>` modules described below, the :doc:`chatter position <../productivity/discuss/chatter>` preference (`muk_web_chatter`), and the calculator (`odoo_calculator_tool`)."
+msgid "The theme is installed automatically on every new database. On an existing database, go to :menuselection:`Settings --> eYssen ERP`, and, in the :guilabel:`General Modules` section, enable :guilabel:`eYssen ERP Backend Theme`. The theme installs along with it the :ref:`dialog size <backend-interface/dialog-size>` and :ref:`column width <backend-interface/column-width>` modules described below, the :doc:`chatter placement <../productivity/discuss/chatter>` preference (`muk_web_chatter`), and the calculator (`odoo_calculator_tool`)."
 msgstr ""
 
 #: ../../content/applications/general/backend_interface.rst:26
@@ -1389,7 +1389,7 @@ msgstr ""
 
 #: ../../content/applications/general/companies.rst:56
 #: ../../content/applications/general/users.rst:7
-#: ../../content/applications/general/users/access_rights.rst:34
+#: ../../content/applications/general/users/access_rights.rst:38
 msgid "Users"
 msgstr ""
 
@@ -7473,15 +7473,19 @@ msgstr ""
 msgid "Printing then uses the selected engine, with the paper format of the report. If the report has no paper format, set one first: Paper Muncher refuses to print without it."
 msgstr ""
 
-#: ../../content/applications/general/pdf_engine.rst:48
-msgid "If a document looks wrong with Paper Muncher, set the :guilabel:`PDF Engine` of that report back to :guilabel:`Wkhtmltopdf`, or empty it when the default is :guilabel:`Wkhtmltopdf`."
-msgstr ""
-
-#: ../../content/applications/general/pdf_engine.rst:52
-msgid "Errors"
+#: ../../content/applications/general/pdf_engine.rst:47
+msgid "When you print several records in one PDF (for example several invoices selected in a list), each record has its own header and footer if the :guilabel:`paper-muncher` program is version 0.10 or later. With an older version, all the records share one header and one footer, so the footer of every record can be printed on every page. Ask your system administrator to update the program in that case."
 msgstr ""
 
 #: ../../content/applications/general/pdf_engine.rst:54
+msgid "If a document looks wrong with Paper Muncher, set the :guilabel:`PDF Engine` of that report back to :guilabel:`Wkhtmltopdf`, or empty it when the default is :guilabel:`Wkhtmltopdf`."
+msgstr ""
+
+#: ../../content/applications/general/pdf_engine.rst:58
+msgid "Errors"
+msgstr ""
+
+#: ../../content/applications/general/pdf_engine.rst:60
 msgid "When the engine cannot produce the PDF, a message explains why: the engine is not available on the server (install the program and the library, or switch the report back to :guilabel:`Wkhtmltopdf`), no paper format is configured, the engine timed out, failed, or did not return a PDF."
 msgstr ""
 
@@ -7874,6 +7878,7 @@ msgid "Go to :menuselection:`Settings --> Tracking Broker --> Broker Instances`,
 msgstr ""
 
 #: ../../content/applications/general/tracking_broker.rst:116
+#: ../../content/applications/general/users/access_roles.rst:122
 msgid "Field"
 msgstr ""
 
@@ -8630,6 +8635,7 @@ msgid "The log is read-only. Attempts made with a user name that does not exist 
 msgstr ""
 
 #: ../../content/applications/general/users/access_management.rst:247
+#: ../../content/applications/general/users/access_roles.rst:149
 msgid ":doc:`access_rights`"
 msgstr ""
 
@@ -8646,211 +8652,1889 @@ msgid "**Only** an *administrator* can change access rights."
 msgstr ""
 
 #: ../../content/applications/general/users/access_rights.rst:13
+msgid ":doc:`access_roles`: give users their groups through roles, and restrict models, records, fields, menus, buttons, actions and sign-in on top of the groups."
+msgstr ""
+
+#: ../../content/applications/general/users/access_rights.rst:17
 msgid "Making changes to access rights can have a detrimental impact on the database. This includes *impotent admin*, which means that no user in the database can make changes to the access rights. For this reason, Odoo recommends contacting an Odoo Business Analyst, or our Support Team, before making changes."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:19
+#: ../../content/applications/general/users/access_rights.rst:23
 msgid "A user **must** have the specific *Administration* access rights set on their user profile, in order to make changes on another user's settings for access rights."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:22
+#: ../../content/applications/general/users/access_rights.rst:26
 msgid "To access this setting, navigate to :menuselection:`Settings app --> Manage users --> select a user --> Access Rights tab --> Administration section --> Administration field`."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:25
+#: ../../content/applications/general/users/access_rights.rst:29
 msgid "Once at the setting, an already existing administrator **must** change the setting in the :guilabel:`Administration` field to :guilabel:`Access Rights`."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:28
+#: ../../content/applications/general/users/access_rights.rst:32
 msgid "Once complete, click :guilabel:`Save` to save the changes, and implement the user as an administrator."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:36
+#: ../../content/applications/general/users/access_rights.rst:40
 msgid "The access rights for :ref:`individual users <users/add-individual>` are set when the user is added to the database, but they can be adjusted at any point in the user's profile."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:39
+#: ../../content/applications/general/users/access_rights.rst:43
 msgid "To make changes to a user's rights, click on the desired user to edit their profile."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:48
+#: ../../content/applications/general/users/access_rights.rst:52
 msgid "On the user's profile page, in the :guilabel:`Access Rights` tab, scroll down to view the current permissions."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:51
+#: ../../content/applications/general/users/access_rights.rst:55
 msgid "For each app, use the drop-down menu to select what level of permission this user should have. The options vary for each section, yet the most common are: :guilabel:`Blank/None`, :guilabel:`User: Own Documents`, :guilabel:`User: All Documents`, or :guilabel:`Administrator`."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:55
+#: ../../content/applications/general/users/access_rights.rst:59
 msgid "The :guilabel:`Administration` field in the :guilabel:`Access Rights` tab has the following options: :guilabel:`Settings` or :guilabel:`Access Rights`."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:67
+#: ../../content/applications/general/users/access_rights.rst:71
 msgid "Every internal user automatically receives the lowest access level of some apps, so that they can work with their own records without any action from the administrator: :guilabel:`User` in :guilabel:`Activities`, :guilabel:`eYssen Sign User` in :guilabel:`eYssen Sign`, :guilabel:`User` in :guilabel:`Appointments`, and :guilabel:`AI: User` in :guilabel:`AI`. Users who belong to the :guilabel:`Settings` administration group also receive :guilabel:`AI: Administrator`. The higher levels (supervisor and manager of the activities, manager of the signatures and of the appointments) remain manual, and portal users never receive these groups."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:78
+#: ../../content/applications/general/users/access_rights.rst:82
 msgid "Create and modify groups"
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:80
+#: ../../content/applications/general/users/access_rights.rst:84
 msgid "*Groups* are app-specific sets of permissions that are used to manage common access rights for a large amount of users. Administrators can modify the existing groups in Odoo, or create new ones to define rules for models within an application."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:84
+#: ../../content/applications/general/users/access_rights.rst:88
 msgid "To access groups, first activate Odoo's :ref:`developer mode <developer-mode>`, then go to :menuselection:`Settings app --> Users & Companies --> Groups`."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:94
+#: ../../content/applications/general/users/access_rights.rst:98
 msgid "To create a new group from the :guilabel:`Groups` page, click :guilabel:`Create`. Then, from the blank group form, select an :guilabel:`Application`, and complete the group form (detailed below)."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:97
+#: ../../content/applications/general/users/access_rights.rst:101
 msgid "To modify existing groups, click on an existing group from the list displayed on the :guilabel:`Groups` page, and edit the contents of the form."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:100
+#: ../../content/applications/general/users/access_rights.rst:104
 msgid "Enter a :guilabel:`Name` for the group and tick the checkbox next to :guilabel:`Share Group`, if this group was created to set access rights for sharing data with some users."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:104
+#: ../../content/applications/general/users/access_rights.rst:108
 msgid "Always test the settings being changed to ensure they are being applied to the correct users."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:106
+#: ../../content/applications/general/users/access_rights.rst:110
 msgid "The group form contains multiple tabs for managing all elements of the group. In each tab, click :guilabel:`Add a line` to add a new row for users or rules, and click the :icon:`fa-times` :guilabel:`(cancel)` icon to remove a row."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:118
+#: ../../content/applications/general/users/access_rights.rst:122
 msgid ":guilabel:`Users` tab: lists the current users in the group. Users listed in black have administrative rights. Users without administrative access appear in blue. Click :guilabel:`Add a line` to add users to this group."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:121
+#: ../../content/applications/general/users/access_rights.rst:125
 msgid ":guilabel:`Inherited` tab: Inherited means that users added to this group are automatically added to the groups listed on this tab. Click :guilabel:`Add a line` to add inherited groups."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:125
+#: ../../content/applications/general/users/access_rights.rst:129
 msgid "For example, if the group *Sales/Administrator* lists the group *Website/Restricted Editor* in its :guilabel:`Inherited` tab, then any users added to the *Sales/Administrator* group automatically receive access to the *Website/Restricted Editor* group, as well."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:129
+#: ../../content/applications/general/users/access_rights.rst:133
 msgid ":guilabel:`Menus` tab: defines which models the group can have access to. Click :guilabel:`Add a line` to add a specific menu."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:131
+#: ../../content/applications/general/users/access_rights.rst:135
 msgid ":guilabel:`Views` tab: lists which views in Odoo the group has access to. Click :guilabel:`Add a line` to add a view to the group."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:133
+#: ../../content/applications/general/users/access_rights.rst:137
 msgid ":guilabel:`Access Rights` tab: lists the first level of rights (models) that this group has. The :guilabel:`Name` column represents the name for the current group's access to the model selected in the :guilabel:`Model` column."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:137
+#: ../../content/applications/general/users/access_rights.rst:141
 msgid "To link a new access right to a group, click :guilabel:`Add a line`. Select the appropriate model from the :guilabel:`Model` drop-down, then enter a name for the access right in the :guilabel:`Name` column. For each model, enable the following options as appropriate:"
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:141
+#: ../../content/applications/general/users/access_rights.rst:145
 msgid ":guilabel:`Read`: Users can see the object's existing values."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:142
+#: ../../content/applications/general/users/access_rights.rst:146
 msgid ":guilabel:`Write`: Users can edit the object's existing values."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:143
+#: ../../content/applications/general/users/access_rights.rst:147
 msgid ":guilabel:`Create`: Users can create new values for the object."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:144
+#: ../../content/applications/general/users/access_rights.rst:148
 msgid ":guilabel:`Delete`: Users can delete values for the object."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:147
+#: ../../content/applications/general/users/access_rights.rst:151
 msgid "While there are no conventions for naming access rights, it is advisable to choose a name that identifies its purpose."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:150
+#: ../../content/applications/general/users/access_rights.rst:154
 msgid "For example, the access that purchase managers have to the :guilabel:`Contact` model could be named `res.partner.purchase.manager`. This consists of the technical name of the model, followed by a name identifying the group of users in question."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:161
+#: ../../content/applications/general/users/access_rights.rst:165
 msgid "To find the model's technical name from the current view, first enter a placeholder text in the :guilabel:`Name` field, then click the :guilabel:`Model` name, then the :icon:`fa-arrow-right` :guilabel:`(Internal link)` icon."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:165
+#: ../../content/applications/general/users/access_rights.rst:169
 msgid ":guilabel:`Record Rules`: lists the second layer of editing and visibility rights. :guilabel:`Record Rules` overwrite, or refine, the group's access rights. Click :guilabel:`Add a line` to add a record rule to this group. For each rule, choose values for the following options:"
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:169
+#: ../../content/applications/general/users/access_rights.rst:173
 msgid ":guilabel:`Apply for Read`."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:170
+#: ../../content/applications/general/users/access_rights.rst:174
 msgid ":guilabel:`Apply for Write`."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:171
+#: ../../content/applications/general/users/access_rights.rst:175
 msgid ":guilabel:`Apply for Create`."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:172
+#: ../../content/applications/general/users/access_rights.rst:176
 msgid ":guilabel:`Apply for Delete`."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:175
+#: ../../content/applications/general/users/access_rights.rst:179
 msgid "Record rules are written using a *domain*, or conditions that filter data. A domain expression is a list of such conditions. For example:"
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:178
+#: ../../content/applications/general/users/access_rights.rst:182
 msgid "`[('mrp_production_ids', 'in', user.partner_id.commercial_partner_id.production_ids.ids)]`"
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:180
+#: ../../content/applications/general/users/access_rights.rst:184
 msgid "This record rule is to enable MRP consumption warnings for subcontractors."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:182
+#: ../../content/applications/general/users/access_rights.rst:186
 msgid "Odoo has a library of preconfigured record rules for ease of use. Users without knowledge of domains (and domain expressions) should consult an Odoo Business Analyst, or the Odoo Support Team, before making changes."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:189
+#: ../../content/applications/general/users/access_rights.rst:193
 msgid "Superuser mode"
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:191
+#: ../../content/applications/general/users/access_rights.rst:195
 msgid "*Superuser mode* allows the user to bypass record rules and access rights. To activate *Superuser mode*, first, activate :ref:`developer mode <developer-mode>`. Then, navigate to the *debug* menu, represented by a :icon:`fa-bug` :guilabel:`(debug)` icon, located in the top banner."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:195
+#: ../../content/applications/general/users/access_rights.rst:199
 msgid "Finally, towards the bottom of the menu, click :guilabel:`Become Superuser`."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:198
+#: ../../content/applications/general/users/access_rights.rst:202
 msgid "Only users with *Settings* access for the *Administration* section of the *Access Rights* (in their user profile) are allowed to log in to *Superuser mode*."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:202
+#: ../../content/applications/general/users/access_rights.rst:206
 msgid "*Superuser mode* allows for circumvention of record rules and access rights, and therefore, should be exercised with extreme caution."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:205
+#: ../../content/applications/general/users/access_rights.rst:209
 msgid "Upon exiting *Superuser mode*, users may be locked out of the database, due to changes that were made. This can cause *impotent admin*, or an administrator without the ability to change access rights/settings."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:209
+#: ../../content/applications/general/users/access_rights.rst:213
 msgid "In this case, contact your system administrator or hosting provider, who can restore access from the server."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:212
+#: ../../content/applications/general/users/access_rights.rst:216
 msgid "To leave *Superuser mode*, log out of the account, by navigating to the upper-right corner, and clicking on the :guilabel:`OdooBot` username. Then, select the :guilabel:`Log out` option."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:216
+#: ../../content/applications/general/users/access_rights.rst:220
 msgid "An alternative way to activate *Superuser mode* is to login as a superuser. To do that, navigate to the login screen, and enter the appropriate :guilabel:`Email` and :guilabel:`Password`."
 msgstr ""
 
-#: ../../content/applications/general/users/access_rights.rst:219
+#: ../../content/applications/general/users/access_rights.rst:223
 msgid "Instead of clicking :guilabel:`Login`, click :guilabel:`Log in as superuser`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:7
+msgid "Access roles"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:9
+msgid "An *access role* bundles everything a kind of user may and may not do in the database: the :doc:`access groups <access_rights>` the users get, and the restrictions laid on top of these groups. Instead of ticking groups on each user form, the administrator defines a role once, for example `Salesperson` or `Storekeeper North`, and gives it to the users who do that job."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:14
+msgid "A role can:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:16
+msgid "**own groups**: its members get exactly the groups of their roles, plus the groups the system grants automatically (see :doc:`access_roles/roles_and_users`);"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:18
+msgid "**inherit** the groups and the restrictions of a parent role, and add to them or lift them;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:19
+msgid "**restrict models and records**: deny reading, creating, changing or deleting the records of a model, filter the records, switch off export, import, duplicate, archive and the chatter (see :doc:`access_roles/models_and_records`);"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:22
+msgid "**restrict fields**: hide a field, make it read-only (on every record or on the records matching a condition), narrow the records that can be selected in it (see :doc:`access_roles/fields`);"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:24
+msgid "**hide menus, buttons, actions and reports** (see :doc:`access_roles/menus_buttons_actions`);"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:25
+msgid "**limit the sign-in** to some networks and periods (see :doc:`access_roles/login_rules`)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:27
+msgid "Some records can also be limited to roles on their own form: journals, points of sale, projects, warehouses and sales teams. The users who are not on the list of such a record lose its documents (see :doc:`access_roles/restricted_records`)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:31
+msgid "When a user cannot see or do something, the :guilabel:`Why Can't They See It?` tool tells why (see :doc:`access_roles/why_cant_they_see_it`)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:35
+msgid "Only users with the *Administration* access right set to :guilabel:`Settings` see the roles, give them to users, and set the list of roles of a restricted record."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:37
+msgid "**Administrators are never restricted.** A user whose groups include *Administration* set to :guilabel:`Settings` gets the groups of their roles, but none of the restrictions of the roles, the restricted records and the login rules apply to them."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:40
+msgid "Roles never give more than the groups: the restrictions only take rights away from what the groups of the user allow. A record filter of a role is added to the record rules of the groups; it never opens records that the groups do not allow."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:45
+msgid "Install"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:47
+msgid "Go to :menuselection:`Settings --> Apps`, remove the :guilabel:`Apps` filter from the search bar, search for `Access Management`, and install the module whose description reads *Roles with inheritance that grant and remove access groups for users*."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:51
+msgid "The restriction of journals, points of sale, projects, warehouses and sales teams is installed automatically with it when the matching application (Accounting or Invoicing, Point of Sale, Project, Inventory, Sales or CRM) is installed."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:56
+msgid "If the installation of one of these parts stops with the message *Upgrade the module Access Management first*, upgrade `Access Management` in :menuselection:`Settings --> Apps` first, then start the installation again."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:60
+msgid "Once installed, the following menus are available in :menuselection:`Settings --> Users & Companies`:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:63
+msgid ":guilabel:`Roles`: create and edit the roles;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:64
+msgid ":guilabel:`Why Can't They See It?`: explain the access of a user;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:65
+msgid ":guilabel:`Resource Exceptions`: leave a kind of document out of the restriction of the journals, points of sale and the other restricted records."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:79
+msgid "How the restrictions of roles combine"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:81
+msgid "Two rules decide what a user may do: the rule of the **parent roles** (along one chain of roles) and the rule of **several roles** given to the same user."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:85
+msgid "Along the chain of parent roles"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:87
+msgid "A role is resolved from its top-most parent role down to the role itself:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:89
+msgid "**Groups**: each role adds its :guilabel:`Groups` and removes its :guilabel:`Excluded Groups` from what its parent gives."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:91
+msgid "**Lines** (menus, models, fields, buttons, actions): for the same menu, model, field, button or action, the line of the most specific role **replaces** the line of its parent roles as a whole, whatever its mode. A line with the mode :guilabel:`No Restriction` lifts the restriction of the parent for the members of the child role. A line that replaces a line of a parent role shows a tick in the :guilabel:`Overrides parent` column."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:96
+msgid "**Login rules**: per kind (:guilabel:`Network` or :guilabel:`Period`), the lines of the most specific role that has lines of that kind replace all the lines of that kind of its parents."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:99
+msgid "Archiving a parent role does not change its child roles: they still inherit its groups and its lines."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:103
+msgid "Between several roles of a user"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:105
+msgid "A user can have several roles. They receive the groups of all their roles (the union). For the restrictions, the **stricter wins**:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:112
+msgid "Restriction"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:113
+msgid "Result for a user with several roles"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:114
+msgid "Hidden menu"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:115
+#: ../../content/applications/general/users/access_roles.rst:130
+msgid "Hidden if one role hides it."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:116
+msgid "Denied operation on a model"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:117
+msgid "Denied if one role denies it."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:118
+msgid "Record filter"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:119
+msgid "The filters of all the roles apply together: a record must match **every** filter."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:120
+msgid "Switched-off export, import, duplicate, archive, chatter"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:121
+msgid "Switched off if one role switches it off."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:123
+msgid ":guilabel:`Hidden` wins over :guilabel:`Read-only`, which wins over a read-only condition. The conditions of several roles add up: the field is read-only when one of them holds. :guilabel:`Selectable Records` of several roles apply together."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:126
+msgid "Button, action, report"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:127
+msgid "Forbidden if one role forbids it. An action hidden by one role (:guilabel:`Hidden Only`) and forbidden by another stays forbidden."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:129
+msgid "Hidden custom filter or group, :guilabel:`No Create from the Field`"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:131
+#: ../../content/applications/general/users/access_roles/login_rules.rst:3
+msgid "Login rules"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:132
+msgid "The rules of **every** role must hold."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:133
+msgid "Restricted record (journal, warehouse...)"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:134
+msgid "The user keeps its documents if one of their roles, or a parent of one of their roles, is on its list."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:138
+msgid "Because record filters apply together, giving a second role to a user can make them see **fewer** records, not more. For example, two roles that each filter the leads on a different sales team leave no lead visible to a user who has both. Use a common parent role, or one role whose filter covers both cases."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:143
+msgid "When a user has a role and also one of its parent roles, the parent role is left out: the child role already holds everything the parent gives, and its own lines (such as :guilabel:`No Restriction`) apply. An archived role gives nothing to its own members: no group and no restriction."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:150
+msgid ":doc:`access_roles/why_cant_they_see_it`"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:3
+msgid "Fields"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:5
+msgid "The :guilabel:`Fields` tab of a role hides fields from its members, makes them read-only, or narrows what they may select in them. The tab says: *Hidden and read-only are enforced for data coming from and going to the client (web client and external API).*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:9
+msgid "Add one line per field: click :guilabel:`Add a line`, choose the :guilabel:`Model`, then the :guilabel:`Field` of that model, and the :guilabel:`Mode`. A role has one line per field. The :guilabel:`ID` and :guilabel:`Display Name` fields cannot be restricted: restrict the fields the name is built from instead."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:26
+msgid "Modes"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:28
+msgid ":guilabel:`Hidden`: the field leaves the views of the members and its value reaches them empty, also through the external API. Searching, sorting or grouping by it is refused (*You cannot search, sort or group by the field … it is hidden by the role(s): …*)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:31
+msgid ":guilabel:`Read-only`: the members see the field but cannot change it (*You cannot change the field … of …*). With a :guilabel:`Condition`, the field is read-only only on some records (see :ref:`access-roles/field-condition`)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:34
+msgid ":guilabel:`No Restriction`: the field is not restricted. Use it to lift the line of a parent role on the same field, or with :guilabel:`Selectable Records` or :guilabel:`No Create from the Field` alone."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:38
+msgid "The fields that show the same value follow the restricted field: the related fields that read it on another model, and the fields a model takes from the model it is built on. The line lists them in a warning: *Also applies to: …*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:42
+msgid "An import by a member leaves out the columns of fields they cannot change, with the warning *These columns were not imported, as your role(s) … do not allow you to write them: …*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:46
+msgid "What the field lines do **not** cover, as the tab states: *PDF reports, portal and website pages, e-mail notifications, the record name if it is built from a hidden field, and server methods that return data in their own format.* A printed quotation that shows a hidden field still shows it; restrict the report itself with an action line if needed (see :doc:`menus_buttons_actions`)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:55
+msgid "Read-only on some records"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:57
+msgid "A line in :guilabel:`Read-only` mode can have a :guilabel:`Condition`:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:59
+msgid "*Read-only lines only: the field is read-only only on the records matching this domain, checked on the record as it is before the change. Fields of the record itself only, compared with a value or with user.id. Empty: read-only on every record.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:63
+msgid "The condition can compare yes/no, selection, many2one and number fields of the record. Allowed operators: `=` and `!=` on every field, `in` and `not in` except on yes/no fields, and `<`, `>`, `<=`, `>=` on number fields. A many2one field to the users can be compared with the current user (`user.id`, typed in the :guilabel:`# Code editor` of the condition in :ref:`developer mode <developer-mode>`)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:69
+msgid "The line then warns:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:71
+msgid "*Read-only only on the records matching the condition, as they are before the change. Creating a record is not restricted, and the fields that mirror this one (related fields) are not restricted.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:74
+msgid "*The form locks the field as soon as the values being edited match the condition; the server checks the record as it is saved, before the change.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:76
+msgid "When the condition reads a field the members can change: *a member can unlock the field in two saves, changing them first. Make them read-only to prevent it.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:78
+msgid "When the condition reads a field the role hides, the field is read-only on every record."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:81
+msgid "Accountants may correct the customer of a draft invoice, but not of a posted one: add a line on `Journal Entry` (the model of the invoices), field :guilabel:`Partner`, mode :guilabel:`Read-only`, condition \"Status = Posted\". The line warns when the members can change :guilabel:`Status` themselves and so unlock the field in two saves; decide whether this is acceptable for the role."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:90
+msgid "Narrow the choices of a field"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:92
+msgid "On a many2one or many2many field in :guilabel:`No Restriction` mode, :guilabel:`Selectable Records` limits the records the members can pick:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:95
+msgid "*Many2one and many2many fields with No Restriction only: the records members can newly select in the field, a domain on the related model evaluated like a record filter (user, company_ids, company_id and time are available). A value set before stays.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:99
+msgid "The field is narrowed in the views where it appears, and checked when saving. Picking another record is refused (*You cannot select this record in the field … of …: it is not selectable for your role.*), and so is creating a record from the field (*A new record is not selectable in the field … of …: pick an existing record your role lets you select.*). When several roles of a user narrow the same field, a record must match all of them."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:106
+msgid "Salespeople may only give the payment terms `Immediate Payment` or `30 Days`: add a line on `Sales Order`, field :guilabel:`Payment Terms`, mode :guilabel:`No Restriction`, and set :guilabel:`Selectable Records` to the two terms."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:113
+msgid "No creation from the field"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:115
+msgid ":guilabel:`No Create from the Field` works on many2one and many2many fields, in any mode:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:117
+msgid "*Create, Create and Edit and the quick create are left out of the dropdown of the field in the views. Hiding, not forbidding: records of the related model can still be created elsewhere, also from the same field delegated to another model; to forbid it, deny Create on a model line of the related model.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:123
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:150
+msgid "*A user whose role only hides things is still a member of the role: the rules for every member (its sign-in rules, the client calls limited for all members) still apply.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:127
+msgid "Warnings of a field line"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:129
+msgid "The :icon:`fa-exclamation-triangle` icon of a line means that the line does less, or more, than the field itself. Open the line to read the text. The warnings include:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:132
+msgid "*The record name is built from this field and stays visible.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:133
+msgid "*Members cannot create records: the field is required and has no default.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:134
+msgid "*Also applies to: …* (the fields that follow this one)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:135
+msgid "*Every field delegated through this link is hidden too.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:136
+msgid "*No effect: this field follows …* (a stricter line on another field already restricts it)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:137
+msgid "*Archived records can still be told apart by searching.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:138
+msgid "*Technical field used by the web client: hiding it can break views.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:139
+msgid "*The quick search no longer matches this field for members.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:140
+msgid "*E-mail notifications sent to followers still show changes of this field.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:141
+msgid "*Computed from this field and still visible: …* (hide these fields too if they reveal the value)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:143
+msgid "*Searchable helper fields may still match this field: …*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:144
+msgid "*These views fail for members: …* (for example a calendar view that needs the field)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:145
+msgid "*Used by actions: …* and *Used by saved filters: …*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:150
+msgid "Example: salespeople do not see purchase prices"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:152
+msgid "The salespeople must sell without seeing what the products cost or the margin of their orders."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:154
+msgid "Open the `Salesperson` role (or create it with the group `Sales / User: Own Documents Only`)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:155
+msgid "In the :guilabel:`Fields` tab, add these lines in :guilabel:`Hidden` mode:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:157
+msgid "`Product Variant`, :guilabel:`Cost`;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:158
+msgid "`Product`, :guilabel:`Cost`: the cost of the product follows the cost of its variants, but only as read-only, so it needs its own line;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:160
+msgid "`Sales Order Line`, :guilabel:`Cost`, :guilabel:`Margin` and :guilabel:`Margin (%)`;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:161
+msgid "`Sales Order`, :guilabel:`Margin` and :guilabel:`Margin (%)`;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:162
+msgid "`Sales Analysis Report`, :guilabel:`Margin`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:164
+msgid "Read the warnings of each line, in particular *Computed from this field and still visible*, and add a line for each field listed that shows the cost."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:166
+msgid "If the role also gives access to purchases, hide :guilabel:`Price` on `Supplier Pricelist` too, or deny reading `Purchase Order`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:168
+msgid "Save, then check with a test user, and with :doc:`why_cant_they_see_it` on the model `Product`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:170
+msgid "The cost and the margins then leave the forms, lists and reports of the salespeople, and they cannot search or group by them. A sales manager whose role is a child of `Salesperson` gets the cost back with lines of mode :guilabel:`No Restriction` on the same fields."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:175
+msgid "The PDF documents and the e-mails are not covered: check that the printed quotation does not show the cost or the margin."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:179
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:153
+msgid ":doc:`models_and_records`"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/fields.rst:180
+#: ../../content/applications/general/users/access_roles/login_rules.rst:106
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:171
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:197
+msgid ":ref:`access-roles/combine`"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:5
+msgid "The :guilabel:`Login` tab of a role limits where and when its members may sign in: from some networks only, during some periods of the week only, or both. The tab says: *Checked at login and on every request, also for API keys and the external API. Outside the allowed networks or periods the user is signed out.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:10
+msgid "Login rules never apply to administrators."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:15
+msgid "Check the address the server sees"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:17
+msgid "Before adding a network rule, look at :guilabel:`The server sees your address as` at the top of the tab. It shows the address of your own computer as the server receives it:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:20
+msgid "*If this is not your real address, the proxy settings of the server are wrong and network rules would lock members out.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:23
+msgid "If the address shown is the address of a proxy or a load balancer (often the same internal address for every user), ask the person who runs the server to correct the proxy settings before you add network rules."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:30
+msgid "Add login rules"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:32
+msgid "Add one line per network or per period. Fill in:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:34
+msgid ":guilabel:`Kind`: :guilabel:`Network` or :guilabel:`Period`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:35
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:108
+msgid ":guilabel:`Mode`:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:37
+msgid ":guilabel:`Allowed`: *the member may sign in from this network or in this period.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:38
+msgid ":guilabel:`No Restriction`: *the role does not limit this kind, also not the kind its parent role limits.* Such a line holds no network and no period."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:41
+msgid ":guilabel:`Network` (:guilabel:`Network` lines): *A network such as 192.168.1.0/24 or 2001:db8::/32, or a single address.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:43
+msgid ":guilabel:`Day of Week`, :guilabel:`From`, :guilabel:`To` and :guilabel:`Timezone` (:guilabel:`Period` lines): the day and the hours, in the time zone of the line. The time zone of a new line is the time zone of the administrator who adds it. *A period does not cross midnight: a night shift is two lines.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:47
+msgid ":guilabel:`Note`: a free text, for example the name of the site."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:49
+msgid "How the lines are read:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:51
+msgid "The lines of the same kind add up: the member may sign in from **any** of the allowed networks, and during **any** of the allowed periods."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:53
+msgid "With lines of both kinds, the member must be in an allowed network **and** in an allowed period."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:54
+msgid "A role cannot both allow and lift (:guilabel:`No Restriction`) the same kind."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:55
+msgid "A child role that has lines of a kind replaces all the lines of that kind of its parent roles. A child role without lines of a kind keeps those of its parent."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:57
+msgid "A user with several roles must meet the login rules of **every** role."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:69
+msgid "What the members see"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:71
+msgid "At sign-in, from a network or at a time their role does not allow, the login page shows *Your role … does not allow access from this network.* or *Your role … does not allow access at this time.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:74
+msgid "A member already signed in is signed out at their next request once they are outside the allowed networks or periods, for example when the period ends."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:76
+msgid "An integration that signs in as a member, or uses their API key, is limited like the member."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:79
+msgid "Not covered, as the tab states: *administrators are never limited; scheduled jobs and incoming e-mail run without a user session; an integration that signs in as a member is limited like the member; the AI assistant's tools and the tokens of the MCP gateway are not checked; an open live connection receives notifications until its next message; on a server with several databases the external API is always refused for a member with a network rule.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:86
+msgid "The shop staff may only work from the shop, during opening hours, Monday to Saturday from 08:00 to 20:00. On the `Shop staff` role, add a :guilabel:`Network` line with the address range of the shop network, and six :guilabel:`Period` lines, one per day, from `08:00` to `20:00`, in the time zone of the shop. A cashier who also helps in the warehouse gets a second role: the rules of the `Shop staff` role still apply to them."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:93
+msgid "Test a login rule"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:95
+msgid "Before relying on a rule, check it with :doc:`why_cant_they_see_it`: choose the member, type their address in :guilabel:`Client Address`, and click :guilabel:`Check`. The :guilabel:`Login` lines of the result say whether the address is in an allowed network and whether the current time is in an allowed period. Then sign in as a test member from inside and from outside the network."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:101
+msgid "Administrators are never limited by login rules: if a network rule is wrong, an administrator can still sign in and correct it."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/login_rules.rst:105
+msgid ":doc:`../2fa`"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:3
+msgid "Menus, buttons, actions and reports"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:5
+msgid "The :guilabel:`Menus`, :guilabel:`Buttons` and :guilabel:`Actions` tabs of a role remove entries of the interface from its members. Some of them only hide; the others also refuse the call when the web client or the external API makes it. Each section below says which."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:12
+msgid "Menus"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:14
+msgid "The :guilabel:`Menus` tab says: *Display only. The data behind a hidden menu is protected by the Models tab.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:17
+msgid "Add one line per menu:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:19
+msgid ":guilabel:`Menu`: the menu to hide. Its sub-menus are hidden with it, and so is an application whose menus are all hidden."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:21
+msgid ":guilabel:`Mode`: :guilabel:`Hidden`, or :guilabel:`No Restriction` to show again, for the members of this role, a menu that a parent role hides."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:24
+msgid "A hidden menu leaves the application switcher, the menu bar and the menu search. The records it opens stay reachable in other ways (a link, another menu, a smart button): to protect them, deny reading the model or filter the records in the :guilabel:`Models` tab (see :doc:`models_and_records`). A role that denies reading a model also hides the menus that open it."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:32
+msgid "Buttons"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:34
+msgid "The :guilabel:`Buttons` tab says: *Hidden in the views; a method button is also refused when called by the client. A button of type Action is only hidden: to forbid the action, add an action line. The same effect may be reachable another way.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:39
+msgid "Find the buttons of a model"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:41
+msgid "Save the role, then click :guilabel:`Find Buttons` in the tab:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:43
+msgid "Choose the :guilabel:`Model`, for example `Sales Order`, and click :guilabel:`Find Buttons`. The list shows every button found in the views of the model: its :guilabel:`Label`, its :guilabel:`Type`, the :guilabel:`Button` it is told apart by, the :guilabel:`Views` that hold it, and whether the role :guilabel:`Already Has a Line` for it."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:47
+msgid "Tick :guilabel:`Hide` on the buttons to hide from the members."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:48
+msgid "Click :guilabel:`Hide Selected Buttons`. A line is added for each, in mode :guilabel:`Hidden and Forbidden`, and the role opens again."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:51
+msgid "The buttons that no line can hold are left out of the list, and counted: *Buttons left out because no line can hold them (a method every model has, or one the client cannot call)*."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:63
+msgid "Button lines"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:65
+msgid "A button line can also be added by hand with :guilabel:`Add a line`:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:67
+msgid ":guilabel:`Model`: the model whose views hold the button."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:68
+msgid ":guilabel:`Type`: :guilabel:`Method` for a button that runs an operation of the model (fill in the :guilabel:`Method`), :guilabel:`Action` for a button that opens an action (choose the :guilabel:`Action`; its :guilabel:`Action Type` is shown)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:71
+msgid ":guilabel:`Label`: the text of the button, filled when it is picked with :guilabel:`Find Buttons`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:73
+msgid ":guilabel:`Mode`: :guilabel:`Hidden and Forbidden`, or :guilabel:`No Restriction` to lift the line of a parent role."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:76
+msgid "A button of type :guilabel:`Method` is hidden in every view of the model, and refused when the client calls it: *You cannot use the button … of …* The buttons are told apart by their method: two buttons that run the same method (for example :guilabel:`Send by Email` and :guilabel:`Send PRO-FORMA Invoice` on a sales order) are hidden together."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:81
+msgid "A line on a method that is not a button of the views warns: *This method is not a button in the views of the model. If the web client calls it by itself (chatter, followers, activities), forbidding it breaks that part of the screen.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:86
+msgid "Not covered, as the tab states: *A button line applies to the model it names; the same effect may be reachable through another button, another model or a chatter action. Embedded action buttons of a view stay visible; running a forbidden one is refused. The AI assistant's tool calls do not pass these restrictions.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:92
+msgid "Salespeople must not cancel confirmed orders. Open :guilabel:`Find Buttons` on `Sales Order`, tick :guilabel:`Cancel`, and click :guilabel:`Hide Selected Buttons`. The :guilabel:`Cancel` button leaves the order form for the members, and a cancellation sent by the client is refused."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:99
+msgid "Actions and reports"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:101
+msgid "The :guilabel:`Actions` tab restricts reports, server actions and window actions (the entries of the :guilabel:`Print` and :icon:`fa-cog` :guilabel:`Actions` menus, and the screens that menus open). Other kinds of actions cannot be chosen."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:105
+msgid "Add one line per action:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:107
+msgid ":guilabel:`Action`: the report, server action or window action."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:110
+msgid ":guilabel:`Hidden and Forbidden`: *Removed from the Print and Action menus and refused when the client loads, runs or prints it. Code running for the user may still use it. A window action is only hidden: to stop a wizard, also add a button line on its confirm button.* The refusal reads *You cannot use the action …*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:114
+msgid ":guilabel:`Hidden Only`: *hiding, not forbidding; the action only leaves the Action and Print menus of the views chosen in Hidden In, and still runs when it is opened or called.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:116
+msgid ":guilabel:`No Restriction`: lifts the line of a parent role for this action."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:118
+msgid ":guilabel:`Hidden In` (:guilabel:`Hidden Only` lines): :guilabel:`List`, :guilabel:`Form` or :guilabel:`List and Form`. *List also stands for the kanban and the other views showing several records.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:122
+msgid "Two reports that print the same document template are forbidden together. A line of mode :guilabel:`No Restriction` or :guilabel:`Hidden Only` on a report whose template another forbidden report uses warns: *Still forbidden: the report … uses the same template and is forbidden.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:126
+msgid "The line also warns when forbidding the action affects other parts of the interface:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:128
+msgid "*These menus open this action and will show an error: …* Hide these menus too in the :guilabel:`Menus` tab."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:130
+msgid "*Home action of … user(s): they get an error at login.* Change the home action of these users."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:133
+msgid "Not covered, as the tab states: *Reports produced inside a business flow are not refused: e-mail attachments from templates, invoice sending, postal letters, stored PDF copies, and the portal's document downloads. A menu or a home action that opens a forbidden action stays visible and shows an error when opened. Website routes that run a published server action are not covered. A document download built by a module's own route (for example the invoice Download button) is not refused: add a button line on that button. When a button does a step and then prints, the step happens and only the print is refused.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:142
+msgid "Salespeople must not print or send pro-forma invoices."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:144
+msgid "In the :guilabel:`Actions` tab, add the report `PRO-FORMA Invoice` in mode :guilabel:`Hidden and Forbidden`: it leaves the :guilabel:`Print` menu and printing it is refused."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:147
+msgid "The e-mail sent by :guilabel:`Send PRO-FORMA Invoice` attaches the PDF without passing through the print: hide the button too, in the :guilabel:`Buttons` tab. This button runs the same method as :guilabel:`Send by Email`, so both leave the form: decide whether the members may lose the e-mail button of their quotations."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:154
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:242
+msgid ":doc:`why_cant_they_see_it`"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:3
+msgid "Models and records"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:5
+msgid "The :guilabel:`Models` tab of a role restricts what its members may do with the records of a model (a kind of document, such as *Sales Order* or *Task*): which operations they may run, which records they reach, and which tools of the lists and forms they may use. The tab says: *Enforced on the server for every access path.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:10
+msgid "Add one line per model: click :guilabel:`Add a line`, choose the :guilabel:`Model`, and set the options below. A role has one line per model."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:25
+msgid "Denied operations"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:27
+msgid ":guilabel:`Deny Read`, :guilabel:`Deny Create`, :guilabel:`Deny Write`, :guilabel:`Deny Delete`: the members cannot read, create, change or delete any record of the model. The refusal message ends with *This operation is restricted by the role(s):* and the names of the roles."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:32
+msgid "A denied read also hides the menus that open the model, and the menu folders left empty."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:34
+msgid "The operations on the models the system needs to work cannot be denied: users, contacts, companies, menus, models and fields, saved filters, messages and the roles themselves. Saving such a line shows *Operations on … cannot be denied because the system needs it to work.* A record filter on these models is allowed, except on the menus: hide menus with the :guilabel:`Menus` tab (see :doc:`menus_buttons_actions`)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:43
+msgid "Record filters"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:45
+msgid "A :guilabel:`Record Filter` keeps only the records matching a condition: *Domain the records must match, evaluated like a record rule (user, company_ids, company_id and time are available). Empty: no filter.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:49
+msgid "The filter is added to the record rules of the groups of the user: a record must pass both. It never shows records the groups do not allow. Several roles of the same user with a filter on the same model apply together (see :ref:`access-roles/combine`). A filter on a model also applies to the models built on it, for example a filter on *Product* to the *Product Variant* records of these products."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:55
+msgid "Under :guilabel:`Record filter applies to`, choose the operations the filter limits. All four are ticked by default:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:58
+msgid ":guilabel:`Filter Read`: the members see only the matching records;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:59
+msgid ":guilabel:`Filter Create`: they can only create records that match;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:60
+msgid ":guilabel:`Filter Write`: they can only change the matching records;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:61
+msgid ":guilabel:`Filter Delete`: they can only delete the matching records."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:63
+msgid "Build the condition with the editor. A condition on the current user, such as \"the user is among the assignees\", is typed in the :guilabel:`# Code editor` of the filter, shown in :ref:`developer mode <developer-mode>`, for example `[('user_ids', 'in', [user.id])]`. A filter that is not a valid condition of the model cannot be saved (*Invalid record filter on …*). A filter that cannot be applied for a user hides every record of the model from that user."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:70
+msgid "*Related fields may still show the name of a filtered record*: a document the member may read still shows, for example, the name of a customer the filter hides."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:74
+msgid "Project users read every task of their projects, but change and delete only the tasks they are assigned to. On the role, add a line on the model `Task`, enter the record filter `[('user_ids', 'in', [user.id])]` (assignees include the current user), tick :guilabel:`Filter Write` and :guilabel:`Filter Delete`, and untick :guilabel:`Filter Read` and :guilabel:`Filter Create`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:83
+msgid "Hide from lists only"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:85
+msgid "With :guilabel:`Hide from Lists Only` ticked:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:87
+msgid "*The filter is not a permission: the records can still be opened from a link or another document; they only leave the lists, searches, dropdowns and groupings of this model. Hiding, not forbidding. Searches through the API and exports of all the records are narrowed too; an action run on all the records of a list (\"select all\"), mentions and the chat search may still include them.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:93
+msgid "The :guilabel:`Filter Read` to :guilabel:`Filter Delete` options are not used then. Use it to keep the lists short, never to protect data."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:97
+msgid "Salespeople should only find the products that can be sold. Add a line on `Product` and a line on `Product Variant`, enter on both the record filter \"Sales is set\", and tick :guilabel:`Hide from Lists Only`. The other products leave the product lists and dropdowns of the members, but an existing document that holds one still shows and opens it."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:102
+msgid "A list filter applies to the model of its line only, unlike a record filter: this is why the example needs a line on each of the two models."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:108
+msgid "Switched-off features"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:110
+msgid "The :guilabel:`Switched off` options remove a feature for the members, on the records of the model. The tab says: *Export, import, duplicate, archive and the chatter are switched off for calls of the web client and of the external API.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:114
+msgid ":guilabel:`No Export`: the :guilabel:`Export` action of the lists and the download button of the pivot view leave the screen, and an export is refused (*You cannot export records of …*)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:116
+msgid ":guilabel:`No Import`: the import leaves the lists and an import is refused."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:117
+msgid ":guilabel:`No Duplicate`: :guilabel:`Duplicate` leaves the forms and lists, and duplicating is refused."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:119
+msgid ":guilabel:`No Archive`: the field that archives the records becomes read-only, so archiving and restoring are refused. On a model that cannot be archived, the line warns: *This model has no active field: the archive switch does nothing.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:122
+msgid ":guilabel:`No Chatter`: the chatter leaves the form, and posting messages and notes, adding attachments and adding followers are refused (*You cannot use the chatter of …*)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:125
+msgid "A line with only switches, without a denied operation or a filter, is a restriction too."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:128
+msgid "What the switches do **not** cover, as the tab states: *a switch is not secrecy, the records and their messages stay readable; the same effect may be reachable another way (a copy built by hand, a button or wizard of the model that archives, a message created through another model); the name of a related record can still be exported; the pivot download is only hidden; activities stay available.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:137
+msgid "Custom filters and groupings"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:139
+msgid "Under :guilabel:`Hidden in the search`:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:141
+msgid ":guilabel:`Hide Custom Filter`: *\"Add Custom Filter\" and the editing of the conditions of a filter are left out of the search of this model.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:143
+msgid ":guilabel:`Hide Custom Group`: *\"Add Custom Group\" is left out of the search of this model.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:145
+msgid "Both are *hiding, not forbidding: the filters and groupings of the view and the favourites stay.* A link, the external API or the search tools of other installed modules can still filter or group by any field. To keep a field out of the searches, hide the field itself (see :doc:`fields`)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:154
+msgid "Warnings of a line"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:156
+msgid "A line that does less than expected shows a :icon:`fa-exclamation-triangle` icon in the :guilabel:`Warnings` column, and the text in its dialog. For example:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:159
+msgid "the archive switch on a model that cannot be archived;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:160
+msgid "a line of a child role that replaces the line of its parent on the same model, and drops some of its settings: *This line replaces the line of the parent role … these settings of that line no longer apply: …* Tick these settings again on the child's line to keep them."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:165
+msgid "The customer list must not leave the company through exports. Contacts are needed by the system, so their deletion cannot be denied, but their export can be switched off: add a line on `Contact` with :guilabel:`No Export` and :guilabel:`No Import` ticked."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/models_and_records.rst:170
+msgid ":doc:`fields`"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:3
+msgid "Restricted records"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:5
+msgid "Some records can be limited to roles on their own form: **journals**, **points of sale**, **projects**, **warehouses** and **sales teams**. Such a record gets an :guilabel:`Allowed Roles` field. Once it holds roles, only the members of these roles keep the documents of the record: the entries of a journal, the orders of a point of sale, the tasks of a project, the transfers of a warehouse, the leads of a sales team."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:11
+msgid "The restriction of each kind of record is available once its application is installed together with access roles (see :ref:`the installation <access-roles>`)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:17
+msgid "How a restricted record works"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:19
+msgid "Keep :guilabel:`Allowed Roles` empty for no restriction."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:20
+msgid "With roles on the list, the members of these roles, **and of their child roles**, keep the documents of the record."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:22
+msgid "The members of other roles **and the users without any role** lose them: the documents leave their lists, reports and searches, and opening one is refused."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:24
+msgid "Administrators and portal users are not restricted."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:25
+msgid "The record itself stays readable for everybody, so that the documents that name it still open, but it leaves the lists, dropdowns and searches of the users who may not use it."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:27
+msgid "Only administrators see and set :guilabel:`Allowed Roles`, also when they create or duplicate a record."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:29
+msgid "A role on a list cannot be deleted; an archived role on a list is shown with *(archived)*, keeps the record restricted, and only lets in the members of its child roles."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:31
+msgid "The followers of a document still get its notifications, and the reports show only the records a user may use, without a warning that others are left out."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:35
+msgid "A list of roles also takes the documents away from every internal user who has no role yet. Before you fill in a list, give roles to all the users who need the record. The :guilabel:`Effect` line under the list counts the users: *With this list, … internal users keep its documents and … lose them (administrators not counted).*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:41
+msgid "Linked documents"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:43
+msgid "Some documents are only *linked* to a restricted record: a sales order delivered from a restricted warehouse, or a point of sale session posting to a restricted journal. They stay readable for the other users, who may still leave messages, notes and activities on them, but only the listed roles create, change, confirm, cancel or delete them. The refusals read:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:48
+msgid "*You cannot create … for …: it is limited to certain roles. Choose another … on the document, or ask your administrator for such a role. You can read such documents, but only a user allowed on … can create or change them.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:51
+msgid "*You cannot change …: it belongs to …, which is limited to certain roles. You can read it, but only a user allowed on … can change it. Ask your administrator for such a role.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:57
+msgid "What a restriction applies to"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:59
+msgid "Under the list, the form of the record shows the table *Documents a restriction of this … applies to*. Each row gives a :guilabel:`Model`, the :guilabel:`Field` that leads to the record, and :guilabel:`Why` it is listed. The rows come in three sections:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:63
+msgid ":guilabel:`Restricted documents`: the documents the users lose;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:64
+msgid ":guilabel:`Readable, not modifiable for the others`: the linked documents;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:65
+msgid ":guilabel:`Left out`: the documents that name the record but are not restricted, with the reason, such as *Needed by the system*, *Company-dependent setting*, *Wizard: temporary records* or *Switched off by an administrator (Resource Exceptions)*."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:69
+msgid "Read this table before you fill in the list: it is the exact list of what changes for the users who lose the record."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:86
+msgid "Resource exceptions"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:88
+msgid "To leave one kind of document out of the restriction, go to :menuselection:`Settings --> Users & Companies --> Resource Exceptions` and add a line:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:91
+msgid ":guilabel:`Model`: the kind of document;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:92
+msgid ":guilabel:`Field`: *The field of the model pointing to the restricted record (e.g. journal_id), or the dotted path a companion module gives*, as the :guilabel:`Field` column of the table shows it."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:96
+msgid "Only a model and a field listed in the table of a restricted record can be added. The exception applies to every record of that kind in the database; the row then moves to :guilabel:`Left out`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:102
+msgid "Journals"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:104
+msgid "Open the journal in :menuselection:`Accounting --> Configuration --> Journals`, and fill in :guilabel:`Allowed Roles` in the :guilabel:`Advanced Settings` tab."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:107
+msgid "The members of other roles and the users without a role lose the journal entries, journal items, payments, bank statements and analytic items of the journal, and the invoice analysis. The reports then show only the journals a user may use. On the accounting dashboard, the card of a journal they may not use shows *Limited to other roles* instead of its figures. A new entry or payment proposes an allowed journal, and the payment registration offers only allowed journals."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:113
+msgid "The journals the companies use for exchange differences and cash basis taxes cannot be limited to roles."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:119
+msgid "Points of sale"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:121
+msgid "Open the point of sale in :menuselection:`Point of Sale --> Configuration --> Point of Sales`, and fill in the :guilabel:`Allowed Roles` setting (also available in :menuselection:`Point of Sale --> Configuration --> Settings`, in the :guilabel:`Access` section, for the selected point of sale):"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:125
+msgid "*With roles, only their members may open this point of sale and see its documents; members of other roles and users without a role lose them, and reports then show only the points of sale a user may use. With the employee login (Point of Sale HR), the restriction applies to the user, not to the employee.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:130
+msgid "The users who may not use it lose its sessions, orders, payments and the order analysis, and opening a session is refused: *You cannot open a session of …: this point of sale is limited to certain roles.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:134
+msgid "A point of sale posts to journals. If one of them is limited to roles, the cashiers need a role allowed on that journal too, otherwise *the point of sale posts to a journal limited to certain roles* and the session does not open. The forms warn about it:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:138
+msgid "on the point of sale: *This point of sale posts to journals limited to roles: … A cashier needs a role allowed on each of them, else the session does not open for him.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:140
+msgid "on the journal: *Points of sale post to this journal: … Their cashiers need a role allowed here, else their sessions do not open.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:146
+msgid "Projects"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:148
+msgid "Open the project (:menuselection:`Project --> Configuration --> Projects`), and fill in the :guilabel:`Allowed Roles` tab."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:151
+msgid "The users who may not use the project lose its tasks, milestones, project updates and timesheets, and the analyses built on them. The privacy setting of the project still applies on top. The project stays readable, without its figures and its customer link, and only its allowed users may change, duplicate, archive, delete or share it (*You cannot change, duplicate or delete the project …*). A copy of the project keeps the list."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:157
+msgid "The sales orders, purchase orders, manufacturing orders and products naming the project are not restricted: a salesperson who may not use the project still confirms an order creating a task in it, but does not see the task."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:162
+msgid "Known limits, as the tab states: the ratings of its tasks stay visible in the ratings list; a user assigned to an activity of a hidden task still sees its summary; the totals stored on a parent task in an open project include the hours of its hidden sub-tasks; the status of the last update can still be found by searching on it."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:170
+msgid "Warehouses"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:172
+msgid "Open the warehouse in :menuselection:`Inventory --> Configuration --> Warehouse Management --> Warehouses`, and fill in :guilabel:`Allowed Roles` above the tabs."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:175
+msgid "The users who may not use the warehouse lose its transfers, stock moves, stock, scraps, replenishment rules and manufacturing orders; product quantities and inventory reports show only the warehouses they may use. The warehouse, its locations, operation types and routes stay readable."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:180
+msgid "The sales orders (also those with one line delivered from the warehouse), purchase orders and point of sale sessions and orders that use the warehouse are linked documents: the others read them and leave messages on them, but only the listed roles create, change, confirm, cancel or delete them."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:187
+msgid "Example: a warehouse for its storekeepers only"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:189
+msgid "The `North` warehouse is run by its own storekeepers. The other warehouse users must not see or move its stock, and the salespeople must not sell from it."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:192
+msgid "Create the role `Storekeeper North`, with the group `Inventory / User` (as a child of `Employee`, for example). Add the storekeepers of the North warehouse as members."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:194
+msgid "Check that every user who must keep working with the warehouse (its storekeepers, the inventory manager, an accountant who posts its valuation) has a role, and that this role or one of its parents goes on the list."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:197
+msgid "Open the `North` warehouse, add `Storekeeper North` to :guilabel:`Allowed Roles`, and read the :guilabel:`Effect` line and the table of documents."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:200
+msgid "Then, for a salesperson whose roles are not on the list:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:202
+msgid "They still see and open the sales orders delivered from `North`, and can leave messages, notes and activities on them."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:204
+msgid "They cannot create, change, confirm, cancel, copy or delete such an order, nor its lines: the refusal names the warehouse and tells them to choose another one, for example *You cannot create Sales Order for North: it is limited to certain roles. Choose another Warehouse on the document, or ask your administrator for such a role.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:208
+msgid "On a new quotation, `North` is no longer proposed: a salesperson whose own default warehouse is `North` must choose another one."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:210
+msgid "The stock of `North` leaves the product quantities they see, and its deliveries leave their inventory lists."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:212
+msgid "A salesperson without invoicing rights cannot invoice an order of `North`, and gets no message about it. The users who post, cancel or delete down payment invoices of its orders need the warehouse."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:216
+msgid "A buyer whose roles are not on the list reads the purchase orders of `North` the same way, but cannot create or change them."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:220
+msgid "A transfer between two warehouses belongs to both, unless it goes through a transit location."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:225
+msgid "Sales teams"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:227
+msgid "Open the team in :menuselection:`Sales --> Configuration --> Sales Teams`, and fill in the :guilabel:`Allowed Roles` tab."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:230
+msgid "The users who may not use the team lose its leads and opportunities, sales orders and their lines, and the sales and activity analyses; the reports show only the teams they may use. The team stays readable, and its card shows no figure to them."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:234
+msgid "The invoices of the team stay readable for the accountants, but only the listed roles post, change, credit or delete them."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:236
+msgid "A member of the team who may not use it gets another team, or none, on their new documents."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:237
+msgid "A user who may not use the team cannot delete it, nor give a lead, an order or an invoice to one of its salespersons."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:241
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:129
+msgid ":doc:`roles_and_users`"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:3
+msgid "Roles and members"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:5
+msgid "This page explains how to create a role, which groups its members get, how parent roles work, and how to give roles to users. Only users with the *Administration* access right set to :guilabel:`Settings` can do this."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:12
+msgid "Create a role"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:14
+msgid "Go to :menuselection:`Settings --> Users & Companies --> Roles` and click :guilabel:`New`. Fill in:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:17
+msgid ":guilabel:`Name`: the name of the job, for example `Salesperson`. Users see it in the error messages of the restrictions."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:19
+msgid ":guilabel:`Parent Role`: a role this one builds on (see :ref:`access-roles/parents`)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:20
+msgid ":guilabel:`Default for New Users`: give this role to the internal users created without a role (see :ref:`access-roles/default-role`)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:22
+msgid ":guilabel:`Description`: an internal note."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:24
+msgid "The smart buttons at the top show the :guilabel:`Members` of the role (click it to open them), and the number of :guilabel:`Restrictions` in effect: the menu, model, field, button, action and login lines of the role, and those it inherits from its parent roles."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:28
+msgid "The form holds one tab per kind of setting:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:30
+msgid ":guilabel:`Groups`: the groups the members get (below);"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:31
+msgid ":guilabel:`Menus`, :guilabel:`Buttons` and :guilabel:`Actions`: see :doc:`menus_buttons_actions`;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:33
+msgid ":guilabel:`Models`: see :doc:`models_and_records`;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:34
+msgid ":guilabel:`Fields`: see :doc:`fields`;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:35
+msgid ":guilabel:`Login`: see :doc:`login_rules`;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:36
+msgid ":guilabel:`Resources`: the restricted records whose list holds this role (read only, see :doc:`restricted_records`);"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:38
+msgid ":guilabel:`Members`: the users who have the role."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:53
+msgid "Groups of the role"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:55
+msgid "The :guilabel:`Groups` tab says: *Members get exactly these groups, plus groups the system grants automatically.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:58
+msgid ":guilabel:`Groups`: the access groups of the role, for example `Sales / User: Own Documents Only`. The groups they imply are given too."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:60
+msgid ":guilabel:`Excluded Groups`: groups inherited from the parent role that this role removes."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:61
+msgid ":guilabel:`Inherited groups` (with a parent role, read only): the effective groups of the parent role that this role keeps."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:63
+msgid ":guilabel:`Effective Groups` (read only): what the role gives in the end."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:65
+msgid "When the effective groups include *Administration* set to :guilabel:`Settings`, the tab shows the warning *Members of this role are administrators: the restrictions of this role do not apply to them.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:69
+msgid "When the role is saved, it is checked that:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:71
+msgid "the role grants at most one user type (for example, not both internal user and portal);"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:72
+msgid "a role with members grants the :guilabel:`Internal User` group, directly or through another group (most application groups imply it);"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:74
+msgid "only internal users are members: portal and public users cannot have a role;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:75
+msgid "a role is not its own parent, directly or through other roles."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:80
+msgid "Give roles to users"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:82
+msgid "Give a role from either side:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:84
+msgid "on the role, in the :guilabel:`Members` tab: add the users. The tab says *Changes apply to all members when saved*;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:86
+msgid "on the user, in :menuselection:`Settings --> Users & Companies --> Users`: open the user, and in the :guilabel:`Access Rights` tab fill in :guilabel:`Access Roles`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:89
+msgid "Once a user has an active role, their groups are those of their roles:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:91
+msgid "the groups of all their roles are added together, with the groups these imply;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:92
+msgid "the groups the system grants automatically are kept (see :ref:`access-roles/automatic-groups`);"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:93
+msgid "the groups that follow the user's own settings stay as they are: the multi-company group, which follows the :guilabel:`Allowed Companies` of the user, and the group that follows how the user handles their notifications."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:97
+msgid "The :guilabel:`Access Rights` tab of the user then shows *Groups are managed by the roles of this user.*, and the group fields of the tab are read only. Changing the groups of such a user in another way (an import, the user list, the users of a group form) is refused with the message *The groups of these users are managed by their access roles, change the roles instead*. To give a user another group, change their roles, or the groups of the role."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:103
+msgid "Changing a role (its groups, its parent, its members, archiving it) applies to all its members, and to the members of its child roles, when it is saved."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:107
+msgid "The roles cannot remove *Administration* set to :guilabel:`Settings` from the administrator who changes them, nor from the last active administrator: the change is refused."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:109
+msgid "When the last role of a user is removed, or all their roles are archived, the user keeps the groups they have at that moment. Their groups can then be changed by hand again."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:111
+msgid "A user with the *Administration* access right set to :guilabel:`Access Rights` but not to :guilabel:`Settings` cannot give roles."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:117
+msgid "Automatic groups"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:119
+msgid "Some features grant a group to a user as part of their work, for example when the user becomes the time off approver of an employee. For a user with a role, such a group is recorded in the :guilabel:`Automatic groups` field of the user form (read only): *Groups granted by the system for this user's work (not by a role).*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:124
+msgid "The automatic groups are kept when the groups of the roles are applied again. When the system removes such a group, it leaves the list. Removing an automatic group by hand is refused like any other manual group change. When a user gets their first role, or loses their last one, the list is emptied."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:132
+msgid "Default role for new users"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:134
+msgid "Tick :guilabel:`Default for New Users` on a role to give it to new users:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:136
+msgid "*New internal users created without a role (a duplicated user too) get this role, and their groups come from the role: the groups of the user template and the groups ticked at creation are replaced. Not applied to portal users, administrators, users created by module data, or users turned internal later.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:141
+msgid "The groups of the :ref:`Default Access Rights <users/default-access-rights>` template, and the groups ticked on the form of the new user, are replaced by the groups of the role."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:143
+msgid "A default role must grant the :guilabel:`Internal User` group and must not grant *Administration* set to :guilabel:`Settings`; otherwise it cannot be saved as default."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:145
+msgid "When several active roles are default, a new user gets all of them. An archived default role is not given."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:147
+msgid "The users that existed before the role became default keep their roles."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:148
+msgid "A duplicated role is not a default role."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:150
+msgid "Use the :guilabel:`Default for New Users` filter of the role list to find the default roles."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:155
+msgid "Parent roles"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:157
+msgid "A role with a :guilabel:`Parent Role` inherits its groups and its restrictions. The form says: *Inherits groups and restrictions from the parent; lines below override the parent for the same menu, model or field.* A typical chain:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:161
+msgid "`Employee`: the basic groups every internal user needs, and the restrictions that apply to everybody;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:163
+msgid "`Salesperson`, child of `Employee`: adds `Sales / User: Own Documents Only`, hides the cost of products;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:165
+msgid "`Sales Manager`, child of `Salesperson`: adds `Sales / Administrator`, and lifts the hidden cost with a field line of mode :guilabel:`No Restriction`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:168
+msgid "On each tab of a child role, the :guilabel:`Inherited from the parent roles` list shows the lines of the parent roles that are still in effect for it, with the role they come from. A line of the child role on the same menu, model, field, button or action replaces the parent's line, and is ticked in the :guilabel:`Overrides parent` column. The rules are explained in :ref:`access-roles/combine`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:175
+msgid "A line replaces the parent's line **as a whole**. When a child role adds a line on a model that its parent already restricts, repeat the settings of the parent's line that must stay: the model line shows a warning listing the settings of the parent line that no longer apply."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:179
+msgid "The :guilabel:`Parent Role` grouping of the role list shows the roles under their parent."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:182
+msgid "Archive, duplicate and delete a role"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:184
+msgid "**Archive** a role that is no longer used (:icon:`fa-cog` :guilabel:`Actions` menu --> :guilabel:`Archive`). Its members lose its restrictions and the groups it gave them; a member for whom it was the only active role keeps the groups they have. Its child roles still inherit from it. A role on the list of a restricted record keeps that record restricted while it is archived, and is shown there with *(archived)*."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:189
+msgid "**Duplicate** a role to start a similar one: the copy gets all the lines, but no member, and is not a default role."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:191
+msgid "**Delete** a role only when nothing refers to it. A role that is on the list of a restricted record cannot be deleted: the message names the records. A role with child roles cannot be deleted either."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:196
+msgid ":doc:`../access_rights`"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:3
+msgid "Why can't they see it?"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:5
+msgid "When a user cannot see a menu, a record or a field, or a button refuses to work, the :guilabel:`Why Can't They See It?` tool tells which role, which line, or which group of the system is the reason. Only administrators can use it."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:12
+msgid "Explain the access of a user"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:14
+msgid "Go to :menuselection:`Settings --> Users & Companies --> Why Can't They See It?`, or open the user and click :icon:`fa-search` :guilabel:`Effective Access` in the :guilabel:`Access Rights` tab (this checks the user at once). Fill in:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:18
+msgid ":guilabel:`User`: the internal user to explain."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:19
+msgid ":guilabel:`Model` (optional): *Explain the access to this model: its operations, menus, fields, buttons and actions.* Without a model, the tool lists everything the roles of the user restrict."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:21
+msgid ":guilabel:`Record ID` (with a model, optional): *Explain the access to this record of the model.* The ID is the number at the end of the address of the record in the browser."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:23
+msgid ":guilabel:`Client Address` (optional): *The IP address the user signs in from; the network rules are judged for it.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:26
+msgid "Click :guilabel:`Check`. The tool *shows what the roles of the user restrict, the records limited to roles whose documents it may not use, and whether the groups or a record rule of the system are the reason instead.* A bold line sums up the findings, for example `2 denied, 1 filtered, 3 hidden`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:40
+msgid "Read the findings"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:42
+msgid "Each line of the list is a finding:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:44
+msgid ":guilabel:`Area`: :guilabel:`User`, :guilabel:`Login`, :guilabel:`Model`, :guilabel:`Record`, :guilabel:`Resource`, :guilabel:`Menu`, :guilabel:`Field`, :guilabel:`Button`, :guilabel:`Switch` or :guilabel:`Action`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:47
+msgid ":guilabel:`Verdict`:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:49
+msgid ":guilabel:`Denied`, :guilabel:`Filtered`, :guilabel:`Hidden` (in red): the user loses something;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:51
+msgid ":guilabel:`Read-only`, :guilabel:`Problem` (in orange): the user sees but cannot change, or a line does not work as intended;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:53
+msgid ":guilabel:`Lifted`, :guilabel:`Allowed`, :guilabel:`Info` (in grey): a parent line lifted by :guilabel:`No Restriction`, an access that passes, or a remark."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:56
+msgid ":guilabel:`Subject` and :guilabel:`Note`: what the finding is about, and the details."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:57
+msgid ":guilabel:`Core`: *The reason is the groups or the record rules of the system, not a role.* For such a finding, change the groups of the role, not its lines."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:59
+msgid ":guilabel:`Role`: the role of the user the restriction comes through. The optional :guilabel:`Line Of` column shows the role that owns the line: the role itself, or one of its parents."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:63
+msgid "Click :icon:`fa-external-link` :guilabel:`Open Role` to open the role and correct the line, or :icon:`fa-external-link` :guilabel:`Open Resource` to open the restricted record (a journal, a warehouse...) behind a :guilabel:`Resource` finding."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:68
+msgid "Not covered, as the tool states: *conditions of a view (invisible, read-only), buttons hidden by the state of the record, the company selected in the company switcher (the record is checked with all companies of the user), the AI assistant and the MCP gateway. A network rule is judged only for the address typed here. Messages, activities and attachments have their own access check: the tool says when it refuses the record, not why.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:77
+msgid "Messages the users see"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:79
+msgid "The refusals caused by a role name the role, so that the user can tell the administrator. The most common are:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:86
+msgid "Message (beginning)"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:87
+msgid "Cause"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:88
+msgid "*This operation is restricted by the role(s): …* (at the end of an access error)"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:89
+msgid "A denied operation or a record filter of a model line."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:90
+msgid "*You cannot export records of …* / *You cannot use the chatter of …*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:91
+msgid "A switched-off feature of a model line."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:92
+msgid "*You cannot search, sort or group by the field …*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:93
+msgid "A hidden field."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:94
+msgid "*You cannot change the field … of …*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:95
+msgid "A read-only field."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:96
+msgid "*You cannot use the button … of …* / *You cannot use the action …*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:97
+msgid "A button or action line."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:98
+msgid "*Your role … does not allow access from this network.* / *… at this time.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:99
+msgid "A login rule."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:100
+msgid "*You cannot create … for …: it is limited to certain roles.* / *You cannot change …: it belongs to …, which is limited to certain roles.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:102
+msgid "A restricted record (journal, point of sale, project, warehouse, sales team)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:103
+msgid "*The groups of these users are managed by their access roles, change the roles instead: …*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:104
+msgid "A manual change of the groups of a user who has a role."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:109
+msgid "Test a change"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:111
+msgid "The restrictions apply as soon as the role is saved, to all its members and the members of its child roles. After a change:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:114
+msgid "Read the warnings of the lines you added (the :icon:`fa-exclamation-triangle` icon) and the :guilabel:`Effect` line of a restricted record."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:116
+msgid "Run :guilabel:`Why Can't They See It?` for one member of each role concerned, with the model you changed, and check that the findings match what you intended."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:118
+msgid "Sign in as a test user who has the same roles as a real member (administrators are never restricted, so do not test with an administrator account), and go through the daily work: open the menus, create, change and delete a document, print, export."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:121
+msgid "Check what the role lines do not cover: printed documents and e-mails for hidden fields, the menus that open a forbidden action, the buttons of a hidden-only action."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:123
+msgid "For a restricted record, check a user **without** any role too: such users lose its documents."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:124
+msgid "For a login rule, sign in from inside and from outside the allowed network, and check the address the server sees (see :ref:`access-roles/seen-address`)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:128
+msgid ":doc:`../access_roles`"
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:3

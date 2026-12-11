@@ -461,11 +461,24 @@ Chatter position
 ----------------
 
 Each user can choose where the chatter is displayed on form views. In
-:menuselection:`Preferences`, set :guilabel:`Chatter Position` to :guilabel:`Side` (next to the
-form) or :guilabel:`Bottom` (under the form).
+:menuselection:`Preferences`, set :guilabel:`Chatter Placement` to one of the following values:
+
+- :guilabel:`Automatic` (default): next to the form on wide screens, under it otherwise.
+- :guilabel:`Side`: always next to the form.
+- :guilabel:`Bottom`: always under the form.
+
+Reload the page after you save the preferences. On a phone, the chatter is always under the
+form.
+
+You can also move the chatter while you work. In the chatter bar of a form, click the
+:icon:`oi-panel-right` button at the end of the bar (its tooltip says *Move the chatter to the
+bottom* or *Move the chatter to the side*). The chatter moves at once, without reloading the page,
+and your choice is saved in your preferences as :guilabel:`Side` or :guilabel:`Bottom`. The button
+is not displayed on a phone, nor in a dialog.
 
 .. note::
-   Requires the *MuK Chatter* (``muk_web_chatter``) module.
+   If a record has an attachment preview, the preview keeps the side on wide screens when the
+   chatter is at the bottom.
 
 Email delivery tracking
 -----------------------

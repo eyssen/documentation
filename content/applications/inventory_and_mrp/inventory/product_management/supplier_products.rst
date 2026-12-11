@@ -269,10 +269,14 @@ Every line of a quotation or sales order shows the expected cost of its product 
 line leaves, so a salesperson sees at once whether a price or a discount is still above the cost.
 All internal users see these figures.
 
-In the :guilabel:`Order Lines` tab, three columns are available from the optional columns menu:
+In the :guilabel:`Order Lines` tab, four columns are available from the optional columns menu:
 
 - :guilabel:`Expected Cost`: the expected cost of one unit, in the currency of the order and in the
   unit of measure of the line. Shown by default.
+- :guilabel:`Expected Cost (Gross)`: the current expected purchase cost of one unit of the product
+  including the purchase taxes, in the currency of your company. Hidden by default: tick it in the
+  optional columns menu to show it. It follows the vendor price, so it can differ from the
+  :guilabel:`Expected Cost` of the line, which is saved. It is not used in the margin.
 - :guilabel:`Expected Margin (%)`: the margin as a percentage of the untaxed subtotal of the line.
   Shown by default, in red when it is negative, and empty when the subtotal is 0.
 - :guilabel:`Expected Margin`: the margin as an amount in the currency of the order, in red when it

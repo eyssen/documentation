@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 12:36+0000\n"
+"POT-Creation-Date: 2026-12-11 11:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2755,7 +2755,7 @@ msgstr ""
 #: ../../content/applications/productivity/ai/competitor_prices.rst:38
 #: ../../content/applications/productivity/ai/configuration.rst:26
 #: ../../content/applications/productivity/ai/configuration.rst:41
-#: ../../content/applications/productivity/ai/configuration.rst:159
+#: ../../content/applications/productivity/ai/configuration.rst:167
 msgid "Setting"
 msgstr ""
 
@@ -2763,7 +2763,7 @@ msgstr ""
 #: ../../content/applications/productivity/ai/competitor_prices.rst:136
 #: ../../content/applications/productivity/ai/configuration.rst:26
 #: ../../content/applications/productivity/ai/configuration.rst:41
-#: ../../content/applications/productivity/ai/configuration.rst:159
+#: ../../content/applications/productivity/ai/configuration.rst:167
 msgid "Meaning"
 msgstr ""
 
@@ -3029,7 +3029,6 @@ msgid ":guilabel:`Ai Max Daily Calls`"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/configuration.rst:46
-#: ../../content/applications/productivity/ai/configuration.rst:52
 msgid "0 = unlimited."
 msgstr ""
 
@@ -3045,497 +3044,501 @@ msgstr ""
 msgid ":guilabel:`Ai Max Conversations Per Day`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:54
+#: ../../content/applications/productivity/ai/configuration.rst:52
+msgid "New conversations one user may start in a day, in all their companies together; 0 = unlimited. Archived conversations and the sub-tasks that the AI hands to an agent count too; a deleted conversation does not. Past the limit, the AI answers *Daily AI conversation limit reached*; a conversation that is already started can always be continued."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/configuration.rst:62
 msgid ":guilabel:`Ai Max Successive Calls`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:54
+#: ../../content/applications/productivity/ai/configuration.rst:62
 msgid "Bound on chained model turns (default 10)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:57
+#: ../../content/applications/productivity/ai/configuration.rst:65
 msgid ":guilabel:`Ai Max Tool Calls`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:57
+#: ../../content/applications/productivity/ai/configuration.rst:65
 msgid "Bound on tool invocations per turn loop (default 10)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:60
+#: ../../content/applications/productivity/ai/configuration.rst:68
 msgid ":guilabel:`Ai Write Mode`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:60
+#: ../../content/applications/productivity/ai/configuration.rst:68
 msgid "**Interactive chat only** — auto / confirm / hybrid. Agent runs use each task's own :guilabel:`Write Mode` instead (default confirm). See :doc:`using_the_assistant` and :ref:`ai/agents/task-write-mode`."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:67
+#: ../../content/applications/productivity/ai/configuration.rst:75
 msgid ":guilabel:`Users may switch a conversation to apply changes directly`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:67
+#: ../../content/applications/productivity/ai/configuration.rst:75
 msgid "Offers :guilabel:`Apply without asking` in the panel, so a user can skip the confirmation step for one conversation. Access rules still apply."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:72
+#: ../../content/applications/productivity/ai/configuration.rst:80
 msgid ":guilabel:`Chat write-proposal lifetime (minutes)`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:72
+#: ../../content/applications/productivity/ai/configuration.rst:80
 msgid "Minutes until a chat proposal expires; 0 = never."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:75
+#: ../../content/applications/productivity/ai/configuration.rst:83
 msgid ":guilabel:`Agent write-proposal lifetime (minutes)`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:75
+#: ../../content/applications/productivity/ai/configuration.rst:83
 msgid "Minutes until an agent proposal expires (default 1440); 0 = never."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:80
+#: ../../content/applications/productivity/ai/configuration.rst:88
 msgid "Logging"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:82
+#: ../../content/applications/productivity/ai/configuration.rst:90
 msgid ":guilabel:`Ai Log Level` — *Metadata only* (default, recommended) or *Full payload* (stores message/tool content; high sensitivity)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:84
+#: ../../content/applications/productivity/ai/configuration.rst:92
 msgid ":guilabel:`Run Step Retention (Days)` — purge horizon for ``ai.agent.run.step`` journal rows (default 90; 0 disables). Does **not** auto-purge ``ai.log`` or run headers."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:89
+#: ../../content/applications/productivity/ai/configuration.rst:97
 msgid "Model"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:91
+#: ../../content/applications/productivity/ai/configuration.rst:99
 msgid ":guilabel:`AI Model` — the model used by the interactive assistant. Its provider is used automatically."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:94
+#: ../../content/applications/productivity/ai/configuration.rst:102
 msgid ":guilabel:`Embedding Model` — turns text into vectors, to pick the skills a message needs, to recall memories and to search knowledge sources. Empty: the :guilabel:`AI Model` is used, when it can create embeddings (the ``eyssen/auto`` model of the eYssen AI Gate can). Otherwise there are no embeddings, and skills and memories match on words only; choose an embedding model then (recommended: the eYssen AI Gate). Nothing is picked automatically. A line under the field states what is in use and who bills it. :guilabel:`Embedding Dimensions` (0 is the model's own size), :guilabel:`Texts per Embedding Request` and :guilabel:`Embedding Requests per Minute` tune the indexing."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:104
+#: ../../content/applications/productivity/ai/configuration.rst:112
 msgid ":guilabel:`Image Model` — empty means the :guilabel:`AI Model`, when it can make images. If not, image generation is unavailable and the image buttons are hidden. A line under the field says what makes the images and who bills them."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:107
+#: ../../content/applications/productivity/ai/configuration.rst:115
 msgid ":guilabel:`External image/video tools in the chat` — off by default. When on, the tools of the MCP servers flagged as an external image or video service are offered to the chat and the agents; they bill your own account at that service. The image buttons always use the :guilabel:`Image Model`."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:111
+#: ../../content/applications/productivity/ai/configuration.rst:119
 msgid ":guilabel:`Compact conversations longer than (characters)` (200000) and :guilabel:`Latest turns kept in full when compacting` (4) — when the history of a conversation grows past the size, the older part is summarised once, and the newest turns are never summarised."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:119
+#: ../../content/applications/productivity/ai/configuration.rst:127
 msgid "AI Search"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:121
+#: ../../content/applications/productivity/ai/configuration.rst:129
 msgid ":guilabel:`AI Search Model` — answers the AI search of the search bar (see :doc:`search_and_commands`). Empty: the :guilabel:`AI Model`. A fast, cheap model is enough."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:124
+#: ../../content/applications/productivity/ai/configuration.rst:132
 msgid ":guilabel:`AI Search Index` — the lists whose records are indexed (text and embedding) so that the search can pick the records closest to a request when more are on screen than the AI reads. It needs an embedding model; new and changed records are indexed in the background, and a line shows how many are indexed. The text of sensitive fields and of fields hidden by an AI access rule is not indexed."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:131
+#: ../../content/applications/productivity/ai/configuration.rst:139
 msgid "This setting covers the interactive assistant only. A per-agent completion cap is set on the agent itself (:doc:`agents`) and depends on the model record — see :ref:`ai/config/completion-caps`."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:136
+#: ../../content/applications/productivity/ai/configuration.rst:144
 #: ../../content/applications/productivity/ai/getting_started.rst:72
 msgid "Access policy defaults"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:138
+#: ../../content/applications/productivity/ai/configuration.rst:146
 msgid "Applied when no more specific ``ai.access.rule`` decides:"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:140
+#: ../../content/applications/productivity/ai/configuration.rst:148
 msgid "Default **read**: Allow"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:141
+#: ../../content/applications/productivity/ai/configuration.rst:149
 msgid "Default **create** / **write** / **delete**: Deny"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:143
+#: ../../content/applications/productivity/ai/configuration.rst:151
 msgid "See :doc:`access_policy` for rules and groups."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:146
+#: ../../content/applications/productivity/ai/configuration.rst:154
 msgid "Runtime introspection"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:148
+#: ../../content/applications/productivity/ai/configuration.rst:156
 msgid ":guilabel:`Publish Installed Modules` — whether environment facts may include the installed module list (still subject to the user's ``ir.module.module`` ACL). Denying makes the assistant more cautious, not magically more accurate. Version, edition, company and user facts remain."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:154
+#: ../../content/applications/productivity/ai/configuration.rst:162
 msgid "Web access and files"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:156
+#: ../../content/applications/productivity/ai/configuration.rst:164
 msgid "Requires the **Web access** capability to be enabled for tools to be offered."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:161
+#: ../../content/applications/productivity/ai/configuration.rst:169
 msgid ":guilabel:`Search Backend`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:161
+#: ../../content/applications/productivity/ai/configuration.rst:169
 msgid "``ai.web.provider`` used by ``web_search``. Empty = search off."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:164
+#: ../../content/applications/productivity/ai/configuration.rst:172
 msgid ":guilabel:`Fetch Backend`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:164
+#: ../../content/applications/productivity/ai/configuration.rst:172
 msgid "Provider for ``web_fetch``; empty falls back to built-in Direct fetch."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:167
+#: ../../content/applications/productivity/ai/configuration.rst:175
 msgid ":guilabel:`Allowed Domains`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:167
+#: ../../content/applications/productivity/ai/configuration.rst:175
 msgid "Comma-separated allow-list; empty = any public host (SSRF protections still apply to private ranges)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:171
+#: ../../content/applications/productivity/ai/configuration.rst:179
 msgid ":guilabel:`Daily Limit`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:171
+#: ../../content/applications/productivity/ai/configuration.rst:179
 msgid "Max web calls per user per company; 0 = unlimited."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:174
+#: ../../content/applications/productivity/ai/configuration.rst:182
 msgid ":guilabel:`Max Page Text`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:174
+#: ../../content/applications/productivity/ai/configuration.rst:182
 msgid "Characters retained from a fetched page."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:176
+#: ../../content/applications/productivity/ai/configuration.rst:184
 msgid ":guilabel:`Max Query Length`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:176
+#: ../../content/applications/productivity/ai/configuration.rst:184
 msgid "Cap on search query size."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:178
+#: ../../content/applications/productivity/ai/configuration.rst:186
 msgid ":guilabel:`Allowed Image Types`, :guilabel:`Allowed Document Types`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:178
+#: ../../content/applications/productivity/ai/configuration.rst:186
 msgid "MIME allow-lists for ingest."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:182
+#: ../../content/applications/productivity/ai/configuration.rst:190
 msgid ":guilabel:`Max File Size`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:182
+#: ../../content/applications/productivity/ai/configuration.rst:190
 msgid "Bytes (default 10 MiB)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:185
+#: ../../content/applications/productivity/ai/configuration.rst:193
 msgid "By default the documents accepted are PDF, text, XML (UBL and CII e-invoices) and Office files. In a conversation, the documents of the current message are read first within the budget of original documents per request, and the history gets what is left."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:191
+#: ../../content/applications/productivity/ai/configuration.rst:199
 msgid "System parameters and scheduled actions"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:193
+#: ../../content/applications/productivity/ai/configuration.rst:201
 msgid "A few platform switches have no field on the Settings page. They live in the Technical menus, which require :doc:`developer mode <../../general/developer_mode>`."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:198
+#: ../../content/applications/productivity/ai/configuration.rst:206
 #: ../../content/applications/productivity/ai/website/setup.rst:56
 msgid "System parameters"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:200
+#: ../../content/applications/productivity/ai/configuration.rst:208
 msgid ":menuselection:`Settings --> Technical --> Parameters --> System Parameters`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:202
+#: ../../content/applications/productivity/ai/configuration.rst:210
 msgid "``ai.triage_enabled`` — global off switch for stage-1 triage, covering both the inbound check and a task's :guilabel:`Triage On Dispatch` (default ``True``). Set it to ``False`` and every instruction is executed unassessed."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:205
+#: ../../content/applications/productivity/ai/configuration.rst:213
 msgid "``ai.waiting_approval_ttl_minutes`` — how long a run may sit waiting for a supervisor's answer before it is failed (default ``1440``; ``0`` means never expire by age)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:208
+#: ../../content/applications/productivity/ai/configuration.rst:216
 msgid "``ai.run_reaper_grace_seconds`` — how long past a task's own time limit the stuck-run reaper waits before it declares a run abandoned (default ``600``, i.e. 10 minutes). This is not a kill switch: to stop reaping altogether, deactivate the scheduled action instead."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:214
+#: ../../content/applications/productivity/ai/configuration.rst:222
 msgid "Scheduled actions"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:216
+#: ../../content/applications/productivity/ai/configuration.rst:224
 msgid ":menuselection:`Settings --> Technical --> Automation --> Scheduled Actions`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:218
+#: ../../content/applications/productivity/ai/configuration.rst:226
 msgid "The module ships seven scheduled actions, all active after install:"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:220
+#: ../../content/applications/productivity/ai/configuration.rst:228
 msgid "**AI: Expire user bans** (hourly) — lifts the temporary bans whose end time has passed."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:222
+#: ../../content/applications/productivity/ai/configuration.rst:230
 msgid "**AI: Expire pending writes** (every 15 minutes) — expires write proposals older than their configured lifetime. It first releases the proposals left behind by a run that has already finished, so a lifetime of ``0`` does not also disable that sweep."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:226
+#: ../../content/applications/productivity/ai/configuration.rst:234
 msgid "**AI: dispatch scheduled agent tasks** (every 5 minutes) — starts the agent tasks that are due. This is only how often the dispatcher itself wakes; each task's own interval decides its cadence, so the cron has to wake at least as often as the shortest interval configured on a task."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:230
+#: ../../content/applications/productivity/ai/configuration.rst:238
 msgid "**AI: drain inbound addressing requests** (every minute) — starts the runs queued when somebody addresses an agent through a Discuss message, a chatter mention, an activity or an assignment. It is deliberately more frequent than the dispatcher, because somebody is waiting for the reply."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:234
+#: ../../content/applications/productivity/ai/configuration.rst:242
 msgid "**AI: expire waiting-approval agent runs** (every 15 minutes) — fails the runs that have waited for a supervisor's answer longer than ``ai.waiting_approval_ttl_minutes``, and expires the proposals they were waiting on."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:238
+#: ../../content/applications/productivity/ai/configuration.rst:246
 msgid "**AI: reap stuck agent runs** (every 15 minutes) — closes runs whose worker died, and also frees runs parked for approval with nothing left to approve. Both jobs, their cadence and their batch limit are described in :ref:`ai/agents/reaper`."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:242
+#: ../../content/applications/productivity/ai/configuration.rst:250
 msgid "**AI: memory maintenance** (every 6 hours) — archives working memories past their expiry date, lets the salience of untouched entries decay, and flags high-salience personal entries as promotion candidates for an administrator."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:247
+#: ../../content/applications/productivity/ai/configuration.rst:255
 msgid "LLM providers and models"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:249
+#: ../../content/applications/productivity/ai/configuration.rst:257
 msgid ":menuselection:`AI --> Configuration --> Providers --> LLM Providers`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:251
+#: ../../content/applications/productivity/ai/configuration.rst:259
 msgid "Fields of interest:"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:253
+#: ../../content/applications/productivity/ai/configuration.rst:261
 msgid "Provider type and API key (system parameter storage)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:254
+#: ../../content/applications/productivity/ai/configuration.rst:262
 msgid ":guilabel:`Base Url` — only override when you understand the trust boundary (a writable base URL can be an SSRF risk if pointed at internal services)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:256
+#: ../../content/applications/productivity/ai/configuration.rst:264
 msgid ":guilabel:`Timeout`, :guilabel:`Max Retries`, :guilabel:`Call Deadline` — wall-clock budget for one provider call including retries."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:259
+#: ../../content/applications/productivity/ai/configuration.rst:267
 msgid ":menuselection:`AI --> Configuration --> Providers --> Models`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:261
+#: ../../content/applications/productivity/ai/configuration.rst:269
 msgid ":guilabel:`Model` — exact vendor id."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:262
+#: ../../content/applications/productivity/ai/configuration.rst:270
 msgid ":guilabel:`Context Window`, :guilabel:`Max Output Tokens`, tool and temperature support flags."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:264
+#: ../../content/applications/productivity/ai/configuration.rst:272
 msgid "Prompt / completion unit prices and price source (provider API, curated catalog, or manual — manual is not overwritten by refresh)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:270
+#: ../../content/applications/productivity/ai/configuration.rst:278
 msgid "Completion caps"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:272
+#: ../../content/applications/productivity/ai/configuration.rst:280
 msgid ":guilabel:`Max Output Tokens` on the model is what the assistant caps its completions at, and it is also the precondition for a per-agent cap. Only providers that publish a completion limit fill it in; ``0`` means *unknown*."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:276
+#: ../../content/applications/productivity/ai/configuration.rst:284
 msgid "An agent's own :guilabel:`Max Tokens (0 = no override)` (:doc:`agents`) reaches every provider — OpenAI, OpenRouter, xAI, Google Gemini and Anthropic — each under the parameter name its API expects. It is put on the wire **only** for a model that publishes a :guilabel:`Max Output Tokens` of its own. Point an agent at a model that still reads ``0`` and the agent's value is dropped: the model writes to its own limit, and nothing on the agent form says why. Fill in :guilabel:`Max Output Tokens` on the model if you want the per-agent cap to bite."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:284
+#: ../../content/applications/productivity/ai/configuration.rst:292
 msgid "``0`` on the agent — the default — means *no override*: the model's own output cap applies, exactly as for a turn with no agent at all. Set a positive value only where you deliberately want that agent to be terser or cheaper, and remember that on reasoning models the cap counts thinking tokens too, so a low value truncates answers."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:291
+#: ../../content/applications/productivity/ai/configuration.rst:299
 msgid "Anthropic is the exception, in the other direction: its API always requires the parameter. An Anthropic model whose :guilabel:`Max Output Tokens` is still ``0`` therefore falls back to a conservative built-in value of 1024 tokens, not to the model's real limit."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:297
+#: ../../content/applications/productivity/ai/configuration.rst:305
 msgid ":guilabel:`Max Output Tokens` on a catalogue row is often almost the whole :guilabel:`Context Window` (for example 450 000 of 500 000). Providers such as OpenRouter reject the call when *prompt + tools + max_tokens* exceeds the window, even if the prompt itself still fits. The platform therefore clamps the completion cap on every call to whatever still fits after an overestimate of the prompt. A small first turn still gets the published output limit; a large tool round gets a smaller leftover. This cannot help when the **prompt alone** already exceeds the window — split the work (see :ref:`ai/agents/work-items`)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:308
+#: ../../content/applications/productivity/ai/configuration.rst:316
 msgid "Upgrading from an earlier version changes how agents that are already configured behave."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:311
+#: ../../content/applications/productivity/ai/configuration.rst:319
 msgid "A cap an administrator had already typed on an agent used to reach Anthropic only. It now applies on every provider, so a low value that was inert on OpenAI, OpenRouter, xAI or Gemini starts truncating answers there."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:314
+#: ../../content/applications/productivity/ai/configuration.rst:322
 msgid "The upgrade resets the old shipped default of ``2048`` to ``0`` on every agent still carrying it, so that no database keeps a cap nobody chose. On an Anthropic model that publishes a cap of its own, that 2048 was genuinely in force: those agents may now write up to the model's full :guilabel:`Max Output Tokens` — more tokens, more cost and more time, and an answer long enough to exhaust the provider's :guilabel:`Call Deadline` fails with an error instead of stopping at 2048 tokens."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:322
+#: ../../content/applications/productivity/ai/configuration.rst:330
 msgid "Any other value you typed is kept. Re-enter a cap on every agent you meant to limit, including one you had deliberately set to 2048."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:328
+#: ../../content/applications/productivity/ai/configuration.rst:336
 msgid "Web providers"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:330
+#: ../../content/applications/productivity/ai/configuration.rst:338
 msgid ":menuselection:`AI --> Configuration --> Providers --> Web Providers`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:332
+#: ../../content/applications/productivity/ai/configuration.rst:340
 msgid "Configure search/fetch backends (factory rows may ship for common engines). Assign them in Settings as search/fetch backends. The supported types are:"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:335
+#: ../../content/applications/productivity/ai/configuration.rst:343
 msgid ":guilabel:`eYssen AI Gate`: searches the web with your eYssen AI API key; each search is charged to your eYssen AI balance and its cost is recorded in the AI log. Leave the :guilabel:`API Key` empty to use the key of the eYssen AI Gate provider. A record exists after installation and is only used once you choose it as the :guilabel:`Web Search Backend`. It searches only, it cannot read a page."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:340
+#: ../../content/applications/productivity/ai/configuration.rst:348
 msgid ":guilabel:`Tavily`, :guilabel:`Brave Search` and :guilabel:`Firecrawl`."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:341
+#: ../../content/applications/productivity/ai/configuration.rst:349
 msgid ":guilabel:`Perplexity (page reading)`: reads a page whose address is already known, and cannot search. It always reads the page live, and gets through many protections that stop the direct download. It is also offered to the competitor prices feature (see :doc:`competitor_prices`)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:345
+#: ../../content/applications/productivity/ai/configuration.rst:353
 msgid ":guilabel:`Direct (no API key, static HTML only)`: downloads the page itself."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:347
+#: ../../content/applications/productivity/ai/configuration.rst:355
 msgid "Each backend shows its :guilabel:`Capabilities`: whether it can search, can fetch a page, and renders JavaScript."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:351
+#: ../../content/applications/productivity/ai/configuration.rst:359
 msgid "MCP servers"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:353
+#: ../../content/applications/productivity/ai/configuration.rst:361
 msgid ":menuselection:`AI --> Configuration --> Providers --> MCP Servers`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:355
+#: ../../content/applications/productivity/ai/configuration.rst:363
 msgid "Model Context Protocol servers expose **external** tools to the assistant when the **MCP tools** capability is enabled. Factory MCP definitions may ship inactive or empty of secrets."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:359
+#: ../../content/applications/productivity/ai/configuration.rst:367
 msgid "Per server, typically configure:"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:361
+#: ../../content/applications/productivity/ai/configuration.rst:369
 msgid "the :guilabel:`Transport`: :guilabel:`HTTP (JSON-RPC)` or :guilabel:`SSE / Streamable HTTP` for a remote server (:guilabel:`Url` and an optional :guilabel:`Api Key`), or :guilabel:`Local process (stdio)` for a program started on the server (:guilabel:`Command`, :guilabel:`Args (JSON array)` and :guilabel:`Environment (JSON object)`, the same shape as the ``mcpServers`` entries of Claude Desktop);"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:366
+#: ../../content/applications/productivity/ai/configuration.rst:374
 msgid "authentication secrets (never commit them to docs or git);"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:367
+#: ../../content/applications/productivity/ai/configuration.rst:375
 msgid "which users/groups may use the server's tools;"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:368
+#: ../../content/applications/productivity/ai/configuration.rst:376
 msgid "enable/disable."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:371
+#: ../../content/applications/productivity/ai/configuration.rst:379
 msgid "The stdio transport starts a program inside the server's environment. On a shared server the hosting administrator can switch it off with the server option ``ai_mcp_allow_stdio``: a stdio server then cannot be saved and its calls fail with \"The stdio MCP transport is disabled on this server.\""
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:376
+#: ../../content/applications/productivity/ai/configuration.rst:384
 msgid "Every MCP call still re-checks capability and server audience. Treat MCP like installing untrusted plugins: least privilege, no production secrets in tool responses you do not need."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:381
+#: ../../content/applications/productivity/ai/configuration.rst:389
 msgid "Prompt layers"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:383
+#: ../../content/applications/productivity/ai/configuration.rst:391
 msgid ":menuselection:`AI --> Configuration --> Behavior --> Prompt Layers`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:385
+#: ../../content/applications/productivity/ai/configuration.rst:393
 msgid "Layered system prompts (core, global, module, …) shape behaviour. Core safety layers are not meant for casual editing. Global operational layers may be adjusted by AI administrators; migrations may refresh factory content only when still pristine."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:391
+#: ../../content/applications/productivity/ai/configuration.rst:399
 msgid "A layer's :guilabel:`Body` is **English only** and not translatable. These are the rails the model is steered by, not user-facing text: rails that switched language with the interface would leave the instructions in one language and the tool names in another. The assistant still answers in the language of the conversation — that is decided by the user's messages, never by this text."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:397
+#: ../../content/applications/productivity/ai/configuration.rst:405
 msgid "On a database upgraded from an earlier version, each layer keeps its English body and any translated bodies are discarded. Re-check every global and per-module layer whose body you had edited in a translated interface."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:402
+#: ../../content/applications/productivity/ai/configuration.rst:410
 msgid "Blocked patterns"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:404
+#: ../../content/applications/productivity/ai/configuration.rst:412
 msgid ":menuselection:`AI --> Configuration --> Security --> Blocked Patterns`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:406
+#: ../../content/applications/productivity/ai/configuration.rst:414
 msgid "Regex (or pattern) rules on input/output that raise violations when matched (e.g. classic \"ignore previous instructions\" probes). Extend carefully — over-broad patterns create false positives and strike noise."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:411
+#: ../../content/applications/productivity/ai/configuration.rst:419
 msgid "Allowed actions"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:413
+#: ../../content/applications/productivity/ai/configuration.rst:421
 msgid ":menuselection:`AI --> Configuration --> Security --> Allowed Actions`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:415
+#: ../../content/applications/productivity/ai/configuration.rst:423
 msgid "Allow-list of business methods the **Action** capability may invoke via ``call_action`` (e.g. mark activity done). Methods not listed cannot be called through AI even if Write is on. Prefer allow-listed actions over raw field writes for lifecycle transitions."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:421
+#: ../../content/applications/productivity/ai/configuration.rst:429
 msgid "Customizations ledger"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:423
+#: ../../content/applications/productivity/ai/configuration.rst:431
 msgid ":menuselection:`AI --> Configuration --> Customizations`"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:425
+#: ../../content/applications/productivity/ai/configuration.rst:433
 msgid "When **Customize UI & schema** is used, changes are tracked in a ledger with import/export for recovery. Primary UX is still chat tools for admins; the ledger is the admin recovery path."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:430
+#: ../../content/applications/productivity/ai/configuration.rst:438
 msgid "Setup plans"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:432
+#: ../../content/applications/productivity/ai/configuration.rst:440
 msgid ":menuselection:`AI --> Configuration --> Setup Plans` (Settings users)"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/configuration.rst:434
+#: ../../content/applications/productivity/ai/configuration.rst:442
 msgid "Plans proposed by the guided setup flow for module installation / configuration steps that require explicit confirmation."
 msgstr ""
 
@@ -4184,7 +4187,7 @@ msgstr ""
 #: ../../content/applications/productivity/ai/mcp_server.rst:176
 #: ../../content/applications/productivity/ai/phone_host.rst:197
 #: ../../content/applications/productivity/ai/voice.rst:119
-#: ../../content/applications/productivity/ai/website/editor.rst:66
+#: ../../content/applications/productivity/ai/website/editor.rst:129
 msgid "Limits"
 msgstr ""
 
@@ -4372,7 +4375,11 @@ msgstr ""
 msgid "The live chat also keeps the requests of its service user under 60 per minute; the system parameter ``ai_livechat.rate_limit_rpm`` changes this."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/livechat.rst:175
+#: ../../content/applications/productivity/ai/livechat.rst:174
+msgid "The sessions of the visitors do not count in the general :guilabel:`Ai Max Conversations Per Day` limit of the AI settings: only the live chat limits above hold them."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/livechat.rst:178
 msgid "See :doc:`access_policy` for how access groups and rules work in general, and :doc:`website` for the website builder assistant."
 msgstr ""
 
@@ -4617,7 +4624,7 @@ msgid "On the provider form:"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/models_and_providers.rst:54
-msgid "The block at the top shows the live status of the key: under :guilabel:`This API key`, what it has :guilabel:`Spent`, its :guilabel:`Limit` (or :guilabel:`No limit`) and what is :guilabel:`Available`; under :guilabel:`Account`, the :guilabel:`Balance` and the date it is :guilabel:`Valid until`. The :guilabel:`Refresh` button reloads it and :guilabel:`Top up / Buy` opens the page where the balance is bought. The key itself is never sent to the browser."
+msgid "The block at the top shows the live status of the key: under :guilabel:`This API key`, what it has :guilabel:`Spent`, its :guilabel:`Limit` (or :guilabel:`No limit`) and what is :guilabel:`Available`; under :guilabel:`Your account`, the :guilabel:`Balance` and the date it is :guilabel:`Valid until`. The :guilabel:`Refresh` button reloads it and :guilabel:`Top up / Buy` opens the page where the balance is bought. The key itself is never sent to the browser."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/models_and_providers.rst:60
@@ -5069,82 +5076,86 @@ msgid "When the assistant wants to create, update or delete something and confir
 msgstr ""
 
 #: ../../content/applications/productivity/ai/panel.rst:60
+msgid "If the database refuses the change when you confirm it (for example a number that is too large for its field, a duplicate, a missing required value or a broken link), the panel says *The database refused this change, so nothing was changed.* The proposal stays pending, and nothing of it is applied."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/panel.rst:65
 msgid "The :guilabel:`Records created or updated` button lists the records the assistant touched in this conversation, with links."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/panel.rst:64
+#: ../../content/applications/productivity/ai/panel.rst:69
 msgid "What the assistant can show"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/panel.rst:66
+#: ../../content/applications/productivity/ai/panel.rst:71
 msgid "Record cards: for a list of records (up to 20) it shows compact clickable cards with the name and a few key fields instead of a long text list."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/panel.rst:68
+#: ../../content/applications/productivity/ai/panel.rst:73
 msgid "Pictures: ask for an image and, if an image model is configured, the result appears under the answer and is stored with the conversation."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/panel.rst:70
+#: ../../content/applications/productivity/ai/panel.rst:75
 msgid "Navigation: it can open the list, pivot or graph you ask for, with the filters, grouping and measures it understood, and it can change the search of the view you are looking at (add or remove filters, grouping, ordering)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/panel.rst:73
+#: ../../content/applications/productivity/ai/panel.rst:78
 msgid "Dates: \"last quarter\" or \"three working days from now\" are computed with your time zone and company calendar instead of being guessed."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/panel.rst:75
+#: ../../content/applications/productivity/ai/panel.rst:80
 msgid "Menus: it can tell you where in the menu tree a feature lives, limited to the menus you can see."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/panel.rst:79
+#: ../../content/applications/productivity/ai/panel.rst:84
 msgid "Files"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/panel.rst:81
+#: ../../content/applications/productivity/ai/panel.rst:86
 msgid "Use :guilabel:`Attach files` to add images and documents to your message. The assistant can read the text of a PDF or office document you are allowed to read, and look at pictures. Open :guilabel:`Conversation files` to see everything attached to the conversation. Allowed types and the maximum size are set in the AI settings."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/panel.rst:88
+#: ../../content/applications/productivity/ai/panel.rst:93
 msgid "Long answers and closing the panel"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/panel.rst:90
+#: ../../content/applications/productivity/ai/panel.rst:95
 msgid "Your message is saved before the model starts to work, and the answer is kept with the conversation. You can therefore close the panel, open another conversation or even lose the connection while a long answer is being prepared: when you come back, the question and the answer are there, and each answer returns to its own conversation. Only one answer is prepared at a time in a conversation, and each user can have at most two running at once (system parameter ``ai.max_parallel_turns``); a message that is refused is given back to you in the message box. If the server stops during an answer, the answer is closed with a note that it failed."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/panel.rst:100
+#: ../../content/applications/productivity/ai/panel.rst:105
 msgid "The panel does not poll the server. Conversations, answers, pending changes and change proposals are pushed to every open tab, so a message written by another tab or by an agent appears at once. If the pushes stop arriving, the panel says that live updates are unavailable and offers a :guilabel:`Refresh` button. Under every answer, the panel shows which provider and model produced it."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/panel.rst:106
+#: ../../content/applications/productivity/ai/panel.rst:111
 msgid "When a conversation reaches the maximum number of steps of a turn, the assistant makes one last call in which it says what it has completed and what is left, rather than stopping with an error. A very long conversation is summarised (see :guilabel:`Compact conversations longer than (characters)` in :doc:`configuration`), and the newest turns stay in full."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/panel.rst:112
+#: ../../content/applications/productivity/ai/panel.rst:117
 msgid "If the AI cannot answer because of the provider (a sign-in, credit, key or quota failure), a red banner, :guilabel:`The AI cannot answer`, names the exact fix to make. :guilabel:`Check again` repeats the check without sending any question to the model. The same banner appears in the AI tab of the website editor, and a website import stops with that message."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/panel.rst:119
+#: ../../content/applications/productivity/ai/panel.rst:124
 msgid "When something goes wrong"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/panel.rst:121
+#: ../../content/applications/productivity/ai/panel.rst:126
 msgid "If a tool the assistant calls fails, the assistant is told why, so that it can correct itself: when it used a field that does not exist, for example, it sees the message of the error and tries again with a valid one. The message is shortened to its first lines and never contains technical details such as SQL statements, tracebacks or server paths. The exception is a refusal by the access rules: in general the assistant only learns that access was denied, not why, so that it cannot be used to find out which records or fields exist. Changes made by the failed tool are rolled back."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/panel.rst:130
+#: ../../content/applications/productivity/ai/panel.rst:135
 msgid "The assistant answers in plain words and in the language of your message. It uses the labels you see in your interface and does not name its internal tools, not even when it explains what it cannot do."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/panel.rst:135
+#: ../../content/applications/productivity/ai/panel.rst:140
 msgid "Delegating to specialist agents"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/panel.rst:137
+#: ../../content/applications/productivity/ai/panel.rst:142
 msgid "An agent can hand a sub-task to a specialist agent, and the everyday assistant can consult agents that an administrator made available to it (\"ask the accounting agent\"). The sub-task runs as you, in its own conversation, and the specialist can use only the capabilities that both agents and you have: delegation never widens rights. You see the sub-task in the panel with a :guilabel:`Back` link to return to the main conversation. Delegation goes at most two levels deep and cannot loop."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/panel.rst:145
+#: ../../content/applications/productivity/ai/panel.rst:150
 msgid "Administrators set this up on the agent form: :guilabel:`Can delegate to` lists the specialists an agent may use, and :guilabel:`Available to the assistant` makes an agent consultable from the everyday chat. Only agents without their own user can be delegates."
 msgstr ""
 
@@ -6304,7 +6315,7 @@ msgid "Types"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/skills_and_memory.rst:128
-msgid "**Working** — short-lived task context"
+msgid "**Working memory** — short-lived task context"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/skills_and_memory.rst:129
@@ -7278,14 +7289,14 @@ msgid "Confirmation cards"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/edit_pages.rst:115
-msgid "Website changes are public, so they are always proposed first: the panel shows a card that you confirm or cancel (see :doc:`../panel`). Only the :guilabel:`Apply without asking` write mode applies them straight away; the mixed mode still asks. The card shows the full content of the change, not a summary: for page edits every operation with the text before and after, for new blocks every block with its title, texts, buttons and their targets, the replaced links, a note when a block goes onto an already published page and, for CSS changes, the complete CSS. A link to another website is marked on the card with the host it leads to. The change is checked again when you confirm."
+msgid "Website changes are public, so they are always proposed first: the panel shows a card that you confirm or cancel (see :doc:`../panel`). Only the :guilabel:`Apply without asking` write mode applies them straight away; the mixed mode still asks. In the website editor, a change that uses a picture from an address on the internet, or that removes code, is proposed even in that mode (see :doc:`editor`). The card shows the full content of the change, not a summary: for page edits every operation with the text before and after, for new blocks every block with its title, texts, buttons and their targets, the replaced links, a note when a block goes onto an already published page and, for CSS changes, the complete CSS. A link to another website is marked on the card with the host it leads to. The change is checked again when you confirm."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/website/edit_pages.rst:124
+#: ../../content/applications/productivity/ai/website/edit_pages.rst:126
 msgid "Every applied change is recorded in the AI changes and can be undone (see :doc:`history`). When the visual check is available, the AI can look at a screenshot of the page after a large change (see :ref:`ai/website/visual-check`)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/website/edit_pages.rst:128
+#: ../../content/applications/productivity/ai/website/edit_pages.rst:130
 msgid "If a turn has no builder tools (the capability is missing or you are not a website designer), the assistant tells you that the :guilabel:`Customize UI & schema` capability or the website designer right is missing, that an administrator can grant it, and explains the manual way instead: Menu Editor, Pages, edit mode and theme settings."
 msgstr ""
 
@@ -7314,63 +7325,135 @@ msgid "The buttons are shown to internal users of the AI. They work for website 
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/editor.rst:19
-msgid "The dialog opens as its own :guilabel:`AI` tab of the editor's side panel. While that tab is active the side panel is wider (and can be resized); the other tabs keep their usual width. If the AI cannot answer because of the provider (a sign-in, credit or quota problem), the tab shows the same red banner as the AI panel, with the fix to make. Under :guilabel:`Selected block:` it shows the block you work on (with \"(footer)\" for a footer block); :guilabel:`Whole page` goes back to the whole page."
+msgid "The dialog opens as its own :guilabel:`AI` tab of the editor's side panel. While that tab is active the side panel is wider; the other tabs keep their usual width. If the AI cannot answer because of the provider (a sign-in, credit or quota problem), the tab shows the same red banner as the AI panel, with the fix to make. Under :guilabel:`Selected block:` it shows the block you work on (with \"(footer)\" for a footer block); :guilabel:`Whole page` goes back to the whole page."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/website/editor.rst:26
-msgid "The AI only works on the saved page. If the page has unsaved changes, the dialog asks you to save it first: click :guilabel:`Save`, or :guilabel:`Cancel` to keep editing."
-msgstr ""
-
-#: ../../content/applications/productivity/ai/website/editor.rst:30
-msgid "Ask and review"
+#: ../../content/applications/productivity/ai/website/editor.rst:25
+msgid "To resize the panel, drag its left edge, or double-click the edge to get the default width. With the keyboard, press :kbd:`Tab` to reach the edge (it is named :guilabel:`Resize the AI panel`), then use :kbd:`Left` and :kbd:`Right` to move it (:kbd:`Shift` for bigger steps), :kbd:`Home` for the narrowest width, :kbd:`End` for the widest one the window allows, and :kbd:`Enter` for the default width. The width you choose is remembered."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/editor.rst:32
-msgid "Type your request, or click one of the quick buttons: :guilabel:`Rewrite shorter`, :guilabel:`More persuasive`, :guilabel:`Change colours`, :guilabel:`Translate` or :guilabel:`SEO`. Press :guilabel:`Send` (or :kbd:`Ctrl+Enter`)."
-msgstr ""
-
-#: ../../content/applications/productivity/ai/website/editor.rst:35
-msgid "The dialog shows the steps live while the AI works, for example \"Reading the page…\" or \"Proposing 3 changes…\", and then its answer."
+msgid "The AI only works on the saved page. If the page has unsaved changes, the dialog asks you to save it first: click :guilabel:`Save`, or :guilabel:`Never mind` to keep editing. Your unsaved edits stay as they are, and the request is dropped."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/editor.rst:37
-msgid "Each proposed change appears as a card with a summary. Click :guilabel:`Accept` to apply it or :guilabel:`Reject` to drop it. With the :guilabel:`Apply without asking` write mode, the changes are applied at once."
+msgid "Ask and review"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/website/editor.rst:40
-msgid "After a change is applied, the editor reloads the page and stays in edit mode. The changed blocks are briefly outlined, so you can see what the AI did."
+#: ../../content/applications/productivity/ai/website/editor.rst:39
+msgid "Type your request, or click one of the quick buttons: :guilabel:`Rewrite shorter`, :guilabel:`More persuasive`, :guilabel:`Change colours`, :guilabel:`Translate` or :guilabel:`SEO`. Press :guilabel:`Send` (or :kbd:`Ctrl+Enter`)."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/website/editor.rst:43
-msgid ":guilabel:`AI change applied.` is then shown with an :guilabel:`Undo AI change` button that puts the page back as it was."
+#: ../../content/applications/productivity/ai/website/editor.rst:42
+msgid "The dialog shows the steps live while the AI works, for example \"Reading the page…\" or \"Proposing 3 changes…\", and then its answer."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:44
+msgid "Each proposed change appears as a card with a summary. Click :guilabel:`Accept` to apply it or :guilabel:`Reject` to drop it. With the :guilabel:`Apply without asking` write mode, the changes are applied at once, with the exceptions described below."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/editor.rst:47
-msgid "History of the day"
+msgid "After a change is applied, the editor reloads the page and stays in edit mode. The changed blocks are briefly outlined, so you can see what the AI did."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/website/editor.rst:49
-msgid ":guilabel:`AI changes of this page today` lists the AI changes of the page and of the footer made today, newest first, with who made them, a :guilabel:`Details` link to the change and an :guilabel:`Undo` button. If an undo is refused because the content changed since (by hand or by a later AI change), the message explains why and links to the change, where :guilabel:`Undo anyway` is available (see :doc:`history`)."
+#: ../../content/applications/productivity/ai/website/editor.rst:50
+msgid ":guilabel:`AI change applied.` is then shown with an :guilabel:`Undo AI change` button that puts the page back as it was."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/website/editor.rst:56
-msgid "Translate mode"
+#: ../../content/applications/productivity/ai/website/editor.rst:53
+msgid "If the change is saved but the page cannot be reloaded, the dialog says :guilabel:`The page could not be reloaded.` The change is still in the history, with its :guilabel:`Undo` button. Reload the editor yourself to see it."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/editor.rst:58
-msgid "When you open the dialog in the editor's translate mode (see :doc:`/applications/websites/website/configuration/translate`), it shows :guilabel:`Translate mode` and a :guilabel:`Translate this page with AI` button. The AI translates the texts of the page into the language shown; the translation is proposed, and you accept or reject it like any other change. You can also ask questions about the page or its translation. Changes to the structure of the page are refused in this mode: make them in the default language."
+msgid "Two kinds of change are always proposed first, even with the :guilabel:`Apply without asking` write mode, so that you decide:"
 msgstr ""
 
-#: ../../content/applications/productivity/ai/website/editor.rst:68
-msgid "The dialog works on website pages and on the footer. Pages generated by an application (the shop, the blog…) have no content the AI can edit here."
+#: ../../content/applications/productivity/ai/website/editor.rst:61
+msgid "a change that removes or replaces code of the page, for example an embedded code block or a script;"
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:63
+msgid "a change that uses a picture from an address on the internet (see :doc:`edit_pages`). The picture is not downloaded until you click :guilabel:`Accept`, and the other changes of the same request wait with it. The rule also holds when you carry on in the AI panel with a conversation that the editor started. A picture of Unsplash, a generated picture or a picture of your own media is not concerned."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/editor.rst:70
+msgid "Stop the AI"
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:72
+msgid "While the AI works, the dialog shows :guilabel:`Working…`, and the page is locked: you cannot click, type or use keyboard shortcuts in it, and you cannot send another request. You can still scroll the page and read the dialog."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:76
+msgid "To end the request, click :guilabel:`Stop`. The dialog asks to confirm: *Stop the AI? It stops before its next step and drops the answer it is working on. Changes it already made stay, and you can undo them.*"
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:80
+msgid "Click :guilabel:`Stop` again to confirm. The dialog shows :guilabel:`Stopping…`. As soon as the stop is recorded, the page is unlocked, so you can edit it again. The request is over once the dialog shows :guilabel:`Stopped.`: you can then send a new one."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:83
+msgid "Click :guilabel:`Keep working` to let the AI go on."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:85
+msgid "The close button of the dialog is disabled while the AI works. While it stops, you can close the dialog: the answer of the stopped request is then dropped."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:88
+msgid "What the AI did before the stop stays: the changes it proposed are listed as cards, and the changes it applied are in the history with their :guilabel:`Undo` button. Its answer is dropped."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:91
+msgid "If the AI had already finished when you stopped it, the answer is shown as usual, with the note *The AI finished before your stop reached it.* If the stop request fails (:guilabel:`The stop request failed.`), the AI goes on and the page stays locked. The :guilabel:`Stopped.` note goes when you accept a change or undo one."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:97
+msgid "Keyboard and screen readers"
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:99
+msgid "The dialog can be used without a mouse. The quick buttons, the request box, :guilabel:`Send`, :guilabel:`Stop` and the cards are reached with :kbd:`Tab`."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:102
+msgid "When you click :guilabel:`Stop`, the focus moves to :guilabel:`Keep working`. After you choose, the focus stays in the dialog. If the focus is in the page when the request ends, it is not moved."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:104
+msgid "A screen reader announces :guilabel:`Working…`, :guilabel:`Stopping…`, :guilabel:`Reloading the page…`, :guilabel:`Stopped.` and the note that the AI finished before your stop. It also reads the questions (save the page, reload the page, stop the AI) together with their buttons, and announces the errors."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:110
+msgid "History of the day"
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:112
+msgid ":guilabel:`AI changes of this page today` lists the AI changes of the page and of the footer made today, newest first, with who made them, a :guilabel:`Details` link to the change and an :guilabel:`Undo` button. If an undo is refused because the content changed since (by hand or by a later AI change), the message explains why and links to the change, where :guilabel:`Undo anyway` is available (see :doc:`history`)."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:119
+msgid "Translate mode"
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:121
+msgid "When you open the dialog in the editor's translate mode (see :doc:`/applications/websites/website/configuration/translate`), it shows :guilabel:`Translate mode` and a :guilabel:`Translate this page with AI` button. The AI translates the texts of the page into the language shown; the translation is proposed, and you accept or reject it like any other change. You can also ask questions about the page or its translation. Changes to the structure of the page are refused in this mode: make them in the default language."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:131
+msgid "The dialog works on website pages and on the footer. Pages generated by an application (the shop, the blog…) have no content the AI can edit here."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:133
 msgid "The dialog continues your own AI conversation only, never someone else's."
 msgstr ""
 
-#: ../../content/applications/productivity/ai/website/editor.rst:71
+#: ../../content/applications/productivity/ai/website/editor.rst:134
 msgid "A chat model must be configured; otherwise the dialog says that an administrator must set one."
+msgstr ""
+
+#: ../../content/applications/productivity/ai/website/editor.rst:135
+msgid "The dialog only uses the tools that read and change the pages of the website. It does not import a website: start an import from its wizard or from the AI panel (see :doc:`import`)."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/history.rst:3
@@ -10830,7 +10913,7 @@ msgid ":doc:`Chatter <chatter>`"
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/canned_responses.rst:143
-#: ../../content/applications/productivity/discuss/chatter.rst:578
+#: ../../content/applications/productivity/discuss/chatter.rst:591
 msgid ":doc:`Discuss <../discuss>`"
 msgstr ""
 
@@ -11236,114 +11319,134 @@ msgid "Chatter position"
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/chatter.rst:463
-msgid "Each user can choose where the chatter is displayed on form views. In :menuselection:`Preferences`, set :guilabel:`Chatter Position` to :guilabel:`Side` (next to the form) or :guilabel:`Bottom` (under the form)."
+msgid "Each user can choose where the chatter is displayed on form views. In :menuselection:`Preferences`, set :guilabel:`Chatter Placement` to one of the following values:"
+msgstr ""
+
+#: ../../content/applications/productivity/discuss/chatter.rst:466
+msgid ":guilabel:`Automatic` (default): next to the form on wide screens, under it otherwise."
+msgstr ""
+
+#: ../../content/applications/productivity/discuss/chatter.rst:467
+msgid ":guilabel:`Side`: always next to the form."
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/chatter.rst:468
-msgid "Requires the *MuK Chatter* (``muk_web_chatter``) module."
+msgid ":guilabel:`Bottom`: always under the form."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:471
-msgid "Email delivery tracking"
+#: ../../content/applications/productivity/discuss/chatter.rst:470
+msgid "Reload the page after you save the preferences. On a phone, the chatter is always under the form."
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/chatter.rst:473
-msgid "When an email is sent from the chatter, its delivery status is tracked and displayed next to the message: :guilabel:`Sent`, :guilabel:`Delivered`, :guilabel:`Opened`, :guilabel:`Deferred`, :guilabel:`Bounced`, :guilabel:`Soft bounced`, :guilabel:`Rejected`, :guilabel:`Spam`, :guilabel:`Unsubscribed`, or :guilabel:`Error`. Click the status to see the tracking events of that email, including the reported error."
+msgid "You can also move the chatter while you work. In the chatter bar of a form, click the :icon:`oi-panel-right` button at the end of the bar (its tooltip says *Move the chatter to the bottom* or *Move the chatter to the side*). The chatter moves at once, without reloading the page, and your choice is saved in your preferences as :guilabel:`Side` or :guilabel:`Bottom`. The button is not displayed on a phone, nor in a dialog."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:479
-msgid "The complete list is available to administrators in :menuselection:`Settings --> Technical --> Email --> Tracking emails` and :guilabel:`Tracking events`. In :menuselection:`Settings --> General Settings --> Discuss`, the retention of these records can be limited with the maximum age in days."
+#: ../../content/applications/productivity/discuss/chatter.rst:480
+msgid "If a record has an attachment preview, the preview keeps the side on wide screens when the chatter is at the bottom."
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/chatter.rst:484
+msgid "Email delivery tracking"
+msgstr ""
+
+#: ../../content/applications/productivity/discuss/chatter.rst:486
+msgid "When an email is sent from the chatter, its delivery status is tracked and displayed next to the message: :guilabel:`Sent`, :guilabel:`Delivered`, :guilabel:`Opened`, :guilabel:`Deferred`, :guilabel:`Bounced`, :guilabel:`Soft bounced`, :guilabel:`Rejected`, :guilabel:`Spam`, :guilabel:`Unsubscribed`, or :guilabel:`Error`. Click the status to see the tracking events of that email, including the reported error."
+msgstr ""
+
+#: ../../content/applications/productivity/discuss/chatter.rst:492
+msgid "The complete list is available to administrators in :menuselection:`Settings --> Technical --> Email --> Tracking emails` and :guilabel:`Tracking events`. In :menuselection:`Settings --> General Settings --> Discuss`, the retention of these records can be limited with the maximum age in days."
+msgstr ""
+
+#: ../../content/applications/productivity/discuss/chatter.rst:497
 msgid "Requires the *Email tracking* (``mail_tracking``) module."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:487
+#: ../../content/applications/productivity/discuss/chatter.rst:500
 msgid "Reply to a specific message"
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:489
+#: ../../content/applications/productivity/discuss/chatter.rst:502
 msgid "Click :guilabel:`Reply` on a chatter message to open the composer with the original message quoted, so that the answer keeps its context."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:493
+#: ../../content/applications/productivity/discuss/chatter.rst:506
 msgid "Requires the *Mail Message Reply* (``mail_quoted_reply``) module."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:496
+#: ../../content/applications/productivity/discuss/chatter.rst:509
 msgid "Preview email attachments"
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:498
+#: ../../content/applications/productivity/discuss/chatter.rst:511
 msgid "Emails attached to a record as `.eml` files open directly in the file viewer, like a PDF, instead of being downloaded: the header block and the body are displayed, with the embedded images."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:502
+#: ../../content/applications/productivity/discuss/chatter.rst:515
 msgid "Requires the *Mail Attachment EML Preview* (``mail_attachment_eml_preview``) module."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:505
+#: ../../content/applications/productivity/discuss/chatter.rst:518
 msgid "Notify followers or not"
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:507
+#: ../../content/applications/productivity/discuss/chatter.rst:520
 msgid "In the full composer, the :guilabel:`Notify Followers` checkbox decides whether the message is also sent to the followers of the record, or only to the recipients explicitly listed. The same option is available when sending an invoice from the :guilabel:`Send` window of the Invoicing app."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:512
+#: ../../content/applications/productivity/discuss/chatter.rst:525
 msgid "Requires the *Mail Follower Notification* (``eyssen_mail_follower_notification``) module, and, for invoices, *Mail Follower Notification - Invoicing* (``eyssen_mail_follower_notification_account``)."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:526
+#: ../../content/applications/productivity/discuss/chatter.rst:539
 msgid "Cc and Bcc recipients"
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:528
+#: ../../content/applications/productivity/discuss/chatter.rst:541
 msgid "In the standard full composer, all recipients are entered in a single :guilabel:`Recipients` field. With the *Email CC and BCC* module (`mail_composer_cc_bcc`), the full composer has two additional fields, :guilabel:`Cc` and :guilabel:`Bcc`, in which contacts can be selected (or created on the fly from an email address):"
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:533
+#: ../../content/applications/productivity/discuss/chatter.rst:546
 msgid "the :guilabel:`Recipients` and the :guilabel:`Cc` contacts appear as such, in the *To* and *Cc* headers, in the email received by every recipient;"
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:535
+#: ../../content/applications/productivity/discuss/chatter.rst:548
 msgid "the :guilabel:`Bcc` contacts receive a copy of the email, but their address is not disclosed to the other recipients."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:538
+#: ../../content/applications/productivity/discuss/chatter.rst:551
 msgid "The two fields are available when sending a message from the chatter of any record, and in the composers based on it (e.g., sending a quotation). They are not displayed when logging an internal note."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:542
+#: ../../content/applications/productivity/discuss/chatter.rst:555
 msgid "Default values can be prepared in two places:"
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:544
+#: ../../content/applications/productivity/discuss/chatter.rst:557
 msgid "on the company: go to :menuselection:`Settings --> Users & Companies --> Companies`, open the company, and select contacts in the :guilabel:`Default Cc` and :guilabel:`Default Bcc` fields, under :guilabel:`Email`. These contacts are pre-filled in every email composed for that company, e.g., to archive all outgoing emails in a dedicated mailbox with a default Bcc contact;"
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:548
+#: ../../content/applications/productivity/discuss/chatter.rst:561
 msgid "on an :doc:`email template <../../general/companies/email_template>`: in addition to the standard :guilabel:`Cc` field, a :guilabel:`Bcc` field is available in the :guilabel:`Email Configuration` tab. When the template is selected in the composer, the addresses of these two fields are matched with the existing contacts, which are then added to the :guilabel:`Cc` and :guilabel:`Bcc` fields of the composer."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:563
+#: ../../content/applications/productivity/discuss/chatter.rst:576
 msgid "Archive and restore log"
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:565
+#: ../../content/applications/productivity/discuss/chatter.rst:578
 msgid "When a record is archived or restored, the standard chatter only keeps a trace if the :guilabel:`Active` field of the model is tracked, which is rarely the case. With the *Chatter: Log Archive/Restore* module (`eyssen_chatter_log_all_state_chnage`), a note such as *“Deco Addict” was archived.* or *“Deco Addict” was restored.* is logged in the chatter of every record that has one, with the user and the date of the operation. Models that already track the field are left unchanged, so that the operation is not logged twice."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:573
+#: ../../content/applications/productivity/discuss/chatter.rst:586
 msgid "To install the module, go to :menuselection:`Settings --> eYssen ERP`, and, in the :guilabel:`General Modules` section, enable :guilabel:`Chatter: Log Archive/Restore (no duplicate with tracking)`."
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:579
+#: ../../content/applications/productivity/discuss/chatter.rst:592
 msgid ":doc:`Discuss Channels <../discuss/team_communication/>`"
 msgstr ""
 
-#: ../../content/applications/productivity/discuss/chatter.rst:580
+#: ../../content/applications/productivity/discuss/chatter.rst:593
 msgid ":doc:`Activities <../../essentials/activities>`"
 msgstr ""
 

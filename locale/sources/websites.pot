@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-07 12:35+0000\n"
+"POT-Creation-Date: 2026-12-11 11:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2524,102 +2524,118 @@ msgid ":guilabel:`Pricelist`: the feed contains the price computed by the select
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/products.rst:410
-msgid "The Árgép feed sends the price as it is, on the same basis as the sales price: no tax is added. The Árukereső feed sends both a gross and a net price, computed from the chosen price with the customer taxes of the product."
+msgid "The Árgép feed has two more settings under its price setting:"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:422
+#: ../../content/applications/websites/ecommerce/products.rst:412
+msgid ":guilabel:`Argep Gross Prices`: enabled by default. The sales taxes of the product are added to the price, so the feed contains the price with tax. Clear it to send the price without tax."
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/products.rst:414
+msgid ":guilabel:`Include Zero-price Products`: disabled by default. Products whose feed price is zero or negative are left out of the feed. Enable it to keep them."
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/products.rst:417
+msgid "The Árukereső feed sends both a gross and a net price, computed from the chosen price with the customer taxes of the product."
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/products.rst:428
 msgid "Which products are in the feeds is set on each product, in the :guilabel:`Sales` tab of the product form:"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:425
+#: ../../content/applications/websites/ecommerce/products.rst:431
 msgid ":guilabel:`Include in Argep Feed`: enabled by default, so every product is in the Árgép feed until you clear it."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:427
+#: ../../content/applications/websites/ecommerce/products.rst:433
 msgid ":guilabel:`Include in Arukereso Feed`: disabled by default. Only the products that have it enabled and are published on the website are in the Árukereső feed."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:430
+#: ../../content/applications/websites/ecommerce/products.rst:436
 msgid "Besides the price, the feeds contain the internal reference, the name, the sales description, the main image and the link to the product page. The Árukereső feed also contains the eCommerce category path, the barcode (as EAN code), the attribute values and the weight."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:436
+#: ../../content/applications/websites/ecommerce/products.rst:441
+msgid "The Árgép feed has one row for each product variant, not for each product. Each row has the internal reference of the variant (also as order code), its barcode, its image, and a name made of the product name and the variant values, for example `Shirt (Blue, M)`, with the brand in front when the product has one. A value that the variant does not have is left out of its row."
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/products.rst:447
 msgid "The earlier Árgép module, with its own :guilabel:`Árgép` settings block (price source, gross prices, zero-price products), has been replaced by the :guilabel:`Argep Feed` setting described above."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:443
+#: ../../content/applications/websites/ecommerce/products.rst:454
 msgid "Stock management"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:445
+#: ../../content/applications/websites/ecommerce/products.rst:456
 msgid "To enable and configure inventory management options, go to :menuselection:`Website --> Configuration --> Settings`, scroll down to the :guilabel:`Shop - Products` section and the :guilabel:`Inventory Defaults` sub-section."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:450
+#: ../../content/applications/websites/ecommerce/products.rst:461
 msgid "The **Inventory** app must be installed to see the inventory management options."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:451
+#: ../../content/applications/websites/ecommerce/products.rst:462
 msgid "To display the stock level on the product page, the :guilabel:`Product Type` field must be set to :guilabel:`Storable` in the :ref:`product form <ecommerce/products/product-form>`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:455
+#: ../../content/applications/websites/ecommerce/products.rst:466
 msgid "Inventory"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:457
+#: ../../content/applications/websites/ecommerce/products.rst:468
 msgid "In the :guilabel:`Inventory Defaults` sub-section, fill in those fields:"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:459
+#: ../../content/applications/websites/ecommerce/products.rst:470
 msgid ":doc:`Warehouse <../../inventory_and_mrp/inventory/warehouses_storage/inventory_management/warehouses>`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:460
+#: ../../content/applications/websites/ecommerce/products.rst:471
 msgid ":guilabel:`Out-of-Stock`: Enable :guilabel:`Continue Selling` to allow customers to place orders even when the product is **out of stock**. Leave the box unchecked to **prevent orders**."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:462
+#: ../../content/applications/websites/ecommerce/products.rst:473
 msgid ":guilabel:`Show Available Qty`: Displays the available quantity left under a specified threshold on the product page. The available quantity is calculated based on the :guilabel:`On hand` quantity minus the quantity already reserved for outgoing transfers."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:467
+#: ../../content/applications/websites/ecommerce/products.rst:478
 msgid "On a company with several websites and warehouses, a visitor's *back in stock* subscription is linked to the website where it was made, and the email is only sent when the product is available in that shop. See :doc:`/applications/inventory_and_mrp/inventory/warehouses_storage/multi_warehouse`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:474
+#: ../../content/applications/websites/ecommerce/products.rst:485
 msgid "Product comparison"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:476
+#: ../../content/applications/websites/ecommerce/products.rst:487
 msgid "To allow website visitors to compare products based on their attributes, go to :menuselection:`Website --> Configuration --> Settings`, scroll down to the :guilabel:`Shop - Products` section, and enable :guilabel:`Product Comparison Tool`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:480
+#: ../../content/applications/websites/ecommerce/products.rst:491
 msgid "The :icon:`fa-exchange` (:guilabel:`Compare`) icon is now available on each product card on the main shop page when customers hover their mouse over it. To compare products, customers can click the :icon:`fa-exchange` (:guilabel:`Compare`) option on the products they want to compare, then click :icon:`fa-exchange` :guilabel:`Compare` in the pop-up window at the bottom of the page to reach the comparison summary."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:495
+#: ../../content/applications/websites/ecommerce/products.rst:506
 msgid "The :guilabel:`Product Comparison Tool` is only available for products with :ref:`attributes <ecommerce/products/product-variants>`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:497
+#: ../../content/applications/websites/ecommerce/products.rst:508
 msgid "Selecting the :icon:`fa-exchange` (:guilabel:`Compare`) option from a product page is also possible."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:503
+#: ../../content/applications/websites/ecommerce/products.rst:514
 msgid "Wishlists"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:505
+#: ../../content/applications/websites/ecommerce/products.rst:516
 msgid "The :icon:`fa-heart-o` :guilabel:`Add to wishlist` button allows customers to add products to their wishlist, i.e., save them for later. To enable it, go to :menuselection:`Website --> Configuration --> Settings`, scroll down to the :guilabel:`Shop - Products` section, and enable :guilabel:`Wishlists`. The button is available on each product page and can be disabled in the :ref:`website editor <ecommerce/products/product-page>` if needed."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:520
+#: ../../content/applications/websites/ecommerce/products.rst:531
 msgid "You can also display a :icon:`fa-heart-o` (:guilabel:`Wishlist`) button when hovering the mouse over the product on the :ref:`shop page <ecommerce/catalog/additional-features>`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products.rst:522
+#: ../../content/applications/websites/ecommerce/products.rst:533
 msgid "Customers can move products from their cart to their wishlist by clicking the :guilabel:`Save for later` button in the :guilabel:`Order overview` :ref:`checkout step <ecommerce/checkout/review_order>`."
 msgstr ""
 
@@ -3544,19 +3560,39 @@ msgid "Once your setup is complete, click the :guilabel:`Unpublish` button to ch
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/shipping.rst:114
-msgid "When the product is in stock, a location selector is displayed on the :doc:`product <products>` and :doc:`checkout <checkout>` pages. Customers cannot select a pickup location if the product is out of stock at that location. The :ref:`Continue selling <ecommerce/products/stock-management>` option for out-of-stock products is not supported."
+msgid "When the product is in stock, a location selector is displayed on the :doc:`product <products>` and :doc:`checkout <checkout>` pages. By default, customers cannot select a pickup location if the product is out of stock at that location. See :ref:`below <ecommerce/shipping/instore-pickup-out-of-stock>` to allow it for the products that you keep selling without stock."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/shipping.rst:118
+#: ../../content/applications/websites/ecommerce/shipping.rst:119
 msgid "If the :ref:`Show Available Qty <ecommerce/products/stock-management>` option is enabled for a product, customers can view the stock quantity available for each warehouse in the location selector on the product page."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/shipping.rst:121
+#: ../../content/applications/websites/ecommerce/shipping.rst:122
 msgid "Each warehouse must have a **complete address** to ensure its location is accurately displayed to customers. Incomplete addresses prevent the warehouse from being shown."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/shipping.rst:123
+#: ../../content/applications/websites/ecommerce/shipping.rst:124
 msgid "The Click & Collect option is not available for services."
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/shipping.rst:129
+msgid "Pickup when a store is out of stock"
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/shipping.rst:131
+msgid "You can let customers choose a store that has no stock of a product, when you keep selling that product without stock. In :menuselection:`Website --> Configuration --> Settings`, in the :guilabel:`Delivery` section, under :guilabel:`Click & Collect`, enable :guilabel:`Allow pickup when out of stock`, and :guilabel:`Save`. The setting is off by default, and applies to the website that you configure."
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/shipping.rst:137
+msgid "It only concerns the products that have the :ref:`Continue selling <ecommerce/products/stock-management>` option. With it:"
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/shipping.rst:140
+msgid "the store still shows the product as out of stock, but the customer can select the store and go on to pay for the order;"
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/shipping.rst:142
+msgid "a product without :guilabel:`Continue Selling` still blocks the pickup at a store that has no stock of it, and the checkout shows *Only X available* for it."
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/tracking.rst:5
@@ -10325,6 +10361,10 @@ msgid "Logged-in users never see the selector: their language, pricelist and fis
 msgstr ""
 
 #: ../../content/applications/websites/website/configuration/translate.rst:246
+msgid "When a visitor who chose a region logs in with a portal account, the pricelist of that region is saved on the contact, so the shop keeps showing the same prices after the login. The country of the contact is also filled in when it is empty. A pricelist that is already set on the contact is never replaced, and nothing is saved when the region or its pricelist is no longer available on the website. Internal users are not concerned."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/translate.rst:251
 msgid "With the **Theme Prime** theme, install the *Website Region Selector - Theme Prime* module (`website_region_selector_theme_prime`) as well, so that the selector button is rendered in that theme's header."
 msgstr ""
 

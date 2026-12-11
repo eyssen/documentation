@@ -243,6 +243,11 @@ for the next orders of the same session.
 .. note::
    - Logged-in users never see the selector: their language, pricelist and fiscal position come
      from their contact record.
+   - When a visitor who chose a region logs in with a portal account, the pricelist of that region
+     is saved on the contact, so the shop keeps showing the same prices after the login. The country
+     of the contact is also filled in when it is empty. A pricelist that is already set on the
+     contact is never replaced, and nothing is saved when the region or its pricelist is no longer
+     available on the website. Internal users are not concerned.
    - With the **Theme Prime** theme, install the *Website Region Selector - Theme Prime* module
      (`website_region_selector_theme_prime`) as well, so that the selector button is rendered in
      that theme's header.

@@ -93,6 +93,25 @@ order's content or destination:
   one of these tags.
 - :guilabel:`Excluded Tags`: The method is unavailable if at least one product in the order has one
   of these tags.
+- :guilabel:`Product Categories`: If set, the method is available only when the products of the
+  order belong to these product categories or to their subcategories. A subcategory does not cover
+  its parent category. Leave it empty to offer the method whatever the categories.
+- :guilabel:`Category Match` (shown once a product category is set): choose :guilabel:`Only if
+  every product is in these categories` (default) or :guilabel:`If at least one product is in these
+  categories`.
+
+Only the product lines of the order count for the product categories: the delivery line, sections,
+notes, down payments and discount lines are left out. For a combo product, its items count, not
+the combo itself; a free product given by a promotion counts too. An order without any product line
+gets no method that has product categories.
+
+.. example::
+   Software licenses are sent by e-mail, physical goods by courier. On the `E-mail delivery`
+   method, set :guilabel:`Product Categories` to `Software` with :guilabel:`Only if every product
+   is in these categories`: the method is offered for an order of licenses only, not for an order
+   that also holds a boxed product.
+
+The conditions apply both on quotations and at the checkout of the eCommerce website.
 
 For examples on how to configure specific shipping methods, refer to the sections below.
 

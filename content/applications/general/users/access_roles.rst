@@ -22,7 +22,9 @@ A role can:
 - **restrict fields**: hide a field, make it read-only (on every record or on the records matching
   a condition), narrow the records that can be selected in it (see :doc:`access_roles/fields`);
 - **hide menus, buttons, actions and reports** (see :doc:`access_roles/menus_buttons_actions`);
-- **limit the sign-in** to some networks and periods (see :doc:`access_roles/login_rules`).
+- **limit the sign-in** to some networks and periods (see :doc:`access_roles/login_rules`);
+- **log the changes** its members make on chosen models, administrators included (see
+  :doc:`access_roles/audit_log`).
 
 Some records can also be limited to roles on their own form: journals, points of sale, projects,
 warehouses and sales teams. The users who are not on the list of such a record lose its documents
@@ -31,12 +33,17 @@ warehouses and sales teams. The users who are not on the list of such a record l
 When a user cannot see or do something, the :guilabel:`Why Can't They See It?` tool tells why (see
 :doc:`access_roles/why_cant_they_see_it`).
 
+The audit log records who created, changed or deleted the records of the models you choose, with the
+old and the new values, for everyone or for the members of a role (see
+:doc:`access_roles/audit_log`).
+
 .. important::
    - Only users with the *Administration* access right set to :guilabel:`Settings` see the roles,
      give them to users, and set the list of roles of a restricted record.
    - **Administrators are never restricted.** A user whose groups include *Administration* set to
      :guilabel:`Settings` gets the groups of their roles, but none of the restrictions of the roles,
-     the restricted records and the login rules apply to them.
+     the restricted records and the login rules apply to them. The audit lines of their roles do
+     apply: their changes are logged like those of the other members.
    - Roles never give more than the groups: the restrictions only take rights away from what the
      groups of the user allow. A record filter of a role is added to the record rules of the
      groups; it never opens records that the groups do not allow.
@@ -63,7 +70,9 @@ Companies`:
 - :guilabel:`Roles`: create and edit the roles;
 - :guilabel:`Why Can't They See It?`: explain the access of a user;
 - :guilabel:`Resource Exceptions`: leave a kind of document out of the restriction of the
-  journals, points of sale and the other restricted records.
+  journals, points of sale and the other restricted records;
+- :menuselection:`Audit --> Log` and :menuselection:`Audit --> Audit Rules`: read the audit log and
+  choose the models it records.
 
 .. screenshot:: general-access-roles-role-list
    :menu: Settings ‣ Users & Companies ‣ Roles
@@ -159,3 +168,4 @@ restriction.
    access_roles/login_rules
    access_roles/restricted_records
    access_roles/why_cant_they_see_it
+   access_roles/audit_log

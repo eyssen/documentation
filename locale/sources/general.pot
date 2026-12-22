@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 11:04+0100\n"
+"POT-Creation-Date: 2026-12-13 18:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -117,6 +117,7 @@ msgid "The **Restaurant** app requires the **Point of Sale** app to function, so
 msgstr ""
 
 #: ../../content/applications/general/audit_log.rst:3
+#: ../../content/applications/general/users/access_roles/audit_log.rst:3
 msgid "Audit log"
 msgstr ""
 
@@ -2596,6 +2597,7 @@ msgid ":doc:`../inventory_and_mrp/inventory/product_management/inventory_valuati
 msgstr ""
 
 #: ../../content/applications/general/data_audit.rst:145
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:199
 msgid ":doc:`audit_log`"
 msgstr ""
 
@@ -7878,7 +7880,7 @@ msgid "Go to :menuselection:`Settings --> Tracking Broker --> Broker Instances`,
 msgstr ""
 
 #: ../../content/applications/general/tracking_broker.rst:116
-#: ../../content/applications/general/users/access_roles.rst:122
+#: ../../content/applications/general/users/access_roles.rst:131
 msgid "Field"
 msgstr ""
 
@@ -8635,7 +8637,7 @@ msgid "The log is read-only. Attempts made with a user name that does not exist 
 msgstr ""
 
 #: ../../content/applications/general/users/access_management.rst:247
-#: ../../content/applications/general/users/access_roles.rst:149
+#: ../../content/applications/general/users/access_roles.rst:158
 msgid ":doc:`access_rights`"
 msgstr ""
 
@@ -8896,185 +8898,609 @@ msgid "**hide menus, buttons, actions and reports** (see :doc:`access_roles/menu
 msgstr ""
 
 #: ../../content/applications/general/users/access_roles.rst:25
-msgid "**limit the sign-in** to some networks and periods (see :doc:`access_roles/login_rules`)."
+msgid "**limit the sign-in** to some networks and periods (see :doc:`access_roles/login_rules`);"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:27
+#: ../../content/applications/general/users/access_roles.rst:26
+msgid "**log the changes** its members make on chosen models, administrators included (see :doc:`access_roles/audit_log`)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:29
 msgid "Some records can also be limited to roles on their own form: journals, points of sale, projects, warehouses and sales teams. The users who are not on the list of such a record lose its documents (see :doc:`access_roles/restricted_records`)."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:31
+#: ../../content/applications/general/users/access_roles.rst:33
 msgid "When a user cannot see or do something, the :guilabel:`Why Can't They See It?` tool tells why (see :doc:`access_roles/why_cant_they_see_it`)."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:35
+#: ../../content/applications/general/users/access_roles.rst:36
+msgid "The audit log records who created, changed or deleted the records of the models you choose, with the old and the new values, for everyone or for the members of a role (see :doc:`access_roles/audit_log`)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:41
 msgid "Only users with the *Administration* access right set to :guilabel:`Settings` see the roles, give them to users, and set the list of roles of a restricted record."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:37
-msgid "**Administrators are never restricted.** A user whose groups include *Administration* set to :guilabel:`Settings` gets the groups of their roles, but none of the restrictions of the roles, the restricted records and the login rules apply to them."
-msgstr ""
-
-#: ../../content/applications/general/users/access_roles.rst:40
-msgid "Roles never give more than the groups: the restrictions only take rights away from what the groups of the user allow. A record filter of a role is added to the record rules of the groups; it never opens records that the groups do not allow."
-msgstr ""
-
-#: ../../content/applications/general/users/access_roles.rst:45
-msgid "Install"
+#: ../../content/applications/general/users/access_roles.rst:43
+msgid "**Administrators are never restricted.** A user whose groups include *Administration* set to :guilabel:`Settings` gets the groups of their roles, but none of the restrictions of the roles, the restricted records and the login rules apply to them. The audit lines of their roles do apply: their changes are logged like those of the other members."
 msgstr ""
 
 #: ../../content/applications/general/users/access_roles.rst:47
+msgid "Roles never give more than the groups: the restrictions only take rights away from what the groups of the user allow. A record filter of a role is added to the record rules of the groups; it never opens records that the groups do not allow."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:52
+msgid "Install"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:54
 msgid "Go to :menuselection:`Settings --> Apps`, remove the :guilabel:`Apps` filter from the search bar, search for `Access Management`, and install the module whose description reads *Roles with inheritance that grant and remove access groups for users*."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:51
+#: ../../content/applications/general/users/access_roles.rst:58
 msgid "The restriction of journals, points of sale, projects, warehouses and sales teams is installed automatically with it when the matching application (Accounting or Invoicing, Point of Sale, Project, Inventory, Sales or CRM) is installed."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:56
+#: ../../content/applications/general/users/access_roles.rst:63
 msgid "If the installation of one of these parts stops with the message *Upgrade the module Access Management first*, upgrade `Access Management` in :menuselection:`Settings --> Apps` first, then start the installation again."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:60
+#: ../../content/applications/general/users/access_roles.rst:67
 msgid "Once installed, the following menus are available in :menuselection:`Settings --> Users & Companies`:"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:63
+#: ../../content/applications/general/users/access_roles.rst:70
 msgid ":guilabel:`Roles`: create and edit the roles;"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:64
+#: ../../content/applications/general/users/access_roles.rst:71
 msgid ":guilabel:`Why Can't They See It?`: explain the access of a user;"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:65
-msgid ":guilabel:`Resource Exceptions`: leave a kind of document out of the restriction of the journals, points of sale and the other restricted records."
+#: ../../content/applications/general/users/access_roles.rst:72
+msgid ":guilabel:`Resource Exceptions`: leave a kind of document out of the restriction of the journals, points of sale and the other restricted records;"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:79
+#: ../../content/applications/general/users/access_roles.rst:74
+msgid ":menuselection:`Audit --> Log` and :menuselection:`Audit --> Audit Rules`: read the audit log and choose the models it records."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles.rst:88
 msgid "How the restrictions of roles combine"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:81
+#: ../../content/applications/general/users/access_roles.rst:90
 msgid "Two rules decide what a user may do: the rule of the **parent roles** (along one chain of roles) and the rule of **several roles** given to the same user."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:85
+#: ../../content/applications/general/users/access_roles.rst:94
 msgid "Along the chain of parent roles"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:87
+#: ../../content/applications/general/users/access_roles.rst:96
 msgid "A role is resolved from its top-most parent role down to the role itself:"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:89
+#: ../../content/applications/general/users/access_roles.rst:98
 msgid "**Groups**: each role adds its :guilabel:`Groups` and removes its :guilabel:`Excluded Groups` from what its parent gives."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:91
+#: ../../content/applications/general/users/access_roles.rst:100
 msgid "**Lines** (menus, models, fields, buttons, actions): for the same menu, model, field, button or action, the line of the most specific role **replaces** the line of its parent roles as a whole, whatever its mode. A line with the mode :guilabel:`No Restriction` lifts the restriction of the parent for the members of the child role. A line that replaces a line of a parent role shows a tick in the :guilabel:`Overrides parent` column."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:96
+#: ../../content/applications/general/users/access_roles.rst:105
 msgid "**Login rules**: per kind (:guilabel:`Network` or :guilabel:`Period`), the lines of the most specific role that has lines of that kind replace all the lines of that kind of its parents."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:99
+#: ../../content/applications/general/users/access_roles.rst:108
 msgid "Archiving a parent role does not change its child roles: they still inherit its groups and its lines."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:103
+#: ../../content/applications/general/users/access_roles.rst:112
 msgid "Between several roles of a user"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:105
+#: ../../content/applications/general/users/access_roles.rst:114
 msgid "A user can have several roles. They receive the groups of all their roles (the union). For the restrictions, the **stricter wins**:"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:112
+#: ../../content/applications/general/users/access_roles.rst:121
 msgid "Restriction"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:113
+#: ../../content/applications/general/users/access_roles.rst:122
 msgid "Result for a user with several roles"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:114
+#: ../../content/applications/general/users/access_roles.rst:123
 msgid "Hidden menu"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:115
-#: ../../content/applications/general/users/access_roles.rst:130
+#: ../../content/applications/general/users/access_roles.rst:124
+#: ../../content/applications/general/users/access_roles.rst:139
 msgid "Hidden if one role hides it."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:116
+#: ../../content/applications/general/users/access_roles.rst:125
 msgid "Denied operation on a model"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:117
+#: ../../content/applications/general/users/access_roles.rst:126
 msgid "Denied if one role denies it."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:118
+#: ../../content/applications/general/users/access_roles.rst:127
 msgid "Record filter"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:119
+#: ../../content/applications/general/users/access_roles.rst:128
 msgid "The filters of all the roles apply together: a record must match **every** filter."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:120
+#: ../../content/applications/general/users/access_roles.rst:129
 msgid "Switched-off export, import, duplicate, archive, chatter"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:121
+#: ../../content/applications/general/users/access_roles.rst:130
 msgid "Switched off if one role switches it off."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:123
+#: ../../content/applications/general/users/access_roles.rst:132
 msgid ":guilabel:`Hidden` wins over :guilabel:`Read-only`, which wins over a read-only condition. The conditions of several roles add up: the field is read-only when one of them holds. :guilabel:`Selectable Records` of several roles apply together."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:126
+#: ../../content/applications/general/users/access_roles.rst:135
 msgid "Button, action, report"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:127
+#: ../../content/applications/general/users/access_roles.rst:136
 msgid "Forbidden if one role forbids it. An action hidden by one role (:guilabel:`Hidden Only`) and forbidden by another stays forbidden."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:129
+#: ../../content/applications/general/users/access_roles.rst:138
 msgid "Hidden custom filter or group, :guilabel:`No Create from the Field`"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:131
+#: ../../content/applications/general/users/access_roles.rst:140
 #: ../../content/applications/general/users/access_roles/login_rules.rst:3
 msgid "Login rules"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:132
+#: ../../content/applications/general/users/access_roles.rst:141
 msgid "The rules of **every** role must hold."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:133
+#: ../../content/applications/general/users/access_roles.rst:142
 msgid "Restricted record (journal, warehouse...)"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:134
+#: ../../content/applications/general/users/access_roles.rst:143
 msgid "The user keeps its documents if one of their roles, or a parent of one of their roles, is on its list."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:138
+#: ../../content/applications/general/users/access_roles.rst:147
 msgid "Because record filters apply together, giving a second role to a user can make them see **fewer** records, not more. For example, two roles that each filter the leads on a different sales team leave no lead visible to a user who has both. Use a common parent role, or one role whose filter covers both cases."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:143
+#: ../../content/applications/general/users/access_roles.rst:152
 msgid "When a user has a role and also one of its parent roles, the parent role is left out: the child role already holds everything the parent gives, and its own lines (such as :guilabel:`No Restriction`) apply. An archived role gives nothing to its own members: no group and no restriction."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles.rst:150
+#: ../../content/applications/general/users/access_roles.rst:159
 msgid ":doc:`access_roles/why_cant_they_see_it`"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:5
+msgid "The audit log records who created, changed or deleted the records of a model, and when. For a change, it keeps the old and the new value of each changed field. You choose the models: nothing is logged until you switch the log on for a model."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:9
+msgid "The log records the changes made in the web client, through the external API, and by the server itself, for example by scheduled actions. It records one line per record: a change of fifty records at once gives fifty lines. A change that saves nothing new (the same value again) gives no line."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:13
+msgid "The line is saved together with the change. When a change fails or is cancelled, its line goes too. When the log cannot save the line, the change is not saved either, and the user gets the message *The audit log could not record this change of …, so the change is not saved. Ask your administrator to check the server log.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:19
+msgid "Only users with the *Administration* access right set to :guilabel:`Settings` switch the log on and off."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:21
+msgid "The users who read the log see the logged values of **every** audited model, also of models they cannot open otherwise. Give the right to read the log only to the people who may see these values (see :ref:`access-roles/audit-readers`)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:24
+msgid "Nobody can change or delete a line of the log in the application, administrators included."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:29
+msgid "Two ways to switch the log on"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:31
+msgid "**For everyone**: an *audit rule* in :menuselection:`Settings --> Users & Companies --> Audit --> Audit Rules`. Every change of the model is logged, whoever makes it: every user, with or without a role, the administrators, and the scheduled actions and other automatic changes."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:34
+msgid "**For the members of a role**: a line in the :guilabel:`Audit` tab of the role. Only the changes that the members of the role, and of the roles below it, make are logged."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:37
+msgid "Use a rule for everyone when you need the complete history of a model, for example of the journal entries or the products. Use a line on a role to follow what particular people do, for example the changes the members of the `Temporary staff` role make on the contacts."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:44
+msgid "Who a line on a role covers"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:46
+msgid "As the tab says: *The changes the members of this role, and of the roles below it, make on these models are logged, administrators included.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:49
+msgid "The members of the role are covered, and so are the members of its child roles, at every level. A line on a child role does not cover the members of its parent role."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:51
+msgid "An administrator who has the role is covered: the restrictions of a role do not apply to administrators, but its audit lines do."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:53
+msgid "A change made for a member with superuser rights, for example by the server while the member works, is logged as the member's change, with :guilabel:`Superuser Mode` ticked."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:55
+msgid "Scheduled actions and other automatic changes are covered only when they run as a user who has the role (for a scheduled action, its :guilabel:`Scheduler User`). Most scheduled actions of the application run as the system's own user, which a line on a role never covers."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:58
+msgid "The users who do not have the role, and the users without any role, are not covered."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:59
+msgid "The members of an archived role are not covered. An archived parent role still gives its lines to the members of its active child roles, as its other lines."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:61
+msgid "A change of the lines, of the parent of a role or of its members applies at once."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:64
+msgid "A person who may change the roles can also take an audited role off a user, after which that user's changes are no longer logged by the role. This change of the role is itself logged only if the log covers it: add a rule for everyone on the models `User` and `Access Role`. On the user, the list of roles is a field limited to administrators, so the log shows that it changed but not its values; the groups of the user, which change with the roles, show with their values."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:73
+msgid "The settings"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:75
+msgid "A rule for everyone and a line of a role hold the same settings:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:77
+msgid ":guilabel:`Model`: the model whose changes are logged. The models without records of their own, the temporary models of dialogs and wizards, the audit log and the audit rules cannot be audited."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:79
+msgid ":guilabel:`Log Creations`, :guilabel:`Log Changes` and :guilabel:`Log Deletions`: which operations are logged. All three are ticked by default."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:81
+msgid ":guilabel:`Store Values` (ticked by default): *Keep the old and the new value of each changed field. Without it, only the names of the changed fields are kept.*"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:83
+msgid ":guilabel:`Snapshot on Deletion` (off by default): *Keep the values of the record when it is deleted.* Without it, a deletion keeps only the name and the number of the record. The snapshot leaves out the lists of lines of the record, such as its messages, and the fields whose values are never kept (see :ref:`access-roles/audit-values`)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:87
+msgid ":guilabel:`Retention (days)` (`365` by default): how long the lines of the model are kept; `0` keeps them forever. See :ref:`access-roles/audit-retention`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:89
+msgid ":guilabel:`Excluded Fields`: the fields whose changes are not logged. Use it for fields that change often and say little, for example a counter. Changing the :guilabel:`Model` empties the list."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:93
+msgid "The changes of the model are logged from the moment you save; earlier changes are not."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:96
+msgid "Add a rule for everyone"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:98
+msgid "Go to :menuselection:`Settings --> Users & Companies --> Audit --> Audit Rules`, click :guilabel:`New`, and fill in the settings above. The form also shows:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:101
+msgid ":guilabel:`Technical Name` (read only): the technical name of the model. The log shows the model under this name."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:103
+msgid ":guilabel:`Log Action` (read only, shown once the rule is saved and active): the :guilabel:`History` action of the model (see :ref:`access-roles/audit-history`)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:106
+msgid "A model has one rule for everyone. A second one is refused with the message *This model already has an audit rule (it may be archived).* Look for it with the :guilabel:`Archived` filter."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:109
+msgid "**Archive** a rule (:icon:`fa-cog` :guilabel:`Actions` menu --> :guilabel:`Archive`) to stop logging the model for everyone for a while. Unarchive it to start again."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:111
+msgid "**Delete** a rule to stop logging the model for everyone for good."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:113
+msgid "In both cases, the lines already in the log stay (see :ref:`access-roles/audit-retention`), and the lines of the roles on the same model go on applying to their members."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:117
+msgid "Add a line on a role"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:119
+msgid "Go to :menuselection:`Settings --> Users & Companies --> Roles`, open the role, and in the :guilabel:`Audit` tab click :guilabel:`Add a line`. Fill in the settings above in the columns of the line; :guilabel:`Snapshot on Deletion` and :guilabel:`Excluded Fields` are optional columns, shown by default. Save the role."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:124
+msgid "A role has one line per model (*A role has one audit line per model.*); another role can have a line on the same model. To stop logging a model for the members, delete the line. Duplicating a role copies its lines; deleting a role deletes them."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:141
+msgid "When several settings apply"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:143
+msgid "A user's change of a model can be covered by the rule for everyone and by the lines of several of their roles. The settings that apply to the user are then combined, and the wider one wins:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:146
+msgid "an operation is logged if one of the settings logs it;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:147
+msgid "the values are kept if one of the settings keeps them;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:148
+msgid "a snapshot is taken on deletion if one of the settings asks for it;"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:149
+msgid "a field is left out only if **every** setting leaves it out."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:152
+msgid "The rule for everyone on `Contact` logs the creations only, without values. The `Temporary staff` role has a line on `Contact` that logs the changes, with values. A change of a contact by a member of `Temporary staff` is logged with its old and new values; the same change by another user is not logged. A new contact gets a line in both cases, with its values only when a member created it."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:161
+msgid "Read the log"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:163
+msgid "Go to :menuselection:`Settings --> Users & Companies --> Audit --> Log`. The newest lines come first. The columns are:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:166
+msgid ":guilabel:`Date`: when the change was made."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:167
+msgid ":guilabel:`User`: who made it."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:168
+msgid ":guilabel:`Operation`: :guilabel:`Create`, :guilabel:`Modify` or :guilabel:`Delete`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:169
+msgid ":guilabel:`Model`: the technical name of the model, as a rule for everyone shows it in :guilabel:`Technical Name`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:171
+msgid ":guilabel:`Record`: the name of the record, on :guilabel:`Create` and :guilabel:`Delete` lines only. A :guilabel:`Modify` line shows only the :guilabel:`Record ID`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:173
+msgid ":guilabel:`Record ID`: the number of the record in its model."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:174
+msgid ":guilabel:`Origin`: :guilabel:`User Interface` (the web client and the other pages of a signed-in user), :guilabel:`External API` (an integration that calls the application from outside), or :guilabel:`Server` (a change the server made on its own, for example a scheduled action, or a change made by a visitor who is not signed in)."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:178
+msgid ":guilabel:`Company` (hidden by default, with several companies): the company of the record."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:180
+msgid "To find lines, search by :guilabel:`Model`, :guilabel:`Record ID` or :guilabel:`User`. The filters are :guilabel:`Date`, the operations :guilabel:`Create`, :guilabel:`Modify` and :guilabel:`Delete`, and the origins :guilabel:`User Interface`, :guilabel:`External API` and :guilabel:`Server`. Group the lines by :guilabel:`Model`, :guilabel:`User` or :guilabel:`Operation`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:187
+msgid "To follow one record, search its :guilabel:`Model` and its :guilabel:`Record ID`: the lines of all its operations show, its creation and its deletion included. The :guilabel:`History` action of the record does the same in one click."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:192
+msgid "The form of a line"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:194
+msgid "Open a line to see all its details:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:196
+msgid ":guilabel:`User Login`: the login of the user at the time of the change. It stays when the user is deleted later."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:198
+msgid ":guilabel:`Superuser Mode`: ticked when the change was made with superuser rights, for example by the server on behalf of the user."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:200
+msgid ":guilabel:`Changes` tab: the table of the changes, with the :guilabel:`Field`, the :guilabel:`Old value` and the :guilabel:`New value`. A :guilabel:`Create` line has only new values, a :guilabel:`Delete` line only old values."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:203
+msgid ":guilabel:`Raw Data` tab (users with *Administration* set to :guilabel:`Settings` only): the changes as they are stored."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:219
+msgid "How the values appear"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:221
+msgid "A linked record (a customer, a salesperson, a tag) shows with its name. When you may not see that record, or it no longer exists, it shows as `#` and its number, for example `#42`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:223
+msgid "For a list of linked records (such as tags), the :guilabel:`Old value` column shows the records removed and the :guilabel:`New value` column the records added."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:225
+msgid "A choice shows its label in your language, a yes/no field :guilabel:`Yes` or :guilabel:`No`. A date and time shows in UTC, followed by `UTC`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:227
+msgid "A translatable text shows the code of the language it was written in, in brackets, for example `[en_US]`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:229
+msgid "A text longer than 500 characters is cut: the table shows its first 500 characters and its full length, for example `... (1250 characters)`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:231
+msgid "A structured value, such as the properties of a record, is not kept: the table shows its kind, its size and a short fingerprint, so you can see that it changed."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:234
+msgid "**Values that are never kept.** Some fields are logged by name only: the table says that they changed, never their values."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:237
+msgid "These fields are passwords, secrets, tokens, keys and credentials, attached files and pictures, the fields that only some access groups may see, the values of system parameters, and every field of API keys and two-factor authentication."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:240
+msgid "The table then shows *Set, the value is not kept* on a :guilabel:`Create` line and *Changed, the value is not kept* on a :guilabel:`Modify` line. A :guilabel:`Delete` line leaves these fields out."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:243
+msgid "When no setting that applies keeps the values (:guilabel:`Store Values`), every field is shown this way, and every field of a :guilabel:`Delete` line shows *The value is not kept*."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:247
+msgid "Passwords, secrets, tokens, keys and credentials are recognised by words in the technical name of the field. Some harmless fields whose technical name holds one of these words are therefore logged by name only too."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:254
+msgid "History of a record"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:256
+msgid "A model that an active rule for everyone or a line of any role covers gets a :guilabel:`History` action. Open a record, or select records in a list, then open the :icon:`fa-cog` :guilabel:`Actions` menu and click :guilabel:`History`. The log opens with the lines of these records only, whichever setting logged them. The action goes when no rule for everyone is active and no role has a line on the model any more."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:262
+msgid "The :guilabel:`History` action is shown to the users who may read the log, and to them only."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:267
+msgid "Who can read the log"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:269
+msgid "The log is read by the users of the access group :guilabel:`Audit / Reader`. The users with the *Administration* access right set to :guilabel:`Settings` have it."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:272
+msgid "To give it to another user, add the group :guilabel:`Audit / Reader` to the :guilabel:`Groups` of their role (see :doc:`roles_and_users`). For a user without a role, set :guilabel:`Audit` to :guilabel:`Reader` in the :guilabel:`Access Rights` tab of the user."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:275
+msgid "The :menuselection:`Audit --> Log` menu is in the Settings app, which only users with the *Administration* access right open. A reader without that access right reads the log through the :guilabel:`History` action of the records."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:278
+msgid "The rules for everyone and the :guilabel:`Audit` tab of the roles are seen and changed only by users with *Administration* set to :guilabel:`Settings`."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:280
+msgid "A reader sees the lines of the companies they work in (selected in the company switcher), and the lines of the records that belong to no company. This also applies to administrators."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:282
+msgid "Nobody can change or delete a line, administrators included. The lines only leave the log at the end of their retention."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:288
+msgid "How long the lines are kept"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:290
+msgid "Once a day, the lines that are older than their retention are deleted:"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:292
+msgid "The lines of a model are kept for the **longest** :guilabel:`Retention (days)` of all the settings of that model: its rule for everyone, archived or not, and the lines of every role on it, archived roles included. If one of them says `0`, the lines of the model are kept forever."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:295
+msgid "The retention applies to all the lines of the model, whichever setting logged them."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:296
+msgid "The lines of a model that no setting names any more (its rule and its role lines deleted) are kept for 365 days."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:300
+msgid "The rule for everyone on `Contact` keeps its lines 90 days, and the line of the `Temporary staff` role on `Contact` 730 days: all the contact lines are kept 730 days. Set the line of another role on `Contact` to `0`, and they are all kept forever."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:307
+msgid "What the log does not record"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:310
+msgid "**Changes made outside the application** are not seen: a change written directly in the database with a database tool leaves no line. Neither do the records that the database deletes, or the links it empties, on its own when another record is deleted."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:313
+msgid "**Computed values**, such as totals, are not logged when they change because other values changed, on the same record or on another one. For example, the total of an order changes when one of its lines changes: log the lines to follow it."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:316
+msgid "**A field of a linked record is logged on that record's model.** For example, the name and the e-mail address of a user are stored on their contact: their changes are logged on the contacts, and need a rule or a role line on the contacts, not only on the users."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:319
+msgid "**A creation logs every value the new record got**, the default values included, not only the values the user typed. Empty values are left out."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:321
+msgid "**A Modify line names no record**: it shows the :guilabel:`Record ID`. The name of the record is on its :guilabel:`Create` and :guilabel:`Delete` lines."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:323
+msgid "**The log protects against changes in the application, not against the database owner.** A person with direct access to the database can change or delete lines, and uninstalling the Access Management module deletes the whole log."
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:328
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:241
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:129
+msgid ":doc:`roles_and_users`"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:329
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:154
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:242
+msgid ":doc:`why_cant_they_see_it`"
 msgstr ""
 
 #: ../../content/applications/general/users/access_roles/fields.rst:3
@@ -9318,7 +9744,7 @@ msgstr ""
 #: ../../content/applications/general/users/access_roles/fields.rst:180
 #: ../../content/applications/general/users/access_roles/login_rules.rst:106
 #: ../../content/applications/general/users/access_roles/models_and_records.rst:171
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:197
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:198
 msgid ":ref:`access-roles/combine`"
 msgstr ""
 
@@ -9613,11 +10039,6 @@ msgstr ""
 
 #: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:147
 msgid "The e-mail sent by :guilabel:`Send PRO-FORMA Invoice` attaches the PDF without passing through the print: hide the button too, in the :guilabel:`Buttons` tab. This button runs the same method as :guilabel:`Send by Email`, so both leave the form: decide whether the members may lose the e-mail button of their quotations."
-msgstr ""
-
-#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:154
-#: ../../content/applications/general/users/access_roles/restricted_records.rst:242
-msgid ":doc:`why_cant_they_see_it`"
 msgstr ""
 
 #: ../../content/applications/general/users/access_roles/models_and_records.rst:3
@@ -10064,11 +10485,6 @@ msgstr ""
 msgid "A user who may not use the team cannot delete it, nor give a lead, an order or an invoice to one of its salespersons."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/restricted_records.rst:241
-#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:129
-msgid ":doc:`roles_and_users`"
-msgstr ""
-
 #: ../../content/applications/general/users/access_roles/roles_and_users.rst:3
 msgid "Roles and members"
 msgstr ""
@@ -10130,210 +10546,214 @@ msgid ":guilabel:`Login`: see :doc:`login_rules`;"
 msgstr ""
 
 #: ../../content/applications/general/users/access_roles/roles_and_users.rst:36
+msgid ":guilabel:`Audit`: the models whose changes by the members are logged (see :doc:`audit_log`);"
+msgstr ""
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:37
 msgid ":guilabel:`Resources`: the restricted records whose list holds this role (read only, see :doc:`restricted_records`);"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:38
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:39
 msgid ":guilabel:`Members`: the users who have the role."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:53
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:54
 msgid "Groups of the role"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:55
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:56
 msgid "The :guilabel:`Groups` tab says: *Members get exactly these groups, plus groups the system grants automatically.*"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:58
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:59
 msgid ":guilabel:`Groups`: the access groups of the role, for example `Sales / User: Own Documents Only`. The groups they imply are given too."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:60
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:61
 msgid ":guilabel:`Excluded Groups`: groups inherited from the parent role that this role removes."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:61
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:62
 msgid ":guilabel:`Inherited groups` (with a parent role, read only): the effective groups of the parent role that this role keeps."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:63
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:64
 msgid ":guilabel:`Effective Groups` (read only): what the role gives in the end."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:65
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:66
 msgid "When the effective groups include *Administration* set to :guilabel:`Settings`, the tab shows the warning *Members of this role are administrators: the restrictions of this role do not apply to them.*"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:69
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:70
 msgid "When the role is saved, it is checked that:"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:71
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:72
 msgid "the role grants at most one user type (for example, not both internal user and portal);"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:72
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:73
 msgid "a role with members grants the :guilabel:`Internal User` group, directly or through another group (most application groups imply it);"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:74
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:75
 msgid "only internal users are members: portal and public users cannot have a role;"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:75
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:76
 msgid "a role is not its own parent, directly or through other roles."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:80
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:81
 msgid "Give roles to users"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:82
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:83
 msgid "Give a role from either side:"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:84
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:85
 msgid "on the role, in the :guilabel:`Members` tab: add the users. The tab says *Changes apply to all members when saved*;"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:86
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:87
 msgid "on the user, in :menuselection:`Settings --> Users & Companies --> Users`: open the user, and in the :guilabel:`Access Rights` tab fill in :guilabel:`Access Roles`."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:89
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:90
 msgid "Once a user has an active role, their groups are those of their roles:"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:91
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:92
 msgid "the groups of all their roles are added together, with the groups these imply;"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:92
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:93
 msgid "the groups the system grants automatically are kept (see :ref:`access-roles/automatic-groups`);"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:93
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:94
 msgid "the groups that follow the user's own settings stay as they are: the multi-company group, which follows the :guilabel:`Allowed Companies` of the user, and the group that follows how the user handles their notifications."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:97
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:98
 msgid "The :guilabel:`Access Rights` tab of the user then shows *Groups are managed by the roles of this user.*, and the group fields of the tab are read only. Changing the groups of such a user in another way (an import, the user list, the users of a group form) is refused with the message *The groups of these users are managed by their access roles, change the roles instead*. To give a user another group, change their roles, or the groups of the role."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:103
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:104
 msgid "Changing a role (its groups, its parent, its members, archiving it) applies to all its members, and to the members of its child roles, when it is saved."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:107
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:108
 msgid "The roles cannot remove *Administration* set to :guilabel:`Settings` from the administrator who changes them, nor from the last active administrator: the change is refused."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:109
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:110
 msgid "When the last role of a user is removed, or all their roles are archived, the user keeps the groups they have at that moment. Their groups can then be changed by hand again."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:111
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:112
 msgid "A user with the *Administration* access right set to :guilabel:`Access Rights` but not to :guilabel:`Settings` cannot give roles."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:117
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:118
 msgid "Automatic groups"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:119
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:120
 msgid "Some features grant a group to a user as part of their work, for example when the user becomes the time off approver of an employee. For a user with a role, such a group is recorded in the :guilabel:`Automatic groups` field of the user form (read only): *Groups granted by the system for this user's work (not by a role).*"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:124
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:125
 msgid "The automatic groups are kept when the groups of the roles are applied again. When the system removes such a group, it leaves the list. Removing an automatic group by hand is refused like any other manual group change. When a user gets their first role, or loses their last one, the list is emptied."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:132
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:133
 msgid "Default role for new users"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:134
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:135
 msgid "Tick :guilabel:`Default for New Users` on a role to give it to new users:"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:136
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:137
 msgid "*New internal users created without a role (a duplicated user too) get this role, and their groups come from the role: the groups of the user template and the groups ticked at creation are replaced. Not applied to portal users, administrators, users created by module data, or users turned internal later.*"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:141
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:142
 msgid "The groups of the :ref:`Default Access Rights <users/default-access-rights>` template, and the groups ticked on the form of the new user, are replaced by the groups of the role."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:143
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:144
 msgid "A default role must grant the :guilabel:`Internal User` group and must not grant *Administration* set to :guilabel:`Settings`; otherwise it cannot be saved as default."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:145
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:146
 msgid "When several active roles are default, a new user gets all of them. An archived default role is not given."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:147
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:148
 msgid "The users that existed before the role became default keep their roles."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:148
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:149
 msgid "A duplicated role is not a default role."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:150
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:151
 msgid "Use the :guilabel:`Default for New Users` filter of the role list to find the default roles."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:155
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:156
 msgid "Parent roles"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:157
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:158
 msgid "A role with a :guilabel:`Parent Role` inherits its groups and its restrictions. The form says: *Inherits groups and restrictions from the parent; lines below override the parent for the same menu, model or field.* A typical chain:"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:161
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:162
 msgid "`Employee`: the basic groups every internal user needs, and the restrictions that apply to everybody;"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:163
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:164
 msgid "`Salesperson`, child of `Employee`: adds `Sales / User: Own Documents Only`, hides the cost of products;"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:165
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:166
 msgid "`Sales Manager`, child of `Salesperson`: adds `Sales / Administrator`, and lifts the hidden cost with a field line of mode :guilabel:`No Restriction`."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:168
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:169
 msgid "On each tab of a child role, the :guilabel:`Inherited from the parent roles` list shows the lines of the parent roles that are still in effect for it, with the role they come from. A line of the child role on the same menu, model, field, button or action replaces the parent's line, and is ticked in the :guilabel:`Overrides parent` column. The rules are explained in :ref:`access-roles/combine`."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:175
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:176
 msgid "A line replaces the parent's line **as a whole**. When a child role adds a line on a model that its parent already restricts, repeat the settings of the parent's line that must stay: the model line shows a warning listing the settings of the parent line that no longer apply."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:179
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:180
 msgid "The :guilabel:`Parent Role` grouping of the role list shows the roles under their parent."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:182
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:183
 msgid "Archive, duplicate and delete a role"
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:184
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:185
 msgid "**Archive** a role that is no longer used (:icon:`fa-cog` :guilabel:`Actions` menu --> :guilabel:`Archive`). Its members lose its restrictions and the groups it gave them; a member for whom it was the only active role keeps the groups they have. Its child roles still inherit from it. A role on the list of a restricted record keeps that record restricted while it is archived, and is shown there with *(archived)*."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:189
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:190
 msgid "**Duplicate** a role to start a similar one: the copy gets all the lines, but no member, and is not a default role."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:191
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:192
 msgid "**Delete** a role only when nothing refers to it. A role that is on the list of a restricted record cannot be deleted: the message names the records. A role with child roles cannot be deleted either."
 msgstr ""
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:196
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:197
 msgid ":doc:`../access_rights`"
 msgstr ""
 

@@ -195,8 +195,14 @@ In order to keep the pipeline up to date and accurate, opportunities need to be 
 or *lost* once a customer has responded to a quotation.
 
 To mark an opportunity as *won* or *lost*, return to the opportunity using the breadcrumbs at the
-top-left of the quotation form. Or navigate to :menuselection:`CRM app --> Sales --> My Pipeline`
-and click on the correct opportunity to open it.
+top-left of the quotation form, or click the :guilabel:`Opportunity` smart button at the top of the
+quotation. Or navigate to :menuselection:`CRM app --> Sales --> My Pipeline` and click on the
+correct opportunity to open it.
+
+.. note::
+   The :guilabel:`Opportunity` smart button is shown on every quotation and sales order linked to
+   an opportunity, also when it is opened from the *Sales* app. The link itself is the
+   :guilabel:`Opportunity` field, in the :guilabel:`Other Info` tab of the quotation.
 
 At the top-left of the form, click on either the :guilabel:`Won` or :guilabel:`Lost` button.
 

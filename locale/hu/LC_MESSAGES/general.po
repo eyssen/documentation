@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 11:04+0100\n"
+"POT-Creation-Date: 2026-12-13 18:09+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Hungarian <hu@li.org>\n"
@@ -119,6 +119,7 @@ msgid "The **Restaurant** app requires the **Point of Sale** app to function, so
 msgstr "A **Restaurant** alkalmazás működéséhez a **Point of Sale** alkalmazás szükséges, ezért a **Point of Sale** eltávolítása a **Restaurant** alkalmazást és annak összes kapcsolódó rekordját is eltávolítja."
 
 #: ../../content/applications/general/audit_log.rst:3
+#: ../../content/applications/general/users/access_roles/audit_log.rst:3
 msgid "Audit log"
 msgstr "Auditnapló"
 
@@ -2598,6 +2599,7 @@ msgid ":doc:`../inventory_and_mrp/inventory/product_management/inventory_valuati
 msgstr ":doc:`../inventory_and_mrp/inventory/product_management/inventory_valuation/using_inventory_valuation`"
 
 #: ../../content/applications/general/data_audit.rst:145
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:199
 msgid ":doc:`audit_log`"
 msgstr ":doc:`audit_log`"
 
@@ -7880,7 +7882,7 @@ msgid "Go to :menuselection:`Settings --> Tracking Broker --> Broker Instances`,
 msgstr "Lépjen a :menuselection:`Beállítások --> Követési bróker --> Bróker példányok` menüpontra, és hozzon létre **ügyféladatbázisonként egy rekordot**:"
 
 #: ../../content/applications/general/tracking_broker.rst:116
-#: ../../content/applications/general/users/access_roles.rst:122
+#: ../../content/applications/general/users/access_roles.rst:131
 msgid "Field"
 msgstr "Mező"
 
@@ -8637,7 +8639,7 @@ msgid "The log is read-only. Attempts made with a user name that does not exist 
 msgstr "A napló csak olvasható. A nem létező felhasználónévvel tett kísérletek nem kerülnek be ebbe a listába."
 
 #: ../../content/applications/general/users/access_management.rst:247
-#: ../../content/applications/general/users/access_roles.rst:149
+#: ../../content/applications/general/users/access_roles.rst:158
 msgid ":doc:`access_rights`"
 msgstr ":doc:`access_rights`"
 
@@ -8898,186 +8900,610 @@ msgid "**hide menus, buttons, actions and reports** (see :doc:`access_roles/menu
 msgstr "**elrejteni a menüket, a gombokat, a műveleteket és a riportokat** (lásd :doc:`access_roles/menus_buttons_actions`);"
 
 #: ../../content/applications/general/users/access_roles.rst:25
-msgid "**limit the sign-in** to some networks and periods (see :doc:`access_roles/login_rules`)."
-msgstr "**korlátozni a belépést** bizonyos hálózatokra és időszakokra (lásd :doc:`access_roles/login_rules`)."
+msgid "**limit the sign-in** to some networks and periods (see :doc:`access_roles/login_rules`);"
+msgstr "**korlátozni a belépést** bizonyos hálózatokra és időszakokra (lásd :doc:`access_roles/login_rules`);"
 
-#: ../../content/applications/general/users/access_roles.rst:27
+#: ../../content/applications/general/users/access_roles.rst:26
+msgid "**log the changes** its members make on chosen models, administrators included (see :doc:`access_roles/audit_log`)."
+msgstr "**naplózni a módosításokat**, amelyeket a tagjai a kiválasztott modelleken végeznek, a rendszergazdákét is (lásd :doc:`access_roles/audit_log`)."
+
+#: ../../content/applications/general/users/access_roles.rst:29
 msgid "Some records can also be limited to roles on their own form: journals, points of sale, projects, warehouses and sales teams. The users who are not on the list of such a record lose its documents (see :doc:`access_roles/restricted_records`)."
 msgstr "Egyes rekordok a saját űrlapjukon is korlátozhatók szerepkörökre: naplók, értékesítési pontok, projektek, raktárak és értékesítési csapatok. Azok a felhasználók, akik nincsenek az ilyen rekord listáján, elveszítik a rekord dokumentumait (lásd :doc:`access_roles/restricted_records`)."
 
-#: ../../content/applications/general/users/access_roles.rst:31
+#: ../../content/applications/general/users/access_roles.rst:33
 msgid "When a user cannot see or do something, the :guilabel:`Why Can't They See It?` tool tells why (see :doc:`access_roles/why_cant_they_see_it`)."
 msgstr "Ha egy felhasználó nem lát vagy nem tud megtenni valamit, a :guilabel:`Miért nem látja?` eszköz megmondja az okát (lásd :doc:`access_roles/why_cant_they_see_it`)."
 
-#: ../../content/applications/general/users/access_roles.rst:35
+#: ../../content/applications/general/users/access_roles.rst:36
+msgid "The audit log records who created, changed or deleted the records of the models you choose, with the old and the new values, for everyone or for the members of a role (see :doc:`access_roles/audit_log`)."
+msgstr "Az auditnapló rögzíti, hogy ki hozott létre, módosított vagy törölt rekordokat a kiválasztott modellekben, a régi és az új értékkel együtt, mindenkire vagy egy szerepkör tagjaira vonatkozóan (lásd :doc:`access_roles/audit_log`)."
+
+#: ../../content/applications/general/users/access_roles.rst:41
 msgid "Only users with the *Administration* access right set to :guilabel:`Settings` see the roles, give them to users, and set the list of roles of a restricted record."
 msgstr "A szerepköröket csak azok a felhasználók látják, adhatják oda a felhasználóknak, és állíthatják be egy korlátozott rekord szerepkörlistáját, akiknek az *Adminisztráció* hozzáférési joga :guilabel:`Beállítások` értékre van állítva."
 
-#: ../../content/applications/general/users/access_roles.rst:37
-msgid "**Administrators are never restricted.** A user whose groups include *Administration* set to :guilabel:`Settings` gets the groups of their roles, but none of the restrictions of the roles, the restricted records and the login rules apply to them."
-msgstr "**A rendszergazdákat sosem korlátozza a rendszer.** Az a felhasználó, akinek a csoportjai között szerepel az *Adminisztráció* :guilabel:`Beállítások` értékkel, megkapja a szerepköreinek csoportjait, de a szerepkörök korlátozásai, a korlátozott rekordok és a belépési szabályok rá nem vonatkoznak."
+#: ../../content/applications/general/users/access_roles.rst:43
+msgid "**Administrators are never restricted.** A user whose groups include *Administration* set to :guilabel:`Settings` gets the groups of their roles, but none of the restrictions of the roles, the restricted records and the login rules apply to them. The audit lines of their roles do apply: their changes are logged like those of the other members."
+msgstr "**A rendszergazdákat sosem korlátozza a rendszer.** Az a felhasználó, akinek a csoportjai között szerepel az *Adminisztráció* :guilabel:`Beállítások` értékkel, megkapja a szerepköreinek csoportjait, de a szerepkörök korlátozásai, a korlátozott rekordok és a belépési szabályok rá nem vonatkoznak. A szerepköreinek naplózási sorai viszont rá is vonatkoznak: a módosításait ugyanúgy naplózzuk, mint a többi tagét."
 
-#: ../../content/applications/general/users/access_roles.rst:40
+#: ../../content/applications/general/users/access_roles.rst:47
 msgid "Roles never give more than the groups: the restrictions only take rights away from what the groups of the user allow. A record filter of a role is added to the record rules of the groups; it never opens records that the groups do not allow."
 msgstr "A szerepkörök sosem adnak többet a csoportoknál: a korlátozások csak elvesznek abból, amit a felhasználó csoportjai engednek. A szerepkörök rekordszűrője hozzáadódik a csoportok rekordszabályaihoz; sosem nyit meg olyan rekordokat, amelyeket a csoportok nem engednek."
 
-#: ../../content/applications/general/users/access_roles.rst:45
+#: ../../content/applications/general/users/access_roles.rst:52
 msgid "Install"
 msgstr "Telepítés"
 
-#: ../../content/applications/general/users/access_roles.rst:47
+#: ../../content/applications/general/users/access_roles.rst:54
 msgid "Go to :menuselection:`Settings --> Apps`, remove the :guilabel:`Apps` filter from the search bar, search for `Access Management`, and install the module whose description reads *Roles with inheritance that grant and remove access groups for users*."
 msgstr "Lépjen a :menuselection:`Beállítások --> Alkalmazások` menüpontra, távolítsa el az :guilabel:`Alkalmazások` szűrőt a keresősávból, keressen rá az `Access Management` kifejezésre, és telepítse azt a modult, amelynek leírása: *Roles with inheritance that grant and remove access groups for users*."
 
-#: ../../content/applications/general/users/access_roles.rst:51
+#: ../../content/applications/general/users/access_roles.rst:58
 msgid "The restriction of journals, points of sale, projects, warehouses and sales teams is installed automatically with it when the matching application (Accounting or Invoicing, Point of Sale, Project, Inventory, Sales or CRM) is installed."
 msgstr "A naplók, az értékesítési pontok, a projektek, a raktárak és az értékesítési csapatok korlátozása automatikusan települ vele együtt, ha a megfelelő alkalmazás (Könyvelés vagy Számlázás, Értékesítési pont, Projekt, Készlet, Értékesítés vagy CRM) telepítve van."
 
-#: ../../content/applications/general/users/access_roles.rst:56
+#: ../../content/applications/general/users/access_roles.rst:63
 msgid "If the installation of one of these parts stops with the message *Upgrade the module Access Management first*, upgrade `Access Management` in :menuselection:`Settings --> Apps` first, then start the installation again."
 msgstr "Ha ezen részek valamelyikének telepítése az *Először frissítse az Access Management modult* üzenettel megáll, előbb frissítse az `Access Management` modult a :menuselection:`Beállítások --> Alkalmazások` menüpontban, majd indítsa újra a telepítést."
 
-#: ../../content/applications/general/users/access_roles.rst:60
+#: ../../content/applications/general/users/access_roles.rst:67
 msgid "Once installed, the following menus are available in :menuselection:`Settings --> Users & Companies`:"
 msgstr "A telepítés után a :menuselection:`Beállítások --> Felhasználók & Vállalatok` alatt a következő menük érhetők el:"
 
-#: ../../content/applications/general/users/access_roles.rst:63
+#: ../../content/applications/general/users/access_roles.rst:70
 msgid ":guilabel:`Roles`: create and edit the roles;"
 msgstr ":guilabel:`Szerepkörök`: a szerepkörök létrehozása és szerkesztése;"
 
-#: ../../content/applications/general/users/access_roles.rst:64
+#: ../../content/applications/general/users/access_roles.rst:71
 msgid ":guilabel:`Why Can't They See It?`: explain the access of a user;"
 msgstr ":guilabel:`Miért nem látja?`: egy felhasználó hozzáférésének magyarázata;"
 
-#: ../../content/applications/general/users/access_roles.rst:65
-msgid ":guilabel:`Resource Exceptions`: leave a kind of document out of the restriction of the journals, points of sale and the other restricted records."
-msgstr ":guilabel:`Erőforrás-kivételek`: egy dokumentumfajta kivétele a naplók, az értékesítési pontok és a többi korlátozott rekord korlátozása alól."
+#: ../../content/applications/general/users/access_roles.rst:72
+msgid ":guilabel:`Resource Exceptions`: leave a kind of document out of the restriction of the journals, points of sale and the other restricted records;"
+msgstr ":guilabel:`Erőforrás-kivételek`: egy dokumentumfajtát kihagy a naplók, az értékesítési pontok és a többi korlátozott rekord korlátozásából;"
 
-#: ../../content/applications/general/users/access_roles.rst:79
+#: ../../content/applications/general/users/access_roles.rst:74
+msgid ":menuselection:`Audit --> Log` and :menuselection:`Audit --> Audit Rules`: read the audit log and choose the models it records."
+msgstr ":menuselection:`Audit --> Napló` és :menuselection:`Audit --> Naplózási szabályok`: az auditnapló olvasása, és a rögzített modellek kiválasztása."
+
+#: ../../content/applications/general/users/access_roles.rst:88
 msgid "How the restrictions of roles combine"
 msgstr "Hogyan egyesülnek a szerepkörök korlátozásai"
 
-#: ../../content/applications/general/users/access_roles.rst:81
+#: ../../content/applications/general/users/access_roles.rst:90
 msgid "Two rules decide what a user may do: the rule of the **parent roles** (along one chain of roles) and the rule of **several roles** given to the same user."
 msgstr "Két szabály dönti el, mit tehet a felhasználó: a **szülő szerepkörök** szabálya (a szerepkörök egy láncán belül) és az ugyanannak a felhasználónak adott **több szerepkör** szabálya."
 
-#: ../../content/applications/general/users/access_roles.rst:85
+#: ../../content/applications/general/users/access_roles.rst:94
 msgid "Along the chain of parent roles"
 msgstr "A szülő szerepkörök láncán"
 
-#: ../../content/applications/general/users/access_roles.rst:87
+#: ../../content/applications/general/users/access_roles.rst:96
 msgid "A role is resolved from its top-most parent role down to the role itself:"
 msgstr "A rendszer a szerepkört a legfelső szülő szerepkörtől lefelé, egészen a szerepkörig oldja fel:"
 
-#: ../../content/applications/general/users/access_roles.rst:89
+#: ../../content/applications/general/users/access_roles.rst:98
 msgid "**Groups**: each role adds its :guilabel:`Groups` and removes its :guilabel:`Excluded Groups` from what its parent gives."
 msgstr "**Csoportok**: minden szerepkör hozzáadja a :guilabel:`Csoportok` csoportjait, és elveszi az :guilabel:`Kizárt csoportok` csoportjait abból, amit a szülője ad."
 
-#: ../../content/applications/general/users/access_roles.rst:91
+#: ../../content/applications/general/users/access_roles.rst:100
 msgid "**Lines** (menus, models, fields, buttons, actions): for the same menu, model, field, button or action, the line of the most specific role **replaces** the line of its parent roles as a whole, whatever its mode. A line with the mode :guilabel:`No Restriction` lifts the restriction of the parent for the members of the child role. A line that replaces a line of a parent role shows a tick in the :guilabel:`Overrides parent` column."
 msgstr "**Sorok** (menük, modellek, mezők, gombok, műveletek): ugyanarra a menüre, modellre, mezőre, gombra vagy műveletre a legspecifikusabb szerepkör sora **egészében felülírja** a szülő szerepkörök sorát, bármilyen módú is. A :guilabel:`Nincs korlátozás` módú sor feloldja a szülő korlátozását a gyermek szerepkör tagjai számára. Az a sor, amely felülír egy szülő szerepkörbeli sort, pipát mutat az :guilabel:`Felülírja a szülőt` oszlopban."
 
-#: ../../content/applications/general/users/access_roles.rst:96
+#: ../../content/applications/general/users/access_roles.rst:105
 msgid "**Login rules**: per kind (:guilabel:`Network` or :guilabel:`Period`), the lines of the most specific role that has lines of that kind replace all the lines of that kind of its parents."
 msgstr "**Belépési szabályok**: típusonként (:guilabel:`Hálózat` vagy :guilabel:`Időszak`) annak a legspecifikusabb szerepkörnek a sorai, amelynek van ilyen típusú sora, felülírják a szülők összes ilyen típusú sorát."
 
-#: ../../content/applications/general/users/access_roles.rst:99
+#: ../../content/applications/general/users/access_roles.rst:108
 msgid "Archiving a parent role does not change its child roles: they still inherit its groups and its lines."
 msgstr "Egy szülő szerepkör archiválása nem változtat a gyermek szerepkörein: azok továbbra is öröklik a csoportjait és a sorait."
 
-#: ../../content/applications/general/users/access_roles.rst:103
+#: ../../content/applications/general/users/access_roles.rst:112
 msgid "Between several roles of a user"
 msgstr "Egy felhasználó több szerepköre között"
 
-#: ../../content/applications/general/users/access_roles.rst:105
+#: ../../content/applications/general/users/access_roles.rst:114
 msgid "A user can have several roles. They receive the groups of all their roles (the union). For the restrictions, the **stricter wins**:"
 msgstr "Egy felhasználónak több szerepköre is lehet. Az összes szerepköre csoportjait megkapja (az uniót). A korlátozásoknál a **szigorúbb nyer**:"
 
-#: ../../content/applications/general/users/access_roles.rst:112
+#: ../../content/applications/general/users/access_roles.rst:121
 msgid "Restriction"
 msgstr "Korlátozás"
 
-#: ../../content/applications/general/users/access_roles.rst:113
+#: ../../content/applications/general/users/access_roles.rst:122
 msgid "Result for a user with several roles"
 msgstr "Eredmény a több szerepkörrel rendelkező felhasználónál"
 
-#: ../../content/applications/general/users/access_roles.rst:114
+#: ../../content/applications/general/users/access_roles.rst:123
 msgid "Hidden menu"
 msgstr "Rejtett menü"
 
-#: ../../content/applications/general/users/access_roles.rst:115
-#: ../../content/applications/general/users/access_roles.rst:130
+#: ../../content/applications/general/users/access_roles.rst:124
+#: ../../content/applications/general/users/access_roles.rst:139
 msgid "Hidden if one role hides it."
 msgstr "Rejtett, ha egy szerepkör elrejti."
 
-#: ../../content/applications/general/users/access_roles.rst:116
+#: ../../content/applications/general/users/access_roles.rst:125
 msgid "Denied operation on a model"
 msgstr "Egy modell tiltott művelete"
 
-#: ../../content/applications/general/users/access_roles.rst:117
+#: ../../content/applications/general/users/access_roles.rst:126
 msgid "Denied if one role denies it."
 msgstr "Tiltott, ha egy szerepkör megtiltja."
 
-#: ../../content/applications/general/users/access_roles.rst:118
+#: ../../content/applications/general/users/access_roles.rst:127
 msgid "Record filter"
 msgstr "Rekordszűrő"
 
-#: ../../content/applications/general/users/access_roles.rst:119
+#: ../../content/applications/general/users/access_roles.rst:128
 msgid "The filters of all the roles apply together: a record must match **every** filter."
 msgstr "Az összes szerepkör szűrője együtt érvényes: a rekordnak **minden** szűrőnek meg kell felelnie."
 
-#: ../../content/applications/general/users/access_roles.rst:120
+#: ../../content/applications/general/users/access_roles.rst:129
 msgid "Switched-off export, import, duplicate, archive, chatter"
 msgstr "Kikapcsolt export, import, duplikálás, archiválás, üzenetfolyam"
 
-#: ../../content/applications/general/users/access_roles.rst:121
+#: ../../content/applications/general/users/access_roles.rst:130
 msgid "Switched off if one role switches it off."
 msgstr "Ki van kapcsolva, ha egy szerepkör kikapcsolja."
 
-#: ../../content/applications/general/users/access_roles.rst:123
+#: ../../content/applications/general/users/access_roles.rst:132
 msgid ":guilabel:`Hidden` wins over :guilabel:`Read-only`, which wins over a read-only condition. The conditions of several roles add up: the field is read-only when one of them holds. :guilabel:`Selectable Records` of several roles apply together."
 msgstr "A :guilabel:`Rejtett` erősebb a :guilabel:`Csak olvasható` módnál, az pedig erősebb a csak olvasható feltételnél. Több szerepkör feltételei összeadódnak: a mező csak olvasható, ha bármelyikük teljesül. Több szerepkör :guilabel:`Választható rekordok` beállítása együtt érvényes."
 
-#: ../../content/applications/general/users/access_roles.rst:126
+#: ../../content/applications/general/users/access_roles.rst:135
 msgid "Button, action, report"
 msgstr "Gomb, művelet, riport"
 
-#: ../../content/applications/general/users/access_roles.rst:127
+#: ../../content/applications/general/users/access_roles.rst:136
 msgid "Forbidden if one role forbids it. An action hidden by one role (:guilabel:`Hidden Only`) and forbidden by another stays forbidden."
 msgstr "Tiltott, ha egy szerepkör megtiltja. Az az egyik szerepkör által elrejtett (:guilabel:`Csak elrejtve`), a másik által tiltott művelet tiltott marad."
 
-#: ../../content/applications/general/users/access_roles.rst:129
+#: ../../content/applications/general/users/access_roles.rst:138
 msgid "Hidden custom filter or group, :guilabel:`No Create from the Field`"
 msgstr "Rejtett egyéni szűrő vagy csoportosítás, :guilabel:`Nincs létrehozás a mezőből`"
 
-#: ../../content/applications/general/users/access_roles.rst:131
+#: ../../content/applications/general/users/access_roles.rst:140
 #: ../../content/applications/general/users/access_roles/login_rules.rst:3
 msgid "Login rules"
 msgstr "Belépési szabályok"
 
-#: ../../content/applications/general/users/access_roles.rst:132
+#: ../../content/applications/general/users/access_roles.rst:141
 msgid "The rules of **every** role must hold."
 msgstr "**Minden** szerepkör szabályának teljesülnie kell."
 
-#: ../../content/applications/general/users/access_roles.rst:133
+#: ../../content/applications/general/users/access_roles.rst:142
 msgid "Restricted record (journal, warehouse...)"
 msgstr "Korlátozott rekord (napló, raktár...)"
 
-#: ../../content/applications/general/users/access_roles.rst:134
+#: ../../content/applications/general/users/access_roles.rst:143
 msgid "The user keeps its documents if one of their roles, or a parent of one of their roles, is on its list."
 msgstr "A felhasználó megtartja a rekord dokumentumait, ha valamelyik szerepköre, vagy valamelyik szerepkörének szülője szerepel a rekord listáján."
 
-#: ../../content/applications/general/users/access_roles.rst:138
+#: ../../content/applications/general/users/access_roles.rst:147
 msgid "Because record filters apply together, giving a second role to a user can make them see **fewer** records, not more. For example, two roles that each filter the leads on a different sales team leave no lead visible to a user who has both. Use a common parent role, or one role whose filter covers both cases."
 msgstr "Mivel a rekordszűrők együtt érvényesek, ha egy felhasználónak második szerepkört adunk, **kevesebb** rekordot láthat, nem többet. Például két szerepkör, amelyek mindegyike a leadeket más-más értékesítési csapatra szűri, egyetlen leadet sem hagy láthatóvá annak a felhasználónak, akinek mindkettő megvan. Használjon közös szülő szerepkört, vagy egyetlen olyan szerepkört, amelynek szűrője mindkét esetet lefedi."
 
-#: ../../content/applications/general/users/access_roles.rst:143
+#: ../../content/applications/general/users/access_roles.rst:152
 msgid "When a user has a role and also one of its parent roles, the parent role is left out: the child role already holds everything the parent gives, and its own lines (such as :guilabel:`No Restriction`) apply. An archived role gives nothing to its own members: no group and no restriction."
 msgstr "Ha egy felhasználónak megvan egy szerepköre és annak egy szülő szerepköre is, a szülő szerepkört a rendszer kihagyja: a gyermek szerepkör már mindazt tartalmazza, amit a szülő ad, és a saját sorai (például a :guilabel:`Nincs korlátozás`) érvényesek. Az archivált szerepkör nem ad semmit a saját tagjainak: sem csoportot, sem korlátozást."
 
-#: ../../content/applications/general/users/access_roles.rst:150
+#: ../../content/applications/general/users/access_roles.rst:159
 msgid ":doc:`access_roles/why_cant_they_see_it`"
 msgstr ":doc:`access_roles/why_cant_they_see_it`"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:5
+msgid "The audit log records who created, changed or deleted the records of a model, and when. For a change, it keeps the old and the new value of each changed field. You choose the models: nothing is logged until you switch the log on for a model."
+msgstr "Az auditnapló rögzíti, hogy ki és mikor hozott létre, módosított vagy törölt egy modellhez tartozó rekordot. Módosításnál megőrzi minden módosított mező régi és új értékét. A modelleket Ön választja ki: amíg egy modellnél nem kapcsolja be a naplót, semmi sem kerül a naplóba."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:9
+msgid "The log records the changes made in the web client, through the external API, and by the server itself, for example by scheduled actions. It records one line per record: a change of fifty records at once gives fifty lines. A change that saves nothing new (the same value again) gives no line."
+msgstr "A napló rögzíti a webkliensben, a külső API-n keresztül és magának a szervernek (például ütemezett műveletek) végzett módosításokat. Rekordonként egy sort rögzít: ötven rekord egyszerre történő módosítása ötven sort ad. Az a módosítás, amely semmi újat nem ment (ugyanaz az érték még egyszer), nem ad sort."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:13
+msgid "The line is saved together with the change. When a change fails or is cancelled, its line goes too. When the log cannot save the line, the change is not saved either, and the user gets the message *The audit log could not record this change of …, so the change is not saved. Ask your administrator to check the server log.*"
+msgstr "A sor a módosítással együtt mentődik. Ha a módosítás meghiúsul vagy megszakad, a sora is elmarad. Ha a napló nem tudja elmenteni a sort, a módosítás sem mentődik, és a felhasználó ezt az üzenetet kapja: *Az auditnapló nem tudta rögzíteni a(z) … ezen módosítását, ezért a módosítást nem mentettük el. Kérje meg a rendszergazdát, hogy ellenőrizze a szerver naplóját.*"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:19
+msgid "Only users with the *Administration* access right set to :guilabel:`Settings` switch the log on and off."
+msgstr "A naplót csak azok a felhasználók kapcsolják be és ki, akiknek az *Adminisztráció* hozzáférési joga :guilabel:`Beállítások` értékre van állítva."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:21
+msgid "The users who read the log see the logged values of **every** audited model, also of models they cannot open otherwise. Give the right to read the log only to the people who may see these values (see :ref:`access-roles/audit-readers`)."
+msgstr "A napló olvasói **minden** auditált modell naplózott értékeit látják, azokét a modellekét is, amelyeket egyébként nem nyithatnak meg. A napló olvasásának jogát csak azoknak adja meg, akik láthatják ezeket az értékeket (lásd :ref:`access-roles/audit-readers`)."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:24
+msgid "Nobody can change or delete a line of the log in the application, administrators included."
+msgstr "Az alkalmazásban senki sem módosíthatja vagy törölheti a napló egy sorát, a rendszergazdák sem."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:29
+msgid "Two ways to switch the log on"
+msgstr "A napló bekapcsolásának két módja"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:31
+msgid "**For everyone**: an *audit rule* in :menuselection:`Settings --> Users & Companies --> Audit --> Audit Rules`. Every change of the model is logged, whoever makes it: every user, with or without a role, the administrators, and the scheduled actions and other automatic changes."
+msgstr "**Mindenkire**: egy *naplózási szabály* a :menuselection:`Beállítások --> Felhasználók & Vállalatok --> Audit --> Naplózási szabályok` menüpontban. A modell minden módosítását naplózzuk, bárki végzi is: minden felhasználó, szerepkörrel vagy anélkül, a rendszergazdák, valamint az ütemezett műveletek és más automatikus módosítások."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:34
+msgid "**For the members of a role**: a line in the :guilabel:`Audit` tab of the role. Only the changes that the members of the role, and of the roles below it, make are logged."
+msgstr "**Egy szerepkör tagjaira**: egy sor a szerepkör :guilabel:`Audit` lapján. Csak azokat a módosításokat naplózzuk, amelyeket a szerepkör tagjai és az alatta lévő szerepkörök tagjai végeznek."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:37
+msgid "Use a rule for everyone when you need the complete history of a model, for example of the journal entries or the products. Use a line on a role to follow what particular people do, for example the changes the members of the `Temporary staff` role make on the contacts."
+msgstr "Mindenkire érvényes szabályt akkor használjon, ha egy modell teljes előzményére van szüksége, például a könyvelési tételekére vagy a termékekére. A szerepkör sorát akkor használja, ha azt akarja követni, mit tesznek bizonyos személyek, például milyen módosításokat végeznek a `Ideiglenes munkatársak` szerepkör tagjai a kapcsolatokon."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:44
+msgid "Who a line on a role covers"
+msgstr "Kikre vonatkozik egy szerepkör sora"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:46
+msgid "As the tab says: *The changes the members of this role, and of the roles below it, make on these models are logged, administrators included.*"
+msgstr "Ahogy a lap is írja: *A szerepkör tagjai és az alatta lévő szerepkörök tagjai által ezeken a modelleken végzett módosításokat naplózzuk, a rendszergazdákét is.*"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:49
+msgid "The members of the role are covered, and so are the members of its child roles, at every level. A line on a child role does not cover the members of its parent role."
+msgstr "A szerepkör tagjaira vonatkozik, és a gyermek szerepköreinek tagjaira is, minden szinten. A gyermek szerepkör sora nem vonatkozik a szülő szerepkör tagjaira."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:51
+msgid "An administrator who has the role is covered: the restrictions of a role do not apply to administrators, but its audit lines do."
+msgstr "A szerepkörrel rendelkező rendszergazdára is vonatkozik: a szerepkör korlátozásai nem vonatkoznak a rendszergazdákra, de a naplózási sorai igen."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:53
+msgid "A change made for a member with superuser rights, for example by the server while the member works, is logged as the member's change, with :guilabel:`Superuser Mode` ticked."
+msgstr "A tag nevében, szuperfelhasználói jogokkal végzett módosítást, például amelyet a szerver végez, miközben a tag dolgozik, a tag módosításaként naplózzuk, bejelölt :guilabel:`Szuperfelhasználói mód` mezővel."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:55
+msgid "Scheduled actions and other automatic changes are covered only when they run as a user who has the role (for a scheduled action, its :guilabel:`Scheduler User`). Most scheduled actions of the application run as the system's own user, which a line on a role never covers."
+msgstr "Az ütemezett műveletekre és más automatikus módosításokra csak akkor vonatkozik, ha olyan felhasználóként futnak, aki rendelkezik a szerepkörrel (ütemezett műveletnél az :guilabel:`Ütemező felhasználó`). Az alkalmazás ütemezett műveleteinek többsége a rendszer saját felhasználójaként fut, amelyre a szerepkör sora sosem vonatkozik."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:58
+msgid "The users who do not have the role, and the users without any role, are not covered."
+msgstr "Nem vonatkozik azokra a felhasználókra, akik nem rendelkeznek a szerepkörrel, és azokra sem, akiknek egyáltalán nincs szerepkörük."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:59
+msgid "The members of an archived role are not covered. An archived parent role still gives its lines to the members of its active child roles, as its other lines."
+msgstr "Az archivált szerepkör tagjaira nem vonatkozik. Az archivált szülő szerepkör ettől még továbbadja a sorait az aktív gyermek szerepköreinek tagjai számára, ahogy a többi sorát is."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:61
+msgid "A change of the lines, of the parent of a role or of its members applies at once."
+msgstr "A sorok, a szerepkör szülőjének vagy a tagjainak módosítása azonnal érvényesül."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:64
+msgid "A person who may change the roles can also take an audited role off a user, after which that user's changes are no longer logged by the role. This change of the role is itself logged only if the log covers it: add a rule for everyone on the models `User` and `Access Role`. On the user, the list of roles is a field limited to administrators, so the log shows that it changed but not its values; the groups of the user, which change with the roles, show with their values."
+msgstr "Aki módosíthatja a szerepköröket, az egy felhasználótól el is veheti a naplózott szerepkört, ezután a felhasználó módosításait a szerepkör már nem naplózza. A szerepkör e módosítását maga is csak akkor naplózzuk, ha a napló kiterjed rá: vegyen fel mindenkire érvényes szabályt a `Felhasználó` és az `Hozzáférési szerepkör` modellre. A felhasználónál a szerepkörök listája a rendszergazdákra korlátozott mező, ezért a napló azt mutatja, hogy megváltozott, de az értékeit nem; a felhasználó csoportjai, amelyek a szerepkörökkel együtt változnak, az értékeikkel együtt látszanak."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:73
+msgid "The settings"
+msgstr "A beállítások"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:75
+msgid "A rule for everyone and a line of a role hold the same settings:"
+msgstr "A mindenkire érvényes szabály és a szerepkör sora ugyanazokat a beállításokat tartalmazza:"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:77
+msgid ":guilabel:`Model`: the model whose changes are logged. The models without records of their own, the temporary models of dialogs and wizards, the audit log and the audit rules cannot be audited."
+msgstr ":guilabel:`Modell`: az a modell, amelynek a módosításait naplózzuk. A saját rekordokkal nem rendelkező modellek, a párbeszédablakok és varázslók ideiglenes modelljei, az auditnapló és a naplózási szabályok nem auditálhatók."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:79
+msgid ":guilabel:`Log Creations`, :guilabel:`Log Changes` and :guilabel:`Log Deletions`: which operations are logged. All three are ticked by default."
+msgstr ":guilabel:`Létrehozások naplózása`, :guilabel:`Módosítások naplózása` és :guilabel:`Törlések naplózása`: mely műveleteket naplózza a rendszer. Alapértelmezés szerint mindhárom be van jelölve."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:81
+msgid ":guilabel:`Store Values` (ticked by default): *Keep the old and the new value of each changed field. Without it, only the names of the changed fields are kept.*"
+msgstr ":guilabel:`Értékek tárolása` (alapértelmezés szerint bejelölve): *Megőrzi minden módosított mező régi és új értékét. Enélkül csak a módosított mezők neve marad meg.*"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:83
+msgid ":guilabel:`Snapshot on Deletion` (off by default): *Keep the values of the record when it is deleted.* Without it, a deletion keeps only the name and the number of the record. The snapshot leaves out the lists of lines of the record, such as its messages, and the fields whose values are never kept (see :ref:`access-roles/audit-values`)."
+msgstr ":guilabel:`Pillanatkép törléskor` (alapértelmezés szerint kikapcsolva): *Törléskor megőrzi a rekord értékeit.* Enélkül a törlés csak a rekord nevét és számát őrzi meg. A pillanatkép kihagyja a rekord soraiból álló listákat, például az üzeneteit, valamint azokat a mezőket, amelyek értékét sosem őrizzük meg (lásd :ref:`access-roles/audit-values`)."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:87
+msgid ":guilabel:`Retention (days)` (`365` by default): how long the lines of the model are kept; `0` keeps them forever. See :ref:`access-roles/audit-retention`."
+msgstr ":guilabel:`Megőrzés (nap)` (alapértelmezés szerint `365`): meddig őrizzük a modell sorait; a `0` örökre megőrzi őket. Lásd :ref:`access-roles/audit-retention`."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:89
+msgid ":guilabel:`Excluded Fields`: the fields whose changes are not logged. Use it for fields that change often and say little, for example a counter. Changing the :guilabel:`Model` empties the list."
+msgstr ":guilabel:`Kizárt mezők`: azok a mezők, amelyeknek a módosításait nem naplózzuk. Használja olyan mezőkhöz, amelyek gyakran változnak és keveset mondanak, például egy számlálóhoz. A :guilabel:`Modell` módosítása kiüríti a listát."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:93
+msgid "The changes of the model are logged from the moment you save; earlier changes are not."
+msgstr "A modell módosításait a mentés pillanatától naplózzuk; a korábbiakat nem."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:96
+msgid "Add a rule for everyone"
+msgstr "Mindenkire érvényes szabály felvétele"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:98
+msgid "Go to :menuselection:`Settings --> Users & Companies --> Audit --> Audit Rules`, click :guilabel:`New`, and fill in the settings above. The form also shows:"
+msgstr "Lépjen a :menuselection:`Beállítások --> Felhasználók & Vállalatok --> Audit --> Naplózási szabályok` menüpontra, kattintson az :guilabel:`Új` gombra, és töltse ki a fenti beállításokat. Az űrlap ezeket is mutatja:"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:101
+msgid ":guilabel:`Technical Name` (read only): the technical name of the model. The log shows the model under this name."
+msgstr ":guilabel:`Technikai név` (csak olvasható): a modell technikai neve. A napló a modellt ezen a néven mutatja."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:103
+msgid ":guilabel:`Log Action` (read only, shown once the rule is saved and active): the :guilabel:`History` action of the model (see :ref:`access-roles/audit-history`)."
+msgstr ":guilabel:`Előzmények művelete` (csak olvasható, a szabály mentése és aktiválása után jelenik meg): a modell :guilabel:`Előzmények` művelete (lásd :ref:`access-roles/audit-history`)."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:106
+msgid "A model has one rule for everyone. A second one is refused with the message *This model already has an audit rule (it may be archived).* Look for it with the :guilabel:`Archived` filter."
+msgstr "Egy modellnek egy mindenkire érvényes szabálya van. A másodikat a rendszer elutasítja ezzel az üzenettel: *Ehhez a modellhez már van naplózási szabály (lehet, hogy archivált).* Keresse meg az :guilabel:`Archivált` szűrővel."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:109
+msgid "**Archive** a rule (:icon:`fa-cog` :guilabel:`Actions` menu --> :guilabel:`Archive`) to stop logging the model for everyone for a while. Unarchive it to start again."
+msgstr "**Archiválja** a szabályt (:icon:`fa-cog` :guilabel:`Műveletek` menü --> :guilabel:`Archiválás`), ha egy időre le akarja állítani a modell naplózását mindenki számára. Szüntesse meg az archiválását, hogy a naplózás újra elinduljon."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:111
+msgid "**Delete** a rule to stop logging the model for everyone for good."
+msgstr "**Törölje** a szabályt, ha végleg le akarja állítani a modell naplózását mindenki számára."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:113
+msgid "In both cases, the lines already in the log stay (see :ref:`access-roles/audit-retention`), and the lines of the roles on the same model go on applying to their members."
+msgstr "Mindkét esetben a naplóban már lévő sorok megmaradnak (lásd :ref:`access-roles/audit-retention`), a szerepköröknek ugyanarra a modellre vonatkozó sorai pedig továbbra is érvényesek a tagjaikra."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:117
+msgid "Add a line on a role"
+msgstr "Sor felvétele egy szerepkörön"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:119
+msgid "Go to :menuselection:`Settings --> Users & Companies --> Roles`, open the role, and in the :guilabel:`Audit` tab click :guilabel:`Add a line`. Fill in the settings above in the columns of the line; :guilabel:`Snapshot on Deletion` and :guilabel:`Excluded Fields` are optional columns, shown by default. Save the role."
+msgstr "Lépjen a :menuselection:`Beállítások --> Felhasználók & Vállalatok --> Szerepkörök` menüpontra, nyissa meg a szerepkört, és az :guilabel:`Audit` lapon kattintson az :guilabel:`Új sor` gombra. Töltse ki a fenti beállításokat a sor oszlopaiban; a :guilabel:`Pillanatkép törléskor` és a :guilabel:`Kizárt mezők` választható oszlopok, amelyek alapértelmezés szerint megjelennek. Mentse el a szerepkört."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:124
+msgid "A role has one line per model (*A role has one audit line per model.*); another role can have a line on the same model. To stop logging a model for the members, delete the line. Duplicating a role copies its lines; deleting a role deletes them."
+msgstr "Egy szerepkörnek modellenként egy sora van (*Egy szerepkörnek modellenként legfeljebb egy naplózási sora lehet.*); egy másik szerepkörnek lehet sora ugyanarra a modellre. Ha le akarja állítani egy modell naplózását a tagokra, törölje a sort. A szerepkör duplikálása másolja a sorait; a szerepkör törlése törli azokat."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:141
+msgid "When several settings apply"
+msgstr "Ha több beállítás is érvényes"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:143
+msgid "A user's change of a model can be covered by the rule for everyone and by the lines of several of their roles. The settings that apply to the user are then combined, and the wider one wins:"
+msgstr "Egy felhasználó egy modellen végzett módosítására vonatkozhat a mindenkire érvényes szabály és több szerepkörének sorai is. A felhasználóra érvényes beállításokat ilyenkor összevonja a rendszer, és a tágabb nyer:"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:146
+msgid "an operation is logged if one of the settings logs it;"
+msgstr "egy műveletet naplózunk, ha bármelyik beállítás naplózza;"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:147
+msgid "the values are kept if one of the settings keeps them;"
+msgstr "az értékeket megőrizzük, ha bármelyik beállítás megőrzi őket;"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:148
+msgid "a snapshot is taken on deletion if one of the settings asks for it;"
+msgstr "törléskor pillanatkép készül, ha bármelyik beállítás kéri;"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:149
+msgid "a field is left out only if **every** setting leaves it out."
+msgstr "egy mező csak akkor marad ki, ha **minden** beállítás kihagyja."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:152
+msgid "The rule for everyone on `Contact` logs the creations only, without values. The `Temporary staff` role has a line on `Contact` that logs the changes, with values. A change of a contact by a member of `Temporary staff` is logged with its old and new values; the same change by another user is not logged. A new contact gets a line in both cases, with its values only when a member created it."
+msgstr "A `Kapcsolat` modellre érvényes, mindenkire vonatkozó szabály csak a létrehozásokat naplózza, értékek nélkül. A `Ideiglenes munkatársak` szerepkörnek van egy sora a `Kapcsolat` modellen, amely a módosításokat naplózza, értékekkel. Egy kapcsolat módosítását, ha a `Ideiglenes munkatársak` tagja végzi, a régi és az új értékkel naplózzuk; ugyanezt a módosítást másik felhasználó végezve nem naplózzuk. Egy új kapcsolatról mindkét esetben készül sor, az értékeivel együtt csak akkor, ha tag hozta létre."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:161
+msgid "Read the log"
+msgstr "A napló olvasása"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:163
+msgid "Go to :menuselection:`Settings --> Users & Companies --> Audit --> Log`. The newest lines come first. The columns are:"
+msgstr "Lépjen a :menuselection:`Beállítások --> Felhasználók & Vállalatok --> Audit --> Napló` menüpontra. A legújabb sorok vannak elöl. Az oszlopok:"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:166
+msgid ":guilabel:`Date`: when the change was made."
+msgstr ":guilabel:`Dátum`: a módosítás időpontja."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:167
+msgid ":guilabel:`User`: who made it."
+msgstr ":guilabel:`Felhasználó`: aki a módosítást végezte."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:168
+msgid ":guilabel:`Operation`: :guilabel:`Create`, :guilabel:`Modify` or :guilabel:`Delete`."
+msgstr ":guilabel:`Művelet`: :guilabel:`Létrehozás`, :guilabel:`Módosítás` vagy :guilabel:`Törlés`."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:169
+msgid ":guilabel:`Model`: the technical name of the model, as a rule for everyone shows it in :guilabel:`Technical Name`."
+msgstr ":guilabel:`Modell`: a modell technikai neve, ahogy a mindenkire érvényes szabály :guilabel:`Technikai név` mezője mutatja."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:171
+msgid ":guilabel:`Record`: the name of the record, on :guilabel:`Create` and :guilabel:`Delete` lines only. A :guilabel:`Modify` line shows only the :guilabel:`Record ID`."
+msgstr ":guilabel:`Rekord`: a rekord neve, csak a :guilabel:`Létrehozás` és a :guilabel:`Törlés` sorokon. A :guilabel:`Módosítás` sor csak a :guilabel:`Rekordazonosító` értékét mutatja."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:173
+msgid ":guilabel:`Record ID`: the number of the record in its model."
+msgstr ":guilabel:`Rekordazonosító`: a rekord száma a modelljében."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:174
+msgid ":guilabel:`Origin`: :guilabel:`User Interface` (the web client and the other pages of a signed-in user), :guilabel:`External API` (an integration that calls the application from outside), or :guilabel:`Server` (a change the server made on its own, for example a scheduled action, or a change made by a visitor who is not signed in)."
+msgstr ":guilabel:`Eredet`: :guilabel:`Felhasználói felület` (a webkliens és a bejelentkezett felhasználó többi oldala), :guilabel:`Külső API` (kívülről az alkalmazást hívó integráció), vagy :guilabel:`Szerver` (a szerver által önállóan végzett módosítás, például ütemezett művelet, vagy olyan látogató módosítása, aki nincs bejelentkezve)."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:178
+msgid ":guilabel:`Company` (hidden by default, with several companies): the company of the record."
+msgstr ":guilabel:`Vállalat` (alapértelmezés szerint rejtett, több vállalat esetén): a rekord vállalata."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:180
+msgid "To find lines, search by :guilabel:`Model`, :guilabel:`Record ID` or :guilabel:`User`. The filters are :guilabel:`Date`, the operations :guilabel:`Create`, :guilabel:`Modify` and :guilabel:`Delete`, and the origins :guilabel:`User Interface`, :guilabel:`External API` and :guilabel:`Server`. Group the lines by :guilabel:`Model`, :guilabel:`User` or :guilabel:`Operation`."
+msgstr "Sorok kereséséhez keressen :guilabel:`Modell`, :guilabel:`Rekordazonosító` vagy :guilabel:`Felhasználó` szerint. A szűrők: :guilabel:`Dátum`, a :guilabel:`Létrehozás`, :guilabel:`Módosítás` és :guilabel:`Törlés` műveletek, valamint a :guilabel:`Felhasználói felület`, :guilabel:`Külső API` és :guilabel:`Szerver` eredetek. A sorokat csoportosíthatja :guilabel:`Modell`, :guilabel:`Felhasználó` vagy :guilabel:`Művelet` szerint."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:187
+msgid "To follow one record, search its :guilabel:`Model` and its :guilabel:`Record ID`: the lines of all its operations show, its creation and its deletion included. The :guilabel:`History` action of the record does the same in one click."
+msgstr "Egy rekord követéséhez keressen a :guilabel:`Modell` és a :guilabel:`Rekordazonosító` szerint: megjelennek a rekord összes műveletének sorai, a létrehozásáé és a törlésé is. A rekord :guilabel:`Előzmények` művelete ugyanezt egy kattintással elvégzi."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:192
+msgid "The form of a line"
+msgstr "A sor űrlapja"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:194
+msgid "Open a line to see all its details:"
+msgstr "Egy sort megnyitva láthatja annak minden részletét:"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:196
+msgid ":guilabel:`User Login`: the login of the user at the time of the change. It stays when the user is deleted later."
+msgstr ":guilabel:`Felhasználó belépési neve`: a felhasználó belépési neve a módosítás idején. Megmarad akkor is, ha a felhasználót később törlik."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:198
+msgid ":guilabel:`Superuser Mode`: ticked when the change was made with superuser rights, for example by the server on behalf of the user."
+msgstr ":guilabel:`Szuperfelhasználói mód`: be van jelölve, ha a módosítást szuperfelhasználói jogokkal végezték, például a szerver a felhasználó nevében."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:200
+msgid ":guilabel:`Changes` tab: the table of the changes, with the :guilabel:`Field`, the :guilabel:`Old value` and the :guilabel:`New value`. A :guilabel:`Create` line has only new values, a :guilabel:`Delete` line only old values."
+msgstr ":guilabel:`Változások` lap: a változások táblázata a :guilabel:`Mező`, a :guilabel:`Régi érték` és az :guilabel:`Új érték` oszlopokkal. A :guilabel:`Létrehozás` sorban csak új értékek vannak, a :guilabel:`Törlés` sorban csak régiek."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:203
+msgid ":guilabel:`Raw Data` tab (users with *Administration* set to :guilabel:`Settings` only): the changes as they are stored."
+msgstr ":guilabel:`Nyers adatok` lap (csak azoknak a felhasználóknak, akiknél az *Adminisztráció* :guilabel:`Beállítások` értékre van állítva): a változások a tárolt formájukban."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:219
+msgid "How the values appear"
+msgstr "Hogyan jelennek meg az értékek"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:221
+msgid "A linked record (a customer, a salesperson, a tag) shows with its name. When you may not see that record, or it no longer exists, it shows as `#` and its number, for example `#42`."
+msgstr "Egy kapcsolt rekord (vevő, értékesítő, címke) a nevével jelenik meg. Ha nem láthatja azt a rekordot, vagy már nem létezik, `#` jellel és a számával jelenik meg, például `#42`."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:223
+msgid "For a list of linked records (such as tags), the :guilabel:`Old value` column shows the records removed and the :guilabel:`New value` column the records added."
+msgstr "Kapcsolt rekordok listájánál (például címkéknél) a :guilabel:`Régi érték` oszlop az eltávolított, az :guilabel:`Új érték` oszlop a hozzáadott rekordokat mutatja."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:225
+msgid "A choice shows its label in your language, a yes/no field :guilabel:`Yes` or :guilabel:`No`. A date and time shows in UTC, followed by `UTC`."
+msgstr "A választás a címkéjét mutatja az Ön nyelvén, az igen/nem mező az :guilabel:`Igen` vagy a :guilabel:`Nem` értéket. A dátum és idő UTC szerint jelenik meg, utána `UTC` felirattal."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:227
+msgid "A translatable text shows the code of the language it was written in, in brackets, for example `[en_US]`."
+msgstr "A fordítható szöveg mellett zárójelben annak a nyelvnek a kódja áll, amelyen írták, például `[en_US]`."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:229
+msgid "A text longer than 500 characters is cut: the table shows its first 500 characters and its full length, for example `... (1250 characters)`."
+msgstr "Az 500 karakternél hosszabb szöveget levágja a rendszer: a táblázat az első 500 karaktert és a teljes hosszt mutatja, például `... (1250 karakter)`."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:231
+msgid "A structured value, such as the properties of a record, is not kept: the table shows its kind, its size and a short fingerprint, so you can see that it changed."
+msgstr "A szerkezetes érték, például egy rekord tulajdonságai, nem kerül megőrzésre: a táblázat a fajtáját, a méretét és egy rövid ellenőrző összeget mutat, így látható, hogy megváltozott."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:234
+msgid "**Values that are never kept.** Some fields are logged by name only: the table says that they changed, never their values."
+msgstr "**Sosem őrzött értékek.** Egyes mezőket csak név szerint naplózunk: a táblázat azt mutatja, hogy megváltoztak, az értéküket soha."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:237
+msgid "These fields are passwords, secrets, tokens, keys and credentials, attached files and pictures, the fields that only some access groups may see, the values of system parameters, and every field of API keys and two-factor authentication."
+msgstr "Ilyenek a jelszavak, titkok, tokenek, kulcsok és hitelesítő adatok, a csatolt fájlok és képek, azok a mezők, amelyeket csak egyes hozzáférési csoportok láthatnak, a rendszerparaméterek értékei, valamint az API-kulcsok és a kétfaktoros hitelesítés minden mezője."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:240
+msgid "The table then shows *Set, the value is not kept* on a :guilabel:`Create` line and *Changed, the value is not kept* on a :guilabel:`Modify` line. A :guilabel:`Delete` line leaves these fields out."
+msgstr "A táblázat ilyenkor a :guilabel:`Létrehozás` sorban azt mutatja: *Beállítva, az értéket nem őrizzük meg*, a :guilabel:`Módosítás` sorban pedig azt: *Megváltozott, az értéket nem őrizzük meg*. A :guilabel:`Törlés` sor kihagyja ezeket a mezőket."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:243
+msgid "When no setting that applies keeps the values (:guilabel:`Store Values`), every field is shown this way, and every field of a :guilabel:`Delete` line shows *The value is not kept*."
+msgstr "Ha egyetlen érvényes beállítás sem őrzi meg az értékeket (:guilabel:`Értékek tárolása`), minden mező így jelenik meg, és a :guilabel:`Törlés` sor minden mezője ezt mutatja: *Az értéket nem őrizzük meg*."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:247
+msgid "Passwords, secrets, tokens, keys and credentials are recognised by words in the technical name of the field. Some harmless fields whose technical name holds one of these words are therefore logged by name only too."
+msgstr "A jelszavakat, titkokat, tokeneket, kulcsokat és hitelesítő adatokat a rendszer a mező technikai nevében szereplő szavakról ismeri fel. Ezért néhány ártalmatlan mező, amelynek technikai neve ilyen szót tartalmaz, szintén csak név szerint kerül a naplóba."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:254
+msgid "History of a record"
+msgstr "Egy rekord előzményei"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:256
+msgid "A model that an active rule for everyone or a line of any role covers gets a :guilabel:`History` action. Open a record, or select records in a list, then open the :icon:`fa-cog` :guilabel:`Actions` menu and click :guilabel:`History`. The log opens with the lines of these records only, whichever setting logged them. The action goes when no rule for everyone is active and no role has a line on the model any more."
+msgstr "Az a modell, amelyre aktív, mindenkire érvényes szabály vagy bármely szerepkör sora vonatkozik, kap egy :guilabel:`Előzmények` műveletet. Nyisson meg egy rekordot, vagy jelöljön ki rekordokat egy listában, majd nyissa meg az :icon:`fa-cog` :guilabel:`Műveletek` menüt, és kattintson az :guilabel:`Előzmények` menüpontra. A napló csak ezeknek a rekordoknak a soraival nyílik meg, bármelyik beállítás naplózta is őket. A művelet megszűnik, ha már nincs aktív, mindenkire érvényes szabály, és egyetlen szerepkörnek sincs sora a modellen."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:262
+msgid "The :guilabel:`History` action is shown to the users who may read the log, and to them only."
+msgstr "Az :guilabel:`Előzmények` műveletet azok a felhasználók látják, akik olvashatják a naplót, és csak ők."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:267
+msgid "Who can read the log"
+msgstr "Ki olvashatja a naplót"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:269
+msgid "The log is read by the users of the access group :guilabel:`Audit / Reader`. The users with the *Administration* access right set to :guilabel:`Settings` have it."
+msgstr "A naplót az :guilabel:`Audit / Megtekintő` hozzáférési csoport felhasználói olvashatják. Megvan azoknak a felhasználóknak, akiknek az *Adminisztráció* hozzáférési joga :guilabel:`Beállítások` értékre van állítva."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:272
+msgid "To give it to another user, add the group :guilabel:`Audit / Reader` to the :guilabel:`Groups` of their role (see :doc:`roles_and_users`). For a user without a role, set :guilabel:`Audit` to :guilabel:`Reader` in the :guilabel:`Access Rights` tab of the user."
+msgstr "Ha másik felhasználónak is meg akarja adni, vegye fel az :guilabel:`Audit / Megtekintő` csoportot a szerepkörük :guilabel:`Csoportok` mezőjébe (lásd :doc:`roles_and_users`). Szerepkör nélküli felhasználónál állítsa az :guilabel:`Audit` mezőt :guilabel:`Megtekintő` értékre a felhasználó :guilabel:`Hozzáférési jogok` lapján."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:275
+msgid "The :menuselection:`Audit --> Log` menu is in the Settings app, which only users with the *Administration* access right open. A reader without that access right reads the log through the :guilabel:`History` action of the records."
+msgstr "Az :menuselection:`Audit --> Napló` menü a Beállítások alkalmazásban van, amelyet csak az *Adminisztráció* hozzáférési joggal rendelkező felhasználók nyitnak meg. Az ilyen hozzáférési jog nélküli olvasó a rekordok :guilabel:`Előzmények` műveletén keresztül olvassa a naplót."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:278
+msgid "The rules for everyone and the :guilabel:`Audit` tab of the roles are seen and changed only by users with *Administration* set to :guilabel:`Settings`."
+msgstr "A mindenkire érvényes szabályokat és a szerepkörök :guilabel:`Audit` lapját csak azok a felhasználók látják és módosítják, akiknél az *Adminisztráció* :guilabel:`Beállítások` értékre van állítva."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:280
+msgid "A reader sees the lines of the companies they work in (selected in the company switcher), and the lines of the records that belong to no company. This also applies to administrators."
+msgstr "Az olvasó azoknak a vállalatoknak a sorait látja, amelyekben dolgozik (a vállalatváltóban kijelölve), valamint azoknak a rekordoknak a sorait, amelyek egyetlen vállalathoz sem tartoznak. Ez a rendszergazdákra is érvényes."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:282
+msgid "Nobody can change or delete a line, administrators included. The lines only leave the log at the end of their retention."
+msgstr "Senki sem módosíthatja vagy törölheti a napló egy sorát, a rendszergazdák sem. A sorok csak a megőrzési idejük leteltével hagyják el a naplót."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:288
+msgid "How long the lines are kept"
+msgstr "Meddig maradnak meg a sorok"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:290
+msgid "Once a day, the lines that are older than their retention are deleted:"
+msgstr "Naponta egyszer törlődnek azok a sorok, amelyek régebbiek a megőrzési idejüknél:"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:292
+msgid "The lines of a model are kept for the **longest** :guilabel:`Retention (days)` of all the settings of that model: its rule for everyone, archived or not, and the lines of every role on it, archived roles included. If one of them says `0`, the lines of the model are kept forever."
+msgstr "Egy modell sorait a modell összes beállítása közül a **leghosszabb** :guilabel:`Megőrzés (nap)` értékig őrizzük: ide tartozik a mindenkire érvényes szabálya, archivált is, nem archivált is, és minden szerepkör rá vonatkozó sora, az archivált szerepköröké is. Ha ezek egyike `0`, a modell sorait örökre megőrizzük."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:295
+msgid "The retention applies to all the lines of the model, whichever setting logged them."
+msgstr "A megőrzési idő a modell minden sorára érvényes, bármelyik beállítás naplózta is őket."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:296
+msgid "The lines of a model that no setting names any more (its rule and its role lines deleted) are kept for 365 days."
+msgstr "Annak a modellnek a sorait, amelyet már egyetlen beállítás sem nevez meg (a szabályát és a szerepköri sorait törölték), 365 napig őrizzük."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:300
+msgid "The rule for everyone on `Contact` keeps its lines 90 days, and the line of the `Temporary staff` role on `Contact` 730 days: all the contact lines are kept 730 days. Set the line of another role on `Contact` to `0`, and they are all kept forever."
+msgstr "A `Kapcsolat` modellre érvényes, mindenkire vonatkozó szabály a sorait 90 napig őrzi, a `Ideiglenes munkatársak` szerepkör `Kapcsolat` modellen lévő sora 730 napig: a kapcsolatok összes sorát 730 napig őrizzük. Ha egy másik szerepkör `Kapcsolat` modellen lévő sorát `0` értékre állítja, mindet örökre megőrizzük."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:307
+msgid "What the log does not record"
+msgstr "Amit a napló nem rögzít"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:310
+msgid "**Changes made outside the application** are not seen: a change written directly in the database with a database tool leaves no line. Neither do the records that the database deletes, or the links it empties, on its own when another record is deleted."
+msgstr "**Az alkalmazáson kívül végzett módosításokat** nem látja: az adatbázisba adatbázis-eszközzel közvetlenül írt módosítás nem hagy sort. Ugyanígy nem hagy sort az sem, ha az adatbázis egy másik rekord törlésekor magától töröl rekordokat, vagy üríti ki a kapcsolatokat."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:313
+msgid "**Computed values**, such as totals, are not logged when they change because other values changed, on the same record or on another one. For example, the total of an order changes when one of its lines changes: log the lines to follow it."
+msgstr "**A számított értékeket**, például az összegeket, nem naplózza, ha azért változnak, mert más értékek változtak, ugyanazon a rekordon vagy egy másikon. Például egy rendelés összege akkor változik, ha egyik sora változik: a követéséhez naplózza a sorokat."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:316
+msgid "**A field of a linked record is logged on that record's model.** For example, the name and the e-mail address of a user are stored on their contact: their changes are logged on the contacts, and need a rule or a role line on the contacts, not only on the users."
+msgstr "**A kapcsolt rekord mezőjét a rekord modelljén naplózzuk.** Például egy felhasználó neve és e-mail-címe a kapcsolatán van tárolva: a módosításaikat a kapcsolatokon naplózzuk, és a kapcsolatokra is kell szabály vagy szerepköri sor, nem elég a felhasználókra."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:319
+msgid "**A creation logs every value the new record got**, the default values included, not only the values the user typed. Empty values are left out."
+msgstr "**A létrehozás minden értéket naplóz, amelyet az új rekord kapott**, az alapértékeket is, nem csak azt, amit a felhasználó beírt. Az üres értékek kimaradnak."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:321
+msgid "**A Modify line names no record**: it shows the :guilabel:`Record ID`. The name of the record is on its :guilabel:`Create` and :guilabel:`Delete` lines."
+msgstr "**A Módosítás sor nem nevez meg rekordot**: a :guilabel:`Rekordazonosító` látszik. A rekord neve a :guilabel:`Létrehozás` és a :guilabel:`Törlés` soron van."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:323
+msgid "**The log protects against changes in the application, not against the database owner.** A person with direct access to the database can change or delete lines, and uninstalling the Access Management module deletes the whole log."
+msgstr "**A napló az alkalmazáson belüli módosítások ellen véd, nem az adatbázis tulajdonosa ellen.** Az, aki közvetlenül hozzáfér az adatbázishoz, módosíthat vagy törölhet sorokat, és az Access Management modul eltávolítása az egész naplót törli."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:328
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:241
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:129
+msgid ":doc:`roles_and_users`"
+msgstr ":doc:`roles_and_users`"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:329
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:154
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:242
+msgid ":doc:`why_cant_they_see_it`"
+msgstr ":doc:`why_cant_they_see_it`"
 
 #: ../../content/applications/general/users/access_roles/fields.rst:3
 msgid "Fields"
@@ -9320,7 +9746,7 @@ msgstr ":doc:`models_and_records`"
 #: ../../content/applications/general/users/access_roles/fields.rst:180
 #: ../../content/applications/general/users/access_roles/login_rules.rst:106
 #: ../../content/applications/general/users/access_roles/models_and_records.rst:171
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:197
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:198
 msgid ":ref:`access-roles/combine`"
 msgstr ":ref:`access-roles/combine`"
 
@@ -9616,11 +10042,6 @@ msgstr "Az :guilabel:`Műveletek` lapon vegye fel a `Díjbekérő` riportot :gui
 #: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:147
 msgid "The e-mail sent by :guilabel:`Send PRO-FORMA Invoice` attaches the PDF without passing through the print: hide the button too, in the :guilabel:`Buttons` tab. This button runs the same method as :guilabel:`Send by Email`, so both leave the form: decide whether the members may lose the e-mail button of their quotations."
 msgstr "A :guilabel:`Díjbekérő küldése` gombbal küldött e-mail a PDF-et a nyomtatás érintése nélkül csatolja: rejtse el a gombot is a :guilabel:`Gombok` lapon. Ez a gomb ugyanazt a metódust futtatja, mint a :guilabel:`Küldés emailben`, ezért mindkettő eltűnik az űrlapról: döntse el, elveszítheti-e a tagok számára az árajánlataik e-mail gombját."
-
-#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:154
-#: ../../content/applications/general/users/access_roles/restricted_records.rst:242
-msgid ":doc:`why_cant_they_see_it`"
-msgstr ":doc:`why_cant_they_see_it`"
 
 #: ../../content/applications/general/users/access_roles/models_and_records.rst:3
 msgid "Models and records"
@@ -10066,11 +10487,6 @@ msgstr "A csapat azon tagja, aki nem használhatja, az új dokumentumain másik 
 msgid "A user who may not use the team cannot delete it, nor give a lead, an order or an invoice to one of its salespersons."
 msgstr "Az a felhasználó, aki nem használhatja a csapatot, nem törölheti, és nem adhat leadet, rendelést vagy számlát a csapat egyik értékesítőjének."
 
-#: ../../content/applications/general/users/access_roles/restricted_records.rst:241
-#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:129
-msgid ":doc:`roles_and_users`"
-msgstr ":doc:`roles_and_users`"
-
 #: ../../content/applications/general/users/access_roles/roles_and_users.rst:3
 msgid "Roles and members"
 msgstr "Szerepkörök és tagok"
@@ -10132,210 +10548,214 @@ msgid ":guilabel:`Login`: see :doc:`login_rules`;"
 msgstr ":guilabel:`Belépés`: lásd :doc:`login_rules`;"
 
 #: ../../content/applications/general/users/access_roles/roles_and_users.rst:36
+msgid ":guilabel:`Audit`: the models whose changes by the members are logged (see :doc:`audit_log`);"
+msgstr ":guilabel:`Audit`: azok a modellek, amelyeknek a tagok által végzett módosításait naplózzuk (lásd :doc:`audit_log`);"
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:37
 msgid ":guilabel:`Resources`: the restricted records whose list holds this role (read only, see :doc:`restricted_records`);"
 msgstr ":guilabel:`Erőforrások`: a korlátozott rekordok, amelyek listáján ez a szerepkör szerepel (csak olvasható, lásd :doc:`restricted_records`);"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:38
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:39
 msgid ":guilabel:`Members`: the users who have the role."
 msgstr ":guilabel:`Tagok`: a felhasználók, akiknek megvan a szerepkör."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:53
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:54
 msgid "Groups of the role"
 msgstr "A szerepkör csoportjai"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:55
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:56
 msgid "The :guilabel:`Groups` tab says: *Members get exactly these groups, plus groups the system grants automatically.*"
 msgstr "A :guilabel:`Csoportok` lapon ez áll: *A tagok pontosan ezeket a csoportokat kapják meg, valamint azokat, amelyeket a rendszer automatikusan megad.*"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:58
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:59
 msgid ":guilabel:`Groups`: the access groups of the role, for example `Sales / User: Own Documents Only`. The groups they imply are given too."
 msgstr ":guilabel:`Csoportok`: a szerepkör hozzáférési csoportjai, például `Értékesítés / Felhasználó: Csak saját dokumentumok`. Az általuk magukban foglalt csoportokat is megkapják."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:60
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:61
 msgid ":guilabel:`Excluded Groups`: groups inherited from the parent role that this role removes."
 msgstr ":guilabel:`Kizárt csoportok`: a szülő szerepkörtől örökölt csoportok, amelyeket ez a szerepkör elvesz."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:61
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:62
 msgid ":guilabel:`Inherited groups` (with a parent role, read only): the effective groups of the parent role that this role keeps."
 msgstr ":guilabel:`Örökölt csoportok` (szülő szerepkörrel, csak olvasható): a szülő szerepkör hatályos csoportjai, amelyeket ez a szerepkör megtart."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:63
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:64
 msgid ":guilabel:`Effective Groups` (read only): what the role gives in the end."
 msgstr ":guilabel:`Tényleges csoportok` (csak olvasható): amit a szerepkör végül ad."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:65
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:66
 msgid "When the effective groups include *Administration* set to :guilabel:`Settings`, the tab shows the warning *Members of this role are administrators: the restrictions of this role do not apply to them.*"
 msgstr "Ha a hatályos csoportok között szerepel az *Adminisztráció* :guilabel:`Beállítások` értékkel, a lap ezt a figyelmeztetést mutatja: *A szerepkör tagjai rendszergazdák: a szerepkör korlátozásai nem vonatkoznak rájuk.*"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:69
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:70
 msgid "When the role is saved, it is checked that:"
 msgstr "A szerepkör mentésekor a rendszer ellenőrzi, hogy:"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:71
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:72
 msgid "the role grants at most one user type (for example, not both internal user and portal);"
 msgstr "a szerepkör legfeljebb egy felhasználótípust ad (például nem egyszerre belső felhasználót és portált);"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:72
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:73
 msgid "a role with members grants the :guilabel:`Internal User` group, directly or through another group (most application groups imply it);"
 msgstr "a taggal rendelkező szerepkör megadja a :guilabel:`Belső felhasználó` csoportot, közvetlenül vagy egy másik csoporton keresztül (a legtöbb alkalmazáscsoport magában foglalja);"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:74
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:75
 msgid "only internal users are members: portal and public users cannot have a role;"
 msgstr "csak belső felhasználók a tagok: portál- és nyilvános felhasználóknak nem lehet szerepkörük;"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:75
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:76
 msgid "a role is not its own parent, directly or through other roles."
 msgstr "egy szerepkör nem a saját szülője, sem közvetlenül, sem más szerepkörökön keresztül."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:80
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:81
 msgid "Give roles to users"
 msgstr "Szerepkörök adása a felhasználóknak"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:82
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:83
 msgid "Give a role from either side:"
 msgstr "Szerepkört mindkét oldalról adhat:"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:84
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:85
 msgid "on the role, in the :guilabel:`Members` tab: add the users. The tab says *Changes apply to all members when saved*;"
 msgstr "a szerepkörön, a :guilabel:`Tagok` lapon: vegye fel a felhasználókat. A lapon ez áll: *A módosítások mentéskor az összes tagra vonatkoznak.*;"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:86
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:87
 msgid "on the user, in :menuselection:`Settings --> Users & Companies --> Users`: open the user, and in the :guilabel:`Access Rights` tab fill in :guilabel:`Access Roles`."
 msgstr "a felhasználón, a :menuselection:`Beállítások --> Felhasználók & Vállalatok --> Felhasználók` menüpontban: nyissa meg a felhasználót, és az :guilabel:`Hozzáférési jogok` lapon töltse ki az :guilabel:`Hozzáférési szerepkörök` mezőt."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:89
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:90
 msgid "Once a user has an active role, their groups are those of their roles:"
 msgstr "Ha a felhasználónak van aktív szerepköre, a csoportjai a szerepköreié:"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:91
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:92
 msgid "the groups of all their roles are added together, with the groups these imply;"
 msgstr "az összes szerepköre csoportjait összeadja a rendszer, az általuk magukban foglalt csoportokkal együtt;"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:92
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:93
 msgid "the groups the system grants automatically are kept (see :ref:`access-roles/automatic-groups`);"
 msgstr "a rendszer által automatikusan megadott csoportok megmaradnak (lásd :ref:`access-roles/automatic-groups`);"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:93
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:94
 msgid "the groups that follow the user's own settings stay as they are: the multi-company group, which follows the :guilabel:`Allowed Companies` of the user, and the group that follows how the user handles their notifications."
 msgstr "a felhasználó saját beállításait követő csoportok változatlanok maradnak: a többcégű csoport, amely a felhasználó :guilabel:`Engedélyezett vállalatok` beállítását követi, és az a csoport, amely azt követi, hogyan kezeli az értesítéseit."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:97
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:98
 msgid "The :guilabel:`Access Rights` tab of the user then shows *Groups are managed by the roles of this user.*, and the group fields of the tab are read only. Changing the groups of such a user in another way (an import, the user list, the users of a group form) is refused with the message *The groups of these users are managed by their access roles, change the roles instead*. To give a user another group, change their roles, or the groups of the role."
 msgstr "A felhasználó :guilabel:`Hozzáférési jogok` lapja ekkor ezt mutatja: *A felhasználó csoportjait a szerepkörei kezelik.*, és a lap csoportmezői csak olvashatók. Az ilyen felhasználó csoportjainak más módon történő módosítását (import, a felhasználólista, egy csoport űrlapjának felhasználói) a rendszer elutasítja ezzel az üzenettel: *Ezeknek a felhasználóknak a csoportjait a hozzáférési szerepköreik kezelik, ezért inkább a szerepköröket módosítsa*. Ha a felhasználónak másik csoportot szeretne adni, módosítsa a szerepköreit vagy a szerepkör csoportjait."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:103
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:104
 msgid "Changing a role (its groups, its parent, its members, archiving it) applies to all its members, and to the members of its child roles, when it is saved."
 msgstr "A szerepkör módosítása (a csoportjai, a szülője, a tagjai, az archiválása) mentéskor érvényes az összes tagjára és a gyermek szerepköreinek tagjaira."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:107
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:108
 msgid "The roles cannot remove *Administration* set to :guilabel:`Settings` from the administrator who changes them, nor from the last active administrator: the change is refused."
 msgstr "A szerepkörök nem vehetik el az *Adminisztráció* :guilabel:`Beállítások` értékét attól a rendszergazdától, aki módosítja őket, sem az utolsó aktív rendszergazdától: a módosítást a rendszer elutasítja."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:109
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:110
 msgid "When the last role of a user is removed, or all their roles are archived, the user keeps the groups they have at that moment. Their groups can then be changed by hand again."
 msgstr "Ha egy felhasználó utolsó szerepkörét eltávolítják, vagy az összes szerepkörét archiválják, a felhasználó megtartja azokat a csoportokat, amelyek abban a pillanatban megvannak neki. A csoportjai ezután újra kézzel módosíthatók."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:111
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:112
 msgid "A user with the *Administration* access right set to :guilabel:`Access Rights` but not to :guilabel:`Settings` cannot give roles."
 msgstr "Az a felhasználó, akinek az *Adminisztráció* hozzáférési joga :guilabel:`Hozzáférési jogok` értékre van állítva, de nem :guilabel:`Beállítások` értékre, nem adhat szerepköröket."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:117
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:118
 msgid "Automatic groups"
 msgstr "Automatikus csoportok"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:119
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:120
 msgid "Some features grant a group to a user as part of their work, for example when the user becomes the time off approver of an employee. For a user with a role, such a group is recorded in the :guilabel:`Automatic groups` field of the user form (read only): *Groups granted by the system for this user's work (not by a role).*"
 msgstr "Egyes funkciók a munkájuk részeként csoportot adnak egy felhasználónak, például amikor a felhasználó egy munkavállaló szabadságának jóváhagyója lesz. A szerepkörrel rendelkező felhasználónál az ilyen csoport a felhasználói űrlap :guilabel:`Automatikus csoportok` mezőjében van rögzítve (csak olvasható): *A rendszer által a felhasználó munkájához automatikusan megadott csoportok (nem szerepkörből).*"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:124
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:125
 msgid "The automatic groups are kept when the groups of the roles are applied again. When the system removes such a group, it leaves the list. Removing an automatic group by hand is refused like any other manual group change. When a user gets their first role, or loses their last one, the list is emptied."
 msgstr "Az automatikus csoportok megmaradnak, amikor a rendszer újra alkalmazza a szerepkörök csoportjait. Amikor a rendszer elvesz egy ilyen csoportot, az eltűnik a listáról. Az automatikus csoport kézi eltávolítását a rendszer ugyanúgy elutasítja, mint bármely más kézi csoportmódosítást. Amikor a felhasználó megkapja az első szerepkörét, vagy elveszíti az utolsót, a lista kiürül."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:132
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:133
 msgid "Default role for new users"
 msgstr "Alapértelmezett szerepkör új felhasználóknak"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:134
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:135
 msgid "Tick :guilabel:`Default for New Users` on a role to give it to new users:"
 msgstr "Jelölje be a szerepkör :guilabel:`Alapértelmezett új felhasználóknak` mezőjét, hogy az új felhasználók megkapják:"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:136
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:137
 msgid "*New internal users created without a role (a duplicated user too) get this role, and their groups come from the role: the groups of the user template and the groups ticked at creation are replaced. Not applied to portal users, administrators, users created by module data, or users turned internal later.*"
 msgstr "*A szerepkör nélkül létrehozott új belső felhasználók (a duplikált felhasználó is) megkapják ezt a szerepkört, és a csoportjaik a szerepkörből származnak: a felhasználósablon csoportjai és a létrehozáskor bejelölt csoportok lecserélődnek. Nem vonatkozik a portálfelhasználókra, a rendszergazdákra, a modul adataiból létrehozott felhasználókra és a később belsővé alakított felhasználókra.*"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:141
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:142
 msgid "The groups of the :ref:`Default Access Rights <users/default-access-rights>` template, and the groups ticked on the form of the new user, are replaced by the groups of the role."
 msgstr "Az :ref:`Alapértelmezett hozzáférési jogok <users/default-access-rights>` sablon csoportjait és az új felhasználó űrlapján bejelölt csoportokat a szerepkör csoportjai váltják fel."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:143
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:144
 msgid "A default role must grant the :guilabel:`Internal User` group and must not grant *Administration* set to :guilabel:`Settings`; otherwise it cannot be saved as default."
 msgstr "Az alapértelmezett szerepkörnek meg kell adnia a :guilabel:`Belső felhasználó` csoportot, és nem adhatja meg az *Adminisztráció* :guilabel:`Beállítások` értékét; különben nem menthető alapértelmezettként."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:145
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:146
 msgid "When several active roles are default, a new user gets all of them. An archived default role is not given."
 msgstr "Ha több aktív szerepkör is alapértelmezett, az új felhasználó mindegyiket megkapja. Az archivált alapértelmezett szerepkört a rendszer nem adja oda."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:147
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:148
 msgid "The users that existed before the role became default keep their roles."
 msgstr "Azok a felhasználók, akik azelőtt léteztek, hogy a szerepkör alapértelmezett lett, megtartják a szerepköreiket."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:148
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:149
 msgid "A duplicated role is not a default role."
 msgstr "A duplikált szerepkör nem alapértelmezett szerepkör."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:150
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:151
 msgid "Use the :guilabel:`Default for New Users` filter of the role list to find the default roles."
 msgstr "Az alapértelmezett szerepkörök megkereséséhez használja a szerepkörlista :guilabel:`Alapértelmezett új felhasználóknak` szűrőjét."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:155
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:156
 msgid "Parent roles"
 msgstr "Szülő szerepkörök"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:157
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:158
 msgid "A role with a :guilabel:`Parent Role` inherits its groups and its restrictions. The form says: *Inherits groups and restrictions from the parent; lines below override the parent for the same menu, model or field.* A typical chain:"
 msgstr "A :guilabel:`Szülő szerepkör` szülővel rendelkező szerepkör örökli a szülő csoportjait és korlátozásait. Az űrlapon ez áll: *A csoportokat és a korlátozásokat a szülőtől örökli; az alábbi sorok ugyanarra a menüre, modellre vagy mezőre felülírják a szülő sorait.* Egy tipikus lánc:"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:161
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:162
 msgid "`Employee`: the basic groups every internal user needs, and the restrictions that apply to everybody;"
 msgstr "`Munkavállaló`: az alapcsoportok, amelyekre minden belső felhasználónak szüksége van, és a mindenkire érvényes korlátozások;"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:163
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:164
 msgid "`Salesperson`, child of `Employee`: adds `Sales / User: Own Documents Only`, hides the cost of products;"
 msgstr "`Értékesítő`, a `Munkavállaló` gyermeke: hozzáadja az `Értékesítés / Felhasználó: Csak saját dokumentumok` csoportot, elrejti a termékek költségét;"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:165
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:166
 msgid "`Sales Manager`, child of `Salesperson`: adds `Sales / Administrator`, and lifts the hidden cost with a field line of mode :guilabel:`No Restriction`."
 msgstr "`Értékesítési vezető`, az `Értékesítő` gyermeke: hozzáadja az `Értékesítés / Adminisztrátor` csoportot, és a rejtett költséget :guilabel:`Nincs korlátozás` módú mezősorral oldja fel."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:168
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:169
 msgid "On each tab of a child role, the :guilabel:`Inherited from the parent roles` list shows the lines of the parent roles that are still in effect for it, with the role they come from. A line of the child role on the same menu, model, field, button or action replaces the parent's line, and is ticked in the :guilabel:`Overrides parent` column. The rules are explained in :ref:`access-roles/combine`."
 msgstr "A gyermek szerepkör minden lapján az :guilabel:`A szülő szerepköröktől örökölve` lista megmutatja a szülő szerepkörök azon sorait, amelyek rá még érvényesek, azzal a szerepkörrel együtt, amelytől származnak. A gyermek szerepkör ugyanarra a menüre, modellre, mezőre, gombra vagy műveletre vonatkozó sora felülírja a szülő sorát, és az :guilabel:`Felülírja a szülőt` oszlopban pipa jelzi. A szabályokat a :ref:`access-roles/combine` ismerteti."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:175
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:176
 msgid "A line replaces the parent's line **as a whole**. When a child role adds a line on a model that its parent already restricts, repeat the settings of the parent's line that must stay: the model line shows a warning listing the settings of the parent line that no longer apply."
 msgstr "A sor a szülő sorát **egészében** felülírja. Ha a gyermek szerepkör olyan modellre vesz fel sort, amelyet a szülője már korlátoz, ismételje meg a szülő sorának azokat a beállításait, amelyeknek meg kell maradniuk: a modellsor figyelmeztetést mutat, amely felsorolja a szülő sorának azokat a beállításait, amelyek már nem érvényesek."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:179
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:180
 msgid "The :guilabel:`Parent Role` grouping of the role list shows the roles under their parent."
 msgstr "A szerepkörlista :guilabel:`Szülő szerepkör` csoportosítása a szerepköröket a szülőjük alatt mutatja."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:182
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:183
 msgid "Archive, duplicate and delete a role"
 msgstr "Szerepkör archiválása, duplikálása és törlése"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:184
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:185
 msgid "**Archive** a role that is no longer used (:icon:`fa-cog` :guilabel:`Actions` menu --> :guilabel:`Archive`). Its members lose its restrictions and the groups it gave them; a member for whom it was the only active role keeps the groups they have. Its child roles still inherit from it. A role on the list of a restricted record keeps that record restricted while it is archived, and is shown there with *(archived)*."
 msgstr "**Archiválja** azt a szerepkört, amelyet már nem használ (:icon:`fa-cog` :guilabel:`Akciók` menü --> :guilabel:`Archiválás`). A tagjai elveszítik a korlátozásait és a csoportokat, amelyeket adott nekik; az a tag, akinek ez volt az egyetlen aktív szerepköre, megtartja a csoportjait. A gyermek szerepkörei továbbra is öröklik tőle. A korlátozott rekord listáján szereplő szerepkör archiválva is korlátozva tartja a rekordot, és ott *(archivált)* jelzéssel látható."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:189
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:190
 msgid "**Duplicate** a role to start a similar one: the copy gets all the lines, but no member, and is not a default role."
 msgstr "**Duplikáljon** egy szerepkört, hogy hasonlót indítson: a másolat megkapja az összes sort, de tagot nem, és nem alapértelmezett szerepkör."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:191
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:192
 msgid "**Delete** a role only when nothing refers to it. A role that is on the list of a restricted record cannot be deleted: the message names the records. A role with child roles cannot be deleted either."
 msgstr "Csak akkor **törölje** a szerepkört, ha semmi sem hivatkozik rá. A korlátozott rekord listáján szereplő szerepkör nem törölhető: az üzenet megnevezi a rekordokat. A gyermek szerepkörrel rendelkező szerepkör sem törölhető."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:196
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:197
 msgid ":doc:`../access_rights`"
 msgstr ":doc:`../access_rights`"
 
@@ -11528,6 +11948,78 @@ msgstr "A :menuselection:`Value Scheduler --> Developer --> All Scheduled Change
 #: ../../content/applications/general/value_scheduler.rst:182
 msgid ":doc:`../essentials/export_import_data`"
 msgstr ":doc:`../essentials/export_import_data`"
+
+#~ msgid "**limit the sign-in** to some networks and periods (see :doc:`access_roles/login_rules`)."
+#~ msgstr "**korlátozni a belépést** bizonyos hálózatokra és időszakokra (lásd :doc:`access_roles/login_rules`)."
+
+#~ msgid "The audit log records who created, changed or deleted the records of the models you choose, with the old and the new values (see :doc:`access_roles/audit_log`)."
+#~ msgstr "Az auditnapló rögzíti, hogy ki hozott létre, módosított vagy törölt rekordokat a kiválasztott modellekben, a régi és az új értékkel együtt (lásd :doc:`access_roles/audit_log`)."
+
+#~ msgid "**Administrators are never restricted.** A user whose groups include *Administration* set to :guilabel:`Settings` gets the groups of their roles, but none of the restrictions of the roles, the restricted records and the login rules apply to them."
+#~ msgstr "**A rendszergazdákat sosem korlátozza a rendszer.** Az a felhasználó, akinek a csoportjai között szerepel az *Adminisztráció* :guilabel:`Beállítások` értékkel, megkapja a szerepköreinek csoportjait, de a szerepkörök korlátozásai, a korlátozott rekordok és a belépési szabályok rá nem vonatkoznak."
+
+#~ msgid "The audit log records who created, changed or deleted the records of a model, and when. For a change, it keeps the old and the new value of each changed field. You choose the models: nothing is logged until you add an **audit rule** for a model."
+#~ msgstr "Az auditnapló rögzíti, hogy ki és mikor hozott létre, módosított vagy törölt egy modellhez tartozó rekordot. Módosításnál megőrzi minden módosított mező régi és új értékét. A modelleket Ön választja ki: amíg egy modellhez nem vesz fel **naplózási szabályt**, semmi sem kerül a naplóba."
+
+#~ msgid "Only users with the *Administration* access right set to :guilabel:`Settings` create and change audit rules."
+#~ msgstr "Naplózási szabályokat csak azok a felhasználók hoznak létre és módosítanak, akiknek az *Adminisztráció* hozzáférési joga :guilabel:`Beállítások` értékre van állítva."
+
+#~ msgid "Add an audit rule"
+#~ msgstr "Naplózási szabály felvétele"
+
+#~ msgid "Go to :menuselection:`Settings --> Users & Companies --> Audit --> Audit Rules` and click :guilabel:`New`. Fill in:"
+#~ msgstr "Lépjen a :menuselection:`Beállítások --> Felhasználók & Vállalatok --> Audit --> Naplózási szabályok` menüpontra, és kattintson az :guilabel:`Új` gombra. Töltse ki a következőket:"
+
+#~ msgid ":guilabel:`Model`: *The model whose changes are logged.* Each model has one rule. The models without records of their own, the temporary models of dialogs and wizards, and the models of the audit log itself cannot be audited."
+#~ msgstr ":guilabel:`Modell`: *A modell, amelynek a módosításait naplózzuk.* Minden modellnek egy szabálya van. A saját rekordokkal nem rendelkező modellek, a párbeszédablakok és varázslók ideiglenes modelljei, valamint maga az auditnapló modelljei nem auditálhatók."
+
+#~ msgid ":guilabel:`Retention (days)` (`365` by default): *Log lines of this model older than this are purged. 0 keeps them forever.* See :ref:`access-roles/audit-retention`."
+#~ msgstr ":guilabel:`Megőrzés (nap)` (alapértelmezés szerint `365`): *E modell ennél régebbi naplósorai törlődnek; 0 esetén megmaradnak.* Lásd :ref:`access-roles/audit-retention`."
+
+#~ msgid ":guilabel:`Excluded Fields`: *Changes of these fields are not logged.* Use it for fields that change often and say little, for example a counter. Changing the :guilabel:`Model` empties the list."
+#~ msgstr ":guilabel:`Kizárt mezők`: *Ezeknek a mezőknek a módosításait nem naplózzuk.* Használja olyan mezőkhöz, amelyek gyakran változnak és keveset mondanak, például egy számlálóhoz. A :guilabel:`Modell` módosítása kiüríti a listát."
+
+#~ msgid ":guilabel:`Log Action` (read only): the :guilabel:`History` action that the rule adds to the records of the model (see :ref:`access-roles/audit-history`)."
+#~ msgstr ":guilabel:`Előzmények művelete` (csak olvasható): az :guilabel:`Előzmények` művelet, amelyet a szabály hozzáad a modell rekordjaihoz (lásd :ref:`access-roles/audit-history`)."
+
+#~ msgid "Save the rule. The changes of the model are logged from then on; earlier changes are not."
+#~ msgstr "Mentse el a szabályt. A modell módosításait ettől kezdve naplózza a rendszer; a korábbiakat nem."
+
+#~ msgid "A second rule for the same model is refused with the message *This model already has an audit rule (it may be archived).* Look for it with the :guilabel:`Archived` filter."
+#~ msgstr "Ugyanahhoz a modellhez egy második szabályt a rendszer elutasít ezzel az üzenettel: *Ehhez a modellhez már van naplózási szabály (lehet, hogy archivált).* Keresse meg az :guilabel:`Archivált` szűrővel."
+
+#~ msgid "Archive or delete a rule"
+#~ msgstr "Szabály archiválása vagy törlése"
+
+#~ msgid "**Archive** a rule (:icon:`fa-cog` :guilabel:`Actions` menu --> :guilabel:`Archive`) to stop logging the model for a while. Its :guilabel:`History` action goes, and the lines already in the log stay and follow the retention of the rule. Unarchive the rule to start logging again."
+#~ msgstr "**Archiválja** a szabályt (:icon:`fa-cog` :guilabel:`Műveletek` menü --> :guilabel:`Archiválás`), ha egy időre le akarja állítani a modell naplózását. Az :guilabel:`Előzmények` művelete megszűnik, a naplóban már lévő sorok pedig megmaradnak, és a szabály megőrzési idejét követik. Szüntesse meg a szabály archiválását, hogy a naplózás újra elinduljon."
+
+#~ msgid "**Delete** a rule to stop logging the model for good. Its :guilabel:`History` action goes, and the lines already in the log stay; they are then kept for 365 days (see :ref:`access-roles/audit-retention`)."
+#~ msgstr "**Törölje** a szabályt, ha végleg le akarja állítani a modell naplózását. Az :guilabel:`Előzmények` művelete megszűnik, a naplóban már lévő sorok megmaradnak; ezeket ezután 365 napig őrizzük (lásd :ref:`access-roles/audit-retention`)."
+
+#~ msgid ":guilabel:`Model`: the technical name of the model, as the :guilabel:`Technical Name` of the rule shows it."
+#~ msgstr ":guilabel:`Modell`: a modell technikai neve, ahogy a szabály :guilabel:`Technikai név` mezője mutatja."
+
+#~ msgid "On a rule without :guilabel:`Store Values`, every field is shown this way, and every field of a :guilabel:`Delete` line shows *The value is not kept*."
+#~ msgstr "Az :guilabel:`Értékek tárolása` nélküli szabálynál minden mező így jelenik meg, és a :guilabel:`Törlés` sor minden mezője ezt mutatja: *Az értéket nem őrizzük meg*."
+
+#~ msgid "Each active audit rule adds a :guilabel:`History` action to the records of its model. Open a record, or select records in a list, then open the :icon:`fa-cog` :guilabel:`Actions` menu and click :guilabel:`History`. The log opens with the lines of these records only."
+#~ msgstr "Minden aktív naplózási szabály egy :guilabel:`Előzmények` műveletet ad a modell rekordjaihoz. Nyisson meg egy rekordot, vagy jelöljön ki rekordokat egy listában, majd nyissa meg az :icon:`fa-cog` :guilabel:`Műveletek` menüt, és kattintson az :guilabel:`Előzmények` menüpontra. A napló csak ezeknek a rekordoknak a soraival nyílik meg."
+
+#~ msgid "The audit rules are seen and changed only by users with *Administration* set to :guilabel:`Settings`."
+#~ msgstr "A naplózási szabályokat csak azok a felhasználók látják és módosítják, akiknél az *Adminisztráció* :guilabel:`Beállítások` értékre van állítva."
+
+#~ msgid "The lines of a model with a rule are kept for the :guilabel:`Retention (days)` of the rule; `0` keeps them forever. An archived rule keeps its retention."
+#~ msgstr "A szabállyal rendelkező modell sorait a szabály :guilabel:`Megőrzés (nap)` értékéig őrizzük; a `0` örökre megőrzi őket. Az archivált szabály megtartja a megőrzési idejét."
+
+#~ msgid "The lines of a model whose rule was deleted are kept for 365 days."
+#~ msgstr "Annak a modellnek a sorait, amelynek a szabályát törölték, 365 napig őrizzük."
+
+#~ msgid "**A field of a linked record is logged on that record's model.** For example, the name and the e-mail address of a user are stored on their contact: their changes are logged on the contacts, and need a rule on the contacts, not only on the users."
+#~ msgstr "**A kapcsolt rekord mezőjét a rekord modelljén naplózzuk.** Például egy felhasználó neve és e-mail-címe a kapcsolatán van tárolva: a módosításaikat a kapcsolatokon naplózzuk, és a kapcsolatokra is kell szabály, nem elég a felhasználókra."
+
+#~ msgid ":guilabel:`Resource Exceptions`: leave a kind of document out of the restriction of the journals, points of sale and the other restricted records."
+#~ msgstr ":guilabel:`Erőforrás-kivételek`: egy dokumentumfajta kivétele a naplók, az értékesítési pontok és a többi korlátozott rekord korlátozása alól."
 
 #~ msgid "The theme is installed automatically on every new database. On an existing database, go to :menuselection:`Settings --> eYssen ERP`, and, in the :guilabel:`General Modules` section, enable :guilabel:`eYssen ERP Backend Theme`. The theme installs along with it the :ref:`dialog size <backend-interface/dialog-size>` and :ref:`column width <backend-interface/column-width>` modules described below, the :doc:`chatter position <../productivity/discuss/chatter>` preference (`muk_web_chatter`), and the calculator (`odoo_calculator_tool`)."
 #~ msgstr "A téma minden új adatbázison automatikusan települ. Meglévő adatbázison lépjen a :menuselection:`Beállítások --> eYssen ERP` menüpontra, és a :guilabel:`General Modules` szakaszban kapcsolja be az :guilabel:`eYssen ERP Backend Theme` beállítást. A témával együtt települnek az alább ismertetett :ref:`párbeszédablak-méret <backend-interface/dialog-size>` és :ref:`oszlopszélesség <backend-interface/column-width>` modulok, az :doc:`üzenetfal helye <../productivity/discuss/chatter>` beállítás (`muk_web_chatter`), valamint a számológép (`odoo_calculator_tool`)."

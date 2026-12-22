@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 11:04+0100\n"
+"POT-Creation-Date: 2026-12-13 17:23+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Hungarian <hu@li.org>\n"
@@ -795,56 +795,60 @@ msgid "In order to keep the pipeline up to date and accurate, opportunities need
 msgstr "Annak érdekében, hogy a pipeline naprakész és pontos maradjon, a lehetőségeket *nyertként* vagy *elvesztettként* kell azonosítani, miután az ügyfél válaszolt egy árajánlatra."
 
 #: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:197
-msgid "To mark an opportunity as *won* or *lost*, return to the opportunity using the breadcrumbs at the top-left of the quotation form. Or navigate to :menuselection:`CRM app --> Sales --> My Pipeline` and click on the correct opportunity to open it."
-msgstr "Ahhoz, hogy egy lehetőséget *nyertként* vagy *elvesztettként* jelöljön meg, térjen vissza a lehetőséghez a kenyérmorzsák segítségével az árajánlat űrlap bal felső részén. Vagy navigáljon a következőhöz: :menuselection:`CRM alkalmazás --> Értékesítés --> Saját Pipeline` és kattintson a megfelelő lehetőségre annak megnyitásához."
+msgid "To mark an opportunity as *won* or *lost*, return to the opportunity using the breadcrumbs at the top-left of the quotation form, or click the :guilabel:`Opportunity` smart button at the top of the quotation. Or navigate to :menuselection:`CRM app --> Sales --> My Pipeline` and click on the correct opportunity to open it."
+msgstr "Egy lehetőség *nyertként* vagy *elvesztettként* megjelöléséhez térjen vissza a lehetőséghez az árajánlat űrlapjának bal felső sarkában lévő kenyérmorzsa segítségével, vagy kattintson az árajánlat tetején lévő :guilabel:`Lehetőség` okos gombra. Vagy lépjen a :menuselection:`CRM alkalmazás --> Értékesítés --> Folyamatom` menüpontra, és kattintson a megfelelő lehetőségre a megnyitásához."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:201
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:203
+msgid "The :guilabel:`Opportunity` smart button is shown on every quotation and sales order linked to an opportunity, also when it is opened from the *Sales* app. The link itself is the :guilabel:`Opportunity` field, in the :guilabel:`Other Info` tab of the quotation."
+msgstr "A :guilabel:`Lehetőség` okos gomb minden lehetőséghez kapcsolt árajánlaton és értékesítési rendelésen látható, akkor is, ha az *Értékesítés* alkalmazásból nyitják meg. Maga a kapcsolat a :guilabel:`Lehetőség` mező az árajánlat :guilabel:`Egyéb információ` lapján."
+
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:207
 msgid "At the top-left of the form, click on either the :guilabel:`Won` or :guilabel:`Lost` button."
 msgstr "Az űrlap bal felső részén kattintson a :guilabel:`Nyert` vagy :guilabel:`Elvesztett` gombra."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:203
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:209
 msgid "If the opportunity is marked *won*, a green :guilabel:`Won` banner is added to the record, and it is moved to the :guilabel:`Won` stage."
 msgstr "Ha a lehetőség *nyertként* van megjelölve, egy zöld :guilabel:`Nyert` szalag kerül a rekordhoz, és átkerül a :guilabel:`Nyert` szakaszba."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:206
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:212
 msgid "Marking an opportunity as *lost*, via the :guilabel:`Lost` button opens a :guilabel:`Mark Lost` pop-up window, where a :guilabel:`Lost Reason` can be entered."
 msgstr "Egy lehetőség *elvesztettként* való megjelölése a :guilabel:`Elvesztett` gombon keresztül megnyit egy :guilabel:`Elvesztett Megjelölése` felugró ablakot, ahol megadható egy :guilabel:`Elvesztés oka`."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:209
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:215
 msgid "From the :guilabel:`Lost Reason` drop-down field, choose an existing lost reason. If no applicable reason is available, create a new one by entering it into the :guilabel:`Lost Reason` field, and clicking :guilabel:`Create`."
 msgstr "A :guilabel:`Elvesztés oka` legördülő mezőből válasszon ki egy meglévő elvesztési okot. Ha nincs elérhető megfelelő ok, hozzon létre egy újat úgy, hogy beírja azt a :guilabel:`Elvesztés oka` mezőbe, majd kattintson a :guilabel:`Létrehozás` gombra."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:214
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:220
 msgid "It's best practice to try and use pre-configured :guilabel:`Lost Reason` values as much as possible or to limit the creation of new values only to sales team leads. Using consistent values for this parameter will make pipeline analysis easier and more accurate when filtering for the :guilabel:`Lost Reason` parameter."
 msgstr "A legjobb gyakorlat az, ha megpróbáljuk a lehető legtöbbet használni az előre konfigurált :guilabel:`Lost Reason` értékeket, vagy korlátozzuk az új értékek létrehozását csak az értékesítési csapat vezetőire. Ennek a paraméternek a következetes értékei megkönnyítik és pontosabbá teszik a csővezeték elemzését, amikor a :guilabel:`Lost Reason` paraméterre szűrünk."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:219
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:225
 msgid "To set up new values for this field, navigate to :menuselection:`CRM --> Configuration --> Lost Reasons`, and click both :guilabel:`New` and :guilabel:`Save` for each new entry added to the list."
 msgstr "Új értékek beállításához ehhez a mezőhöz navigáljon ide: :menuselection:`CRM --> Configuration --> Lost Reasons`, majd kattintson a :guilabel:`New` és a :guilabel:`Save` gombokra minden új bejegyzés hozzáadásakor a listához."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:223
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:229
 msgid "Additional notes and comments can be added in the :guilabel:`Closing Note` field."
 msgstr "További megjegyzések és kommentárok hozzáadhatók a :guilabel:`Closing Note` mezőben."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:225
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:231
 #: ../../content/applications/sales/crm/pipeline/lost_opportunities.rst:42
 #: ../../content/applications/sales/crm/pipeline/lost_opportunities.rst:219
 msgid "When all the desired information has been entered in the :guilabel:`Mark Lost` pop-up window, click :guilabel:`Mark as Lost`."
 msgstr "Amikor az összes kívánt információt megadta a :guilabel:`Mark Lost` felugró ablakban, kattintson a :guilabel:`Mark as Lost` gombra."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:228
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:234
 msgid "Upon clicking :guilabel:`Mark as Lost`, the pop-up window disappears, and Odoo returns to the opportunity form, where a new red :guilabel:`Lost` banner is now present in the upper-right corner of the opportunity."
 msgstr "A :guilabel:`Mark as Lost` gombra kattintás után a felugró ablak eltűnik, és az Odoo visszatér a lehetőség űrlaphoz, ahol egy új piros :guilabel:`Lost` szalag jelenik meg a lehetőség jobb felső sarkában."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:232
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:238
 msgid "Once an opportunity is marked as *lost*, it is no longer considered active, and it is removed from the pipeline."
 msgstr "Amint egy lehetőséget *elveszettként* jelölnek meg, már nem tekinthető aktívnak, és eltávolításra kerül a csővezetékből."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:235
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:241
 msgid "In order to view a *lost* opportunity from the pipeline, click the :guilabel:`down arrow icon` to the right of the search bar, and select either :guilabel:`Lost` or :guilabel:`Archived` from the drop-down menu that appears."
 msgstr "Ahhoz, hogy megtekinthessen egy *elveszett* lehetőséget a csővezetékből, kattintson a keresősáv jobb oldalán található :guilabel:`down arrow icon` ikonra, és válassza ki a megjelenő legördülő menüből a :guilabel:`Lost` vagy :guilabel:`Archived` lehetőséget."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:240
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:246
 msgid "While opportunities that have been marked as *lost* are considered *Archived*, be advised that, in order for an opportunity to be included as *lost* in reporting, it **must** be specifically marked as *lost*, not *Archived*."
 msgstr "Bár az *elveszettként* megjelölt lehetőségek *Archiváltként* tekintendők, vegye figyelembe, hogy ahhoz, hogy egy lehetőség *elveszettként* szerepeljen a jelentésekben, **kifejezetten** *elveszettként* kell megjelölni, nem pedig *Archiváltként*."
 
@@ -19669,6 +19673,9 @@ msgstr "Hogyan dolgozza fel az ügyintéző a megerősített elállást: :doc:`b
 #: ../../content/applications/sales/withdrawal/consumer_portal.rst:160
 msgid "Withdrawal period and deadlines: :doc:`configuration`"
 msgstr "Elállási időszak és határidők: :doc:`configuration`"
+
+#~ msgid "To mark an opportunity as *won* or *lost*, return to the opportunity using the breadcrumbs at the top-left of the quotation form. Or navigate to :menuselection:`CRM app --> Sales --> My Pipeline` and click on the correct opportunity to open it."
+#~ msgstr "Ahhoz, hogy egy lehetőséget *nyertként* vagy *elvesztettként* jelöljön meg, térjen vissza a lehetőséghez a kenyérmorzsák segítségével az árajánlat űrlap bal felső részén. Vagy navigáljon a következőhöz: :menuselection:`CRM alkalmazás --> Értékesítés --> Saját Pipeline` és kattintson a megfelelő lehetőségre annak megnyitásához."
 
 #~ msgid ":doc:`Setting different taxes for takeaway food <pricing/fiscal_position>`."
 #~ msgstr ":doc:`Különböző adók beállítása elvitelre szánt ételekhez <pricing/fiscal_position>`."

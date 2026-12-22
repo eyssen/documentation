@@ -25,7 +25,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 11:04+0100\n"
+"POT-Creation-Date: 2026-12-13 17:23+0100\n"
 "PO-Revision-Date: 2025-11-19 20:10+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-18-doc/productivity/es/>\n"
@@ -2965,18 +2965,18 @@ msgid "otherwise asks the model for a rule, **audits** it (the selector must mat
 msgstr "en caso contrario, pide una regla al modelo, la **audita** (el selector debe coincidir, apuntar a un número y leer el precio que muestra la página) y, cuando existen otras páginas confirmadas del sitio web, comprueba que la regla también funcione en ellas."
 
 #: ../../content/applications/productivity/ai/competitor_prices.rst:174
-msgid "A rule that works on several pages is saved as the **website's rule** (:guilabel:`Validated`); otherwise it is saved as the listing's :guilabel:`Own rule`, with :guilabel:`Rule Source` :guilabel:`AI` and a note. The price read is recorded at once. A rule that cannot be checked is not saved, and the message says why. You can read and edit the rule on the website or listing form, and :guilabel:`Test Read` shows what it reads."
-msgstr "Una regla que funciona en varias páginas se guarda como la **regla del sitio web** (:guilabel:`Validado`); en caso contrario se guarda como la :guilabel:`Regla propia` de la ficha, con :guilabel:`Origen de la regla` :guilabel:`IA` y una nota. El precio leído se registra de inmediato. Una regla que no se puede comprobar no se guarda, y el mensaje indica por qué. Puede leer y editar la regla en el formulario del sitio web o de la ficha, y :guilabel:`Lectura de prueba` muestra lo que lee."
+msgid "A rule that works on several pages is saved as the **website's rule** (:guilabel:`Validated`) when the user the AI works for is a manager; otherwise it is saved as the listing's :guilabel:`Own rule`, with :guilabel:`Rule Source` :guilabel:`AI` and a note. A user who is not a manager cannot change the competitor website, so a rule they build is always saved on the listing. The price read is recorded at once. A rule that cannot be checked is not saved, and the message says why. You can read and edit the rule on the website or listing form, and :guilabel:`Test Read` shows what it reads."
+msgstr "Una regla que funciona en varias páginas se guarda como la **regla del sitio web** (:guilabel:`Validado`) cuando el usuario para el que trabaja la IA es un responsable; en caso contrario, se guarda como la :guilabel:`Regla propia` de la ficha, con :guilabel:`Origen de la regla` :guilabel:`IA` y una nota. Un usuario que no es responsable no puede modificar el sitio web de competidor, por lo que una regla que construye siempre se guarda en la ficha. El precio leído se registra de inmediato. Una regla que no se puede comprobar no se guarda, y el mensaje indica por qué. Puede leer y editar la regla en el formulario del sitio web o de la ficha, y :guilabel:`Lectura de prueba` muestra lo que lee."
 
-#: ../../content/applications/productivity/ai/competitor_prices.rst:181
+#: ../../content/applications/productivity/ai/competitor_prices.rst:183
 msgid "Repair broken listings"
 msgstr "Reparar fichas con error"
 
-#: ../../content/applications/productivity/ai/competitor_prices.rst:183
+#: ../../content/applications/productivity/ai/competitor_prices.rst:185
 msgid "When a listing becomes broken and :guilabel:`Repair Broken Listings with AI` is on, the listing is queued (:guilabel:`AI Repair Queued`). A scheduled job (*Competitor Prices: repair broken listings (AI)*, hourly) builds and audits a new rule as above and, if it works, confirms the listing again. A failed repair is noted on the listing (:guilabel:`AI Notes`) and not repeated. The number of repairs a website had today is shown as :guilabel:`AI Repairs Today` on its :guilabel:`Extraction Rule` tab; the daily cap keeps the cost and the load on the website in check."
 msgstr "Cuando una ficha pasa a tener error y :guilabel:`Reparar fichas con error con IA` está activado, la ficha se pone en cola (:guilabel:`Reparación por IA en cola`). Una tarea programada (*Competitor Prices: repair broken listings (AI)*, cada hora) crea y audita una nueva regla como se ha descrito y, si funciona, vuelve a confirmar la ficha. Una reparación fallida se anota en la ficha (:guilabel:`Notas de la IA`) y no se repite. El número de reparaciones que un sitio web ha tenido hoy se muestra como :guilabel:`Reparaciones por IA hoy` en su pestaña :guilabel:`Regla de extracción`; el límite diario mantiene bajo control el coste y la carga sobre el sitio web."
 
-#: ../../content/applications/productivity/ai/competitor_prices.rst:191
+#: ../../content/applications/productivity/ai/competitor_prices.rst:193
 msgid "Start with a few products and one website, check the proposed listings and the rules, and only then run large batches."
 msgstr "Empiece con pocos productos y un sitio web, revise las fichas propuestas y las reglas, y solo después ejecute lotes grandes."
 
@@ -4207,7 +4207,7 @@ msgstr "El formulario de la tarea muestra entonces un botón inteligente :guilab
 #: ../../content/applications/productivity/ai/mcp_server.rst:176
 #: ../../content/applications/productivity/ai/phone_host.rst:197
 #: ../../content/applications/productivity/ai/voice.rst:119
-#: ../../content/applications/productivity/ai/website/editor.rst:129
+#: ../../content/applications/productivity/ai/website/editor.rst:135
 msgid "Limits"
 msgstr "Límites"
 
@@ -7381,98 +7381,102 @@ msgid ":guilabel:`AI change applied.` is then shown with an :guilabel:`Undo AI c
 msgstr "A continuación se muestra :guilabel:`Cambio de la IA aplicado.` con un botón :guilabel:`Deshacer el cambio de la IA` que devuelve la página a como estaba."
 
 #: ../../content/applications/productivity/ai/website/editor.rst:53
+msgid "When an undo from the dialog (:guilabel:`Undo AI change`, or :guilabel:`Undo` in the list of the day) also archives the view of a new page or changes menu items that people made, a line under the request box gives the same message as the :guilabel:`Undo` button of the AI changes list (see :ref:`ai/website/undo-new-page`), and a screen reader reads it. The line goes with your next request, accept or undo, or when you close the dialog."
+msgstr "Cuando un deshacer desde el cuadro de diálogo (:guilabel:`Deshacer el cambio de la IA`, o :guilabel:`Deshacer` en la lista del día) también archiva la vista de una página nueva o cambia elementos de menú que hicieron personas, una línea bajo el cuadro de solicitud da el mismo mensaje que el botón :guilabel:`Deshacer` de la lista de cambios de la IA (véase :ref:`ai/website/undo-new-page`), y un lector de pantalla la lee. La línea desaparece con su siguiente solicitud, al aceptar o deshacer, o cuando cierra el cuadro de diálogo."
+
+#: ../../content/applications/productivity/ai/website/editor.rst:59
 msgid "If the change is saved but the page cannot be reloaded, the dialog says :guilabel:`The page could not be reloaded.` The change is still in the history, with its :guilabel:`Undo` button. Reload the editor yourself to see it."
 msgstr "Si el cambio se guarda pero la página no se puede recargar, el diálogo muestra :guilabel:`No se pudo recargar la página.` El cambio sigue en el historial, con su botón :guilabel:`Deshacer`. Recargue usted mismo el editor para verlo."
 
-#: ../../content/applications/productivity/ai/website/editor.rst:58
+#: ../../content/applications/productivity/ai/website/editor.rst:64
 msgid "Two kinds of change are always proposed first, even with the :guilabel:`Apply without asking` write mode, so that you decide:"
 msgstr "Dos tipos de cambio se proponen siempre primero, incluso con el modo de escritura :guilabel:`Aplicar sin preguntar`, para que usted decida:"
 
-#: ../../content/applications/productivity/ai/website/editor.rst:61
+#: ../../content/applications/productivity/ai/website/editor.rst:67
 msgid "a change that removes or replaces code of the page, for example an embedded code block or a script;"
 msgstr "un cambio que elimina o reemplaza código de la página, por ejemplo un bloque de código incrustado o un script;"
 
-#: ../../content/applications/productivity/ai/website/editor.rst:63
+#: ../../content/applications/productivity/ai/website/editor.rst:69
 msgid "a change that uses a picture from an address on the internet (see :doc:`edit_pages`). The picture is not downloaded until you click :guilabel:`Accept`, and the other changes of the same request wait with it. The rule also holds when you carry on in the AI panel with a conversation that the editor started. A picture of Unsplash, a generated picture or a picture of your own media is not concerned."
 msgstr "un cambio que usa una imagen de una dirección de internet (consulte :doc:`edit_pages`). La imagen no se descarga hasta que hace clic en :guilabel:`Aceptar`, y los demás cambios de la misma solicitud esperan con ella. La regla también se aplica cuando continúa en el panel de IA una conversación que inició el editor. No afecta a una imagen de Unsplash, una imagen generada ni una imagen de sus propios archivos multimedia."
 
-#: ../../content/applications/productivity/ai/website/editor.rst:70
+#: ../../content/applications/productivity/ai/website/editor.rst:76
 msgid "Stop the AI"
 msgstr "Detener la IA"
 
-#: ../../content/applications/productivity/ai/website/editor.rst:72
+#: ../../content/applications/productivity/ai/website/editor.rst:78
 msgid "While the AI works, the dialog shows :guilabel:`Working…`, and the page is locked: you cannot click, type or use keyboard shortcuts in it, and you cannot send another request. You can still scroll the page and read the dialog."
 msgstr "Mientras la IA trabaja, el diálogo muestra :guilabel:`Trabajando…` y la página queda bloqueada: no puede hacer clic, escribir ni usar atajos de teclado en ella, y no puede enviar otra solicitud. Aún puede desplazar la página y leer el diálogo."
 
-#: ../../content/applications/productivity/ai/website/editor.rst:76
+#: ../../content/applications/productivity/ai/website/editor.rst:82
 msgid "To end the request, click :guilabel:`Stop`. The dialog asks to confirm: *Stop the AI? It stops before its next step and drops the answer it is working on. Changes it already made stay, and you can undo them.*"
 msgstr "Para terminar la solicitud, haga clic en :guilabel:`Detener`. El diálogo pide confirmación: *¿Detener la IA? Se detiene antes de su siguiente paso y descarta la respuesta en la que está trabajando. Los cambios que ya hizo se conservan y puedes deshacerlos.*"
 
-#: ../../content/applications/productivity/ai/website/editor.rst:80
+#: ../../content/applications/productivity/ai/website/editor.rst:86
 msgid "Click :guilabel:`Stop` again to confirm. The dialog shows :guilabel:`Stopping…`. As soon as the stop is recorded, the page is unlocked, so you can edit it again. The request is over once the dialog shows :guilabel:`Stopped.`: you can then send a new one."
 msgstr "Haga clic de nuevo en :guilabel:`Detener` para confirmar. El diálogo muestra :guilabel:`Deteniendo…`. En cuanto se registra la detención, la página se desbloquea y puede volver a editarla. La solicitud termina cuando el diálogo muestra :guilabel:`Detenido.`: entonces puede enviar una nueva."
 
-#: ../../content/applications/productivity/ai/website/editor.rst:83
+#: ../../content/applications/productivity/ai/website/editor.rst:89
 msgid "Click :guilabel:`Keep working` to let the AI go on."
 msgstr "Haga clic en :guilabel:`Continuar` para que la IA siga adelante."
 
-#: ../../content/applications/productivity/ai/website/editor.rst:85
+#: ../../content/applications/productivity/ai/website/editor.rst:91
 msgid "The close button of the dialog is disabled while the AI works. While it stops, you can close the dialog: the answer of the stopped request is then dropped."
 msgstr "El botón de cierre del diálogo está desactivado mientras la IA trabaja. Mientras se detiene, puede cerrar el diálogo: la respuesta de la solicitud detenida se descarta entonces."
 
-#: ../../content/applications/productivity/ai/website/editor.rst:88
+#: ../../content/applications/productivity/ai/website/editor.rst:94
 msgid "What the AI did before the stop stays: the changes it proposed are listed as cards, and the changes it applied are in the history with their :guilabel:`Undo` button. Its answer is dropped."
 msgstr "Lo que la IA hizo antes de la detención se conserva: los cambios que propuso aparecen como tarjetas, y los cambios que aplicó están en el historial con su botón :guilabel:`Deshacer`. Su respuesta se descarta."
 
-#: ../../content/applications/productivity/ai/website/editor.rst:91
+#: ../../content/applications/productivity/ai/website/editor.rst:97
 msgid "If the AI had already finished when you stopped it, the answer is shown as usual, with the note *The AI finished before your stop reached it.* If the stop request fails (:guilabel:`The stop request failed.`), the AI goes on and the page stays locked. The :guilabel:`Stopped.` note goes when you accept a change or undo one."
 msgstr "Si la IA ya había terminado cuando la detuvo, la respuesta se muestra como de costumbre, con la nota *La IA terminó antes de que tu orden de detener llegara.* Si la solicitud de detención falla (:guilabel:`La solicitud de detención falló.`), la IA continúa y la página sigue bloqueada. La nota :guilabel:`Detenido.` desaparece cuando acepta un cambio o deshace uno."
 
-#: ../../content/applications/productivity/ai/website/editor.rst:97
+#: ../../content/applications/productivity/ai/website/editor.rst:103
 msgid "Keyboard and screen readers"
 msgstr "Teclado y lectores de pantalla"
 
-#: ../../content/applications/productivity/ai/website/editor.rst:99
+#: ../../content/applications/productivity/ai/website/editor.rst:105
 msgid "The dialog can be used without a mouse. The quick buttons, the request box, :guilabel:`Send`, :guilabel:`Stop` and the cards are reached with :kbd:`Tab`."
 msgstr "El diálogo se puede usar sin ratón. A los botones rápidos, al cuadro de solicitud, a :guilabel:`Enviar`, a :guilabel:`Detener` y a las tarjetas se llega con :kbd:`Tab`."
 
-#: ../../content/applications/productivity/ai/website/editor.rst:102
+#: ../../content/applications/productivity/ai/website/editor.rst:108
 msgid "When you click :guilabel:`Stop`, the focus moves to :guilabel:`Keep working`. After you choose, the focus stays in the dialog. If the focus is in the page when the request ends, it is not moved."
 msgstr "Cuando hace clic en :guilabel:`Detener`, el foco pasa a :guilabel:`Continuar`. Después de elegir, el foco permanece en el diálogo. Si el foco está en la página cuando termina la solicitud, no se mueve."
 
-#: ../../content/applications/productivity/ai/website/editor.rst:104
+#: ../../content/applications/productivity/ai/website/editor.rst:110
 msgid "A screen reader announces :guilabel:`Working…`, :guilabel:`Stopping…`, :guilabel:`Reloading the page…`, :guilabel:`Stopped.` and the note that the AI finished before your stop. It also reads the questions (save the page, reload the page, stop the AI) together with their buttons, and announces the errors."
 msgstr "Un lector de pantalla anuncia :guilabel:`Trabajando…`, :guilabel:`Deteniendo…`, :guilabel:`Recargando la página…`, :guilabel:`Detenido.` y la nota de que la IA terminó antes de su detención. También lee las preguntas (guardar la página, recargar la página, detener la IA) junto con sus botones, y anuncia los errores."
 
-#: ../../content/applications/productivity/ai/website/editor.rst:110
+#: ../../content/applications/productivity/ai/website/editor.rst:116
 msgid "History of the day"
 msgstr "Historial del día"
 
-#: ../../content/applications/productivity/ai/website/editor.rst:112
+#: ../../content/applications/productivity/ai/website/editor.rst:118
 msgid ":guilabel:`AI changes of this page today` lists the AI changes of the page and of the footer made today, newest first, with who made them, a :guilabel:`Details` link to the change and an :guilabel:`Undo` button. If an undo is refused because the content changed since (by hand or by a later AI change), the message explains why and links to the change, where :guilabel:`Undo anyway` is available (see :doc:`history`)."
 msgstr "La lista :guilabel:`Cambios de la IA en esta página hoy` muestra los cambios de la IA de la página y del pie de página hechos hoy, del más reciente al más antiguo, con quién los hizo, un enlace :guilabel:`Detalles` al cambio y un botón :guilabel:`Deshacer`. Si se rechaza deshacer porque el contenido ha cambiado desde entonces (a mano o por un cambio posterior de la IA), el mensaje explica el motivo y enlaza al cambio, donde está disponible :guilabel:`Deshacer de todos modos` (véase :doc:`history`)."
 
-#: ../../content/applications/productivity/ai/website/editor.rst:119
+#: ../../content/applications/productivity/ai/website/editor.rst:125
 msgid "Translate mode"
 msgstr "Modo de traducción"
 
-#: ../../content/applications/productivity/ai/website/editor.rst:121
+#: ../../content/applications/productivity/ai/website/editor.rst:127
 msgid "When you open the dialog in the editor's translate mode (see :doc:`/applications/websites/website/configuration/translate`), it shows :guilabel:`Translate mode` and a :guilabel:`Translate this page with AI` button. The AI translates the texts of the page into the language shown; the translation is proposed, and you accept or reject it like any other change. You can also ask questions about the page or its translation. Changes to the structure of the page are refused in this mode: make them in the default language."
 msgstr "Cuando abre el diálogo en el modo de traducción del editor (véase :doc:`/applications/websites/website/configuration/translate`), muestra :guilabel:`Modo de traducción` y un botón :guilabel:`Traducir esta página con IA`. La IA traduce los textos de la página al idioma mostrado; la traducción se propone y usted la acepta o la rechaza como cualquier otro cambio. También puede hacer preguntas sobre la página o su traducción. En este modo se rechazan los cambios en la estructura de la página: hágalos en el idioma por defecto."
 
-#: ../../content/applications/productivity/ai/website/editor.rst:131
+#: ../../content/applications/productivity/ai/website/editor.rst:137
 msgid "The dialog works on website pages and on the footer. Pages generated by an application (the shop, the blog…) have no content the AI can edit here."
 msgstr "El diálogo funciona con las páginas del sitio web y con el pie de página. Las páginas generadas por una aplicación (la tienda, el blog…) no tienen aquí contenido que la IA pueda editar."
 
-#: ../../content/applications/productivity/ai/website/editor.rst:133
+#: ../../content/applications/productivity/ai/website/editor.rst:139
 msgid "The dialog continues your own AI conversation only, never someone else's."
 msgstr "El diálogo solo continúa su propia conversación con la IA, nunca la de otra persona."
 
-#: ../../content/applications/productivity/ai/website/editor.rst:134
+#: ../../content/applications/productivity/ai/website/editor.rst:140
 msgid "A chat model must be configured; otherwise the dialog says that an administrator must set one."
 msgstr "Debe haber un modelo de chat configurado; si no, el diálogo indica que un administrador debe configurarlo."
 
-#: ../../content/applications/productivity/ai/website/editor.rst:135
+#: ../../content/applications/productivity/ai/website/editor.rst:141
 msgid "The dialog only uses the tools that read and change the pages of the website. It does not import a website: start an import from its wizard or from the AI panel (see :doc:`import`)."
 msgstr "El diálogo solo usa las herramientas que leen y modifican las páginas del sitio web. No importa un sitio web: inicie una importación desde su asistente o desde el panel de IA (consulte :doc:`import`)."
 
@@ -7508,23 +7512,51 @@ msgstr "Haga clic en :guilabel:`Deshacer` en una línea, o abra el cambio y haga
 msgid "You can also undo from the website editor (see :doc:`editor`) or ask the AI panel, for example \"Undo my last website change\". The AI then proposes the undo, which you confirm."
 msgstr "También puede deshacer desde el editor del sitio web (véase :doc:`editor`) o pedirlo al panel de IA, por ejemplo «Deshaz mi último cambio en el sitio web». La IA propone entonces deshacer el cambio y usted lo confirma."
 
-#: ../../content/applications/productivity/ai/website/history.rst:33
+#: ../../content/applications/productivity/ai/website/history.rst:36
+msgid "Undo a new page or menu item"
+msgstr "Deshacer una página nueva o un elemento de menú"
+
+#: ../../content/applications/productivity/ai/website/history.rst:38
+msgid "The undo of a :guilabel:`New page` or a :guilabel:`Menu item added` change removes what the AI created, and keeps what people made where it can:"
+msgstr "Deshacer un cambio :guilabel:`Página nueva` o :guilabel:`Elemento de menú añadido` elimina lo que creó la IA y conserva, donde puede, lo que hicieron las personas:"
+
+#: ../../content/applications/productivity/ai/website/history.rst:41
+msgid "**The page's view.** If another view extends the view of the new page, for example after a change in the HTML/CSS editor, the page and its menu item are deleted, and the page's view is archived instead of deleted. The message after the undo then adds *The page's view is archived instead of deleted: another view extends it.*"
+msgstr "**La vista de la página.** Si otra vista extiende la vista de la página nueva, por ejemplo tras un cambio en el editor de HTML/CSS, se eliminan la página y su elemento de menú, y la vista de la página se archiva en lugar de eliminarse. El mensaje posterior al deshacer añade entonces *La vista de la página se archiva en lugar de eliminarse: otra vista la extiende.*"
+
+#: ../../content/applications/productivity/ai/website/history.rst:45
+msgid "**Menu items made by hand.** Menu items that people added and that link to the page, or that sit under a menu item the undo removes, are handled one by one. If you may change it, an item that existed before the AI change, or that holds other items or a mega menu, stays without its link to the page, and an item under a removed menu item moves up one level (when the removed item is not at the top of the menu). The others are deleted with the page or the menu item."
+msgstr "**Elementos de menú hechos a mano.** Los elementos de menú que añadieron personas y que enlazan con la página, o que están bajo un elemento de menú que el deshacer elimina, se tratan uno por uno. Si usted puede modificarlo, un elemento que existía antes del cambio de la IA, o que contiene otros elementos o un megamenú, se conserva sin su enlace a la página, y un elemento bajo un elemento de menú eliminado sube un nivel (cuando el elemento eliminado no está en el nivel superior del menú). Los demás se eliminan con la página o con el elemento de menú."
+
+#: ../../content/applications/productivity/ai/website/history.rst:51
+msgid "Before you undo such a change, its form says which menu items are concerned, under :guilabel:`This undo also changes menu items this change did not create:` (*This undo also deletes menu items this change did not create: …*, *Menu items this change did not create move up a level: …*, *Menu items this change did not create stay, without their link to the page: …*). The menu items you may not see are counted, not named. After the undo, the message adds *Menu items this change did not create were deleted with it, moved up a level or unlinked from its page.*"
+msgstr "Antes de deshacer un cambio así, su formulario indica qué elementos de menú están afectados, bajo :guilabel:`Al deshacer también cambian elementos de menú que este cambio no creó:` (*Al deshacer también se eliminan elementos de menú que este cambio no creó: …*, *Los elementos de menú que este cambio no creó suben un nivel: …*, *Los elementos de menú que este cambio no creó se conservan, sin su enlace a la página: …*). Los elementos de menú que usted no puede ver se cuentan, pero no se nombran. Tras deshacer, el mensaje añade *Los elementos de menú que este cambio no creó se eliminaron con él, subieron un nivel o perdieron su enlace a la página.*"
+
+#: ../../content/applications/productivity/ai/website/history.rst:58
+msgid "When the AI is asked to undo a change that archives the page's view or changes menu items that people made, it always proposes the undo for you to confirm, even with the :guilabel:`Apply without asking` write mode."
+msgstr "Cuando se le pide a la IA que deshaga un cambio que archiva la vista de la página o cambia elementos de menú hechos por personas, siempre propone el deshacer para que usted lo confirme, incluso con el modo de escritura :guilabel:`Aplicar sin preguntar`."
+
+#: ../../content/applications/productivity/ai/website/history.rst:62
 msgid "Undoing needs the same rights as the changes: the website designer right and the :guilabel:`Customize UI & schema` capability."
 msgstr "Deshacer requiere los mismos derechos que los cambios: el derecho de diseñador web y la capacidad :guilabel:`Personalizar interfaz y esquema`."
 
-#: ../../content/applications/productivity/ai/website/history.rst:37
+#: ../../content/applications/productivity/ai/website/history.rst:66
 msgid "When an undo is refused"
 msgstr "Cuando se rechaza deshacer"
 
-#: ../../content/applications/productivity/ai/website/history.rst:39
+#: ../../content/applications/productivity/ai/website/history.rst:68
 msgid "**A later AI change touched the same content.** Undo the later change first: always undo the newest change first. The message names the later changes."
 msgstr "**Un cambio posterior de la IA afectó al mismo contenido.** Deshaga primero el cambio posterior: deshaga siempre primero el cambio más reciente. El mensaje indica los cambios posteriores."
 
-#: ../../content/applications/productivity/ai/website/history.rst:41
+#: ../../content/applications/productivity/ai/website/history.rst:70
 msgid "**The content was changed by hand since** (in the editor or by another tool). The form shows :guilabel:`Changed since this AI change:` with what changed. A normal undo would overwrite that work, so it is refused. If you really want the earlier state back, click :guilabel:`Undo anyway` and confirm: your later changes are lost, and pages or menu items created by the AI change are deleted even if they were edited since. The AI itself never forces an undo."
 msgstr "**El contenido se ha cambiado a mano desde entonces** (en el editor o con otra herramienta). El formulario muestra :guilabel:`Cambiado desde este cambio de la IA:` con lo que ha cambiado. Deshacer de forma normal sobrescribiría ese trabajo, así que se rechaza. Si de verdad quiere recuperar el estado anterior, haga clic en :guilabel:`Deshacer de todos modos` y confirme: sus cambios posteriores se pierden, y las páginas o elementos de menú creados por el cambio de la IA se eliminan aunque se hayan editado desde entonces. La propia IA nunca fuerza un deshacer."
 
-#: ../../content/applications/productivity/ai/website/history.rst:48
+#: ../../content/applications/productivity/ai/website/history.rst:75
+msgid "**The database refuses the change**, for example because a value is too large or a linked record is gone. The message reads *The database refused this change, so nothing was changed.* The page stays as it was; the details are in the server log for your administrator. The same message is given by the other website changes of the AI (a generated page, SEO texts, a translation, a brand kit, an import or its undo) when the database refuses them."
+msgstr "**La base de datos rechaza el cambio**, por ejemplo porque un valor es demasiado grande o un registro vinculado ya no existe. El mensaje dice *La base de datos rechazó este cambio, así que no se modificó nada.* La página queda como estaba; los detalles están en el registro del servidor para su administrador. Los demás cambios de sitio web de la IA (una página generada, textos SEO, una traducción, un kit de marca, una importación o su deshacer) dan el mismo mensaje cuando la base de datos los rechaza."
+
+#: ../../content/applications/productivity/ai/website/history.rst:82
 msgid "A website import is undone from the import itself, with :guilabel:`Undo import` (see :doc:`import`). It is listed here so that later changes can see it, but it has no :guilabel:`Undo` button."
 msgstr "Una importación de sitio web se deshace desde la propia importación, con :guilabel:`Deshacer importación` (véase :doc:`import`). Aparece aquí para que los cambios posteriores la tengan en cuenta, pero no tiene botón :guilabel:`Deshacer`."
 
@@ -13841,6 +13873,9 @@ msgstr "Accesos directos de la bandeja del sistema"
 #: ../../content/applications/productivity/whatsapp.rst:89
 msgid "Two icons are added to the top-right systray area: one opens the :guilabel:`Compose Whatsapp Message` window for any number, the other opens a blank email composition form."
 msgstr "Se añaden dos iconos al área de la bandeja del sistema en la parte superior derecha: uno abre la ventana :guilabel:`Redactar mensaje de WhatsApp` para cualquier número, el otro abre un formulario de redacción de correo electrónico en blanco."
+
+#~ msgid "A rule that works on several pages is saved as the **website's rule** (:guilabel:`Validated`); otherwise it is saved as the listing's :guilabel:`Own rule`, with :guilabel:`Rule Source` :guilabel:`AI` and a note. The price read is recorded at once. A rule that cannot be checked is not saved, and the message says why. You can read and edit the rule on the website or listing form, and :guilabel:`Test Read` shows what it reads."
+#~ msgstr "Una regla que funciona en varias páginas se guarda como la **regla del sitio web** (:guilabel:`Validado`); en caso contrario se guarda como la :guilabel:`Regla propia` de la ficha, con :guilabel:`Origen de la regla` :guilabel:`IA` y una nota. El precio leído se registra de inmediato. Una regla que no se puede comprobar no se guarda, y el mensaje indica por qué. Puede leer y editar la regla en el formulario del sitio web o de la ficha, y :guilabel:`Lectura de prueba` muestra lo que lee."
 
 #~ msgid "**Working** — short-lived task context"
 #~ msgstr "**De trabajo** — contexto de tarea de corta duración"

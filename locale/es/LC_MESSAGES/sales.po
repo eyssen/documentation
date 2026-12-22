@@ -29,7 +29,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 11:04+0100\n"
+"POT-Creation-Date: 2026-12-13 17:23+0100\n"
 "PO-Revision-Date: 2025-11-19 20:10+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-18-doc/sales/es/>\n"
@@ -817,56 +817,60 @@ msgid "In order to keep the pipeline up to date and accurate, opportunities need
 msgstr "Con el fin de mantener el flujo actualizado y con la información correcta, es necesario identificar las oportunidades como *ganadas* o *perdidas* una vez que un cliente responda a un presupuesto."
 
 #: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:197
-msgid "To mark an opportunity as *won* or *lost*, return to the opportunity using the breadcrumbs at the top-left of the quotation form. Or navigate to :menuselection:`CRM app --> Sales --> My Pipeline` and click on the correct opportunity to open it."
-msgstr "Para marcar una oportunidad como *ganada* o *perdida*, regrese a la oportunidad utilizando las migas de pan en la parte superior izquierda del formulario de presupuesto. O vaya a :menuselection:`CRM --> Ventas --> Mi flujo` y haga clic en la oportunidad correspondiente para abrirla."
+msgid "To mark an opportunity as *won* or *lost*, return to the opportunity using the breadcrumbs at the top-left of the quotation form, or click the :guilabel:`Opportunity` smart button at the top of the quotation. Or navigate to :menuselection:`CRM app --> Sales --> My Pipeline` and click on the correct opportunity to open it."
+msgstr "Para marcar una oportunidad como *ganada* o *perdida*, vuelva a la oportunidad mediante las migas de pan de la parte superior izquierda del formulario del presupuesto, o haga clic en el botón inteligente :guilabel:`Oportunidad` de la parte superior del presupuesto. O vaya a :menuselection:`CRM --> Ventas --> Mi flujo` y haga clic en la oportunidad correcta para abrirla."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:201
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:203
+msgid "The :guilabel:`Opportunity` smart button is shown on every quotation and sales order linked to an opportunity, also when it is opened from the *Sales* app. The link itself is the :guilabel:`Opportunity` field, in the :guilabel:`Other Info` tab of the quotation."
+msgstr "El botón inteligente :guilabel:`Oportunidad` se muestra en todos los presupuestos y órdenes de venta vinculados a una oportunidad, también cuando se abren desde la aplicación *Ventas*. El vínculo en sí es el campo :guilabel:`Oportunidad`, en la pestaña :guilabel:`Otra Información` del presupuesto."
+
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:207
 msgid "At the top-left of the form, click on either the :guilabel:`Won` or :guilabel:`Lost` button."
 msgstr "En la parte superior izquierda del formulario, haga clic en el botón :guilabel:`Ganado` o :guilabel:`Perdido`."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:203
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:209
 msgid "If the opportunity is marked *won*, a green :guilabel:`Won` banner is added to the record, and it is moved to the :guilabel:`Won` stage."
 msgstr "Si la oportunidad está marcada como *ganada*, se añade un banner verde :guilabel:`Ganado` al registro y se moverá a la etapa :guilabel:`Ganado`."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:206
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:212
 msgid "Marking an opportunity as *lost*, via the :guilabel:`Lost` button opens a :guilabel:`Mark Lost` pop-up window, where a :guilabel:`Lost Reason` can be entered."
 msgstr "Si marca una oportunidad como *perdida* se abrirá la ventana emergente :guilabel:`Marcar como perdido`, donde puede ingresar una :guilabel:`Razón de pérdida`."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:209
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:215
 msgid "From the :guilabel:`Lost Reason` drop-down field, choose an existing lost reason. If no applicable reason is available, create a new one by entering it into the :guilabel:`Lost Reason` field, and clicking :guilabel:`Create`."
 msgstr "En el campo desplegable :guilabel:`Razón de pérdida`, elija un motivo de pérdida existente. Si no encuentra la razón correcta, haga una nueva, solo debe ingresarla en el campo :guilabel:`Razón de pérdida` y hacer clic en :guilabel:`Crear`."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:214
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:220
 msgid "It's best practice to try and use pre-configured :guilabel:`Lost Reason` values as much as possible or to limit the creation of new values only to sales team leads. Using consistent values for this parameter will make pipeline analysis easier and more accurate when filtering for the :guilabel:`Lost Reason` parameter."
 msgstr "La mejor práctica es usar los valores preconfigurados de la :guilabel:`Razón de pérdida` tanto como sea posible o limitar la creación de nuevos valores solo a los líderes del equipo de ventas. Usar los mismos valores en este parámetro facilitará y hará más preciso el análisis del flujo al filtrar por el parámetro :guilabel:`Razón de pérdida`."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:219
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:225
 msgid "To set up new values for this field, navigate to :menuselection:`CRM --> Configuration --> Lost Reasons`, and click both :guilabel:`New` and :guilabel:`Save` for each new entry added to the list."
 msgstr "Si desea configurar nuevos valores para este campo, vaya a :menuselection:`CRM --> Configuración --> Razones de pérdida`, haga clic en :guilabel:`Nuevo` y :guilabel:`Guardar` para cada nueva entrada de la lista."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:223
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:229
 msgid "Additional notes and comments can be added in the :guilabel:`Closing Note` field."
 msgstr "Las notas adicionales y comentarios se pueden añadir en el campo :guilabel:`Notas de cierre`."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:225
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:231
 #: ../../content/applications/sales/crm/pipeline/lost_opportunities.rst:42
 #: ../../content/applications/sales/crm/pipeline/lost_opportunities.rst:219
 msgid "When all the desired information has been entered in the :guilabel:`Mark Lost` pop-up window, click :guilabel:`Mark as Lost`."
 msgstr "Una vez que haya ingresado la información deseada en la ventana emergente :guilabel:`Marcar como perdido`, haga clic en :guilabel:`Marcar como perdido`."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:228
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:234
 msgid "Upon clicking :guilabel:`Mark as Lost`, the pop-up window disappears, and Odoo returns to the opportunity form, where a new red :guilabel:`Lost` banner is now present in the upper-right corner of the opportunity."
 msgstr "Al hacer clic en :guilabel:`Marcar como perdido`, la ventana emergente desaparece y Odoo vuelva al formulario de la oportunidad, ahora aparece un nuevo banner rojo :guilabel:`Perdido` en la esquina superior derecha de la oportunidad."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:232
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:238
 msgid "Once an opportunity is marked as *lost*, it is no longer considered active, and it is removed from the pipeline."
 msgstr "Una vez que se marca una oportunidad como *perdida*, ya no se considera activa y se elimina del flujo."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:235
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:241
 msgid "In order to view a *lost* opportunity from the pipeline, click the :guilabel:`down arrow icon` to the right of the search bar, and select either :guilabel:`Lost` or :guilabel:`Archived` from the drop-down menu that appears."
 msgstr "Si desea ver una oportunidad *perdida* en el flujo, haga clic en el icono de la flecha hacia abajo a la derecha de la barra de búsqueda y seleccione :guilabel:`Perdido` o :guilabel:`Archivado` en el menú desplegable que aparece."
 
-#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:240
+#: ../../content/applications/sales/crm/acquire_leads/send_quotes.rst:246
 msgid "While opportunities that have been marked as *lost* are considered *Archived*, be advised that, in order for an opportunity to be included as *lost* in reporting, it **must** be specifically marked as *lost*, not *Archived*."
 msgstr "Aunque las oportunidades que se han marcado como *perdidas* se consideran *archivadas*, tenga en cuenta que, para que una oportunidad se incluya como *perdida* en los informes, **debe** marcarla específicamente como *perdida*, no como *archivada*."
 
@@ -19691,6 +19695,9 @@ msgstr "Cómo procesan los agentes un desistimiento confirmado: :doc:`backend`"
 #: ../../content/applications/sales/withdrawal/consumer_portal.rst:160
 msgid "Withdrawal period and deadlines: :doc:`configuration`"
 msgstr "Período de desistimiento y plazos: :doc:`configuration`"
+
+#~ msgid "To mark an opportunity as *won* or *lost*, return to the opportunity using the breadcrumbs at the top-left of the quotation form. Or navigate to :menuselection:`CRM app --> Sales --> My Pipeline` and click on the correct opportunity to open it."
+#~ msgstr "Para marcar una oportunidad como *ganada* o *perdida*, regrese a la oportunidad utilizando las migas de pan en la parte superior izquierda del formulario de presupuesto. O vaya a :menuselection:`CRM --> Ventas --> Mi flujo` y haga clic en la oportunidad correspondiente para abrirla."
 
 #~ msgid ":doc:`Setting different taxes for takeaway food <pricing/fiscal_position>`."
 #~ msgstr ":doc:`Configurar impuestos diferentes para comida para llevar <pricing/fiscal_position>`."

@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 11:04+0100\n"
+"POT-Creation-Date: 2026-12-13 18:09+0100\n"
 "PO-Revision-Date: 2025-09-10 20:07+0000\n"
 "Last-Translator: Fekete Mihai <feketemihai@nexterp.ro>\n"
 "Language-Team: Romanian <https://translate.odoo.com/projects/odoo-18-doc/general/ro/>\n"
@@ -129,6 +129,7 @@ msgid "The **Restaurant** app requires the **Point of Sale** app to function, so
 msgstr "Aplicația **Restaurant** necesită aplicația **Punct de Vânzare** pentru a funcționa, așa că dezinstalarea aplicației **Punct de Vânzare** va dezinstala de asemenea aplicația **Restaurant** și orice înregistrări asociate."
 
 #: ../../content/applications/general/audit_log.rst:3
+#: ../../content/applications/general/users/access_roles/audit_log.rst:3
 msgid "Audit log"
 msgstr "Jurnal de audit"
 
@@ -2608,6 +2609,7 @@ msgid ":doc:`../inventory_and_mrp/inventory/product_management/inventory_valuati
 msgstr ":doc:`../inventory_and_mrp/inventory/product_management/inventory_valuation/using_inventory_valuation`"
 
 #: ../../content/applications/general/data_audit.rst:145
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:199
 msgid ":doc:`audit_log`"
 msgstr ":doc:`audit_log`"
 
@@ -7890,7 +7892,7 @@ msgid "Go to :menuselection:`Settings --> Tracking Broker --> Broker Instances`,
 msgstr "Mergeți la :menuselection:`Setări --> Broker de urmărire --> Instanțe broker` și creați **câte o înregistrare pentru fiecare bază de date a clientului**:"
 
 #: ../../content/applications/general/tracking_broker.rst:116
-#: ../../content/applications/general/users/access_roles.rst:122
+#: ../../content/applications/general/users/access_roles.rst:131
 msgid "Field"
 msgstr "Câmp"
 
@@ -8647,7 +8649,7 @@ msgid "The log is read-only. Attempts made with a user name that does not exist 
 msgstr "Jurnalul este doar în citire. Încercările făcute cu un nume de utilizator care nu există nu sunt înregistrate în această listă."
 
 #: ../../content/applications/general/users/access_management.rst:247
-#: ../../content/applications/general/users/access_roles.rst:149
+#: ../../content/applications/general/users/access_roles.rst:158
 msgid ":doc:`access_rights`"
 msgstr ":doc:`access_rights`"
 
@@ -8908,186 +8910,610 @@ msgid "**hide menus, buttons, actions and reports** (see :doc:`access_roles/menu
 msgstr "**să ascundă meniuri, butoane, acțiuni și rapoarte** (vezi :doc:`access_roles/menus_buttons_actions`);"
 
 #: ../../content/applications/general/users/access_roles.rst:25
-msgid "**limit the sign-in** to some networks and periods (see :doc:`access_roles/login_rules`)."
-msgstr "**să limiteze autentificarea** la anumite rețele și perioade (vezi :doc:`access_roles/login_rules`)."
+msgid "**limit the sign-in** to some networks and periods (see :doc:`access_roles/login_rules`);"
+msgstr "**să limiteze autentificarea** la anumite rețele și perioade (vezi :doc:`access_roles/login_rules`);"
 
-#: ../../content/applications/general/users/access_roles.rst:27
+#: ../../content/applications/general/users/access_roles.rst:26
+msgid "**log the changes** its members make on chosen models, administrators included (see :doc:`access_roles/audit_log`)."
+msgstr "**să înregistreze modificările** pe care le fac membrii săi asupra modelelor alese, inclusiv administratorii (vezi :doc:`access_roles/audit_log`)."
+
+#: ../../content/applications/general/users/access_roles.rst:29
 msgid "Some records can also be limited to roles on their own form: journals, points of sale, projects, warehouses and sales teams. The users who are not on the list of such a record lose its documents (see :doc:`access_roles/restricted_records`)."
 msgstr "Unele înregistrări pot fi limitate la roluri și direct pe propriul formular: jurnale, puncte de vânzare, proiecte, depozite și echipe de vânzări. Utilizatorii care nu se află pe lista unei astfel de înregistrări pierd documentele acesteia (vezi :doc:`access_roles/restricted_records`)."
 
-#: ../../content/applications/general/users/access_roles.rst:31
+#: ../../content/applications/general/users/access_roles.rst:33
 msgid "When a user cannot see or do something, the :guilabel:`Why Can't They See It?` tool tells why (see :doc:`access_roles/why_cant_they_see_it`)."
 msgstr "Când un utilizator nu poate vedea sau face ceva, instrumentul :guilabel:`De ce nu îl vede?` arată motivul (vezi :doc:`access_roles/why_cant_they_see_it`)."
 
-#: ../../content/applications/general/users/access_roles.rst:35
+#: ../../content/applications/general/users/access_roles.rst:36
+msgid "The audit log records who created, changed or deleted the records of the models you choose, with the old and the new values, for everyone or for the members of a role (see :doc:`access_roles/audit_log`)."
+msgstr "Jurnalul de audit înregistrează cine a creat, modificat sau șters înregistrările modelelor alese de dumneavoastră, cu valorile vechi și cele noi, pentru toți utilizatorii sau pentru membrii unui rol (vezi :doc:`access_roles/audit_log`)."
+
+#: ../../content/applications/general/users/access_roles.rst:41
 msgid "Only users with the *Administration* access right set to :guilabel:`Settings` see the roles, give them to users, and set the list of roles of a restricted record."
 msgstr "Doar utilizatorii cu dreptul de acces *Administrare* setat la :guilabel:`Setări` văd rolurile, le acordă utilizatorilor și stabilesc lista de roluri a unei înregistrări restricționate."
 
-#: ../../content/applications/general/users/access_roles.rst:37
-msgid "**Administrators are never restricted.** A user whose groups include *Administration* set to :guilabel:`Settings` gets the groups of their roles, but none of the restrictions of the roles, the restricted records and the login rules apply to them."
-msgstr "**Administratorii nu sunt niciodată restricționați.** Un utilizator ale cărui grupuri includ *Administrare* setat la :guilabel:`Setări` primește grupurile rolurilor sale, dar niciuna dintre restricțiile rolurilor, înregistrările restricționate și regulile de autentificare nu i se aplică."
+#: ../../content/applications/general/users/access_roles.rst:43
+msgid "**Administrators are never restricted.** A user whose groups include *Administration* set to :guilabel:`Settings` gets the groups of their roles, but none of the restrictions of the roles, the restricted records and the login rules apply to them. The audit lines of their roles do apply: their changes are logged like those of the other members."
+msgstr "**Administratorii nu sunt niciodată restricționați.** Un utilizator ale cărui grupuri includ *Administrare* setat la :guilabel:`Setări` primește grupurile rolurilor sale, dar niciuna dintre restricțiile rolurilor, înregistrările restricționate și regulile de autentificare nu i se aplică. Liniile de audit ale rolurilor sale se aplică: modificările lui sunt înregistrate ca ale celorlalți membri."
 
-#: ../../content/applications/general/users/access_roles.rst:40
+#: ../../content/applications/general/users/access_roles.rst:47
 msgid "Roles never give more than the groups: the restrictions only take rights away from what the groups of the user allow. A record filter of a role is added to the record rules of the groups; it never opens records that the groups do not allow."
 msgstr "Rolurile nu dau niciodată mai mult decât grupurile: restricțiile doar retrag drepturi din ceea ce permit grupurile utilizatorului. Un filtru de înregistrări al unui rol se adaugă la regulile de înregistrare ale grupurilor; el nu deschide niciodată înregistrări pe care grupurile nu le permit."
 
-#: ../../content/applications/general/users/access_roles.rst:45
+#: ../../content/applications/general/users/access_roles.rst:52
 msgid "Install"
 msgstr "Instalare"
 
-#: ../../content/applications/general/users/access_roles.rst:47
+#: ../../content/applications/general/users/access_roles.rst:54
 msgid "Go to :menuselection:`Settings --> Apps`, remove the :guilabel:`Apps` filter from the search bar, search for `Access Management`, and install the module whose description reads *Roles with inheritance that grant and remove access groups for users*."
 msgstr "Accesați :menuselection:`Setări --> Aplicații`, eliminați filtrul :guilabel:`Aplicații` din bara de căutare, căutați `Access Management` și instalați modulul a cărui descriere este *Roles with inheritance that grant and remove access groups for users*."
 
-#: ../../content/applications/general/users/access_roles.rst:51
+#: ../../content/applications/general/users/access_roles.rst:58
 msgid "The restriction of journals, points of sale, projects, warehouses and sales teams is installed automatically with it when the matching application (Accounting or Invoicing, Point of Sale, Project, Inventory, Sales or CRM) is installed."
 msgstr "Restricționarea jurnalelor, a punctelor de vânzare, a proiectelor, a depozitelor și a echipelor de vânzări se instalează automat odată cu el, când aplicația corespunzătoare (Contabilitate sau Facturare, Punct de vânzare, Proiect, Inventar, Vânzări sau CRM) este instalată."
 
-#: ../../content/applications/general/users/access_roles.rst:56
+#: ../../content/applications/general/users/access_roles.rst:63
 msgid "If the installation of one of these parts stops with the message *Upgrade the module Access Management first*, upgrade `Access Management` in :menuselection:`Settings --> Apps` first, then start the installation again."
 msgstr "Dacă instalarea uneia dintre aceste părți se oprește cu mesajul *Actualizați mai întâi modulul Access Management*, actualizați mai întâi `Access Management` în :menuselection:`Setări --> Aplicații`, apoi reluați instalarea."
 
-#: ../../content/applications/general/users/access_roles.rst:60
+#: ../../content/applications/general/users/access_roles.rst:67
 msgid "Once installed, the following menus are available in :menuselection:`Settings --> Users & Companies`:"
 msgstr "După instalare, următoarele meniuri sunt disponibile în :menuselection:`Setări --> Utilizatori și companii`:"
 
-#: ../../content/applications/general/users/access_roles.rst:63
+#: ../../content/applications/general/users/access_roles.rst:70
 msgid ":guilabel:`Roles`: create and edit the roles;"
 msgstr ":guilabel:`Roluri`: creați și editați rolurile;"
 
-#: ../../content/applications/general/users/access_roles.rst:64
+#: ../../content/applications/general/users/access_roles.rst:71
 msgid ":guilabel:`Why Can't They See It?`: explain the access of a user;"
 msgstr ":guilabel:`De ce nu îl vede?`: explicați accesul unui utilizator;"
 
-#: ../../content/applications/general/users/access_roles.rst:65
-msgid ":guilabel:`Resource Exceptions`: leave a kind of document out of the restriction of the journals, points of sale and the other restricted records."
-msgstr ":guilabel:`Excepții de resurse`: scoateți un tip de document de sub restricția jurnalelor, a punctelor de vânzare și a celorlalte înregistrări restricționate."
+#: ../../content/applications/general/users/access_roles.rst:72
+msgid ":guilabel:`Resource Exceptions`: leave a kind of document out of the restriction of the journals, points of sale and the other restricted records;"
+msgstr ":guilabel:`Excepții de resurse`: scoateți un tip de document de sub restricția jurnalelor, a punctelor de vânzare și a celorlalte înregistrări restricționate;"
 
-#: ../../content/applications/general/users/access_roles.rst:79
+#: ../../content/applications/general/users/access_roles.rst:74
+msgid ":menuselection:`Audit --> Log` and :menuselection:`Audit --> Audit Rules`: read the audit log and choose the models it records."
+msgstr ":menuselection:`Audit --> Jurnal` și :menuselection:`Audit --> Reguli de audit`: citiți jurnalul de audit și alegeți modelele pe care le înregistrează."
+
+#: ../../content/applications/general/users/access_roles.rst:88
 msgid "How the restrictions of roles combine"
 msgstr "Cum se combină restricțiile rolurilor"
 
-#: ../../content/applications/general/users/access_roles.rst:81
+#: ../../content/applications/general/users/access_roles.rst:90
 msgid "Two rules decide what a user may do: the rule of the **parent roles** (along one chain of roles) and the rule of **several roles** given to the same user."
 msgstr "Două reguli decid ce poate face un utilizator: regula **rolurilor părinte** (de-a lungul unui lanț de roluri) și regula **mai multor roluri** acordate aceluiași utilizator."
 
-#: ../../content/applications/general/users/access_roles.rst:85
+#: ../../content/applications/general/users/access_roles.rst:94
 msgid "Along the chain of parent roles"
 msgstr "De-a lungul lanțului de roluri părinte"
 
-#: ../../content/applications/general/users/access_roles.rst:87
+#: ../../content/applications/general/users/access_roles.rst:96
 msgid "A role is resolved from its top-most parent role down to the role itself:"
 msgstr "Un rol este rezolvat de la rolul părinte cel mai de sus până la rolul însuși:"
 
-#: ../../content/applications/general/users/access_roles.rst:89
+#: ../../content/applications/general/users/access_roles.rst:98
 msgid "**Groups**: each role adds its :guilabel:`Groups` and removes its :guilabel:`Excluded Groups` from what its parent gives."
 msgstr "**Grupuri**: fiecare rol adaugă :guilabel:`Grupuri` proprii și elimină :guilabel:`Grupuri excluse` din ceea ce oferă părintele său."
 
-#: ../../content/applications/general/users/access_roles.rst:91
+#: ../../content/applications/general/users/access_roles.rst:100
 msgid "**Lines** (menus, models, fields, buttons, actions): for the same menu, model, field, button or action, the line of the most specific role **replaces** the line of its parent roles as a whole, whatever its mode. A line with the mode :guilabel:`No Restriction` lifts the restriction of the parent for the members of the child role. A line that replaces a line of a parent role shows a tick in the :guilabel:`Overrides parent` column."
 msgstr "**Linii** (meniuri, modele, câmpuri, butoane, acțiuni): pentru același meniu, model, câmp, buton sau aceeași acțiune, linia celui mai specific rol **înlocuiește** în întregime linia rolurilor sale părinte, indiferent de mod. O linie cu modul :guilabel:`Fără restricție` ridică restricția părintelui pentru membrii rolului copil. O linie care înlocuiește linia unui rol părinte afișează o bifă în coloana :guilabel:`Înlocuiește părintele`."
 
-#: ../../content/applications/general/users/access_roles.rst:96
+#: ../../content/applications/general/users/access_roles.rst:105
 msgid "**Login rules**: per kind (:guilabel:`Network` or :guilabel:`Period`), the lines of the most specific role that has lines of that kind replace all the lines of that kind of its parents."
 msgstr "**Reguli de autentificare**: pentru fiecare tip (:guilabel:`Rețea` sau :guilabel:`Perioadă`), liniile celui mai specific rol care are linii de acel tip le înlocuiesc pe toate liniile de acel tip ale părinților săi."
 
-#: ../../content/applications/general/users/access_roles.rst:99
+#: ../../content/applications/general/users/access_roles.rst:108
 msgid "Archiving a parent role does not change its child roles: they still inherit its groups and its lines."
 msgstr "Arhivarea unui rol părinte nu modifică rolurile sale copil: acestea îi moștenesc în continuare grupurile și liniile."
 
-#: ../../content/applications/general/users/access_roles.rst:103
+#: ../../content/applications/general/users/access_roles.rst:112
 msgid "Between several roles of a user"
 msgstr "Între mai multe roluri ale unui utilizator"
 
-#: ../../content/applications/general/users/access_roles.rst:105
+#: ../../content/applications/general/users/access_roles.rst:114
 msgid "A user can have several roles. They receive the groups of all their roles (the union). For the restrictions, the **stricter wins**:"
 msgstr "Un utilizator poate avea mai multe roluri. El primește grupurile tuturor rolurilor sale (reuniunea). Pentru restricții, **câștigă cea mai strictă**:"
 
-#: ../../content/applications/general/users/access_roles.rst:112
+#: ../../content/applications/general/users/access_roles.rst:121
 msgid "Restriction"
 msgstr "Restricție"
 
-#: ../../content/applications/general/users/access_roles.rst:113
+#: ../../content/applications/general/users/access_roles.rst:122
 msgid "Result for a user with several roles"
 msgstr "Rezultat pentru un utilizator cu mai multe roluri"
 
-#: ../../content/applications/general/users/access_roles.rst:114
+#: ../../content/applications/general/users/access_roles.rst:123
 msgid "Hidden menu"
 msgstr "Meniu ascuns"
 
-#: ../../content/applications/general/users/access_roles.rst:115
-#: ../../content/applications/general/users/access_roles.rst:130
+#: ../../content/applications/general/users/access_roles.rst:124
+#: ../../content/applications/general/users/access_roles.rst:139
 msgid "Hidden if one role hides it."
 msgstr "Ascuns dacă un rol îl ascunde."
 
-#: ../../content/applications/general/users/access_roles.rst:116
+#: ../../content/applications/general/users/access_roles.rst:125
 msgid "Denied operation on a model"
 msgstr "Operațiune refuzată pe un model"
 
-#: ../../content/applications/general/users/access_roles.rst:117
+#: ../../content/applications/general/users/access_roles.rst:126
 msgid "Denied if one role denies it."
 msgstr "Refuzată dacă un rol o refuză."
 
-#: ../../content/applications/general/users/access_roles.rst:118
+#: ../../content/applications/general/users/access_roles.rst:127
 msgid "Record filter"
 msgstr "Filtru de înregistrări"
 
-#: ../../content/applications/general/users/access_roles.rst:119
+#: ../../content/applications/general/users/access_roles.rst:128
 msgid "The filters of all the roles apply together: a record must match **every** filter."
 msgstr "Filtrele tuturor rolurilor se aplică împreună: o înregistrare trebuie să respecte **fiecare** filtru."
 
-#: ../../content/applications/general/users/access_roles.rst:120
+#: ../../content/applications/general/users/access_roles.rst:129
 msgid "Switched-off export, import, duplicate, archive, chatter"
 msgstr "Export, import, duplicare, arhivare, chatter dezactivate"
 
-#: ../../content/applications/general/users/access_roles.rst:121
+#: ../../content/applications/general/users/access_roles.rst:130
 msgid "Switched off if one role switches it off."
 msgstr "Dezactivat dacă un rol îl dezactivează."
 
-#: ../../content/applications/general/users/access_roles.rst:123
+#: ../../content/applications/general/users/access_roles.rst:132
 msgid ":guilabel:`Hidden` wins over :guilabel:`Read-only`, which wins over a read-only condition. The conditions of several roles add up: the field is read-only when one of them holds. :guilabel:`Selectable Records` of several roles apply together."
 msgstr ":guilabel:`Ascuns` are prioritate față de :guilabel:`Doar citire`, care are prioritate față de o condiție doar pentru citire. Condițiile mai multor roluri se adună: câmpul este doar pentru citire când una dintre ele este îndeplinită. :guilabel:`Înregistrări selectabile` ale mai multor roluri se aplică împreună."
 
-#: ../../content/applications/general/users/access_roles.rst:126
+#: ../../content/applications/general/users/access_roles.rst:135
 msgid "Button, action, report"
 msgstr "Buton, acțiune, raport"
 
-#: ../../content/applications/general/users/access_roles.rst:127
+#: ../../content/applications/general/users/access_roles.rst:136
 msgid "Forbidden if one role forbids it. An action hidden by one role (:guilabel:`Hidden Only`) and forbidden by another stays forbidden."
 msgstr "Interzis dacă un rol îl interzice. O acțiune ascunsă de un rol (:guilabel:`Doar ascuns`) și interzisă de altul rămâne interzisă."
 
-#: ../../content/applications/general/users/access_roles.rst:129
+#: ../../content/applications/general/users/access_roles.rst:138
 msgid "Hidden custom filter or group, :guilabel:`No Create from the Field`"
 msgstr "Filtru sau grupare personalizată ascunsă, :guilabel:`Fără creare din câmp`"
 
-#: ../../content/applications/general/users/access_roles.rst:131
+#: ../../content/applications/general/users/access_roles.rst:140
 #: ../../content/applications/general/users/access_roles/login_rules.rst:3
 msgid "Login rules"
 msgstr "Reguli de autentificare"
 
-#: ../../content/applications/general/users/access_roles.rst:132
+#: ../../content/applications/general/users/access_roles.rst:141
 msgid "The rules of **every** role must hold."
 msgstr "Regulile **fiecărui** rol trebuie să fie respectate."
 
-#: ../../content/applications/general/users/access_roles.rst:133
+#: ../../content/applications/general/users/access_roles.rst:142
 msgid "Restricted record (journal, warehouse...)"
 msgstr "Înregistrare restricționată (jurnal, depozit...)"
 
-#: ../../content/applications/general/users/access_roles.rst:134
+#: ../../content/applications/general/users/access_roles.rst:143
 msgid "The user keeps its documents if one of their roles, or a parent of one of their roles, is on its list."
 msgstr "Utilizatorul își păstrează documentele dacă unul dintre rolurile sale, sau un părinte al unuia dintre rolurile sale, se află pe lista ei."
 
-#: ../../content/applications/general/users/access_roles.rst:138
+#: ../../content/applications/general/users/access_roles.rst:147
 msgid "Because record filters apply together, giving a second role to a user can make them see **fewer** records, not more. For example, two roles that each filter the leads on a different sales team leave no lead visible to a user who has both. Use a common parent role, or one role whose filter covers both cases."
 msgstr "Deoarece filtrele de înregistrări se aplică împreună, acordarea unui al doilea rol unui utilizator îl poate face să vadă **mai puține** înregistrări, nu mai multe. De exemplu, două roluri care filtrează fiecare lead-urile unei alte echipe de vânzări nu lasă niciun lead vizibil unui utilizator care le are pe amândouă. Folosiți un rol părinte comun sau un singur rol al cărui filtru acoperă ambele cazuri."
 
-#: ../../content/applications/general/users/access_roles.rst:143
+#: ../../content/applications/general/users/access_roles.rst:152
 msgid "When a user has a role and also one of its parent roles, the parent role is left out: the child role already holds everything the parent gives, and its own lines (such as :guilabel:`No Restriction`) apply. An archived role gives nothing to its own members: no group and no restriction."
 msgstr "Când un utilizator are un rol și, totodată, unul dintre rolurile sale părinte, rolul părinte este omis: rolul copil deține deja tot ce oferă părintele, iar propriile sale linii (precum :guilabel:`Fără restricție`) se aplică. Un rol arhivat nu oferă nimic propriilor membri: niciun grup și nicio restricție."
 
-#: ../../content/applications/general/users/access_roles.rst:150
+#: ../../content/applications/general/users/access_roles.rst:159
 msgid ":doc:`access_roles/why_cant_they_see_it`"
 msgstr ":doc:`access_roles/why_cant_they_see_it`"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:5
+msgid "The audit log records who created, changed or deleted the records of a model, and when. For a change, it keeps the old and the new value of each changed field. You choose the models: nothing is logged until you switch the log on for a model."
+msgstr "Jurnalul de audit înregistrează cine a creat, modificat sau șters înregistrările unui model și când. Pentru o modificare, păstrează valoarea veche și valoarea nouă a fiecărui câmp modificat. Dumneavoastră alegeți modelele: nu se înregistrează nimic până când nu activați jurnalul pentru un model."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:9
+msgid "The log records the changes made in the web client, through the external API, and by the server itself, for example by scheduled actions. It records one line per record: a change of fifty records at once gives fifty lines. A change that saves nothing new (the same value again) gives no line."
+msgstr "Jurnalul înregistrează modificările făcute în clientul web, prin API-ul extern și chiar de server, de exemplu prin acțiuni programate. Înregistrează câte o linie pentru fiecare înregistrare: o modificare a cincizeci de înregistrări deodată dă cincizeci de linii. O modificare care nu salvează nimic nou (aceeași valoare din nou) nu dă nicio linie."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:13
+msgid "The line is saved together with the change. When a change fails or is cancelled, its line goes too. When the log cannot save the line, the change is not saved either, and the user gets the message *The audit log could not record this change of …, so the change is not saved. Ask your administrator to check the server log.*"
+msgstr "Linia se salvează odată cu modificarea. Când o modificare eșuează sau este anulată, dispare și linia ei. Când jurnalul nu poate salva linia, nici modificarea nu se salvează, iar utilizatorul primește mesajul *Jurnalul de audit nu a putut înregistra această modificare a lui …, deci modificarea nu a fost salvată. Cereți administratorului să verifice jurnalul serverului.*"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:19
+msgid "Only users with the *Administration* access right set to :guilabel:`Settings` switch the log on and off."
+msgstr "Doar utilizatorii cu dreptul de acces *Administrare* setat la :guilabel:`Setări` activează și dezactivează jurnalul."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:21
+msgid "The users who read the log see the logged values of **every** audited model, also of models they cannot open otherwise. Give the right to read the log only to the people who may see these values (see :ref:`access-roles/audit-readers`)."
+msgstr "Utilizatorii care citesc jurnalul văd valorile înregistrate ale **fiecărui** model auditat, inclusiv ale modelelor pe care altfel nu le pot deschide. Acordați dreptul de a citi jurnalul doar persoanelor care au voie să vadă aceste valori (vezi :ref:`access-roles/audit-readers`)."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:24
+msgid "Nobody can change or delete a line of the log in the application, administrators included."
+msgstr "Nimeni nu poate modifica sau șterge o linie a jurnalului în aplicație, nici măcar administratorii."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:29
+msgid "Two ways to switch the log on"
+msgstr "Două moduri de a activa jurnalul"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:31
+msgid "**For everyone**: an *audit rule* in :menuselection:`Settings --> Users & Companies --> Audit --> Audit Rules`. Every change of the model is logged, whoever makes it: every user, with or without a role, the administrators, and the scheduled actions and other automatic changes."
+msgstr "**Pentru toți**: o *regulă de audit* în :menuselection:`Setări --> Utilizatori și companii --> Audit --> Reguli de audit`. Fiecare modificare a modelului este înregistrată, indiferent cine o face: orice utilizator, cu sau fără rol, administratorii, precum și acțiunile programate și celelalte modificări automate."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:34
+msgid "**For the members of a role**: a line in the :guilabel:`Audit` tab of the role. Only the changes that the members of the role, and of the roles below it, make are logged."
+msgstr "**Pentru membrii unui rol**: o linie în fila :guilabel:`Audit` a rolului. Se înregistrează doar modificările pe care le fac membrii rolului și ai rolurilor subordonate lui."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:37
+msgid "Use a rule for everyone when you need the complete history of a model, for example of the journal entries or the products. Use a line on a role to follow what particular people do, for example the changes the members of the `Temporary staff` role make on the contacts."
+msgstr "Folosiți o regulă pentru toți atunci când aveți nevoie de istoricul complet al unui model, de exemplu al notelor contabile sau al produselor. Folosiți o linie pe un rol pentru a urmări ce fac anumite persoane, de exemplu modificările pe care le fac membrii rolului `Personal temporar` asupra contactelor."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:44
+msgid "Who a line on a role covers"
+msgstr "Cine este acoperit de o linie pe un rol"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:46
+msgid "As the tab says: *The changes the members of this role, and of the roles below it, make on these models are logged, administrators included.*"
+msgstr "După cum spune fila: *Modificările pe care membrii acestui rol, și ai rolurilor subordonate, le fac asupra acestor modele sunt înregistrate, inclusiv cele ale administratorilor.*"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:49
+msgid "The members of the role are covered, and so are the members of its child roles, at every level. A line on a child role does not cover the members of its parent role."
+msgstr "Membrii rolului sunt acoperiți, la fel și membrii rolurilor sale copil, la orice nivel. O linie pe un rol copil nu acoperă membrii rolului său părinte."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:51
+msgid "An administrator who has the role is covered: the restrictions of a role do not apply to administrators, but its audit lines do."
+msgstr "Un administrator care are rolul este acoperit: restricțiile unui rol nu se aplică administratorilor, dar liniile sale de audit se aplică."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:53
+msgid "A change made for a member with superuser rights, for example by the server while the member works, is logged as the member's change, with :guilabel:`Superuser Mode` ticked."
+msgstr "O modificare făcută pentru un membru cu drepturi de superutilizator, de exemplu de server în timp ce membrul lucrează, este înregistrată ca modificare a membrului, cu :guilabel:`Mod superutilizator` bifat."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:55
+msgid "Scheduled actions and other automatic changes are covered only when they run as a user who has the role (for a scheduled action, its :guilabel:`Scheduler User`). Most scheduled actions of the application run as the system's own user, which a line on a role never covers."
+msgstr "Acțiunile programate și celelalte modificări automate sunt acoperite doar atunci când rulează ca un utilizator care are rolul (pentru o acțiune programată, :guilabel:`Utilizator planificator`). Majoritatea acțiunilor programate ale aplicației rulează ca utilizatorul propriu al sistemului, pe care o linie pe un rol nu îl acoperă niciodată."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:58
+msgid "The users who do not have the role, and the users without any role, are not covered."
+msgstr "Utilizatorii care nu au rolul și utilizatorii fără niciun rol nu sunt acoperiți."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:59
+msgid "The members of an archived role are not covered. An archived parent role still gives its lines to the members of its active child roles, as its other lines."
+msgstr "Membrii unui rol arhivat nu sunt acoperiți. Un rol părinte arhivat își oferă în continuare liniile membrilor rolurilor sale copil active, ca pe celelalte linii ale sale."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:61
+msgid "A change of the lines, of the parent of a role or of its members applies at once."
+msgstr "O modificare a liniilor, a părintelui unui rol sau a membrilor săi se aplică imediat."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:64
+msgid "A person who may change the roles can also take an audited role off a user, after which that user's changes are no longer logged by the role. This change of the role is itself logged only if the log covers it: add a rule for everyone on the models `User` and `Access Role`. On the user, the list of roles is a field limited to administrators, so the log shows that it changed but not its values; the groups of the user, which change with the roles, show with their values."
+msgstr "O persoană care poate modifica rolurile poate, de asemenea, să retragă unui utilizator un rol auditat, după care modificările acelui utilizator nu mai sunt înregistrate de rol. Această modificare a rolului este ea însăși înregistrată doar dacă jurnalul o acoperă: adăugați o regulă pentru toți pe modelele `Utilizator` și `Rol de acces`. La utilizator, lista de roluri este un câmp limitat la administratori, așa că jurnalul arată că s-a modificat, dar nu și valorile; grupurile utilizatorului, care se schimbă odată cu rolurile, apar cu valorile lor."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:73
+msgid "The settings"
+msgstr "Setările"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:75
+msgid "A rule for everyone and a line of a role hold the same settings:"
+msgstr "O regulă pentru toți și o linie a unui rol conțin aceleași setări:"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:77
+msgid ":guilabel:`Model`: the model whose changes are logged. The models without records of their own, the temporary models of dialogs and wizards, the audit log and the audit rules cannot be audited."
+msgstr ":guilabel:`Model`: modelul ale cărui modificări sunt înregistrate. Modelele fără înregistrări proprii, modelele temporare ale dialogurilor și ale asistenților, jurnalul de audit și regulile de audit nu pot fi auditate."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:79
+msgid ":guilabel:`Log Creations`, :guilabel:`Log Changes` and :guilabel:`Log Deletions`: which operations are logged. All three are ticked by default."
+msgstr ":guilabel:`Înregistrarea creărilor`, :guilabel:`Înregistrarea modificărilor` și :guilabel:`Înregistrarea ștergerilor`: ce operații se înregistrează. Toate trei sunt bifate implicit."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:81
+msgid ":guilabel:`Store Values` (ticked by default): *Keep the old and the new value of each changed field. Without it, only the names of the changed fields are kept.*"
+msgstr ":guilabel:`Stocarea valorilor` (bifat implicit): *Păstrează valoarea veche și pe cea nouă a fiecărui câmp modificat. Fără aceasta, se păstrează doar numele câmpurilor modificate.*"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:83
+msgid ":guilabel:`Snapshot on Deletion` (off by default): *Keep the values of the record when it is deleted.* Without it, a deletion keeps only the name and the number of the record. The snapshot leaves out the lists of lines of the record, such as its messages, and the fields whose values are never kept (see :ref:`access-roles/audit-values`)."
+msgstr ":guilabel:`Instantaneu la ștergere` (debifat implicit): *Păstrează valorile înregistrării când aceasta este ștearsă.* Fără el, o ștergere păstrează doar numele și numărul înregistrării. Instantaneul nu include listele de linii ale înregistrării, cum ar fi mesajele ei, și nici câmpurile ale căror valori nu se păstrează niciodată (vezi :ref:`access-roles/audit-values`)."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:87
+msgid ":guilabel:`Retention (days)` (`365` by default): how long the lines of the model are kept; `0` keeps them forever. See :ref:`access-roles/audit-retention`."
+msgstr ":guilabel:`Păstrare (zile)` (`365` implicit): cât timp se păstrează liniile modelului; `0` le păstrează pentru totdeauna. Vezi :ref:`access-roles/audit-retention`."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:89
+msgid ":guilabel:`Excluded Fields`: the fields whose changes are not logged. Use it for fields that change often and say little, for example a counter. Changing the :guilabel:`Model` empties the list."
+msgstr ":guilabel:`Câmpuri excluse`: câmpurile ale căror modificări nu sunt înregistrate. Folosiți-l pentru câmpurile care se modifică des și spun puține, de exemplu un contor. Schimbarea lui :guilabel:`Model` golește lista."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:93
+msgid "The changes of the model are logged from the moment you save; earlier changes are not."
+msgstr "Modificările modelului sunt înregistrate din momentul în care salvați; cele anterioare nu."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:96
+msgid "Add a rule for everyone"
+msgstr "Adăugarea unei reguli pentru toți"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:98
+msgid "Go to :menuselection:`Settings --> Users & Companies --> Audit --> Audit Rules`, click :guilabel:`New`, and fill in the settings above. The form also shows:"
+msgstr "Accesați :menuselection:`Setări --> Utilizatori și companii --> Audit --> Reguli de audit`, faceți clic pe :guilabel:`Nou` și completați setările de mai sus. Formularul mai arată:"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:101
+msgid ":guilabel:`Technical Name` (read only): the technical name of the model. The log shows the model under this name."
+msgstr ":guilabel:`Nume tehnic` (doar pentru citire): numele tehnic al modelului. Jurnalul afișează modelul sub acest nume."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:103
+msgid ":guilabel:`Log Action` (read only, shown once the rule is saved and active): the :guilabel:`History` action of the model (see :ref:`access-roles/audit-history`)."
+msgstr ":guilabel:`Acțiune a jurnalului` (doar pentru citire, afișată după ce regula este salvată și activă): acțiunea :guilabel:`Istoric` a modelului (vezi :ref:`access-roles/audit-history`)."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:106
+msgid "A model has one rule for everyone. A second one is refused with the message *This model already has an audit rule (it may be archived).* Look for it with the :guilabel:`Archived` filter."
+msgstr "Un model are o singură regulă pentru toți. A doua este refuzată cu mesajul *Acest model are deja o regulă de audit (poate fi arhivată).* Căutați-o cu filtrul :guilabel:`Arhivat`."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:109
+msgid "**Archive** a rule (:icon:`fa-cog` :guilabel:`Actions` menu --> :guilabel:`Archive`) to stop logging the model for everyone for a while. Unarchive it to start again."
+msgstr "**Arhivați** o regulă (meniul :icon:`fa-cog` :guilabel:`Acțiuni` --> :guilabel:`Arhivează`) pentru a înceta pentru un timp înregistrarea modelului pentru toți. Dezarhivați-o pentru a relua."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:111
+msgid "**Delete** a rule to stop logging the model for everyone for good."
+msgstr "**Ștergeți** o regulă pentru a înceta definitiv înregistrarea modelului pentru toți."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:113
+msgid "In both cases, the lines already in the log stay (see :ref:`access-roles/audit-retention`), and the lines of the roles on the same model go on applying to their members."
+msgstr "În ambele cazuri, liniile aflate deja în jurnal rămân (vezi :ref:`access-roles/audit-retention`), iar liniile rolurilor pe același model continuă să se aplice membrilor lor."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:117
+msgid "Add a line on a role"
+msgstr "Adăugarea unei linii pe un rol"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:119
+msgid "Go to :menuselection:`Settings --> Users & Companies --> Roles`, open the role, and in the :guilabel:`Audit` tab click :guilabel:`Add a line`. Fill in the settings above in the columns of the line; :guilabel:`Snapshot on Deletion` and :guilabel:`Excluded Fields` are optional columns, shown by default. Save the role."
+msgstr "Accesați :menuselection:`Setări --> Utilizatori și companii --> Roluri`, deschideți rolul și, în fila :guilabel:`Audit`, faceți clic pe :guilabel:`Adaugă o linie`. Completați setările de mai sus în coloanele liniei; :guilabel:`Instantaneu la ștergere` și :guilabel:`Câmpuri excluse` sunt coloane opționale, afișate implicit. Salvați rolul."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:124
+msgid "A role has one line per model (*A role has one audit line per model.*); another role can have a line on the same model. To stop logging a model for the members, delete the line. Duplicating a role copies its lines; deleting a role deletes them."
+msgstr "Un rol are o singură linie per model (*Un rol are o singură linie de audit per model.*); un alt rol poate avea o linie pe același model. Pentru a înceta înregistrarea unui model pentru membri, ștergeți linia. Duplicarea unui rol copiază liniile sale; ștergerea unui rol le șterge."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:141
+msgid "When several settings apply"
+msgstr "Când se aplică mai multe setări"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:143
+msgid "A user's change of a model can be covered by the rule for everyone and by the lines of several of their roles. The settings that apply to the user are then combined, and the wider one wins:"
+msgstr "Modificarea unui model de către un utilizator poate fi acoperită de regula pentru toți și de liniile mai multor roluri ale sale. Setările care se aplică utilizatorului sunt atunci combinate, iar cea mai largă câștigă:"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:146
+msgid "an operation is logged if one of the settings logs it;"
+msgstr "o operație este înregistrată dacă una dintre setări o înregistrează;"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:147
+msgid "the values are kept if one of the settings keeps them;"
+msgstr "valorile sunt păstrate dacă una dintre setări le păstrează;"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:148
+msgid "a snapshot is taken on deletion if one of the settings asks for it;"
+msgstr "se face un instantaneu la ștergere dacă una dintre setări îl cere;"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:149
+msgid "a field is left out only if **every** setting leaves it out."
+msgstr "un câmp este omis doar dacă **fiecare** setare îl omite."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:152
+msgid "The rule for everyone on `Contact` logs the creations only, without values. The `Temporary staff` role has a line on `Contact` that logs the changes, with values. A change of a contact by a member of `Temporary staff` is logged with its old and new values; the same change by another user is not logged. A new contact gets a line in both cases, with its values only when a member created it."
+msgstr "Regula pentru toți pe `Contact` înregistrează doar creările, fără valori. Rolul `Personal temporar` are o linie pe `Contact` care înregistrează modificările, cu valori. O modificare a unui contact de către un membru al rolului `Personal temporar` este înregistrată cu valorile ei vechi și noi; aceeași modificare făcută de alt utilizator nu este înregistrată. Un contact nou primește o linie în ambele cazuri, cu valorile sale doar atunci când l-a creat un membru."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:161
+msgid "Read the log"
+msgstr "Citirea jurnalului"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:163
+msgid "Go to :menuselection:`Settings --> Users & Companies --> Audit --> Log`. The newest lines come first. The columns are:"
+msgstr "Accesați :menuselection:`Setări --> Utilizatori și companii --> Audit --> Jurnal`. Cele mai noi linii apar primele. Coloanele sunt:"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:166
+msgid ":guilabel:`Date`: when the change was made."
+msgstr ":guilabel:`Dată`: când a fost făcută modificarea."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:167
+msgid ":guilabel:`User`: who made it."
+msgstr ":guilabel:`Utilizator`: cine a făcut-o."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:168
+msgid ":guilabel:`Operation`: :guilabel:`Create`, :guilabel:`Modify` or :guilabel:`Delete`."
+msgstr ":guilabel:`Operație`: :guilabel:`Creare`, :guilabel:`Modificare` sau :guilabel:`Ștergere`."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:169
+msgid ":guilabel:`Model`: the technical name of the model, as a rule for everyone shows it in :guilabel:`Technical Name`."
+msgstr ":guilabel:`Model`: numele tehnic al modelului, așa cum îl arată o regulă pentru toți în :guilabel:`Nume tehnic`."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:171
+msgid ":guilabel:`Record`: the name of the record, on :guilabel:`Create` and :guilabel:`Delete` lines only. A :guilabel:`Modify` line shows only the :guilabel:`Record ID`."
+msgstr ":guilabel:`Înregistrare`: numele înregistrării, doar pe liniile :guilabel:`Creare` și :guilabel:`Ștergere`. O linie :guilabel:`Modificare` arată doar :guilabel:`ID înregistrare`."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:173
+msgid ":guilabel:`Record ID`: the number of the record in its model."
+msgstr ":guilabel:`ID înregistrare`: numărul înregistrării în modelul ei."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:174
+msgid ":guilabel:`Origin`: :guilabel:`User Interface` (the web client and the other pages of a signed-in user), :guilabel:`External API` (an integration that calls the application from outside), or :guilabel:`Server` (a change the server made on its own, for example a scheduled action, or a change made by a visitor who is not signed in)."
+msgstr ":guilabel:`Origine`: :guilabel:`Interfață utilizator` (clientul web și celelalte pagini ale unui utilizator autentificat), :guilabel:`API extern` (o integrare care apelează aplicația din exterior) sau :guilabel:`Server` (o modificare făcută de server din proprie inițiativă, de exemplu o acțiune programată, sau o modificare făcută de un vizitator care nu este autentificat)."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:178
+msgid ":guilabel:`Company` (hidden by default, with several companies): the company of the record."
+msgstr ":guilabel:`Companie` (ascunsă implicit, cu mai multe companii): compania înregistrării."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:180
+msgid "To find lines, search by :guilabel:`Model`, :guilabel:`Record ID` or :guilabel:`User`. The filters are :guilabel:`Date`, the operations :guilabel:`Create`, :guilabel:`Modify` and :guilabel:`Delete`, and the origins :guilabel:`User Interface`, :guilabel:`External API` and :guilabel:`Server`. Group the lines by :guilabel:`Model`, :guilabel:`User` or :guilabel:`Operation`."
+msgstr "Pentru a găsi linii, căutați după :guilabel:`Model`, :guilabel:`ID înregistrare` sau :guilabel:`Utilizator`. Filtrele sunt :guilabel:`Dată`, operațiile :guilabel:`Creare`, :guilabel:`Modificare` și :guilabel:`Ștergere`, precum și originile :guilabel:`Interfață utilizator`, :guilabel:`API extern` și :guilabel:`Server`. Grupați liniile după :guilabel:`Model`, :guilabel:`Utilizator` sau :guilabel:`Operație`."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:187
+msgid "To follow one record, search its :guilabel:`Model` and its :guilabel:`Record ID`: the lines of all its operations show, its creation and its deletion included. The :guilabel:`History` action of the record does the same in one click."
+msgstr "Pentru a urmări o singură înregistrare, căutați după :guilabel:`Model` și :guilabel:`ID înregistrare`: apar liniile tuturor operațiilor ei, inclusiv crearea și ștergerea. Acțiunea :guilabel:`Istoric` a înregistrării face același lucru dintr-un singur clic."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:192
+msgid "The form of a line"
+msgstr "Formularul unei linii"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:194
+msgid "Open a line to see all its details:"
+msgstr "Deschideți o linie pentru a vedea toate detaliile ei:"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:196
+msgid ":guilabel:`User Login`: the login of the user at the time of the change. It stays when the user is deleted later."
+msgstr ":guilabel:`Autentificarea utilizatorului`: autentificarea utilizatorului la momentul modificării. Rămâne chiar dacă utilizatorul este șters ulterior."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:198
+msgid ":guilabel:`Superuser Mode`: ticked when the change was made with superuser rights, for example by the server on behalf of the user."
+msgstr ":guilabel:`Mod superutilizator`: bifat când modificarea a fost făcută cu drepturi de superutilizator, de exemplu de server în numele utilizatorului."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:200
+msgid ":guilabel:`Changes` tab: the table of the changes, with the :guilabel:`Field`, the :guilabel:`Old value` and the :guilabel:`New value`. A :guilabel:`Create` line has only new values, a :guilabel:`Delete` line only old values."
+msgstr "Fila :guilabel:`Modificări`: tabelul modificărilor, cu :guilabel:`Câmp`, :guilabel:`Valoare veche` și :guilabel:`Valoare nouă`. O linie :guilabel:`Creare` are doar valori noi, o linie :guilabel:`Ștergere` doar valori vechi."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:203
+msgid ":guilabel:`Raw Data` tab (users with *Administration* set to :guilabel:`Settings` only): the changes as they are stored."
+msgstr "Fila :guilabel:`Date brute` (doar pentru utilizatorii cu *Administrare* setat la :guilabel:`Setări`): modificările așa cum sunt stocate."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:219
+msgid "How the values appear"
+msgstr "Cum apar valorile"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:221
+msgid "A linked record (a customer, a salesperson, a tag) shows with its name. When you may not see that record, or it no longer exists, it shows as `#` and its number, for example `#42`."
+msgstr "O înregistrare legată (un client, un agent de vânzări, o etichetă) apare cu numele ei. Când nu aveți voie să vedeți acea înregistrare sau ea nu mai există, apare ca `#` urmat de numărul ei, de exemplu `#42`."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:223
+msgid "For a list of linked records (such as tags), the :guilabel:`Old value` column shows the records removed and the :guilabel:`New value` column the records added."
+msgstr "Pentru o listă de înregistrări legate (cum sunt etichetele), coloana :guilabel:`Valoare veche` arată înregistrările eliminate, iar coloana :guilabel:`Valoare nouă` înregistrările adăugate."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:225
+msgid "A choice shows its label in your language, a yes/no field :guilabel:`Yes` or :guilabel:`No`. A date and time shows in UTC, followed by `UTC`."
+msgstr "O alegere apare cu eticheta ei în limba dumneavoastră, un câmp da/nu apare ca :guilabel:`Da` sau :guilabel:`Nu`. O dată și o oră apar în UTC, urmate de `UTC`."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:227
+msgid "A translatable text shows the code of the language it was written in, in brackets, for example `[en_US]`."
+msgstr "Un text traductibil afișează, între paranteze, codul limbii în care a fost scris, de exemplu `[en_US]`."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:229
+msgid "A text longer than 500 characters is cut: the table shows its first 500 characters and its full length, for example `... (1250 characters)`."
+msgstr "Un text mai lung de 500 de caractere este tăiat: tabelul arată primele 500 de caractere și lungimea totală, de exemplu `... (1250 characters)`."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:231
+msgid "A structured value, such as the properties of a record, is not kept: the table shows its kind, its size and a short fingerprint, so you can see that it changed."
+msgstr "O valoare structurată, cum sunt proprietățile unei înregistrări, nu se păstrează: tabelul arată tipul ei, dimensiunea și o amprentă scurtă, astfel încât să puteți vedea că s-a modificat."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:234
+msgid "**Values that are never kept.** Some fields are logged by name only: the table says that they changed, never their values."
+msgstr "**Valori care nu se păstrează niciodată.** Unele câmpuri sunt înregistrate doar după nume: tabelul spune că s-au modificat, niciodată valorile lor."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:237
+msgid "These fields are passwords, secrets, tokens, keys and credentials, attached files and pictures, the fields that only some access groups may see, the values of system parameters, and every field of API keys and two-factor authentication."
+msgstr "Aceste câmpuri sunt parolele, secretele, token-urile, cheile și datele de acreditare, fișierele atașate și imaginile, câmpurile pe care le văd doar unele grupuri de acces, valorile parametrilor de sistem și fiecare câmp al cheilor API și al autentificării în doi pași."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:240
+msgid "The table then shows *Set, the value is not kept* on a :guilabel:`Create` line and *Changed, the value is not kept* on a :guilabel:`Modify` line. A :guilabel:`Delete` line leaves these fields out."
+msgstr "Tabelul arată atunci *Setat, valoarea nu este păstrată* pe o linie :guilabel:`Creare` și *Modificat, valoarea nu este păstrată* pe o linie :guilabel:`Modificare`. O linie :guilabel:`Ștergere` omite aceste câmpuri."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:243
+msgid "When no setting that applies keeps the values (:guilabel:`Store Values`), every field is shown this way, and every field of a :guilabel:`Delete` line shows *The value is not kept*."
+msgstr "Când nicio setare care se aplică nu păstrează valorile (:guilabel:`Stocarea valorilor`), fiecare câmp este afișat în acest mod, iar fiecare câmp al unei linii :guilabel:`Ștergere` arată *Valoarea nu este păstrată*."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:247
+msgid "Passwords, secrets, tokens, keys and credentials are recognised by words in the technical name of the field. Some harmless fields whose technical name holds one of these words are therefore logged by name only too."
+msgstr "Parolele, secretele, token-urile, cheile și datele de acreditare sunt recunoscute după cuvinte din numele tehnic al câmpului. De aceea, unele câmpuri inofensive al căror nume tehnic conține unul dintre aceste cuvinte sunt și ele înregistrate doar după nume."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:254
+msgid "History of a record"
+msgstr "Istoricul unei înregistrări"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:256
+msgid "A model that an active rule for everyone or a line of any role covers gets a :guilabel:`History` action. Open a record, or select records in a list, then open the :icon:`fa-cog` :guilabel:`Actions` menu and click :guilabel:`History`. The log opens with the lines of these records only, whichever setting logged them. The action goes when no rule for everyone is active and no role has a line on the model any more."
+msgstr "Un model pe care îl acoperă o regulă activă pentru toți sau o linie a oricărui rol primește o acțiune :guilabel:`Istoric`. Deschideți o înregistrare sau selectați înregistrări într-o listă, apoi deschideți meniul :icon:`fa-cog` :guilabel:`Acțiuni` și faceți clic pe :guilabel:`Istoric`. Jurnalul se deschide doar cu liniile acestor înregistrări, indiferent ce setare le-a înregistrat. Acțiunea dispare când nu mai este activă nicio regulă pentru toți și niciun rol nu mai are o linie pe model."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:262
+msgid "The :guilabel:`History` action is shown to the users who may read the log, and to them only."
+msgstr "Acțiunea :guilabel:`Istoric` este afișată utilizatorilor care au voie să citească jurnalul, și numai lor."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:267
+msgid "Who can read the log"
+msgstr "Cine poate citi jurnalul"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:269
+msgid "The log is read by the users of the access group :guilabel:`Audit / Reader`. The users with the *Administration* access right set to :guilabel:`Settings` have it."
+msgstr "Jurnalul este citit de utilizatorii grupului de acces :guilabel:`Audit / Cititor`. Utilizatorii cu dreptul de acces *Administrare* setat la :guilabel:`Setări` îl au."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:272
+msgid "To give it to another user, add the group :guilabel:`Audit / Reader` to the :guilabel:`Groups` of their role (see :doc:`roles_and_users`). For a user without a role, set :guilabel:`Audit` to :guilabel:`Reader` in the :guilabel:`Access Rights` tab of the user."
+msgstr "Pentru a-l acorda altui utilizator, adăugați grupul :guilabel:`Audit / Cititor` la :guilabel:`Grupuri` ale rolului său (vezi :doc:`roles_and_users`). Pentru un utilizator fără rol, setați :guilabel:`Audit` la :guilabel:`Cititor` în fila :guilabel:`Drepturi de acces` a utilizatorului."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:275
+msgid "The :menuselection:`Audit --> Log` menu is in the Settings app, which only users with the *Administration* access right open. A reader without that access right reads the log through the :guilabel:`History` action of the records."
+msgstr "Meniul :menuselection:`Audit --> Jurnal` se află în aplicația Setări, pe care o deschid doar utilizatorii cu dreptul de acces *Administrare*. Un cititor fără acest drept de acces citește jurnalul prin acțiunea :guilabel:`Istoric` a înregistrărilor."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:278
+msgid "The rules for everyone and the :guilabel:`Audit` tab of the roles are seen and changed only by users with *Administration* set to :guilabel:`Settings`."
+msgstr "Regulile pentru toți și fila :guilabel:`Audit` a rolurilor sunt văzute și modificate doar de utilizatorii cu *Administrare* setat la :guilabel:`Setări`."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:280
+msgid "A reader sees the lines of the companies they work in (selected in the company switcher), and the lines of the records that belong to no company. This also applies to administrators."
+msgstr "Un cititor vede liniile companiilor în care lucrează (selectate în selectorul de companii) și liniile înregistrărilor care nu aparțin niciunei companii. Aceasta se aplică și administratorilor."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:282
+msgid "Nobody can change or delete a line, administrators included. The lines only leave the log at the end of their retention."
+msgstr "Nimeni nu poate modifica sau șterge o linie, nici măcar administratorii. Liniile părăsesc jurnalul doar la sfârșitul perioadei lor de păstrare."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:288
+msgid "How long the lines are kept"
+msgstr "Cât timp se păstrează liniile"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:290
+msgid "Once a day, the lines that are older than their retention are deleted:"
+msgstr "O dată pe zi, liniile mai vechi decât perioada lor de păstrare sunt șterse:"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:292
+msgid "The lines of a model are kept for the **longest** :guilabel:`Retention (days)` of all the settings of that model: its rule for everyone, archived or not, and the lines of every role on it, archived roles included. If one of them says `0`, the lines of the model are kept forever."
+msgstr "Liniile unui model se păstrează cât **cea mai lungă** valoare :guilabel:`Păstrare (zile)` dintre toate setările acelui model: regula sa pentru toți, arhivată sau nu, și liniile fiecărui rol pe el, inclusiv ale rolurilor arhivate. Dacă una dintre ele spune `0`, liniile modelului se păstrează pentru totdeauna."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:295
+msgid "The retention applies to all the lines of the model, whichever setting logged them."
+msgstr "Perioada de păstrare se aplică tuturor liniilor modelului, indiferent ce setare le-a înregistrat."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:296
+msgid "The lines of a model that no setting names any more (its rule and its role lines deleted) are kept for 365 days."
+msgstr "Liniile unui model pe care nu îl mai numește nicio setare (regula și liniile sale de rol au fost șterse) se păstrează 365 de zile."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:300
+msgid "The rule for everyone on `Contact` keeps its lines 90 days, and the line of the `Temporary staff` role on `Contact` 730 days: all the contact lines are kept 730 days. Set the line of another role on `Contact` to `0`, and they are all kept forever."
+msgstr "Regula pentru toți pe `Contact` își păstrează liniile 90 de zile, iar linia rolului `Personal temporar` pe `Contact` 730 de zile: toate liniile contactelor se păstrează 730 de zile. Setați linia altui rol pe `Contact` la `0` și toate se păstrează pentru totdeauna."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:307
+msgid "What the log does not record"
+msgstr "Ce nu înregistrează jurnalul"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:310
+msgid "**Changes made outside the application** are not seen: a change written directly in the database with a database tool leaves no line. Neither do the records that the database deletes, or the links it empties, on its own when another record is deleted."
+msgstr "**Modificările făcute în afara aplicației** nu sunt văzute: o modificare scrisă direct în baza de date cu un instrument de bază de date nu lasă nicio linie. La fel, înregistrările pe care baza de date le șterge sau legăturile pe care le golește de la sine când se șterge o altă înregistrare."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:313
+msgid "**Computed values**, such as totals, are not logged when they change because other values changed, on the same record or on another one. For example, the total of an order changes when one of its lines changes: log the lines to follow it."
+msgstr "**Valorile calculate**, cum sunt totalurile, nu sunt înregistrate când se modifică pentru că s-au modificat alte valori, pe aceeași înregistrare sau pe alta. De exemplu, totalul unei comenzi se modifică atunci când se modifică una dintre liniile ei: înregistrați liniile pentru a-l urmări."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:316
+msgid "**A field of a linked record is logged on that record's model.** For example, the name and the e-mail address of a user are stored on their contact: their changes are logged on the contacts, and need a rule or a role line on the contacts, not only on the users."
+msgstr "**Un câmp al unei înregistrări legate este înregistrat pe modelul acelei înregistrări.** De exemplu, numele și adresa de e-mail ale unui utilizator sunt stocate pe contactul lui: modificările lor sunt înregistrate pe contacte și necesită o regulă sau o linie de rol pe contacte, nu doar pe utilizatori."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:319
+msgid "**A creation logs every value the new record got**, the default values included, not only the values the user typed. Empty values are left out."
+msgstr "**O creare înregistrează fiecare valoare primită de noua înregistrare**, inclusiv valorile implicite, nu doar valorile introduse de utilizator. Valorile goale sunt omise."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:321
+msgid "**A Modify line names no record**: it shows the :guilabel:`Record ID`. The name of the record is on its :guilabel:`Create` and :guilabel:`Delete` lines."
+msgstr "**O linie Modificare nu numește nicio înregistrare**: arată :guilabel:`ID înregistrare`. Numele înregistrării se află pe liniile ei :guilabel:`Creare` și :guilabel:`Ștergere`."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:323
+msgid "**The log protects against changes in the application, not against the database owner.** A person with direct access to the database can change or delete lines, and uninstalling the Access Management module deletes the whole log."
+msgstr "**Jurnalul protejează împotriva modificărilor din aplicație, nu împotriva proprietarului bazei de date.** O persoană cu acces direct la baza de date poate modifica sau șterge linii, iar dezinstalarea modulului Access Management șterge întregul jurnal."
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:328
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:241
+#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:129
+msgid ":doc:`roles_and_users`"
+msgstr ":doc:`roles_and_users`"
+
+#: ../../content/applications/general/users/access_roles/audit_log.rst:329
+#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:154
+#: ../../content/applications/general/users/access_roles/restricted_records.rst:242
+msgid ":doc:`why_cant_they_see_it`"
+msgstr ":doc:`why_cant_they_see_it`"
 
 #: ../../content/applications/general/users/access_roles/fields.rst:3
 msgid "Fields"
@@ -9330,7 +9756,7 @@ msgstr ":doc:`models_and_records`"
 #: ../../content/applications/general/users/access_roles/fields.rst:180
 #: ../../content/applications/general/users/access_roles/login_rules.rst:106
 #: ../../content/applications/general/users/access_roles/models_and_records.rst:171
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:197
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:198
 msgid ":ref:`access-roles/combine`"
 msgstr ":ref:`access-roles/combine`"
 
@@ -9626,11 +10052,6 @@ msgstr "În fila :guilabel:`Acțiuni`, adăugați raportul `Factură PRO-FORMA` 
 #: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:147
 msgid "The e-mail sent by :guilabel:`Send PRO-FORMA Invoice` attaches the PDF without passing through the print: hide the button too, in the :guilabel:`Buttons` tab. This button runs the same method as :guilabel:`Send by Email`, so both leave the form: decide whether the members may lose the e-mail button of their quotations."
 msgstr "E-mailul trimis de :guilabel:`Trimite factură PRO-FORMA` atașează PDF-ul fără a trece prin tipărire: ascundeți și butonul, în fila :guilabel:`Butoane`. Acest buton execută aceeași metodă ca :guilabel:`Trimite prin e-mail`, așa că ambele dispar din formular: decideți dacă membrii pot pierde butonul de e-mail al ofertelor lor."
-
-#: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:154
-#: ../../content/applications/general/users/access_roles/restricted_records.rst:242
-msgid ":doc:`why_cant_they_see_it`"
-msgstr ":doc:`why_cant_they_see_it`"
 
 #: ../../content/applications/general/users/access_roles/models_and_records.rst:3
 msgid "Models and records"
@@ -10076,11 +10497,6 @@ msgstr "Un membru al echipei care nu o poate folosi primește o altă echipă, s
 msgid "A user who may not use the team cannot delete it, nor give a lead, an order or an invoice to one of its salespersons."
 msgstr "Un utilizator care nu poate folosi echipa nu o poate șterge și nu poate atribui un lead, o comandă sau o factură unuia dintre agenții ei de vânzări."
 
-#: ../../content/applications/general/users/access_roles/restricted_records.rst:241
-#: ../../content/applications/general/users/access_roles/why_cant_they_see_it.rst:129
-msgid ":doc:`roles_and_users`"
-msgstr ":doc:`roles_and_users`"
-
 #: ../../content/applications/general/users/access_roles/roles_and_users.rst:3
 msgid "Roles and members"
 msgstr "Roluri și membri"
@@ -10142,210 +10558,214 @@ msgid ":guilabel:`Login`: see :doc:`login_rules`;"
 msgstr ":guilabel:`Autentificare`: vezi :doc:`login_rules`;"
 
 #: ../../content/applications/general/users/access_roles/roles_and_users.rst:36
+msgid ":guilabel:`Audit`: the models whose changes by the members are logged (see :doc:`audit_log`);"
+msgstr ":guilabel:`Audit`: modelele ale căror modificări făcute de membri sunt înregistrate (vezi :doc:`audit_log`);"
+
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:37
 msgid ":guilabel:`Resources`: the restricted records whose list holds this role (read only, see :doc:`restricted_records`);"
 msgstr ":guilabel:`Resurse`: înregistrările restricționate a căror listă conține acest rol (doar citire, vezi :doc:`restricted_records`);"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:38
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:39
 msgid ":guilabel:`Members`: the users who have the role."
 msgstr ":guilabel:`Membri`: utilizatorii care au rolul."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:53
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:54
 msgid "Groups of the role"
 msgstr "Grupurile rolului"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:55
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:56
 msgid "The :guilabel:`Groups` tab says: *Members get exactly these groups, plus groups the system grants automatically.*"
 msgstr "Fila :guilabel:`Grupuri` spune: *Membrii primesc exact aceste grupuri, plus grupurile pe care sistemul le acordă automat.*"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:58
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:59
 msgid ":guilabel:`Groups`: the access groups of the role, for example `Sales / User: Own Documents Only`. The groups they imply are given too."
 msgstr ":guilabel:`Grupuri`: grupurile de acces ale rolului, de exemplu `Vânzări / Utilizator: Doar documente proprii`. Se acordă și grupurile pe care acestea le implică."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:60
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:61
 msgid ":guilabel:`Excluded Groups`: groups inherited from the parent role that this role removes."
 msgstr ":guilabel:`Grupuri excluse`: grupuri moștenite de la rolul părinte pe care acest rol le elimină."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:61
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:62
 msgid ":guilabel:`Inherited groups` (with a parent role, read only): the effective groups of the parent role that this role keeps."
 msgstr ":guilabel:`Grupuri moștenite` (cu un rol părinte, doar citire): grupurile efective ale rolului părinte pe care acest rol le păstrează."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:63
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:64
 msgid ":guilabel:`Effective Groups` (read only): what the role gives in the end."
 msgstr ":guilabel:`Grupuri efective` (doar citire): ceea ce oferă rolul în final."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:65
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:66
 msgid "When the effective groups include *Administration* set to :guilabel:`Settings`, the tab shows the warning *Members of this role are administrators: the restrictions of this role do not apply to them.*"
 msgstr "Când grupurile efective includ *Administrare* setat la :guilabel:`Setări`, fila afișează avertismentul *Membrii acestui rol sunt administratori: restricțiile acestui rol nu li se aplică.*"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:69
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:70
 msgid "When the role is saved, it is checked that:"
 msgstr "La salvarea rolului se verifică următoarele:"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:71
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:72
 msgid "the role grants at most one user type (for example, not both internal user and portal);"
 msgstr "rolul acordă cel mult un tip de utilizator (de exemplu, nu atât utilizator intern, cât și de portal);"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:72
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:73
 msgid "a role with members grants the :guilabel:`Internal User` group, directly or through another group (most application groups imply it);"
 msgstr "un rol cu membri acordă grupul :guilabel:`Utilizator intern`, direct sau prin alt grup (majoritatea grupurilor de aplicații îl implică);"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:74
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:75
 msgid "only internal users are members: portal and public users cannot have a role;"
 msgstr "doar utilizatorii interni sunt membri: utilizatorii de portal și publici nu pot avea un rol;"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:75
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:76
 msgid "a role is not its own parent, directly or through other roles."
 msgstr "un rol nu este propriul său părinte, direct sau prin alte roluri."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:80
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:81
 msgid "Give roles to users"
 msgstr "Acordarea rolurilor utilizatorilor"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:82
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:83
 msgid "Give a role from either side:"
 msgstr "Acordați un rol din oricare parte:"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:84
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:85
 msgid "on the role, in the :guilabel:`Members` tab: add the users. The tab says *Changes apply to all members when saved*;"
 msgstr "pe rol, în fila :guilabel:`Membri`: adăugați utilizatorii. Fila spune *Modificările se aplică tuturor membrilor la salvare*;"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:86
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:87
 msgid "on the user, in :menuselection:`Settings --> Users & Companies --> Users`: open the user, and in the :guilabel:`Access Rights` tab fill in :guilabel:`Access Roles`."
 msgstr "pe utilizator, în :menuselection:`Setări --> Utilizatori și companii --> Utilizatori`: deschideți utilizatorul și, în fila :guilabel:`Drepturi de acces`, completați :guilabel:`Roluri de acces`."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:89
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:90
 msgid "Once a user has an active role, their groups are those of their roles:"
 msgstr "Odată ce un utilizator are un rol activ, grupurile sale sunt cele ale rolurilor sale:"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:91
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:92
 msgid "the groups of all their roles are added together, with the groups these imply;"
 msgstr "grupurile tuturor rolurilor sale se adună, împreună cu grupurile pe care acestea le implică;"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:92
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:93
 msgid "the groups the system grants automatically are kept (see :ref:`access-roles/automatic-groups`);"
 msgstr "grupurile pe care le acordă automat sistemul se păstrează (vezi :ref:`access-roles/automatic-groups`);"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:93
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:94
 msgid "the groups that follow the user's own settings stay as they are: the multi-company group, which follows the :guilabel:`Allowed Companies` of the user, and the group that follows how the user handles their notifications."
 msgstr "grupurile care urmează setările proprii ale utilizatorului rămân așa cum sunt: grupul multi-companie, care urmează :guilabel:`Companii permise` ale utilizatorului, și grupul care urmează modul în care utilizatorul își gestionează notificările."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:97
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:98
 msgid "The :guilabel:`Access Rights` tab of the user then shows *Groups are managed by the roles of this user.*, and the group fields of the tab are read only. Changing the groups of such a user in another way (an import, the user list, the users of a group form) is refused with the message *The groups of these users are managed by their access roles, change the roles instead*. To give a user another group, change their roles, or the groups of the role."
 msgstr "Fila :guilabel:`Drepturi de acces` a utilizatorului afișează atunci *Grupurile sunt gestionate de rolurile acestui utilizator.*, iar câmpurile de grup ale filei sunt doar pentru citire. Modificarea grupurilor unui astfel de utilizator în alt mod (un import, lista de utilizatori, utilizatorii dintr-un formular de grup) este refuzată cu mesajul *Grupurile acestor utilizatori sunt gestionate de rolurile lor de acces; modificați în schimb rolurile*. Pentru a acorda unui utilizator un alt grup, schimbați rolurile lui sau grupurile rolului."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:103
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:104
 msgid "Changing a role (its groups, its parent, its members, archiving it) applies to all its members, and to the members of its child roles, when it is saved."
 msgstr "Modificarea unui rol (grupurile, părintele, membrii sau arhivarea lui) se aplică tuturor membrilor săi și membrilor rolurilor sale copil, la salvare."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:107
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:108
 msgid "The roles cannot remove *Administration* set to :guilabel:`Settings` from the administrator who changes them, nor from the last active administrator: the change is refused."
 msgstr "Rolurile nu pot elimina *Administrare* setat la :guilabel:`Setări` de la administratorul care le modifică și nici de la ultimul administrator activ: modificarea este refuzată."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:109
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:110
 msgid "When the last role of a user is removed, or all their roles are archived, the user keeps the groups they have at that moment. Their groups can then be changed by hand again."
 msgstr "Când ultimul rol al unui utilizator este eliminat sau toate rolurile lui sunt arhivate, utilizatorul păstrează grupurile pe care le are în acel moment. Grupurile lui pot fi apoi modificate din nou manual."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:111
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:112
 msgid "A user with the *Administration* access right set to :guilabel:`Access Rights` but not to :guilabel:`Settings` cannot give roles."
 msgstr "Un utilizator cu dreptul de acces *Administrare* setat la :guilabel:`Drepturi de acces`, dar nu la :guilabel:`Setări`, nu poate acorda roluri."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:117
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:118
 msgid "Automatic groups"
 msgstr "Grupuri automate"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:119
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:120
 msgid "Some features grant a group to a user as part of their work, for example when the user becomes the time off approver of an employee. For a user with a role, such a group is recorded in the :guilabel:`Automatic groups` field of the user form (read only): *Groups granted by the system for this user's work (not by a role).*"
 msgstr "Unele funcții acordă unui utilizator un grup în cadrul activității lor, de exemplu când utilizatorul devine aprobatorul concediilor unui angajat. Pentru un utilizator cu un rol, un astfel de grup este înregistrat în câmpul :guilabel:`Grupuri automate` al formularului utilizatorului (doar citire): *Grupuri acordate de sistem pentru activitatea acestui utilizator (nu de un rol).*"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:124
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:125
 msgid "The automatic groups are kept when the groups of the roles are applied again. When the system removes such a group, it leaves the list. Removing an automatic group by hand is refused like any other manual group change. When a user gets their first role, or loses their last one, the list is emptied."
 msgstr "Grupurile automate se păstrează când grupurile rolurilor sunt aplicate din nou. Când sistemul elimină un astfel de grup, acesta dispare din listă. Eliminarea manuală a unui grup automat este refuzată ca orice altă modificare manuală a grupurilor. Când un utilizator primește primul rol sau îl pierde pe ultimul, lista este golită."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:132
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:133
 msgid "Default role for new users"
 msgstr "Rolul implicit pentru utilizatori noi"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:134
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:135
 msgid "Tick :guilabel:`Default for New Users` on a role to give it to new users:"
 msgstr "Bifați :guilabel:`Implicit pentru utilizatori noi` pe un rol pentru a-l acorda utilizatorilor noi:"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:136
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:137
 msgid "*New internal users created without a role (a duplicated user too) get this role, and their groups come from the role: the groups of the user template and the groups ticked at creation are replaced. Not applied to portal users, administrators, users created by module data, or users turned internal later.*"
 msgstr "*Utilizatorii interni noi creați fără rol (inclusiv un utilizator duplicat) primesc acest rol, iar grupurile lor provin din rol: grupurile șablonului de utilizator și grupurile bifate la creare sunt înlocuite. Nu se aplică utilizatorilor de portal, administratorilor, utilizatorilor creați din datele modulelor sau utilizatorilor deveniți interni ulterior.*"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:141
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:142
 msgid "The groups of the :ref:`Default Access Rights <users/default-access-rights>` template, and the groups ticked on the form of the new user, are replaced by the groups of the role."
 msgstr "Grupurile șablonului :ref:`Drepturi de acces implicite <users/default-access-rights>` și grupurile bifate pe formularul noului utilizator sunt înlocuite cu grupurile rolului."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:143
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:144
 msgid "A default role must grant the :guilabel:`Internal User` group and must not grant *Administration* set to :guilabel:`Settings`; otherwise it cannot be saved as default."
 msgstr "Un rol implicit trebuie să acorde grupul :guilabel:`Utilizator intern` și nu trebuie să acorde *Administrare* setat la :guilabel:`Setări`; în caz contrar nu poate fi salvat ca implicit."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:145
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:146
 msgid "When several active roles are default, a new user gets all of them. An archived default role is not given."
 msgstr "Când mai multe roluri active sunt implicite, un utilizator nou le primește pe toate. Un rol implicit arhivat nu este acordat."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:147
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:148
 msgid "The users that existed before the role became default keep their roles."
 msgstr "Utilizatorii care existau înainte ca rolul să devină implicit își păstrează rolurile."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:148
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:149
 msgid "A duplicated role is not a default role."
 msgstr "Un rol duplicat nu este un rol implicit."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:150
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:151
 msgid "Use the :guilabel:`Default for New Users` filter of the role list to find the default roles."
 msgstr "Folosiți filtrul :guilabel:`Implicit pentru utilizatori noi` al listei de roluri pentru a găsi rolurile implicite."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:155
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:156
 msgid "Parent roles"
 msgstr "Roluri părinte"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:157
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:158
 msgid "A role with a :guilabel:`Parent Role` inherits its groups and its restrictions. The form says: *Inherits groups and restrictions from the parent; lines below override the parent for the same menu, model or field.* A typical chain:"
 msgstr "Un rol cu un :guilabel:`Rol părinte` îi moștenește grupurile și restricțiile. Formularul spune: *Moștenește grupurile și restricțiile de la părinte; liniile de mai jos le înlocuiesc pe cele ale părintelui pentru același meniu, model sau câmp.* Un lanț tipic:"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:161
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:162
 msgid "`Employee`: the basic groups every internal user needs, and the restrictions that apply to everybody;"
 msgstr "`Angajat`: grupurile de bază de care are nevoie orice utilizator intern și restricțiile care se aplică tuturor;"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:163
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:164
 msgid "`Salesperson`, child of `Employee`: adds `Sales / User: Own Documents Only`, hides the cost of products;"
 msgstr "`Agent de vânzări`, copil al rolului `Angajat`: adaugă `Vânzări / Utilizator: Doar documente proprii`, ascunde costul produselor;"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:165
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:166
 msgid "`Sales Manager`, child of `Salesperson`: adds `Sales / Administrator`, and lifts the hidden cost with a field line of mode :guilabel:`No Restriction`."
 msgstr "`Manager de vânzări`, copil al rolului `Agent de vânzări`: adaugă `Vânzări / Administrator` și ridică costul ascuns cu o linie de câmp în modul :guilabel:`Fără restricție`."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:168
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:169
 msgid "On each tab of a child role, the :guilabel:`Inherited from the parent roles` list shows the lines of the parent roles that are still in effect for it, with the role they come from. A line of the child role on the same menu, model, field, button or action replaces the parent's line, and is ticked in the :guilabel:`Overrides parent` column. The rules are explained in :ref:`access-roles/combine`."
 msgstr "Pe fiecare filă a unui rol copil, lista :guilabel:`Moștenit de la rolurile părinte` arată liniile rolurilor părinte care sunt încă în vigoare pentru el, cu rolul de la care provin. O linie a rolului copil pe același meniu, model, câmp, buton sau aceeași acțiune înlocuiește linia părintelui și este bifată în coloana :guilabel:`Înlocuiește părintele`. Regulile sunt explicate în :ref:`access-roles/combine`."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:175
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:176
 msgid "A line replaces the parent's line **as a whole**. When a child role adds a line on a model that its parent already restricts, repeat the settings of the parent's line that must stay: the model line shows a warning listing the settings of the parent line that no longer apply."
 msgstr "O linie înlocuiește linia părintelui **în întregime**. Când un rol copil adaugă o linie pe un model pe care părintele său îl restricționează deja, repetați setările liniei părintelui care trebuie să rămână: linia modelului afișează un avertisment care enumeră setările liniei părintelui care nu se mai aplică."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:179
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:180
 msgid "The :guilabel:`Parent Role` grouping of the role list shows the roles under their parent."
 msgstr "Gruparea :guilabel:`Rol părinte` a listei de roluri arată rolurile sub părintele lor."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:182
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:183
 msgid "Archive, duplicate and delete a role"
 msgstr "Arhivarea, duplicarea și ștergerea unui rol"
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:184
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:185
 msgid "**Archive** a role that is no longer used (:icon:`fa-cog` :guilabel:`Actions` menu --> :guilabel:`Archive`). Its members lose its restrictions and the groups it gave them; a member for whom it was the only active role keeps the groups they have. Its child roles still inherit from it. A role on the list of a restricted record keeps that record restricted while it is archived, and is shown there with *(archived)*."
 msgstr "**Arhivați** un rol care nu mai este folosit (meniul :icon:`fa-cog` :guilabel:`Acțiuni` --> :guilabel:`Arhivează`). Membrii săi pierd restricțiile lui și grupurile pe care li le-a dat; un membru pentru care a fost singurul rol activ păstrează grupurile pe care le are. Rolurile sale copil îl moștenesc în continuare. Un rol de pe lista unei înregistrări restricționate păstrează acea înregistrare restricționată cât timp este arhivat și este afișat acolo cu *(arhivat)*."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:189
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:190
 msgid "**Duplicate** a role to start a similar one: the copy gets all the lines, but no member, and is not a default role."
 msgstr "**Duplicați** un rol pentru a începe unul asemănător: copia primește toate liniile, dar niciun membru, și nu este un rol implicit."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:191
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:192
 msgid "**Delete** a role only when nothing refers to it. A role that is on the list of a restricted record cannot be deleted: the message names the records. A role with child roles cannot be deleted either."
 msgstr "**Ștergeți** un rol doar când nimic nu face trimitere la el. Un rol aflat pe lista unei înregistrări restricționate nu poate fi șters: mesajul numește înregistrările. Un rol cu roluri copil nu poate fi șters nici el."
 
-#: ../../content/applications/general/users/access_roles/roles_and_users.rst:196
+#: ../../content/applications/general/users/access_roles/roles_and_users.rst:197
 msgid ":doc:`../access_rights`"
 msgstr ":doc:`../access_rights`"
 
@@ -11538,6 +11958,78 @@ msgstr ":menuselection:`Planificator de valori --> Dezvoltator --> Toate modific
 #: ../../content/applications/general/value_scheduler.rst:182
 msgid ":doc:`../essentials/export_import_data`"
 msgstr ":doc:`../essentials/export_import_data`"
+
+#~ msgid "**limit the sign-in** to some networks and periods (see :doc:`access_roles/login_rules`)."
+#~ msgstr "**să limiteze autentificarea** la anumite rețele și perioade (vezi :doc:`access_roles/login_rules`)."
+
+#~ msgid "The audit log records who created, changed or deleted the records of the models you choose, with the old and the new values (see :doc:`access_roles/audit_log`)."
+#~ msgstr "Jurnalul de audit înregistrează cine a creat, modificat sau șters înregistrările modelelor alese de dumneavoastră, cu valorile vechi și cele noi (vezi :doc:`access_roles/audit_log`)."
+
+#~ msgid "**Administrators are never restricted.** A user whose groups include *Administration* set to :guilabel:`Settings` gets the groups of their roles, but none of the restrictions of the roles, the restricted records and the login rules apply to them."
+#~ msgstr "**Administratorii nu sunt niciodată restricționați.** Un utilizator ale cărui grupuri includ *Administrare* setat la :guilabel:`Setări` primește grupurile rolurilor sale, dar niciuna dintre restricțiile rolurilor, înregistrările restricționate și regulile de autentificare nu i se aplică."
+
+#~ msgid "The audit log records who created, changed or deleted the records of a model, and when. For a change, it keeps the old and the new value of each changed field. You choose the models: nothing is logged until you add an **audit rule** for a model."
+#~ msgstr "Jurnalul de audit înregistrează cine a creat, modificat sau șters înregistrările unui model și când. Pentru o modificare, păstrează valoarea veche și valoarea nouă a fiecărui câmp modificat. Dumneavoastră alegeți modelele: nu se înregistrează nimic până când nu adăugați o **regulă de audit** pentru un model."
+
+#~ msgid "Only users with the *Administration* access right set to :guilabel:`Settings` create and change audit rules."
+#~ msgstr "Doar utilizatorii cu dreptul de acces *Administrare* setat la :guilabel:`Setări` creează și modifică regulile de audit."
+
+#~ msgid "Add an audit rule"
+#~ msgstr "Adăugarea unei reguli de audit"
+
+#~ msgid "Go to :menuselection:`Settings --> Users & Companies --> Audit --> Audit Rules` and click :guilabel:`New`. Fill in:"
+#~ msgstr "Accesați :menuselection:`Setări --> Utilizatori și companii --> Audit --> Reguli de audit` și faceți clic pe :guilabel:`Nou`. Completați:"
+
+#~ msgid ":guilabel:`Model`: *The model whose changes are logged.* Each model has one rule. The models without records of their own, the temporary models of dialogs and wizards, and the models of the audit log itself cannot be audited."
+#~ msgstr ":guilabel:`Model`: *Modelul ale cărui modificări sunt înregistrate.* Fiecare model are o singură regulă. Modelele fără înregistrări proprii, modelele temporare ale dialogurilor și ale asistenților și modelele jurnalului de audit în sine nu pot fi auditate."
+
+#~ msgid ":guilabel:`Retention (days)` (`365` by default): *Log lines of this model older than this are purged. 0 keeps them forever.* See :ref:`access-roles/audit-retention`."
+#~ msgstr ":guilabel:`Păstrare (zile)` (`365` implicit): *Liniile de jurnal ale acestui model mai vechi decât această valoare sunt curățate. 0 le păstrează pentru totdeauna.* Vezi :ref:`access-roles/audit-retention`."
+
+#~ msgid ":guilabel:`Excluded Fields`: *Changes of these fields are not logged.* Use it for fields that change often and say little, for example a counter. Changing the :guilabel:`Model` empties the list."
+#~ msgstr ":guilabel:`Câmpuri excluse`: *Modificările acestor câmpuri nu sunt înregistrate.* Folosiți-l pentru câmpurile care se modifică des și spun puține, de exemplu un contor. Schimbarea lui :guilabel:`Model` golește lista."
+
+#~ msgid ":guilabel:`Log Action` (read only): the :guilabel:`History` action that the rule adds to the records of the model (see :ref:`access-roles/audit-history`)."
+#~ msgstr ":guilabel:`Acțiune a jurnalului` (doar pentru citire): acțiunea :guilabel:`Istoric` pe care regula o adaugă înregistrărilor modelului (vezi :ref:`access-roles/audit-history`)."
+
+#~ msgid "Save the rule. The changes of the model are logged from then on; earlier changes are not."
+#~ msgstr "Salvați regula. Modificările modelului se înregistrează de atunci încolo; cele anterioare nu."
+
+#~ msgid "A second rule for the same model is refused with the message *This model already has an audit rule (it may be archived).* Look for it with the :guilabel:`Archived` filter."
+#~ msgstr "A doua regulă pentru același model este refuzată cu mesajul *Acest model are deja o regulă de audit (poate fi arhivată).* Căutați-o cu filtrul :guilabel:`Arhivat`."
+
+#~ msgid "Archive or delete a rule"
+#~ msgstr "Arhivarea sau ștergerea unei reguli"
+
+#~ msgid "**Archive** a rule (:icon:`fa-cog` :guilabel:`Actions` menu --> :guilabel:`Archive`) to stop logging the model for a while. Its :guilabel:`History` action goes, and the lines already in the log stay and follow the retention of the rule. Unarchive the rule to start logging again."
+#~ msgstr "**Arhivați** o regulă (meniul :icon:`fa-cog` :guilabel:`Acțiuni` --> :guilabel:`Arhivează`) pentru a înceta pentru un timp înregistrarea modelului. Acțiunea ei :guilabel:`Istoric` dispare, iar liniile aflate deja în jurnal rămân și urmează păstrarea stabilită de regulă. Dezarhivați regula pentru a relua înregistrarea."
+
+#~ msgid "**Delete** a rule to stop logging the model for good. Its :guilabel:`History` action goes, and the lines already in the log stay; they are then kept for 365 days (see :ref:`access-roles/audit-retention`)."
+#~ msgstr "**Ștergeți** o regulă pentru a înceta definitiv înregistrarea modelului. Acțiunea ei :guilabel:`Istoric` dispare, iar liniile aflate deja în jurnal rămân; ele sunt apoi păstrate 365 de zile (vezi :ref:`access-roles/audit-retention`)."
+
+#~ msgid ":guilabel:`Model`: the technical name of the model, as the :guilabel:`Technical Name` of the rule shows it."
+#~ msgstr ":guilabel:`Model`: numele tehnic al modelului, așa cum îl arată :guilabel:`Nume tehnic` al regulii."
+
+#~ msgid "On a rule without :guilabel:`Store Values`, every field is shown this way, and every field of a :guilabel:`Delete` line shows *The value is not kept*."
+#~ msgstr "La o regulă fără :guilabel:`Stocarea valorilor`, fiecare câmp este afișat în acest mod, iar fiecare câmp al unei linii :guilabel:`Ștergere` arată *Valoarea nu este păstrată*."
+
+#~ msgid "Each active audit rule adds a :guilabel:`History` action to the records of its model. Open a record, or select records in a list, then open the :icon:`fa-cog` :guilabel:`Actions` menu and click :guilabel:`History`. The log opens with the lines of these records only."
+#~ msgstr "Fiecare regulă de audit activă adaugă o acțiune :guilabel:`Istoric` înregistrărilor modelului ei. Deschideți o înregistrare sau selectați înregistrări într-o listă, apoi deschideți meniul :icon:`fa-cog` :guilabel:`Acțiuni` și faceți clic pe :guilabel:`Istoric`. Jurnalul se deschide doar cu liniile acestor înregistrări."
+
+#~ msgid "The audit rules are seen and changed only by users with *Administration* set to :guilabel:`Settings`."
+#~ msgstr "Regulile de audit sunt văzute și modificate doar de utilizatorii cu *Administrare* setat la :guilabel:`Setări`."
+
+#~ msgid "The lines of a model with a rule are kept for the :guilabel:`Retention (days)` of the rule; `0` keeps them forever. An archived rule keeps its retention."
+#~ msgstr "Liniile unui model cu regulă se păstrează timpul stabilit în :guilabel:`Păstrare (zile)` al regulii; `0` le păstrează pentru totdeauna. O regulă arhivată își păstrează perioada de păstrare."
+
+#~ msgid "The lines of a model whose rule was deleted are kept for 365 days."
+#~ msgstr "Liniile unui model a cărui regulă a fost ștearsă se păstrează 365 de zile."
+
+#~ msgid "**A field of a linked record is logged on that record's model.** For example, the name and the e-mail address of a user are stored on their contact: their changes are logged on the contacts, and need a rule on the contacts, not only on the users."
+#~ msgstr "**Un câmp al unei înregistrări legate este înregistrat pe modelul acelei înregistrări.** De exemplu, numele și adresa de e-mail ale unui utilizator sunt stocate pe contactul lui: modificările lor sunt înregistrate pe contacte și necesită o regulă pe contacte, nu doar pe utilizatori."
+
+#~ msgid ":guilabel:`Resource Exceptions`: leave a kind of document out of the restriction of the journals, points of sale and the other restricted records."
+#~ msgstr ":guilabel:`Excepții de resurse`: scoateți un tip de document de sub restricția jurnalelor, a punctelor de vânzare și a celorlalte înregistrări restricționate."
 
 #~ msgid "The theme is installed automatically on every new database. On an existing database, go to :menuselection:`Settings --> eYssen ERP`, and, in the :guilabel:`General Modules` section, enable :guilabel:`eYssen ERP Backend Theme`. The theme installs along with it the :ref:`dialog size <backend-interface/dialog-size>` and :ref:`column width <backend-interface/column-width>` modules described below, the :doc:`chatter position <../productivity/discuss/chatter>` preference (`muk_web_chatter`), and the calculator (`odoo_calculator_tool`)."
 #~ msgstr "Tema se instalează automat pe fiecare bază de date nouă. Pe o bază de date existentă, accesați :menuselection:`Setări --> eYssen ERP` și, în secțiunea :guilabel:`Module generale`, activați :guilabel:`Temă backend eYssen ERP`. Odată cu tema se instalează modulele pentru :ref:`dimensiunea ferestrelor de dialog <backend-interface/dialog-size>` și :ref:`lățimea coloanelor <backend-interface/column-width>` descrise mai jos, preferința privind :doc:`poziția chatter-ului <../productivity/discuss/chatter>` (`muk_web_chatter`) și calculatorul (`odoo_calculator_tool`)."

@@ -50,6 +50,12 @@ Ask and review
 :guilabel:`AI change applied.` is then shown with an :guilabel:`Undo AI change` button that puts the
 page back as it was.
 
+When an undo from the dialog (:guilabel:`Undo AI change`, or :guilabel:`Undo` in the list of the
+day) also archives the view of a new page or changes menu items that people made, a line under the
+request box gives the same message as the :guilabel:`Undo` button of the AI changes list (see
+:ref:`ai/website/undo-new-page`), and a screen reader reads it. The line goes with your next
+request, accept or undo, or when you close the dialog.
+
 If the change is saved but the page cannot be reloaded, the dialog says :guilabel:`The page could
 not be reloaded.` The change is still in the history, with its :guilabel:`Undo` button. Reload the
 editor yourself to see it.

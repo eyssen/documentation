@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 11:04+0100\n"
+"POT-Creation-Date: 2026-12-13 17:23+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Hungarian <hu@li.org>\n"
@@ -15885,7 +15885,7 @@ msgid ":guilabel:`Delivery Method`: `Furniture Delivery (Manual)`"
 msgstr ":guilabel:`Delivery Method`: `Bútor szállítás (Manuális)`"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:71
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:118
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:137
 msgid ":guilabel:`Provider`: :guilabel:`Fixed Price`"
 msgstr ":guilabel:`Szolgáltató`: :guilabel:`Fix ár`"
 
@@ -15921,79 +15921,99 @@ msgstr ":guilabel:`Must Have Tags`: A módszer csak akkor érhető el, ha a rend
 msgid ":guilabel:`Excluded Tags`: The method is unavailable if at least one product in the order has one of these tags."
 msgstr ":guilabel:`Excluded Tags`: A módszer nem érhető el, ha a rendelésben lévő legalább egy terméknek van ilyen címkéje."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:97
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:96
+msgid ":guilabel:`Product Categories`: If set, the method is available only when the products of the order belong to these product categories or to their subcategories. A subcategory does not cover its parent category. Leave it empty to offer the method whatever the categories."
+msgstr ":guilabel:`Termékkategóriák`: Ha be van állítva, a szállítási mód csak akkor érhető el, ha a rendelés termékei ezekhez a termékkategóriákhoz vagy azok alkategóriáihoz tartoznak. Az alkategória nem fedi le a szülőkategóriáját. Hagyja üresen, hogy a módszert a kategóriáktól függetlenül kínálja a rendszer."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:99
+msgid ":guilabel:`Category Match` (shown once a product category is set): choose :guilabel:`Only if every product is in these categories` (default) or :guilabel:`If at least one product is in these categories`."
+msgstr ":guilabel:`Kategóriaegyezés` (akkor jelenik meg, ha be van állítva termékkategória): válassza a :guilabel:`Csak ha minden termék ezekben a kategóriákban van` (alapértelmezett) vagy a :guilabel:`Ha legalább egy termék ezekben a kategóriákban van` lehetőséget."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:103
+msgid "Only the product lines of the order count for the product categories: the delivery line, sections, notes, down payments and discount lines are left out. For a combo product, its items count, not the combo itself; a free product given by a promotion counts too. An order without any product line gets no method that has product categories."
+msgstr "A termékkategóriáknál csak a rendelés termékes sorai számítanak: a szállítási sor, a szekciók, a megjegyzések, az előlegek és a kedvezménysorok kimaradnak. Egy kombótermék esetén a tételei számítanak, nem maga a kombó; a promóció által adott ingyenes termék is számít. Termékes sor nélküli rendelésre nem kerül olyan szállítási mód, amelyhez termékkategória van megadva."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:109
+msgid "Software licenses are sent by e-mail, physical goods by courier. On the `E-mail delivery` method, set :guilabel:`Product Categories` to `Software` with :guilabel:`Only if every product is in these categories`: the method is offered for an order of licenses only, not for an order that also holds a boxed product."
+msgstr "A szoftverlicenceket e-mailben küldik, a fizikai árut futárral. Az `E-mail delivery` módnál állítsa a :guilabel:`Termékkategóriák` mezőt `Software` értékre, a :guilabel:`Csak ha minden termék ezekben a kategóriákban van` beállítással: a mód csak licencekből álló rendelésnél érhető el, olyannál nem, amelyben dobozos termék is van."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:114
+msgid "The conditions apply both on quotations and at the checkout of the eCommerce website."
+msgstr "A feltételek az árajánlatokon és a webshop pénztáránál is érvényesek."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:116
 msgid "For examples on how to configure specific shipping methods, refer to the sections below."
 msgstr "Az egyes szállítási módok konfigurálásának példáit az alábbi szakaszokban találja."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:102
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:121
 msgid "Fixed price"
 msgstr "Rögzített ár"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:104
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:123
 msgid "To configure a shipping price that is the same for all orders, go to :menuselection:`Inventory app --> Configuration --> Delivery Methods`. Then, click :guilabel:`New`, and on the shipping method form, set the :guilabel:`Provider` to the :guilabel:`Fixed Price` option. Selecting this option makes the :guilabel:`Fixed Price` field become available, which is where the fixed rate shipping amount is defined."
 msgstr "Az összes rendelésre azonos szállítási ár konfigurálásához lépjen a :menuselection:`Készlet alkalmazás --> Konfiguráció --> Szállítás módja` menüpontba. Ezután kattintson az :guilabel:`Új` gombra, és a szállítási mód űrlapján állítsa a :guilabel:`Szolgáltató` mezőt a :guilabel:`Rögzített ár` opcióra. Az opció kiválasztásakor elérhetővé válik a :guilabel:`Rögzített ár` mező, ahol a fix díjas szállítási összeg kerül meghatározásra."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:110
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:129
 msgid "To enable free shipping if the amount of the order exceeds a specified amount, check the box :guilabel:`Free if order amount is above` and fill in the amount."
 msgstr "Ha a rendelés összege meghalad egy megadott értéket, az ingyenes szállítás engedélyezéséhez jelölje be az :guilabel:`Ingyenes, ha a rendelés összege meghaladja` jelölőnégyzetet, és adja meg az összeget."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:114
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:133
 msgid "To set up `$20` flat-rate shipping that becomes free if the customer spends over `$100`, fill in the following fields:"
 msgstr "A `$20` összegű átalánydíjas szállítás beállításához, amely ingyenessé válik, ha a vásárló `$100`-nál többet költ, töltse ki a következő mezőket:"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:117
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:136
 msgid ":guilabel:`Delivery Method`: `Flat-rate shipping`"
 msgstr ":guilabel:`Szállítási mód`: `Átalánydíjas szállítás`"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:119
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:138
 msgid ":guilabel:`Fixed Price`: `$20.00`"
 msgstr ":guilabel:`Rögzített ár`: `$20.00`"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:120
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:139
 msgid ":guilabel:`Free if order amount is above`: `$100.00`"
 msgstr ":guilabel:`Ingyenes, ha a rendelés összege meghaladja`: `$100.00`"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:121
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:140
 msgid ":guilabel:`Delivery Product`: `[SHIP] Flat`"
 msgstr ":guilabel:`Szállítási termék`: `[SHIP] Flat`"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:132
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:151
 msgid "Based on rules"
 msgstr "Szabályok alapján"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:134
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:153
 msgid "To calculate the price of shipping based on pricing rules, set the :guilabel:`Provider` field to the :guilabel:`Based on Rules` option. Optionally, adjust :guilabel:`Margin on Rate` and :guilabel:`Additional margin` to include additional shipping costs."
 msgstr "A szállítási ár árképzési szabályok alapján történő kiszámításához állítsa a :guilabel:`Szolgáltató` mezőt a :guilabel:`Szabályok alapján` opcióra. Opcionálisan módosíthatja az :guilabel:`Árrés a költségen` és a :guilabel:`További árrés` értékeket a további szállítási költségek beleszámításához."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:139
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:158
 msgid "Create pricing rules"
 msgstr "Árképzési szabályok létrehozása"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:141
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:160
 msgid "Navigate to the :guilabel:`Pricing` tab and click :guilabel:`Add a line`. Doing so opens the :guilabel:`Create Pricing Rules` window, where the :guilabel:`Condition` related to the product weight, volume, price, or quantity is compared to a defined amount to calculate the :guilabel:`Delivery Cost`."
 msgstr "Lépjen az :guilabel:`Árképzés` fülre, és kattintson a :guilabel:`Sor hozzáadása` gombra. Ez megnyitja az :guilabel:`Árképzési szabályok létrehozása` ablakot, ahol a termék súlyához, térfogatához, árához vagy mennyiségéhez kapcsolódó :guilabel:`Feltétel` egy meghatározott értékkel kerül összehasonlításra a :guilabel:`Szállítási költség` kiszámításához."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:146
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:165
 msgid "Once finished, click either :guilabel:`Save & New` to add another rule, or :guilabel:`Save & Close`."
 msgstr "Ha végzett, kattintson a :guilabel:`Mentés és Új` gombra egy újabb szabály hozzáadásához, vagy a :guilabel:`Mentés és Bezárás` gombra."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:149
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:168
 msgid "To charge customers $20 in shipping for orders with five or fewer products, set the :guilabel:`Condition` to `Quantity <= 5.00`, and the :guilabel:`Delivery Cost` to `$20`."
 msgstr "Ha öt vagy kevesebb terméket tartalmazó rendelésekre $20 szállítási díjat szeretne felszámítani, állítsa a :guilabel:`Feltétel` értékét `Mennyiség <= 5.00`-ra, a :guilabel:`Szállítási költség` értékét pedig `$20`-ra."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:159
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:178
 msgid "To restrict shipping to specific destinations on the **eCommerce** website, in the shipping method form, navigate to the :guilabel:`Destination Availability` tab and define the :guilabel:`Countries`, :guilabel:`States`, and :guilabel:`Zip Prefixes`. Leave these fields empty if all locations apply."
 msgstr "A szállítás meghatározott célállomásokra való korlátozásához az **eCommerce** weboldalon, a szállítási mód űrlapján lépjen a :guilabel:`Célállomás elérhetősége` fülre, és adja meg az :guilabel:`Országok`, :guilabel:`Állapotok` és :guilabel:`Irányítószám-előtagok` értékeit. Hagyja ezeket a mezőket üresen, ha minden helyszínre vonatkozik."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:164
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:183
 msgid "Calculate delivery cost"
 msgstr "Szállítási költség kiszámítása"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:166
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:185
 msgid "Shipping cost is the :guilabel:`Delivery cost` specified in the rule that satisfies the :guilabel:`Condition`, plus any extra charges from the :guilabel:`Margin on rate` and :guilabel:`Additional margin`."
 msgstr "A szállítási költség annak a szabálynak a :guilabel:`Szállítási költség` értéke, amelyre a :guilabel:`Feltétel` teljesül, plusz az :guilabel:`Árrés a költségen` és a :guilabel:`További árrés` által felszámított további díjak."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:170
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:189
 msgid ""
 "Total = Rule's~Delivery~Cost + (Margin~on~rate \\times Rule's~Delivery~Cost) + Additional~margin\n"
 "\n"
@@ -16001,67 +16021,67 @@ msgstr ""
 "Összesen = Szabály~szállítási~költsége + (Árrés~a~költségen \\times Szabály~szállítási~költsége) + További~árrés\n"
 "\n"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:174
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:193
 msgid "With the two following rules set up:"
 msgstr "A következő két szabály beállításával:"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:176
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:195
 msgid "If the order contains five or fewer products, shipping is $20"
 msgstr "Ha a rendelés öt vagy kevesebb terméket tartalmaz, a szállítási költség $20."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:177
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:196
 msgid "If the order contains more than five products, shipping is $50."
 msgstr "Ha a rendelés több mint öt terméket tartalmaz, a szállítási költség $50."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:179
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:198
 msgid ":guilabel:`Margin on Rate` is `10%` and :guilabel:`Additional margin` is `$9.00`."
 msgstr "Az :guilabel:`Árrés a költségen` értéke `10%`, a :guilabel:`További árrés` értéke `$9.00`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:188
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:207
 msgid "When the first rule is applied, the delivery cost is $31 (20 + (0.1 * 20) + 9). When the second rule is applied, the delivery cost is $64 (50 + (0.1 * 50) + 9)."
 msgstr "Amikor az első szabály alkalmazásra kerül, a szállítási költség $31 (20 + (0.1 * 20) + 9). Amikor a második szabály alkalmazásra kerül, a szállítási költség $64 (50 + (0.1 * 50) + 9)."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:194
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:213
 msgid "Route on shipping method"
 msgstr "Útvonal a szállítási módszeren"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:196
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:215
 msgid "Optionally, set different warehouse delivery processes for a shipping method by configuring different :doc:`routes <../daily_operations/use_routes>` for it."
 msgstr "Opcionálisan, állítson be különböző raktári szállítási folyamatokat egy szállítási módszerhez azáltal, hogy különböző :doc:`útvonalakat <../daily_operations/use_routes>` konfigurál hozzá."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:200
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:219
 msgid "Configuring multiple routes per shipping method is helpful for adjusting warehouse delivery processes based on:"
 msgstr "Több útvonal konfigurálása szállítási módszerenként hasznos a raktári szállítási folyamatok beállításához az alábbiak alapján:"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:203
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:222
 msgid "speed (e.g., use :doc:`one-step delivery <../daily_operations/receipts_delivery_one_step>` for express shipping, or :doc:`two-step <../daily_operations/receipts_delivery_two_steps>` for standard shipping)."
 msgstr "sebesség (pl. használja a :doc:`egy lépéses szállítást <../daily_operations/receipts_delivery_one_step>` expressz szállításhoz, vagy a :doc:`két lépéses <../daily_operations/receipts_delivery_two_steps>` normál szállításhoz)."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:206
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:225
 msgid "international shipping (e.g. use :doc:`three-step delivery <../daily_operations/delivery_three_steps>` to prepare documents for customs)"
 msgstr "nemzetközi szállítás (pl. használja a :doc:`három lépéses szállítást <../daily_operations/delivery_three_steps>` a vámokhoz szükséges dokumentumok előkészítéséhez)"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:208
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:227
 msgid "in-store pickup or home delivery: ship from the central warehouse, or pick from the store's stock, depending on customer selection."
 msgstr "bolti átvétel vagy házhoz szállítás: szállítson a központi raktárból, vagy válasszon az üzlet készletéből, a vásárló választása szerint."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:211
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:230
 msgid "To set up routes, go to :menuselection:`Inventory app --> Configuration --> Routes`. Click :guilabel:`New`, or select the desired route."
 msgstr "Útvonalak beállításához lépjen a következőhöz: :menuselection:`Inventory app --> Configuration --> Routes`. Kattintson a :guilabel:`New` gombra, vagy válassza ki a kívánt útvonalat."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:214
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:233
 msgid "On the route form, in the :guilabel:`Applicable On` section, tick the :guilabel:`Shipping Methods` checkbox."
 msgstr "Az útvonal űrlapon, a :guilabel:`Applicable On` szakaszban jelölje be a :guilabel:`Shipping Methods` jelölőnégyzetet."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:224
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:243
 msgid "Then, go to :menuselection:`Inventory app --> Configuration --> Delivery Methods`, and select the desired shipping method."
 msgstr "Ezután lépjen a következőhöz: :menuselection:`Inventory app --> Configuration --> Delivery Methods`, és válassza ki a kívánt szállítási módot."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:227
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:246
 msgid "On the shipping method form, in the :guilabel:`Routes` field, select the available fulfillment routes from the drop-down menu."
 msgstr "A szállítási mód űrlapon, a :guilabel:`Routes` mezőben válassza ki az elérhető teljesítési útvonalakat a legördülő menüből."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:231
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/new_delivery_method.rst:250
 msgid "If the desired route is not selectable, check that the *Shipping Methods* option is enabled in the route's *Applicable On* section."
 msgstr "Ha a kívánt útvonal nem választható, ellenőrizze, hogy a *Shipping Methods* opció engedélyezve van-e az útvonal *Applicable On* szakaszában."
 

@@ -33,6 +33,7 @@ The form holds one tab per kind of setting:
 - :guilabel:`Models`: see :doc:`models_and_records`;
 - :guilabel:`Fields`: see :doc:`fields`;
 - :guilabel:`Login`: see :doc:`login_rules`;
+- :guilabel:`Audit`: the models whose changes by the members are logged (see :doc:`audit_log`);
 - :guilabel:`Resources`: the restricted records whose list holds this role (read only, see
   :doc:`restricted_records`);
 - :guilabel:`Members`: the users who have the role.
@@ -195,3 +196,4 @@ Archive, duplicate and delete a role
 .. seealso::
    - :doc:`../access_rights`
    - :ref:`access-roles/combine`
+   - :doc:`audit_log`

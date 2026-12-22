@@ -171,11 +171,13 @@ Rule with AI` on the listing form. The AI:
    read the price the page shows), and, when other confirmed pages of the website exist, checks that
    the rule also works there.
 
-A rule that works on several pages is saved as the **website's rule** (:guilabel:`Validated`); otherwise
-it is saved as the listing's :guilabel:`Own rule`, with :guilabel:`Rule Source` :guilabel:`AI` and a
-note. The price read is recorded at once. A rule that cannot be checked is not saved, and the message
-says why. You can read and edit the rule on the website or listing form, and :guilabel:`Test Read`
-shows what it reads.
+A rule that works on several pages is saved as the **website's rule** (:guilabel:`Validated`)
+when the user the AI works for is a manager; otherwise it is saved as the listing's :guilabel:`Own
+rule`, with :guilabel:`Rule Source` :guilabel:`AI` and a note. A user who is not a manager cannot
+change the competitor website, so a rule they build is always saved on the listing. The price read
+is recorded at once. A rule that cannot be checked is not saved, and the message says why. You can
+read and edit the rule on the website or listing form, and :guilabel:`Test Read` shows what it
+reads.
 
 Repair broken listings
 ======================

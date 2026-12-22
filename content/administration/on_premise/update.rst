@@ -11,8 +11,9 @@ Introduction
 In order to benefit from the latest improvements, security fixes, bug corrections and
 performance boosts, you may need to update your Odoo installation from time to time.
 
-This guide only applies when are using Odoo on your own hosting infrastructure.
-If you are using one of the Odoo Cloud solutions, updates are automatically performed for you.
+This guide only applies to Odoo on your own server. On eYssen Cloud, see the updates of :doc:`shared
+hosting <../eyssen_cloud/shared>` and of :doc:`private hosting
+<../eyssen_cloud/private/eyssen_code>`.
 
 The terminology surrounding software updates is often confusing, so here are some preliminary
 definitions:

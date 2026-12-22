@@ -1,0 +1,122 @@
+// Drives the browser. Reads one JSON command per line on stdin, answers one JSON line on stdout.
+const readline = require("readline");
+const { chromium } = require(process.env.DEMO_PLAYWRIGHT);
+
+const conf = JSON.parse(process.argv[2]); // {url, locale, tz, login, password, now}
+const settle = async (page) => {
+    await page.waitForFunction(
+        () => !document.querySelector(".o_loading_indicator, .o_blockUI") && [...document.images].every((i) => i.complete),
+        undefined, { timeout: 15000 });
+    await page.waitForTimeout(600);
+};
+let browser, context, page, options;
+
+async function start() {
+    browser = await chromium.launch({ executablePath: process.env.DEMO_CHROMIUM,
+        args: ["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"] });
+    options = {
+        locale: conf.locale, timezoneId: conf.tz, deviceScaleFactor: 2, colorScheme: "light",
+        reducedMotion: "reduce", viewport: { width: 1440, height: 1000 },
+    };
+    context = await browser.newContext(options);
+    context.setDefaultTimeout(12000);
+    // Remembered choices, such as optional columns, must not carry over to the next picture.
+    await context.addInitScript(() => { try { localStorage.clear(); } catch { /* about:blank */ } });
+    page = await context.newPage();
+    await page.clock.install({ time: new Date(conf.now) });
+    await page.goto(conf.url + "/web/login");
+    await page.fill("#login", conf.login);
+    await page.fill("#password", conf.password);
+    await page.click(".oe_login_form button[type=submit]");
+    await page.waitForURL(/\/odoo/);
+}
+
+async function act(step) {
+    const [[verb, arg]] = Object.entries(step);
+    const first = (s) => s.startsWith("last: ") ? page.locator(s.slice(6)).filter({ visible: true }).last()
+        : page.locator(s.replace(/^first: /, "")).filter({ visible: true }).first();
+    if (verb === "click") await first(arg).click();
+    else if (verb === "hover") await first(arg).hover();
+    else if (verb === "fill") await first(arg[0]).fill(String(arg[1]));
+    else if (verb === "type") await first(arg[0]).pressSequentially(String(arg[1]), { delay: 40 });
+    else if (verb === "upload") await page.locator(arg[0]).first().setInputFiles(arg[1]);
+    else if (verb === "key") await page.keyboard.press(arg);
+    else if (verb === "wait") await first(arg).waitFor();
+    else throw new Error("unknown action " + verb);
+    await settle(page);
+}
+
+// Union of the visible boxes of all selectors, in page coordinates. A missing selector is an error:
+// a changed screen must fail loudly instead of giving a wrong picture.
+const boxes = (selectors) => page.evaluate((list) => list.map((sel) => {
+    // "first: .x" and "last: .x" take only one visible match instead of the union of all.
+    const [, one, list_] = sel.match(/^(?:(first|last): )?(.*)$/s);
+    let found = [...document.querySelectorAll(list_)].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height);
+    if (one) found = one === "first" ? found.slice(0, 1) : found.slice(-1);
+    if (!found.length) throw new Error("nothing visible for " + sel);
+    const x = Math.min(...found.map((r) => r.left)), y = Math.min(...found.map((r) => r.top));
+    return { x, y, r: Math.max(...found.map((r) => r.right)), b: Math.max(...found.map((r) => r.bottom)) };
+}), selectors);
+
+let guest, member;
+async function shot(s) {
+    if (s.guest && !guest) { // a visitor who is not signed in
+        const other = await browser.newContext(options);
+        other.setDefaultTimeout(12000);
+        guest = await other.newPage();
+        await guest.clock.install({ time: new Date(conf.now) });
+    }
+    member = member || page;
+    page = s.guest ? guest : member;
+    await page.setViewportSize({ width: s.width || 1440, height: s.height || 1000 });
+    // A blank page in between drops the state of the previous picture.
+    await page.goto("about:blank");
+    await page.goto(s.path.startsWith("file:") ? s.path : conf.url + s.path);
+    await page.waitForSelector(s.ready || ".o_action_manager .o_view_controller, .o_action_manager .o_form_view, #wrapwrap");
+    await settle(page);
+    for (const step of s.do || []) await act(step);
+    // Everything in the crop has to fit into the window, inner scroll areas included.
+    if (s.crop) await page.locator(s.crop[0]).first().evaluate((e) => {
+        const box = e.getBoundingClientRect();
+        if (box.top < 0 || box.bottom > innerHeight - 100) e.scrollIntoView({ block: "center" });
+    }, undefined, { timeout: 4000 });
+    if (s.full || !s.crop) { // the whole window, menu included
+        await page.mouse.move(0, 0);
+        await page.waitForTimeout(200);
+        const marks = s.highlight ? await boxes(s.highlight) : [];
+        await page.screenshot({ path: s.out, caret: "hide", animations: "disabled" });
+        const { width, height } = page.viewportSize();
+        return { marks: marks.map((m) => ({ x: m.x, y: m.y, r: Math.min(m.r, width - 6), b: Math.min(m.b, height - 6) })) };
+    }
+    let area = await boxes(s.crop);
+    const bottom = Math.max(...area.map((a) => a.b)), top = Math.min(...area.map((a) => a.y));
+    if (bottom > 1000 || top < 0) {
+        await page.setViewportSize({ width: s.width || 1440, height: Math.min(4000, Math.ceil(1000 + bottom - Math.min(0, top))) });
+        await settle(page);
+        area = await boxes(s.crop);
+    }
+    const pad = s.pad ?? 8, win = page.viewportSize();
+    const x = Math.max(0, Math.min(...area.map((a) => a.x)) - pad), y = Math.max(0, Math.min(...area.map((a) => a.y)) - pad);
+    const r = Math.min(win.width, Math.max(...area.map((a) => a.r)) + pad), b = Math.min(win.height, Math.max(...area.map((a) => a.b)) + pad);
+    // The marks are drawn later (lib/mark.py), only their place in the picture is noted here.
+    const marks = (s.highlight ? await boxes(s.highlight) : []).map((m) => ({ x: m.x - x, y: m.y - y, r: m.r - x, b: m.b - y }));
+    // No blinking caret and no hover effect in the picture.
+    await page.mouse.move(0, 0);
+    await page.screenshot({ path: s.out, caret: "hide", animations: "disabled", clip: { x, y, width: r - x, height: b - y } });
+    return { marks };
+}
+
+const commands = {
+    shot,
+    ui: async (s) => { await page.goto(conf.url + s.path); await settle(page); for (const step of s.do) await act(step); },
+    clock: async (s) => page.clock.setSystemTime(new Date(s.now)),
+};
+(async () => {
+    const say = (o) => process.stdout.write(JSON.stringify(o) + "\n");
+    try { await start(); say({ ok: true }); } catch (e) { say({ error: String(e) }); process.exit(1); }
+    for await (const line of readline.createInterface({ input: process.stdin })) {
+        const [name, arg] = JSON.parse(line);
+        try { say({ ok: true, ...(await commands[name](arg)) }); } catch (e) { if (arg.out) await page.screenshot({ path: arg.out + ".failed.png", scale: "css" }).catch(() => {}); say({ error: String(e.message || e).split("\n").slice(0, 4).join(" | ") }); }
+    }
+    await browser.close();
+})();

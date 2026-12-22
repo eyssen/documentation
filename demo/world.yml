@@ -1,0 +1,104 @@
+# Who and what appears in the screenshots and, later, the tutorial videos.
+#
+# One key = one role in the story. The role never changes between languages, only what is listed
+# here does. Use the key everywhere else (story/*.yml), never the name itself.
+# Every company, person, address and number except the company name "eYssen" is made up.
+
+story_date: "2026-03-10 09:00:00"  # UTC; "today" in every picture
+
+langs:
+  en: {code: en_US, country: us, chart: generic_coa, currency: USD, tz: America/Chicago, hour: 15,
+       state: base.state_us_44, weight_factor: 2.2}  # all US customers are in Texas; weights in pounds
+  hu: {code: hu_HU, country: hu, chart: hu, currency: HUF, tz: Europe/Budapest, hour: 9}
+  es: {code: es_ES, country: es, chart: es_pymes, currency: EUR, tz: Europe/Madrid, hour: 9}
+  ro: {code: ro_RO, country: ro, chart: ro, currency: RON, tz: Europe/Bucharest, hour: 8}
+
+# Sales tax of the US chart: a plain example rate instead of the generic 15%.
+sales_tax:
+  en: {name: "8.25%", amount: 8.25, group: Sales Tax 8.25%}
+
+company:
+  en: {name: eYssen Inc., street: 1400 Example Street, zip: "78701", city: Austin, state: base.state_us_44}
+  hu: {name: eYssen Kft., street: Minta utca 14., zip: "6720", city: Szeged}
+  es: {name: "eYssen, S.L.", street: Calle Ejemplo 14, zip: "46001", city: Valencia, state: base.state_es_v}
+  ro: {name: eYssen S.R.L., street: Strada Exemplu 14, zip: "400001", city: Cluj-Napoca, state: base.RO_CJ}
+company_email: info@eyssen.example
+company_logo: addons/eyssen_backend_theme/static/src/img/eyssen_logo.png  # in the Odoo source
+
+# The signed-in user of the pictures.
+user: {en: Emma Carter, hu: Kovács Anita, es: Lucía Martín Gil, ro: Ana Popescu}
+
+partners:
+  office_customer:
+    company: true
+    email: orders@office-customer.example
+    name: {en: Willow Lane Offices LLC, hu: Fűzfa Irodaház Kft., es: "Oficinas Sauce Verde, S.L.", ro: Birouri Salcia S.R.L.}
+    street: {en: 220 Sample Avenue, hu: Példa körút 22., es: Avenida Muestra 22, ro: Bulevardul Model 22}
+    city: {en: Dallas, hu: Debrecen, es: Sevilla, ro: Timișoara}
+    zip: {en: "75201", hu: "4024", es: "41001", ro: "300001"}
+    children:
+      office_invoice:
+        type: invoice
+        name: {en: Accounts Payable, hu: Pénzügy, es: Administración, ro: Contabilitate}
+        street: {en: 220 Sample Avenue, hu: Példa körút 22., es: Avenida Muestra 22, ro: Bulevardul Model 22}
+        city: {en: Dallas, hu: Debrecen, es: Sevilla, ro: Timișoara}
+        zip: {en: "75201", hu: "4024", es: "41001", ro: "300001"}
+      office_delivery:
+        type: delivery
+        name: {en: North Warehouse, hu: Északi raktár, es: Almacén norte, ro: Depozit nord}
+        street: {en: 75 Specimen Road, hu: Mintatelep út 75., es: Camino del Modelo 75, ro: Strada Specimen 75}
+        city: {en: Plano, hu: Debrecen, es: Sevilla, ro: Timișoara}
+        zip: {en: "75074", hu: "4031", es: "41015", ro: "300254"}
+  restaurant:
+    company: true
+    email: hello@restaurant.example
+    name: {en: The Copper Kettle Bistro, hu: Rézüst Bisztró, es: Bistró El Perol de Cobre, ro: Bistro Ceaunul de Aramă}
+    city: {en: Austin, hu: Szeged, es: Valencia, ro: Cluj-Napoca}
+  school:
+    company: true
+    email: office@school.example
+    name: {en: Larkfield Elementary School, hu: Pacsirtamező Általános Iskola, es: Colegio Campo de Alondras, ro: Școala Câmpul Ciocârliei}
+    city: {en: Houston, hu: Pécs, es: Alicante, ro: Oradea}
+  library:
+    company: true
+    email: desk@library.example
+    name: {en: Millbrook Public Library, hu: Malompataki Könyvtár, es: Biblioteca Arroyo del Molino, ro: Biblioteca Pârâul Morii}
+    city: {en: San Antonio, hu: Győr, es: Zaragoza, ro: Sibiu}
+  private:
+    company: false
+    email: private@customer.example
+    name: {en: Daniel Hughes, hu: Tóth János, es: Javier Romero Díaz, ro: Mihai Ionescu}
+    city: {en: Austin, hu: Szeged, es: Valencia, ro: Cluj-Napoca}
+
+# "cost" is a share of the price, so margins are the same in every language.
+products:
+  desk:
+    name: {en: Oak desk, hu: Tölgyfa íróasztal, es: Escritorio de roble, ro: Birou din stejar}
+    price: {USD: 420, HUF: 149900, EUR: 379, RON: 1890}
+    cost: 0.6
+    weight: 38
+  chair:
+    name: {en: Conference chair, hu: Tárgyalószék, es: Silla de reuniones, ro: Scaun de conferință}
+    price: {USD: 125, HUF: 44900, EUR: 112, RON: 560}
+    cost: 0.55
+    weight: 9
+  lamp:
+    name: {en: Desk lamp, hu: Asztali lámpa, es: Lámpara de escritorio, ro: Lampă de birou}
+    price: {USD: 49, HUF: 17900, EUR: 45, RON: 225}
+    cost: 0.5
+    weight: 2
+  drawer:
+    name: {en: Drawer unit, hu: Fiókos konténer, es: Cajonera, ro: Casetă cu sertare}
+    price: {USD: 185, HUF: 65900, EUR: 165, RON: 825}
+    cost: 0.65
+    weight: 21
+  shelf:
+    name: {en: Bookshelf, hu: Könyvespolc, es: Estantería, ro: Bibliotecă}
+    price: {USD: 240, HUF: 84900, EUR: 215, RON: 1075}
+    cost: 0.6
+    weight: 32
+  cablebox:  # round figures for the pages about margins
+    name: {en: Cable box, hu: Kábeldoboz, es: Caja para cables, ro: Cutie pentru cabluri}
+    price: {USD: 100, HUF: 10000, EUR: 100, RON: 100}
+    cost: 0.7
+    weight: 1

@@ -1,0 +1,562 @@
+# Sales > Quotations. The order of the steps is the order in which things happen.
+base: sales
+modules: [contacts, sale_management, sale_stock, stock_delivery, sale_margin, sale_product_matrix,
+          sale_crm, payment_custom, sale_pdf_quote_builder]
+
+steps:
+  # --- Start: the quotation numbers are chosen so that the main quotation is S00021 ---------------
+  - sequence: {code: sale.order, next: 16}
+  - settings: {group_sale_order_template: true, portal_confirmation_sign: true, portal_confirmation_pay: true,
+               group_sale_delivery_address: true, group_product_variant: true,
+               group_product_pricelist: true, product_weight_in_lbs: {en: "1", hu: "0", es: "0", ro: "0"},
+               quotation_validity_days: 30}
+
+  - record:
+      key: tpl_office
+      model: sale.order.template
+      values:
+        name: {en: Office starter set, hu: Irodai alapcsomag, es: Conjunto básico de oficina, ro: Set de bază pentru birou}
+        number_of_days: 30
+        sale_order_template_line_ids:
+          - {product_id: "@desk", product_uom_qty: 1}
+          - {product_id: "@chair", product_uom_qty: 1}
+        sale_order_template_option_ids:
+          - {product_id: "@lamp", quantity: 1}
+          - {product_id: "@shelf", quantity: 1}
+
+  # --- Six quotations in different states ----------------------------------------------------------
+  - order: {key: q_school, partner: school, at: -12, lines: [[chair, 24]], then: action_confirm}
+  - order: {key: q_bistro, partner: restaurant, at: -9, lines: [[chair, 16], [lamp, 8]], then: action_quotation_sent}
+  - order: {key: q_library, partner: library, at: -6, lines: [[desk, 4], [lamp, 4]], then: action_confirm}
+  - order: {key: q_private, partner: private, at: -4, lines: [[desk, 1]], then: _action_cancel}
+  - order: {key: q_bistro2, partner: restaurant, at: -2, lines: [[drawer, 2]], then: action_quotation_sent}
+  - order: {key: q_office, partner: office_customer, at: 0, lines: [[desk, 6], [chair, 6], [drawer, 3]], options: [lamp, shelf]}
+
+  # --- Create quotations ---------------------------------------------------------------------------
+  - shot:
+      id: sales-create-quotations-settings
+      open: sale.action_sale_config_settings
+      crop: ["h2:has(+ .o_settings_container #online_signature)", ".o_settings_container:has(#online_signature)"]
+  - shot:
+      id: sales-create-quotations-dashboard
+      open: sale.action_quotations_with_onboarding
+      highlight: [.o_searchview_facet]
+      pad: 0
+      crop: [.o_control_panel, .o_list_table]
+  - shot:
+      id: sales-create-quotations-blank-form
+      open: sale.action_quotations_with_onboarding
+      do: [{click: .o_list_button_add}]
+      pad: 0
+      crop: [.o_control_panel, .o_form_sheet_bg]
+  - shot:
+      id: sales-quotations-overview-form
+      record: q_office
+      pad: 0
+      crop: [.o_control_panel, .o_form_sheet_bg]
+  - shot:
+      id: sales-create-quotations-other-info-sales
+      record: q_office
+      do: [{click: "a.nav-link[name=other_information]"}]
+      crop: [".o_inner_group:has(.o_field_widget[name=user_id])"]
+  - shot:
+      id: sales-create-quotations-other-info-delivery
+      record: q_office
+      do: [{click: "a.nav-link[name=other_information]"}]
+      crop: [".o_inner_group:has(.o_field_widget[name=picking_policy])"]
+
+  # --- Optional products ---------------------------------------------------------------------------
+  - shot:
+      id: sales-optional-products-tab
+      record: q_office
+      do: [{click: "a.nav-link[name=optional_products]"}]
+      highlight: ["a.nav-link[name=optional_products]"]
+      crop: [.o_notebook_headers, ".o_field_widget[name=sale_order_option_ids] table"]
+  - shot:
+      id: sales-optional-products-template-tab
+      open: sale_management.sale_order_template_action
+      record: tpl_office
+      do: [{click: "a.nav-link[name=optional_products]"}]
+      highlight: ["a.nav-link[name=optional_products]"]
+      crop: [.o_notebook_headers, ".o_field_widget[name=sale_order_template_option_ids] table"]
+
+  # --- Expiration ----------------------------------------------------------------------------------
+  - shot:
+      id: sales-deadline-expiration-field
+      record: q_office
+      do: [{click: ".o_field_widget[name=validity_date] input, .o_field_widget[name=validity_date] button"}]
+      highlight: [".o_field_widget[name=validity_date]", .o_datetime_picker]
+      crop: [.o_form_statusbar, ".o_group:has(> .o_inner_group .o_field_widget[name=partner_id])", .o_datetime_picker]
+  - shot:
+      id: sales-deadline-template-expires-after
+      open: sale_management.sale_order_template_action
+      record: tpl_office
+      highlight: [".o_field_widget[name=number_of_days]"]
+      pad: 0
+      crop: [.o_control_panel, .o_form_sheet .oe_title, ".o_form_sheet .o_group"]
+
+  # --- Different addresses -------------------------------------------------------------------------
+  - shot:
+      id: sales-different-addresses-quotation-fields
+      record: q_office
+      highlight: [".o_field_widget[name=partner_invoice_id]", ".o_field_widget[name=partner_shipping_id]"]
+      crop: [".o_group:has(> .o_inner_group .o_field_widget[name=partner_id])"]
+
+  # --- Settings, one picture per setting -----------------------------------------------------------
+  - shot: &setting
+      id: sales-get-paid-setting
+      open: sale.action_sale_config_settings
+      highlight: ["#online_payment > .o_setting_left_pane, #online_payment > .o_setting_right_pane"]
+      pad: 14
+      crop: ["#online_payment > .o_setting_left_pane, #online_payment > .o_setting_right_pane"]
+  - shot:
+      <<: *setting
+      id: sales-get-signature-setting
+      highlight: ["#online_signature > .o_setting_left_pane, #online_signature > .o_setting_right_pane"]
+      crop: ["#online_signature > .o_setting_left_pane, #online_signature > .o_setting_right_pane"]
+  - shot:
+      <<: *setting
+      id: sales-quote-template-setting
+      highlight: [".o_setting_box:has(.o_field_widget[name=group_sale_order_template]) > *"]
+      crop: [".o_setting_box:has(.o_field_widget[name=group_sale_order_template]) > *"]
+  - shot:
+      <<: *setting
+      id: sales-different-addresses-setting
+      open: account.action_account_config
+      highlight: ["#invoice_delivery_addresses > .o_setting_left_pane, #invoice_delivery_addresses > .o_setting_right_pane"]
+      crop: ["#invoice_delivery_addresses > .o_setting_left_pane, #invoice_delivery_addresses > .o_setting_right_pane"]
+  - shot:
+      <<: *setting
+      id: sales-margin-setting
+      highlight: ["#show_margins > .o_setting_left_pane, #show_margins > .o_setting_right_pane"]
+      crop: ["#show_margins > .o_setting_left_pane, #show_margins > .o_setting_right_pane"]
+  - shot:
+      <<: *setting
+      id: sales-orders-variants-grid-setting
+      highlight: ["#product_matrix > .o_setting_left_pane, #product_matrix > .o_setting_right_pane"]
+      crop: ["#product_matrix > .o_setting_left_pane, #product_matrix > .o_setting_right_pane"]
+
+  # --- Online signature and payment ----------------------------------------------------------------
+  - shot:
+      id: sales-get-paid-quotation-option
+      record: q_office
+      do: [{click: "a.nav-link[name=other_information]"}]
+      highlight: ["div#require_payment"]
+      crop: [".o_inner_group:has(.o_field_widget[name=user_id])"]
+  - shot:
+      id: sales-get-signature-quotation-option
+      record: q_office
+      do: [{click: "a.nav-link[name=other_information]"}]
+      highlight: [".o_field_widget[name=require_signature]"]
+      crop: [".o_inner_group:has(.o_field_widget[name=user_id])"]
+  - shot:
+      id: sales-get-paid-template-option
+      open: sale_management.sale_order_template_action
+      record: tpl_office
+      highlight: ["div#require_payment"]
+      crop: [".o_inner_group:has(.o_field_widget[name=require_signature])"]
+  - shot:
+      id: sales-get-signature-template-option
+      open: sale_management.sale_order_template_action
+      record: tpl_office
+      highlight: [".o_field_widget[name=require_signature]"]
+      crop: [".o_inner_group:has(.o_field_widget[name=require_signature])"]
+
+  # The bank transfer is the only payment method that needs no online service.
+  - write: {key: "@xml:payment.payment_provider_transfer", values: {state: enabled, is_published: true}}
+  - shot:
+      id: sales-get-paid-providers-list
+      open: payment.action_payment_provider
+      pad: 0
+      crop: [.o_control_panel, ".o_kanban_record:not(.o_kanban_ghost)"]
+  # Payment only: without the signature the button reads "Accept & Pay".
+  - write: {key: q_office, values: {require_signature: false}}
+  - shot: &portal
+      id: sales-get-paid-portal-button
+      record: q_office
+      portal: true
+      highlight: ["#sale_order_sidebar_button a[data-bs-target='#modalaccept']"]
+      crop: ["#sale_order_sidebar_button", "#introduction", "#informations"]
+  - shot:
+      <<: *portal
+      id: sales-get-paid-validate-popup
+      do: [{click: "#sale_order_sidebar_button a[data-bs-target='#modalaccept']"}, {wait: "#modalaccept #payment_method"}]
+      highlight: ["#modalaccept #payment_method"]
+      pad: 0
+      crop: ["#modalaccept .modal-content"]
+  - write: {key: q_office, values: {require_signature: true}}
+  - shot: {<<: *portal, id: sales-get-signature-portal-button}
+  - shot:
+      <<: *portal
+      id: sales-deadline-customer-preview
+      highlight: ["#sale_info_table tr:last-child"]
+  - shot:
+      <<: *portal
+      id: sales-optional-products-portal
+      highlight: ["section:has(> * .js_add_optional_products)"]
+      crop: ["#sales_order_table", "section:has(.js_add_optional_products)"]
+  - shot:
+      <<: *portal
+      id: sales-get-signature-validate-popup
+      do: [{click: "#sale_order_sidebar_button a[data-bs-target='#modalaccept']"}, {fill: ["#modalaccept input[name=signer]", &signer {en: Rebecca Moore, hu: Nagy Péter, es: Carlos Ruiz Vega, ro: Radu Marin}]}, {wait: "#modalaccept .o_web_sign_signature"}]
+      highlight: ["#modalaccept .o_web_sign_signature"]
+      pad: 0
+      crop: ["#modalaccept .modal-content"]
+
+  # --- Different addresses: the contact ------------------------------------------------------------
+  - shot:
+      id: sales-different-addresses-contact-tab
+      open: contacts.action_contacts
+      record: office_customer
+      highlight: [".o_field_widget[name=child_ids] .o-kanban-button-new"]
+      crop: [.o_notebook]
+  - shot:
+      id: sales-different-addresses-create-contact-popup
+      open: contacts.action_contacts
+      record: office_customer
+      do:
+        - click: ".o_field_widget[name=child_ids] .o-kanban-button-new"
+        - click: ".modal .o_field_widget[name=type] input[data-value=delivery]"
+        - fill: [".modal .o_field_widget[name=name] input", {en: South Warehouse, hu: Déli raktár, es: Almacén sur, ro: Depozit sud}]
+        - fill: [".modal .o_field_widget[name=street] input", {en: 18 Pattern Lane, hu: Sablon utca 18., es: Calle Patrón 18, ro: Strada Model 18}]
+      highlight: [".modal .o_field_widget[name=type]"]
+      pad: 0
+      crop: [.modal-content]
+
+  # --- Other Info: invoicing and tracking ----------------------------------------------------------
+  - record:
+      key: fp_export
+      model: account.fiscal.position
+      values: {name: {en: Tax-exempt customer, hu: Adómentes vevő, es: Cliente exento, ro: Client scutit de TVA}}
+  - shot:
+      id: sales-create-quotations-other-info-invoicing
+      record: q_office
+      do:
+        - click: "a.nav-link[name=other_information]"
+        - fill: [".o_field_widget[name=fiscal_position_id] input", {en: Tax-exempt, hu: Adómentes, es: exento, ro: scutit}]
+        - click: ".o_field_widget[name=fiscal_position_id] .o-autocomplete--dropdown-item"
+      highlight: ["button[name=action_update_taxes]"]
+      crop: [".o_inner_group:has(.o_field_widget[name=fiscal_position_id])"]
+  - record:
+      key: lead_office
+      model: crm.lead
+      values: {name: {en: New office floor, hu: Új irodaszint, es: Nueva planta de oficinas, ro: Etaj nou de birouri}, type: opportunity, partner_id: "@office_customer"}
+  - record:
+      key: campaign_spring
+      model: utm.campaign
+      values: {title: {en: Spring office campaign, hu: Tavaszi irodai kampány, es: Campaña de oficina de primavera, ro: Campanie de primăvară}}
+  - write:
+      key: q_office
+      values: {opportunity_id: "@lead_office", origin: {en: New office floor, hu: Új irodaszint, es: Nueva planta de oficinas, ro: Etaj nou de birouri},
+               campaign_id: "@campaign_spring", medium_id: "@xml:utm.utm_medium_email", source_id: "@xml:utm.utm_source_newsletter"}
+  - shot:
+      id: sales-create-quotations-other-info-tracking
+      record: q_office
+      do: [{click: "a.nav-link[name=other_information]"}]
+      crop: [".o_inner_group:has(.o_field_widget[name=campaign_id])"]
+
+  # --- Quotation templates -------------------------------------------------------------------------
+  - record:
+      key: tpl_meeting
+      model: sale.order.template
+      values: {name: {en: Meeting room, hu: Tárgyaló, es: Sala de reuniones, ro: Sală de ședințe}, number_of_days: 15}
+  - record:
+      key: tpl_library
+      model: sale.order.template
+      values: {name: {en: Reading room, hu: Olvasóterem, es: Sala de lectura, ro: Sală de lectură}, number_of_days: 45}
+  - shot:
+      id: sales-quote-template-list
+      open: sale_management.sale_order_template_action
+      highlight: [.o_list_button_add]
+      pad: 0
+      crop: [.o_control_panel, .o_list_table]
+  - shot:
+      id: sales-quote-template-form
+      open: sale_management.sale_order_template_action
+      do: [{click: .o_list_button_add}]
+      pad: 0
+      crop: [.o_control_panel, .o_form_sheet_bg]
+  - shot:
+      id: sales-quote-template-mass-cancel
+      open: sale.action_quotations_with_onboarding
+      do:
+        - click: "tr.o_data_row:nth-child(1) .o_list_record_selector input"
+        - click: "tr.o_data_row:nth-child(2) .o_list_record_selector input"
+        - click: "tr.o_data_row:nth-child(5) .o_list_record_selector input"
+        - click: ".o_cp_action_menus .dropdown-toggle:has(.fa-cog)"
+      pad: 0
+      highlight: [".o-dropdown--menu .dropdown-divider:not(:first-child) + .o_menu_item"]
+      crop: [.o_control_panel, .o_list_table, .o-dropdown--menu]
+
+  # --- Margins: one round example, 10 pieces with a margin of 30% ----------------------------------
+  - order: {key: q_margin, partner: library, at: 0, lines: [[cablebox, 10]]}
+  - order: {key: q_margin2, partner: library, at: 0, lines: [[cablebox, 10], [desk, 2]]}
+  - shot:
+      id: sales-margin-product-cost-price
+      open: sale.product_template_action
+      record: cablebox_template
+      highlight: [".o_field_widget[name=list_price]", ".o_field_widget[name=standard_price]"]
+      crop: [.o_notebook_headers, ".o_notebook .tab-pane.active .o_group"]
+  - shot:
+      id: sales-margin-order-total
+      record: q_margin
+      highlight: [".oe_subtotal_footer div:has(> label[for^=margin])"]
+      pad: 16
+      crop: [".oe_subtotal_footer"]
+  - shot: &margin_columns
+      id: sales-margin-order-line-columns
+      record: q_margin2
+      do:
+        - click: ".o_field_widget[name=order_line] .o_optional_columns_dropdown button"
+        - click: ".o-dropdown--menu input[name=margin]"
+        - click: ".o-dropdown--menu input[name=margin_percent]"
+      highlight: [.o-dropdown--menu, ".o_field_widget[name=order_line] th[data-name=margin], .o_field_widget[name=order_line] td[name=margin], .o_field_widget[name=order_line] td[name=margin_percent]"]
+      crop: [".o_field_widget[name=order_line] table", .o-dropdown--menu]
+  - record:
+      key: pl_wholesale
+      model: product.pricelist
+      values:
+        name: {en: Wholesale, hu: Nagykereskedelmi, es: Mayorista, ro: Angro}
+        item_ids:
+          - {applied_on: 1_product, product_tmpl_id: "@cablebox_template", compute_price: percentage, percent_price: 20}
+  - shot:
+      id: sales-margin-pricelist-rule
+      open: product.product_pricelist_action2
+      record: pl_wholesale
+      highlight: [".o_field_widget[name=item_ids] tr.o_data_row"]
+      crop: [".o_field_widget[name=item_ids] table"]
+  - write: {key: q_margin2, values: {pricelist_id: "@pl_wholesale"}}
+  - shot:
+      id: sales-margin-order-pricelist-field
+      record: q_margin2
+      highlight: [".o_field_widget[name=pricelist_id]"]
+      crop: [".o_group:has(> .o_inner_group .o_field_widget[name=partner_id])"]
+  - write: {key: q_margin2, then: [action_update_prices]}
+  - shot:
+      <<: *margin_columns
+      id: sales-margin-order-recalculated
+      do:
+        - click: ".o_field_widget[name=order_line] .o_optional_columns_dropdown button"
+        - click: ".o-dropdown--menu input[name=margin]"
+        - click: ".o-dropdown--menu input[name=margin_percent]"
+        - click: ".o_form_sheet .oe_title"
+      highlight: [".o_field_widget[name=order_line] th[data-name=margin], .o_field_widget[name=order_line] td[name=margin], .o_field_widget[name=order_line] td[name=margin_percent]"]
+      pad: 0
+      crop: [".o_field_widget[name=order_line] table", .oe_subtotal_footer]
+
+  # --- Variants ------------------------------------------------------------------------------------
+  - record: {key: att_legs, model: product.attribute, values: {name: {en: Legs, hu: Láb, es: Patas, ro: Picioare}, display_type: radio}}
+  - record: {key: legs_steel, model: product.attribute.value, values: {color: 1, attribute_id: "@att_legs", name: {en: Steel, hu: Acél, es: Acero, ro: Oțel}}}
+  - record: {key: legs_wood, model: product.attribute.value, values: {color: 2, attribute_id: "@att_legs", name: {en: Oak, hu: Tölgy, es: Roble, ro: Stejar}}}
+  - record: {key: att_color, model: product.attribute, values: {name: {en: Color, hu: Szín, es: Color, ro: Culoare}, display_type: color}}
+  - record: {key: color_white, model: product.attribute.value, values: {color: 3, attribute_id: "@att_color", name: {en: White, hu: Fehér, es: Blanco, ro: Alb}, html_color: "#f4f4f0"}}
+  - record: {key: color_black, model: product.attribute.value, values: {color: 4, attribute_id: "@att_color", name: {en: Black, hu: Fekete, es: Negro, ro: Negru}, html_color: "#22252b"}}
+  - record: {key: color_blue, model: product.attribute.value, values: {color: 5, attribute_id: "@att_color", name: {en: Blue, hu: Kék, es: Azul, ro: Albastru}, html_color: "#2f5f9e"}}
+  - record:
+      key: stool
+      model: product.template
+      values:
+        name: &stool {en: Swivel stool, hu: Forgózsámoly, es: Taburete giratorio, ro: Taburet rotativ}
+        type: consu
+        list_price: {amount: {USD: 90, HUF: 32900, EUR: 82, RON: 410}}
+        product_add_mode: configurator
+        attribute_line_ids:
+          - {attribute_id: "@att_legs", value_ids: ["@legs_steel", "@legs_wood"]}
+          - {attribute_id: "@att_color", value_ids: ["@color_white", "@color_black", "@color_blue"]}
+  - shot:
+      id: sales-orders-variants-sales-variant-selection
+      open: sale.product_template_action
+      record: stool
+      debug: true
+      do: [{click: "a.nav-link[name=variants]"}]
+      highlight: [".o_field_widget[name=product_add_mode]"]
+      crop: [.o_notebook_headers, ".o_inner_group:has(.o_field_widget[name=product_add_mode])", ".o_field_widget[name=attribute_line_ids]"]
+  - shot:
+      id: sales-orders-variants-configurator-popup
+      record: q_margin
+      do: &add_stool
+        - click: ".o_field_widget[name=order_line] .o_field_x2many_list_row_add a"
+        - type: [".o_field_widget[name=order_line] .o_selected_row .o_field_widget[name=product_template_id] input", *stool]
+        - click: ".o-autocomplete--dropdown-item"
+        - wait: .modal-content
+      highlight: [".modal [name=ptal]"]
+      pad: 0
+      crop: [.modal-content]
+  - write: {key: stool, values: {product_add_mode: matrix}}
+  - shot:
+      id: sales-orders-variants-grid-popup
+      record: q_margin
+      do:
+        - click: ".o_field_widget[name=order_line] .o_field_x2many_list_row_add a"
+        - type: [".o_field_widget[name=order_line] .o_selected_row .o_field_widget[name=product_template_id] input", *stool]
+        - click: ".o-autocomplete--dropdown-item"
+        - wait: .modal .o_matrix_input_table
+        - fill: [".modal tbody tr:nth-child(1) td:nth-of-type(1) input", 2]
+        - fill: [".modal tbody tr:nth-child(2) td:nth-of-type(2) input", 3]
+      highlight: [".modal tbody tr:nth-child(1) td:nth-of-type(1)", ".modal tbody tr:nth-child(2) td:nth-of-type(2)"]
+      pad: 0
+      crop: [.modal-content]
+  - shot:
+      id: sales-orders-variants-grid-order-lines
+      record: q_margin
+      do:
+        - click: ".o_field_widget[name=order_line] .o_field_x2many_list_row_add a"
+        - type: [".o_field_widget[name=order_line] .o_selected_row .o_field_widget[name=product_template_id] input", *stool]
+        - click: ".o-autocomplete--dropdown-item"
+        - wait: .modal .o_matrix_input_table
+        - fill: [".modal tbody tr:nth-child(1) td:nth-of-type(1) input", 2]
+        - fill: [".modal tbody tr:nth-child(2) td:nth-of-type(2) input", 3]
+        - click: ".modal-footer .btn-primary"
+      highlight: [".o_field_widget[name=order_line] tr.o_data_row:nth-child(n+2)"]
+      crop: [".o_field_widget[name=order_line] table"]
+
+  # --- A quotation made from a template ------------------------------------------------------------
+  - order: {key: q_template, partner: school, at: 0, lines: []}
+  - write: {key: q_template, values: {sale_order_template_id: "@tpl_office"}, then: [_onchange_sale_order_template_id]}
+  - shot:
+      id: sales-quote-template-optional-on-order
+      record: q_template
+      do: [{click: "a.nav-link[name=optional_products]"}]
+      highlight: [".o_field_widget[name=sale_order_option_ids] tr.o_data_row"]
+      crop: [.o_notebook_headers, ".o_field_widget[name=sale_order_option_ids] table"]
+  - shot:
+      <<: *portal
+      id: sales-quote-template-portal-preview
+      record: q_template
+      crop: ["#sale_order_sidebar_button", "#introduction", "#sales_order_table", "#total"]
+  - shot:
+      id: sales-quote-template-confirmation-mail
+      open: sale_management.sale_order_template_action
+      record: tpl_office
+      do:
+        - type: [".o_field_widget[name=mail_template_id] input", {en: Order confirmation - furniture, hu: Rendelés visszaigazolása - bútor, es: Confirmación de pedido - muebles, ro: Confirmare comandă - mobilier}]
+        - click: .o_m2o_dropdown_option_create_edit
+        - wait: .modal-content
+      highlight: [".modal .o_field_widget[name=subject]"]
+      pad: 0
+      crop: [.modal-content]
+
+  # --- Product catalog -----------------------------------------------------------------------------
+  - shot:
+      id: sales-create-quotations-product-catalog
+      record: q_office
+      do: [{click: "button[name=action_add_from_catalog]"}, {wait: .o-kanban-button-back}]
+      highlight: [.o-kanban-button-back, "first: .o_kanban_record:has(.o_product_catalog_quantity)"]
+      pad: 0
+      crop: [.o_control_panel, .o_search_panel, ".o_kanban_record:not(.o_kanban_ghost)"]
+
+  # --- PDF quote builder ---------------------------------------------------------------------------
+  - record:
+      key: doc_chair
+      model: product.document
+      values:
+        name: {en: Datasheet.pdf, hu: Adatlap.pdf, es: Ficha técnica.pdf, ro: Fișă tehnică.pdf}
+        res_model: product.template
+        res_id: "@chair_template"
+        attached_on_sale: quotation
+        datas:
+          pdf:
+            title: {en: Conference chair, hu: Tárgyalószék, es: Silla de reuniones, ro: Scaun de conferință}
+            lines:
+              - {en: "Seat height: 46 cm (18 in)", hu: "Ülésmagasság: 46 cm", es: "Altura del asiento: 46 cm", ro: "Înălțimea șezutului: 46 cm"}
+              - {en: "Load capacity: 120 kg (265 lb)", hu: "Terhelhetőség: 120 kg", es: "Carga máxima: 120 kg", ro: "Sarcină maximă: 120 kg"}
+              - {en: "Warranty: 3 years", hu: "Garancia: 3 év", es: "Garantía: 3 años", ro: "Garanție: 3 ani"}
+  - shot:
+      id: sales-pdf-quote-builder-product-documents-button
+      open: sale.product_template_action
+      record: chair_template
+      highlight: ["button[name=action_open_documents]"]
+      crop: [.o-form-buttonbox]
+  - shot:
+      id: sales-pdf-quote-builder-document-form-empty
+      open: sale.product_template_action
+      record: chair_template
+      do: [{click: "button[name=action_open_documents]"}, {click: .o-kanban-button-new}]
+      pad: 0
+      crop: [.o_control_panel, .o_form_sheet_bg]
+  - shot:
+      id: sales-pdf-quote-builder-document-form-filled
+      record: doc_chair
+      highlight: [".o_field_widget[name=datas]", ".o_field_widget[name=attached_on_sale]"]
+      pad: 0
+      crop: [.o_control_panel, .o_form_sheet_bg]
+  - shot:
+      <<: *portal
+      id: sales-pdf-quote-builder-portal-link
+      highlight: ["section:has(h4#details) a[href*=document]"]
+      crop: ["#sales_order_table", "section:has(h4#details)"]
+  - record:
+      key: doc_header
+      model: quotation.document
+      values:
+        name: {en: Company presentation.pdf, hu: Cégbemutató.pdf, es: Presentación de la empresa.pdf, ro: Prezentarea companiei.pdf}
+        document_type: header
+        datas:
+          pdf:
+            title: {en: Our offer, hu: Ajánlatunk, es: Nuestra oferta, ro: Oferta noastră}
+            lines:
+              - {en: Thank you for your interest. Please find our quotation on the next pages., hu: Köszönjük az érdeklődését! Ajánlatunkat a következő oldalakon találja., es: Gracias por su interés. Encontrará nuestro presupuesto en las páginas siguientes., ro: Vă mulțumim pentru interes. Oferta noastră se află pe paginile următoare.}
+            fields:
+              - [{en: Customer, hu: Vevő, es: Cliente, ro: Client}, partner_id__name]
+              - [{en: Your contact, hu: Kapcsolattartó, es: Su contacto, ro: Persoana de contact}, user_id__name]
+              - [{en: Total, hu: Végösszeg, es: Importe total, ro: Total}, amount_total]
+  - record:
+      key: doc_footer
+      model: quotation.document
+      values:
+        name: {en: Terms and conditions.pdf, hu: Szerződési feltételek.pdf, es: Términos y condiciones.pdf, ro: Termeni și condiții.pdf}
+        document_type: footer
+        datas:
+          pdf:
+            title: {en: Terms and conditions, hu: Szerződési feltételek, es: Términos y condiciones, ro: Termeni și condiții}
+            lines:
+              - {en: This quotation is valid until the date stated on it., hu: Az ajánlat a rajta szereplő napig érvényes., es: Este presupuesto es válido hasta la fecha indicada., ro: Oferta este valabilă până la data indicată.}
+  - write: {key: doc_chair, values: {attached_on_sale: inside}}
+  - write: {key: q_office, values: {quotation_document_ids: ["@doc_header", "@doc_footer"]}}
+  - write: {key: q_office_chair, values: {product_document_ids: ["@doc_chair"]}}
+  - shot:
+      id: sales-pdf-quote-builder-header-footer-fields
+      record: q_office
+      do: [{click: "a.nav-link[name=pdf_quote_builder]"}]
+      highlight: ["first: .o_widget_customContentKanbanLikeWidget .mb-4", ".o_widget_customContentKanbanLikeWidget .mb-4:last-child"]
+      crop: [.o_notebook_headers, .o_widget_customContentKanbanLikeWidget]
+  - paper:
+      id: sales-pdf-quote-builder-dynamic-values
+      record: q_office
+      report: sale.action_report_saleorder
+      pages: [1]
+      highlight_fields: [partner_id__name, user_id__name, amount_total]
+  - paper:
+      id: sales-pdf-quote-builder-pdf-in-quotation
+      record: q_office
+      report: sale.action_report_saleorder
+      pages: [2, 3]
+      highlight_page: 2
+
+  # --- The customer pays: the quotation becomes an order. Keep this last, it changes S00021 --------
+  - record:
+      key: tx_office
+      model: payment.transaction
+      values:
+        provider_id: "@xml:payment.payment_provider_transfer"
+        payment_method_id: "@xml:payment_custom.payment_method_wire_transfer"
+        reference: S00021
+        amount: {field: [q_office, amount_total]}
+        currency_id: {field: [q_office, currency_id]}
+        partner_id: "@office_customer"
+        operation: online_direct
+        sale_order_ids: ["@q_office"]
+      then: [_set_pending, _log_sent_message]
+  - shot:
+      id: sales-get-paid-chatter-confirmation
+      record: q_office
+      highlight: ["first: .o-mail-Message"]
+      crop: [.o-mail-Chatter]
+  - write: {key: q_office, then: [action_confirm]}
+  - shot:
+      id: sales-pdf-quote-builder-print-menu
+      record: q_office
+      do: [{click: ".o_cp_action_menus .dropdown-toggle:has(.fa-cog)"}, {hover: ".o-dropdown--menu .dropdown-toggle:has(.fa-print)"}]
+      highlight: ["first: .o-dropdown--menu-submenu .o_menu_item"]
+      pad: 0
+      crop: [.o_control_panel, .o-dropdown--menu]

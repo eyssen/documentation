@@ -92,8 +92,8 @@ the chosen provider before configuring it.
    - :ref:`Project task creation using an email alias <task_creation/email_alias>`
    - :doc:`Technical mail gateway for on-premise users
      <../../administration/on_premise/email_gateway>`
-   - :ref:`Technical start of Odoo database with an outgoing mail server configured from the
-     command-line interface <reference/cmdline/server/emails>`
+   - `Technical start of Odoo database with an outgoing mail server configured from the
+     command-line interface <https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-server-emails>`_
 
 .. toctree::
    :titlesonly:

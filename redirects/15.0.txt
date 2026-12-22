@@ -3,18 +3,18 @@
 administration/install.rst administration/on_premise.rst                                                      # install -> on_premise
 administration/install/deploy.rst administration/on_premise/deploy.rst                                        # install/* -> on_premise/*
 administration/install/email_gateway.rst administration/on_premise/email_gateway.rst                          # install/* -> on_premise/*
-administration/install/online.rst administration/odoo_online.rst                                              # install/online -> odoo_online (merged with odoo_online)
+administration/install/online.rst administration/eyssen_cloud/shared.rst                                              # install/online -> odoo_online (merged with odoo_online)
 administration/install/geo_ip.rst administration/on_premise/geo_ip.rst                                        # install/* -> on_premise/*
 administration/install/packages.rst administration/on_premise/packages.rst                                    # install/* -> on_premise/*
 administration/install/source.rst administration/on_premise/source.rst                                        # install/* -> on_premise/*
 administration/install/cdn.rst applications/websites/website/configuration/cdn.rst                            # administration/install/* -> applicastions/websites/website/configuration/*
 administration/maintain/azure_oauth.rst applications/general/email_communication/azure_oauth.rst              # administration/maintain/* -> applications/general/email_communication/*
 administration/maintain/domain_names.rst applications/websites/website/configuration/domain_names.rst         # administration/maintain/* -> applicastions/websites/website/configuration/*
-administration/maintain/enterprise.rst administration/on_premise/community_to_enterprise.rst                  # maintain/enterprise -> on_premise/community_to_enterprise
+administration/maintain/enterprise.rst administration/on_premise.rst
 administration/maintain/google_oauth.rst applications/general/email_communication/google_oauth.rst            # administration/maintain/* -> applications/general/email_communication/*
 administration/maintain/hosting_changes.rst administration/hosting.rst                                        # maintain/hosting_changes -> maintain/hosting
 administration/maintain/mailjet_api.rst applications/general/email_communication/mailjet_api.rst              # administration/maintain/* -> applications/general/email_communication/*
-administration/maintain/odoo_online.rst administration/odoo_online.rst                                        # maintain/* -> *
+administration/maintain/odoo_online.rst administration/eyssen_cloud/shared.rst                                        # maintain/* -> *
 administration/maintain/on_premise.rst administration/install.rst                                             # maintain/on_premise -> install
 administration/maintain/supported_versions.rst administration/supported_versions.rst                          # maintain/* -> *
 administration/maintain/update.rst administration/on_premise/update.rst                                       # maintain/* -> on_premise/*
@@ -96,7 +96,7 @@ applications/general/payment_acquirers/ogone.rst applications/finance/payment_ac
 applications/general/payment_acquirers/sips.rst applications/finance/payment_acquirers/sips.rst
 applications/general/users/companies.rst applications/general/companies.rst                                    # users/* -> *
 applications/general/users/manage_users.rst applications/general/users.rst                                     # users/manage_users -> users
-applications/general/users/odoo_account.rst administration/odoo_accounts.rst
+applications/general/users/odoo_account.rst applications/general/users.rst
 
 applications/general/product_images.rst applications/sales/sales/products_prices/products/product_images.rst  # fix a wrong target hard-coded in Odoo
 
@@ -110,7 +110,6 @@ applications/inventory_and_mrp/inventory/management/warehouses/difference_wareho
 applications/inventory_and_mrp/inventory/routes/concepts/use-routes.rst applications/inventory_and_mrp/inventory/routes/concepts/use_routes.rst
 
 # applications/point_of_sale
-
 
 # applications/productivity
 
@@ -143,48 +142,9 @@ applications/websites/website/configuration/unsplash.rst applications/general/in
 
 # contributing/documentation
 
-contributing/documentation/rst_cheat_sheet.rst contributing/documentation/rst_guidelines.rst
-
 # developer/howtos
-
-developer/howtos/rdtraining/D_mixins.rst developer/tutorials/mixins.rst      # reorganize the developer doc
-developer/howtos/rdtraining/N_security.rst developer/tutorials/security.rst  # reorganize the developer doc
-developer/howtos/themes.rst developer/howtos/website_themes.rst
 
 # developer/misc
 
-developer/misc/i18n/localization.rst                    developer/howtos/accounting_localization.rst
-developer/misc/i18n/translations.rst                    developer/howtos/translations.rst
-
 # developer/reference
 
-developer/reference/addons.rst                                   developer/reference/backend.rst
-developer/reference/addons/actions.rst                           developer/reference/backend/actions.rst
-developer/reference/addons/assets.rst                            developer/reference/backend/assets.rst
-developer/reference/addons/data.rst                              developer/reference/backend/data.rst
-developer/reference/addons/http.rst                              developer/reference/backend/http.rst
-developer/reference/addons/mixins.rst                            developer/reference/backend/mixins.rst
-developer/reference/addons/module.rst                            developer/reference/backend/module.rst
-developer/reference/addons/orm.rst                               developer/reference/backend/orm.rst
-developer/reference/addons/reports.rst                           developer/reference/backend/reports.rst
-developer/reference/addons/security.rst                          developer/reference/backend/security.rst
-developer/reference/addons/testing.rst                           developer/reference/backend/testing.rst
-developer/reference/addons/views.rst                             developer/reference/backend/views.rst
-
-developer/reference/backend/assets.rst                           developer/reference/frontend/assets.rst
-
-developer/reference/frontend/generic_components.rst              developer/reference/frontend/owl_components.rst
-developer/reference/frontend/owl_component_system.rst            developer/reference/frontend/owl_components.rst
-
-developer/reference/javascript.rst                               developer/reference/frontend.rst
-developer/reference/javascript/framework_overview.rst            developer/reference/frontend/framework_overview.rst
-developer/reference/javascript/javascript_modules.rst            developer/reference/frontend/javascript_modules.rst
-developer/reference/javascript/owl_component_system.rst          developer/reference/frontend/owl_component_system.rst
-developer/reference/javascript/registries.rst                    developer/reference/frontend/registries.rst
-developer/reference/javascript/services.rst                      developer/reference/frontend/services.rst
-developer/reference/javascript/generic_components.rst            developer/reference/frontend/generic_components.rst
-developer/reference/javascript/hooks.rst                         developer/reference/frontend/hooks.rst
-developer/reference/javascript/javascript_cheatsheet.rst         developer/reference/frontend/javascript_cheatsheet.rst
-developer/reference/javascript/javascript_reference.rst          developer/reference/frontend/javascript_reference.rst
-developer/reference/javascript/mobile.rst                        developer/reference/frontend/mobile.rst
-developer/reference/javascript/qweb.rst                          developer/reference/frontend/qweb.rst

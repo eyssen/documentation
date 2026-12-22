@@ -9,5 +9,3 @@ eYssen (Odoo) Documentation
 
     applications
     administration
-    developer
-    contributing

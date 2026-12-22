@@ -31,12 +31,11 @@ Egyptian e-invoicing
 Odoo is compliant with the **Egyptian Tax Authority (ETA) e-invoicing** requirements.
 
 .. important::
-   Egyptian e-invoicing is available from Odoo 15.0. If needed, :doc:`upgrade
-   </administration/upgrade>` your database.
+   Egyptian e-invoicing is available from Odoo 15.0. If needed, upgrade your
+   database.
 
 .. seealso::
    - `Video: Egypt E-invoicing <https://www.youtube.com/watch?v=NXuBPLR4pVw>`_
-   - :doc:`/administration/upgrade`
 
 .. _egypt/e-invoicing-eta-portal:
 

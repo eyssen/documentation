@@ -12,7 +12,7 @@ turned into a testing environment.
 
    - testing backup databases
    - duplicate databases
-   - for Odoo.sh: staging and development databases
+   - for eYssen Cloud: :ref:`staging instances <eyssen-cloud/staging>`
 
 .. important::
    A database can also be neutralized when upgrading, as it is vital to do some tests before

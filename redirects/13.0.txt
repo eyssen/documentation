@@ -13,7 +13,6 @@ applications/finance/sign/overview/signature_validity.rst applications/finance/s
 
 # applications/general
 
-
 applications/general/base_import.rst applications/general/export_import_data.rst                          # base_import -> export_import_data
 applications/general/base_import/import_faq.rst applications/general/export_import_data.rst
 applications/general/base_import/adapt_template.rst applications/general/export_import_data.rst
@@ -58,14 +57,6 @@ applications/productivity/discuss/advanced/email_template.rst applications/gener
 applications/settings/users_and_features.rst applications/general.rst                                     # settings/users_and_features -> general
 
 # developer/misc
-
-developer/misc/api/iap.rst developer/api/iap.rst                                    # better location for misc/ content (#2337)
-developer/misc/api/odoo.rst developer/api/external_api.rst                          # better location for misc/ content (#2350)  /!\ renamed to external_api.rst in 14.0 /!\
-developer/misc/i18n/localization.rst developer/howtos/localization.rst              # better location for misc/ content (#2337)  /!\ already moved in 15.0 /!\
-developer/misc/i18n/translations.rst developer/howtos/translations.rst              # better location for misc/ content (#2337)  /!\ already moved in 15.0 /!\
-developer/misc/other/cmdline.rst developer/cli.rst                                  # better location for misc/ content (#2337)
-developer/misc/other/guidelines.rst contributing/development/coding_guidelines.rst  # better location for misc/ content (#2337)
-developer/misc/other/iot.rst developer/iot.rst                                      # better location for misc/ content (#2337)
 
 # services
 
@@ -117,7 +108,7 @@ accounting/fiscality/taxes/vat_validation.rst applications/finance/accounting/ta
 administration/db_management/db_online.rst administration/maintain/odoo_online.rst            # /db_management/db_online -> /maintain/odoo_online
 administration/db_management/db_premise.rst administration/maintain/db_premise.rst           # /db_management/* -> /maintain/*
 administration/db_management/hosting_changes.rst administration/maintain/hosting_changes.rst # /db_management/* -> /maintain/*
-administration/db_upgrade.rst administration/upgrade/process.rst                             # db_upgrade -> /upgrade/process
+administration/db_upgrade.rst administration.rst                             # db_upgrade -> /upgrade/process
 administration/enterprise.rst administration/maintain/enterprise.rst                         # /* -> /maintain/*
 administration/update.rst administration/maintain/update.rst                                 # administration/* -> administration/maintain/*
 # administration/install.rst administration/install/install.rst                              # /* -> /install/*
@@ -126,34 +117,11 @@ administration/deployment/deploy.rst administration/install/deploy.rst          
 administration/deployment/email_gateway.rst administration/install/email_gateway.rst         # /deployment/* -> /install/*
 administration/deployment/install.rst administration/install/install.rst                     # /deployment/* -> /install/*
 administration/maintain/db_premise.rst administration/maintain/on_premise.rst                # db_premise -> on_premise
-administration/maintain/db_upgrade.rst administration/upgrade/process.rst                    # maintain/db_upgrade -> upgrade/process
-administration/odoo_sh/advanced/upgrade_your_database.rst administration/upgrade/odoo_sh.rst # odoo_sh/advanced/upgrade_your_database -> upgrade/odoo_sh
+administration/maintain/db_upgrade.rst administration.rst                    # maintain/db_upgrade -> upgrade/process
+administration/odoo_sh/advanced/upgrade_your_database.rst administration.rst # odoo_sh/advanced/upgrade_your_database -> upgrade/odoo_sh
 applications/websites/website/publish/domain_name.rst administration/maintain/domain_names.rst  # applications/[...]/domain_name -> administration/maintain/domain_names
-administration/upgrade/process.rst  administration/upgrade.rst                               # upgrade/process -> upgrade
-administration/upgrade/service_level.rst administration/upgrade.rst                          # upgrade/service_level -> upgrade
-
-
-developer/webservices/iap.rst                           developer/misc/api/iap.rst
-developer/webservices/odoo.rst                          developer/misc/api/odoo.rst
-developer/webservices/localizations.rst                 developer/misc/i18n/localization.rst
-developer/reference/translations.rst                    developer/misc/i18n/translations.rst
-developer/reference/cmdline.rst                         developer/misc/other/cmdline.rst
-developer/reference/guidelines.rst                      developer/misc/other/guidelines.rst
-developer/reference/iot.rst                             developer/misc/other/iot.rst
-developer/reference/actions.rst                           developer/reference/addons/actions.rst
-developer/reference/data.rst                              developer/reference/addons/data.rst
-developer/reference/http.rst                              developer/reference/addons/http.rst
-developer/reference/mixins.rst                            developer/reference/addons/mixins.rst
-developer/reference/module.rst                            developer/reference/addons/module.rst
-developer/reference/orm.rst                               developer/reference/addons/orm.rst
-developer/reference/reports.rst                           developer/reference/addons/reports.rst
-developer/reference/security.rst                          developer/reference/addons/security.rst
-developer/reference/testing.rst                           developer/reference/addons/testing.rst
-developer/reference/views.rst                             developer/reference/addons/views.rst
-developer/reference/javascript_cheatsheet.rst             developer/reference/javascript/javascript_cheatsheet.rst
-developer/reference/javascript_reference.rst              developer/reference/javascript/javascript_reference.rst
-developer/reference/mobile.rst                            developer/reference/javascript/mobile.rst
-developer/reference/qweb.rst                              developer/reference/javascript/qweb.rst
+administration/upgrade/process.rst  administration.rst                               # upgrade/process -> upgrade
+administration/upgrade/service_level.rst administration.rst                          # upgrade/service_level -> upgrade
 
 discuss/monitoring.rst applications/productivity/discuss/overview/get_started.rst                    # (#655)
 discuss/mentions.rst applications/productivity/discuss/overview/get_started.rst                      # (#655)
@@ -168,7 +136,6 @@ ecommerce/shopper_experience/paypal.rst applications/finance/payment_acquirers/p
 ecommerce/shopper_experience/wire_transfer.rst applications/finance/payment_acquirers/wire_transfer.rst             # ecommerce/shopper_experience/* --> finance/payment_acquirers/*
 
 general/odoo_basics/add_user.rst applications/general/odoo_basics/users.rst                               # add_user -> users
-
 
 inventory/barcode/operations/delivery.rst applications/inventory_and_mrp/inventory/barcode/operations/internal.rst 							  					# delivery --> internal (#436)
 inventory/barcode/operations/receipts.rst applications/inventory_and_mrp/inventory/barcode/operations/internal.rst 							  				    # delivery --> internal (#436)
@@ -188,9 +155,6 @@ inventory/routes/concept/procurement_rule.rst applications/inventory_and_mrp/inv
 inventory/routes/concept/push_rule.rst applications/inventory_and_mrp/inventory/routes/concepts/use-routes.rst 													# push_rule --> use-routes (#693)
 inventory/routes/concept/use_routes.rst applications/inventory_and_mrp/inventory/routes/concepts/use-routes.rst 													# use_routes --> use-routes (#693)
 
-
-
-
 point_of_sale/advanced/barcode.rst applications/sales/point_of_sale/shop/barcode.rst 												  					# advanced/* --> shop/* (#612)
 point_of_sale/advanced/multicashiers.rst applications/sales/point_of_sale/shop/multicashiers.rst 									  					# advanced/* --> shop/* (#612)
 point_of_sale/advanced/cash_rounding.rst applications/sales/point_of_sale/shop/cash_rounding.rst 									  					# advanced/* --> shop/* (#612)
@@ -203,8 +167,6 @@ point_of_sale/restaurant/setup.rst applications/sales/point_of_sale/restaurant/r
 point_of_sale/restaurant/table.rst applications/sales/point_of_sale/restaurant/restaurant.rst 															# table --> restaurant (#610)
 point_of_sale/restaurant/multi_orders.rst applications/sales/point_of_sale/restaurant/restaurant.rst 													# multi_orders --> restaurant (#610)
 point_of_sale/restaurant/transfer.rst applications/sales/point_of_sale/restaurant/restaurant.rst 														# transfer --> restaurant (#610)
-
-
 
 sales/send_quotations/optional_items.rst applications/sales/sales/send_quotations/optional_products.rst  # (#533)
 

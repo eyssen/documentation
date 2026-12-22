@@ -330,72 +330,6 @@ highlight_options = {
   'php': {'startinline': True},
 }
 
-#=== Options for LaTeX output ===#
-
-latex_elements = {
-    # The paper size ('letterpaper' or 'a4paper').
-    'papersize': 'a4paper',
-
-    # Additional stuff for the LaTeX preamble.
-    'preamble': r'\usepackage{odoo}',
-    'tableofcontents': '',  # no TOC
-
-    # Output manually in latex docs
-    'releasename': release,
-}
-
-latex_additional_files = ['static/latex/odoo.sty']
-
-# Grouping the document tree into LaTeX files. List of tuples:
-# (source start file, target name, title, author, documentclass [howto, manual, or own class]).
-latex_documents = [
-    ('legal/terms/enterprise_tex', 'odoo_enterprise_agreement.tex',
-     'Odoo Enterprise Subscription Agreement', '', 'howto'),
-    ('legal/terms/partnership_tex',
-     'odoo_partnership_agreement.tex', 'Odoo Partnership Agreement', '', 'howto'),
-    ('legal/terms/terms_of_sale',
-     'terms_of_sale.tex', 'Odoo Terms of Sale', '', 'howto'),
-
-    ('legal/terms/i18n/enterprise_tex_fr', 'odoo_enterprise_agreement_fr.tex',
-     "Contrat d'Abonnement Odoo Enterprise", '', 'howto'),
-    ('legal/terms/i18n/partnership_tex_fr',
-     'odoo_partnership_agreement_fr.tex', 'Contrat de Partenariat Odoo', '', 'howto'),
-    ('legal/terms/i18n/terms_of_sale_fr', 'terms_of_sale_fr.tex',
-     'Conditions Générales de Vente Odoo', '', 'howto'),
-
-    ('legal/terms/i18n/enterprise_tex_nl', 'odoo_enterprise_agreement_nl.tex',
-     'Odoo Enterprise Abonnementsovereenkomst', '', 'howto'),
-
-    ('legal/terms/i18n/enterprise_tex_de', 'odoo_enterprise_agreement_de.tex',
-     'Odoo Enterprise Abonnementsvertrag', '', 'howto'),
-    ('legal/terms/i18n/terms_of_sale_de', 'terms_of_sale_de.tex',
-     'Allgemeine Verkaufsbedingungen Odoo', '', 'howto'),
-
-    ('legal/terms/i18n/enterprise_tex_es', 'odoo_enterprise_agreement_es.tex',
-     'Acuerdo de suscripción de Odoo Enterprise', '', 'howto'),
-    ('legal/terms/i18n/partnership_tex_es',
-     'odoo_partnership_agreement_es.tex', 'Acuerdo de Colaboración de Odoo', '', 'howto'),
-    ('legal/terms/i18n/terms_of_sale_es', 'terms_of_sale_es.tex',
-     'Términos Generales de Venta Odoo', '', 'howto'),
-
-    ('legal/terms/i18n/enterprise_tex_pt_BR', 'odoo_enterprise_agreement_pt_BR.tex',
-     'Contrato de Assinatura do Odoo Enterprise', '', 'howto'),
-    ('legal/terms/i18n/terms_of_sale_pt_BR', 'terms_of_sale_pt_BR.tex',
-     'Termos Gerais de Venda Odoo', '', 'howto'),
-]
-
-# List of languages that have legal translations (excluding EN). The keys must be in
-# `languages_names`. These translations will have a link to their versions of the legal
-# contracts, instead of the default EN one. The main legal documents are not part of the
-# translations since they have legal meaning.
-legal_translations = ['de', 'es', 'fr', 'nl', 'pt_BR']
-
-# The name of an image file (relative to this directory) to place at the top of the title page.
-latex_logo = 'static/img/eyssen_logo.png'
-
-# If true, show URL addresses after external links.
-latex_show_urls = 'True'
-
 # https://github.com/sphinx-doc/sphinx/issues/4054#issuecomment-329097229
 def source_read_replace(app, docname, source):
     """Substitute parts of strings with computed values.
@@ -549,29 +483,12 @@ def _generate_alternate_urls(app, pagename, templatename, context, doctree):
             else:
                 context['hreflang_links'].append((lang_.split('_')[0], url_))
 
-        # Dynamic generation of localized legal doc links
-        context['legal_translations'] = legal_translations
-
     def build_url(version_=None, lang_=None):
         # If the canonical version is not set, assume that the project has a single version
         canonical_version_ = app.config.canonical_version or app.config.version
         version_ = version_ or app.config.version
         lang_ = lang_ or app.config.language or 'en'
         canonical_page_ = f'{pagename}.html'
-
-        # legal translations have different URLs schemes as they are not managed on transifex
-        # e.g. FR translation of /terms/enterprise => /fr/terms/enterprise_fr
-        if pagename.startswith('legal/terms/'):
-            if lang_ in legal_translations and not pagename.endswith(f"_{lang_}"):
-                # remove language code for current translation, set target one
-                page_ = re.sub("_[a-z]{2}$", "", pagename)
-                if 'terms/i18n' not in page_:
-                    page_ = page_.replace("/terms/", "/terms/i18n/")
-                canonical_page_ = f'{page_}_{lang_}.html'
-            elif lang_ == 'en' and pagename.endswith(tuple(f"_{l}" for l in legal_translations)):
-                # remove language code for current translation, link to original EN one
-                page_ = re.sub("_[a-z]{2}$", "", pagename)
-                canonical_page_ = f'{page_.replace("/i18n/", "/")}.html'
 
         # Makefile passes -D is_remote_build=True as a string; treat common
         # falsey spellings as local/relative so overrides stay safe.

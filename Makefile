@@ -55,7 +55,7 @@ endif
 
 #=== Standard rules ===#
 
-.PHONY: all help clean html latexpdf gettext fast static test review sitemap robots compile-mo
+.PHONY: all help clean html gettext fast static test review sitemap robots compile-mo
 
 # In first position to build the documentation from scratch by default
 all: html
@@ -106,16 +106,6 @@ compile-mo:
 		msgfmt -o "$$mo" "$$po" || { echo "ERROR: msgfmt failed for $$po" >&2; exit 1; }; \
 	done
 
-# To call *after* `make html`
-# Binary dependencies (Debian): texlive-fonts-recommended texlive-latex-extra
-# texlive-fonts-extra
-latexpdf:
-	@echo "Starting build..."
-	$(SPHINX_BUILD) -c $(CONFIG_DIR) -b latex $(SPHINXOPTS) $(SOURCE_DIR) $(BUILD_DIR)/latex
-	$(MAKE) -C $(BUILD_DIR)/latex
-	cp $(BUILD_DIR)/latex/*.pdf $(BUILD_DIR)/html/
-	@echo "Build finished."
-
 # LANGUAGE=C: with `language` unset, Sphinx looks up catalogs through the shell locale, and under
 # LANG=hu_HU it would apply the Hungarian ones (math blocks, image alt texts) before extracting the
 # messages, so the templates would contain Hungarian msgids. -E: re-read every source, so that no
@@ -142,7 +132,7 @@ static: $(HTML_BUILD_DIR)/_static/style.css
 
 # Called by runbot for the ci/documentation_guideline check.
 test:
-	@python tests/main.py $(SOURCE_DIR)/administration $(SOURCE_DIR)/applications $(SOURCE_DIR)/contributing $(SOURCE_DIR)/developer redirects
+	@python tests/main.py $(SOURCE_DIR)/administration $(SOURCE_DIR)/applications redirects
 
 # Similar to `test`, but called only manually by content reviewers to specify a path and a max line
 # length.

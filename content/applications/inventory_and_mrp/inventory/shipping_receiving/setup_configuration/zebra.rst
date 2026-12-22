@@ -55,7 +55,7 @@ label from the list to modify it on a separate page.
    - finished product (Odoo *Manufacturing* app required)
 
 Next, click the :icon:`fa-code` :guilabel:`Qweb Views` smart button, and choose the desired label
-:doc:`view <../../../../../developer/reference/user_interface/view_records>`.
+`view <https://www.odoo.com/documentation/18.0/developer/reference/user_interface/view_records.html>`_.
 
 .. screenshot:: setup-configuration-zebra-qweb-views
    :menu: Settings ‣ Technical ‣ Reporting ‣ Reports

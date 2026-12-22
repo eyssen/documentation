@@ -28,7 +28,7 @@ the website page or perform the operation. If multi-tenancy is not used that is 
 issue, there's only one database to use, but if there are multiple databases
 accessible Odoo needs a rule to know which one it should use.
 
-That is one of the purposes of :option:`--db-filter <odoo-bin --db-filter>`:
+That is one of the purposes of ``--db-filter``:
 it specifies how the database should be selected based on the hostname (domain)
 that is being requested. The value is a `regular expression`_, possibly
 including the dynamically injected hostname (``%h``) or the first subdomain
@@ -43,7 +43,9 @@ Configuration samples
 
 * Show only databases with names beginning with 'mycompany'
 
-in :ref:`the configuration file <reference/cmdline/config_file>` set:
+in `the configuration file
+<https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-config-file>`_
+set:
 
 .. code-block:: ini
 
@@ -55,7 +57,9 @@ in :ref:`the configuration file <reference/cmdline/config_file>` set:
   was sent to ``www.mycompany.com`` or ``mycompany.co.uk``, but not
   for ``www2.mycompany.com`` or ``helpdesk.mycompany.com``.
 
-in :ref:`the configuration file <reference/cmdline/config_file>` set:
+in `the configuration file
+<https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-config-file>`_
+set:
 
 .. code-block:: ini
 
@@ -64,7 +68,7 @@ in :ref:`the configuration file <reference/cmdline/config_file>` set:
 
 .. note::
 
-  Setting a proper :option:`--db-filter <odoo-bin --db-filter>` is an important part
+  Setting a proper ``--db-filter`` is an important part
   of securing your deployment.
   Once it is correctly working and only matching a single database per hostname, it
   is strongly recommended to block access to the database manager screens,
@@ -119,9 +123,9 @@ Configuring Odoo
 ----------------
 
 Out of the box, Odoo connects to a local postgres over UNIX socket via port
-5432. This can be overridden using :ref:`the database options
-<reference/cmdline/server/database>` when your Postgres deployment is not
-local and/or does not use the installation defaults.
+5432. This can be overridden using `the database options
+<https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-server-database>`_
+when your Postgres deployment is not local and/or does not use the installation defaults.
 
 The :doc:`packaged installers <packages>` will automatically
 create a new user (``odoo``) and set it as the database user.
@@ -131,10 +135,10 @@ create a new user (``odoo``) and set it as the database user.
   simply checked before performing database alterations. It should be set to
   a randomly generated value to ensure third parties can not use this
   interface.
-* All database operations use the :ref:`database options
-  <reference/cmdline/server/database>`, including the database management
-  screen. For the database management screen to work requires that the PostgreSQL user
-  have ``createdb`` right.
+* All database operations use the `database options
+  <https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-server-database>`_,
+  including the database management screen. For the database management screen to work requires that
+  the PostgreSQL user have ``createdb`` right.
 * Users can always drop databases they own. For the database management screen
   to be completely non-functional, the PostgreSQL user needs to be created with
   ``no-createdb`` and the database must be owned by a different PostgreSQL user.
@@ -150,7 +154,9 @@ Configuration sample
 * with 'pwd' as a password
 * filtering only db with a name beginning with 'mycompany'
 
-in :ref:`the configuration file <reference/cmdline/config_file>` set:
+in `the configuration file
+<https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-config-file>`_
+set:
 
 .. code-block:: ini
 
@@ -189,7 +195,7 @@ threads are spawned too. Due to a Python limitation (GIL), it doesn't make the b
 hardware.
 
 The multi-threaded server is the default server, also for docker containers. It is selected by
-leaving the :option:`--workers <odoo-bin --workers>` option out or setting it to ``0``.
+leaving the ``--workers`` option out or setting it to ``0``.
 
 The **multi-processing** server is a full-blown server primarily used for production. It is not
 liable to the same Python limitation (GIL) on resource usage and hence makes the best use of the
@@ -198,8 +204,8 @@ until there are workers ready to process them. An extra event-driven HTTP worker
 is spawned on an alternative port. Extra cron workers are spawned too. A configurable process
 reaper monitors resource usage and can kill/restart failed workers.
 
-The multi-processing server is opt-in. It is selected by setting the :option:`--workers
-<odoo-bin --workers>` option to a non-null integer.
+The multi-processing server is opt-in. It is selected by setting the ``--workers`` option to a
+non-null integer.
 
 .. note::
    Because it is highly customized for Linux servers, the multi-processing server is not available
@@ -225,10 +231,10 @@ LiveChat
 --------
 
 In multi-processing, a dedicated LiveChat worker is automatically started and listens on
-the :option:`--gevent-port <odoo-bin --gevent-port>`. By default, the HTTP requests will keep
+the ``--gevent-port``. By default, the HTTP requests will keep
 accessing the normal HTTP workers instead of the LiveChat one. You must deploy a proxy in front of
 Odoo and redirect incoming requests whose path starts with ``/websocket/`` to the LiveChat worker.
-You must also start Odoo in :option:`--proxy-mode <odoo-bin --proxy-mode>` so it uses the real
+You must also start Odoo in ``--proxy-mode`` so it uses the real
 client headers (such as hostname, scheme, and IP) instead of the proxy ones.
 
 Configuration sample
@@ -242,7 +248,8 @@ Configuration sample
 * We'll use 8 workers + 1 for cron. We'll also use a monitoring system to measure cpu load, and check if it's between 7 and 7.5 .
 * RAM = 9 * ((0.8*150) + (0.2*1024)) ~= 3GB RAM for Odoo
 
-in :ref:`the configuration file <reference/cmdline/config_file>`:
+in `the configuration file
+<https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-config-file>`_:
 
 .. code-block:: ini
 
@@ -265,7 +272,8 @@ authentication information in cleartext. This means a secure deployment of
 Odoo must use HTTPS\ [#switching]_. SSL termination can be implemented via
 just about any SSL termination proxy, but requires the following setup:
 
-* Enable Odoo's :option:`proxy mode <odoo-bin --proxy-mode>`. This should only be enabled when Odoo is behind a reverse proxy
+* Enable Odoo's proxy mode (``--proxy-mode``). This should only be enabled when Odoo is behind a
+  reverse proxy
 * Set up the SSL termination proxy (`Nginx termination example`_)
 * Set up the proxying itself (`Nginx proxying example`_)
 * Your SSL termination proxy should also automatically redirect non-secure
@@ -277,7 +285,9 @@ Configuration sample
 * Redirect http requests to https
 * Proxy requests to odoo
 
-in :ref:`the configuration file <reference/cmdline/config_file>` set:
+in `the configuration file
+<https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-config-file>`_
+set:
 
 .. code-block:: ini
 
@@ -389,7 +399,7 @@ Odoo as a WSGI Application
 It is also possible to mount Odoo as a standard WSGI_ application. Odoo
 provides the base for a WSGI launcher script as ``odoo-wsgi.example.py``. That
 script should be customized (possibly after copying it from the setup directory) to correctly set the
-configuration directly in :mod:`odoo.tools.config` rather than through the
+configuration directly in ``odoo.tools.config`` rather than through the
 command-line or a configuration file.
 
 However the WSGI server will only expose the main HTTP endpoint for the web
@@ -401,13 +411,12 @@ Cron Workers
 
 Starting one of the built-in Odoo servers next to the WSGI server is required to process cron jobs.
 That server must be configured to only process crons and not HTTP requests using the
-:option:`--no-http <odoo-bin --no-http>` cli option or the ``http_enable = False`` configuration
+``--no-http`` cli option or the ``http_enable = False`` configuration
 file setting.
 
 On Linux-like systems, using the multi-processing server over the multi-threading one is recommended
 to benefit from better hardware usage and increased stability, i.e., using
-the :option:`--workers=-1 <odoo-bin --workers>` and :option:`--max-cron-threads=n
-<odoo-bin --max-cron-threads>` cli options.
+the ``--workers=-1`` and ``--max-cron-threads=n`` cli options.
 
 LiveChat
 --------
@@ -419,10 +428,10 @@ directed to that server. A regular (thread/process-based) WSGI server should be 
 requests.
 
 The Odoo cron server can also be used to serve the live chat requests. Just drop
-the :option:`--no-http <odoo-bin --no-http>` cli option from the cron server and make sure requests
+the ``--no-http`` cli option from the cron server and make sure requests
 whose path starts with ``/websocket/`` are directed to this server, either on
-the :option:`--http-port <odoo-bin --http-port>` (multi-threading server) or on
-the :option:`--gevent-port <odoo-bin --gevent-port>` (multi-processing server).
+the ``--http-port`` (multi-threading server) or on
+the ``--gevent-port`` (multi-processing server).
 
 .. _deploy/streaming:
 
@@ -473,7 +482,7 @@ added to serve static files via NGINX.
     }
 
 The actual ``root`` and ``try_files`` directives are dependant on your installation, specifically on
-your :option:`--addons-path <odoo-bin --addons-path>`.
+your ``--addons-path``.
 
 .. example::
 
@@ -482,7 +491,7 @@ your :option:`--addons-path <odoo-bin --addons-path>`.
       .. group-tab:: Debian package
 
          Say Odoo has been installed via the **debian packages** for Community and Enterprise, and
-         that the :option:`--addons-path <odoo-bin --addons-path>` is
+         that the ``--addons-path`` is
          ``'/usr/lib/python3/dist-packages/odoo/addons'``.
 
          The ``root`` and ``try_files`` should be:
@@ -496,7 +505,7 @@ your :option:`--addons-path <odoo-bin --addons-path>`.
 
          Say Odoo has been installed via the **sources**, that both the Community and Enterprise git
          repositories were cloned in :file:`/opt/odoo/community` and :file:`/opt/odoo/enterprise`
-         respectively, and that the :option:`--addons-path <odoo-bin --addons-path>` is
+         respectively, and that the ``--addons-path`` is
          ``'/opt/odoo/community/odoo/addons,/opt/odoo/community/addons,/opt/odoo/enterprise'``.
 
          The ``root`` and ``try_files`` should be:
@@ -519,7 +528,7 @@ idea to serve the file using the static web server instead of Odoo. For Odoo to 
 files to the static web server, the `X-Sendfile <https://tn123.org/mod_xsendfile/>`_ (apache) or
 `X-Accel <https://www.nginx.com/resources/wiki/start/topics/examples/x-accel/>`_ (nginx) extensions
 must be enabled and configured on the static web server. Once it is set up, start Odoo with the
-:option:`--x-sendfile <odoo-bin --x-sendfile>` CLI flag (this unique flag is used for both
+``--x-sendfile`` CLI flag (this unique flag is used for both
 X-Sendfile and X-Accel).
 
 
@@ -536,7 +545,7 @@ X-Sendfile and X-Accel).
          }
 
      In case you don't know what is the path to your filestore, start Odoo with the
-     :option:`--x-sendfile <odoo-bin --x-sendfile>` option and navigate to the ``/web/filestore`` URL
+     ``--x-sendfile`` option and navigate to the ``/web/filestore`` URL
      directly via Odoo (don't navigate to the URL via NGINX). This logs a warnings, the message
      contains the configuration you need.
 
@@ -571,20 +580,20 @@ security-related topics:
   default logins and passwords that can be used to get into your systems and cause significant
   trouble, even on staging/dev systems.
 
-- Use appropriate database filters ( :option:`--db-filter <odoo-bin --db-filter>`)
+- Use appropriate database filters ( ``--db-filter``)
   to restrict the visibility of your databases according to the hostname.
   See :ref:`dbfilter`.
-  You may also use :option:`-d <odoo-bin -d>` to provide your own (comma-separated)
+  You may also use ``-d`` to provide your own (comma-separated)
   list of available databases to filter from, instead of letting the system fetch
   them all from the database backend.
 
 - Once your ``db_name`` and ``dbfilter`` are configured and only match a single database
   per hostname, you should set ``list_db`` configuration option to ``False``, to prevent
   listing databases entirely, and to block access to the database management screens
-  (this is also exposed as the :option:`--no-database-list <odoo-bin --no-database-list>`
+  (this is also exposed as the ``--no-database-list``
   command-line option)
 
-- Make sure the PostgreSQL user (:option:`--db_user <odoo-bin --db_user>`) is *not* a super-user,
+- Make sure the PostgreSQL user (``--db_user``) is *not* a super-user,
   and that your databases are owned by a different user. For example they could be owned by
   the ``postgres`` super-user if you are using a dedicated non-privileged ``db_user``.
   See also :ref:`setup/deploy/odoo`.
@@ -600,7 +609,7 @@ security-related topics:
   in order to prevent eavesdropping on cleartext communications. SSL certificates are
   cheap, and many free options exist.
   Configure the web proxy to limit the size of requests, set appropriate timeouts,
-  and then enable the :option:`proxy mode <odoo-bin --proxy-mode>` option.
+  and then enable the proxy mode (``--proxy-mode``) option.
   See also :ref:`https_proxy`.
 
 - If you need to allow remote SSH access to your servers, make sure to set a strong password
@@ -748,10 +757,6 @@ Reset the master password
 There may be instances where the master password is misplaced, or compromised, and needs to be
 reset. The following process is for system administrators of an Odoo on-premise database detailing
 how to manually reset and re-encrypt the master password.
-
-.. seealso::
-   For more information about changing an Odoo.com account password, see this documentation:
-   :ref:`odoocom/change_password`.
 
 When creating a new on-premise database, a random master password is generated. Odoo recommends
 using this password to secure the database. This password is implemented by default, so there is a

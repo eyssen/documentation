@@ -3,7 +3,7 @@
     <section class="o_hero">
         <div class="o_hero_label">{{ _("eYssen Documentation") }}</div>
         <h1>{{ _("Master") }} <span class="o_hero_accent">{{ _("every") }}</span> {{ _("feature") }}<br>{{ _("of your platform") }}</h1>
-        <p>{{ _("Guides, API references, and tutorials to help you configure, develop, and extend eYssen - Odoo fork.") }}</p>
+        <p>{{ _("Guides to help you install, configure, and use eYssen - Odoo fork.") }}</p>
     </section>
 
     {# ─── RED LINE CONTENT ─── #}
@@ -13,32 +13,32 @@
             {# ─── QUICK START ─── #}
             <div class="o_section_label">{{ _("Quick Start") }}</div>
             <div class="o_quick_links">
-                <a href="{{ pathto('administration/deployment/install') }}" class="o_quick_link">
+                <a href="{{ pathto('applications/essentials') }}" class="o_quick_link">
                     <div class="o_ql_icon">&#9889;</div>
                     <div>
                         <div class="o_ql_text">{{ _("Getting Started") }}</div>
-                        <div class="o_ql_desc">{{ _("First-time setup guide") }}</div>
+                        <div class="o_ql_desc">{{ _("Learn step-by-step") }}</div>
                     </div>
                 </a>
-                <a href="{{ pathto('administration/deployment/install') }}" class="o_quick_link">
+                <a href="{{ pathto('administration/eyssen_cloud') }}" class="o_quick_link">
+                    <div class="o_ql_icon">&#9729;</div>
+                    <div>
+                        <div class="o_ql_text">{{ _("eYssen Cloud") }}</div>
+                        <div class="o_ql_desc">{{ _("Shared and private hosting") }}</div>
+                    </div>
+                </a>
+                <a href="{{ pathto('administration/on_premise') }}" class="o_quick_link">
                     <div class="o_ql_icon">&#128640;</div>
                     <div>
                         <div class="o_ql_text">{{ _("Installation") }}</div>
-                        <div class="o_ql_desc">{{ _("Deploy on-premise or cloud") }}</div>
+                        <div class="o_ql_desc">{{ _("Run it on your own server") }}</div>
                     </div>
                 </a>
-                <a href="{{ pathto('developer/reference/external_api') }}" class="o_quick_link">
-                    <div class="o_ql_icon">&#128736;</div>
+                <a href="{{ pathto('administration/on_premise/update') }}" class="o_quick_link">
+                    <div class="o_ql_icon">&#128260;</div>
                     <div>
-                        <div class="o_ql_text">{{ _("External API") }}</div>
-                        <div class="o_ql_desc">{{ _("REST & XML-RPC reference") }}</div>
-                    </div>
-                </a>
-                <a href="{{ pathto('developer/tutorials') }}" class="o_quick_link">
-                    <div class="o_ql_icon">&#127891;</div>
-                    <div>
-                        <div class="o_ql_text">{{ _("Tutorials") }}</div>
-                        <div class="o_ql_desc">{{ _("Learn step-by-step") }}</div>
+                        <div class="o_ql_text">{{ _("Bugfix Updates") }}</div>
+                        <div class="o_ql_desc">{{ _("Keep your server up to date") }}</div>
                     </div>
                 </a>
             </div>
@@ -66,39 +66,11 @@
                         <div class="o_doc_card_icon o_icon_admin">&#9881;</div>
                         <h3>{{ _("Install & Maintain") }}</h3>
                     </div>
-                    <p>{{ _("Deploy, configure, and upgrade your instance. On-premise, Docker, and cloud options covered.") }}</p>
+                    <p>{{ _("Deploy, configure, and update your instance. On-premise, Docker, and cloud options covered.") }}</p>
                     <div class="o_doc_card_tags">
                         <span class="o_doc_tag">{{ _("Installing") }}</span>
-                        <span class="o_doc_tag">{{ _("Upgrading") }}</span>
                         <span class="o_doc_tag">{{ _("Bugfix Updates") }}</span>
-                        <span class="o_doc_tag">{{ _("Cloud Platform") }}</span>
-                    </div>
-                </a>
-
-                <a href="{{ pathto('developer') }}" class="o_doc_card">
-                    <div class="o_doc_card_header">
-                        <div class="o_doc_card_icon o_icon_dev">&#128187;</div>
-                        <h3>{{ _("Developer") }}</h3>
-                    </div>
-                    <p>{{ _("Build modules, extend functionality, and integrate with external systems. Full framework reference.") }}</p>
-                    <div class="o_doc_card_tags">
-                        <span class="o_doc_tag">{{ _("Tutorials") }}</span>
-                        <span class="o_doc_tag">{{ _("How-to Guides") }}</span>
-                        <span class="o_doc_tag">{{ _("Reference") }}</span>
-                        <span class="o_doc_tag">{{ _("External API") }}</span>
-                    </div>
-                </a>
-
-                <a href="{{ pathto('contributing') }}" class="o_doc_card">
-                    <div class="o_doc_card_header">
-                        <div class="o_doc_card_icon o_icon_contrib">&#129309;</div>
-                        <h3>{{ _("Contributing") }}</h3>
-                    </div>
-                    <p>{{ _("Help improve the platform. Follow coding guidelines, documentation standards, and workflows.") }}</p>
-                    <div class="o_doc_card_tags">
-                        <span class="o_doc_tag">{{ _("Coding Guidelines") }}</span>
-                        <span class="o_doc_tag">{{ _("Documentation") }}</span>
-                        <span class="o_doc_tag">{{ _("Content Guidelines") }}</span>
+                        <span class="o_doc_tag">{{ _("eYssen Cloud") }}</span>
                     </div>
                 </a>
             </div>

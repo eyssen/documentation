@@ -117,7 +117,7 @@ structure of a filter rule:
    are nested within another field. These fields have a :icon:`fa-caret-right` :guilabel:`(submenu)`
    icon beside them, which can be selected to reveal the nested fields.
 #. The second inline field is the conditional *operator* used to compare the field name to the
-   value. The :ref:`available conditional operators <reference/orm/domains>` are specific to the
+   value. The `available conditional operators <https://www.odoo.com/documentation/18.0/developer/reference/backend/orm.html#reference-orm-domains>`_ are specific to the
    field's data type.
 #. The third inline field is the variable *value* of the field name. The value input may appear as a
    drop-down menu, a text input, a number input, a date/time input, a boolean selector, or it may be

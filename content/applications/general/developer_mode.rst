@@ -13,9 +13,9 @@ The developer mode, also known as debug mode, unlocks access to advanced :ref:`t
    your actions.
 
 .. note::
-   The developer mode is also available with :ref:`assets <frontend/framework/assets_debug_mode>`,
-   which are used to debug JavaScript code, and with :ref:`tests assets
-   <frontend/framework/tests_debug_mode>`, which are used to run test tours.
+   The developer mode is also available with `assets <https://www.odoo.com/documentation/18.0/developer/reference/frontend/framework_overview.html#frontend-framework-assets-debug-mode>`_,
+   which are used to debug JavaScript code, and with `tests assets
+   <https://www.odoo.com/documentation/18.0/developer/reference/frontend/framework_overview.html#frontend-framework-tests-debug-mode>`_, which are used to run test tours.
 
 .. _developer-mode/activation:
 

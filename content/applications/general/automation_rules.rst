@@ -483,7 +483,7 @@ using the following variables:
    The available variables are described both in the :guilabel:`Code` and :guilabel:`Help` tabs.
 
 .. seealso::
-   :doc:`Odoo's ORM capabilities </developer/reference/backend/orm>`
+   `Odoo's ORM capabilities <https://www.odoo.com/documentation/18.0/developer/reference/backend/orm.html>`_
 
 .. _general/automation-rules/action-webhook:
 

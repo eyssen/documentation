@@ -7,117 +7,56 @@ Hosting
 Change hosting solution
 =======================
 
-The instructions to change the hosting type of a database depend on the current solution used and to
-which solution the database should be moved.
+A database can be moved between the :doc:`shared <eyssen_cloud/shared>` and :doc:`private
+<eyssen_cloud/private>` hosting of eYssen Cloud, and between eYssen Cloud and an :doc:`on-premise
+<on_premise>` server. The database is not available during the move, so choose a time when nobody is
+working.
 
-Transferring an on-premise database
-===================================
-
-To Odoo Online
---------------
-
-.. important::
-   - Odoo Online is *not* compatible with **non-standard apps**.
-   - The database's current version must be :doc:`supported <supported_versions>`.
-
-#. Create a :ref:`duplicate of the database <on-premise/duplicate>`.
-#. In this duplicate, uninstall all **non-standard apps**.
-#. Use the database manager to grab a *dump with filestore*.
-#. `Create a support ticket <https://www.odoo.com/help-form>`_ including the following:
-
-   - your **subscription number**,
-   - the **URL** you want to use for the database (e.g., `company.odoo.com`), and
-   - the **dump** as an attachment or as a link to the file (required for 60 MB+ files).
-
-#. Odoo then makes sure the database is compatible before putting it online. In case of technical
-   issues during the process, Odoo might contact you.
-
-.. note::
-   If you have time constraints, `create a support ticket <https://www.odoo.com/help-form>`_ as soon
-   as possible to schedule the transfer.
-
-To Odoo.sh
-----------
-
-Follow the instructions found in :ref:`the Import a database section <odoo-sh/create/import>` of the
-Odoo.sh *Create a project* documentation.
-
-Transferring an Odoo Online database
-====================================
+From on-premise to eYssen Cloud
+===============================
 
 .. important::
-   Odoo Online's :ref:`intermediary versions <supported_versions>` are not supported by Odoo.sh or
-   on-premise. Therefore, if the database to transfer is running an intermediary version, it must be
-   upgraded first to the next :ref:`major version <supported_versions>`, waiting for its release if
-   necessary.
+   - Shared hosting is *not* compatible with **custom modules**, i.e., modules that are not part of
+     the eYssen code. Uninstall them first, or choose private hosting.
+   - The database must run Odoo 18.0. A database with an earlier version must be upgraded
+     first.
 
-   .. example::
-      Transferring an online database running on Odoo 16.3 would require first upgrading it to Odoo
-      17.0.
+#. For shared hosting, create a :ref:`duplicate of the database <on-premise/duplicate>` and
+   uninstall all custom modules in the duplicate.
+#. Use the database manager to create a backup in the *zip* format, which includes the filestore.
+#. `Contact eYssen <https://www.eyssen.com/contactus>`_ to agree on the type of hosting, the address
+   of the instance, the date of the move, and how to send the backup.
+#. For private hosting, copy the custom modules to the instance. See
+   :doc:`eyssen_cloud/private/private_code`.
 
-   .. tip::
-      Click the :icon:`fa-gear` (:guilabel:`gear`) button next to the database name on the `Odoo
-      Online database manager <https://www.odoo.com/my/databases/>`_ to display its version number.
+.. warning::
+   A backup contains all the data of the company. Do not send it by email.
 
-   .. warning::
-      If there is an active Odoo subscription linked to the database being migrated, reach out to
-      the Customer Service Manager or `contact Odoo support <https://www.odoo.com/help>`_ to
-      complete the subscription transfer.
+From shared to private hosting
+==============================
 
-To on-premise
--------------
+`Contact eYssen <https://www.eyssen.com/contactus>`_. The database, the files, and the users are
+kept. After the move, you can add custom modules and use VS Code.
 
-#. Download a database backup by signing in to `the Odoo Online database manager
-   <https://www.odoo.com/my/databases/>`_, clicking the :icon:`fa-gear` (:guilabel:`gear`) button
-   next to the database name, then selecting :icon:`fa-cloud-download` :guilabel:`Download`. If the
-   download fails due to the file being too large, `contact Odoo support
-   <https://www.odoo.com/help>`_.
-#. Restore the database from the database manager on your local server using the backup.
+From private to shared hosting
+==============================
 
-To Odoo.sh
-----------
+The move is possible if:
 
-#. Download a database backup by signing in to `the Odoo Online database manager
-   <https://www.odoo.com/my/databases/>`_, clicking the :icon:`fa-gear` (:guilabel:`gear`) button
-   next to the database name, then selecting :icon:`fa-cloud-download` :guilabel:`Download`. If the
-   download fails due to the file being too large, `contact Odoo support
-   <https://www.odoo.com/help>`_.
-#. Follow the instructions found in :ref:`the Import a database section <odoo-sh/create/import>` of
-   the Odoo.sh *Create a project* documentation.
+- there are no modules in the private code, and none of the installed modules come from it;
+- no module was imported from a ZIP file; and
+- the eYssen code of the instance is not newer than that of the shared servers.
 
-Transferring an Odoo.sh database
-================================
+Uninstall the custom modules and remove them from :file:`~/code/user`, then `contact eYssen
+<https://www.eyssen.com/contactus>`_.
 
-To Odoo Online
---------------
+From eYssen Cloud to on-premise
+===============================
 
-.. important::
-   Odoo Online is *not* compatible with **non-standard apps**.
-
-#. Uninstall all **non-standard apps** in a staging build before doing it in the production build.
-#. `Create a support ticket <https://www.odoo.com/help-form>`_ including the following:
-
-   - your **subscription number**,
-   - the **URL** you want to use for the database (e.g., `company.odoo.com`),
-   - which **branch** should be migrated,
-   - in which **region** you want the database to be hosted (Americas, Europe, or Asia),
-   - which user(s) will be the **administrator(s)**, and
-   - **when** (and in which timezone) you want the database to be up and running.
-
-#. Odoo then makes sure the database is compatible before putting it online. In case of technical
-   issues during the process, Odoo might contact you.
-
-.. note::
-   - If you have time constraints, `create a support ticket <https://www.odoo.com/help-form>`_ as
-     soon as possible to schedule the transfer.
-   - Select the **region** closest to most of your users to reduce latency.
-   - Future **administrator(s)** must have an Odoo.com account.
-   - The **date and time** you want the database to be up and running are helpful to organize the
-     switch from the Odoo.sh server to the Odoo Online servers.
-   - Databases are **not reachable** during their migration.
-
-To on-premise
--------------
-
-#. Download a :ref:`backup of your Odoo.sh production database <odoo-sh/branches/tabs/backups>`.
-#. Restore the database from the database manager on your local server using the backup.
+#. `Contact eYssen <https://www.eyssen.com/contactus>`_ and request a full backup of the database.
+   It is a standard Odoo backup that contains the database and the filestore.
+#. For private hosting, download the content of :file:`~/code/user` in VS Code, or push it to your
+   own repository.
+#. Install the eYssen code and the custom modules on the server. It must be at least as recent as
+   the version used on eYssen Cloud.
+#. Restore the backup from the database manager of the server.

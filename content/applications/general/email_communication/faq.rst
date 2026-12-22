@@ -293,8 +293,8 @@ incoming mail servers, mail gateway errors, and repeated sending attempts appear
 logs are available to the system administrator or the hosting provider.
 
 .. seealso::
-   For more information on accessing logs via the command line, refer to the :ref:`developer
-   logging documentation <reference/cmdline/server/logging>`.
+   For more information on accessing logs via the command line, refer to the `developer
+   logging documentation <https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-server-logging>`_.
 
 .. _email-issues-support:
 

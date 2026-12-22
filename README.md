@@ -97,7 +97,6 @@ If found in these locations, the build process will incorporate Python docstring
 * Make sure your virtual environment is active and dependencies are installed.
 * If you have made changes to the file structure, try running `make clean` before building.
 * If language or version switchers point to a missing file, check that you have built the documentation for all necessary languages and versions.
-* The "Developer" documentation is only available in English.
 
 ---
 
@@ -105,4 +104,4 @@ If found in these locations, the build process will incorporate Python docstring
 
 Currently, this documentation is maintained according to **eYssen**'s own requirements. Any suggestions or content-related questions can be raised using the **[GitHub issue tracker](https://github.com/eyssen/documentation/issues)**.
 
-If you wish to contribute to the content of the original Odoo documentation, please follow the [Introduction Guide](https://doc.eyssen.com/contributing/documentation.html) and use Odoo's official channels.
+If you wish to contribute to the content of the original Odoo documentation, please follow the [Introduction Guide](https://www.odoo.com/documentation/18.0/contributing/documentation.html) and use Odoo's official channels.

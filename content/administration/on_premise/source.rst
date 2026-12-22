@@ -9,8 +9,9 @@ Using the Odoo source can be more convenient for module developers as it is more
 than using packaged installers.
 
 It makes starting and stopping Odoo more flexible and explicit than the services set up by the
-packaged installers. Also, it allows overriding settings using :ref:`command-line parameters
-<reference/cmdline>` without needing to edit a configuration file.
+packaged installers. Also, it allows overriding settings using `command-line parameters
+<https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline>`_ without
+needing to edit a configuration file.
 
 Finally, it provides greater control over the system's setup and allows to more easily keep (and
 run) multiple versions of Odoo side-by-side.
@@ -44,8 +45,9 @@ Git
    basic knowledge of Git commands to proceed.
 
 To clone a Git repository, choose between cloning with HTTPS or SSH. In most cases, the best option
-is HTTPS. However, choose SSH to contribute to Odoo source code or when following the :doc:`Getting
-Started developer tutorial </developer/tutorials/server_framework_101>`.
+is HTTPS. However, choose SSH to contribute to Odoo source code or when following the `Getting
+Started developer tutorial
+<https://www.odoo.com/documentation/18.0/developer/tutorials/server_framework_101.html>`_.
 
 .. tabs::
 
@@ -430,8 +432,10 @@ Running Odoo
 Once all dependencies are set up, Odoo can be launched by running `odoo-bin`, the command-line
 interface of the server. It is located at the root of the Odoo Community directory.
 
-To configure the server, either specify :ref:`command-line arguments <reference/cmdline/server>` or
-a :ref:`configuration file <reference/cmdline/config>`.
+To configure the server, either specify `command-line arguments
+<https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-server>`_ or
+a `configuration file
+<https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-config>`_.
 
 .. tip::
    For the Enterprise edition, add the path to the `enterprise` add-ons to the `addons-path`
@@ -484,8 +488,9 @@ account: use `admin` as the email and, again, `admin` as the password.
 
 .. tip::
    - From there, create and manage new :doc:`users <../../applications/general/users>`.
-   - The user account used to log into Odoo's web interface differs from the :option:`--db_user
-     <odoo-bin -r>` CLI argument.
+   - The user account used to log into Odoo's web interface differs from the ``--db_user`` CLI
+     argument.
 
 .. seealso::
-   :doc:`The list of CLI arguments for odoo-bin </developer/reference/cli>`
+   `The list of CLI arguments for odoo-bin
+   <https://www.odoo.com/documentation/18.0/developer/reference/cli.html>`_

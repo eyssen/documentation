@@ -4,20 +4,20 @@
 Recruitment
 ===========
 
-Odoo keeps all job applicants organized with a preconfigured series of steps and stages that each
+eYssen keeps all job applicants organized with a preconfigured series of steps and stages that each
 applicant goes through. Each stage has a specific steps that should be performed. These range from
 scheduling a phone call, conducting an interview, or sending a job offer, for example. This process
 is referred to as the *applicant flow.*
 
-When an applicant applies for a job position, an *applicant card* is automatically created in Odoo's
-**Recruitment** app for that specific job position. As the applicant progresses through the
+When an applicant applies for a job position, an *applicant card* is automatically created in
+eYssen's **Recruitment** app for that specific job position. As the applicant progresses through the
 recruitment pipeline, the recruitment team moves their card from one stage to the next.
 
 :ref:`Stages can be configured <recruitment/modify-stages>` so that an email is automatically sent
 out using a set, preconfigured template as soon as an applicant's card enters a stage. These
 automated emails are defined on each stage in the applicant flow.
 
-The flow described in this document is Odoo's default configuration, but it can be customized to
+The flow described in this document is eYssen's default configuration, but it can be customized to
 suit any recruitment process.
 
 .. note::
@@ -30,7 +30,7 @@ suit any recruitment process.
 Settings
 ========
 
-Before creating a job position in Odoo, configure the necessary settings for the **Recruitment**
+Before creating a job position in eYssen, configure the necessary settings for the **Recruitment**
 app. To view and edit the settings, navigate to :menuselection:`Recruitment app --> Configuration
 --> Settings`. After any changes are made, click the :guilabel:`Save` button in the top-left corner
 to save all the changes.
@@ -44,7 +44,7 @@ during the recruitment process.
 Send interview survey
 ~~~~~~~~~~~~~~~~~~~~~
 
-Odoo is capable of having a survey sent to an applicant to gather more information about them.
+eYssen is capable of having a survey sent to an applicant to gather more information about them.
 Surveys can be thought of as exams, or questionnaires, and can be customized in various ways to
 provide the recruitment team with valuable insights into the applicant
 
@@ -141,7 +141,7 @@ navigate to the Kanban view for all the applicants for that particular job posit
    :notes: English UI, light theme, 1440px width. Crop to the card.
 
 Inside the job application, the Kanban stages appear, with all the applicants populated in their
-respective columns, indicating what stage they are currently in. In Odoo, six default stages are
+respective columns, indicating what stage they are currently in. In eYssen, six default stages are
 configured:
 
 - :ref:`New <recruitment/new>`
@@ -277,8 +277,8 @@ this column?` Click :guilabel:`Delete` to delete the column.
 Email templates
 ===============
 
-To communicate with the applicant, Odoo has several preconfigured email templates that can be used.
-The preconfigured email templates and when to use them are as follows:
+To communicate with the applicant, eYssen has several preconfigured email templates that can be
+used. The preconfigured email templates and when to use them are as follows:
 
 - :guilabel:`Recruitment: Application Acknowledgement`: this template is used to let the applicant
   know that their application was received. This email is automatically sent out once the applicant
@@ -324,7 +324,7 @@ body may change.
 
 .. note::
    Only the email templates that are configured for the model load. Other email templates come
-   preconfigured in Odoo, but if they are not configured for the recruitment application, they do
+   preconfigured in eYssen, but if they are not configured for the recruitment application, they do
    not appear in the list of available templates.
 
 If any attachments need to be added, click the :icon:`fa-paperclip` :guilabel:`(paperclip)` button

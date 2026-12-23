@@ -222,4 +222,4 @@ Being clear about the boundary is part of being trustworthy about what is inside
 .. seealso::
    - :doc:`multi_rater` — how the anonymity threshold works and what it refuses to do
    - :doc:`conducting_a_review` — sign-off, unlocking, and what each one records
-   - :doc:`../../general/users/access_rights` — the Odoo access rights every rule above sits on
+   - :doc:`../../general/users/access_rights` — the access rights every rule above sits on

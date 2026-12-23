@@ -207,6 +207,6 @@ the message immediately.
    :notes: English UI, light theme, 1440px width.
 
 .. note::
-   Sending text messages is **not** a default capability with Odoo. To send text messages, credits
+   Sending text messages is **not** a default capability with eYssen. To send text messages, credits
    are required, which need to be purchased. For more information on IAP credits and plans, refer to
    the :doc:`../../essentials/in_app_purchase` documentation.

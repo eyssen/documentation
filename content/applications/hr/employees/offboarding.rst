@@ -162,7 +162,7 @@ The right-side of the :guilabel:`Launch Plan` pop-up window displays all the ste
 plan, grouped by what was selected in the :guilabel:`Assignment` fields for the various plan steps.
 
 Once the :guilabel:`Plan` and :guilabel:`Plan Date` fields are configured, click the
-:guilabel:`Schedule` button, and Odoo schedules everything in the plan, according to their
+:guilabel:`Schedule` button, and eYssen schedules everything in the plan, according to their
 respective due dates. All scheduled activities appear in the chatter of the employee profile.
 
 .. _employees/archive:
@@ -170,7 +170,7 @@ respective due dates. All scheduled activities appear in the chatter of the empl
 Archive an employee
 ===================
 
-In Odoo, when an employee leaves the company they must be *archived*. This step should be done
+In eYssen, when an employee leaves the company they must be *archived*. This step should be done
 *after* the employee has been fully offboarded. To archive an employee, first navigate to the
 :menuselection:`Employees app`. From here, locate the employee who is leaving the company, and click
 on their employee card.

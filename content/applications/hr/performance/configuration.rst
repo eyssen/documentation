@@ -314,7 +314,7 @@ Reminder templates
 ==================
 
 :menuselection:`Performance --> Configuration --> Reminder Templates` lists the mail templates
-written on the review. They are ordinary Odoo mail templates, so you can reword them in your
+written on the review. They are ordinary mail templates, so you can reword them in your
 own voice and your own language. Five are shipped:
 
 - *Review: Opened*

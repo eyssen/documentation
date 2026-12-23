@@ -50,7 +50,7 @@ General information
   open-ended contract.
 - :guilabel:`Working Schedule`: the :doc:`working schedule <working_schedules>` the employee is
   expected to follow. Leaving the field empty makes the employee fully flexible, with no expected
-  hours. If the selected schedule differs from the one on the employee's work information, Odoo
+  hours. If the selected schedule differs from the one on the employee's work information, eYssen
   displays a warning next to the field.
 - :guilabel:`Salary Structure Type`: the salary structure type the contract belongs to, for example
   :guilabel:`Employee` or :guilabel:`Worker`. Structure types group contracts that share the same
@@ -106,7 +106,7 @@ of the form:
 - :guilabel:`Cancelled`: the contract never took effect.
 
 .. tip::
-   Odoo notifies the :guilabel:`HR Responsible` before a contract expires and before an employee's
+   eYssen notifies the :guilabel:`HR Responsible` before a contract expires and before an employee's
    work permit expires. The notice periods are set per company in :menuselection:`Settings -->
    Employees`.
 

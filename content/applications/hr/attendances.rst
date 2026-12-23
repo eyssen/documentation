@@ -4,12 +4,12 @@
 Attendances
 ===========
 
-Odoo's **Attendances** application functions as a time clock. Employees are able to check in and out
-of work using a :ref:`dedicated device in kiosk mode <attendances/kiosk-mode-entry>`, while users
-are also able to check in and out of work :ref:`directly from the database <attendances/check-in>`.
-Managers can see who is available at any given time, create reports to see everyone's hours, and
-gain insights on which employees are working overtime, or checking out of work earlier than
-expected.
+eYssen's **Attendances** application functions as a time clock. Employees are able to check in and
+out of work using a :ref:`dedicated device in kiosk mode <attendances/kiosk-mode-entry>`, while
+users are also able to check in and out of work :ref:`directly from the database
+<attendances/check-in>`. Managers can see who is available at any given time, create reports to see
+everyone's hours, and gain insights on which employees are working overtime, or checking out of work
+earlier than expected.
 
 .. _attendances/access-rights:
 
@@ -84,7 +84,7 @@ Modes
 -----
 
 - :guilabel:`Attendances from Backend` :icon:`fa-building-o`: activate this feature to allow users
-  to check in and out directly from the Odoo database. If this is not activated, users must use a
+  to check in and out directly from the eYssen database. If this is not activated, users must use a
   kiosk to check in and out of work.
 - :guilabel:`Automatic Check-Out` :icon:`fa-building-o`: activate this feature to automatically
   check out employees according to their working schedule, after a buffer of time has passed.
@@ -242,10 +242,10 @@ Insightful groupings
 Attendance log details
 ======================
 
-Odoo records both the time and location for every check-in and check-out, with fields varying by the
-method used. These detailed attendance logs can confirm where an employee was on any given work day.
-This can be useful for companies with hybrid working schedules, who may need to perform audits to
-ensure proper compliance.
+eYssen records both the time and location for every check-in and check-out, with fields varying by
+the method used. These detailed attendance logs can confirm where an employee was on any given work
+day. This can be useful for companies with hybrid working schedules, who may need to perform audits
+to ensure proper compliance.
 
 The detailed attendance log contains the following information:
 

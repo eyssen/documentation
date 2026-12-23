@@ -2,8 +2,8 @@
 Competencies
 ============
 
-The **Review Competencies** module puts a competency framework over Odoo's skills. It answers
-three questions a rating on its own cannot: *what does this job need*, *what does level 3
+The **Review Competencies** module puts a competency framework over the skills of the employees. It
+answers three questions a rating on its own cannot: *what does this job need*, *what does level 3
 actually mean here*, and *where is the difference*.
 
 It adds a :guilabel:`Competencies` page to the review, and two configuration lists under

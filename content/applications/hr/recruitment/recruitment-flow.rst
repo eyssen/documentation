@@ -2,13 +2,13 @@
 Recruitment flow
 ================
 
-When a prospective employee applies for a job in Odoo, there is a preconfigured process from the
+When a prospective employee applies for a job in eYssen, there is a preconfigured process from the
 :ref:`initial inquiry <recruitment/new>` to the :ref:`creating of a new employee
 <recruitment/new-employee>` once hired. The following outlines the default recruitment process for
-Odoo's **Recruitment** application.
+eYssen's **Recruitment** application.
 
 .. important::
-   The following is based on Odoo's default recruitment pipeline. Be advised that if
+   The following is based on eYssen's default recruitment pipeline. Be advised that if
    :ref:`modifications are made <recruitment/customize-stages>` to the pipeline, the process
    differs.
 
@@ -57,7 +57,7 @@ information. These interviews are custom-made, and can be formatted in a variety
 The **Surveys** application is required to send interviews to an applicant, so it **must** be
 installed.
 
-Odoo uses the term *interview*, but these can be thought of as questionnaires, surveys, tests,
+eYssen uses the term *interview*, but these can be thought of as questionnaires, surveys, tests,
 certifications, etc. Custom interviews can be formatted to suit each individual job position's
 needs. For more information on creating and editing interviews, refer to the
 :doc:`../../hr/recruitment/new_job` documentation.
@@ -88,7 +88,7 @@ appears, with the :guilabel:`Recipients`, :guilabel:`Subject`, and email body po
    Once the applicant's information is saved, the :guilabel:`Edit: (Applicant's Name)` pop-up window
    closes, and the :guilabel:`Send an interview` pop-up window remains.
 
-Sometimes, preconfigured email templates in Odoo use dynamic placeholders, which are automatically
+Sometimes, preconfigured email templates in eYssen use dynamic placeholders, which are automatically
 filled with specific data when the email is sent. For example, if a placeholder for the applicant's
 name is used, it is replaced with the actual name of the applicant in the email. For more detailed
 information on email templates, refer to the :doc:`../../general/companies/email_template`

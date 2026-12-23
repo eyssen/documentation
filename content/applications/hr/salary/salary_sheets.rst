@@ -87,7 +87,7 @@ the current period.
 .. note::
    Time off entered or changed after a month is closed does **not** change that month's sheet. The
    change has to be handled with a correction sheet, which is what keeps the reported figures and
-   the Odoo figures in agreement.
+   the eYssen figures in agreement.
 
 .. seealso::
    - :doc:`salary_periods`

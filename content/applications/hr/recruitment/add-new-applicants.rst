@@ -172,7 +172,7 @@ This section houses the details regarding the way the applicant applied for the 
 information allows for reporting on the channels with the highest applicant generation.
 
 - :guilabel:`Source`: Using the drop-down menu, select where the applicant learned about the job
-  position. The following options come preconfigured in Odoo: :guilabel:`Search engine`,
+  position. The following options come preconfigured in eYssen: :guilabel:`Search engine`,
   :guilabel:`Lead Recall`, :guilabel:`Newsletter`, :guilabel:`Facebook`, :guilabel:`X`,
   :guilabel:`LinkedIn`, :guilabel:`Monster`, :guilabel:`Glassdoor`, and :guilabel:`Craigslist`. To
   add a new :guilabel:`Source`, type in the source, then click :guilabel:`Create "(new source)"`.
@@ -214,7 +214,7 @@ Applications --> Candidates`. A candidate record holds the contact details, the
 :guilabel:`Applications` smart button opens every application the candidate ever made.
 
 .. tip::
-   Odoo warns on an applicant form when the email address or the phone number matches another
+   eYssen warns on an applicant form when the email address or the phone number matches another
    candidate, which is how duplicate applications are caught before two recruiters work the same
    person in parallel.
 

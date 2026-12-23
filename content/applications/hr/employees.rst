@@ -4,7 +4,7 @@
 Employees
 =========
 
-Odoo **Employees** centralizes :doc:`personnel files <employees/new_employee>`, employment
+eYssen **Employees** centralizes :doc:`personnel files <employees/new_employee>`, employment
 :doc:`contracts <employees/contracts>`, and :doc:`departmental hierarchies <employees/departments>` in
 one system. Properly configuring its settings ensures the dashboard shows each employee's real-time
 attendance and work location—data that drives payroll accuracy, capacity planning, and compliance
@@ -68,7 +68,7 @@ Employees
   - :guilabel:`Based on attendances`: marked available when :ref:`checked into <attendances/check-in>`
     the **Attendances** app.
   - :guilabel:`Based on user status in system`: marked available when the :doc:`employee logs in to
-    Odoo <attendances/check_in_check_out>`.
+    eYssen <attendances/check_in_check_out>`.
 
 - :guilabel:`Advanced Presence Control`: when enabled, presence status can be calculated from
   operational signals rather than check-ins or logins:

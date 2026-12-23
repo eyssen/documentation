@@ -2,7 +2,7 @@
 Adding vehicles
 ===============
 
-Odoo's **Fleet** app manages all vehicles, and the accompanying documentation that comes with
+eYssen's **Fleet** app manages all vehicles, and the accompanying documentation that comes with
 vehicle maintenance and driver records.
 
 Upon opening the :menuselection:`Fleet` application, all vehicles are organized within the

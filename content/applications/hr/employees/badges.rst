@@ -2,8 +2,8 @@
 Badges
 ======
 
-In Odoo, employees can earn badges, either automatically through :doc:`challenges created in the CRM
-app <../../sales/crm/optimize/gamification>`, through **eLearning** courses, or manually, as
+In eYssen, employees can earn badges, either automatically through :doc:`challenges created in the
+CRM app <../../sales/crm/optimize/gamification>`, through **eLearning** courses, or manually, as
 managers decide to award them.
 
 Badges are a way to gamify the work day, can be created for any reason, and can be granted to any

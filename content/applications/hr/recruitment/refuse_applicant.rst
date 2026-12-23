@@ -28,7 +28,7 @@ refusal reason email templates to the applicant.
 Clicking :guilabel:`Refuse` on an applicant's form makes the :guilabel:`Refuse Reason` pop-up window
 appear.
 
-The default refuse reasons in Odoo, and their corresponding email templates, are:
+The default refuse reasons in eYssen, and their corresponding email templates, are:
 
 .. list-table::
    :header-rows: 1
@@ -78,13 +78,13 @@ an email :guilabel:`Subject` in the corresponding fields.
 
 Enter the desired email content in the :guilabel:`Content` tab. Proceed to make any other
 modifications to the template in the :guilabel:`Email Configuration` and :guilabel:`Settings` tabs,
-then click :guilabel:`Save & Close` to save the template. Upon clicking that, Odoo returns to the
+then click :guilabel:`Save & Close` to save the template. Upon clicking that, eYssen returns to the
 :guilabel:`Refuse Reasons` list.
 
 The new template appears in the new refuse reason :guilabel:`Email Template` field.
 
 .. note::
-   Pre-configured recruitment refusal email templates in Odoo use dynamic placeholders, which are
+   Pre-configured recruitment refusal email templates in eYssen use dynamic placeholders, which are
    personalized placeholders that populate data from the applicant's record in the email body.
 
    For example, if the applicant's name is a used in a dynamic placeholder, the applicant's name

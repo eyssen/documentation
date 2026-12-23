@@ -6,7 +6,7 @@ When jobs require specific knowledge, it is necessary to track employee certific
 necessary knowledge and certifications are in place.
 
 When jobs require specific knowledge, track employee certifications (e.g., classes, tests, seminars)
-to verify required skills. Odoo accepts any certification type without restriction.
+to verify required skills. eYssen accepts any certification type without restriction.
 
 .. important::
    To add certifications to an employee profile, and to access the *Employee Certifications* report,

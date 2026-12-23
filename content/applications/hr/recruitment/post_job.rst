@@ -43,12 +43,12 @@ When a job position is also advertised on a job board such as LinkedIn or Indeed
 usually lets the visitor apply directly from its own page and forwards the application by email,
 from a fixed address such as `jobs-listings@linkedin.com`.
 
-Odoo reads those emails with a regular expression (*regex*) rule — an instruction that matches text
-in the email — and creates the applicant record from what it captures.
+eYssen reads those emails with a regular expression (*regex*) rule — an instruction that matches
+text in the email — and creates the applicant record from what it captures.
 
 .. example::
    The regex rule for :guilabel:`LinkedIn` (emails received from `jobs-listings@linkedin.com`) is
-   :guilabel:`New application:.*from (.*)`. It tells Odoo to capture everything after the word
+   :guilabel:`New application:.*from (.*)`. It tells eYssen to capture everything after the word
    `from`.
 
    An email with the subject `New application: Job ID 123 from John Doe` captures `John Doe` and

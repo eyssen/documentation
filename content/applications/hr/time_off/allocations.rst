@@ -72,8 +72,8 @@ information:
 Accrual start date behavior
 ---------------------------
 
-If the :guilabel:`Start Date` is in the middle of an accrual period, Odoo adjusts it to the start or
-end of that period based on the *Accrued Gain Time* entered on the :ref:`accrual plan
+If the :guilabel:`Start Date` is in the middle of an accrual period, eYssen adjusts it to the start
+or end of that period based on the *Accrued Gain Time* entered on the :ref:`accrual plan
 <time_off/accrual-plans>`.
 
 .. example::

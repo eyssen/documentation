@@ -4,7 +4,7 @@
 Lunch
 =====
 
-The **Lunch** application in Odoo allows users to conveniently order food and pay for their meal
+The **Lunch** application in eYssen allows users to conveniently order food and pay for their meal
 directly from the database.
 
 Before employees can use the **Lunch** application, there are a number of configurations that need
@@ -65,7 +65,7 @@ Configure the following:
 Locations
 =========
 
-By default, Odoo creates an `HQ Office` location when the **Lunch** application is installed. If a
+By default, eYssen creates an `HQ Office` location when the **Lunch** application is installed. If a
 company has more than one location, they must be configured.
 
 To add a location, navigate to :menuselection:`Lunch app --> Configuration --> Locations`. The

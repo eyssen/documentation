@@ -45,8 +45,8 @@ msgid "Attendances"
 msgstr "Asistencias"
 
 #: ../../content/applications/hr/attendances.rst:7
-msgid "Odoo's **Attendances** application functions as a time clock. Employees are able to check in and out of work using a :ref:`dedicated device in kiosk mode <attendances/kiosk-mode-entry>`, while users are also able to check in and out of work :ref:`directly from the database <attendances/check-in>`. Managers can see who is available at any given time, create reports to see everyone's hours, and gain insights on which employees are working overtime, or checking out of work earlier than expected."
-msgstr "La aplicación **Asistencias** de Odoo funciona como un reloj de fichar. Los empleados pueden registrar la entrada y la salida del trabajo mediante un :ref:`dispositivo dedicado en modo quiosco <attendances/kiosk-mode-entry>`, mientras que los usuarios también pueden registrar la entrada y la salida del trabajo :ref:`directamente desde la base de datos <attendances/check-in>`. Los gerentes pueden ver quién está disponible en cualquier momento, crear informes para ver las horas de todos, y obtener información sobre qué empleados trabajan horas extra o registran su salida antes de lo esperado."
+msgid "eYssen's **Attendances** application functions as a time clock. Employees are able to check in and out of work using a :ref:`dedicated device in kiosk mode <attendances/kiosk-mode-entry>`, while users are also able to check in and out of work :ref:`directly from the database <attendances/check-in>`. Managers can see who is available at any given time, create reports to see everyone's hours, and gain insights on which employees are working overtime, or checking out of work earlier than expected."
+msgstr "La aplicación **Asistencias** de eYssen funciona como un reloj de fichar. Los empleados pueden registrar la entrada y la salida del trabajo mediante un :ref:`dispositivo dedicado en modo quiosco <attendances/kiosk-mode-entry>`, mientras que los usuarios también pueden registrar la entrada y la salida del trabajo :ref:`directamente desde la base de datos <attendances/check-in>`. Los gerentes pueden ver quién está disponible en cualquier momento, crear informes para ver las horas de todos, y obtener información sobre qué empleados trabajan horas extra o registran su salida antes de lo esperado."
 
 #: ../../content/applications/hr/attendances.rst:17
 #: ../../content/applications/hr/salary.rst:64
@@ -119,8 +119,8 @@ msgid "Modes"
 msgstr "Modos"
 
 #: ../../content/applications/hr/attendances.rst:86
-msgid ":guilabel:`Attendances from Backend` :icon:`fa-building-o`: activate this feature to allow users to check in and out directly from the Odoo database. If this is not activated, users must use a kiosk to check in and out of work."
-msgstr ":guilabel:`Asistencias desde el backend` :icon:`fa-building-o`: active esta función para permitir que los usuarios registren su entrada y salida directamente desde la base de datos de Odoo. Si no está activada, los usuarios deben usar un quiosco para registrar su entrada y salida del trabajo."
+msgid ":guilabel:`Attendances from Backend` :icon:`fa-building-o`: activate this feature to allow users to check in and out directly from the eYssen database. If this is not activated, users must use a kiosk to check in and out of work."
+msgstr ":guilabel:`Asistencias desde el backend` :icon:`fa-building-o`: active esta función para permitir que los usuarios registren su entrada y salida directamente desde la base de datos de eYssen. Si no está activada, los usuarios deben usar un quiosco para registrar su entrada y salida del trabajo."
 
 #: ../../content/applications/hr/attendances.rst:89
 msgid ":guilabel:`Automatic Check-Out` :icon:`fa-building-o`: activate this feature to automatically check out employees according to their working schedule, after a buffer of time has passed."
@@ -332,8 +332,8 @@ msgid "Attendance log details"
 msgstr "Detalles del registro de asistencia"
 
 #: ../../content/applications/hr/attendances.rst:245
-msgid "Odoo records both the time and location for every check-in and check-out, with fields varying by the method used. These detailed attendance logs can confirm where an employee was on any given work day. This can be useful for companies with hybrid working schedules, who may need to perform audits to ensure proper compliance."
-msgstr "Odoo registra tanto la hora como la ubicación de cada entrada y salida, con campos que varían según el método utilizado. Estos registros de asistencia detallados pueden confirmar dónde estaba un empleado en un día de trabajo determinado. Esto puede ser útil para compañías con horarios de trabajo híbridos, que pueden necesitar realizar auditorías para garantizar el cumplimiento adecuado."
+msgid "eYssen records both the time and location for every check-in and check-out, with fields varying by the method used. These detailed attendance logs can confirm where an employee was on any given work day. This can be useful for companies with hybrid working schedules, who may need to perform audits to ensure proper compliance."
+msgstr "eYssen registra tanto la hora como la ubicación de cada entrada y salida, con campos que varían según el método utilizado. Estos registros de asistencia detallados pueden confirmar dónde estaba un empleado en un día de trabajo determinado. Esto puede ser útil para compañías con horarios de trabajo híbridos, que pueden necesitar realizar auditorías para garantizar el cumplimiento adecuado."
 
 #: ../../content/applications/hr/attendances.rst:250
 msgid "The detailed attendance log contains the following information:"
@@ -540,12 +540,12 @@ msgid "Check in and out"
 msgstr "Registrar salidas y entradas"
 
 #: ../../content/applications/hr/attendances/check_in_check_out.rst:5
-msgid "Odoo's **Attendances** application allows users, who are logged into the database, to check in and out without needing to go into the **Attendances** application, or use a kiosk. For smaller companies, where every employee is also a user, this feature may be useful."
-msgstr "La aplicación **Asistencias** de Odoo permite a los usuarios que han iniciado sesión en la base de datos registrar su entrada y salida sin necesidad de entrar en la aplicación **Asistencias** ni usar un quiosco. Para compañías más pequeñas, donde todos los empleados son también usuarios, esta función puede ser útil."
+msgid "eYssen's **Attendances** application allows users, who are logged into the database, to check in and out without needing to go into the **Attendances** application, or use a kiosk. For smaller companies, where every employee is also a user, this feature may be useful."
+msgstr "La aplicación **Asistencias** de eYssen permite a los usuarios que han iniciado sesión en la base de datos registrar su entrada y salida sin necesidad de entrar en la aplicación **Asistencias** ni usar un quiosco. Para compañías más pequeñas, donde todos los empleados son también usuarios, esta función puede ser útil."
 
 #: ../../content/applications/hr/attendances/check_in_check_out.rst:9
-msgid "A user can check in and/or out on the main database Odoo dashboard, or while inside any application. To do so, in the upper-right corner of the top main header menu, which is always visible regardless of what application the user is in, a :icon:`fa-circle` :guilabel:`(red circle)` or :icon:`fa-circle` :guilabel:`(green circle)` is visible. Click on the colored circle to reveal the attendance widget, enabling the user to check in or out."
-msgstr "Un usuario puede registrar su entrada o salida desde el tablero principal de la base de datos de Odoo, o desde dentro de cualquier aplicación. Para ello, en la esquina superior derecha del menú de encabezado principal, que siempre está visible sin importar en qué aplicación se encuentre el usuario, hay un :icon:`fa-circle` :guilabel:`(círculo rojo)` o un :icon:`fa-circle` :guilabel:`(círculo verde)` visible. Haga clic en el círculo de color para mostrar el widget de asistencia, que permite al usuario registrar su entrada o salida."
+msgid "A user can check in and/or out on the main database eYssen dashboard, or while inside any application. To do so, in the upper-right corner of the top main header menu, which is always visible regardless of what application the user is in, a :icon:`fa-circle` :guilabel:`(red circle)` or :icon:`fa-circle` :guilabel:`(green circle)` is visible. Click on the colored circle to reveal the attendance widget, enabling the user to check in or out."
+msgstr "Un usuario puede registrar su entrada o salida desde el tablero principal de la base de datos de eYssen, o desde dentro de cualquier aplicación. Para ello, en la esquina superior derecha del menú de encabezado principal, que siempre está visible sin importar en qué aplicación se encuentre el usuario, hay un :icon:`fa-circle` :guilabel:`(círculo rojo)` o un :icon:`fa-circle` :guilabel:`(círculo verde)` visible. Haga clic en el círculo de color para mostrar el widget de asistencia, que permite al usuario registrar su entrada o salida."
 
 #: ../../content/applications/hr/attendances/check_in_check_out.rst:18
 msgid "Check in"
@@ -728,8 +728,8 @@ msgid "Kiosks"
 msgstr "Quioscos"
 
 #: ../../content/applications/hr/attendances/kiosks.rst:5
-msgid "Odoo's **Attendances** app allows employees to check in and out of work directly from the database or a kiosk."
-msgstr "La aplicación **Asistencias** de Odoo permite a los empleados registrar su entrada y salida del trabajo directamente desde la base de datos o desde un quiosco."
+msgid "eYssen's **Attendances** app allows employees to check in and out of work directly from the database or a kiosk."
+msgstr "La aplicación **Asistencias** de eYssen permite a los empleados registrar su entrada y salida del trabajo directamente desde la base de datos o desde un quiosco."
 
 #: ../../content/applications/hr/attendances/kiosks.rst:8
 msgid "A kiosk is a :doc:`dedicated device <hardware>` (a PC, tablet, or mobile phone) for employees to use when they check in and out."
@@ -740,8 +740,8 @@ msgid "Kiosks are needed for employees who do **not** have access to the databas
 msgstr "Los quioscos se necesitan para empleados que **no** tienen acceso a la base de datos."
 
 #: ../../content/applications/hr/attendances/kiosks.rst:13
-msgid "Only employees with access to the Odoo database can check in and out from the **Attendances** app, and they are referred to as *users*."
-msgstr "Solo los empleados con acceso a la base de datos de Odoo pueden registrar su entrada y salida desde la aplicación **Asistencias**, y se les denomina *usuarios*."
+msgid "Only employees with access to the eYssen database can check in and out from the **Attendances** app, and they are referred to as *users*."
+msgstr "Solo los empleados con acceso a la base de datos de eYssen pueden registrar su entrada y salida desde la aplicación **Asistencias**, y se les denomina *usuarios*."
 
 #: ../../content/applications/hr/attendances/kiosks.rst:17
 msgid "If employees :ref:`check in and out <attendances/kiosk-mode-entry>` using a badge or an RFID, then an :doc:`accessible device <hardware>` in :ref:`Kiosk Mode <attendances/kiosk-mode>` **must** be available in order to use these two methods."
@@ -796,8 +796,8 @@ msgid ":guilabel:`Employee PIN Identification`: tick this checkbox if employees 
 msgstr ":guilabel:`PIN de identificación del empleado`: Seleccione esta casilla si los empleados deben utilizar un NIP único para registrar su entrada. Estos se configuran en el registro de cada empleado. Consulte la documentación sobre :ref:`nuevos empleados <employees/hr-settings>` para obtener más información sobre cómo configurarlos."
 
 #: ../../content/applications/hr/attendances/kiosks.rst:70
-msgid ":guilabel:`Attendance Kiosk Url`: Odoo generates a unique web address (URL) to use a device as a kiosk, without having to sign in to the Odoo database. When setting up a kiosk device, navigate to this unique web address in a web browser to present the **Attendances** app kiosk."
-msgstr ":guilabel:`Url del quiosco de asistencia`: Odoo genera una dirección web (URL) única para usar un dispositivo como quiosco, sin tener que iniciar sesión en la base de datos de Odoo. Al configurar un dispositivo como quiosco, acceda a esta dirección web única en un navegador para mostrar el quiosco de la aplicación **Asistencias**."
+msgid ":guilabel:`Attendance Kiosk Url`: eYssen generates a unique web address (URL) to use a device as a kiosk, without having to sign in to the eYssen database. When setting up a kiosk device, navigate to this unique web address in a web browser to present the **Attendances** app kiosk."
+msgstr ":guilabel:`Url del quiosco de asistencia`: eYssen genera una dirección web (URL) única para usar un dispositivo como quiosco, sin tener que iniciar sesión en la base de datos de eYssen. Al configurar un dispositivo como quiosco, acceda a esta dirección web única en un navegador para mostrar el quiosco de la aplicación **Asistencias**."
 
 #: ../../content/applications/hr/attendances/kiosks.rst:75
 msgid "These kiosk URLs are **not** secured with any type of access code. Anyone who has the URL can access the **Attendances** app kiosk. If the URL is compromised for any reason, such as in the event of a security breach, click :icon:`fa-refresh` :guilabel:`Generate new URL`, located beneath the link, to generate a new URL, and update the kiosk, accordingly."
@@ -816,8 +816,8 @@ msgid "*Kiosk Mode* can be activated in two different ways:"
 msgstr "El *modo quiosco* se puede activar de tres maneras distintas:"
 
 #: ../../content/applications/hr/attendances/kiosks.rst:88
-msgid "Navigate to the :menuselection:`Attendances app`, and click :guilabel:`Kiosk Mode` in the top menu. The device then signs out of Odoo and enters *Kiosk Mode*."
-msgstr "Vaya a :menuselection:`Asistencias` y haga clic en :guilabel:`Modo de quiosco` en el menú superior. El dispositivo saldrá de Odoo y entrará al *modo quiosco*."
+msgid "Navigate to the :menuselection:`Attendances app`, and click :guilabel:`Kiosk Mode` in the top menu. The device then signs out of eYssen and enters *Kiosk Mode*."
+msgstr "Vaya a :menuselection:`Asistencias` y haga clic en :guilabel:`Modo de quiosco` en el menú superior. El dispositivo saldrá de eYssen y entrará al *modo quiosco*."
 
 #: ../../content/applications/hr/attendances/kiosks.rst:90
 msgid "Navigate to the :menuselection:`Attendances app --> Configuration`. In the :guilabel:`Kiosk Settings` section, use the link in the :guilabel:`Attendance Kiosk Url` field to open *Kiosk Mode* on any device."
@@ -832,8 +832,8 @@ msgid "At any time, a new kiosk URL can be generated, if needed. Click the :icon
 msgstr "En cualquier momento se puede generar una nueva URL de quiosco, si lo necesita. Haga clic en  :icon:`fa-refresh` :guilabel:`Generar una nueva URL para el modo quiosco`."
 
 #: ../../content/applications/hr/attendances/kiosks.rst:110
-msgid "To exit *Kiosk Mode*, either close the tab in the web browser or return to the main log-in screen of Odoo."
-msgstr "Para salir del *modo quiosco*, cierre la pestaña del navegador web o regrese a la pantalla principal de inicio de sesión de Odoo."
+msgid "To exit *Kiosk Mode*, either close the tab in the web browser or return to the main log-in screen of eYssen."
+msgstr "Para salir del *modo quiosco*, cierre la pestaña del navegador web o regrese a la pantalla principal de inicio de sesión de eYssen."
 
 #: ../../content/applications/hr/attendances/kiosks.rst:116
 msgid "Check in and out with a kiosk"
@@ -936,8 +936,8 @@ msgid "Work approvals and overtime"
 msgstr "Aprobaciones de trabajo y horas extra"
 
 #: ../../content/applications/hr/attendances/management.rst:5
-msgid "Odoo's **Attendances** app requires management oversight in order to ensure all logged attendances are correct, especially overtime hours and incomplete shifts."
-msgstr "La aplicación **Asistencias** de Odoo requiere la supervisión de los gerentes para garantizar que todas las asistencias registradas sean correctas, especialmente las horas extra y los turnos incompletos."
+msgid "eYssen's **Attendances** app requires management oversight in order to ensure all logged attendances are correct, especially overtime hours and incomplete shifts."
+msgstr "La aplicación **Asistencias** de eYssen requiere la supervisión de los gerentes para garantizar que todas las asistencias registradas sean correctas, especialmente las horas extra y los turnos incompletos."
 
 #: ../../content/applications/hr/attendances/management.rst:11
 msgid "Management dashboard"
@@ -1093,8 +1093,8 @@ msgid "Employees"
 msgstr "Empleados"
 
 #: ../../content/applications/hr/employees.rst:7
-msgid "Odoo **Employees** centralizes :doc:`personnel files <employees/new_employee>`, employment :doc:`contracts <employees/contracts>`, and :doc:`departmental hierarchies <employees/departments>` in one system. Properly configuring its settings ensures the dashboard shows each employee's real-time attendance and work location—data that drives payroll accuracy, capacity planning, and compliance reporting."
-msgstr "La aplicación **Empleados** de Odoo centraliza los :doc:`expedientes de personal <employees/new_employee>`, los :doc:`contratos <employees/contracts>` laborales y las :doc:`jerarquías departamentales <employees/departments>` en un solo sistema. Configurar sus ajustes de forma correcta garantiza que el tablero muestre la asistencia y la ubicación de trabajo de cada empleado en tiempo real, datos que son la base de la precisión de la nómina, la planificación de la capacidad y los informes de cumplimiento."
+msgid "eYssen **Employees** centralizes :doc:`personnel files <employees/new_employee>`, employment :doc:`contracts <employees/contracts>`, and :doc:`departmental hierarchies <employees/departments>` in one system. Properly configuring its settings ensures the dashboard shows each employee's real-time attendance and work location—data that drives payroll accuracy, capacity planning, and compliance reporting."
+msgstr "La aplicación **Empleados** de eYssen centraliza los :doc:`expedientes de personal <employees/new_employee>`, los :doc:`contratos <employees/contracts>` laborales y las :doc:`jerarquías departamentales <employees/departments>` en un solo sistema. Configurar sus ajustes de forma correcta garantiza que el tablero muestre la asistencia y la ubicación de trabajo de cada empleado en tiempo real, datos que son la base de la precisión de la nómina, la planificación de la capacidad y los informes de cumplimiento."
 
 #: ../../content/applications/hr/employees.rst:15
 #: ../../content/applications/hr/employees/new_employee.rst:3
@@ -1188,8 +1188,8 @@ msgid ":guilabel:`Based on attendances`: marked available when :ref:`checked int
 msgstr ":guilabel:`Basado en asistencias`: se marca como disponible cuando :ref:`registra su entrada <attendances/check-in>` en la aplicación **Asistencias**."
 
 #: ../../content/applications/hr/employees.rst:70
-msgid ":guilabel:`Based on user status in system`: marked available when the :doc:`employee logs in to Odoo <attendances/check_in_check_out>`."
-msgstr ":guilabel:`Basado en el estado del usuario en el sistema`: se marca como disponible cuando :doc:`el empleado inicia sesión en Odoo <attendances/check_in_check_out>`."
+msgid ":guilabel:`Based on user status in system`: marked available when the :doc:`employee logs in to eYssen <attendances/check_in_check_out>`."
+msgstr ":guilabel:`Basado en el estado del usuario en el sistema`: se marca como disponible cuando :doc:`el empleado inicia sesión en eYssen <attendances/check_in_check_out>`."
 
 #: ../../content/applications/hr/employees.rst:73
 msgid ":guilabel:`Advanced Presence Control`: when enabled, presence status can be calculated from operational signals rather than check-ins or logins:"
@@ -1256,8 +1256,8 @@ msgid ":menuselection:`Employees app --> Employees --> Org Chart` shows the repo
 msgstr ":menuselection:`Empleados --> Empleados --> Organigrama` muestra las líneas jerárquicas: cada empleado con su gerente arriba y sus subordinados directos abajo. El mismo organigrama aparece en la pestaña :guilabel:`Información de trabajo` del formulario de un empleado, donde puede navegar haciendo clic en un nombre."
 
 #: ../../content/applications/hr/employees/badges.rst:5
-msgid "In Odoo, employees can earn badges, either automatically through :doc:`challenges created in the CRM app <../../sales/crm/optimize/gamification>`, through **eLearning** courses, or manually, as managers decide to award them."
-msgstr "En Odoo, los empleados pueden obtener insignias, ya sea de forma automática mediante :doc:`retos creados en la aplicación CRM <../../sales/crm/optimize/gamification>`, mediante cursos de **eLearning**, o de forma manual, cuando los gerentes deciden otorgarlas."
+msgid "In eYssen, employees can earn badges, either automatically through :doc:`challenges created in the CRM app <../../sales/crm/optimize/gamification>`, through **eLearning** courses, or manually, as managers decide to award them."
+msgstr "En eYssen, los empleados pueden obtener insignias, ya sea de forma automática mediante :doc:`retos creados en la aplicación CRM <../../sales/crm/optimize/gamification>`, mediante cursos de **eLearning**, o de forma manual, cuando los gerentes deciden otorgarlas."
 
 #: ../../content/applications/hr/employees/badges.rst:9
 msgid "Badges are a way to gamify the work day, can be created for any reason, and can be granted to any user."
@@ -1344,8 +1344,8 @@ msgid "When jobs require specific knowledge, it is necessary to track employee c
 msgstr "Es necesario que lleve seguimiento de las certificaciones de sus empleados en caso de que estos deban contar con ciertos conocimientos específicos para realizar sus funciones. Estas certificaciones garantizan que tengan el conocimiento."
 
 #: ../../content/applications/hr/employees/certifications.rst:8
-msgid "When jobs require specific knowledge, track employee certifications (e.g., classes, tests, seminars) to verify required skills. Odoo accepts any certification type without restriction."
-msgstr "Cuando los puestos requieren conocimientos específicos, lleve un registro de las certificaciones de los empleados (por ejemplo, clases, exámenes, seminarios) para verificar las habilidades necesarias. Odoo acepta cualquier tipo de certificación sin restricciones."
+msgid "When jobs require specific knowledge, track employee certifications (e.g., classes, tests, seminars) to verify required skills. eYssen accepts any certification type without restriction."
+msgstr "Cuando los puestos requieren conocimientos específicos, lleve un registro de las certificaciones de los empleados (por ejemplo, clases, exámenes, seminarios) para verificar las habilidades necesarias. eYssen acepta cualquier tipo de certificación sin restricciones."
 
 #: ../../content/applications/hr/employees/certifications.rst:12
 msgid "To add certifications to an employee profile, and to access the *Employee Certifications* report, the **Surveys** app **must** be installed."
@@ -1541,8 +1541,8 @@ msgid ":guilabel:`Contract End Date`: the end date of a fixed-term contract. Lea
 msgstr ":guilabel:`Fecha de finalización del contrato`: la fecha de finalización de un contrato de duración determinada. Déjelo vacío para un contrato de duración indefinida."
 
 #: ../../content/applications/hr/employees/contracts.rst:51
-msgid ":guilabel:`Working Schedule`: the :doc:`working schedule <working_schedules>` the employee is expected to follow. Leaving the field empty makes the employee fully flexible, with no expected hours. If the selected schedule differs from the one on the employee's work information, Odoo displays a warning next to the field."
-msgstr ":guilabel:`Horario de trabajo`: el :doc:`horario laboral <working_schedules>` que se espera que siga el empleado. Si deja el campo vacío, el empleado tendrá total flexibilidad, sin horas esperadas. Si el horario seleccionado difiere del que aparece en la información de trabajo del empleado, Odoo muestra una advertencia junto al campo."
+msgid ":guilabel:`Working Schedule`: the :doc:`working schedule <working_schedules>` the employee is expected to follow. Leaving the field empty makes the employee fully flexible, with no expected hours. If the selected schedule differs from the one on the employee's work information, eYssen displays a warning next to the field."
+msgstr ":guilabel:`Horario de trabajo`: el :doc:`horario laboral <working_schedules>` que se espera que siga el empleado. Si deja el campo vacío, el empleado tendrá total flexibilidad, sin horas esperadas. Si el horario seleccionado difiere del que aparece en la información de trabajo del empleado, eYssen muestra una advertencia junto al campo."
 
 #: ../../content/applications/hr/employees/contracts.rst:55
 msgid ":guilabel:`Salary Structure Type`: the salary structure type the contract belongs to, for example :guilabel:`Employee` or :guilabel:`Worker`. Structure types group contracts that share the same pay period and working-time rules."
@@ -1610,8 +1610,8 @@ msgid ":guilabel:`Cancelled`: the contract never took effect."
 msgstr ":guilabel:`Cancelado`: el contrato nunca entró en vigor."
 
 #: ../../content/applications/hr/employees/contracts.rst:109
-msgid "Odoo notifies the :guilabel:`HR Responsible` before a contract expires and before an employee's work permit expires. The notice periods are set per company in :menuselection:`Settings --> Employees`."
-msgstr "Odoo notifica al :guilabel:`Responsable de RR. HH.` antes de que un contrato venza y antes de que venza el permiso de trabajo de un empleado. Los periodos de notificación se configuran por empresa en :menuselection:`Ajustes --> Empleados`."
+msgid "eYssen notifies the :guilabel:`HR Responsible` before a contract expires and before an employee's work permit expires. The notice periods are set per company in :menuselection:`Settings --> Employees`."
+msgstr "eYssen notifica al :guilabel:`Responsable de RR. HH.` antes de que un contrato venza y antes de que venza el permiso de trabajo de un empleado. Los periodos de notificación se configuran por empresa en :menuselection:`Ajustes --> Empleados`."
 
 #: ../../content/applications/hr/employees/contracts.rst:114
 msgid "Trial period and work permit"
@@ -2001,8 +2001,8 @@ msgid "An employee's skills can be entered in the :guilabel:`Resumé` tab in the
 msgstr "Puede agregar las habilidades de un empleado a la pestaña :guilabel:`Currículum` de la misma forma en la que crea una línea de currículum."
 
 #: ../../content/applications/hr/employees/new_employee.rst:150
-msgid "In order to add a skill to an employee record, the skill types must first be configured. By default, Odoo comes with two :guilabel:`Skill Types` preconfigured: *Languages* and *Soft Skills*. :ref:`Configure the rest of the skill types <employees/skill-types>` before adding any skills to the employee record."
-msgstr "Para agregar una habilidad al registro de un empleado, primero se deben configurar los tipos de habilidad. De forma predeterminada, Odoo incluye dos :guilabel:`Tipos de habilidad` preconfigurados: *Idiomas* y *Habilidades blandas*. :ref:`Configure el resto de los tipos de habilidad <employees/skill-types>` antes de agregar cualquier habilidad al registro del empleado."
+msgid "In order to add a skill to an employee record, the skill types must first be configured. By default, eYssen comes with two :guilabel:`Skill Types` preconfigured: *Languages* and *Soft Skills*. :ref:`Configure the rest of the skill types <employees/skill-types>` before adding any skills to the employee record."
+msgstr "Para agregar una habilidad al registro de un empleado, primero se deben configurar los tipos de habilidad. De forma predeterminada, eYssen incluye dos :guilabel:`Tipos de habilidad` preconfigurados: *Idiomas* y *Habilidades blandas*. :ref:`Configure el resto de los tipos de habilidad <employees/skill-types>` antes de agregar cualquier habilidad al registro del empleado."
 
 #: ../../content/applications/hr/employees/new_employee.rst:155
 msgid "When adding the first skill to an employee record, a :guilabel:`Pick a skill from the list` button appears in the :guilabel:`Skills` section of the :guilabel:`Resumé` tab. Click the :guilabel:`Pick a skill from the list` button, and select the following information for each skill."
@@ -2557,8 +2557,8 @@ msgid "Employees do **not** need to be users of the database."
 msgstr "Los empleados **no** necesitan ser usuarios de la base de datos."
 
 #: ../../content/applications/hr/employees/new_employee.rst:624
-msgid "*Employees* do **not** count towards the Odoo subscription billing, while *Users* **do** count towards billing. If the new employee should also be a user, the user **must** be created."
-msgstr "Los *empleados* **no** cuentan para la facturación de la suscripción de Odoo, mientras que los *usuarios* **sí** cuentan para la facturación. Si el nuevo empleado también debe ser usuario, **debe** crear al usuario."
+msgid "*Employees* do **not** count towards the eYssen subscription billing, while *Users* **do** count towards billing. If the new employee should also be a user, the user **must** be created."
+msgstr "Los *empleados* **no** cuentan para la facturación de la suscripción de eYssen, mientras que los *usuarios* **sí** cuentan para la facturación. Si el nuevo empleado también debe ser usuario, **debe** crear al usuario."
 
 #: ../../content/applications/hr/employees/new_employee.rst:627
 msgid "After the employee is created, click :guilabel:`Create User` at the end of the :guilabel:`Related User` line. A :guilabel:`Create User` form appears."
@@ -2769,16 +2769,16 @@ msgid "The right-side of the :guilabel:`Launch Plan` pop-up window displays all 
 msgstr "El lado derecho de la ventana emergente :guilabel:`Iniciar plan` muestra todos los pasos del plan seleccionado, agrupados según lo seleccionado en los campos :guilabel:`Asignación` de los distintos pasos del plan."
 
 #: ../../content/applications/hr/employees/offboarding.rst:164
-msgid "Once the :guilabel:`Plan` and :guilabel:`Plan Date` fields are configured, click the :guilabel:`Schedule` button, and Odoo schedules everything in the plan, according to their respective due dates. All scheduled activities appear in the chatter of the employee profile."
-msgstr "Una vez configurados los campos :guilabel:`Plan` y :guilabel:`Fecha del plan`, haga clic en el botón :guilabel:`Programar` y Odoo programará todo lo incluido en el plan según sus respectivas fechas límite. Todas las actividades programadas aparecerán en el chatter del perfil del empleado."
+msgid "Once the :guilabel:`Plan` and :guilabel:`Plan Date` fields are configured, click the :guilabel:`Schedule` button, and eYssen schedules everything in the plan, according to their respective due dates. All scheduled activities appear in the chatter of the employee profile."
+msgstr "Una vez configurados los campos :guilabel:`Plan` y :guilabel:`Fecha del plan`, haga clic en el botón :guilabel:`Programar` y eYssen programará todo lo incluido en el plan según sus respectivas fechas límite. Todas las actividades programadas aparecerán en el chatter del perfil del empleado."
 
 #: ../../content/applications/hr/employees/offboarding.rst:171
 msgid "Archive an employee"
 msgstr "Archivar a un empleado"
 
 #: ../../content/applications/hr/employees/offboarding.rst:173
-msgid "In Odoo, when an employee leaves the company they must be *archived*. This step should be done *after* the employee has been fully offboarded. To archive an employee, first navigate to the :menuselection:`Employees app`. From here, locate the employee who is leaving the company, and click on their employee card."
-msgstr "En Odoo, cuando un empleado deja la empresa, se debe *archivar*. Este paso debe realizarse *después* de completar todo el proceso de salida del empleado. Para archivar a un empleado, primero vaya a la aplicación :menuselection:`Empleados`. Desde ahí, ubique al empleado que deja la empresa y haga clic en su tarjeta de empleado."
+msgid "In eYssen, when an employee leaves the company they must be *archived*. This step should be done *after* the employee has been fully offboarded. To archive an employee, first navigate to the :menuselection:`Employees app`. From here, locate the employee who is leaving the company, and click on their employee card."
+msgstr "En eYssen, cuando un empleado deja la empresa, se debe *archivar*. Este paso debe realizarse *después* de completar todo el proceso de salida del empleado. Para archivar a un empleado, primero vaya a la aplicación :menuselection:`Empleados`. Desde ahí, ubique al empleado que deja la empresa y haga clic en su tarjeta de empleado."
 
 #: ../../content/applications/hr/employees/offboarding.rst:178
 msgid "The employee form loads, displaying all their information. Click the :icon:`fa-gear` :guilabel:`(gear)` icon in the top-left corner, and a drop-down menu appears. Click :icon:`oi-archive` :guilabel:`Archive`, and an :guilabel:`Employee Termination` pop-up window appears."
@@ -3018,8 +3018,8 @@ msgid "The right side of the :guilabel:`Launch Plan` pop-up window displays all 
 msgstr "El lado derecho de la ventana emergente :guilabel:`Iniciar plan` muestra todos los pasos del plan seleccionado, agrupados según lo seleccionado en los campos :guilabel:`Asignación` en el :ref:`formulario del plan <onboarding/plan-form>`."
 
 #: ../../content/applications/hr/employees/onboarding.rst:164
-msgid "Once the :guilabel:`Plan` and :guilabel:`Plan Date` fields are configured, click the :guilabel:`Schedule` button, and Odoo schedules everything in the plan, according to their respective due dates."
-msgstr "Una vez configurados los campos :guilabel:`Plan` y :guilabel:`Fecha del plan`, haga clic en el botón :guilabel:`Programar` y Odoo programará todo lo incluido en el plan según sus respectivas fechas límite."
+msgid "Once the :guilabel:`Plan` and :guilabel:`Plan Date` fields are configured, click the :guilabel:`Schedule` button, and eYssen schedules everything in the plan, according to their respective due dates."
+msgstr "Una vez configurados los campos :guilabel:`Plan` y :guilabel:`Fecha del plan`, haga clic en el botón :guilabel:`Programar` y eYssen programará todo lo incluido en el plan según sus respectivas fechas límite."
 
 #: ../../content/applications/hr/employees/onboarding.rst:168
 msgid "All scheduled activities appear in the both chatter of the employee profile, and in the chatter of the user's with assignments relating to the plan."
@@ -3154,8 +3154,8 @@ msgid "When managing a fleet, accidents are inevitable. Tracking accidents is cr
 msgstr "Los accidentes son inevitables y mientras gestione una flota es casi seguro que alguno ocurrirá. Es indispensable que lleve seguimiento de los accidentes para poder comprender los costes de mantenimiento de los vehículos e identificar a los conductores responsables. "
 
 #: ../../content/applications/hr/fleet/accidents.rst:8
-msgid "Odoo's **Fleet** app offers multiple ways of tracking accidents. Below are step-by-step instructions for one possible method to monitor accidents and repair costs."
-msgstr "La aplicación **Flota** de Odoo ofrece varias formas de dar seguimiento a los accidentes. A continuación encontrará instrucciones paso a paso para uno de los posibles métodos para supervisar los accidentes y los costos de reparación."
+msgid "eYssen's **Fleet** app offers multiple ways of tracking accidents. Below are step-by-step instructions for one possible method to monitor accidents and repair costs."
+msgstr "La aplicación **Flota** de eYssen ofrece varias formas de dar seguimiento a los accidentes. A continuación encontrará instrucciones paso a paso para uno de los posibles métodos para supervisar los accidentes y los costos de reparación."
 
 #: ../../content/applications/hr/fleet/accidents.rst:12
 msgid "Structure"
@@ -3182,8 +3182,8 @@ msgid "To manage accidents, the creation of service records is **required**."
 msgstr "Es **necesario** que cree registros de servicio para poder gestionar los accidentes."
 
 #: ../../content/applications/hr/fleet/accidents.rst:30
-msgid "Refer to the :doc:`service` documentation for detailed instructions on creating service records in Odoo's **Fleet** app."
-msgstr "Consulte la documentación de :doc:`service` para obtener instrucciones detalladas sobre cómo crear registros de servicio en la aplicación **Flota** de Odoo."
+msgid "Refer to the :doc:`service` documentation for detailed instructions on creating service records in eYssen's **Fleet** app."
+msgstr "Consulte la documentación de :doc:`service` para obtener instrucciones detalladas sobre cómo crear registros de servicio en la aplicación **Flota** de eYssen."
 
 #: ../../content/applications/hr/fleet/accidents.rst:34
 msgid "Log accidents and repairs"
@@ -3246,8 +3246,8 @@ msgid ":guilabel:`NOTES`: enter the specific details of the accident at the bott
 msgstr ":guilabel:`NOTAS`: Escriba los detalles específicos del accidente en la parte inferior del formulario de servicio, por ejemplo `Chocó contra un venado` o `Recibió un golpe por detrás en una intersección mientras el automóvil estaba detenido`."
 
 #: ../../content/applications/hr/fleet/accidents.rst:83
-msgid "Odoo provides the ability to attach any important paperwork, such as repair estimates and police reports, to the service record. To do so, click the :icon:`fa-paperclip` :guilabel:`(paperclip)` icon, located in the *chatter* of the form, and a file explorer pop-up window appears. Navigate to the desired record, and click :guilabel:`Open` to upload the file."
-msgstr "Odoo permite adjuntar documentos importantes al registro del servicio, como cotizaciones de reparación e informes policiales. Para ello, haga clic en el icono :icon:`fa-paperclip` :guilabel:`(clip)` situado en el *chatter* del formulario, aparecerá una ventana emergente con el explorador de archivos. Busque el archivo deseado y haga clic en :guilabel:`Abrir` para subirlo."
+msgid "eYssen provides the ability to attach any important paperwork, such as repair estimates and police reports, to the service record. To do so, click the :icon:`fa-paperclip` :guilabel:`(paperclip)` icon, located in the *chatter* of the form, and a file explorer pop-up window appears. Navigate to the desired record, and click :guilabel:`Open` to upload the file."
+msgstr "eYssen permite adjuntar documentos importantes al registro del servicio, como cotizaciones de reparación e informes policiales. Para ello, haga clic en el icono :icon:`fa-paperclip` :guilabel:`(clip)` situado en el *chatter* del formulario, aparecerá una ventana emergente con el explorador de archivos. Busque el archivo deseado y haga clic en :guilabel:`Abrir` para subirlo."
 
 #: ../../content/applications/hr/fleet/accidents.rst:89
 msgid "Once a file is added to a service record, a :guilabel:`Files` section appears in the *chatter*. To attach more records, click :icon:`fa-plus-square` :guilabel:`Attach files` to add more documents."
@@ -3258,8 +3258,8 @@ msgid "Service stages"
 msgstr "Etapas de servicio"
 
 #: ../../content/applications/hr/fleet/accidents.rst:104
-msgid "In Odoo's **Fleet** app, there are four default service stages:"
-msgstr "En la aplicación **Flota** de Odoo hay cuatro etapas de servicio predeterminadas:"
+msgid "In eYssen's **Fleet** app, there are four default service stages:"
+msgstr "En la aplicación **Flota** de eYssen hay cuatro etapas de servicio predeterminadas:"
 
 #: ../../content/applications/hr/fleet/accidents.rst:108
 #: ../../content/applications/hr/recruitment/recruitment-flow.rst:18
@@ -3644,16 +3644,16 @@ msgid "Models & manufacturers"
 msgstr "Modelos y fabricantes"
 
 #: ../../content/applications/hr/fleet/models.rst:5
-msgid "Odoo's **Fleet** app categorizes each vehicle by *manufacturer* and *model* (e.g. `BMW`, `X2`). Before the vehicle can be added to the Odoo database, its :ref:`manufacturer <fleet/manufacturers>` and a :ref:`model <fleet/add-model>` records must already exist in the database."
-msgstr "La aplicación **Flota** de Odoo clasifica cada vehículo por *fabricante* y *modelo* (por ejemplo, `BMW`, `X2`). Antes de poder agregar el vehículo a la base de datos de Odoo, sus registros de :ref:`fabricante <fleet/manufacturers>` y :ref:`modelo <fleet/add-model>` deben existir previamente en la base de datos."
+msgid "eYssen's **Fleet** app categorizes each vehicle by *manufacturer* and *model* (e.g. `BMW`, `X2`). Before the vehicle can be added to the eYssen database, its :ref:`manufacturer <fleet/manufacturers>` and a :ref:`model <fleet/add-model>` records must already exist in the database."
+msgstr "La aplicación **Flota** de eYssen clasifica cada vehículo por *fabricante* y *modelo* (por ejemplo, `BMW`, `X2`). Antes de poder agregar el vehículo a la base de datos de eYssen, sus registros de :ref:`fabricante <fleet/manufacturers>` y :ref:`modelo <fleet/add-model>` deben existir previamente en la base de datos."
 
 #: ../../content/applications/hr/fleet/models.rst:12
 msgid "Manufacturers"
 msgstr "Fabricantes"
 
 #: ../../content/applications/hr/fleet/models.rst:14
-msgid "Odoo's **Fleet** app comes preconfigured with sixty-six commonly used car and bicycle manufacturers in the database, along with their logos. To view the pre-loaded manufacturers, go to :menuselection:`Fleet app --> Configuration --> Manufacturers`."
-msgstr "La aplicación **Flota** de Odoo viene preconfigurada con sesenta y seis fabricantes de automóviles y bicicletas de uso común en la base de datos, junto con sus logotipos. Para ver los fabricantes precargados, vaya a :menuselection:`Flota --> Configuración --> Fabricantes`."
+msgid "eYssen's **Fleet** app comes preconfigured with sixty-six commonly used car and bicycle manufacturers in the database, along with their logos. To view the pre-loaded manufacturers, go to :menuselection:`Fleet app --> Configuration --> Manufacturers`."
+msgstr "La aplicación **Flota** de eYssen viene preconfigurada con sesenta y seis fabricantes de automóviles y bicicletas de uso común en la base de datos, junto con sus logotipos. Para ver los fabricantes precargados, vaya a :menuselection:`Flota --> Configuración --> Fabricantes`."
 
 #: ../../content/applications/hr/fleet/models.rst:18
 msgid "The default filter, :guilabel:`With Models`, displays only manufacturers that already have vehicle models. Remove the default filter to view *all* manufacturers."
@@ -3792,8 +3792,8 @@ msgid "Vendors tab"
 msgstr "Pestaña de proveedores"
 
 #: ../../content/applications/hr/fleet/models.rst:129
-msgid "Specify the vendors a vehicle can be purchased from in this tab. With proper setup, :doc:`requests for quotations <../../inventory_and_mrp/purchase/manage_deals/rfq>` for vehicles can be created through Odoo's **Purchase** app."
-msgstr "Especifique en esta pestaña los proveedores a los que se les puede comprar un vehículo. Con la configuración adecuada, se pueden crear :doc:`solicitudes de cotización <../../inventory_and_mrp/purchase/manage_deals/rfq>` para vehículos a través de la aplicación **Compra** de Odoo."
+msgid "Specify the vendors a vehicle can be purchased from in this tab. With proper setup, :doc:`requests for quotations <../../inventory_and_mrp/purchase/manage_deals/rfq>` for vehicles can be created through eYssen's **Purchase** app."
+msgstr "Especifique en esta pestaña los proveedores a los que se les puede comprar un vehículo. Con la configuración adecuada, se pueden crear :doc:`solicitudes de cotización <../../inventory_and_mrp/purchase/manage_deals/rfq>` para vehículos a través de la aplicación **Compra** de eYssen."
 
 #: ../../content/applications/hr/fleet/models.rst:133
 msgid "To add a vendor, click :guilabel:`Add` in the upper-left corner of the :guilabel:`Vendors` tab. This opens an :guilabel:`Add: Vendors` pop-up window, with a list of all the vendors currently in the database. Add a vendor by ticking the checkbox next to the vendor name, then click :guilabel:`Select`. No limitations exist on the number of vendors that can be added to this list."
@@ -3812,8 +3812,8 @@ msgid "To aid with fleet organization, it is recommended to have vehicle models 
 msgstr "Para facilitar la organización de la flota, se recomienda que los modelos de vehículos estén agrupados bajo una categoría específica. Las categorías de modelo se establecen en el :ref:`formulario del modelo de vehículo <fleet/add-model>`."
 
 #: ../../content/applications/hr/fleet/models.rst:159
-msgid "Odoo does **not** come with any categories preconfigured; all categories **must** be added."
-msgstr "Odoo **no** viene con ninguna categoría preconfigurada; **debe** agregar todas las categorías."
+msgid "eYssen does **not** come with any categories preconfigured; all categories **must** be added."
+msgstr "eYssen **no** viene con ninguna categoría preconfigurada; **debe** agregar todas las categorías."
 
 #: ../../content/applications/hr/fleet/models.rst:161
 msgid "To view any categories currently set up in the database, navigate to :menuselection:`Fleet app --> Configuration --> Categories`. All categories are displayed in a list view."
@@ -3844,8 +3844,8 @@ msgid "Adding vehicles"
 msgstr "Agregar vehículos"
 
 #: ../../content/applications/hr/fleet/new_vehicle.rst:5
-msgid "Odoo's **Fleet** app manages all vehicles, and the accompanying documentation that comes with vehicle maintenance and driver records."
-msgstr "La aplicación **Flota** de Odoo gestiona todos los vehículos y la documentación correspondiente que acompaña al mantenimiento de vehículos y los registros de conductores."
+msgid "eYssen's **Fleet** app manages all vehicles, and the accompanying documentation that comes with vehicle maintenance and driver records."
+msgstr "La aplicación **Flota** de eYssen gestiona todos los vehículos y la documentación correspondiente que acompaña al mantenimiento de vehículos y los registros de conductores."
 
 #: ../../content/applications/hr/fleet/new_vehicle.rst:8
 msgid "Upon opening the :menuselection:`Fleet` application, all vehicles are organized within the :guilabel:`Vehicles` dashboard, which is the default dashboard. Each vehicle is displayed in its corresponding Kanban stage, based on its status. The default stages are :guilabel:`New Request`, :guilabel:`To Order`, :guilabel:`Registered`, and :guilabel:`Downgraded`."
@@ -4144,8 +4144,8 @@ msgid ":guilabel:`Service Type`: Using the drop-down menu, select the type of se
 msgstr ":guilabel:`Tipo de servicio`: Con el menú desplegable, seleccione el tipo de servicio realizado. Si el servicio deseado no existe, ingrese un nuevo tipo de servicio y haga clic en :guilabel:`Crear \"(tipo de servicio)\"` o en :guilabel:`Crear y editar...` para :ref:`agregar el tipo de servicio y configurarlo <fleet/new-type>`."
 
 #: ../../content/applications/hr/fleet/service.rst:33
-msgid "Only one :guilabel:`Service Type` comes preconfigured in Odoo: :guilabel:`Vendor Bill`."
-msgstr "Solo un :guilabel:`Tipo de servicio` viene preconfigurado en Odoo: :guilabel:`Factura de proveedor`."
+msgid "Only one :guilabel:`Service Type` comes preconfigured in eYssen: :guilabel:`Vendor Bill`."
+msgstr "Solo un :guilabel:`Tipo de servicio` viene preconfigurado en eYssen: :guilabel:`Factura de proveedor`."
 
 #: ../../content/applications/hr/fleet/service.rst:35
 msgid ":guilabel:`Date`: Using the calendar selector, select the date the service was provided, or is scheduled to be performed. Navigate to the desired month using the :icon:`oi-chevron-left` :icon:`oi-chevron-right` :guilabel:`(arrow)` icons, then click on the date to select it."
@@ -4288,8 +4288,8 @@ msgid "Lunch"
 msgstr "Comida"
 
 #: ../../content/applications/hr/lunch.rst:7
-msgid "The **Lunch** application in Odoo allows users to conveniently order food and pay for their meal directly from the database."
-msgstr "La aplicación **Comida** de Odoo permite a los usuarios pedir comida de forma cómoda y pagar su comida directamente desde la base de datos."
+msgid "The **Lunch** application in eYssen allows users to conveniently order food and pay for their meal directly from the database."
+msgstr "La aplicación **Comida** de eYssen permite a los usuarios pedir comida de forma cómoda y pagar su comida directamente desde la base de datos."
 
 #: ../../content/applications/hr/lunch.rst:10
 msgid "Before employees can use the **Lunch** application, there are a number of configurations that need to be made: :ref:`settings <lunch/settings>`, :doc:`vendors <lunch/vendors>`, :ref:`locations <lunch/locations>`, :doc:`products <lunch/products>`, and :ref:`product categories <lunch/product-categories>`. Once these are created and configured, employees can view offerings and order food."
@@ -4340,8 +4340,8 @@ msgid "Locations"
 msgstr "Ubicaciones"
 
 #: ../../content/applications/hr/lunch.rst:68
-msgid "By default, Odoo creates an `HQ Office` location when the **Lunch** application is installed. If a company has more than one location, they must be configured."
-msgstr "De forma predeterminada, Odoo crea una ubicación `HQ Office` al instalar la aplicación **Almuerzo**. Si una empresa tiene más de una ubicación, estas deben configurarse."
+msgid "By default, eYssen creates an `HQ Office` location when the **Lunch** application is installed. If a company has more than one location, they must be configured."
+msgstr "De forma predeterminada, eYssen crea una ubicación `HQ Office` al instalar la aplicación **Almuerzo**. Si una empresa tiene más de una ubicación, estas deben configurarse."
 
 #: ../../content/applications/hr/lunch.rst:71
 msgid "To add a location, navigate to :menuselection:`Lunch app --> Configuration --> Locations`. The currently configured locations appear in a list view. Click the :guilabel:`New` button in the top-left corner and a blank line appears beneath the last location in the list."
@@ -4428,8 +4428,8 @@ msgid "Lunch management"
 msgstr "Gestión del almuerzo"
 
 #: ../../content/applications/hr/lunch/management.rst:5
-msgid "In Odoo's **Lunch** application, it is required to have someone manage the orders, vendors, and products. In addition, someone must be responsible for the orders, and notifying employees when their orders have arrived. This can be the same person."
-msgstr "En la aplicación **Almuerzo** de Odoo, es necesario que alguien gestione los pedidos, los proveedores y los productos. Además, alguien debe encargarse de los pedidos y de notificar a los empleados cuando estos llegan. Puede tratarse de la misma persona."
+msgid "In eYssen's **Lunch** application, it is required to have someone manage the orders, vendors, and products. In addition, someone must be responsible for the orders, and notifying employees when their orders have arrived. This can be the same person."
+msgstr "En la aplicación **Almuerzo** de eYssen, es necesario que alguien gestione los pedidos, los proveedores y los productos. Además, alguien debe encargarse de los pedidos y de notificar a los empleados cuando estos llegan. Puede tratarse de la misma persona."
 
 #: ../../content/applications/hr/lunch/management.rst:9
 msgid "Orders can be :ref:`cancelled <lunch/cancel>`, :ref:`sent to the vendor <lunch/send-orders>`, :ref:`confirmed <lunch/confirm-orders>` upon arrival, and :ref:`employees can be notified <lunch/notify>`, either from the :ref:`Today's Orders <lunch/todays-orders>` dashboard, or the :ref:`Control Vendors <lunch/control_vendors>` dashboard."
@@ -4864,8 +4864,8 @@ msgid "Products"
 msgstr "Productos"
 
 #: ../../content/applications/hr/lunch/products.rst:5
-msgid "Odoo's **Lunch** app does *not* come with any products preconfigured. The individual products being offered must first be configured before orders can be placed."
-msgstr "La aplicación **Almuerzo** de Odoo *no* viene con ningún producto preconfigurado. Los productos individuales que se ofrecen deben configurarse primero antes de poder realizar pedidos."
+msgid "eYssen's **Lunch** app does *not* come with any products preconfigured. The individual products being offered must first be configured before orders can be placed."
+msgstr "La aplicación **Almuerzo** de eYssen *no* viene con ningún producto preconfigurado. Los productos individuales que se ofrecen deben configurarse primero antes de poder realizar pedidos."
 
 #: ../../content/applications/hr/lunch/products.rst:8
 msgid "To add and configure products for the **Lunch** app, navigate to :menuselection:`Lunch app --> Configuration --> Products`. Next, click the :guilabel:`New` button in the top-left corner, and a blank product form loads."
@@ -4936,8 +4936,8 @@ msgid "Manage user accounts"
 msgstr "Gestionar las cuentas de los usuarios"
 
 #: ../../content/applications/hr/lunch/user-accounts.rst:5
-msgid "In Odoo's **Lunch** application, users pay for products directly from their **Lunch** app account. For funds to appear in their account, a **Lunch** app manager **must** transfer funds into each user's account."
-msgstr "En la aplicación **Almuerzo** de Odoo, los usuarios pagan los productos directamente desde su cuenta de la aplicación **Almuerzo**. Para que aparezcan fondos en su cuenta, un gerente de la aplicación **Almuerzo** **debe** transferir fondos a la cuenta de cada usuario."
+msgid "In eYssen's **Lunch** application, users pay for products directly from their **Lunch** app account. For funds to appear in their account, a **Lunch** app manager **must** transfer funds into each user's account."
+msgstr "En la aplicación **Almuerzo** de eYssen, los usuarios pagan los productos directamente desde su cuenta de la aplicación **Almuerzo**. Para que aparezcan fondos en su cuenta, un gerente de la aplicación **Almuerzo** **debe** transferir fondos a la cuenta de cada usuario."
 
 #: ../../content/applications/hr/lunch/user-accounts.rst:10
 msgid "To add funds and manage user accounts, the user must have :guilabel:`Administrator` access rights set for the **Lunch** application. This is verified by navigating to :menuselection:`Settings app -->` :icon:`oi-arrow-right` :guilabel:`Manage Users`. Then, click on a user to view their various settings and access rights."
@@ -4952,8 +4952,8 @@ msgid "The **Lunch** application does **not** directly interface in any way with
 msgstr "La aplicación **Almuerzo** **no** interactúa de forma directa con ningún software o producto vinculado a cuentas monetarias o facturación. **No** se puede transferir dinero desde las cuentas bancarias de los usuarios, ni se pueden realizar cargos a sus tarjetas de crédito."
 
 #: ../../content/applications/hr/lunch/user-accounts.rst:22
-msgid "Odoo's **Lunch** application **only** allows for manual entries of cash exchanges that are handled by the **Lunch** app manager. It is up to each individual company to create the method with which lunch accounts are replenished."
-msgstr "La aplicación **Almuerzo** de Odoo **solo** permite el registro manual de los intercambios de efectivo, gestionados por el gerente de la aplicación **Almuerzo**. Cada empresa es responsable de definir el método con el que se reponen las cuentas de almuerzo."
+msgid "eYssen's **Lunch** application **only** allows for manual entries of cash exchanges that are handled by the **Lunch** app manager. It is up to each individual company to create the method with which lunch accounts are replenished."
+msgstr "La aplicación **Almuerzo** de eYssen **solo** permite el registro manual de los intercambios de efectivo, gestionados por el gerente de la aplicación **Almuerzo**. Cada empresa es responsable de definir el método con el que se reponen las cuentas de almuerzo."
 
 #: ../../content/applications/hr/lunch/user-accounts.rst:27
 msgid "Some examples of how money can be organized and transferred within a company:"
@@ -5164,8 +5164,8 @@ msgid "When ordering an item in the **Lunch** app, optional extra items, sometim
 msgstr "Al pedir un artículo en la aplicación **Almuerzo**, se pueden mostrar artículos adicionales opcionales, a veces denominados *complementos*. Estos se pueden configurar de la manera que mejor se adapte a los productos ofrecidos."
 
 #: ../../content/applications/hr/lunch/vendors.rst:124
-msgid "By default, Odoo allows for three types of extra items, which can be thought of as *categories*. By default, the first type (or *category*) of add-ons is labeled `Extras`, the second is labeled `Beverages`, and the third is labeled `Extra Label 3`."
-msgstr "Odoo permite tres tipos de artículos adicionales de forma predeterminada, estos se pueden considerar como *categorías*. El primer tipo (o *categoría*) de complementos lleva `Extras` como nombre, el segundo es `Bebidas` y el tercero es `Etiqueta adicional 3`."
+msgid "By default, eYssen allows for three types of extra items, which can be thought of as *categories*. By default, the first type (or *category*) of add-ons is labeled `Extras`, the second is labeled `Beverages`, and the third is labeled `Extra Label 3`."
+msgstr "eYssen permite tres tipos de artículos adicionales de forma predeterminada, estos se pueden considerar como *categorías*. El primer tipo (o *categoría*) de complementos lleva `Extras` como nombre, el segundo es `Bebidas` y el tercero es `Etiqueta adicional 3`."
 
 #: ../../content/applications/hr/lunch/vendors.rst:129
 msgid "When configuring the extras, it is important to keep in mind that all the extras configured appear for **every item** offered by the vendor. That means that only items which apply to **all** products from the vendor should be added."
@@ -5284,8 +5284,8 @@ msgid "**Review Competencies** (``hr_review_competency``)"
 msgstr "**Competencias de evaluación** (``hr_review_competency``)"
 
 #: ../../content/applications/hr/performance.rst:46
-msgid "A competency framework over Odoo's skills: behavioural anchors, a per-job requirement matrix, gap analysis and a non-destructive write-back."
-msgstr "Un marco de competencias sobre las habilidades de Odoo: anclajes conductuales, una matriz de requisitos por puesto, análisis de brechas y una reescritura no destructiva."
+msgid "A competency framework over the skills: behavioural anchors, a per-job requirement matrix, gap analysis and a non-destructive write-back."
+msgstr "Un marco de competencias sobre las habilidades: anclajes conductuales, una matriz de requisitos por puesto, análisis de brechas y una reescritura no destructiva."
 
 #: ../../content/applications/hr/performance.rst:50
 msgid "**Hungary - Performance Reviews** (``l10n_hu_hr_review``)"
@@ -5453,16 +5453,16 @@ msgid ":doc:`employees` — employee records, managers and departments, which ev
 msgstr ":doc:`employees` — registros de empleados, gerentes y departamentos, que toda evaluación consulta"
 
 #: ../../content/applications/hr/performance.rst:171
-msgid ":doc:`../general/users/access_rights` — how Odoo groups and record rules work"
-msgstr ":doc:`../general/users/access_rights` — cómo funcionan los grupos y las reglas de registro de Odoo"
+msgid ":doc:`../general/users/access_rights` — how eYssen groups and record rules work"
+msgstr ":doc:`../general/users/access_rights` — cómo funcionan los grupos y las reglas de registro de eYssen"
 
 #: ../../content/applications/hr/performance/competencies.rst:3
 msgid "Competencies"
 msgstr "Competencias"
 
 #: ../../content/applications/hr/performance/competencies.rst:5
-msgid "The **Review Competencies** module puts a competency framework over Odoo's skills. It answers three questions a rating on its own cannot: *what does this job need*, *what does level 3 actually mean here*, and *where is the difference*."
-msgstr "El módulo **Competencias de evaluación** añade un marco de competencias sobre las habilidades de Odoo. Responde a tres preguntas que una calificación por sí sola no puede: *qué necesita este puesto*, *qué significa realmente el nivel 3 aquí* y *dónde está la diferencia*."
+msgid "The **Review Competencies** module puts a competency framework over the skills of the employees. It answers three questions a rating on its own cannot: *what does this job need*, *what does level 3 actually mean here*, and *where is the difference*."
+msgstr "El módulo **Competencias de evaluación** añade un marco de competencias sobre las habilidades de los empleados. Responde a tres preguntas que una calificación por sí sola no puede: *qué necesita este puesto*, *qué significa realmente el nivel 3 aquí* y *dónde está la diferencia*."
 
 #: ../../content/applications/hr/performance/competencies.rst:9
 msgid "It adds a :guilabel:`Competencies` page to the review, and two configuration lists under :menuselection:`Performance --> Configuration`."
@@ -6487,8 +6487,8 @@ msgid ":doc:`conducting_a_review` — sign-off, unlocking, and what each one rec
 msgstr ":doc:`conducting_a_review` — la firma, el desbloqueo, y qué registra cada uno"
 
 #: ../../content/applications/hr/performance/confidentiality.rst:225
-msgid ":doc:`../../general/users/access_rights` — the Odoo access rights every rule above sits on"
-msgstr ":doc:`../../general/users/access_rights` — los permisos de acceso de Odoo sobre los que se apoya cada regla anterior"
+msgid ":doc:`../../general/users/access_rights` — the access rights every rule above sits on"
+msgstr ":doc:`../../general/users/access_rights` — los permisos de acceso sobre los que se apoya cada regla anterior"
 
 #: ../../content/applications/hr/performance/configuration.rst:5
 msgid "Everything on this page lives under :menuselection:`Performance --> Configuration` and needs the :guilabel:`Administrator` access level of the :guilabel:`Performance` category. Set the rating scale up first, then the questionnaire that uses it, then the company options."
@@ -6984,8 +6984,8 @@ msgid "Reminder templates"
 msgstr "Plantillas de recordatorio"
 
 #: ../../content/applications/hr/performance/configuration.rst:316
-msgid ":menuselection:`Performance --> Configuration --> Reminder Templates` lists the mail templates written on the review. They are ordinary Odoo mail templates, so you can reword them in your own voice and your own language. Five are shipped:"
-msgstr ":menuselection:`Rendimiento --> Configuración --> Plantillas de recordatorio` muestra las plantillas de correo escritas sobre la evaluación. Son plantillas de correo de Odoo normales, por lo que puede redactarlas con su propio estilo y en su propio idioma. Se incluyen cinco:"
+msgid ":menuselection:`Performance --> Configuration --> Reminder Templates` lists the mail templates written on the review. They are ordinary mail templates, so you can reword them in your own voice and your own language. Five are shipped:"
+msgstr ":menuselection:`Rendimiento --> Configuración --> Plantillas de recordatorio` muestra las plantillas de correo escritas sobre la evaluación. Son plantillas de correo normales, por lo que puede redactarlas con su propio estilo y en su propio idioma. Se incluyen cinco:"
 
 #: ../../content/applications/hr/performance/configuration.rst:320
 msgid "*Review: Opened*"
@@ -8620,28 +8620,28 @@ msgid "Recruitment"
 msgstr "Reclutamiento"
 
 #: ../../content/applications/hr/recruitment.rst:7
-msgid "Odoo keeps all job applicants organized with a preconfigured series of steps and stages that each applicant goes through. Each stage has a specific steps that should be performed. These range from scheduling a phone call, conducting an interview, or sending a job offer, for example. This process is referred to as the *applicant flow.*"
-msgstr "Odoo mantiene organizados a todos los candidatos con una serie de pasos y etapas preconfiguradas por las que pasa cada candidato. Cada etapa tiene pasos específicos que deben realizarse, como programar una llamada telefónica, realizar una entrevista o enviar una oferta de trabajo, por ejemplo. Este proceso se conoce como el *flujo de candidatos*."
+msgid "eYssen keeps all job applicants organized with a preconfigured series of steps and stages that each applicant goes through. Each stage has a specific steps that should be performed. These range from scheduling a phone call, conducting an interview, or sending a job offer, for example. This process is referred to as the *applicant flow.*"
+msgstr "eYssen mantiene organizados a todos los candidatos con una serie de pasos y etapas preconfiguradas por las que pasa cada candidato. Cada etapa tiene pasos específicos que deben realizarse, como programar una llamada telefónica, realizar una entrevista o enviar una oferta de trabajo, por ejemplo. Este proceso se conoce como el *flujo de candidatos*."
 
 #: ../../content/applications/hr/recruitment.rst:12
-msgid "When an applicant applies for a job position, an *applicant card* is automatically created in Odoo's **Recruitment** app for that specific job position. As the applicant progresses through the recruitment pipeline, the recruitment team moves their card from one stage to the next."
-msgstr "Cuando un candidato solicita un puesto de trabajo, se crea automáticamente una *tarjeta de candidato* en la aplicación **Reclutamiento** de Odoo para ese puesto en concreto. A medida que el candidato avanza en el proceso de selección, el equipo de reclutamiento mueve su tarjeta de una etapa a la siguiente."
+msgid "When an applicant applies for a job position, an *applicant card* is automatically created in eYssen's **Recruitment** app for that specific job position. As the applicant progresses through the recruitment pipeline, the recruitment team moves their card from one stage to the next."
+msgstr "Cuando un candidato solicita un puesto de trabajo, se crea automáticamente una *tarjeta de candidato* en la aplicación **Reclutamiento** de eYssen para ese puesto en concreto. A medida que el candidato avanza en el proceso de selección, el equipo de reclutamiento mueve su tarjeta de una etapa a la siguiente."
 
 #: ../../content/applications/hr/recruitment.rst:16
 msgid ":ref:`Stages can be configured <recruitment/modify-stages>` so that an email is automatically sent out using a set, preconfigured template as soon as an applicant's card enters a stage. These automated emails are defined on each stage in the applicant flow."
 msgstr ":ref:`Las etapas se pueden configurar <recruitment/modify-stages>` para que se envíe automáticamente un correo electrónico con una plantilla preconfigurada en cuanto la tarjeta de un candidato entra en una etapa. Estos correos electrónicos automáticos se definen en cada etapa del flujo de candidatos."
 
 #: ../../content/applications/hr/recruitment.rst:20
-msgid "The flow described in this document is Odoo's default configuration, but it can be customized to suit any recruitment process."
-msgstr "El flujo descrito en este documento corresponde a la configuración predeterminada de Odoo, pero se puede personalizar para adaptarse a cualquier proceso de selección."
+msgid "The flow described in this document is eYssen's default configuration, but it can be customized to suit any recruitment process."
+msgstr "El flujo descrito en este documento corresponde a la configuración predeterminada de eYssen, pero se puede personalizar para adaptarse a cualquier proceso de selección."
 
 #: ../../content/applications/hr/recruitment.rst:24
 msgid "Stages apply to all job positions unless :ref:`marked as job-specific <recruitment/customize-stages>`  Changes to stages (e.g., additions, deletions) affect all positions unless explicitly scoped."
 msgstr "Las etapas se aplican a todos los puestos de trabajo a menos que estén :ref:`marcadas como específicas de un puesto <recruitment/customize-stages>`  Los cambios en las etapas (por ejemplo, adiciones o eliminaciones) afectan a todos los puestos, a menos que se limiten explícitamente."
 
 #: ../../content/applications/hr/recruitment.rst:33
-msgid "Before creating a job position in Odoo, configure the necessary settings for the **Recruitment** app. To view and edit the settings, navigate to :menuselection:`Recruitment app --> Configuration --> Settings`. After any changes are made, click the :guilabel:`Save` button in the top-left corner to save all the changes."
-msgstr "Antes de crear un puesto de trabajo en Odoo, configure los ajustes necesarios para la aplicación **Reclutamiento**. Para ver y editar los ajustes, vaya a :menuselection:`Aplicación Reclutamiento --> Configuración --> Ajustes`. Después de realizar cualquier cambio, haga clic en el botón :guilabel:`Guardar` en la esquina superior izquierda para guardar todos los cambios."
+msgid "Before creating a job position in eYssen, configure the necessary settings for the **Recruitment** app. To view and edit the settings, navigate to :menuselection:`Recruitment app --> Configuration --> Settings`. After any changes are made, click the :guilabel:`Save` button in the top-left corner to save all the changes."
+msgstr "Antes de crear un puesto de trabajo en eYssen, configure los ajustes necesarios para la aplicación **Reclutamiento**. Para ver y editar los ajustes, vaya a :menuselection:`Aplicación Reclutamiento --> Configuración --> Ajustes`. Después de realizar cualquier cambio, haga clic en el botón :guilabel:`Guardar` en la esquina superior izquierda para guardar todos los cambios."
 
 #: ../../content/applications/hr/recruitment.rst:39
 msgid "Process"
@@ -8656,8 +8656,8 @@ msgid "Send interview survey"
 msgstr "Enviar encuesta de entrevista"
 
 #: ../../content/applications/hr/recruitment.rst:47
-msgid "Odoo is capable of having a survey sent to an applicant to gather more information about them. Surveys can be thought of as exams, or questionnaires, and can be customized in various ways to provide the recruitment team with valuable insights into the applicant"
-msgstr "Con Odoo es posible enviar una encuesta a un candidato para obtener más información sobre ellos. Estas encuestas se pueden considerar exámenes o cuestionarios y las puede personalizar de varias formas para que el equipo de reclutamiento obtenga información importante sobre el candidato."
+msgid "eYssen is capable of having a survey sent to an applicant to gather more information about them. Surveys can be thought of as exams, or questionnaires, and can be customized in various ways to provide the recruitment team with valuable insights into the applicant"
+msgstr "Con eYssen es posible enviar una encuesta a un candidato para obtener más información sobre ellos. Estas encuestas se pueden considerar exámenes o cuestionarios y las puede personalizar de varias formas para que el equipo de reclutamiento obtenga información importante sobre el candidato."
 
 #: ../../content/applications/hr/recruitment.rst:51
 msgid "Enable the :guilabel:`Send Interview Survey` option to send surveys to applicants. Once enabled, an :icon:`fa-arrow-right` :guilabel:`Interview Survey` internal link appears. Click the :icon:`fa-arrow-right` :guilabel:`Interview Survey` link to navigate to a list of all created surveys."
@@ -8732,8 +8732,8 @@ msgid "To access the Kanban view for a job position, navigate to the main :menus
 msgstr "Para acceder a la vista Kanban de un puesto de trabajo, vaya al tablero principal de la aplicación :menuselection:`Reclutamiento`, que es la vista predeterminada al abrir la aplicación. Todos los puestos de trabajo aparecen en el tablero principal. Haga clic en el botón inteligente :guilabel:`(n.º) Nuevas solicitudes` de una tarjeta de puesto de trabajo para ir a la vista Kanban con todos los candidatos de ese puesto en concreto."
 
 #: ../../content/applications/hr/recruitment.rst:143
-msgid "Inside the job application, the Kanban stages appear, with all the applicants populated in their respective columns, indicating what stage they are currently in. In Odoo, six default stages are configured:"
-msgstr "Dentro de la solicitud de empleo, aparecen las etapas Kanban, con todos los candidatos distribuidos en sus respectivas columnas, lo que indica en qué etapa se encuentran actualmente. En Odoo, hay seis etapas predeterminadas configuradas:"
+msgid "Inside the job application, the Kanban stages appear, with all the applicants populated in their respective columns, indicating what stage they are currently in. In eYssen, six default stages are configured:"
+msgstr "Dentro de la solicitud de empleo, aparecen las etapas Kanban, con todos los candidatos distribuidos en sus respectivas columnas, lo que indica en qué etapa se encuentran actualmente. En eYssen, hay seis etapas predeterminadas configuradas:"
 
 #: ../../content/applications/hr/recruitment.rst:147
 msgid ":ref:`New <recruitment/new>`"
@@ -8868,8 +8868,8 @@ msgid "Email templates"
 msgstr "Plantillas de correo electrónico"
 
 #: ../../content/applications/hr/recruitment.rst:280
-msgid "To communicate with the applicant, Odoo has several preconfigured email templates that can be used. The preconfigured email templates and when to use them are as follows:"
-msgstr "Para comunicarse con el candidato, Odoo cuenta con varias plantillas de correo electrónico preconfiguradas que se pueden utilizar. Las plantillas de correo electrónico preconfiguradas y cuándo utilizarlas son las siguientes:"
+msgid "To communicate with the applicant, eYssen has several preconfigured email templates that can be used. The preconfigured email templates and when to use them are as follows:"
+msgstr "Para comunicarse con el candidato, eYssen cuenta con varias plantillas de correo electrónico preconfiguradas que se pueden utilizar. Las plantillas de correo electrónico preconfiguradas y cuándo utilizarlas son las siguientes:"
 
 #: ../../content/applications/hr/recruitment.rst:283
 msgid ":guilabel:`Recruitment: Application Acknowledgement`: this template is used to let the applicant know that their application was received. This email is automatically sent out once the applicant is in the :guilabel:`New` stage."
@@ -8908,8 +8908,8 @@ msgid "Preconfigured email templates may contain dynamic placeholders so unique 
 msgstr "Las plantillas de correo electrónico preconfiguradas pueden contener marcadores de posición dinámicos para incluir información única en el correo electrónico y así ofrecer un mensaje más personalizado al candidato. Hay varias plantillas de correo electrónico preconfiguradas disponibles para elegir. Según la plantilla seleccionada, el asunto o el cuerpo del correo electrónico pueden cambiar."
 
 #: ../../content/applications/hr/recruitment.rst:326
-msgid "Only the email templates that are configured for the model load. Other email templates come preconfigured in Odoo, but if they are not configured for the recruitment application, they do not appear in the list of available templates."
-msgstr "Solo se cargan las plantillas de correo electrónico configuradas para el modelo. Odoo incluye otras plantillas de correo electrónico preconfiguradas, pero si no están configuradas para la aplicación de reclutamiento, no aparecen en la lista de plantillas disponibles."
+msgid "Only the email templates that are configured for the model load. Other email templates come preconfigured in eYssen, but if they are not configured for the recruitment application, they do not appear in the list of available templates."
+msgstr "Solo se cargan las plantillas de correo electrónico configuradas para el modelo. eYssen incluye otras plantillas de correo electrónico preconfiguradas, pero si no están configuradas para la aplicación de reclutamiento, no aparecen en la lista de plantillas disponibles."
 
 #: ../../content/applications/hr/recruitment.rst:330
 msgid "If any attachments need to be added, click the :icon:`fa-paperclip` :guilabel:`(paperclip)` button at the bottom of the window. Navigate to the file to be attached, then click :guilabel:`Open` to attach it. To delete an attachment, click the :icon:`fa-close` :guilabel:`(delete)` icon to the right of the attachment."
@@ -9140,8 +9140,8 @@ msgid "This section houses the details regarding the way the applicant applied f
 msgstr "Esta sección recoge los detalles sobre la forma en que el candidato solicitó el puesto de trabajo. Esta información permite generar informes sobre los canales que generan más candidaturas."
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:174
-msgid ":guilabel:`Source`: Using the drop-down menu, select where the applicant learned about the job position. The following options come preconfigured in Odoo: :guilabel:`Search engine`, :guilabel:`Lead Recall`, :guilabel:`Newsletter`, :guilabel:`Facebook`, :guilabel:`X`, :guilabel:`LinkedIn`, :guilabel:`Monster`, :guilabel:`Glassdoor`, and :guilabel:`Craigslist`. To add a new :guilabel:`Source`, type in the source, then click :guilabel:`Create \"(new source)\"`."
-msgstr ":guilabel:`Origen`: mediante el menú desplegable, seleccione dónde se enteró el candidato del puesto de trabajo. Odoo incluye las siguientes opciones preconfiguradas: :guilabel:`Motor de búsqueda`, :guilabel:`Lead Recall`, :guilabel:`Boletín informativo`, :guilabel:`Facebook`, :guilabel:`X`, :guilabel:`LinkedIn`, :guilabel:`Monster`, :guilabel:`Glassdoor` y :guilabel:`Craigslist`. Para añadir un nuevo :guilabel:`Origen`, escríbalo y haga clic en :guilabel:`Crear \"(nuevo origen)\"`."
+msgid ":guilabel:`Source`: Using the drop-down menu, select where the applicant learned about the job position. The following options come preconfigured in eYssen: :guilabel:`Search engine`, :guilabel:`Lead Recall`, :guilabel:`Newsletter`, :guilabel:`Facebook`, :guilabel:`X`, :guilabel:`LinkedIn`, :guilabel:`Monster`, :guilabel:`Glassdoor`, and :guilabel:`Craigslist`. To add a new :guilabel:`Source`, type in the source, then click :guilabel:`Create \"(new source)\"`."
+msgstr ":guilabel:`Origen`: mediante el menú desplegable, seleccione dónde se enteró el candidato del puesto de trabajo. eYssen incluye las siguientes opciones preconfiguradas: :guilabel:`Motor de búsqueda`, :guilabel:`Lead Recall`, :guilabel:`Boletín informativo`, :guilabel:`Facebook`, :guilabel:`X`, :guilabel:`LinkedIn`, :guilabel:`Monster`, :guilabel:`Glassdoor` y :guilabel:`Craigslist`. Para añadir un nuevo :guilabel:`Origen`, escríbalo y haga clic en :guilabel:`Crear \"(nuevo origen)\"`."
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:179
 msgid ":guilabel:`Medium`: Using the drop-down menu, specify how the job listing was found. The preconfigured options are: :guilabel:`Banner`, :guilabel:`Direct`, :guilabel:`Email`, :guilabel:`Facebook`, :guilabel:`Google Adwords`, :guilabel:`LinkedIn`, :guilabel:`Phone`, :guilabel:`SMS`, :guilabel:`Television`, :guilabel:`Website`, :guilabel:`X` (formerly \"Twitter\"), or :guilabel:`[Push Notifications] (website name)`. To add a new :guilabel:`Medium`, type in the medium, then click :guilabel:`Create \"(new medium)\"`."
@@ -9168,16 +9168,16 @@ msgid "To see the people rather than the applications, go to :menuselection:`Rec
 msgstr "Para ver a las personas en lugar de las candidaturas, vaya a :menuselection:`Aplicación Selección de personal --> Solicitudes --> Postulantes`. Un registro de candidato incluye los datos de contacto, el :guilabel:`Título`, la :guilabel:`Disponibilidad`, las :guilabel:`Etiquetas`, el :guilabel:`Gerente` a cargo y, una vez contratado, el :guilabel:`Empleado` vinculado. Un botón inteligente :guilabel:`Solicitudes` abre todas las candidaturas que la persona haya presentado."
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:217
-msgid "Odoo warns on an applicant form when the email address or the phone number matches another candidate, which is how duplicate applications are caught before two recruiters work the same person in parallel."
-msgstr "Odoo avisa en el formulario de una candidatura cuando la dirección de correo electrónico o el número de teléfono coincide con los de otro candidato, que es la forma en que se detectan las candidaturas duplicadas antes de que dos reclutadores trabajen con la misma persona en paralelo."
+msgid "eYssen warns on an applicant form when the email address or the phone number matches another candidate, which is how duplicate applications are caught before two recruiters work the same person in parallel."
+msgstr "eYssen avisa en el formulario de una candidatura cuando la dirección de correo electrónico o el número de teléfono coincide con los de otro candidato, que es la forma en que se detectan las candidaturas duplicadas antes de que dos reclutadores trabajen con la misma persona en paralelo."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:3
 msgid "Job positions"
 msgstr "Puestos de trabajo"
 
 #: ../../content/applications/hr/recruitment/new_job.rst:5
-msgid "In Odoo's **Recruitment** application, all job positions are shown on the default dashboard in the **Recruitment** app, which includes both active and inactive positions."
-msgstr "En la aplicación **Selección de personal** de Odoo, todos los puestos de trabajo se muestran en el tablero predeterminado de la aplicación **Selección de personal**, que incluye tanto los puestos activos como los inactivos."
+msgid "In eYssen's **Recruitment** application, all job positions are shown on the default dashboard in the **Recruitment** app, which includes both active and inactive positions."
+msgstr "En la aplicación **Selección de personal** de eYssen, todos los puestos de trabajo se muestran en el tablero predeterminado de la aplicación **Selección de personal**, que incluye tanto los puestos activos como los inactivos."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:8
 msgid "Each job position is shown in an individual Kanban card. If the job position is active, and candidates can apply, a :guilabel:`PUBLISHED` banner appears in the top-right corner of the card."
@@ -9200,8 +9200,8 @@ msgid "First, enter the name of the :guilabel:`Job Position` (such as `Sales Man
 msgstr "Primero, ingrese el nombre del :guilabel:`Puesto de trabajo` (como `Gerente de ventas`, `Ingeniera mecánica`, etc.) en el campo."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:33
-msgid "Next, enter an :guilabel:`Application email` by typing in the first half of the email address in the first field, then select the second half of the email using the drop-down menu in the second field. Applicants can send a resumé to this specific email address, and Odoo creates an application for them automatically."
-msgstr "Después proporcione el :guilabel:`Correo electrónico para solicitudes`. Escriba la primera mitad del correo en el primer campo y después seleccione la segunda mitad con el menú desplegable del segundo campo. Los postulantes pueden enviar su currículum a esta dirección de correo específica y Odoo creará su postulación en automático. "
+msgid "Next, enter an :guilabel:`Application email` by typing in the first half of the email address in the first field, then select the second half of the email using the drop-down menu in the second field. Applicants can send a resumé to this specific email address, and eYssen creates an application for them automatically."
+msgstr "Después proporcione el :guilabel:`Correo electrónico para solicitudes`. Escriba la primera mitad del correo en el primer campo y después seleccione la segunda mitad con el menú desplegable del segundo campo. Los postulantes pueden enviar su currículum a esta dirección de correo específica y eYssen creará su postulación en automático. "
 
 #: ../../content/applications/hr/recruitment/new_job.rst:38
 msgid "When complete, click the :guilabel:`Create` button to save the entry, or the :guilabel:`Discard` button to delete it."
@@ -9248,20 +9248,20 @@ msgid ":guilabel:`Job Location`: Select the physical address for the job. If the
 msgstr ":guilabel:`Lugar de trabajo`: seleccione la dirección física del puesto de trabajo. Si el puesto es remoto, deje este campo en blanco. Este campo es visible en el sitio web."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:88
-msgid ":guilabel:`Industry`: Select the relevant industry the job position falls under. This field corresponds to the industries on job boards. Odoo comes with 86 preconfigured industries. It is *not* recommended to add a new industry, as it may hide the job position during some searched on the various job boards."
-msgstr ":guilabel:`Sector`: seleccione el sector al que pertenece el puesto de trabajo. Este campo corresponde a los sectores de los portales de empleo. Odoo incluye 86 sectores preconfigurados. *No* se recomienda añadir un nuevo sector, ya que esto podría ocultar el puesto de trabajo en algunas búsquedas realizadas en los distintos portales de empleo."
+msgid ":guilabel:`Industry`: Select the relevant industry the job position falls under. This field corresponds to the industries on job boards. eYssen comes with 86 preconfigured industries. It is *not* recommended to add a new industry, as it may hide the job position during some searched on the various job boards."
+msgstr ":guilabel:`Sector`: seleccione el sector al que pertenece el puesto de trabajo. Este campo corresponde a los sectores de los portales de empleo. eYssen incluye 86 sectores preconfigurados. *No* se recomienda añadir un nuevo sector, ya que esto podría ocultar el puesto de trabajo en algunas búsquedas realizadas en los distintos portales de empleo."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:92
-msgid ":guilabel:`Email Alias`: Enter an email address to which applicants can send a resumé. Once emailed, Odoo automatically creates an application for them. If an email was entered when creating the job position, this field is populated."
-msgstr ":guilabel:`Alias de correo electrónico`: introduzca una dirección de correo electrónico a la que los candidatos puedan enviar su currículum. Una vez enviado el correo, Odoo crea automáticamente una candidatura para ellos. Si se introdujo un correo electrónico al crear el puesto de trabajo, este campo se completa automáticamente."
+msgid ":guilabel:`Email Alias`: Enter an email address to which applicants can send a resumé. Once emailed, eYssen automatically creates an application for them. If an email was entered when creating the job position, this field is populated."
+msgstr ":guilabel:`Alias de correo electrónico`: introduzca una dirección de correo electrónico a la que los candidatos puedan enviar su currículum. Una vez enviado el correo, eYssen crea automáticamente una candidatura para ellos. Si se introdujo un correo electrónico al crear el puesto de trabajo, este campo se completa automáticamente."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:95
 msgid ":guilabel:`Employment Type`: select what type of position the job is, using the drop-down menu. The default options are :guilabel:`Permanent`, :guilabel:`Temporary`, :guilabel:`Seasonal`, :guilabel:`Full-Time`, :guilabel:`Intern`, :guilabel:`Student`, :guilabel:`Apprenticeship`, :guilabel:`Thesis`, :guilabel:`Statutory`, and :guilabel:`Employee`. Depending on the installed localization, other options may be available. This is visible on the website."
 msgstr ":guilabel:`Tipo de contrato`: seleccione el tipo de puesto mediante el menú desplegable. Las opciones predeterminadas son :guilabel:`Permanente`, :guilabel:`Temporal`, :guilabel:`Por temporada`, :guilabel:`Tiempo completo`, :guilabel:`En prácticas`, :guilabel:`Estudiante`, :guilabel:`Formación profesional`, :guilabel:`Tesis`, :guilabel:`Estatutario` y :guilabel:`Empleado`. Según la localización instalada, es posible que haya otras opciones disponibles. Este campo es visible en el sitio web."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:100
-msgid ":guilabel:`Working Schedule`: Select the working schedule for the job position. Odoo provides one working schedule by default, :guilabel:`Standard 40 hours/week`, but all working schedules in the database are available."
-msgstr ":guilabel:`Horario de trabajo`: seleccione el horario de trabajo del puesto. Odoo incluye un horario predeterminado, :guilabel:`Estándar de 40 horas a la semana`, pero están disponibles todos los horarios de trabajo de la base de datos."
+msgid ":guilabel:`Working Schedule`: Select the working schedule for the job position. eYssen provides one working schedule by default, :guilabel:`Standard 40 hours/week`, but all working schedules in the database are available."
+msgstr ":guilabel:`Horario de trabajo`: seleccione el horario de trabajo del puesto. eYssen incluye un horario predeterminado, :guilabel:`Estándar de 40 horas a la semana`, pero están disponibles todos los horarios de trabajo de la base de datos."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:103
 msgid ":guilabel:`Expected Skills`: Select all the desired skills for the job position, using the drop-down menu. The skills presented are :ref:`configured in the Employees app <employees/skills>`."
@@ -9344,8 +9344,8 @@ msgid "Before creating an interview form, ensure the proper settings are enabled
 msgstr "Antes de crear un formulario de entrevista, asegúrese de haber activado los ajustes adecuados. Vaya a :menuselection:`Reclutamiento --> Configuración --> Ajustes` y en la sección :guilabel:`Proceso de reclutamiento` asegúrese de que la opción :guilabel:`Enviar encuesta de entrevista` esté activa."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:185
-msgid "Since there are no preconfigured forms in Odoo, all interview forms must be created. To create an interview form, start from the :guilabel:`Recruitment` tab of the :guilabel:`Job Position` form. In the :guilabel:`Interview Form` field, enter a name for the new interview form. As the name is typed, several options populate beneath the entry: :guilabel:`Create (interview form name)`, :guilabel:`Search More...`, and :guilabel:`Create and edit...`. Click :guilabel:`Create and edit...` and a :guilabel:`Create Interview Form` pop-up window appears."
-msgstr "Dado que Odoo no incluye formularios preconfigurados, es necesario crear todos los formularios de entrevista. Para crear un formulario de entrevista, empiece por la pestaña :guilabel:`Reclutamiento` del formulario :guilabel:`Puesto de trabajo`. En el campo :guilabel:`Formulario de entrevista`, introduzca un nombre para el nuevo formulario. A medida que escribe el nombre, aparecen varias opciones debajo del campo: :guilabel:`Crear (nombre del formulario de entrevista)`, :guilabel:`Buscar más...` y :guilabel:`Crear y editar...`. Haga clic en :guilabel:`Crear y editar...` y aparecerá una ventana emergente :guilabel:`Crear formulario de entrevista`."
+msgid "Since there are no preconfigured forms in eYssen, all interview forms must be created. To create an interview form, start from the :guilabel:`Recruitment` tab of the :guilabel:`Job Position` form. In the :guilabel:`Interview Form` field, enter a name for the new interview form. As the name is typed, several options populate beneath the entry: :guilabel:`Create (interview form name)`, :guilabel:`Search More...`, and :guilabel:`Create and edit...`. Click :guilabel:`Create and edit...` and a :guilabel:`Create Interview Form` pop-up window appears."
+msgstr "Dado que eYssen no incluye formularios preconfigurados, es necesario crear todos los formularios de entrevista. Para crear un formulario de entrevista, empiece por la pestaña :guilabel:`Reclutamiento` del formulario :guilabel:`Puesto de trabajo`. En el campo :guilabel:`Formulario de entrevista`, introduzca un nombre para el nuevo formulario. A medida que escribe el nombre, aparecen varias opciones debajo del campo: :guilabel:`Crear (nombre del formulario de entrevista)`, :guilabel:`Buscar más...` y :guilabel:`Crear y editar...`. Haga clic en :guilabel:`Crear y editar...` y aparecerá una ventana emergente :guilabel:`Crear formulario de entrevista`."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:201
 msgid "The option :guilabel:`Search More...` only appears if there are any interview forms already created. If no interview forms exist, the only options available are :guilabel:`Create (interview form name)`, and :guilabel:`Create and edit...`."
@@ -9464,12 +9464,12 @@ msgid "When a job position is also advertised on a job board such as LinkedIn or
 msgstr "Cuando un puesto de trabajo también se anuncia en un portal de empleo como LinkedIn o Indeed, el portal suele permitir que el visitante se postule directamente desde su propia página y reenvía la candidatura por correo electrónico desde una dirección fija, como `jobs-listings@linkedin.com`."
 
 #: ../../content/applications/hr/recruitment/post_job.rst:46
-msgid "Odoo reads those emails with a regular expression (*regex*) rule — an instruction that matches text in the email — and creates the applicant record from what it captures."
-msgstr "Odoo lee esos correos con una regla de expresión regular (*regex*), una instrucción que coincide con texto del correo, y crea la ficha del candidato a partir de lo que captura."
+msgid "eYssen reads those emails with a regular expression (*regex*) rule — an instruction that matches text in the email — and creates the applicant record from what it captures."
+msgstr "eYssen lee esos correos con una regla de expresión regular (*regex*), una instrucción que coincide con texto del correo, y crea la ficha del candidato a partir de lo que captura."
 
 #: ../../content/applications/hr/recruitment/post_job.rst:50
-msgid "The regex rule for :guilabel:`LinkedIn` (emails received from `jobs-listings@linkedin.com`) is :guilabel:`New application:.*from (.*)`. It tells Odoo to capture everything after the word `from`."
-msgstr "La regla regex para :guilabel:`LinkedIn` (correos recibidos de `jobs-listings@linkedin.com`) es :guilabel:`New application:.*from (.*)`. Indica a Odoo que capture todo lo que aparece después de la palabra `from`."
+msgid "The regex rule for :guilabel:`LinkedIn` (emails received from `jobs-listings@linkedin.com`) is :guilabel:`New application:.*from (.*)`. It tells eYssen to capture everything after the word `from`."
+msgstr "La regla regex para :guilabel:`LinkedIn` (correos recibidos de `jobs-listings@linkedin.com`) es :guilabel:`New application:.*from (.*)`. Indica a eYssen que capture todo lo que aparece después de la palabra `from`."
 
 #: ../../content/applications/hr/recruitment/post_job.rst:54
 msgid "An email with the subject `New application: Job ID 123 from John Doe` captures `John Doe` and creates an applicant record for `John Doe`."
@@ -9504,12 +9504,12 @@ msgid "Recruitment flow"
 msgstr "Flujo de reclutamiento"
 
 #: ../../content/applications/hr/recruitment/recruitment-flow.rst:5
-msgid "When a prospective employee applies for a job in Odoo, there is a preconfigured process from the :ref:`initial inquiry <recruitment/new>` to the :ref:`creating of a new employee <recruitment/new-employee>` once hired. The following outlines the default recruitment process for Odoo's **Recruitment** application."
-msgstr "Cuando un posible empleado se postula para un puesto de trabajo en Odoo, existe un proceso preconfigurado que va desde la :ref:`solicitud inicial <recruitment/new>` hasta la :ref:`creación de un nuevo empleado <recruitment/new-employee>` una vez contratado. A continuación se describe el proceso de selección predeterminado de la aplicación **Selección de personal** de Odoo."
+msgid "When a prospective employee applies for a job in eYssen, there is a preconfigured process from the :ref:`initial inquiry <recruitment/new>` to the :ref:`creating of a new employee <recruitment/new-employee>` once hired. The following outlines the default recruitment process for eYssen's **Recruitment** application."
+msgstr "Cuando un posible empleado se postula para un puesto de trabajo en eYssen, existe un proceso preconfigurado que va desde la :ref:`solicitud inicial <recruitment/new>` hasta la :ref:`creación de un nuevo empleado <recruitment/new-employee>` una vez contratado. A continuación se describe el proceso de selección predeterminado de la aplicación **Selección de personal** de eYssen."
 
 #: ../../content/applications/hr/recruitment/recruitment-flow.rst:11
-msgid "The following is based on Odoo's default recruitment pipeline. Be advised that if :ref:`modifications are made <recruitment/customize-stages>` to the pipeline, the process differs."
-msgstr "La siguiente información toma como referencia el flujo de trabajo predeterminado de Odoo. Tenga en cuenta que el proceso será distinto si :ref:`realiza modificaciones <recruitment/customize-stages>` en el mismo. "
+msgid "The following is based on eYssen's default recruitment pipeline. Be advised that if :ref:`modifications are made <recruitment/customize-stages>` to the pipeline, the process differs."
+msgstr "La siguiente información toma como referencia el flujo de trabajo predeterminado de eYssen. Tenga en cuenta que el proceso será distinto si :ref:`realiza modificaciones <recruitment/customize-stages>` en el mismo. "
 
 #: ../../content/applications/hr/recruitment/recruitment-flow.rst:20
 msgid "At the start of the process, all applicants appear in the :guilabel:`New` stage on the :guilabel:`Applications` page, whether submitted online or if the applicant is :doc:`manually entered by a recruiter <add-new-applicants>`."
@@ -9556,8 +9556,8 @@ msgid "The **Surveys** application is required to send interviews to an applican
 msgstr "La aplicación **Encuestas** es necesaria para enviar entrevistas a un candidato, por lo que **debe** estar instalada."
 
 #: ../../content/applications/hr/recruitment/recruitment-flow.rst:60
-msgid "Odoo uses the term *interview*, but these can be thought of as questionnaires, surveys, tests, certifications, etc. Custom interviews can be formatted to suit each individual job position's needs. For more information on creating and editing interviews, refer to the :doc:`../../hr/recruitment/new_job` documentation."
-msgstr "Odoo usa el término *entrevista*, pero pueden ser cuestionarios, encuestas, pruebas, certificaciones, etc. Puede personalizar las entrevistas según las necesidades de cada puesto. Consulte la documentación sobre :doc:`../../hr/recruitment/new_job` para obtener más información acerca de la creación y edición de entrevistas."
+msgid "eYssen uses the term *interview*, but these can be thought of as questionnaires, surveys, tests, certifications, etc. Custom interviews can be formatted to suit each individual job position's needs. For more information on creating and editing interviews, refer to the :doc:`../../hr/recruitment/new_job` documentation."
+msgstr "eYssen usa el término *entrevista*, pero pueden ser cuestionarios, encuestas, pruebas, certificaciones, etc. Puede personalizar las entrevistas según las necesidades de cada puesto. Consulte la documentación sobre :doc:`../../hr/recruitment/new_job` para obtener más información acerca de la creación y edición de entrevistas."
 
 #: ../../content/applications/hr/recruitment/recruitment-flow.rst:66
 msgid "A job position for a computer programmer could have an interview in the form of a programming quiz to determine the skill level of the applicant. A job position for a restaurant server could have a questionnaire inquiring about the applicant's availability, if the desired applicant needs to be available on weekend evenings."
@@ -9588,8 +9588,8 @@ msgid "Once the applicant's information is saved, the :guilabel:`Edit: (Applican
 msgstr "Después de que guarda la información del postulante, la ventana emergente :guilabel:`Editar: (Nombre del postulante)` se cierra y la ventana emergente :guilabel:`Enviar una entrevista` permanece abierta."
 
 #: ../../content/applications/hr/recruitment/recruitment-flow.rst:91
-msgid "Sometimes, preconfigured email templates in Odoo use dynamic placeholders, which are automatically filled with specific data when the email is sent. For example, if a placeholder for the applicant's name is used, it is replaced with the actual name of the applicant in the email. For more detailed information on email templates, refer to the :doc:`../../general/companies/email_template` documentation."
-msgstr "En algunos casos, las plantillas de correo electrónico preconfiguradas en Odoo utilizan marcadores de posición dinámicos que se completan en automático con datos específicos al enviar el correo. Por ejemplo, si utiliza un marcador de posición para el nombre del candidato, en el correo aparecerá el nombre real del postulante. Consulte la documentación sobre :doc:`../../general/companies/email_template` para obtener información más detallada."
+msgid "Sometimes, preconfigured email templates in eYssen use dynamic placeholders, which are automatically filled with specific data when the email is sent. For example, if a placeholder for the applicant's name is used, it is replaced with the actual name of the applicant in the email. For more detailed information on email templates, refer to the :doc:`../../general/companies/email_template` documentation."
+msgstr "En algunos casos, las plantillas de correo electrónico preconfiguradas en eYssen utilizan marcadores de posición dinámicos que se completan en automático con datos específicos al enviar el correo. Por ejemplo, si utiliza un marcador de posición para el nombre del candidato, en el correo aparecerá el nombre real del postulante. Consulte la documentación sobre :doc:`../../general/companies/email_template` para obtener información más detallada."
 
 #: ../../content/applications/hr/recruitment/recruitment-flow.rst:97
 msgid "Add the email addresses of any additional recipients for the survey in the :guilabel:`Additional emails` field, if more people should receive the email. If an email address is in the database as a contact, add that contact in the :guilabel:`Recipients` field. If an email should be sent to someone who is not in the database as a contact, and they should **not** be added as a contact, add their email address in the :guilabel:`Additional emails` field."
@@ -9808,8 +9808,8 @@ msgid "Clicking :guilabel:`Refuse` on an applicant's form makes the :guilabel:`R
 msgstr "Al hacer clic en :guilabel:`Rechazar` en el formulario de un postulante aparece la ventana emergente :guilabel:`Razón del rechazo`."
 
 #: ../../content/applications/hr/recruitment/refuse_applicant.rst:31
-msgid "The default refuse reasons in Odoo, and their corresponding email templates, are:"
-msgstr "Los motivos de rechazo predeterminados en Odoo, y sus respectivas plantillas de correo electrónico, son los siguientes:"
+msgid "The default refuse reasons in eYssen, and their corresponding email templates, are:"
+msgstr "Los motivos de rechazo predeterminados en eYssen, y sus respectivas plantillas de correo electrónico, son los siguientes:"
 
 #: ../../content/applications/hr/recruitment/refuse_applicant.rst:37
 msgid "Email Template"
@@ -9888,16 +9888,16 @@ msgid "In the :guilabel:`Create Email Template` pop-up window, enter a :guilabel
 msgstr "En la ventana emergente :guilabel:`Crear plantilla de correo electrónico` escriba el :guilabel:`Nombre` del formulario y un :guilabel:`Asunto` para el correo en los campos correspondientes."
 
 #: ../../content/applications/hr/recruitment/refuse_applicant.rst:79
-msgid "Enter the desired email content in the :guilabel:`Content` tab. Proceed to make any other modifications to the template in the :guilabel:`Email Configuration` and :guilabel:`Settings` tabs, then click :guilabel:`Save & Close` to save the template. Upon clicking that, Odoo returns to the :guilabel:`Refuse Reasons` list."
-msgstr "Ingrese el contenido del correo electrónico deseado en la pestaña :guilabel:`Contenido` y haga las modificaciones correspondientes en las pestañas :guilabel:`Configuración del correo electrónico` y :guilabel:`Ajustes`, después haga clic en :guilabel:`Guardar y cerrar` para guardar la plantilla. Al hacer clic allí, Odoo regresa a la lista de :guilabel:`Razones de rechazo`."
+msgid "Enter the desired email content in the :guilabel:`Content` tab. Proceed to make any other modifications to the template in the :guilabel:`Email Configuration` and :guilabel:`Settings` tabs, then click :guilabel:`Save & Close` to save the template. Upon clicking that, eYssen returns to the :guilabel:`Refuse Reasons` list."
+msgstr "Ingrese el contenido del correo electrónico deseado en la pestaña :guilabel:`Contenido` y haga las modificaciones correspondientes en las pestañas :guilabel:`Configuración del correo electrónico` y :guilabel:`Ajustes`, después haga clic en :guilabel:`Guardar y cerrar` para guardar la plantilla. Al hacer clic allí, eYssen regresa a la lista de :guilabel:`Razones de rechazo`."
 
 #: ../../content/applications/hr/recruitment/refuse_applicant.rst:84
 msgid "The new template appears in the new refuse reason :guilabel:`Email Template` field."
 msgstr "La nueva plantilla aparece en el campo :guilabel:`Plantilla de correo electrónico` del nuevo motivo de rechazo."
 
 #: ../../content/applications/hr/recruitment/refuse_applicant.rst:87
-msgid "Pre-configured recruitment refusal email templates in Odoo use dynamic placeholders, which are personalized placeholders that populate data from the applicant's record in the email body."
-msgstr "Las plantillas preconfiguradas de correo de rechazo en Odoo utilizan marcadores dinámicos, estos toman los datos del registro del postulante para completar el cuerpo del mensaje."
+msgid "Pre-configured recruitment refusal email templates in eYssen use dynamic placeholders, which are personalized placeholders that populate data from the applicant's record in the email body."
+msgstr "Las plantillas preconfiguradas de correo de rechazo en eYssen utilizan marcadores dinámicos, estos toman los datos del registro del postulante para completar el cuerpo del mensaje."
 
 #: ../../content/applications/hr/recruitment/refuse_applicant.rst:90
 msgid "For example, if the applicant's name is a used in a dynamic placeholder, the applicant's name appears anytime that dynamic placeholder appears on the email template."
@@ -10144,8 +10144,8 @@ msgid "The number of characters, and amount of text messages required to send th
 msgstr "El número de caracteres y la cantidad de mensajes de texto necesarios para enviar el mensaje (según los criterios GSM7) aparecen debajo del campo :guilabel:`Mensaje`. Haga clic en :guilabel:`Poner en la cola` para que el mensaje se envíe más tarde, después de cualquier otro mensaje programado, o haga clic en :guilabel:`Enviar ahora` para enviarlo de inmediato."
 
 #: ../../content/applications/hr/recruitment/schedule_interviews.rst:210
-msgid "Sending text messages is **not** a default capability with Odoo. To send text messages, credits are required, which need to be purchased. For more information on IAP credits and plans, refer to the :doc:`../../essentials/in_app_purchase` documentation."
-msgstr "El envío de mensajes de texto **no** es una función predeterminada en Odoo. Para enviar mensajes de texto necesita créditos y debe comprarlos. Para obtener más información sobre los créditos y planes de IAP, consulte la documentación :doc:`../../essentials/in_app_purchase`."
+msgid "Sending text messages is **not** a default capability with eYssen. To send text messages, credits are required, which need to be purchased. For more information on IAP credits and plans, refer to the :doc:`../../essentials/in_app_purchase` documentation."
+msgstr "El envío de mensajes de texto **no** es una función predeterminada en eYssen. Para enviar mensajes de texto necesita créditos y debe comprarlos. Para obtener más información sobre los créditos y planes de IAP, consulte la documentación :doc:`../../essentials/in_app_purchase`."
 
 #: ../../content/applications/hr/salary.rst:5
 msgid "Salary"
@@ -10714,8 +10714,8 @@ msgid ":doc:`../employees/contracts`"
 msgstr ":doc:`../employees/contracts`"
 
 #: ../../content/applications/hr/salary/reconciliation.rst:5
-msgid "When the payroll calculation is done by an external provider, the figures that leave Odoo and the figures that come back have to agree. *Reconciliation* imports the provider's statement, matches every line to a :doc:`salary sheet <salary_sheets>` line, and reports what differs."
-msgstr "Cuando el cálculo de la nómina lo realiza un proveedor externo, las cifras que salen de Odoo y las cifras que regresan deben coincidir. La *conciliación* importa el extracto del proveedor, empareja cada línea con una línea de la :doc:`hoja de salario <salary_sheets>` e informa de lo que difiere."
+msgid "When the payroll calculation is done by an external provider, the figures that leave eYssen and the figures that come back have to agree. *Reconciliation* imports the provider's statement, matches every line to a :doc:`salary sheet <salary_sheets>` line, and reports what differs."
+msgstr "Cuando el cálculo de la nómina lo realiza un proveedor externo, las cifras que salen de eYssen y las cifras que regresan deben coincidir. La *conciliación* importa el extracto del proveedor, empareja cada línea con una línea de la :doc:`hoja de salario <salary_sheets>` e informa de lo que difiere."
 
 #: ../../content/applications/hr/salary/reconciliation.rst:10
 msgid "Import a statement"
@@ -10798,8 +10798,8 @@ msgid "A line outside tolerance takes the :guilabel:`Deviation Severity` of its 
 msgstr "Una línea fuera de tolerancia toma la :guilabel:`Gravedad de la desviación` de su componente: :guilabel:`Información`, :guilabel:`Advertencia`, o :guilabel:`Bloqueo`."
 
 #: ../../content/applications/hr/salary/reconciliation.rst:70
-msgid ":guilabel:`External State` says whether the line was :guilabel:`Matched`, is :guilabel:`Not Imported`, or exists :guilabel:`Only External` — a figure the provider reports that has no counterpart in Odoo."
-msgstr ":guilabel:`Estado externo` indica si la línea fue :guilabel:`Conciliado`, está :guilabel:`No importado`, o existe :guilabel:`Solo externo` — una cifra que el proveedor reporta y que no tiene contrapartida en Odoo."
+msgid ":guilabel:`External State` says whether the line was :guilabel:`Matched`, is :guilabel:`Not Imported`, or exists :guilabel:`Only External` — a figure the provider reports that has no counterpart in eYssen."
+msgstr ":guilabel:`Estado externo` indica si la línea fue :guilabel:`Conciliado`, está :guilabel:`No importado`, o existe :guilabel:`Solo externo` — una cifra que el proveedor reporta y que no tiene contrapartida en eYssen."
 
 #: ../../content/applications/hr/salary/reconciliation.rst:74
 msgid "Every deviating line starts with the :guilabel:`Deviation Status` :guilabel:`Open`, and the lines that are waiting for a decision carry two buttons — on the :guilabel:`Lines` tab of the :doc:`salary sheet <salary_sheets>` and in :menuselection:`Salary app --> Reporting --> Salary Analysis`:"
@@ -10854,8 +10854,8 @@ msgid ":guilabel:`From` and :guilabel:`To`: the first and last day of the month.
 msgstr ":guilabel:`Desde` y :guilabel:`A`: el primer y el último día del mes."
 
 #: ../../content/applications/hr/salary/salary_periods.rst:24
-msgid ":guilabel:`Payroll Mode`: :guilabel:`External Provider` when the payroll calculation is done outside Odoo — which is the normal case for this application — or :guilabel:`Internal`."
-msgstr ":guilabel:`Modo de nómina`: :guilabel:`Proveedor externo` cuando el cálculo de la nómina se realiza fuera de Odoo — que es el caso habitual de esta aplicación — o :guilabel:`Interno`."
+msgid ":guilabel:`Payroll Mode`: :guilabel:`External Provider` when the payroll calculation is done outside eYssen — which is the normal case for this application — or :guilabel:`Internal`."
+msgstr ":guilabel:`Modo de nómina`: :guilabel:`Proveedor externo` cuando el cálculo de la nómina se realiza fuera de eYssen — que es el caso habitual de esta aplicación — o :guilabel:`Interno`."
 
 #: ../../content/applications/hr/salary/salary_periods.rst:26
 msgid ":guilabel:`Working Days Override`: fill this in only when the legal number of working days of the month differs from the number computed from the company's working schedule. The value actually used is shown as :guilabel:`Working Days Used`."
@@ -11039,16 +11039,16 @@ msgid "A month that has already been reported is not edited. Open the closed she
 msgstr "Un mes que ya se ha reportado no se edita. Abra la hoja cerrada y haga clic en :guilabel:`Crear corrección`: se crea una nueva hoja del tipo :guilabel:`Corrección`, vinculada a la original mediante :guilabel:`Hoja corregida`, y numerada con una :guilabel:`Secuencia de corrección`. Introduzca la diferencia en la hoja de corrección y procésela con el período actual."
 
 #: ../../content/applications/hr/salary/salary_sheets.rst:88
-msgid "Time off entered or changed after a month is closed does **not** change that month's sheet. The change has to be handled with a correction sheet, which is what keeps the reported figures and the Odoo figures in agreement."
-msgstr "El tiempo personal introducido o modificado después de que un mes se haya cerrado **no** cambia la hoja de ese mes. El cambio se debe gestionar con una hoja de corrección, que es lo que mantiene en concordancia las cifras reportadas y las cifras de Odoo."
+msgid "Time off entered or changed after a month is closed does **not** change that month's sheet. The change has to be handled with a correction sheet, which is what keeps the reported figures and the eYssen figures in agreement."
+msgstr "El tiempo personal introducido o modificado después de que un mes se haya cerrado **no** cambia la hoja de ese mes. El cambio se debe gestionar con una hoja de corrección, que es lo que mantiene en concordancia las cifras reportadas y las cifras de eYssen."
 
 #: ../../content/applications/hr/time_off.rst:5
 msgid "Time off"
 msgstr "Ausencias"
 
 #: ../../content/applications/hr/time_off.rst:7
-msgid "Odoo's **Time Off** application serves as a centralized hub for all time-off-related information. This application manages requests, balances, allocations, approvals, and reports."
-msgstr "La aplicación **Tiempo personal** de Odoo centraliza toda la información relacionada con los permisos, ausencias, vacaciones y mucho más. Esta aplicación le permitirá gestionar solicitudes, días disponibles, asignaciones, aprobaciones e informes."
+msgid "eYssen's **Time Off** application serves as a centralized hub for all time-off-related information. This application manages requests, balances, allocations, approvals, and reports."
+msgstr "La aplicación **Tiempo personal** de eYssen centraliza toda la información relacionada con los permisos, ausencias, vacaciones y mucho más. Esta aplicación le permitirá gestionar solicitudes, días disponibles, asignaciones, aprobaciones e informes."
 
 #: ../../content/applications/hr/time_off.rst:10
 msgid "Users can :doc:`request time off <../hr/time_off/request_time_off>`, and see an overview of their requests and time off balances. Managers can :doc:`allocate time off <time_off/allocations>` to individuals, teams, or the whole company, and :ref:`approve time off requests <time_off/manage-time-off>`."
@@ -11287,8 +11287,8 @@ msgid "The :guilabel:`Timesheets` section only appears if the user is in develop
 msgstr "La sección :guilabel:`Partes de horas` solo aparece si el usuario se encuentra en modo de desarrollador. Consulte el documento :ref:`developer-mode` para obtener más información sobre cómo acceder a este."
 
 #: ../../content/applications/hr/time_off.rst:226
-msgid "When an employee takes time off, and is also using timesheets, Odoo creates entries in the **Timesheets** app for the time off. This section defines how they are entered."
-msgstr "Cuando un empleado toma tiempo personal y también usa las hojas de horas, Odoo crea entradas en la aplicación **Hoja de horas** para ese tiempo. Esta sección define cómo registrarlas."
+msgid "When an employee takes time off, and is also using timesheets, eYssen creates entries in the **Timesheets** app for the time off. This section defines how they are entered."
+msgstr "Cuando un empleado toma tiempo personal y también usa las hojas de horas, eYssen crea entradas en la aplicación **Hoja de horas** para ese tiempo. Esta sección define cómo registrarlas."
 
 #: ../../content/applications/hr/time_off.rst:229
 msgid ":guilabel:`Project`: Select the project the time off type entries appear in."
@@ -11355,8 +11355,8 @@ msgid ":guilabel:`Other`: Select this option if neither of the other two options
 msgstr ":guilabel:`Otro`: Seleccione esta opción si ninguna de las anteriores aplica. Al seleccionarla aparecerá el campo :guilabel:`Fecha de traspaso`, allí elija una fecha con los dos menús desplegables, uno es para el día y el otro para el mes."
 
 #: ../../content/applications/hr/time_off.rst:281
-msgid ":guilabel:`Based on worked time`: Enable this option if time off accrual is determined by the employee's worked hours. Days **not** considered as worked time do **not** contribute to the accrual plan in Odoo."
-msgstr ":guilabel:`Según el tiempo trabajado`: Active esta opción si la acumulación del tiempo personal se determina con las horas trabajadas. Los días que **no** se consideren como tiempo trabajado **no** cuentan para el plan de acumulación en Odoo."
+msgid ":guilabel:`Based on worked time`: Enable this option if time off accrual is determined by the employee's worked hours. Days **not** considered as worked time do **not** contribute to the accrual plan in eYssen."
+msgstr ":guilabel:`Según el tiempo trabajado`: Active esta opción si la acumulación del tiempo personal se determina con las horas trabajadas. Los días que **no** se consideren como tiempo trabajado **no** cuentan para el plan de acumulación en eYssen."
 
 #: ../../content/applications/hr/time_off.rst:286
 msgid "An employee is granted time off from an accrual plan configured to accrue one day of vacation for every five days worked. The accrual plan is based on the employee's worked time (the :guilabel:`Based on worked time` checkbox is ticked), which means they **only** earn vacation time for the five weekdays they work, *not* the entire seven day week period."
@@ -11523,20 +11523,20 @@ msgid "Public holidays"
 msgstr "Días festivos"
 
 #: ../../content/applications/hr/time_off.rst:440
-msgid "Since holidays vary from country to country, or even city to city, there are no public holidays preconfigured in Odoo. To observe public or national holidays, and provide extra days off as holidays to employees, configure the observed public holidays in Odoo."
-msgstr "Dado que los días festivos varían de un país a otro, o incluso de una ciudad a otra, Odoo no incluye días festivos preconfigurados. Para respetar los días festivos públicos o nacionales y ofrecer días libres adicionales a los empleados, configure los días festivos observados en Odoo."
+msgid "Since holidays vary from country to country, or even city to city, there are no public holidays preconfigured in eYssen. To observe public or national holidays, and provide extra days off as holidays to employees, configure the observed public holidays in eYssen."
+msgstr "Dado que los días festivos varían de un país a otro, o incluso de una ciudad a otra, eYssen no incluye días festivos preconfigurados. Para respetar los días festivos públicos o nacionales y ofrecer días libres adicionales a los empleados, configure los días festivos observados en eYssen."
 
 #: ../../content/applications/hr/time_off.rst:444
-msgid "It is important to configure public holidays in Odoo, so employees are aware of the days they have off, and do not request time off on days that are already set as a public holiday (non-working days)."
-msgstr "Es importante configurar los días festivos en Odoo para que los empleados sepan qué días tienen libres y no soliciten tiempo libre en días que ya están establecidos como festivos (días no laborables)."
+msgid "It is important to configure public holidays in eYssen, so employees are aware of the days they have off, and do not request time off on days that are already set as a public holiday (non-working days)."
+msgstr "Es importante configurar los días festivos en eYssen para que los empleados sepan qué días tienen libres y no soliciten tiempo libre en días que ya están establecidos como festivos (días no laborables)."
 
 #: ../../content/applications/hr/time_off.rst:448
 msgid "Additionally, all public holidays configured in the **Time Off** app are also reflected in any app that uses working schedules, such as **Calendar**, **Planning**, **Manufacturing**, and more."
 msgstr "Además, todos los días festivos configurados en la aplicación **Tiempo personal** también aparecen en las aplicaciones que usan el horario laboral, como **Calendario**, **Planeación**, **Fabricación**, entre otras."
 
 #: ../../content/applications/hr/time_off.rst:451
-msgid "Due to Odoo's integration with other apps that use working schedules, it is considered best practice to ensure *all* public holidays are configured."
-msgstr "Debido a que Odoo se integra con otras aplicaciones que usan horarios laborales, se debe asegurar que *todos* los días festivos estén configurados."
+msgid "Due to eYssen's integration with other apps that use working schedules, it is considered best practice to ensure *all* public holidays are configured."
+msgstr "Debido a que eYssen se integra con otras aplicaciones que usan horarios laborales, se debe asegurar que *todos* los días festivos estén configurados."
 
 #: ../../content/applications/hr/time_off.rst:455
 msgid "For an employee on a **Planning** rotation pattern, the shifts of the pattern replace the working schedule while they are on it: a day of time off covers the shifts that start on that day, the rest days of the pattern are greyed in the calendar, and the pattern decides whether a public holiday is a working day. See :doc:`/applications/services/planning/time_off`."
@@ -11604,16 +11604,16 @@ msgid "Some companies have special days where specific departments, or the entir
 msgstr "Algunas empresas tienen días especiales donde algunos departamentos o todo el personal deben estar presentes, por lo que no permiten que se tome tiempo personal en esos días."
 
 #: ../../content/applications/hr/time_off.rst:519
-msgid "These types of days are called *mandatory days* in Odoo. These can be configured to be company-wide, or department specific. When configured, employees in the specified department or company are unable to submit time off requests for these mandatory days."
-msgstr "En Odoo, estos tipos de días se llaman *días obligatorios* y se pueden configurar ya sea para una empresa o para todo el departamento. Al configurarlos los empleados en ese departamento o empresa no podrán solicitar tiempo personal en esos días."
+msgid "These types of days are called *mandatory days* in eYssen. These can be configured to be company-wide, or department specific. When configured, employees in the specified department or company are unable to submit time off requests for these mandatory days."
+msgstr "En eYssen, estos tipos de días se llaman *días obligatorios* y se pueden configurar ya sea para una empresa o para todo el departamento. Al configurarlos los empleados en ese departamento o empresa no podrán solicitar tiempo personal en esos días."
 
 #: ../../content/applications/hr/time_off.rst:524
 msgid "Create mandatory days"
 msgstr "Crear días obligatorios"
 
 #: ../../content/applications/hr/time_off.rst:526
-msgid "No mandatory days are configured in Odoo by default. To create a mandatory day, navigate to :menuselection:`Time Off app --> Configuration --> Mandatory Days`."
-msgstr "En Odoo no hay ningún día obligatorio configurado de forma predeterminada. Para crear uno, vaya a :menuselection:`Tiempo personal --> Configuración --> Días obligatorios`."
+msgid "No mandatory days are configured in eYssen by default. To create a mandatory day, navigate to :menuselection:`Time Off app --> Configuration --> Mandatory Days`."
+msgstr "En eYssen no hay ningún día obligatorio configurado de forma predeterminada. Para crear uno, vaya a :menuselection:`Tiempo personal --> Configuración --> Días obligatorios`."
 
 #: ../../content/applications/hr/time_off.rst:529
 msgid "Click the :guilabel:`New` button in the top-left corner, and a blank line appears in the list."
@@ -11800,8 +11800,8 @@ msgid "Accrual start date behavior"
 msgstr "Comportamiento de la fecha de inicio de la acumulación"
 
 #: ../../content/applications/hr/time_off/allocations.rst:75
-msgid "If the :guilabel:`Start Date` is in the middle of an accrual period, Odoo adjusts it to the start or end of that period based on the *Accrued Gain Time* entered on the :ref:`accrual plan <time_off/accrual-plans>`."
-msgstr "Si la :guilabel:`Fecha de inicio` se encuentra a la mitad de un periodo de acumulación, Odoo la ajusta al inicio o al final de ese periodo según el valor de *Tiempo de ganancia acumulada* configurado en el :ref:`plan de acumulación <time_off/accrual-plans>`."
+msgid "If the :guilabel:`Start Date` is in the middle of an accrual period, eYssen adjusts it to the start or end of that period based on the *Accrued Gain Time* entered on the :ref:`accrual plan <time_off/accrual-plans>`."
+msgstr "Si la :guilabel:`Fecha de inicio` se encuentra a la mitad de un periodo de acumulación, eYssen la ajusta al inicio o al final de ese periodo según el valor de *Tiempo de ganancia acumulada* configurado en el :ref:`plan de acumulación <time_off/accrual-plans>`."
 
 #: ../../content/applications/hr/time_off/allocations.rst:80
 msgid "*At the start of the accrual period*: A :guilabel:`Start Date` of `06/16/25` applies from `06/01/25`"
@@ -12144,8 +12144,8 @@ msgid "The :guilabel:`Balance at the (date)` field **only** appears if the user 
 msgstr "El campo :guilabel:`Distribución al (fecha)` **solo** aparece si el usuario acumula tiempo personal a través de un :ref:`plan de acumulación <time_off/accrual-plans>`."
 
 #: ../../content/applications/hr/time_off/my_time.rst:64
-msgid "The current date is the default date selected. Navigate to the desired date, and Odoo displays the time off balances the user should have on that date. This takes into account all time off currently planned and approved. To return to the current date, click the :guilabel:`Today` button to the right of the date field."
-msgstr "La fecha actual se seleccionará de forma predeterminada. Vaya a la fecha deseada y Odoo mostrará el tiempo personal que el usuario debería tener en esa fecha. Esto toma en cuenta todo el tiempo personal planeado y aprobado a la fecha. Haga clic en el botón :guilabel:`Hoy` situado a la derecha del campo de fecha para regresar a la fecha actual."
+msgid "The current date is the default date selected. Navigate to the desired date, and eYssen displays the time off balances the user should have on that date. This takes into account all time off currently planned and approved. To return to the current date, click the :guilabel:`Today` button to the right of the date field."
+msgstr "La fecha actual se seleccionará de forma predeterminada. Vaya a la fecha deseada y eYssen mostrará el tiempo personal que el usuario debería tener en esa fecha. Esto toma en cuenta todo el tiempo personal planeado y aprobado a la fecha. Haga clic en el botón :guilabel:`Hoy` situado a la derecha del campo de fecha para regresar a la fecha actual."
 
 #: ../../content/applications/hr/time_off/my_time.rst:69
 msgid "On the right side of the calendar, the various time off types are displayed, each with their own corresponding color. The :guilabel:`Legend` explains how the various statuses for time off requests are presented."

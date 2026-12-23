@@ -61,7 +61,7 @@ point. On the right side of the time off summary blocks, there is a :guilabel:`B
    The :guilabel:`Balance at the (date)` field **only** appears if the user is accruing time off
    through an :ref:`accrual plan <time_off/accrual-plans>`.
 
-The current date is the default date selected. Navigate to the desired date, and Odoo displays the
+The current date is the default date selected. Navigate to the desired date, and eYssen displays the
 time off balances the user should have on that date. This takes into account all time off currently
 planned and approved. To return to the current date, click the :guilabel:`Today` button to the right
 of the date field.

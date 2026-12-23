@@ -2,15 +2,15 @@
 Check in and out
 ================
 
-Odoo's **Attendances** application allows users, who are logged into the database, to check in and
+eYssen's **Attendances** application allows users, who are logged into the database, to check in and
 out without needing to go into the **Attendances** application, or use a kiosk. For smaller
 companies, where every employee is also a user, this feature may be useful.
 
-A user can check in and/or out on the main database Odoo dashboard, or while inside any application.
-To do so, in the upper-right corner of the top main header menu, which is always visible regardless
-of what application the user is in, a :icon:`fa-circle` :guilabel:`(red circle)` or
-:icon:`fa-circle` :guilabel:`(green circle)` is visible. Click on the colored circle to reveal the
-attendance widget, enabling the user to check in or out.
+A user can check in and/or out on the main database eYssen dashboard, or while inside any
+application. To do so, in the upper-right corner of the top main header menu, which is always
+visible regardless of what application the user is in, a :icon:`fa-circle` :guilabel:`(red circle)`
+or :icon:`fa-circle` :guilabel:`(green circle)` is visible. Click on the colored circle to reveal
+the attendance widget, enabling the user to check in or out.
 
 .. _attendances/check-in:
 

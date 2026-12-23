@@ -2,8 +2,8 @@
 Products
 ========
 
-Odoo's **Lunch** app does *not* come with any products preconfigured. The individual products being
-offered must first be configured before orders can be placed.
+eYssen's **Lunch** app does *not* come with any products preconfigured. The individual products
+being offered must first be configured before orders can be placed.
 
 To add and configure products for the **Lunch** app, navigate to :menuselection:`Lunch app -->
 Configuration --> Products`. Next, click the :guilabel:`New` button in the top-left corner, and a

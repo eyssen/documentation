@@ -2,7 +2,7 @@
 Reconciliation
 ==============
 
-When the payroll calculation is done by an external provider, the figures that leave Odoo and the
+When the payroll calculation is done by an external provider, the figures that leave eYssen and the
 figures that come back have to agree. *Reconciliation* imports the provider's statement, matches
 every line to a :doc:`salary sheet <salary_sheets>` line, and reports what differs.
 
@@ -69,7 +69,7 @@ Once external amounts are posted, every sheet line compares its own amount with 
   :guilabel:`Information`, :guilabel:`Warning`, or :guilabel:`Blocking`.
 - :guilabel:`External State` says whether the line was :guilabel:`Matched`, is
   :guilabel:`Not Imported`, or exists :guilabel:`Only External` — a figure the provider reports that
-  has no counterpart in Odoo.
+  has no counterpart in eYssen.
 
 Every deviating line starts with the :guilabel:`Deviation Status` :guilabel:`Open`, and the lines
 that are waiting for a decision carry two buttons — on the :guilabel:`Lines` tab of the

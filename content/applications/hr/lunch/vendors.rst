@@ -121,8 +121,8 @@ When ordering an item in the **Lunch** app, optional extra items, sometimes refe
 *add-ons*, can be shown. These can be configured in any manner that suits the products being
 offered.
 
-By default, Odoo allows for three types of extra items, which can be thought of as *categories*. By
-default, the first type (or *category*) of add-ons is labeled `Extras`, the second is labeled
+By default, eYssen allows for three types of extra items, which can be thought of as *categories*.
+By default, the first type (or *category*) of add-ons is labeled `Extras`, the second is labeled
 `Beverages`, and the third is labeled `Extra Label 3`.
 
 .. important::

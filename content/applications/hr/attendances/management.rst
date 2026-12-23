@@ -2,7 +2,7 @@
 Work approvals and overtime
 ===========================
 
-Odoo's **Attendances** app requires management oversight in order to ensure all logged attendances
+eYssen's **Attendances** app requires management oversight in order to ensure all logged attendances
 are correct, especially overtime hours and incomplete shifts.
 
 .. _attendances/dashboard:

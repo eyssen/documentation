@@ -30,7 +30,7 @@ The fields on the form are:
   <fleet/new-type>`.
 
   .. important::
-     Only one :guilabel:`Service Type` comes preconfigured in Odoo: :guilabel:`Vendor Bill`.
+     Only one :guilabel:`Service Type` comes preconfigured in eYssen: :guilabel:`Vendor Bill`.
 
 - :guilabel:`Date`: Using the calendar selector, select the date the service was provided, or is
   scheduled to be performed. Navigate to the desired month using the :icon:`oi-chevron-left`

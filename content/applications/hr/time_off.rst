@@ -4,7 +4,7 @@
 Time off
 ========
 
-Odoo's **Time Off** application serves as a centralized hub for all time-off-related information.
+eYssen's **Time Off** application serves as a centralized hub for all time-off-related information.
 This application manages requests, balances, allocations, approvals, and reports.
 
 Users can :doc:`request time off <../hr/time_off/request_time_off>`, and see an overview of their
@@ -223,7 +223,7 @@ Timesheets section
    The :guilabel:`Timesheets` section only appears if the user is in developer mode. Refer to the
    :ref:`developer-mode` document for details on how to access the developer mode.
 
-When an employee takes time off, and is also using timesheets, Odoo creates entries in the
+When an employee takes time off, and is also using timesheets, eYssen creates entries in the
 **Timesheets** app for the time off. This section defines how they are entered.
 
 - :guilabel:`Project`: Select the project the time off type entries appear in.
@@ -280,7 +280,7 @@ Enter the following information on the form:
 
 - :guilabel:`Based on worked time`: Enable this option if time off accrual is determined by the
   employee's worked hours. Days **not** considered as worked time do **not** contribute to the
-  accrual plan in Odoo.
+  accrual plan in eYssen.
 
   .. example::
      An employee is granted time off from an accrual plan configured to accrue one day of vacation
@@ -438,18 +438,18 @@ Public holidays
 ---------------
 
 Since holidays vary from country to country, or even city to city, there are no public holidays
-preconfigured in Odoo. To observe public or national holidays, and provide extra days off as
-holidays to employees, configure the observed public holidays in Odoo.
+preconfigured in eYssen. To observe public or national holidays, and provide extra days off as
+holidays to employees, configure the observed public holidays in eYssen.
 
-It is important to configure public holidays in Odoo, so employees are aware of the days they have
+It is important to configure public holidays in eYssen, so employees are aware of the days they have
 off, and do not request time off on days that are already set as a public holiday (non-working
 days).
 
 Additionally, all public holidays configured in the **Time Off** app are also reflected in any app
 that uses working schedules, such as **Calendar**, **Planning**, **Manufacturing**, and more.
 
-Due to Odoo's integration with other apps that use working schedules, it is considered best practice
-to ensure *all* public holidays are configured.
+Due to eYssen's integration with other apps that use working schedules, it is considered best
+practice to ensure *all* public holidays are configured.
 
 .. note::
    For an employee on a **Planning** rotation pattern, the shifts of the pattern replace the working
@@ -516,14 +516,14 @@ Mandatory days
 Some companies have special days where specific departments, or the entire staff, is required to be
 present, and time off is not allowed on those specific days.
 
-These types of days are called *mandatory days* in Odoo. These can be configured to be company-wide,
-or department specific. When configured, employees in the specified department or company are unable
-to submit time off requests for these mandatory days.
+These types of days are called *mandatory days* in eYssen. These can be configured to be
+company-wide, or department specific. When configured, employees in the specified department or
+company are unable to submit time off requests for these mandatory days.
 
 Create mandatory days
 ~~~~~~~~~~~~~~~~~~~~~
 
-No mandatory days are configured in Odoo by default. To create a mandatory day, navigate to
+No mandatory days are configured in eYssen by default. To create a mandatory day, navigate to
 :menuselection:`Time Off app --> Configuration --> Mandatory Days`.
 
 Click the :guilabel:`New` button in the top-left corner, and a blank line appears in the list.

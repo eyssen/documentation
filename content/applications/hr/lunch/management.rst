@@ -2,7 +2,7 @@
 Lunch management
 ================
 
-In Odoo's **Lunch** application, it is required to have someone manage the orders, vendors, and
+In eYssen's **Lunch** application, it is required to have someone manage the orders, vendors, and
 products. In addition, someone must be responsible for the orders, and notifying employees when
 their orders have arrived. This can be the same person.
 

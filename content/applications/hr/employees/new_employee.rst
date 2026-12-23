@@ -148,7 +148,7 @@ An employee's skills can be entered in the :guilabel:`Resumé` tab in the same m
 line is created.
 
 In order to add a skill to an employee record, the skill types must first be configured. By default,
-Odoo comes with two :guilabel:`Skill Types` preconfigured: *Languages* and *Soft Skills*.
+eYssen comes with two :guilabel:`Skill Types` preconfigured: *Languages* and *Soft Skills*.
 :ref:`Configure the rest of the skill types <employees/skill-types>` before adding any skills to the
 employee record.
 
@@ -621,8 +621,8 @@ STATUS
   .. important::
      Employees do **not** need to be users of the database.
 
-     *Employees* do **not** count towards the Odoo subscription billing, while *Users* **do** count
-     towards billing. If the new employee should also be a user, the user **must** be created.
+     *Employees* do **not** count towards the eYssen subscription billing, while *Users* **do**
+     count towards billing. If the new employee should also be a user, the user **must** be created.
 
      After the employee is created, click :guilabel:`Create User` at the end of the
      :guilabel:`Related User` line. A :guilabel:`Create User` form appears.

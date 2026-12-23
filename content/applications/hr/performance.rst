@@ -43,7 +43,7 @@ first two; the other three are optional and can be added at any time.
 | (360)**                    | approval, the anonymity threshold and the portal form outside      |
 | (``hr_review_360``)        | raters answer on.                                                  |
 +----------------------------+--------------------------------------------------------------------+
-| **Review Competencies**    | A competency framework over Odoo's skills: behavioural anchors, a  |
+| **Review Competencies**    | A competency framework over the skills: behavioural anchors, a     |
 | (``hr_review_competency``) | per-job requirement matrix, gap analysis and a non-destructive     |
 |                            | write-back.                                                        |
 +----------------------------+--------------------------------------------------------------------+
@@ -168,4 +168,4 @@ each one is explained where it applies.
 
 .. seealso::
    - :doc:`employees` — employee records, managers and departments, which every review reads
-   - :doc:`../general/users/access_rights` — how Odoo groups and record rules work
+   - :doc:`../general/users/access_rights` — how eYssen groups and record rules work

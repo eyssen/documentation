@@ -2,7 +2,7 @@
 Manage user accounts
 ====================
 
-In Odoo's **Lunch** application, users pay for products directly from their **Lunch** app account.
+In eYssen's **Lunch** application, users pay for products directly from their **Lunch** app account.
 For funds to appear in their account, a **Lunch** app manager **must** transfer funds into each
 user's account.
 
@@ -19,7 +19,7 @@ The **Lunch** application does **not** directly interface in any way with softwa
 linked to any monetary accounts or billing. Money **cannot** be transferred from users' bank
 accounts, nor can users' credit cards be charged.
 
-Odoo's **Lunch** application **only** allows for manual entries of cash exchanges that are handled
+eYssen's **Lunch** application **only** allows for manual entries of cash exchanges that are handled
 by the **Lunch** app manager. It is up to each individual company to create the method with which
 lunch accounts are replenished.
 

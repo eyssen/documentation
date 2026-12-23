@@ -22,7 +22,7 @@ Click :guilabel:`New` and fill in:
 
 - :guilabel:`From` and :guilabel:`To`: the first and last day of the month.
 - :guilabel:`Payroll Mode`: :guilabel:`External Provider` when the payroll calculation is done
-  outside Odoo — which is the normal case for this application — or :guilabel:`Internal`.
+  outside eYssen — which is the normal case for this application — or :guilabel:`Internal`.
 - :guilabel:`Working Days Override`: fill this in only when the legal number of working days of the
   month differs from the number computed from the company's working schedule. The value actually
   used is shown as :guilabel:`Working Days Used`.

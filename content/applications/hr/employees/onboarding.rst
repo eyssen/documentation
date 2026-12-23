@@ -162,7 +162,7 @@ plan, grouped by what was selected in the :guilabel:`Assignment` fields on the :
 <onboarding/plan-form>`.
 
 Once the :guilabel:`Plan` and :guilabel:`Plan Date` fields are configured, click the
-:guilabel:`Schedule` button, and Odoo schedules everything in the plan, according to their
+:guilabel:`Schedule` button, and eYssen schedules everything in the plan, according to their
 respective due dates.
 
 All scheduled activities appear in the both chatter of the employee profile, and in the chatter of

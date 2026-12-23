@@ -2,17 +2,18 @@
 Models & manufacturers
 ======================
 
-Odoo's **Fleet** app categorizes each vehicle by *manufacturer* and *model* (e.g. `BMW`, `X2`).
-Before the vehicle can be added to the Odoo database, its :ref:`manufacturer <fleet/manufacturers>`
-and a :ref:`model <fleet/add-model>` records must already exist in the database.
+eYssen's **Fleet** app categorizes each vehicle by *manufacturer* and *model* (e.g. `BMW`, `X2`).
+Before the vehicle can be added to the eYssen database, its :ref:`manufacturer
+<fleet/manufacturers>` and a :ref:`model <fleet/add-model>` records must already exist in the
+database.
 
 .. _fleet/manufacturers:
 
 Manufacturers
 =============
 
-Odoo's **Fleet** app comes preconfigured with sixty-six commonly used car and bicycle manufacturers
-in the database, along with their logos. To view the pre-loaded manufacturers, go to
+eYssen's **Fleet** app comes preconfigured with sixty-six commonly used car and bicycle
+manufacturers in the database, along with their logos. To view the pre-loaded manufacturers, go to
 :menuselection:`Fleet app --> Configuration --> Manufacturers`.
 
 The default filter, :guilabel:`With Models`, displays only manufacturers that already have vehicle
@@ -128,7 +129,7 @@ Vendors tab
 
 Specify the vendors a vehicle can be purchased from in this tab. With proper setup, :doc:`requests
 for quotations <../../inventory_and_mrp/purchase/manage_deals/rfq>` for vehicles can be created
-through Odoo's **Purchase** app.
+through eYssen's **Purchase** app.
 
 To add a vendor, click :guilabel:`Add` in the upper-left corner of the :guilabel:`Vendors` tab. This
 opens an :guilabel:`Add: Vendors` pop-up window, with a list of all the vendors currently in the
@@ -156,7 +157,7 @@ Model category
 To aid with fleet organization, it is recommended to have vehicle models housed under a specific
 category. Model categories are set on the :ref:`vehicle model form <fleet/add-model>`.
 
-Odoo does **not** come with any categories preconfigured; all categories **must** be added.
+eYssen does **not** come with any categories preconfigured; all categories **must** be added.
 
 To view any categories currently set up in the database, navigate to :menuselection:`Fleet app -->
 Configuration --> Categories`. All categories are displayed in a list view.

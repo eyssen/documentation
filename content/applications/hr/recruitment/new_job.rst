@@ -2,7 +2,7 @@
 Job positions
 =============
 
-In Odoo's **Recruitment** application, all job positions are shown on the default dashboard in the
+In eYssen's **Recruitment** application, all job positions are shown on the default dashboard in the
 **Recruitment** app, which includes both active and inactive positions.
 
 Each job position is shown in an individual Kanban card. If the job position is active, and
@@ -32,7 +32,7 @@ Engineer`, etc.) in the field.
 
 Next, enter an :guilabel:`Application email` by typing in the first half of the email address in the
 first field, then select the second half of the email using the drop-down menu in the second field.
-Applicants can send a resumé to this specific email address, and Odoo creates an application for
+Applicants can send a resumé to this specific email address, and eYssen creates an application for
 them automatically.
 
 When complete, click the :guilabel:`Create` button to save the entry, or the :guilabel:`Discard`
@@ -86,20 +86,20 @@ The fields can be filled out as follows:
 - :guilabel:`Job Location`: Select the physical address for the job. If the job position is remote,
   leave this field blank. This is visible on the website.
 - :guilabel:`Industry`: Select the relevant industry the job position falls under. This field
-  corresponds to the industries on job boards. Odoo comes with 86 preconfigured industries. It is
+  corresponds to the industries on job boards. eYssen comes with 86 preconfigured industries. It is
   *not* recommended to add a new industry, as it may hide the job position during some searched on
   the various job boards.
 - :guilabel:`Email Alias`: Enter an email address to which applicants can send a resumé. Once
-  emailed, Odoo automatically creates an application for them. If an email was entered when creating
-  the job position, this field is populated.
+  emailed, eYssen automatically creates an application for them. If an email was entered when
+  creating the job position, this field is populated.
 - :guilabel:`Employment Type`: select what type of position the job is, using the drop-down menu.
   The default options are :guilabel:`Permanent`, :guilabel:`Temporary`, :guilabel:`Seasonal`,
   :guilabel:`Full-Time`, :guilabel:`Intern`, :guilabel:`Student`, :guilabel:`Apprenticeship`,
   :guilabel:`Thesis`, :guilabel:`Statutory`, and :guilabel:`Employee`. Depending on the installed
   localization, other options may be available. This is visible on the website.
-- :guilabel:`Working Schedule`: Select the working schedule for the job position. Odoo provides one
-  working schedule by default, :guilabel:`Standard 40 hours/week`, but all working schedules in the
-  database are available.
+- :guilabel:`Working Schedule`: Select the working schedule for the job position. eYssen provides
+  one working schedule by default, :guilabel:`Standard 40 hours/week`, but all working schedules in
+  the database are available.
 - :guilabel:`Expected Skills`: Select all the desired skills for the job position, using the
   drop-down menu. The skills presented are :ref:`configured in the Employees app
   <employees/skills>`.
@@ -182,7 +182,7 @@ Before creating an interview form, ensure the proper settings are enabled. Navig
 :guilabel:`Recruitment Process` section, ensure the :guilabel:`Send Interview Survey` option is
 enabled.
 
-Since there are no preconfigured forms in Odoo, all interview forms must be created. To create an
+Since there are no preconfigured forms in eYssen, all interview forms must be created. To create an
 interview form, start from the :guilabel:`Recruitment` tab of the :guilabel:`Job Position` form. In
 the :guilabel:`Interview Form` field, enter a name for the new interview form. As the name is typed,
 several options populate beneath the entry: :guilabel:`Create (interview form name)`,

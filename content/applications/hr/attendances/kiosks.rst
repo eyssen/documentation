@@ -2,7 +2,7 @@
 Kiosks
 ======
 
-Odoo's **Attendances** app allows employees to check in and out of work directly from the database
+eYssen's **Attendances** app allows employees to check in and out of work directly from the database
 or a kiosk.
 
 A kiosk is a :doc:`dedicated device <hardware>` (a PC, tablet, or mobile phone) for employees to use
@@ -10,7 +10,7 @@ when they check in and out.
 
 Kiosks are needed for employees who do **not** have access to the database.
 
-Only employees with access to the Odoo database can check in and out from the **Attendances** app,
+Only employees with access to the eYssen database can check in and out from the **Attendances** app,
 and they are referred to as *users*.
 
 .. important::
@@ -67,9 +67,9 @@ out with kiosks.
   to check in. PINs are configured on each individual employee record. Refer to the :ref:`new
   employee documentation <employees/hr-settings>` documentation for more information on setting up
   PINs.
-- :guilabel:`Attendance Kiosk Url`: Odoo generates a unique web address (URL) to use a device as a
-  kiosk, without having to sign in to the Odoo database. When setting up a kiosk device, navigate to
-  this unique web address in a web browser to present the **Attendances** app kiosk.
+- :guilabel:`Attendance Kiosk Url`: eYssen generates a unique web address (URL) to use a device as a
+  kiosk, without having to sign in to the eYssen database. When setting up a kiosk device, navigate
+  to this unique web address in a web browser to present the **Attendances** app kiosk.
 
   .. important::
      These kiosk URLs are **not** secured with any type of access code. Anyone who has the URL can
@@ -86,7 +86,7 @@ Entering *Kiosk Mode* is **only** available for users with specific :ref:`access
 *Kiosk Mode* can be activated in two different ways:
 
 #. Navigate to the :menuselection:`Attendances app`, and click :guilabel:`Kiosk Mode` in the top
-   menu. The device then signs out of Odoo and enters *Kiosk Mode*.
+   menu. The device then signs out of eYssen and enters *Kiosk Mode*.
 #. Navigate to the :menuselection:`Attendances app --> Configuration`. In the :guilabel:`Kiosk
    Settings` section, use the link in the :guilabel:`Attendance Kiosk Url` field to open *Kiosk
    Mode* on any device.
@@ -108,7 +108,7 @@ Entering *Kiosk Mode* is **only** available for users with specific :ref:`access
    :guilabel:`Generate a new Kiosk Mode URL`
 
 To exit *Kiosk Mode*, either close the tab in the web browser or return to the main log-in screen of
-Odoo.
+eYssen.
 
 .. _attendances/kiosk-mode-entry:
 

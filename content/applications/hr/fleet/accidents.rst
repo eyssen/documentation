@@ -5,8 +5,8 @@ Accidents
 When managing a fleet, accidents are inevitable. Tracking accidents is crucial for understanding
 vehicle maintenance costs and identifying safe drivers.
 
-Odoo's **Fleet** app offers multiple ways of tracking accidents. Below are step-by-step instructions
-for one possible method to monitor accidents and repair costs.
+eYssen's **Fleet** app offers multiple ways of tracking accidents. Below are step-by-step
+instructions for one possible method to monitor accidents and repair costs.
 
 Structure
 =========
@@ -28,7 +28,7 @@ driver, or cost.
    To manage accidents, the creation of service records is **required**.
 
    Refer to the :doc:`service` documentation for detailed instructions on creating service records
-   in Odoo's **Fleet** app.
+   in eYssen's **Fleet** app.
 
 Log accidents and repairs
 =========================
@@ -80,7 +80,7 @@ Enter the following information on the form:
 - :guilabel:`NOTES`: enter the specific details of the accident at the bottom of the service form,
   such as `Hit a deer` or `Rear-ended at an intersection while stopped`.
 
-Odoo provides the ability to attach any important paperwork, such as repair estimates and police
+eYssen provides the ability to attach any important paperwork, such as repair estimates and police
 reports, to the service record. To do so, click the :icon:`fa-paperclip` :guilabel:`(paperclip)`
 icon, located in the *chatter* of the form, and a file explorer pop-up window appears. Navigate to
 the desired record, and click :guilabel:`Open` to upload the file.
@@ -101,7 +101,7 @@ the desired record, and click :guilabel:`Open` to upload the file.
 Service stages
 ==============
 
-In Odoo's **Fleet** app, there are four default service stages:
+In eYssen's **Fleet** app, there are four default service stages:
 
 .. tabs::
 

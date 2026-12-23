@@ -139,6 +139,4 @@ steps:
   - shot: {id: pos-self-order-kiosk-activation, open: point_of_sale.action_pos_configuration, setting: "%pos_self_ordering_mode"}
   - till: {config: kiosk, at: 0}
   - shot: {id: pos-self-order-kiosk-popup, open: point_of_sale.action_pos_config_kanban, do: [{click: ".o_kanban_record:has-text('@kiosk.name') [name=action_open_wizard]"}, {wait: .modal-content}], crop: modal}
-  # The bundle of the kiosk lacks this file, and without it no order can be started there.
-  - record: {key: lacking, model: ir.asset, sudo: true, values: {name: Receipt labels, bundle: pos_self_order.assets, path: point_of_sale/static/src/app/utils/receipt_labels.js}}
   - shot: {id: pos-self-order-kiosk-endscreen, path: "/pos-self/@kiosk?access_token=@kiosk.access_token", guest: true, ready: .o_pos_landing_footer, do: [{click: ".o_pos_landing_footer a, .carousel"}, {maybe: .o_kiosk_eating_location_box}, {click: ".o-so-products-row > *"}, {maybe: ".page-buttons .btn-primary"}, {click: .page-buttons .cart}, {maybe: .page-buttons .cart}, {wait: .confirmation-page .number}]}

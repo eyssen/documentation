@@ -104,21 +104,6 @@ def keep_modules(registry):
         registry['ir.module.module'].button_immediate_upgrade = lambda self: None
 
 
-def open_equipment(registry):
-    """The equipment form looks for purchases with `analytic_distribution like`, which the search refuses, so a piece of
-    equipment with an analytic account does not open. To be removed when the equipment module is corrected."""
-    if 'equipment.equipment' not in registry:
-        return
-    mixin = sys.modules['odoo.addons.analytic.models.analytic_mixin'].AnalyticMixin
-    condition = mixin._condition_to_sql
-
-    def with_like(self, alias, fname, operator, value, query):
-        if fname == 'analytic_distribution' and operator == 'like':
-            operator, value = 'in', [int(number) for number in re.findall(r'\d+', value)]
-        return condition(self, alias, fname, operator, value, query)
-    mixin._condition_to_sql = with_like
-
-
 def image_path(sid, lang):
     """content/screenshots/<first word of the id>/<id>[.<lang>].webp, English without a suffix."""
     suffix = '' if lang == 'en' else f'.{lang}'
@@ -395,9 +380,6 @@ class Story:
         for name, definition in env.cr.fetchall():
             definition = definition.replace('now()', f"'{self.today}+00'::timestamptz").replace('CURRENT_DATE', f"'{self.today.date()}'::date")
             env.cr.execute(SQL('CREATE OR REPLACE VIEW %s AS %s', SQL.identifier(name), SQL(definition.replace('%', '%%'))))
-        # The settings page does not open with a module that leaves the technical name of its section out.
-        env.cr.execute("UPDATE ir_ui_view SET arch_db = replace(arch_db::text, %s, %s)::jsonb WHERE model = 'res.config.settings'",
-                       ('<app data-string=\\"Sign\\"', '<app name=\\"sign\\" data-string=\\"Sign\\"'))
         company.partner_id.lang = conf['code']
         env.ref('base.public_user').with_context(active_test=False).lang = conf['code']  # pages without a login, such as the kiosk
         self.user = user
@@ -1262,7 +1244,6 @@ class Story:
             with tempfile.TemporaryDirectory() as self.tmp:
                 odoo.service.server.load_server_wide_modules()
                 registry = odoo.modules.registry.Registry(self.db)
-                open_equipment(registry)
                 keep_modules(registry)
                 with registry.cursor() as cr:
                     self.env = api.Environment(cr, SUPERUSER_ID, {'lang': self.conf['code'], 'tz': self.conf['tz']})

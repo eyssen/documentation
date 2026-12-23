@@ -15,11 +15,8 @@ Packages are commonly used for the following purposes:
    and ensuring compliance with carrier shipping specifications.
 #. Storing items in bulk.
 
-*Package use* is a field on the package form in Odoo that is only visible by enabling the *Batch
-Transfers* and *Packages* features (:menuselection:`Inventory app --> Configuration --> Settings`).
-
-By default, the *Package Use* field on a packages form is set to *Disposable Box*. Change this field
-to *Reusable Box* **only** when configuring packages for :ref:`cluster pickings
+*Package use* tells whether a package is emptied and used again. New packages are set to *Disposable
+Box*. Change the value to *Reusable Box* **only** for packages used in :ref:`cluster pickings
 <inventory/warehouses_storage/cluster-pack>`.
 
 *Package type* is an optional feature used for :doc:`calculating shipping cost
@@ -186,8 +183,7 @@ Cluster packages
 
 To use *cluster packages*, first navigate to :menuselection:`Inventory app --> Configuration -->
 Settings`, and activate the :guilabel:`Batch Transfers` feature, located in the
-:guilabel:`Operations` section. Doing so makes the *Package Use* field become visible on a package
-form.
+:guilabel:`Operations` section.
 
 .. screenshot:: inventory-package-enable-batch
    :menu: Inventory ‣ Configuration ‣ Settings
@@ -215,18 +211,19 @@ following fields:
   company. Leave the field blank if the package is available at all companies.
 - :guilabel:`Location`: current location of the package.
 - :guilabel:`Pack Date`: the date the package was created.
-- :guilabel:`Package Use`: choose :guilabel:`Reusable` for packages used for moving products within
-  the warehouse; :guilabel:`Disposable` for packages used to ship products to customers.
+
+The *Package Use* of a package is not displayed on the form. To change it to *Reusable Box*,
+:ref:`export the packages, change the value, and import the file again <essentials/update-data>`,
+with the *Package Use* field among the exported fields. Keep *Disposable Box* for the packages used
+to ship products to customers.
 
 .. screenshot:: inventory-package-form
    :menu: Inventory ‣ Products ‣ Packages ‣ New
-   :shows: A package form with Package Reference, Package Type, Shipping Weight, Company, Location, Pack
-      Date and the "Package Use" field set to "Reusable Box".
-   :highlight: The "Package Use" field (red frame).
+   :shows: A package form with Package Reference, Package Type, Shipping Weight, Location and Pack
+      Date.
    :data: Package PACK0000003 at location WH/Stock, no package type set.
    :module: stock
-   :notes: English UI, light theme, 1440px width, crop to the form. "Package Use" only appears when Batch
-      Transfers is enabled.
+   :notes: English UI, light theme, 1440px width, crop to the form.
 
 .. seealso::
    :doc:`Using cluster packages <../../shipping_receiving/picking_methods/cluster>`

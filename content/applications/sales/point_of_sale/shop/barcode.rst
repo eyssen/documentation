@@ -9,20 +9,11 @@ into a POS session.
 Configuration
 =============
 
-To use a barcode scanner, you must enable the feature in the Inventory app. Go to
-:menuselection:`Inventory --> Configuration --> Settings`, in the :guilabel:`Barcode` section, tick
-:guilabel:`Barcode Scanner` and save.
+Barcode scanners work in **Point of Sale** without enabling a setting: the products only need a
+barcode number.
 
-.. screenshot:: pos-barcode-inventory-setting
-   :menu: Inventory ‣ Configuration ‣ Settings
-   :shows: The "Barcode" section of the Inventory settings with the "Barcode Scanner" option enabled.
-   :highlight: The "Barcode Scanner" setting (red frame).
-   :module: stock, barcodes
-   :notes: English UI, light theme, 1440px width, centered, crop to the settings block.
-
-
-Once enabled in **Inventory**, you can use the barcode feature in **Point of Sale** with products
-that have a barcode number assigned.
+To choose how the scanned codes are read, go to :menuselection:`Point of Sale --> Configuration -->
+Settings`, and select a :guilabel:`Barcode Nomenclature` in the :guilabel:`Inventory` section.
 
 Assign barcodes
 ===============

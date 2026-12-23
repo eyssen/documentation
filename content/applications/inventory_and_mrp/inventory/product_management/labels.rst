@@ -40,8 +40,8 @@ The eYssen *Custom Product Label* module (``eyssen_product_custom_label``) adds 
 your own next to the built-in ones, so a company can print labels that match its own shelf edges,
 label rolls or legal requirements.
 
-Label designs are maintained under :menuselection:`Inventory app --> Configuration --> Label
-Designs` (the menu is also available in **Sales**). Each design has:
+Label designs are maintained under :menuselection:`Sales app --> Configuration --> Label
+Designs`. Each design has:
 
 - :guilabel:`Name` — what the design is called in the :guilabel:`Format` drop-down of the product
   label pop-up.
@@ -52,7 +52,7 @@ Designs` (the menu is also available in **Sales**). Each design has:
   to the product, its barcode and the selected pricelist.
 
 .. screenshot:: inventory-labels-design-form
-   :menu: Inventory ‣ Configuration ‣ Label Designs ‣ (a design)
+   :menu: Sales ‣ Configuration ‣ Label Designs ‣ (a design)
    :shows: A label design form with the Name, Paper Format, Barcode Size, Table Style and Padding Page
       fields, and the "Label XML" editor below them holding a label template.
    :highlight: The "Name" and "Label XML" fields (red frames).

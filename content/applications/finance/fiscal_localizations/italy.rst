@@ -395,13 +395,13 @@ integration, as detailed in the :ref:`italy/document-types` section.
    ones you're supposed to pay to the :abbr:`AdE (Agenzia delle Entrate)`. A button then appears on
    the top of the single vendor bill form to send them.
 
-   When clicking on the :guilabel:`Send Tax Integration` button, an XML file of the appropriate
+   When clicking on the :guilabel:`Send to SDI` button, an XML file of the appropriate
    :guilabel:`Document Type` is generated, attached to the bill, and sent as for invoices.
 
    .. screenshot:: finance-fl-italy-edi-tax-integration-button
       :menu: Accounting ‣ Vendors ‣ Bills ‣ (a reverse-charge bill)
-      :shows: A posted vendor bill with the "Send Tax Integration" button in the header, used to send the TD16/TD17/TD18/TD19 integration document to the SdI.
-      :highlight: The "Send Tax Integration" button.
+      :shows: A posted vendor bill with the "Send to SDI" button in the header, used to send the TD16/TD17/TD18/TD19 integration document to the SdI.
+      :highlight: The "Send to SDI" button.
       :data: Demo company "YourCompany IT", Italian localization installed; EDI in Demo mode.
       :module: l10n_it_edi
       :notes: English UI, light theme, 1440px width.

@@ -90,19 +90,18 @@ On the new package form, the :guilabel:`Package Reference` is pre-filled with th
 `PACK` number in the system. :guilabel:`Pack Date` is automatically set to the creation date of the
 form.
 
-Set the :guilabel:`Package Use` field to :guilabel:`Reusable Box`.
+The form does not display the *Package Use* of the package. To mark it as a *Reusable Box*, follow
+the steps for :ref:`cluster packages <inventory/warehouses_storage/cluster-pack>`.
 
 .. seealso::
    :doc:`Packages <../../product_management/configure/package>`
 
 .. example::
-   A package intended for cluster picking is named `CLUSTER-PACK-3` for easy identification. For
-   this workflow, the products are directly packed using their intended shipping boxes, so
-   :guilabel:`Package Use` is set to :guilabel:`Reusable Box`.
+   A package intended for cluster picking is named `CLUSTER-PACK-3` for easy identification.
 
    .. screenshot:: picking-methods-cluster-package
       :menu: Inventory app ‣ Products ‣ Packages
-      :shows: A new package form with the Package Reference filled in and the Package Use field set.
+      :shows: A new package form with the Package Reference filled in.
       :data: Package "CLUSTER-PACK-1".
       :module: stock_picking_batch
       :notes: English UI, light theme, 1440px width.

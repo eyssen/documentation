@@ -93,23 +93,13 @@ them to choose from (if the *online payment* option applies to this quotation).
 Then, when the quotation is paid and confirmed, a delivery order is automatically created (if the
 Odoo **Inventory** app is installed).
 
-View online signatures in Developer Mode
-----------------------------------------
+View online signatures
+----------------------
 
-Clients can view the online signature in :ref:`developer mode <developer-mode>`.
-
-To view a online signature from a paid invoice, go to :menuselection:`Sales app --> Orders -->
-Orders` and select the desired sales order. A new tab, :guilabel:`Customer Signature`, is available.
-Click the tab to view the electronic signature as well as the :guilabel:`Signed By` and
-:guilabel:`Signed On` information.
-
-.. screenshot:: sales-get-signature-customer-signature-tab
-   :menu: Sales ‣ Orders ‣ Orders ‣ (a confirmed order) ‣ Customer Signature
-   :shows: The "Customer Signature" tab of a confirmed sales order, showing the stored signature image and the signer's name.
-   :highlight: The stored signature (red frame).
-   :data: Order S00021, signed by "Deco Addict". Developer mode is active.
-   :module: sale
-   :notes: English UI, light theme, 1440px width, crop to the notebook. Use a throw-away signature.
+When the customer signs, a PDF of the order with the signature and the name of the signer is saved
+in the chatter of the sales order. To view it, go to :menuselection:`Sales app --> Orders -->
+Orders`, select the desired sales order, and open the file attached to the message *Order signed by*
+followed by the name of the signer.
 
 .. seealso::
    - :doc:`quote_template`

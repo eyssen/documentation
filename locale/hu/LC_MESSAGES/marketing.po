@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 22:52+0100\n"
+"POT-Creation-Date: 2026-12-23 11:52+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Hungarian <hu@li.org>\n"
@@ -2247,8 +2247,8 @@ msgid "The events on the dashboard are organized in stages, which describe where
 msgstr "Az irányítópulton lévő rendezvények szakaszokba rendeződnek, amelyek azt mutatják, hol tart az adott rendezvény az előkészítésben. Az alapértelmezett szakaszok: :guilabel:`New`, :guilabel:`Booked`, :guilabel:`Announced`, :guilabel:`Ended` és :guilabel:`Cancelled`; ezek az :menuselection:`Events app --> Configuration --> Event Stages` menüpontban átnevezhetők, átrendezhetők és kiegészíthetők."
 
 #: ../../content/applications/marketing/events.rst:204
-msgid "A stage has:"
-msgstr "Egy szakasz a következőkkel rendelkezik:"
+msgid "Click a stage to open its form, which has:"
+msgstr "Kattintson egy szakaszra az űrlapja megnyitásához, amelyen a következők találhatók:"
 
 #: ../../content/applications/marketing/events.rst:206
 msgid ":guilabel:`Stage Name` and :guilabel:`Stage description`;"
@@ -2260,131 +2260,131 @@ msgstr ":guilabel:`Folded in Kanban`: a szakasz oszlopa összecsukva jelenik meg
 
 #: ../../content/applications/marketing/events.rst:209
 msgid ":guilabel:`End Stage`: events are moved into this stage automatically once they are over;"
-msgstr ":guilabel:`End Stage`: a rendezvények automatikusan ebbe a szakaszba kerülnek, amint véget értek;"
+msgstr ":guilabel:`Záró szakasz`: a rendezvények automatikusan ebbe a szakaszba kerülnek, amint véget értek;"
 
 #: ../../content/applications/marketing/events.rst:210
 msgid "the three kanban state labels (:guilabel:`Red`, :guilabel:`Green` and :guilabel:`Grey Kanban Label`), which rename the status a user can set on an event card, for example to mark an event as blocked."
 msgstr "a három kanban állapotfelirat (:guilabel:`Red`, :guilabel:`Green` és :guilabel:`Grey Kanban Label`), amelyek átnevezik azt az állapotot, amelyet a felhasználó a rendezvénykártyán beállíthat – például egy rendezvény akadályozottként jelöléséhez."
 
-#: ../../content/applications/marketing/events.rst:225
+#: ../../content/applications/marketing/events.rst:224
 msgid "Event tags"
 msgstr "Rendezvénycímkék"
 
-#: ../../content/applications/marketing/events.rst:227
+#: ../../content/applications/marketing/events.rst:226
 msgid "Events are categorized with tags, and the tags themselves are grouped into categories (:menuselection:`Events app --> Configuration --> Event Tags Categories`). A category — for example *Format* or *Audience* — holds its own tags, and the order of both the categories and their tags is set by their sequence."
 msgstr "A rendezvényeket címkékkel sorolja be, a címkék pedig kategóriákba rendeződnek (:menuselection:`Events app --> Configuration --> Event Tags Categories`). Egy kategória – például *Formátum* vagy *Célközönség* – a saját címkéit tartalmazza, a kategóriák és a címkék sorrendjét pedig a sorszámuk határozza meg."
 
-#: ../../content/applications/marketing/events.rst:232
+#: ../../content/applications/marketing/events.rst:231
 msgid "A tag's :guilabel:`Color Index` decides whether it is public: a tag without a color is only visible internally, while a colored tag is also displayed on the event website, where visitors can filter the events by it."
 msgstr "A címke :guilabel:`Color Index` mezője dönti el, hogy a címke nyilvános-e: a szín nélküli címke csak belsőleg látszik, a színezett címke viszont a rendezvények weboldalán is megjelenik, ahol a látogatók szűrhetnek rá."
 
-#: ../../content/applications/marketing/events.rst:245
+#: ../../content/applications/marketing/events.rst:244
 #: ../../content/applications/marketing/events/create_events.rst:3
 msgid "Create events"
 msgstr "Események létrehozása"
 
-#: ../../content/applications/marketing/events.rst:247
+#: ../../content/applications/marketing/events.rst:246
 msgid "With Odoo **Events**, events can be manually created from scratch or built off of pre-made templates."
 msgstr "Az Odoo **Események** segítségével az események manuálisan hozhatók létre a semmiből, vagy előre elkészített sablonok alapján építhetők fel."
 
-#: ../../content/applications/marketing/events.rst:250
+#: ../../content/applications/marketing/events.rst:249
 msgid "Once launched, the **Events** application then integrates with the **Website** app for the front-end promotion and registration of the event for attendees, the **Sales** app for the purchasing ability of paid tickets, and the **CRM** application through customizable lead generation rules."
 msgstr "Az **Események** alkalmazás elindítása után integrálódik a **Weboldal** alkalmazással az esemény résztvevők számára történő front-end promóciójához és regisztrációjához, a **Értékesítés** alkalmazással a fizetős jegyek vásárlási lehetőségéhez, valamint a **CRM** alkalmazással testreszabható lead generálási szabályokon keresztül."
 
-#: ../../content/applications/marketing/events.rst:255
+#: ../../content/applications/marketing/events.rst:254
 msgid ":doc:`events/create_events`"
 msgstr ":doc:`events/create_events`"
 
-#: ../../content/applications/marketing/events.rst:258
+#: ../../content/applications/marketing/events.rst:257
 #: ../../content/applications/marketing/events/sell_tickets.rst:3
 msgid "Sell event tickets"
 msgstr "Eseményjegyek értékesítése"
 
-#: ../../content/applications/marketing/events.rst:260
+#: ../../content/applications/marketing/events.rst:259
 msgid "Create custom ticket tiers (with various price points) for potential event attendees to choose from, directly on the event template form, under the *Tickets* tab."
 msgstr "Hozzon létre egyedi jegykategóriákat (különböző árpontokkal) a potenciális esemény résztvevők számára, hogy választhassanak közvetlenül az esemény sablon űrlapon, a *Jegyek* fül alatt."
 
-#: ../../content/applications/marketing/events.rst:263
+#: ../../content/applications/marketing/events.rst:262
 msgid "Odoo simplifies the ticket-purchasing process by providing plenty of payment method options, as well."
 msgstr "Az Odoo egyszerűsíti a jegyvásárlási folyamatot azáltal, hogy számos fizetési módot is biztosít."
 
-#: ../../content/applications/marketing/events.rst:267
+#: ../../content/applications/marketing/events.rst:266
 msgid ":doc:`events/sell_tickets`"
 msgstr ":doc:`events/sell_tickets`"
 
-#: ../../content/applications/marketing/events.rst:270
+#: ../../content/applications/marketing/events.rst:269
 msgid "Track and manage talks"
 msgstr "Előadások nyomon követése és kezelése"
 
-#: ../../content/applications/marketing/events.rst:272
+#: ../../content/applications/marketing/events.rst:271
 msgid "Discover how to access various event tracks (talks, presentations, etc.), view entire agendas, and learn how attendees can propose talks for the event."
 msgstr "Fedezze fel, hogyan férhet hozzá különböző esemény sávokhoz (előadások, prezentációk stb.), tekintheti meg a teljes napirendeket, és tanulja meg, hogyan javasolhatnak az esemény résztvevői előadásokat."
 
-#: ../../content/applications/marketing/events.rst:276
+#: ../../content/applications/marketing/events.rst:275
 msgid ":doc:`events/track_manage_talks`"
 msgstr ":doc:`events/track_manage_talks`"
 
-#: ../../content/applications/marketing/events.rst:279
+#: ../../content/applications/marketing/events.rst:278
 #: ../../content/applications/marketing/events/event_templates.rst:3
 msgid "Event templates"
 msgstr "Esemény sablonok"
 
-#: ../../content/applications/marketing/events.rst:281
+#: ../../content/applications/marketing/events.rst:280
 msgid "Learn the process to customize and configure event templates, which can be used to expedite the event-creation process."
 msgstr "Ismerje meg az esemény sablonok testreszabásának és konfigurálásának folyamatát, amelyek felgyorsíthatják az esemény létrehozásának folyamatát."
 
-#: ../../content/applications/marketing/events.rst:285
+#: ../../content/applications/marketing/events.rst:284
 msgid ":doc:`events/event_templates`"
 msgstr ":doc:`events/event_templates`"
 
-#: ../../content/applications/marketing/events.rst:288
+#: ../../content/applications/marketing/events.rst:287
 #: ../../content/applications/marketing/events/event_booths.rst:3
 msgid "Event booths"
 msgstr "Esemény standok"
 
-#: ../../content/applications/marketing/events.rst:290
+#: ../../content/applications/marketing/events.rst:289
 msgid "Explore the various ways to create, manage, and sell event booths with the Odoo **Events** application."
 msgstr "Fedezze fel a különböző módokat az esemény standok létrehozására, kezelésére és értékesítésére az Odoo **Események** alkalmazással."
 
-#: ../../content/applications/marketing/events.rst:294
+#: ../../content/applications/marketing/events.rst:293
 msgid ":doc:`events/event_booths`"
 msgstr ":doc:`events/event_booths`"
 
-#: ../../content/applications/marketing/events.rst:297
+#: ../../content/applications/marketing/events.rst:296
 #: ../../content/applications/marketing/events/event_tracks.rst:3
 msgid "Event tracks"
 msgstr "Esemény sávok"
 
-#: ../../content/applications/marketing/events.rst:299
+#: ../../content/applications/marketing/events.rst:298
 msgid "Find out how to create, manage, and schedule different experiences (aka *Tracks*) for events with Odoo."
 msgstr "Tudja meg, hogyan hozhat létre, kezelhet és ütemezhet különböző élményeket (más néven *Sávok*) eseményekhez az Odoo-val."
 
-#: ../../content/applications/marketing/events.rst:303
+#: ../../content/applications/marketing/events.rst:302
 msgid ":doc:`events/event_tracks`"
 msgstr ":doc:`events/event_tracks`"
 
-#: ../../content/applications/marketing/events.rst:306
+#: ../../content/applications/marketing/events.rst:305
 msgid "Registration desk"
 msgstr "Regisztrációs pult"
 
-#: ../../content/applications/marketing/events.rst:308
+#: ../../content/applications/marketing/events.rst:307
 msgid "Grant access to event attendees quickly and easily with the Odoo **Events** *Registration Desk* feature."
 msgstr "Adjon gyors és egyszerű hozzáférést a rendezvény résztvevőinek az Odoo **Események** *Regisztrációs pult* funkciójával."
 
-#: ../../content/applications/marketing/events.rst:312
+#: ../../content/applications/marketing/events.rst:311
 msgid ":doc:`events/registration_desk`"
 msgstr ":doc:`events/registration_desk`"
 
-#: ../../content/applications/marketing/events.rst:315
+#: ../../content/applications/marketing/events.rst:314
 #: ../../content/applications/marketing/events/revenues_report.rst:3
 msgid "Revenues report"
 msgstr "Bevételek jelentés"
 
-#: ../../content/applications/marketing/events.rst:317
+#: ../../content/applications/marketing/events.rst:316
 msgid "Gain invaluable insight into event-related revenues with customizable reports and metrics."
 msgstr "Szerezzen felbecsülhetetlen betekintést a rendezvényekkel kapcsolatos bevételekbe testreszabható jelentések és mutatók segítségével."
 
-#: ../../content/applications/marketing/events.rst:320
+#: ../../content/applications/marketing/events.rst:319
 msgid ":doc:`events/revenues_report`"
 msgstr ":doc:`events/revenues_report`"
 
@@ -6666,6 +6666,9 @@ msgstr "A :guilabel:`Jelöltek` szakaszban a résztvevőktől megkövetelhető a
 #: ../../content/applications/marketing/surveys/scoring.rst:50
 msgid "Badges are displayed on the eLearning portion of a given user's portal, and are a way to set milestones and reward participants for passing surveys or gaining points. Besides the awardee, website visitors who access the :guilabel:`Courses` page will also be able to see the granted badges."
 msgstr "A jelvények megjelennek a felhasználó portáljának eLearning részén, és mérföldkövek meghatározására és a résztvevők jutalmazására szolgálnak a kérdőívek teljesítéséért vagy pontok szerzéséért. Az elismerésben részesülőn kívül a weboldal látogatói, akik hozzáférnek a :guilabel:`Tanfolyamok` oldalhoz, szintén láthatják a megszerzett jelvényeket."
+
+#~ msgid "A stage has:"
+#~ msgstr "Egy szakasz a következőkkel rendelkezik:"
 
 #~ msgid "`Odoo Tutorial: Email Marketing <https://www.odoo.com/slides/slide/email-marketing-essentials-989?fullscreen=1>`_"
 #~ msgstr "`Odoo Oktatóanyag: Email Marketing <https://www.odoo.com/slides/slide/email-marketing-essentials-989?fullscreen=1>`_"

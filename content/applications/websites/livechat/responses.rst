@@ -138,12 +138,12 @@ available canned responses. Either select a response from the list, or type the 
 shortcut, then click the :icon:`fa-paper-plane` :guilabel:`(send)` icon or hit :kbd:`Enter`.
 
 .. tip::
-   Typing `::` into a chat window on its own generates a list of available canned responses.
+   Typing `:` into a chat window on its own generates a list of available canned responses.
    Responses can be manually selected from the list, in addition to the use of shortcuts.
 
    .. screenshot:: livechat-responses-response-list
       :menu: Discuss
-      :shows: An operator's live chat window with the list of available canned responses open after typing `::`.
+      :shows: An operator's live chat window with the list of available canned responses open after typing `:`.
       :highlight: The canned response list (red frame).
       :data: Three canned responses.
       :module: im_livechat, mail, crm_livechat

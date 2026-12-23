@@ -53,18 +53,6 @@ When at least one view has been added to My Dashboard, the page can be customize
 - **Change the layout of the page**: Click :guilabel:`Change Layout` in the top-right corner and
   select the desired layout.
 
-  .. tip::
-     For multi-column layouts, the column limits are identified by :icon:`fa-caret-left`
-     :guilabel:`(left caret)` and :icon:`fa-caret-right` :guilabel:`(right caret)` icons at the
-     bottom of the page. If needed, scroll to the bottom of the page to see the column limits.
-
-     .. screenshot:: productivity-my-dashboard-column-limits
-        :menu: Dashboards ‣ My Dashboard
-        :shows: The bottom of My Dashboard with the left and right caret icons that mark the column limits of a two-column layout.
-        :highlight: The caret icons marking the column limits (red frame).
-        :module: board
-        :notes: English UI, light theme, crop to the bottom of the page.
-
 - **Collapse and expand widgets**: By default, an inserted widget is shown fully expanded. To
   collapse, or minimize, a widget, and show only the title, click the :icon:`fa-window-minimize`
   :guilabel:`(minimize)` icon at the top right of the widget. To expand a widget, click the

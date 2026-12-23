@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 23:44+0100\n"
+"POT-Creation-Date: 2026-12-23 11:52+0100\n"
 "PO-Revision-Date: 2025-11-19 20:11+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Romanian <https://translate.odoo.com/projects/odoo-18-doc/websites/ro/>\n"
@@ -7636,8 +7636,8 @@ msgid "To use a canned response in a conversation, click the :icon:`fa-plus-circ
 msgstr "Pentru a folosi un răspuns predefinit într-o conversație, apăsați pe pictograma :icon:`fa-plus-circle` :guilabel:`(plus)` din fereastra de mesaje. Apoi apăsați :guilabel:`Inserează răspuns predefinit`. Se va deschide o listă cu răspunsurile predefinite disponibile. Selectați un răspuns din listă sau introduceți scurtătura potrivită, apoi apăsați pe pictograma :icon:`fa-paper-plane` :guilabel:`(trimite)` sau tastați :kbd:`Enter`."
 
 #: ../../content/applications/websites/livechat/responses.rst:141
-msgid "Typing `::` into a chat window on its own generates a list of available canned responses. Responses can be manually selected from the list, in addition to the use of shortcuts."
-msgstr "Dacă tastați `::` singur într-o fereastră de chat, se generează o listă cu răspunsurile predefinite disponibile. Răspunsurile pot fi selectate manual din listă, pe lângă utilizarea scurtăturilor."
+msgid "Typing `:` into a chat window on its own generates a list of available canned responses. Responses can be manually selected from the list, in addition to the use of shortcuts."
+msgstr "Dacă tastați `:` singur într-o fereastră de chat, se generează o listă cu răspunsurile predefinite disponibile. Răspunsurile pot fi selectate manual din listă, pe lângă utilizarea scurtăturilor."
 
 #: ../../content/applications/websites/meta.rst:6
 msgid "Meta"
@@ -8840,59 +8840,59 @@ msgid "Approving a booking"
 msgstr "Aprobarea unei rezervări"
 
 #: ../../content/applications/websites/website/appointments.rst:71
-msgid "When the appointment type requires approval, the providers receive an email with an :guilabel:`Approve` and a :guilabel:`Reject` link. The link opens a decision page where the provider confirms the decision and can add a note, without logging in."
-msgstr "Când tipul de programare necesită aprobare, prestatorii primesc un e-mail cu linkurile :guilabel:`Aprobă` și :guilabel:`Respinge`. Linkul deschide o pagină de decizie în care prestatorul confirmă decizia și poate adăuga o notă, fără a se autentifica."
+msgid "When the appointment type requires approval, the providers receive an email with an :guilabel:`Approve` and a :guilabel:`Reject` link. The link opens a decision page where the provider confirms the decision without logging in. When rejecting a booking, the provider can also give a reason."
+msgstr "Când tipul de programare necesită aprobare, prestatorii primesc un e-mail cu linkurile :guilabel:`Aprobă` și :guilabel:`Respinge`. Linkul deschide o pagină de decizie în care prestatorul confirmă decizia fără a se autentifica. La respingerea unei rezervări, prestatorul poate indica și un motiv."
 
-#: ../../content/applications/websites/website/appointments.rst:75
+#: ../../content/applications/websites/website/appointments.rst:76
 msgid "Depending on the type's approval policy, either a single approval is enough (:guilabel:`Single Approval (Manager)`), or every provider must approve (:guilabel:`All Providers Must Approve`). Once the decision is taken, the booking moves to :guilabel:`Approved` or :guilabel:`Rejected` and the visitor is notified."
 msgstr "În funcție de politica de aprobare a tipului, fie este suficientă o singură aprobare (:guilabel:`Aprobare unică (manager)`), fie fiecare prestator trebuie să aprobe (:guilabel:`Toți furnizorii trebuie să aprobe`). Odată luată decizia, rezervarea trece la :guilabel:`Aprobat(ă)` sau :guilabel:`Respins`, iar vizitatorul este notificat."
 
-#: ../../content/applications/websites/website/appointments.rst:91
+#: ../../content/applications/websites/website/appointments.rst:92
 msgid "Waiting list"
 msgstr "Lista de așteptare"
 
-#: ../../content/applications/websites/website/appointments.rst:93
+#: ../../content/applications/websites/website/appointments.rst:94
 msgid "When a slot frees up, the visitors waiting for it receive an offer by email with a confirmation link. The first one to confirm on that page gets the slot; the others are told that the slot is no longer available. The offer expires if it is not confirmed in time."
 msgstr "Când se eliberează un interval orar, vizitatorii care îl așteaptă primesc o ofertă prin e-mail, cu un link de confirmare. Primul care confirmă pe acea pagină primește intervalul; ceilalți sunt informați că intervalul nu mai este disponibil. Oferta expiră dacă nu este confirmată la timp."
 
-#: ../../content/applications/websites/website/appointments.rst:108
+#: ../../content/applications/websites/website/appointments.rst:109
 msgid "Paying for an appointment"
 msgstr "Plata unei programări"
 
-#: ../../content/applications/websites/website/appointments.rst:110
+#: ../../content/applications/websites/website/appointments.rst:111
 msgid "With the *eYssen Appointment (Website Payment)* module (`appointment_website_payment`), a booking made for a paid appointment type leads to a payment page (`/appointment/pay/<token>`), which shows the amount computed from the type's pricing and the booked duration, and the available payment methods."
 msgstr "Cu modulul *eYssen Appointment (Website Payment)* (`appointment_website_payment`), o rezervare făcută pentru un tip de programare cu plată duce la o pagină de plată (`/appointment/pay/<token>`), care afișează suma calculată pe baza prețurilor tipului și a duratei rezervate, precum și metodele de plată disponibile."
 
-#: ../../content/applications/websites/website/appointments.rst:115
+#: ../../content/applications/websites/website/appointments.rst:116
 msgid "On that page, the visitor can also:"
 msgstr "Pe acea pagină, vizitatorul poate, de asemenea:"
 
-#: ../../content/applications/websites/website/appointments.rst:117
+#: ../../content/applications/websites/website/appointments.rst:118
 msgid "**enter a code** — a discount or prepaid code — which is applied to the amount to pay; and"
 msgstr "să **introducă un cod** — un cod de reducere sau prepaid — care este aplicat sumei de plată; și"
 
-#: ../../content/applications/websites/website/appointments.rst:118
+#: ../../content/applications/websites/website/appointments.rst:119
 msgid "**use a pass**, if they are logged in to their customer portal and hold a valid pass that covers this appointment type. Passes that are expired, used up or restricted to other types are not offered."
 msgstr "să **folosească un abonament/permis (pass)**, dacă este autentificat în portalul clientului și deține un pass valid care acoperă acest tip de programare. Pass-urile expirate, epuizate sau restricționate la alte tipuri nu sunt oferite."
 
-#: ../../content/applications/websites/website/appointments.rst:130
+#: ../../content/applications/websites/website/appointments.rst:131
 msgid "When there is nothing to pay — the amount is zero, or a pass or a code covers it in full — the payment step is skipped and the booking is confirmed directly."
 msgstr "Când nu există nimic de plătit — suma este zero sau un pass ori un cod o acoperă integral — etapa de plată este omisă, iar rezervarea este confirmată direct."
 
-#: ../../content/applications/websites/website/appointments.rst:136
+#: ../../content/applications/websites/website/appointments.rst:137
 #: ../../content/applications/websites/website/table_booking.rst:312
 msgid "Tracking bookings"
 msgstr "Urmărirea rezervărilor"
 
-#: ../../content/applications/websites/website/appointments.rst:138
+#: ../../content/applications/websites/website/appointments.rst:139
 msgid "With appointment tracking installed, the booking page sends an `appointment_booked` event to Google Analytics 4 when the confirmation of a booking is shown to the visitor. The event contains the appointment type, the language of the page, and the status (*confirmed*, or *requested* when the booking needs approval). It contains no personal data."
 msgstr "Cu urmărirea programărilor instalată, pagina de rezervări trimite un eveniment `appointment_booked` către Google Analytics 4 când confirmarea unei rezervări este afișată vizitatorului. Evenimentul conține tipul de programare, limba paginii și starea (*confirmată* sau *solicitată*, când rezervarea necesită aprobare). Nu conține date personale."
 
-#: ../../content/applications/websites/website/appointments.rst:143
+#: ../../content/applications/websites/website/appointments.rst:144
 msgid "The event is not sent when a visitor joins the waitlist or reschedules an existing booking. It is only sent when the Google tag is loaded on the page; whether Google may store it depends on the consent of the visitor (see :doc:`/applications/websites/google/consent_mode`)."
 msgstr "Evenimentul nu este trimis când un vizitator se alătură listei de așteptare sau reprogramează o rezervare existentă. Este trimis doar când eticheta Google este încărcată în pagină; dacă Google îl poate stoca depinde de consimțământul vizitatorului (consultați :doc:`/applications/websites/google/consent_mode`)."
 
-#: ../../content/applications/websites/website/appointments.rst:147
+#: ../../content/applications/websites/website/appointments.rst:148
 msgid "Appointment tracking does not create CRM leads for bookings. On the booking form, sales users see the :guilabel:`Related Lead` of bookings that have one, for example when the appointment type creates leads (see :doc:`/applications/productivity/appointments/create-opps`)."
 msgstr "Urmărirea programărilor nu creează piste CRM pentru rezervări. În formularul rezervării, utilizatorii de vânzări văd câmpul :guilabel:`Pistă asociată` pentru rezervările care au una, de exemplu când tipul de programare creează piste (consultați :doc:`/applications/productivity/appointments/create-opps`)."
 
@@ -15301,6 +15301,12 @@ msgstr "Elemente invizibile"
 #: ../../content/applications/websites/website/web_design/visibility.rst:108
 msgid "Blocks and elements with custom visibility settings are listed at the bottom of the website editor sidebar. You can preview how the page would look like by clicking the :icon:`fa-eye` (:guilabel:`visible`) button to hide a block or element, or the :icon:`fa-eye-slash` (:guilabel:`hidden`) to show it in the website editor."
 msgstr "Blocurile și elementele cu setări personalizate de vizibilitate sunt listate în partea de jos a barei laterale a editorului de site. Poți previzualiza cum ar arăta pagina apăsând pe butonul :icon:`fa-eye` (:guilabel:`vizibil`) pentru a ascunde un bloc sau element, sau pe :icon:`fa-eye-slash` (:guilabel:`ascuns`) pentru a-l afișa în editorul de site."
+
+#~ msgid "Typing `::` into a chat window on its own generates a list of available canned responses. Responses can be manually selected from the list, in addition to the use of shortcuts."
+#~ msgstr "Dacă tastați `::` singur într-o fereastră de chat, se generează o listă cu răspunsurile predefinite disponibile. Răspunsurile pot fi selectate manual din listă, pe lângă utilizarea scurtăturilor."
+
+#~ msgid "When the appointment type requires approval, the providers receive an email with an :guilabel:`Approve` and a :guilabel:`Reject` link. The link opens a decision page where the provider confirms the decision and can add a note, without logging in."
+#~ msgstr "Când tipul de programare necesită aprobare, prestatorii primesc un e-mail cu linkurile :guilabel:`Aprobă` și :guilabel:`Respinge`. Linkul deschide o pagină de decizie în care prestatorul confirmă decizia și poate adăuga o notă, fără a se autentifica."
 
 #~ msgid "At the :guilabel:`Payment` step, customers :guilabel:`Choose a payment method`, enter their payment details, and click :guilabel:`Pay now`."
 #~ msgstr "La pasul :guilabel:`Plată`, clienții :guilabel:`Aleg o metodă de plată`, introduc detaliile de plată și apasă :guilabel:`Plătește acum`."

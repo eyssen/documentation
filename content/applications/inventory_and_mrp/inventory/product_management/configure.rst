@@ -83,8 +83,8 @@ businesses evaluate which best suits their requirements.
        shared by every pack of that kind
    * - Reusability
      - Not applicable
-     - Can be disposable or reusable, configured via the :ref:`Package Use
-       <inventory/warehouses_storage/cluster-pack>` field
+     - Can be disposable or reusable, depending on the :ref:`Package Use
+       <inventory/warehouses_storage/cluster-pack>` value
      - Disposable only
    * - Container weight
      - Not applicable

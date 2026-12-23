@@ -27,11 +27,15 @@ app. They are listed in the order they appear in the pipeline.
 To change the order of the stages, click the :icon:`oi-draggable` :guilabel:`(draggable)` icon, to
 the left of the stage name, and drag it to the desired place on the list.
 
+The icon is not displayed while the list is grouped. The task stages of the **Project** app are
+grouped by project: to change their order, drag and drop the columns on the Kanban view of the
+project instead.
+
 .. screenshot:: essentials-stages-list
    :menu: Project ‣ Configuration ‣ Task Stages
-   :shows: List view of task stages in pipeline order, with the drag handle to the left of each
-      stage name and the New button at the top left.
-   :highlight: The drag handle column.
+   :shows: List view of task stages in pipeline order, grouped by project, with the New button at
+      the top left.
+   :highlight: The stages of the project.
    :data: Demo task stages "New", "In Progress", "Done", "Cancelled".
    :module: project
    :notes: English UI, developer mode active, 1440px width, crop to the list.

@@ -78,8 +78,8 @@ checkboxes for the product lines that should be added. Then, click :guilabel:`Ad
 
 .. screenshot:: picking-methods-wave-select-lines
    :menu: Inventory ‣ Operations ‣ Transfers
-   :shows: The move-lines list view with several product lines from different transfers selected, and the "Add to wave" action in the gear menu.
-   :highlight: The "Add to wave" action (red frame).
+   :shows: The move-lines list view with several product lines from different transfers selected, and the "Add to Wave" button above the list.
+   :highlight: The "Add to Wave" button (red frame).
    :module: stock_picking_batch
    :notes: English UI, light theme, 1440px width.
 

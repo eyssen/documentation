@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 23:44+0100\n"
+"POT-Creation-Date: 2026-12-23 11:52+0100\n"
 "PO-Revision-Date: 2025-11-13 20:11+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Romanian <https://translate.odoo.com/projects/odoo-18-doc/inventory_and_mrp/ro/>\n"
@@ -104,7 +104,7 @@ msgstr "În Odoo, pot fi definite modele personalizate de coduri de bare pentru 
 #: ../../content/applications/inventory_and_mrp/barcode/operations/barcode_nomenclature.rst:35
 #: ../../content/applications/inventory_and_mrp/barcode/operations/gs1_usage.rst:57
 #: ../../content/applications/inventory_and_mrp/barcode/setup/hardware.rst:49
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:38
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:35
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/packaging.rst:20
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/uom.rst:21
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/inventory_valuation/inventory_valuation_config.rst:50
@@ -973,7 +973,7 @@ msgid "(91) ([!\"%-/0-9:-?A-Z_a-z]{0,90})"
 msgstr "(91) ([!\"%-/0-9:-?A-Z_a-z]{0,90})"
 
 #: ../../content/applications/inventory_and_mrp/barcode/operations/gs1_nomenclature.rst:228
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:143
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:140
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/putaway.rst:101
 msgid "Package type"
 msgstr "Tip pachet"
@@ -2183,8 +2183,8 @@ msgid "Not applicable"
 msgstr "Nu se aplică"
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/configure.rst:86
-msgid "Can be disposable or reusable, configured via the :ref:`Package Use <inventory/warehouses_storage/cluster-pack>` field"
-msgstr "Poate fi de unică folosință sau reutilizabil, configurat prin câmpul :ref:`Utilizare pachet <inventory/warehouses_storage/cluster-pack>`"
+msgid "Can be disposable or reusable, depending on the :ref:`Package Use <inventory/warehouses_storage/cluster-pack>` value"
+msgstr "Poate fi de unică folosință sau reutilizabil, în funcție de valoarea :ref:`Utilizare pachet <inventory/warehouses_storage/cluster-pack>`"
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/configure.rst:88
 msgid "Disposable only"
@@ -2339,199 +2339,195 @@ msgid "Storing items in bulk."
 msgstr "Depozitarea articolelor în vrac."
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:18
-msgid "*Package use* is a field on the package form in Odoo that is only visible by enabling the *Batch Transfers* and *Packages* features (:menuselection:`Inventory app --> Configuration --> Settings`)."
-msgstr "*Utilizarea pachetului* este un câmp din formularul de pachet din Odoo care este vizibil numai prin activarea funcțiilor *Transferuri în loturi* și *Pachete* (:menuselection:`Aplicația Inventar --> Configurare --> Setări`)."
+msgid "*Package use* tells whether a package is emptied and used again. New packages are set to *Disposable Box*. Change the value to *Reusable Box* **only** for packages used in :ref:`cluster pickings <inventory/warehouses_storage/cluster-pack>`."
+msgstr "*Utilizare pachet* arată dacă un pachet este golit și folosit din nou. Pachetele noi au valoarea *Cutie de unică folosință*. Schimbați valoarea la *Cutie reutilizabilă* **numai** pentru pachetele folosite la :ref:`culegeri în grup <inventory/warehouses_storage/cluster-pack>`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:21
-msgid "By default, the *Package Use* field on a packages form is set to *Disposable Box*. Change this field to *Reusable Box* **only** when configuring packages for :ref:`cluster pickings <inventory/warehouses_storage/cluster-pack>`."
-msgstr "În mod implicit, câmpul *Utilizare pachet* dintr-un formular de pachete este setat la *Cutie de unică folosință*. Schimbați acest câmp la *Cutie reutilizabilă* **numai** când configurați pachete pentru :ref:`culegeri în grup <inventory/warehouses_storage/cluster-pack>`."
-
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:25
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:22
 msgid "*Package type* is an optional feature used for :doc:`calculating shipping cost <../../shipping_receiving/setup_configuration>`, based on real shipping weight. Create package types to include the weight of the package itself (e.g. boxes, pallets, other shipping containers) in shipping cost calculations."
 msgstr "*Tipul de pachet* este o funcționalitate opțională folosită pentru :doc:`calcularea costului de transport <../../shipping_receiving/setup_configuration>`, pe baza greutății reale la expediere. Creează tipuri de pachete pentru a include greutatea pachetului în sine (ex: cutii, paleți, alte containere de transport) în calculul costului de transport."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:31
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:28
 msgid "While packages are commonly used in the :doc:`three-step delivery route <../../shipping_receiving/daily_operations/delivery_three_steps>`, they can be used in any workflow involving storable products."
 msgstr "Deși pachetele sunt utilizate în mod obișnuit în :doc:`ruta de livrare în trei pași <../../shipping_receiving/daily_operations/delivery_three_steps>`, ele pot fi utilizate în orice flux de lucru care implică produse stocabile."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:40
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:37
 msgid "To use packages, first go to :menuselection:`Inventory app --> Configuration --> Settings`. Under the :guilabel:`Operations` heading, activate the :guilabel:`Packages` feature. Then, click :guilabel:`Save`."
 msgstr "Pentru a utiliza pachete, accesați mai întâi :menuselection:`Aplicația inventar --> Configurare --> Setări`. Sub titlul :guilabel:`Operațiuni`, activați caracteristica :guilabel:`Pachete`. Apoi, faceți clic pe :guilabel:`Salvați`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:55
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:52
 msgid "When moving packages internally, the *Move Entire Packages* feature can be enabled on an operation type to update a package's contained item's location upon updating the package's location."
 msgstr "Când muți pachete intern, funcția *Mută pachete întregi* poate fi activată pe un tip de operațiune pentru a actualiza locația articolelor conținute la actualizarea locației pachetului."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:58
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:55
 msgid "To do that, go to :menuselection:`Inventory app --> Configuration --> Operations Types` and select the desired operation this feature will apply to (may have to set it for multiple)."
 msgstr "Pentru a face acest lucru, accesează :menuselection:`Aplicația Inventar --> Configurare --> Tipuri de operațiuni` și selectează operațiunea dorită la care se va aplica această funcție (poate fi necesar să o setezi pentru mai multe)."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:61
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:58
 msgid "On the operation type page, in the :guilabel:`Packages` section, tick the :guilabel:`Move Entire Packages` checkbox."
 msgstr "Pe pagina tipului de operațiune, în secțiunea :guilabel:`Pachete`, bifează opțiunea :guilabel:`Mută pachete întregi`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:67
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:64
 msgid "Pack items"
 msgstr "Împachetați articole"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:69
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:66
 msgid "Products can be added to packages in any transfer by:"
 msgstr "Produsele pot fi adăugate la pachete în orice transfer prin:"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:71
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:68
 msgid "Clicking each :ref:`Detailed Operations <inventory/warehouses_storage/detailed-operations>` icon on the product line."
 msgstr "Făcând clic pe fiecare pictogramă :ref:`Operațiuni detaliate <inventory/warehouses_storage/detailed-operations>` de pe linia de produse."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:73
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:70
 msgid "Using the :ref:`Put in Pack <inventory/warehouses_storage/put-in-pack>` button to place everything in the transfer into a package."
 msgstr "Folosind butonul :ref:`Pune în pachet <inventory/warehouses_storage/put-in-pack>` pentru a plasa totul în transfer într-un pachet."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:79
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:76
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/product_tracking/serial_numbers.rst:348
 msgid "Detailed operations"
 msgstr "Operații detaliate"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:81
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:78
 msgid "On any warehouse transfer (e.g. receipt, delivery order), add a product to a package by clicking the :guilabel:`⦙≣ (bulleted list)` icon in the :guilabel:`Operations` tab."
 msgstr "La orice transfer de depozit (de exemplu, chitanță, comandă de livrare), adăugați un produs la un pachet făcând clic pe pictograma :guilabel:`⦙≣ (listă cu marcatori)` din fila :guilabel:`Operațiuni`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:93
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:90
 msgid "Doing so opens the :guilabel:`Detailed Operations` pop-up window for the :guilabel:`Product`."
 msgstr "Procedând astfel, se deschide fereastra pop-up :guilabel:`Operațiuni detaliate` pentru :guilabel:`Produs`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:95
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:92
 msgid "To put the :guilabel:`Product` in a package, click :guilabel:`Add a line`, and assign the product to a :guilabel:`Destination Package`. Select an existing package, or create a new one by typing the name of the new package, then select :guilabel:`Create...`."
 msgstr "Pentru a pune :guilabel:`Produsul` într-un pachet, faceți clic pe :guilabel:`Adăugați o linie` și atribuiți produsul unui :guilabel:`Pachet de destinație`. Selectați un pachet existent sau creați unul nou tastând numele noului pachet, apoi selectați :guilabel:`Creați...`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:109
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:106
 msgid "Then, specify the quantity of items to go into the package in the :guilabel:`Done` column. Repeat the above steps to place the :guilabel:`Product` in different packages. Once finished, click :guilabel:`Confirm` to close the window."
 msgstr "Apoi, specificați cantitatea de articole care vor intra în pachet în coloana :guilabel:`Done`. Repetați pașii de mai sus pentru a plasa :guilabel:`Produsul` în diferite pachete. După ce ați terminat, faceți clic pe :guilabel:`Confirm` pentru a închide fereastra."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:114
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:111
 msgid ":doc:`Ship one order in multiple packages <../../shipping_receiving/setup_configuration/multipack>`"
 msgstr ":doc:`Expediază o comandă în mai multe pachete <../../shipping_receiving/setup_configuration/multipack>`"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:120
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:117
 msgid "Put in pack"
 msgstr "Pune în pachet"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:122
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:119
 msgid "Alternatively, click the :guilabel:`Put in Pack` button on **any** warehouse transfer to create a new package, and place all the items in the transfer in that newly-created package."
 msgstr "Ca alternativă, faceți clic pe butonul :guilabel:`Puneți în pachet` de pe **orice** transfer de depozit pentru a crea un nou pachet și plasați toate articolele din transfer în acel pachet nou creat."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:126
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:123
 msgid "The :guilabel:`Put in Pack` button appears on receipts, delivery orders, and other transfer forms with the *Packages* feature enabled in :menuselection:`Inventory app --> Configuration --> Settings`."
 msgstr "Butonul :guilabel:`Pune în pachet` apare pe chitanțe, comenzi de livrare și alte formulare de transfer cu funcția *Pachete* activată în :menuselection:`Aplicația Inventory --> Configurare --> Setări`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:145
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:142
 msgid "Create package types by navigating to :menuselection:`Inventory app --> Configuration --> Package Types`, in order to set custom dimensions and weight limits. This feature is mainly used to calculate package weights for shipping costs."
 msgstr "Creați tipuri de pachete navigând la :menuselection:`Inventory app --> Configuration --> Package Types`, pentru a seta dimensiuni personalizate și limite de greutate. Această caracteristică este utilizată în principal pentru a calcula greutățile pachetelor pentru costurile de transport."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:150
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:147
 msgid ":doc:`Shipping carriers <../../shipping_receiving/setup_configuration/third_party_shipper>`"
 msgstr ":doc:`Transportatori <../../shipping_receiving/setup_configuration/third_party_shipper>`"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:151
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:148
 msgid ":doc:`../../shipping_receiving/setup_configuration`"
 msgstr ":doc:`../../shipping_receiving/setup_configuration`"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:153
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:150
 msgid "On the :guilabel:`Package Types` list, clicking :guilabel:`New` opens a blank package type form. The fields of the form are as follows:"
 msgstr "În lista :guilabel:`Tipuri de pachete`, făcând clic pe :guilabel:`Nou` se deschide un formular de tip de pachet necompletat. Câmpurile formularului sunt următoarele:"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:156
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:153
 msgid ":guilabel:`Package Type` (required): define the package type's name."
 msgstr ":guilabel:`Tipul de pachet` (obligatoriu): definiți numele tipului de pachet."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:157
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:154
 msgid ":guilabel:`Size`: define the dimensions of the package in millimeters (mm). The fields, from left to right, define the :guilabel:`Length`, :guilabel:`Width`, and :guilabel:`Height`."
 msgstr ":guilabel:`Dimensiune`: definiți dimensiunile pachetului în milimetri (mm). Câmpurile, de la stânga la dreapta, definesc :guilabel:`Lungime`, :guilabel:`Lățime` și :guilabel:`Înălțime`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:159
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:156
 msgid ":guilabel:`Weight`: weight of an empty package (e.g. an empty box, pallet)."
 msgstr ":guilabel:`Greutate`: greutatea unui pachet gol (de exemplu, o cutie goală, un palet)."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:162
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:159
 msgid "Odoo calculates the package's weight by adding the weight of the empty package plus the weight of the item(s), which can be found in the :guilabel:`Weight` field, in the :guilabel:`Inventory` tab, of each product form."
 msgstr "Odoo calculează greutatea coletului adăugând greutatea pachetului gol plus greutatea articolului(lor), care poate fi găsită în câmpul :guilabel:`Greutate`, în fila :guilabel:`Inventar`, al fiecărui produs formă."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:166
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:163
 msgid ":guilabel:`Max Weight`: maximum shipping weight allowed in the package."
 msgstr ":guilabel:`Greutate maximă`: greutatea maximă de transport permisă în pachet."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:167
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:164
 msgid ":guilabel:`Barcode`: define a barcode to identify the package type from a scan."
 msgstr ":guilabel:`Cod de bare`: definiți un cod de bare pentru a identifica tipul de pachet dintr-o scanare."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:168
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:165
 msgid ":guilabel:`Company`: specify a company to make the package type available **only** at the selected company. Leave the field blank if it is available at all companies."
 msgstr ":guilabel:`Companie`: specificați o companie care să facă tipul de pachet disponibil **numai** la compania selectată. Lăsați câmpul necompletat dacă este disponibil la toate companiile."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:170
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:167
 msgid ":guilabel:`Carrier`: specify the intended shipping carrier for this package type."
 msgstr ":guilabel:`Purtător`: specificați transportatorul destinat pentru acest tip de pachet."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:171
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:168
 msgid ":guilabel:`Carrier Code`: define a code that is linked to the package type."
 msgstr ":guilabel:`Cod de transportator`: definiți un cod care este legat de tipul de pachet."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:185
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:182
 msgid "Cluster packages"
 msgstr "Pachete cluster"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:187
-msgid "To use *cluster packages*, first navigate to :menuselection:`Inventory app --> Configuration --> Settings`, and activate the :guilabel:`Batch Transfers` feature, located in the :guilabel:`Operations` section. Doing so makes the *Package Use* field become visible on a package form."
-msgstr "Pentru a utiliza *pachete cluster*, mai întâi navigați la :menuselection:`Aplicația inventar --> Configurare --> Setări` și activați caracteristica :guilabel:`Transferuri în loturi`, aflată în secțiunea :guilabel:`Operațiuni`. Procedând astfel, câmpul *Utilizare pachet* devine vizibil pe un formular de pachet."
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:184
+msgid "To use *cluster packages*, first navigate to :menuselection:`Inventory app --> Configuration --> Settings`, and activate the :guilabel:`Batch Transfers` feature, located in the :guilabel:`Operations` section."
+msgstr "Pentru a utiliza *pachete cluster*, mai întâi navigați la :menuselection:`Aplicația Inventar --> Configurare --> Setări` și activați caracteristica :guilabel:`Transferuri în loturi`, aflată în secțiunea :guilabel:`Operațiuni`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:201
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:197
 msgid "Add new packages by going to :menuselection:`Inventory app --> Products --> Packages`. Then, click :guilabel:`New`, or select an existing package. Doing so opens the package form, which contains the following fields:"
 msgstr "Adăugați pachete noi accesând :menuselection:`Inventory app --> Products --> Packages`. Apoi, faceți clic pe :guilabel:`Nou` sau selectați un pachet existent. Procedând astfel, se deschide formularul de pachet, care conține următoarele câmpuri:"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:205
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:201
 msgid ":guilabel:`Package Reference` (required): name of the package."
 msgstr ":guilabel:`Referință pachet` (obligatoriu): numele pachetului."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:206
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:202
 msgid ":guilabel:`Package Type`: used for :ref:`configuring shipping boxes to ship to the customer <inventory/warehouses_storage/package-type>`."
 msgstr ":guilabel:`Tipul pachet`: folosit pentru :ref:`configurarea cutiilor de expediere pentru a fi expediate către client <inventory/warehouses_storage/package-type>`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:210
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:206
 msgid ":guilabel:`Package Type` is unnecessary for configuring packages for cluster pickings."
 msgstr ":guilabel:`Tipul pachetului` nu este necesar pentru configurarea pachetelor pentru selectarea clusterelor."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:212
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:208
 msgid ":guilabel:`Shipping Weight`: used to input the weight of the package after measuring it on a scale."
 msgstr ":guilabel:`Greutate transport`: folosit pentru a introduce greutatea coletului după măsurarea acestuia pe o cântar."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:214
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:210
 msgid ":guilabel:`Company`: specify a company to make the package available **only** at the selected company. Leave the field blank if the package is available at all companies."
 msgstr ":guilabel:`Companie`: specificați o companie care să facă pachetul disponibil **doar** la compania selectată. Lăsați câmpul necompletat dacă pachetul este disponibil la toate companiile."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:216
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:212
 msgid ":guilabel:`Location`: current location of the package."
 msgstr ":guilabel:`Locație`: locația curentă a pachetului."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:217
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:213
 msgid ":guilabel:`Pack Date`: the date the package was created."
 msgstr ":guilabel:`Data pachetului`: data la care a fost creat pachetul."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:218
-msgid ":guilabel:`Package Use`: choose :guilabel:`Reusable` for packages used for moving products within the warehouse; :guilabel:`Disposable` for packages used to ship products to customers."
-msgstr ":guilabel:`Utilizare pachet`: alege :guilabel:`Reutilizabil` pentru ambalajele folosite pentru mutarea produselor in cadrul depozitului; :guilabel:`De unică folosință` pentru pachetele folosite pentru a expedia produse către clienți."
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:215
+msgid "The *Package Use* of a package is not displayed on the form. To change it to *Reusable Box*, :ref:`export the packages, change the value, and import the file again <essentials/update-data>`, with the *Package Use* field among the exported fields. Keep *Disposable Box* for the packages used to ship products to customers."
+msgstr "Valoarea *Utilizare pachet* a unui pachet nu este afișată în formular. Pentru a o schimba la *Cutie reutilizabilă*, :ref:`exportați pachetele, modificați valoarea și importați din nou fișierul <essentials/update-data>`, cu câmpul *Utilizare pachet* printre câmpurile exportate. Păstrați *Cutie de unică folosință* pentru pachetele folosite la expedierea produselor către clienți."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:232
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:229
 msgid ":doc:`Using cluster packages <../../shipping_receiving/picking_methods/cluster>`"
 msgstr ":doc:`Utilizarea pachetelor de tip cluster <../../shipping_receiving/picking_methods/cluster>`"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:235
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:232
 msgid "View packages"
 msgstr "Vizualizează pachetele"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:237
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:234
 msgid "To view all packages go to :menuselection:`Inventory app --> Products --> Packages`. By default, packages are shown in Kanban view, in their current storage location."
 msgstr "Pentru a vizualiza toate pachetele, accesează :menuselection:`Aplicația Inventar --> Produse --> Pachete`. În mod implicit, pachetele sunt afișate în vizualizarea Kanban, în locația lor curentă de stocare."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:241
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:238
 msgid "Drag-and-drop packages to move them between internal locations."
 msgstr "Trage și lasă pachetele pentru a le muta între locații interne."
 
@@ -4473,8 +4469,8 @@ msgid "The eYssen *Custom Product Label* module (``eyssen_product_custom_label``
 msgstr "Modulul eYssen *Custom Product Label* (``eyssen_product_custom_label``) adaugă propriile modele de etichete alături de cele încorporate, astfel încât o companie să poată tipări etichete potrivite marginilor rafturilor, rolelor de etichete sau cerințelor legale proprii."
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/labels.rst:43
-msgid "Label designs are maintained under :menuselection:`Inventory app --> Configuration --> Label Designs` (the menu is also available in **Sales**). Each design has:"
-msgstr "Modelele de etichete sunt întreținute în :menuselection:`Aplicația Stoc --> Configurare --> Modele de etichete` (meniul este disponibil și în **Vânzări**). Fiecare model are:"
+msgid "Label designs are maintained under :menuselection:`Sales app --> Configuration --> Label Designs`. Each design has:"
+msgstr "Modelele de etichete sunt întreținute în :menuselection:`Aplicația Vânzări --> Configurare --> Modele de etichete`. Fiecare model are:"
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/labels.rst:46
 msgid ":guilabel:`Name` — what the design is called in the :guilabel:`Format` drop-down of the product label pop-up."
@@ -11898,7 +11894,7 @@ msgid "Since batch picking is a method to optimize the *pick* operation in Odoo,
 msgstr "Deoarece alegerea loturilor este o metodă de optimizare a operațiunii *pick* în Odoo, opțiunile :guilabel:`Locații de stocare` și :guilabel:`Rute cu mai multe etape` din titlul :guilabel:`Depozit` trebuie de asemenea bifate în acest sens. pagina de setări. Când ați terminat, faceți clic pe :guilabel:`Salvați`."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:46
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:122
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:121
 msgid ":doc:`Delivery in two steps <../daily_operations/receipts_delivery_two_steps>`"
 msgstr ":doc:`Livrare în doi pași <../daily_operations/receipts_delivery_two_steps>`"
 
@@ -11978,7 +11974,7 @@ msgid "On the transfers list, select the checkbox to the left of the selected tr
 msgstr "Pe lista de transferuri, selectează caseta din stânga transferurilor dorite pentru a le adăuga într-un batch. Apoi, mergi la butonul :icon:`fa-cog` :guilabel:`Acțiuni` și fă clic pe :guilabel:`Adaugă la batch` din meniul derulant."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:140
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:145
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:144
 msgid "Doing so opens an :guilabel:`Add to batch` pop-up window, wherein the employee :guilabel:`Responsible` for the picking can be assigned."
 msgstr "Procedând astfel, se deschide o fereastră pop-up :guilabel:`Adăugați la lot`, în care poate fi desemnat angajatul :guilabel:`Responsabil` pentru alegere."
 
@@ -11991,7 +11987,7 @@ msgid "Add a :guilabel:`Description` for this batch."
 msgstr "Adaugă o :guilabel:`Descriere` pentru acest batch."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:149
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:154
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:153
 msgid "The :guilabel:`Description` field can be used to add additional information to help workers identify the source of the batch, where to place the batch, what shipping containers to use, etc."
 msgstr "Câmpul :guilabel:`Descriere` poate fi folosit pentru a adăuga informații suplimentare care să ajute lucrătorii să identifice sursa batch-ului, unde să plaseze batch-ul, ce containere de transport să folosească etc."
 
@@ -12000,7 +11996,7 @@ msgid "To create a batch to be processed at a later time, select the :guilabel:`
 msgstr "Pentru a crea un batch care să fie procesat ulterior, bifează caseta :guilabel:`Draft`."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:154
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:160
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:159
 msgid "Conclude the process by clicking :guilabel:`Confirm`."
 msgstr "Încheiați procesul făcând clic pe :guilabel:`Confirm`."
 
@@ -12186,94 +12182,94 @@ msgid "On the new package form, the :guilabel:`Package Reference` is pre-filled 
 msgstr "Pe noul formular de pachet, :guilabel:`Package Reference` este pre-completat cu următorul număr de `PACK` disponibil în sistem. :guilabel:`Data pachetului` este setată automat la data creării formularului."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:93
-msgid "Set the :guilabel:`Package Use` field to :guilabel:`Reusable Box`."
-msgstr "Setați câmpul :guilabel:`Utilizare pachet` la :guilabel:`Cutie reutilizabilă`."
+msgid "The form does not display the *Package Use* of the package. To mark it as a *Reusable Box*, follow the steps for :ref:`cluster packages <inventory/warehouses_storage/cluster-pack>`."
+msgstr "Formularul nu afișează valoarea *Utilizare pachet* a pachetului. Pentru a-l marca drept *Cutie reutilizabilă*, urmați pașii de la :ref:`pachetele cluster <inventory/warehouses_storage/cluster-pack>`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:96
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:97
 msgid ":doc:`Packages <../../product_management/configure/package>`"
 msgstr ":doc:`Ambalaje <../../product_management/configure/package>`"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:99
-msgid "A package intended for cluster picking is named `CLUSTER-PACK-3` for easy identification. For this workflow, the products are directly packed using their intended shipping boxes, so :guilabel:`Package Use` is set to :guilabel:`Reusable Box`."
-msgstr "Un ambalaj destinat cluster picking se numește `CLUSTER-PACK-3` pentru identificare ușoară. Pentru acest flux, produsele sunt ambalate direct în cutiile de transport destinate, astfel că :guilabel:`Utilizare ambalaj` este setată la :guilabel:`Cutie reutilizabilă`."
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:100
+msgid "A package intended for cluster picking is named `CLUSTER-PACK-3` for easy identification."
+msgstr "Un pachet destinat culegerii în grup se numește `CLUSTER-PACK-3`, pentru a fi identificat ușor."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:111
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:110
 msgid "Create cluster batch"
 msgstr "Creați un lot de cluster"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:113
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:112
 msgid "To create a cluster, navigate to :menuselection:`Inventory app` and select the operation type card, :guilabel:`Delivery Orders` or :guilabel:`Pick` (whichever is the first operation in the delivery flow)."
 msgstr "Pentru a crea un cluster, mergi la :menuselection:`Aplicația Inventar` și selectează cardul de tip operațiune, :guilabel:`Comenzi de livrare` sau :guilabel:`Pick` (oricare este prima operațiune din fluxul de livrare)."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:118
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:117
 msgid "Cluster pick batches can be created for outgoing shipments in one, two, or three steps."
 msgstr "Loturile de alegere în grup pot fi create pentru expedierile de ieșire în unul, doi sau trei pași."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:121
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:120
 msgid ":doc:`Delivery in one step <../daily_operations/receipts_delivery_one_step>`"
 msgstr ":doc:`Livrare într-un pas <../daily_operations/receipts_delivery_one_step>`"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:123
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:122
 msgid ":doc:`Delivery in three steps <../daily_operations/delivery_three_steps>`"
 msgstr ":doc:`Livrare în trei pași <../daily_operations/delivery_three_steps>`"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:125
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:124
 msgid "Click the checkbox to the left of the corresponding outgoing operation to add them to the batch. With the desired pickings selected, click the :icon:`fa-cog` :guilabel:`Actions` button, and select the :guilabel:`Add to batch` option from the resulting drop-down menu."
 msgstr "Bifează caseta din stânga operațiunii de ieșire corespunzătoare pentru a o adăuga la batch. Cu picking-urile dorite selectate, fă clic pe butonul :icon:`fa-cog` :guilabel:`Acțiuni` și selectează opțiunea :guilabel:`Adaugă la batch` din meniul derulant."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:130
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:129
 msgid "To create a cluster batch, as shown in the :ref:`example above <inventory/misc/cluster_picking/example>`, in a warehouse configured with two-step outgoing shipments, the following pick operations are selected:"
 msgstr "Pentru a crea un lot de cluster, așa cum se arată în :ref:`exemplul de mai sus <inventory/misc/cluster_picking/example>`, într-un depozit configurat cu expedieri în doi pași, sunt selectate următoarele operațiuni de ridicare:"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:134
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:133
 msgid "`WH/PICK/00007`: linked to |SO| 88 for one apple and orange."
 msgstr "`WH/PICK/00007`: legat de |SO| 88 pentru un măr și portocală."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:135
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:134
 msgid "`WH/PICK/00008`: linked to |SO| 89 for one apple and banana."
 msgstr "`WH/PICK/00008`: legat de |SO| 89 pentru un măr și banană."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:136
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:135
 msgid "`WH/PICK/00009`: linked to |SO| 90 for one apple, orange, and banana."
 msgstr "`WH/PICK/00009`: legat de |SO| 90 pentru un măr, portocală și banană."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:148
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:147
 msgid "Choose from the two options in the :guilabel:`Add to` field to either: add to :guilabel:`an existing batch transfer`, or create :guilabel:`a new batch transfer`."
 msgstr "Alegeți dintre cele două opțiuni din câmpul :guilabel:`Adăugați la` fie pentru: adăugați la :guilabel:`un transfer de lot existent`, fie creați :guilabel:`un transfer de lot nou`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:151
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:150
 msgid "Then, add a :guilabel:`Description` for this batch."
 msgstr "Apoi, adaugă o :guilabel:`Descriere` pentru acest batch."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:157
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:156
 msgid "To create draft batch pickings to be confirmed at a later date, select the :guilabel:`Draft` checkbox."
 msgstr "Pentru a crea alegeri de lot schițe pentru a fi confirmate la o dată ulterioară, bifați caseta de selectare :guilabel:`Ciornă`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:170
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:169
 msgid "Process batches"
 msgstr "Procesați loturile"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:172
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:171
 msgid "To process batches, navigate to :menuselection:`Inventory app --> Operations --> Batch Transfers`. Click on a batch to select it."
 msgstr "Pentru a procesa loturi, navigați la :menuselection:`Inventory app --> Operations --> Batch Transfers`. Faceți clic pe un lot pentru a-l selecta."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:175
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:174
 msgid "In the :guilabel:`Detailed Operations` tab, products that are to be picked are grouped by location."
 msgstr "În fila :guilabel:`Operațiuni detaliate`, produsele care urmează să fie alese sunt grupate în funcție de locație."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:177
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:176
 msgid "Set the :guilabel:`Destination Package` to the package dedicated to that particular order."
 msgstr "Setează :guilabel:`Ambalajul de destinație` la ambalajul dedicat acelei comenzi."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:180
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:179
 msgid "Process the cluster batch for the three orders of apples, oranges, and bananas :ref:`example <inventory/misc/cluster_picking/example>` by assigning each picking to a dedicated package."
 msgstr "Procesați lotul de grup pentru cele trei comenzi de mere, portocale și banane :ref:`example <inventory/misc/cluster_picking/example>`, atribuind fiecare cules unui pachet dedicat."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:183
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:182
 msgid "At the storage location for apples, `WH/Stock/Shelf A`, assign the apples in all three pickings to one of the three reusable packages, `CLUSTER-PACK-1`, `CLUSTER-PACK-2`, or `CLUSTER-PACK-3`."
 msgstr "La locația de depozitare pentru mere, `WH/Stoc/Raft A`, atribuie merele din toate cele trei picking-uri unuia dintre cele trei ambalaje reutilizabile, `CLUSTER-PACK-1`, `CLUSTER-PACK-2` sau `CLUSTER-PACK-3`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:186
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:185
 msgid "Record this in Odoo using the :guilabel:`Destination Package` field in the :guilabel:`Detailed Operations` tab."
 msgstr "Înregistrați acest lucru în Odoo folosind câmpul :guilabel:`Pachet de destinație` din fila :guilabel:`Operațiuni detaliate`."
 
@@ -30703,6 +30699,30 @@ msgstr "Meniul :guilabel:`Calibrări`, din aplicația eYssen *Gestionare echipam
 #: ../../content/applications/inventory_and_mrp/repairs/repair_orders.rst:432
 msgid "The same list opens from the :guilabel:`Calibrations` smart button of a measuring device, limited to that device. When searching by :guilabel:`Equipment`, a device is also found by its serial number, internal ID, or equipment ID."
 msgstr "Aceeași listă se deschide din butonul inteligent :guilabel:`Calibrări` al unui dispozitiv de măsurare, limitată la acel dispozitiv. La căutarea după :guilabel:`Echipament`, un dispozitiv este găsit și după numărul de serie, ID-ul intern sau ID-ul de echipament."
+
+#~ msgid "Can be disposable or reusable, configured via the :ref:`Package Use <inventory/warehouses_storage/cluster-pack>` field"
+#~ msgstr "Poate fi de unică folosință sau reutilizabil, configurat prin câmpul :ref:`Utilizare pachet <inventory/warehouses_storage/cluster-pack>`"
+
+#~ msgid "*Package use* is a field on the package form in Odoo that is only visible by enabling the *Batch Transfers* and *Packages* features (:menuselection:`Inventory app --> Configuration --> Settings`)."
+#~ msgstr "*Utilizarea pachetului* este un câmp din formularul de pachet din Odoo care este vizibil numai prin activarea funcțiilor *Transferuri în loturi* și *Pachete* (:menuselection:`Aplicația Inventar --> Configurare --> Setări`)."
+
+#~ msgid "By default, the *Package Use* field on a packages form is set to *Disposable Box*. Change this field to *Reusable Box* **only** when configuring packages for :ref:`cluster pickings <inventory/warehouses_storage/cluster-pack>`."
+#~ msgstr "În mod implicit, câmpul *Utilizare pachet* dintr-un formular de pachete este setat la *Cutie de unică folosință*. Schimbați acest câmp la *Cutie reutilizabilă* **numai** când configurați pachete pentru :ref:`culegeri în grup <inventory/warehouses_storage/cluster-pack>`."
+
+#~ msgid "To use *cluster packages*, first navigate to :menuselection:`Inventory app --> Configuration --> Settings`, and activate the :guilabel:`Batch Transfers` feature, located in the :guilabel:`Operations` section. Doing so makes the *Package Use* field become visible on a package form."
+#~ msgstr "Pentru a utiliza *pachete cluster*, mai întâi navigați la :menuselection:`Aplicația inventar --> Configurare --> Setări` și activați caracteristica :guilabel:`Transferuri în loturi`, aflată în secțiunea :guilabel:`Operațiuni`. Procedând astfel, câmpul *Utilizare pachet* devine vizibil pe un formular de pachet."
+
+#~ msgid ":guilabel:`Package Use`: choose :guilabel:`Reusable` for packages used for moving products within the warehouse; :guilabel:`Disposable` for packages used to ship products to customers."
+#~ msgstr ":guilabel:`Utilizare pachet`: alege :guilabel:`Reutilizabil` pentru ambalajele folosite pentru mutarea produselor in cadrul depozitului; :guilabel:`De unică folosință` pentru pachetele folosite pentru a expedia produse către clienți."
+
+#~ msgid "Label designs are maintained under :menuselection:`Inventory app --> Configuration --> Label Designs` (the menu is also available in **Sales**). Each design has:"
+#~ msgstr "Modelele de etichete sunt întreținute în :menuselection:`Aplicația Stoc --> Configurare --> Modele de etichete` (meniul este disponibil și în **Vânzări**). Fiecare model are:"
+
+#~ msgid "Set the :guilabel:`Package Use` field to :guilabel:`Reusable Box`."
+#~ msgstr "Setați câmpul :guilabel:`Utilizare pachet` la :guilabel:`Cutie reutilizabilă`."
+
+#~ msgid "A package intended for cluster picking is named `CLUSTER-PACK-3` for easy identification. For this workflow, the products are directly packed using their intended shipping boxes, so :guilabel:`Package Use` is set to :guilabel:`Reusable Box`."
+#~ msgstr "Un ambalaj destinat cluster picking se numește `CLUSTER-PACK-3` pentru identificare ușoară. Pentru acest flux, produsele sunt ambalate direct în cutiile de transport destinate, astfel că :guilabel:`Utilizare ambalaj` este setată la :guilabel:`Cutie reutilizabilă`."
 
 #~ msgid "For prepayment sales flows — a proforma invoice, a down payment, or any other \"pay first, ship later\" arrangement — goods must not physically leave the warehouse before the money has actually arrived. **Payment-gated delivery** holds the outgoing delivery of a sale order for as long as the order is unpaid: it blocks both the stock reservation and the :guilabel:`Validate` button, then releases automatically the moment every invoice is settled. A privileged user can still override the hold and ship early, and the override is fully traced in the chatter."
 #~ msgstr "Pentru fluxurile de vânzări cu plată în avans — o factură proformă, o plată în avans sau orice alt aranjament \"plătește întâi, expediem apoi\" — mărfurile nu trebuie să părăsească fizic depozitul înainte ca banii să fi ajuns efectiv. **Livrarea condiționată de plată** reține livrarea de ieșire a unei comenzi de vânzare cât timp comanda este neplătită: blochează atât rezervarea stocului, cât și butonul :guilabel:`Validează`, apoi o eliberează automat în momentul în care toate facturile sunt achitate. Un utilizator privilegiat poate totuși să suprascrie reținerea și să expedieze mai devreme, iar suprascrierea este urmărită integral în chatter."

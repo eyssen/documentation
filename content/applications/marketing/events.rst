@@ -201,7 +201,7 @@ preparation. The default stages are :guilabel:`New`, :guilabel:`Booked`, :guilab
 :guilabel:`Ended` and :guilabel:`Cancelled`; they can be renamed, reordered and completed under
 :menuselection:`Events app --> Configuration --> Event Stages`.
 
-A stage has:
+Click a stage to open its form, which has:
 
 - :guilabel:`Stage Name` and :guilabel:`Stage description`;
 - :guilabel:`Folded in Kanban`: the stage's column is collapsed on the dashboard, which keeps
@@ -213,8 +213,7 @@ A stage has:
 
 .. screenshot:: events-events-event-stages
    :menu: Events ‣ Configuration ‣ Event Stages
-   :shows: The Event Stages list with the default stages, their sequence and the Folded in Kanban and End Stage columns.
-   :highlight: The End Stage column (red frame).
+   :shows: The Event Stages list with the default stages in their sequence.
    :data: The five default event stages.
    :module: event
    :notes: English UI, light theme, 1440px width.

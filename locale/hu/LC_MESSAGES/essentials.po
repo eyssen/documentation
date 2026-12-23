@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:25+0100\n"
+"POT-Creation-Date: 2026-12-23 11:52+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Hungarian <hu@li.org>\n"
@@ -3634,127 +3634,131 @@ msgstr "A :guilabel:`Szakaszok` oldalon az alapértelmezett listanézet megjelen
 msgid "To change the order of the stages, click the :icon:`oi-draggable` :guilabel:`(draggable)` icon, to the left of the stage name, and drag it to the desired place on the list."
 msgstr "A szakaszok sorrendjének megváltoztatásához kattintson a szakasz neve bal oldalán lévő :icon:`oi-draggable` :guilabel:`(húzható)` ikonra, és húzza a kívánt helyre a listában."
 
-#: ../../content/applications/essentials/stages.rst:40
+#: ../../content/applications/essentials/stages.rst:30
+msgid "The icon is not displayed while the list is grouped. The task stages of the **Project** app are grouped by project: to change their order, drag and drop the columns on the Kanban view of the project instead."
+msgstr "Az ikon nem jelenik meg, amíg a lista csoportosítva van. A **Projekt** alkalmazás feladatszakaszai projekt szerint vannak csoportosítva: a sorrendjük módosításához a projekt Kanban nézetében húzza át az oszlopokat a kívánt helyre."
+
+#: ../../content/applications/essentials/stages.rst:44
 msgid "Change the stage order on the Kanban view of a team's pipeline by dragging and dropping individual columns."
 msgstr "A csapat folyamatának Kanban nézetén az egyes oszlopok húzásával és ejtésével módosíthatja a szakaszok sorrendjét."
 
-#: ../../content/applications/essentials/stages.rst:43
+#: ../../content/applications/essentials/stages.rst:47
 msgid "To create a new stage, click the :guilabel:`New` button at the top-left of the stage list. Doing so reveals a blank stage form."
 msgstr "Új szakasz létrehozásához kattintson a szakaszlista bal felső sarkában lévő :guilabel:`Új` gombra. Ezzel megjelenik egy üres szakaszűrlap."
 
-#: ../../content/applications/essentials/stages.rst:46
+#: ../../content/applications/essentials/stages.rst:50
 msgid "Choose a :guilabel:`Name` for the new stage."
 msgstr "Válasszon :guilabel:`Nevet` az új szakasznak."
 
-#: ../../content/applications/essentials/stages.rst:59
+#: ../../content/applications/essentials/stages.rst:63
 msgid "Progress bar"
 msgstr "Folyamatjelző sáv"
 
-#: ../../content/applications/essentials/stages.rst:61
+#: ../../content/applications/essentials/stages.rst:65
 msgid "The progress bar is visible above each stage, displaying the percentage breakdown of every status type for all the cards within that stage. Each status type has an assigned color that appears within the bar."
 msgstr "A folyamatjelző sáv minden szakasz felett látható, és az adott szakaszban lévő összes kártya minden státusztípusának százalékos megoszlását jeleníti meg. Minden státusztípushoz egy hozzárendelt szín tartozik, amely megjelenik a sávban."
 
-#: ../../content/applications/essentials/stages.rst:65
+#: ../../content/applications/essentials/stages.rst:69
 msgid "The specific definition of these statuses changes depending on the app. For example, in the **Project** app, the progress bar of a task stage consists of the :guilabel:`In Progress`, :guilabel:`Changes Requested`, :guilabel:`Approved`, :guilabel:`Waiting`, :guilabel:`Done`, and :guilabel:`Cancelled` task states. In the **CRM** app, the progress bar shows the status of the activities planned on the opportunities."
 msgstr "Az állapotok pontos jelentése alkalmazásonként eltér. Például a **Projekt** alkalmazásban egy feladatszakasz folyamatjelzője a :guilabel:`Folyamatban`, :guilabel:`Módosítás kérve`, :guilabel:`Jóváhagyva`, :guilabel:`Várakozik`, :guilabel:`Kész` és :guilabel:`Törölve` feladatállapotokból áll. A **CRM** alkalmazásban a folyamatjelző a lehetőségeken tervezett tevékenységek állapotát mutatja."
 
-#: ../../content/applications/essentials/stages.rst:71
+#: ../../content/applications/essentials/stages.rst:75
 msgid "To see a detailed count, hover over a representative color, which activates a notification detailing the number of cards in the stage of that specific status."
 msgstr "A részletes számláló megtekintéséhez vigye az egérmutatót az adott szín fölé, amely aktivál egy értesítést, amely részletezi az adott státuszú kártyák számát az adott szakaszban."
 
-#: ../../content/applications/essentials/stages.rst:74
+#: ../../content/applications/essentials/stages.rst:78
 msgid "Clicking a status color filters the stage to show only cards with that status. The card count for the selected status appears next to the progress bar."
 msgstr "Egy státuszszínre kattintva a szakasz szűrve jelenik meg, csak az adott státuszú kártyákat mutatva. A kiválasztott státuszhoz tartozó kártyák száma a folyamatjelző sáv mellett jelenik meg."
 
-#: ../../content/applications/essentials/stages.rst:87
+#: ../../content/applications/essentials/stages.rst:91
 msgid "Add email and SMS templates to stages"
 msgstr "E-mail és SMS-sablonok hozzáadása szakaszokhoz"
 
-#: ../../content/applications/essentials/stages.rst:89
+#: ../../content/applications/essentials/stages.rst:93
 msgid "When an :guilabel:`Email Template` is added to a stage, a preconfigured email is automatically sent to the customer when a card (e.g., a task) reaches that specific stage in the pipeline. Likewise, adding an :guilabel:`SMS Template` triggers a preconfigured SMS text message to send to the customer."
 msgstr "Ha egy szakaszhoz :guilabel:`E-mail sablon` van hozzárendelve, a rendszer automatikusan elküld egy előre beállított e-mailt az ügyfélnek, amikor egy kártya (pl. egy feladat) eléri a folyamat adott szakaszát. Hasonlóképpen egy :guilabel:`SMS sablon` hozzáadása előre beállított SMS-üzenet küldését indítja el az ügyfélnek."
 
-#: ../../content/applications/essentials/stages.rst:96
+#: ../../content/applications/essentials/stages.rst:100
 msgid "The :guilabel:`SMS Template` field is available when the *Project - SMS* module (`project_sms`) is installed. SMS text messaging is an :doc:`In-App Purchase (IAP) </applications/essentials/in_app_purchase>` service that requires prepaid credits to work."
 msgstr "Az :guilabel:`SMS sablon` mező a *Projekt - SMS* modul (`project_sms`) telepítésekor érhető el. Az SMS szöveges üzenetküldés egy :doc:`alkalmazáson belüli vásárlás (IAP) </applications/essentials/in_app_purchase>` szolgáltatás, amelynek működéséhez előre megvásárolt kredit szükséges."
 
-#: ../../content/applications/essentials/stages.rst:100
+#: ../../content/applications/essentials/stages.rst:104
 msgid "To select an existing email template, select it from the :guilabel:`Email Template` field. After choosing a template, click on the :icon:`oi-arrow-right` :guilabel:`(right arrow)` icon to the right of the field to edit the chosen template."
 msgstr "Meglévő e-mail sablon kiválasztásához válassza ki azt az :guilabel:`E-mail sablon` mezőből. A sablon kiválasztása után kattintson a mező jobb oldalán lévő :icon:`oi-arrow-right` :guilabel:`(jobbra mutató nyíl)` ikonra a kiválasztott sablon szerkesztéséhez."
 
-#: ../../content/applications/essentials/stages.rst:104
+#: ../../content/applications/essentials/stages.rst:108
 msgid "To create a new template from this form, click the field, and enter a title for the new template. Then, select :guilabel:`Create and edit` from the drop-down menu that appears, and complete the form details."
 msgstr "Új sablon létrehozásához ebből az űrlapból kattintson a mezőre, és adjon meg egy címet az új sablonhoz. Ezután válassza a :guilabel:`Létrehozás és szerkesztés` lehetőséget a megjelenő legördülő menüből, és töltse ki az űrlap részleteit."
 
-#: ../../content/applications/essentials/stages.rst:108
+#: ../../content/applications/essentials/stages.rst:112
 msgid "Follow the same steps to select, edit, or create an :guilabel:`SMS Template`."
 msgstr "Kövesse ugyanazokat a lépéseket egy :guilabel:`SMS-sablon` kiválasztásához, szerkesztéséhez vagy létrehozásához."
 
-#: ../../content/applications/essentials/stages.rst:119
+#: ../../content/applications/essentials/stages.rst:123
 msgid ":doc:`/applications/general/companies/email_template`"
 msgstr ":doc:`/applications/general/companies/email_template`"
 
-#: ../../content/applications/essentials/stages.rst:122
+#: ../../content/applications/essentials/stages.rst:126
 msgid "Fold a stage"
 msgstr "Szakasz összecsukása"
 
-#: ../../content/applications/essentials/stages.rst:124
+#: ../../content/applications/essentials/stages.rst:128
 msgid "By default, stages are unfolded in the Kanban view. If there is a Won or Closed stage, it is folded by default."
 msgstr "Alapértelmezés szerint a szakaszok kibontva jelennek meg a Kanban nézetben. Ha van Megnyert vagy Lezárt szakasz, az alapértelmezés szerint össze van csukva."
 
-#: ../../content/applications/essentials/stages.rst:127
+#: ../../content/applications/essentials/stages.rst:131
 msgid "Cards in an unfolded stage are visible in the pipeline under the stage name, and are considered *open*."
 msgstr "A kibontott szakasz kártyái láthatók a folyamatban a szakasz neve alatt, és *nyitottnak* minősülnek."
 
-#: ../../content/applications/essentials/stages.rst:130
+#: ../../content/applications/essentials/stages.rst:134
 msgid "Stages can be configured to be folded in the Kanban view of the pipeline page."
 msgstr "A szakaszok konfigurálhatók úgy, hogy összecsukva jelenjenek meg a folyamat oldal Kanban nézetében."
 
-#: ../../content/applications/essentials/stages.rst:132
+#: ../../content/applications/essentials/stages.rst:136
 msgid "The name of the folded stages are still visible, but the cards in the stage are hidden from view."
 msgstr "Az összecsukott szakaszok neve továbbra is látható, de a szakaszban lévő kártyák el vannak rejtve a nézetből."
 
-#: ../../content/applications/essentials/stages.rst:134
+#: ../../content/applications/essentials/stages.rst:138
 msgid "To fold a stage, tick the :guilabel:`Folded in Kanban` checkbox on the :guilabel:`Stages` form."
 msgstr "Egy szakasz összecsukásához jelölje be a :guilabel:`Összecsukva a Kanbanban` jelölőnégyzetet a :guilabel:`Szakaszok` űrlapon."
 
-#: ../../content/applications/essentials/stages.rst:137
+#: ../../content/applications/essentials/stages.rst:141
 msgid "Cards that reach a *folded* stage are considered *closed*. Closing a card before the work is completed can result in reporting and communication issues. This setting should **only** be enabled for stages that are considered *closing* stages."
 msgstr "Az *összecsukott* szakaszba érkező kártyák *lezártnak* minősülnek. Ha egy kártyát a munka befejezése előtt lezárnak, az jelentési és kommunikációs problémákat okozhat. Ezt a beállítást **csak** olyan szakaszoknál szabad engedélyezni, amelyek *lezáró* szakasznak minősülnek."
 
-#: ../../content/applications/essentials/stages.rst:142
+#: ../../content/applications/essentials/stages.rst:146
 msgid "Temporarily fold a stage"
 msgstr "Szakasz ideiglenes összecsukása"
 
-#: ../../content/applications/essentials/stages.rst:144
+#: ../../content/applications/essentials/stages.rst:148
 msgid "Stages can be temporarily folded in the Kanban view of the pipeline, as well."
 msgstr "A szakaszok a folyamat Kanban nézetében is ideiglenesen összecsukhatók."
 
-#: ../../content/applications/essentials/stages.rst:146
+#: ../../content/applications/essentials/stages.rst:150
 msgid "Open the pipeline in the desired app, e.g., a project's Kanban view in the **Project** app."
 msgstr "Nyissa meg a kívánt alkalmazásban a folyamatot, pl. a **Projekt** alkalmazásban egy projekt Kanban nézetét."
 
-#: ../../content/applications/essentials/stages.rst:148
+#: ../../content/applications/essentials/stages.rst:152
 msgid "Hover the cursor at the top of the desired stage to fold temporarily, then click the :icon:`fa-gear` :guilabel:`(gear)` icon that appears, and select :guilabel:`Fold` from the drop-down menu."
 msgstr "Vigye a kurzort az ideiglenesen összecsukni kívánt szakasz tetejére, majd kattintson a megjelenő :icon:`fa-gear` :guilabel:`(fogaskerék)` ikonra, és válassza az :guilabel:`Összecsukás` lehetőséget a legördülő menüből."
 
-#: ../../content/applications/essentials/stages.rst:161
+#: ../../content/applications/essentials/stages.rst:165
 msgid "Manually folding a stage from the Kanban view is temporary and does **not** close the cards in the stage."
 msgstr "A Kanban nézetből manuálisan összecsukott szakasz ideiglenes, és **nem** zárja le a szakaszban lévő kártyákat."
 
-#: ../../content/applications/essentials/stages.rst:165
+#: ../../content/applications/essentials/stages.rst:169
 msgid "Assign stages to projects or teams"
 msgstr "Szakaszok hozzárendelése projektekhez vagy csapatokhoz"
 
-#: ../../content/applications/essentials/stages.rst:167
+#: ../../content/applications/essentials/stages.rst:171
 msgid "Depending on the app, a stage can be limited to specific pipelines:"
 msgstr "Alkalmazástól függően egy szakasz adott folyamatokra korlátozható:"
 
-#: ../../content/applications/essentials/stages.rst:169
+#: ../../content/applications/essentials/stages.rst:173
 msgid "In the **Project** app, make a selection in the :guilabel:`Projects` field on the task stage form. More than one project may be selected, since the same stage can be shared by multiple projects."
 msgstr "A **Projekt** alkalmazásban a feladatszakasz űrlapján válasszon a :guilabel:`Projektek` mezőben. Több projekt is kiválasztható, mivel ugyanaz a szakasz több projektben is használható."
 
-#: ../../content/applications/essentials/stages.rst:171
+#: ../../content/applications/essentials/stages.rst:175
 msgid "In the **CRM** app, select a :guilabel:`Sales Team` on the stage form. If the field is left empty, the stage is available for all sales teams."
 msgstr "A **CRM** alkalmazásban a szakasz űrlapján válasszon :guilabel:`Értékesítési csapat` értéket. Ha a mező üres, a szakasz minden értékesítési csapat számára elérhető."
 

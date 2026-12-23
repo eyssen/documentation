@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:25+0100\n"
+"POT-Creation-Date: 2026-12-23 11:52+0100\n"
 "PO-Revision-Date: 2025-11-19 20:10+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-18-doc/essentials/es/>\n"
@@ -3648,127 +3648,131 @@ msgstr "La vista de lista predeterminada de la página :guilabel:`Etapas` muestr
 msgid "To change the order of the stages, click the :icon:`oi-draggable` :guilabel:`(draggable)` icon, to the left of the stage name, and drag it to the desired place on the list."
 msgstr "Para cambiar el orden de las etapas, haga clic en el icono :icon:`oi-draggable` :guilabel:`(arrastrable)`, situado a la izquierda del nombre de la etapa, y arrástrelo hasta el lugar deseado en la lista."
 
-#: ../../content/applications/essentials/stages.rst:40
+#: ../../content/applications/essentials/stages.rst:30
+msgid "The icon is not displayed while the list is grouped. The task stages of the **Project** app are grouped by project: to change their order, drag and drop the columns on the Kanban view of the project instead."
+msgstr "El icono no se muestra mientras la lista está agrupada. Las etapas de tareas de la aplicación **Proyecto** están agrupadas por proyecto: para cambiar su orden, arrastre y suelte las columnas en la vista de kanban del proyecto."
+
+#: ../../content/applications/essentials/stages.rst:44
 msgid "Change the stage order on the Kanban view of a team's pipeline by dragging and dropping individual columns."
 msgstr "Cambie el orden de las etapas en la vista de Kanban del flujo de un equipo arrastrando y soltando columnas individuales."
 
-#: ../../content/applications/essentials/stages.rst:43
+#: ../../content/applications/essentials/stages.rst:47
 msgid "To create a new stage, click the :guilabel:`New` button at the top-left of the stage list. Doing so reveals a blank stage form."
 msgstr "Para crear una nueva etapa, haga clic en el botón :guilabel:`Nuevo` en la parte superior izquierda de la lista de etapas. Así se mostrará un formulario de etapa en blanco."
 
-#: ../../content/applications/essentials/stages.rst:46
+#: ../../content/applications/essentials/stages.rst:50
 msgid "Choose a :guilabel:`Name` for the new stage."
 msgstr "Elija un :guilabel:`Nombre` para la nueva etapa."
 
-#: ../../content/applications/essentials/stages.rst:59
+#: ../../content/applications/essentials/stages.rst:63
 msgid "Progress bar"
 msgstr "Barra de progreso"
 
-#: ../../content/applications/essentials/stages.rst:61
+#: ../../content/applications/essentials/stages.rst:65
 msgid "The progress bar is visible above each stage, displaying the percentage breakdown of every status type for all the cards within that stage. Each status type has an assigned color that appears within the bar."
 msgstr "La barra de progreso es visible encima de cada etapa y muestra el desglose porcentual de cada tipo de estado para todas las tarjetas de esa etapa. Cada tipo de estado tiene un color asignado que aparece dentro de la barra."
 
-#: ../../content/applications/essentials/stages.rst:65
+#: ../../content/applications/essentials/stages.rst:69
 msgid "The specific definition of these statuses changes depending on the app. For example, in the **Project** app, the progress bar of a task stage consists of the :guilabel:`In Progress`, :guilabel:`Changes Requested`, :guilabel:`Approved`, :guilabel:`Waiting`, :guilabel:`Done`, and :guilabel:`Cancelled` task states. In the **CRM** app, the progress bar shows the status of the activities planned on the opportunities."
 msgstr "La definición específica de estos estados cambia según la aplicación. Por ejemplo, en la aplicación **Proyecto**, la barra de progreso de una etapa de tarea consta de los estados :guilabel:`En progreso`, :guilabel:`Cambios solicitados`, :guilabel:`Aprobado`, :guilabel:`En espera`, :guilabel:`Hecho` y :guilabel:`Cancelado`. En la aplicación **CRM**, la barra de progreso muestra el estado de las actividades planificadas en las oportunidades."
 
-#: ../../content/applications/essentials/stages.rst:71
+#: ../../content/applications/essentials/stages.rst:75
 msgid "To see a detailed count, hover over a representative color, which activates a notification detailing the number of cards in the stage of that specific status."
 msgstr "Para ver un recuento detallado, coloque el cursor sobre un color representativo, lo que activa una notificación que detalla el número de tarjetas en la etapa con ese estado específico."
 
-#: ../../content/applications/essentials/stages.rst:74
+#: ../../content/applications/essentials/stages.rst:78
 msgid "Clicking a status color filters the stage to show only cards with that status. The card count for the selected status appears next to the progress bar."
 msgstr "Al hacer clic en un color de estado, la etapa se filtra para mostrar solo las tarjetas con ese estado. El recuento de tarjetas del estado seleccionado aparece junto a la barra de progreso."
 
-#: ../../content/applications/essentials/stages.rst:87
+#: ../../content/applications/essentials/stages.rst:91
 msgid "Add email and SMS templates to stages"
 msgstr "Agregar plantillas de correo electrónico y SMS a las etapas"
 
-#: ../../content/applications/essentials/stages.rst:89
+#: ../../content/applications/essentials/stages.rst:93
 msgid "When an :guilabel:`Email Template` is added to a stage, a preconfigured email is automatically sent to the customer when a card (e.g., a task) reaches that specific stage in the pipeline. Likewise, adding an :guilabel:`SMS Template` triggers a preconfigured SMS text message to send to the customer."
 msgstr "Cuando se añade una :guilabel:`Plantilla de correo electrónico` a una etapa, se envía automáticamente un correo electrónico preconfigurado al cliente cuando una tarjeta (por ejemplo, una tarea) llega a esa etapa específica del flujo. Del mismo modo, añadir una :guilabel:`Plantilla de SMS` activa el envío de un mensaje de texto SMS preconfigurado al cliente."
 
-#: ../../content/applications/essentials/stages.rst:96
+#: ../../content/applications/essentials/stages.rst:100
 msgid "The :guilabel:`SMS Template` field is available when the *Project - SMS* module (`project_sms`) is installed. SMS text messaging is an :doc:`In-App Purchase (IAP) </applications/essentials/in_app_purchase>` service that requires prepaid credits to work."
 msgstr "El campo :guilabel:`Plantilla de SMS` está disponible cuando el módulo *Proyecto - SMS* (`project_sms`) está instalado. El envío de mensajes de texto SMS es un servicio de :doc:`compra dentro de la aplicación (IAP) </applications/essentials/in_app_purchase>` que requiere créditos prepagados para funcionar."
 
-#: ../../content/applications/essentials/stages.rst:100
+#: ../../content/applications/essentials/stages.rst:104
 msgid "To select an existing email template, select it from the :guilabel:`Email Template` field. After choosing a template, click on the :icon:`oi-arrow-right` :guilabel:`(right arrow)` icon to the right of the field to edit the chosen template."
 msgstr "Para seleccionar una plantilla de correo electrónico existente, selecciónela en el campo :guilabel:`Plantilla de correo electrónico`. Después de elegir una plantilla, haga clic en el icono :icon:`oi-arrow-right` :guilabel:`(flecha derecha)` situado a la derecha del campo para editar la plantilla elegida."
 
-#: ../../content/applications/essentials/stages.rst:104
+#: ../../content/applications/essentials/stages.rst:108
 msgid "To create a new template from this form, click the field, and enter a title for the new template. Then, select :guilabel:`Create and edit` from the drop-down menu that appears, and complete the form details."
 msgstr "Para crear una nueva plantilla desde este formulario, haga clic en el campo e introduzca un título para la nueva plantilla. Después, seleccione :guilabel:`Crear y editar` en el menú desplegable que aparece y complete los detalles del formulario."
 
-#: ../../content/applications/essentials/stages.rst:108
+#: ../../content/applications/essentials/stages.rst:112
 msgid "Follow the same steps to select, edit, or create an :guilabel:`SMS Template`."
 msgstr "Siga los mismos pasos para seleccionar, editar o crear una :guilabel:`plantilla SMS`."
 
-#: ../../content/applications/essentials/stages.rst:119
+#: ../../content/applications/essentials/stages.rst:123
 msgid ":doc:`/applications/general/companies/email_template`"
 msgstr ":doc:`/applications/general/companies/email_template`"
 
-#: ../../content/applications/essentials/stages.rst:122
+#: ../../content/applications/essentials/stages.rst:126
 msgid "Fold a stage"
 msgstr "Plegar una etapa"
 
-#: ../../content/applications/essentials/stages.rst:124
+#: ../../content/applications/essentials/stages.rst:128
 msgid "By default, stages are unfolded in the Kanban view. If there is a Won or Closed stage, it is folded by default."
 msgstr "De forma predeterminada, las etapas se muestran desplegadas en la vista de Kanban. Si existe una etapa de Ganado o Cerrado, esta aparece plegada de forma predeterminada."
 
-#: ../../content/applications/essentials/stages.rst:127
+#: ../../content/applications/essentials/stages.rst:131
 msgid "Cards in an unfolded stage are visible in the pipeline under the stage name, and are considered *open*."
 msgstr "Las tarjetas de una etapa desplegada son visibles en el flujo bajo el nombre de la etapa y se consideran *abiertas*."
 
-#: ../../content/applications/essentials/stages.rst:130
+#: ../../content/applications/essentials/stages.rst:134
 msgid "Stages can be configured to be folded in the Kanban view of the pipeline page."
 msgstr "Las etapas se pueden configurar para que aparezcan plegadas en la vista de Kanban de la página del flujo."
 
-#: ../../content/applications/essentials/stages.rst:132
+#: ../../content/applications/essentials/stages.rst:136
 msgid "The name of the folded stages are still visible, but the cards in the stage are hidden from view."
 msgstr "El nombre de las etapas plegadas sigue siendo visible, pero las tarjetas de la etapa quedan ocultas."
 
-#: ../../content/applications/essentials/stages.rst:134
+#: ../../content/applications/essentials/stages.rst:138
 msgid "To fold a stage, tick the :guilabel:`Folded in Kanban` checkbox on the :guilabel:`Stages` form."
 msgstr "Para plegar una etapa, marque la casilla :guilabel:`Plegado en Kanban` en el formulario :guilabel:`Etapas`."
 
-#: ../../content/applications/essentials/stages.rst:137
+#: ../../content/applications/essentials/stages.rst:141
 msgid "Cards that reach a *folded* stage are considered *closed*. Closing a card before the work is completed can result in reporting and communication issues. This setting should **only** be enabled for stages that are considered *closing* stages."
 msgstr "Las tarjetas que llegan a una etapa *plegada* se consideran *cerradas*. Cerrar una tarjeta antes de que se complete el trabajo puede provocar problemas de generación de informes y comunicación. Este ajuste debería habilitarse **únicamente** para las etapas que se consideran etapas de *cierre*."
 
-#: ../../content/applications/essentials/stages.rst:142
+#: ../../content/applications/essentials/stages.rst:146
 msgid "Temporarily fold a stage"
 msgstr "Plegar una etapa temporalmente"
 
-#: ../../content/applications/essentials/stages.rst:144
+#: ../../content/applications/essentials/stages.rst:148
 msgid "Stages can be temporarily folded in the Kanban view of the pipeline, as well."
 msgstr "Las etapas también se pueden plegar temporalmente en la vista de Kanban del flujo."
 
-#: ../../content/applications/essentials/stages.rst:146
+#: ../../content/applications/essentials/stages.rst:150
 msgid "Open the pipeline in the desired app, e.g., a project's Kanban view in the **Project** app."
 msgstr "Abra el flujo en la aplicación deseada, por ejemplo, la vista de kanban de un proyecto en la aplicación **Proyecto**."
 
-#: ../../content/applications/essentials/stages.rst:148
+#: ../../content/applications/essentials/stages.rst:152
 msgid "Hover the cursor at the top of the desired stage to fold temporarily, then click the :icon:`fa-gear` :guilabel:`(gear)` icon that appears, and select :guilabel:`Fold` from the drop-down menu."
 msgstr "Coloque el cursor en la parte superior de la etapa que desea plegar temporalmente, haga clic en el icono :icon:`fa-gear` :guilabel:`(engranaje)` que aparece y seleccione :guilabel:`Plegar` en el menú desplegable."
 
-#: ../../content/applications/essentials/stages.rst:161
+#: ../../content/applications/essentials/stages.rst:165
 msgid "Manually folding a stage from the Kanban view is temporary and does **not** close the cards in the stage."
 msgstr "Plegar manualmente una etapa desde la vista de Kanban es algo temporal y **no** cierra las tarjetas de la etapa."
 
-#: ../../content/applications/essentials/stages.rst:165
+#: ../../content/applications/essentials/stages.rst:169
 msgid "Assign stages to projects or teams"
 msgstr "Asignar etapas a proyectos o equipos"
 
-#: ../../content/applications/essentials/stages.rst:167
+#: ../../content/applications/essentials/stages.rst:171
 msgid "Depending on the app, a stage can be limited to specific pipelines:"
 msgstr "Según la aplicación, una etapa se puede limitar a flujos específicos:"
 
-#: ../../content/applications/essentials/stages.rst:169
+#: ../../content/applications/essentials/stages.rst:173
 msgid "In the **Project** app, make a selection in the :guilabel:`Projects` field on the task stage form. More than one project may be selected, since the same stage can be shared by multiple projects."
 msgstr "En la aplicación **Proyecto**, haga una selección en el campo :guilabel:`Proyectos` del formulario de etapa de tarea. Se puede seleccionar más de un proyecto, ya que la misma etapa se puede compartir entre varios proyectos."
 
-#: ../../content/applications/essentials/stages.rst:171
+#: ../../content/applications/essentials/stages.rst:175
 msgid "In the **CRM** app, select a :guilabel:`Sales Team` on the stage form. If the field is left empty, the stage is available for all sales teams."
 msgstr "En la aplicación **CRM**, seleccione un :guilabel:`Equipo de ventas` en el formulario de etapa. Si el campo se deja vacío, la etapa está disponible para todos los equipos de ventas."
 

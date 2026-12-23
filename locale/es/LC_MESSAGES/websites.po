@@ -26,7 +26,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 23:44+0100\n"
+"POT-Creation-Date: 2026-12-23 11:52+0100\n"
 "PO-Revision-Date: 2025-11-19 20:10+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-18-doc/websites/es/>\n"
@@ -7645,8 +7645,8 @@ msgid "To use a canned response in a conversation, click the :icon:`fa-plus-circ
 msgstr "Para usar una respuesta predefinida en una conversación, haga clic en el icono :icon:`fa-plus-circle` :guilabel:`(más)` de la ventana de chat y haga clic en :guilabel:`Insertar respuesta predefinida` para abrir una lista de las respuestas predefinidas disponibles. Seleccione una respuesta de la lista o escriba el atajo correspondieste y haga clic en el icono :icon:`fa-paper-plane` :guilabel:`(enviar)` o presione :kbd:`Enter`."
 
 #: ../../content/applications/websites/livechat/responses.rst:141
-msgid "Typing `::` into a chat window on its own generates a list of available canned responses. Responses can be manually selected from the list, in addition to the use of shortcuts."
-msgstr "Al escribir `::` en una ventana de chat se muestra la lista de respuestas predefinidas disponibles. Puede seleccionar manualmente una de las respuestas de la lista, o usar un acceso rápido."
+msgid "Typing `:` into a chat window on its own generates a list of available canned responses. Responses can be manually selected from the list, in addition to the use of shortcuts."
+msgstr "Al escribir `:` en una ventana de chat se muestra la lista de respuestas predefinidas disponibles. Puede seleccionar manualmente una de las respuestas de la lista, o usar un acceso rápido."
 
 #: ../../content/applications/websites/meta.rst:6
 msgid "Meta"
@@ -8849,59 +8849,59 @@ msgid "Approving a booking"
 msgstr "Aprobar una reserva"
 
 #: ../../content/applications/websites/website/appointments.rst:71
-msgid "When the appointment type requires approval, the providers receive an email with an :guilabel:`Approve` and a :guilabel:`Reject` link. The link opens a decision page where the provider confirms the decision and can add a note, without logging in."
-msgstr "Cuando el tipo de cita requiere aprobación, los proveedores reciben un correo electrónico con un enlace :guilabel:`Aprobar` y otro :guilabel:`Rechazar`. El enlace abre una página de decisión donde el proveedor confirma la decisión y puede añadir una nota, sin necesidad de iniciar sesión."
+msgid "When the appointment type requires approval, the providers receive an email with an :guilabel:`Approve` and a :guilabel:`Reject` link. The link opens a decision page where the provider confirms the decision without logging in. When rejecting a booking, the provider can also give a reason."
+msgstr "Cuando el tipo de cita requiere aprobación, los proveedores reciben un correo electrónico con un enlace :guilabel:`Aprobar` y otro :guilabel:`Rechazar`. El enlace abre una página de decisión donde el proveedor confirma la decisión sin necesidad de iniciar sesión. Al rechazar una reserva, el proveedor también puede indicar un motivo."
 
-#: ../../content/applications/websites/website/appointments.rst:75
+#: ../../content/applications/websites/website/appointments.rst:76
 msgid "Depending on the type's approval policy, either a single approval is enough (:guilabel:`Single Approval (Manager)`), or every provider must approve (:guilabel:`All Providers Must Approve`). Once the decision is taken, the booking moves to :guilabel:`Approved` or :guilabel:`Rejected` and the visitor is notified."
 msgstr "Según la política de aprobación del tipo, basta con una sola aprobación (:guilabel:`Aprobación única (gerente)`), o bien todos los proveedores deben aprobar (:guilabel:`Todos los proveedores deben aprobar`). Una vez tomada la decisión, la reserva pasa a :guilabel:`Aprobada` o :guilabel:`Rechazada` y se notifica al visitante."
 
-#: ../../content/applications/websites/website/appointments.rst:91
+#: ../../content/applications/websites/website/appointments.rst:92
 msgid "Waiting list"
 msgstr "Lista de espera"
 
-#: ../../content/applications/websites/website/appointments.rst:93
+#: ../../content/applications/websites/website/appointments.rst:94
 msgid "When a slot frees up, the visitors waiting for it receive an offer by email with a confirmation link. The first one to confirm on that page gets the slot; the others are told that the slot is no longer available. The offer expires if it is not confirmed in time."
 msgstr "Cuando una franja horaria queda libre, los visitantes que la esperaban reciben una oferta por correo electrónico con un enlace de confirmación. El primero en confirmar en esa página obtiene la franja; a los demás se les informa de que la franja ya no está disponible. La oferta caduca si no se confirma a tiempo."
 
-#: ../../content/applications/websites/website/appointments.rst:108
+#: ../../content/applications/websites/website/appointments.rst:109
 msgid "Paying for an appointment"
 msgstr "Pagar una cita"
 
-#: ../../content/applications/websites/website/appointments.rst:110
+#: ../../content/applications/websites/website/appointments.rst:111
 msgid "With the *eYssen Appointment (Website Payment)* module (`appointment_website_payment`), a booking made for a paid appointment type leads to a payment page (`/appointment/pay/<token>`), which shows the amount computed from the type's pricing and the booked duration, and the available payment methods."
 msgstr "Con el módulo *eYssen Citas (Pago en el Sitio Web)* (`appointment_website_payment`), una reserva realizada para un tipo de cita de pago lleva a una página de pago (`/appointment/pay/<token>`), que muestra el importe calculado a partir del precio del tipo y la duración reservada, así como los métodos de pago disponibles."
 
-#: ../../content/applications/websites/website/appointments.rst:115
+#: ../../content/applications/websites/website/appointments.rst:116
 msgid "On that page, the visitor can also:"
 msgstr "En esa página, el visitante también puede:"
 
-#: ../../content/applications/websites/website/appointments.rst:117
+#: ../../content/applications/websites/website/appointments.rst:118
 msgid "**enter a code** — a discount or prepaid code — which is applied to the amount to pay; and"
 msgstr "**introducir un código** —de descuento o prepago— que se aplica al importe a pagar; y"
 
-#: ../../content/applications/websites/website/appointments.rst:118
+#: ../../content/applications/websites/website/appointments.rst:119
 msgid "**use a pass**, if they are logged in to their customer portal and hold a valid pass that covers this appointment type. Passes that are expired, used up or restricted to other types are not offered."
 msgstr "**usar un bono**, si ha iniciado sesión en su portal de clientes y dispone de un bono válido que cubra este tipo de cita. No se ofrecen los bonos caducados, agotados o restringidos a otros tipos."
 
-#: ../../content/applications/websites/website/appointments.rst:130
+#: ../../content/applications/websites/website/appointments.rst:131
 msgid "When there is nothing to pay — the amount is zero, or a pass or a code covers it in full — the payment step is skipped and the booking is confirmed directly."
 msgstr "Cuando no hay nada que pagar —el importe es cero, o un bono o un código lo cubre por completo—, se omite el paso de pago y la reserva se confirma directamente."
 
-#: ../../content/applications/websites/website/appointments.rst:136
+#: ../../content/applications/websites/website/appointments.rst:137
 #: ../../content/applications/websites/website/table_booking.rst:312
 msgid "Tracking bookings"
 msgstr "Seguimiento de las reservas"
 
-#: ../../content/applications/websites/website/appointments.rst:138
+#: ../../content/applications/websites/website/appointments.rst:139
 msgid "With appointment tracking installed, the booking page sends an `appointment_booked` event to Google Analytics 4 when the confirmation of a booking is shown to the visitor. The event contains the appointment type, the language of the page, and the status (*confirmed*, or *requested* when the booking needs approval). It contains no personal data."
 msgstr "Con el seguimiento de citas instalado, la página de reservas envía un evento `appointment_booked` a Google Analytics 4 cuando se muestra al visitante la confirmación de una reserva. El evento contiene el tipo de cita, el idioma de la página y el estado (*confirmada*, o *solicitada* cuando la reserva requiere aprobación). No contiene datos personales."
 
-#: ../../content/applications/websites/website/appointments.rst:143
+#: ../../content/applications/websites/website/appointments.rst:144
 msgid "The event is not sent when a visitor joins the waitlist or reschedules an existing booking. It is only sent when the Google tag is loaded on the page; whether Google may store it depends on the consent of the visitor (see :doc:`/applications/websites/google/consent_mode`)."
 msgstr "El evento no se envía cuando un visitante se une a la lista de espera o cambia la fecha de una reserva existente. Solo se envía cuando la etiqueta de Google está cargada en la página; que Google pueda almacenarlo depende del consentimiento del visitante (consulte :doc:`/applications/websites/google/consent_mode`)."
 
-#: ../../content/applications/websites/website/appointments.rst:147
+#: ../../content/applications/websites/website/appointments.rst:148
 msgid "Appointment tracking does not create CRM leads for bookings. On the booking form, sales users see the :guilabel:`Related Lead` of bookings that have one, for example when the appointment type creates leads (see :doc:`/applications/productivity/appointments/create-opps`)."
 msgstr "El seguimiento de citas no crea leads de CRM para las reservas. En el formulario de la reserva, los usuarios de ventas ven el campo :guilabel:`Iniciativa relacionada` de las reservas que lo tienen, por ejemplo cuando el tipo de cita crea leads (consulte :doc:`/applications/productivity/appointments/create-opps`)."
 
@@ -15310,6 +15310,12 @@ msgstr "Elementos invisibles"
 #: ../../content/applications/websites/website/web_design/visibility.rst:108
 msgid "Blocks and elements with custom visibility settings are listed at the bottom of the website editor sidebar. You can preview how the page would look like by clicking the :icon:`fa-eye` (:guilabel:`visible`) button to hide a block or element, or the :icon:`fa-eye-slash` (:guilabel:`hidden`) to show it in the website editor."
 msgstr "Los bloques y elementos con ajustes de visibilidad personalizados se muestran en la parte inferior de la barra lateral del editor del sitio web. Puede obtener una vista previa del aspecto que tendría la página haciendo clic en el botón :icon:`fa-eye` (:guilabel:`visible`) para ocultar un bloque o elemento, o en :icon:`fa-eye-slash` (:guilabel:`oculto`) para mostrarlo en el editor del sitio web."
+
+#~ msgid "Typing `::` into a chat window on its own generates a list of available canned responses. Responses can be manually selected from the list, in addition to the use of shortcuts."
+#~ msgstr "Al escribir `::` en una ventana de chat se muestra la lista de respuestas predefinidas disponibles. Puede seleccionar manualmente una de las respuestas de la lista, o usar un acceso rápido."
+
+#~ msgid "When the appointment type requires approval, the providers receive an email with an :guilabel:`Approve` and a :guilabel:`Reject` link. The link opens a decision page where the provider confirms the decision and can add a note, without logging in."
+#~ msgstr "Cuando el tipo de cita requiere aprobación, los proveedores reciben un correo electrónico con un enlace :guilabel:`Aprobar` y otro :guilabel:`Rechazar`. El enlace abre una página de decisión donde el proveedor confirma la decisión y puede añadir una nota, sin necesidad de iniciar sesión."
 
 #~ msgid "At the :guilabel:`Payment` step, customers :guilabel:`Choose a payment method`, enter their payment details, and click :guilabel:`Pay now`."
 #~ msgstr "En el paso :guilabel:`Pagos`, los clientes pueden :guilabel:`elegir un método de pago`, introducir la información de pago y hacer clic en :guilabel:`Pagar ahora`."

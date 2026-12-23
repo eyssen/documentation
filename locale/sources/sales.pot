@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 23:44+0100\n"
+"POT-Creation-Date: 2026-12-23 11:52+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -10251,54 +10251,54 @@ msgid "Using a barcode scanner to process point-of-sale orders improves your eff
 msgstr ""
 
 #: ../../content/applications/sales/point_of_sale/shop/barcode.rst:12
-msgid "To use a barcode scanner, you must enable the feature in the Inventory app. Go to :menuselection:`Inventory --> Configuration --> Settings`, in the :guilabel:`Barcode` section, tick :guilabel:`Barcode Scanner` and save."
+msgid "Barcode scanners work in **Point of Sale** without enabling a setting: the products only need a barcode number."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:24
-msgid "Once enabled in **Inventory**, you can use the barcode feature in **Point of Sale** with products that have a barcode number assigned."
+#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:15
+msgid "To choose how the scanned codes are read, go to :menuselection:`Point of Sale --> Configuration --> Settings`, and select a :guilabel:`Barcode Nomenclature` in the :guilabel:`Inventory` section."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:28
+#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:19
 msgid "Assign barcodes"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:31
+#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:22
 msgid "To your products"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:33
+#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:24
 msgid "To use this feature in POS, your products must have barcodes assigned. To do so, go to :menuselection:`Point of Sale --> Products --> Products` and open a **product form**. Add a barcode number in the :guilabel:`Barcode` field in the :guilabel:`General Information` tab."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:38
+#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:29
 msgid "To your employees"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:40
+#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:31
 msgid "To add an identification number to an employee, go to the **Employees** app and open an **employee form**. Choose an identification number for your employee and fill in the :guilabel:`PIN Code` field in the :guilabel:`HR Settings` tab."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:45
+#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:36
 msgid "Use barcodes"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:48
+#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:39
 msgid "Scan products"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:50
+#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:41
 msgid "Scan a product's barcode using a barcode scanner. Doing so adds it directly to the cart. To change the quantity, scan a product as many times as needed, or click :guilabel:`Qty` and enter the number of products using the keypad."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:54
+#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:45
 msgid "You can also enter the barcode number manually in the search bar to look for the product. Then, click it to add it to the cart."
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:58
+#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:49
 msgid "Log employees"
 msgstr ""
 
-#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:60
+#: ../../content/applications/sales/point_of_sale/shop/barcode.rst:51
 msgid "You can also use a barcode scanner to log your employees. To do so, :ref:`restrict access <pos/employee_login/configuration>` to the POS and :ref:`use barcodes to log your employees in <pos/employee_login/badge>` your POS."
 msgstr ""
 
@@ -16285,7 +16285,7 @@ msgstr ""
 #: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:360
 #: ../../content/applications/sales/sales/sales_quotations/deadline.rst:68
 #: ../../content/applications/sales/sales/sales_quotations/get_paid_to_validate.rst:117
-#: ../../content/applications/sales/sales/sales_quotations/get_signature_to_validate.rst:115
+#: ../../content/applications/sales/sales/sales_quotations/get_signature_to_validate.rst:105
 #: ../../content/applications/sales/sales/sales_quotations/optional_products.rst:111
 #: ../../content/applications/sales/sales/sales_quotations/pdf_quote_builder.rst:308
 msgid ":doc:`quote_template`"
@@ -16302,7 +16302,7 @@ msgid ":doc:`get_signature_to_validate`"
 msgstr ""
 
 #: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:363
-#: ../../content/applications/sales/sales/sales_quotations/get_signature_to_validate.rst:116
+#: ../../content/applications/sales/sales/sales_quotations/get_signature_to_validate.rst:106
 #: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:288
 msgid ":doc:`get_paid_to_validate`"
 msgstr ""
@@ -16581,15 +16581,11 @@ msgid "Then, when the quotation is paid and confirmed, a delivery order is autom
 msgstr ""
 
 #: ../../content/applications/sales/sales/sales_quotations/get_signature_to_validate.rst:97
-msgid "View online signatures in Developer Mode"
+msgid "View online signatures"
 msgstr ""
 
 #: ../../content/applications/sales/sales/sales_quotations/get_signature_to_validate.rst:99
-msgid "Clients can view the online signature in :ref:`developer mode <developer-mode>`."
-msgstr ""
-
-#: ../../content/applications/sales/sales/sales_quotations/get_signature_to_validate.rst:101
-msgid "To view a online signature from a paid invoice, go to :menuselection:`Sales app --> Orders --> Orders` and select the desired sales order. A new tab, :guilabel:`Customer Signature`, is available. Click the tab to view the electronic signature as well as the :guilabel:`Signed By` and :guilabel:`Signed On` information."
+msgid "When the customer signs, a PDF of the order with the signature and the name of the signer is saved in the chatter of the sales order. To view it, go to :menuselection:`Sales app --> Orders --> Orders`, select the desired sales order, and open the file attached to the message *Order signed by* followed by the name of the signer."
 msgstr ""
 
 #: ../../content/applications/sales/sales/sales_quotations/margin.rst:3

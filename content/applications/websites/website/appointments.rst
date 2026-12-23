@@ -70,7 +70,8 @@ Approving a booking
 
 When the appointment type requires approval, the providers receive an email with an
 :guilabel:`Approve` and a :guilabel:`Reject` link. The link opens a decision page where the provider
-confirms the decision and can add a note, without logging in.
+confirms the decision without logging in. When rejecting a booking, the provider can also give a
+reason.
 
 Depending on the type's approval policy, either a single approval is enough
 (:guilabel:`Single Approval (Manager)`), or every provider must approve
@@ -79,8 +80,8 @@ Depending on the type's approval policy, either a single approval is enough
 
 .. screenshot:: website-appointments-approval-decision
    :menu: (approval link from the notification email)
-   :shows: The approval decision page with the booking summary, the note field and the confirmation button for the Approve decision.
-   :highlight: The note field and the confirmation button (red frame).
+   :shows: The approval decision page with the booking summary and the confirmation button for the Approve decision.
+   :highlight: The confirmation button (red frame).
    :data: One requested booking awaiting approval.
    :module: appointment_website
    :notes: English UI, light theme, 1440px width.

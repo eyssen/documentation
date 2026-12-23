@@ -29,7 +29,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 23:44+0100\n"
+"POT-Creation-Date: 2026-12-23 11:52+0100\n"
 "PO-Revision-Date: 2025-11-19 20:10+0000\n"
 "Last-Translator: \"Noemi Pla Garcia (nopl)\" <nopl@odoo.com>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-18-doc/inventory_and_mrp/es/>\n"
@@ -111,7 +111,7 @@ msgstr "En Odoo es posible definir patrones de códigos de barras personalizados
 #: ../../content/applications/inventory_and_mrp/barcode/operations/barcode_nomenclature.rst:35
 #: ../../content/applications/inventory_and_mrp/barcode/operations/gs1_usage.rst:57
 #: ../../content/applications/inventory_and_mrp/barcode/setup/hardware.rst:49
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:38
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:35
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/packaging.rst:20
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/uom.rst:21
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/inventory_valuation/inventory_valuation_config.rst:50
@@ -980,7 +980,7 @@ msgid "(91) ([!\"%-/0-9:-?A-Z_a-z]{0,90})"
 msgstr "(91) ([!\"%-/0-9:-?A-Z_a-z]{0,90})"
 
 #: ../../content/applications/inventory_and_mrp/barcode/operations/gs1_nomenclature.rst:228
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:143
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:140
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/putaway.rst:101
 msgid "Package type"
 msgstr "Tipo de paquete"
@@ -2190,8 +2190,8 @@ msgid "Not applicable"
 msgstr "No aplicable"
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/configure.rst:86
-msgid "Can be disposable or reusable, configured via the :ref:`Package Use <inventory/warehouses_storage/cluster-pack>` field"
-msgstr "Puede ser desechable o reutilizable, configurado a través del campo :ref:`Package Use <inventory/warehouses_storage/cluster-pack>`"
+msgid "Can be disposable or reusable, depending on the :ref:`Package Use <inventory/warehouses_storage/cluster-pack>` value"
+msgstr "Puede ser desechable o reutilizable, según el valor de :ref:`Uso del paquete <inventory/warehouses_storage/cluster-pack>`"
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/configure.rst:88
 msgid "Disposable only"
@@ -2346,199 +2346,195 @@ msgid "Storing items in bulk."
 msgstr "Almacenar productos a granel."
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:18
-msgid "*Package use* is a field on the package form in Odoo that is only visible by enabling the *Batch Transfers* and *Packages* features (:menuselection:`Inventory app --> Configuration --> Settings`)."
-msgstr "El campo *Uso del paquete* en el formulario correspondiente en Odoo solo será visible luego de habilitar las funciones *Traslados por lote* y *Paquetes* (:menuselection:`Inventario --> Configuración --> Ajustes`)."
+msgid "*Package use* tells whether a package is emptied and used again. New packages are set to *Disposable Box*. Change the value to *Reusable Box* **only** for packages used in :ref:`cluster pickings <inventory/warehouses_storage/cluster-pack>`."
+msgstr "El *Uso del paquete* indica si un paquete se vacía y se vuelve a utilizar. Los paquetes nuevos tienen el valor *Caja desechable*. Cámbielo a *Caja reutilizable* **solo** en los paquetes que se usan para :ref:`preparar varias órdenes <inventory/warehouses_storage/cluster-pack>`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:21
-msgid "By default, the *Package Use* field on a packages form is set to *Disposable Box*. Change this field to *Reusable Box* **only** when configuring packages for :ref:`cluster pickings <inventory/warehouses_storage/cluster-pack>`."
-msgstr "El campo *Uso del paquete* en los formularios pertinentes tiene la opción *Caja desechable* establecida de forma predeterminada. Seleccione *Caja reutilizable* **solo** al configurar paquetes destinados para :ref:`preparar varias órdenes <inventory/warehouses_storage/cluster-pack>`."
-
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:25
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:22
 msgid "*Package type* is an optional feature used for :doc:`calculating shipping cost <../../shipping_receiving/setup_configuration>`, based on real shipping weight. Create package types to include the weight of the package itself (e.g. boxes, pallets, other shipping containers) in shipping cost calculations."
 msgstr "La función opcional *Tipo de paquete* se usa para :doc:`calcular el coste de envío <../../shipping_receiving/setup_configuration>`, según el peso real del envío. Cree tipos de paquetes para incluir el peso del paquete (por ejemplo, de cajas, palés y otros contenedores de envío) en los cálculos de costes de envío."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:31
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:28
 msgid "While packages are commonly used in the :doc:`three-step delivery route <../../shipping_receiving/daily_operations/delivery_three_steps>`, they can be used in any workflow involving storable products."
 msgstr "Por lo general los paquetes se usan en :doc:`la ruta de entrega en tres pasos <../../shipping_receiving/daily_operations/delivery_three_steps>`, pero también se pueden usar en cualquier flujo de trabajo que involucre productos almacenables."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:40
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:37
 msgid "To use packages, first go to :menuselection:`Inventory app --> Configuration --> Settings`. Under the :guilabel:`Operations` heading, activate the :guilabel:`Packages` feature. Then, click :guilabel:`Save`."
 msgstr "Para utilizar paquetes, primero vaya a :menuselection:`Inventario --> Configuración --> Ajustes`. En la sección :guilabel:`Operaciones` active la función :guilabel:`Paquetes` y luego haga clic en :guilabel:`Guardar`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:55
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:52
 msgid "When moving packages internally, the *Move Entire Packages* feature can be enabled on an operation type to update a package's contained item's location upon updating the package's location."
 msgstr "Al mover paquetes internamente, la función *Mover paquetes completos* se puede habilitar en un tipo de operación para actualizar la ubicación del elemento contenido de un paquete al actualizar la ubicación del paquete."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:58
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:55
 msgid "To do that, go to :menuselection:`Inventory app --> Configuration --> Operations Types` and select the desired operation this feature will apply to (may have to set it for multiple)."
 msgstr "Para hacer eso, vaya a :menuselection:`Aplicación de inventario --> Configuración --> Tipos de operaciones` y seleccione la operación deseada a la que se aplicará esta función (es posible que deba configurarla para varias)."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:61
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:58
 msgid "On the operation type page, in the :guilabel:`Packages` section, tick the :guilabel:`Move Entire Packages` checkbox."
 msgstr "En la página de tipo de operación, en la sección :guilabel:`Packages`, marque la casilla de verificación :guilabel:`Mover paquetes completos`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:67
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:64
 msgid "Pack items"
 msgstr "Empacar artículos"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:69
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:66
 msgid "Products can be added to packages in any transfer by:"
 msgstr "Puede agregar productos a los paquetes en cualquier traslado de las siguientes formas:"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:71
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:68
 msgid "Clicking each :ref:`Detailed Operations <inventory/warehouses_storage/detailed-operations>` icon on the product line."
 msgstr "Al hacer clic en el icono :ref:`Operaciones detalladas <inventory/warehouses_storage/detailed-operations>` en la línea del producto."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:73
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:70
 msgid "Using the :ref:`Put in Pack <inventory/warehouses_storage/put-in-pack>` button to place everything in the transfer into a package."
 msgstr "Con el botón :ref:`Incluir en el paquete <inventory/warehouses_storage/put-in-pack>` para colocar todo lo de un traslado en un paquete."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:79
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:76
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/product_tracking/serial_numbers.rst:348
 msgid "Detailed operations"
 msgstr "Operaciones detalladas"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:81
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:78
 msgid "On any warehouse transfer (e.g. receipt, delivery order), add a product to a package by clicking the :guilabel:`⦙≣ (bulleted list)` icon in the :guilabel:`Operations` tab."
 msgstr "En cualquier traslado de almacén (por ejemplo, una recepción u orden de entrega) puede agregar un producto a un paquete si hace clic en el icono :guilabel:`⦙≣ (lista con viñetas)` en la pestaña :guilabel:`Operaciones`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:93
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:90
 msgid "Doing so opens the :guilabel:`Detailed Operations` pop-up window for the :guilabel:`Product`."
 msgstr "Esta acción abrirá la ventana emergente :guilabel:`Operaciones detalladas` del :guilabel:`producto`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:95
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:92
 msgid "To put the :guilabel:`Product` in a package, click :guilabel:`Add a line`, and assign the product to a :guilabel:`Destination Package`. Select an existing package, or create a new one by typing the name of the new package, then select :guilabel:`Create...`."
 msgstr "Para colocar el :guilabel:`producto` en un paquete, haga clic en :guilabel:`Agregar una línea` y asigne el producto a un :guilabel:`Paquete de destino`. Seleccione un paquete existente o cree uno nuevo, para esto deberá escribir el nombre del nuevo paquete y luego seleccionar :guilabel:`Crear...`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:109
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:106
 msgid "Then, specify the quantity of items to go into the package in the :guilabel:`Done` column. Repeat the above steps to place the :guilabel:`Product` in different packages. Once finished, click :guilabel:`Confirm` to close the window."
 msgstr "Después, especifique la cantidad de artículos que se colocarán en el paquete en la columna :guilabel:`Hecho`. Repita los pasos anteriores para colocar el :guilabel:`producto` en distintos paquetes. Haga clic en :guilabel:`Confirmar` para cerrar la ventana después de que haya terminado."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:114
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:111
 msgid ":doc:`Ship one order in multiple packages <../../shipping_receiving/setup_configuration/multipack>`"
 msgstr ":doc:`Enviar una orden en varios paquetes <../../shipping_receiving/setup_configuration/multipack>`"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:120
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:117
 msgid "Put in pack"
 msgstr "Incluir en el paquete"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:122
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:119
 msgid "Alternatively, click the :guilabel:`Put in Pack` button on **any** warehouse transfer to create a new package, and place all the items in the transfer in that newly-created package."
 msgstr "De forma alternativa, haga clic en el botón :guilabel:`Incluir en el paquete` en **cualquier** traslado de almacén para crear un nuevo paquete y colocar todos los artículos en el traslado en ese paquete recién creado."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:126
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:123
 msgid "The :guilabel:`Put in Pack` button appears on receipts, delivery orders, and other transfer forms with the *Packages* feature enabled in :menuselection:`Inventory app --> Configuration --> Settings`."
 msgstr "El botón :guilabel:`Incluir en el paquete` aparece en las recepciones, órdenes de entrega y otros formularios de traslado cuando la función *Paquetes* está habilitada en :menuselection:`Inventario --> Configuración --> Ajustes`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:145
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:142
 msgid "Create package types by navigating to :menuselection:`Inventory app --> Configuration --> Package Types`, in order to set custom dimensions and weight limits. This feature is mainly used to calculate package weights for shipping costs."
 msgstr "Cree tipos de paquetes desde :menuselection:`Inventario --> Configuración --> Tipos de paquetes`, allí también podrá establecer dimensiones personalizadas y límites de peso. Esta función se utiliza en su mayoría para calcular el peso de los paquetes para los costes de envío."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:150
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:147
 msgid ":doc:`Shipping carriers <../../shipping_receiving/setup_configuration/third_party_shipper>`"
 msgstr ":doc:`Transportistas <../../shipping_receiving/setup_configuration/third_party_shipper>`"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:151
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:148
 msgid ":doc:`../../shipping_receiving/setup_configuration`"
 msgstr ":doc:`../../shipping_receiving/setup_configuration`"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:153
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:150
 msgid "On the :guilabel:`Package Types` list, clicking :guilabel:`New` opens a blank package type form. The fields of the form are as follows:"
 msgstr "En la lista de :guilabel:`Tipos de paquetes`, abrirá un formulario vacío de tipo de paquete al hacer clic en :guilabel:`Nuevo`. Los campos del formulario son los siguientes:"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:156
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:153
 msgid ":guilabel:`Package Type` (required): define the package type's name."
 msgstr ":guilabel:`Tipo de paquete` (obligatorio): defina el nombre del tipo de paquete."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:157
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:154
 msgid ":guilabel:`Size`: define the dimensions of the package in millimeters (mm). The fields, from left to right, define the :guilabel:`Length`, :guilabel:`Width`, and :guilabel:`Height`."
 msgstr ":guilabel:`Tamaño`: defina las dimensiones del paquete en milímetros (mm). Los campos, de izquierda a derecha, definen la :guilabel:`longitud`, el :guilabel:`ancho` y la :guilabel:`altura`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:159
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:156
 msgid ":guilabel:`Weight`: weight of an empty package (e.g. an empty box, pallet)."
 msgstr ":guilabel:`Peso`: el peso de un paquete vacío (por ejemplo, una caja vacía, un palé)."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:162
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:159
 msgid "Odoo calculates the package's weight by adding the weight of the empty package plus the weight of the item(s), which can be found in the :guilabel:`Weight` field, in the :guilabel:`Inventory` tab, of each product form."
 msgstr "Odoo calcula el peso del paquete sumando el peso del paquete vacío más el peso de los artículos. Este último está disponible en el formulario de cada producto en el campo :guilabel:`Peso` de la pestaña :guilabel:`Inventario`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:166
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:163
 msgid ":guilabel:`Max Weight`: maximum shipping weight allowed in the package."
 msgstr ":guilabel:`Peso máximo`: el peso máximo de envío permitido en el paquete."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:167
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:164
 msgid ":guilabel:`Barcode`: define a barcode to identify the package type from a scan."
 msgstr ":guilabel:`Código de barras`: defina un código de barras para identificar el tipo de paquete al escanearlo. "
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:168
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:165
 msgid ":guilabel:`Company`: specify a company to make the package type available **only** at the selected company. Leave the field blank if it is available at all companies."
 msgstr ":guilabel:`Empresa`: especifique una empresa para que el tipo de paquete esté disponible **solo** en la empresa seleccionada. Deje el campo vacío si está disponible en todas las empresas."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:170
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:167
 msgid ":guilabel:`Carrier`: specify the intended shipping carrier for this package type."
 msgstr ":guilabel:`Transportista`: especifique al transportista correspondiente para este tipo de paquete."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:171
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:168
 msgid ":guilabel:`Carrier Code`: define a code that is linked to the package type."
 msgstr ":guilabel:`Código de transportista`: defina un código vinculado al tipo de paquete."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:185
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:182
 msgid "Cluster packages"
 msgstr "Paquetes para varias órdenes"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:187
-msgid "To use *cluster packages*, first navigate to :menuselection:`Inventory app --> Configuration --> Settings`, and activate the :guilabel:`Batch Transfers` feature, located in the :guilabel:`Operations` section. Doing so makes the *Package Use* field become visible on a package form."
-msgstr "Para utilizar los *paquetes para varias órdenes*, primero vaya a :menuselection:`Inventario --> Configuración --> Ajustes` y active la función :guilabel:`Traslados por lote`, está situada en la sección :guilabel:`Operaciones`. Una vez que haya hecho esto, el campo *Uso del paquete* aparecerá en el formulario."
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:184
+msgid "To use *cluster packages*, first navigate to :menuselection:`Inventory app --> Configuration --> Settings`, and activate the :guilabel:`Batch Transfers` feature, located in the :guilabel:`Operations` section."
+msgstr "Para utilizar los *paquetes para varias órdenes*, primero vaya a :menuselection:`Inventario --> Configuración --> Ajustes` y active la función :guilabel:`Traslados por lote`, situada en la sección :guilabel:`Operaciones`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:201
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:197
 msgid "Add new packages by going to :menuselection:`Inventory app --> Products --> Packages`. Then, click :guilabel:`New`, or select an existing package. Doing so opens the package form, which contains the following fields:"
 msgstr "Vaya a :menuselection:`Inventario --> Productos --> Paquetes` y haga clic en :guilabel:`Nuevo` para agregar nuevos paquetes o seleccione uno existente. Esta acción abrirá el formulario del paquete con los siguientes campos:"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:205
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:201
 msgid ":guilabel:`Package Reference` (required): name of the package."
 msgstr ":guilabel:`Referencia del paquete` (obligatorio): el nombre del paquete."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:206
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:202
 msgid ":guilabel:`Package Type`: used for :ref:`configuring shipping boxes to ship to the customer <inventory/warehouses_storage/package-type>`."
 msgstr ":guilabel:`Tipo de paquete`: se utiliza para :ref:`configurar las cajas de envío para enviar al cliente <inventory/warehouses_storage/package-type>`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:210
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:206
 msgid ":guilabel:`Package Type` is unnecessary for configuring packages for cluster pickings."
 msgstr "El :guilabel:`tipo de paquete` no es necesario para configurar paquetes de recolección para varias órdenes."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:212
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:208
 msgid ":guilabel:`Shipping Weight`: used to input the weight of the package after measuring it on a scale."
 msgstr ":guilabel:`Peso de envío`: se utiliza para agregar el peso del paquete después de pesarlo."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:214
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:210
 msgid ":guilabel:`Company`: specify a company to make the package available **only** at the selected company. Leave the field blank if the package is available at all companies."
 msgstr ":guilabel:`Empresa`: especifique una empresa para que el paquete esté disponible **solo** en la empresa seleccionada. Deje el campo vacío si está disponible en todas las empresas."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:216
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:212
 msgid ":guilabel:`Location`: current location of the package."
 msgstr ":guilabel:`Ubicación`: la ubicación actual del paquete."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:217
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:213
 msgid ":guilabel:`Pack Date`: the date the package was created."
 msgstr ":guilabel:`Fecha de empaquetado`: la fecha en que se creó el paquete."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:218
-msgid ":guilabel:`Package Use`: choose :guilabel:`Reusable` for packages used for moving products within the warehouse; :guilabel:`Disposable` for packages used to ship products to customers."
-msgstr ":guilabel:`Uso del paquete`: seleccione :guilabel:`Caja reutilizable` si se trata de paquetes que se usarán para mover productos dentro del almacén o :guilabel:`Caja desechable` en caso de que los paquetes se usen para enviar productos a los clientes."
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:215
+msgid "The *Package Use* of a package is not displayed on the form. To change it to *Reusable Box*, :ref:`export the packages, change the value, and import the file again <essentials/update-data>`, with the *Package Use* field among the exported fields. Keep *Disposable Box* for the packages used to ship products to customers."
+msgstr "El *Uso del paquete* no se muestra en el formulario. Para cambiarlo a *Caja reutilizable*, :ref:`exporte los paquetes, cambie el valor y vuelva a importar el archivo <essentials/update-data>`, con el campo *Uso del paquete* entre los campos exportados. Mantenga *Caja desechable* en los paquetes que se usan para enviar productos a los clientes."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:232
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:229
 msgid ":doc:`Using cluster packages <../../shipping_receiving/picking_methods/cluster>`"
 msgstr ":doc:`Usar paquetes para preparar varias órdenes <../../shipping_receiving/picking_methods/cluster>`"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:235
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:232
 msgid "View packages"
 msgstr "Ver paquetes"
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:237
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:234
 msgid "To view all packages go to :menuselection:`Inventory app --> Products --> Packages`. By default, packages are shown in Kanban view, in their current storage location."
 msgstr "Para ver todos los paquetes, vaya a :menuselection:`app Inventario --> Productos --> Paquetes`. De forma predeterminada, los paquetes se muestran en vista Kanban, en su ubicación de almacenamiento actual."
 
-#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:241
+#: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:238
 msgid "Drag-and-drop packages to move them between internal locations."
 msgstr "Arrastre y suelte los paquetes para moverlos entre ubicaciones internas."
 
@@ -4480,8 +4476,8 @@ msgid "The eYssen *Custom Product Label* module (``eyssen_product_custom_label``
 msgstr "El módulo *Etiqueta de producto personalizada* de eYssen (``eyssen_product_custom_label``) añade diseños de etiquetas propios junto a los integrados, de modo que una empresa pueda imprimir etiquetas que coincidan con los bordes de sus estanterías, sus rollos de etiquetas o sus requisitos legales."
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/labels.rst:43
-msgid "Label designs are maintained under :menuselection:`Inventory app --> Configuration --> Label Designs` (the menu is also available in **Sales**). Each design has:"
-msgstr "Los diseños de etiquetas se gestionan en :menuselection:`app Inventario --> Configuración --> Diseños de etiqueta` (el menú también está disponible en **Ventas**). Cada diseño tiene:"
+msgid "Label designs are maintained under :menuselection:`Sales app --> Configuration --> Label Designs`. Each design has:"
+msgstr "Los diseños de etiquetas se gestionan en :menuselection:`app Ventas --> Configuración --> Diseños de etiqueta`. Cada diseño tiene:"
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/labels.rst:46
 msgid ":guilabel:`Name` — what the design is called in the :guilabel:`Format` drop-down of the product label pop-up."
@@ -11905,7 +11901,7 @@ msgid "Since batch picking is a method to optimize the *pick* operation in Odoo,
 msgstr "Ya que el método de recolección por lote se usa para optimizar la operación *de recolección* dentro de Odoo, las :guilabel:`Ubicaciones de almacenamiento` y las opciones para configurar las opciones de :guilabel:`las rutas multietapa` en la sección :guilabel:`Almacén` también se tienen que marcar en la página de ajustes. Una vez que termine, haga clic en :guilabel:`Guardar`."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:46
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:122
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:121
 msgid ":doc:`Delivery in two steps <../daily_operations/receipts_delivery_two_steps>`"
 msgstr ":doc:`Entrega en dos pasos <../daily_operations/receipts_delivery_two_steps>`"
 
@@ -11985,7 +11981,7 @@ msgid "On the transfers list, select the checkbox to the left of the selected tr
 msgstr "En la lista de transferencias, seleccione la casilla a la izquierda de las transferencias que desea añadir a un lote. A continuación, vaya al botón :icon:`fa-cog` :guilabel:`Acciones` y haga clic en :guilabel:`Añadir a lote` en el menú desplegable resultante."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:140
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:145
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:144
 msgid "Doing so opens an :guilabel:`Add to batch` pop-up window, wherein the employee :guilabel:`Responsible` for the picking can be assigned."
 msgstr "Al hacerlo, se abrirá una ventana emergente :guilabel:`Añadir al lote`, en la que se puede asignar el empleado :guilabel:`responsable` de la recolección."
 
@@ -11998,7 +11994,7 @@ msgid "Add a :guilabel:`Description` for this batch."
 msgstr "Añada una :guilabel:`Descripción` para este lote."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:149
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:154
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:153
 msgid "The :guilabel:`Description` field can be used to add additional information to help workers identify the source of the batch, where to place the batch, what shipping containers to use, etc."
 msgstr "El campo :guilabel:`Descripción` se puede utilizar para añadir información adicional que ayude a los trabajadores a identificar el origen del lote, dónde colocarlo, qué contenedores de envío utilizar, etc."
 
@@ -12007,7 +12003,7 @@ msgid "To create a batch to be processed at a later time, select the :guilabel:`
 msgstr "Para crear un lote que se procesará más tarde, seleccione la casilla :guilabel:`Borrador`."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:154
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:160
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:159
 msgid "Conclude the process by clicking :guilabel:`Confirm`."
 msgstr "Termine el proceso al hacer clic en :guilabel:`confirmar`."
 
@@ -12193,94 +12189,94 @@ msgid "On the new package form, the :guilabel:`Package Reference` is pre-filled 
 msgstr "En el formulario del paquete, la :guilabel:`Referencia del paquete` está completada con el siguiente número de `PAQUETE` en el sistema. La :guilabel:`Fecha de empaquetado` se configura de manera automática como la fecha de creación del formulario."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:93
-msgid "Set the :guilabel:`Package Use` field to :guilabel:`Reusable Box`."
-msgstr "Seleccione :guilabel:`Caja reutilizable` en el campo :guilabel:`Uso del paquete`. "
+msgid "The form does not display the *Package Use* of the package. To mark it as a *Reusable Box*, follow the steps for :ref:`cluster packages <inventory/warehouses_storage/cluster-pack>`."
+msgstr "El formulario no muestra el *Uso del paquete*. Para marcar el paquete como *Caja reutilizable*, siga los pasos de los :ref:`paquetes para varias órdenes <inventory/warehouses_storage/cluster-pack>`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:96
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:97
 msgid ":doc:`Packages <../../product_management/configure/package>`"
 msgstr ":doc:`Paquetes <../../product_management/configure/package>`"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:99
-msgid "A package intended for cluster picking is named `CLUSTER-PACK-3` for easy identification. For this workflow, the products are directly packed using their intended shipping boxes, so :guilabel:`Package Use` is set to :guilabel:`Reusable Box`."
-msgstr "Un paquete destinado a la recogida por clústeres se llama `CLUSTER-PACK-3` para facilitar su identificación. En este flujo de trabajo, los productos se embalan directamente en sus cajas de envío previstas, por lo que :guilabel:`Uso del paquete` se establece en :guilabel:`Caja reutilizable`."
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:100
+msgid "A package intended for cluster picking is named `CLUSTER-PACK-3` for easy identification."
+msgstr "Un paquete destinado a la preparación de varias órdenes se llama `CLUSTER-PACK-3` para facilitar su identificación."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:111
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:110
 msgid "Create cluster batch"
 msgstr "Creación de un lote de varios pedidos"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:113
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:112
 msgid "To create a cluster, navigate to :menuselection:`Inventory app` and select the operation type card, :guilabel:`Delivery Orders` or :guilabel:`Pick` (whichever is the first operation in the delivery flow)."
 msgstr "Para crear un clúster, vaya a la aplicación :menuselection:`Inventario` y seleccione la tarjeta del tipo de operación, :guilabel:`Órdenes de entrega` o :guilabel:`Recogida` (la que sea la primera operación en el flujo de entrega)."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:118
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:117
 msgid "Cluster pick batches can be created for outgoing shipments in one, two, or three steps."
 msgstr "La preparación de varios pedidos por lotes se puede crear para envíos salientes en uno, dos o tres pasos. "
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:121
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:120
 msgid ":doc:`Delivery in one step <../daily_operations/receipts_delivery_one_step>`"
 msgstr ":doc:`Entrega en un paso <../daily_operations/receipts_delivery_one_step>`"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:123
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:122
 msgid ":doc:`Delivery in three steps <../daily_operations/delivery_three_steps>`"
 msgstr ":doc:`Entrega en tres pasos <../daily_operations/delivery_three_steps>`"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:125
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:124
 msgid "Click the checkbox to the left of the corresponding outgoing operation to add them to the batch. With the desired pickings selected, click the :icon:`fa-cog` :guilabel:`Actions` button, and select the :guilabel:`Add to batch` option from the resulting drop-down menu."
 msgstr "Haga clic en la casilla a la izquierda de la operación de salida correspondiente para añadirla al lote. Con las recogidas deseadas seleccionadas, haga clic en el botón :icon:`fa-cog` :guilabel:`Acciones` y seleccione la opción :guilabel:`Añadir a lote` en el menú desplegable resultante."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:130
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:129
 msgid "To create a cluster batch, as shown in the :ref:`example above <inventory/misc/cluster_picking/example>`, in a warehouse configured with two-step outgoing shipments, the following pick operations are selected:"
 msgstr "Para crear una recolección de varios pedidos por lotes, así como se muestra en el :ref:`ejemplo anterior <inventory/misc/cluster_picking/example>` en un almacén configurado con envíos salientes en dos pasos, debe seleccionar las siguientes operaciones de recolección: "
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:134
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:133
 msgid "`WH/PICK/00007`: linked to |SO| 88 for one apple and orange."
 msgstr "`WH/PICK/00007`: vinculada a la orden de ventas 88 de una manzana y una naranja. "
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:135
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:134
 msgid "`WH/PICK/00008`: linked to |SO| 89 for one apple and banana."
 msgstr "`WH/PICK/00008`: vinculado a la orden de ventas 89 de una manzana y una banana."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:136
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:135
 msgid "`WH/PICK/00009`: linked to |SO| 90 for one apple, orange, and banana."
 msgstr "`WH/PICK/00009`: vinculada a la orden de ventas 90 para una manzana, una naranja y una banana."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:148
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:147
 msgid "Choose from the two options in the :guilabel:`Add to` field to either: add to :guilabel:`an existing batch transfer`, or create :guilabel:`a new batch transfer`."
 msgstr "Elija de las dos opciones disponibles en el campo :guilabel:`Agregar a`: agregar a :guilabel:`un traslado por lotes existente` o crear :guilabel:`una nuevo traslado por lotes`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:151
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:150
 msgid "Then, add a :guilabel:`Description` for this batch."
 msgstr "Después, añada una :guilabel:`Descripción` para este lote."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:157
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:156
 msgid "To create draft batch pickings to be confirmed at a later date, select the :guilabel:`Draft` checkbox."
 msgstr "Para crear recolecciones por lotes en borrador para confirmarlas después, seleccione la casilla :guilabel:`Borrador`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:170
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:169
 msgid "Process batches"
 msgstr "Procesar lotes"
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:172
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:171
 msgid "To process batches, navigate to :menuselection:`Inventory app --> Operations --> Batch Transfers`. Click on a batch to select it."
 msgstr "Para procesar los lotes, vaya a :menuselection:`Inventario --> Operaciones --> Traslados por lotes`. Haga clic en un lote para seleccionarlo. "
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:175
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:174
 msgid "In the :guilabel:`Detailed Operations` tab, products that are to be picked are grouped by location."
 msgstr "En la pestaña :guilabel:`Operaciones detalladas`, los productos que se van a recolectar están agrupados por ubicación."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:177
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:176
 msgid "Set the :guilabel:`Destination Package` to the package dedicated to that particular order."
 msgstr "Establezca el :guilabel:`Paquete de destino` como el paquete dedicado a ese pedido en particular."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:180
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:179
 msgid "Process the cluster batch for the three orders of apples, oranges, and bananas :ref:`example <inventory/misc/cluster_picking/example>` by assigning each picking to a dedicated package."
 msgstr "Porcese la recolección de varios pedidos por lotes para el :ref:`ejemplo <inventory/misc/cluster_picking/example>` de las tres órdenes de manzanas, naranjas y bananas asignando cada recolección a un paquete específico. "
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:183
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:182
 msgid "At the storage location for apples, `WH/Stock/Shelf A`, assign the apples in all three pickings to one of the three reusable packages, `CLUSTER-PACK-1`, `CLUSTER-PACK-2`, or `CLUSTER-PACK-3`."
 msgstr "En la ubicación de almacenamiento de las manzanas, `WH/Stock/Shelf A`, asigne las manzanas de las tres recogidas a uno de los tres paquetes reutilizables, `CLUSTER-PACK-1`, `CLUSTER-PACK-2` o `CLUSTER-PACK-3`."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:186
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/cluster.rst:185
 msgid "Record this in Odoo using the :guilabel:`Destination Package` field in the :guilabel:`Detailed Operations` tab."
 msgstr "Registre esto en Odoo con el campo :guilabel:`Paquete de destino` en la pestaña :guilabel:`Operaciones detalladas`.   "
 
@@ -30710,6 +30706,30 @@ msgstr "El menú :guilabel:`Calibraciones`, en la aplicación eYssen *Gestión d
 #: ../../content/applications/inventory_and_mrp/repairs/repair_orders.rst:432
 msgid "The same list opens from the :guilabel:`Calibrations` smart button of a measuring device, limited to that device. When searching by :guilabel:`Equipment`, a device is also found by its serial number, internal ID, or equipment ID."
 msgstr "La misma lista se abre desde el botón inteligente :guilabel:`Calibraciones` de un equipo de medición, limitada a ese equipo. Al buscar por :guilabel:`Equipo`, un equipo de medición también se encuentra por su número de serie, su ID interno o su ID del equipo."
+
+#~ msgid "Can be disposable or reusable, configured via the :ref:`Package Use <inventory/warehouses_storage/cluster-pack>` field"
+#~ msgstr "Puede ser desechable o reutilizable, configurado a través del campo :ref:`Package Use <inventory/warehouses_storage/cluster-pack>`"
+
+#~ msgid "*Package use* is a field on the package form in Odoo that is only visible by enabling the *Batch Transfers* and *Packages* features (:menuselection:`Inventory app --> Configuration --> Settings`)."
+#~ msgstr "El campo *Uso del paquete* en el formulario correspondiente en Odoo solo será visible luego de habilitar las funciones *Traslados por lote* y *Paquetes* (:menuselection:`Inventario --> Configuración --> Ajustes`)."
+
+#~ msgid "By default, the *Package Use* field on a packages form is set to *Disposable Box*. Change this field to *Reusable Box* **only** when configuring packages for :ref:`cluster pickings <inventory/warehouses_storage/cluster-pack>`."
+#~ msgstr "El campo *Uso del paquete* en los formularios pertinentes tiene la opción *Caja desechable* establecida de forma predeterminada. Seleccione *Caja reutilizable* **solo** al configurar paquetes destinados para :ref:`preparar varias órdenes <inventory/warehouses_storage/cluster-pack>`."
+
+#~ msgid "To use *cluster packages*, first navigate to :menuselection:`Inventory app --> Configuration --> Settings`, and activate the :guilabel:`Batch Transfers` feature, located in the :guilabel:`Operations` section. Doing so makes the *Package Use* field become visible on a package form."
+#~ msgstr "Para utilizar los *paquetes para varias órdenes*, primero vaya a :menuselection:`Inventario --> Configuración --> Ajustes` y active la función :guilabel:`Traslados por lote`, está situada en la sección :guilabel:`Operaciones`. Una vez que haya hecho esto, el campo *Uso del paquete* aparecerá en el formulario."
+
+#~ msgid ":guilabel:`Package Use`: choose :guilabel:`Reusable` for packages used for moving products within the warehouse; :guilabel:`Disposable` for packages used to ship products to customers."
+#~ msgstr ":guilabel:`Uso del paquete`: seleccione :guilabel:`Caja reutilizable` si se trata de paquetes que se usarán para mover productos dentro del almacén o :guilabel:`Caja desechable` en caso de que los paquetes se usen para enviar productos a los clientes."
+
+#~ msgid "Label designs are maintained under :menuselection:`Inventory app --> Configuration --> Label Designs` (the menu is also available in **Sales**). Each design has:"
+#~ msgstr "Los diseños de etiquetas se gestionan en :menuselection:`app Inventario --> Configuración --> Diseños de etiqueta` (el menú también está disponible en **Ventas**). Cada diseño tiene:"
+
+#~ msgid "Set the :guilabel:`Package Use` field to :guilabel:`Reusable Box`."
+#~ msgstr "Seleccione :guilabel:`Caja reutilizable` en el campo :guilabel:`Uso del paquete`. "
+
+#~ msgid "A package intended for cluster picking is named `CLUSTER-PACK-3` for easy identification. For this workflow, the products are directly packed using their intended shipping boxes, so :guilabel:`Package Use` is set to :guilabel:`Reusable Box`."
+#~ msgstr "Un paquete destinado a la recogida por clústeres se llama `CLUSTER-PACK-3` para facilitar su identificación. En este flujo de trabajo, los productos se embalan directamente en sus cajas de envío previstas, por lo que :guilabel:`Uso del paquete` se establece en :guilabel:`Caja reutilizable`."
 
 #~ msgid "For prepayment sales flows — a proforma invoice, a down payment, or any other \"pay first, ship later\" arrangement — goods must not physically leave the warehouse before the money has actually arrived. **Payment-gated delivery** holds the outgoing delivery of a sale order for as long as the order is unpaid: it blocks both the stock reservation and the :guilabel:`Validate` button, then releases automatically the moment every invoice is settled. A privileged user can still override the hold and ship early, and the override is fully traced in the chatter."
 #~ msgstr "En los flujos de venta con pago anticipado (una factura proforma, un anticipo, o cualquier otro acuerdo de «pagar primero, enviar después»), los bienes no deben salir físicamente del almacén antes de que el dinero haya llegado realmente. La **entrega condicionada al pago** retiene la entrega saliente de un pedido de venta mientras el pedido esté sin pagar: bloquea tanto la reserva de existencias como el botón :guilabel:`Validar`, y se libera de forma automática en cuanto todas las facturas están saldadas. Un usuario con privilegios puede anular la retención y enviar antes de tiempo, y esa anulación queda completamente registrada en el chatter."

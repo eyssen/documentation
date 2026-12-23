@@ -36,6 +36,7 @@ steps:
   - find: {key: corr_l, model: account.move.line, domain: [[move_id, "=", "@corr"], [display_type, "=", product]]}
   - write: {key: corr_l, values: {quantity: -5}}
   - shot: {id: finance-fl-hungary-corrective-invoice, record: corr, mark: "%invoice_line_ids tr.o_data_row:has(td[name=product_id]) td[name=quantity]"}
+  - shot: {id: delivery-status-and-dates-invoice-delivery-date, record: corr, tab: other_info, mark: "first: %delivery_date", crop: form}
   - write: {key: chairs, sudo: true, values: {nav_send_date: {day: -8, hour: "10:12"}, nav_send_result: OK, nav_check_result: DONE, nav_transaction_id: 4XK2M7Q9TEST0001}}
   - write: {key: company, sudo: true, values: {nav_enable: true}}
   - shot: {id: finance-fl-hungary-nav-tab, record: chairs, tab: nav_info, mark: "%nav_check_result"}

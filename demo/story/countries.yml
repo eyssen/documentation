@@ -85,6 +85,11 @@ steps:
   - record: {key: cu_id, model: res.partner, values: {name: "Kantor Melati PT", is_company: true, country_id: "@xml:base.id"}}
   - write: {key: company, values: {qr_code: true}}
   - move: {key: inv_id, partner: cu_id, at: 0, raw: true, lines: [[desk, 2, 480]], values: {partner_bank_id: "@acc_id", qr_code_method: id_qr}}
+  - write: {key: company, values: {vat: "1234567890123456"}}
+  - write: {key: cu_id, values: {vat: "6543210987654321", l10n_id_pkp: true}}
+  - move: {key: inv_ef, partner: cu_id, at: 0, raw: true, lines: [[desk, 2, 4800000]], values: {l10n_id_kode_transaksi: "04"}, post: true}
+  - write: {key: inv_ef, values: {}, then: [download_efaktur]}
+  - shot: {id: finance-fl-indonesia-faktur-invoice-confirmed, record: inv_ef, open: account.action_move_out_invoice, tab: other_info, mark: ["%l10n_id_kode_transaksi", "%l10n_id_coretax_document"], crop: form}
   - shot: {id: finance-fl-indonesia-invoice-qris, record: inv_id, open: account.action_move_out_invoice, tab: other_info, mark: "%qr_code_method", crop: form}
   - land: {key: co_ke, name: "eYssen Kenya Ltd", country: ke, values: {city: Nairobi, l10n_ke_cu_proxy_address: "http://192.168.1.50:8069"}}
   - shot: {id: finance-fl-kenya-tremol-settings, open: account.action_account_config, setting: "%l10n_ke_cu_proxy_address", mark: "%l10n_ke_cu_proxy_address"}

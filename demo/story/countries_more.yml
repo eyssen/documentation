@@ -1,0 +1,64 @@
+# Pages about one country each, second part: e-invoicing networks (all in demo or test mode) and shops of a country.
+base: countries_more
+app: &acc account.menu_finance
+modules: [contacts, sale_management, eyssen_accountant, l10n_be, l10n_fr_account, l10n_fr_pdp, l10n_es, l10n_es_edi_tbai, l10n_my, l10n_my_edi, l10n_my_edi_extended, l10n_ec_website_sale, l10n_id, account_peppol]
+
+steps:
+  # --- Belgium: Peppol -------------------------------------------------------------------------------
+  - land: {key: co_be, name: "eYssen Belgium BV", country: be, chart: be_comp, values: {street: "Voorbeeldstraat 14", city: Gent, zip: "9000", vat: BE0477472701}}
+  - access_point: {type: peppol, identification: "0208:0477472701"}
+  - find: {key: bills, model: account.journal, domain: [[company_id, "=", "@company"], [type, "=", purchase]], order: "id"}
+  - write: {key: company, sudo: true, values: {account_peppol_proxy_state: receiver, peppol_eas: "0208", peppol_endpoint: "0477472701", account_peppol_contact_email: accounting@eyssen.example, peppol_purchase_journal_id: "@bills"}}
+  - record: {key: cu_be, model: res.partner, values: {name: "Bakkerij De Molen BV", is_company: true, is_customer: true, street: "Molenweg 3", zip: "8000", city: Brugge, country_id: "@xml:base.be", vat: BE0428759497, invoice_edi_format: ubl_bis3, peppol_eas: "0208", peppol_endpoint: "0428759497"}}
+  - write: {key: cu_be, sudo: true, values: {peppol_verification_state: valid}}
+  - shot: {id: accounting-e-invoicing-peppol-contact, record: cu_be, open: account.res_partner_action_customer, tab: accounting, mark: ["%peppol_eas, %peppol_endpoint", "%pdp_verification_display_state"], crop: form}
+  - move: {key: be1, partner: cu_be, at: -3, raw: true, lines: [[desk, 2, 480]], post: true}
+  - move: {key: be2, partner: cu_be, at: -1, raw: true, lines: [[chair, 6, 129]], post: true}
+  - write: {key: be1, sudo: true, values: {peppol_move_state: processing}}
+  - shot: {id: accounting-e-invoicing-peppol-fetch-status, open: &dash account.open_account_journal_dashboard_kanban, ready: .o_kanban_record, mark: "a[name=peppol_get_message_status]", crop: [".o_kanban_record:has(a[name=peppol_get_message_status])"], pad: 10}
+  - shot: {id: accounting-e-invoicing-peppol-fetch-bills, open: *dash, ready: .o_kanban_record, mark: "a[name=peppol_get_new_documents]", crop: [".o_kanban_record:has(a[name=peppol_get_new_documents])"], pad: 10}
+
+  # --- France: approved platform ---------------------------------------------------------------------
+  - land: {key: co_fr, name: "eYssen France SAS", country: fr, values: {street: "14 rue de l'Exemple", city: Lyon, zip: "69002", vat: FR23334175221}}
+  - access_point: {type: pdp, identification: "0225:968515759"}
+  - find: {key: bills_fr, model: account.journal, domain: [[company_id, "=", "@company"], [type, "=", purchase]], order: "id"}
+  - write: {key: company, sudo: true, values: {peppol_eas: "0225", peppol_endpoint: "968515759", account_peppol_proxy_state: receiver, account_peppol_contact_email: accounting@eyssen.example, peppol_purchase_journal_id: "@bills_fr", l10n_fr_pdp_annuaire_start_date: {day: -30}}}
+  - shot: {id: finance-fl-france-pdp-settings, open: account.action_account_config, ready: "#l10n_fr_pdp", mark: "#l10n_fr_pdp %account_peppol_edi_identification", crop: ["#l10n_fr_pdp"], pad: 14}
+
+  # --- Spain: TicketBAI ------------------------------------------------------------------------------
+  - land: {key: co_es, name: "eYssen Bizkaia, S.L.", country: es, chart: es_pymes, values: {street: "Calle Ejemplo 14", city: Bilbao, zip: "48001", vat: ESB12345674, state_id: "@xml:base.state_es_bi", l10n_es_tbai_tax_agency: bizkaia, l10n_es_tbai_test_env: true}}
+  - record: {key: cu_es, model: res.partner, values: {name: "Cafetería El Puerto, S.L.", is_company: true, is_customer: true, street: "Avenida del Puerto 3", zip: "48002", city: Bilbao, country_id: "@xml:base.es", state_id: "@xml:base.state_es_bi", vat: ESB87654323}}
+  - move: {key: es1, partner: cu_es, at: -1, raw: true, lines: [[desk, 1, 480], [chair, 4, 129]], post: true}
+  - record: {key: es_xml, sudo: true, model: ir.attachment, values: {name: ticketbai.xml, raw: "<T><CabeceraFactura><FechaExpedicionFactura>01-03-2026</FechaExpedicionFactura></CabeceraFactura><ImporteTotalFactura>1205.16</ImporteTotalFactura><SignatureValue xmlns=\"http://www.w3.org/2000/09/xmldsig#\">ExampleSignature0123456789</SignatureValue></T>"}}
+  - record: {key: es_doc, sudo: true, model: l10n_es_edi_tbai.document, values: {name: "@es1.name", date: {day: -1}, company_id: "@company", state: accepted, chain_index: 1, xml_attachment_id: "@es_xml"}}
+  - write: {key: es1, sudo: true, values: {l10n_es_tbai_post_document_id: "@es_doc"}}
+  - paper: {id: finance-fl-spain-qr-code, report: account.account_invoices, record: es1, pages: [1]}
+
+  # --- Malaysia: MyInvois ----------------------------------------------------------------------------
+  - land: {key: co_my, name: "eYssen Malaysia Sdn. Bhd.", country: my, values: {street: "14 Jalan Contoh", city: Kuala Lumpur, zip: "50000", vat: C20880050010, l10n_my_edi_mode: test}}
+  - access_point: {type: l10n_my_edi, mode: test, identification: C20880050010}
+  - record: {key: cu_my, model: res.partner, values: {name: "Kedai Melati Sdn. Bhd.", is_company: true, is_customer: true, street: "3 Jalan Melati", zip: "50100", city: Kuala Lumpur, country_id: "@xml:base.my"}}
+  - find: {key: my_tax, model: account.tax, domain: [[company_id, "=", "@company"], [type_tax_use, "=", sale]], order: "id"}
+  - record: {key: my_exempt, model: account.tax, values: {name: "0% Exempt", type_tax_use: sale, amount: 0, company_id: "@company", l10n_my_tax_type: E, tax_group_id: {field: [my_tax, tax_group_id]}, country_id: "@xml:base.my"}}
+  - move: {key: my1, partner: cu_my, at: -1, raw: true, lines: [[desk, 2, 1900]]}
+  - find: {key: my1l, model: account.move.line, domain: [[move_id, "=", "@my1"], [display_type, "=", product]]}
+  - write: {key: my1l, values: {tax_ids: {replace: ["@my_exempt"]}}}
+  - write: {key: my1, values: {l10n_my_edi_exemption_reason: "Exempted under the Sales Tax (Persons Exempted from Payment of Tax) Order 2018"}}
+  - shot: {id: finance-fl-malaysia-myinvois-tax-exemption-reason, record: my1, open: &inv account.action_move_out_invoice, do: [{click: ".o_notebook .nav-link:has-text('MyInvois')"}], mark: "%l10n_my_edi_exemption_reason", crop: form}
+  - move: {key: my2, partner: cu_my, at: -1, raw: true, lines: [[desk, 1, 1900], [chair, 4, 520]], post: true}
+  - write: {key: my2, sudo: true, values: {l10n_my_edi_state: valid, l10n_my_edi_external_uuid: EXAMPLE0UUID0000000000001, l10n_my_edi_invoice_long_id: EXAMPLE0LONG0ID0000000000000000000000001}}
+  - paper: {id: finance-fl-malaysia-myinvois-qr-code, report: account.account_invoices, record: my2, pages: [1]}
+
+  # --- Indonesia: QRIS -------------------------------------------------------------------------------
+  - land: {key: co_id, name: "eYssen Indonesia PT", country: id, values: {city: Jakarta}}
+  - record: {key: bk_id, model: res.bank, values: {name: "Bank Contoh Indonesia", country: "@xml:base.id"}}
+  - record: {key: acc_id, model: res.partner.bank, values: {acc_number: "1234567890", bank_id: "@bk_id", partner_id: {field: [company, partner_id]}, company_id: "@company"}}
+  - write: {key: acc_id, sudo: true, values: {l10n_id_qris_api_key: example-api-key, l10n_id_qris_mid: "100000001"}}
+  - shot: {id: finance-fl-indonesia-qris-setup, record: acc_id, open: base.action_res_partner_bank_account_form, app: contacts.menu_contacts, mark: "%l10n_id_qris_api_key, %l10n_id_qris_mid", crop: form}
+
+  # --- Ecuador: online shop --------------------------------------------------------------------------
+  - land: {key: co_ec, name: "eYssen Ecuador S.A.", country: ec, chart: ec, values: {city: Quito}}
+  - find: {key: site, model: website, domain: [], order: "id"}
+  - write: {key: site, sudo: true, values: {company_id: "@company"}}
+  - write: {key: desk_template, sudo: true, values: {is_published: true}}
+  - shot: {id: finance-fl-ecuador-ecommerce-identification, record: desk_template, website: true, guest: true, do: [{click: "#add_to_cart"}, {wait: .my_cart_quantity}, {go: /shop/address}, {wait: "[name=l10n_latam_identification_type_id]"}, {select: ["[name=l10n_latam_identification_type_id]", "@xml:l10n_ec.ec_dni"]}, {fill: ["input[name=vat]", "1710034065"]}], mark: "[name=l10n_latam_identification_type_id], input[name=vat]", crop: ["#wrap"]}

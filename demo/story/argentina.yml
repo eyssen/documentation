@@ -147,3 +147,7 @@ steps:
 
   # --- Online shop ---------------------------------------------------------------------------------
   - shot: {id: finance-fl-argentina-l10nar-automatic-invoicing-ecommerce, open: website.action_website_configuration, app: website.menu_website_configuration, ready: "%automatic_invoice", crop: [".o_setting_box:has(%automatic_invoice)"], mark: "%automatic_invoice"}
+  - find: {key: site, model: website, domain: [], order: "id"}
+  - write: {key: site, sudo: true, values: {company_id: "@company"}}
+  - write: {key: desk_template, sudo: true, values: {is_published: true}}
+  - shot: {id: finance-fl-argentina-l10nar-fiscal-fields-ar-ecommerce, record: desk_template, website: true, guest: true, do: [{click: "#add_to_cart"}, {wait: .my_cart_quantity}, {go: /shop/address}, {wait: "[name=l10n_latam_identification_type_id]"}, {select: ["[name=l10n_latam_identification_type_id]", "@xml:l10n_ar.it_cuit"]}, {fill: ["input[name=vat]", "30-11111111-8"]}], mark: "[name=l10n_latam_identification_type_id], input[name=vat], [name=l10n_ar_afip_responsibility_type_id]", crop: ["#wrap"]}

@@ -6,9 +6,9 @@
 Supported versions
 ==================
 
-Odoo provides support and bug fixing **for the 3 last major versions** of Odoo.
+eYssen provides support and bug fixing for every version **for 5 years** from its release.
 
-This table shows the support status of every version. eYssen Cloud runs Odoo 18.0.
+This table shows the support status of every version. eYssen Cloud runs eYssen 18.0.
 
 .. list-table::
    :header-rows: 1
@@ -18,36 +18,24 @@ This table shows the support status of every version. eYssen Cloud runs Odoo 18.
      - Support
      - Release date
      - End of support
-   * - **Odoo 19.0**
+   * - **eYssen 20.0**
      - |green|
-     - September 2025
-     - September 2028 (planned)
-   * - **Odoo 18.0**
+     - November 2026
+     - November 2031
+   * - **eYssen 19.0**
      - |green|
-     - October 2024
-     - September 2027 (planned)
-   * - **Odoo 17.0**
+     - November 2025
+     - November 2030
+   * - **eYssen 18.0**
      - |green|
-     - November 2023
-     - September 2026 (planned)
-   * - **Odoo 16.0**
-     - |red|
-     - October 2022
-     - September 2025
-   * - **Odoo 15.0**
-     - |red|
-     - October 2021
-     - October 2024
-   * - Older versions
-     - |red|
-     - Before 2021
-     - Before 2024
+     - December 2024
+     - December 2029
 
 .. admonition:: Legend
 
     |green| Supported version
 
-    |red| End-of-support
+    |red| End-of-support (support can be extended by individual agreement)
 
 .. |green| raw:: html
 

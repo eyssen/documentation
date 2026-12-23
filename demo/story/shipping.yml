@@ -81,6 +81,22 @@ steps:
   - shot: {id: setup-configuration-third-party-shipper-production, record: gls, open: *carriers, mark: "button[name=toggle_prod_environment]", crop: form}
   - shot: {id: setup-configuration-third-party-shipper-no-debug, record: gls, open: *carriers, mark: "button[name=toggle_debug]", crop: form}
   - shot: {id: setup-configuration-labels-integration-level, record: gls, open: *carriers, mark: "%integration_level"}
+  # The label of an own carrier is printed for whole packages taken from stock.
+  - record: {key: stool_template, model: product.template, values: {name: {en: "Bar stool", hu: "Bárszék", es: "Taburete alto", ro: "Scaun de bar"}, list_price: {round: 145}, type: consu, is_storable: true, weight: 5}}
+  - find: {key: stool, field: [stool_template, product_variant_id]}
+  - record: {key: carton, model: stock.quant.package, values: {name: PACK0000101}}
+  - stock: {at: -3, name: {en: "Opening stock", hu: Nyitókészlet, es: "Existencias iniciales", ro: "Stoc inițial"}, lines: [[stool, 4, null, null, carton]]}
+  - write: {key: out, values: {prevent_package_reservation: false}}
+  - order: {key: sl, partner: office_customer, at: -2, lines: [[stool, 4]]}
+  - ship: {order: sl, carrier: own}
+  - write: {key: sl, values: {}, then: [action_confirm]}
+  - find: {key: slp, field: [sl, picking_ids]}
+  - deliver: {record: slp, at: -1}
+  - shot: {id: setup-configuration-labels-shipping-label, record: slp, open: *out, mark: "first: .o-mail-AttachmentCard, .o-mail-AttachmentImage", crop: .o-mail-Chatter}
+  - paper: {id: setup-configuration-labels-sample-label, attachment: slp, pages: [1]}
+  - find: {key: glstate, model: delivery.carrier.gls.state, domain: []}
+  - record: {key: gpack, model: stock.quant.package, values: {gls_parcel_id: "900000142", gls_parcel_number: "0081900000142", gls_tracking_status_id: "@glstate"}}
+  - shot: {id: inventory-multi-warehouse-gls-package, record: gpack, open: stock.action_package_view, mark: ["%gls_parcel_number", "%gls_tracking_status_id"], crop: form}
   - write: {key: fox, values: {foxpost_user: example, foxpost_pass: example, foxpost_key: EXAMPLE-KEY}}
   - shot: {id: setup-configuration-foxpost-configuration-tab, record: fox, open: *carriers, tab: foxpost_configuration, mark: ".nav-link[name=foxpost_configuration]"}
   - write: {key: mpl, values: {mpl_customer_code: "0012345", mpl_agreement_number: "00987654", mpl_test_client_id: EXAMPLE-ID, mpl_test_client_secret: example}}
@@ -142,6 +158,15 @@ steps:
   - shot: {id: setup-configuration-zebra-qweb-views, record: zpl, open: base.ir_action_report, app: base.menu_administration, debug: true, mark: "button[name=associated_view]", crop: form}
   - find: {key: zplview, model: ir.ui.view, domain: [[id, "=", "@xml:stock.label_lot_template_view"]]}
   - shot: {id: setup-configuration-zebra-architecture, record: zplview, open: base.action_ui_view, app: base.menu_administration, debug: true, crop: form}
+  - shot: {id: setup-configuration-zebra-search, open: base.ir_action_report, app: base.menu_administration, view: list, debug: true, do: [{key: Meta+k}, {wait: .o_command_palette}, {type: [".o_command_palette input", {join: ["/", {field: ["@xml:base.menu_ir_action_report", name]}]}]}, {pause: 900}], mark: {en: "first: .o_command_palette .o_command:has-text('Technical / Reporting / Reports')", hu: "first: .o_command_palette .o_command:has-text('Technikai / Kimutatás / Kimutatások')", es: "first: .o_command_palette .o_command:has-text('Técnico / Informes / Informes')", ro: "first: .o_command_palette .o_command:has-text('Tehnic / Raportare / Rapoarte')"}, crop: .o_command_palette}
+  - record: {key: cabinet, model: product.product, values: {name: {en: "Cabinet with doors (cherry, brass)", hu: "Ajtós szekrény (cseresznye, sárgaréz)", es: "Armario con puertas (cerezo, latón)", ro: "Dulap cu uși (lemn: cireș, mâner)"}, default_code: E-COM11, type: consu, is_storable: true, barcode: "601647855638", list_price: {round: 320}, taxes_id: {replace: []}}}
+  - label: &zebra {id: setup-configuration-zebra-default-margin, report: stock.label_product_product, record: cabinet}
+  - label: {<<: *zebra, id: setup-configuration-zebra-fixed-margin, replace: [["^FT100,80", "^FT0,80"]]}
+  - label: {<<: *zebra, id: setup-configuration-zebra-normal-barcode}
+  - label: {<<: *zebra, id: setup-configuration-zebra-shrink-barcode, replace: [["^BY3", "^BY2"]]}
+  - record: {key: zlot, model: stock.lot, values: {name: LOT-2603-014, product_id: "@cabinet"}}
+  - label: {id: setup-configuration-zebra-lot, report: stock.label_lot_template, record: zlot}
+  - label: {id: setup-configuration-zebra-rotate, report: stock.label_lot_template, record: zlot, replace: [["^BCN", "^BCB"]], height: 700}
 
   # --- Vehicles --------------------------------------------------------------------------------------
   - record: {key: vc1, model: fleet.vehicle.model.category, values: {name: {en: Van, hu: Furgon, es: Furgoneta, ro: Dubă}, weight_capacity: 1200, volume_capacity: 12}}

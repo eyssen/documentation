@@ -3,7 +3,7 @@
 base: inventory_picking
 app: stock.menu_stock_root
 modules: [contacts, sale_management, sale_stock, purchase_stock, delivery, stock_picking_batch, product_expiry, stock_sms, eyssen_sale_delivery_status,
-          eyssen_stock_deliveryslip, eyssen_stock_deliveryslip_so_info, eyssen_stock_priced_delivery_note, l10n_eu_product_adr]
+          eyssen_stock_deliveryslip, eyssen_stock_deliveryslip_so_info, eyssen_stock_priced_delivery_note, eyssen_stock_disable_remaining_quantities_on_ds, eyssen_stock_picking_invoice_link, l10n_eu_product_adr]
 
 steps:
   - settings: {group_stock_multi_locations: true, group_stock_adv_location: true, group_stock_tracking_lot: true, group_stock_production_lot: true, group_stock_sign_delivery: true}
@@ -197,6 +197,23 @@ steps:
   - shot: {id: delivery-slips-picking-form-fields, record: d4, open: *out, mark: ["%partner_followup_id", "%vehicle", "%ekaer"]}
   - shot: {id: delivery-slips-priced-picking-form, record: d4, open: *out, mark: "th[data-name=price_unit], td[name=price_unit], th[data-name=price_subtotal_demand], td[name=price_subtotal_demand], th[data-name=price_subtotal_completed], td[name=price_subtotal_completed], %amount_demand_untaxed, %amount_completed_untaxed", crop: form}
   - paper: {id: delivery-slips-report-pdf, report: stock.action_report_delivery, record: d4, pages: [1]}
+  - order: {key: po, partner: school, at: -6, lines: [[chair, 10], [lamp, 4]], then: action_confirm}
+  - find: {key: pop, field: [po, picking_ids]}
+  - find: {key: pom, model: stock.move, domain: [[picking_id, "=", "@pop"], [product_id, "=", "@chair"]]}
+  - write: {key: pom, values: {quantity: 6}}
+  - deliver: {record: pop, at: -5, backorder: true}
+  - paper: {id: delivery-slips-report-no-backorder-section, report: stock.action_report_delivery, record: pop, pages: [1]}
+  - order: {key: ds, partner: school, at: -6, lines: [[chair, 8], [lamp, 4]]}
+  - purchase: {key: dp, partner: timber, at: -5, lines: [[chair, 8, 62], [lamp, 4, 31]], values: {origin: "@ds.name"}, then: button_confirm}
+  - find: {key: dpp, field: [dp, picking_ids]}
+  - call: {key: dpp, method: action_recompute_sale_info}
+  - shot: {id: delivery-slips-so-info-tab, record: dpp, open: stock.action_picking_tree_incoming, tab: so_info, mark: "%sale_info", crop: form}
+  - order: {key: pw, partner: school, at: -6, lines: [[chair, 6], [desk, 2]], then: action_confirm}
+  - deliver: {order: pw, at: -4}
+  - invoice: {key: pwi, order: pw, at: -1}
+  - find: {key: pwl, model: account.move.line, domain: [[move_id, "=", "@pwi"], [product_id, "=", "@chair"]]}
+  - write: {key: pwl, values: {price_unit: {round: 95}}}
+  - shot: {id: delivery-slips-invoice-price-warning, record: pwi, mark: "%price_warning_message", crop: form}
 
   # --- Dangerous goods -------------------------------------------------------------------------------
   - write: {key: "@xml:base.user_admin", sudo: true, values: {groups_id: {raw: [[4, "@xml:l10n_eu_product_adr.group_adr_goods_admin"]]}}}

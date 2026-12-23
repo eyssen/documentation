@@ -1,0 +1,73 @@
+# Product label designs, barcode pictures and the customs tariff of products.
+base: tariff_labels
+app: stock.menu_stock_root
+modules: [contacts, sale_management, stock, purchase_stock, eyssen_product_custom_label, eyssen_product_barcode, product_customs_tariff]
+
+steps:
+  - record: {key: paper, model: report.paperformat, sudo: true, values: {name: "40 x 20 mm", format: custom, page_width: 40, page_height: 20, margin_top: 1, margin_bottom: 1, margin_left: 1, margin_right: 1, header_spacing: 0, dpi: 90}}
+  - record:
+      key: shelf_label
+      model: product.label
+      values:
+        name: {en: "Shelf label 40x20", hu: "Polccímke 40x20", es: "Etiqueta de estante 40x20", ro: "Etichetă de raft 40x20"}
+        paperformat_id: "@paper"
+        barcode_size: "'width:36mm;height:6mm;'"
+        table_style: "'width:38mm;height:18mm;'"
+        padding_page: "'padding:0mm'"
+        label_design: |
+          <div class="o_label_full" t-att-style="table_style">
+              <strong t-field="product.name"/>
+              <div class="d-flex justify-content-between">
+                  <span t-field="product.default_code"/>
+                  <strong t-out="product.lst_price"
+                          t-options="{'widget': 'monetary', 'display_currency': product.currency_id}"/>
+              </div>
+              <div t-if="barcode" t-out="barcode"
+                   t-options="{'widget': 'barcode', 'symbology': 'auto', 'img_style': barcode_size}"/>
+          </div>
+  - record:
+      key: bin_label
+      model: product.label
+      values:
+        name: {en: "Warehouse bin label", hu: "Raktári rekeszcímke", es: "Etiqueta de ubicación", ro: "Etichetă de locație"}
+        paperformat_id: "@paper"
+        barcode_size: "'width:36mm;height:6mm;'"
+        table_style: "'width:38mm;height:18mm;'"
+        padding_page: "'padding:0mm'"
+        label_design: |
+          <div class="o_label_full" t-att-style="table_style">
+              <strong t-field="product.name"/>
+              <div class="d-flex justify-content-between">
+                  <span t-field="product.default_code"/>
+                  <strong t-out="product.lst_price"
+                          t-options="{'widget': 'monetary', 'display_currency': product.currency_id}"/>
+              </div>
+              <div t-if="barcode" t-out="barcode"
+                   t-options="{'widget': 'barcode', 'symbology': 'auto', 'img_style': barcode_size}"/>
+          </div>
+  - shot: {id: inventory-labels-design-form, record: shelf_label, open: eyssen_product_custom_label.product_label_action, app: sale.sale_menu_root, mark: ["%name", "%label_design"]}
+  - shot:
+      id: inventory-labels-custom-format
+      open: stock.product_template_action_product
+      view: list
+      context: {}
+      do: [{click: "thead .o_list_record_selector input"}, {click: "last: .o_control_panel button[name=action_open_label_layout], button[name=action_open_label_layout]"}, {wait: ".modal %print_format"}]
+      mark: ".modal %print_format .o_radio_item:has([data-value^='custom_'])"
+      crop: modal
+  - settings: {product_barcode_type: ean13, product_barcode_length: 12}
+  - shot: {id: inventory-labels-barcode-settings, open: base_setup.action_general_configuration, app: base.menu_administration, do: [{click: ".settings_tab .tab[data-key=eyssen_base]"}, {wait: "%product_barcode_type"}], mark: ".d-flex:has(> %product_barcode_type), .d-flex:has(> %product_barcode_length)"}
+
+  # --- Customs tariff ------------------------------------------------------------------------------
+  - record: {key: steel, model: product.template, values: {name: {en: "Hot-rolled steel plate", hu: "Melegen hengerelt acéllemez", es: "Chapa de acero laminada en caliente", ro: "Tablă de oțel laminată la cald"}, type: consu, is_storable: true, list_price: {round: 95}, standard_price: {round: 62}, weight: 78}}
+  - record: {key: cn, model: customs.geo.area, sudo: true, values: {code: CN, name: China, country_id: "@xml:base.cn"}}
+  - record: {key: erga, model: customs.geo.area, sudo: true, values: {code: "1011", name: ERGA OMNES}}
+  - record: {key: t1, model: customs.tariff.code, sudo: true, values: {code: "7208512010", suffix: "80", name: "Flat-rolled products of iron or non-alloy steel, hot-rolled, of a thickness exceeding 10 mm", is_declarable: true, source: manual}}
+  - record: {key: m1, model: customs.tariff.measure, sudo: true, values: {goods_code: "7208512010", tariff_code_id: "@t1", measure_type: "103", measure_type_name: Third country duty, kind: duty, geo_area_id: "@erga", date_start: "2020-01-01", duty_expression: "0.000 %", ad_valorem: 0, source: manual}}
+  - record: {key: m2, model: customs.tariff.measure, sudo: true, values: {goods_code: "7208512010", tariff_code_id: "@t1", measure_type: "552", measure_type_name: Definitive anti-dumping duty, kind: antidumping, geo_area_id: "@cn", date_start: "2023-01-01", duty_expression: "73.700 %", ad_valorem: 73.7, source: manual}}
+  - write: {key: steel, values: {customs_tariff_code_id: "@t1", country_of_origin: "@xml:base.cn"}}
+  - shot: {id: purchase-customs-tariff-product, record: steel, open: purchase.product_normal_action_puchased, app: &pur purchase.menu_purchase_root, tab: inventory, mark: "[name=customs_duty], .o_inner_group:has(%customs_duty_info)"}
+  - record: {key: p0, model: ir.config_parameter, sudo: true, values: {key: product_customs_tariff.last_period, value: "2026-03"}}
+  - record: {key: p1, model: ir.config_parameter, sudo: true, values: {key: product_customs_tariff.last_date, value: "2026-03-08 04:12:00"}}
+  - record: {key: p2, model: ir.config_parameter, sudo: true, values: {key: product_customs_tariff.last_codes, value: "21840"}}
+  - record: {key: p3, model: ir.config_parameter, sudo: true, values: {key: product_customs_tariff.last_measures, value: "118350"}}
+  - shot: {id: purchase-customs-tariff-settings, open: purchase.action_purchase_configuration, app: *pur, ready: "%customs_tariff_auto_update", mark: "%customs_tariff_last_update", crop: [".o_setting_box:has(%customs_tariff_auto_update)"], pad: 24}

@@ -62,7 +62,7 @@ Options of a picture:
 | Option | Meaning |
 | --- | --- |
 | `view`, `context`, `domain`, `filter`, `tab`, `setting` | Which view, default filters, records, notebook page or settings box. |
-| `do` | `click`, `maybe` (click if it is there), `hover`, `fill`, `type`, `select`, `upload`, `inside` (in a frame), `go`, `key`, `pause`, `wait`. |
+| `do` | `click`, `maybe` (click if it is there), `hover`, `fill`, `type`, `select`, `upload`, `inside` (in a frame), `go`, `key`, `hold` (a key that stays pressed for the picture), `pause`, `wait`. |
 | `mark`, `highlight`, `numbered` | What to frame. |
 | `crop`, `pad`, `width`, `height` | `form`, `list`, `kanban`, `modal`, `buttons`, `tab`, `header`, or selectors. |
 | `guest`, `portal`, `website`, `debug` | Seen without login, by a customer, on the website, in developer mode. |

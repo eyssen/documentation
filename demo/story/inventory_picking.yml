@@ -1,0 +1,210 @@
+# Inventory: reservation methods, removal strategies, batch, cluster and wave picking, delivery status,
+# signature and SMS confirmation, delivery notes.
+base: inventory_picking
+app: stock.menu_stock_root
+modules: [contacts, sale_management, sale_stock, purchase_stock, delivery, stock_picking_batch, product_expiry, stock_sms, eyssen_sale_delivery_status,
+          eyssen_stock_deliveryslip, eyssen_stock_deliveryslip_so_info, eyssen_stock_priced_delivery_note, l10n_eu_product_adr]
+
+steps:
+  - settings: {group_stock_multi_locations: true, group_stock_adv_location: true, group_stock_tracking_lot: true, group_stock_production_lot: true, group_stock_sign_delivery: true}
+  - write: {key: desk_template, values: {is_storable: true}}
+  - write: {key: chair_template, values: {is_storable: true}}
+  - write: {key: drawer_template, values: {is_storable: true}}
+  - write: {key: lamp_template, values: {is_storable: true}}
+  - write: {key: cablebox_template, values: {is_storable: true}}
+  - write: {key: shelf_template, values: {is_storable: true}}
+  - find: {key: wh, model: stock.warehouse, domain: []}
+  - find: {key: out, field: [wh, out_type_id]}
+  - find: {key: in, field: [wh, in_type_id]}
+  - find: {key: main, field: [wh, lot_stock_id]}
+  - record: {key: r1, model: stock.location, values: {name: {en: "Shelf 1", hu: "1. polc", es: "Estante 1", ro: "Raft 1"}, location_id: "@main", usage: internal}}
+  - record: {key: r2, model: stock.location, values: {name: {en: "Shelf 2", hu: "2. polc", es: "Estante 2", ro: "Raft 2"}, location_id: "@main", usage: internal}}
+  - record: {key: r3, model: stock.location, values: {name: {en: "Shelf 3", hu: "3. polc", es: "Estante 3", ro: "Raft 3"}, location_id: "@main", usage: internal}}
+
+  # --- Settings --------------------------------------------------------------------------------------
+  - shot: &conf {id: picking-methods-batch-transfer-checkbox, open: stock.action_stock_config_settings, mark: &sbatch "#process_transfers > .o_setting_left_pane, #process_transfers > .o_setting_right_pane"}
+  - shot: {<<: *conf, id: picking-methods-wave-transfers-setting}
+  - shot: {<<: *conf, id: picking-methods-cluster-configs, mark: "#product_packs_tracking > .o_setting_left_pane, #product_packs_tracking > .o_setting_right_pane, #process_transfers > .o_setting_left_pane, #process_transfers > .o_setting_right_pane"}
+  - shot: {<<: *conf, id: picking-methods-batch-locations-routes-checkbox, mark: &places "#track_product_location > .o_setting_left_pane, #track_product_location > .o_setting_right_pane, #use_own_routes > .o_setting_left_pane, #use_own_routes > .o_setting_right_pane"}
+  - shot: {<<: *conf, id: picking-methods-cluster-locations-routes-checkbox, mark: *places}
+  - shot: {<<: *conf, id: removal-strategies-enable-location, mark: *places}
+  - shot: {<<: *conf, id: removal-strategies-enable-lots, mark: "#full_traceability > .o_setting_left_pane, #full_traceability > .o_setting_right_pane"}
+  - shot: {<<: *conf, id: removal-strategies-enable-expiration, mark: "#expiration_dates_serial_numbers > .o_setting_left_pane, #expiration_dates_serial_numbers > .o_setting_right_pane"}
+  - shot: {<<: *conf, id: removal-strategies-enable-pack, mark: "#product_packs_tracking > .o_setting_left_pane, #product_packs_tracking > .o_setting_right_pane"}
+  - shot: {<<: *conf, id: shipping-receiving-delivery-confirmation-signature-setting, mark: "#signature_delivery_orders > .o_setting_left_pane, #signature_delivery_orders > .o_setting_right_pane"}
+  - settings: {stock_move_sms_validation: true}
+  - shot: {<<: *conf, id: shipping-receiving-delivery-confirmation-sms-setting, mark: "#stock_sms > .o_setting_left_pane, #stock_sms > .o_setting_right_pane"}
+  - settings: {stock_move_sms_validation: false}
+
+  # --- Reservation -----------------------------------------------------------------------------------
+  - stock: {at: -60, name: &open {en: "Opening stock", hu: Nyitókészlet, es: "Existencias iniciales", ro: "Stoc inițial"}, lines: [[chair, 40], [drawer, 60], [shelf, 25], [desk, 5]]}
+  - shot: {id: reservation-methods-operations-type-field, record: out, open: &types stock.action_picking_type_list, mark: "%reservation_method"}
+  - shot: {id: reservation-methods-operations-type-menu, open: *types, do: [{click: ".o_menu_sections [data-menu-xmlid='stock.menu_stock_config_settings']"}, {wait: .o-dropdown--menu}], mark: ".o-dropdown--menu [data-menu-xmlid='stock.menu_pickingtype']", crop: [.o_main_navbar, .o-dropdown--menu], pad: 0}
+  - shot: {id: reservation-methods-at-confirmation-operations-type, record: out, open: *types, mark: "%reservation_method"}
+  - order: {key: s1, partner: school, at: -1, lines: [[desk, 10]], then: action_confirm}
+  - find: {key: d1, field: [s1, picking_ids]}
+  - shot: {id: reservation-methods-at-confirmation-availability-tooltip, record: s1, app: &sales sale.sale_menu_root, do: &avail [{click: "first: .o_widget_qty_at_date_widget a, .o_widget_qty_at_date_widget .fa-area-chart"}, {wait: .o_popover}], mark: .o_popover, crop: .o_action_manager}
+  - shot: {id: reservation-methods-at-confirmation-forecasted-equation, record: desk_template, open: &products stock.product_template_action_product, do: [{click: "button[name=action_product_tmpl_forecast_report]"}, {wait: ".o_stock_forecasted_page, .o_stock_forecast_page, .o_report_stock_forecasted"}], crop: .o_action_manager}
+  - shot: {id: reservation-methods-at-confirmation-delivery-order, record: d1, open: &out stock.action_picking_tree_outgoing, mark: "%move_ids_without_package th[data-name=product_uom_qty], %move_ids_without_package td[name=product_uom_qty], %move_ids_without_package th[data-name=quantity], %move_ids_without_package td[name=quantity]", crop: form}
+  - write: {key: out, values: {reservation_method: manual}}
+  - shot: {id: reservation-methods-manually-operations-type, record: out, open: *types, mark: "%reservation_method"}
+  - order: {key: s2, partner: library, at: 0, lines: [[chair, 6], [drawer, 6]], then: action_confirm}
+  - find: {key: d2, field: [s2, picking_ids]}
+  - shot: {id: reservation-methods-manually-availability-tooltip, record: s2, app: *sales, do: *avail, mark: .o_popover, crop: .o_action_manager}
+  - shot: {id: reservation-methods-manually-delivery-orders-card, open: &board stock.stock_picking_type_action, view: kanban, mark: ".o_kanban_record:has-text('@out.name') a[name=get_action_picking_tree_waiting]", crop: .o_action_manager}
+  - shot: {id: reservation-methods-manually-delivery-order-form, record: d2, open: *out, mark: ["%move_ids_without_package td[name=quantity], %move_ids_without_package th[data-name=quantity]", ".o_statusbar_status .o_arrow_button_current"], crop: form}
+  - shot: {id: reservation-methods-manually-check-availability, open: *out, view: list, domain: [[state, "=", confirmed]], do: [{click: "first: .o_data_row .o_list_record_selector input"}], mark: "button[name=action_assign]", crop: list}
+  - write: {key: out, values: {reservation_method: by_date, reservation_days_before: 3, reservation_days_before_priority: 5}}
+  - shot: {id: reservation-methods-before-scheduled-date, record: out, open: *types, mark: &days ".o_row:has(> span > %reservation_days_before)", crop: form}
+  - shot: {id: reservation-methods-before-scheduled-date-configuration, record: out, open: *types, mark: "%reservation_method"}
+  - shot: {id: reservation-methods-before-scheduled-date-days, record: out, open: *types, mark: *days, crop: form}
+  - write: {key: chair_template, values: {sale_delay: 14}}
+  - shot: {id: reservation-methods-before-scheduled-date-customer-lead-time, record: chair_template, open: *products, tab: inventory, mark: "%sale_delay", crop: form}
+  - order: {key: s3, partner: office_customer, at: 0, lines: [[chair, 12]], then: action_confirm}
+  - find: {key: d3, field: [s3, picking_ids]}
+  - shot: {id: reservation-methods-before-scheduled-date-availability-tooltip, record: s3, app: *sales, do: *avail, mark: .o_popover, crop: .o_action_manager}
+  - shot: {id: reservation-methods-before-scheduled-date-delivery-order-form, record: d3, open: *out, mark: ["%scheduled_date", "%move_ids_without_package td[name=quantity], %move_ids_without_package th[data-name=quantity]"], crop: form}
+  - write: {key: out, values: {reservation_method: at_confirm}}
+  - write: {key: chair_template, values: {sale_delay: 0}}
+  - write: {key: d2, values: {}, then: [action_assign]}
+  - write: {key: d3, values: {}, then: [action_cancel]}
+  - deliver: {record: d2, at: 0}
+  - write: {key: d1, values: {}, then: [action_cancel]}
+
+  # --- Removal strategies ----------------------------------------------------------------------------
+  - record: {key: cat, model: product.category, values: {name: {en: "Office accessories", hu: "Irodai kiegészítők", es: "Accesorios de oficina", ro: "Accesorii de birou"}, removal_strategy_id: "@xml:stock.removal_closest"}}
+  - shot: {id: removal-strategies-navigate-location-category, record: cat, open: product.product_category_action_form, mark: "%removal_strategy_id"}
+  - write: {key: cablebox_template, values: {categ_id: "@cat"}}
+  - stock: {at: -30, name: *open, lines: [[cablebox, 5, r1], [cablebox, 10, r2], [cablebox, 15, r3]]}
+  - shot: {id: removal-strategies-closest-location-on-hand-stock, open: &quants stock.dashboard_open_quants, view: list, domain: [[product_id, "=", "@cablebox"], [location_id.usage, "=", internal]], do: &open_groups [{click: ".o_group_header .o_group_name"}, {maybe: "last: .o_group_header:not(.o_group_open) .o_group_name"}, {maybe: "last: .o_group_header:not(.o_group_open) .o_group_name"}], mark: "th[data-name=location_id], td[name=location_id]"}
+  - order: {key: s4, partner: school, at: 0, lines: [[cablebox, 10]], then: action_confirm}
+  - find: {key: d4, field: [s4, picking_ids]}
+  - shot: {id: removal-strategies-closest-location-stock-move-window, record: d4, open: *out, do: &detail [{click: "first: %move_ids_without_package button.fa-list"}, {wait: ".modal %move_line_ids tr.o_data_row"}], mark: &from ".modal %move_line_ids th[data-name=quant_id], .modal %move_line_ids td[name=quant_id]", crop: modal}
+  - record: {key: glue, model: product.product, values: {name: {en: "Wood glue 1 l", hu: "Faragasztó, 1 l", es: "Cola para madera 1 l", ro: "Adeziv pentru lemn 1 l"}, type: consu, is_storable: true, tracking: lot, use_expiration_date: true, expiration_time: 365, removal_time: 30, list_price: {round: 14}, categ_id: {search: [product.category, [[id, "=", "@xml:product.product_category_all"]]]}}}
+  - record: {key: gl1, model: stock.lot, values: {name: GLUE-0101, product_id: "@glue", expiration_date: "2026-09-30 10:00:00", removal_date: "2026-08-31 10:00:00"}}
+  - record: {key: gl2, model: stock.lot, values: {name: GLUE-0102, product_id: "@glue", expiration_date: "2026-06-30 10:00:00", removal_date: "2026-05-31 10:00:00"}}
+  - record: {key: gl3, model: stock.lot, values: {name: GLUE-0103, product_id: "@glue", expiration_date: "2027-01-31 10:00:00", removal_date: "2026-12-31 10:00:00"}}
+  - stock: {at: -20, name: *open, lines: [[glue, 12, r1, gl1], [glue, 8, r1, gl2], [glue, 20, r2, gl3]]}
+  - shot: {id: removal-strategies-fefo-user-set-date, record: gl2, open: &lots stock.action_production_lot_form, tab: expiration_dates, mark: "%removal_date"}
+  - shot: {id: removal-strategies-fefo-date, open: *quants, view: list, domain: [[product_id, "=", "@glue"], [location_id.usage, "=", internal]], do: [{click: ".o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=expiration_date])"}, {key: Escape}, {click: ".o_group_header .o_group_name"}, {maybe: "last: .o_group_header:not(.o_group_open) .o_group_name"}, {maybe: "last: .o_group_header:not(.o_group_open) .o_group_name"}], mark: "th[data-name=expiration_date], td[name=expiration_date]", crop: list}
+  - find: {key: all, model: product.category, domain: [[id, "=", "@xml:product.product_category_all"]]}
+  - write: {key: all, values: {removal_strategy_id: "@xml:product_expiry.removal_fefo"}}
+  - order: {key: s5, partner: installer, at: 0, lines: [[glue, 15]], then: action_confirm}
+  - find: {key: d5, field: [s5, picking_ids]}
+  - shot: {id: removal-strategies-fefo-eggs-picking, record: d5, open: *out, do: *detail, mark: *from, crop: modal}
+  - record: {key: felt, model: product.product, values: {name: {en: "Felt pads (pack)", hu: "Filckorong (csomag)", es: "Fieltros adhesivos (paquete)", ro: "Plăcuțe din pâslă (pachet)"}, type: consu, is_storable: true, tracking: lot, list_price: {round: 6}, categ_id: "@all"}}
+  - write: {key: all, values: {removal_strategy_id: "@xml:stock.removal_fifo"}}
+  - record: {key: fl1, model: stock.lot, at: -40, values: {name: "000001", product_id: "@felt"}}
+  - stock: {at: -40, name: *open, lines: [[felt, 5, r1, fl1]]}
+  - record: {key: fl2, model: stock.lot, at: -25, values: {name: "000002", product_id: "@felt"}}
+  - stock: {at: -25, name: *open, lines: [[felt, 3, r1, fl2]]}
+  - record: {key: fl3, model: stock.lot, at: -8, values: {name: "000003", product_id: "@felt"}}
+  - stock: {at: -8, name: *open, lines: [[felt, 6, r1, fl3]]}
+  - shot: {id: removal-strategies-fifo-created-on, open: *lots, view: list, domain: [[product_id, "=", "@felt"]], context: {}, mark: "th[data-name=create_date], td[name=create_date]"}
+  - order: {key: s6, partner: library, at: 0, lines: [[felt, 6]], then: action_confirm}
+  - find: {key: d6, field: [s6, picking_ids]}
+  - shot: {id: removal-strategies-fifo-white-shirt-picking, record: d6, open: *out, do: *detail, mark: *from, crop: modal}
+  - write: {key: d6, values: {}, then: [action_cancel]}
+  - write: {key: all, values: {removal_strategy_id: "@xml:stock.removal_lifo"}}
+  - order: {key: s7, partner: library, at: 0, lines: [[felt, 6]], then: action_confirm}
+  - find: {key: d7, field: [s7, picking_ids]}
+  - shot: {id: removal-strategies-lifo-cinder-block-picking, record: d7, open: *out, do: *detail, mark: *from, crop: modal}
+  - record: {key: screws, model: product.product, values: {name: {en: "Wood screws (kg)", hu: "Facsavar (kg)", es: "Tornillos para madera (kg)", ro: "Șuruburi pentru lemn (kg)"}, type: consu, is_storable: true, list_price: {round: 9}, uom_id: "@xml:uom.product_uom_kgm", uom_po_id: "@xml:uom.product_uom_kgm", categ_id: "@all"}}
+  - record: {key: pk1, model: stock.quant.package, values: {name: PACK0000001}}
+  - record: {key: pk2, model: stock.quant.package, values: {name: PACK0000002}}
+  - record: {key: pk3, model: stock.quant.package, values: {name: PACK0000003}}
+  - record: {key: qp1, model: stock.quant, values: {product_id: "@screws", location_id: "@r1", package_id: "@pk1", inventory_quantity: 50}, then: [action_apply_inventory]}
+  - record: {key: qp2, model: stock.quant, values: {product_id: "@screws", location_id: "@r1", package_id: "@pk2", inventory_quantity: 20}, then: [action_apply_inventory]}
+  - record: {key: qp3, model: stock.quant, values: {product_id: "@screws", location_id: "@r1", package_id: "@pk3", inventory_quantity: 5}, then: [action_apply_inventory]}
+  - write: {key: all, values: {removal_strategy_id: "@xml:stock.removal_least_packages"}}
+  - shot: {id: removal-strategies-least-packages-on-hand-flour, open: *quants, view: list, domain: [[product_id, "=", "@screws"], [location_id.usage, "=", internal]], do: *open_groups, mark: "th[data-name=package_id], td[name=package_id]"}
+  - order: {key: s8, partner: installer, at: 0, lines: [[screws, 50]], then: action_confirm}
+  - find: {key: d8, field: [s8, picking_ids]}
+  - shot: {id: removal-strategies-least-packages-package, record: d8, open: *out, do: *detail, mark: *from, crop: modal}
+  - write: {key: d8, values: {}, then: [action_cancel]}
+  - write: {key: d7, values: {}, then: [action_cancel]}
+  - write: {key: all, values: {removal_strategy_id: false}}
+
+  # --- Batches ---------------------------------------------------------------------------------------
+  - order: {key: b1, partner: office_customer, at: 0, lines: [[chair, 4], [drawer, 2]], then: action_confirm}
+  - order: {key: b2, partner: school, at: 0, lines: [[drawer, 6], [shelf, 3]], then: action_confirm}
+  - order: {key: b3, partner: private, at: 0, lines: [[chair, 2], [shelf, 1]], then: action_confirm}
+  - find: {key: p1, field: [b1, picking_ids]}
+  - find: {key: p2, field: [b2, picking_ids]}
+  - find: {key: p3, field: [b3, picking_ids]}
+  - shot: {id: picking-methods-batch-prepare, open: *board, view: kanban, do: &card [{hover: ".o_kanban_record:has-text('@out.name')"}, {click: ".o_kanban_record:has-text('@out.name') .o_dropdown_kanban button"}, {wait: ".o-dropdown--menu a[name=action_batch]"}], mark: ".o-dropdown--menu a[name=action_batch]", crop: .o_action_manager}
+  - shot: {id: picking-methods-wave-list-of-operations, open: *board, view: kanban, do: *card, mark: ".o-dropdown--menu div[role=menuitem]:has(a[name=action_batch]) + div a", crop: .o_action_manager}
+  - shot: {id: picking-methods-batch-transfer-form, open: &batches stock_picking_batch.stock_picking_batch_action, view: list, do: &newbatch [{click: "first: .o_list_button_add"}, {wait: .o_form_view}], mark: ["%user_id", "%picking_type_id", "%scheduled_date"], crop: form}
+  - record: {key: ba0, model: stock.picking.batch, values: {picking_type_id: "@out"}}
+  - shot: {id: picking-methods-batch-add-transfers-window, record: ba0, open: *batches, do: [{click: "%picking_ids .o_field_x2many_list_row_add a"}, {wait: ".modal .o_data_row"}, {click: ".modal .o_data_row:nth-child(1) .o_list_record_selector input"}, {click: ".modal .o_data_row:nth-child(2) .o_list_record_selector input"}, {click: ".modal .o_data_row:nth-child(3) .o_list_record_selector input"}], crop: modal}
+  - delete: {key: ba0}
+  - shot: {id: picking-methods-batch-transfers-drop-down, open: *batches, view: list, do: [{click: ".o_menu_sections [data-menu-xmlid='stock.menu_stock_warehouse_mgmt']"}, {wait: .o-dropdown--menu}], mark: ".o-dropdown--menu [data-menu-xmlid='stock_picking_batch.stock_picking_batch_menu']", crop: [.o_main_navbar, .o-dropdown--menu], pad: 0}
+  - shot: &addto
+      id: picking-methods-batch-add-to
+      open: *out
+      view: list
+      domain: [[id, in, {raw: ["@p1", "@p2", "@p3"]}]]
+      do: &gear [{click: "thead .o_list_record_selector input"}, {click: "last: .o_cp_action_menus .dropdown-toggle"}]
+      mark: ".o-dropdown--menu .o_menu_item:has-text('@name:stock_picking_batch.stock_picking_to_batch_action_stock_picking')"
+      crop: .o_action_manager
+  - shot: {<<: *addto, id: picking-methods-cluster-select-picks}
+  - shot: &addwin {<<: *addto, id: picking-methods-batch-add-to-window, do: [*gear, {click: ".o-dropdown--menu .o_menu_item:has-text('@name:stock_picking_batch.stock_picking_to_batch_action_stock_picking')"}, {wait: ".modal %mode"}], mark: ".modal %mode", crop: modal}
+  - shot: {<<: *addwin, id: picking-methods-cluster-add-to-batch-window}
+  - write: {key: out, values: {auto_batch: true, batch_group_by_partner: true, batch_group_by_destination: true}}
+  - shot: {id: picking-methods-batch-auto-grouping, record: out, open: *types, mark: "[name=batch_contact], [name=batch_destination], [name=batch_source_location], [name=batch_dest_subloc]", crop: form}
+  - write: {key: out, values: {batch_group_by_partner: false, batch_group_by_destination: false, wave_group_by_category: true, wave_category_ids: ["@cat"]}}
+  - shot: {id: picking-methods-wave-auto-grouping, record: out, open: *types, mark: "[name=wave_category]", crop: form}
+  - write: {key: out, values: {auto_batch: false, wave_group_by_category: false}}
+  - shot: {id: picking-methods-wave-select-lines, open: stock.action_get_picking_type_operations, view: list, domain: [[picking_id, in, {raw: ["@p1", "@p2", "@p3"]}]], context: {}, do: [{click: "thead .o_list_record_selector input"}, {wait: "button[name=action_open_add_to_wave]"}], mark: "button[name=action_open_add_to_wave]", crop: .o_action_manager}
+  - record: {key: ba1, model: stock.picking.batch, values: {picking_type_id: "@out", user_id: "@xml:base.user_admin", picking_ids: ["@p1", "@p2"]}, then: [action_confirm]}
+  - shot: {id: picking-methods-batch-process-transfer, record: ba1, open: *batches, tab: page_detailed_operations, crop: form}
+  - order: {key: b4, partner: restaurant, at: 0, lines: [[desk, 8], [chair, 4]], then: action_confirm}
+  - find: {key: p4, field: [b4, picking_ids]}
+  - record: {key: ba2, model: stock.picking.batch, values: {picking_type_id: "@out", user_id: "@xml:base.user_admin", picking_ids: ["@p3", "@p4"]}, then: [action_confirm]}
+  - shot: {id: picking-methods-batch-operations-tab, record: ba2, open: *batches, tab: page_operations, mark: ".o_data_row:has-text('@desk.name')", crop: form}
+  - shot: {id: picking-methods-batch-create-backorder, record: ba2, open: *batches, do: [{click: "first: button[name=action_done]"}, {wait: ".modal button[name=process]"}], mark: ".modal button[name=process]", crop: modal}
+  - record: {key: cp1, model: stock.quant.package, values: {name: CLUSTER-PACK-1, package_use: reusable}}
+  - record: {key: cp2, model: stock.quant.package, values: {name: CLUSTER-PACK-2, package_use: reusable}}
+  - shot: {id: picking-methods-cluster-package, record: cp1, open: stock.action_package_view, mark: "%name"}
+  - find: {key: pm1, model: stock.move.line, domain: [[picking_id, "=", "@p1"]], all: true}
+  - find: {key: pm2, model: stock.move.line, domain: [[picking_id, "=", "@p2"]], all: true}
+  - write: {key: pm1, values: {result_package_id: "@cp1"}}
+  - write: {key: pm2, values: {result_package_id: "@cp2"}}
+  - shot: {id: picking-methods-cluster-batch-example, record: ba1, open: *batches, tab: page_detailed_operations, mark: "th[data-name=result_package_id], td[name=result_package_id]", crop: form}
+
+  # --- Delivery status -------------------------------------------------------------------------------
+  - deliver: {record: p1, at: 0}
+  - order: {key: k1, partner: school, at: -9, lines: [[chair, 10], [desk, 4]], then: action_confirm}
+  - find: {key: kp1, field: [k1, picking_ids]}
+  - find: {key: km1, model: stock.move, domain: [[picking_id, "=", "@kp1"], [product_id, "=", "@desk"]]}
+  - write: {key: km1, values: {quantity: 0}}
+  - deliver: {record: kp1, at: -4, backorder: true}
+  - shot: {id: delivery-status-and-dates-order-form-status, record: k1, app: *sales, tab: other_information, mark: ["%delivery_status", "%delivery_percentage", "%last_delivery_date"]}
+  - shot: {id: delivery-status-and-dates-force-full-delivery-button, record: k1, app: *sales, mark: "button[name=action_force_full_delivery]", crop: [.o_control_panel, .o_form_statusbar], pad: 0}
+  - shot: {id: delivery-status-and-dates-order-list-badges, open: sale.action_orders, app: *sales, view: list, do: [{click: ".o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=delivery_percentage])"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=last_delivery_date])"}, {key: Escape}], mark: "th[data-name=delivery_status], td[name=delivery_status], th[data-name=delivery_percentage], td[name=delivery_percentage], th[data-name=last_delivery_date], td[name=last_delivery_date]", crop: list}
+  - shot: {id: delivery-status-and-dates-search-filters, open: sale.action_orders, app: *sales, view: list, do: [{click: .o_searchview_dropdown_toggler}, {wait: .o_filter_menu}], crop: .o_action_manager}
+  - shot: {id: delivery-status-and-dates-dashboard-list, open: &dstat eyssen_sale_delivery_status.action_delivery_status_dashboard, app: *sales, view: list, crop: list}
+  - shot: {id: delivery-status-and-dates-dashboard-pivot, open: *dstat, app: *sales, view: pivot, do: [{wait: ".o_pivot table"}], crop: .o_action_manager}
+  - write: {key: k1, values: {}, then: [action_force_full_delivery]}
+  - shot: {id: delivery-status-and-dates-reset-button, record: k1, app: *sales, mark: "button[name=action_reset_delivery_status]", crop: .o_action_manager}
+
+  # --- Confirmation and delivery notes ---------------------------------------------------------------
+  - shot: {id: shipping-receiving-delivery-confirmation-sign-button, record: p2, open: *out, do: [{click: "first: .o_widget_signature button"}, {wait: ".modal .o_web_sign_signature, .modal canvas"}], crop: .modal}
+  - write: {key: cat, values: {deliveryslip_note: {en: "<p>Keep dry and unpack only at room temperature.</p>", hu: "<p>Szárazon tartandó, csak szobahőmérsékleten bontsa ki.</p>", es: "<p>Mantener seco y desembalar solo a temperatura ambiente.</p>", ro: "<p>A se păstra uscat; despachetați numai la temperatura camerei.</p>"}}}
+  - shot: {id: delivery-slips-product-category-note, record: cat, open: product.product_category_action_form, mark: "%deliveryslip_note", crop: form}
+  - write: {key: d4, values: {partner_document_id: SZ-2026-118, vehicle: {en: "8ABC123", hu: "AAAB-123", es: "1234 BCD", ro: "CJ 12 ABC"}, ekaer: E260310ABCDEF12, partner_followup_id: "@installer"}}
+  - shot: {id: delivery-slips-picking-form-fields, record: d4, open: *out, mark: ["%partner_followup_id", "%vehicle", "%ekaer"]}
+  - shot: {id: delivery-slips-priced-picking-form, record: d4, open: *out, mark: "th[data-name=price_unit], td[name=price_unit], th[data-name=price_subtotal_demand], td[name=price_subtotal_demand], th[data-name=price_subtotal_completed], td[name=price_subtotal_completed], %amount_demand_untaxed, %amount_completed_untaxed", crop: form}
+  - paper: {id: delivery-slips-report-pdf, report: stock.action_report_delivery, record: d4, pages: [1]}
+
+  # --- Dangerous goods -------------------------------------------------------------------------------
+  - write: {key: "@xml:base.user_admin", sudo: true, values: {groups_id: {raw: [[4, "@xml:l10n_eu_product_adr.group_adr_goods_admin"]]}}}
+  - find: {key: adr, model: adr.goods, domain: [[un_number, "=", "1263"]]}
+  - shot: {id: shipping-receiving-dangerous-goods-catalog, record: adr, open: l10n_eu_product_adr.adr_goods_action}
+  - record: {key: varnish, model: product.product, values: {name: {en: "Clear varnish 5 l", hu: "Színtelen lakk, 5 l", es: "Barniz incoloro 5 l", ro: "Lac incolor 5 l"}, type: consu, is_storable: true, weight: 5, list_price: {round: 60}, is_dangerous: true, adr_goods_id: "@adr"}}
+  - find: {key: varnish_template, field: [varnish, product_tmpl_id]}
+  - shot: {id: shipping-receiving-dangerous-goods-product-tab, record: varnish_template, open: *products, tab: adr, mark: "%adr_goods_id", crop: form}
+  - stock: {at: -10, name: *open, lines: [[varnish, 30]]}
+  - order: {key: v1, partner: installer, at: 0, lines: [[varnish, 12]], then: action_confirm}
+  - find: {key: vp, field: [v1, picking_ids]}
+  - shot: {id: shipping-receiving-dangerous-goods-picking-points, record: vp, open: *out, tab: extra, mark: "%adr_points", crop: form}

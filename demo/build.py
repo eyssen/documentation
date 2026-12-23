@@ -20,6 +20,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import traceback
 import uuid
 import zoneinfo
 from pathlib import Path
@@ -880,10 +881,11 @@ class Story:
                         try:
                             getattr(self, f'step_{kind}')(arg)
                         except Exception as e:  # noqa: BLE001  report it and go on with the rest
+                            where = traceback.extract_tb(e.__traceback__)[-1]
                             cr.rollback()
                             self.env.invalidate_all()
                             name = isinstance(arg, dict) and (arg.get('id') or arg.get('key')) or kind
-                            self.result[f'{kind} {name}'] = f'FAILED {type(e).__name__}: {str(e)[:300]}'
+                            self.result[f'{kind} {name}'] = f'FAILED {type(e).__name__}: {str(e)[:300]} ({where.filename.split("/addons/")[-1]}:{where.lineno})'
                     cr.commit()
                 if self.browser:
                     self.browser.close()

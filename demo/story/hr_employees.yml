@@ -1,0 +1,186 @@
+# Employees: new employees, departments, skills, contracts, working schedules, plans, equipment, badges.
+base: hr
+app: hr.menu_hr_root
+modules: &modules [contacts, hr, hr_org_chart, hr_skills, hr_skills_survey, hr_contract, hr_gamification, hr_maintenance, hr_homeworking, hr_employee_extra, hr_attendance, hr_holidays]
+
+steps:
+  # --- Departments, positions and people -------------------------------------------------------------
+  - record: {key: ops, model: hr.department, values: {name: {en: Operations, hu: Üzemeltetés, es: Operaciones, ro: Operațiuni}, color: 4}}
+  - record: {key: store, model: hr.department, values: {name: &store {en: Warehouse, hu: Raktár, es: Almacén, ro: Depozit}, parent_id: "@ops", color: 2}}
+  - record: {key: production, model: hr.department, values: {name: {en: Production, hu: Gyártás, es: Producción, ro: Producție}, parent_id: "@ops", color: 10}}
+  - find: {key: admin_department, model: hr.department, domain: [[id, "=", "@xml:hr.dep_administration"]]}
+  - record: {key: j1, model: hr.job, values: {name: {en: Operations Manager, hu: Üzemeltetési vezető, es: Director de operaciones, ro: Director de operațiuni}, department_id: "@ops"}}
+  - record: {key: j2, model: hr.job, values: {name: &coordinator {en: Warehouse Coordinator, hu: Raktári koordinátor, es: Coordinadora de almacén, ro: Coordonator depozit}, department_id: "@store"}}
+  - record: {key: j3, model: hr.job, values: {name: {en: Warehouse Worker, hu: Raktáros, es: Operario de almacén, ro: Lucrător depozit}, department_id: "@store"}}
+  - record: {key: j4, model: hr.job, values: {name: {en: Joiner, hu: Asztalos, es: Carpintero, ro: Tâmplar}, department_id: "@production"}}
+  - find: {key: me, model: hr.employee, domain: [[user_id, "!=", false]]}
+  - record: {key: boss, model: hr.employee, values: {name: {en: Robert Hayes, hu: Németh Gábor, es: Carlos Navarro Ruiz, ro: Andrei Dumitru}, department_id: "@ops", job_id: "@j1", work_email: operations@eyssen.example}}
+  - write: {key: me, values: {department_id: "@store", job_id: "@j2", job_title: *coordinator, parent_id: "@boss", coach_id: "@boss", work_email: warehouse@eyssen.example, work_phone: {en: "+1 512-555-0114", hu: "+36 62 000 014", es: "+34 960 00 00 14", ro: "+40 264 000 014"}, barcode: "0411000000014", pin: "1234"}}
+  - record: {key: e1, model: hr.employee, values: {name: {en: Laura Bennett, hu: Szabó Eszter, es: Marta Serrano Gil, ro: Ioana Stan}, department_id: "@store", job_id: "@j3", parent_id: "@me", coach_id: "@me", work_email: store1@eyssen.example}}
+  - record: {key: e2, model: hr.employee, values: {name: {en: Michael Torres, hu: Kiss Péter, es: Diego Molina Vega, ro: Radu Marin}, department_id: "@store", job_id: "@j3", parent_id: "@me", coach_id: "@me", work_email: store2@eyssen.example}}
+  - record: {key: e3, model: hr.employee, values: {name: {en: Grace Miller, hu: Varga Júlia, es: Elena Castro León, ro: Elena Munteanu}, department_id: "@store", job_id: "@j3", parent_id: "@me", coach_id: "@me", work_email: store3@eyssen.example}}
+  - record: {key: e4, model: hr.employee, values: {name: {en: Kevin Brooks, hu: Balogh Tamás, es: Pablo Ortega Sanz, ro: Vlad Georgescu}, department_id: "@production", job_id: "@j4", parent_id: "@boss", coach_id: "@boss", work_email: production@eyssen.example}}
+  - write: {key: store, values: {manager_id: "@me"}}
+  - write: {key: ops, values: {manager_id: "@boss"}}
+  - write: {key: production, values: {manager_id: "@boss"}}
+
+  - shot: {id: hr-employees-new-employee-form, record: me, open: &people hr.open_view_employee_list_my, mark: ".o_employee_form .oe_title, %department_id, %job_id, %parent_id"}
+  - write: {key: me, values: {job_title: {en: "Warehouse coordinator, night shift", hu: "Raktári koordinátor, éjszakai műszak", es: "Coordinadora de almacén, turno de noche", ro: "Coordonator depozit, schimbul de noapte"}}}
+  - shot: {id: hr-employees-job-position-vs-title, record: me, open: *people, mark: ["%job_title", "%job_id"], crop: form}
+  - write: {key: me, values: {job_title: *coordinator}}
+
+  # --- Skills and resume -----------------------------------------------------------------------------
+  - find: {key: lang, model: hr.skill.type, domain: [[id, "=", "@xml:hr_skills.hr_skill_type_lang"]]}
+  - write: {key: lang, values: {color: 3, skill_ids: {replace: [{name: &english {en: Spanish, hu: Angol, es: Inglés, ro: Engleză}}, {name: {en: French, hu: Német, es: Francés, ro: Germană}}]}, skill_level_ids: {replace: [{name: {en: Basic, hu: Alapfok, es: Básico, ro: De bază}, level_progress: 25}, {name: {en: Intermediate, hu: Középfok, es: Intermedio, ro: Mediu}, level_progress: 50, default_level: true}, {name: {en: Advanced, hu: Felsőfok, es: Avanzado, ro: Avansat}, level_progress: 75}, {name: &fluent {en: Fluent, hu: Folyékony, es: Fluido, ro: Fluent}, level_progress: 100}]}}}
+  - shot: {id: hr-employees-skill-type-form, record: lang, open: hr_skills.hr_skill_type_action, mark: "%skill_level_ids"}
+  - shot:
+      id: hr-employees-resume-line
+      record: me
+      open: *people
+      tab: skills_resume
+      do: [{click: "%resume_line_ids button, .o_field_resume_one2many button"}, {fill: [".modal %name input", *coordinator]}, {click: ".modal %line_type_id input"}, {click: "first: .o-autocomplete--dropdown-item"}, {fill: [".modal %description textarea, .modal %description .odoo-editor-editable", {en: Goods in and goods out for two sites., hu: Bevételezés és kiadás két telephelyen., es: Entradas y salidas de dos centros., ro: Recepție și livrare pentru două locații.}]}]
+      mark: ".modal %line_type_id, .modal %date_start"
+      crop: modal
+  - shot:
+      id: hr-employees-select-skill
+      record: me
+      open: *people
+      tab: skills_resume
+      do: [{click: "first: %employee_skill_ids button, .o_field_skills_one2many button"}, {click: ".modal %skill_type_id .o_radio_item:last-child input, .modal %skill_type_id input"}, {click: ".modal %skill_id input"}, {click: "first: .o-autocomplete--dropdown-item"}, {click: ".modal %skill_level_id input"}, {click: ".o-autocomplete--dropdown-item:nth-child(4)"}]
+      mark: ".modal %skill_level_id, .modal %level_progress"
+      crop: modal
+
+  # --- Places, bank account, dependants --------------------------------------------------------------
+  - find: {key: site, model: res.partner, domain: [[id, "=", "@xml:base.main_partner"]]}
+  - record: {key: loc, model: hr.work.location, values: {name: {en: Second warehouse, hu: Második raktár, es: Segundo almacén, ro: Al doilea depozit}, address_id: "@site", location_type: office, location_number: "2"}}
+  - shot: {id: hr-employees-work-location-form, record: loc, open: hr.hr_work_location_action, mark: "%address_id"}
+  - shot:
+      id: hr-employees-bank-account
+      record: me
+      open: *people
+      tab: personal_information
+      do: [{fill: ["%bank_account_id input", "0000 1111 2222 3333"]}, {click: "last: .o-autocomplete--dropdown-item"}, {wait: ".modal %acc_number"}]
+      mark: ".modal %acc_number"
+      crop: modal
+  - record: {key: dep1, model: hr.employee.dependent, values: {employee_id: "@me", name: {en: Lily Carter, hu: Kovács Lili, es: Sara Vidal Martín, ro: Daria Popescu}, relationship: child, birthday: "2015-05-14", is_dependent: true}}
+  - record: {key: dep2, model: hr.employee.dependent, values: {employee_id: "@me", name: {en: Noah Carter, hu: Kovács Bence, es: Hugo Vidal Martín, ro: Luca Popescu}, relationship: child, birthday: "2018-09-02", is_dependent: true}}
+  - record: {key: em1, model: hr.employee.emergency.contact, values: {employee_id: "@me", name: {en: James Carter, hu: Kovács Dávid, es: Álvaro Vidal Soto, ro: Mihai Popescu}, phone: {en: "+1 512-555-0131", hu: "+36 62 000 031", es: "+34 960 00 00 31", ro: "+40 264 000 031"}}}
+  - record: {key: em2, model: hr.employee.emergency.contact, values: {employee_id: "@me", name: {en: Helen Carter, hu: Kovács Mária, es: Rosa Gil Prieto, ro: Maria Popescu}, phone: {en: "+1 512-555-0132", hu: "+36 62 000 032", es: "+34 960 00 00 32", ro: "+40 264 000 032"}}}
+  - shot: {id: hr-employees-dependants-emergency, record: me, open: *people, tab: dependants_emergency, mark: ["%dependent_ids th[data-name=is_dependent], %dependent_ids td[name=is_dependent]", "%emergency_contact_ids tr.o_data_row:first-child"], crop: tab}
+
+  # --- Departments -----------------------------------------------------------------------------------
+  - shot: {id: hr-employees-department-form, record: store, open: &departments hr.hr_department_kanban_action, mark: "%manager_id, %parent_id"}
+  - shot: {id: hr-employees-departments-kanban, open: *departments, view: kanban, mark: "first: .o_kanban_record:not(.o_kanban_ghost) button[name=act_employee_from_department], .o_kanban_record:not(.o_kanban_ghost) .btn-primary", crop: .o_action_manager}
+  - shot: {id: hr-employees-departments-list, open: *departments, view: list, mark: ".o_cp_switch_buttons .o_list", crop: list}
+  - shot: {id: hr-employees-departments-hierarchy, open: *departments, view: hierarchy, crop: .o_action_manager}
+
+  # --- Equipment -------------------------------------------------------------------------------------
+  - record: {key: c1, model: maintenance.equipment.category, values: {name: {en: Laptops, hu: Laptopok, es: Portátiles, ro: Laptopuri}}}
+  - record: {key: c2, model: maintenance.equipment.category, values: {name: {en: Phones, hu: Telefonok, es: Teléfonos, ro: Telefoane}}}
+  - record: {key: c3, model: maintenance.equipment.category, values: {name: {en: Monitors, hu: Monitorok, es: Monitores, ro: Monitoare}}}
+  - record: {key: q1, model: maintenance.equipment, values: {name: &laptop {en: 14-inch laptop, hu: 14 colos laptop, es: Portátil de 14 pulgadas, ro: Laptop de 14 inci}, category_id: "@c1", equipment_assign_to: employee, employee_id: "@me", assign_date: "2026-01-12"}}
+  - record: {key: q2, model: maintenance.equipment, values: {name: {en: Mobile phone, hu: Mobiltelefon, es: Teléfono móvil, ro: Telefon mobil}, category_id: "@c2", equipment_assign_to: employee, employee_id: "@me", serial_no: SN-000214}}
+  - record: {key: q3, model: maintenance.equipment, values: {name: *laptop, category_id: "@c1", equipment_assign_to: employee, employee_id: "@boss", serial_no: SN-000108}}
+  - record: {key: q4, model: maintenance.equipment, values: {name: {en: Rugged phone, hu: Ütésálló telefon, es: Teléfono resistente, ro: Telefon rezistent}, category_id: "@c2", equipment_assign_to: employee, employee_id: "@e1", serial_no: SN-000215}}
+  - record: {key: q5, model: maintenance.equipment, values: {name: {en: 27-inch monitor, hu: 27 colos monitor, es: Monitor de 27 pulgadas, ro: Monitor de 27 inci}, category_id: "@c3", equipment_assign_to: employee, employee_id: "@boss", serial_no: SN-000301}}
+  - shot: {id: hr-employees-equipment-employee, record: me, open: *people, do: [{click: "button[name='@xml:maintenance.hr_equipment_action']"}, {wait: .o_kanban_view}], mark: ".o_kanban_record:not(.o_kanban_ghost)", crop: .o_action_manager}
+  - shot: {id: hr-employees-equipment-all, open: maintenance.hr_equipment_action, app: &fix maintenance.menu_maintenance_title, view: kanban, context: {group_by: category_id}, mark: "first: .o_kanban_record:not(.o_kanban_ghost) %employee_id", crop: .o_action_manager}
+  - shot: {id: hr-employees-equipment-form, record: q1, open: maintenance.hr_equipment_action, app: *fix, do: [{click: "first: .o_notebook a.nav-link[name=product_information], .o_notebook .nav-item:nth-child(2) a"}], mark: ["%employee_id", "%serial_no"], crop: form}
+
+  # --- Plans -----------------------------------------------------------------------------------------
+  - find: {key: onboarding, model: mail.activity.plan, domain: [[id, "=", "@xml:hr.onboarding_plan"]]}
+  - find: {key: offboarding, model: mail.activity.plan, domain: [[id, "=", "@xml:hr.offboarding_plan"]]}
+  - write: {key: "@xml:hr.onboarding_plan", model: mail.activity.plan, values: {name: {en: Onboarding, hu: Beléptetés, es: Incorporación, ro: Integrare}}}
+  - write: {key: "@xml:hr.onboarding_setup_it_materials", model: mail.activity.plan.template, values: {summary: {en: Set up IT materials, hu: Számítógép előkészítése, es: Preparar los equipos informáticos, ro: Pregătirea echipamentului IT}}}
+  - write: {key: "@xml:hr.onboarding_plan_training", model: mail.activity.plan.template, values: {summary: {en: Plan training, hu: Betanítás megtervezése, es: Planificar la formación, ro: Planificarea instruirii}}}
+  - write: {key: "@xml:hr.onboarding_training", model: mail.activity.plan.template, values: {summary: {en: Training, hu: Betanítás, es: Formación, ro: Instruire}}}
+  - write: {key: "@xml:hr.offboarding_plan", model: mail.activity.plan, values: {name: {en: Offboarding, hu: Kiléptetés, es: Salida, ro: Plecare}}}
+  - write: {key: "@xml:hr.offboarding_setup_compute_out_delais", model: mail.activity.plan.template, values: {summary: {en: Organize knowledge transfer inside the team, hu: Tudásátadás megszervezése a csapaton belül, es: Organizar el traspaso de conocimientos en el equipo, ro: Organizarea transferului de cunoștințe în echipă}}}
+  - write: {key: "@xml:hr.offboarding_take_back_hr_materials", model: mail.activity.plan.template, values: {summary: {en: Take back HR materials, hu: Munkahelyi eszközök visszavétele, es: Recoger el material de la empresa, ro: Recuperarea materialelor companiei}}}
+  - shot: {id: hr-employees-onboarding-plan, record: onboarding, open: &plans hr.mail_activity_plan_action, mark: "%template_ids", crop: form}
+  - shot: {id: hr-employees-offboarding-plan, record: offboarding, open: *plans, mark: "%template_ids", crop: form}
+  - record:
+      key: on2
+      model: mail.activity.plan
+      values:
+        name: {en: Warehouse onboarding, hu: Raktári beléptetés, es: Incorporación al almacén, ro: Integrare în depozit}
+        res_model: hr.employee
+        department_id: "@store"
+        template_ids:
+          - {activity_type_id: "@xml:mail.mail_activity_data_todo", summary: {en: Prepare laptop, hu: Laptop előkészítése, es: Preparar el portátil, ro: Pregătirea laptopului}, responsible_type: other, responsible_id: "@xml:base.user_admin", delay_count: 1, delay_unit: days, delay_from: before_plan_date}
+          - {activity_type_id: "@xml:mail.mail_activity_data_todo", summary: {en: Hand over work clothes, hu: Munkaruha átadása, es: Entregar la ropa de trabajo, ro: Predarea echipamentului de lucru}, responsible_type: manager, delay_count: 0, delay_unit: days, delay_from: after_plan_date}
+          - {activity_type_id: "@xml:mail.mail_activity_data_todo", summary: {en: Safety training, hu: Munkavédelmi oktatás, es: Formación en seguridad, ro: Instructaj de protecția muncii}, responsible_type: manager, delay_count: 1, delay_unit: days, delay_from: after_plan_date}
+          - {activity_type_id: "@xml:mail.mail_activity_data_meeting", summary: {en: First feedback talk, hu: Első értékelő beszélgetés, es: Primera charla de seguimiento, ro: Prima discuție de evaluare}, responsible_type: coach, delay_count: 2, delay_unit: weeks, delay_from: after_plan_date}
+  - shot: {id: hr-employees-onboarding-plan-custom, record: on2, open: *plans, mark: ["%department_id", "%template_ids"], crop: form}
+  - shot:
+      id: hr-employees-onboarding-step
+      record: on2
+      open: *plans
+      do: [{click: "%template_ids tr.o_data_row:first-child td[name=summary]"}]
+      mark: ".modal %responsible_type, .modal %responsible_id, .modal %delay_count, .modal %delay_unit, .modal %delay_from"
+      crop: modal
+  - record:
+      key: off2
+      model: mail.activity.plan
+      values:
+        name: {en: Warehouse offboarding, hu: Raktári kiléptetés, es: Baja del almacén, ro: Plecare din depozit}
+        res_model: hr.employee
+        department_id: "@store"
+        template_ids:
+          - {activity_type_id: "@xml:mail.mail_activity_data_todo", summary: {en: Take back access card, hu: Belépőkártya visszavétele, es: Recoger la tarjeta de acceso, ro: Recuperarea cartelei de acces}, responsible_type: manager, delay_count: 0, delay_unit: days, delay_from: after_plan_date}
+          - {activity_type_id: "@xml:mail.mail_activity_data_todo", summary: {en: Take back equipment, hu: Eszközök visszavétele, es: Recoger los equipos, ro: Recuperarea echipamentelor}, responsible_type: manager, delay_count: 0, delay_unit: days, delay_from: after_plan_date}
+          - {activity_type_id: "@xml:mail.mail_activity_data_meeting", summary: {en: Exit interview, hu: Kilépő beszélgetés, es: Entrevista de salida, ro: Interviu de plecare}, responsible_type: coach, delay_count: 3, delay_unit: days, delay_from: before_plan_date}
+  - shot: {id: hr-employees-offboarding-plan-custom, record: off2, open: *plans, mark: ["%department_id", "%template_ids"], crop: form}
+  - shot: {id: hr-employees-launch-plan-button, record: me, open: *people, mark: "button[name='@xml:hr.plan_wizard_action']", crop: form}
+  - activity: {record: me, type: mail.mail_activity_data_todo, due: -1, summary: {en: Prepare laptop, hu: Laptop előkészítése, es: Preparar el portátil, ro: Pregătirea laptopului}}
+  - activity: {record: me, type: mail.mail_activity_data_todo, due: 0, summary: {en: Hand over work clothes, hu: Munkaruha átadása, es: Entregar la ropa de trabajo, ro: Predarea echipamentului de lucru}}
+  - activity: {record: me, type: mail.mail_activity_data_todo, due: 1, summary: {en: Safety training, hu: Munkavédelmi oktatás, es: Formación en seguridad, ro: Instructaj de protecția muncii}}
+  - activity: {record: me, type: mail.mail_activity_data_meeting, due: 14, summary: {en: First feedback talk, hu: Első értékelő beszélgetés, es: Primera charla de seguimiento, ro: Prima discuție de evaluare}}
+  - shot: {id: hr-employees-onboarding-activities, record: me, open: *people, mark: ".o-mail-ActivityList", crop: .o-mail-Chatter}
+  - record: {key: leaving, model: hr.employee, values: {name: {en: Oliver Grant, hu: Farkas Zoltán, es: Raúl Herrera Mora, ro: Sorin Ilie}, department_id: "@store", job_id: "@j3", parent_id: "@me"}}
+  - record: {key: bye, model: hr.departure.wizard, values: {employee_id: "@leaving", departure_reason_id: "@xml:hr.departure_resigned", departure_date: "2026-06-30", departure_description: {en: Moves to another city., hu: Másik városba költözik., es: Se traslada a otra ciudad., ro: Se mută în alt oraș.}}}
+  - shot: {id: hr-employees-departure-form, record: bye, open: hr.hr_departure_wizard_action, ready: ".modal .o_form_view", mark: ".modal %departure_reason_id, .modal %departure_date", crop: modal}
+
+  # --- Presence, organization chart ------------------------------------------------------------------
+  - write: {key: me, values: {work_location_id: "@xml:hr.home_work_office"}}
+  - write: {key: boss, values: {tuesday_location_id: "@xml:hr.home_work_location", work_location_id: "@xml:hr.home_work_location"}}
+  - write: {key: me, values: {tuesday_location_id: "@xml:hr.home_work_office"}}
+  - shot: {id: hr-employees-presence-cards, open: *people, view: kanban, mark: "first: %hr_icon_display"}
+  - shot: {id: hr-employees-org-chart, record: me, open: *people, tab: public, mark: ".o_org_chart_entry_self", crop: form}
+
+  # --- Badges ----------------------------------------------------------------------------------------
+  - find: {key: good, model: gamification.badge, domain: [[id, "=", "@xml:gamification.badge_good_job"]]}
+  - record: {key: g1, model: gamification.badge.user, values: {badge_id: "@good", user_id: "@xml:base.user_admin", employee_id: "@me", create_date: "2026-03-02 09:00:00"}}
+  - record: {key: g2, model: gamification.badge.user, values: {badge_id: "@xml:gamification.badge_problem_solver", user_id: "@xml:base.user_admin", employee_id: "@me", create_date: "2026-02-12 09:00:00"}}
+  - shot: {id: hr-employees-badges-list, open: gamification.badge_list_action, view: kanban}
+  - shot:
+      id: hr-employees-grant-badge
+      open: gamification.badge_list_action
+      view: kanban
+      do: [{click: "first: .o_kanban_record:not(.o_kanban_ghost) a.btn, .o_kanban_record:not(.o_kanban_ghost) button"}, {wait: ".modal %comment"}, {click: ".modal %employee_id input, .modal %user_id input"}, {click: "first: .o-autocomplete--dropdown-item"}, {fill: [".modal %comment textarea", {en: Excellent work on the year-end stock count., hu: Kiváló munka az év végi leltárnál., es: Excelente trabajo en el inventario de fin de año., ro: Muncă excelentă la inventarul de la sfârșitul anului.}]}]
+      mark: ".modal %employee_id, .modal %user_id, .modal %comment"
+      crop: modal
+
+  # --- Certifications --------------------------------------------------------------------------------
+  - find: {key: cert, model: hr.resume.line.type, domain: [[id, "=", "@xml:hr_skills_survey.resume_type_certification"]]}
+  - record: {key: k1, model: hr.resume.line, values: {employee_id: "@me", name: {en: Information security awareness, hu: Információbiztonsági tudatosság, es: Concienciación en seguridad de la información, ro: Conștientizare privind securitatea informației}, line_type_id: "@cert", display_type: certification, date_start: "2026-01-01", date_end: "2028-01-01"}}
+  - record: {key: k2, model: hr.resume.line, values: {employee_id: "@e1", name: &forklift {en: Forklift operator, hu: Targoncavezető, es: Operador de carretilla, ro: Operator stivuitor}, line_type_id: "@cert", display_type: certification, date_start: "2024-04-20", date_end: "2026-04-20"}}
+  - record: {key: k3, model: hr.resume.line, values: {employee_id: "@e2", name: *forklift, line_type_id: "@cert", display_type: certification, date_start: "2025-06-01", date_end: "2027-06-01"}}
+  - record: {key: k4, model: hr.resume.line, values: {employee_id: "@e4", name: {en: First aid, hu: Elsősegélynyújtás, es: Primeros auxilios, ro: Prim ajutor}, line_type_id: "@cert", display_type: certification, date_start: "2024-02-01", date_end: "2026-02-01"}}
+  - shot: {id: hr-employees-certifications-list, open: &certs hr_skills_survey.hr_employee_certification_report_action, view: list, context: {group_by: []}, mark: "th[data-name=date_start], th[data-name=date_end], td[name=date_start], td[name=date_end]"}
+  - shot: {id: hr-employees-certifications-by-status, open: *certs, view: list, context: {group_by: [expiration_status]}, mark: ".o_group_header", crop: list}
+  - shot: {id: hr-employees-certification-form, record: k1, open: *certs, mark: "%date_start", crop: form}
+
+  # --- Contracts -------------------------------------------------------------------------------------
+  - find: {key: week, model: resource.calendar, domain: []}
+  - record: {key: t1, model: hr.contract, values: {name: {en: Emma Carter Contract, hu: Kovács Anita szerződése, es: Contrato de Lucía Martín Gil, ro: Contract Ana Popescu}, employee_id: "@me", date_start: "2026-03-01", date_end: "2027-02-28", department_id: "@store", job_id: "@j2", contract_type_id: "@xml:hr.contract_type_full_time", wage: {round: 4200}}}
+  - record: {key: t2, model: hr.contract, values: {name: {en: Robert Hayes Contract, hu: Németh Gábor szerződése, es: Contrato de Carlos Navarro Ruiz, ro: Contract Andrei Dumitru}, employee_id: "@boss", date_start: "2024-01-01", department_id: "@ops", job_id: "@j1", contract_type_id: "@xml:hr.contract_type_permanent", wage: {round: 6000}, state: open}}
+  - record: {key: t3, model: hr.contract, values: {name: {en: Laura Bennett Contract, hu: Szabó Eszter szerződése, es: Contrato de Marta Serrano Gil, ro: Contract Ioana Stan}, employee_id: "@e1", date_start: "2025-03-01", department_id: "@store", job_id: "@j3", contract_type_id: "@xml:hr.contract_type_full_time", wage: {round: 3000}, state: open}}
+  - record: {key: t4, model: hr.contract, values: {name: {en: Grace Miller Contract, hu: Varga Júlia szerződése, es: Contrato de Elena Castro León, ro: Contract Elena Munteanu}, employee_id: "@e3", date_start: "2025-01-01", date_end: "2025-12-31", department_id: "@store", job_id: "@j3", contract_type_id: "@xml:hr.contract_type_temporary", wage: {round: 2900}, state: close}}
+  - shot: {id: hr-contracts-dashboard, open: &contracts hr_contract.action_hr_contract, view: list, context: {group_by: [state]}, do: [{click: "first: .o_group_header:not(.o_group_open)"}, {click: "first: .o_group_header:not(.o_group_open)"}, {click: "first: .o_group_header:not(.o_group_open)"}], mark: ".o_group_header"}
+  - shot: {id: hr-contracts-new-contract, record: t1, open: *contracts, mark: "%employee_id, %date_start, %date_end, %department_id, %job_id, %contract_type_id, %structure_type_id", crop: form}
+
+  # --- Working schedules -----------------------------------------------------------------------------
+  - record: {key: part, model: resource.calendar, values: {name: {en: 20 hours/part time, hu: 20 óra/részmunkaidő, es: 20 horas/media jornada, ro: 20 ore/timp parțial}, full_time_required_hours: 40, attendance_ids: [{name: {en: Monday Morning, hu: Hétfő délelőtt, es: Lunes por la mañana, ro: Luni dimineața}, dayofweek: "0", hour_from: 8, hour_to: 12, day_period: morning}, {name: {en: Tuesday Morning, hu: Kedd délelőtt, es: Martes por la mañana, ro: Marți dimineața}, dayofweek: "1", hour_from: 8, hour_to: 12, day_period: morning}, {name: {en: Wednesday Morning, hu: Szerda délelőtt, es: Miércoles por la mañana, ro: Miercuri dimineața}, dayofweek: "2", hour_from: 8, hour_to: 12, day_period: morning}, {name: {en: Thursday Morning, hu: Csütörtök délelőtt, es: Jueves por la mañana, ro: Joi dimineața}, dayofweek: "3", hour_from: 8, hour_to: 12, day_period: morning}, {name: {en: Friday Morning, hu: Péntek délelőtt, es: Viernes por la mañana, ro: Vineri dimineața}, dayofweek: "4", hour_from: 8, hour_to: 12, day_period: morning}]}}
+  - shot: {id: hr-working-schedules-list, open: &hours resource.action_resource_calendar_form, mark: "th[data-name=name], td[name=name], th[data-name=company_id], td[name=company_id]"}
+  - shot: {id: hr-working-schedules-form, record: part, open: *hours, mark: "%attendance_ids tr.o_data_row", crop: form}

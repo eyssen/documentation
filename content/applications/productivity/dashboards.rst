@@ -24,7 +24,9 @@ Depending on their :ref:`access rights <dashboards/access-and-sharing>`, users c
   who do not have the appropriate access rights, or with external users;
 - centralize frequently consulted views on a personal :doc:`dashboards/my_dashboard` page;
 - build fully configurable dashboards with charts, |KPIs|, tables, and shortcuts using the
-  :doc:`dashboards/custom_dashboards`.
+  :doc:`dashboards/custom_dashboards`;
+- create and edit dashboards as :doc:`workbooks <spreadsheets/dashboards>`, if the app for it is
+  installed.
 
 .. |KPIs| replace:: :abbr:`KPIs (Key Performance Indicators)`
 
@@ -70,8 +72,10 @@ allow users to tailor the view to their needs.
       :notes: English UI, light theme, 1440px width.
 
 .. note::
-   Standard dashboards are read-only. Their underlying spreadsheets cannot be edited in this
-   database; to build your own dashboards, use the :doc:`dashboards/custom_dashboards`.
+   Standard dashboards are read-only by default. If the *Spreadsheet · Workbook Dashboards* app is
+   installed, dashboard administrators can edit them, copy them, and create dashboards from their own
+   spreadsheets: see :doc:`spreadsheets/dashboards`. Otherwise, build your own dashboards with the
+   :doc:`dashboards/custom_dashboards`.
 
 .. _dashboards/use-dashboards/interact:
 

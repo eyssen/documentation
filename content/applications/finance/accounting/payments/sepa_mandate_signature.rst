@@ -4,8 +4,8 @@ Sign SEPA direct debit mandates
 
 A SEPA direct debit can only be collected with a :ref:`mandate <accounting/payment-orders/mandates>`
 signed by the customer. Instead of printing the form, waiting for the scan and typing the mandate,
-you can let the customer sign it online with eYssen Sign: the customer enters the account to debit,
-confirms with a one-time code and signs on screen. The mandate is then created as **valid**, ready
+you can let the customer sign it online with eYssen Sign: the customer confirms with a one-time code,
+enters the account to debit and signs on screen. The mandate is then created as **valid**, ready
 for the next :ref:`debit order <accounting/payment-orders/debit>`, with the signed document and the
 evidence of the signature attached.
 
@@ -66,11 +66,11 @@ What the customer does
 
 The customer receives an email with a link to the mandate and:
 
+#. enters the six-digit code received by email and/or SMS. The document opens only after this step.
+   The code is valid for 10 minutes and the signer has three attempts;
 #. fills in their name, address, postal code, city, country, the :guilabel:`Account number (IBAN)`,
    the BIC (optional), the place and the date. The IBAN is checked before the signature: an invalid
    number is refused with the message *The IBAN ... is not valid. Please check it.*;
-#. enters the six-digit code received by email and/or SMS. The code is valid for 10 minutes and the
-   signer has three attempts;
 #. signs on screen.
 
 Customers with a portal account can also sign without waiting for an email: on their portal home

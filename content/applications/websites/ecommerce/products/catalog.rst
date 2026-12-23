@@ -249,6 +249,9 @@ or Inventory configuration:
   card in the shop, with the image and the price (including the extra price of the attribute
   value) of that variant. The card opens the product page with that variant selected, and the
   :guilabel:`Add to Cart` button adds that variant.
+- :guilabel:`Filter shop by variant stock`: a selected value only finds the products that have a
+  variant with that value in stock. Requires the *Website Sale Advanced Stock* app; see
+  :ref:`inventory/warehouses_storage/shop-filter-variant-stock`.
 - :guilabel:`Show One Value Variant on Webshop` and :guilabel:`Product Page Visibility`: display a
   value of an attribute with a single value on the product page, or hide the attribute on the
   product page (the default value is then used).

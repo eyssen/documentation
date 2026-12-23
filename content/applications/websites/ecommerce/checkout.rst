@@ -238,7 +238,8 @@ Payment
 -------
 
 At the :guilabel:`Payment` step, customers :guilabel:`Choose a payment method`, enter their payment
-details, and click :guilabel:`Pay now`.
+details, and click :guilabel:`Confirm Order`. The button has the same label for every payment
+method, including payment on delivery, in the store, or by wire transfer.
 
 You can require customers to agree to your :doc:`terms and conditions
 <../../finance/accounting/customer_invoices/terms_conditions>` before payment. To :ref:`enable
@@ -267,8 +268,9 @@ installed automatically when the eCommerce and the Hungarian localization are in
 older database where both were installed earlier, the add-on may be missing: install the
 *Hungary - Webshop Partner Tax Number* app from the :guilabel:`Apps` menu. The rule applies when the website belongs to a Hungarian company, the customer selects
 :guilabel:`Hungary` as the :guilabel:`Country`, and fills in a company name on the billing address.
-The international
-:guilabel:`VAT` field is then replaced by the :guilabel:`Tax Number` field, which is required:
+The international VAT number field is then replaced by a field for the domestic tax number, which is
+required. On the website of a Hungarian company, both fields have the label :guilabel:`Company tax
+number (for company purchases)`, so that private customers do not enter a personal tax ID.
 
 - The domestic tax number is checked (eight digits with a valid check digit, the VAT code 1 to 5
   and the two-digit county code) and saved in the format `12345678-1-23`. A leading `HU` is
@@ -279,13 +281,15 @@ The international
   number, which stays untouched. When the company contact is created for the order, both numbers are
   copied to it.
 - In any other case (another country, no company name, or a delivery address that is not also used
-  for billing) the standard :guilabel:`VAT` field is shown.
+  for billing) the international VAT number field is shown.
 - Once documents have been issued for a customer, the tax number can no longer be changed in the
   checkout; the customer is asked to contact you.
 
 A logged-in customer who adds or edits an extra billing address can enter a tax number on that
-address too; with a company name, the address is kept as its own company and the number stays on
-that billing address, while the order customer remains the logged-in contact.
+address too. When the address belongs to a Hungarian company, it is linked to the company contact
+with that tax number: an existing company is reused, otherwise the company is created. The billing
+address of a foreign company is kept as its own company. The order customer remains the logged-in
+contact.
 
 .. screenshot:: ecommerce-checkout-customer-type
    :menu: (website) ‣ Checkout ‣ Address

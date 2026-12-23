@@ -63,16 +63,15 @@ groups`; field/model deny rules for payroll, banks, tax and system models.
 Over-privileged autonomous agent
 --------------------------------
 
-An agent linked to a ``res.users`` runs with **that user's** Odoo groups. If
-you copy "Internal User" defaults without stripping groups, the agent is a
-full employee. Combined with ``agent_full`` channel scope and a wide audience,
-any allow-listed requester can trigger work at the agent's full capability
-classes.
+The standing and scheduled tasks of an agent run with the Odoo groups of **its
+own account**. If you copy "Internal User" defaults without stripping groups, the
+agent is a full employee that works unattended. Messages to the agent do not carry
+this risk: they run with the rights of the person who asks, and the answer goes to
+that person only.
 
-**Mitigations:** create a dedicated user with only the groups needed; never link
-Settings / AI Administrator; set a human supervisor; use ``intersect`` scope by
-default; empty channel audiences mean *nobody*; keep Write capability off on
-public-facing agents; always re-check proposals as supervisor.
+**Mitigations:** create a dedicated user with only the groups needed; never link Settings / AI
+Administrator; set a human supervisor; empty channel audiences mean *nobody*; keep Write
+capability off on public-facing agents; always re-check proposals as supervisor.
 
 Prompt injection and social engineering
 ---------------------------------------
@@ -170,8 +169,9 @@ Confirmation and re-check
 Pending writes are re-validated at **apply** time under the correct acting
 identity and current policy. Approving an old proposal after rights were
 revoked should fail closed. Agent proposals rebuild authority from the **run**,
-not from the confirmer's privilege (the confirmer authorises; the agent
-executes).
+not from the confirmer's privilege: a proposal of a standing task is approved by the
+supervisor and made with the agent's account, and a proposal from a message is
+approved by the person who asked and made with their rights.
 
 The run's own liveness is part of that authority. A proposal from a run that was
 stopped on request, or closed by the stuck-run reaper because its worker died, is
@@ -228,17 +228,19 @@ only.
 Layered controls (checklist)
 ============================
 
-Use all layers; none replaces the others:
+Use all layers; none replaces the others. To see what they decide together for a
+person, an agent or a task, use :ref:`Who can do what? <ai/policy/preview>`.
 
 1. **Odoo groups on the user / agent user** — what they can do without AI.
 2. **AI capabilities** — which tool classes exist (ask, read, write, delete,
    web, mcp, action, customize, setup, navigate).
 3. **AI access groups + rules** — model/field allow·deny for AI tools.
 4. **Agent ``capability_ids``** — further ceiling for that agent only.
-5. **Channel rules + audience + scope_mode** — who may trigger the agent and
-   whether capability classes are intersected with the requester.
+5. **Channel rules + audience** — who may trigger the agent. The request then runs
+   with the rights of that person.
 6. **Write mode / pending writes / supervisor** — human in the loop. Chat uses
-   the global Settings mode; each agent **task** has its own mode (default
+   the global Settings mode; changes asked for in a message to an agent always wait
+   for the person who asked; each agent **task** has its own mode (default
    confirm). See :ref:`ai/agents/task-write-mode`.
 7. **Rate limits, strikes, bans, blocked patterns** — abuse and iteration.
 8. **Logging and retention** — evidence and least retention for step journals.

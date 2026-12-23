@@ -5,8 +5,8 @@ Wire transfers
 The **Wire Transfer** payment method allows you to provide payment instructions to your customers,
 such as your bank details and a reference to include with the payment. These instructions are
 displayed after the customer selects :guilabel:`Wire Transfer` as the payment method and clicks the
-:guilabel:`Pay now` button at the end of the checkout process on your ecommerce website or
-on the customer portal.
+:guilabel:`Confirm Order` button at the end of the checkout process on your ecommerce website, or
+the :guilabel:`Pay` button on the customer portal.
 
 .. screenshot:: finance-payment-providers-wire-transfer-payment-instructions-portal
    :menu: (customer portal) ‣ an order ‣ Pay now ‣ Wire Transfer

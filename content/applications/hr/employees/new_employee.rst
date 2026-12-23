@@ -663,8 +663,9 @@ apps, and only appear if either of these apps is installed.
 - :guilabel:`PIN Code`: enter the employee's pin number in this field. This code is used to sign in
   and out of **Attendances** app kiosks, and a :abbr:`POS (Point Of Sale)` system.
 - :guilabel:`Badge ID`: click :guilabel:`Generate` at the end of the :guilabel:`Badge ID` line to
-  create a badge number. Once generated, the badge number populates the :guilabel:`Badge ID` field,
-  and :guilabel:`Generate` changes to :guilabel:`Print Badge`. Click :guilabel:`Print Badge` to
-  create a PDF file of the employee's badge. The badge can be printed and used to log into a
+  create a badge number, or enter one manually (up to 18 letters, digits, or symbols, without spaces
+  or accented characters). Once generated, the badge number populates the :guilabel:`Badge ID`
+  field, and :guilabel:`Generate` changes to :guilabel:`Print Badge`. Click :guilabel:`Print Badge`
+  to create a PDF file of the employee's badge. The badge can be printed and used to log into a
   :abbr:`POS (point of sale)` system or :ref:`check-in <attendances/kiosk-mode-entry>` on an
   **Attendances** app kiosk.

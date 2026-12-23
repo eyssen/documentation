@@ -44,7 +44,7 @@ On the website, the notice appears in these places:
 - a link in the footer of every page;
 - a link in the terms area of the product page of goods;
 - a link in the cart, next to the order summary;
-- a link directly above the :guilabel:`Pay now` button at the payment step;
+- a link directly above the :guilabel:`Confirm Order` button at the payment step;
 - a link on the order confirmation page.
 
 A click or a tap on a link opens the full notice in a window. Without JavaScript, the link leads to

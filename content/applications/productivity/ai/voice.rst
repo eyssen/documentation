@@ -2,7 +2,8 @@
 Voice: dictation and call transcription
 =======================================
 
-The module AI Voice adds speech to text to eYssen. You can dictate messages
+AI Voice adds speech to text to eYssen. It is installed automatically with the AI
+app. You can dictate messages
 instead of typing them, and you can have a Discuss call transcribed and
 summarised, with action items. It uses a speech-to-text model that an
 administrator configures once.
@@ -13,8 +14,8 @@ Set up speech to text
 1. Add a provider that offers the OpenAI-compatible transcription route, for
    example OpenAI, or Groq or a self-hosted Whisper server using the provider
    type OpenAI with its own base URL (see :doc:`models_and_providers`).
-   Anthropic and OpenRouter have no transcription route and cannot be used for
-   speech to text.
+   Anthropic, OpenRouter and the providers that run on a personal subscription
+   have no transcription route and cannot be used for speech to text.
 2. Refresh the models of the provider. Ids that contain ``whisper`` or
    ``transcribe`` are classified as :guilabel:`Speech to text` models
    automatically.
@@ -24,8 +25,18 @@ Set up speech to text
 
 The other settings of the block are:
 
-- :guilabel:`Spoken language`: an optional two-letter language code such as
-  ``hu`` or ``es``. Leave it empty to detect the language automatically.
+- :guilabel:`Speech recognition language`: the language the speech-to-text model
+  listens for.
+
+  - :guilabel:`User's Odoo language` (default): the language set in the
+    preferences of the person who speaks.
+  - :guilabel:`Detect automatically`: the model recognises the language. Choose it
+    if people speak several languages.
+  - :guilabel:`Fixed language`: always the same language. Enter its two-letter code,
+    such as ``hu`` or ``en``, in :guilabel:`Spoken language`.
+- :guilabel:`Proofread dictation with AI`: after a dictation, the :guilabel:`AI
+  Model` corrects the spelling and punctuation before the text is inserted (off by
+  default). See :ref:`ai/voice/proofread`.
 - :guilabel:`Max recording size (MB)`: the limit per uploaded recording or call
   piece (10 MB by default, never more than 25 MB).
 - :guilabel:`Max dictation length (seconds)`: a dictation stops by itself after
@@ -60,6 +71,24 @@ configured and when your browser can record.
 
 The dictation audio is sent to the provider for transcription and is never
 stored in eYssen.
+
+.. _ai/voice/proofread:
+
+Proofread dictated text
+-----------------------
+
+When :guilabel:`Proofread dictation with AI` is on, the recognised text is sent to
+the :guilabel:`AI Model` of the settings, which may be another provider than the one
+that transcribes. It corrects punctuation, capital letters, spelling and obviously
+misheard words.
+
+- Each dictation then makes one more AI request. It is written to the AI log and
+  counts towards the usage limits.
+- The original text is kept when the correction fails, a limit is reached, the text
+  is longer than 6,000 characters, or the correction would change a number, a
+  Hungarian or English negation, or a large part of the words. The spelling of a name
+  can change, so check the text before you send it.
+- Call transcripts are not proofread.
 
 Transcribe a call
 =================

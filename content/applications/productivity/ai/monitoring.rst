@@ -212,5 +212,5 @@ Operational rhythms
 Related configuration
 =====================
 
-Rate limits, strike thresholds and retention: :doc:`configuration`.  
+Rate limits, strike thresholds and retention: :doc:`configuration`.
 Policy and capabilities: :doc:`access_policy`, :doc:`capabilities_and_tools`.

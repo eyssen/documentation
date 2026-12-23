@@ -138,10 +138,12 @@ needs of the company.
        cannot be invoiced from the Point of Sale.
    * - :guilabel:`Hungary - Webshop Partner Tax Number`
      - –
-     - Hungarian tax number on the eCommerce checkout: a customer in Hungary who enters a company name
-       must give a domestic tax number, which is stored as the Hungarian :guilabel:`VAT Number` of the
-       contact; an additional billing address can have its own tax number. Install it on databases
-       with a Hungarian webshop.
+     - Hungarian tax number on the eCommerce checkout. The tax field is labelled :guilabel:`Company
+       tax number (for company purchases)`, and a customer in Hungary who enters a company name must
+       give a domestic tax number, which is stored as the Hungarian :guilabel:`VAT Number` of the
+       company. One company contact is kept per tax number: when a logged-in customer enters a
+       number that already belongs to a company, the billing address is added to that company.
+       Install it on databases with a Hungarian webshop.
 
 .. important::
    `eyssen_l10n_hu` replaces the standard :guilabel:`Hungary - E-invoicing` (`l10n_hu_edi`) module.

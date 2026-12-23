@@ -9,7 +9,20 @@ Install the app
    technical menus later; ordinary setup does not require it.
 2. Go to :menuselection:`Apps`, remove the *Apps* filter if needed, search for
    **AI**.
-3. Install **AI (Experimental)** (module technical name ``ai``).
+3. Install **AI** (module technical name ``ai``).
+
+.. important::
+   The PostgreSQL server must provide the pgvector extension before you install the
+   app; otherwise the installation stops with a message. See
+   :doc:`knowledge_sources`.
+
+The parts of the AI that belong to your other apps are installed automatically: for
+example knowledge sources, voice and the MCP server with the AI app itself, the
+website builder and the website import with Website, the live chat agent with Live
+Chat, and the buttons in CRM, Sales or Invoicing. Installing them does not open
+anything by itself: the MCP server, the live chat agent and the capabilities that
+change data stay off until you turn them on. The shared :doc:`task memory
+<task_memory>` is not installed automatically.
 
 After install, the **AI** root menu appears for users in the **AI: User** group.
 
@@ -37,8 +50,9 @@ Connect a provider
 1. Open :menuselection:`AI --> Configuration --> Providers --> LLM Providers`.
 2. Create or open a provider and set:
 
-   - :guilabel:`Provider type` — OpenRouter, OpenAI, Anthropic, xAI or Google
-     Gemini.
+   - :guilabel:`Provider type` — eYssen AI Gate, OpenRouter, OpenAI, Anthropic, xAI
+     or Google Gemini, or a personal subscription (see
+     :doc:`models_and_providers`).
    - :guilabel:`API key` — write-only; stored in system parameters, never shown
      again in clear text.
    - Optional :guilabel:`Base Url` override for compatible gateways.
@@ -47,7 +61,9 @@ Connect a provider
 3. Use the provider's **Refresh models** (or equivalent) action to import the
    model catalogue and prices where available.
 4. Open :menuselection:`AI --> Configuration --> Settings` and set
-   :guilabel:`AI Model` to the model the interactive assistant should use.
+   :guilabel:`AI Model` to the model the interactive assistant should use. If that
+   model runs on a personal subscription, also set a :guilabel:`Background AI Model`
+   for texts written on a schedule.
 
 .. important::
    The assistant is a **tool-calling** loop. Choose a model with tool / function

@@ -5,30 +5,48 @@ Agents
 An **agent** (``ai.agent``) describes *how* an AI colleague behaves. It is
 **not** the same thing as the Odoo user account it may run as.
 
+Whose rights apply depends on how the work starts:
+
++----------------------------+----------------------------+----------------------------+
+| How the work starts        | Runs with the rights of    | Who confirms the changes   |
++============================+============================+============================+
+| Chat in the AI panel       | The person who chats       | The same person            |
++----------------------------+----------------------------+----------------------------+
+| Message to an agent:       | The person who asks        | The same person            |
+| Discuss, @mention,         |                            |                            |
+| activity or assignment     |                            |                            |
++----------------------------+----------------------------+----------------------------+
+| Standing or scheduled task,| The agent's own account    | The supervisor of the      |
+| or :guilabel:`Run Now`     |                            | agent, depending on the    |
+|                            |                            | task's write mode          |
++----------------------------+----------------------------+----------------------------+
+
 Two shapes
 ==========
 
-Chat persona (no linked user)
------------------------------
+Specialist (no linked user)
+---------------------------
 
-Example: shipped default **Jarvis**.
+Example: the shipped **Jarvis**.
 
 - Used when a human opens the AI chat.
 - Runs **as the chatting user** (their ACLs, their AI policy membership).
 - :guilabel:`System Prompt`, model overrides and capabilities shape the
-  session.
+  session. An empty capability list does not narrow the person's permissions.
 - No supervisor required.
 - :guilabel:`Restricted to groups` can restrict who may invoke this persona.
 
-Autonomous colleague (linked user)
-----------------------------------
+Colleague with a dedicated account (linked user)
+------------------------------------------------
 
 - :guilabel:`User` points at a dedicated ``res.users``.
-- Runs with **that user's** rights (like a human employee).
-- :guilabel:`Supervisor` is mandatory — authorises work and approves write
-  proposals.
-- Channel rules decide who may address the agent and with what capability
-  scope.
+- Standing and scheduled tasks run with **that account's** rights (like a human
+  employee), in the company of the task.
+- Messages from colleagues run with the rights of the **person who asks**, and the
+  answer is private.
+- :guilabel:`Supervisor` is mandatory — authorises standing work and approves its
+  write proposals.
+- Channel rules decide who may address the agent.
 - Appears as ``is_ai_agent`` on the user (read-only indicator).
 
 .. danger::
@@ -36,6 +54,20 @@ Autonomous colleague (linked user)
    privilege to a prompt-injectable worker. Always create a **narrow** user for
    the agent. Never use the superuser, portal users, Settings, or AI
    Administrator accounts.
+
+.. _ai/agents/create-account:
+
+Create the dedicated account
+----------------------------
+
+On an agent without a user, a Settings administrator can click :guilabel:`Create
+dedicated account`. After you confirm, Odoo creates an internal user with the
+:guilabel:`AI: User` right in the current company only, links it to the agent and
+opens it. No invitation is sent and the account has no password. If the agent has no
+supervisor, you become its supervisor.
+
+Then give the account only the access rights that its standing tasks need. The button
+is not available while the agent is used for chat delegation.
 
 Agent form fields
 =================
@@ -66,13 +98,13 @@ Agent form fields
 | :guilabel:`Restricted to  | Who may invoke as chat persona.                  |
 | groups`                   |                                                  |
 +---------------------------+--------------------------------------------------+
-| :guilabel:`User`          | Optional linked internal user (unique).          |
+| :guilabel:`User`          | Optional dedicated account (unique), shown as    |
+|                           | :guilabel:`Task account` in the list of agents.  |
 +---------------------------+--------------------------------------------------+
 | :guilabel:`Supervisor`    | Required if User is set; must be AI: User.       |
 +---------------------------+--------------------------------------------------+
-| :guilabel:`Channel Rules` | Default-deny allow-lists per channel.            |
-+---------------------------+--------------------------------------------------+
-| :guilabel:`Default agent` | Marks the persona used by default in chat.       |
+| :guilabel:`Channel Rules` | Default-deny allow-lists per channel. The tab is |
+|                           | shown when a User is set.                        |
 +---------------------------+--------------------------------------------------+
 
 .. note::
@@ -94,39 +126,40 @@ Channels:
 - **Activity** (assigned activity)
 - **Assignment** (e.g. project task assignee) — critical: without this, anyone
   who can assign a task could not be distinguished from a Discuss gate
-- **Email** / **AI chat panel** — reserved / progressive wiring; default-deny
-  still applies
+- **Email (unavailable)** and **AI chat panel (unavailable)** cannot be used
 
 Rule fields:
 
 - :guilabel:`Allowed groups` / :guilabel:`Allowed users` — audience. **Empty
   audience matches nobody** (not everyone).
 - :guilabel:`May Request` — audience may trigger an ad-hoc run.
-- :guilabel:`Scope Mode`:
+- :guilabel:`Scope Mode` — shown for information only: every rule works as
+  :guilabel:`Requester account`, including those labelled :guilabel:`Requester account
+  (legacy rule)`.
 
-  - **Agent rights ∩ requester rights** (``intersect``, default) — capability
-    *classes* both hold. Data is still read/written as the **agent**.
-  - **The agent's full rights** (``agent_full``) — trusted audience only.
+Requests run with the Odoo permissions of the person who asks. The capabilities of the
+agent, of its account and of the person can only narrow what the agent may do; nobody
+gets more through an agent than they could see or change themselves.
 
-.. important::
-   ``intersect`` is **not** "run as the requester". It only narrows tool
-   classes (read/write/web/…). Record visibility remains the agent's. Only
-   allow-list people you trust with whatever the agent can see.
+.. _ai/agents/messages:
 
-Inbound flow (simplified)
-=========================
+Ask an agent
+============
 
-1. Message / assignment / activity targets the agent.
-2. If requester is **banned** → refuse (no LLM).
-3. Resolve channel rule (default deny) → else refuse + violation / strike.
-4. Enqueue inbound request; drain cron wakes.
-5. Optional triage may subtract authority only.
-6. Create task / run under supervisor scope; execute as agent user with
-   committed capability ceiling.
-7. Writes follow that **task's** :guilabel:`Write Mode` (default: pending
-   proposals for the supervisor; see :ref:`ai/agents/task-write-mode`).
-8. Agent posts notes / drafts on the thread as itself — customer text never
-   becomes a silent privilege grant.
+1. Send the agent a direct message, @mention it in a chatter, or assign it an activity
+   or a task.
+2. The agent checks that you are allowed: you must not be banned, a channel rule must
+   list you, and both you and the agent's account must be active in the company of the
+   request. Otherwise the request is refused.
+3. The agent works with your permissions, in that company. Text of customers in the
+   record is work material; it never adds permissions.
+4. The answer comes as a **private conversation** in Discuss between you and the agent,
+   also when you asked in a chatter. Nothing is posted on the record or in a shared
+   channel, because the answer may contain data that the others may not see.
+5. If the agent wants to change something, the changes wait for your approval. The answer may
+   only say *Please review your pending AI approvals.* Open :menuselection:`AI --> My AI work` and click :guilabel:`My
+   approvals`. Only you can confirm these changes, not the supervisor, and they are made
+   with your rights.
 
 Tasks and runs
 ==============
@@ -139,7 +172,13 @@ Operational menus (AI: User, supervisor-scoped):
 - :menuselection:`AI --> Agents --> Runs` — execution ledger and steps.
 
 Supervisors use these to see what the agent attempted, which tools ran, and
-which proposals are waiting.
+which proposals are waiting. A run that comes from a message belongs to the person
+who asked, who can see it too. :guilabel:`Executed as` on a run shows whose
+permissions were used.
+
+:menuselection:`AI --> My AI work` gathers what needs your attention: your approvals,
+the vendor bills to review (if you use :doc:`vendor_bills`), and the failed and
+completed runs you oversee of the last seven days with their recorded cost.
 
 .. _ai/agents/work-items:
 
@@ -175,9 +214,10 @@ skipped; done or failed items can be queued again. At most 200 ids per call.
 Task write mode (agent runs only)
 ---------------------------------
 
-Each task carries :guilabel:`Write Mode`. It applies **only** to agent runs
-dispatched for that task — not to interactive chat (chat uses the global
-setting under :menuselection:`AI --> Configuration --> Settings`).
+Each task carries :guilabel:`Write Mode`. It applies **only** to the standing and
+scheduled runs of that task — not to interactive chat (chat uses the global
+setting under :menuselection:`AI --> Configuration --> Settings`), and not to
+messages, whose changes always wait for the person who asked.
 
 +------------------------------------------+-----------------------------------+
 | Value                                    | Effect on that task's runs        |
@@ -203,7 +243,7 @@ work — for example an accounts-payable standing task that fills **draft**
 vendor bills and whose skill **never posts** invoices. Prefer ``confirm``
 whenever a run could post, pay, delete, or touch customer-facing data.
 
-When a proposal is created, the platform also places a **To-Do activity** (and
+When a standing run creates a proposal, the platform also places a **To-Do activity** (and
 usually a chatter note) on the **target business record** when one exists
 (e.g. the vendor bill being updated), falling back to the agent task for
 creates that have no id yet. Confirm and Cancel still live on
@@ -212,6 +252,11 @@ so the supervisor lands on the invoice or partner, not only on the abstract
 proposal list. The Write Proposals form has :guilabel:`Open record` for the
 same jump. The activity is closed when the proposal is applied, cancelled or
 expired.
+
+A proposal is made with the account that proposed it. If the agent has been linked to
+another account since, the approval is refused with *The agent account changed. Please
+request a new proposal.* A capability that was taken away in the meantime also blocks
+the change.
 
 .. tip::
    The hard-deny floor blocks raw AI tools on every ``ai.*`` platform model.
@@ -368,8 +413,9 @@ Support Assistant pack
 Shipped inactive **Support Assistant** agent with ask+read capabilities and
 channel rules whose audiences are empty until you configure them. Activate by:
 
-1. Creating a narrow internal user (helpdesk/project read as needed).
-2. Linking it on the agent; set supervisor.
+1. Clicking :guilabel:`Create dedicated account` and checking the supervisor.
+2. Giving that account the access rights its standing tasks need (helpdesk/project read
+   as needed). People who write to the agent use their own rights.
 3. Filling channel audiences (groups/users who may DM / assign / @mention).
 4. Setting :guilabel:`Active`.
 5. Tuning AI access rules for ticket models.
@@ -385,7 +431,7 @@ At link time the module rejects agent users that are:
 - AI Administrator;
 - holding API keys (non-interactive login risk).
 
-These checks are point-in-time on the agent form — do not "upgrade" the user
-later from the Users menu.
+Do not "upgrade" the user later from the Users menu either: the account is checked
+again when a run starts and when a proposal is approved.
 
 Next: practical recipes in :doc:`agent_recipes`.

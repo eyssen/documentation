@@ -41,6 +41,11 @@ social media buttons, etc., into pre-existing category blocks.
    Access to certain blocks requires the installation of their respective application or module
    (e.g., eCommerce for the :guilabel:`Products` block).
 
+.. tip::
+   With the **eYssen Catalog** app installed, the :guilabel:`Insert a block` popup has an
+   :guilabel:`eYssen Catalog` tab with more blocks, popups and complete landing pages. See
+   :doc:`catalog`.
+
 .. example::
    Add all your social media accounts in one place with the inner content :guilabel:`Social Media`
    block. Toggle the switch on or off next to the desired platform and copy/paste your account URL.
@@ -245,6 +250,7 @@ Available customization options vary depending on the type of block selected.
 .. seealso::
    - :doc:`Web design elements <elements>`
    - :doc:`Visibility <visibility>`
+   - :ref:`Edit a block of the eYssen Catalog <website/catalog/edit>`
 
 Background
 ----------

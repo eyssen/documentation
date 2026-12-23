@@ -116,9 +116,10 @@ happens to the order's shipping address once a shop is chosen:
   created under the customer, carrying the shop's street, ZIP, city and country, and it becomes the
   order's shipping address. The same happens when staff pick the shop with the :guilabel:`Select on
   map` button in the back office, so the label always carries the shop's street and not only its
-  identifier. Auto-created shop addresses are archived (not deleted) when the shop is replaced or the
-  delivery method changes, so posted invoices keep their delivery address, and they are kept out of
-  the customer's default delivery address on the next quotation and of the checkout address chooser.
+  identifier. Auto-created shop addresses are archived (not deleted) when the shop is replaced or
+  the delivery method changes, so posted invoices keep their delivery address, and they are kept out
+  of the customer's default delivery address on the next quotation and of the checkout address
+  chooser.
 - **Disabled** (default): the shipping address stays the customer's own; only the parcel shop
   identifier is stored on the order and sent to GLS with the label.
 
@@ -170,8 +171,8 @@ providers, while COD providers are validated on their own track (shipping-addres
 Add the shop's card or wire-transfer providers to each method to offer more.
 Shops that run in several countries can keep one :guilabel:`Payment on Delivery` provider per
 country: when the label is created, the cash on delivery amount is collected for any GLS cash on
-delivery provider chosen by the customer, not only for the one that ships with the module. How the per-carrier
-payment filtering and the COD checkout experience work is described in
+delivery provider chosen by the customer, not only for the one that ships with the module. How the
+per-carrier payment filtering and the COD checkout experience work is described in
 :doc:`../delivery_payment`; how the exact amount to collect for each shipment is computed
 (partial shipments, down payments, order-total cap) is described in :doc:`../cash_on_delivery`.
 To hold back deliveries until payment is actually received, see :doc:`../payment_gated_delivery`.
@@ -180,16 +181,82 @@ To hold back deliveries until payment is actually received, see :doc:`../payment
    The :guilabel:`Payment on Delivery` option only appears at checkout when at least one GLS
    method is published on the website and the cart contains physical products.
 
-FlexDeliveryService and options
--------------------------------
+A :guilabel:`GLS Box` package type (carrier :guilabel:`GLS`) is available under
+:menuselection:`Inventory app --> Configuration --> Package Types`, ready to be used when packing
+GLS parcels.
 
-- :guilabel:`FlexDeliveryService`: when enabled, parcels are announced to GLS with the recipient's
-  e-mail address, so GLS notifies the customer about the delivery and lets them interact with it
-  (GLS *FDS* service). The :guilabel:`FDS Countries` list restricts the service to selected
-  destination countries; leave it empty to apply it everywhere.
-- A :guilabel:`GLS Box` package type (carrier :guilabel:`GLS`) is shipped under
-  :menuselection:`Inventory app --> Configuration --> Package Types`, ready to be used when
-  packing GLS parcels.
+.. _inventory/shipping_receiving/gls-services:
+
+GLS services
+------------
+
+The :guilabel:`GLS services` group of the :guilabel:`GLS Configuration` tab lists the additional
+services of GLS. Each one is off by default. Only switch on the services that are part of your GLS
+contract: they are requested for every parcel shipped with this method.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 36 64
+
+   * - Service
+     - What it needs
+   * - :guilabel:`FlexDeliveryService`
+     - The recipient's email address. GLS notifies the customer about the delivery and lets them
+       interact with it.
+   * - :guilabel:`Flex SMS (FSS)`
+     - The recipient's phone number. Only displayed, and only possible, with
+       :guilabel:`FlexDeliveryService`.
+   * - :guilabel:`Guaranteed 24h (24H)`
+     - Nothing. Home delivery only.
+   * - :guilabel:`SMS pre-advice (SM2)`
+     - The recipient's phone number: GLS texts the recipient before delivery. Home delivery only.
+   * - :guilabel:`Contact service (CS1)`
+     - The recipient's phone number.
+   * - :guilabel:`Addressee only (AOS)`
+     - The name of the recipient.
+   * - :guilabel:`Saturday delivery (SAT)`
+     - The recipient's phone number.
+   * - :guilabel:`Express service`
+     - A choice: :guilabel:`Before 09:00 (T09)`, :guilabel:`Before 10:00 (T10)` or
+       :guilabel:`Before 12:00 (T12)`.
+   * - :guilabel:`Think Green (TGS)`
+     - Nothing.
+   * - :guilabel:`Exchange service (XS)`
+     - Nothing.
+   * - :guilabel:`Insurance (INS)`
+     - The insured amount. :guilabel:`Default insured amount` applies when the transfer and the
+       parcel have none.
+   * - :guilabel:`Day Definite (DDS)`
+     - The delivery date, set on the transfer or the parcel.
+   * - :guilabel:`Scheduled delivery (SDS)`
+     - The time window, set on the transfer or the parcel.
+   * - :guilabel:`SMS (SM1)`
+     - The recipient's phone number and the text of the message. :guilabel:`Default SMS text`
+       applies when the transfer and the parcel have none. It accepts the placeholders `#ParcelNr#`,
+       `#COD#`, `#PickupDate#`, `#From_Name#` and `#ClientRef#`.
+   * - :guilabel:`Document return (SZL)`
+     - The document number, at most 15 characters, set on the transfer or the parcel.
+   * - :guilabel:`Declared value (DPV)`
+     - A reference and an amount, set on the transfer or the parcel.
+   * - :guilabel:`Dangerous goods (ADR)`
+     - The ADR data (item type, amount unit, inner count, pack size and UN number), set on the
+       transfer or the parcel.
+
+When a service is switched on, a list of countries appears below it, for example
+:guilabel:`FDS Countries` or :guilabel:`Guaranteed 24h countries`. Select the destinations for which
+the service is available, or leave the list empty to request the service for every country. A parcel
+to another country is shipped without the service, and a note in the chatter of the transfer says
+so.
+
+Cash on delivery and the parcel shop are not in this list: they follow from the payment method of
+the order and from the :guilabel:`Delivery type`.
+
+.. screenshot:: setup-configuration-gls-services
+   :menu: Inventory ‣ Configuration ‣ Delivery Methods ‣ GLS Home delivery ‣ GLS Configuration tab
+   :shows: The "GLS services" group of a home-delivery method with "FlexDeliveryService", "Guaranteed 24h (24H)" and "Insurance (INS)" ticked, their country lists and the "Default insured amount" displayed below them.
+   :highlight: The "GLS services" group (red frame).
+   :data: "Guaranteed 24h countries" set to one country, the other country lists empty.
+   :notes: English UI, light theme, 1440px width, crop to the group.
 
 Website checkout: choosing a parcel shop
 ========================================
@@ -235,12 +302,18 @@ Labels are generated from the outgoing transfer, either automatically through th
 flow when the transfer is validated, or manually with the :guilabel:`Print GLS Label` button on
 the transfer form.
 
-- One GLS shipment is registered per transfer. The :guilabel:`GLS parcel count` equals the number
-  of packages on the transfer (or 1 when the goods are not packed), so multi-package transfers
-  should use :guilabel:`Put in Pack` once per physical parcel *before* printing.
+- One GLS shipment is registered per transfer, unless its parcels
+  :ref:`differ from each other <inventory/shipping_receiving/gls-parcel-values>`. The
+  :guilabel:`GLS parcel count` equals the number of packages on the transfer (or 1 when the goods
+  are not packed), so multi-package transfers should use :guilabel:`Put in Pack` once per physical
+  parcel *before* printing.
 - GLS requires complete contact data: the company's phone number and e-mail, and the recipient's
   phone number and e-mail must all be set, otherwise label generation stops with an explicit
-  message naming what is missing.
+  message naming what is missing. The same happens when a service lacks a value it needs, such as
+  the insured amount.
+- If GLS answers with an error that names one of the additional services, for example because the
+  service is not available at the address, the label is created without that service. A note in the
+  chatter names the rejected service.
 - On success, the transfer stores the :guilabel:`GLS parcel ID` and the :guilabel:`GLS parcel
   number` (one number per package, comma-separated), the label PDF is saved in the :guilabel:`GLS
   label` field and attached to the chatter named after the parcel number, and each package on the
@@ -248,7 +321,9 @@ the transfer form.
   and :guilabel:`Parcel state` columns.
 - When the order was placed with :guilabel:`Payment on Delivery`, the amount to collect is
   computed for the outgoing transfer at label time and sent to GLS together with the label
-  request — one amount covers all packages of the transfer (see :doc:`../cash_on_delivery`).
+  request — one amount covers all packages of the transfer (see :doc:`../cash_on_delivery`). When
+  the parcels are registered separately, the whole amount is collected with the first parcel, unless
+  the parcels have their own amounts.
 
 .. important::
    **Re-printing creates a new parcel.** The :guilabel:`Print GLS Label` button disappears once a
@@ -257,6 +332,39 @@ the transfer form.
    parcel stays live in the GLS system (there is no cancellation call). A second, always-visible
    copy of the button is available in developer mode for deliberate regeneration; use it only when
    the original parcel is really not going to be shipped.
+
+.. _inventory/shipping_receiving/gls-parcel-values:
+
+Values and exceptions per transfer or parcel
+--------------------------------------------
+
+The :guilabel:`GLS services` tab of a GLS transfer holds the values that change from one shipment to
+the next. Fill it in before the label is created; it is read-only afterwards.
+
+- :guilabel:`GLS contact phone` and :guilabel:`GLS contact email`: used on the label and for the
+  services instead of the phone number and email of the recipient.
+- :guilabel:`Excluded GLS services`: services of the shipping method that this transfer must not
+  request.
+- The values of the services, displayed only when the shipping method uses the service:
+  :guilabel:`GLS addressee name` (the name of the recipient if empty), :guilabel:`Insured amount`,
+  :guilabel:`Delivery date`, :guilabel:`Scheduled from` and :guilabel:`Scheduled to`,
+  :guilabel:`SMS text`, :guilabel:`Document number`, :guilabel:`Declared value reference` and
+  :guilabel:`Declared value amount`, and the ADR fields.
+
+If the parcels of one transfer differ, open the package: its form has the same fields in the
+:guilabel:`GLS services` section. A value set on the package replaces the value of the transfer; an
+empty field uses the value of the transfer. The services excluded on the package are added to those
+excluded on the transfer. The most common fields are also available as optional columns in the
+packages list of the transfer.
+
+To collect a different cash on delivery amount with each parcel, tick :guilabel:`Use a custom COD
+amount` on the packages and fill in :guilabel:`Custom COD amount`. With several parcels, the amounts
+must add up to the amount to collect for the transfer, otherwise no label is created. A package
+without a custom amount then collects nothing.
+
+.. note::
+   Parcels with different services or values, parcels with insurance, and parcels with their own
+   cash on delivery amounts are registered with GLS one by one instead of as one shipment.
 
 Tracking and statuses
 =====================
@@ -384,9 +492,9 @@ A complete GLS rollout touches the following settings:
 #. **Shipping methods** (:menuselection:`Inventory app --> Configuration --> Delivery Methods`):
    on :guilabel:`GLS Parcel Shop` and :guilabel:`GLS Home delivery`, fill the :guilabel:`GLS
    Configuration` tab (credentials, :guilabel:`Client number`, :guilabel:`Delivery type`,
-   :guilabel:`Create Delivery Address for PS`, :guilabel:`FlexDeliveryService`), set the
-   :guilabel:`Environment`, configure the :guilabel:`Pricing` tab, and publish the methods on the
-   website.
+   :guilabel:`Create Delivery Address for PS`, and the :ref:`GLS services
+   <inventory/shipping_receiving/gls-services>`), set the :guilabel:`Environment`, configure the
+   :guilabel:`Pricing` tab, and publish the methods on the website.
 #. **Payments**: enable and publish the :guilabel:`Payment on Delivery` provider; review each GLS
    method's :guilabel:`Enabled payment acquirers` list and add the shop's other providers (see
    :doc:`../delivery_payment`).

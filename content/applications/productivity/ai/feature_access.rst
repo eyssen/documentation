@@ -23,11 +23,16 @@ The three layers
    :guilabel:`MCP tools`, :guilabel:`Business actions`, :guilabel:`Customize UI
    & schema` and :guilabel:`Guided system setup`. Write, delete, web, MCP,
    actions and customization are off after installation. A capability can be
-   limited to groups.
+   limited to groups. The website builder adds :guilabel:`Edit existing website content`
+   and :guilabel:`Website code`, which are off as well.
 3. Access rules. Under :menuselection:`AI --> Configuration --> Security -->
    Access Rules`, per-model and per-field allow and deny rules sit on top of
    Odoo's own rights. By default reading is allowed and creating, writing and
    deleting are denied. See :doc:`access_policy`.
+
+To check the result for a person, an agent or a task, a Settings administrator can open
+:menuselection:`AI --> Configuration --> Security --> Who can do what?` (see
+:ref:`ai/policy/preview`).
 
 What each feature needs
 =======================
@@ -46,6 +51,11 @@ What each feature needs
   result.
 - AI fields and AI server actions: the user chosen in :guilabel:`Acts as` (or
   the agent task's agent user). See :doc:`fields_and_automation`.
+- Messages to an agent: the person must be listed in a channel rule of the agent.
+  The agent works with the rights of that person; its standing tasks use its own
+  account (:doc:`agents`).
+- Shared task memory: the readers and contributors listed in the work memory space of
+  the project, who can also open the task (:doc:`task_memory`).
 - Knowledge sources: sources are managed by AI administrators; each person only
   gets excerpts from sources and records they may read themselves
   (:doc:`knowledge_sources`).
@@ -54,10 +64,12 @@ What each feature needs
 - Live chat agent: a dedicated service user that can only ask, read the data
   sources you list and hand over; it gets no write rights beyond creating a
   lead, if you turn that on (:doc:`livechat`).
-- Website builder tools: :guilabel:`Customize UI & schema` and the website
-  designer group; every change is a confirmation card and can be undone
-  (:doc:`website`). Importing a website also needs the Settings administrator
-  right (:doc:`website/import`).
+- Website builder tools: :guilabel:`Customize UI & schema` and the website designer group; every
+  change is a confirmation card and can be undone (:doc:`website`). :guilabel:`Edit existing
+  website content` is enough to edit texts, links, pictures and styles of existing pages. Embed
+  code also needs :guilabel:`Website code` and a review by a person
+  (:ref:`ai/website/embed-code`). Importing a website also needs the Settings administrator right
+  (:doc:`website/import`).
 - AI triage of project tasks: reviewer in :guilabel:`AI: User`, the
   :guilabel:`Write data` capability and an allow rule for writing the task
   fields it changes (:doc:`project_sla`).

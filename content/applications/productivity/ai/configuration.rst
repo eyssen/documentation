@@ -99,6 +99,17 @@ Model
 - :guilabel:`AI Model` — the model used by the interactive assistant. Its
   provider is used automatically.
 
+.. _ai/config/background-model:
+
+- :guilabel:`Background AI Model` — the model used for texts that are written on a
+  schedule, without anybody at the screen, such as newsletter introductions. Choose a
+  chat model of an active provider with an API; a personal subscription (Claude Code,
+  Grok CLI, ChatGPT) cannot be used. Empty: the :guilabel:`AI Model` is used, if its
+  provider meets the same condition. A warning under the field tells you when no
+  usable model is set or when the provider has no API key. If the model you chose
+  cannot be used, no other model replaces it. This setting does not change the
+  model used for what you ask interactively.
+
 - :guilabel:`Embedding Model` — turns text into vectors, to pick the skills a
   message needs, to recall memories and to search knowledge sources. Empty: the
   :guilabel:`AI Model` is used, when it can create embeddings (the
@@ -145,8 +156,8 @@ Access policy defaults
 
 Applied when no more specific ``ai.access.rule`` decides:
 
-- Default **read**: Allow  
-- Default **create** / **write** / **delete**: Deny  
+- Default **read**: Allow
+- Default **create** / **write** / **delete**: Deny
 
 See :doc:`access_policy` for rules and groups.
 

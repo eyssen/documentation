@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 11:04+0100\n"
+"POT-Creation-Date: 2026-12-22 23:44+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -476,7 +476,7 @@ msgid "If you are running a B2B and B2C business, we *strongly* recommend to cre
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/b2b_b2c.rst:106
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:383
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:386
 msgid "Additional features"
 msgstr ""
 
@@ -746,86 +746,86 @@ msgid "Payment"
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/checkout.rst:240
-msgid "At the :guilabel:`Payment` step, customers :guilabel:`Choose a payment method`, enter their payment details, and click :guilabel:`Pay now`."
+msgid "At the :guilabel:`Payment` step, customers :guilabel:`Choose a payment method`, enter their payment details, and click :guilabel:`Confirm Order`. The button has the same label for every payment method, including payment on delivery, in the store, or by wire transfer."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:243
+#: ../../content/applications/websites/ecommerce/checkout.rst:244
 msgid "You can require customers to agree to your :doc:`terms and conditions <../../finance/accounting/customer_invoices/terms_conditions>` before payment. To :ref:`enable <ecommerce/checkout/customize_steps>` this option, go to the website editor and toggle the :guilabel:`Accept Terms & Conditions` feature."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:249
+#: ../../content/applications/websites/ecommerce/checkout.rst:250
 msgid "Enable the :ref:`developer mode <developer-mode>` and click the :icon:`fa-bug` (:guilabel:`bug`) icon to display an :ref:`availability <payment_providers/availability>` report for payment providers and payment methods, which helps diagnose potential availability issues on the payment form."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:257
+#: ../../content/applications/websites/ecommerce/checkout.rst:258
 msgid "Private person or company"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:259
+#: ../../content/applications/websites/ecommerce/checkout.rst:260
 msgid "The *Website Sale Partner Type* module (`website_sale_partner_type`) adds a :guilabel:`Private Person` / :guilabel:`Company` choice at the top of the address step for visitors who are not logged in. The choice sets the contact's :guilabel:`Company Type`, and the address form adapts to it: the company name and tax ID fields are only required for companies."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:264
-msgid "A Hungarian tax number rule is available for the checkout when the Hungarian localization is installed together with the add-on for the Hungarian tax number of the webshop. The add-on is installed automatically when the eCommerce and the Hungarian localization are installed. On an older database where both were installed earlier, the add-on may be missing: install the *Hungary - Webshop Partner Tax Number* app from the :guilabel:`Apps` menu. The rule applies when the website belongs to a Hungarian company, the customer selects :guilabel:`Hungary` as the :guilabel:`Country`, and fills in a company name on the billing address. The international :guilabel:`VAT` field is then replaced by the :guilabel:`Tax Number` field, which is required:"
+#: ../../content/applications/websites/ecommerce/checkout.rst:265
+msgid "A Hungarian tax number rule is available for the checkout when the Hungarian localization is installed together with the add-on for the Hungarian tax number of the webshop. The add-on is installed automatically when the eCommerce and the Hungarian localization are installed. On an older database where both were installed earlier, the add-on may be missing: install the *Hungary - Webshop Partner Tax Number* app from the :guilabel:`Apps` menu. The rule applies when the website belongs to a Hungarian company, the customer selects :guilabel:`Hungary` as the :guilabel:`Country`, and fills in a company name on the billing address. The international VAT number field is then replaced by a field for the domestic tax number, which is required. On the website of a Hungarian company, both fields have the label :guilabel:`Company tax number (for company purchases)`, so that private customers do not enter a personal tax ID."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:273
+#: ../../content/applications/websites/ecommerce/checkout.rst:275
 msgid "The domestic tax number is checked (eight digits with a valid check digit, the VAT code 1 to 5 and the two-digit county code) and saved in the format `12345678-1-23`. A leading `HU` is accepted and dropped. If the number is not valid, the customer is asked to enter a Hungarian tax number, for example `12345678-1-23`. A Hungarian EU VAT number (`HU` followed by eight digits) does not count as a domestic tax number."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:278
+#: ../../content/applications/websites/ecommerce/checkout.rst:280
 msgid "The number is stored in the Hungarian tax number of the contact and never mixed with the EU VAT number, which stays untouched. When the company contact is created for the order, both numbers are copied to it."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:281
-msgid "In any other case (another country, no company name, or a delivery address that is not also used for billing) the standard :guilabel:`VAT` field is shown."
+#: ../../content/applications/websites/ecommerce/checkout.rst:283
+msgid "In any other case (another country, no company name, or a delivery address that is not also used for billing) the international VAT number field is shown."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:283
+#: ../../content/applications/websites/ecommerce/checkout.rst:285
 msgid "Once documents have been issued for a customer, the tax number can no longer be changed in the checkout; the customer is asked to contact you."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:286
-msgid "A logged-in customer who adds or edits an extra billing address can enter a tax number on that address too; with a company name, the address is kept as its own company and the number stays on that billing address, while the order customer remains the logged-in contact."
+#: ../../content/applications/websites/ecommerce/checkout.rst:288
+msgid "A logged-in customer who adds or edits an extra billing address can enter a tax number on that address too. When the address belongs to a Hungarian company, it is linked to the company contact with that tax number: an existing company is reused, otherwise the company is created. The billing address of a foreign company is kept as its own company. The order customer remains the logged-in contact."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:298
+#: ../../content/applications/websites/ecommerce/checkout.rst:302
 msgid "When the visitor fills in a company name, the *Website Sale Company* module (`website_sale_company`) automatically creates the company contact and links the ordering person to it as a child contact, so that the order is placed on behalf of the company. It is installed automatically with the eCommerce; on an older database where the eCommerce was installed earlier, the module may be missing: install the *Website Sale Company* app from the :guilabel:`Apps` menu."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:307
+#: ../../content/applications/websites/ecommerce/checkout.rst:311
 msgid "Signing the order"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:309
+#: ../../content/applications/websites/ecommerce/checkout.rst:313
 msgid "The *Website Sale Order Sign* module (`website_sale_order_sign`) requires customers to accept and sign the order before they can pay. At the :guilabel:`Payment` step, an :guilabel:`Accept & Sign` button is displayed instead of the payment button; clicking it opens a dialog with the order summary and the signature field. Once the order is signed, the payment button appears and the signature and signing date are stored on the sales order."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:326
+#: ../../content/applications/websites/ecommerce/checkout.rst:330
 msgid "Order confirmation"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:328
+#: ../../content/applications/websites/ecommerce/checkout.rst:332
 msgid "The final step of the checkout process is the :guilabel:`Order confirmation`, which provides a summary of the customer's purchase details."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:334
+#: ../../content/applications/websites/ecommerce/checkout.rst:338
 msgid "Árukereső Trusted Shop"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:336
+#: ../../content/applications/websites/ecommerce/checkout.rst:340
 msgid "The *Árukereső Trusted Shop* module (`website_sale_arukereso_trusted`) sends confirmed webshop orders to the Árukereső Trusted Shop program from the order confirmation page."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:339
+#: ../../content/applications/websites/ecommerce/checkout.rst:343
 msgid "To configure it, go to :menuselection:`Website --> Configuration --> Settings`, scroll to the :guilabel:`Árukereső` section, and enter the :guilabel:`WebAPI Key` under :guilabel:`Trusted Shop`. Leave the key empty to disable the integration."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:343
+#: ../../content/applications/websites/ecommerce/checkout.rst:347
 msgid "When the key is set and the customer has finished checkout (payment transaction pending, authorized, or done, or the sales order confirmed; cancelled or failed checkouts are skipped), the confirmation page injects an HTML snippet that sends the customer email and the purchased product names to Árukereső. If a product has an internal reference (:guilabel:`Internal Reference`), it is sent as the product Id as well."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:358
+#: ../../content/applications/websites/ecommerce/checkout.rst:362
 msgid ":doc:`Order handling documentation <order_handling>`"
 msgstr ""
 
@@ -1975,7 +1975,7 @@ msgid "Group"
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/product_feeds.rst:213
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:104
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:109
 msgid "Fields"
 msgstr ""
 
@@ -2868,154 +2868,158 @@ msgid ":guilabel:`Show variants as separate products on website`: every variant 
 msgstr ""
 
 #: ../../content/applications/websites/ecommerce/products/catalog.rst:252
+msgid ":guilabel:`Filter shop by variant stock`: a selected value only finds the products that have a variant with that value in stock. Requires the *Website Sale Advanced Stock* app; see :ref:`inventory/warehouses_storage/shop-filter-variant-stock`."
+msgstr ""
+
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:255
 msgid ":guilabel:`Show One Value Variant on Webshop` and :guilabel:`Product Page Visibility`: display a value of an attribute with a single value on the product page, or hide the attribute on the product page (the default value is then used)."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:256
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:259
 msgid "See :doc:`the attribute documentation </applications/inventory_and_mrp/inventory/product_management/product_attributes>` for all the options."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:263
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:266
 msgid "Product listing area"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:265
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:268
 msgid "You can customize the layout of the entire shop page, as well as that of :ref:`individual category pages <ecommerce/catalog/customize-layout>`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:269
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:272
 msgid "It is also possible to customize individual :ref:`product pages <ecommerce/products/product-form>`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:273
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:276
 msgid "In the website editor, choose the :ref:`layout <ecommerce/catalog/sort-by-and-display-option>`, and set the default layout to either :guilabel:`Grid` or :guilabel:`List` view."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:276
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:279
 msgid "Use the following options to further adjust the layout:"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:278
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:281
 msgid ":guilabel:`Size`: Set the number of products displayed per page and line."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:279
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:282
 msgid ":guilabel:`Gap`: Define the gap between the products."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:280
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:283
 msgid ":guilabel:`Style`: Select :guilabel:`Default`, :guilabel:`Cards`, :guilabel:`Thumbnails`, or :guilabel:`Grid`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:282
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:285
 msgid ":guilabel:`Image Size`: Choose the aspect ratio for the product images: :guilabel:`Landscape (4/3)`, :guilabel:`Default (1/1)`, :guilabel:`Portrait (4/5)`, or :guilabel:`Vertical (2/3)`. You can also adjust the display by changing the :guilabel:`Fill` options to fit your design preferences best."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:287
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:290
 msgid "Toggle the :guilabel:`Prod. Desc.` switch to display the product description below the product's name."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:291
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:294
 msgid "You can choose the size of the grid, but be aware that displaying too many products may affect performance and page loading speed."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:294
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:297
 msgid "In addition, you can manually change a product’s position on the shop page. To do so, go to the main shop page, click the product, and open the website editor. In the :guilabel:`Product` section, you can reorder the products by using the arrows. The `<<` `>>` buttons allow to move the product to the extreme left or right, and `<` `>` allow to move it one row to the left or right."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:300
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:303
 msgid "It is also possible to change the products' positions on the shop page by going to :menuselection:`Website --> eCommerce --> Products`, switching to the list view, and dragging and dropping the products within the list."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:305
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:308
 msgid "Product highlight"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:307
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:310
 msgid "You can highlight products to make them more visible on the shop page. To do so, go to the website editor and click the product to highlight. In the :guilabel:`Product` section, you can choose the size of the product image by clicking the grid, and you can also add a :guilabel:`Ribbon`. This displays a banner across the product's image, such as :guilabel:`Sale`, :guilabel:`Sold out`, :guilabel:`Out of stock` or :guilabel:`New!`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:321
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:324
 msgid "To create a new ribbon, click the green :icon:`fa-plus` (:guilabel:`Create`) icon next to the :guilabel:`Ribbon` field. Then add a :guilabel:`Ribbon name`, define its :guilabel:`Position`, and choose a :guilabel:`Background` and a :guilabel:`Text` label. To edit the ribbon, click the :icon:`fa-pencil-square-o` (:guilabel:`Edit`) icon next to the :guilabel:`Ribbon` label."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:334
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:337
 msgid "The ribbon is now available for all the eCommerce products."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:337
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:340
 msgid "There are other ways to create a new ribbon:"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:339
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:342
 msgid "Go to :menuselection:`Website --> eCommerce --> Product Ribbons` and click :guilabel:`New`."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:340
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:343
 msgid "Activate the :doc:`developer mode <../../../general/developer_mode>`, access the product form, and under the :guilabel:`Sales` tab, change or create the ribbon in the :guilabel:`Ribbon` field."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:344
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:347
 msgid "It is also possible to add ribbons for specific :ref:`product variants <ecommerce/products/product-variants>`. To do so, go to :menuselection:`Website --> eCommerce --> Products` and select a product. Click the :guilabel:`Variants` smart button, choose a variant, and add a ribbon in the :guilabel:`Variant Ribbon` field of the :guilabel:`Sales` section."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:353
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:356
 msgid "Shop and category page design"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:355
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:358
 msgid "Use :doc:`building blocks <../../website/web_design/building_blocks>` to add content on the shop and/or category page."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:358
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:361
 msgid "You can customize the top and/or bottom section of the catalog, either for the entire shop page or for a specific category. In the latter case, the block appears *only* when filtering by that category. To do so, move the block to the far top or bottom section to display it on the general shop page or to the area below the category's name at the top or beneath the product list to display it only when filtering by that specific category."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:373
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:376
 msgid "Adding content to an eCommerce category page helps improve the :doc:`SEO <../../website/structure/seo>` strategy. Using keywords linked to the products or the eCommerce categories can also increase organic traffic. Additionally, each category has its own specific URL that can be pointed to and is indexed by search engines."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:377
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:380
 msgid "eCommerce categories can also be added as :ref:`mega menu items <website/header_footer/mega-menus>` for quick access."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:385
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:388
 msgid "You can access and enable additional feature buttons such as a :guilabel:`Add to cart` or :guilabel:`Wishlist` button or a :guilabel:`Comparison list`. To do so, open the website editor, click the desired feature buttons. All three buttons appear when hovering the mouse over a product's image."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:390
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:393
 msgid ":icon:`fa-shopping-cart` (:guilabel:`Add to cart`): adds a button to :doc:`add the product to the cart <../checkout>`;"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:392
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:395
 msgid ":icon:`fa-exchange` (:guilabel:`Compare`): adds a button to compare products based on their price, variant, etc.;"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:394
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:397
 msgid ":icon:`fa-heart-o` (:guilabel:`Wishlist`): adds a button to :ref:`wishlist <ecommerce/products/wishlists>` the product."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:400
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:403
 msgid "Smart search"
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:402
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:405
 msgid "The *Smart Search (Theme Prime)* module (`eyssen_website_search_tp`) replaces the standard shop search with a fuzzy search based on PostgreSQL trigram matching, so that visitors also find products when they make a typo, use a different word order, or type only part of a product name. Special characters in the search term (e.g., `BUS+`) are taken into account for the ranking, and the \"did you mean\" suggestion is only offered when the search itself returns nothing."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:408
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:411
 msgid "Enable it in the theme's product search configuration, with the :guilabel:`Smart search` option; the :guilabel:`Search in description` option extends the search to the product descriptions."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:411
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:414
 msgid "What visitors searched for is recorded in the theme's search report. The module adds the searched term itself to that report's search bar as the default search field and as a :guilabel:`Search Term` group-by, so the most frequent searches — and those returning no result — can be reviewed directly."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:424
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:427
 msgid "This module requires the **Theme Prime** theme and its search widget; it has no effect on other themes. The trigram search needs the PostgreSQL `pg_trgm` extension to be available in the database — ask your hosting provider or system administrator if the option has no effect."
 msgstr ""
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:429
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:432
 msgid ":doc:`Products <../products>`"
 msgstr ""
 
@@ -8905,46 +8909,62 @@ msgid "Insert your :guilabel:`Google Places API key` in the :guilabel:`API Key` 
 msgstr ""
 
 #: ../../content/applications/websites/website/configuration/address_autocomplete.rst:41
-msgid "Step 1: Enable the Google Places API"
+msgid "Google offers two versions of this service: the :guilabel:`Places API (New)` and the older :guilabel:`Places API`, which is deprecated. If the settings show the message :guilabel:`This API is deprecated.`, the website uses the older one. To change:"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:43
-msgid "**Create a New Project:** To enable the **Google Places API**, you first need to create a project. To do so, click :guilabel:`Select a project` in the top left corner, :guilabel:`New Project`, and follow the prompts to set up your project."
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:45
+msgid "Enable the :guilabel:`Places API (New)` in your Google project, as described below."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:46
+msgid "In the settings, click :guilabel:`Switch to the new one`. This **cannot be undone** and applies to the selected website only."
 msgstr ""
 
 #: ../../content/applications/websites/website/configuration/address_autocomplete.rst:48
-msgid "**Enable the Google Places API:** Go to the :guilabel:`Enabled APIs & Services` and click :guilabel:`+ ENABLE APIS AND SERVICES.` Search for :guilabel:`\"Places API\"` and select it. Click on the :guilabel:`\"Enable\"` button."
+msgid "Replace the :guilabel:`API Key` if your current key does not allow the new API."
 msgstr ""
 
 #: ../../content/applications/websites/website/configuration/address_autocomplete.rst:53
-msgid "Google's pricing depends on the number of requests and their complexity."
+msgid "Step 1: Enable the Google Places API"
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:56
-msgid "Step 2: Create API Credentials"
-msgstr ""
-
-#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:58
-msgid "Go to `APIs & Services --> Credentials <https://console.cloud.google.com/apis/credentials>`_."
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:55
+msgid "**Create a New Project:** To enable the **Google Places API**, you first need to create a project. To do so, click :guilabel:`Select a project` in the top left corner, :guilabel:`New Project`, and follow the prompts to set up your project."
 msgstr ""
 
 #: ../../content/applications/websites/website/configuration/address_autocomplete.rst:60
-msgid "**Create credentials:** To create your credentials, go to :guilabel:`Credentials`, click :guilabel:`Create Credentials`, and select :guilabel:`API key`."
-msgstr ""
-
-#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:64
-msgid "Restrict the API Key (Optional)"
+msgid "**Enable the Google Places API:** Go to the :guilabel:`Enabled APIs & Services` and click :guilabel:`+ ENABLE APIS AND SERVICES.` Search for :guilabel:`Places API (New)` and select it. Click the :guilabel:`Enable` button. Google also requires billing to be enabled on the project."
 msgstr ""
 
 #: ../../content/applications/websites/website/configuration/address_autocomplete.rst:66
-msgid "For security purposes, you can restrict the usage of your API key. You can go to the :guilabel:`API restrictions` section to specify which APIs your key can access. For the Google Places API, you can restrict it to only allow requests from specific websites or apps."
+msgid "Google's pricing depends on the number of requests and their complexity."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:69
+msgid "Step 2: Create API Credentials"
 msgstr ""
 
 #: ../../content/applications/websites/website/configuration/address_autocomplete.rst:71
+msgid "Go to `APIs & Services --> Credentials <https://console.cloud.google.com/apis/credentials>`_."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:73
+msgid "**Create credentials:** To create your credentials, go to :guilabel:`Credentials`, click :guilabel:`Create Credentials`, and select :guilabel:`API key`."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:77
+msgid "Restrict the API Key (Optional)"
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:79
+msgid "For security purposes, you can restrict the usage of your API key. You can go to the :guilabel:`API restrictions` section to specify which APIs your key can access. For the Google Places API, you can restrict it to only allow requests from specific websites or apps."
+msgstr ""
+
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:84
 msgid "Save Your API Key: copy your API key and securely store it."
 msgstr ""
 
-#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:72
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:85
 msgid "Do not share it publicly or expose it in client-side code."
 msgstr ""
 
@@ -12352,7 +12372,7 @@ msgid "Button"
 msgstr ""
 
 #: ../../content/applications/websites/website/tracking/connections.rst:80
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:76
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:81
 msgid "Action"
 msgstr ""
 
@@ -13656,7 +13676,7 @@ msgid "Web design"
 msgstr ""
 
 #: ../../content/applications/websites/website/web_design.rst:9
-msgid "Design your website using :doc:`building blocks <../website/web_design/building_blocks>`, customize its :doc:`theme <../website/web_design/themes>` with various options, structure and present content with :doc:`elements <../website/web_design/elements>`, and display or hide building blocks using :doc:`visibility settings <../website/web_design/visibility>`."
+msgid "Design your website using :doc:`building blocks <../website/web_design/building_blocks>` and the ready-made designs of the :doc:`eYssen Catalog <../website/web_design/catalog>`, customize its :doc:`theme <../website/web_design/themes>` with various options, structure and present content with :doc:`elements <../website/web_design/elements>`, and display or hide building blocks using :doc:`visibility settings <../website/web_design/visibility>`."
 msgstr ""
 
 #: ../../content/applications/websites/website/web_design/building_blocks.rst:5
@@ -13692,267 +13712,971 @@ msgid "Access to certain blocks requires the installation of their respective ap
 msgstr ""
 
 #: ../../content/applications/websites/website/web_design/building_blocks.rst:45
+msgid "With the **eYssen Catalog** app installed, the :guilabel:`Insert a block` popup has an :guilabel:`eYssen Catalog` tab with more blocks, popups and complete landing pages. See :doc:`catalog`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:50
 msgid "Add all your social media accounts in one place with the inner content :guilabel:`Social Media` block. Toggle the switch on or off next to the desired platform and copy/paste your account URL."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:59
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:64
 msgid "Form"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:61
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:66
 msgid "The :guilabel:`Form` block is used to collect information from website visitors and create records in your database, if applicable. To add a form to a website page, drag and drop the :guilabel:`Contact & Forms` category, then select the :guilabel:`Form block`."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:78
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:83
 msgid "By default, when the form is submitted, an email containing the information entered by the visitor is automatically sent. Depending on the apps installed on your database, additional actions that can automatically create records may become available. To choose a different action, click :guilabel:`Edit`, click the form, navigate to the :guilabel:`Customize` tab, and select the desired :guilabel:`Action`:"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:84
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:89
 msgid ":guilabel:`Apply for a Job` (:doc:`Recruitment </applications/hr/recruitment>`)"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:85
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:90
 msgid ":guilabel:`Create a Customer` (:doc:`eCommerce <../../ecommerce>`)"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:86
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:91
 msgid ":guilabel:`Create an Opportunity` (:doc:`CRM </applications/sales/crm>`)"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:87
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:92
 msgid ":guilabel:`Subscribe to Newsletter` (:doc:`Email Marketing </applications/marketing/email_marketing>`)"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:88
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:93
 msgid ":guilabel:`Create a Task` (:doc:`Project </applications/services/project>`)"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:98
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:103
 msgid "By default, submitting the form redirects visitors to a *Thank you* page. Use the :guilabel:`URL` field to send them to a different page. Alternatively, you can choose not to redirect and keep them on the form's page by selecting :guilabel:`Nothing` or :guilabel:`Show Message` in the :guilabel:`On Success` field."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:106
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:111
 msgid "To add a new field to the form, navigate to the :guilabel:`Customize tab` and click the :guilabel:`+ Field` button next to the :guilabel:`Form` or :guilabel:`Field` section. To modify the new (or any other) field on the form, select the field, then use the options available in the :guilabel:`Field` section of the :guilabel:`Customize` tab. For example, you can:"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:111
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:116
 msgid "Change the field :guilabel:`Type`."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:114
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:119
 msgid "It is also possible to select an :guilabel:`Existing Field` from the database and use the data it contains. The fields available depend on the selected action. Property fields added to the database can also be used."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:128
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:133
 msgid "Some fields are visually similar, but the data entered must follow a specific format."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:130
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:135
 msgid "Edit the field's :guilabel:`Label` and adapt its :guilabel:`Position`."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:131
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:136
 msgid "Enable a field :guilabel:`Description`. Click the default description on the form to modify it."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:132
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:137
 msgid "Add a :guilabel:`Placeholder` or :guilabel:`Default value`."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:133
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:138
 msgid "Specify if the field is :guilabel:`Required`."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:134
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:139
 msgid "Edit the field's :doc:`visibility <visibility>` settings."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:135
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:140
 msgid "Add an :ref:`animation <website/elements/animations>`."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:137
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:142
 msgid "Once you have made the desired changes, click :guilabel:`Save`."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:140
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:145
 msgid "Add an Odoo contact form on a non-Odoo website"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:142
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:147
 msgid "You can display an Odoo contact form on another website using an iframe. To do so, follow these steps:"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:145
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:150
 msgid "**Prepare the Odoo form:** Create a contact form on a page in Odoo Website and remove the :ref:`header design <website/header_footer/header-design>` and the :ref:`footer design <website/header_footer/footer-design>`. Make sure only the contact form remains on the page."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:148
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:153
 msgid "**Generate an embeddable code:** Copy the URL of the Odoo form page and paste it into an iframe generator, such as `La Digitale.dev <https://ladigitale.dev/digitools/generateur-iframe>`_ or `iFrame Generator <https://www.iframe-generator.com/>`_ . Adjust the width and height for proper display."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:152
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:157
 msgid "**Add the embedded code to the non-Odoo website:** Open the relevant page’s HTML (in the code editor or CMS) and insert the embedded code where the form should be displayed."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:156
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:161
 msgid "Example of an embedded code:"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:176
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:181
 msgid "Embed code"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:178
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:183
 msgid "Embedding code allows you to integrate content from third-party services into a page, such as videos from YouTube, maps from Google Maps, social media posts from Instagram, etc."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:181
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:186
 msgid "After adding the block to a page, click the block, then go to the :guilabel:`Customize` tab and click :guilabel:`Edit`. Replace the placeholder code with your custom embed code."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:193
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:198
 msgid "With the *Website Code Editor — Insert Media* module (`website_code_editor_media`) installed, a :guilabel:`Media` button is available in the code editor of the :guilabel:`Embed Code` block — and in the website's HTML/CSS/JS resource editor. It opens the usual media dialog and inserts the URL of the selected image or document at the cursor, so that an image from the media library can be referenced in hand-written code without looking up its address."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:208
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:213
 msgid "Do not copy/paste code you do not understand, as it could put your data at risk."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:213
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:218
 msgid "Move, switch, or delete a building block"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:215
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:220
 msgid "Pull the turquoise borders on the block to reduce or increase the space at the top or bottom of it."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:217
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:222
 msgid "Change the block order by clicking :icon:`fa-chevron-up` (:guilabel:`chevron up`) or :icon:`fa-chevron-down` (:guilabel:`chevron down`) and move the block on the page by clicking :icon:`fa-arrows` (:guilabel:`arrows`). When you have multiple :ref:`columns <website/building_blocks/cols>`, move a column to the left or right by clicking :icon:`fa-chevron-left` (:guilabel:`chevron left`) or :icon:`fa-chevron-right` (:guilabel:`chevron right`)."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:224
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:229
 msgid "To delete a block, click :icon:`fa-trash` (:guilabel:`trash`)."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:235
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:240
 msgid "Quickly change the block category by clicking :icon:`fa-exchange` (:guilabel:`exchange`)."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:240
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:245
 msgid "Edit a building block"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:242
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:247
 msgid "To edit the content of a building block, click on it and go to the :guilabel:`Customize` tab. Available customization options vary depending on the type of block selected."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:246
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:251
 msgid ":doc:`Web design elements <elements>`"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:247
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:252
 msgid ":doc:`Visibility <visibility>`"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:250
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:253
+msgid ":ref:`Edit a block of the eYssen Catalog <website/catalog/edit>`"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:256
 msgid "Background"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:252
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:258
 msgid "To modify the background of a building block, select the block, go to the :guilabel:`Customize` tab, and click the color dot or another :guilabel:`Background` option. You can change the color and/or add an image, video, and/or shape. Once you've selected a shape, new fields appear to allow you to customize the shape."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:258
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:264
 msgid "Position an element (image, text, etc.) behind or in front of another one by using the :guilabel:`Send to back` or :guilabel:`Bring to front` icons."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:269
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:275
 msgid "To resize a block, click and drag the dots around its edges to adjust it as needed."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:280
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:286
 msgid ":doc:`General theme <themes>`"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:283
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:289
 msgid "Layout: grid and columns"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:285
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:291
 msgid "For most building blocks, you can choose between two layout styles: :ref:`grid <website/building_blocks/grid>` or :ref:`columns (cols) <website/building_blocks/cols>`. To change the default layout style, click the block, go to the :guilabel:`Customize` tab, and set the :guilabel:`Layout` field to :guilabel:`Grid` or :guilabel:`Cols`."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:293
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:299
 msgid "Grid"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:295
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:301
 msgid "The :guilabel:`Grid` layout allows you to reposition and resize elements, such as images or text, by dragging and dropping them. When :guilabel:`Grid` is selected, additional options are available to :guilabel:`Add Elements` by clicking :guilabel:`Image`, :guilabel:`Text`, or :guilabel:`Button`."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:310
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:316
 msgid "Cols"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:312
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:318
 msgid "Choosing the :guilabel:`Cols` layout allows you to determine the number of elements per line within the block. To do so, select the block to modify, click the dropdown next to the :guilabel:`Cols` field, and adjust the number. You can then modify a specific column's settings using the options in the :guilabel:`Column` section of the :guilabel:`Customize` tab."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:318
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:324
 msgid "By default, :doc:`on mobile devices <visibility>`, only one element (column) is visible per line to ensure that content remains easily readable and accessible on smaller screens. To adjust the value, click the :icon:`fa-mobile` (:guilabel:`mobile icon`) at the top of the website editor and adapt the number of columns. Shapes are hidden by default on mobiles."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:326
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:332
 msgid "Duplicate a building block"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:328
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:334
 msgid "To duplicate a building block, click the :icon:`fa-clone` (:guilabel:`duplicate`) icon at the top of the :guilabel:`Customize` tab. Once duplicated, the new block appears on the page beneath the original one."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:335
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:341
 msgid "Save a custom building block"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:337
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:343
 msgid "You can save a customized building block to reuse it elsewhere. To do so, select it, navigate to the :guilabel:`Customize` tab, and click the :icon:`fa-floppy-o` (:guilabel:`floppy disk`) icon. Click the :guilabel:`Save and reload` button in the popup to confirm saving your custom block."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:341
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:347
 msgid "To add a saved building block to the page, navigate to the :guilabel:`Blocks` tab and drag and drop the :guilabel:`Custom` block from the :guilabel:`Categories` section. In the popup that opens, click the desired block in the :guilabel:`Custom` category."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:346
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:352
 msgid "In the :guilabel:`Insert a block` popup, click :icon:`fa-pencil` (:guilabel:`edit`) to rename the custom block or :icon:`fa-trash` (:guilabel:`delete`) to delete it."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:352
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:358
 msgid "Create an anchor link"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:354
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:360
 msgid "Anchor links are hyperlinks that direct users to a **specific section** of a page. To create an anchor link for a block, follow these steps:"
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:357
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:363
 msgid "Click :guilabel:`Edit` and select the block you want to link to."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:358
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:364
 msgid "Click :icon:`fa-link` (:guilabel:`link`) at the top of the :guilabel:`Customize` tab."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:359
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:365
 msgid "To edit the default anchor name, click :guilabel:`Edit` in the green popup message that opens."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:360
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:366
 msgid "Replace the anchor name and click :guilabel:`Save & copy`."
 msgstr ""
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:362
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:368
 msgid "Once the anchor is saved, you can :ref:`link to it <website/elements/links>` from anywhere on your website."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:7
+msgid "eYssen Catalog"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:9
+msgid "The **eYssen Catalog** adds ready-made blocks, popups and complete landing pages to the website editor. You choose a design, adapt it if needed, and insert it into your page. What you insert is an ordinary part of your page: you edit it like any other :doc:`building block <building_blocks>`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:13
+msgid "To use it, :ref:`install <general/install>` the **eYssen Catalog** app. To prepare blocks and pictures with AI as well, install the **eYssen Catalog AI** app (see :doc:`catalog/ai_drafts`)."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:16
+msgid "Using the catalog requires the :guilabel:`Editor and Designer` access right for Website. Browsing, inserting and editing blocks is free."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:22
+msgid "Connect your database"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:24
+msgid "The database is connected once, for all its website editors."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:26
+msgid "Open a page of your website, click :guilabel:`Edit`, and click a category in the :guilabel:`Blocks` tab, or drag it onto the page. The :guilabel:`Insert a block` popup opens."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:28
+msgid "Click the :guilabel:`eYssen Catalog` tab, next to :guilabel:`Built-in`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:29
+msgid "Enter your :guilabel:`Email address` and click :guilabel:`Send verification code`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:30
+msgid "Enter the six-digit :guilabel:`Verification code` you received by email. It is valid for 10 minutes. If it does not arrive, click :guilabel:`Resend code`, or :guilabel:`Change email` to correct the address."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:33
+msgid "If the optional fields are shown, you can fill in the contact name, the company and a label for the database. Tick :guilabel:`Email me about new versions of saved items` to be notified. If a new catalog account is created, :guilabel:`Weekly digest for a new account` groups these notifications in a weekly email."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:37
+msgid "Click :guilabel:`Connect this Odoo database`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:39
+msgid "The database is then linked to a free catalog account under your email address. If you already have an account, it is used."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:43
+msgid "The connection belongs to this database and its web address. If the address changes, or in a neutralized copy of the database, the catalog asks you to connect again."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:56
+msgid "What is sent to eyssen.com"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:58
+msgid "To connect: your email address, the code, your language, an identifier of the database, and the optional details you filled in."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:60
+msgid "When you open the catalog: the identifier of the connection, the language of the page and your own language."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:62
+msgid "After you save a page with catalog items: which item was saved, its version, language and type (block or landing page), when it was first saved, how many copies are in use, and the Odoo version. This is how available updates are identified."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:66
+msgid "The content of your pages and your edits are not sent. Visitors of your website do not connect to the catalog."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:69
+msgid "The name of the editor is not sent by default. To include it, an administrator goes to :menuselection:`Website --> Configuration --> Settings` and enables :guilabel:`Share catalog editor names and IDs` in the :guilabel:`eYssen Catalog` section. The setting applies to the whole database."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:74
+msgid "Find a block"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:76
+msgid "In the :guilabel:`eYssen Catalog` tab, narrow down the list on the left:"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:78
+msgid "by type: :guilabel:`All blocks`, :guilabel:`Landing pages`, :guilabel:`Calls to action`, :guilabel:`Cards`, :guilabel:`Text and image`, :guilabel:`Image and text`, :guilabel:`Cover images`, :guilabel:`Quote block`, :guilabel:`Flexible grid`, :guilabel:`Buttons`, :guilabel:`Popups`. Only the types that can be inserted where you are working are listed;"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:82
+msgid "by theme, under :guilabel:`Categories`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:84
+msgid "Then use :guilabel:`Search by name or tags…`:"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:86
+msgid "The search looks at the names of the items, their tags and the synonyms of the tags. It does not look at the text inside the blocks. Capitals, accents and hyphens make no difference."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:88
+msgid "With several words, an item must match all of them."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:89
+msgid "Up to six matching tags are suggested, each with the number of items. Click a suggestion, or a tag on a card, to add it to the search. Each tag narrows the list further. Click a selected tag to remove it."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:92
+msgid ":guilabel:`Clear search` removes the text and the tags, and keeps the type or category."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:94
+msgid "If nothing is left, :guilabel:`No compatible blocks match your selection.` is shown."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:96
+msgid "Click the preview of an item to enlarge it, then switch between :icon:`fa-desktop` (:guilabel:`Desktop`) and :icon:`fa-mobile` (:guilabel:`Mobile`). :guilabel:`Back to blocks` returns to the list, with your search. Under :guilabel:`More`, you find the other tags, the version of the item and the versions you already use."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:102
+msgid "In the :guilabel:`Built-in` tab, :guilabel:`Enlarge previews` shows the built-in templates one below the other in a larger size. :guilabel:`Compact previews` returns to the usual view."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:113
+msgid "Insert a block"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:115
+msgid "Click :guilabel:`Insert` to add the item as it is, or :guilabel:`Customize` to adapt it first. The photos used are copied to your own media library. If a photo cannot be copied, nothing is inserted."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:121
+msgid "Customize before inserting"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:123
+msgid ":guilabel:`Customize` opens the block with a preview on the left and its settings on the right. Which settings are shown depends on the block. The preview follows every change."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:126
+msgid "**Text**: change the :guilabel:`Title`, :guilabel:`Description` and :guilabel:`Button text`. Leave the button text empty for a block without a button. A block of the type :guilabel:`Buttons` always needs a label. Some designs also have a :guilabel:`Section label`, the short line above the title."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:130
+msgid "**Style**:"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:132
+msgid ":guilabel:`Composition` arranges the text and the photos: :guilabel:`Classic`, :guilabel:`Editorial`, :guilabel:`Cinematic`, :guilabel:`Modular` or :guilabel:`Organic`. Only some designs offer it."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:135
+msgid ":guilabel:`Block palette` sets the colors, independently of the composition: :guilabel:`Website theme`, :guilabel:`Rose`, :guilabel:`Mint`, :guilabel:`Sand` or :guilabel:`Midnight`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:137
+msgid ":guilabel:`Content alignment` is :guilabel:`Default`, :guilabel:`Start`, :guilabel:`Center` or :guilabel:`End`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:139
+msgid ":guilabel:`Vertical spacing` is :guilabel:`Default`, :guilabel:`Compact` or :guilabel:`Spacious`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:141
+msgid ":guilabel:`Insert` adds the customized block. :guilabel:`Reset` goes back to the original. :guilabel:`Back` returns to the list and keeps your changes: open the same item again to go on. The changes are lost when you close the popup or insert another item, and Odoo asks for confirmation first."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:147
+msgid "Cards"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:149
+msgid "A card block has 1 to 6 cards. :guilabel:`Add card` adds one. The buttons of each card move it up or down, or remove it. Also choose:"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:152
+msgid ":guilabel:`Desktop columns`, from 1 to 6, and :guilabel:`Max. mobile columns`, 1 or 2;"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:153
+msgid ":guilabel:`Pictures`: :guilabel:`Original photos` (or :guilabel:`Image placeholders` if the item has none), :guilabel:`Cat illustrations`, :guilabel:`Dog illustrations` or :guilabel:`Text only`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:159
+msgid "Flexible grid"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:161
+msgid "A :guilabel:`Flexible grid` combines 1 to 6 different elements in one block. For each element, set:"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:163
+msgid ":guilabel:`Content`: :guilabel:`Text`, :guilabel:`Photo`, :guilabel:`Quotation` or :guilabel:`Highlight`;"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:165
+msgid ":guilabel:`Width`: how many twelfths of the row the element takes;"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:166
+msgid "a title, a text, and optionally a button with its own link."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:168
+msgid "Elements that do not fit in a row continue in the next one. On mobile, they are shown below each other."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:172
+msgid "A photo of `8 / 12` next to a highlighted offer of `4 / 12` fills the first row. A quotation of `12 / 12` takes the whole second row."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:176
+msgid "Photos"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:178
+msgid "You replace the photos after insertion, in the website editor. A message above :guilabel:`Insert` tells you when:"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:181
+msgid "a photo is missing and a placeholder is shown;"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:182
+msgid "the same photo is used more than once;"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:183
+msgid "the :guilabel:`Classic` composition shows only the first of several photos. The other compositions show up to three."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:189
+msgid "Buttons and links"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:191
+msgid "In the :guilabel:`Customize block` settings, :guilabel:`Link` accepts:"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:193
+msgid "a path on your website, such as `/shop`. If the path is not in the page list, a warning is shown. Check it for typing errors. Custom addresses are allowed;"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:195
+msgid "`#` followed by the ID of a section on the same page, such as `#contact`. The section must exist (see :ref:`website/building_blocks/anchor`)."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:198
+msgid ":guilabel:`Insert` stays disabled while a link is not valid. To link to another website, insert the block first and change the link in the website editor."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:201
+msgid "By default, the buttons lead to `/contactus`, the contact form. The text of the button is then filled in as the subject. To fix the subject, add it to the link, for example `/contactus?subject=Quotation`. It then no longer follows the text of the button."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:206
+msgid "A link to the contact form does not book or register the visitor. Before you publish the page, point the buttons to your own booking, quotation or shop page where needed."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:209
+msgid "The links of catalog blocks are checked again when you save the page. The page is not saved while a button has no label or no destination, or while a link leads to a section that is not on the page."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:215
+msgid "Edit after inserting"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:217
+msgid "Click a text to rewrite it, or an image to replace it. Click the block to change its options in the :guilabel:`Customize` tab:"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:220
+msgid ":guilabel:`Block palette`, :guilabel:`Content alignment` and :guilabel:`Vertical spacing`, with the same choices as before insertion. If you pick a :guilabel:`Background` color, it replaces the palette. If you pick a palette, it replaces the background color and keeps a background image;"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:223
+msgid "for cards, :guilabel:`Desktop columns` and :guilabel:`Max. mobile columns`. You cannot choose more columns than there are cards. These options replace the usual :guilabel:`Layout` choice between grid and columns."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:227
+msgid "Popups have further options (see :ref:`website/catalog/popups/edit`)."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:232
+msgid "Saved items and updates"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:234
+msgid "Inserted blocks do not change when the catalog changes. When a newer version of an item you use is published, its card shows :guilabel:`Update available`. Under :guilabel:`More`, compare the version of the item with the versions after :guilabel:`In use`, and read the notes on the new version if there are any. :guilabel:`Insert` adds a new copy with the new version. It does not replace the block on your page: move your changes over, then delete the old block."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:240
+msgid "Administrators see all saved items in :menuselection:`Website --> Saved catalog items`, with the :guilabel:`Editor` who saved them, the :guilabel:`Revision`, the :guilabel:`Content Language` and the number of :guilabel:`Copies` in use. :guilabel:`Pending` means that the last change has not been reported to eyssen.com yet. If a report fails, it is tried again after the time in :guilabel:`Retry At`. The list is read-only."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:247
+msgid "Languages"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:249
+msgid "The catalog is requested in the language of the page you are editing, which can differ from the language of your own user. The card shows the language of the text you get. Inserted texts are :doc:`translated <../configuration/translate>` like the rest of the page."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:5
+msgid "AI drafts and pictures"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:7
+msgid "With the **eYssen Catalog AI** app, you describe a block in your own words and AI prepares a draft. You check it in the preview, change it by hand if needed, and insert it. Nothing is added to the page before you click :guilabel:`Insert`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:12
+msgid "Requirements"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:14
+msgid ":ref:`Install <general/install>` the **eYssen Catalog AI** app and set a main AI model (see :doc:`/applications/productivity/ai/models_and_providers`). Pictures also need an :guilabel:`Image Model`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:18
+msgid "The buttons are shown to users who have all of the following:"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:20
+msgid "access to the AI (:guilabel:`AI: User`, which internal users have by default);"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:21
+msgid "the :guilabel:`Editor and Designer` access right for Website;"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:22
+msgid "the :guilabel:`Ask (Q&A)` capability;"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:23
+msgid "the :guilabel:`Edit existing website content` capability, which is off by default, or the :guilabel:`Customize UI & schema` capability."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:26
+msgid "See :doc:`/applications/productivity/ai/feature_access` for the capabilities. The catalog is free, but your AI provider may charge for each request."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:30
+msgid "Create a new block"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:32
+msgid "You do not need to connect the database to the catalog for this."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:34
+msgid "Open the :guilabel:`Insert a block` popup and click :guilabel:`New block with AI`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:35
+msgid "Choose a layout, or keep :guilabel:`Automatic layout` to let AI select one."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:36
+msgid "Describe the block: subject, tone, number of cards, colors, button. To set the link of the button, write a path of your website in the request, such as `/shop`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:38
+msgid "Click :guilabel:`Generate preview`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:39
+msgid "Check the result, adjust it (see :ref:`website/catalog/customize`), and click :guilabel:`Insert`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:41
+msgid "If you go back to the list, the draft is kept until you close the popup: click :guilabel:`Resume AI block` to continue."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:45
+msgid "Adapt an existing design"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:47
+msgid "Click :guilabel:`Adapt with AI` on an item of the catalog, on one of the supported templates in the :guilabel:`Built-in` tab, or in the :guilabel:`Customize block` settings. Under :guilabel:`What should AI change?`, write what you want, for example `Rewrite the cards for a cycling tour, keep the colors`, and click :guilabel:`Generate preview`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:52
+msgid "You can repeat this with further requests. :guilabel:`Undo AI` takes back the last one. For a popup, the settings and texts you changed by hand since then are kept."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:55
+msgid "Landing pages cannot be adapted as a whole. Insert the page, then edit the blocks with :doc:`AI in the website editor </applications/productivity/ai/website/editor>`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:66
+msgid "Check the draft"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:68
+msgid "**Links**: the destination of each button is listed above :guilabel:`Insert`. AI never chooses an address. Your path is used if the request contains one path and the draft has one button. If the request contains no path, the link stays as it was; in a new block, it leads to the contact form. In other cases, for example with several paths or a full web address, :guilabel:`Check the button links manually. Only local paths are supported.` is shown."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:73
+msgid "**Missing button**: some layouts cannot show a button. If you asked for one, choose :guilabel:`Use a call to action` to change the layout, if offered, or :guilabel:`Keep without button`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:75
+msgid "**Coupon codes and campaigns**: AI can suggest the format and the display rule of a popup. You enter the coupon code and the UTM campaign yourself."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:77
+msgid "**Photos**: if AI has changed the subject of a catalog block, check whether the original photos still fit."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:79
+msgid "**Text**: check facts, prices and dates before you publish the page."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:84
+msgid "Create a picture"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:86
+msgid "If an image model is set, :guilabel:`AI image` is available for :guilabel:`Text and image`, :guilabel:`Image and text` and :guilabel:`Cover images` blocks, for cards with pictures, and for the photos of a flexible grid."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:90
+msgid "Open :guilabel:`AI image` in the settings of the block, card or photo, or click :guilabel:`Create image with AI` on the picture in the preview, if shown. A description is prepared from the text of the block. Change it under :guilabel:`Describe the picture`, or write your own."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:93
+msgid "Choose the :guilabel:`Aspect ratio`. :guilabel:`Automatic (fit the block)` suits the place of the picture in the design."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:95
+msgid "Click :guilabel:`Generate image`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:96
+msgid "Fill in the :guilabel:`Alternative text`, which describes the picture to visitors who cannot see it."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:99
+msgid ":guilabel:`Restore original image` puts the previous picture back in the block."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:102
+msgid "Each generated picture may cost money. It is saved in the public media library at once, and it stays there if you restore the original image or do not insert the block. Do not put confidential information in the description."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:107
+msgid "What is sent to the AI provider"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:109
+msgid "your request and your language;"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:110
+msgid "when you adapt a block, its texts and settings. For a popup, also what its button opens: the contact form, the shop or a section of the page;"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:112
+msgid "when you open :guilabel:`AI image`, the title and the text of the block or card, to prepare the description. When you click :guilabel:`Generate image`, the description."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:115
+msgid "The link addresses, coupon code, UTM campaign and photos stored in the block are not sent. Anything you write in the request itself is."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:5
+msgid "Landing pages"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:7
+msgid "A landing page of the :doc:`eYssen Catalog <../catalog>` is a set of 2 to 12 matching blocks that you insert in one step."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:11
+msgid "Insert a landing page"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:13
+msgid "To use a separate address, first :ref:`create an empty page <website/pages/page_creation>`. The catalog adds the blocks to the page you are editing; it does not create a page."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:15
+msgid "Click :guilabel:`Edit`, open the :guilabel:`Insert a block` popup, and go to :menuselection:`eYssen Catalog --> Landing pages`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:17
+msgid "Click a preview to see the whole page, on desktop and on mobile. Under :guilabel:`More`, the blocks are listed in their order. The search also finds a landing page by the tags of its blocks."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:19
+msgid "Click the insert button, which shows the number of blocks (e.g., :guilabel:`Insert 8 blocks`)."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:21
+msgid "A landing page cannot be customized before insertion. Afterwards, edit, move, duplicate or delete each block separately. One undo removes the whole landing page again."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:24
+msgid "If the page has no main title yet, the title of the opening block becomes the main title (H1) of the page."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:28
+msgid "Only landing pages whose blocks can all be inserted at the chosen place are listed. Popups are not part of landing pages; insert them separately (see :doc:`popups`)."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:39
+msgid "Links between the sections"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:41
+msgid "In many landing pages, the button of the opening block leads to the second section. Longer pages can have a small menu in the opening block, with links to further sections. The links work within the inserted landing page, also if you insert the same one twice."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:45
+msgid "When you change the short label above the title of a section, a link with the same text changes too. A link text that you wrote yourself is kept."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:47
+msgid "When you delete a section that the opening block links to, :guilabel:`Remove the linked section?` lists the links that are deleted with it. Confirm with :guilabel:`Remove section and links`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:49
+msgid "When you duplicate the opening block, the copied links still lead to the original sections."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:51
+msgid "The other buttons lead to the contact form by default. Adapt them before you publish the page (see :ref:`website/catalog/links`)."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:55
+msgid "When you select a section, its options are titled :guilabel:`Section`, followed by the name of the section. This helps to find your way on a long page."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:58
+msgid "If :guilabel:`The page was not fully saved. Check your changes and try again.` appears, your changes are still in the editor. Correct what is needed and click :guilabel:`Save` again."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:5
+msgid "Popups"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:7
+msgid "The :doc:`eYssen Catalog <../catalog>` offers popups for announcements and offers. You decide what they look like, when they appear and for whom."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:10
+msgid "To add one, open the :guilabel:`Insert a block` popup, go to :menuselection:`eYssen Catalog --> Popups`, and click :guilabel:`Customize` on a card."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:14
+msgid "Format and position"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:16
+msgid ":guilabel:`Popup format`:"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:18
+msgid ":guilabel:`Popup`: a window over the page. Its :guilabel:`Position` is :guilabel:`Top`, :guilabel:`Middle` or :guilabel:`Bottom`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:20
+msgid ":guilabel:`Notification bar`: a bar over the full width, at the :guilabel:`Top` or the :guilabel:`Bottom`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:22
+msgid ":guilabel:`Slide-in`: a small window that slides in from the side, at the :guilabel:`Top` or the :guilabel:`Bottom`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:25
+msgid "For the bar and the slide-in, the preview shows an outline of a page behind the offer. It is not inserted."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:31
+msgid "When the popup appears"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:33
+msgid "Choose a :guilabel:`Display rule`:"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:35
+msgid ":guilabel:`Delay`: after the :guilabel:`Wait time (s)`, counted from the opening of the page."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:36
+msgid ":guilabel:`On scroll`: when the visitor has scrolled down to the :guilabel:`Scroll depth` (:guilabel:`25%`, :guilabel:`50%`, :guilabel:`75%` or :guilabel:`100%` of the scrollable distance)."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:39
+msgid ":guilabel:`Time and scroll`: when the wait time is over and the visitor is at the scroll depth or below it."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:41
+msgid ":guilabel:`Inactivity`: when the visitor does nothing for the wait time. Moving the pointer, touching, typing and scrolling restart the timer. It does not run while another browser tab is in front."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:44
+msgid ":guilabel:`Exit intent`: when the pointer leaves the page through the top edge. On touchscreens, after 5 seconds of inactivity."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:47
+msgid "The wait time is a whole number from 1 to 600 seconds."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:50
+msgid "On a page that is too short to scroll, a popup with :guilabel:`On scroll` or :guilabel:`Time and scroll` never appears."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:53
+msgid ":guilabel:`Hide after closing (days)` sets how long the popup stays away after the visitor closes it or clicks its main button: 0, 1, 7 or 30 days. With 0 days, it can appear again when the page is reloaded."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:56
+msgid "Automatic popups do not overlap. If another popup is open when the display rule is met, the new one is not shown, and it does not wait for its turn. The cookies bar does not count. When you use several popups on a page, give them display rules or campaigns that do not coincide."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:61
+msgid "Show the popup for one campaign"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:63
+msgid "Fill in :guilabel:`UTM campaign` to show the popup only to visitors who arrive through a certain campaign link. Leave it empty for all visitors."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:67
+msgid "With `spring`, the popup appears on a page opened with `?utm_campaign=spring` in its address. It does not appear with `Spring`, because capitals matter."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:70
+msgid "Only the address of the current page counts. When the visitor goes on to a page without the parameter, the popup does not appear there. To create campaign links, see :doc:`../../reporting/link_tracker`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:75
+msgid "Show a coupon code"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:77
+msgid "Enter the code in :guilabel:`Existing coupon code`. The popup shows it with a :guilabel:`Copy code` button."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:81
+msgid "The popup only displays the code. Neither the popup nor the button applies a discount. Create the discount separately, see :doc:`/applications/sales/sales/products_prices/loyalty_discount`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:94
+msgid "Change an inserted popup"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:96
+msgid "In the website editor, click the content of the popup and use its options in the :guilabel:`Customize` tab:"
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:99
+msgid ":guilabel:`Display rule`, :guilabel:`Wait time`, :guilabel:`Scroll depth`, :guilabel:`Hide after closing (days)` and :guilabel:`UTM campaign` work as described above. Here, any whole number of days is accepted."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:102
+msgid "The display rule :guilabel:`Link click` opens the popup from a link. Copy the anchor of the popup and paste it into the link."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:104
+msgid ":guilabel:`Position` and :guilabel:`Size`. A notification bar has no size."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:105
+msgid ":guilabel:`Show on`: :guilabel:`This page` or :guilabel:`All pages`."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:106
+msgid ":guilabel:`Dim page` darkens the page behind the popup. It is off for the bar and the slide-in."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:107
+msgid ":guilabel:`Text background` colors the part with the text, and :guilabel:`Banner background` the area around it. The latter is shown only where that area is visible."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:110
+msgid "To change the coupon code, edit it directly in the popup. To remove it, delete the whole code; the :guilabel:`Copy code` button disappears when you save."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:114
+msgid "The display rules and the campaign filter are available for the built-in popups too."
+msgstr ""
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:116
+msgid "When you :ref:`duplicate a page <website/pages/duplicate-page>`, its popups are independent of the originals: a visitor who closed the popup on one page still sees it on the other."
 msgstr ""
 
 #: ../../content/applications/websites/website/web_design/elements.rst:3

@@ -201,7 +201,10 @@ the :guilabel:`Vendor Bill`.
    To link a draft bill to an existing purchase order, click the drop-down menu next to
    :guilabel:`Auto-Complete` *before* clicking :guilabel:`Confirm`, and select a |PO| from the menu.
 
-   The bill auto-populates with the information from the chosen |PO|.
+   The bill auto-populates with the information from the chosen |PO|. A :guilabel:`Bill Reference`
+   that is already filled in, such as the vendor's invoice number, is kept. An empty one takes the
+   :guilabel:`Vendor Reference` of the |PO|: replace it with the invoice number of the vendor. See
+   :ref:`accounting/vendor_bills/bill-completion`.
 
    .. screenshot:: purchase-manage-auto-complete
       :menu: Accounting ‣ Vendors ‣ Bills ‣ New

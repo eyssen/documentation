@@ -118,7 +118,8 @@ Memory
 ======
 
 **Memory** (``ai.memory``) stores durable facts the assistant may recall across
-conversations.
+conversations. To share the history of project tasks with colleagues and AI apps,
+use :doc:`task_memory` instead.
 
 Menu: :menuselection:`AI --> Memory --> Memories` and :guilabel:`Memory Graph`.
 

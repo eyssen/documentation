@@ -180,6 +180,10 @@ form.
    :ref:`create new serial numbers by operations type
    <inventory/product_management/operation-type-setting>` is enabled.
 
+.. tip::
+   To make staff enter the serial number of the unit they really took on deliveries and internal
+   transfers, instead of shipping the reserved one unseen, see :doc:`confirm_picked_serials`.
+
 Lots/serial number field
 ~~~~~~~~~~~~~~~~~~~~~~~~
 

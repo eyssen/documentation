@@ -64,6 +64,7 @@ Clicking the :guilabel:`Discount` button on a sales order opens a pop-up window,
 
 - :guilabel:`On All Order Lines`: Add the specified discount percentage (configured in the
   :guilabel:`Discount` field of the pop-up window) on all existing order lines of the sales order.
+  Down payment, delivery, reward and existing discount lines are left out.
 - :guilabel:`On Selected Order Lines`: Add the specified discount percentage only to the order lines
   that are checked. With the :guilabel:`Discounts` setting enabled, the order lines of a sales order
   have a checkbox at the start of each row (and one in the header to check all the lines); sections

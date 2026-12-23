@@ -1,25 +1,25 @@
 :show-content:
 :show-toc:
 
-===
+==
 AI
-===
+==
 
 The **AI** application is eYssen's security-first LLM assistant for Odoo. It
 connects your database to language-model providers (OpenAI, Anthropic, xAI,
 Google Gemini, OpenRouter and compatible APIs), lets users chat with a grounded
-assistant about *this* Odoo instance, and can run **autonomous agents** that act
-as narrow-privilege colleagues on Discuss, chatter, activities and project
-tasks.
+assistant about *this* Odoo instance, and can run **agents** that answer your
+colleagues on Discuss, chatter, activities and project tasks, or work through
+standing tasks on their own.
 
-Every data operation the model requests goes through a single access gate: the
-assistant never receives more privilege than the user (or the agent user) already
-holds in Odoo, and an admin can narrow that further with AI access policies,
-capabilities, channel rules and write confirmation.
+Every data operation the model requests goes through a single access gate: the assistant never
+receives more privilege than the user (or, for a standing task, the agent's own account) already
+holds in Odoo, and an admin can narrow that further with AI access policies, capabilities, channel
+rules and write confirmation.
 
 .. danger::
    **Misconfigured AI is dangerous.** An AI agent with broad Odoo groups, open
-   write capabilities, or ``agent_full`` channel scope can read, change or delete
+   write capabilities can read, change or delete
    business data, send content to an external LLM provider, and act unattended.
    Read :doc:`ai/security` **before** enabling write capabilities, linking agent
    users, or exposing AI to untrusted requesters. Default install is read-oriented
@@ -48,6 +48,9 @@ What you can do
 - **Skills** — reusable instruction packs (factory + custom) activated always or
   on demand.
 - **Memory** — durable user/agent/company memories with graph and search tools.
+- **Shared task memory** — a dated history of decisions, tests and next steps on
+  project tasks, shared with chosen colleagues and AI apps (see
+  :doc:`ai/task_memory`).
 - **Monitoring** — audit logs, violation strikes, temporary bans, and an agent
   run ledger in which a run whose worker died is closed automatically.
 - **Optional MCP / web / UI customization** — external tools, web search, and
@@ -126,6 +129,7 @@ Document map
    ai/agents
    ai/agent_recipes
    ai/skills_and_memory
+   ai/task_memory
    ai/monitoring
    ai/models_and_providers
    ai/panel
@@ -151,8 +155,9 @@ Document map
 Key design principles
 =====================
 
-1. **Run as the user (or as the agent user)** — no ``sudo`` on business data.
-   Odoo ACLs and record rules always apply.
+1. **Run as the person who asks** — also when the request goes to an agent. Only
+   standing and scheduled tasks run as the agent's own account. No ``sudo`` on
+   business data: Odoo ACLs and record rules always apply.
 2. **AI policy narrows, with one named exception** — ``ai.access.rule`` can never
    grant a right the underlying user does not already hold in Odoo. Within that
    ceiling, a rule naming a specific **field** is the one place a rule *opens*
@@ -163,7 +168,8 @@ Key design principles
    Customize ship disabled until an admin turns them on.
 4. **Default-deny channels for agents** — an agent without a matching channel
    rule refuses inbound address (Discuss DM, @mention, activity, assignment).
-5. **Supervisor four-eyes by default on agent writes** — each agent **task**
+5. **Four-eyes by default on agent writes** — what an agent prepares for a message
+   is confirmed by the person who asked. For standing work, each agent **task**
    has its own :guilabel:`Write Mode` (default **Always require confirmation**).
    Unattended runs therefore propose for the supervisor unless that task
    explicitly opts into *hybrid* or *auto* for trusted, low-risk work (for

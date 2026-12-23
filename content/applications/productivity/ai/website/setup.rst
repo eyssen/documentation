@@ -8,9 +8,8 @@ system parameters, and how the module keeps the website and the server safe.
 Requirements
 ============
 
-- The modules **AI Website Builder** (``ai_website``, it needs AI, Website and the Unsplash image
-  library) and, for imports, **AI Website Import** (``ai_website_import``). The import bridges for
-  the Blog and eCommerce apps install themselves.
+- The **AI** and **Website** apps. **AI Website Builder**, **AI Website Import** and the parts for
+  the Blog and eCommerce apps are installed automatically with them.
 - A chat model (see :doc:`../models_and_providers`). Generated pictures also need an image model,
   and stock photos need an Unsplash key in the website settings.
 - For the visual check and the page comparison of the import: Chromium or Google Chrome on the Odoo
@@ -31,6 +30,12 @@ Who can use what
      - Website designer
    * - AI panel and AI in the website editor, undo of AI changes
      - Website designer, :guilabel:`Customize UI & schema` capability
+   * - Texts, links, pictures and styles of existing pages only
+     - Website designer, :guilabel:`Edit existing website content` capability (see
+       :ref:`ai/website/content-only`)
+   * - Embed code in the website editor
+     - The rights of the website editor above and the :guilabel:`Website code` capability (see
+       :ref:`ai/website/embed-code`)
    * - Website import (form and AI panel)
      - Website designer and Settings administrator; in the AI panel also the
        :guilabel:`Customize UI & schema` capability
@@ -46,6 +51,10 @@ In :menuselection:`AI --> Configuration --> Settings`, block :guilabel:`Website 
 
 - :guilabel:`AI may add links to other websites`: off by default. When off, the buttons and menu
   items the AI creates may only link to this website, e-mail addresses and phone numbers.
+- :guilabel:`Website editor assistant`: an agent whose instructions and model are used in the
+  website editor, for the selected website. It is optional and can be set by Settings
+  administrators only. The agent must be active, have no linked user, and be open to the designers
+  who use the editor. The editor always works with the rights of the designer.
 - :guilabel:`Let the AI use all building blocks`: on by default, for the selected website. When off,
   the AI uses only the curated blocks (see :ref:`ai/website/catalogue`).
 
@@ -109,16 +118,18 @@ Security in plain words
 =======================
 
 - **The AI writes data, not code.** It gives texts, links, pictures and options; the server builds
-  the blocks from the website's own templates and stores texts as plain text. JavaScript is never
-  accepted, and custom CSS is checked and compiled before it is saved. Code that existing HTML
-  already contains may stay, but new code is refused, never filtered.
+  the blocks from the website's own templates and stores texts as plain text. JavaScript is
+  accepted only as website code that a person reviews (below), and custom CSS is checked and
+  compiled before it is saved. Code that existing HTML already contains may stay, but new code is
+  refused, never filtered.
 - **Website code goes through a card.** The custom code of the head and the footer, ``robots.txt``,
   the CDN address and its filters, and the HTML that may hold code (mega menus, blog posts, product
   and category descriptions) can only be changed with the :guilabel:`Website code` capability, which is
   off by default and open to website designers. The AI then proposes the change as a card in the AI
   panel, with the new value and its differences, and a person applies it (see
-  :doc:`../runtime_development`). The AI tab of the website editor does not offer these tools,
-  and the switch of the CDN itself is only changed by hand.
+  :doc:`../runtime_development`). In the website editor, the same capability lets the AI propose an
+  embed code block, which a person must review and approve (see :ref:`ai/website/embed-code`). The
+  other code is changed from the AI panel only, and the switch of the CDN itself only by hand.
 - **Your rights, never more.** Every change runs with your own access rights, goes through the AI
   access rules and is logged. Website changes are proposals that you confirm, unless you chose the
   :guilabel:`Apply without asking` write mode.

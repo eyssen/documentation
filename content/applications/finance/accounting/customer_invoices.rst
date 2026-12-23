@@ -286,6 +286,22 @@ To send the invoice to the customer, navigate back to the invoice record and fol
 #. Click :guilabel:`Send` if the :guilabel:`by Email` option is selected, or click
    :guilabel:`Download`.
 
+.. _accounting/invoice/printing:
+
+Printing an invoice
+-------------------
+
+To get the PDF without sending anything to the customer, click :guilabel:`Print` on the invoice. For
+a posted customer invoice, credit note, or sales receipt, the first print creates the final PDF and
+saves it on the invoice, just as sending the invoice does. Printing or sending the invoice again
+provides the same file, so the customer always receives an identical document. After the first
+print, the invoice no longer appears under the :guilabel:`Not Sent` filter of the invoice list.
+
+Draft invoices and vendor bills are printed from their current content, and the PDF is not saved.
+
+.. note::
+   The PDF is saved only if the user who prints it is allowed to edit the invoice.
+
 .. _accounting/invoice/sending-multiple-invoices:
 
 Sending multiple invoices

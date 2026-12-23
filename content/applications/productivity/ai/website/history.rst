@@ -30,6 +30,11 @@ removed. The change gets the status :guilabel:`Undone`, with who undid it and wh
 You can also undo from the website editor (see :doc:`editor`) or ask the AI panel, for example
 "Undo my last website change". The AI then proposes the undo, which you confirm.
 
+To bring an undone change back, open the undo in the list and click :guilabel:`Redo`. If the
+content was changed since the undo, the redo is refused; :guilabel:`Redo anyway` overwrites those
+later changes. An undo or a redo that brings an embed code back to the page first asks you to
+review the code (see :ref:`ai/website/embed-code`).
+
 .. _ai/website/undo-new-page:
 
 Undo a new page or menu item
@@ -60,7 +65,8 @@ people made, it always proposes the undo for you to confirm, even with the
 :guilabel:`Apply without asking` write mode.
 
 Undoing needs the same rights as the changes: the website designer right and the
-:guilabel:`Customize UI & schema` capability.
+:guilabel:`Customize UI & schema` capability. With the :guilabel:`Edit existing website content`
+capability, you can undo your own page changes.
 
 When an undo is refused
 -----------------------

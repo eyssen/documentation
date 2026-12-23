@@ -6,8 +6,9 @@
 Web design
 ==========
 
-Design your website using :doc:`building blocks <../website/web_design/building_blocks>`, customize
-its :doc:`theme <../website/web_design/themes>` with various options, structure and present content
+Design your website using :doc:`building blocks <../website/web_design/building_blocks>` and the
+ready-made designs of the :doc:`eYssen Catalog <../website/web_design/catalog>`, customize its
+:doc:`theme <../website/web_design/themes>` with various options, structure and present content
 with :doc:`elements <../website/web_design/elements>`, and display or hide building blocks using
 :doc:`visibility settings <../website/web_design/visibility>`.
 
@@ -19,6 +20,12 @@ with :doc:`elements <../website/web_design/elements>`, and display or hide build
 
       Design your website by dragging and dropping building blocks, then editing them to fit your
       content and layout needs.
+
+   .. card:: eYssen Catalog
+      :target: web_design/catalog
+      :large:
+
+      Insert ready-made blocks, popups, and landing pages, and prepare drafts with AI.
 
    .. card:: General theme
       :target: web_design/themes
@@ -42,6 +49,7 @@ with :doc:`elements <../website/web_design/elements>`, and display or hide build
    :titlesonly:
 
    web_design/building_blocks
+   web_design/catalog
    web_design/themes
    web_design/elements
    web_design/visibility

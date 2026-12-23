@@ -48,12 +48,14 @@ the :guilabel:`NAV Data Reporting` tab of the company form.
 - :guilabel:`Test User Name`, :guilabel:`Test Password`, :guilabel:`Test Sign Key` and
   :guilabel:`Test Exchange Key` of the technical user created on the test website.
 
+The user names, passwords and keys are masked on the screen, both here and on the company form.
+
 .. screenshot:: finance-fl-hungary-nav-settings
    :menu: Accounting ‣ Configuration ‣ Settings
-   :shows: Settings page scrolled to the "NAV Online invoice data reporting" section: "NAV Enable" ticked, the operation mode, the testing switch, the taxpayer name options, the import journal and account, the "Login Details" block with the eight credential fields, and the "NAV Export", "NAV Technikai érvénytelenítés" and "NAV Import" buttons.
+   :shows: Settings page scrolled to the "NAV Online invoice data reporting" section: "NAV Enable" ticked, the operation mode, the testing switch, the taxpayer name options, the import journal and account, the "Login Details" block with the eight credential fields, and the "NAV Export", "NAV technical annulment" and "NAV Import" buttons.
    :highlight: The "NAV Data Reporting" and "Login Details" blocks (red frame).
-   :data: Demo company "YourCompany HU"; mode "Test"; test user name "abcdefgh1234567".
-   :notes: English UI, light theme, 1440px width, crop to the section. Use throw-away secrets; password and keys must not be readable.
+   :data: Demo company "YourCompany HU"; mode "Test"; the eight credential fields are masked.
+   :notes: English UI, light theme, 1440px width, crop to the section. Use throw-away secrets.
 
 .. important::
    - The reporting only works if the company's :ref:`VAT Number <localizations/hungary/company>` is
@@ -77,7 +79,7 @@ NAV accepts it. Nothing else has to be done by the user.
 
 The :guilabel:`NAV` tab of the invoice shows the result:
 
-- :guilabel:`NAV Sending Date` and :guilabel:`NAV Sending State` (*Beküldés folyamatban* while the
+- :guilabel:`NAV Sending Date` and :guilabel:`NAV Sending State` (*Submission in progress* while the
   report is waiting to be sent);
 - :guilabel:`NAV Processing State`: `RECEIVED`, `PROCESSING`, `SAVED`, `DONE` (accepted) or
   `ABORTED` (rejected);
@@ -87,7 +89,9 @@ The :guilabel:`NAV` tab of the invoice shows the result:
   the NAV for the following reasons:` if the invoice was not reported.
 
 The :guilabel:`NAV Processing State` is also displayed as a colored badge in the customer invoice
-and credit note lists, so rejected reports are easy to find.
+and credit note lists, so rejected reports are easy to find. In the same lists, the
+:guilabel:`Tax` column is in the currency of the company and negative for credit notes, so its total
+is the net VAT of the listed documents.
 
 .. screenshot:: finance-fl-hungary-nav-tab
    :menu: Accounting ‣ Customers ‣ Invoices ‣ (posted invoice) ‣ NAV tab
@@ -129,19 +133,19 @@ Actions`, in :ref:`developer mode <developer-mode>`):
    * - Name
      - Interval
      - Purpose
-   * - *NAV beküldetlen számlák beküldése*
+   * - *Submit unsubmitted invoices to the NAV*
      - 5 minutes
      - Queues posted customer invoices that were not sent yet.
-   * - *NAV beküldött számlák ellenőrzése*
+   * - *Check invoices submitted to the NAV*
      - 30 minutes
      - Refreshes the processing state of reports not yet `DONE`.
-   * - *NAV sikeresen elvégzett adatküldés műveletek törlése*
+   * - *Delete completed NAV data reporting jobs*
      - 1 hour
-     - Removes the finished per-invoice sending jobs (*NAV adatszolgáltatás: <number>*).
-   * - *NAV számlák importálása (aktuális nap)*
+     - Removes the finished per-invoice sending jobs (*NAV data reporting: <number>*).
+   * - *Import invoices from the NAV (current day)*
      - 1 hour, inactive
      - Imports the vendor bills reported to NAV today.
-   * - *NAV számlák importálása (utolsó 30 nap)*
+   * - *Import invoices from the NAV (last 30 days)*
      - 2 days, inactive
      - Imports the vendor bills reported to NAV in the last 30 days.
 
@@ -219,7 +223,8 @@ Decree 23/2014 (VI. 30.) NGM (*adóhatósági ellenőrzési adatszolgáltatás*)
 requested by accounting programs that import the invoices of a period.
 
 #. In the :ref:`settings <localizations/hungary/nav-settings>`, :guilabel:`Exporting Invoices`
-   setting, click :guilabel:`NAV Export`.
+   setting, click :guilabel:`NAV Export`. Users with the :guilabel:`NAV Export` access right can
+   also open the dialog from :menuselection:`Accounting --> Customers --> NAV Export`.
 #. Set :guilabel:`Date from` and :guilabel:`Date to`, and click :guilabel:`Export`.
 #. If no check found a problem, the file is downloaded at once. Otherwise the dialog stays open with
    the message *The export file has been created, but some checks found problems* and the list of
@@ -262,6 +267,22 @@ A few rules of the content:
 .. note::
    The export file is kept only for the user who created it.
 
+.. _localizations/hungary/nav-export-right:
+
+Give access to the export without the settings
+----------------------------------------------
+
+The settings are reserved for administrators. To let another user, for example an accountant,
+create the file, open the user in :menuselection:`Settings --> Users & Companies --> Users` and
+select :guilabel:`NAV Export` in the :guilabel:`NAV` field. Nobody has this right by default. It
+adds the :guilabel:`NAV Export` menu item to the :guilabel:`Customers` menu, and gives no access to
+the settings and no right to create or change invoices.
+
+.. important::
+   The :guilabel:`NAV Export` right is not enough on its own. The user also needs an accounting
+   access right that allows reading the invoices; without it, the :guilabel:`Accounting` app is not
+   displayed and the export cannot read the invoices.
+
 .. screenshot:: finance-fl-hungary-nav-audit-export-warnings
    :menu: Accounting ‣ Configuration ‣ Settings ‣ NAV Online invoice data reporting ‣ NAV Export
    :shows: The "NAV Export" dialog after "Export": the read-only "Date from" and "Date to" fields, the yellow warning "The export file has been created, but some checks found problems…", the list of warnings (for example one credit note whose original invoice number is unknown, and one numbered draft invoice), and the "Download" and "Close" buttons.
@@ -276,20 +297,17 @@ A data report that was sent with wrong data because of a technical error can be 
 *technical annulment* (*technikai érvénytelenítés*). It does not cancel the invoice itself, only the
 data report, and nothing changes on the invoice in Odoo.
 
-In the :ref:`settings <localizations/hungary/nav-settings>`, click :guilabel:`NAV Technikai
-érvénytelenítés` and fill in:
+In the :ref:`settings <localizations/hungary/nav-settings>`, click :guilabel:`NAV technical
+annulment` and fill in:
 
-- :guilabel:`Számla sorszáma`: the number of the invoice whose report is annulled;
-- :guilabel:`Érvénytelenítés kódja`: the reason code (wrong data content, wrong invoice number,
-  wrong issue date, or wrong electronic invoice hash);
-- :guilabel:`Érvénytelenítés oka`: a free-text explanation.
+- :guilabel:`Invoice number`: the number of the invoice whose report is annulled;
+- :guilabel:`Annulment code`: the reason code (incorrect data, incorrect invoice number, incorrect
+  issue date, or incorrect electronic invoice hash);
+- :guilabel:`Annulment reason`: a free-text explanation.
 
-Click :guilabel:`Érvénytelenítés`. A notification shows the NAV transaction ID and the status of the
+Click :guilabel:`Annul`. A notification shows the NAV transaction ID and the status of the
 request.
 
 .. important::
    According to the rules of the Online Számla system, a technical annulment takes effect only
    after it has been approved on the Online Számla website by a user of the taxpayer.
-
-.. note::
-   The labels of this dialog are displayed in Hungarian in the current module version.

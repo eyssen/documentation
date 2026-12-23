@@ -16,6 +16,9 @@ Accounting reporting is provided by three complementary sets of modules:
   (:doc:`tax returns <reporting/tax_returns>`, :doc:`Intrastat <reporting/intrastat>`,
   :doc:`analytic accounting <reporting/analytic_accounting>`, :doc:`budgets <reporting/budget>`).
 
+To document the checks behind a report or declaration for each period, use :doc:`accounting working
+papers </applications/productivity/spreadsheets/working_papers>`.
+
 .. _accounting/reporting/dynamic-list:
 
 The dynamic reports

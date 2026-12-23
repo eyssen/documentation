@@ -26,6 +26,11 @@ detailed reporting metrics to track the campaigns' overall effectiveness.
 
       Target lost leads with Email Marketing.
 
+   .. card:: Recurring newsletters
+      :target: email_marketing/recurring_newsletters
+
+      Send a weekly newsletter filled with current content.
+
    .. card:: Analyze Metrics
       :target: email_marketing/analyze_metrics
 
@@ -724,6 +729,10 @@ From the calendar pop-up window, select the future date and time for Odoo to sen
 click :guilabel:`✔️ Apply`. When a date and time are chosen, click the :guilabel:`Schedule` button,
 and the status of the mailing changes to :guilabel:`In Queue`.
 
+.. tip::
+   To send a newsletter every week with current content, such as upcoming events or new blog posts,
+   use :doc:`recurring newsletters <email_marketing/recurring_newsletters>`.
+
 .. _email_marketing/test:
 
 Test
@@ -952,6 +961,7 @@ entire campaign, click :guilabel:`Discard`.
    - :doc:`email_marketing/mailing_lists`
    - :doc:`email_marketing/unsubscriptions`
    - :doc:`email_marketing/lost_leads_email`
+   - :doc:`email_marketing/recurring_newsletters`
    - :doc:`email_marketing/analyze_metrics`
 
 .. toctree::
@@ -960,4 +970,5 @@ entire campaign, click :guilabel:`Discard`.
    email_marketing/mailing_lists
    email_marketing/unsubscriptions
    email_marketing/lost_leads_email
+   email_marketing/recurring_newsletters
    email_marketing/analyze_metrics

@@ -5,13 +5,14 @@ Live chat AI agent
 An AI agent can answer the visitors of your website in Live Chat. It answers
 questions from public data you choose, hands the conversation over to a human
 operator when needed and, optionally, creates a lead from the chat. It is a
-feature of eYssen and it needs the modules AI Live Chat (and, for leads, AI Live
-Chat CRM).
+feature of eYssen. AI Live Chat is installed automatically when the AI and Live
+Chat apps are installed, and AI Live Chat - CRM, for leads, when CRM is installed
+too. No channel uses the AI until you choose a mode below.
 
 Set up the agent
 ================
 
-1. Create the agent in :menuselection:`AI --> Configuration --> Agents` (see
+1. Create the agent in :menuselection:`AI --> Configuration --> Behavior --> Agents` (see
    :doc:`agents`). It must be a persona agent without its own user: it chats as
    a contact of its own, with a robot avatar. Give it a name and instructions
    that fit your company.
@@ -28,11 +29,10 @@ Set up the agent
 5. Under :guilabel:`Data the agent may read` pick the data sources (see below).
 
 .. note::
-   The AI settings of a live chat channel can be changed by live chat managers and
-   Settings users only, and turning on :guilabel:`AI creates leads` also requires
-   CRM rights. An agent that talks to visitors cannot use a model of the *Claude
-   Code* or *Grok CLI* providers, because those run on one person's subscription
-   (see :ref:`ai/providers/local-cli`).
+   The AI settings of a live chat channel can be changed by live chat managers and Settings users
+   only, and turning on :guilabel:`AI creates leads` also requires CRM rights. An agent that talks
+   to visitors cannot use a model of the *Claude Code*, *Grok CLI* or *ChatGPT via Codex CLI*
+   providers, because those run on one person's subscription (see :ref:`ai/providers/local-cli`).
 
 Choose what the agent may read
 ==============================
@@ -95,7 +95,7 @@ underlying AI conversation. In the session list you can filter by
 Create leads from chats
 =======================
 
-With the module AI Live Chat CRM, turn on :guilabel:`AI creates leads` on the
+With AI Live Chat - CRM, turn on :guilabel:`AI creates leads` on the
 tab :guilabel:`AI Agent` and optionally pick a :guilabel:`Sales team for AI
 leads`. When a visitor leaves contact details and shows interest, the agent
 creates one lead for the session, with the name, email, phone, company and a

@@ -286,6 +286,37 @@ A fifth, independent rule covers business customers:
    ``eyssen_website_sale_multiple_warehouse`` module, which only pooled forecasted stock across a
    website's warehouses, is superseded by this one and is no longer shipped.
 
+.. _inventory/warehouses_storage/shop-filter-variant-stock:
+
+Shop filters that follow the stock of the variants
+--------------------------------------------------
+
+By default, a shop filter finds every product that offers the selected value, even when that variant
+is sold out: a visitor who filters on size `36` also sees shoes of which only size `37` is left. To
+find only the products that are available in the selected value:
+
+#. Go to :menuselection:`Website --> eCommerce --> Attributes` and open the attribute, for example
+   `Size`.
+#. Tick :guilabel:`Filter shop by variant stock`.
+
+The option is set per attribute and is off by default.
+
+.. important::
+   Leave the option off for attributes that do not create variants, such as a brand. With the option
+   on, their values would no longer find any product.
+
+A value then matches a product when a variant with that value has an available quantity above zero
+on the current website. The quantity follows the :guilabel:`Stock Mode` of the website: the free
+quantity (on hand minus reserved) of its :guilabel:`Warehouses`, or the filter and the
+:guilabel:`Quantity Type` of the :guilabel:`Available` level in :guilabel:`Rule-based` mode. These
+products always match:
+
+- products whose inventory is not tracked;
+- products that can be sold when they are out of stock.
+
+When several values of the attribute are selected, one of them in stock is enough. If the shop uses
+the Theme Prime theme, the product counts next to the filter values follow the same rule.
+
 Back-in-stock notifications per website
 ---------------------------------------
 

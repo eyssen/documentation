@@ -47,6 +47,9 @@ Attendance records can be approved and refused directly from the :ref:`Managemen
 :icon:`fa-times` :guilabel:`Refuse` buttons appear. Click the corresponding button to either approve
 or refuse the logged attendance record.
 
+These buttons are only displayed to users who manage attendances. Other users can see the approval
+status of the extra hours, but cannot change it.
+
 .. note::
    When approving or refusing attendance records from the :guilabel:`Management` dashboard, it is
    **not** possible to view the details of the attendance record.

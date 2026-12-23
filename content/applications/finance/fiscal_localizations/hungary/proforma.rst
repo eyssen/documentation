@@ -31,17 +31,34 @@ Settings
 
 In :menuselection:`Accounting --> Configuration --> Settings`, section :guilabel:`Other Settings`:
 
-- :guilabel:`Előlegszámla-fizetés e-mail előtöltése` (enabled by default): the payment dialog is
+- :guilabel:`Prefill down payment invoice email` (enabled by default): the payment dialog is
   opened with the invoice e-mail template pre-selected, so the paid advance invoice is e-mailed to
   the customer automatically. Disable it to decide case by case.
-- :guilabel:`Ajánlat megjegyzésének átvétele`: copy the terms and conditions of the sales order to
+- :guilabel:`Copy quotation note`: copy the terms and conditions of the sales order to
   the pro-forma invoice.
-- :guilabel:`Rendelés tételeinek felsorolása a díjbekérőn`: default value of the
-  :guilabel:`Tételek hozzáadása` option when a pro-forma invoice is created.
+- :guilabel:`List order lines on the pro forma`: default value of the :guilabel:`Add Lines` option
+  when a pro-forma invoice is created.
 
 .. note::
-   The :guilabel:`Proforma prefix` setting has no effect in the current module version; the prefix
-   of the numbers is always `D`.
+   The :guilabel:`Proforma prefix` setting has no effect; the prefix of the numbers is always `D`.
+
+.. _localizations/hungary/proforma-account:
+
+Account of the advance
+----------------------
+
+The advance is a single line without a product, so its account is taken from the products of the
+sales order. To book advances on a separate account, open the product category in
+:menuselection:`Accounting --> Configuration --> Product Categories` and set the
+:guilabel:`Downpayment Account`. A category without this account uses the account of its parent
+category.
+
+- Only the goods and services of the order are taken into account. A delivery line does not change
+  the account.
+- If the products of the order lead to different down payment accounts, the account of the line with
+  the largest untaxed amount is used.
+- If no category has a :guilabel:`Downpayment Account`, the income account of the products is used.
+- The account mapping of the fiscal position of the order is applied to the selected account.
 
 Create a pro-forma invoice
 ==========================
@@ -53,17 +70,16 @@ The :guilabel:`Create Proforma` button is displayed on a confirmed sales order i
 have :guilabel:`Enable Pro Forma` ticked and the order still has quantities to invoice. Click it and
 fill in the dialog:
 
-- :guilabel:`Összeg típusa` (amount type): :guilabel:`Százalék` (percentage of the order total) or
-  :guilabel:`Összeg` (fixed amount, the default);
-- :guilabel:`Érték` (value): defaults to the part of the gross order total not yet covered by other
+- :guilabel:`Amount Type`: :guilabel:`Percentage` (of the order total) or :guilabel:`Amount` (fixed
+  amount, the default);
+- :guilabel:`Value`: defaults to the part of the gross order total not yet covered by other
   pro-forma invoices of the order (as an amount, or as a percentage of the order total); the
   pro-forma invoices of the order together cannot exceed the order total;
-- :guilabel:`Fizetési határidő (nap)` (payment deadline in days, 2 by default): the due date is
-  today plus this number of days;
-- :guilabel:`Tételek hozzáadása` (add items): lists the products of the order as notes under the
+- :guilabel:`Due Date (days)` (2 by default): the due date is today plus this number of days;
+- :guilabel:`Add Lines`: lists the products of the order as notes under the
   advance line; the notes are copied to the advance invoice as well.
 
-Click :guilabel:`Kiállítás`. A draft pro-forma invoice opens with the customer, currency, payment
+Click :guilabel:`Create`. A draft pro-forma invoice opens with the customer, currency, payment
 terms, customer reference and bank account of the order, and a single line *Down payment*
 (translated to the language of the customer) for the requested gross amount with the taxes of the
 order lines. :ref:`Cash rounding <localizations/hungary/payment-terms>` is applied automatically.
@@ -74,11 +90,11 @@ address only.
 
 .. screenshot:: finance-fl-hungary-proforma-wizard
    :menu: Sales ‣ Orders ‣ Orders ‣ (sales order) ‣ Create Proforma
-   :shows: The "Create Pro Forma" dialog with "Összeg típusa" set to "Százalék", "Érték" 50, "Fizetési határidő (nap)" 2, the "Tételek hozzáadása" checkbox, and the "Kiállítás" and "Mégse" buttons.
+   :shows: The "Create Pro Forma" dialog with "Amount Type" set to "Percentage", "Value" 50, "Due Date (days)" 2, the "Add Lines" checkbox, and the "Create" and "Cancel" buttons.
    :highlight: The amount type and value fields (red frame).
    :data: Sales order "S00042" for "Minta Kft.", total 254,000 HUF, payment terms "Advance payment".
    :module: eyssen_l10n_hu_proforma
-   :notes: English UI, light theme, 1440px width, crop to the dialog. The dialog labels are Hungarian.
+   :notes: English UI, light theme, 1440px width, crop to the dialog.
 
 An order can have several pro-forma invoices, but together they cannot exceed the gross total of the
 order, rounded with the :ref:`cash rounding <localizations/hungary/cash-rounded-collection>` of its
@@ -89,7 +105,7 @@ reach the order total (...)*: increase the order or revoke a pro-forma invoice f
 invoice of the order that would exceed the order total (also when its lines are changed later) is
 refused with the remaining amount. The check is made only when a change can alter the amount (lines,
 currency, cash rounding, date, order or status), and the pro-forma invoices of a cancelled sales
-order are not checked. The :guilabel:`Díjbekérők` smart button of the sales order opens
+order are not checked. The :guilabel:`Pro Formas` smart button of the sales order opens
 the related pro-forma invoices.
 
 Manually
@@ -97,28 +113,24 @@ Manually
 
 Go to :menuselection:`Accounting --> Customers --> Pro Forma Invoices` and click :guilabel:`New` to
 create a pro-forma invoice that is not linked to a sales order. Fill in the customer, the payment
-terms or due date, the :guilabel:`Bankszámla` (company bank account, mandatory) and the lines.
-
-.. note::
-   Most field labels of the pro-forma invoice form are displayed in Hungarian in the current module
-   version: :guilabel:`Ügyfél` (customer), :guilabel:`Díjbekérő dátuma` (date),
-   :guilabel:`Fizetési hivatkozás` (payment reference), :guilabel:`Fizetési feltétel` (payment
-   terms), :guilabel:`Díjbekérő tételek` (lines), :guilabel:`Előlegszámlák` (advance invoices),
-   :guilabel:`Egyéb` (other information).
+terms or due date, the :guilabel:`Bank Account` (of the company, mandatory) and the :guilabel:`Pro
+Forma Lines`.
 
 Confirm and send
 ================
 
 #. Click :guilabel:`Confirm`. The pro-forma invoice gets its number and the status *Posted*; no
    journal entry is created.
-#. Click :guilabel:`Send & Print` to e-mail the PDF to the customer with the *Díjbekérő küldése*
-   template (the text of the template is Hungarian), or to download it. :guilabel:`Preview` shows
-   the document as the customer sees it in the portal.
+#. Click :guilabel:`Send & Print` to e-mail the PDF to the customer with the *Send Pro Forma*
+   template, or to download it. :guilabel:`Preview` shows the document as the customer sees it in
+   the portal.
 
-The list opens with the :guilabel:`Nincs fizetve` (not paid) filter. The
-:guilabel:`Fizetés állapota` (payment status) of a pro-forma invoice is *Nincs fizetve* (not paid),
-*Részben fizetve* (partially paid), *Fizetés folyamatban* (in payment) or *Fizetve* (paid),
-depending on its advance invoices.
+:guilabel:`Send & Print` stays available after the first sending, for example to e-mail the
+pro-forma invoice again or to another recipient. The PDF created at the first sending is reused.
+
+The list opens with the :guilabel:`Not Paid` filter. The :guilabel:`Payment Status` of a pro-forma
+invoice is :guilabel:`Not Paid`, :guilabel:`Partially Paid`, :guilabel:`In Payment` or
+:guilabel:`Paid`, depending on its advance invoices.
 
 A draft or confirmed pro-forma invoice without advance invoice can be withdrawn with
 :guilabel:`Cancel`; it is then marked with a red :guilabel:`Revoked` ribbon. It cannot be reset to
@@ -126,7 +138,7 @@ draft.
 
 .. screenshot:: finance-fl-hungary-proforma-form
    :menu: Accounting ‣ Customers ‣ Pro Forma Invoices ‣ (posted pro-forma invoice)
-   :shows: Posted pro-forma invoice "D/2026/00003" with the buttons "Send & Print", "Register Payment", "Preview" and "Cancel", the sales order smart button, the "Díjbekérő tételek" tab with the "Down payment" line and the list of ordered items as notes, and the totals.
+   :shows: Posted pro-forma invoice "D/2026/00003" with the buttons "Send & Print", "Register Payment", "Preview" and "Cancel", the sales order smart button, the "Pro Forma Lines" tab with the "Down payment" line and the list of ordered items as notes, and the totals.
    :highlight: The "Register Payment" button (red frame).
    :data: Customer "Minta Kft.", amount 127,000 HUF, due in 2 days, origin "S00042".
    :module: eyssen_l10n_hu_proforma
@@ -136,19 +148,20 @@ Register the payment and issue the advance invoice
 ==================================================
 
 When the money arrives, open the pro-forma invoice and click :guilabel:`Register Payment`. In the
-dialog (*Előlegszámla kiállítása és fizetés rögzítése*):
+dialog:
 
-- adjust the :guilabel:`Bruttó összeg` (gross amount) of the lines if the customer paid only a part
+- adjust the :guilabel:`Gross Amount` of the lines if the customer paid only a part
   of the requested amount. The field is pre-filled with the amount not yet invoiced, so a pro-forma
   invoice can be paid in several installments;
-- select the :guilabel:`Bank napló` (bank or cash journal of the payment) and the
-  :guilabel:`Számla napló` (sales journal of the advance invoice);
-- set the :guilabel:`Teljesítés időpontja` (fulfillment date): the day the payment was received;
-- check the payment terms and the payment method;
-- keep or clear the :guilabel:`E-mail sablon` (e-mail template) to send or not to send the advance
-  invoice to the customer (:guilabel:`Számla küldése`).
+- select the :guilabel:`Bank Journal` (bank or cash journal of the payment) and the
+  :guilabel:`Invoice Journal` (sales journal of the advance invoice);
+- set the :guilabel:`Fulfillment Date`: the day the payment was received;
+- check the :guilabel:`Payment Terms` of the advance invoice and the :guilabel:`Payment Method` of
+  the payment;
+- keep or clear the :guilabel:`Email Template` to send or not to send the advance invoice to the
+  customer (:guilabel:`Send Invoice`).
 
-Click :guilabel:`Kifizetés rögzítése`. In a single step, Odoo
+Click :guilabel:`Register Payment`. In a single step, Odoo
 
 #. creates the advance invoice with today's invoice date and the given fulfillment and accounting
    date, with lines named after the pro-forma lines and the pro-forma number. The
@@ -167,17 +180,17 @@ fiscal position of the advance invoice remains the fiscal position of the
 pro-forma invoice. A pro-forma invoice created without a sales order uses the
 customer's default delivery address on the advance invoice as well.
 
-The advance invoices are listed in the :guilabel:`Előlegszámlák` tab of the pro-forma invoice, and
-the pro-forma invoice is shown in the :guilabel:`Díjbekérő` field of the :guilabel:`Related Invoices`
-tab of the advance invoice.
+The advance invoices are listed in the :guilabel:`Down Payment Invoices` tab of the pro-forma
+invoice, and the pro-forma invoice is shown in the :guilabel:`Pro Forma` field of the
+:guilabel:`Related Invoices` tab of the advance invoice.
 
 .. screenshot:: finance-fl-hungary-proforma-payment
    :menu: Accounting ‣ Customers ‣ Pro Forma Invoices ‣ (posted pro-forma invoice) ‣ Register Payment
-   :shows: The payment dialog with the pro-forma line and its editable gross amount, the bank journal, the invoice journal, the fulfillment date, the payment terms, the e-mail template and the "Kifizetés rögzítése" button.
+   :shows: The payment dialog with the pro-forma line and its editable gross amount, the bank journal, the invoice journal, the fulfillment date, the payment terms, the payment method, the e-mail template and the "Register Payment" button.
    :highlight: The gross amount column and the fulfillment date (red frames).
    :data: Pro-forma invoice "D/2026/00003", 127,000 HUF; bank journal "Bank"; invoice journal "Customer Invoices".
    :module: eyssen_l10n_hu_proforma
-   :notes: English UI, light theme, 1440px width, crop to the dialog. The dialog labels are Hungarian.
+   :notes: English UI, light theme, 1440px width, crop to the dialog.
 
 Final invoice
 =============
@@ -199,5 +212,5 @@ Two PDF reports are available in the :guilabel:`Print` menu: :guilabel:`Proforma
 method, the bank account and payment reference, the lines with net, VAT and gross amounts, and the
 exchange rate for foreign-currency documents.
 
-Customers receive a secure link to the pro-forma invoice in the e-mail and can view and print it in
-the portal. Online payment of pro-forma invoices is not available.
+Customers receive a secure link to the pro-forma invoice in the e-mail and can view it, print it and
+download it as a PDF in the portal. Online payment of pro-forma invoices is not available.

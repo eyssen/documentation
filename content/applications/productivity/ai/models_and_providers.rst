@@ -11,7 +11,7 @@ Providers
 
 Open :menuselection:`AI --> Configuration --> Providers --> LLM Providers` and
 create one provider per account you use. The supported types are eYssen AI Gate,
-OpenRouter, OpenAI, Anthropic, xAI and Google Gemini, plus two providers that
+OpenRouter, OpenAI, Anthropic, xAI and Google Gemini, plus three providers that
 run on a personal subscription (see :ref:`ai/providers/local-cli`); any
 OpenAI-compatible gateway works through the :guilabel:`Base Url` field. The API key is write-only: once saved it
 is never shown again.
@@ -92,11 +92,12 @@ The same account can also search the web (see :ref:`ai/config/web-providers`).
 
 .. _ai/providers/local-cli:
 
-Claude Code and Grok CLI on a personal subscription
-===================================================
+Claude Code, Grok CLI and ChatGPT on a personal subscription
+============================================================
 
-Two provider types, :guilabel:`Claude Code (local subscription)` and
-:guilabel:`Grok CLI (local subscription)`, use the Claude Code or the Grok
+Three provider types, :guilabel:`Claude Code (local subscription)`,
+:guilabel:`Grok CLI (local subscription)` and :guilabel:`ChatGPT via Codex CLI
+(local subscription)`, use the Claude Code, the Grok or the Codex
 command-line program that is installed and signed in on the computer that runs
 Odoo, so that the AI features run on the subscription of a person instead of a
 paid API key. Odoo only uses the program to produce the answers: the tools, the
@@ -105,8 +106,8 @@ program's own tools are switched off.
 
 .. warning::
    These providers are **for personal use only**. A subscription belongs to one
-   person: do not share it with other users, follow the terms of use of Anthropic
-   or xAI, and expect the usage limits of your own subscription. The form shows a
+   person: do not share it with other users, follow the terms of use of Anthropic,
+   xAI or OpenAI, and expect the usage limits of your own subscription. The form shows a
    notice, and the provider cannot be used until :guilabel:`Personal use accepted`
    is ticked (the form records who accepted it and when). Odoo never asks for or
    stores your login.
@@ -115,11 +116,46 @@ Specific fields of these providers:
 
 - :guilabel:`CLI Path`: the full path of the program, for the Settings users. Leave
   it empty to search the usual folders.
-- :guilabel:`Sign-in command` (Grok): run it once in a terminal. Odoo uses its own
-  Grok profile, so your personal Grok setup is untouched. For Claude, sign in from a
+- :guilabel:`Sign-in command` (Grok and ChatGPT): run it once in a terminal, as the
+  operating system user that runs Odoo. Odoo uses its own profile, so your personal
+  Grok or Codex setup is untouched. For Claude, sign in from a
   terminal with ``claude`` and then ``/login``.
 - :guilabel:`Check CLI`: reports the version of the program and whether it is signed in.
 - :guilabel:`Refresh Models` reads the models from the program itself.
+
+None of these providers offers embeddings or speech to text, and they cannot serve
+the live chat agent or the phone host. For work in the background, choose a
+:guilabel:`Background AI Model` of another provider (see :ref:`the settings
+<ai/config/background-model>`).
+
+.. _ai/providers/codex:
+
+ChatGPT via Codex CLI
+---------------------
+
+This provider uses your ChatGPT plan. No API key is needed.
+
+#. Install the Codex command-line program on the computer that runs Odoo.
+#. Create a provider with the type :guilabel:`ChatGPT via Codex CLI (local
+   subscription)`, tick :guilabel:`Personal use accepted` and save.
+#. Run the :guilabel:`Sign-in command` shown on the form in a terminal and choose
+   ChatGPT.
+#. Click :guilabel:`Check CLI`, then :guilabel:`Refresh Models`. The model
+   ``codex-default`` is the default model of the program.
+
+Only the person who accepted the terms can use the provider, and only in their own
+signed-in Odoo session. Other users, scheduled agents, visitors and background jobs
+are refused. The provider does not analyse uploaded pictures.
+
+It can also generate pictures, for the same person only: choose a model of the
+provider in :guilabel:`Image Model`, or leave that field empty when the
+:guilabel:`AI Model` is already one of them. The installed version of the program must
+support image generation, and the profile that Odoo uses must not have a
+configuration file (``config.toml``) of its own. If a picture cannot be made, you get
+an error; no other provider is used instead.
+
+Usage of the personal subscription providers
+--------------------------------------------
 
 :guilabel:`Think longer` in the AI panel raises the reasoning effort; otherwise it
 is low. Under every answer, the chat panel shows which provider and model gave it.
@@ -144,17 +180,19 @@ chosen:
 - :guilabel:`Image generation` models create pictures for the AI panel, the
   editor and the product and Knowledge cover features. Set the model by hand to
   this kind, then pick it in :guilabel:`Image Model` under :menuselection:`AI
-  --> Configuration --> Settings`. Anthropic offers no image models; use another
-  provider for images.
+  --> Configuration --> Settings`. Anthropic, Claude Code and Grok CLI offer no image
+  models; use another provider for images. The chat models of the ChatGPT provider can
+  be picked there directly (see :ref:`ai/providers/codex`).
 - :guilabel:`Embedding` models turn text into vectors for knowledge sources and
   similar tasks (see :doc:`knowledge_sources`). OpenAI, Google Gemini and
-  OpenRouter provide them; xAI and Anthropic do not.
+  OpenRouter provide them; xAI, Anthropic and the personal subscription providers do
+  not.
 - :guilabel:`Speech to text` models transcribe audio for dictation and call
   transcription (see :doc:`voice`). Any provider with an OpenAI-compatible audio
   transcription route works, including a custom base URL such as Groq or a
   self-hosted Whisper server, and the eYssen AI Gate, which offers the model
   :guilabel:`eYssen Transcribe (speech to text)` (billed to your eYssen AI
-  balance). Anthropic and OpenRouter are refused.
+  balance). Anthropic, OpenRouter and the personal subscription providers are refused.
 
 What Refresh Models does for each kind
 ======================================
@@ -173,8 +211,8 @@ What Refresh Models does for each kind
 Where each model is chosen
 ==========================
 
-- :guilabel:`AI Model` and :guilabel:`Image Model`: :menuselection:`AI -->
-  Configuration --> Settings`, block :guilabel:`Model`.
+- :guilabel:`AI Model`, :guilabel:`Background AI Model` and :guilabel:`Image Model`:
+  :menuselection:`AI --> Configuration --> Settings`, block :guilabel:`Model`.
 - :guilabel:`Embedding model`: same page, block :guilabel:`Knowledge sources`.
 - :guilabel:`Speech-to-text model`: same page, block :guilabel:`Voice`.
 

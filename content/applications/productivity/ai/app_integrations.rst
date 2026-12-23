@@ -73,6 +73,7 @@ review?` and :guilabel:`Material totals by type` are added.
 
 Invoicing
 =========
+
 - Invoices: :guilabel:`Explain this invoice`, :guilabel:`Check for anomalies`
   (compares the invoice with the partner's previous invoices: amounts, lines,
   taxes, payment terms and possible duplicates) and :guilabel:`Payment reminder`

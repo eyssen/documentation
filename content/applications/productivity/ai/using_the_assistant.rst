@@ -1,6 +1,6 @@
-=====================
+===================
 Using the assistant
-=====================
+===================
 
 Interactive chat
 ================
@@ -58,19 +58,23 @@ When a tool wants to create, update, delete, attach a file, or run certain
 actions and confirmation is required, the gate creates an
 ``ai.pending.write`` row instead of applying immediately.
 
-Open :menuselection:`AI --> Write Proposals` to:
+:menuselection:`AI --> My AI work` shows how many approvals wait for you in the current
+company, and the runs you oversee of the last seven days. Click :guilabel:`My approvals`,
+or open :menuselection:`AI --> Write Proposals`, to:
 
 - read the human-readable :guilabel:`Summary`;
 - inspect model, operation, target id and values;
+- see who has to approve it (:guilabel:`Approver`), whose rights are used
+  (:guilabel:`Executes as`) and until when you can decide;
 - **Apply** or **Cancel** while the proposal is still *Pending*;
 - use :guilabel:`Open record` to jump to the existing target document (write /
   delete / action on a live id — not available for pure creates).
 
-For **agent** proposals the supervisor also receives a **To-Do** on the target
-business record when possible (e.g. the vendor bill), with a chatter note and a
-fallback activity on the agent task for creates without an id yet. That
-activity is a pointer into the proposal workflow; applying or cancelling the
-proposal closes it. See :ref:`ai/agents/task-write-mode`.
+For proposals of an agent's **standing task**, the supervisor also receives a **To-Do** on the
+target business record when possible (e.g. the vendor bill), with a chatter note and a fallback
+activity on the agent task for creates without an id yet. That activity is a pointer into the
+proposal workflow; applying or cancelling the proposal closes it. See
+:ref:`ai/agents/task-write-mode`.
 
 An agent proposal can be refused at apply time even while it still reads
 *Pending*. If the run that proposed it was stopped on request, or closed by the
@@ -96,7 +100,7 @@ Chat vs agent proposals
 -----------------------
 
 +---------------------+----------------------------------+----------------------------------+
-|                     | Interactive chat                 | Autonomous agent run             |
+|                     | Interactive chat                 | Standing or scheduled agent task |
 +=====================+==================================+==================================+
 | Controlled by       | Global :guilabel:`Ai Write Mode` | The **task's**                   |
 |                     | in Settings                      | :guilabel:`Write Mode`           |
@@ -116,6 +120,11 @@ Chat vs agent proposals
 |                     |                                  | when possible, else on the task  |
 +---------------------+----------------------------------+----------------------------------+
 
+When you send a **message to an agent** (Discuss, @mention, activity or assignment), every
+change is a proposal that only you can approve, and it is made with your rights. There
+is no To-Do for it: the agent's private answer tells you to review your approvals. See
+:ref:`ai/agents/messages`.
+
 .. note::
    The agent lifetime applies only while the proposing run is still open. Once
    that run has ended — :guilabel:`Done`, :guilabel:`Failed` or
@@ -128,7 +137,7 @@ Chat vs agent proposals
    exists, mark the activity done: the proposal expired with its run.
 
 .. important::
-   Approving an agent proposal means: "I authorise this agent to perform this
+   Approving a proposal of a standing task means: "I authorise this agent to perform this
    change with *its* rights." The supervisor does not need (and should not use)
    broader rights than necessary to review the summary — execution rights come
    from the agent user + policy at apply time.
@@ -144,7 +153,7 @@ Write modes
 - **Create automatically, confirm updates** (*hybrid*, default) — only *new*
   records auto-apply; updates, deletes and file attaches wait for confirmation.
 
-**Agent runs** — same three values, but on the **task** form
+**Standing and scheduled agent runs** — same three values, but on the **task** form
 (:guilabel:`Write Mode`), defaulting to *Always require confirmation*. The
 Settings value does not apply to agent runs. Use *auto* or *hybrid* only when
 the standing instruction and skills keep risk bounded (draft-only fills, no

@@ -184,7 +184,9 @@ Negative cap section
 
 Enable the :guilabel:`Allow Negative Cap` option if employees are able to request more time off than
 they currently have, allowing a negative balance. If enabled, an :guilabel:`Maximum Excess Amount`
-field appears. In this field, enter the maximum amount of negative time allowed, in days.
+field appears. In this field, enter the maximum amount of negative time allowed, in the unit of the
+time off type: hours if the time off is taken in hours, days otherwise. The value must be at least
+`1`.
 
 .. example::
    Sara currently has three days of the time off type `Vacation`. She is planning a trip that

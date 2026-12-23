@@ -28,6 +28,10 @@ The following modules related to the French localization are available:
       - Support for the mandatory French electronic invoicing reform: sends and receives
         invoices through an approved platform (*Plateforme de Dématérialisation Partenaire*)
         and the e-reporting flows. Installed automatically with the French package.
+    * - :guilabel:`France - PDP Late Payment Penalty Rate`
+      - `l10n_fr_pdp_penalty_rate`
+      - Keeps the :ref:`late payment penalty rate <localizations/france/late-payment-penalties>`
+        up to date and prints it on invoices. Installed automatically with the module above.
     * - :guilabel:`France - VAT Anti-Fraud Certification for Point of Sale (CGI 286 I-3 bis)`
       - `l10n_fr_pos_cert`
       - :ref:`Point of Sale VAT anti-fraud certification
@@ -149,8 +153,8 @@ Approved platform (PDP) e-invoicing
 The *France - E-Invoicing (Approved Platform)* (`l10n_fr_pdp`) module implements the French
 electronic invoicing reform: B2B invoices are exchanged through an approved platform (*Plateforme
 de Dématérialisation Partenaire*, PDP) and the sales data is e-reported to the tax administration.
-The connection is configured in :menuselection:`Accounting --> Configuration --> Settings -->
-French Electronic Invoicing`:
+The connection is configured in the :guilabel:`Approved Platform` section of
+:menuselection:`Accounting --> Configuration --> Settings`:
 
 - Click :guilabel:`Activate Electronic Invoicing` to register the company (identified by its
   SIREN/SIRET) on the platform, with the :guilabel:`Primary contact email` and the
@@ -160,10 +164,14 @@ French Electronic Invoicing`:
   réel normal*, monthly *régime simplifié*, bimonthly *franchise*), which determines how often the
   e-reporting flows (*flux 10*) are generated.
 
-Once active, customer invoices are sent from the :guilabel:`Send & Print` window like Peppol
-invoices, incoming invoices are fetched automatically, and the generated e-reporting flows can be
-followed under :menuselection:`Accounting --> Reporting --> France --> E-Reporting` (list of *Flows 10* with
-their period, status and transmission type).
+Once active:
+
+- Customer invoices are sent from the :guilabel:`Send` window with the :guilabel:`by the Approved
+  Platform` option. An invoice file, including its attachments, cannot exceed 10 MB.
+- Incoming invoices are fetched automatically. To fetch them at once, click :guilabel:`Fetch from
+  the Approved Platform` on the purchase journal in the Accounting dashboard.
+- The generated e-reporting flows can be followed under :menuselection:`Accounting --> Reporting -->
+  France --> E-reporting` (list of *Flows 10* with their period, status and transmission type).
 
 .. note::
    The platform connection is provided by an access-point service operated by Odoo S.A.; the
@@ -171,12 +179,36 @@ their period, status and transmission type).
    authentication for the users.
 
 .. screenshot:: finance-fl-france-pdp-settings
-   :menu: Accounting ‣ Configuration ‣ Settings ‣ French Electronic Invoicing
-   :shows: The "French Electronic Invoicing" settings block of a French company after activation: the SIRET identification with the "active" state, "Primary contact email", "Incoming Invoices Journal", "E-Reporting Periodicity" and the "Disconnect" button.
+   :menu: Accounting ‣ Configuration ‣ Settings ‣ Approved Platform
+   :shows: The "Approved Platform" settings block of a French company after activation: the SIRET identification with the "active" state, "Primary contact email", "Incoming Invoices Journal", "E-Reporting Periodicity" and the "Disconnect" button.
    :highlight: The "Activate Electronic Invoicing" / state line.
    :data: Demo company "YourCompany FR" registered in test mode.
    :module: l10n_fr_pdp
    :notes: English UI, light theme, 1440px width; use a test registration.
+
+.. _localizations/france/late-payment-penalties:
+
+Late payment penalties
+----------------------
+
+Invoices between French companies must state the penalties due for late payment. When a customer
+invoice or credit note is posted, the penalty rate is stored on it. The invoice PDF then prints this
+rate and the fixed recovery fee of €40, and the electronic invoice contains them as well.
+
+To configure the rate, go to :menuselection:`Accounting --> Configuration --> Settings` and look for
+:guilabel:`Late Payment Penalties` in the :guilabel:`Customer Invoices` section:
+
+- :guilabel:`Update Late Payment Penalties Automatically` (enabled by default): the rate is the main
+  refinancing rate of the European Central Bank plus 10 points. It is set per half-year, starting on
+  January 1 and July 1, and the invoice date determines which one applies.
+- :guilabel:`Annual Rate`: the rate in use. To enter your own rate, disable the automatic update
+  first.
+
+.. note::
+   If the rate cannot be retrieved when an invoice is posted, the :guilabel:`Annual Rate` of the
+   settings is used and a warning is added to the chatter of the invoice. If the rate is not
+   correct, reset the invoice to draft, disable :guilabel:`Update Late Payment Penalties
+   Automatically`, correct the :guilabel:`Annual Rate`, and confirm the invoice again.
 
 .. _localizations/france/fec:
 

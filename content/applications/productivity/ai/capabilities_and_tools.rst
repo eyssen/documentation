@@ -121,17 +121,11 @@ On ``ai.agent``, :guilabel:`Capabilities` further **intersects** what that agent
 may use. An agent with only ``ask`` + ``read`` cannot execute write tools even
 if Write is globally enabled for humans.
 
-For ad-hoc channel runs with scope **intersect**, the effective capability
-classes are:
-
-.. code-block:: text
-
-   effective = agent.capability_ids ∩ requester.allowed_capabilities
-               (and global enabled flags / group restrictions)
-
-Scope **agent_full** uses the agent's capabilities without intersecting the
-requester's capability classes. Data access still uses the **agent user's**
-Odoo ACL + AI policy — not the requester's record rules. See :doc:`agents`.
+For messages to an agent (Discuss, @mention, activity, assignment), the effective
+capability classes are those that the agent, its account **and** the person who asks
+all have. The data is read and changed with the Odoo rights and AI policy of the
+**person who asks**. Standing and scheduled tasks use the rights and policy of the
+agent's **own account**. See :doc:`agents`.
 
 Enabling write safely (pilot pattern)
 =====================================

@@ -101,6 +101,10 @@ If a journal is set in the :guilabel:`Invoicing Journal` field, all sales orders
 will invoice in that specified journal. If no journal is set in this field, the sales journal with
 the lowest sequence is used.
 
+If the *Spreadsheet · Quotation calculator* app is installed, the :guilabel:`Calculator Template`
+field sets the workbook from which the :doc:`quotation calculators
+</applications/productivity/spreadsheets/quotation_calculator>` of these quotations start.
+
 If the :guilabel:`Online Signature` and/or :guilabel:`Online Payment` features are activated in the
 :guilabel:`Settings` (:menuselection:`Sales app --> Configuration --> Settings`), those options are
 available on quotation template forms.

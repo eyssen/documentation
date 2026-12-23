@@ -11,12 +11,9 @@ An **electronic signature** shows a person's agreement to the content of a docum
 handwritten signature, the electronic one represents a legal binding by the terms of the signed
 document.
 
-.. screenshot:: productivity-sign-dashboard
-   :menu: eYssen Sign
-   :shows: The Sign dashboard with the statistics counters at the top (Open Requests, Waiting for Others, Signed Today, My Requests, To Sign) and the template cards with their Send and Sign Now buttons below.
-   :data: Demo company "YourCompany HU"; templates "NDA", "Employment contract", "Delivery acceptance".
-   :module: sign
-   :notes: English UI, light theme, 1440px width.
+.. note::
+   Install the *eYssen Sign* app from the :guilabel:`Apps` menu to use the features of this page. It
+   also installs the sales, invoicing, employees and website apps it works with.
 
 Validity of electronic signatures
 =================================
@@ -53,8 +50,7 @@ evidence of a signature's validity. The Sign app automatically collects supporti
 the signing process, such as:
 
 #. Email and SMS verification (if enabled)
-#. Timestamped, IP-tracked, and geographically traceable access logs to the documents and their
-   associated signatures
+#. Timestamped logs of the opening and signing of the documents, with the IP address
 #. Document traceability and inalterability (any alteration made to a signed document is detected
    using cryptographic hash chains)
 
@@ -72,8 +68,8 @@ Overall, to be recognized as valid, electronic signatures have to meet five crit
 #. The signer must show a clear **intent to sign**. For example, using a mouse to draw a signature
    can show intent. The signer must also have the option to opt out of the electronic document.
 #. The signer must first express or imply their **consent to conduct business electronically**.
-#. **The signature must be clearly attributed**. In eYssen Sign, metadata such as the signer's IP
-   address and geolocation is added to the signature, which can be used as supporting evidence.
+#. **The signature must be clearly attributed**. In eYssen Sign, the signer's IP address and the
+   date and time are recorded with the signature, which can be used as supporting evidence.
 #. **The signature must be associated with the signed document**, for example, by keeping a record
    detailing how the signature was captured.
 #. Electronically signed documents need to be **retained and stored** by all parties involved; for
@@ -85,152 +81,123 @@ Overall, to be recognized as valid, electronic signatures have to meet five crit
 Dashboard
 =========
 
-The Sign dashboard is the first screen displayed when you open the app. It provides an at-a-glance overview of your signing activity along with quick access to
-your templates.
+The app opens on the :guilabel:`Sign Requests`. For an overview of the signing activity, go to
+:menuselection:`eYssen Sign --> Dashboard`. Its counters cover the requests you can access; click a
+counter to open the matching requests:
 
-Statistics
-----------
+- :guilabel:`Open Requests`: requests that are still in draft or waiting for signatures;
+- :guilabel:`Signed Today`: requests fully signed today;
+- :guilabel:`Waiting`: sent requests with outstanding signatures;
+- :guilabel:`My Requests`: requests you created, in any state;
+- :guilabel:`To Sign`: requests where it is your turn to sign.
 
-At the top of the dashboard, a set of counters displays real-time signing metrics:
-
-- **Open Requests**: total number of signing requests that are still in progress (state *Sent*).
-- **Waiting for Others**: requests where you are *not* a pending signer but other participants have
-  not yet signed.
-- **Signed Today**: number of requests that reached the *Signed* state today.
-- **My Requests**: requests you created.
-- **To Sign**: requests where you are a pending signer.
-
-Template cards
---------------
-
-Below the statistics, your templates are displayed as cards. Each card shows the template name,
-category, and tags. Two action buttons are available on each card:
-
-- :guilabel:`Send`: opens the send wizard to create a new signing request from this template and
-  assign signers to the defined roles.
-- :guilabel:`Sign Now`: starts a signing session immediately where you, as the current user, fill in
-  all roles yourself. This is useful for internal documents that only require one signature.
-
-You can **star or unstar** templates to mark them as favorites. Favorite templates are shown first on
-the dashboard.
+.. screenshot:: productivity-sign-dashboard
+   :menu: eYssen Sign ‣ Dashboard
+   :shows: The Sign Dashboard with its five counters: Open Requests, Signed Today, Waiting, My Requests and To Sign.
+   :data: Demo company "YourCompany HU"; a few requests in each state.
+   :notes: English UI, light theme, 1440px width.
 
 .. _sign/templates:
 
 Templates
 =========
 
-Templates are reusable PDF documents with pre-configured signing fields. Go to
-:menuselection:`eYssen Sign --> Templates` to view, create, and manage your templates.
+A template is a PDF document with the fields to fill in and sign, ready to be sent as many times as
+needed. Go to :menuselection:`eYssen Sign --> Templates` to see the templates you can use.
+
+Every Sign user can send a template and preview its document. Creating and editing templates is
+reserved for the *eYssen Sign Manager* access level (see :ref:`sign/settings`).
 
 Creating a template
 -------------------
 
-To create a new template:
+#. Go to :menuselection:`eYssen Sign --> Templates` and click :guilabel:`New`.
+#. Enter a name and upload the file in :guilabel:`PDF Document`. The PDF must not be encrypted or
+   protected by a password.
+#. Save. The :guilabel:`Template Editor` tab then shows the document, and you can place the fields.
 
-#. Click :guilabel:`Upload a PDF Template` from the dashboard, or go to
-   :menuselection:`eYssen Sign --> Templates` and click :guilabel:`New`.
-#. Select a PDF file from your computer.
-#. The template editor opens, allowing you to place signing fields on the document.
+To reuse the fields of a template on another document with the same layout, click
+:guilabel:`Duplicate with New PDF`, upload the new file and give the new template a name.
 
 .. _sign/template-editor:
 
 Template editor
 ---------------
 
-The template editor provides a visual, drag-and-drop interface for placing fields onto the pages
-of your PDF document.
-
 .. screenshot:: productivity-sign-template-editor
-   :menu: eYssen Sign ‣ Templates
-   :shows: The template editor with the PDF page in the middle, the field palette on the side, and two fields (Signature, Date) already placed on the document.
-   :highlight: The field palette and one placed signature field (red frame).
+   :menu: eYssen Sign ‣ Templates ‣ (open a template) ‣ Template Editor
+   :shows: The Template Editor tab with the PDF page in the middle, the Field Types list and the Properties of the selected field on the left, and two fields (Signature, Date) already placed on the document.
+   :highlight: The Field Types list and one placed signature field (red frame).
    :data: Template "NDA" with roles "Customer" and "Company".
-   :module: sign
    :notes: English UI, light theme, 1440px width.
 
-The left sidebar lists all available :ref:`field types <sign/field-types>`. Drag a field from the
-sidebar and drop it onto the desired location on the PDF. Once placed, you can:
+The :guilabel:`Field Types` are listed on the left. Drag a :ref:`field type <sign/field-types>` and
+drop it on the page. Each field is saved as soon as you place or change it. You can then:
 
-- **Resize** the field by dragging its corners.
-- **Move** the field to a different position on the page.
-- **Change the role** assigned to the field by clicking on it and selecting a different role from the
-  dropdown.
-- **Mark as required** to force signers to fill in the field before completing their signature.
-- **Delete** the field by selecting it and pressing the delete key or clicking the trash icon.
+- **move** the field by dragging it, and **resize** it with the handle in its corner;
+- set its **properties**, which appear under the field types when the field is selected:
 
-Each field is color-coded according to the :ref:`role <sign/roles>` it is assigned to, making it
-easy to see which signer is responsible for which fields.
+  - :guilabel:`Role`: who fills in the field (see :ref:`sign/roles`). Every field needs a role;
+  - :guilabel:`Required`: the signer cannot sign before the field is completed. A required checkbox
+    must be ticked;
+  - :guilabel:`Default Value`: a text proposed to the signer;
+  - :guilabel:`Choices (one per line)`: the options of a selection or radio button field;
+  - :guilabel:`Show when field`: makes the field **conditional**. Select another field of the same
+    role, an :guilabel:`Operator` (:guilabel:`Equals`, :guilabel:`Not Equals`,
+    :guilabel:`Contains` or :guilabel:`Is Checked`) and, if needed, a :guilabel:`Value`. The signer
+    sees the field, and has to complete it if it is required, only when the condition is met;
 
-.. tip::
-   Use the page navigation controls at the bottom of the editor to move between pages of a
-   multi-page PDF document.
+- **delete** the field with :guilabel:`Delete Field`.
 
-PDF rotation
-~~~~~~~~~~~~
+The color of a field shows its role. Use the arrows above the document to change pages.
 
-If your PDF pages are not oriented correctly, you can rotate them directly in the template editor.
-Click the rotation button in the toolbar to rotate the current page by 90 degrees.
+If the document is not oriented correctly, click :guilabel:`Rotate PDF` at the top of the template.
+All pages turn 90 degrees clockwise, together with the fields.
 
 .. _sign/template-properties:
 
 Template properties
 -------------------
 
-Click :guilabel:`Template Properties` in the template editor to configure additional settings.
+The template form contains the following settings:
 
-.. screenshot:: productivity-sign-template-properties
-   :menu: eYssen Sign ‣ Templates
-   :shows: The Template Properties panel open in the template editor, showing the template name, category, tags and the other template settings.
-   :data: Template "NDA", category "Legal", tag "2026".
-   :module: sign
-   :notes: English UI, light theme, crop to the properties panel.
-
-The following properties are available:
-
-- :guilabel:`Name`: the display name of the template.
-- :guilabel:`Category`: assign a category for organizational purposes.
-- :guilabel:`Tags`: add one or more tags for filtering and searching.
-- :guilabel:`Redirect URL`: a URL the signer is redirected to after completing their signature. This
-  link also appears in the signature confirmation email.
-- :guilabel:`Authorized Users`: restrict which users can use this template. Leave empty to allow all
-  Sign users.
-- :guilabel:`Authorized Groups`: restrict template access to members of specific security groups.
+- :guilabel:`Category` and :guilabel:`Tags`: used to classify and find templates;
+- :guilabel:`Multilingual Mode`: see :ref:`sign/multilingual`;
+- :guilabel:`Redirect URL` and :guilabel:`Redirect Button Text`: a button shown to the signers once
+  they have signed, leading to the page of your choice;
+- :guilabel:`Authorized Users` and :guilabel:`Authorized Groups`: the people who can use the
+  template, in addition to its creator and the Sign managers. When both are empty, every Sign user
+  can use it.
 
 .. _sign/versions:
 
 Version management
 ------------------
 
-eYssen Sign tracks template versions automatically. When you need to update a template (for example,
-to change the PDF or modify field placement), you can create a new version instead of editing the
-current one. This preserves the integrity of existing signing requests that reference earlier
-versions.
+Requests that have been sent are not affected by later changes: each one keeps its own copy of the
+document and of the fields. Create a new version of a template to keep track of its changes over
+time:
 
-To create a new version:
+#. Open the template and click :guilabel:`New Version`. The current version is archived and a copy
+   with the next version number opens.
+#. Replace the PDF or change the fields.
 
-#. Open the template and click :guilabel:`Create New Version`.
-#. Upload the updated PDF or make changes to the field layout.
-#. Save the new version. The previous version is automatically archived.
-
-Existing signing requests continue to reference the version of the template that was current when
-they were created.
+The :guilabel:`Version History` tab lists all versions.
 
 Version comparison
 ~~~~~~~~~~~~~~~~~~
 
-You can compare two versions of a template side by side to see what changed. Open a template and
-click :guilabel:`Compare Versions`. The comparison view highlights:
+From its second version on, a template has a :guilabel:`Compare Versions` button. Select the version
+to :guilabel:`Compare with`. Both documents are shown side by side, with the fields that differ:
 
-- **Added fields**: fields present in the new version but not in the old one (shown in green).
-- **Removed fields**: fields present in the old version but not in the new one (shown in red).
-- **Modified fields**: fields whose position, size, or properties changed between versions (shown in
-  yellow).
+- **Added** fields, in green;
+- **Removed** fields, in red;
+- **Modified** fields, in yellow: their position, size, default value or required setting changed.
 
 .. screenshot:: productivity-sign-version-compare
-   :menu: eYssen Sign ‣ Templates
+   :menu: eYssen Sign ‣ Templates ‣ (open a template) ‣ Compare Versions
    :shows: The side-by-side version comparison of a template, with added fields in green, removed fields in red and modified fields in yellow.
    :data: Template "NDA", versions 1 and 2.
-   :module: sign
    :notes: English UI, light theme, 1440px width.
 
 .. _sign/multilingual:
@@ -238,88 +205,71 @@ click :guilabel:`Compare Versions`. The comparison view highlights:
 Multilingual support
 --------------------
 
-eYssen Sign supports two approaches for handling documents in multiple languages:
+Set the :guilabel:`Multilingual Mode` of the template to handle documents in several languages.
 
-**Mode A: Template Copy per Language**
+**Template Copy per Language** uses one PDF per language:
 
-Create a separate PDF document for each language. Each copy is linked to the parent template and
-associated with a specific language. When sending a request, the system selects the appropriate
-language copy based on the recipient's preferred language.
+#. Set :guilabel:`Multilingual Mode` to :guilabel:`Template Copy per Language` and select the
+   :guilabel:`Language` of the document.
+#. Click :guilabel:`Add Language Variant`, select a language and click :guilabel:`Create Language
+   Copy`.
+#. In the copy, upload the translated PDF and check the position of the fields.
 
-To set up:
+When you :ref:`request signatures <sign/requests>`, select the :guilabel:`Language`: the variant in
+that language is used. If there is none, the selected template is sent.
 
-#. Open the template and set :guilabel:`Multilingual Mode` to :guilabel:`Template Copy per
-   Language`.
-#. Create child template copies for each language by clicking :guilabel:`Create Language Copy`.
-#. Upload the localized PDF and configure the fields for each copy.
-
-**Mode B: Dynamic Field Translation**
-
-Use Odoo's built-in translation system to translate field default values and placeholder text. The
-PDF itself remains the same, but text fields are populated in the signer's language.
-
-To set up:
-
-#. Open the template and set :guilabel:`Multilingual Mode` to :guilabel:`Dynamic Field
-   Translation`.
-#. Switch to the desired language using the language selector and translate the default values of
-   text fields.
-
-.. note::
-   Mode B works best for templates where the PDF content is language-neutral (e.g., forms with
-   labeled boxes) and only the field values need translation.
+**Dynamic Field Translation** keeps the same PDF and translates the default values of the fields. To
+translate a default value, switch your own user interface to the other language, open the template
+and enter the translated :guilabel:`Default Value`. It suits documents whose text does not depend on
+the language.
 
 .. _sign/favorites:
 
 Favorites
 ---------
 
-Star a template to mark it as a favorite. Favorite templates appear first on the dashboard. Click
-the star icon on a template card or inside the template form view to toggle the favorite status.
+Click the star at the top of a template to add it to your favorites, then use the
+:guilabel:`Favorites` filter of the template list to find it again. Favorites are personal.
 
 .. _sign/share-link:
 
 Share link
 ----------
 
-Generate a public URL that allows anyone to sign a document without requiring an Odoo account.
+A share link lets anyone sign a document, for example from a link on a website, without you having
+to enter each signer. It requires a template with exactly one role, without SMS verification.
+
+#. Open the template and click :guilabel:`Share`. The link is posted in the chatter of the template.
+#. Copy the link and distribute it.
+
+A visitor who opens the link enters an email address and clicks :guilabel:`Request a signing link`.
+They receive a personal link by email, and a separate signature request is created for them. An
+email address that already has an open request from this link does not get a second one.
 
 .. screenshot:: productivity-sign-share-link
-   :menu: eYssen Sign ‣ Templates
-   :shows: The share link dialog of a template with the generated public signing URL and the copy button.
-   :highlight: The generated URL (red frame).
+   :menu: (public share link)
+   :shows: The public page of a share link with the template name, the Email address field and the Request a signing link button.
    :data: Template "Delivery acceptance".
-   :module: sign
    :notes: English UI, light theme, use a throw-away token.
 
-To generate a share link:
+You are not notified by email when a document requested through a share link is signed or declined.
+Follow these requests in :menuselection:`eYssen Sign --> Sign Requests`.
 
-#. Open the template.
-#. Click :guilabel:`Share`.
-#. Copy the generated URL and distribute it via email, chat, or any other channel.
-
-When someone opens the link, they can fill in their details and sign the document. A new signing
-request is automatically created for each person who signs via the shared link.
-
-.. note::
-   Share links can be deactivated at any time by clicking :guilabel:`Disable Link` on the template.
+.. important::
+   :guilabel:`Stop Sharing` disables the link and withdraws the requests created from it that are not
+   signed yet.
 
 .. _sign/roles:
 
 Roles
 -----
 
-Each field in a Sign document is assigned to a **role** that corresponds to a specific signer. When
-a document is sent for signing, each role is mapped to a person who must fill in the fields assigned
-to their role.
+Each field belongs to a **role**, such as *Customer*, *Company*, *Employee* or *Witness*. When you
+send the document, you assign one person to each role; that person fills in the fields of the role.
 
-In the template editor, select a field and pick its :guilabel:`Role` in the properties panel on
-the right. Each role has:
-
-- a name (e.g., *Customer*, *Employee*, *Witness*);
-- a color, used to visually distinguish the fields belonging to that role in the editor;
-- a sequence, determining the default order when several roles exist;
-- an authentication method, applied to the signer filling that role.
+A role can require :guilabel:`SMS Verification`, which applies to its signer even when the request
+itself does not ask for a verification code (see :ref:`sign/2fa`). A role can also forbid replacing
+its signer after sending.
 
 .. note::
    The set of roles is part of the app's configuration data and is maintained by the administrator.
@@ -329,401 +279,385 @@ the right. Each role has:
 Field types
 -----------
 
-Fields define the type of information signers must provide. The following field types are available:
+- :guilabel:`Signature` and :guilabel:`Initials`: see :ref:`how signers create their signature
+  <sign/signature-capture>`;
+- :guilabel:`Text`: a single line of text;
+- :guilabel:`Textarea`: a text of several lines;
+- :guilabel:`Checkbox`: a box to tick, for example to give consent;
+- :guilabel:`Selection`: one option to choose in a list;
+- :guilabel:`Radio Button`: one option to choose among options that are all visible;
+- :guilabel:`Date`: a date to pick;
+- :guilabel:`Name`, :guilabel:`Email`, :guilabel:`Phone`, :guilabel:`Street`, :guilabel:`City`,
+  :guilabel:`ZIP`, :guilabel:`Country`, :guilabel:`VAT` and :guilabel:`Company Name`: text fields
+  filled in from the signer's contact.
 
-- :guilabel:`Signature`: the signer draws, auto-generates, or uploads their signature. Subsequent
-  signature fields automatically reuse the first signature entered.
-- :guilabel:`Initials`: similar to signature, but for the signer's initials.
-- :guilabel:`Text`: a single-line text input.
-- :guilabel:`Multiline Text`: a multi-line text area for longer content.
-- :guilabel:`Checkbox`: a tick box (e.g., for consent or approval).
-- :guilabel:`Selection`: a dropdown allowing the signer to choose one option from a predefined list.
-- :guilabel:`Date`: a date picker field.
-
-Field types, including their tip, placeholder, and the partner field used for
-:ref:`auto-fill <sign/auto-fill>`, are part of the app's configuration data and are maintained by
-the administrator.
+.. tip::
+   Make text fields large enough. The text is made smaller to fit the field, and a document whose
+   text would become unreadable cannot be completed.
 
 .. _sign/auto-fill:
 
 Auto-fill from partner data
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Each field type can be configured with an :guilabel:`Auto-fill Partner Field` that automatically
-populates the field with data from the signer's contact record (``res.partner``). For example,
-setting the auto-fill field to ``email`` pre-fills the field with the signer's email address.
-
-.. tip::
-   To find the technical name of a contact field, enable developer mode and hover over the
-   question mark icon next to the field on the contact form.
-
-.. note::
-   Auto-filled values are suggestions only. The signer can modify them before completing the
-   signature.
-
-Field sizing
-~~~~~~~~~~~~
-
-The size of fields can be adjusted by editing the :guilabel:`Default Width` and :guilabel:`Default
-Height`. Both values are expressed as a percentage of the full page (decimal format), where ``1``
-equals the full page width or height. For example, ``0.150`` means 15% of the page width.
+The contact fields are filled in only if you select a contact for the role when sending. With an
+email address alone, they stay empty. The signer can correct the proposed values.
 
 .. _sign/requests:
 
-Sign requests
-=============
+Request signatures
+==================
 
-A sign request represents a specific document sent to one or more signers for their signature. Go
-to :menuselection:`eYssen Sign --> Sign Requests` to view all signing requests.
+A sign request is a document sent to one or more signers. Start it from any of these places:
 
-.. screenshot:: productivity-sign-request-form
-   :menu: eYssen Sign ‣ Sign Requests
-   :shows: A sign request form with the document, the signers and their roles, the state bar and the smart buttons.
-   :data: Request "NDA - Deco Addict" in state "Sent", two signers.
-   :module: sign
-   :notes: English UI, light theme, 1440px width.
+- :menuselection:`eYssen Sign --> Request signatures`;
+- the :guilabel:`Request signatures` button of a template;
+- the :guilabel:`Send Signature Request` button of a contact;
+- the :guilabel:`Send for Signature` button of a quotation, an invoice or an employee (see
+  :ref:`sign/integrations`).
 
-Creating a request
-------------------
-
-To create a new signing request:
-
-#. From the dashboard, click :guilabel:`Send` on a template card. Alternatively, go to
-   :menuselection:`eYssen Sign --> Sign Requests` and click :guilabel:`New`.
-#. Select the template to use.
-#. In the send wizard, assign a contact to each role defined in the template.
+The assistant has three steps: :guilabel:`Documents`, :guilabel:`Recipients` and
+:guilabel:`Review`.
 
 .. screenshot:: productivity-sign-send-wizard
-   :menu: eYssen Sign ‣ Sign Requests
-   :shows: The send wizard with one line per template role and a contact assigned to each of them, plus the send button.
+   :menu: eYssen Sign ‣ Request signatures
+   :shows: The Request signatures dialog on the Recipients step, with one line per role under "Recipients by role", the Expiry Date, the Signing Order and the More options checkbox, and the Review button.
    :highlight: The role lines (red frame).
    :data: Template "NDA"; roles "Customer" = Deco Addict, "Company" = Mitchell Admin.
-   :module: sign
    :notes: English UI, light theme, 1440px width.
 
-Signing order
+Documents
+---------
+
+#. Select the :guilabel:`Template`.
+#. To have several documents signed at once, add them in :guilabel:`Additional documents`. All
+   documents are joined into one PDF, after the first one, and are signed in one go.
+#. Optionally select a :guilabel:`Language`. The emails to the signers are then sent in this
+   language. Without a language, each signer gets emails in the language of their contact.
+#. Adapt the :guilabel:`Reference` if needed. It is the title that the signers see.
+#. Check the :guilabel:`Field preview (* required)`: blue boxes show each field with its role and
+   type; an asterisk marks the required ones. An error in the template, such as a field without a
+   role, is displayed here.
+#. Click :guilabel:`Choose recipients`.
+
+Recipients
+----------
+
+Under :guilabel:`Recipients by role`, select a contact or enter an email address for each role. The
+email address of a selected contact cannot be replaced by another one: correct it on the contact, or
+remove the contact and enter only the address.
+
+Then set, if needed:
+
+- :guilabel:`Expiry Date`: the last day to sign (see :ref:`sign/expiry`);
+- :guilabel:`Signing Order`:
+
+  - :guilabel:`Parallel`: all signers are invited at once and sign in any order;
+  - :guilabel:`Sequential`: signers are invited in the :guilabel:`Order` set on their line. Signers
+    with the same number are invited together, and the next number is invited once all of them have
+    signed;
+
+- :guilabel:`More options`: displays the :guilabel:`Workflow` (see :ref:`sign/workflows`), the
+  :guilabel:`Reminder Frequency (Days)`, the :guilabel:`Escalation Before Expiry (Days)` and
+  :guilabel:`Require 2FA` (see :ref:`sign/2fa`).
+
+Click :guilabel:`Review` to continue, or :guilabel:`Save draft` to finish later. A draft is sent
+with the :guilabel:`Send` button of the request.
+
+Review and send
+---------------
+
+Check the :guilabel:`Document preview` and the :guilabel:`Email preview`, which shows the invitation
+of each signer. Click :guilabel:`Back` to correct something, or :guilabel:`Send invitations`.
+
+The document is **frozen** when you send it: the signers always see this copy, even if the template
+changes afterwards. The request itself cannot be edited anymore either, except for the reminder
+settings.
+
+Each invitation contains a button, a personal link and a QR code. Signers who are internal users
+also get a *Document to Sign* activity.
+
+Sign yourself
 -------------
 
-Choose how signers receive the document:
+To sign a document alone, open a template that has exactly one role and click :guilabel:`Sign
+myself`. The document opens right away for signature; no invitation is sent.
 
-- :guilabel:`Parallel`: all signers receive the document simultaneously and can sign in any order.
-- :guilabel:`Sequential`: signers receive the document one at a time, in the order you define. Each
-  signer receives the document only after the previous one has completed their part.
-
-For sequential signing, set the order number for each signer in the send wizard.
+When someone sends you a document, it is listed under the :guilabel:`To Sign By Me` filter of the
+:guilabel:`Sign Requests` as soon as it is your turn. Click :guilabel:`Sign now` on the request.
 
 .. _sign/states:
 
-State machine
--------------
+Follow the requests
+===================
 
-Every sign request follows a defined lifecycle:
+Go to :menuselection:`eYssen Sign --> Sign Requests`. The cards are grouped by state and show who
+the request is waiting for and its deadline. A request can be in the following states:
 
-#. **Draft**: the request has been created but not yet sent.
-#. **Sent**: the request has been sent to the signers.
-#. **Signed**: all signers have completed their signatures.
-#. **Refused**: one or more signers refused to sign the document.
-#. **Canceled**: the request was canceled by the creator.
-#. **Expired**: the request's expiry date has passed without all signatures being collected.
+- :guilabel:`Draft`: not sent yet;
+- :guilabel:`Sent`: waiting for one or more signatures;
+- :guilabel:`Signed`: everybody has signed;
+- :guilabel:`Refused`: a signer declined to sign;
+- :guilabel:`Canceled`: the request was withdrawn;
+- :guilabel:`Expired`: the expiry date passed before everybody signed.
+
+The last four states are final.
+
+.. screenshot:: productivity-sign-request-form
+   :menu: eYssen Sign ‣ Sign Requests ‣ (open a request)
+   :shows: A sign request form in the Sent state with the Manage invitations and Send Reminder buttons, the "1 / 2 Signed" counter and the Signers tab with the roles, contacts and states.
+   :highlight: The Manage invitations button (red frame).
+   :data: Request "NDA - Deco Addict" in state "Sent", two signers, one completed.
+   :notes: English UI, light theme, 1440px width.
+
+When the last signer has signed, the final PDF is created with all signatures and values. Every
+signer receives an email with a download link, and the sender receives the PDF attached to an email
+(a sender who also signs receives the download link only).
+You can also click :guilabel:`Download Signed PDF` on the request.
 
 .. note::
-   Terminal states (*Signed*, *Refused*, *Canceled*, *Expired*) cannot be reversed. This ensures
-   the integrity of the audit trail.
+   A sent request with the warning that it *has no frozen PDF* cannot be signed. Withdraw it, check
+   the original document and send a new request. For a quotation or an invoice, start the new request
+   from that document.
+
+.. _sign/manage-invitations:
+
+Manage invitations
+------------------
+
+On a sent request, the sender or a Sign manager can click :guilabel:`Manage invitations` and select:
+
+- :guilabel:`Resend with a new link`: sends a new invitation to the selected signer. What the signer
+  has already saved is kept;
+- :guilabel:`Change recipient`: invites another person for the role, with a new contact or email
+  address and a :guilabel:`Reason`. The previous recipient is informed by email and sees this
+  reason, and what they had saved is discarded. It is not possible for roles that forbid it;
+- :guilabel:`Withdraw request`: cancels the whole request, with a :guilabel:`Reason`. The signers
+  who were already invited are informed by email and see this reason.
+
+The previous invitation link stops working in all three cases. Only signers whose turn it is can be
+selected.
+
+.. _sign/expiry:
+
+Expiry date, reminders and escalation
+-------------------------------------
+
+- A document can be signed until the end of its :guilabel:`Expiry Date`. After that, the links no
+  longer work, the request becomes :guilabel:`Expired` and the invited signers are informed by email.
+  The expiry date cannot be changed after sending: withdraw the request and send a new one.
+- With a :guilabel:`Reminder Frequency (Days)`, the signers whose turn it is receive a reminder
+  every so many days; ``0`` means no automatic reminder. Set it before sending: the frequency can be
+  adjusted later, but automatic reminders cannot be started on a request sent without them. The
+  :guilabel:`Send Reminder` button sends one at any time.
+- With an :guilabel:`Escalation Before Expiry (Days)`, the sender is warned by email that number of
+  days before the expiry date.
 
 .. _sign/2fa:
 
 Two-factor authentication (2FA)
 -------------------------------
 
-For additional security, you can require signers to verify their identity with a one-time password
-(OTP) before completing their signature.
+To make sure that the right person opens the document, enable :guilabel:`Require 2FA` (under
+:guilabel:`More options` in the assistant) and select the :guilabel:`2FA Method`:
+
+- :guilabel:`Email`: a 6-digit code is sent to the signer's email address;
+- :guilabel:`SMS`: the code is sent by text message;
+- :guilabel:`Email & SMS`: the same code is sent through both channels.
+
+The signer has to enter the code **before the document is displayed**.
 
 .. screenshot:: productivity-sign-otp
-   :menu: (signing portal)
-   :shows: The one-time password verification step of the signing portal, with the code input field and the confirmation button.
-   :module: sign
-   :notes: English UI, light theme, use a throw-away code; crop to the dialog.
+   :menu: (signing page)
+   :shows: The signing page of a protected document before verification: the reference, the text "Request an email code to open this document.", the Send code button, the Verification code field and the Verify button. The PDF is not visible.
+   :notes: English UI, light theme, use a throw-away token; crop to the header.
 
-To enable 2FA on a request:
-
-#. In the send wizard, enable :guilabel:`Require 2FA`.
-#. Select the verification method:
-
-   - :guilabel:`Email`: a 6-digit code is sent to the signer's email address.
-   - :guilabel:`SMS`: a 6-digit code is sent via SMS to the signer's mobile number.
-   - :guilabel:`Email & SMS`: codes are sent via both channels; both must be verified.
-
-The OTP code is valid for **10 minutes**. The signer has **3 attempts** to enter the correct code.
-After 3 failed attempts, a **15-minute lockout** period is enforced before a new code can be
-requested.
+A code is valid for **10 minutes**, and a new one can be requested after one minute. After **3**
+wrong attempts, verification is locked for **15 minutes**.
 
 .. note::
-   SMS verification sends the code through the database's SMS service, which requires SMS
-   credits.
-
-Expiry date
------------
-
-Set an expiry date on a request to enforce a deadline. If all signatures are not collected by the
-expiry date, the request automatically moves to the *Expired* state. A scheduled action (cron job)
-runs periodically to check and expire overdue requests.
-
-Reminders
----------
-
-Enable automatic reminders to nudge signers who have not yet completed their part. In the send
-wizard, set the :guilabel:`Reminder Frequency` (in days). The system sends periodic email reminders
-to pending signers at the specified interval.
-
-Escalation
-----------
-
-Set an :guilabel:`Escalation Before Expiry` value (in days) to notify the request creator a
-specified number of days before the expiry date. This gives the creator time to follow up with
-pending signers or extend the deadline.
-
-Language selection
-------------------
-
-Select a :guilabel:`Language` on the request to control the language used in email notifications
-sent to signers. If the template uses the *Template Copy per Language* multilingual mode, the
-matching language copy of the template is used automatically.
-
-Cancel and refuse
------------------
-
-- **Cancel**: the request creator can cancel a request at any time while it is in the *Sent* state.
-  All pending signers are notified of the cancellation.
-- **Refuse**: any signer can refuse to sign. The request moves to the *Refused* state, and all
-  participants (including the creator) are notified.
+   SMS verification needs a phone number on the signer's contact and SMS credits in your database.
 
 .. _sign/portal:
 
-Signing portal
-==============
+Signing a document
+==================
 
-The signing portal is the public-facing interface where signers review and sign documents. It is
-accessible at ``/sign/<token>``, where ``<token>`` is a unique, secure access token generated for
-each signer.
+Signers need no account: they open the document from the button, the link or the QR code of the
+invitation, on a computer or on a phone.
 
 .. screenshot:: productivity-sign-portal
-   :menu: (signing portal, /sign/<token>)
-   :shows: The public signing portal with the PDF viewer, the fields to complete highlighted, and the signature capture dialog open.
+   :menu: (signing page)
+   :shows: The signing page with the count of required fields, the Next required field, Save for later, Decline and Review and sign buttons at the top, and the PDF with the signer's fields highlighted below.
+   :highlight: The row of buttons (red frame).
    :data: Document "NDA" for signer "Deco Addict".
-   :module: sign
    :notes: English UI, light theme, 1440px width, use a throw-away token.
 
-PDF viewer
-----------
+#. If a verification code is required, click :guilabel:`Send code`, enter the code received and
+   click :guilabel:`Verify`.
+#. Fill in the highlighted fields. The fields of the other signers cannot be changed.
+   :guilabel:`Next required field` jumps to the next field to complete, and a counter shows how many
+   required fields are done.
+#. Click :guilabel:`Review and sign`, check the summary of your answers and click :guilabel:`Sign
+   document`.
 
-The signing portal displays the PDF document with interactive fields highlighted for the current
-signer. Fields belonging to the signer's role are editable; fields assigned to other roles are
-visible but read-only.
+To finish another time, click :guilabel:`Save for later` and open the same link again.
 
-Signature capture
------------------
+After signing, the page shows who still has to sign. Once everybody has signed, it offers
+:guilabel:`Download signed PDF`, and the signers receive a download link by email. If the template
+has a redirect URL, a button leads to it.
 
-When the signer reaches a signature or initials field, they can:
+If the company has defined :ref:`terms and conditions <sign/settings>`, the signer can read them
+under :guilabel:`Terms and Conditions` at the top of the page.
 
-- **Draw**: use the mouse or a touchscreen to draw their signature.
-- **Auto-generate**: the system generates a signature based on the signer's name.
-- **Upload**: upload an image file containing the signature.
+.. _sign/signature-capture:
 
-If the signer has previously saved a signature on their partner record, it is offered as a
-quick-select option for reuse.
-
-.. screenshot:: productivity-sign-completed-document
-   :menu: (signing portal, /sign/<token>)
-   :shows: A fully signed document in the portal, with the completed signature fields and the download button.
-   :data: Document "NDA" signed by both parties.
-   :module: sign
-   :notes: English UI, light theme, 1440px width.
-
-OTP verification step
----------------------
-
-If 2FA is enabled on the request, the signer is prompted to enter a one-time verification code
-before their signature is finalized. See :ref:`sign/2fa` for details on the verification process.
-
-Refuse option
--------------
-
-Signers can refuse to sign by clicking :guilabel:`Refuse to Sign`. A notification is sent to the
-request creator and all other participants. The request moves to the *Refused* state.
-
-Redirect after signing
-----------------------
-
-If a :guilabel:`Redirect URL` is configured on the template, the signer is redirected to that URL
-after successfully completing their signature.
-
-Terms & conditions
+Create a signature
 ------------------
 
-If the company has configured Terms & Conditions in the Sign settings, they are displayed to the
-signer before they finalize their signature. The signer must accept the terms to proceed.
+Click a signature or initials field, then choose one of the following:
 
-Geolocation capture
--------------------
+- :guilabel:`Draw`: draw the signature with the mouse or a finger;
+- :guilabel:`Type your name`: enter the name and choose a font;
+- :guilabel:`Upload`: select a PNG or JPEG image of up to 8 MB.
 
-With the signer's consent, the portal captures the signer's geographic location (latitude and
-longitude) at the time of signing. This data is recorded in the audit log as additional evidence
-of the signing event.
+Click :guilabel:`Use this signature` to place it on the document.
 
-QR code
--------
+Signers who are signed in to their own account can tick :guilabel:`Save my signature for future
+use`. Next time, :guilabel:`Use saved signature` inserts it directly.
 
-A QR code can be generated for a signing URL, allowing signers to quickly access the signing portal
-on a mobile device by scanning the code.
+Decline a document
+------------------
 
-.. screenshot:: productivity-sign-qr-code
-   :menu: eYssen Sign ‣ Sign Requests
-   :shows: The QR code generated for a signing URL, as shown to the user.
-   :module: sign
-   :notes: English UI, light theme, crop to the QR code; use a throw-away token.
+Click :guilabel:`Decline`, enter the reason and click :guilabel:`Decline document`. This ends the
+request for everyone: the sender receives the reason by email, the other invited signers are
+informed that the invitation is no longer active, and nobody can sign anymore. To continue, the
+sender has to send a new request.
+
+QR codes
+--------
+
+To let someone sign on their own phone, for example at a counter, open the sent request and click
+:guilabel:`Print QR Codes`. The PDF contains a QR code for each signer whose turn it is. The codes
+are also displayed in the :guilabel:`Signers` tab.
+
+.. important::
+   A signing link or QR code is personal: whoever has it can open the document. Enable
+   :ref:`two-factor authentication <sign/2fa>` for sensitive documents.
 
 .. _sign/my-signatures:
 
-Portal — My Signatures
-======================
+Portal: my signatures
+---------------------
 
-Signers who have an Odoo portal account can access a list of all their signing requests at
-``/my/sign``.
+Signers with a portal account find their documents under :guilabel:`Signatures` on their portal home
+page. The list shows the document, their role, the date and the status, with a :guilabel:`Sign`
+button when it is their turn, and a :guilabel:`Download` button once the document is fully signed.
 
 .. screenshot:: productivity-sign-my-signatures
-   :menu: (portal, /my/sign)
-   :shows: The portal page listing the signer's requests with the document name, status, date and download link columns.
-   :data: Two requests, one "Signed" with a download link and one "Sent".
-   :module: sign
+   :menu: (portal home) ‣ Signatures
+   :shows: The Signatures portal page with the Document, Role, Date and Status columns, one line with a Sign button and one with a Download button.
+   :data: Two documents, one "Pending" and one "Signed".
    :notes: English UI, light theme, 1440px width.
-
-The portal page displays:
-
-- **Reference**: the name of the signing request.
-- **Status**: the current state of the request (*Sent*, *Signed*, *Refused*, etc.).
-- **Date**: when the request was created.
-- **Download**: a link to download the completed signed PDF (available once fully signed).
 
 .. _sign/workflows:
 
 Workflows
 =========
 
-The workflow engine allows you to define complex signing and approval processes using a visual graph
-builder. Go to :menuselection:`eYssen Sign --> Workflows` to manage workflows.
+A workflow defines the order of the signers as a diagram, which can branch depending on the answers.
+Go to :menuselection:`eYssen Sign --> Workflows`. Sign managers create workflows; every Sign user can
+select one when requesting signatures.
 
 .. screenshot:: productivity-sign-workflow-builder
-   :menu: eYssen Sign ‣ Workflows
+   :menu: eYssen Sign ‣ Workflows ‣ (open a workflow) ‣ Open Visual Builder
    :shows: The visual workflow builder with several nodes connected by transitions, and the properties of the selected node.
    :data: Workflow "Contract approval" with nodes "Manager approval" and "Customer signature".
-   :module: sign
    :notes: English UI, light theme, 1440px width.
 
-Creating a workflow
--------------------
+#. Click :guilabel:`New`, enter a name and click :guilabel:`Open Visual Builder`.
+#. Add the steps from the toolbar:
 
-#. Click :guilabel:`New` to create a new workflow.
-#. Enter a :guilabel:`Name` and optionally link a default :guilabel:`Sign Template`.
-#. Click :guilabel:`Open Builder` to launch the visual workflow builder.
+   - :guilabel:`Start`: the beginning of the workflow;
+   - :guilabel:`Signature` and :guilabel:`Approval`: a step carried out by the :guilabel:`Signer
+     Role` you select. In both cases, the person opens the document and completes the fields of
+     their role;
+   - :guilabel:`Condition`: chooses between two branches;
+   - :guilabel:`End`: the document is complete. Signers whose step was not reached are skipped.
 
-Node types
-----------
+#. To connect two steps, click the link icon of the first one, then click the second one.
 
-The following node types are available:
+On a :guilabel:`Condition`, enter the name of a field type of the document in :guilabel:`Condition
+Field`, for example `Selection`, then the :guilabel:`Operator` and the expected :guilabel:`Value`.
+Select each of the two outgoing connections and enter `yes` or `no` in its :guilabel:`Condition`.
 
-- :guilabel:`Start`: the entry point of the workflow. Each workflow can have at most one Start node.
-- :guilabel:`Signature`: a signing step. Assign a role to define which signer must act at this step.
-- :guilabel:`Approval`: an approval step that does not require a signature but requires explicit
-  approval from the assigned role.
-- :guilabel:`Condition`: a branching node that evaluates a condition and routes the workflow
-  accordingly.
-- :guilabel:`End`: the terminal node. Each workflow can have at most one End node.
+Before a request is sent, the workflow is checked:
 
-Transitions
------------
+- it has one start, and all its steps are connected, without loops;
+- its roles are exactly the roles of the document, so an approver also needs at least one field, for
+  example a checkbox;
+- each step leads to exactly one next step, and each condition to one `yes` and one `no` branch;
+- every path includes at least one signer, and each role only once.
 
-Transitions connect nodes and define the flow of the process. Each transition can have:
-
-- A :guilabel:`Label` (e.g., *Yes*, *No*) displayed on the connection line.
-- A :guilabel:`Condition` expression used with Condition nodes to determine the path.
-
-Condition evaluation
---------------------
-
-Condition nodes evaluate expressions based on:
-
-- **Signer state**: check whether a specific signer has completed or refused their part.
-- **Field value comparison**: compare the value entered in a specific field against an expected
-  value.
-
-When a signer completes their step, the workflow engine automatically advances to the next node
-based on the transition rules and condition evaluations.
-
-Using a workflow on a request
------------------------------
-
-When creating a signing request, select a :guilabel:`Workflow` to govern the process. The request
-follows the workflow graph instead of simple parallel or sequential signing. The
-:guilabel:`Current Node` field on the request shows which step is currently active.
+To use a workflow, enable :guilabel:`More options` when choosing the recipients and select the
+:guilabel:`Workflow`. It replaces the signing order. The :guilabel:`Current Node` of the request
+shows the active step. If a signer declines, the request ends, whatever the workflow.
 
 .. _sign/bulk-send:
 
 Bulk send
 =========
 
-Send the same template to multiple recipients at once using the bulk send feature.
+Send the same document to up to 50 contacts, each of whom signs their own copy. The template must
+have exactly one role.
+
+#. Go to :menuselection:`eYssen Sign --> New bulk send` and select the :guilabel:`Template`.
+#. Set the expiry date and the reminder frequency if needed.
+#. Select the recipients in one or more of these ways:
+
+   - choose the contacts under :guilabel:`Selected Partners`;
+   - upload a CSV file with a column named ``email`` and click :guilabel:`Import from CSV`. Only
+     addresses that belong to an existing contact are added; the others are listed in a message;
+   - set a :guilabel:`Partner Filter` and click :guilabel:`Apply Filter`.
+
+   Contacts without an email address are shown in red.
+#. Click :guilabel:`Send Bulk Requests`. If you disable :guilabel:`Send Immediately` first, the
+   requests are only created as drafts.
 
 .. screenshot:: productivity-sign-bulk-send
-   :menu: eYssen Sign ‣ Templates
-   :shows: The bulk send wizard with the selected template, the list of recipients and the send button.
+   :menu: eYssen Sign ‣ New bulk send
+   :shows: The Bulk Send dialog with the template, the options, the import block, the list of selected partners and the Send Bulk Requests button.
    :data: Template "NDA" with three recipients.
-   :module: sign
    :notes: English UI, light theme, 1440px width.
 
-To perform a bulk send:
-
-#. Go to :menuselection:`eYssen Sign --> Templates`, select a template, and click :guilabel:`Bulk Send`.
-#. In the wizard, add recipients by:
-
-   - Selecting contacts from the database.
-   - Importing a CSV file with contact information.
-
-#. Review the list and click :guilabel:`Send All`.
-
-A separate signing request is created for each recipient. You can track the progress of all requests
-from the bulk send record. The bulk send view shows:
-
-- Total number of requests created.
-- How many have been signed, are pending, or have been refused.
+A separate request is created for each contact. Follow them under :menuselection:`eYssen Sign -->
+Bulk Sends`, where each bulk send shows the number of signed, waiting and refused or expired
+requests. If some requests could not be sent, the status is :guilabel:`Check errors` and the cause
+is displayed on the line. Correct it, for example by adding the missing email address, then open the
+request and click :guilabel:`Send`.
 
 .. _sign/webhooks:
 
 Webhooks
 ========
 
-Webhooks allow you to notify external systems when signing events occur. Go to
-:menuselection:`eYssen Sign --> Configuration --> Webhooks` to configure webhook endpoints.
+Webhooks notify external systems of signing events. Sign managers configure them under
+:menuselection:`eYssen Sign --> Configuration --> Webhooks`.
 
 .. screenshot:: productivity-sign-webhook
    :menu: eYssen Sign ‣ Configuration ‣ Webhooks
-   :shows: A webhook configuration form with the target URL, the selected events and the activation toggle.
-   :data: Webhook "ERP notification" pointing to an internal endpoint.
-   :module: sign
+   :shows: A webhook form with the URL, the Secret Key and the Event Types, and the Delivery Log tab.
+   :data: Webhook "ERP notification" pointing to a public endpoint.
    :notes: English UI, light theme, 1440px width, use a throw-away URL.
 
-Configuration
--------------
+Create a webhook with the following settings:
 
-Create a new webhook with the following settings:
-
-- :guilabel:`Name`: a descriptive name for this webhook.
-- :guilabel:`URL`: the endpoint URL to which event payloads are delivered.
-- :guilabel:`Secret Key`: a shared secret used to sign payloads with HMAC-SHA256. The receiving
-  system should verify the signature to ensure payload integrity.
-- :guilabel:`Events`: select one or more events to subscribe to.
-
-Available events
-----------------
+- :guilabel:`URL`: the address that receives the events. It must be a public address; addresses of
+  private or internal networks are refused.
+- :guilabel:`Secret Key`: a shared secret used to sign the messages. Only administrators with access
+  to the settings can see it.
+- :guilabel:`Event Types`: the events to send, separated by commas. Leave it empty to send all
+  events.
 
 .. list-table::
    :header-rows: 1
@@ -742,56 +676,27 @@ Available events
    * - ``request_expired``
      - The request has expired past its expiry date.
    * - ``request_canceled``
-     - The request has been canceled by its creator.
+     - The request has been withdrawn.
 
-Payload signing
----------------
+If a secret key is set, each message has an ``X-Signature`` HTTP header with the HMAC-SHA256
+signature of the JSON content, computed with the key. The receiving system should compute the same
+signature and compare the two.
 
-Each webhook delivery includes an ``X-Sign-Signature`` HTTP header containing an HMAC-SHA256
-signature of the JSON payload, computed using the webhook's secret key. The receiving system should
-compute the same HMAC and compare it to the header value to verify authenticity.
-
-Retry mechanism
----------------
-
-If a webhook delivery fails (non-2xx HTTP response), the system retries up to **3 times** with
-exponential backoff (2, 4, and 8 seconds between retries). Each delivery attempt is recorded in the
-delivery log with the HTTP status code.
-
-SSRF protection
----------------
-
-Webhook URLs are validated to prevent Server-Side Request Forgery (SSRF) attacks. URLs targeting
-private or internal network addresses (``localhost``, ``127.0.0.1``, ``10.x.x.x``,
-``192.168.x.x``, etc.) are blocked.
+A delivery that fails is attempted up to **3 times** in total. The :guilabel:`Delivery Log` tab and
+:menuselection:`eYssen Sign --> Configuration --> Webhook Log` show the result of each delivery with
+its HTTP status.
 
 .. _sign/rest-api:
 
 REST API
 ========
 
-eYssen Sign provides a RESTful API for programmatic access to signing operations. All endpoints
-are under the ``/api/v1/sign/`` path.
-
-.. screenshot:: productivity-sign-rest-api
-   :menu: Settings ‣ General Settings ‣ Sign
-   :shows: The API access settings of the Sign app, where the API key of a technical user is created and the base path of the endpoints is shown.
-   :module: sign
-   :notes: English UI, light theme, use a throw-away API key.
-
-Authentication
---------------
-
-API requests must be authenticated using one of the following methods:
-
-- **Odoo session**: standard session cookie obtained after logging in via ``/web/session/authenticate``.
-- **API key**: pass the key in the ``Authorization`` header as ``Bearer <api_key>``.
-
-Endpoints
----------
+External programs can create and follow requests through the addresses below. They must be signed in
+as an internal user, with the session cookie obtained from ``/web/session/authenticate``, and see
+the same requests as this user.
 
 Create a signing request
-~~~~~~~~~~~~~~~~~~~~~~~~
+------------------------
 
 .. code-block:: text
 
@@ -806,217 +711,161 @@ Create a signing request
      "reference": "Contract #1234",
      "signers": [
        {"role_id": 1, "partner_id": 10},
-       {"role_id": 2, "partner_id": 15}
+       {"role_id": 2, "email": "signer@example.com"}
      ],
-     "sign_order": "sequential",
-     "expiry_date": "2026-04-30"
+     "send": true
    }
 
-**Response:** ``201 Created`` with the request ID and access tokens.
+- ``reference`` is optional; the name of the template is used by default.
+- Each signer has a ``role_id`` and either a ``partner_id`` or an ``email``.
+- With ``"send": true``, the invitations are sent at once. Otherwise, the request stays in draft.
+
+**Response:** ``201 Created`` with the details of the request.
 
 Get request status
-~~~~~~~~~~~~~~~~~~
+------------------
 
 .. code-block:: text
 
    GET /api/v1/sign/requests/<id>
 
-**Response:** ``200 OK`` with the request details including state, signers, and their individual
-statuses.
+**Response:** ``200 OK`` with the details of the request, including its state, its signers and their
+individual states.
 
 Download signed document
-~~~~~~~~~~~~~~~~~~~~~~~~
+------------------------
 
 .. code-block:: text
 
    GET /api/v1/sign/requests/<id>/document
 
-**Response:** ``200 OK`` with the signed PDF as a binary download (available only when the request
-is in the *Signed* state).
+**Response:** ``200 OK`` with the signed PDF, once the request is signed.
 
 List requests
-~~~~~~~~~~~~~
+-------------
 
 .. code-block:: text
 
    GET /api/v1/sign/requests?state=signed&limit=20&offset=0
 
-**Query parameters:**
-
-- ``state``: filter by request state (``draft``, ``sent``, ``signed``, ``refused``, ``canceled``,
+- ``state``: filter by state (``draft``, ``sent``, ``signed``, ``refused``, ``canceled``,
   ``expired``).
-- ``limit``: maximum number of results (default: 20).
-- ``offset``: number of results to skip (default: 0).
+- ``limit``: maximum number of results (80 by default, at most 200).
+- ``offset``: number of results to skip (0 by default).
 
-**Response:** ``200 OK`` with a paginated list of sign requests.
+**Response:** ``200 OK`` with the requests and their total number.
 
 .. _sign/audit:
 
 Audit & verification
 ====================
 
-eYssen Sign maintains an immutable, hash-chained audit trail for every signing request, providing
-strong evidence of document integrity and the signing process.
+The :guilabel:`Audit Trail` tab of a request records each step: creation, sending, opening by a
+signer, verification codes, signature or refusal, new links and changes of recipient, completion,
+withdrawal and expiry.
 
 .. screenshot:: productivity-sign-audit-log
-   :menu: eYssen Sign ‣ Sign Requests
-   :shows: The audit log of a sign request, listing the chained entries with their timestamp, event, signer and IP address.
-   :data: Request "NDA - Deco Addict" with the create, open, sign and complete entries.
-   :module: sign
+   :menu: eYssen Sign ‣ Sign Requests ‣ (open a request) ‣ Audit Trail
+   :shows: The Audit Trail tab of a sign request, listing the entries with their timestamp, action, user, partner, IP address and hash.
+   :data: Request "NDA - Deco Addict" with the create, send, open and complete entries.
    :notes: English UI, light theme, 1440px width, use throw-away IP addresses.
 
-Hash-chained audit trail
--------------------------
+Each entry has a date and time and, depending on the step, the user, the contact and the IP address.
+It also has a hash computed from its content and from the previous entry, so that any later change in
+the list can be detected. Single entries cannot be edited or deleted. If a Sign manager deletes the
+whole request, its audit trail is deleted with it, so keep every request that you may need as
+evidence.
 
-Every action on a signing request creates an audit log entry. Each entry contains:
+To check a signed request, click :guilabel:`Verify Document`. Odoo checks:
 
-- **Action**: the type of event (e.g., ``created``, ``sent``, ``opened``, ``signer_completed``,
-  ``signer_refused``, ``expired``, ``canceled``).
-- **Timestamp**: the server-side timestamp of the action (never client-supplied).
-- **User / Partner**: the user or partner who performed the action.
-- **IP address**: the IP address from which the action was performed.
-- **User agent**: the browser or client identification string.
-- **Geolocation**: latitude and longitude (if captured during signing).
-- **Previous hash**: the hash of the preceding log entry.
-- **Current hash**: the HMAC-SHA256 hash of this entry, computed using the previous hash and a
-  server-side secret.
+#. the **hash chain** of the audit trail;
+#. the **signed PDF**, whose SHA-256 checksum must match the one stored when the document was
+   completed.
 
-The hash chain ensures that any tampering with or deletion of log entries is detectable. Each new
-entry cryptographically links to the previous one, forming an unbreakable chain.
-
-.. important::
-   Audit log entries are **immutable**. Any attempt to modify or delete a log entry raises an error.
-   This guarantees the integrity of the audit trail.
-
-Document verification
----------------------
-
-eYssen Sign provides two levels of document verification:
-
-#. **Hash chain verification**: verifies that the entire audit log chain is intact by recomputing
-   each entry's hash and comparing it to the stored value.
-#. **PDF SHA-256 comparison**: computes the SHA-256 hash of the completed signed PDF and compares it
-   to the hash recorded at the time of signing. Any modification to the PDF after signing is
-   detected.
-
-To verify a document, open the signing request and click :guilabel:`Verify Document`. The system
-reports whether the hash chain and document hash are valid.
-
-Audit report
-------------
-
-An audit report can be generated for any completed signing request. The report includes the complete
-audit trail, signer information, timestamps, IP addresses, and the document hash. This report can
-be downloaded as a PDF and serves as supporting evidence of the signing process.
+A message shows the result of both checks. As long as the request is not signed, there is no final
+PDF to check, and the message says so.
 
 .. _sign/integrations:
 
 Integrations
 ============
 
-eYssen Sign integrates with other Odoo modules to streamline document-centric business processes.
+Quotations
+----------
 
-.. screenshot:: productivity-sign-integrations
-   :menu: Settings ‣ General Settings ‣ Sign
-   :shows: The integration settings of the Sign app, with the options linking sign requests to sales, invoicing and HR records.
-   :highlight: The integration options (red frame).
-   :module: sign
-   :notes: English UI, light theme, crop to the integration block.
+#. On a quotation, select the :guilabel:`Sign Template`.
+#. Click :guilabel:`Send for Signature` and confirm.
 
-Sale orders
------------
+The customer receives **the PDF of the quotation**, with the fields placed as in the template; the
+PDF of the template itself is not sent. When the customer has signed, the quotation is **confirmed**
+as a sales order and the signed PDF is attached to it. The :guilabel:`Signature Status` on the
+quotation shows the progress.
 
-Link a signing request to a sale order. When the document is fully signed:
-
-- The sale order is **automatically confirmed**.
-- The signed PDF is **attached** to the sale order record.
-
-To link a request to a sale order, select the :guilabel:`Sale Order` field on the request form or
-create a signing request directly from a sale order.
+.. important::
+   The template must have exactly one role and a required signature field without a condition. Its
+   fields are placed by page number, so check with a test that they fit the layout of your
+   quotations.
 
 Invoices
 --------
 
-Link a signing request to a customer invoice (``account.move``). When the document is fully signed:
+Customer invoices and credit notes work in the same way, with the PDF of the invoice. To post a draft
+invoice automatically once it is signed, enable :guilabel:`Confirm on Signature` before sending. It
+is disabled by default. The signed PDF is attached to the invoice.
 
-- The invoice is **automatically posted**.
-- The signed PDF is **attached** to the invoice record.
+Employees
+---------
 
-To link a request to an invoice, select the :guilabel:`Invoice` field on the request form.
+Click :guilabel:`Send for Signature` on an employee to :ref:`request signatures <sign/requests>` with
+the employee's contact already selected. When the document is signed, it is attached to the employee.
+The :guilabel:`HR Documents` tab lists the requests of the employee. You need the right to edit the
+employee.
 
-HR employees
-------------
+Contacts
+--------
 
-Link a signing request to an employee record. When the document is fully signed, the signed PDF is
-**attached** to the employee record. This is useful for employment contracts, onboarding documents,
-and HR policies.
+On a contact, :guilabel:`Send Signature Request` starts a request for this contact, and the
+:guilabel:`Signatures` tab shows what they have signed and what is still waiting.
 
-To link a request to an employee, select the :guilabel:`Employee` field on the request form. You can
-also access an employee's signed documents directly from the employee form view.
+.. seealso::
+   :doc:`../finance/accounting/payments/sepa_mandate_signature`
 
 .. _sign/settings:
 
 Settings
 ========
 
-Configure eYssen Sign at :menuselection:`Settings --> General Settings --> Sign`.
+Terms and conditions
+--------------------
+
+Go to :menuselection:`Settings --> Sign` to enter the :guilabel:`Terms & Conditions` of the company.
+Signers can open them on the signing page before they sign. They do not have to accept them
+separately: if you need an explicit consent, add a required checkbox to the document.
 
 .. screenshot:: productivity-sign-settings
-   :menu: Settings ‣ General Settings ‣ Sign
-   :shows: The Sign section of the General Settings with the Terms & Conditions setting.
-   :module: sign
+   :menu: Settings ‣ Sign
+   :shows: The Sign section of the Settings with the Terms & Conditions block.
    :notes: English UI, light theme, 1440px width.
-
-Company Terms & Conditions
---------------------------
-
-Define the Terms & Conditions text that is displayed to signers before they finalize their
-signature. The Terms & Conditions are configured per company using a rich-text (HTML) editor.
-
-Two-factor authentication
--------------------------
-
-Two-factor authentication is set per request: enable :guilabel:`Require 2FA` on the request and
-select the :guilabel:`2FA Method` (:guilabel:`Email`, :guilabel:`SMS`, or :guilabel:`Email & SMS`).
-
-Access control
---------------
-
-Control who can create, edit, and use templates:
-
-- **eYssen Sign User**: can use templates to create and send signing requests, and can view their
-  own requests and the requests where they are a signer or a follower.
-- **eYssen Sign Manager**: full access to all templates, requests, and configuration, including
-  roles, field types, workflows, webhooks, and settings.
-
-Every internal user gets the *eYssen Sign User* level automatically; *eYssen Sign Manager* is granted
-by hand.
 
 .. _sign/security:
 
-Security
---------
+Access rights
+-------------
 
-eYssen Sign implements multiple layers of security:
+- **eYssen Sign User**: can use the templates they are authorized for, send requests, and see the
+  requests they created, have to sign or follow. Only the sender can change a request.
+- **eYssen Sign Manager**: can use and edit all templates, see and manage all requests, and configure
+  workflows and webhooks.
 
-- **Role-based access**: the *eYssen Sign User* and *eYssen Sign Manager* groups control access levels. Users can
-  only see requests they created, are assigned to sign, or are following.
-- **Record rules**: enforce row-level security so users cannot access requests belonging to others
-  unless they are a participant.
-- **Rate limiting**: the shared signing endpoint implements rate limiting to prevent abuse.
-- **SSRF protection**: webhook URLs are validated to block requests to private or internal network
-  addresses.
-- **XSS protection**: chatter messages and user-supplied content are sanitized to prevent
-  cross-site scripting attacks.
-- **State machine enforcement**: terminal states (*Signed*, *Refused*, *Canceled*, *Expired*)
-  cannot be reversed, preventing unauthorized state manipulation.
+Every internal user gets the *eYssen Sign User* level automatically; *eYssen Sign Manager* is granted
+by hand.
 
 .. _sign/esign-reports:
 
 Digitally signed PDF reports
 ============================
 
-The *E-Sign* (``eyssen_esign``) module is a separate feature: instead of collecting handwritten
+The *E-Sign* app is a separate feature: instead of collecting handwritten
 signatures, it applies a **digital signature** to the PDF files Odoo generates, so that the
 recipient can verify that the document was issued by the company and has not been altered.
 
@@ -1026,7 +875,8 @@ and enable :guilabel:`E-sign report`. From then on, every PDF generated from tha
 before it is downloaded, printed, or sent.
 
 .. note::
-   The signature is applied by the eYssen signing service, so the database must be able to reach it.
+   The signature is applied by the eYssen signing service. Each PDF is sent to it, together with the
+   name and the VAT numbers of your company, so the database must be able to reach it.
    Each signed report is recorded in the technical logs.
 
 .. screenshot:: productivity-sign-esign-report

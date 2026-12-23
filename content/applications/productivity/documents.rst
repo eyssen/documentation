@@ -146,3 +146,7 @@ Documents of a contact
 
 A :guilabel:`Documents` smart button on the contact form opens the documents linked to that contact.
 Odoo determines the contact of a document from the record the document is attached to.
+
+.. seealso::
+   :doc:`spreadsheets/documents` — open Excel and CSV files as workbooks, and keep workbooks in
+   folders.

@@ -35,6 +35,18 @@ Insert your :guilabel:`Google Places API key` in the :guilabel:`API Key` field. 
 one, create yours on the `Google Cloud Console <https://console.cloud.google.com/getting-started>`_
 and follow these steps.
 
+.. _address_autocomplete/places_api_new:
+
+.. important::
+   Google offers two versions of this service: the :guilabel:`Places API (New)` and the older
+   :guilabel:`Places API`, which is deprecated. If the settings show the message :guilabel:`This API
+   is deprecated.`, the website uses the older one. To change:
+
+   #. Enable the :guilabel:`Places API (New)` in your Google project, as described below.
+   #. In the settings, click :guilabel:`Switch to the new one`. This **cannot be undone** and
+      applies to the selected website only.
+   #. Replace the :guilabel:`API Key` if your current key does not allow the new API.
+
 .. _address_autocomplete/generate_api_key:
 
 Step 1: Enable the Google Places API
@@ -47,7 +59,8 @@ to set up your project.
 
 **Enable the Google Places API:**
 Go to the :guilabel:`Enabled APIs & Services` and click :guilabel:`+ ENABLE APIS AND SERVICES.`
-Search for :guilabel:`"Places API"` and select it. Click on the :guilabel:`"Enable"` button.
+Search for :guilabel:`Places API (New)` and select it. Click the :guilabel:`Enable` button. Google
+also requires billing to be enabled on the project.
 
 .. note::
    Google's pricing depends on the number of requests and their complexity.

@@ -1,6 +1,6 @@
-==============
+=============
 Agent recipes
-==============
+=============
 
 This page shows **how to combine** Odoo groups, AI capabilities, access
 policies and channel rules for common roles. Adjust model names to the apps you
@@ -14,24 +14,28 @@ actually install (Helpdesk vs Project, Appointment vs Calendar, …).
 Recipe checklist (all agents)
 =============================
 
-1. Create a **dedicated** internal user (no password login needed for pure
-   cron/agent use if your SSO policy allows; **no API keys**).
-2. Give that user **only** the Odoo groups required for the business objects.
-3. Create an AI access group containing that user; add **deny** rules for
-   everything sensitive outside the mission.
+1. Decide who the agent works for. Messages run with the rights of the **person who
+   asks**; standing and scheduled tasks run with the agent's **dedicated account**.
+   Create that account with :guilabel:`Create dedicated account` on the agent
+   (**no API keys**).
+2. Give that account **only** the Odoo groups required by its standing tasks.
+3. Create an AI access group containing that user, and the people who write to the
+   agent if they need limits too; add **deny** rules for everything sensitive
+   outside the mission.
 4. Check whether the mission needs to write a field that also writes another
    model — a vendor bill's partner or journal, an invoice line's product, a
    lead's email. Those need a rule naming the **field**; a model-level Allow
    deliberately does not open them. See :ref:`ai/policy/cross-model`.
-5. Create ``ai.agent``: link user, supervisor, capability_ids, system prompt.
-6. Channel rules: explicit audience; prefer ``intersect``; enable only needed
-   channels.
-7. Leave Write/Delete/Web off unless the recipe needs them. Agent writes
+5. Complete the agent: supervisor, capabilities, system prompt.
+6. Channel rules: explicit audience; enable only needed channels.
+7. Leave Write/Delete/Web off unless the recipe needs them. Changes asked for in
+   a message are confirmed by the person who asked. Standing tasks
    default to **supervisor confirmation** via the task's :guilabel:`Write
    mode`; only set *hybrid* / *auto* when the mission is deliberately
    draft-safe (see :ref:`ai/agents/task-write-mode`).
 8. Test with a non-admin requester; attempt a forbidden read and confirm
-   refusal + optional strike.
+   refusal + optional strike. :guilabel:`Who can do what?` shows the expected
+   result beforehand (see :ref:`ai/policy/preview`).
 9. Document owner, data classes, and review date.
 
 ------------------------------------------------------------------------
@@ -76,7 +80,9 @@ Channels
 - ``assignment`` — project managers / team leads group
 - ``chatter_mention`` — same audience
 - ``activity`` — optional
-- scope_mode: ``intersect``
+
+The agent reads the task with the rights of the person who asked and answers them
+privately in Discuss.
 
 System prompt (sketch)
 ----------------------
@@ -137,10 +143,10 @@ AI access rules (illustrative)
 
 - Model helpdesk.ticket (or equivalent):
 
-  - ``perm_create`` = Allow  
-  - ``perm_read`` = Deny  
-  - ``perm_write`` = Deny  
-  - ``perm_delete`` = Deny  
+  - ``perm_create`` = Allow
+  - ``perm_read`` = Deny
+  - ``perm_write`` = Deny
+  - ``perm_delete`` = Deny
 
 - Field allows for create payload only: ``name``, ``description``,
   ``partner_email``, ``team_id`` (adjust to your model). If the gate requires
@@ -173,10 +179,10 @@ AI access rules (illustrative)
 Channels and audience
 ---------------------
 
-- Website/chat panel channel: only the integration service user or a specific
-  bridge user may invoke (not the whole company).
-- scope_mode: ``intersect`` or even agent-only if the requester is anonymous —
-  anonymous requesters are **not** standing authority; treat portal text as
+- Only the integration service user or a specific bridge user may invoke the
+  agent (not the whole company). A request runs with the rights of that user, so
+  keep them minimal.
+- Anonymous requesters are **not** standing authority; treat portal text as
   work material on a task created by a trusted bridge.
 
 Write mode / supervision
@@ -190,7 +196,7 @@ Write mode / supervision
     keep the LLM **ask-only**.
 
 Do **not** set this bot's task to *auto* only to absorb volume — that is how
-prompt-injected visitors mint tickets at the agent's full rights.
+prompt-injected visitors mint tickets with the rights of the agent's account.
 
 Many production teams choose: **LLM drafts the ticket fields → human or
 deterministic code creates the record**. That is the safest variant of this
@@ -220,9 +226,8 @@ for a sales rep and creates calendar events after confirmation.
   ``calendar.event`` with privacy field denies
 - Write allow: create ``calendar.event``, maybe update lead notes
 - Channel: ``chatter_mention`` audience = Sales / User
-- scope_mode: ``intersect`` so a salesperson without CRM cannot gain it through
-  the bot's capability classes (data still agent-scoped — keep agent CRM rights
-  modest)
+- The bot sees the leads and calendars that the salesperson may see, and the
+  salesperson confirms the new events
 
 ------------------------------------------------------------------------
 
@@ -266,7 +271,7 @@ Shared constraints (chat and agent)
   - Creates a review To-Do on bills it actually changed.
 
 Variant D1 — Interactive chat (accountant as themselves)
----------------------------------------------------------
+--------------------------------------------------------
 
 - Prefer a chat persona (no linked agent user) so tools run as the accountant.
 - Global chat :guilabel:`Ai Write Mode`: **confirm** or **hybrid** for SOX-style
@@ -332,7 +337,7 @@ managers**, never auto-change production documents.
   on ``project.task`` is allow-listed and supervised; otherwise post a report
   note for humans
 - Channel: scheduled task / cron-driven agent task (not public channels)
-- scope_mode: N/A for pure scheduled runs owned by supervisor
+- Runs with the rights of the dedicated account, owned by the supervisor
 
 ------------------------------------------------------------------------
 
@@ -341,7 +346,7 @@ Recipe F — "Jarvis" default assistant for employees
 
 **Goal:** Everyday employee copilot in the systray.
 
-- Default agent **without** ``user_id``
+- An agent **without** a linked user
 - Capabilities: inherit global (ask+read); enable write only for a pilot group
   via capability group restriction
 - Access policy: default read allow; deny HR/payroll/bank globally
@@ -354,8 +359,8 @@ Anti-patterns
 =============
 
 - One agent user in **Settings** "so it can install modules".
-- ``agent_full`` + empty audience mistakenly thought to mean "open to all"
-  (empty means nobody — good) vs filling **Everyone** group (bad).
+- An empty audience mistakenly thought to mean "open to all" (empty means nobody
+  — good) vs filling **Everyone** group (bad).
 - Enabling **Web** on a ticket bot (prompt injection via attacker-controlled
   pages).
 - Default read allow + Write enabled + chat *auto* or task *auto* on shared
@@ -375,7 +380,8 @@ For each recipe, as a normal non-admin user:
 3. Tool read on a denied model fails.
 4. Create on an allowed model respects write mode: chat global mode, or the
    **task** :guilabel:`Write Mode` for agent runs (default proposal).
-5. Supervisor can apply; a non-supervisor cannot apply agent proposals.
+5. The supervisor can apply the proposals of a standing task; nobody else can.
+   Proposals from a message can be applied by the person who asked only.
 6. Ban the test user; further address is refused without LLM cost.
 
 When a recipe works, freeze it: export customizations if any, screenshot

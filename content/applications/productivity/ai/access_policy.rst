@@ -1,6 +1,6 @@
-==============
+=============
 Access policy
-==============
+=============
 
 The AI **access policy** decides what the access gate may do *in addition to*
 normal Odoo ACLs. It can only **narrow** rights: if the user cannot read a
@@ -36,7 +36,7 @@ An ``ai.access.rule`` targets:
 - :guilabel:`perm_read` / :guilabel:`perm_write` / :guilabel:`perm_create` /
   :guilabel:`perm_delete` each as **Inherit**, **Allow** or **Deny**.
 
-Create and delete are model-level only (ignored on field rules). Setting field
+Create and delete are model-level only: they are hidden when you select a field. Setting field
 values on create still needs write allow on those fields where the policy
 checks them.
 
@@ -80,6 +80,27 @@ exception, noted in the list:
 - lifecycle ``state`` writes;
 - non-writable / complex types that must not be LLM-driven;
 - hard-deny models in relational paths / domains.
+
+.. _ai/policy/preview:
+
+Check who can do what
+=====================
+
+:menuselection:`AI --> Configuration --> Security --> Who can do what?` shows what the current
+configuration allows, without asking the AI and without changing anything. It is for Settings
+administrators.
+
+#. Under :guilabel:`Execution`, choose the mode: :guilabel:`Personal request` (chat),
+   :guilabel:`Message to an agent` or :guilabel:`Autonomous task`. Then select the company, and the
+   requester, agent and channel, or the task.
+#. Under :guilabel:`Business data`, choose the operation and the model and, optionally, a field and
+   the ID of a record.
+#. Read the result: whose account is used and in which company, whether the operation is blocked and
+   why, and who has to approve it.
+
+.. note::
+   The result is a preliminary check. Everything is checked again when the AI really works,
+   including the record rules and the values it wants to write.
 
 .. _ai/policy/cross-model:
 
@@ -224,10 +245,10 @@ Allow support agent to create helpdesk tickets only
 2. Global defaults already deny create.
 3. Rule on ``helpdesk.ticket`` (or ``project.task``) for that group:
 
-   - ``perm_create`` = Allow  
-   - ``perm_read`` = Deny (or Allow only safe fields via field rules)  
-   - ``perm_write`` = Deny  
-   - ``perm_delete`` = Deny  
+   - ``perm_create`` = Allow
+   - ``perm_read`` = Deny (or Allow only safe fields via field rules)
+   - ``perm_write`` = Deny
+   - ``perm_delete`` = Deny
 
 4. Field-level: allow write on the few fields set at create time (name,
    description, partner email, team) if your policy requires write-allow to set

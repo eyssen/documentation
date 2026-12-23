@@ -122,6 +122,10 @@ An attribute has the following webshop-specific options, built into the standard
   list of the attribute then shows the number read from each name in a :guilabel:`Numeric value`
   column. Names that cannot be read as a number (for example `2 x 100`) stay normal checkboxes, below
   the slider. The option is off for every attribute until it is ticked.
+- :guilabel:`Filter shop by variant stock` — a value selected in the shop filters only finds the
+  products that have a variant with that value **in stock**. The option is displayed when the
+  *Website Sale Advanced Stock* app is installed, and is off for every attribute until it is ticked.
+  See :ref:`inventory/warehouses_storage/shop-filter-variant-stock`.
 
 .. screenshot:: inventory-product-attributes-website-options
    :menu: Products ‣ Configuration ‣ Attributes ‣ (an attribute)

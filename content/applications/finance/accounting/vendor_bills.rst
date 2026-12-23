@@ -67,10 +67,13 @@ appropriately completed:
 
 - :guilabel:`Vendor`: Odoo automatically fills in some information based on the information on the
   vendor's contact record as well as previous purchase orders and bills.
-- :guilabel:`Bill Reference`: Add the sales order reference provided by the vendor. This field is
-  used to :ref:`match <accounting/payments/payments-matching>` the products when they are received.
+- :guilabel:`Bill Reference`: Add the invoice number of the vendor, or the sales order reference
+  provided by the vendor. This field is used to :ref:`match <accounting/payments/payments-matching>`
+  the products when they are received.
 - :guilabel:`Auto-Complete`: Select a past bill/purchase order to complete the document
-  automatically. The :guilabel:`Vendor` field should be completed before completing this field.
+  automatically. The :guilabel:`Vendor` field should be completed before completing this field. See
+  the :ref:`note below <accounting/vendor_bills/auto-complete-references>` for its effect on the
+  references.
 - :guilabel:`Bill Date`: Select the document's issuance date.
 - :guilabel:`Accounting Date`: Update the document's accounting registration date if needed.
 - :guilabel:`Payment Reference`: The :guilabel:`Memo` field automatically includes the payment
@@ -89,6 +92,19 @@ appropriately completed:
    :data: Demo company "YourCompany HU"; demo vendor bill PDF.
    :module: account, purchase
    :notes: English UI, light theme, 1920px width to show the side-by-side preview.
+
+.. _accounting/vendor_bills/auto-complete-references:
+
+.. note::
+   When a purchase order is selected in :guilabel:`Auto-Complete`:
+
+   - a :guilabel:`Bill Reference` that is already filled in, such as the vendor's invoice number, is
+     kept as it is;
+   - an empty :guilabel:`Bill Reference` takes the :guilabel:`Vendor Reference` of the purchase
+     order. If more purchase orders are added, their vendor references are appended, as long as the
+     field contains nothing else;
+   - an empty :guilabel:`Payment Reference` takes the :guilabel:`Bill Reference`. A filled one is
+     kept.
 
 In the :guilabel:`Invoice Lines` tab:
 

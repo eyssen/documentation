@@ -56,6 +56,12 @@ The field is only displayed when the company of the order has at least one payme
 not disabled (enabled or in test mode). Without it, the field is hidden, unless a payment method is
 already set on the order.
 
+A payment by wire transfer, on delivery, or in the store stays :guilabel:`Pending` until somebody
+confirms it. If the invoice is paid in another way, for example by registering the payment on the
+invoice, the pending payment transaction is set to :guilabel:`Confirmed` automatically, without
+recording a second payment. If the transaction belongs to a sales order, this only happens once the
+order is fully invoiced and all its invoices are paid.
+
 .. screenshot:: sales-order-extensions-eyssen-sale
    :menu: Sales ‣ Orders ‣ Quotations ‣ (a quotation)
    :shows: A quotation form showing the Contact Person field under Customer, the Default Settlement Start/End fields, the Payment Method field under Payment Terms, and the padlock "Line Data Locked" toggle above the order lines.

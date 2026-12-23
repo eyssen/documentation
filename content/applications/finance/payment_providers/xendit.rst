@@ -7,8 +7,7 @@ several Southeast Asian countries. It allows businesses to accept credit cards a
 local payment methods.
 
 .. note::
-    * Credit card payments are processed through Odoo, while all other payment methods are handled
-      via Xendit's website.
+    * Customers are redirected to Xendit's website for all payment methods, including cards.
     * Xendit supports card payment tokenization, provided the customer has requested Merchant
       Initiated Transaction (MIT) from `Xendit Support <https://www.xendit.co/en/contact/>`_.
 
@@ -38,12 +37,19 @@ Configuration on the Xendit Dashboard
 #. Under :guilabel:`Webhook verification token`, click :guilabel:`View Webhook Verification Token`,
    then confirm your password to display the token. Save it for later.
 #. In the :guilabel:`Webhook URL` section, enter your Odoo database's URL, followed by
-   `/payment/xendit/webhook` (e.g., `https://example.com/payment/xendit/webhook`) in the field
-   :guilabel:`Invoices paid` and click the :guilabel:`Test and save` button next to it.
+   `/payment/xendit/webhook` (e.g., `https://example.com/payment/xendit/webhook`) in **both** the
+   :guilabel:`Payment Status` and the :guilabel:`Payment Token Status` fields. Click the
+   :guilabel:`Test and save` button next to each of them.
 #. To allow recurring payments for credit cards, go to :menuselection:`Configuration: Payment
    Channels` in the left part of the application page. Then, hover your mouse over the
    :guilabel:`Visa, Mastercard, JCB, Amex` channel, click :guilabel:`View Details`, and enable
    :guilabel:`Recurring Payments` by toggling the related switch.
+
+.. important::
+   If only the :guilabel:`Invoices paid` field is filled in, payments and saved cards may not be
+   updated in Odoo. Fill in the two fields above instead. Administrators may receive a one-time
+   reminder, the activity *Update the Xendit webhook configuration*, on the company's contact. Check
+   the two fields and mark the activity as done.
 
 Configuration on Odoo
 =====================

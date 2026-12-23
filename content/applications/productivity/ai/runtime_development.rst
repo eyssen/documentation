@@ -1,6 +1,6 @@
-===================================
+==================================
 Customizing and developing with AI
-===================================
+==================================
 
 An administrator can ask the assistant, in the chat, to make the changes that
 could otherwise be made from the Odoo interface: a new field, a changed view, a

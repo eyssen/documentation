@@ -1,6 +1,6 @@
-==============================
+============================
 Reading vendor bills with AI
-==============================
+============================
 
 The AI reads a supplier invoice (a PDF, a scan, a photo or an e-invoice file) and
 fills a draft vendor bill with it. Odoo, not the AI, then checks the result and

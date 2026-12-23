@@ -11,11 +11,11 @@ written from them, and numbered citations show where each fact comes from.
 Requirements
 ============
 
-- The module AI Knowledge Sources (RAG) must be installed.
+- AI Knowledge Sources (RAG) is installed automatically with the AI app.
 - The PostgreSQL server that Odoo connects to must provide the pgvector
-  extension (``vector``). Installing the module runs ``CREATE EXTENSION IF NOT
-  EXISTS vector``; if the extension is not available on that server, the
-  installation stops with a clear message. Install pgvector on the database
+  extension (``vector``) before you install the AI app. The installation enables
+  it in the database; if the extension is not available on that server, the
+  installation of the AI app stops with a clear message. Install pgvector on the database
   server itself, not on the Odoo server, and make sure the database user is
   allowed to create the extension.
 - With Docker, the extension has to be in the image of the database container

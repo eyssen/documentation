@@ -79,9 +79,13 @@ to the :guilabel:`PEPPOL Electronic Invoicing` section. Then, follow these steps
      country-specific Peppol endpoint identifier is selected in the dropdown list, then enter your
      Peppol endpoint (usually a Company Registry or VAT number).
    - :guilabel:`Email`
-   - :guilabel:`Phone`, including the country code (e.g., `+32` in Belgium)
 
-#. Click :guilabel:`Activate Peppol`. The registration is then pending activation.
+#. Read the conditions displayed in the window. By continuing, you confirm that you are authorized
+   to register the company as a legal representative, and you authorize Odoo to send and receive
+   e-invoices on its behalf.
+#. Click :guilabel:`Activate Peppol`. For some identifiers, a web page opens to verify your
+   identity; follow its instructions to return to Odoo and complete the registration. The
+   registration is then pending activation.
 
    .. seealso::
       `Peppol endpoint - OpenPeppol eDEC Code Lists <https://docs.peppol.eu/edelivery/codelists/>`_
@@ -248,3 +252,61 @@ Refer to the following pages for detailed, country-specific information:
 - :doc:`Romania <electronic_invoicing/romania>`
 - :doc:`Spain <electronic_invoicing/spain>`
 - :doc:`Spain - Basque Country <electronic_invoicing/basque_country>`
+- :ref:`United Arab Emirates <uae/e-invoicing>`
+
+.. _accounting/e-invoicing/greece:
+
+Greece
+------
+
+Invoices are sent to myDATA with the credentials entered in the :guilabel:`Electronic Invoicing -
+myDATA` section of :menuselection:`Accounting --> Configuration --> Settings`. Sending customer
+invoices also requires the :guilabel:`YPAHES Provider API Token`, entered in the same section. If
+the field is missing, install the :guilabel:`Greece - myDATA E-invoicing through e-invoo (direct
+API)` module.
+
+.. _accounting/e-invoicing/poland:
+
+Poland
+------
+
+Invoices are exchanged with the national system, KSeF. To connect the company, go to
+:menuselection:`Accounting --> Configuration --> Settings`, enable :guilabel:`Allow KSeF
+integration`, and select the :guilabel:`KSeF Certificate`. Invoices are then sent with the
+:guilabel:`by KSeF (e-Faktura)` option of the :guilabel:`Send` window.
+
+**Vendor bills** are downloaded from KSeF in batches. After the first download, older bills are
+retrieved automatically, week by week, back to January 31, 2026. The :guilabel:`KSeF batch download`
+setting shows how far back the bills have been requested; you normally do not need to change it.
+KSeF prepares each batch in the background, so the bills do not appear immediately, and a new manual
+request is possible only after 15 minutes.
+
+**When KSeF is unavailable**, the invoices that you send are issued automatically in the *Offline24*
+mode, if a :guilabel:`KSeF Offline Certificate` is selected in the settings. It is a separate
+certificate, which is only used to sign the offline invoices. Then:
+
+- The invoice is issued with two QR codes on its PDF, and its status is :guilabel:`Offline
+  (Pending)`. It is sent automatically once KSeF is available again.
+- The :guilabel:`Offline24 Submission Deadline` in the :guilabel:`PL Extra` tab shows by when KSeF
+  must receive the invoice. If the status is :guilabel:`Offline (Failed)`, Odoo tries again
+  automatically, usually after one hour. Check the error and correct its cause before the deadline.
+- The invoice can no longer be reset to draft or cancelled. To correct it, create a credit note,
+  which can be sent once KSeF has accepted the original invoice.
+
+.. _accounting/e-invoicing/slovakia:
+
+Slovakia
+--------
+
+Slovak companies need the :guilabel:`Slovak - E-Invoicing (Peppol)` module, which is installed
+automatically with the Slovak accounting package, to register on Peppol. The company is identified
+by its :guilabel:`DIČ`, and the :ref:`registration <accounting/e-invoicing/peppol-registration>` has
+additional steps, listed in the registration window:
+
+#. On the `Slovak government portal <https://vpds.financnasprava.sk>`_, register the company and
+   designate Odoo as its service provider.
+#. The portal sends a verification token by email. Enter it in the registration window.
+#. Click :guilabel:`Activate Peppol`.
+
+For invoices exchanged through Peppol with another Slovak company, the :guilabel:`Tax Data Document`
+is attached to the invoice automatically, usually within a day.

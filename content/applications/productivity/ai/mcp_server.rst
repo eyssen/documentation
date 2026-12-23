@@ -16,8 +16,8 @@ person already uses.
 Enable the server
 =================
 
-1. Install the modules AI MCP Gateway (and, for portal users, AI MCP Gateway -
-   Portal).
+1. AI MCP Gateway is installed automatically with the AI app (and AI MCP Gateway -
+   Portal when the customer portal is installed). This does not turn the server on.
 2. Open :menuselection:`AI --> Configuration --> Settings`, find the block
    :guilabel:`MCP server` and turn it on. The setting is off by default.
 3. Copy the address from :guilabel:`MCP server URL`. It is your Odoo address
@@ -81,6 +81,12 @@ or running automations, changing views, fields or models, generating images and
 the website builder tools. A token with only read access sees only the read
 tools. Every tool call runs as the user, through the same access rules, policy
 checks and audit as the assistant in Odoo.
+
+With **AI Memory for MCP** installed, an app can also read the shared work history
+of project tasks and add short reports to it. These are separate permissions that
+the app has to ask for and that you allow on the consent page; connections with an
+API key never have them. In the list of connected apps they are shown as *Work
+memory read* or *Work memory read and append*. See :ref:`ai/task-memory/mcp`.
 
 Changes made by AI apps
 =======================

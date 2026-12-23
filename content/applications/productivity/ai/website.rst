@@ -2,16 +2,19 @@
 Website AI
 ==========
 
-The module **AI Website Builder** (``ai_website``) adds AI to the eYssen website builder. It creates
-new pages from a short brief, edits the pages and the footer you already have, styles blocks with
-the editor's own options, writes SEO texts and translations, and keeps a history in which every AI
-change can be undone. The module **AI Website Import** (``ai_website_import``) copies an existing
-website from its address. Everything is for website designers.
+**AI Website Builder** adds AI to the eYssen website builder. It creates new pages from a short
+brief, edits the pages, the header and the footer you already have, styles blocks with the
+editor's own options, writes SEO texts and translations, and keeps a history in which every AI
+change can be undone. **AI Website Import** copies an existing website from its address. Both are
+installed automatically when the **AI** and **Website** apps are installed. Everything is for
+website designers.
 
 .. important::
-   The AI never writes HTML or scripts. It only chooses your website's own building blocks and
-   gives the texts, links, pictures and options to put in them; the server builds the markup and
-   checks every change again before it is saved.
+   The AI chooses your website's own building blocks and gives the texts, links, pictures and
+   options to put in them; the server builds the markup and checks every change again before it is
+   saved. HTML and scripts are possible only with the :guilabel:`Website code` capability, which
+   is off by default, and only after a person has reviewed the code (see
+   :ref:`ai/website/embed-code`).
 
 What you can do
 ===============
@@ -20,8 +23,9 @@ What you can do
 - **Edit existing pages and the footer**: change texts, links and pictures, remove, move or
   duplicate blocks and items, add blocks and set block options such as colours and spacing (see
   :doc:`website/edit_pages`).
-- **Use AI inside the website editor**: select a block, ask, then accept or reject the proposal
-  (see :doc:`website/editor`).
+- **Use AI inside the website editor**: select a block or one element, ask, then accept or reject
+  the proposal. The header, shared popups and shop, blog and event contents can be edited there
+  too (see :doc:`website/editor`).
 - **Undo any AI change** in one click, also days later (see :doc:`website/history`).
 - **Improve SEO**: titles, descriptions, keywords and the sharing picture, an SEO audit, structured
   data and ``/llms.txt`` (see :doc:`website/seo`).
@@ -85,7 +89,9 @@ Who can use it
 - The brand kits and the SEO audit need the website designer access right. The page generator and
   the SEO and translation buttons also need the :guilabel:`Ask (Q&A)` capability.
 - Changes made by the AI panel and by the AI in the website editor, and undoing them, need the
-  website designer right and the :guilabel:`Customize UI & schema` capability.
+  website designer right and the :guilabel:`Customize UI & schema` capability. The :guilabel:`Edit
+  existing website content` capability is enough to edit the content of existing pages (see
+  :ref:`ai/website/content-only`).
 - Importing a website needs the website designer right and the Settings administrator right.
 - Public visitors, portal users and the live chat agent never see these tools.
 - If an AI access rule denies the website models, the builder is blocked as well (see

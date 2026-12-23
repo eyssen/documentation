@@ -1,0 +1,119 @@
+# Inventory: what the stock is worth: costing methods, accounts, landed costs, valuation by lots, reports on value and age.
+base: inventory_valuation
+app: stock.menu_stock_root
+modules: [contacts, sale_management, sale_stock, purchase_stock, eyssen_accountant, stock_account, stock_landed_costs, eyssen_stock_accountant, account_dynamic_reports]
+
+steps:
+  - settings: {group_stock_production_lot: true, group_stock_accounting_automatic: true}
+  - write: {key: chair_template, values: {is_storable: true}}
+  - write: {key: lamp_template, values: {is_storable: true}}
+  - record: {key: furn, model: product.category, values: {name: {en: Furniture, hu: Bútor, es: Mobiliario, ro: Mobilier}, property_cost_method: standard}}
+  - record: {key: wood, model: product.category, values: {name: {en: "Wooden furniture", hu: "Fa bútorok", es: "Mobiliario de madera", ro: "Mobilier din lemn"}, property_cost_method: fifo}}
+  - record: {key: avco, model: product.category, values: {name: {en: "Storage furniture", hu: Tárolóbútorok, es: "Muebles de almacenaje", ro: "Mobilier de depozitare"}, property_cost_method: average}}
+  - shot: {id: inventory-valuation-config-costing-method, record: wood, open: &cats product.product_category_action_form, mark: "%property_cost_method"}
+  - shot: {id: inventory-valuation-config-automatic-accounting, open: &acset account.action_account_config, app: &acc account.menu_finance, mark: "#eyssen_stock_automatic_valuation"}
+  - shot: {id: inventory-valuation-config-anglo-saxon, open: *acset, app: *acc, do: [{fill: [".o_searchview_input", "Anglo"]}], mark: "#anglo_saxon, .o_setting_box:has(%anglo_saxon_accounting)", crop: .o_action_manager}
+  - record: {key: a_val, model: account.account, values: {account_type: asset_current, code: {en: "140110", hu: "261900", es: "310900", ro: "371900"}, name: {en: "Stock valuation", hu: Készletérték, es: "Valoración de existencias", ro: "Valoarea stocului"}}}
+  - record: {key: a_in, model: account.account, values: {account_type: asset_current, code: {en: "140120", hu: "228900", es: "400990", ro: "408900"}, name: {en: "Stock interim (received)", hu: "Átvett készlet elszámolása", es: "Existencias recibidas pendientes de factura", ro: "Stoc primit nefacturat"}, reconcile: true}}
+  - record: {key: a_out, model: account.account, values: {account_type: asset_current, code: {en: "140130", hu: "228910", es: "430990", ro: "418900"}, name: {en: "Stock interim (delivered)", hu: "Kiszállított készlet elszámolása", es: "Existencias entregadas pendientes de factura", ro: "Stoc livrat nefacturat"}, reconcile: true}}
+  - record: {key: a_exp, model: account.account, values: {account_type: expense_direct_cost, code: {en: "500990", hu: "814900", es: "600990", ro: "607900"}, name: {en: "Cost of goods sold", hu: "Eladott áruk költsége", es: "Coste de las mercancías vendidas", ro: "Costul mărfurilor vândute"}}}
+  - find: {key: sj, model: account.journal, domain: [[type, "=", general]]}
+  - write: {key: wood, values: &real {property_valuation: real_time, property_stock_valuation_account_id: "@a_val", property_stock_account_input_categ_id: "@a_in", property_stock_account_output_categ_id: "@a_out", property_account_expense_categ_id: "@a_exp", property_stock_journal: "@sj"}}
+  - write: {key: avco, values: *real}
+  - shot: {id: inventory-valuation-config-category-automated, record: wood, open: *cats, mark: ["%property_valuation", ".o_inner_group:has(%property_stock_valuation_account_id)"], crop: form}
+  - shot: {id: inventory-valuation-config-expense-account-link, record: wood, open: *cats, do: [{hover: "%property_account_expense_categ_id"}, {click: "%property_account_expense_categ_id input"}, {key: Escape}], mark: "%property_account_expense_categ_id", crop: form}
+  - write: {key: furn, values: {property_account_expense_categ_id: "@a_val"}}
+  - shot: {id: inventory-valuation-config-expense-account-manual, record: furn, open: *cats, mark: "%property_account_expense_categ_id", crop: form}
+  - shot: {id: inventory-valuation-config-account-type, record: a_in, open: account.action_account_form, app: *acc, mark: "%account_type", crop: form}
+  - record: {key: conti, model: product.category, values: {name: {en: Accessories, hu: Kiegészítők, es: Accesorios, ro: Accesorii}, property_cost_method: average}}
+  - write: {key: conti, values: {<<: *real, property_stock_account_output_categ_id: "@a_in"}}
+  - shot: {id: inventory-valuation-config-continental-accounts, record: conti, open: *cats, mark: "%property_stock_account_input_categ_id, %property_stock_account_output_categ_id", crop: form}
+
+  # --- Receipts and deliveries ----------------------------------------------------------------------
+  - record: {key: table, model: product.product, values: {name: {en: "Dining table", hu: Étkezőasztal, es: "Mesa de comedor", ro: "Masă de dining"}, type: consu, is_storable: true, categ_id: "@wood", list_price: {round: 420}, standard_price: {round: 210}, default_code: TABLE-01, weight: 32}}
+  - record: {key: bench, model: product.product, values: {name: {en: "Garden bench", hu: "Kerti pad", es: "Banco de jardín", ro: "Bancă de grădină"}, type: consu, is_storable: true, categ_id: "@furn", list_price: {round: 180}, standard_price: {round: 95}, default_code: BENCH-01, weight: 18}}
+  - record: {key: cabinet, model: product.product, values: {name: {en: "Filing cabinet", hu: "Irattartó szekrény", es: Archivador, ro: "Fișet metalic"}, type: consu, is_storable: true, categ_id: "@avco", list_price: {round: 260}, standard_price: {round: 140}, default_code: CAB-01, weight: 27}}
+  - purchase: {key: p0, partner: timber, at: -340, lines: [[table, 4, 190], [bench, 20, 95], [cabinet, 10, 130]], then: button_confirm, receive: -330}
+  - purchase: {key: p1, partner: timber, at: -170, lines: [[bench, 12, 95], [cabinet, 15, 150]], then: button_confirm, receive: -160}
+  - order: {key: s0, partner: school, at: -120, lines: [[bench, 14], [cabinet, 8]], then: action_confirm}
+  - deliver: {order: s0, at: -110}
+  - purchase: {key: p2, partner: timber, at: -20, lines: [[table, 10, 210]], then: button_confirm}
+  - shot: {id: inventory-using-valuation-purchase-order, record: p2, app: purchase.menu_purchase_root, mark: "%order_line tr.o_data_row"}
+  - find: {key: rin, field: [p2, picking_ids]}
+  - deliver: {record: rin, at: -12}
+  - order: {key: s1, partner: restaurant, at: -9, lines: [[table, 5], [bench, 2]], then: action_confirm}
+  - deliver: {order: s1, at: -8}
+  - layers: {}
+  - shot: {id: inventory-using-valuation-smart-button, debug: true, record: rin, open: stock.action_picking_tree_incoming, mark: "button[name=action_view_stock_valuation_layers]", crop: form}
+  - shot: {id: inventory-using-valuation-delivery, debug: true, record: s1_out, open: stock.action_picking_tree_outgoing, do: [{click: "button[name=action_view_stock_valuation_layers]"}, {wait: .o_list_view}], mark: "td[name=quantity], td[name=value]", crop: list}
+  - shot: {id: inventory-using-valuation-report, open: &val stock_account.stock_valuation_layer_action, view: list, context: {}}
+  - shot: {id: inventory-using-valuation-manual-plus, open: *val, view: list, context: {group_by: [product_id]}, do: [{click: "tr.o_group_header:has-text('@cabinet.name')"}], mark: "tr.o_group_header:has-text('@cabinet.name') button[name=action_revaluation]", crop: list}
+  - shot:
+      id: inventory-using-valuation-revaluation-form
+      open: *val
+      view: list
+      context: {group_by: [product_id]}
+      do: [{click: "tr.o_group_header:has-text('@cabinet.name')"}, {click: "tr.o_group_header:has-text('@cabinet.name') button[name=action_revaluation]"}, {wait: ".modal %added_value"}, {fill: [".modal %added_value input", "17"]}, {fill: [".modal %reason input", {en: Inflation, hu: Infláció, es: Inflación, ro: Inflație}]}, {key: Tab}]
+      mark: [".modal %added_value", ".modal %reason"]
+      crop: modal
+  - find: {key: je, model: account.move, domain: [[stock_move_id.picking_id, "=", "@rin"]]}
+  - shot: {id: inventory-using-valuation-journal-entry-list, open: &entries account.action_move_journal_line, app: *acc, view: list, context: {}, mark: "tr.o_data_row:has-text('@rin.name')"}
+  - shot: {id: inventory-using-valuation-journal-items, record: je, open: *entries, app: *acc, mark: "%line_ids tr.o_data_row:nth-child(1), %line_ids tr.o_data_row:nth-child(2)", crop: form}
+  - shot: {id: inventory-valuation-config-balance-sheet, path: /odoo/action-account_dynamic_reports.action_balance_sheet, ready: .o_dynamic_report_table, mark: "tr:has-text('@a_val.name'), tr:has-text('@a_in.name'), tr:has-text('@a_out.name')", crop: .o_action_manager}
+  - shot: {id: inventory-valuation-config-stock-journal-items, path: /odoo/action-account_dynamic_reports.action_general_ledger, ready: .o_dynamic_report_table, do: [{click: "tr:has-text('@a_val.name') .o_dynamic_report_caret, tr:has-text('@a_val.name') td"}], mark: "tr:has-text('@a_val.name')", crop: .o_action_manager}
+
+  # --- Landed costs -----------------------------------------------------------------------------------
+  - shot: {id: inventory-landed-costs-enable, open: stock.action_stock_config_settings, setting: "%module_stock_landed_costs"}
+  - record: {key: freight, model: product.product, values: {name: {en: "International freight", hu: "Nemzetközi fuvar", es: "Transporte internacional", ro: "Transport internațional"}, type: service, landed_cost_ok: true, split_method_landed_cost: by_weight, sale_ok: false, list_price: 0, standard_price: 0, categ_id: "@avco"}}
+  - find: {key: freightt, field: [freight, product_tmpl_id]}
+  - shot: {id: inventory-landed-costs-product, record: freightt, open: stock.product_template_action_product, tab: purchase, mark: "%landed_cost_ok, %split_method_landed_cost", crop: form}
+  - write: {key: p2, values: {}, then: [action_create_invoice]}
+  - find: {key: bill, field: [p2, invoice_ids]}
+  - write: {key: bill, values: {invoice_date: "2026-03-05", ref: F-2026-118, invoice_line_ids: [{product_id: "@freight", quantity: 1, price_unit: {round: 160}, is_landed_costs_line: true}]}}
+  - shot: {id: inventory-landed-costs-bill-lines, record: bill, open: &bills account.action_move_in_invoice_type, app: *acc, do: [{click: "%invoice_line_ids .o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=is_landed_costs_line])"}, {key: Escape}], mark: "th[data-name=is_landed_costs_line], td[name=is_landed_costs_line]", crop: form}
+  - write: {key: bill, values: {}, then: [action_post]}
+  - shot: {id: inventory-landed-costs-create-button, record: bill, open: *bills, app: *acc, mark: "button[name=button_create_landed_costs]", crop: form}
+  - write: {key: bill, values: {}, then: [button_create_landed_costs]}
+  - find: {key: lc, model: stock.landed.cost, domain: []}
+  - write: {key: lc, values: {date: "2026-03-06", picking_ids: ["@rin"]}, then: [compute_landed_cost]}
+  - shot: {id: inventory-landed-costs-form, record: lc, open: stock_landed_costs.action_stock_landed_cost, mark: "%picking_ids", crop: form}
+  - write: {key: lc, values: {}, then: [button_validate]}
+  - find: {key: lcm, field: [lc, account_move_id]}
+  - shot: {id: inventory-landed-costs-journal-entry, record: lcm, open: *entries, app: *acc, mark: "%line_ids tbody", crop: form}
+
+  # --- Reports on value and age ---------------------------------------------------------------------
+  - layers: {at: -4, landed: true}
+  - shot: {id: inventory-aging-valuation-list, open: *val, view: list, context: {}, do: [{click: ".o_optional_columns_dropdown button"}, {wait: .o-dropdown--menu}], mark: ".o_optional_columns_dropdown button, .o-dropdown--menu"}
+  - shot: &one {id: inventory-aging-standard-price-layers, open: *val, view: list, context: {}, domain: [[product_id, "=", "@bench"]], do: [{click: ".o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=unit_cost])"}, {key: Escape}], mark: "th[data-name=unit_cost], td[name=unit_cost]", crop: list}
+  - shot: {id: inventory-aging-remaining-quantity, open: *val, view: list, context: {}, domain: [[product_id, "=", "@table"], [stock_landed_cost_id, "=", false]], do: [{click: ".o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=remaining_qty])"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=remaining_value])"}, {key: Escape}], mark: "th[data-name=remaining_qty], td[name=remaining_qty], th[data-name=remaining_value], td[name=remaining_value]", crop: list}
+  - shot: {id: inventory-aging-pivot, open: *val, view: pivot, context: {pivot_row_groupby: [product_id], pivot_column_groupby: ["create_date:month"], pivot_measures: [quantity, value]}}
+  - snapshot: {key: sn1, at: -30}
+  - snapshot: {key: sn2, at: 0}
+  - shot: {id: inventory-aging-valuation-cockpit, open: eyssen_stock_accountant.action_stock_valuation_cockpit, ready: .o_cockpit_kpis, mark: [.o_cockpit_date, .o_cockpit_kpis]}
+  - shot: {id: inventory-aging-valuation-at-date-wizard, open: eyssen_stock_accountant.action_stock_valuation_at_date_wizard, ready: ".modal button[name=action_generate]", do: [{fill: [".modal %date input", {en: "02/28/2026 23:59:59", hu: "2026-02-28 23:59:59", es: "28/02/2026 23:59:59", ro: "28.02.2026 23:59:59"}]}, {key: Tab}], mark: ".modal button[name=action_generate], .modal button[name=action_export_xlsx], .modal button[name=action_save_snapshot]", crop: modal}
+  - negative: {product: lamp, quantity: -3, value: {round: -60}, at: -5}
+  - shot: {id: inventory-aging-valuation-at-date-lines, open: eyssen_stock_accountant.action_stock_valuation_at_date_wizard, ready: ".modal button[name=action_generate]", do: [{click: ".modal button[name=action_generate]"}, {wait: .o_list_view}], mark: "th[data-name=anomaly_type], td[name=anomaly_type]", crop: list}
+  - record: {key: cmp, model: stock.valuation.snapshot.compare, values: {snapshot_a_id: "@sn1", snapshot_b_id: "@sn2"}}
+  - shot: {id: inventory-aging-snapshot-compare, open: eyssen_stock_accountant.action_stock_valuation_snapshot_compare, ready: ".modal %snapshot_a_id", do: [{click: ".modal %snapshot_a_id input"}, {click: ".o-autocomplete--dropdown-item:nth-child(2)"}, {click: ".modal %snapshot_b_id input"}, {click: ".o-autocomplete--dropdown-item:nth-child(1)"}, {click: ".modal button[name=action_compare]"}, {wait: "td[name=value_delta]"}], mark: "th[data-name=value_delta], td[name=value_delta]", crop: .o_action_manager}
+  - write: {key: furn, values: {property_cost_method: fifo}}
+  - layers: {at: 0, landed: true}
+  - shot: {id: inventory-aging-fifo-revaluation-layers, open: *val, view: list, context: {}, domain: [[product_id, "=", "@bench"]], do: [{click: ".o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=description])"}, {key: Escape}], mark: "tr.o_data_row:nth-child(1), tr.o_data_row:nth-child(2)", crop: list}
+
+  # --- Valuation by lots -----------------------------------------------------------------------------
+  - record: {key: oak, model: product.product, values: {name: {en: "Oak board", hu: "Tölgyfa deszka", es: "Tablón de roble", ro: "Scândură de stejar"}, type: consu, is_storable: true, tracking: lot, lot_valuated: true, categ_id: "@avco", list_price: {round: 40}, standard_price: 0, default_code: OAK-01}}
+  - find: {key: oakt, field: [oak, product_tmpl_id]}
+  - shot: {id: inventory-valuation-by-lots-product-form, record: oakt, open: &products stock.product_template_action_product, mark: "%lot_valuated", crop: form}
+  - record: {key: lot1, model: stock.lot, values: {name: LOT1, product_id: "@oak"}}
+  - record: {key: lot2, model: stock.lot, values: {name: LOT2, product_id: "@oak"}}
+  - record: {key: lot3, model: stock.lot, values: {name: LOT3, product_id: "@oak"}}
+  - lots: {partner: timber, at: -7, product: oak, lots: [[lot1, 1, 10], [lot2, 1, 20]]}
+  - shot: {id: inventory-valuation-by-lots-average-cost, record: oakt, open: *products, mark: "%standard_price", crop: form}
+  - stock: {at: -5, name: {en: "Quantity Counted", hu: "Megszámolt mennyiség", es: "Cantidad contada", ro: "Cantitate numărată"}, lines: [[oak, 1, null, lot3]]}
+  - layers: {at: -5, landed: true}
+  - shot: {id: inventory-valuation-by-lots-new-lot, open: *val, view: list, context: {}, domain: [[lot_id, "=", "@lot3"]], do: &lotcol [{click: ".o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=lot_id])"}, {key: Escape}], mark: "th[data-name=value], td[name=value]", crop: list}
+  - stock: {at: -3, name: {en: "Quantity Counted", hu: "Megszámolt mennyiség", es: "Cantidad contada", ro: "Cantitate numărată"}, lines: [[oak, 2, null, lot1]]}
+  - layers: {at: -3, landed: true}
+  - shot: {id: inventory-valuation-by-lots-existing-lot, open: *val, view: list, context: {}, domain: [[lot_id, "=", "@lot1"]], do: *lotcol, mark: "tbody tr.o_data_row", crop: list}
+  - shot: {id: inventory-valuation-by-lots-lot-form, record: lot1, open: &lots stock.action_production_lot_form, mark: ["%standard_price", "button[name=action_view_stock_valuation_layers]"], crop: form}
+  - shot: {id: inventory-valuation-by-lots-report-grouped, open: *val, view: list, domain: [[product_id, "=", "@oak"]], context: {group_by: [lot_id]}, mark: ["tr.o_group_header"], crop: list}
+  - shot: {id: inventory-valuation-by-lots-smart-button, record: lot1, open: *lots, do: [{click: "button[name=action_view_stock_valuation_layers]"}, {wait: .o_list_view}], crop: list}

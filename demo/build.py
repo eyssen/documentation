@@ -34,6 +34,7 @@ sys.path[:0] = [OWL, str(HERE / 'lib')]
 
 # Several stories run at the same time: queries of one process only, or the shared memory of the computer runs out.
 os.environ.setdefault('PGOPTIONS', '-c max_parallel_workers_per_gather=0 -c max_parallel_maintenance_workers=0')
+os.environ['GAM_SECRET_KEY'] = base64.urlsafe_b64encode(os.urandom(32)).decode()  # thrown away with the test database
 
 import markupsafe  # noqa: E402
 import openpyxl  # noqa: E402

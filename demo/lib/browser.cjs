@@ -70,7 +70,7 @@ const boxes = (selectors) => page.evaluate((list) => list.map((name) => {
     const parts = (e) => e.matches(".o_field_widget") ? [e, ...e.querySelectorAll(".o_list_renderer")] : [e]; // the head of a list sticks out of its field
     // "tr:has-text('Desk') button, .x": the texts are looked at one by one, the browser itself knows only the rest
     const find = (css) => css.split(/:has-text\('(.*?)'\)/s).reduce((roots, part, i, all) => i % 2 ? roots.filter((e) => e.textContent.includes(part))
-        : i && !part.trim() ? roots : roots.flatMap((e) => [...e.querySelectorAll(i ? ":scope" + part : part)]), [frame ? frame.contentDocument : document]);
+        : i && !part.trim() ? roots : roots.flatMap((e) => [...e.querySelectorAll(i ? ":scope" + part : part)]), frame ? [frame.contentDocument] : [document, ...[...document.querySelectorAll(".o-livechat-root")].map((e) => e.shadowRoot).filter(Boolean)]);
     let found = (list_.includes(":has-text(") ? list_.split(/,\s*(?![^(]*\))/) : [list_]).flatMap(find).flatMap(parts).map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height);
     if (one) found = one === "first" ? found.slice(0, 1) : found.slice(-1);
     if (!found.length) throw new Error("nothing visible for " + name);
@@ -83,6 +83,7 @@ let member;
 const guests = {};
 async function shot(s) {
     member = member || page;
+    if (s.guest === "new") { delete guests[true]; s.guest = true; } // another visitor who has not been on the site yet
     if (s.guest && !guests[s.guest]) { // true: a visitor who is not signed in, a login: a customer with portal access
         const other = await browser.newContext(options);
         other.on("console", (m) => m.type() === "error" && trouble.push(m.text()));

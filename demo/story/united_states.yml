@@ -1,0 +1,9 @@
+# United States: the generic chart of accounts.
+base: united_states
+country: en
+app: account.menu_finance
+modules: [contacts, eyssen_accountant, l10n_us]
+
+steps:
+  - shot: {id: finance-fl-united-states-us-l10n-generic-chart-template, open: account.action_account_config, setting: "%chart_template", mark: "%chart_template"}
+  - shot: {id: finance-fl-united-states-us-l10n-coa-account-types, open: account.action_account_form, view: list, context: {group_by: [account_type]}, mark: "tr.o_group_header:nth-child(1)"}

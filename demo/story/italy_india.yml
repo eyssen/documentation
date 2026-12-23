@@ -1,0 +1,74 @@
+# The pages about Italy and India: companies of these countries, the same in every language.
+base: italy_india
+app: &acc account.menu_finance
+modules: [contacts, purchase, eyssen_accountant, account_dynamic_reports, l10n_it, l10n_it_edi, l10n_in, l10n_in_edi, l10n_in_edi_ewaybill, l10n_in_ewaybill_stock, l10n_in_gstin_status, l10n_in_withholding]
+
+steps:
+  # --- Italy ---------------------------------------------------------------------------------------
+  - land: {key: co_it, name: "eYssen Italia S.r.l.", country: it, values: {street: "Via Esempio 14", city: Milano, zip: "20121", vat: "IT01234560157", l10n_it_codice_fiscale: "01234560157", l10n_it_tax_system: RF01}}
+  - shot: {id: finance-fl-italy-company, record: company, open: base.action_res_company_form, app: base.menu_administration, mark: ["%l10n_it_codice_fiscale", "%l10n_it_tax_system"]}
+  - find: {key: tex, model: account.tax, domain: [[company_id, "=", "@company"], [type_tax_use, "=", sale], [amount, "=", 0], [l10n_it_exempt_reason, "!=", false]]}
+  - shot: {id: finance-fl-italy-tax-exemption, record: tex, open: account.action_tax_form, tab: advanced_options, mark: "%l10n_it_exempt_reason", crop: form}
+  - shot: {id: finance-fl-italy-edi, open: &config account.action_account_config, ready: "#italian_edi", crop: ["#italian_edi"], mark: "%l10n_it_edi_demo_mode"}
+  - settings: {l10n_it_edi_register: true}
+  - record: {key: pit, model: res.partner, values: {name: "Uffici Esempio S.p.A.", is_company: true, country_id: "@xml:base.it", street: "Via Campione 22", city: Torino, zip: "10121", vat: "IT00743110157", l10n_it_codice_fiscale: "00743110157", l10n_it_pa_index: "0000000", email: "ufficio@uffici-esempio.example"}}
+  - move: {key: it1, partner: pit, at: 0, raw: true, lines: [[desk, 2, 480], [chair, 6, 145]], post: true}
+  - shot: {id: finance-fl-italy-edi-menu, record: it1, open: &inv account.action_move_out_invoice, mark: "button[name=action_invoice_sent]"}
+  - shot: {id: finance-fl-italy-edi-send-and-print, record: it1, open: *inv, do: [{click: "button[name=action_invoice_sent]"}, {wait: ".modal %extra_edi_checkboxes"}], mark: ".modal %extra_edi_checkboxes", crop: modal}
+  - record: {key: xml, model: ir.attachment, sudo: true, values: {name: IT01234560157_00001.xml, res_model: account.move, res_id: "@it1", mimetype: application/xml, raw: "<FatturaElettronica/>"}}
+  - shot: {id: finance-fl-italy-edi-attachments, record: it1, open: *inv, do: [{click: ".o-mail-Chatter-attachFiles, button[aria-label='Attach files']"}, {pause: 600}], mark: "last: .o-mail-AttachmentCard:has-text('IT01234560157_00001.xml')"}
+  - write: {key: it1, sudo: true, values: {l10n_it_edi_state: processing, l10n_it_edi_transaction: "demo-0001"}}
+  - shot: {id: finance-fl-italy-edi-processing, record: it1, open: *inv, debug: true, mark: ["button[name=action_check_l10n_it_edi]", "%l10n_it_edi_state"]}
+  - move: {key: it2, partner: pit, at: 0, raw: true, lines: [[lamp, 4, 60]], post: true}
+  - write: {key: it2, sudo: true, values: {l10n_it_edi_state: rejected, l10n_it_edi_header: "00305 - 1.4.1.1.2 <IdCodice> non valido"}}
+  - shot: {id: finance-fl-italy-edi-rejected, record: it2, open: *inv, debug: true, mark: ["%l10n_it_edi_header", "%l10n_it_edi_state"]}
+
+  - shot: {id: finance-fl-italy-grids, path: /odoo/action-account_dynamic_reports.action_tax_report, ready: ".o_action_manager table"}
+
+  # --- India ---------------------------------------------------------------------------------------
+  - land: {key: co_in, name: "eYssen India Pvt. Ltd.", country: in, values: {street: "14 Example Road", city: Ahmedabad, zip: "380001", state_id: "@xml:base.state_in_gj", vat: "24AAGCC7144L6ZE", phone: "+91 79 0000 0000"}}
+  - shot: {id: finance-fl-india-modules, open: base.open_module_tree, context: {}, app: base.menu_management, domain: [["name", "in", {raw: [l10n_in, l10n_in_edi, l10n_in_edi_ewaybill, l10n_in_ewaybill_stock, l10n_in_gstin_status, l10n_in_withholding]}]]}
+  - write: {key: company, sudo: true, values: {l10n_in_edi_username: demo-user, l10n_in_edi_password: demo, l10n_in_edi_ewaybill_username: demo-user, l10n_in_edi_ewaybill_password: demo}}
+  - shot: {id: finance-fl-india-e-invoice-setup, open: *config, setting: "%l10n_in_edi_username", mark: "%l10n_in_edi_username, %l10n_in_edi_password"}
+  - shot: {id: finance-fl-india-e-waybill-configuration, open: *config, setting: "%l10n_in_edi_ewaybill_username", mark: "%l10n_in_edi_ewaybill_username, %l10n_in_edi_ewaybill_password"}
+  - record: {key: pin, model: res.partner, values: {name: "Sample Offices Pvt. Ltd.", is_company: true, country_id: "@xml:base.in", state_id: "@xml:base.state_in_mh", street: "22 Specimen Marg", city: Mumbai, zip: "400001", vat: "27AAACE1234F1ZX", l10n_in_gst_treatment: regular, l10n_in_gstin_verified_status: true, l10n_in_gstin_verified_date: {day: 0}}}
+  - write: {key: desk, values: {l10n_in_hsn_code: "940330"}}
+  - find: {key: eform, model: account.edi.format, domain: [[code, "=", in_einvoice_1_03]]}
+  - find: {key: wform, model: account.edi.format, domain: [[code, "=", in_ewaybill_1_03]]}
+  - write: {key: sale, values: {edi_format_ids: {raw: [[6, 0, ["@eform"]]]}}}
+  - move: {key: in1, partner: pin, at: 0, raw: true, lines: [[desk, 4, 18000]]}
+  - write: {key: in1, values: {}, then: [action_post]}
+  - shot: {id: finance-fl-india-gstin-status-invoice, record: in1, open: *inv, mark: "%l10n_in_gstin_verified_date, button[name=l10n_in_verify_partner_gstin_status]"}
+  - shot: {id: finance-fl-india-e-invoice-process, record: in1, open: *inv, mark: "first: .alert-info:has(%edi_web_services_to_process)"}
+  - record: {key: irn, model: ir.attachment, sudo: true, values: {name: irn.json, mimetype: application/json, raw: "{\"AckNo\": 152610000000001, \"AckDt\": \"2026-03-10 10:04:00\", \"Irn\": \"0000000000000000000000000000000000000000000000000000000000000001\", \"SignedQRCode\": \"https://eyssen.example/irn/demo\"}"}}
+  - find: {key: doc1, model: account.edi.document, domain: [[move_id, "=", "@in1"], [edi_format_id, "=", "@eform"]]}
+  - write: {key: doc1, sudo: true, values: {state: sent, attachment_id: "@irn"}}
+  - paper: {id: finance-fl-india-invoice-report, report: account.account_invoices, record: in1, pages: [1]}
+  - write: {key: in1, sudo: true, values: {l10n_in_edi_cancel_reason: "2", l10n_in_edi_cancel_remarks: "Wrong quantity"}}
+  - shot: {id: finance-fl-india-e-invoice-cancellation, record: in1, open: *inv, tab: other_info, mark: "%l10n_in_edi_cancel_reason, %l10n_in_edi_cancel_remarks", crop: form}
+  - write: {key: sale, values: {edi_format_ids: {raw: [[6, 0, []]]}}}
+  - find: {key: wtype, model: l10n.in.ewaybill.type, domain: [[code, "=", INV]]}
+  - move: {key: in2, partner: pin, at: 0, raw: true, lines: [[desk, 6, 18000]], values: {l10n_in_type_id: "@wtype", l10n_in_mode: "1", l10n_in_vehicle_no: GJ01AB0001, l10n_in_vehicle_type: R, l10n_in_distance: 530}, post: true}
+  - shot: {id: finance-fl-india-e-waybill-send-button, record: in2, open: *inv, mark: "button[name=l10n_in_edi_ewaybill_send]"}
+  - write: {key: sale, values: {edi_format_ids: {raw: [[6, 0, ["@wform"]]]}}}
+  - write: {key: in2, values: {}, then: [l10n_in_edi_ewaybill_send]}
+  - shot: {id: finance-fl-india-e-waybill-process, record: in2, open: *inv, mark: "first: .alert-info:has(%edi_web_services_to_process)"}
+  - record: {key: ewb, model: ir.attachment, sudo: true, values: {name: ewaybill.json, mimetype: application/json, raw: "{\"ewayBillNo\": 101000000001, \"ewayBillDate\": \"10/03/2026 10:10:00 AM\", \"validUpto\": \"13/03/2026 11:59:00 PM\"}"}}
+  - find: {key: doc2, model: account.edi.document, domain: [[move_id, "=", "@in2"], [edi_format_id, "=", "@wform"]]}
+  - write: {key: doc2, sudo: true, values: {state: sent, attachment_id: "@ewb"}}
+  - paper: {id: finance-fl-india-e-waybill-invoice-report, report: account.account_invoices, record: in2, pages: [1]}
+  - write: {key: in2, sudo: true, values: {l10n_in_edi_cancel_reason: "2", l10n_in_edi_cancel_remarks: "Wrong quantity"}}
+  - shot: {id: finance-fl-india-e-waybill-cancellation, record: in2, open: *inv, tab: l10n_in_edi_ewaybill_page, mark: "%l10n_in_edi_cancel_reason, %l10n_in_edi_cancel_remarks", crop: form}
+  - find: {key: tds, model: account.tax, domain: [[company_id, "=", "@company"], [l10n_in_section_id, "!=", false], [l10n_in_section_id.tax_source_type, "=", tds], [amount, "!=", 0]]}
+  - shot: {id: finance-fl-india-tds-tcs-section-modify, record: tds, open: account.action_tax_form, tab: advanced_options, mark: "%l10n_in_section_id", crop: form}
+  - find: {key: tcssec, model: l10n_in.section.alert, domain: [[tax_source_type, "=", tcs]]}
+  - find: {key: inc, model: account.account, domain: [[account_type, "=", income]]}
+  - write: {key: tcssec, sudo: true, values: {is_per_transaction_limit: true, per_transaction_limit: 100000}}
+  - write: {key: inc, values: {l10n_in_tds_tcs_section_id: "@tcssec"}}
+  - write: {key: sale, values: {edi_format_ids: {raw: [[5]]}}}
+  - write: {key: pin, values: {l10n_in_pan: ABCPX1234E}}
+  - record: {key: in3, model: account.move, values: {move_type: out_invoice, partner_id: "@pin", invoice_line_ids: [{product_id: "@desk", quantity: 20, price_unit: 18000, account_id: "@inc"}]}}
+  - shot: {id: finance-fl-india-tcs-warning, record: in3, open: *inv, mark: "last: .alert-warning"}
+  - record: {key: vin, model: res.partner, values: {name: "Example Transport Pvt. Ltd.", is_company: true, country_id: "@xml:base.in", state_id: "@xml:base.state_in_gj", city: Surat, l10n_in_pan: ABCPX5678E}}
+  - move: {key: bin, partner: vin, type: in_invoice, at: -2, raw: true, lines: [["Transport services", 1, 60000]], values: {ref: "ET-0214"}, post: true}
+  - shot: {id: finance-fl-india-tds-apply, record: bin, open: account.action_move_in_invoice, do: [{click: "button:has-text('@name:l10n_in_withholding.l10n_in_withholding_entry_form_action'), button:has-text('TDS')"}, {wait: ".modal %withhold_line_ids"}], mark: ".modal %withhold_line_ids", crop: modal}

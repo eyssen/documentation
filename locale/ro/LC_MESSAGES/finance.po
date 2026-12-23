@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 13:34+0100\n"
+"POT-Creation-Date: 2026-12-23 14:04+0100\n"
 "PO-Revision-Date: 2025-11-19 20:11+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Romanian <https://translate.odoo.com/projects/odoo-18-doc/finance/ro/>\n"
@@ -9286,7 +9286,7 @@ msgid "Import the bank statement (:doc:`../bank/statement_import`) and :doc:`rec
 msgstr "Importați extrasul bancar (:doc:`../bank/statement_import`) și :doc:`reconciliați <../bank/reconciliation>` debitele cu facturile, ca pentru orice altă plată. Coloana :guilabel:`Transfer bancar` a facturilor furnizor arată ce a fost trimis la bancă: o factură este :guilabel:`Trimis integral` când loturile aprobate acoperă suma sa deschisă și :guilabel:`Trimis parțial` când acoperă doar o parte din ea."
 
 #: ../../content/applications/finance/accounting/payments/batch_bank_transfers.rst:249
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:127
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:131
 #: ../../content/applications/finance/accounting/payments/spanish_remittances.rst:165
 msgid ":doc:`payment_orders`"
 msgstr ":doc:`payment_orders`"
@@ -9844,19 +9844,19 @@ msgstr "Accesați :menuselection:`Contabilitate --> Configurare --> Setări` și
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:36
 msgid ":guilabel:`Initiating Party Identifier` and :guilabel:`Initiating Party Issuer`: the identifiers given by your bank for the files you send, if your bank requires them;"
-msgstr ":guilabel:`Initiating Party Identifier` și :guilabel:`Initiating Party Issuer`: identificatorii furnizați de banca dumneavoastră pentru fișierele pe care le trimiteți, dacă banca îi solicită;"
+msgstr ":guilabel:`Identificatorul părții inițiatoare` și :guilabel:`Emitentul identificatorului părții inițiatoare`: identificatorii furnizați de banca dumneavoastră pentru fișierele pe care le trimiteți, dacă banca îi solicită;"
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:38
 msgid ":guilabel:`SEPA Creditor Identifier`: the creditor identifier of your company, required for direct debits. It is composed of the country code, a check number, a business code, and a national identifier (in Spain, based on the tax ID of the company)."
-msgstr ":guilabel:`SEPA Creditor Identifier`: identificatorul de creditor al companiei dumneavoastră, necesar pentru debitele directe. Este format din codul țării, un număr de control, un cod de business și un identificator național (în Spania, bazat pe codul de identificare fiscală al companiei)."
+msgstr ":guilabel:`Identificator creditor SEPA`: identificatorul de creditor al companiei dumneavoastră, necesar pentru debitele directe. Este format din codul țării, un număr de control, un cod de business și un identificator național (în Spania, bazat pe codul de identificare fiscală al companiei)."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:42
 msgid "If your identifiers depend on the bank (as is common in Spain), enable :guilabel:`Multiple identifiers`: the identifiers are then entered on each payment mode."
-msgstr "Dacă identificatorii dumneavoastră depind de bancă (așa cum este frecvent în Spania), activați :guilabel:`Multiple identifiers`: identificatorii sunt apoi introduși pe fiecare mod de plată."
+msgstr "Dacă identificatorii dumneavoastră depind de bancă (așa cum este frecvent în Spania), activați :guilabel:`Identificatori multipli`: identificatorii sunt apoi introduși pe fiecare mod de plată."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:46
 msgid "An invalid :guilabel:`SEPA Creditor Identifier` is refused when it is saved. When the format requires an initiating party and none is set, the generation of the file stops with the message *Missing 'Initiating Party Issuer' and/or 'Initiating Party Identifier' for the company ...*. The online signature of mandates needs the :guilabel:`SEPA Creditor Identifier` of the *company* (see :doc:`sepa_mandate_signature`)."
-msgstr "Un :guilabel:`SEPA Creditor Identifier` invalid este refuzat la salvare. Când formatul necesită o parte inițiatoare și nu este setată niciuna, generarea fișierului se oprește cu mesajul *Missing 'Initiating Party Issuer' and/or 'Initiating Party Identifier' for the company ...*. Semnătura online a mandatelor necesită :guilabel:`SEPA Creditor Identifier` al *companiei* (consultați :doc:`sepa_mandate_signature`)."
+msgstr "Un :guilabel:`Identificator creditor SEPA` invalid este refuzat la salvare. Când formatul necesită o parte inițiatoare și nu este setată niciuna, generarea fișierului se oprește cu mesajul *Missing 'Initiating Party Issuer' and/or 'Initiating Party Identifier' for the company ...*. Semnătura online a mandatelor necesită :guilabel:`Identificator creditor SEPA` al *companiei* (consultați :doc:`sepa_mandate_signature`)."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:53
 msgid "Payment modes"
@@ -9864,7 +9864,7 @@ msgstr "Moduri de plată"
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:55
 msgid "A *payment mode* defines how a payment is made: the payment method (for example SEPA Credit Transfer) and the bank journal used. Go to :menuselection:`Accounting --> Configuration --> Management --> Payment Modes`, and click :guilabel:`New`:"
-msgstr "Un *mod de plată* definește modul în care se efectuează o plată: metoda de plată (de exemplu SEPA Credit Transfer) și jurnalul bancar utilizat. Accesați :menuselection:`Contabilitate --> Configurare --> Management --> Payment Modes` și faceți clic pe :guilabel:`Nou`:"
+msgstr "Un *mod de plată* definește modul în care se efectuează o plată: metoda de plată (de exemplu SEPA Credit Transfer) și jurnalul bancar utilizat. Accesați :menuselection:`Contabilitate --> Configurare --> Management --> Moduri de plată` și faceți clic pe :guilabel:`Nou`:"
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:59
 msgid "Enter a name, for example *SEPA transfer - Bank X*."
@@ -9872,23 +9872,23 @@ msgstr "Introduceți un nume, de exemplu *SEPA transfer - Bank X*."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:60
 msgid "Select the :guilabel:`Payment Method`: :guilabel:`SEPA Credit Transfer to suppliers` for payment orders, or :guilabel:`SEPA Direct Debit for customers` for debit orders."
-msgstr "Selectați :guilabel:`Metodă de plată`: :guilabel:`SEPA Credit Transfer to suppliers` pentru ordinele de plată sau :guilabel:`SEPA Direct Debit for customers` pentru ordinele de debitare."
+msgstr "Selectați :guilabel:`Metodă de plată`: :guilabel:`Transfer de credit SEPA către furnizori` pentru ordinele de plată sau :guilabel:`Debitare directă SEPA pentru clienți` pentru ordinele de debitare."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:62
 msgid "In :guilabel:`Link to Bank Account`, select *Fixed* to always use the same bank journal (then select it in :guilabel:`Fixed Bank Journal`), or *Variable* to choose the bank journal on each order among the :guilabel:`Allowed Bank Journals`."
-msgstr "În :guilabel:`Link to Bank Account`, selectați *Fixed* pentru a utiliza întotdeauna același jurnal bancar (apoi selectați-l în :guilabel:`Fixed Bank Journal`) sau *Variable* pentru a alege jurnalul bancar la fiecare ordin dintre :guilabel:`Allowed Bank Journals`."
+msgstr "În :guilabel:`Legătură la contul bancar`, selectați *Fixed* pentru a utiliza întotdeauna același jurnal bancar (apoi selectați-l în :guilabel:`Fixed Bank Journal`) sau *Variable* pentru a alege jurnalul bancar la fiecare ordin dintre :guilabel:`Allowed Bank Journals`."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:65
 msgid "Keep :guilabel:`Selectable in Payment Orders` ticked. Modes without it cannot be used on payment or debit orders."
-msgstr "Păstrați bifat :guilabel:`Selectable in Payment Orders`. Modurile fără această opțiune nu pot fi utilizate pe ordinele de plată sau de debitare."
+msgstr "Păstrați bifat :guilabel:`Selectabil în ordinele de plată`. Modurile fără această opțiune nu pot fi utilizate pe ordinele de plată sau de debitare."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:67
 msgid "In the :guilabel:`Options for Payment Orders` section, set the :guilabel:`Default Payment Execution Date` of the orders (:guilabel:`Immediately`, :guilabel:`Due Date` or :guilabel:`Fixed Date`) and, if needed, tick :guilabel:`Group Transactions in Payment Orders` to pay several invoices of the same partner with one transfer. On a debit order mode, tick :guilabel:`Disallow Debit Before Maturity Date` to refuse orders whose debit date is earlier than the due date of an invoice."
-msgstr "În secțiunea :guilabel:`Options for Payment Orders`, setați :guilabel:`Default Payment Execution Date` a ordinelor (:guilabel:`Imediat`, :guilabel:`Data scadenței` sau :guilabel:`Fixed Date`) și, dacă este necesar, bifați :guilabel:`Group Transactions in Payment Orders` pentru a plăti mai multe facturi ale aceluiași partener cu un singur transfer. Pe un mod de plată pentru ordine de debitare, bifați :guilabel:`Disallow Debit Before Maturity Date` pentru a refuza ordinele a căror dată de debitare este anterioară datei scadenței unei facturi."
+msgstr "În secțiunea :guilabel:`Opțiuni pentru ordine de plată`, setați :guilabel:`Data implicită de execuție a plății` a ordinelor (:guilabel:`Imediat`, :guilabel:`Data scadenței` sau :guilabel:`Dată fixă`) și, dacă este necesar, bifați :guilabel:`Grupează tranzacțiile în ordinele de plată` pentru a plăti mai multe facturi ale aceluiași partener cu un singur transfer. Pe un mod de plată pentru ordine de debitare, bifați :guilabel:`Interzice debitarea înainte de data scadenței` pentru a refuza ordinele a căror dată de debitare este anterioară datei scadenței unei facturi."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:73
 msgid "In the :guilabel:`Select Move Lines to Pay - Default Values` section, set the default filters used to add journal items to the orders, for example :guilabel:`Linked to an Invoice or Refund` and the :guilabel:`Type of Date Filter`."
-msgstr "În secțiunea :guilabel:`Select Move Lines to Pay - Default Values`, setați filtrele implicite utilizate pentru a adăuga înregistrări contabile la ordine, de exemplu :guilabel:`Linked to an Invoice or Refund` și :guilabel:`Type of Date Filter`."
+msgstr "În secțiunea :guilabel:`Selectați liniile de mișcare de plătit - valori implicite`, setați filtrele implicite utilizate pentru a adăuga înregistrări contabile la ordine, de exemplu :guilabel:`Asociat unei facturi sau unui credit` și :guilabel:`Tip filtru dată`."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:86
 msgid "The file format (PAIN version) and the postal address mode of the SEPA files are global settings of the database, not options of the payment mode. See :ref:`SEPA file formats <accounting/payment-orders/formats>` before you change them."
@@ -9916,7 +9916,7 @@ msgstr "Pentru un ordin de debitare, deschideți fila :guilabel:`Plăți de prim
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:107
 msgid "Find the line of the SEPA payment method (:guilabel:`SEPA Direct Debit for customers` or :guilabel:`SEPA Credit Transfer to suppliers`), or click :guilabel:`Add a line` and select it."
-msgstr "Găsiți linia metodei de plată SEPA (:guilabel:`SEPA Direct Debit for customers` sau :guilabel:`SEPA Credit Transfer to suppliers`) sau faceți clic pe :guilabel:`Adaugă o linie` și selectați-o."
+msgstr "Găsiți linia metodei de plată SEPA (:guilabel:`Debitare directă SEPA pentru clienți` sau :guilabel:`Transfer de credit SEPA către furnizori`) sau faceți clic pe :guilabel:`Adaugă o linie` și selectați-o."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:109
 msgid "Set the :guilabel:`Outstanding Receipts accounts` (debit orders) or :guilabel:`Outstanding Payments accounts` (payment orders), typically the same account as the other payment method lines of the journal."
@@ -9924,7 +9924,7 @@ msgstr "Setați :guilabel:`Conturi de încasări restante` (ordine de debitare) 
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:113
 msgid "If the account is missing, clicking :guilabel:`Confirm Payments` fails with the message *The payments of the payment order ... would not create any journal entry because their payment method has no outstanding account*, followed by the journal and payment method lines to fix. The order stays in :guilabel:`Draft`; set the account and confirm the order again. The same check is repeated when you click :guilabel:`File Successfully Uploaded`, for orders confirmed before this check existed."
-msgstr "Dacă lipsește contul, clicul pe :guilabel:`Confirm Payments` eșuează cu mesajul *The payments of the payment order ... would not create any journal entry because their payment method has no outstanding account*, urmat de jurnalul și de liniile metodelor de plată de remediat. Ordinul rămâne în starea :guilabel:`Ciornă`; setați contul și confirmați din nou ordinul. Aceeași verificare se repetă când faceți clic pe :guilabel:`File Successfully Uploaded`, pentru ordinele confirmate înainte de existența acestei verificări."
+msgstr "Dacă lipsește contul, clicul pe :guilabel:`Confirmă plățile` eșuează cu mesajul *The payments of the payment order ... would not create any journal entry because their payment method has no outstanding account*, urmat de jurnalul și de liniile metodelor de plată de remediat. Ordinul rămâne în starea :guilabel:`Ciornă`; setați contul și confirmați din nou ordinul. Aceeași verificare se repetă când faceți clic pe :guilabel:`Fișier încărcat cu succes`, pentru ordinele confirmate înainte de existența acestei verificări."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:121
 msgid "In a Spanish company, the outstanding account is set for you when the payment modes are created with the Spanish remittance setup, and the modules fill in the missing accounts of existing remittance modes when they are installed. See :doc:`spanish_remittances`."
@@ -9960,15 +9960,15 @@ msgstr "Accesați :menuselection:`Contabilitate --> Configurare --> Setări` și
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:165
 msgid ":guilabel:`Credit Transfer Format`"
-msgstr ":guilabel:`Credit Transfer Format`"
+msgstr ":guilabel:`Format transfer de credit`"
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:166
 msgid "PAIN version of the payment order files. :guilabel:`pain.001.001.09 (recommended for credit transfer)` is the format of the SEPA 2025 rulebook. Older versions (pain.001.001.02, .03, .04, .05 and pain.001.003.03 for Germany) remain available."
-msgstr "Versiunea PAIN a fișierelor ordinelor de plată. :guilabel:`pain.001.001.09 (recommended for credit transfer)` este formatul din regulamentul SEPA 2025. Versiunile mai vechi (pain.001.001.02, .03, .04, .05 și pain.001.003.03 pentru Germania) rămân disponibile."
+msgstr "Versiunea PAIN a fișierelor ordinelor de plată. :guilabel:`pain.001.001.09 (recomandat pentru transfer de credit)` este formatul din regulamentul SEPA 2025. Versiunile mai vechi (pain.001.001.02, .03, .04, .05 și pain.001.003.03 pentru Germania) rămân disponibile."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:169
 msgid ":guilabel:`Credit Transfer Address Mode`"
-msgstr ":guilabel:`Credit Transfer Address Mode`"
+msgstr ":guilabel:`Mod adresă transfer de credit`"
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:170
 msgid "Postal address written in pain.001.001.09 files. Only shown when the format is pain.001.001.09."
@@ -9976,15 +9976,15 @@ msgstr "Adresa poștală scrisă în fișierele pain.001.001.09. Afișată numai
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:172
 msgid ":guilabel:`Direct Debit Format`"
-msgstr ":guilabel:`Direct Debit Format`"
+msgstr ":guilabel:`Format debitare directă`"
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:173
 msgid "PAIN version of the debit order files. :guilabel:`pain.008.001.08 (SEPA 2025 rulebook)` is the format of the SEPA 2025 rulebook for direct debits. Older versions (pain.008.001.02, .03, .04 and pain.008.003.02 for Germany) remain available."
-msgstr "Versiunea PAIN a fișierelor ordinelor de debitare. :guilabel:`pain.008.001.08 (SEPA 2025 rulebook)` este formatul din regulamentul SEPA 2025 pentru debitele directe. Versiunile mai vechi (pain.008.001.02, .03, .04 și pain.008.003.02 pentru Germania) rămân disponibile."
+msgstr "Versiunea PAIN a fișierelor ordinelor de debitare. :guilabel:`pain.008.001.08 (regulamentul SEPA 2025)` este formatul din regulamentul SEPA 2025 pentru debitele directe. Versiunile mai vechi (pain.008.001.02, .03, .04 și pain.008.003.02 pentru Germania) rămân disponibile."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:176
 msgid ":guilabel:`Direct Debit Address Mode`"
-msgstr ":guilabel:`Direct Debit Address Mode`"
+msgstr ":guilabel:`Mod adresă debitare directă`"
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:177
 msgid "Postal address written in pain.008.001.08 files. Only shown when the format is pain.008.001.08."
@@ -9992,7 +9992,7 @@ msgstr "Adresa poștală scrisă în fișierele pain.008.001.08. Afișată numai
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:188
 msgid "The same fields are available on the payment method, under :menuselection:`Accounting --> Configuration --> Management --> Payment Methods` (:guilabel:`PAIN Version` and :guilabel:`Postal Address Mode`); the settings simply edit the standard SEPA payment methods."
-msgstr "Aceleași câmpuri sunt disponibile pe metoda de plată, în :menuselection:`Contabilitate --> Configurare --> Management --> Metode de plată` (:guilabel:`PAIN Version` și :guilabel:`Postal Address Mode`); setările editează pur și simplu metodele de plată SEPA standard."
+msgstr "Aceleași câmpuri sunt disponibile pe metoda de plată, în :menuselection:`Contabilitate --> Configurare --> Management --> Metode de plată` (:guilabel:`Versiune PAIN` și :guilabel:`Mod adresă poștală`); setările editează pur și simplu metodele de plată SEPA standard."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:193
 msgid "Postal address mode"
@@ -10009,7 +10009,7 @@ msgstr "Adresa scrisă în fișier"
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:201
 msgid ":guilabel:`Minimal (City + Country only)`"
-msgstr ":guilabel:`Minimal (City + Country only)`"
+msgstr ":guilabel:`Minimal (doar Oraș + Țară)`"
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:202
 msgid "City (``TwnNm``) and country (``Ctry``) only."
@@ -10017,7 +10017,7 @@ msgstr "Numai oraș (``TwnNm``) și țară (``Ctry``)."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:203
 msgid ":guilabel:`Hybrid (City/Country + AdrLine)`"
-msgstr ":guilabel:`Hybrid (City/Country + AdrLine)`"
+msgstr ":guilabel:`Hibrid (Oraș/Țară + AdrLine)`"
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:204
 msgid "City and country, plus the post code (``PstCd``) and the street lines as free-text ``AdrLine`` elements when they are filled in."
@@ -10025,7 +10025,7 @@ msgstr "Localitatea și țara, plus codul poștal (``PstCd``) și liniile de str
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:206
 msgid ":guilabel:`Structured (Street, Post Code, City, Province, Country)`"
-msgstr ":guilabel:`Structured (Street, Post Code, City, Province, Country)`"
+msgstr ":guilabel:`Structurat (Stradă, Cod poștal, Oraș, Provincie, Țară)`"
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:207
 msgid "Fully structured address: street (``StrtNm``, the street and the second street line of the contact separated by a comma), post code (``PstCd``), city (``TwnNm``), province (``CtrySubDvsn``, the state of the contact) and country (``Ctry``), without free-text lines. Empty fields are left out."
@@ -10037,7 +10037,7 @@ msgstr "Versiunile PAIN mai vechi scriu întotdeauna o adresă nestructurată."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:215
 msgid "The European Payments Council (EPC) does not allow unstructured postal addresses from **15 November 2026**. Use the :guilabel:`Structured` mode with the SEPA 2025 formats (pain.001.001.09 and pain.008.001.08) and check with your bank before you keep another mode after that date."
-msgstr "Consiliul European pentru Plăți (EPC) nu mai permite adresele poștale nestructurate începând cu **15 noiembrie 2026**. Utilizați modul :guilabel:`Structured` cu formatele SEPA 2025 (pain.001.001.09 și pain.008.001.08) și verificați cu banca dumneavoastră înainte de a păstra un alt mod după această dată."
+msgstr "Consiliul European pentru Plăți (EPC) nu mai permite adresele poștale nestructurate începând cu **15 noiembrie 2026**. Utilizați modul :guilabel:`Structurat` cu formatele SEPA 2025 (pain.001.001.09 și pain.008.001.08) și verificați cu banca dumneavoastră înainte de a păstra un alt mod după această dată."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:220
 msgid "With the SEPA 2025 formats, the **city of every party is mandatory**: generating the file fails with the message *PAIN format ... requires City (TwnNm). Partner missing City: ...* when the company or a customer or vendor of the order has no city. Fill in the street, the post code and the province of the contacts as well when you use the structured mode."
@@ -10073,11 +10073,11 @@ msgstr "**Completați contactele.** Asigurați-vă că compania dumneavoastră, 
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:248
 msgid "**Send or finish the pending orders** in the old format if you prefer a clean cut: the file is generated when you click :guilabel:`Generate Payment File`, so an order that is still :guilabel:`Draft` or :guilabel:`Confirmed` when you change the settings is generated in the new format. A file already generated is not modified."
-msgstr "**Trimiteți sau finalizați ordinele în curs** în formatul vechi dacă preferați o separare netă: fișierul este generat atunci când faceți clic pe :guilabel:`Generate Payment File`, astfel încât un ordin care este încă :guilabel:`Ciornă` sau :guilabel:`Confirmat` atunci când modificați setările este generat în formatul nou. Un fișier deja generat nu este modificat."
+msgstr "**Trimiteți sau finalizați ordinele în curs** în formatul vechi dacă preferați o separare netă: fișierul este generat atunci când faceți clic pe :guilabel:`Generează fișierul de plată`, astfel încât un ordin care este încă :guilabel:`Ciornă` sau :guilabel:`Confirmat` atunci când modificați setările este generat în formatul nou. Un fișier deja generat nu este modificat."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:252
 msgid "Go to :menuselection:`Accounting --> Configuration --> Settings`, :guilabel:`SEPA/PAIN` section. Select :guilabel:`pain.001.001.09` in :guilabel:`Credit Transfer Format` and :guilabel:`pain.008.001.08` in :guilabel:`Direct Debit Format`, select :guilabel:`Structured` in the two :guilabel:`Address Mode` fields, and click :guilabel:`Save`."
-msgstr "Accesați :menuselection:`Contabilitate --> Configurare --> Setări`, secțiunea :guilabel:`SEPA/PAIN`. Selectați :guilabel:`pain.001.001.09` în :guilabel:`Credit Transfer Format` și :guilabel:`pain.008.001.08` în :guilabel:`Direct Debit Format`, selectați :guilabel:`Structured` în cele două câmpuri :guilabel:`Address Mode` și faceți clic pe :guilabel:`Salvează`."
+msgstr "Accesați :menuselection:`Contabilitate --> Configurare --> Setări`, secțiunea :guilabel:`SEPA/PAIN`. Selectați :guilabel:`pain.001.001.09` în :guilabel:`Format transfer de credit` și :guilabel:`pain.008.001.08` în :guilabel:`Format debitare directă`, selectați :guilabel:`Structurat` în cele două câmpuri :guilabel:`Address Mode` și faceți clic pe :guilabel:`Salvează`."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:256
 msgid "**Generate a first file** with a small order and upload it to the bank. Odoo validates every file against the official XML schema and refuses to attach an invalid one. Check that the bank accepts the file and that the debits or transfers are processed as expected."
@@ -10097,7 +10097,7 @@ msgstr "Mandate de debitare directă"
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:270
 msgid "A direct debit requires a mandate signed by the customer, attached to the customer's bank account. Go to :menuselection:`Accounting --> Customers --> Banking Mandates`, and click :guilabel:`New`:"
-msgstr "O debitare directă necesită un mandat semnat de client, atașat contului bancar al clientului. Accesați :menuselection:`Contabilitate --> Clienți --> Banking Mandates` și faceți clic pe :guilabel:`Nou`:"
+msgstr "O debitare directă necesită un mandat semnat de client, atașat contului bancar al clientului. Accesați :menuselection:`Contabilitate --> Clienți --> Mandate bancare` și faceți clic pe :guilabel:`Nou`:"
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:274
 msgid "Select the customer's :guilabel:`Bank Account`. The mandate reference is generated on saving."
@@ -10105,15 +10105,15 @@ msgstr "Selectați :guilabel:`Cont bancar` al clientului. Referința mandatului 
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:275
 msgid "Select the :guilabel:`Type`: :guilabel:`Recurrent` for regular debits, or :guilabel:`One-Off` for a single debit."
-msgstr "Selectați :guilabel:`Tip`: :guilabel:`Recurrent` pentru debitări periodice sau :guilabel:`One-Off` pentru o singură debitare."
+msgstr "Selectați :guilabel:`Tip`: :guilabel:`Recurent` pentru debitări periodice sau :guilabel:`Unic` pentru o singură debitare."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:277
 msgid "Select the :guilabel:`Scheme`: :guilabel:`Basic (CORE)` for consumers and most customers, or :guilabel:`Enterprise (B2B)` for business customers that agreed to this scheme with their bank."
-msgstr "Selectați :guilabel:`Scheme`: :guilabel:`Basic (CORE)` pentru consumatori și majoritatea clienților sau :guilabel:`Enterprise (B2B)` pentru clienții business care au convenit această schemă cu banca lor."
+msgstr "Selectați :guilabel:`Schemă`: :guilabel:`De bază (CORE)` pentru consumatori și majoritatea clienților sau :guilabel:`Întreprindere (B2B)` pentru clienții business care au convenit această schemă cu banca lor."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:279
 msgid "Enter the :guilabel:`Date of Signature of the Mandate` (it cannot be in the future), and attach the :guilabel:`Scan of the Mandate`."
-msgstr "Introduceți :guilabel:`Date of Signature of the Mandate` (nu poate fi în viitor) și atașați :guilabel:`Scan of the Mandate`."
+msgstr "Introduceți :guilabel:`Data semnării mandatului` (nu poate fi în viitor) și atașați :guilabel:`Scanarea mandatului`."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:281
 msgid "Click :guilabel:`Validate`. A mandate cannot be validated without a bank account and a date of signature."
@@ -10133,19 +10133,19 @@ msgstr "faceți clic pe :guilabel:`Trimite prin e-mail` (pe un mandat în ciorn�
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:288
 msgid "with the *SEPA Mandate Online Signature* module, send the customer a link to sign the mandate online, or let the customer sign it in the customer portal. The signed mandate is created as :guilabel:`Valid`, with the signed document and the evidence attached, so you do not have to create it by hand. See :doc:`sepa_mandate_signature`."
-msgstr "cu modulul *SEPA Mandate Online Signature*, trimiteți clientului un link pentru a semna mandatul online sau lăsați clientul să îl semneze în portalul clienților. Mandatul semnat este creat ca :guilabel:`Valid`, cu documentul semnat și dovada atașate, astfel încât nu trebuie să îl creați manual. Consultați :doc:`sepa_mandate_signature`."
+msgstr "cu modulul *SEPA Mandate Online Signature*, trimiteți clientului un link pentru a semna mandatul online sau lăsați clientul să îl semneze în portalul clienților. Mandatul semnat este creat ca :guilabel:`Valabil`, cu documentul semnat și dovada atașate, astfel încât nu trebuie să îl creați manual. Consultați :doc:`sepa_mandate_signature`."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:293
 msgid "The mandate is then proposed on the customer's invoices, in the :guilabel:`Direct Debit Mandate` field, when their payment mode uses :guilabel:`SEPA Direct Debit for customers`: it is the first valid mandate of the customer for the company of the invoice."
-msgstr "Mandatul este apoi propus pe facturile clientului, în câmpul :guilabel:`Direct Debit Mandate`, atunci când modul de plată al acestora utilizează :guilabel:`SEPA Direct Debit for customers`: este primul mandat valid al clientului pentru compania facturii."
+msgstr "Mandatul este apoi propus pe facturile clientului, în câmpul :guilabel:`Mandat de debitare directă`, atunci când modul de plată al acestora utilizează :guilabel:`Debitare directă SEPA pentru clienți`: este primul mandat valid al clientului pentru compania facturii."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:297
 msgid "The :guilabel:`Sequence Type for Next Debit` of a recurrent mandate is managed automatically: it switches from :guilabel:`First` to :guilabel:`Recurring` when the first debit order is marked as uploaded, and a note is posted on the mandate. When a debit order is uploaded, the :guilabel:`Date of the Last Debit` of its mandates is updated and a one-off mandate (or a recurrent mandate whose sequence type is :guilabel:`Final`) is set to :guilabel:`Expired`. A daily scheduled action, *Set SEPA Direct Debit Mandates to Expired*, also expires a valid mandate that has not been used for 36 months (counted from the signature date if it was never used)."
-msgstr ":guilabel:`Sequence Type for Next Debit` al unui mandat recurent este gestionat automat: trece de la :guilabel:`First` la :guilabel:`Recurring` atunci când primul ordin de debitare este marcat ca încărcat și se postează o notă pe mandat. Când un ordin de debitare este încărcat, :guilabel:`Date of the Last Debit` a mandatelor sale este actualizată, iar un mandat unic (sau un mandat recurent al cărui tip de secvență este :guilabel:`Final`) este setat la :guilabel:`Expirat`. O acțiune programată zilnic, *Set SEPA Direct Debit Mandates to Expired*, face să expire și un mandat valid care nu a fost utilizat timp de 36 de luni (numărate de la data semnării dacă nu a fost utilizat niciodată)."
+msgstr ":guilabel:`Tip secvență pentru următoarea debitare` al unui mandat recurent este gestionat automat: trece de la :guilabel:`Primul/a` la :guilabel:`Recurent` atunci când primul ordin de debitare este marcat ca încărcat și se postează o notă pe mandat. Când un ordin de debitare este încărcat, :guilabel:`Data ultimei debitări` a mandatelor sale este actualizată, iar un mandat unic (sau un mandat recurent al cărui tip de secvență este :guilabel:`Final`) este setat la :guilabel:`Expirat`. O acțiune programată zilnic, *Set SEPA Direct Debit Mandates to Expired*, face să expire și un mandat valid care nu a fost utilizat timp de 36 de luni (numărate de la data semnării dacă nu a fost utilizat niciodată)."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:305
 msgid "A debit order line whose mandate is missing, not :guilabel:`Valid`, or a used one-off mandate stops the confirmation of the order with an explicit message. A :guilabel:`Cancelled` mandate can be put :guilabel:`Back to Draft` if it was cancelled by mistake."
-msgstr "O linie de ordin de debitare al cărei mandat lipsește, nu este :guilabel:`Valid` sau este un mandat unic deja utilizat oprește confirmarea ordinului cu un mesaj explicit. Un mandat :guilabel:`Anulat` poate fi readus la :guilabel:`Înapoi la ciornă` dacă a fost anulat din greșeală."
+msgstr "O linie de ordin de debitare al cărei mandat lipsește, nu este :guilabel:`Valabil` sau este un mandat unic deja utilizat oprește confirmarea ordinului cu un mesaj explicit. Un mandat :guilabel:`Anulat` poate fi readus la :guilabel:`Înapoi la ciornă` dacă a fost anulat din greșeală."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:312
 msgid "Pay vendors with a payment order"
@@ -10153,35 +10153,35 @@ msgstr "Plata furnizorilor cu un ordin de plată"
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:314
 msgid "Go to :menuselection:`Accounting --> Vendors --> Payment Orders`, and click :guilabel:`New`."
-msgstr "Accesați :menuselection:`Contabilitate --> Furnizori --> Payment Orders` și faceți clic pe :guilabel:`Nou`."
+msgstr "Accesați :menuselection:`Contabilitate --> Furnizori --> Ordine de plată` și faceți clic pe :guilabel:`Nou`."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:315
 msgid "Select the :guilabel:`Payment Mode` (and the bank journal if the mode is variable)."
-msgstr "Selectați :guilabel:`Payment Mode` (și jurnalul bancar dacă modul este variabil)."
+msgstr "Selectați :guilabel:`Mod de plată` (și jurnalul bancar dacă modul este variabil)."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:316
 msgid "Click :guilabel:`Create Payment Lines from Journal Items`, check the filters, then click :guilabel:`Add All Move Lines` to add all the matching open bills, or add them one by one."
-msgstr "Faceți clic pe :guilabel:`Create Payment Lines from Journal Items`, verificați filtrele, apoi faceți clic pe :guilabel:`Add All Move Lines` pentru a adăuga toate facturile deschise corespunzătoare sau adăugați-le una câte una."
+msgstr "Faceți clic pe :guilabel:`Creează linii de plată din articolele de jurnal`, verificați filtrele, apoi faceți clic pe :guilabel:`Adaugă toate liniile de mișcare` pentru a adăuga toate facturile deschise corespunzătoare sau adăugați-le una câte una."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:318
 msgid "Check the :guilabel:`Transactions` tab, then click :guilabel:`Confirm Payments`. The transactions are checked (bank account, amounts, dates) and one payment per transaction is registered; if the :ref:`outstanding account <accounting/payment-orders/outstanding-account>` of the payment method is missing, the order is refused with an explicit message. The status is then :guilabel:`Confirmed`."
-msgstr "Verificați fila :guilabel:`Tranzacții`, apoi faceți clic pe :guilabel:`Confirm Payments`. Tranzacțiile sunt verificate (cont bancar, sume, date) și se înregistrează o plată pentru fiecare tranzacție; dacă lipsește :ref:`contul de plăți în curs <accounting/payment-orders/outstanding-account>` al metodei de plată, ordinul este refuzat cu un mesaj explicit. Starea este apoi :guilabel:`Confirmat`."
+msgstr "Verificați fila :guilabel:`Tranzacții`, apoi faceți clic pe :guilabel:`Confirmă plățile`. Tranzacțiile sunt verificate (cont bancar, sume, date) și se înregistrează o plată pentru fiecare tranzacție; dacă lipsește :ref:`contul de plăți în curs <accounting/payment-orders/outstanding-account>` al metodei de plată, ordinul este refuzat cu un mesaj explicit. Starea este apoi :guilabel:`Confirmat`."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:323
 msgid "Click :guilabel:`Generate Payment File`. The SEPA XML file is attached to the order; download it and upload it in your online banking."
-msgstr "Faceți clic pe :guilabel:`Generate Payment File`. Fișierul XML SEPA este atașat ordinului; descărcați-l și încărcați-l în serviciul dumneavoastră de internet banking."
+msgstr "Faceți clic pe :guilabel:`Generează fișierul de plată`. Fișierul XML SEPA este atașat ordinului; descărcați-l și încărcați-l în serviciul dumneavoastră de internet banking."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:325
 msgid "Once the bank has accepted the file, click :guilabel:`File Successfully Uploaded`. The payments are posted and reconciled with the bills. The :guilabel:`Journal Entries` and :guilabel:`Payments` smart buttons of the order give access to the resulting records."
-msgstr "După ce banca a acceptat fișierul, faceți clic pe :guilabel:`File Successfully Uploaded`. Plățile sunt postate și reconciliate cu facturile. Butoanele inteligente :guilabel:`Înregistrări în jurnal` și :guilabel:`Plăți` ale ordinului oferă acces la înregistrările rezultate."
+msgstr "După ce banca a acceptat fișierul, faceți clic pe :guilabel:`Fișier încărcat cu succes`. Plățile sunt postate și reconciliate cu facturile. Butoanele inteligente :guilabel:`Înregistrări în jurnal` și :guilabel:`Plăți` ale ordinului oferă acces la înregistrările rezultate."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:330
 msgid "Bills can also be added from the list of vendor bills: select the posted bills, then click :menuselection:`Actions --> Add to Payment/Debit Order`, or open a posted bill and click :guilabel:`Add to Payment Order`. The lines are added to the draft payment order of the payment mode of the bill, or a new order is created. The bill needs a payment mode and cannot be in an active order already."
-msgstr "Facturile pot fi adăugate și din lista facturilor de furnizor: selectați facturile postate, apoi faceți clic pe :menuselection:`Acțiuni --> Add to Payment/Debit Order` sau deschideți o factură postată și faceți clic pe :guilabel:`Add to Payment Order`. Liniile sunt adăugate la ordinul de plată în ciornă al modului de plată al facturii sau se creează un ordin nou. Factura necesită un mod de plată și nu poate fi deja într-un ordin activ."
+msgstr "Facturile pot fi adăugate și din lista facturilor de furnizor: selectați facturile postate, apoi faceți clic pe :menuselection:`Acțiuni --> Adaugă la ordinul de plată/debitare` sau deschideți o factură postată și faceți clic pe :guilabel:`Adaugă la ordinul de plată`. Liniile sunt adăugate la ordinul de plată în ciornă al modului de plată al facturii sau se creează un ordin nou. Factura necesită un mod de plată și nu poate fi deja într-un ordin activ."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:337
 msgid ":guilabel:`Cancel Payments` cancels the order and its payments; after the upload, the posted payments are set back to draft first, so the invoices are open again. :guilabel:`Back to Draft` reopens a cancelled order."
-msgstr ":guilabel:`Cancel Payments` anulează ordinul și plățile sale; după încărcare, plățile postate sunt mai întâi readuse la ciornă, astfel încât facturile devin din nou deschise. :guilabel:`Înapoi la ciornă` redeschide un ordin anulat."
+msgstr ":guilabel:`Anulează plățile` anulează ordinul și plățile sale; după încărcare, plățile postate sunt mai întâi readuse la ciornă, astfel încât facturile devin din nou deschise. :guilabel:`Înapoi la ciornă` redeschide un ordin anulat."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:352
 msgid "Collect customer invoices with a debit order"
@@ -10189,7 +10189,7 @@ msgstr "Încasarea facturilor clienților cu un ordin de debitare"
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:354
 msgid "The steps are the same as for payment orders, from :menuselection:`Accounting --> Customers --> Debit Orders`, with a payment mode using :guilabel:`SEPA Direct Debit for customers`. Every customer of the order must have a valid :ref:`mandate <accounting/payment-orders/mandates>`; the mandate of the invoice is proposed automatically on the lines. Customer invoices can also be added with :menuselection:`Actions --> Add to Payment/Debit Order`, or with :guilabel:`Add to Debit Order` on a posted invoice."
-msgstr "Pașii sunt aceiași ca pentru ordinele de plată, din :menuselection:`Contabilitate --> Clienți --> Debit Orders`, cu un mod de plată care utilizează :guilabel:`SEPA Direct Debit for customers`. Fiecare client din ordin trebuie să aibă un :ref:`mandat <accounting/payment-orders/mandates>` valid; mandatul facturii este propus automat pe linii. Facturile clienților pot fi adăugate și cu :menuselection:`Acțiuni --> Add to Payment/Debit Order` sau cu :guilabel:`Add to Debit Order` pe o factură postată."
+msgstr "Pașii sunt aceiași ca pentru ordinele de plată, din :menuselection:`Contabilitate --> Clienți --> Ordine de debitare`, cu un mod de plată care utilizează :guilabel:`Debitare directă SEPA pentru clienți`. Fiecare client din ordin trebuie să aibă un :ref:`mandat <accounting/payment-orders/mandates>` valid; mandatul facturii este propus automat pe linii. Facturile clienților pot fi adăugate și cu :menuselection:`Acțiuni --> Adaugă la ordinul de plată/debitare` sau cu :guilabel:`Adaugă la ordinul de debitare` pe o factură postată."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:361
 msgid "Once the file is uploaded, the invoices are :guilabel:`In Payment`; they are :guilabel:`Paid` when the debit appears on the bank statement and is reconciled, or open again if the bank returns the debit (see :ref:`accounting/payment-orders/returns`)."
@@ -10217,19 +10217,19 @@ msgstr "Introducerea manuală a unei returnări"
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:385
 msgid "Go to :menuselection:`Accounting --> Customers --> Customer Payment Returns`, and click :guilabel:`New`."
-msgstr "Accesați :menuselection:`Contabilitate --> Clienți --> Customer Payment Returns` și faceți clic pe :guilabel:`Nou`."
+msgstr "Accesați :menuselection:`Contabilitate --> Clienți --> Returnări plăți clienți` și faceți clic pe :guilabel:`Nou`."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:387
 msgid "Select the :guilabel:`Bank journal` and the :guilabel:`Return date`."
-msgstr "Selectați :guilabel:`Bank journal` și :guilabel:`Return date`."
+msgstr "Selectați :guilabel:`Jurnal bancar` și :guilabel:`Data declarației`."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:388
 msgid "In the :guilabel:`Lines` tab, add a line per returned payment: select the returned payment (:guilabel:`Payment Reference`, the journal item), the :guilabel:`Amount`, and the :guilabel:`Return reason`. Alternatively, enter the references and click :guilabel:`Match` to find the payments."
-msgstr "În fila :guilabel:`Linii`, adăugați câte o linie pentru fiecare plată returnată: selectați plata returnată (:guilabel:`Referință plată`, înregistrarea contabilă), :guilabel:`Sumă` și :guilabel:`Return reason`. Alternativ, introduceți referințele și faceți clic pe :guilabel:`Potrivește` pentru a găsi plățile."
+msgstr "În fila :guilabel:`Linii`, adăugați câte o linie pentru fiecare plată returnată: selectați plata returnată (:guilabel:`Referință plată`, înregistrarea contabilă), :guilabel:`Sumă` și :guilabel:`Motiv returnare`. Alternativ, introduceți referințele și faceți clic pe :guilabel:`Potrivește` pentru a găsi plățile."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:392
 msgid "If the bank charged fees, fill in the :guilabel:`Charges Amount` of the line (the :guilabel:`Charges Account` and :guilabel:`Charges Partner` columns can be shown with the column selector)."
-msgstr "Dacă banca a perceput comisioane, completați :guilabel:`Charges Amount` a liniei (coloanele :guilabel:`Charges Account` și :guilabel:`Charges Partner` pot fi afișate cu selectorul de coloane)."
+msgstr "Dacă banca a perceput comisioane, completați :guilabel:`Sumă comisioane` a liniei (coloanele :guilabel:`Cont de comisioane` și :guilabel:`Partener comisioane` pot fi afișate cu selectorul de coloane)."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:395
 msgid "Click :guilabel:`Confirm`. A journal entry removes the amount from the bank account, and the invoice is open again."
@@ -10237,7 +10237,7 @@ msgstr "Faceți clic pe :guilabel:`Confirmă`. O notă contabilă scade suma din
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:398
 msgid "The charges of a return are booked on the :guilabel:`Charges Account` of the line, with the :guilabel:`Charges Partner`. To avoid filling them in on every return, set a :guilabel:`Default Charges Account` and a :guilabel:`Default Charges Partner` on the bank journal (in a Spanish company, the account 626 is set by the localization, see :doc:`spanish_remittances`). The defaults are proposed when you enter a charges amount on the form, and they are also applied when you click :guilabel:`Confirm` to lines that were created without the form, for example by the import of a file. If a line has charges but neither the line nor the journal has a charges account, :guilabel:`Confirm` stops with the message *Set the charges account of the return lines, or a default charges account on the journal ...*: set the account on the line or on the journal and confirm again."
-msgstr "Comisioanele unei returnări sunt înregistrate în :guilabel:`Charges Account` a liniei, cu :guilabel:`Charges Partner`. Pentru a evita completarea lor la fiecare returnare, setați un :guilabel:`Default Charges Account` și un :guilabel:`Default Charges Partner` pe jurnalul bancar (într-o companie spaniolă, contul 626 este setat de localizare, consultați :doc:`spanish_remittances`). Valorile implicite sunt propuse atunci când introduceți o sumă de comisioane în formular și sunt aplicate și atunci când faceți clic pe :guilabel:`Confirmă` liniilor create fără formular, de exemplu prin importul unui fișier. Dacă o linie are comisioane, dar nici linia, nici jurnalul nu au un cont de comisioane, :guilabel:`Confirmă` se oprește cu mesajul *Set the charges account of the return lines, or a default charges account on the journal ...*: setați contul pe linie sau pe jurnal și confirmați din nou."
+msgstr "Comisioanele unei returnări sunt înregistrate în :guilabel:`Cont de comisioane` a liniei, cu :guilabel:`Partener comisioane`. Pentru a evita completarea lor la fiecare returnare, setați un :guilabel:`Cont de comisioane implicit` și un :guilabel:`Partener de comisioane implicit` pe jurnalul bancar (într-o companie spaniolă, contul 626 este setat de localizare, consultați :doc:`spanish_remittances`). Valorile implicite sunt propuse atunci când introduceți o sumă de comisioane în formular și sunt aplicate și atunci când faceți clic pe :guilabel:`Confirmă` liniilor create fără formular, de exemplu prin importul unui fișier. Dacă o linie are comisioane, dar nici linia, nici jurnalul nu au un cont de comisioane, :guilabel:`Confirmă` se oprește cu mesajul *Set the charges account of the return lines, or a default charges account on the journal ...*: setați contul pe linie sau pe jurnal și confirmați din nou."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:412
 msgid "Import a return file"
@@ -10269,7 +10269,7 @@ msgstr "Jurnalul bancar al returnării este detectat din numărul de cont din ra
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:436
 msgid "To debit the invoice again in a later debit order, tick :guilabel:`Include move lines from returns` when adding the journal items to the order. In a Spanish company, a return whose reason is classified as *hard* also asks you to review the mandate first (see :doc:`spanish_remittances`)."
-msgstr "Pentru a debita din nou factura într-un ordin de debitare ulterior, bifați :guilabel:`Include move lines from returns` atunci când adăugați înregistrările contabile la ordin. Într-o companie spaniolă, o returnare al cărei motiv este clasificat ca *hard* vă cere, de asemenea, să revizuiți mai întâi mandatul (consultați :doc:`spanish_remittances`)."
+msgstr "Pentru a debita din nou factura într-un ordin de debitare ulterior, bifați :guilabel:`Include liniile de mișcare din returnări` atunci când adăugați înregistrările contabile la ordin. Într-o companie spaniolă, o returnare al cărei motiv este clasificat ca *hard* vă cere, de asemenea, să revizuiți mai întâi mandatul (consultați :doc:`spanish_remittances`)."
 
 #: ../../content/applications/finance/accounting/payments/payment_orders.rst:442
 msgid ":doc:`../bank/statement_import`"
@@ -10302,7 +10302,7 @@ msgstr "Funcționalitatea este oferită de modulul *SEPA Mandate Online Signatur
 
 #: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:22
 msgid "The :guilabel:`SEPA Creditor Identifier` of the *company* is set in :menuselection:`Accounting --> Configuration --> Settings` (see :ref:`SEPA identifiers <accounting/payment-orders/configuration>`). It is printed on the mandate. Even if you use one identifier per payment mode, the company needs one to send a mandate; otherwise sending stops with *Set the SEPA creditor identifier of ... first*."
-msgstr ":guilabel:`SEPA Creditor Identifier` al *companiei* se setează în :menuselection:`Contabilitate --> Configurare --> Setări` (consultați :ref:`identificatorii SEPA <accounting/payment-orders/configuration>`). Acesta este tipărit pe mandat. Chiar dacă utilizați un identificator pentru fiecare mod de plată, compania are nevoie de unul pentru a trimite un mandat; în caz contrar, trimiterea se oprește cu mesajul *Set the SEPA creditor identifier of ... first*."
+msgstr ":guilabel:`Identificator creditor SEPA` al *companiei* se setează în :menuselection:`Contabilitate --> Configurare --> Setări` (consultați :ref:`identificatorii SEPA <accounting/payment-orders/configuration>`). Acesta este tipărit pe mandat. Chiar dacă utilizați un identificator pentru fiecare mod de plată, compania are nevoie de unul pentru a trimite un mandat; în caz contrar, trimiterea se oprește cu mesajul *Setați mai întâi identificatorul creditorului SEPA al ...*."
 
 #: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:27
 msgid "The customer has an email address (or a contact with an email address, which is used when the customer has none). The one-time code and the link are sent there."
@@ -10322,7 +10322,7 @@ msgstr "Trimiterea unui mandat către un client"
 
 #: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:37
 msgid "Open the contact of the customer, click the :guilabel:`Actions` (gear) menu, and select :guilabel:`Send SEPA Mandate for Signature`. The action is available to users who can create invoices."
-msgstr "Deschideți contactul clientului, faceți clic pe meniul :guilabel:`Acțiuni` (roata dințată) și selectați :guilabel:`Send SEPA Mandate for Signature`. Acțiunea este disponibilă utilizatorilor care pot crea facturi."
+msgstr "Deschideți contactul clientului, faceți clic pe meniul :guilabel:`Acțiuni` (roata dințată) și selectați :guilabel:`Trimite mandatul SEPA spre semnare`. Acțiunea este disponibilă utilizatorilor care pot crea facturi."
 
 #: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:40
 msgid "Check the :guilabel:`Customer` and, in a multi-company database, the :guilabel:`Company` that will collect the debits."
@@ -10330,109 +10330,113 @@ msgstr "Verificați :guilabel:`Client` și, într-o bază de date multi-companie
 
 #: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:42
 msgid "Select the :guilabel:`Scheme`: :guilabel:`Basic (CORE)` or :guilabel:`Enterprise (B2B)`, and the :guilabel:`Type`: :guilabel:`Recurrent` or :guilabel:`One-Off`, as for a :ref:`manual mandate <accounting/payment-orders/mandates>`. A note reminds you that a B2B mandate must also be confirmed by the customer to their own bank before the first debit."
-msgstr "Selectați :guilabel:`Scheme`: :guilabel:`Basic (CORE)` sau :guilabel:`Enterprise (B2B)` și :guilabel:`Tip`: :guilabel:`Recurrent` sau :guilabel:`One-Off`, ca pentru un :ref:`mandat manual <accounting/payment-orders/mandates>`. O notă vă reamintește că un mandat B2B trebuie confirmat de client și băncii sale înainte de prima debitare."
+msgstr "Selectați :guilabel:`Schemă`: :guilabel:`De bază (CORE)` sau :guilabel:`Întreprindere (B2B)` și :guilabel:`Tip`: :guilabel:`Recurent` sau :guilabel:`Unic`, ca pentru un :ref:`mandat manual <accounting/payment-orders/mandates>`. O notă vă reamintește că un mandat B2B trebuie confirmat de client și băncii sale înainte de prima debitare."
 
 #: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:46
 msgid "In :guilabel:`One-time Code`, select how the customer receives the code that confirms their identity: :guilabel:`Email`, :guilabel:`SMS` or :guilabel:`Email & SMS`."
-msgstr "În :guilabel:`One-time Code`, selectați modul în care clientul primește codul care îi confirmă identitatea: :guilabel:`E-mail`, :guilabel:`SMS` sau :guilabel:`E-mail și SMS`."
+msgstr "În :guilabel:`Cod unic`, selectați modul în care clientul primește codul care îi confirmă identitatea: :guilabel:`E-mail`, :guilabel:`SMS` sau :guilabel:`E-mail și SMS`."
 
 #: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:58
 msgid "Odoo reserves the mandate reference, generates a one-page mandate form in the language of the customer (creditor, creditor identifier, mandate reference, scheme text, type of payment) and sends the signature request. The signature request opens on screen; it is also listed under :menuselection:`eYssen Sign --> Sign Requests`, with the reference *SEPA mandate* followed by the mandate reference."
-msgstr "Odoo rezervă referința mandatului, generează un formular de mandat de o pagină în limba clientului (creditor, identificatorul creditorului, referința mandatului, textul schemei, tipul de plată) și trimite cererea de semnare. Cererea de semnare se deschide pe ecran; este listată și la :menuselection:`eYssen Sign --> Cereri de semnare`, cu referința *SEPA mandate* urmată de referința mandatului."
+msgstr "Odoo rezervă referința mandatului, generează un formular de mandat de o pagină în limba clientului (creditor, identificatorul creditorului, referința mandatului, textul schemei, tipul de plată) și trimite cererea de semnare. Cererea de semnare se deschide pe ecran; este listată și la :menuselection:`eYssen Sign --> Cereri de semnare`, cu referința *Mandat SEPA* urmată de referința mandatului."
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:65
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:64
+msgid "Once the request is sent, the data of the mandate (customer, company, reference, scheme and type) can no longer be changed, so the mandate always matches the document that the customer signs. To correct something, :ref:`withdraw the request <sign/manage-invitations>` and send a new mandate."
+msgstr "După trimiterea cererii, datele mandatului (client, companie, referință, schemă și tip) nu mai pot fi modificate, astfel încât mandatul corespunde întotdeauna documentului pe care îl semnează clientul. Pentru a corecta ceva, :ref:`retrageți cererea <sign/manage-invitations>` și trimiteți un mandat nou."
+
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:69
 msgid "What the customer does"
 msgstr "Ce face clientul"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:67
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:71
 msgid "The customer receives an email with a link to the mandate and:"
 msgstr "Clientul primește un e-mail cu un link către mandat și:"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:69
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:73
 msgid "enters the six-digit code received by email and/or SMS. The document opens only after this step. The code is valid for 10 minutes and the signer has three attempts;"
 msgstr "introduce codul din șase cifre primit prin e-mail și/sau SMS. Documentul se deschide numai după acest pas. Codul este valabil 10 minute, iar semnatarul are trei încercări;"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:71
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:75
 msgid "fills in their name, address, postal code, city, country, the :guilabel:`Account number (IBAN)`, the BIC (optional), the place and the date. The IBAN is checked before the signature: an invalid number is refused with the message *The IBAN ... is not valid. Please check it.*;"
-msgstr "își completează numele, adresa, codul poștal, localitatea, țara, :guilabel:`Account number (IBAN)`, BIC (opțional), locul și data. IBAN-ul este verificat înainte de semnare: un număr invalid este refuzat cu mesajul *The IBAN ... is not valid. Please check it.*;"
+msgstr "își completează numele, adresa, codul poștal, localitatea, țara, :guilabel:`Număr de cont (IBAN)`, BIC (opțional), locul și data. IBAN-ul este verificat înainte de semnare: un număr invalid este refuzat cu mesajul *IBAN-ul ... nu este valid. Vă rugăm să-l verificați.*;"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:74
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:78
 msgid "signs on screen."
 msgstr "semnează pe ecran."
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:76
-msgid "Customers with a portal account can also sign without waiting for an email: on their portal home page, the :guilabel:`Direct debit` tile (*Sign a SEPA direct debit mandate to pay by bank debit*) opens the signing page, at the address ``/my/sepa_mandate``. Add ``?scheme=B2B`` to the address to offer a business (B2B) mandate. The portal mandate is recurrent, for the current company, and the customer has to sign in first. A request that is still open is reused instead of creating a new one."
-msgstr "Clienții cu cont de portal pot semna și fără a aștepta un e-mail: pe pagina de start a portalului lor, tichetul :guilabel:`Direct debit` (*Sign a SEPA direct debit mandate to pay by bank debit*) deschide pagina de semnare, la adresa ``/my/sepa_mandate``. Adăugați ``?scheme=B2B`` la adresă pentru a oferi un mandat business (B2B). Mandatul din portal este recurent, pentru compania curentă, iar clientul trebuie să se autentifice mai întâi. O cerere încă deschisă este reutilizată în loc să se creeze una nouă."
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:80
+msgid "Customers with a portal account can also sign without waiting for an email: on their portal home page, the :guilabel:`Direct debit` tile (*Sign a SEPA direct debit mandate to pay by bank debit*) opens the signing page, at the address ``/my/sepa_mandate``. Add ``?scheme=B2B`` to the address to offer a business (B2B) mandate. The portal mandate is recurrent, for the current company, and the customer has to sign in first. A request that can still be signed is reused instead of creating a new one."
+msgstr "Clienții cu cont de portal pot semna și fără a aștepta un e-mail: pe pagina de start a portalului lor, tichetul :guilabel:`Debit direct` (*Semnați un mandat de debitare directă SEPA pentru a plăti prin debit bancar*) deschide pagina de semnare, la adresa ``/my/sepa_mandate``. Adăugați ``?scheme=B2B`` la adresă pentru a oferi un mandat pentru companii (B2B). Mandatul din portal este recurent, pentru compania curentă, iar clientul trebuie să se autentifice mai întâi. O cerere care mai poate fi semnată este reutilizată în loc să se creeze una nouă."
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:84
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:88
 msgid "Result and evidence"
 msgstr "Rezultat și dovezi"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:86
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:90
 msgid "When the customer has signed, the following is done automatically:"
 msgstr "Atunci când clientul a semnat, se efectuează automat următoarele:"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:88
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:92
 msgid "the customer's bank account is found by IBAN, or created (with the bank of the BIC when given);"
 msgstr "contul bancar al clientului este găsit după IBAN sau creat (cu banca din BIC, când este furnizat);"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:89
-msgid "a mandate is created and validated, in the state :guilabel:`Valid`, with the reference, scheme and type of the request. The :guilabel:`Date of Signature of the Mandate` is the date of the signature in the time zone of the customer (or of your company when the customer has none), and the :guilabel:`Sequence Type for Next Debit` of a recurrent mandate is :guilabel:`First`;"
-msgstr "un mandat este creat și validat, în starea :guilabel:`Valid`, cu referința, schema și tipul cererii. :guilabel:`Date of Signature of the Mandate` este data semnăturii în fusul orar al clientului (sau al companiei dumneavoastră când clientul nu are unul), iar :guilabel:`Sequence Type for Next Debit` al unui mandat recurent este :guilabel:`First`;"
-
 #: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:93
-msgid "the signed PDF is stored as the :guilabel:`Scan of the Mandate` and attached to the mandate;"
-msgstr "PDF-ul semnat este stocat ca :guilabel:`Scan of the Mandate` și atașat mandatului;"
+msgid "a mandate is created and validated, in the state :guilabel:`Valid`, with the reference, scheme and type of the request. The :guilabel:`Date of Signature of the Mandate` is the date of the signature in the time zone of the customer (or of your company when the customer has none), and the :guilabel:`Sequence Type for Next Debit` of a recurrent mandate is :guilabel:`First`;"
+msgstr "un mandat este creat și validat, în starea :guilabel:`Valabil`, cu referința, schema și tipul cererii. :guilabel:`Data semnării mandatului` este data semnăturii în fusul orar al clientului (sau al companiei dumneavoastră când clientul nu are unul), iar :guilabel:`Tip secvență pentru următoarea debitare` al unui mandat recurent este :guilabel:`Primul/a`;"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:94
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:97
+msgid "the signed PDF is stored as the :guilabel:`Scan of the Mandate` and attached to the mandate;"
+msgstr "PDF-ul semnat este stocat ca :guilabel:`Scanarea mandatului` și atașat mandatului;"
+
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:98
 msgid "an evidence file named *<mandate reference>_evidence.json* is attached to the mandate;"
 msgstr "un fișier de dovezi numit *<mandate reference>_evidence.json* este atașat mandatului;"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:95
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:99
 msgid "a message in the chatter of the mandate confirms the online signature."
 msgstr "un mesaj din chatter-ul mandatului confirmă semnătura online."
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:97
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:101
 msgid "The mandate form has an :guilabel:`Online Signature` field that opens the signature request. On the request, the :guilabel:`SEPA Mandate` tab shows the debtor, creditor, reference, scheme, type and the mandate created, and :guilabel:`Verify Document` checks the audit log and the document hash again (see :ref:`Audit & verification <sign/audit>`)."
-msgstr "Formularul mandatului are un câmp :guilabel:`Semnătură online` care deschide cererea de semnare. Pe cerere, fila :guilabel:`SEPA Mandate` afișează debitorul, creditorul, referința, schema, tipul și mandatul creat, iar :guilabel:`Verifică documentul` verifică din nou jurnalul de audit și hash-ul documentului (consultați :ref:`Audit și verificare <sign/audit>`)."
+msgstr "Formularul mandatului are un câmp :guilabel:`Semnătură online` care deschide cererea de semnare. Pe cerere, fila :guilabel:`Mandat SEPA` afișează debitorul, creditorul, referința, schema, tipul și mandatul creat, iar :guilabel:`Verifică documentul` verifică din nou jurnalul de audit și hash-ul documentului (consultați :ref:`Audit și verificare <sign/audit>`)."
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:102
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:106
 msgid "The evidence file (JSON) contains:"
 msgstr "Fișierul de dovezi (JSON) conține:"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:104
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:108
 msgid "the request, the mandate reference, the creditor and its creditor identifier, the debtor, the scheme and the type;"
 msgstr "cererea, referința mandatului, creditorul și identificatorul său de creditor, debitorul, schema și tipul;"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:106
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:110
 msgid "how the signer was identified (one-time code by email, SMS or both);"
 msgstr "modul în care a fost identificat semnatarul (cod unic prin e-mail, SMS sau ambele);"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:107
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:111
 msgid "for each signer: name, email, signature time in UTC, IP address and whether the code was verified;"
 msgstr "pentru fiecare semnatar: nume, e-mail, ora semnării în UTC, adresa IP și dacă codul a fost verificat;"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:109
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:113
 msgid "the SHA-256 hash of the signed document;"
 msgstr "hash-ul SHA-256 al documentului semnat;"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:110
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:114
 msgid "the complete audit log with the hash of each entry, and whether the hash chain is valid."
 msgstr "jurnalul de audit complet cu hash-ul fiecărei intrări și dacă lanțul de hash-uri este valid."
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:113
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:117
 msgid "Whether a simple electronic signature confirmed by a one-time code is enough for your bank, and as evidence if a customer claims a refund of a debit they did not authorise (possible for 13 months), has to be confirmed with your bank and your advisers. Keep the signed PDF and the evidence file for as long as you collect with the mandate."
 msgstr "Dacă o semnătură electronică simplă confirmată printr-un cod unic este suficientă pentru banca dumneavoastră, precum și ca dovadă în cazul în care un client solicită rambursarea unei debitări pe care nu a autorizat-o (posibil timp de 13 luni), trebuie confirmat cu banca și cu consilierii dumneavoastră. Păstrați PDF-ul semnat și fișierul de dovezi atât timp cât încasați pe baza mandatului."
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:119
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:123
 msgid "Then use the mandate"
 msgstr "Utilizarea ulterioară a mandatului"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:121
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:125
 msgid "The mandate is proposed on the customer's invoices whose payment mode is :guilabel:`SEPA Direct Debit for customers`, so the customer is collected with the next debit order. With the *Subscriptions - SEPA Direct Debit* module, it is also proposed on the customer's new :doc:`subscription contracts <../../../sales/subscriptions/automatic_payments>`."
-msgstr "Mandatul este propus pe facturile clientului al căror mod de plată este :guilabel:`SEPA Direct Debit for customers`, astfel încât clientul este încasat cu următorul ordin de debitare. Cu modulul *Subscriptions - SEPA Direct Debit*, acesta este propus și pe noile :doc:`contracte de abonament <../../../sales/subscriptions/automatic_payments>` ale clientului."
+msgstr "Mandatul este propus pe facturile clientului al căror mod de plată este :guilabel:`Debitare directă SEPA pentru clienți`, astfel încât clientul este încasat cu următorul ordin de debitare. Cu modulul *Subscriptions - SEPA Direct Debit*, acesta este propus și pe noile :doc:`contracte de abonament <../../../sales/subscriptions/automatic_payments>` ale clientului."
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:128
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:132
 msgid ":ref:`Two-factor authentication of Sign <sign/2fa>`"
 msgstr ":ref:`Autentificarea în doi factori pentru Sign <sign/2fa>`"
 
@@ -38901,6 +38905,9 @@ msgstr ":ref:`Navigați la furnizorul de plăți Xendit <payment_providers/add_n
 #: ../../content/applications/finance/payment_providers/xendit.rst:59
 msgid "Fill in the :guilabel:`Secret Key` and :guilabel:`Webhook Token` fields with the information saved at the step :ref:`payment_providers/xendit/configure_dashboard`."
 msgstr "Completați câmpurile :guilabel:`Secret Key` și :guilabel:`Webhook Token` cu informațiile salvate la pasul :ref:`payment_providers/xendit/configure_dashboard`."
+
+#~ msgid "Customers with a portal account can also sign without waiting for an email: on their portal home page, the :guilabel:`Direct debit` tile (*Sign a SEPA direct debit mandate to pay by bank debit*) opens the signing page, at the address ``/my/sepa_mandate``. Add ``?scheme=B2B`` to the address to offer a business (B2B) mandate. The portal mandate is recurrent, for the current company, and the customer has to sign in first. A request that is still open is reused instead of creating a new one."
+#~ msgstr "Clienții cu cont de portal pot semna și fără a aștepta un e-mail: pe pagina de start a portalului lor, tichetul :guilabel:`Direct debit` (*Sign a SEPA direct debit mandate to pay by bank debit*) deschide pagina de semnare, la adresa ``/my/sepa_mandate``. Adăugați ``?scheme=B2B`` la adresă pentru a oferi un mandat business (B2B). Mandatul din portal este recurent, pentru compania curentă, iar clientul trebuie să se autentifice mai întâi. O cerere încă deschisă este reutilizată în loc să se creeze una nouă."
 
 #~ msgid "When clicking on the :guilabel:`Send Tax Integration` button, an XML file of the appropriate :guilabel:`Document Type` is generated, attached to the bill, and sent as for invoices."
 #~ msgstr "Când faceți clic pe butonul :guilabel:`Trimiteți integrarea fiscală`, este generat un fișier XML cu :guilabel:`Tipul documentului` corespunzător, atașat facturii și trimis ca pentru facturi."

@@ -61,6 +61,10 @@ the signature request. The signature request opens on screen; it is also listed 
 :menuselection:`eYssen Sign --> Sign Requests`, with the reference *SEPA mandate* followed by the
 mandate reference.
 
+Once the request is sent, the data of the mandate (customer, company, reference, scheme and type)
+can no longer be changed, so the mandate always matches the document that the customer signs. To
+correct something, :ref:`withdraw the request <sign/manage-invitations>` and send a new mandate.
+
 What the customer does
 ======================
 
@@ -77,8 +81,8 @@ Customers with a portal account can also sign without waiting for an email: on t
 page, the :guilabel:`Direct debit` tile (*Sign a SEPA direct debit mandate to pay by bank debit*)
 opens the signing page, at the address ``/my/sepa_mandate``. Add ``?scheme=B2B`` to the address to
 offer a business (B2B) mandate. The portal mandate is recurrent, for the current company,
-and the customer has to sign in first. A request that is still open is reused instead of creating
-a new one.
+and the customer has to sign in first. A request that can still be signed is reused instead of
+creating a new one.
 
 Result and evidence
 ===================

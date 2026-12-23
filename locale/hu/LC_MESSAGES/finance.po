@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 13:34+0100\n"
+"POT-Creation-Date: 2026-12-23 14:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Hungarian <hu@li.org>\n"
@@ -9272,7 +9272,7 @@ msgid "Import the bank statement (:doc:`../bank/statement_import`) and :doc:`rec
 msgstr "Importálja a bankkivonatot (:doc:`../bank/statement_import`), és :doc:`egyeztesse <../bank/reconciliation>` a terheléseket a számlákkal, mint bármely más kifizetésnél. A szállítói számlák :guilabel:`Banki utalás` oszlopa megmutatja, mi ment el a bankba: a számla :guilabel:`Teljesen beküldve`, ha a jóváhagyott kötegek fedezik a nyitott összegét, és :guilabel:`Részlegesen beküldve`, ha csak egy részét."
 
 #: ../../content/applications/finance/accounting/payments/batch_bank_transfers.rst:249
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:127
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:131
 #: ../../content/applications/finance/accounting/payments/spanish_remittances.rst:165
 msgid ":doc:`payment_orders`"
 msgstr ":doc:`payment_orders`"
@@ -10288,7 +10288,7 @@ msgstr "A funkciót a *SEPA Mandate Online Signature* modul biztosítja, amelyhe
 
 #: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:22
 msgid "The :guilabel:`SEPA Creditor Identifier` of the *company* is set in :menuselection:`Accounting --> Configuration --> Settings` (see :ref:`SEPA identifiers <accounting/payment-orders/configuration>`). It is printed on the mandate. Even if you use one identifier per payment mode, the company needs one to send a mandate; otherwise sending stops with *Set the SEPA creditor identifier of ... first*."
-msgstr "A *vállalat* :guilabel:`SEPA jogosulti azonosító` értékét a :menuselection:`Könyvelés --> Konfiguráció --> Beállítások` menüpontban kell megadni (lásd: :ref:`SEPA-azonosítók <accounting/payment-orders/configuration>`). Ez szerepel a megbízáson. Még ha fizetési módonként egy azonosítót használ is, a megbízás küldéséhez a vállalatnak is szüksége van egyre; ellenkező esetben a küldés leáll a következő üzenettel: *Set the SEPA creditor identifier of ... first*."
+msgstr "A *vállalat* :guilabel:`SEPA jogosulti azonosító` értékét a :menuselection:`Könyvelés --> Konfiguráció --> Beállítások` menüpontban kell megadni (lásd: :ref:`SEPA-azonosítók <accounting/payment-orders/configuration>`). Ez szerepel a megbízáson. Még ha fizetési módonként egy azonosítót használ is, a megbízás küldéséhez a vállalatnak is szüksége van egyre; ellenkező esetben a küldés leáll a következő üzenettel: *Előbb adja meg a(z) ... SEPA hitelezőazonosítóját*."
 
 #: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:27
 msgid "The customer has an email address (or a contact with an email address, which is used when the customer has none). The one-time code and the link are sent there."
@@ -10324,101 +10324,105 @@ msgstr "Az :guilabel:`Egyszer használatos kód` mezőben válassza ki, hogyan k
 
 #: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:58
 msgid "Odoo reserves the mandate reference, generates a one-page mandate form in the language of the customer (creditor, creditor identifier, mandate reference, scheme text, type of payment) and sends the signature request. The signature request opens on screen; it is also listed under :menuselection:`eYssen Sign --> Sign Requests`, with the reference *SEPA mandate* followed by the mandate reference."
-msgstr "Az Odoo lefoglalja a megbízás hivatkozását, egyoldalas megbízási űrlapot állít elő az ügyfél nyelvén (jogosult, jogosulti azonosító, megbízás hivatkozása, séma szövege, fizetés típusa), és elküldi az aláírási kérelmet. Az aláírási kérelem megnyílik a képernyőn; az :menuselection:`eYssen Sign --> Aláírási kérelmek` menüpontban is szerepel, *SEPA mandate* hivatkozással, amelyet a megbízás hivatkozása követ."
+msgstr "Az Odoo lefoglalja a megbízás hivatkozását, egyoldalas megbízási űrlapot állít elő az ügyfél nyelvén (jogosult, jogosulti azonosító, megbízás hivatkozása, séma szövege, fizetés típusa), és elküldi az aláírási kérelmet. Az aláírási kérelem megnyílik a képernyőn; az :menuselection:`eYssen aláírás --> Aláírási kérések` menüpontban is szerepel, *SEPA-mandátum* hivatkozással, amelyet a megbízás hivatkozása követ."
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:65
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:64
+msgid "Once the request is sent, the data of the mandate (customer, company, reference, scheme and type) can no longer be changed, so the mandate always matches the document that the customer signs. To correct something, :ref:`withdraw the request <sign/manage-invitations>` and send a new mandate."
+msgstr "A kérelem elküldése után a megbízás adatai (ügyfél, vállalat, hivatkozás, séma és típus) már nem módosíthatók, így a megbízás mindig megegyezik azzal a dokumentummal, amelyet az ügyfél aláír. Ha javítani szeretne valamit, :ref:`vonja vissza a kérelmet <sign/manage-invitations>`, és küldjön új megbízást."
+
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:69
 msgid "What the customer does"
 msgstr "Az ügyfél teendői"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:67
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:71
 msgid "The customer receives an email with a link to the mandate and:"
 msgstr "Az ügyfél e-mailt kap a megbízásra mutató hivatkozással, és:"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:69
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:73
 msgid "enters the six-digit code received by email and/or SMS. The document opens only after this step. The code is valid for 10 minutes and the signer has three attempts;"
 msgstr "megadja az e-mailben és/vagy SMS-ben kapott hatjegyű kódot. A dokumentum csak e lépés után nyílik meg. A kód 10 percig érvényes, és az aláírónak három kísérlete van;"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:71
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:75
 msgid "fills in their name, address, postal code, city, country, the :guilabel:`Account number (IBAN)`, the BIC (optional), the place and the date. The IBAN is checked before the signature: an invalid number is refused with the message *The IBAN ... is not valid. Please check it.*;"
-msgstr "megadja a nevét, címét, irányítószámát, városát, országát, a :guilabel:`Számlaszám (IBAN)` értékét, a BIC-et (nem kötelező), a helyet és a dátumot. Az IBAN-t az aláírás előtt ellenőrzi a rendszer: az érvénytelen számot a következő üzenettel utasítja el: *The IBAN ... is not valid. Please check it.*;"
+msgstr "megadja a nevét, címét, irányítószámát, városát, országát, a :guilabel:`Számlaszám (IBAN)` értékét, a BIC-et (nem kötelező), a helyet és a dátumot. Az IBAN-t az aláírás előtt ellenőrzi a rendszer: az érvénytelen számot a következő üzenettel utasítja el: *A(z) ... IBAN érvénytelen. Kérjük, ellenőrizze.*;"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:74
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:78
 msgid "signs on screen."
 msgstr "aláír a képernyőn."
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:76
-msgid "Customers with a portal account can also sign without waiting for an email: on their portal home page, the :guilabel:`Direct debit` tile (*Sign a SEPA direct debit mandate to pay by bank debit*) opens the signing page, at the address ``/my/sepa_mandate``. Add ``?scheme=B2B`` to the address to offer a business (B2B) mandate. The portal mandate is recurrent, for the current company, and the customer has to sign in first. A request that is still open is reused instead of creating a new one."
-msgstr "A portálfiókkal rendelkező ügyfelek e-mailre várakozás nélkül is aláírhatnak: a portál kezdőoldalán a :guilabel:`Csoportos beszedés` csempe (*Sign a SEPA direct debit mandate to pay by bank debit*) megnyitja az aláírási oldalt a ``/my/sepa_mandate`` címen. Adja hozzá a ``?scheme=B2B`` részt a címhez, hogy vállalati (B2B) megbízást kínáljon. A portálon létrehozott megbízás ismétlődő, az aktuális vállalatra szól, és az ügyfélnek előbb be kell jelentkeznie. A még nyitott kérelmet a rendszer újra felhasználja új létrehozása helyett."
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:80
+msgid "Customers with a portal account can also sign without waiting for an email: on their portal home page, the :guilabel:`Direct debit` tile (*Sign a SEPA direct debit mandate to pay by bank debit*) opens the signing page, at the address ``/my/sepa_mandate``. Add ``?scheme=B2B`` to the address to offer a business (B2B) mandate. The portal mandate is recurrent, for the current company, and the customer has to sign in first. A request that can still be signed is reused instead of creating a new one."
+msgstr "A portálfiókkal rendelkező ügyfelek e-mailre várakozás nélkül is aláírhatnak: a portál kezdőoldalán a :guilabel:`Csoportos beszedés` csempe (*Írjon alá SEPA-beszedési megbízást, hogy számlaterheléssel fizessen*) megnyitja az aláírási oldalt a ``/my/sepa_mandate`` címen. Adja hozzá a ``?scheme=B2B`` részt a címhez, hogy vállalati (B2B) megbízást kínáljon. A portálon létrehozott megbízás ismétlődő, az aktuális vállalatra szól, és az ügyfélnek előbb be kell jelentkeznie. A még aláírható kérelmet a rendszer újra felhasználja új létrehozása helyett."
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:84
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:88
 msgid "Result and evidence"
 msgstr "Eredmény és bizonyíték"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:86
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:90
 msgid "When the customer has signed, the following is done automatically:"
 msgstr "Amikor az ügyfél aláírt, a következők történnek automatikusan:"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:88
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:92
 msgid "the customer's bank account is found by IBAN, or created (with the bank of the BIC when given);"
 msgstr "a rendszer megkeresi az ügyfél bankszámláját IBAN alapján, vagy létrehozza (a megadott BIC szerinti bankkal);"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:89
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:93
 msgid "a mandate is created and validated, in the state :guilabel:`Valid`, with the reference, scheme and type of the request. The :guilabel:`Date of Signature of the Mandate` is the date of the signature in the time zone of the customer (or of your company when the customer has none), and the :guilabel:`Sequence Type for Next Debit` of a recurrent mandate is :guilabel:`First`;"
 msgstr "létrejön és érvényesítésre kerül egy megbízás :guilabel:`Érvényes` állapotban, a kérelem hivatkozásával, sémájával és típusával. A :guilabel:`A megbízás aláírásának dátuma` az aláírás dátuma az ügyfél időzónájában (vagy a vállalat időzónájában, ha az ügyfélnek nincs), az ismétlődő megbízás :guilabel:`Sorozattípus a következő beszedéshez` értéke pedig :guilabel:`Első`;"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:93
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:97
 msgid "the signed PDF is stored as the :guilabel:`Scan of the Mandate` and attached to the mandate;"
 msgstr "az aláírt PDF :guilabel:`A megbízás beszkennelt példánya` néven kerül tárolásra, és csatolódik a megbízáshoz;"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:94
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:98
 msgid "an evidence file named *<mandate reference>_evidence.json* is attached to the mandate;"
 msgstr "egy *<mandate reference>_evidence.json* nevű bizonyítékfájl csatolódik a megbízáshoz;"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:95
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:99
 msgid "a message in the chatter of the mandate confirms the online signature."
 msgstr "a megbízás csevegésében üzenet erősíti meg az online aláírást."
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:97
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:101
 msgid "The mandate form has an :guilabel:`Online Signature` field that opens the signature request. On the request, the :guilabel:`SEPA Mandate` tab shows the debtor, creditor, reference, scheme, type and the mandate created, and :guilabel:`Verify Document` checks the audit log and the document hash again (see :ref:`Audit & verification <sign/audit>`)."
 msgstr "A megbízás űrlapján van egy :guilabel:`Online aláírás` mező, amely megnyitja az aláírási kérelmet. A kérelmen a :guilabel:`SEPA-mandátum` lap mutatja az adóst, a jogosultat, a hivatkozást, a sémát, a típust és a létrehozott megbízást, a :guilabel:`Dokumentum ellenőrzése` pedig újra ellenőrzi az auditnaplót és a dokumentum hash-ét (lásd: :ref:`Audit és ellenőrzés <sign/audit>`)."
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:102
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:106
 msgid "The evidence file (JSON) contains:"
 msgstr "A bizonyítékfájl (JSON) tartalma:"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:104
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:108
 msgid "the request, the mandate reference, the creditor and its creditor identifier, the debtor, the scheme and the type;"
 msgstr "a kérelem, a megbízás hivatkozása, a jogosult és jogosulti azonosítója, az adós, a séma és a típus;"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:106
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:110
 msgid "how the signer was identified (one-time code by email, SMS or both);"
 msgstr "hogyan azonosították az aláírót (egyszer használatos kód e-mailben, SMS-ben vagy mindkettőben);"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:107
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:111
 msgid "for each signer: name, email, signature time in UTC, IP address and whether the code was verified;"
 msgstr "aláírónként: név, e-mail-cím, az aláírás ideje UTC szerint, IP-cím, és hogy a kódot ellenőrizték-e;"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:109
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:113
 msgid "the SHA-256 hash of the signed document;"
 msgstr "az aláírt dokumentum SHA-256 hash-e;"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:110
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:114
 msgid "the complete audit log with the hash of each entry, and whether the hash chain is valid."
 msgstr "a teljes auditnapló az egyes bejegyzések hash-ével, és hogy a hash-lánc érvényes-e."
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:113
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:117
 msgid "Whether a simple electronic signature confirmed by a one-time code is enough for your bank, and as evidence if a customer claims a refund of a debit they did not authorise (possible for 13 months), has to be confirmed with your bank and your advisers. Keep the signed PDF and the evidence file for as long as you collect with the mandate."
 msgstr "Azt, hogy az egyszer használatos kóddal megerősített egyszerű elektronikus aláírás elegendő-e a bankja számára, illetve bizonyítékként arra az esetre, ha egy ügyfél olyan beszedés visszatérítését kéri, amelyet nem engedélyezett (13 hónapig lehetséges), egyeztetni kell a bankjával és a tanácsadóival. Az aláírt PDF-et és a bizonyítékfájlt addig őrizze meg, amíg a megbízás alapján beszed."
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:119
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:123
 msgid "Then use the mandate"
 msgstr "Ezután használja a megbízást"
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:121
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:125
 msgid "The mandate is proposed on the customer's invoices whose payment mode is :guilabel:`SEPA Direct Debit for customers`, so the customer is collected with the next debit order. With the *Subscriptions - SEPA Direct Debit* module, it is also proposed on the customer's new :doc:`subscription contracts <../../../sales/subscriptions/automatic_payments>`."
 msgstr "A megbízást a rendszer az ügyfél azon számláin javasolja, amelyek fizetési módja :guilabel:`SEPA csoportos beszedés vevők részére`, így az ügyfélnél a következő inkasszómegbízással történik a beszedés. A *Subscriptions - SEPA Direct Debit* modullal az ügyfél új :doc:`előfizetési szerződésein <../../../sales/subscriptions/automatic_payments>` is javasolja."
 
-#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:128
+#: ../../content/applications/finance/accounting/payments/sepa_mandate_signature.rst:132
 msgid ":ref:`Two-factor authentication of Sign <sign/2fa>`"
 msgstr ":ref:`A Sign kétfaktoros hitelesítése <sign/2fa>`"
 
@@ -38887,6 +38891,9 @@ msgstr ":ref:`Navigáljon a Xendit fizetési szolgáltatóhoz <payment_providers
 #: ../../content/applications/finance/payment_providers/xendit.rst:59
 msgid "Fill in the :guilabel:`Secret Key` and :guilabel:`Webhook Token` fields with the information saved at the step :ref:`payment_providers/xendit/configure_dashboard`."
 msgstr "Töltse ki a :guilabel:`Titkos kulcs` és a :guilabel:`Webhook-token` mezőket a :ref:`payment_providers/xendit/configure_dashboard` lépésnél elmentett adatokkal."
+
+#~ msgid "Customers with a portal account can also sign without waiting for an email: on their portal home page, the :guilabel:`Direct debit` tile (*Sign a SEPA direct debit mandate to pay by bank debit*) opens the signing page, at the address ``/my/sepa_mandate``. Add ``?scheme=B2B`` to the address to offer a business (B2B) mandate. The portal mandate is recurrent, for the current company, and the customer has to sign in first. A request that is still open is reused instead of creating a new one."
+#~ msgstr "A portálfiókkal rendelkező ügyfelek e-mailre várakozás nélkül is aláírhatnak: a portál kezdőoldalán a :guilabel:`Csoportos beszedés` csempe (*Sign a SEPA direct debit mandate to pay by bank debit*) megnyitja az aláírási oldalt a ``/my/sepa_mandate`` címen. Adja hozzá a ``?scheme=B2B`` részt a címhez, hogy vállalati (B2B) megbízást kínáljon. A portálon létrehozott megbízás ismétlődő, az aktuális vállalatra szól, és az ügyfélnek előbb be kell jelentkeznie. A még nyitott kérelmet a rendszer újra felhasználja új létrehozása helyett."
 
 #~ msgid "When clicking on the :guilabel:`Send Tax Integration` button, an XML file of the appropriate :guilabel:`Document Type` is generated, attached to the bill, and sent as for invoices."
 #~ msgstr "A :guilabel:`Adóintegráció küldése` gombra kattintva létrejön egy XML fájl a megfelelő :guilabel:`Dokumentumtípushoz`, amelyet csatolnak a számlához, és elküldenek, ahogyan a számlák esetében is történik."

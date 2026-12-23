@@ -5,7 +5,7 @@ Lead mining
 .. |IAP| replace:: :abbr:`IAP (In-App Purchase)`
 .. |CC| replace:: :guilabel:`Companies and their Contacts`
 
-*Lead mining* is a feature that allows *CRM* users to generate new leads directly into their Odoo
+*Lead mining* is a feature that allows *CRM* users to generate new leads directly into their eYssen
 database. To ensure lead qualification, lead mining output is determined by a variety of filtering
 criteria, such as the country, the company size, and the industry.
 

@@ -47,7 +47,7 @@ terminal device.
 Once the transaction is successful, the payment is automatically validated in Point of Sale.
 
 .. note::
-   - Connection issues between Odoo and the payment terminal result in transaction cancellation.
+   - Connection issues between eYssen and the payment terminal result in transaction cancellation.
    - To cancel the payment request, click :guilabel:`Cancel`.
 
 .. toctree::

@@ -11,7 +11,7 @@ to a designated sales team and salesperson.
 Customize contact forms
 =======================
 
-By default, the *Contact Us* page on an Odoo website displays a preconfigured contact form. This
+By default, the *Contact Us* page on an eYssen website displays a preconfigured contact form. This
 form can be customized, as needed, to suit the needs of a specific sales team.
 
 Navigate to :menuselection:`Website app --> Contact Us`, then click :guilabel:`Edit` in the

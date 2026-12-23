@@ -39,7 +39,7 @@ to them and the current estimate. For each party:
    :module: pos_restaurant_appointment
    :notes: English UI, light theme, 1440px width, crop to the right panel.
 
-How the wait is estimated: Odoo looks for the earliest moment, in five-minute steps over the next
+How the wait is estimated: eYssen looks for the earliest moment, in five-minute steps over the next
 four hours, when a table that fits the party is free, taking into account the bookings, the seated
 parties, the open orders, and the parties ahead in the queue. The result is rounded up to five
 minutes. The pacing limit is not taken into account.
@@ -70,9 +70,10 @@ can wait for a full time of a later moment or day:
   :doc:`/applications/websites/website/table_booking`).
 
 A waitlisted booking shows the :guilabel:`Waitlist` status and its position. When a table is freed
-on that day (a cancellation, a no-show, a party that finishes early, or an offer that lapsed), Odoo
-offers it to the waiting parties that fit, in the order they joined, at most :guilabel:`Waitlist
-Notify Batch` parties at a time. The guests receive the :guilabel:`Email on Waitlist Offer` (and a
-text or WhatsApp message if these channels are set up) and have :guilabel:`Waitlist Hold Minutes` to
-confirm. The booking then shows :guilabel:`Offer sent`. The :guilabel:`Waitlist` filter of the
-:doc:`reservations <backend>` lists the waiting and offered parties.
+on that day (a cancellation, a no-show, a party that finishes early, or an offer that lapsed),
+eYssen offers it to the waiting parties that fit, in the order they joined, at most
+:guilabel:`Waitlist Notify Batch` parties at a time. The guests receive the :guilabel:`Email on
+Waitlist Offer` (and a text or WhatsApp message if these channels are set up) and have
+:guilabel:`Waitlist Hold Minutes` to confirm. The booking then shows :guilabel:`Offer sent`. The
+:guilabel:`Waitlist` filter of the :doc:`reservations <backend>` lists the waiting and offered
+parties.

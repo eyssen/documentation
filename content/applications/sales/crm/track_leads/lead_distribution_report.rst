@@ -80,7 +80,7 @@ the third, rightmost field.
 
 In this third field, enter the name of the desired sales team(s) that are to be included in the
 report. It is important for all :guilabel:`contains` argument values to be specific enough and
-spelled correctly as they exist in Odoo, otherwise this risks returning multiple (or zero) values.
+spelled correctly as they exist in eYssen, otherwise this risks returning multiple (or zero) values.
 
 .. screenshot:: sales-crm-lead-distribution-sales-team
    :menu: CRM ‣ Leads ‣ Leads ‣ Filters ‣ Add Custom Filter

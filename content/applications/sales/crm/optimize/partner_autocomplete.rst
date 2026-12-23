@@ -18,7 +18,7 @@ The information provided by partner autocomplete can include general information
 .. important::
    When getting a company's contact information make sure to be aware of the latest EU regulations.
    For more information about General Data Protection Regulation refer to: `Odoo GDPR
-   <http://odoo.com/gdpr>`_. In Odoo, individual contact information cannot be searched for with
+   <http://odoo.com/gdpr>`_. In eYssen, individual contact information cannot be searched for with
    the partner autocomplete feature.
 
 Configuration
@@ -38,7 +38,7 @@ Autocomplete` feature, by ticking the checkbox beside it, and clicking :guilabel
 Enrich contacts with corporate data
 ===================================
 
-From any module, as the user is typing in the name of a new company contact, Odoo reveals a large
+From any module, as the user is typing in the name of a new company contact, eYssen reveals a large
 drop-down menu of potential match suggestions. If any are selected, the contact is then populated
 with corporate data related to that specific selection.
 

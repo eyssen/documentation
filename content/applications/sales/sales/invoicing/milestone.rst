@@ -13,7 +13,7 @@ happens, in addition to paying a large bill in several installments, instead of 
 Create milestone products
 =========================
 
-In Odoo, each milestone of a project is considered as an individual product.
+In eYssen, each milestone of a project is considered as an individual product.
 
 To create and/or configure products to work like this, first navigate to :menuselection:`Sales app
 --> Products --> Products`. Then, click on a product, or create a new one by clicking
@@ -58,11 +58,11 @@ To ensure workflows are as seamless as possible, it is recommended that an optio
 When the :guilabel:`Create on Order` default option of :guilabel:`Nothing` is clicked, a drop-down
 menu is revealed with the following options:
 
-- :guilabel:`Task`: Odoo creates a task related to this milestone product in the *Projects* app when
-  this specific product is ordered.
-- :guilabel:`Project \& Task`: Odoo creates a project and task related to this milestone product in
-  the *Projects* app when this specific product is ordered.
-- :guilabel:`Project`: Odoo creates a project related to this milestone product in the *Projects*
+- :guilabel:`Task`: eYssen creates a task related to this milestone product in the *Projects* app
+  when this specific product is ordered.
+- :guilabel:`Project \& Task`: eYssen creates a project and task related to this milestone product
+  in the *Projects* app when this specific product is ordered.
+- :guilabel:`Project`: eYssen creates a project related to this milestone product in the *Projects*
   app when this specific product is ordered.
 
 When :guilabel:`Task` is selected, a :guilabel:`Project` field appears. In this field, select to
@@ -225,8 +225,8 @@ On the :guilabel:`Create invoices` pop-up window, leave the :guilabel:`Create In
 default :guilabel:`Regular Invoice` selection, and click the :guilabel:`Create Draft Invoice`
 button.
 
-Upon clicking :guilabel:`Create Draft Invoice`, Odoo reveals the :guilabel:`Customer Invoice Draft`,
-*only* showing that reached milestone in the :guilabel:`Invoice Lines` tab.
+Upon clicking :guilabel:`Create Draft Invoice`, eYssen reveals the :guilabel:`Customer Invoice
+Draft`, *only* showing that reached milestone in the :guilabel:`Invoice Lines` tab.
 
 .. screenshot:: sales-milestone-invoice-draft
    :menu: Accounting ‣ Customers ‣ Invoices ‣ (the draft invoice)
@@ -252,7 +252,7 @@ When :guilabel:`Register Payment` is clicked, a :guilabel:`Register Payment` pop
 On this pop-up window, confirm the accuracy of the auto-populated fields, then click
 :guilabel:`Create Payment`.
 
-When clicked, the pop-up window disappears, and Odoo returns to the invoice for that milestone,
+When clicked, the pop-up window disappears, and eYssen returns to the invoice for that milestone,
 which now has a green :guilabel:`In Payment` banner in the upper-right corner. This banner signifies
 the invoice has been paid.
 

@@ -151,7 +151,7 @@ number of :guilabel:`Visits`, :guilabel:`Bookings`, :guilabel:`No-shows` and
 :guilabel:`Cancellations`, the last visit, the total spent, the guest tags, the preferences, and the
 other upcoming bookings of the guest. Click the :icon:`fa-pencil` (:guilabel:`Edit guest notes`)
 icon to select the guest tags and type the preferences (for example allergies or a favourite
-table), then click :guilabel:`Save`. Odoo does not fill in tags or preferences by itself: only the
+table), then click :guilabel:`Save`. eYssen does not fill in tags or preferences by itself: only the
 staff does. See :ref:`pos/table-booking/guests`.
 
 .. _pos/table-booking/new:
@@ -173,7 +173,7 @@ Click :guilabel:`New booking` in the toolbar. The same dialog opens with :guilab
 #. :guilabel:`Restaurant`: shown when the point of sale handles several restaurants.
 #. :guilabel:`Guest`: click :guilabel:`Find customer` to choose an existing customer, or type the
    :guilabel:`Name`, :guilabel:`Phone` and :guilabel:`Email`. When no customer matches the email or
-   the phone, Odoo creates one from these details.
+   the phone, eYssen creates one from these details.
 #. :guilabel:`Party size`: use the :icon:`fa-minus` and :icon:`fa-plus` buttons, type the number,
    or click a quick size. A hint tells when the party is outside the online limits or is a large
    party; the staff can still book it.

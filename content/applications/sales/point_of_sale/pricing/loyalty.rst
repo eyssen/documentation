@@ -3,7 +3,7 @@ Loyalty programs
 ================
 
 Encourage your customers to keep shopping at your point of sale with **loyalty and promotion
-programs**. Odoo supports several program types, all of them usable directly from the POS
+programs**. eYssen supports several program types, all of them usable directly from the POS
 interface.
 
 Configuration

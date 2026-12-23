@@ -2,7 +2,7 @@
 Create quotations
 =================
 
-In Odoo **Sales**, quotations can be created and sent to customers. Once a quotation has been
+In eYssen **Sales**, quotations can be created and sent to customers. Once a quotation has been
 confirmed, it officially turns into a *sales order*, which can then be invoiced and paid for.
 
 .. _sales/quotation-settings:
@@ -69,7 +69,7 @@ Quotations on this page appear in a default list view, but can also be viewed in
 :icon:`fa-clock-o` :guilabel:`Activity` view.
 
 To view and/or modify any listed quotation from the :guilabel:`Quotations` dashboard, click on the
-desired quotation line from the list, and Odoo reveals the specific form for that selected
+desired quotation line from the list, and eYssen reveals the specific form for that selected
 quotation.
 
 Create quotation
@@ -226,7 +226,7 @@ that can be configured.
 - :guilabel:`Customer Reference`: Enter a custom reference ID for this customer. The entered
   reference ID can contain letters, numbers, or a mix of both.
 - :guilabel:`Tags`: Add specific tags to the quotation for added organization and enhanced
-  searchability in the Odoo **Sales** application. Multiple tags can be added, if necessary.
+  searchability in the eYssen **Sales** application. Multiple tags can be added, if necessary.
 - :guilabel:`Deal Salesperson`: The salesperson who earns the commission on this order. It follows
   the :guilabel:`Salesperson` field while the order is still a quotation, and is frozen on
   confirmation. This field only appears if the *Commissions* module is installed. See
@@ -341,8 +341,8 @@ At the top of the form, there is a series of buttons:
   the quotation, via email, to the customer, so they can review and confirm it.
 - :guilabel:`Confirm`: When clicked, the quotation is confirmed, and the status changes to
   :guilabel:`Sales Order`.
-- :guilabel:`Preview`: When clicked, Odoo reveals a preview of the quotation the customer sees when
-  they log into their customer portal. Click the :icon:`fa-arrow-right` :guilabel:`Back to edit
+- :guilabel:`Preview`: When clicked, eYssen reveals a preview of the quotation the customer sees
+  when they log into their customer portal. Click the :icon:`fa-arrow-right` :guilabel:`Back to edit
   mode` link at the top of the preview page, in the blue banner, to return to the quotation form.
 - :guilabel:`Cancel`: When clicked, the quotation is canceled.
 

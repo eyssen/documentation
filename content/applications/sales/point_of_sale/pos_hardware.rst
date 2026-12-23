@@ -2,7 +2,7 @@
 Hardware
 ========
 
-Odoo Point of Sale supports integration with a variety of hardware, including :doc:`payment
+eYssen Point of Sale supports integration with a variety of hardware, including :doc:`payment
 terminals <payment_methods/terminals>`, :ref:`customer displays <pos/display>`, :doc:`barcode
 scanners <shop/barcode>`, and :doc:`ePOS printers <configuration/epos_printers>`.
 

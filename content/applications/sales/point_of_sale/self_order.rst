@@ -131,7 +131,7 @@ Additional settings
    .. tab:: Language
 
       This option allows you to enable multiple languages for the self-ordering interface. The
-      suggested languages are those already installed in Odoo. To expand the selection, add more
+      suggested languages are those already installed in eYssen. To expand the selection, add more
       languages:
 
       #. Click :icon:`fa-arrow-right` :guilabel:`Add Languages`.

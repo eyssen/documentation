@@ -4,7 +4,7 @@ Invoice based on delivered or ordered quantities
 
 Different business policies might require different options for invoicing:
 
-- The *Invoice what is ordered* rule is used as the default mode in Odoo *Sales*, which means
+- The *Invoice what is ordered* rule is used as the default mode in eYssen *Sales*, which means
   customers are invoiced once the sales order is confirmed.
 - The *Invoice what is delivered* rule invoices customers once the delivery is done. This rule is
   often used for businesses that sell materials, liquids, or food in large quantities. In these
@@ -52,9 +52,9 @@ can be changed manually using the drop-down menu.
 Impact on sales flow
 ====================
 
-In Odoo *Sales*, the basic sales flow starts with the creation of a quotation. Then, that quotation
-is sent to a customer. Next, it needs to be confirmed, which turns the quotation into a sales order.
-This, in turn, creates an invoice.
+In eYssen *Sales*, the basic sales flow starts with the creation of a quotation. Then, that
+quotation is sent to a customer. Next, it needs to be confirmed, which turns the quotation into a
+sales order. This, in turn, creates an invoice.
 
 The following is a breakdown of how invoicing policy rules impact the aforementioned sales flow:
 
@@ -90,7 +90,7 @@ The following is a breakdown of how invoicing policy rules impact the aforementi
       :module: sale_stock
       :notes: English UI, light theme, 1440px width, crop to the order-lines table.
 
-   Odoo automatically adds the quantities to the invoice, both :guilabel:`Delivered` and
+   eYssen automatically adds the quantities to the invoice, both :guilabel:`Delivered` and
    :guilabel:`Invoiced`, even if it's a partial delivery, when the quotation is confirmed.
 
 Finally, there are a few different options to create an invoice: :guilabel:`Regular invoice`,

@@ -2,7 +2,7 @@
 Multi-employee management
 =========================
 
-Odoo Point of Sale (POS) offers a **Log in with Employees** feature, allowing multiple users to
+eYssen Point of Sale (POS) offers a **Log in with Employees** feature, allowing multiple users to
 :ref:`log into a POS session <pos/employee_login/use>`. Activating this feature enables the
 following actions:
 
@@ -31,7 +31,8 @@ settings <configuration/settings>`. Then,
 
 .. note::
    - Leaving the :guilabel:`Basic rights` field empty allows all employees to log in.
-   - Leaving the :guilabel:`Advanced rights` field empty grants extended rights to Odoo users only.
+   - Leaving the :guilabel:`Advanced rights` field empty grants extended rights to eYssen users
+     only.
 
 .. tip::
    Click the :icon:`fa-ellipsis-v` (:guilabel:`vertical ellipsis`) button on the top right corner of
@@ -71,7 +72,7 @@ settings <configuration/settings>`. Then,
 
       In addition to the basic rights, employees with advanced rights can also:
 
-      - Access the Odoo backend interface.
+      - Access the eYssen backend interface.
       - Create products.
       - :ref:`Close the current POS session <pos/session-close>`.
 

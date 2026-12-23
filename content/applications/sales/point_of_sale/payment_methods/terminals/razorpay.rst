@@ -19,7 +19,7 @@ Locate your Razorpay credentials
 `Create a Razorpay account <https://razorpay.com/docs/payments/easy-create-account/>`_ and set it up
 on their website.
 
-You need the following credentials to set up the payment method in Odoo:
+You need the following credentials to set up the payment method in eYssen:
 
 - `API key <https://razorpay.com/docs/payments/dashboard/account-settings/api-keys/>`_
 - Razorpay username

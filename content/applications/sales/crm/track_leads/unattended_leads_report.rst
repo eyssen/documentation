@@ -3,8 +3,8 @@ Unattended leads report
 =======================
 
 *Unattended leads* are leads that have scheduled activities that are either due or past due.
-Whenever an activity is scheduled, Odoo tracks the due date, and sends email reminders to the users
-the activity is assigned to.
+Whenever an activity is scheduled, eYssen tracks the due date, and sends email reminders to the
+users the activity is assigned to.
 
 An *unattended leads report* compiles all active leads in the pipeline with due or past due
 activities, allowing a sales manager to identify which opportunities require immediate attention.

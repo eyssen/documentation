@@ -2,7 +2,7 @@
 PDF quote builder
 =================
 
-The *PDF Quote Builder* in Odoo *Sales* provides the opportunity to send customers a fully
+The *PDF Quote Builder* in eYssen *Sales* provides the opportunity to send customers a fully
 customized PDF file for quotes, showcasing the company and products, with various information and
 design elements, instead of just showing the price and total.
 
@@ -13,12 +13,9 @@ the offer for the customer.
 Having a customized PDF in quotes provides a heightened conclusion to the shopping experience for
 customers, and adds an elegant level of professionalism to a company.
 
-.. seealso::
-   `Odoo Quick Tips - Create a PDF quote [video] <https://www.youtube.com/watch?v=tQNydBZt-VI>`_
-
 .. note::
    It is recommended to edit PDF forms with Adobe software. The form fields on the header and footer
-   PDF templates are necessary to get dynamic values with Odoo.
+   PDF templates are necessary to get dynamic values with eYssen.
 
 Configuration
 =============
@@ -33,9 +30,9 @@ To do that, navigate to :menuselection:`Sales app --> Configuration --> Settings
 Add PDF as Header/Footer
 ========================
 
-In Odoo *Sales*, it's possible to add a custom PDF that can be used either as a header or a footer.
-When the PDF quote builder is activated in a quotation, you can then select as many headers and
-footers as you wish to use, these PDF will then also be inserted in the final PDF.
+In eYssen *Sales*, it's possible to add a custom PDF that can be used either as a header or a
+footer. When the PDF quote builder is activated in a quotation, you can then select as many headers
+and footers as you wish to use, these PDF will then also be inserted in the final PDF.
 
 To add a custom PDF as header or footer, start by navigating to :menuselection:`Sales app -->
 Configuration --> Headers/Footers`. From this page, either click :guilabel:`New` or
@@ -74,10 +71,10 @@ Lastly, beside the :guilabel:`File Content` field, you have the possibility to
 Dynamic text in PDFs
 ====================
 
-While creating custom PDFs for quotes, use *dynamic text* for Odoo to auto-fill the PDF content with
-information related to the quote from the Odoo database, like names, prices, etc.
+While creating custom PDFs for quotes, use *dynamic text* for eYssen to auto-fill the PDF content
+with information related to the quote from the eYssen database, like names, prices, etc.
 
-Dynamic text values are form components (text inputs) that can be added in a PDF file, and Odoo
+Dynamic text values are form components (text inputs) that can be added in a PDF file, and eYssen
 automatically fills those values in with information related to the quote.
 
 Dynamic text values
@@ -119,11 +116,11 @@ requires it.
 
 .. example::
    When a PDF is built, it's best practice to use common dynamic text values (:guilabel:`name` and
-   :guilabel:`partner_id_name`). When uploaded into the database, Odoo auto-populates those fields
+   :guilabel:`partner_id_name`). When uploaded into the database, eYssen auto-populates those fields
    with the information from their respective fields.
 
-   In this case, Odoo would auto-populate the Sales Order Reference in the :guilabel:`name` dynamic
-   text field, and the Customer Name in the :guilabel:`partner_id_name` field.
+   In this case, eYssen would auto-populate the Sales Order Reference in the :guilabel:`name`
+   dynamic text field, and the Customer Name in the :guilabel:`partner_id_name` field.
 
    .. screenshot:: sales-pdf-quote-builder-dynamic-values
       :menu: Sales ‣ Configuration ‣ Headers/Footers ‣ (a header)
@@ -134,7 +131,7 @@ requires it.
       :notes: English UI, light theme, crop to the PDF page.
 
 Once the PDF file(s) are complete, save them to the computer's hard drive, and proceed to upload
-them to Odoo via :menuselection:`Sales app --> Configuration --> Headers/Footers`.
+them to eYssen via :menuselection:`Sales app --> Configuration --> Headers/Footers`.
 
 .. example::
    When uploading PDF containing the form field :guilabel:`invoice_partner_country`, which is an
@@ -152,8 +149,8 @@ them to Odoo via :menuselection:`Sales app --> Configuration --> Headers/Footers
 Add PDF to product
 ==================
 
-In Odoo *Sales*, it's also possible to add a custom PDF to a product form. When a PDF is added to a
-product, and that product is used in a quotation, that PDF is also inserted in the final PDF.
+In eYssen *Sales*, it's also possible to add a custom PDF to a product form. When a PDF is added to
+a product, and that product is used in a quotation, that PDF is also inserted in the final PDF.
 
 To add a custom PDF to a product, start by navigating to :menuselection:`Sales app --> Products
 --> Products`, and select the desired product to add a custom PDF to.
@@ -280,7 +277,7 @@ be filled in.
    :module: sale_pdf_quote_builder
    :notes: English UI, light theme, 1440px width, crop to the Quote Builder group.
 
-Once a quote with a pre-configured PDF has been confirmed, Odoo provides the option to print the
+Once a quote with a pre-configured PDF has been confirmed, eYssen provides the option to print the
 confirmed quote to check for errors, or to keep for records.
 
 To print the PDF quote, navigate to the confirmed quote, and click the :guilabel:`⚙️ (gear)` icon to

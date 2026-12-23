@@ -7,8 +7,8 @@ With a down payment, the buyer pays a portion of the total amount owed while agr
 remaining amount at a later date. In turn, the seller provides goods or services to the buyer upon
 or after accepting the down payment, trusting that the remaining amount will be paid later on.
 
-In the Odoo **Sales** app, down payments can be customized to fit the needs of each individual sales
-transaction.
+In the eYssen **Sales** app, down payments can be customized to fit the needs of each individual
+sales transaction.
 
 Create invoices
 ===============
@@ -46,7 +46,7 @@ Select a down payment option and set the desired payment, either as a percentage
 in the :guilabel:`Down Payment Amount` field.
 
 Once all fields are filled in, click the :guilabel:`Create Draft` button. Upon clicking this button,
-Odoo reveals the :guilabel:`Customer Invoice Draft`.
+eYssen reveals the :guilabel:`Customer Invoice Draft`.
 
 .. important::
    If an :guilabel:`Invalid Operation` error appears, double-check that the :doc:`invoicing policy
@@ -124,7 +124,7 @@ information provided is correct, and make any necessary adjustments. When ready,
    :module: account
    :notes: English UI, light theme, 1440px width, crop to the pop-up.
 
-After clicking :guilabel:`Create Payment`, Odoo reveals the customer invoice, now with a green
+After clicking :guilabel:`Create Payment`, eYssen reveals the customer invoice, now with a green
 :guilabel:`In Payment` or :guilabel:`Paid` banner in the upper-right corner, depending on how the
 database has configured and if manual confirmation of payments is required.
 
@@ -160,7 +160,7 @@ invoice`.
    :module: sale
    :notes: English UI, light theme, 1440px width, crop to the pop-up.
 
-If the remaining amount is ready to be paid, select the :guilabel:`Regular Invoice` option. Odoo
+If the remaining amount is ready to be paid, select the :guilabel:`Regular Invoice` option. eYssen
 will create an invoice for the exact amount needed to complete the total payment, as indicated in
 the :guilabel:`Amount to invoice` field.
 
@@ -204,9 +204,9 @@ amount` down payment option.
    policy, and the cost of the product exceeds the 50% down payment, a regular invoice is created.
    However, for products that cost less than the 50% down payment, the down payments will not be
    able to be deducted when it comes time to invoice the customer. This is because the product(s)
-   would have to be delivered *before* creating the final invoice due to Odoo not allowing negative
-   totals for invoices. If nothing has been delivered, a :guilabel:`Credit Note` is created, which
-   cancels the draft invoice that was created after the down payment.
+   would have to be delivered *before* creating the final invoice due to eYssen not allowing
+   negative totals for invoices. If nothing has been delivered, a :guilabel:`Credit Note` is
+   created, which cancels the draft invoice that was created after the down payment.
 
    To utilize the :guilabel:`Credit Note` option, the **Inventory** application must be installed in
    order to confirm the delivery. Otherwise, the delivered quantity can be entered manually directly
@@ -256,7 +256,7 @@ The payment can be registered by clicking the :guilabel:`Pay` button. This bring
 :guilabel:`Pay` pop-up form, which is auto-populated with the necessary information. When ready,
 click the :guilabel:`Create Payment` button.
 
-After clicking :guilabel:`Create Payment`, Odoo reveals the customer invoice, now with a green
+After clicking :guilabel:`Create Payment`, eYssen reveals the customer invoice, now with a green
 :guilabel:`In Payment` or :guilabel:`Paid` banner in the upper-right corner, depending on how the
 database has configured and if manual confirmation of payments is required. The process is now
 complete, and the 100% down payment has been successfully applied.

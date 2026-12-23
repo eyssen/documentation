@@ -13,7 +13,7 @@ products enhances the customer experience.
 Optional products on quotations
 ===============================
 
-With the Odoo *Sales* application, it is possible to add or modify optional products directly on
+With the eYssen *Sales* application, it is possible to add or modify optional products directly on
 quotations by navigating to the :guilabel:`Optional Products` tab on a quotation form.
 
 .. screenshot:: sales-optional-products-tab

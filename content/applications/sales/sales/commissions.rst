@@ -261,7 +261,7 @@ A commission administrator can set a commission to :guilabel:`Cancelled` with th
 :guilabel:`Cancel` button, and bring it back with :guilabel:`Restore`. Cancelled commissions are
 never payable.
 
-Odoo cancels commissions automatically when their invoice is reset to draft or cancelled. If that
+eYssen cancels commissions automatically when their invoice is reset to draft or cancelled. If that
 invoice is posted again, the commissions are restored and refreshed.
 
 .. note::

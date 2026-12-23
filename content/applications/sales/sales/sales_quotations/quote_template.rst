@@ -2,7 +2,7 @@
 Quotation templates
 ===================
 
-Reusable quotation templates can be made in Odoo's **Sales** app for common products or services.
+Reusable quotation templates can be made in eYssen's **Sales** app for common products or services.
 
 By using these templates, quotations can be tailored and sent to customers at a quicker pace,
 without having to create new quotations from scratch every time a sales negotiation occurs.
@@ -228,7 +228,7 @@ the :guilabel:`Quotation Template` field.
    Templates form does **not** affect anything else.
 
 To view what the customer will see, click the :guilabel:`Preview` button at the top of the page to
-see how the quotation template appears on the front-end of the website through Odoo's customer
+see how the quotation template appears on the front-end of the website through eYssen's customer
 portal.
 
 .. screenshot:: sales-quote-template-portal-preview
@@ -243,7 +243,7 @@ When all blocks and customizations are complete, click the :guilabel:`Save` butt
 configuration.
 
 The blue banner located at the top of the quotation template preview can be used to quickly return
-:icon:`fa-arrow-right` :guilabel:`Back to edit mode`. When clicked, Odoo returns to the quotation
+:icon:`fa-arrow-right` :guilabel:`Back to edit mode`. When clicked, eYssen returns to the quotation
 form in the back-end of the *Sales* application.
 
 Mass cancel quotations/sales orders

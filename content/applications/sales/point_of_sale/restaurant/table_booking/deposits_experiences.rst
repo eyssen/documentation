@@ -21,14 +21,14 @@ A deposit protects the restaurant against no-shows: the guest pays it online whe
 - :guilabel:`Allow Refund Until Hours`: a paid deposit is refunded automatically when the booking
   is cancelled at least this many hours before its start (`0`: until the start). After that, no
   automatic refund is made and a note on the booking asks for a manual follow-up.
-- :guilabel:`Payment Required`: read-only. Odoo enables it when the restaurant asks for a deposit
+- :guilabel:`Payment Required`: read-only. eYssen enables it when the restaurant asks for a deposit
   or has a prepaid experience.
 - :guilabel:`Currency`: in a multi-currency database.
 
 A booking with a deposit to pay stays a **request** until the payment is done. In the POS, its
 deposit chip shows :guilabel:`Deposit due`, :guilabel:`Deposit authorized`, :guilabel:`Deposit
 paid`, :guilabel:`Deposit refunded` or :guilabel:`Deposit failed`, with the amount. The staff can
-confirm the request without the deposit (:guilabel:`Confirm`); Odoo then writes in the chatter who
+confirm the request without the deposit (:guilabel:`Confirm`); eYssen then writes in the chatter who
 confirmed it without the online deposit. The :guilabel:`Deposit Due` filter of the
 :doc:`reservations <backend>` lists the bookings whose deposit is not paid.
 

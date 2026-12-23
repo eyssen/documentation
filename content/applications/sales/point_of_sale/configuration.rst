@@ -168,7 +168,7 @@ POS logo and screen saver
 The *POS Logo & Screen Saver* module (`eyssen_pos_logo`) replaces the logo shown in the POS
 navigation bar. In the :guilabel:`PoS Interface` section, set :guilabel:`Logo Option` to:
 
-- :guilabel:`System Logo`: the default Odoo logo;
+- :guilabel:`System Logo`: the default eYssen logo;
 - :guilabel:`Company Logo`: the logo of the company the POS belongs to;
 - :guilabel:`Custom Logo`: an image uploaded in the :guilabel:`Custom Logo` field.
 

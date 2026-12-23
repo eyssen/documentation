@@ -59,8 +59,8 @@ if necessary.
 
 The pro-forma invoice is automatically added as an attachment to the email.
 
-When ready, click :guilabel:`Send`, and Odoo instantly sends the email, with the attached pro-forma
-invoice, to the customer.
+When ready, click :guilabel:`Send`, and eYssen instantly sends the email, with the attached
+pro-forma invoice, to the customer.
 
 .. screenshot:: sales-proforma-email-popup
    :menu: Sales ‣ Orders ‣ Quotations ‣ (a quotation) ‣ Send PRO-FORMA Invoice

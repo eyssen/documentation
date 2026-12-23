@@ -2,7 +2,7 @@
 Resellers
 =========
 
-Within Odoo's *CRM* app, leads can be forwarded to resellers (or partners). Leads can be manually
+Within eYssen's *CRM* app, leads can be forwarded to resellers (or partners). Leads can be manually
 assigned, or automatically assigned, based on the resellers' designated *level* and location.
 
 Configuration
@@ -21,7 +21,7 @@ the :menuselection:`Apps application`, and remove the :guilabel:`Apps` filter fr
    :notes: English UI, light theme, 1440px width, crop to the module card.
 
 Click :guilabel:`Activate` on the :guilabel:`Resellers` module card that appears. Doing so installs
-the module, and returns to the main Odoo dashboard.
+the module, and returns to the main eYssen dashboard.
 
 After the module is installed, navigate to the :menuselection:`CRM app`. Under the
 :menuselection:`Configuration` menu is a new section, titled :guilabel:`Resellers`, with two
@@ -110,7 +110,7 @@ level weight, if necessary.
 Publish partners
 ================
 
-With the Odoo *Website* and *Resellers* apps installed, a new webpage (`/partners`) is created to
+With the eYssen *Website* and *Resellers* apps installed, a new webpage (`/partners`) is created to
 display a list of all active partners from the *CRM* app.
 
 Next, return to :menuselection:`CRM app --> Sales --> Customers`, and click the Kanban card for a

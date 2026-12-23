@@ -3,7 +3,7 @@ Product variants on quotations and sales orders
 ===============================================
 
 Before getting into detail about how to use product variants on quotations and sales orders, it's
-recommended to learn about :doc:`../products_prices/products/variants` in Odoo.
+recommended to learn about :doc:`../products_prices/products/variants` in eYssen.
 
 Once familiarized with the basics surrounding product variants, the following covers how product
 variants can be added to quotations and sales orders using the *product configurator* or *order grid
@@ -16,8 +16,8 @@ entry*.
 Settings
 ========
 
-When working with product variants, Odoo uses the product configurator, by default. To add the
-variant grid entry option, that feature **must** be enabled in the Odoo *Sales* application. The
+When working with product variants, eYssen uses the product configurator, by default. To add the
+variant grid entry option, that feature **must** be enabled in the eYssen *Sales* application. The
 variant grid entry option provides a pop-up window on the quotation/sales order to simplify the
 variant selection process.
 
@@ -95,8 +95,8 @@ product with (at least two) variants is added to a quotation or sales order, but
 
 .. note::
    This :guilabel:`Configure` pop-up window also appears if the :guilabel:`Order Grid Entry` setting
-   is **not** activated, as it is the default option Odoo uses when dealing with product variants on
-   quotations and/or sales orders.
+   is **not** activated, as it is the default option eYssen uses when dealing with product variants
+   on quotations and/or sales orders.
 
 The :guilabel:`Product Configurator` option lets salespeople choose exactly which product variant to
 add to the quotation or sales order using a format similar to online shopping.

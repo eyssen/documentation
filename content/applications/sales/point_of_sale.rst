@@ -5,9 +5,9 @@
 Point of Sale
 =============
 
-With **Odoo Point of Sale**, run your shops and restaurants easily. The app works on any device with
-a web browser, even if you are temporarily offline. Product moves are automatically registered in
-your stock, you get real-time statistics, and your data is consolidated across all shops.
+With **eYssen Point of Sale**, run your shops and restaurants easily. The app works on any device
+with a web browser, even if you are temporarily offline. Product moves are automatically registered
+in your stock, you get real-time statistics, and your data is consolidated across all shops.
 
 .. _pos/session-start:
 
@@ -130,7 +130,7 @@ To refund a returned product, follow these steps:
    session and setting a negative quantity equal to the number of returned items. To do so, click
    :guilabel:`Qty` and :guilabel:`+/-`, and update the quantity accordingly.
 
-Once the return payment is validated, Odoo generates the required credit note, referencing the
+Once the return payment is validated, eYssen generates the required credit note, referencing the
 original receipt or invoice and partially or fully canceling the document.
 
 .. _pos/cash-register:

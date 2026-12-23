@@ -7,7 +7,7 @@ for customers to choose from, such as size, style, or color, just to name a few.
 
 Products variants can be managed via their individual product template, or by navigating to either
 the :guilabel:`Product Variants` or :guilabel:`Attributes` page. All of these options are located
-within the Odoo *Sales* application.
+within the eYssen *Sales* application.
 
 .. example::
    An apparel company has the following variant breakdown for one their best-selling t-shirts:
@@ -25,7 +25,7 @@ within the Odoo *Sales* application.
 
    In this instance, there is a total of twenty different product variants: four **Color** options
    multiplied by five **Size** options. Each variant has its own inventory count, sales totals, and
-   other similar records in Odoo.
+   other similar records in eYssen.
 
 .. seealso::
    :ref:`ecommerce/products/product-variants`
@@ -33,7 +33,7 @@ within the Odoo *Sales* application.
 Configuration
 =============
 
-To use product variants, the *Variants* setting **must** be activated in the Odoo *Sales*
+To use product variants, the *Variants* setting **must** be activated in the eYssen *Sales*
 application.
 
 To do that, go to :menuselection:`Sales app --> Configuration --> Settings`, and locate the
@@ -96,8 +96,8 @@ The :guilabel:`Display Type` options are:
    :module: website_sale
    :notes: English UI, light theme, crop to the product-configurator block.
 
-The :guilabel:`Variant Creation Mode` field informs Odoo when to automatically create a new variant
-once an attribute is added to a product.
+The :guilabel:`Variant Creation Mode` field informs eYssen when to automatically create a new
+variant once an attribute is added to a product.
 
 .. note::
    The :guilabel:`Variant Creation Mode` field **must** be set to :guilabel:`Never (option)` in
@@ -264,8 +264,8 @@ column.
 Configure variants
 ------------------
 
-To the far-right of the attribute line is a :guilabel:`Configure` button. When clicked, Odoo reveals
-a separate page showcasing those specific :guilabel:`Product Variant Values`.
+To the far-right of the attribute line is a :guilabel:`Configure` button. When clicked, eYssen
+reveals a separate page showcasing those specific :guilabel:`Product Variant Values`.
 
 .. screenshot:: sales-variants-configure-page
    :menu: Sales ‣ Products ‣ Products ‣ (a product) ‣ Attributes & Variants ‣ Configure
@@ -282,7 +282,7 @@ Here, the specific :guilabel:`Value` name, :guilabel:`HTML Color Index` (if appl
    The :guilabel:`Value Price Extra` represents the increase in the sales price if the attribute is
    selected.
 
-When a value is clicked on the :guilabel:`Product Variant Values` page, Odoo reveals a separate
+When a value is clicked on the :guilabel:`Product Variant Values` page, eYssen reveals a separate
 page, detailing that value's related details.
 
 .. screenshot:: sales-variants-value-detail
@@ -315,7 +315,7 @@ smart button indicates how many variants are currently configured for that speci
    :module: product
    :notes: English UI, light theme, 1440px width, crop to the button box.
 
-When the :guilabel:`Variants` smart button is clicked, Odoo reveals a separate page showcasing all
+When the :guilabel:`Variants` smart button is clicked, eYssen reveals a separate page showcasing all
 the specific product variant combinations configured for that specific product.
 
 .. screenshot:: sales-variants-list
@@ -330,7 +330,7 @@ Impact of variants
 ==================
 
 In addition to offering more detailed product options to customers, product variants have their own
-impacts that can be taken advantage of throughout the Odoo database.
+impacts that can be taken advantage of throughout the eYssen database.
 
 - :guilabel:`Barcode`: barcodes are associated with each variant, instead of the product template.
   Each individual variant can have its own unique barcode/SKU.

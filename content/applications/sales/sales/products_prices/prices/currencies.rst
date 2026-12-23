@@ -2,11 +2,11 @@
 Foreign currencies
 ==================
 
-With Odoo, pricelists can be used to manage prices in a number of foreign currencies. Specifically,
-Odoo has the ability to work with 167 total currencies.
+With eYssen, pricelists can be used to manage prices in a number of foreign currencies.
+Specifically, eYssen has the ability to work with 167 total currencies.
 
 .. note::
-   In order to use multiple currencies in Odoo *Sales*, the *Accounting* application **must** be
+   In order to use multiple currencies in eYssen *Sales*, the *Accounting* application **must** be
    installed.
 
 Settings
@@ -24,7 +24,7 @@ Navigate to :menuselection:`Accounting app --> Configuration --> Settings`, scro
    :module: account
    :notes: English UI, light theme, 1440px width, crop to the setting block.
 
-Odoo automatically sets the main currency as the currency of the country the company is based in.
+eYssen automatically sets the main currency as the currency of the country the company is based in.
 
 To change the main currency of the company, select the drop-down menu in the :guilabel:`Currency`
 field, select the desired currency, and be sure to :guilabel:`Save` the changes.
@@ -74,10 +74,10 @@ When the :guilabel:`Currencies` link is clicked, a separate :guilabel:`Currencie
    :module: base
    :notes: English UI, light theme, 1440px width, crop to the list.
 
-On this page, Odoo provides a master list of 167 global currencies. Each row shows the corresponding
-:guilabel:`Currency`, :guilabel:`Symbol`, :guilabel:`Name`, date of the :guilabel:`Last Update`, and
-:guilabel:`Current Rate` (compared to the default currency of the country in which the company is
-based).
+On this page, eYssen provides a master list of 167 global currencies. Each row shows the
+corresponding :guilabel:`Currency`, :guilabel:`Symbol`, :guilabel:`Name`, date of the
+:guilabel:`Last Update`, and :guilabel:`Current Rate` (compared to the default currency of the
+country in which the company is based).
 
 To the far right, there are two columns, which can be toggled on or off:
 

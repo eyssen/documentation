@@ -47,15 +47,15 @@ Then, create the payment method:
    - Find your payment terminal serial number under the device or on `Stripe's dashboard
      <https://dashboard.stripe.com>`_.
 
-Connect Stripe to Odoo
-----------------------
+Connect Stripe to eYssen
+------------------------
 
 Click :guilabel:`Connect Stripe`. Doing so redirects you automatically to a configuration page.
-Fill in all the information to create your Stripe account and link it with Odoo. Once the forms are
-completed, the API keys (:guilabel:`Publishable Key` and :guilabel:`Secret Key`) can be retrieved on
-**Stripe's** website. To do so, click :guilabel:`Get your Secret and Publishable keys`,
-click the keys to copy them, and paste them into the corresponding fields in Odoo. Your terminal is
-ready to be configured in a POS.
+Fill in all the information to create your Stripe account and link it with eYssen. Once the forms
+are completed, the API keys (:guilabel:`Publishable Key` and :guilabel:`Secret Key`) can be
+retrieved on **Stripe's** website. To do so, click :guilabel:`Get your Secret and Publishable keys`,
+click the keys to copy them, and paste them into the corresponding fields in eYssen. Your terminal
+is ready to be configured in a POS.
 
 .. screenshot:: pos-stripe-connect-form
    :menu: Point of Sale ‣ Configuration ‣ Payment Methods ‣ (Stripe method) ‣ Connect Stripe

@@ -2,18 +2,18 @@
 Import products
 ===============
 
-Odoo *Sales* provides a template for importing products with categories and variants, which can be
+eYssen *Sales* provides a template for importing products with categories and variants, which can be
 opened and edited with any spreadsheet software (Microsoft Excel, OpenOffice, Google Sheets, etc.).
 
-When this spreadsheet is filled out properly, it can be quickly uploaded to the Odoo database. When
-uploaded, those products are instantly added, accessible, and editable in the product catalog.
+When this spreadsheet is filled out properly, it can be quickly uploaded to the eYssen database.
+When uploaded, those products are instantly added, accessible, and editable in the product catalog.
 
 Import template
 ===============
 
 In order to import products with categories and variants, the *Import Template for Products*
 **must** be downloaded. Once downloaded, the template can be adjusted and customized, and then
-uploaded back into the Odoo database.
+uploaded back into the eYssen database.
 
 To download the necessary import template, navigate to :menuselection:`Sales app --> Products -->
 Products`. On the :guilabel:`Products` page, click the :guilabel:`⚙️ (gear)` icon in the upper-left
@@ -53,21 +53,21 @@ before any changes are made, there are a few elements to keep in mind during the
 
   While it's not mandatory, having a unique identifier (e.g. `FURN_001`) in the :guilabel:`Internal
   Reference` column for each product can be helpful in many cases. This can even be from previous
-  software spreadsheets to ease the transition into Odoo.
+  software spreadsheets to ease the transition into eYssen.
 
   For example, when updating imported products, the same file can be imported several times without
   creating duplicates, thus enhancing the efficiency and simplicity of imported product management.
-- Do **not** change the labels of columns that are meant to be imported. Otherwise, Odoo won't
+- Do **not** change the labels of columns that are meant to be imported. Otherwise, eYssen won't
   recognize them, forcing the user to map them on the import screen manually.
 - Feel free to add new columns to the template spreadsheet, if desired. However, to be added, those
-  fields **must** exist in Odoo. If Odoo can't match the column name with a field, it can be matched
-  manually during the import process.
+  fields **must** exist in eYssen. If eYssen can't match the column name with a field, it can be
+  matched manually during the import process.
 
-  During the import process of the completed template, Odoo reveals a page showcasing all the
+  During the import process of the completed template, eYssen reveals a page showcasing all the
   elements of the newly-configured product template spreadsheet, separated by :guilabel:`File
   Column`, :guilabel:`Odoo Field`, and :guilabel:`Comments`.
 
-  To manually match a column name with a field in Odoo, click the :guilabel:`Odoo Field` drop-down
+  To manually match a column name with a field in eYssen, click the :guilabel:`Odoo Field` drop-down
   menu next to the :guilabel:`File Column` that needs a manual adjustment, and select the
   appropriate field from that drop-down menu.
 
@@ -82,7 +82,7 @@ before any changes are made, there are a few elements to keep in mind during the
 Import product template spreadsheet
 ===================================
 
-After customizing the product template spreadsheet, return to the Odoo product import page, where
+After customizing the product template spreadsheet, return to the eYssen product import page, where
 the template download link is found, and click the :guilabel:`Upload File` button in the upper-left
 corner.
 
@@ -95,10 +95,11 @@ corner.
    :notes: English UI, light theme, 1440px width, crop to the button.
 
 Then, a pop-up window appears, in which the completed product template spreadsheet file should be
-selected and uploaded to Odoo.
+selected and uploaded to eYssen.
 
-After that, Odoo reveals a page showcasing all the elements of the newly-configured product template
-spreadsheet, separated by :guilabel:`File Column`, :guilabel:`Odoo Field`, and :guilabel:`Comments`.
+After that, eYssen reveals a page showcasing all the elements of the newly-configured product
+template spreadsheet, separated by :guilabel:`File Column`, :guilabel:`Odoo Field`, and
+:guilabel:`Comments`.
 
 .. screenshot:: sales-products-import-file-page
    :menu: Sales ‣ Products ‣ Products ‣ Import records
@@ -114,8 +115,8 @@ necessary.
 To make sure everything is appropriate, and all the columns and fields are lined up accurately,
 click the :guilabel:`Test` button in the upper-left corner.
 
-If everything is lined up and applied correctly, Odoo reveals a blue banner at the top of the page,
-informing the user that :guilabel:`Everything seems valid`.
+If everything is lined up and applied correctly, eYssen reveals a blue banner at the top of the
+page, informing the user that :guilabel:`Everything seems valid`.
 
 .. screenshot:: sales-products-import-valid-message
    :menu: Sales ‣ Products ‣ Products ‣ Import records ‣ Test
@@ -125,7 +126,7 @@ informing the user that :guilabel:`Everything seems valid`.
    :module: base_import
    :notes: English UI, light theme, 1440px width, crop to the message.
 
-If there are any errors, Odoo reveals a red banner at the top of the page, with instructions of
+If there are any errors, eYssen reveals a red banner at the top of the page, with instructions of
 where to locate the specific issues, and how to fix them.
 
 .. screenshot:: sales-products-import-error-message
@@ -144,8 +145,8 @@ button, select the desired product template spreadsheet, and repeat the process.
 
 When everything is ready, click the :guilabel:`Import` button.
 
-When clicked, Odoo instantly imports those products, and reveals the main :guilabel:`Products` page,
-with a pop-up message in the upper-right corner. This pop-up message informs the user how many
+When clicked, eYssen instantly imports those products, and reveals the main :guilabel:`Products`
+page, with a pop-up message in the upper-right corner. This pop-up message informs the user how many
 products were successfully imported.
 
 .. screenshot:: sales-products-import-success
@@ -162,7 +163,7 @@ At this point, all the newly-imported products are accessible and editable via t
 Import relation fields, attributes, and variants
 ================================================
 
-It's important to note that an Odoo object is always related to many other objects. For example, a
+It's important to note that an eYssen object is always related to many other objects. For example, a
 product is linked to product categories, attributes, vendors, and things of this nature. These
 links/connections are known as relations.
 
@@ -173,7 +174,7 @@ links/connections are known as relations.
 Relation fields
 ---------------
 
-On product forms in Odoo, there are a number of fields that can be modified and customized at any
+On product forms in eYssen, there are a number of fields that can be modified and customized at any
 time. These fields are found under every tab on a product form. While these fields are easily
 editable directly on the product form, they can also be modified via a product import.
 
@@ -191,7 +192,7 @@ to the database, per the process mentioned above (:menuselection:`Sales app --> 
 Products --> ⚙️ (gear) icon --> Import records --> Upload File`).
 
 Once the spreadsheet with the newly-configured relation field information has been uploaded, click
-:guilabel:`Import`, and Odoo returns to the :guilabel:`Products` page.
+:guilabel:`Import`, and eYssen returns to the :guilabel:`Products` page.
 
 When the newly-changed/modified products, complete with the new relation field information, has been
 imported and uploaded, that new information can be found on the :guilabel:`Products` page.
@@ -199,7 +200,7 @@ imported and uploaded, that new information can be found on the :guilabel:`Produ
 Attributes and values
 ---------------------
 
-Odoo also allows users to import product attributes and values that can be used for products that
+eYssen also allows users to import product attributes and values that can be used for products that
 already exist in the database, and/or with imported products.
 
 To import attributes and values, a separate spreadsheet or CSV file dedicated to attributes and
@@ -242,14 +243,14 @@ The column names/titles of the attributes and values spreadsheet should be as fo
   values for the same attribute, the values need to be in individual lines on the spreadsheet.
 
 Once the desired attributes and values have been entered and saved in the spreadsheet, it's time to
-import and upload it into Odoo. To do that, navigate to :menuselection:`Sales app --> Configuration
---> Attributes --> ⚙️ (gear) icon --> Import records --> Upload File`.
+import and upload it into eYssen. To do that, navigate to :menuselection:`Sales app -->
+Configuration --> Attributes --> ⚙️ (gear) icon --> Import records --> Upload File`.
 
 Once the spreadsheet with the newly-configured attributes and values has been uploaded, click
-:guilabel:`Import`, and Odoo returns to the :guilabel:`Attributes` page. That's where those
+:guilabel:`Import`, and eYssen returns to the :guilabel:`Attributes` page. That's where those
 newly-added attributes and values can be found and edited, if necessary.
 
-As mentioned previously, when attributes and values have been added to the Odoo database, they can
+As mentioned previously, when attributes and values have been added to the eYssen database, they can
 be used for existing or imported products.
 
 Product variants
@@ -282,11 +283,11 @@ products with specific variants.
    in the product import template spreadsheet (e.g. `furniture,couch,home`).
 
 When the desired products and product variants have been entered and saved in the spreadsheet, it's
-time to import and upload them into Odoo. To do that, navigate to :menuselection:`Sales app -->
+time to import and upload them into eYssen. To do that, navigate to :menuselection:`Sales app -->
 Products --> Products --> ⚙️ (gear) icon --> Import records --> Upload File`.
 
 Once the spreadsheet with the newly-configured products and product variants has been uploaded,
-click :guilabel:`Import`, and Odoo returns to the :guilabel:`Products` page. That's where the
+click :guilabel:`Import`, and eYssen returns to the :guilabel:`Products` page. That's where the
 newly-added products can be found.
 
 To view and modify the attributes and variants on any products, select the desired product from the

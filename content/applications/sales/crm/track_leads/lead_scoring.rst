@@ -2,28 +2,28 @@
 Assign leads with predictive lead scoring
 =========================================
 
-The Odoo **CRM** app can automatically assign leads/opportunities to sales teams and salespeople. A
-standard practice is to assign leads based on the probability of winning each lead. Companies can
+The eYssen **CRM** app can automatically assign leads/opportunities to sales teams and salespeople.
+A standard practice is to assign leads based on the probability of winning each lead. Companies can
 prioritize the leads that are more likely to result in successful deals by quickly assigning them to
 the appropriate salespeople.
 
-Odoo automatically calculates the probability of winning each lead using a method called *predictive
-lead scoring*.
+eYssen automatically calculates the probability of winning each lead using a method called
+*predictive lead scoring*.
 
 Predictive lead scoring
 =======================
 
-Predictive lead scoring is a machine-learning model that uses historical data from Odoo **CRM** to
+Predictive lead scoring is a machine-learning model that uses historical data from eYssen **CRM** to
 score open leads/opportunities.
 
-As a company processes opportunities through the CRM pipeline, Odoo collects data on which
+As a company processes opportunities through the CRM pipeline, eYssen collects data on which
 opportunities are won and lost. Predictive lead scoring uses this data to predict the probability of
 winning each new lead or opportunity.
 
-The more opportunities that are sent through the CRM pipeline, the more data Odoo collects,
+The more opportunities that are sent through the CRM pipeline, the more data eYssen collects,
 resulting in more accurate probabilities.
 
-Specifically, Odoo's predictive lead scoring uses the *naive Bayes* probability model:
+Specifically, eYssen's predictive lead scoring uses the *naive Bayes* probability model:
 
 .. math::
    \begin{equation}
@@ -37,7 +37,7 @@ Breaking down the equation:
 - P(B|A) = The probability of this being the case given a lead is successful
 - P(B) = The probability of this being the case
 
-The term *in this case* refers to the variables that can affect a lead being successful in Odoo.
+The term *in this case* refers to the variables that can affect a lead being successful in eYssen.
 This can include variables such as the assigned Salesperson, the source of the lead, the language of
 the lead, and other historical and demographic data.
 
@@ -63,7 +63,7 @@ according to the predictive lead scoring algorithm.
 Configuration
 -------------
 
-Predictive lead scoring is always active in Odoo **CRM**. However, the variables used to calculate
+Predictive lead scoring is always active in eYssen **CRM**. However, the variables used to calculate
 the probability of success can be customized in the settings.
 
 To customize the variables used by predictive lead scoring, go to :menuselection:`CRM -->
@@ -126,9 +126,9 @@ To reactivate automatic probability, click on the gear icon next to the probabil
 Assign leads based on probability
 =================================
 
-Odoo **CRM** can assign leads/opportunities to sales teams and salespeople based on specified rules.
-Create assignment rules based on the leads' probability of success to prioritize those that are more
-likely to result in leads and opportunities.
+eYssen **CRM** can assign leads/opportunities to sales teams and salespeople based on specified
+rules. Create assignment rules based on the leads' probability of success to prioritize those that
+are more likely to result in leads and opportunities.
 
 Configure rule-based assignment
 -------------------------------
@@ -136,9 +136,9 @@ Configure rule-based assignment
 To activate *rule-based assignment*, navigate to :menuselection:`CRM --> Configuration -->
 Settings`, and activate :guilabel:`Rule-Based Assignment`.
 
-The rule-based assignment feature can be set to run :guilabel:`Manually`, meaning an Odoo user must
-manually trigger the assignment, or :guilabel:`Repeatedly`, meaning Odoo automatically triggers the
-assignment according to the chosen time period.
+The rule-based assignment feature can be set to run :guilabel:`Manually`, meaning an eYssen user
+must manually trigger the assignment, or :guilabel:`Repeatedly`, meaning eYssen automatically
+triggers the assignment according to the chosen time period.
 
 To configure automatic lead assignment, select :guilabel:`Repeatedly` for the :guilabel:`Running`
 section. The frequency of this automatic assignment is customized within the :guilabel:`Repeat
@@ -163,13 +163,13 @@ Configure assignment rules
 --------------------------
 
 Next, configure the *assignment rules* for each sales team or salesperson. These rules determine
-which leads Odoo assigns to which people. To get started, navigate to :menuselection:`CRM -->
+which leads eYssen assigns to which people. To get started, navigate to :menuselection:`CRM -->
 Configuration --> Sales Teams`, and select a sales team.
 
 On the sales team configuration form, under :guilabel:`Assignment Rules`, click on :guilabel:`Edit
-Domain` to configure the rules that Odoo uses to determine lead assignment for this sales team. The
-rules can include anything that may be relevant for this company or team, and any number of rules
-can be added.
+Domain` to configure the rules that eYssen uses to determine lead assignment for this sales team.
+The rules can include anything that may be relevant for this company or team, and any number of
+rules can be added.
 
 Click :guilabel:`Add Filter` to start creating assignment rules. Click on the :icon:`fa-plus-circle`
 sign on the right of the assignment rule to add another line. Click on the :guilabel:`x` symbol to
@@ -202,7 +202,7 @@ configuration page, click on a team member in the :guilabel:`Members` tab, then 
 
 If automatic lead assignment is configured in the settings, both the sales team and individual team
 members have the option to :guilabel:`Skip auto assignment`. Check this box to omit a particular
-sales team or salesperson from being assigned leads automatically by Odoo's rule-based assignment
+sales team or salesperson from being assigned leads automatically by eYssen's rule-based assignment
 feature. If :guilabel:`Skip auto assignment` is activated, the sales team or salesperson can still
 be assigned leads manually.
 

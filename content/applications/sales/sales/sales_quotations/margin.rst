@@ -5,7 +5,7 @@ Margins
 The sales margin is the profit gained from the sale of a product or service after all the costs
 related to it have been accounted for.
 
-In the Odoo **Sales** application, it is possible to show sales margins on quotations and sales
+In the eYssen **Sales** application, it is possible to show sales margins on quotations and sales
 orders. Salespeople can use the feature for better management and monitoring of profitability.
 
 Configuration
@@ -31,7 +31,7 @@ To automatically calculate the sales margin for each quotation or sales order li
 :menuselection:`Sales app --> Products --> Products`. Fill out the :guilabel:`Sales Price` and
 :guilabel:`Cost` fields in the :guilabel:`General Information` tab for every product.
 
-Odoo calculates the margin by:
+eYssen calculates the margin by:
 
 .. math::
    Sales~Margin = Sales~Price - Cost
@@ -142,6 +142,6 @@ product. Follow these steps:
    to :guilabel:`Margin` to see margin contributions across the customer base.
 
 .. seealso::
-   If your vendors' prices are recorded in Odoo, an expected cost and an expected margin can also be
-   shown on each order line. See :ref:`Expected margin on quotations and sales orders
+   If your vendors' prices are recorded in eYssen, an expected cost and an expected margin can also
+   be shown on each order line. See :ref:`Expected margin on quotations and sales orders
    <inventory/supplier-products/expected-margin-sales>`.

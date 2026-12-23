@@ -111,5 +111,5 @@ and displayed on the screen for the customer to scan and pay with their mobile b
 Hit :guilabel:`Confirm Payment` to validate the transaction.
 
 .. important::
-   Odoo does **not** check the bank payment. It is recommended that users verify payments for
+   eYssen does **not** check the bank payment. It is recommended that users verify payments for
    validity before confirming them on the POS register.

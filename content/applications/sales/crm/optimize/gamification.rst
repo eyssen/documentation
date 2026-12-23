@@ -2,7 +2,7 @@
 CRM Gamification
 ================
 
-In Odoo's *CRM* app, *gamification tools* provide the opportunity to evaluate and motivate users
+In eYssen's *CRM* app, *gamification tools* provide the opportunity to evaluate and motivate users
 through customizable challenges, goals, and rewards. Goals are created to target actions within the
 *CRM* app, and can be tracked and rewarded automatically to participating sales teams.
 

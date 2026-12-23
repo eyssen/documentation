@@ -13,8 +13,8 @@ How it works:
   whose tables can be booked and the points of sale that handle its bookings.
 - The restaurant is open during its **opening periods** (for example *Lunch* and *Dinner*). **Special
   days** close it or give it other hours on given dates.
-- A party holds its table for a **turn time** that depends on the number of guests. Odoo assigns the
-  best fitting free table, or a **table combination** for a larger party.
+- A party holds its table for a **turn time** that depends on the number of guests. eYssen assigns
+  the best fitting free table, or a **table combination** for a larger party.
 - **Rules** limit the online bookings: party size, the number of guests that may arrive at the same
   time, the maximum number of guests in the restaurant, a **deposit** or a prepaid **experience**.
 - Every change of a booking reaches the points of sale of the restaurant at once.

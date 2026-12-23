@@ -59,7 +59,7 @@ Click :guilabel:`New` or open a booking. The form shows:
 - the :guilabel:`Answers` tab: the answers to the questions of the booking form.
 
 A booking entered in the backend gets the :guilabel:`Backend` source and follows the staff rules
-(see :ref:`pos/table-booking/rules`). On save, Odoo checks the time and assigns the tables like in
+(see :ref:`pos/table-booking/rules`). On save, eYssen checks the time and assigns the tables like in
 the POS; if the time cannot be booked, the reason is shown.
 
 The buttons in the header follow the service:
@@ -114,7 +114,7 @@ access rights:
 - :guilabel:`View Table Bookings`: the bookings of the guest.
 
 The statistics are computed from the bookings. The tags and the preferences are entered only by
-the staff, here or in the :ref:`POS booking panel <pos/table-booking/guest>`: Odoo infers nothing
+the staff, here or in the :ref:`POS booking panel <pos/table-booking/guest>`: eYssen infers nothing
 automatically.
 
 To manage the tags, go to :menuselection:`Point of Sale --> Table Booking --> Configuration -->

@@ -6,7 +6,7 @@ A *pricelist* is a method of dynamic pricing that applies a list of prices (or p
 adjust sales prices. This adjustment can apply to specific customers, customer groups, sales orders,
 time periods, etc., and is useful for creating pricing strategies and optimizing sales margins.
 
-Odoo **Sales** has a useful pricelist feature that can be tailored to fit any unique pricing
+eYssen **Sales** has a useful pricelist feature that can be tailored to fit any unique pricing
 strategy. Pricelists suggest certain prices, but they can always be overridden on the sales order.
 
 .. _sales/products/pricelist-configuration:
@@ -14,7 +14,7 @@ strategy. Pricelists suggest certain prices, but they can always be overridden o
 Configuration
 =============
 
-To enable pricelists in the Odoo **Sales** app, first navigate to :menuselection:`Sales app -->
+To enable pricelists in the eYssen **Sales** app, first navigate to :menuselection:`Sales app -->
 Configuration --> Settings`. In the :guilabel:`Pricing` section, tick the checkbox next to the
 :guilabel:`Pricelists` feature, and click :guilabel:`Save` to save all changes.
 
@@ -46,15 +46,15 @@ modified at any time.
    If there is no specific pricelist configured on a sales quotation, the :guilabel:`Default`
    pricelist is applied. The :guilabel:`Default` pricelist is the first pricelist found in
    :menuselection:`Sales app --> Products --> Pricelists` without an assigned :guilabel:`Country
-   Group`. Odoo will read the :guilabel:`Pricelist Name` column from top to bottom to determine the
-   :guilabel:`Default` pricelist.
+   Group`. eYssen will read the :guilabel:`Pricelist Name` column from top to bottom to determine
+   the :guilabel:`Default` pricelist.
 
 .. note::
-   The :guilabel:`Selectable` column is only applicable to Odoo **eCommerce**. This option allows
+   The :guilabel:`Selectable` column is only applicable to eYssen **eCommerce**. This option allows
    website visitors to choose a pricelist when shopping in your **eCommerce** website.
 
 .. note::
-   In Odoo 17 (and above), you are *not required* to enter a pricelist in the :guilabel:`Pricelist`
+   You are *not required* to enter a pricelist in the :guilabel:`Pricelist`
    field on a sales quotation form in order to confirm it (i.e. turn it into a sales order).
 
    The chatter section is available on pricelist forms, which allows you to add notes and
@@ -192,7 +192,7 @@ From here, there are several configuration options:
 Customer pricelist application
 ==============================
 
-While the default pricelist applied to any customer is the :guilabel:`Public Pricelist`, Odoo
+While the default pricelist applied to any customer is the :guilabel:`Public Pricelist`, eYssen
 provides the opportunity to directly apply a different pricelist to customers on their contact form.
 
 To do that, open the desired customer's contact form, either by navigating to :menuselection:`Sales
@@ -257,7 +257,7 @@ pricelist rule, or click :guilabel:`Save & New` to immediately create another ad
 rule on a fresh form.
 
 .. note::
-   If a price rule is set for a particular product, and another one for its product category, Odoo
+   If a price rule is set for a particular product, and another one for its product category, eYssen
    takes the rule of the product itself.
 
 .. seealso::

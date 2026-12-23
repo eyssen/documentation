@@ -35,7 +35,7 @@ Configure the payment method
 #. Fill in the :guilabel:`PayTM Merchant ID`, :guilabel:`PayTM Terminal ID`, and
    :guilabel:`PayTM Merchant API Key` fields.
 #. Set :guilabel:`Accept Payment` to :guilabel:`Automatically` for the payment to be validated in
-   Odoo as soon as the terminal reports it, or to :guilabel:`Manually` for the cashier to confirm
+   eYssen as soon as the terminal reports it, or to :guilabel:`Manually` for the cashier to confirm
    it.
 #. Set :guilabel:`Allowed Payment Modes` to :guilabel:`All`, :guilabel:`Card`, or :guilabel:`QR`.
 #. Click :guilabel:`Save`.

@@ -3,7 +3,7 @@ Create and send quotations
 ==========================
 
 Once a qualified lead has been converted into an opportunity, the next step is to create and deliver
-a quotation. This process can be easily handled through Odoo's *CRM* application.
+a quotation. This process can be easily handled through eYssen's *CRM* application.
 
 Create a new quotation
 ======================
@@ -231,7 +231,7 @@ Additional notes and comments can be added in the :guilabel:`Closing Note` field
 When all the desired information has been entered in the :guilabel:`Mark Lost` pop-up window, click
 :guilabel:`Mark as Lost`.
 
-Upon clicking :guilabel:`Mark as Lost`, the pop-up window disappears, and Odoo returns to the
+Upon clicking :guilabel:`Mark as Lost`, the pop-up window disappears, and eYssen returns to the
 opportunity form, where a new red :guilabel:`Lost` banner is now present in the upper-right corner
 of the opportunity.
 

@@ -2,7 +2,7 @@
 Merge similar leads and opportunities
 =====================================
 
-Odoo automatically detects similar *leads* and *opportunities* within the *CRM* app. Identifying
+eYssen automatically detects similar *leads* and *opportunities* within the *CRM* app. Identifying
 these duplicated records allows them to be merged without losing any information in the process.
 Not only does this help keep the *pipeline* organized, but it also prevents customers from being
 contacted by more than one salesperson.
@@ -39,8 +39,8 @@ Merging similar leads and opportunities
 =======================================
 
 .. important::
-   When merging, Odoo gives priority to whichever lead/opportunity was created in the system first,
-   merging the information into the first created lead/opportunity. However, if a lead and an
+   When merging, eYssen gives priority to whichever lead/opportunity was created in the system
+   first, merging the information into the first created lead/opportunity. However, if a lead and an
    opportunity are being merged, the resulting record is referred to as an opportunity, regardless
    of which record was created first.
 

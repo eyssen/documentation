@@ -2,8 +2,8 @@
 Online signatures for order confirmations
 =========================================
 
-The Odoo **Sales** application provides customers with the ability to confirm orders, via an online
-signature, directly on the sales order. Once the sales order is electronically signed by the
+The eYssen **Sales** application provides customers with the ability to confirm orders, via an
+online signature, directly on the sales order. Once the sales order is electronically signed by the
 customer, the salesperson attached to the sales order is instantly notified that the order is
 confirmed.
 
@@ -78,7 +78,7 @@ When clicked, a :guilabel:`Validate Order` pop-up window appears. In this pop-up
 Then, customers have the option to enter an online signature with any of the following options:
 :guilabel:`Auto`, :guilabel:`Draw`, or :guilabel:`Load`.
 
-:guilabel:`Auto` lets Odoo automatically generate an online signature based on the information in
+:guilabel:`Auto` lets eYssen automatically generate an online signature based on the information in
 the :guilabel:`Full Name` field. :guilabel:`Draw` lets the customer use the cursor to create a
 custom signature directly on the pop-up window. And :guilabel:`Load` lets the customer upload a
 previously-created signature file from their computer.
@@ -91,7 +91,7 @@ When :guilabel:`Accept \& Sign` is clicked, the various payment method options b
 them to choose from (if the *online payment* option applies to this quotation).
 
 Then, when the quotation is paid and confirmed, a delivery order is automatically created (if the
-Odoo **Inventory** app is installed).
+eYssen **Inventory** app is installed).
 
 View online signatures
 ----------------------

@@ -3,9 +3,9 @@ Store sales tracking
 ====================
 
 If you advertise on Google or Meta, you also want to know which ads lead to purchases **in your
-shops**. Odoo can report the paid orders of the :abbr:`PoS (Point of Sale)` as **offline store sales**
-to the advertising platforms, so that they can measure the effect of the ads on your physical stores
-and optimize the campaigns.
+shops**. eYssen can report the paid orders of the :abbr:`PoS (Point of Sale)` as **offline store
+sales** to the advertising platforms, so that they can measure the effect of the ads on your
+physical stores and optimize the campaigns.
 
 This feature is installed automatically when the Point of Sale and the Google or Meta app are
 installed.
@@ -47,7 +47,7 @@ setting, so you can report some shops and not others.
 Which orders are reported?
 ==========================
 
-When a PoS order is **paid**, Odoo reports it as a purchase if:
+When a PoS order is **paid**, eYssen reports it as a purchase if:
 
 - a website is selected for the point of sale;
 - the order has a **customer** with an email address or a phone number (the platforms use them to

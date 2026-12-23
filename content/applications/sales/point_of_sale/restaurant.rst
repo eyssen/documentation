@@ -2,7 +2,7 @@
 Restaurant features
 ===================
 
-Odoo Point of Sale provides various features to manage a restaurant or a bar:
+eYssen Point of Sale provides various features to manage a restaurant or a bar:
 
 - :ref:`Organizing the floors and tables <pos/restaurant/floors>`;
 - :ref:`Taking orders <pos/restaurant/orders>`;
@@ -216,8 +216,8 @@ Configuration
 -------------
 
 To enable sending orders to a kitchen or a bar printer, :doc:`connect a printer
-<configuration/epos_printers>` to Odoo, go to the :ref:`POS settings <configuration/settings>`, and
-follow these steps:
+<configuration/epos_printers>` to eYssen, go to the :ref:`POS settings <configuration/settings>`,
+and follow these steps:
 
 #. Scroll down to the :guilabel:`Preparation` section and enable the :guilabel:`Preparation
    Printers` setting.

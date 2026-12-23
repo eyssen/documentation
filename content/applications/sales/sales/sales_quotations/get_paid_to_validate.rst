@@ -2,7 +2,7 @@
 Online payment order confirmation
 =================================
 
-The Odoo *Sales* application provides customers with the ability to confirm orders, via an online
+The eYssen *Sales* application provides customers with the ability to confirm orders, via an online
 payment, directly on a sales order. Once the sales order is electronically paid for by the customer,
 the salesperson attached to the sales order is instantly notified that the order is confirmed.
 
@@ -98,11 +98,11 @@ with` section.
    :notes: English UI, light theme, 1440px width, crop to the pop-up. Use a throw-away signature.
 
 .. note::
-   Odoo will **only** offer payment options on the :guilabel:`Validate Order` pop-up window that
+   eYssen will **only** offer payment options on the :guilabel:`Validate Order` pop-up window that
    have been published and configured on the :guilabel:`Payment Providers` page.
 
 Once the customer selects their desired method of payment, they will click the :guilabel:`Pay`
-button on the pop-up window to confirm the order. Odoo instantly notifies the assigned salesperson
+button on the pop-up window to confirm the order. eYssen instantly notifies the assigned salesperson
 upon order confirmation with an online payment.
 
 .. screenshot:: sales-get-paid-chatter-confirmation

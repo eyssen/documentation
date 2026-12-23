@@ -20,7 +20,7 @@ optional columns toggle. They are also on the form of a table:
 - :guilabel:`Bookable`: guests can be booked on this table. Untick it for the tables kept for
   walk-in guests. A party in the :doc:`walk-in queue <walk_ins>` can be seated at any table, bookable
   or not.
-- :guilabel:`Min Guests`: the smallest party Odoo seats at this table (`0` means one guest). The
+- :guilabel:`Min Guests`: the smallest party eYssen seats at this table (`0` means one guest). The
   largest party is the number of :guilabel:`Seats`.
 - :guilabel:`Booking Priority`: among tables that fit a party equally well, the lower number is
   assigned first.
@@ -48,7 +48,7 @@ A combination is a set of tables that can be pushed together for a larger party.
 - :guilabel:`Min Guests` and :guilabel:`Max Guests`: the party sizes the combination is used for.
   `0` in :guilabel:`Max Guests` means the total seats.
 
-Odoo uses a combination only when no single table fits the party, and only when all its tables are
+eYssen uses a combination only when no single table fits the party, and only when all its tables are
 free. A combination that is no longer used can be archived.
 
 .. screenshot:: sales-table-booking-combination-form
@@ -66,24 +66,24 @@ Table assignment
 When :guilabel:`Assign Tables Automatically` is enabled on the :guilabel:`Tables` tab of the
 restaurant (the default), every new booking gets a table on save:
 
-#. Odoo takes the free single table that fits the party best: its :guilabel:`Min Guests` and
+#. eYssen takes the free single table that fits the party best: its :guilabel:`Min Guests` and
    :guilabel:`Seats` include the party size, the fewest seats are left empty, and then the lowest
    :guilabel:`Booking Priority` wins.
-#. If no single table fits, Odoo takes a free table combination for that party size.
+#. If no single table fits, eYssen takes a free table combination for that party size.
 
 When the setting is disabled, a booking is accepted only if a table would be free, but no table is
 written on it: the staff assigns the tables by hand. Such bookings show :guilabel:`No table` in the
 POS.
 
 The staff can always choose the tables of a booking. When a booking is moved to another time,
-Odoo assigns its tables again, unless they were chosen by hand.
+eYssen assigns its tables again, unless they were chosen by hand.
 
 A table is busy:
 
 - while a booking that is not cancelled holds it, from its start to its end plus the
   :guilabel:`Table Reset (min)` time of the restaurant;
-- while an open POS order is on it: Odoo expects the table to be free one turn time after the order
-  was opened, and at the earliest one slot increment from now;
+- while an open POS order is on it: eYssen expects the table to be free one turn time after the
+  order was opened, and at the earliest one slot increment from now;
 - when it is merged with another table in the POS: merged tables are busy together.
 
 .. _pos/table-booking/availability:
@@ -91,7 +91,7 @@ A table is busy:
 Available times
 ===============
 
-For a party size and a day, Odoo offers the start times of each opening period, every
+For a party size and a day, eYssen offers the start times of each opening period, every
 :guilabel:`Slot Increment (min)`, as long as the party's turn time ends within the period. A start
 time is full when one of these is true; the POS shows the reason under the time:
 
@@ -114,6 +114,6 @@ Overbooking
 
 The staff can book a full time or a busy table on purpose. In the POS, show the full times and
 select one, then tick the overbooking checkbox; or choose the tables by hand and tick
-:guilabel:`Allow overbooking if these tables are taken`. Odoo saves the booking and writes in its
+:guilabel:`Allow overbooking if these tables are taken`. eYssen saves the booking and writes in its
 chatter who forced the overbooking and why the time was full. Only users with the :guilabel:`Host`
 level of the :ref:`table booking access rights <pos/table-booking/access-rights>` can overbook.

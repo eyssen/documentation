@@ -2,19 +2,19 @@
 Product images with Google Images
 =================================
 
-Having appropriate product images in Odoo is useful for a number of reasons. However, if a lot of
+Having appropriate product images in eYssen is useful for a number of reasons. However, if a lot of
 products need images, assigning them can become incredibly time-consuming.
 
-Fortunately, by configuring the *Google Custom Search* API within an Odoo database, finding product
-images for products (based on their barcode) is extremely efficient.
+Fortunately, by configuring the *Google Custom Search* API within an eYssen database, finding
+product images for products (based on their barcode) is extremely efficient.
 
 .. _product_images/configuration:
 
 Configuration
 =============
 
-In order to utilize *Google Custom Search* within an Odoo database, both the database and the Google
-API must be properly configured.
+In order to utilize *Google Custom Search* within an eYssen database, both the database and the
+Google API must be properly configured.
 
 .. note::
    Free Google accounts allow users to select up to 100 free images per day. If a higher amount is
@@ -117,7 +117,7 @@ Google Programmable Search dashboard
       :notes: English UI, light theme, crop to the code block. Use a throw-away secret and mask it.
 
 #. From this page, click :guilabel:`Customize` to open the :menuselection:`Overview --> Basic` page.
-   Then, copy the ID in the :guilabel:`Search engine ID` field. This ID is needed for the Odoo
+   Then, copy the ID in the :guilabel:`Search engine ID` field. This ID is needed for the eYssen
    configuration.
 
    .. screenshot:: sales-product-images-pse-id
@@ -130,10 +130,10 @@ Google Programmable Search dashboard
 
 .. _product_images/setup-in-odoo:
 
-Odoo
-----
+eYssen
+------
 
-#. In the Odoo database, go to the :menuselection:`Settings app` and scroll to the
+#. In the eYssen database, go to the :menuselection:`Settings app` and scroll to the
    :guilabel:`Integrations` section. From here, check the box beside :guilabel:`Google Images`.
    Then, click :guilabel:`Save`.
 
@@ -152,15 +152,15 @@ Odoo
 
 .. _product_images/get-product-images:
 
-Product images in Odoo with Google Custom Search API
-====================================================
+Product images in eYssen with Google Custom Search API
+======================================================
 
-Adding images to products in Odoo can be done on any product or product variant. This process can be
-completed in any Odoo application that provides access to product pages (e.g. *Sales* app,
+Adding images to products in eYssen can be done on any product or product variant. This process can
+be completed in any eYssen application that provides access to product pages (e.g. *Sales* app,
 *Inventory* app, etc.).
 
 Below is a step-by-step guide detailing how to utilize the *Google Custom Search API* to assign
-images to products in Odoo using the Odoo *Sales* application:
+images to products in eYssen using the eYssen *Sales* application:
 
 #. Navigate to the :guilabel:`Products` page in the *Sales* app (:menuselection:`Sales app -->
    Products --> Products`). Or, navigate to the :guilabel:`Product Variants` page in the *Sales* app

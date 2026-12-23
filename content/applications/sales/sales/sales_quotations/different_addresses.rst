@@ -3,13 +3,13 @@ Deliveries and invoices to different addresses
 ==============================================
 
 People and businesses often use separate addresses for billing (invoicing) and shipping (delivery)
-purposes. With the Odoo *Sales* app, contacts can have different specified addresses for delivery
+purposes. With the eYssen *Sales* app, contacts can have different specified addresses for delivery
 and invoicing.
 
 Settings
 ========
 
-To properly utilize multiple addresses in Odoo, go to :menuselection:`Accounting app -->
+To properly utilize multiple addresses in eYssen, go to :menuselection:`Accounting app -->
 Configuration --> Settings`, and scroll down to the :guilabel:`Customer Invoices` heading. Then,
 tick the checkbox.
 
@@ -92,5 +92,5 @@ arrow)` internal link buttons next to each address line.
 These addresses can be updated at any time to ensure accurate invoicing and delivery.
 
 .. tip::
-   If any changes are made on a form in Odoo, include *Contacts* forms, remember to click
+   If any changes are made on a form in eYssen, include *Contacts* forms, remember to click
    :guilabel:`Save` to save the changes to the database.

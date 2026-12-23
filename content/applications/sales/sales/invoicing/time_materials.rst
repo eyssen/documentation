@@ -9,23 +9,23 @@ This is different from a fixed-price contract, when a customer agrees to pay a s
 the fulfillment of the contract---no matter what needs to be paid to the employees, sub-contractors,
 vendors, suppliers, and so on.
 
-The Odoo *Sales* app can invoice for time and various other expenses (e.g. transport, lodging), as
+The eYssen *Sales* app can invoice for time and various other expenses (e.g. transport, lodging), as
 well as purchases needed to fulfill an order.
 
 App and settings configuration
 ==============================
 
-First, in order to accurately keep track of the progress of a project, the Odoo *Project* and
+First, in order to accurately keep track of the progress of a project, the eYssen *Project* and
 *Accounting* apps **must** be installed.
 
-To install the *Project* app, navigate to :menuselection:`Odoo main dashboard --> Apps`. Then, on
+To install the *Project* app, navigate to :menuselection:`eYssen main dashboard --> Apps`. Then, on
 the :guilabel:`Apps` page, locate the :guilabel:`Project` app block, and click :guilabel:`Activate`.
-The page automatically refreshes and returns to the main Odoo dashboard, where the *Project* app is
-now available to access.
+The page automatically refreshes and returns to the main eYssen dashboard, where the *Project* app
+is now available to access.
 
 Repeat the same process to install the *Accounting* application.
 
-After installation, click the :guilabel:`Accounting` app icon from the main Odoo dashboard, and
+After installation, click the :guilabel:`Accounting` app icon from the main eYssen dashboard, and
 navigate to :menuselection:`Configuration --> Settings`. On the :guilabel:`Settings` page, scroll
 down to the :guilabel:`Analytics` section, and ensure the box next to :guilabel:`Analytic
 Accounting` is checked.
@@ -40,7 +40,7 @@ Accounting` is checked.
 
 Then, click :guilabel:`Save` to save all changes.
 
-Then, navigate to :menuselection:`Odoo main dashboard --> Project app --> Configuration -->
+Then, navigate to :menuselection:`eYssen main dashboard --> Project app --> Configuration -->
 Settings`. On the :guilabel:`Settings` page, in the :guilabel:`Time Management` section, ensure the
 box beside the :guilabel:`Timesheets` feature is checked.
 
@@ -192,14 +192,14 @@ Click :guilabel:`Confirm` to confirm the invoice and continue with the invoicing
 Expenses configuration
 ======================
 
-In order to track and invoice expenses related to a sales order, the Odoo *Expenses* app **must** be
-installed.
+In order to track and invoice expenses related to a sales order, the eYssen *Expenses* app **must**
+be installed.
 
-To install the *Expenses* app, navigate to :menuselection:`Odoo main dashboard --> Apps`. Then, on
+To install the *Expenses* app, navigate to :menuselection:`eYssen main dashboard --> Apps`. Then, on
 the :guilabel:`Apps` page, locate the :guilabel:`Expenses` app block, and click
 :guilabel:`Activate`.
 
-The page automatically refreshes and returns to the main Odoo dashboard, where the
+The page automatically refreshes and returns to the main eYssen dashboard, where the
 :guilabel:`Expenses` app is now available to access.
 
 .. _sales/invoicing/add-expenses-sales-order:
@@ -301,10 +301,10 @@ Purchase configuration
 In order to invoice a customer for purchases made on a sales order, the *Purchase* application
 **must** be installed.
 
-To install the *Purchase* application, navigate to :menuselection:`Odoo main dashboard --> Apps`.
+To install the *Purchase* application, navigate to :menuselection:`eYssen main dashboard --> Apps`.
 Then, on the :guilabel:`Apps` page, locate the :guilabel:`Purchase` app block, and click
-:guilabel:`Activate`. The page automatically refreshes and returns to the main Odoo dashboard, where
-the :guilabel:`Purchase` app is now available to access.
+:guilabel:`Activate`. The page automatically refreshes and returns to the main eYssen dashboard,
+where the :guilabel:`Purchase` app is now available to access.
 
 .. _sales/invoicing/add-purchase-to-sales-order:
 

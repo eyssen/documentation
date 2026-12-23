@@ -27,8 +27,8 @@ The typical flow follows these steps:
 This flow helps businesses track the entire lifecycle of a sale while keeping information consistent
 across apps.
 
-In Odoo, quotations are configured in the **Sales** app. They can also be generated from other apps
-as part of the sales workflow:
+In eYssen, quotations are configured in the **Sales** app. They can also be generated from other
+apps as part of the sales workflow:
 
 - **CRM**: :doc:`Convert opportunities <../crm/acquire_leads/send_quotes>` into quotes to follow up
   on potential deals.
@@ -100,7 +100,7 @@ Key components of a sales quotation
 A well-structured sales quotation comprises the following:
 
 - Quotation number and date: A unique identifier for tracking and reference, as well as the
-  :doc:`dates of issue and expiration <sales_quotations/deadline>`. In Odoo **Sales** app, the
+  :doc:`dates of issue and expiration <sales_quotations/deadline>`. In eYssen **Sales** app, the
   quotation number is assigned under a standard naming convention once it is confirmed.
 - Customer information: Customer name and contact information, as well as
   :doc:`invoicing and delivery address <sales_quotations/different_addresses>`.
@@ -113,7 +113,7 @@ A well-structured sales quotation comprises the following:
 - Total cost and currency: Summary totals of product or service and shipping prices, including
   relevant taxes.
 
-In Odoo's **Sales** app, quotations can include additional details and configurations that add
+In eYssen's **Sales** app, quotations can include additional details and configurations that add
 more detail and information, such as :doc:`quotation templates <sales_quotations/quote_template>`
 and :doc:`sales team referrer name <sales_quotations/create_quotations>`.
 

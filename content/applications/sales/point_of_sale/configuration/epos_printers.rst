@@ -29,7 +29,7 @@ To use an ePos printer in Point of Sale:
 Directly supported ePOS printers
 ================================
 
-The following ePOS printers connect directly to Odoo over the network:
+The following ePOS printers connect directly to eYssen over the network:
 
 - Epson TM-m30 i/ii/iii (Wi-Fi/Ethernet models only; Recommended)
 - Epson TM-H6000IV-DT (Receipt printer only)
@@ -49,11 +49,11 @@ The following ePOS printers connect directly to Odoo over the network:
 .. important::
    - Epson printers using Wi-Fi/Ethernet connections and following the `EPOS SDK Javascript protocol
      <https://download4.epson.biz/sec_pubs/pos/reference_en/technology/epson_epos_sdk.html>`_ are
-     compatible with Odoo.
+     compatible with eYssen.
    - Epson printers that connect only over USB or Bluetooth, and thermal printers that use the
      ESC/POS protocol, are **not compatible**.
    - The Epson TM-T20, TM-T88, and TM-U220 families ship with ePOS software that is not compatible
-     with Odoo.
+     with eYssen.
 
 .. seealso::
    - :doc:`https`

@@ -29,7 +29,7 @@ Configuration
 #. Set your Point Smart terminal to the :guilabel:`Point of Sale` operation mode.
 
    .. warning::
-      Odoo does not support the :guilabel:`Standalone` operation mode.
+      eYssen does not support the :guilabel:`Standalone` operation mode.
 
 #. :ref:`Create a Point Smart application <pos-mercado-pago-application>`.
 #. :ref:`Generate your credentials <pos-mercado-pago-credentials>`.
@@ -52,16 +52,16 @@ Credentials
 
 Once the Point Smart application is created, three credentials are required:
 
-- An access token that Odoo uses to call Mercado Pago.
-- A webhook secret key that Odoo uses to authenticate notifications sent by Mercado Pago.
+- An access token that eYssen uses to call Mercado Pago.
+- A webhook secret key that eYssen uses to authenticate notifications sent by Mercado Pago.
 - The **terminal serial number** at the back of your Point Smart terminal.
 
 Retrieve the access token and webhook secret key by following `Mercado Pago's credentials
 documentation <https://www.mercadopago.com.mx/developers/en/docs/your-integrations/credentials>`_.
-Then, copy and paste them into Odoo when creating the payment method.
+Then, copy and paste them into eYssen when creating the payment method.
 
 .. important::
-   For the webhooks configuration, add the URL of your Odoo database (e.g.,
+   For the webhooks configuration, add the URL of your eYssen database (e.g.,
    `https://mycompany.odoo.com`) followed by `/pos_mercado_pago/notification` (e.g.,
    `https://mycompany.odoo.com/pos_mercado_pago/notification`).
 

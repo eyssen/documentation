@@ -32,7 +32,7 @@ Generate an Adyen API key
 The **Adyen API key** is used to authenticate requests from your Adyen terminal. To generate an API
 key, go to your :menuselection:`Adyen account --> Developers --> API credentials`, and **create**
 new credentials or select **existing** ones. Click :guilabel:`Generate an API key` and save the key
-to paste it into the Odoo :guilabel:`Adyen API key` field at :ref:`the payment method creation
+to paste it into the eYssen :guilabel:`Adyen API key` field at :ref:`the payment method creation
 <adyen/method-creation>`.
 
 .. seealso::
@@ -48,14 +48,14 @@ The **Adyen Terminal Identifier** is the terminal's serial number, which is used
 hardware.
 
 To find this number, go to your :menuselection:`Adyen account --> Point of Sale --> Terminals`,
-select the terminal to link with, and save its serial number to paste it into the Odoo
+select the terminal to link with, and save its serial number to paste it into the eYssen
 :guilabel:`Adyen Terminal Identifier` field at :ref:`the payment method creation
 <adyen/method-creation>`.
 
 Set the Event URLs
 ------------------
 
-For Odoo to know when a payment is made, you must configure the terminal **Event URLs**. To do so,
+For eYssen to know when a payment is made, you must configure the terminal **Event URLs**. To do so,
 
 #. Log in to `Adyen's website <https://www.adyen.com/>`_;
 #. Go to :menuselection:`Adyen's dashboard --> Point of Sale --> Terminals` and select the connected
@@ -93,7 +93,7 @@ under the :guilabel:`Payments` section.
 Tips
 ====
 
-Odoo Point of Sale allows tipping with an Adyen terminal. To configure this option, go to the
+eYssen Point of Sale allows tipping with an Adyen terminal. To configure this option, go to the
 :ref:`POS settings <configuration/settings>`, enable the :ref:`Tips <pos/restaurant/tips>` and the
 :guilabel:`Add tip through payment terminal (Adyen)` settings, then click :guilabel:`Save`.
 
@@ -104,6 +104,6 @@ To process tips with an Adyen terminal, follow these steps:
    method <adyen/method-creation>`. The :guilabel:`Adyen` terminal displays the transaction and
    suggests adding tips.
 #. Add a tip amount on the terminal and validate.
-#. In Odoo POS, click :icon:`fa-heart` :guilabel:`Tip`, enter the tip amount, and click
+#. In eYssen POS, click :icon:`fa-heart` :guilabel:`Tip`, enter the tip amount, and click
    :guilabel:`Ok`.
 #. Click :guilabel:`Close Tab` to validate the payment and the tip.

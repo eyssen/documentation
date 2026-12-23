@@ -12,7 +12,7 @@ app for :doc:`physical <../terminals>` and virtual terminals.
      <https://www.viva.com/en-gb/blog/tap-on-phone-turn-your-phone-into-a-mobile-card-reader>`_.
 
 .. important::
-   Odoo only supports the Euro currency with viva.com.
+   eYssen only supports the Euro currency with viva.com.
 
 .. seealso::
    - `List of supported terminals <https://www.vivawallet.com/shop/terminals/terminals-4>`_
@@ -47,10 +47,10 @@ account, and then follow these steps:
      and iOS POS activation and the `Cloud Terminal API
      <https://developer.viva.com/apis-for-point-of-sale/card-terminals-devices/rest-api/>`_.
 
-Odoo POS configuration
-======================
+eYssen POS configuration
+========================
 
-To connect the viva.com terminal with Odoo Point of Sale, follow these steps:
+To connect the viva.com terminal with eYssen Point of Sale, follow these steps:
 
 #. Go to :menuselection:`Point of Sale --> Configuration --> Settings`, scroll down to the
    :guilabel:`Payment Terminals` section, enable the :guilabel:`Viva Wallet` terminal, and click
@@ -74,7 +74,7 @@ To connect the viva.com terminal with Odoo Point of Sale, follow these steps:
 #. Go to the :ref:`viva.com <viva/configuration>` account and paste the webhook URL into the
    `corresponding field
    <https://developer.viva.com/webhooks-for-payments/transaction-payment-created/>`_.
-#. In Odoo, access the :ref:`relevant point of sale settings <configuration/settings>`, scroll down
-   to the :guilabel:`Payment` section, and add the created payment method in the :guilabel:`Payment
-   Methods` field.
+#. In eYssen, access the :ref:`relevant point of sale settings <configuration/settings>`, scroll
+   down to the :guilabel:`Payment` section, and add the created payment method in the
+   :guilabel:`Payment Methods` field.
 #. Click :guilabel:`Save`.

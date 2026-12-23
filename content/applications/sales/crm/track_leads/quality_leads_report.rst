@@ -175,8 +175,8 @@ quality lead:
 
 - :guilabel:`Email` or :guilabel:`Phone`: the information in these fields can help determine whether
   or not a lead is a professional contact.
-- :guilabel:`Source`: this field links to the marketing and lead generation efforts from other Odoo
-  applications, including *Live Chat*, *Social Marketing*, and *Email Marketing*.
+- :guilabel:`Source`: this field links to the marketing and lead generation efforts from other
+  eYssen applications, including *Live Chat*, *Social Marketing*, and *Email Marketing*.
 - :guilabel:`Stage`: this filter can be used to eliminate or target leads that have reached specific
   stages.
 - :guilabel:`Medium`: a lead's source can indicate its quality level, as various channels have

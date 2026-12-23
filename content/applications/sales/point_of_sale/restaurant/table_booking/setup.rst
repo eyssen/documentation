@@ -124,9 +124,10 @@ Service
 - :guilabel:`Unconfirmed Expiry (hours)`: requests that are still not confirmed after this many
   hours are cancelled automatically. `0` means that they never expire.
 - :guilabel:`Waitlist Enabled`: when a time is full, the party can join the waitlist of that day.
-  When a table is freed (a cancellation, a no-show, a party that leaves early), Odoo offers it to the
-  waiting parties of the same day that fit, in the order they joined: at most :guilabel:`Waitlist
-  Notify Batch` parties at a time, who have :guilabel:`Waitlist Hold Minutes` to take the offer.
+  When a table is freed (a cancellation, a no-show, a party that leaves early), eYssen offers it to
+  the waiting parties of the same day that fit, in the order they joined: at most
+  :guilabel:`Waitlist Notify Batch` parties at a time, who have :guilabel:`Waitlist Hold Minutes` to
+  take the offer.
 
 Turn Times
 ----------

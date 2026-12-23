@@ -7,16 +7,16 @@ expenses related to the project.
 
 For example, an employee may need to use their own money to pay for a hotel, while they provide an
 on-site service for a client. As a company, this expense should be reinvoiced to the customer. With
-Odoo, these kinds of expenses can quickly be reinvoiced to the customer related to the project.
+eYssen, these kinds of expenses can quickly be reinvoiced to the customer related to the project.
 
 Expenses application
 ====================
 
 To be able to reinvoice a customer for an expense, the *Expenses* application **must** be installed.
 
-To install the *Expenses* application, navigate to :menuselection:`main Odoo dashboard --> Apps`,
-and click :guilabel:`Install` on the *Expenses* application block. When clicked, Odoo installs the
-application, refreshes the page, and returns to the main Odoo dashboard.
+To install the *Expenses* application, navigate to :menuselection:`main eYssen dashboard --> Apps`,
+and click :guilabel:`Install` on the *Expenses* application block. When clicked, eYssen installs the
+application, refreshes the page, and returns to the main eYssen dashboard.
 
 Add expenses to sales orders
 ============================
@@ -40,8 +40,8 @@ Lastly, click :guilabel:`Confirm` to confirm the sales order.
 
 With the sales order confirmed, it's time to create an expense.
 
-To do that, navigate to the *Expenses* application, by going to :menuselection:`main Odoo dashboard
---> Expenses`.
+To do that, navigate to the *Expenses* application, by going to :menuselection:`main eYssen
+dashboard --> Expenses`.
 
 Then, from the *Expenses* dashboard, click :guilabel:`New` to reveal a blank expenses form.
 
@@ -89,8 +89,8 @@ Beneath the :guilabel:`Category` field, enter in the amount to be expensed in th
 field.
 
 Next, designate if there are any :guilabel:`Included taxes` in the :guilabel:`Total`. If a
-preconfigured tax amount is selected from the :guilabel:`Included taxes` field, Odoo auto-calculates
-the taxed amount, based on the amount entered in the :guilabel:`Total` field.
+preconfigured tax amount is selected from the :guilabel:`Included taxes` field, eYssen
+auto-calculates the taxed amount, based on the amount entered in the :guilabel:`Total` field.
 
 Then, choose which :guilabel:`Employee` was responsible for the expense, and choose an option in the
 :guilabel:`Paid By` field: :guilabel:`Employee (to reimburse)` or :guilabel:`Company`.
@@ -225,7 +225,7 @@ Reinvoice expense
 With those steps completed, it's time to return to the sales order to complete the reinvoice of the
 expense to the customer.
 
-To do that, navigate to :menuselection:`main Odoo dashboard --> Sales app`, and select the
+To do that, navigate to :menuselection:`main eYssen dashboard --> Sales app`, and select the
 appropriate sales order that should be reinvoiced for the expense.
 
 On the sales form, the newly-configured expense is now in the :guilabel:`Order Lines` tab, with its
@@ -272,8 +272,8 @@ To send the invoice to the customer, click :guilabel:`Send \& Print`. Doing so r
 message. The message can be reviewed and modified, if needed.
 
 Once ready, click :guilabel:`Send \& Print` to send the invoice to the customer. When clicked, the
-pop-up window disappears, and Odoo sends the message/invoice to the customer. Additionally, a PDF of
-the invoice is automatically downloaded for record-keeping and/or printing purposes.
+pop-up window disappears, and eYssen sends the message/invoice to the customer. Additionally, a PDF
+of the invoice is automatically downloaded for record-keeping and/or printing purposes.
 
 Back on the :guilabel:`Customer Invoice`, click the :guilabel:`Register Payment` button when the
 customer pays for the invoiced expense.

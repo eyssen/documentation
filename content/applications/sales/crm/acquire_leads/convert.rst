@@ -81,8 +81,8 @@ Action` field, select the :guilabel:`Convert to opportunity` option.
    existing opportunities` in the :guilabel:`Conversion Action` field. This generates a list of the
    similar leads/opportunities to be merged.
 
-   When merging, Odoo gives priority to whichever lead/opportunity was created in the system first,
-   merging the information into the first created lead/opportunity. However, if a lead and an
+   When merging, eYssen gives priority to whichever lead/opportunity was created in the system
+   first, merging the information into the first created lead/opportunity. However, if a lead and an
    opportunity are being merged, the resulting record is referred to as an opportunity, regardless
    of which record was created first.
 

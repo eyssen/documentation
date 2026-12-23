@@ -4,7 +4,7 @@ Lead enrichment
 
 *Lead enrichment* is a service that provides business information for a contact attached to a lead.
 Lead enrichment is an In-App Purchase (IAP) that requires credits to use, and is available for
-existing leads in an Odoo database.
+existing leads in an eYssen database.
 
 The information provided by lead enrichment can include general information about the business
 (including full business name and logo), social media accounts, :guilabel:`Company type`,

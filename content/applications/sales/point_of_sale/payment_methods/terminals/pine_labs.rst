@@ -7,7 +7,7 @@ customer transactions through several `physical terminals
 <https://www.pinelabs.com/contact-sales?tab=new&form=instorepayments>`_.
 
 .. important::
-   - The Odoo Pine Labs module is only available for Indian companies.
+   - The eYssen Pine Labs module is only available for Indian companies.
    - Pine Labs terminals accept credit/debit cards (Visa, MasterCard, and RuPay) and UPI QR codes
      by swiping, scanning, or tapping.
 
@@ -27,12 +27,12 @@ following credentials:
 
 .. _pos/pine-labs/odoo-configuration:
 
-Odoo configuration
-==================
+eYssen configuration
+====================
 
-To enable Pine Labs in Odoo, first :ref:`install the POS Pine Labs module <general/install>` to
+To enable Pine Labs in eYssen, first :ref:`install the POS Pine Labs module <general/install>` to
 make it visible in the list of payment terminals. Then, follow these steps to connect the Pine Labs
-terminal with Odoo Point of Sale:
+terminal with eYssen Point of Sale:
 
 #. Go to :menuselection:`Point of Sale --> Configuration --> Settings`, scroll down to the
    :guilabel:`Payment Terminals` section, enable the relevant :ref:`payment terminal

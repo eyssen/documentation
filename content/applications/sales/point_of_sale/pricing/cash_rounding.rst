@@ -10,7 +10,7 @@ For example, some countries require their companies to round up or
 down the total amount of an invoice to the nearest five cents, when
 the payment is made in cash.
 
-Each point of sale in Odoo can be configured to apply cash rounding
+Each point of sale in eYssen can be configured to apply cash rounding
 to the totals of its bills or receipts.
 
 Configuration
@@ -56,4 +56,4 @@ rounding according to your settings.
    :notes: English UI, light theme, 1440px width, centered, crop to the totals block.
 
 .. note::
-   Odoo Point of Sale only supports the :guilabel:`Add a rounding line` rounding strategy.
+   eYssen Point of Sale only supports the :guilabel:`Add a rounding line` rounding strategy.

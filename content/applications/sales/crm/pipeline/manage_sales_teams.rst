@@ -2,8 +2,9 @@
 Manage sales teams
 ==================
 
-The *Sales Teams* feature within Odoo's *CRM* app allows for the creation and management of multiple
-sales teams, each with their own assignment rules, invoicing targets, and roster of salespeople.
+The *Sales Teams* feature within eYssen's *CRM* app allows for the creation and management of
+multiple sales teams, each with their own assignment rules, invoicing targets, and roster of
+salespeople.
 
 Create a sales team
 ===================

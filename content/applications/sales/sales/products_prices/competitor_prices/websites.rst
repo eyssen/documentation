@@ -14,7 +14,7 @@ The website form
    - :guilabel:`Other Domains`: further domains of the same shop (``example.de, example-shop.com``).
      A product address on one of them belongs to this website.
    - :guilabel:`Partner`, :guilabel:`Country` and :guilabel:`Platform` (Shopify, WooCommerce,
-     PrestaShop, Magento, Shoprenter, UNAS, Shopware, Odoo or other) describe the shop.
+     PrestaShop, Magento, Shoprenter, UNAS, Shopware, eYssen or other) describe the shop.
 
 :guilabel:`Prices`
    - :guilabel:`Currency`: the currency of the shop, with several currencies.

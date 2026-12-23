@@ -2,7 +2,7 @@
 Quotation deadlines
 ===================
 
-In the Odoo *Sales* application, it is possible to set deadlines on sales quotations. Doing so
+In the eYssen *Sales* application, it is possible to set deadlines on sales quotations. Doing so
 encourages customers to act quickly during sales negotiations, for they might fear for missing out
 on a good deal. As well, deadlines also can also act as protection for a company in case an order
 has to be fulfilled at a price that is no longer profitable for the business.
@@ -10,7 +10,7 @@ has to be fulfilled at a price that is no longer profitable for the business.
 Quotation expiration
 ====================
 
-In Odoo *Sales*, there's the option to add an expiration date to a quotation.
+In eYssen *Sales*, there's the option to add an expiration date to a quotation.
 
 To add an expiration date to a quotation, navigate to :menuselection:`Sales app`, and select a
 desired quotation, or create a new one by clicking :guilabel:`New`.
@@ -27,7 +27,7 @@ pop-up calendar, select the desired month and date as the expiration date for th
    :notes: English UI, light theme, 1440px width, crop to the top of the quotation form.
 
 .. tip::
-   By clicking the :guilabel:`Preview` button on a quotation, Odoo clearly displays when that
+   By clicking the :guilabel:`Preview` button on a quotation, eYssen clearly displays when that
    specific offer expires.
 
    .. screenshot:: sales-deadline-customer-preview
@@ -41,7 +41,7 @@ pop-up calendar, select the desired month and date as the expiration date for th
 Quotation template expiration
 =============================
 
-The Odoo *Sales* application also makes it possible to add a deadline expiration date to quotation
+The eYssen *Sales* application also makes it possible to add a deadline expiration date to quotation
 templates.
 
 To add a deadline expiration date to a quotation template, navigate to :menuselection:`Sales app -->

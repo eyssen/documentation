@@ -7,7 +7,7 @@
 Sales
 =====
 
-**Odoo Sales** is the application to run your sales process (from quotation to sales order) and
+**eYssen Sales** is the application to run your sales process (from quotation to sales order) and
 deliver and invoice what has been sold.
 
 .. toctree::

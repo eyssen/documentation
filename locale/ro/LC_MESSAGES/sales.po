@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 17:23+0100\n"
+"POT-Creation-Date: 2026-12-22 23:44+0100\n"
 "PO-Revision-Date: 2025-11-19 20:11+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Romanian <https://translate.odoo.com/projects/odoo-18-doc/sales/ro/>\n"
@@ -11160,8 +11160,8 @@ msgid "a link in the cart, next to the order summary;"
 msgstr "un link în coș, lângă rezumatul comenzii;"
 
 #: ../../content/applications/sales/sales/consumer_guarantees/legal_guarantee_notice.rst:47
-msgid "a link directly above the :guilabel:`Pay now` button at the payment step;"
-msgstr "un link chiar deasupra butonului :guilabel:`Plătește acum` la pasul de plată;"
+msgid "a link directly above the :guilabel:`Confirm Order` button at the payment step;"
+msgstr "un link chiar deasupra butonului :guilabel:`Confirmă comanda` la pasul de plată;"
 
 #: ../../content/applications/sales/sales/consumer_guarantees/legal_guarantee_notice.rst:48
 msgid "a link on the order confirmation page."
@@ -12650,227 +12650,231 @@ msgstr "Un câmp :guilabel:`Metodă de plată` este afișat sub :guilabel:`Terme
 msgid "The field is only displayed when the company of the order has at least one payment provider that is not disabled (enabled or in test mode). Without it, the field is hidden, unless a payment method is already set on the order."
 msgstr "Câmpul este afișat doar când compania comenzii are cel puțin un furnizor de plăți care nu este dezactivat (activat sau în modul de test). Fără aceasta, câmpul este ascuns, cu excepția cazului în care o metodă de plată este deja setată pe comandă."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:68
+#: ../../content/applications/sales/sales/order_extensions.rst:59
+msgid "A payment by wire transfer, on delivery, or in the store stays :guilabel:`Pending` until somebody confirms it. If the invoice is paid in another way, for example by registering the payment on the invoice, the pending payment transaction is set to :guilabel:`Confirmed` automatically, without recording a second payment. If the transaction belongs to a sales order, this only happens once the order is fully invoiced and all its invoices are paid."
+msgstr "O plată prin transfer bancar, la livrare sau în magazin rămâne :guilabel:`În așteptare` până când cineva o confirmă. Dacă factura este plătită în alt mod, de exemplu prin înregistrarea plății pe factură, tranzacția de plată în așteptare este setată automat la :guilabel:`Confirmat`, fără a înregistra o a doua plată. Dacă tranzacția aparține unei comenzi de vânzare, acest lucru se întâmplă numai după ce comanda este facturată integral și toate facturile sale sunt plătite."
+
+#: ../../content/applications/sales/sales/order_extensions.rst:74
 msgid "Add items from a previous sale"
 msgstr "Adăugarea articolelor dintr-o vânzare anterioară"
 
-#: ../../content/applications/sales/sales/order_extensions.rst:70
+#: ../../content/applications/sales/sales/order_extensions.rst:76
 msgid "*Add Items from Previous Sale* (``eyssen_add_item_from_previous_sale``) copies the lines of an earlier order into the current one — useful for customers who reorder the same basket."
 msgstr "*Add Items from Previous Sale* (``eyssen_add_item_from_previous_sale``) copiază liniile unei comenzi anterioare în cea curentă — util pentru clienții care reiau comanda aceluiași coș."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:73
+#: ../../content/applications/sales/sales/order_extensions.rst:79
 msgid "On a quotation, click :guilabel:`Add Previous Items`. In the pop-up, pick the :guilabel:`Previous Sale` and choose what to do with products that are already on the current order in the :guilabel:`If Product Duplication` field:"
 msgstr "Pe o ofertă, faceți clic pe :guilabel:`Adaugă elementele anterioare`. În fereastra pop-up, alegeți :guilabel:`Vânzarea anterioară` și stabiliți ce se face cu produsele care se află deja pe comanda curentă, în câmpul :guilabel:`Dacă produsul este duplicat`:"
 
-#: ../../content/applications/sales/sales/order_extensions.rst:77
+#: ../../content/applications/sales/sales/order_extensions.rst:83
 msgid ":guilabel:`Stop`: refuse the copy and report the conflict."
 msgstr ":guilabel:`Stop`: refuză copierea și raportează conflictul."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:78
+#: ../../content/applications/sales/sales/order_extensions.rst:84
 msgid ":guilabel:`Skip`: leave the existing line untouched."
 msgstr ":guilabel:`Omite`: lasă linia existentă neschimbată."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:79
+#: ../../content/applications/sales/sales/order_extensions.rst:85
 msgid ":guilabel:`Replace`: overwrite the existing line with the one from the previous order."
 msgstr ":guilabel:`Înlocuiește`: suprascrie linia existentă cu cea din comanda anterioară."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:80
+#: ../../content/applications/sales/sales/order_extensions.rst:86
 msgid ":guilabel:`Increase`: add the quantities together."
 msgstr ":guilabel:`Mărește`: adună cantitățile."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:82
+#: ../../content/applications/sales/sales/order_extensions.rst:88
 msgid "Click :guilabel:`Add` to copy the lines."
 msgstr "Faceți clic pe :guilabel:`Adaugă` pentru a copia liniile."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:93
+#: ../../content/applications/sales/sales/order_extensions.rst:99
 msgid "Order versions"
 msgstr "Versiunile comenzii"
 
-#: ../../content/applications/sales/sales/order_extensions.rst:95
+#: ../../content/applications/sales/sales/order_extensions.rst:101
 msgid "*Sale Versioning* (``eyssen_sale_version``) keeps the successive offers made to a customer instead of overwriting one quotation."
 msgstr "*Sale Versioning* (``eyssen_sale_version``) păstrează ofertele succesive făcute unui client, în loc să suprascrie o singură ofertă."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:98
+#: ../../content/applications/sales/sales/order_extensions.rst:104
 msgid "Click :guilabel:`Create Version` on a quotation to produce a copy with the :guilabel:`Version Number` increased by one; the new order keeps a :guilabel:`Parent Version` link to the one it came from. The :guilabel:`Versions` smart button opens the whole family of versions."
 msgstr "Faceți clic pe :guilabel:`Creează versiune` pe o ofertă pentru a produce o copie cu :guilabel:`Număr versiune` mărit cu unu; noua comandă păstrează o legătură :guilabel:`Versiune părinte` către cea din care provine. Butonul inteligent :guilabel:`Versiuni` deschide întreaga familie de versiuni."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:103
+#: ../../content/applications/sales/sales/order_extensions.rst:109
 msgid "Only one version of a family can be confirmed. Confirming a version cancels the sibling versions, so the pipeline never contains two confirmed variants of the same offer."
 msgstr "Doar o singură versiune dintr-o familie poate fi confirmată. Confirmarea unei versiuni anulează versiunile surori, astfel încât fluxul de activitate să nu conțină niciodată două variante confirmate ale aceleiași oferte."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:115
+#: ../../content/applications/sales/sales/order_extensions.rst:121
 msgid "Quantity totals on the order"
 msgstr "Totaluri de cantități pe comandă"
 
-#: ../../content/applications/sales/sales/order_extensions.rst:117
+#: ../../content/applications/sales/sales/order_extensions.rst:123
 msgid "*Add Quantity Total for Sale* (``eyssen_quantity_total_sale``) totals the ordered quantities next to the amount totals at the bottom of the order."
 msgstr "*Add Quantity Total for Sale* (``eyssen_quantity_total_sale``) totalizează cantitățile comandate lângă totalurile sumelor din partea de jos a comenzii."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:120
+#: ../../content/applications/sales/sales/order_extensions.rst:126
 msgid "Because quantities of different units cannot simply be added up, the total is shown per unit of measure: a compact :guilabel:`Sum Qty` next to the amounts, and a detailed :guilabel:`Sum Qty (detailed)` breakdown listing each unit separately."
 msgstr "Deoarece cantitățile exprimate în unități diferite nu pot fi pur și simplu adunate, totalul este afișat pe unitate de măsură: un :guilabel:`Cantitate totală` compact lângă sume și o defalcare detaliată :guilabel:`Cantitate totală (detaliat)`, care listează fiecare unitate separat."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:125
+#: ../../content/applications/sales/sales/order_extensions.rst:131
 msgid "Copying ordered quantity to delivered"
 msgstr "Copierea cantității comandate în cea livrată"
 
-#: ../../content/applications/sales/sales/order_extensions.rst:127
+#: ../../content/applications/sales/sales/order_extensions.rst:133
 msgid "*Sale Copy Qty to Delivered* (``sale_copy_qty_delivered``) speeds up service lines that are delivered manually."
 msgstr "*Sale Copy Qty to Delivered* (``sale_copy_qty_delivered``) accelerează liniile de servicii care sunt livrate manual."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:130
+#: ../../content/applications/sales/sales/order_extensions.rst:136
 msgid "On a confirmed order, a right-arrow button appears between the ordered and the delivered quantity of a **service** line whenever the two differ. Clicking it copies the ordered quantity into :guilabel:`Delivered`."
 msgstr "Pe o comandă confirmată, un buton cu săgeată spre dreapta apare între cantitatea comandată și cea livrată a unei linii de **serviciu** ori de câte ori cele două diferă. Un clic pe el copiază cantitatea comandată în :guilabel:`Livrat`."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:135
+#: ../../content/applications/sales/sales/order_extensions.rst:141
 msgid "The button only appears on service lines whose delivery is set manually. Lines delivered through a stock operation or a timesheet keep their computed quantity."
 msgstr "Butonul apare numai pe liniile de servicii a căror livrare este setată manual. Liniile livrate printr-o operațiune de stoc sau printr-o foaie de pontaj își păstrează cantitatea calculată."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:139
+#: ../../content/applications/sales/sales/order_extensions.rst:145
 msgid "Price calculator"
 msgstr "Calculator de preț"
 
-#: ../../content/applications/sales/sales/order_extensions.rst:141
+#: ../../content/applications/sales/sales/order_extensions.rst:147
 msgid "*Sale Price Calculator* (``eyssen_sale_price_calculator``) helps the salesperson set a line price from every price that is known for the product."
 msgstr "*Sale Price Calculator* (``eyssen_sale_price_calculator``) îl ajută pe agentul de vânzări să stabilească prețul unei linii pornind de la toate prețurile cunoscute pentru produs."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:144
+#: ../../content/applications/sales/sales/order_extensions.rst:150
 msgid "Open it from an order line; the :guilabel:`Sale Price Calculator` pop-up shows four reference groups:"
 msgstr "Deschideți-l dintr-o linie de comandă; fereastra pop-up :guilabel:`Calculator preț de vânzare` afișează patru grupuri de referință:"
 
-#: ../../content/applications/sales/sales/order_extensions.rst:147
+#: ../../content/applications/sales/sales/order_extensions.rst:153
 msgid ":guilabel:`Base Prices`: the product's sales price."
 msgstr ":guilabel:`Prețuri de bază`: prețul de vânzare al produsului."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:148
+#: ../../content/applications/sales/sales/order_extensions.rst:154
 msgid ":guilabel:`Pricelist Prices`: the price each pricelist would give."
 msgstr ":guilabel:`Prețuri din lista de prețuri`: prețul pe care l-ar oferi fiecare listă de prețuri."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:149
+#: ../../content/applications/sales/sales/order_extensions.rst:155
 msgid ":guilabel:`Vendor Prices`: the supplier prices recorded on the product, with the supplier quantity and its unit."
 msgstr ":guilabel:`Prețuri furnizor`: prețurile furnizorilor înregistrate pe produs, cu cantitatea furnizorului și unitatea acesteia."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:151
+#: ../../content/applications/sales/sales/order_extensions.rst:157
 msgid ":guilabel:`Purchase Prices`: the prices actually paid on past purchase orders, with their dates."
 msgstr ":guilabel:`Prețuri de achiziție`: prețurile plătite efectiv pe comenzile de achiziție anterioare, cu datele lor."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:153
+#: ../../content/applications/sales/sales/order_extensions.rst:159
 msgid "Select a reference line, then adjust it with the :guilabel:`Percent Plus` / :guilabel:`Percent Minus`, :guilabel:`Net Plus` / :guilabel:`Net Minus` and :guilabel:`Gross Plus` / :guilabel:`Gross Minus` fields. The calculator shows the resulting :guilabel:`Calculated Net Price` and :guilabel:`Calculated Gross Price`; prices in another currency are converted to the order currency. The :guilabel:`Method` field decides whether :guilabel:`Set Price` writes the result as a :guilabel:`Price` or as a :guilabel:`Discount` on the order line:"
 msgstr "Selectați o linie de referință, apoi ajustați-o cu câmpurile :guilabel:`Procent plus` / :guilabel:`Procent minus`, :guilabel:`Net plus` / :guilabel:`Net minus` și :guilabel:`Brut plus` / :guilabel:`Brut minus`. Calculatorul afișează :guilabel:`Preț net calculat` și :guilabel:`Preț brut calculat` rezultate; prețurile în altă monedă sunt convertite în moneda comenzii. Câmpul :guilabel:`Metodă` stabilește dacă :guilabel:`Setează prețul` scrie rezultatul ca :guilabel:`Preț` sau ca :guilabel:`Reducere` pe linia comenzii:"
 
-#: ../../content/applications/sales/sales/order_extensions.rst:160
+#: ../../content/applications/sales/sales/order_extensions.rst:166
 msgid ":guilabel:`Price`: the calculated price becomes the unit price of the line, and the discount of the line is cleared, so that a pricelist discount is not added on top of the new price;"
 msgstr ":guilabel:`Preț`: prețul calculat devine prețul unitar al liniei, iar reducerea liniei este ștearsă, astfel încât reducerea din lista de prețuri să nu se adauge peste noul preț;"
 
-#: ../../content/applications/sales/sales/order_extensions.rst:162
+#: ../../content/applications/sales/sales/order_extensions.rst:168
 msgid ":guilabel:`Discount`: the unit price stays the sales price, and the discount is computed from the calculated net price and the net sales price."
 msgstr ":guilabel:`Reducere`: prețul unitar rămâne prețul de vânzare, iar reducerea este calculată din prețul net calculat și prețul de vânzare net."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:165
+#: ../../content/applications/sales/sales/order_extensions.rst:171
 msgid "The net and gross prices follow the taxes of the order line. When the taxes of the line are included in the price, the sales price and the pricelist prices are taken as gross prices and split into net and gross; the vendor and purchase prices are always net prices."
 msgstr "Prețurile net și brut urmează taxele liniei comenzii. Când taxele liniei sunt incluse în preț, prețul de vânzare și prețurile din listele de prețuri sunt considerate prețuri brute și sunt împărțite în net și brut; prețurile furnizorilor și de achiziție sunt întotdeauna prețuri nete."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:178
+#: ../../content/applications/sales/sales/order_extensions.rst:184
 msgid "The vendor and purchase references require the *Purchase* application and the supplier product data (``supplier_product_management``)."
 msgstr "Referințele la furnizori și achiziții necesită aplicația *Achiziții* și datele de produs ale furnizorilor (``supplier_product_management``)."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:182
+#: ../../content/applications/sales/sales/order_extensions.rst:188
 msgid "Overdue-payment warning"
 msgstr "Avertisment privind plățile restante"
 
-#: ../../content/applications/sales/sales/order_extensions.rst:184
+#: ../../content/applications/sales/sales/order_extensions.rst:190
 msgid "*Sale Payment Warning* (``sale_payment_warning``) shows a banner on the quotation or sales order when the customer has overdue invoices, so the salesperson sees the payment risk before confirming."
 msgstr "*Sale Payment Warning* (``sale_payment_warning``) afișează un banner pe ofertă sau comanda de vânzare atunci când clientul are facturi restante, astfel încât agentul de vânzări să vadă riscul de plată înainte de confirmare."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:187
+#: ../../content/applications/sales/sales/order_extensions.rst:193
 msgid "The banner has three levels — informational, warning and danger — depending on how much is overdue and for how long."
 msgstr "Bannerul are trei niveluri — informativ, de avertizare și de pericol — în funcție de suma restantă și de durata restanței."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:191
+#: ../../content/applications/sales/sales/order_extensions.rst:197
 msgid "The thresholds come from the *Payment Warning* configuration of the accounting module ``account_payment_warning``."
 msgstr "Pragurile provin din configurarea *Payment Warning* a modulului de contabilitate ``account_payment_warning``."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:195
+#: ../../content/applications/sales/sales/order_extensions.rst:201
 msgid "Warehouse per order line"
 msgstr "Depozit pe linie de comandă"
 
-#: ../../content/applications/sales/sales/order_extensions.rst:197
+#: ../../content/applications/sales/sales/order_extensions.rst:203
 msgid "*Sale Multiple Warehouse* (``eyssen_sale_multiple_warehouse``) makes the :guilabel:`Warehouse` field editable **per order line** instead of only once for the whole order, so one order can be shipped from several warehouses."
 msgstr "*Sale Multiple Warehouse* (``eyssen_sale_multiple_warehouse``) face câmpul :guilabel:`Depozit` editabil **pe fiecare linie de comandă**, în loc să fie editabil o singură dată pentru întreaga comandă, astfel încât o comandă să poată fi expediată din mai multe depozite."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:201
+#: ../../content/applications/sales/sales/order_extensions.rst:207
 msgid "Set the warehouse on each line in the :guilabel:`Order Lines` tab; the delivery orders generated on confirmation are split accordingly."
 msgstr "Setați depozitul pe fiecare linie în fila :guilabel:`Linii de comandă`; comenzile de livrare generate la confirmare sunt împărțite în consecință."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:205
+#: ../../content/applications/sales/sales/order_extensions.rst:211
 msgid ":doc:`../../inventory_and_mrp/inventory/warehouses_storage/multi_warehouse`"
 msgstr ":doc:`../../inventory_and_mrp/inventory/warehouses_storage/multi_warehouse`"
 
-#: ../../content/applications/sales/sales/order_extensions.rst:208
+#: ../../content/applications/sales/sales/order_extensions.rst:214
 msgid "Comment templates"
 msgstr "Șabloane de comentarii"
 
-#: ../../content/applications/sales/sales/order_extensions.rst:210
+#: ../../content/applications/sales/sales/order_extensions.rst:216
 msgid "*Sale Comments* (``sale_comment_template``) lets you keep reusable comment texts and drop them on quotations and sales orders instead of retyping the same conditions."
 msgstr "*Sale Comments* (``sale_comment_template``) vă permite să păstrați texte de comentarii reutilizabile și să le inserați în oferte și comenzi de vânzare, în loc să retastați aceleași condiții."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:213
+#: ../../content/applications/sales/sales/order_extensions.rst:219
 msgid "Maintain the texts in :menuselection:`Sales app --> Configuration --> Document Comments`. Each template has a position (before or after the document lines) and can be set to apply automatically to a partner or a document type."
 msgstr "Gestionați textele în :menuselection:`Aplicația Vânzări --> Configurare --> Comentarii document`. Fiecare șablon are o poziție (înaintea sau după liniile documentului) și poate fi setat să se aplice automat unui partener sau unui tip de document."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:218
+#: ../../content/applications/sales/sales/order_extensions.rst:224
 msgid "Requires the base comment-template modules (``base_comment_template``, ``account_comment_template``)."
 msgstr "Necesită modulele de bază pentru șabloane de comentarii (``base_comment_template``, ``account_comment_template``)."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:222
+#: ../../content/applications/sales/sales/order_extensions.rst:228
 msgid "Order quantity limits"
 msgstr "Limite de cantitate la comandă"
 
-#: ../../content/applications/sales/sales/order_extensions.rst:224
+#: ../../content/applications/sales/sales/order_extensions.rst:230
 msgid "*Sale Quantity Limitation* (``eyssen_sale_quantity_limit``) enforces per-product ordering rules."
 msgstr "*Sale Quantity Limitation* (``eyssen_sale_quantity_limit``) impune reguli de comandă pe produs."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:226
+#: ../../content/applications/sales/sales/order_extensions.rst:232
 msgid "Open a product and fill in the :guilabel:`Quantity Limitation` group of the :guilabel:`Sales` tab:"
 msgstr "Deschideți un produs și completați grupul :guilabel:`Limitare cantitate` din fila :guilabel:`Vânzări`:"
 
-#: ../../content/applications/sales/sales/order_extensions.rst:228
+#: ../../content/applications/sales/sales/order_extensions.rst:234
 msgid ":guilabel:`Minimum Quantity`: the smallest quantity that may be ordered."
 msgstr ":guilabel:`Cantitate minimă`: cea mai mică cantitate care poate fi comandată."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:229
+#: ../../content/applications/sales/sales/order_extensions.rst:235
 msgid ":guilabel:`Maximum Quantity`: the largest quantity that may be ordered."
 msgstr ":guilabel:`Cantitate maximă`: cea mai mare cantitate care poate fi comandată."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:230
+#: ../../content/applications/sales/sales/order_extensions.rst:236
 msgid ":guilabel:`Quantity Multiplier`: the quantity must be a multiple of this number — for example `6` for a product sold by the half-dozen."
 msgstr ":guilabel:`Multiplu de cantitate`: cantitatea trebuie să fie un multiplu al acestui număr — de exemplu `6` pentru un produs vândut la jumătate de duzină."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:233
+#: ../../content/applications/sales/sales/order_extensions.rst:239
 msgid "A sales order line that breaks one of these rules is refused with an explanatory message."
 msgstr "O linie de comandă de vânzare care încalcă una dintre aceste reguli este refuzată cu un mesaj explicativ."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:244
+#: ../../content/applications/sales/sales/order_extensions.rst:250
 msgid "The companion module *Sale Quantity Limitation - Website Sale* (``eyssen_sale_quantity_limit_ws``) applies the same rules to the online store: the quantity selector on the product page and in the cart respects the minimum, the maximum and the multiplier."
 msgstr "Modulul însoțitor *Sale Quantity Limitation - Website Sale* (``eyssen_sale_quantity_limit_ws``) aplică aceleași reguli magazinului online: selectorul de cantitate de pe pagina produsului și din coș respectă minimul, maximul și multiplul."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:252
+#: ../../content/applications/sales/sales/order_extensions.rst:258
 msgid "Report logo per sales team"
 msgstr "Logo de raport pe echipă de vânzări"
 
-#: ../../content/applications/sales/sales/order_extensions.rst:254
+#: ../../content/applications/sales/sales/order_extensions.rst:260
 msgid "*Conditional Report Logo* (``report_conditional_logo``) prints the logo of the **sales team** instead of the company logo in the header of the PDF documents, which is useful when several brands or business units sell under the same company."
 msgstr "*Conditional Report Logo* (``report_conditional_logo``) tipărește logoul **echipei de vânzări** în locul logoului companiei în antetul documentelor PDF, ceea ce este util când mai multe mărci sau unități de afaceri vând în cadrul aceleiași companii."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:258
+#: ../../content/applications/sales/sales/order_extensions.rst:264
 msgid "Go to :menuselection:`Sales --> Configuration --> Sales Teams`, open a team, and upload its image in the :guilabel:`Report Logo` group at the bottom of the form."
 msgstr "Accesați :menuselection:`Vânzări --> Configurare --> Echipe de vânzări`, deschideți o echipă și încărcați imaginea acesteia în grupul :guilabel:`Logo raport` din partea de jos a formularului."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:261
+#: ../../content/applications/sales/sales/order_extensions.rst:267
 msgid "From then on, every document that has a :guilabel:`Sales Team` field (quotations, sales orders, and customer invoices) is printed with the logo of its team, in all the document layouts. Documents whose team has no logo, and documents without a sales team (e.g., purchase orders or delivery slips), keep the company logo."
 msgstr "De atunci, fiecare document care are un câmp :guilabel:`Echipă de vânzări` (oferte, comenzi de vânzare și facturi client) este tipărit cu logoul echipei sale, în toate aspectele documentelor. Documentele a căror echipă nu are logo și documentele fără echipă de vânzări (de ex. comenzile de achiziție sau avizele de livrare) păstrează logoul companiei."
 
-#: ../../content/applications/sales/sales/order_extensions.rst:265
+#: ../../content/applications/sales/sales/order_extensions.rst:271
 msgid "The feature can be switched off without removing the logos: go to :menuselection:`Sales --> Configuration --> Conditional Report Logos`, and turn off the :guilabel:`Active` toggle of the :guilabel:`Sales Team` source. A source can also be limited to one :guilabel:`Company`. The menu is reserved for the users with the :guilabel:`Sales: Administrator` access right."
 msgstr "Funcția poate fi dezactivată fără a elimina logourile: accesați :menuselection:`Vânzări --> Configurare --> Logouri condiționale pentru rapoarte` și dezactivați comutatorul :guilabel:`Activ` al sursei :guilabel:`Echipă de vânzări`. O sursă poate fi limitată și la o singură :guilabel:`Companie`. Meniul este rezervat utilizatorilor cu dreptul de acces :guilabel:`Sales: Administrator`."
 
@@ -14721,34 +14725,34 @@ msgid "Clicking the :guilabel:`Discount` button on a sales order opens a pop-up 
 msgstr "Apăsând butonul :guilabel:`Reducere` pe o comandă de vânzare se deschide o fereastră pop-up unde se configurează procentul de :guilabel:`Reducere` și opțiunile aferente:"
 
 #: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:65
-msgid ":guilabel:`On All Order Lines`: Add the specified discount percentage (configured in the :guilabel:`Discount` field of the pop-up window) on all existing order lines of the sales order."
-msgstr ":guilabel:`Pe toate liniile comenzii`: Adaugă procentul de reducere specificat (configurat în câmpul :guilabel:`Reducere` din fereastra pop-up) pe toate liniile existente ale comenzii de vânzare."
+msgid ":guilabel:`On All Order Lines`: Add the specified discount percentage (configured in the :guilabel:`Discount` field of the pop-up window) on all existing order lines of the sales order. Down payment, delivery, reward and existing discount lines are left out."
+msgstr ":guilabel:`Pe toate liniile de comandă`: adaugă procentul de reducere specificat (configurat în câmpul :guilabel:`Reducere` din fereastra pop-up) pe toate liniile existente ale comenzii de vânzare. Liniile de avans, de livrare, de recompensă și liniile de reducere existente sunt omise."
 
-#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:67
+#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:68
 msgid ":guilabel:`On Selected Order Lines`: Add the specified discount percentage only to the order lines that are checked. With the :guilabel:`Discounts` setting enabled, the order lines of a sales order have a checkbox at the start of each row (and one in the header to check all the lines); sections and notes cannot be checked, and a click with :kbd:`Shift` checks a range. The checked lines are remembered when the order is saved. When the order has checked lines, the pop-up opens on this option; if no line is checked, an error asks you to select at least one order line. The checks are cleared once the discount is applied. The boxes are not shown on an order that cannot be edited."
 msgstr ":guilabel:`On Selected Order Lines`: adaugă procentul de reducere specificat doar liniilor de comandă bifate. Cu setarea :guilabel:`Reduceri` activată, liniile unei comenzi de vânzare au o casetă la începutul fiecărui rând (și una în antet pentru a bifa toate liniile); secțiunile și notele nu pot fi bifate, iar un clic cu :kbd:`Shift` bifează un interval. Liniile bifate sunt reținute la salvarea comenzii. Când comanda are linii bifate, fereastra pop-up se deschide pe această opțiune; dacă nu este bifată nicio linie, o eroare cere să selectați cel puțin o linie de comandă. Bifările sunt șterse după aplicarea reducerii. Casetele nu sunt afișate la o comandă care nu poate fi editată."
 
-#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:74
+#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:75
 msgid ":guilabel:`Global Discount`: Add a discount product line to the order, which has the cumulative value equivalent to the specified discount percentage."
 msgstr ":guilabel:`Reducere globală`: Adaugă o linie de produs de reducere la comandă, cu valoarea cumulată echivalentă procentului de reducere specificat."
 
-#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:78
+#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:79
 msgid "A global discount of 10% is added in the last line of a sales order with a subtotal of $4,200 by adding a discount line with a -$420 value (which is 10% of $4,200)."
 msgstr "O reducere globală de 10% este adăugată pe ultima linie a unei comenzi de vânzare cu un subtotal de 4.200 $, prin adăugarea unei linii de reducere cu valoarea de -420 $ (care reprezintă 10% din 4.200 $)."
 
-#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:90
+#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:91
 msgid "Any product added (or removed) *after* the global discount line is added does **not** affect the discount value on the discount line. To include new products or amend current products in the global discount, delete the current global discount line and repeat the steps."
 msgstr "Orice produs adăugat (sau eliminat) *după* ce linia de reducere globală a fost adăugată **nu** va afecta valoarea reducerii de pe acea linie. Pentru a include produse noi sau a modifica produsele actuale în reducerea globală, ștergeți linia de reducere globală curentă și repetați pașii."
 
-#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:94
+#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:95
 msgid ":guilabel:`Fixed Amount`: Add a monetary amount to the :guilabel:`Discount` field. Once applied, this amount is added to the order as a product line, with the monetary value subtracted from the order total."
 msgstr ":guilabel:`Sumă fixă`: Adăugați o sumă monetară în câmpul :guilabel:`Reducere`. Odată aplicată, această sumă este adăugată la comandă ca linie de produs, iar valoarea este scăzută din totalul comenzii."
 
-#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:99
+#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:100
 msgid "A fixed discount of $20 appears as a product line, with a negative :guilabel:`Unit Price`."
 msgstr "O reducere fixă de 20 $ apare ca linie de produs, cu un :guilabel:`Preț unitar` negativ."
 
-#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:110
+#: ../../content/applications/sales/sales/products_prices/prices/discounts.rst:111
 msgid "It is more beneficial to add a :guilabel:`Fixed Amount` discount after **all** desired products have been added to a sales order. If there are changes made to the sales order *after* the discount is added, adjust the value on the :guilabel:`Discount` line, or remove the line and add the discount again, as needed."
 msgstr "Este mai avantajos să adăugați o reducere de tip :guilabel:`Sumă fixă` după ce **toate** produsele dorite au fost adăugate în comandă. Dacă se fac modificări la comandă *după* adăugarea reducerii, ajustați valoarea de pe linia :guilabel:`Reducere` sau eliminați linia și adăugați din nou reducerea, după caz."
 
@@ -16101,7 +16105,7 @@ msgid ":doc:`../products_prices/prices/pricing`"
 msgstr ":doc:`../products_prices/prices/pricing`"
 
 #: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:179
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:168
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:172
 msgid "Optional Products tab"
 msgstr "Fila Produse opționale"
 
@@ -16317,13 +16321,13 @@ msgstr ":doc:`deadline`"
 
 #: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:362
 #: ../../content/applications/sales/sales/sales_quotations/get_paid_to_validate.rst:118
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:283
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:287
 msgid ":doc:`get_signature_to_validate`"
 msgstr ":doc:`get_signature_to_validate`"
 
 #: ../../content/applications/sales/sales/sales_quotations/create_quotations.rst:363
 #: ../../content/applications/sales/sales/sales_quotations/get_signature_to_validate.rst:116
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:284
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:288
 msgid ":doc:`get_paid_to_validate`"
 msgstr ":doc:`get_paid_to_validate`"
 
@@ -16761,7 +16765,7 @@ msgid "To add an optional product(s) to a quotation, click :guilabel:`Add a prod
 msgstr "Pentru a adăuga un produs opțional(e) la o ofertă, faceți clic pe :guilabel:`Adăugați un produs` în fila :guilabel:`Produse opționale` a unei cotații. Procedând astfel, apare un câmp gol în coloana :guilabel:`Produs`."
 
 #: ../../content/applications/sales/sales/sales_quotations/optional_products.rst:31
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:194
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:198
 msgid "When clicked, a drop-down menu with products from the database appear. Select the desired product from the drop-down menu to add it as an optional product to the quotation template."
 msgstr "Când faceți clic, apare un meniu derulant cu produse din baza de date. Selectați produsul dorit din meniul derulant pentru a-l adăuga ca produs opțional la șablonul de cotație."
 
@@ -17308,170 +17312,174 @@ msgid "If a journal is set in the :guilabel:`Invoicing Journal` field, all sales
 msgstr "Dacă un jurnal este setat în câmpul :guilabel:`Jurnal de facturare`, toate comenzile de vânzare cu acest șablon se vor factura în acel jurnal specificat. Dacă nu este setat niciun jurnal în acest câmp, se utilizează jurnalul de vânzări cu cea mai mică secvență."
 
 #: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:104
+msgid "If the *Spreadsheet · Quotation calculator* app is installed, the :guilabel:`Calculator Template` field sets the workbook from which the :doc:`quotation calculators </applications/productivity/spreadsheets/quotation_calculator>` of these quotations start."
+msgstr "Dacă aplicația *Spreadsheet · Quotation calculator* este instalată, câmpul :guilabel:`Calculator Template` stabilește registrul de lucru de la care pornesc :doc:`calculatoarele de ofertă </applications/productivity/spreadsheets/quotation_calculator>` ale acestor oferte."
+
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:108
 msgid "If the :guilabel:`Online Signature` and/or :guilabel:`Online Payment` features are activated in the :guilabel:`Settings` (:menuselection:`Sales app --> Configuration --> Settings`), those options are available on quotation template forms."
 msgstr "Dacă funcțiile :guilabel:`Semnătura online` și/sau :guilabel:`Plată online` sunt activate în :guilabel:`Setări` (:menuselection:`Aplicația de vânzări --> Configurare --> Setări`), acele opțiuni sunt disponibile pe formularele șablon de ofertă."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:108
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:112
 msgid "Check the box beside :guilabel:`Online Signature` to request an online signature from the customer to confirm an order."
 msgstr "Bifați caseta de lângă :guilabel:`Semnătură online` pentru a solicita o semnătură online de la client pentru a confirma o comandă."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:111
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:115
 msgid "Check the box beside :guilabel:`Online Payment` to request an online payment from the customer to confirm an order. When :guilabel:`Online Payment` is checked, a new percentage field appears, in which a specific percentage of payment can be entered."
 msgstr "Bifați caseta de lângă :guilabel:`Plată online` pentru a solicita o plată online de la client pentru a confirma o comandă. Când :guilabel:`Plată Online` este bifată, apare un nou câmp procentual, în care poate fi introdus un anumit procent de plată."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:115
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:119
 msgid "Both options, :guilabel:`Online Signature` and :guilabel:`Online Payment` can be enabled simultaneously, in which case the customer must provide **both** a signature **and** a payment to confirm an order."
 msgstr "Ambele opțiuni, :guilabel:`Semnătura online` și :guilabel:`Plată online` pot fi activate simultan, caz în care clientul trebuie să furnizeze **ambele** o semnătură **și** o plată pentru a confirma o comandă."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:120
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:124
 msgid "Lines tab"
 msgstr "Fila Linii"
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:122
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:126
 msgid "In the :guilabel:`Lines` tab, products can be added to the quotation template by clicking :guilabel:`Add a product`, organized by clicking :guilabel:`Add a section` (and dragging/dropping section headers), and further explained with discretionary information (such as warranty details, terms, etc.) by clicking :guilabel:`Add a note`."
 msgstr "În fila :guilabel:`Linii`, produsele pot fi adăugate la șablonul de cotație făcând clic pe :guilabel:`Adăugați un produs`, organizate făcând clic pe :guilabel:`Adăugați o secțiune` (și tragerea/plasarea antetelor secțiunilor) și explicate în continuare cu informații discreționare (cum ar fi detalii despre garanție, termeni etc.) făcând clic pe :guilabel:`Adăugați o notă`."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:127
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:131
 msgid "To add a product to a quotation template, click :guilabel:`Add a product` in the :guilabel:`Lines` tab of a quotation template form. Doing so reveals a blank field in the :guilabel:`Product` column."
 msgstr "Pentru a adăuga un produs la un șablon de ofertă, faceți clic pe :guilabel:`Adăugați un produs` în fila :guilabel:`Linii` a unui formular șablon de cotație. Procedând astfel, apare un câmp gol în coloana :guilabel:`Produs`."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:130
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:134
 msgid "When clicked, a drop-down menu with existing products in the database appears. Select the desired product from the drop-down menu to add it to the quotation template."
 msgstr "La clic, apare o listă cu produsele existente în baza de date. Selectați produsul dorit pentru a-l adăuga la șablonul de ofertă."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:133
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:137
 msgid "If the desired product is not readily visible, type the name of the desired product in the :guilabel:`Product` field, and the option appears in the drop-down menu. Products can also be found by clicking :guilabel:`Search More...` from the drop-down menu."
 msgstr "Dacă produsul dorit nu este vizibil imediat, tastați numele acestuia în câmpul :guilabel:`Produs` și opțiunea va apărea în listă. Produsele pot fi găsite și făcând clic pe :guilabel:`Caută mai multe...` din listă."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:138
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:142
 msgid "It is possible to add event-related products (booths and registrations) to quotation templates. To do so, click the :guilabel:`Product` field, type in `Event`, and select the desired event-related product from the resulting drop-down menu."
 msgstr "Este posibil să adăugați produse legate de evenimente (standuri și înregistrări) la șabloanele de ofertă. Pentru aceasta, accesați câmpul :guilabel:`Produs`, tastați `Eveniment` și selectați produsul dorit din listă."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:143
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:147
 msgid "When a product is added to a quotation template, the default :guilabel:`Quantity` is `1`, but that can be edited at any time."
 msgstr "Când un produs este adăugat la un șablon de ofertă, valoarea implicită :guilabel:`Cantitate` este `1`, dar aceasta poate fi editată oricând."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:146
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:150
 msgid "Then, drag and drop the product to the desired position, via the :guilabel:`six squares` icon, located to the left of each line item."
 msgstr "Apoi, trageți produsul în poziția dorită folosind pictograma :guilabel:`șase pătrate` din stânga fiecărui rând."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:149
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:153
 msgid "To add a *section*, which serves as a header to organize the lines of a sales order, click :guilabel:`Add a section` in the :guilabel:`Lines` tab. When clicked, a blank field appears, in which the desired name of the section can be typed. When the name has been entered, click away to secure the section name."
 msgstr "Pentru a adăuga o *secțiune*, care servește ca antet pentru a organiza liniile unei comenzi de vânzare, faceți clic pe :guilabel:`Adăugați o secțiune` în fila :guilabel:`Linii`. Când se face clic, apare un câmp gol, în care se poate introduce numele dorit al secțiunii. După ce numele a fost introdus, faceți clic pentru a securiza numele secțiunii."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:154
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:158
 msgid "Then, drag and drop the section name to the desired position, via the :icon:`oi-apps` :guilabel:`(six squares)` icon, located to the left of each line item."
 msgstr "Apoi, trageți numele secțiunii în poziția dorită folosind pictograma :icon:`oi-apps` :guilabel:`(șase pătrate)` din stânga fiecărui rând."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:157
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:161
 msgid "To add a note, which appears as a piece of text for the customer on the quotation, click :guilabel:`Add a note` in the :guilabel:`Lines` tab. When clicked, a blank field appears, in which the desired note can be typed. When the note has been entered, click away to secure the note."
 msgstr "Pentru a adăuga o notă (care va apărea ca text pentru client pe ofertă), faceți clic pe :guilabel:`Adaugă o notă` în fila :guilabel:`Linii`. Va apărea un câmp gol unde puteți scrie nota dorită. După introducere, faceți clic în afara câmpului pentru a salva nota."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:161
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:165
 msgid "Then, drag and drop the note to the desired position, via the :icon:`oi-apps` :guilabel:`(six squares)` icon."
 msgstr "Apoi, trageți nota în poziția dorită folosind pictograma :icon:`oi-apps` :guilabel:`(șase pătrate)`."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:164
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:168
 msgid "To delete any line item from the :guilabel:`Lines` tab (product, section, and/or note), click the :icon:`fa-trash` :guilabel:`(remove record)` icon on the far-right side of the line."
 msgstr "Pentru a șterge orice rând din fila :guilabel:`Linii` (produs, secțiune sau notă), faceți clic pe pictograma :icon:`fa-trash` :guilabel:`(șterge înregistrarea)` din dreapta rândului."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:170
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:174
 msgid "Using *optional products* is a marketing strategy that involves the cross-selling of products along with a core product. The aim is to offer useful and related products to customers, which may result in an increased sale."
 msgstr "Utilizarea *produselor opționale* este o strategie de marketing ce presupune vânzarea încrucișată a unor produse împreună cu produsul principal. Scopul este de a oferi clienților produse utile și conexe, ceea ce poate duce la o vânzare suplimentară."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:175
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:179
 msgid "If a customer wants to buy a car, they have the choice to order massaging seats as an additional product that compliments the car, or ignore the offer and buy the car alone."
 msgstr "Dacă un client dorește să cumpere o mașină, poate alege să comande scaune cu masaj ca produs suplimentar care completează mașina sau să ignore oferta și să cumpere doar mașina."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:178
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:182
 msgid "Optional products appear as a section on the bottom of sales orders and eCommerce pages. Customers can immediately add them to their online sales orders themselves, if desired."
 msgstr "Produsele opționale apar ca o secțiune în partea de jos a comenzilor de vânzare și a paginilor de comerț electronic. Clienții le pot adăuga imediat la comenzile lor online de vânzare, dacă doresc."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:189
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:193
 msgid "In the :guilabel:`Optional Products` tab, :guilabel:`Add a line` for each cross-selling product related to the original items in the :guilabel:`Lines` tab, if applicable."
 msgstr "În tabul :guilabel:`Produse opționale`, apasă :guilabel:`Adaugă o linie` pentru fiecare produs de cross-selling legat de articolele originale din tabul :guilabel:`Linii`, dacă este cazul."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:192
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:196
 msgid "Clicking :guilabel:`Add a line` reveals a blank field in the :guilabel:`Product` column."
 msgstr "Făcând clic pe :guilabel:`Adăugați o linie`, apare un câmp gol în coloana :guilabel:`Produs`."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:197
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:201
 msgid "To delete any line item from the :guilabel:`Optional Products` tab, click the :icon:`fa-trash` :guilabel:`(remove record)` icon."
 msgstr "Pentru a șterge orice linie din tabul :guilabel:`Produse opționale`, apasă pe pictograma :icon:`fa-trash` :guilabel:`(șterge înregistrarea)`."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:201
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:205
 msgid "Optional products are **not** required to create a quotation template."
 msgstr "Produsele opționale **nu** sunt necesare pentru a crea un șablon de ofertă."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:204
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:208
 msgid "Terms & Conditions tab"
 msgstr "Tabul Termeni & Condiții"
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:206
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:210
 msgid "The :guilabel:`Terms & Conditions` tab provides the opportunity to add terms and conditions to the quotation template. To add terms and conditions, type the desired terms and conditions in this tab."
 msgstr "Tabul :guilabel:`Termeni & Condiții` îți permite să adaugi termeni și condiții la șablonul de ofertă. Pentru a adăuga termeni și condiții, scrie textul dorit în acest tab."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:210
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:214
 msgid ":doc:`../../../finance/accounting/customer_invoices/terms_conditions`"
 msgstr ":doc:`../../../finance/accounting/customer_invoices/terms_conditions`"
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:213
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:217
 msgid "Terms and conditions are **not** required to create a quotation template."
 msgstr "Termenii și condițiile **nu** sunt obligatorii pentru a crea un șablon de ofertă."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:216
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:220
 msgid "Use quotation templates"
 msgstr "Utilizați șabloane de ofertă"
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:218
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:222
 msgid "When creating a quotation (:menuselection:`Sales app --> New`), choose a preconfigured template in the :guilabel:`Quotation Template` field."
 msgstr "Când creezi o ofertă (:menuselection:`Aplicația Vânzări --> Nou`), alege un șablon preconfigurat în câmpul :guilabel:`Șablon de ofertă`."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:222
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:226
 msgid "The order of the templates in the :guilabel:`Quotation Template` field is determined by the order of the templates in the Quotation Templates form. The order of the quotations in the Quotation Templates form does **not** affect anything else."
 msgstr "Ordinea șabloanelor din câmpul :guilabel:`Șablon de ofertă` este determinată de ordinea șabloanelor din formularul Șabloane de ofertă. Ordinea ofertelor din formularul Șabloane de ofertă **nu** afectează nimic altceva."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:226
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:230
 msgid "To view what the customer will see, click the :guilabel:`Preview` button at the top of the page to see how the quotation template appears on the front-end of the website through Odoo's customer portal."
 msgstr "Pentru a vedea ce va vedea clientul, faceți clic pe butonul :guilabel:`Previzualizare` din partea de sus a paginii pentru a vedea cum apare șablonul de cotație pe front-end-ul site-ului prin portalul pentru clienți Odoo."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:238
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:242
 msgid "When all blocks and customizations are complete, click the :guilabel:`Save` button to save the configuration."
 msgstr "După ce toate blocurile și personalizările sunt finalizate, faceți clic pe butonul :guilabel:`Salvează` pentru a salva configurația."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:241
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:245
 msgid "The blue banner located at the top of the quotation template preview can be used to quickly return :icon:`fa-arrow-right` :guilabel:`Back to edit mode`. When clicked, Odoo returns to the quotation form in the back-end of the *Sales* application."
 msgstr "Bannerul albastru situat în partea de sus a previzualizării șablonului de ofertă poate fi folosit pentru a reveni rapid :icon:`fa-arrow-right` :guilabel:`Înapoi la modul de editare`. La clic, Odoo revine la formularul de ofertă din back-end-ul aplicației *Vânzări*."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:246
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:250
 msgid "Mass cancel quotations/sales orders"
 msgstr "Anulare în masă a ofertelor/comenzilor de vânzare"
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:248
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:252
 msgid "Cancel multiple quotations (or sales orders) by navigating to the :menuselection:`Sales app --> Orders --> Quotations` dashboard, landing, by default, in the list view. Then, on the left side of the table, tick the checkboxes for the quotations to be canceled."
 msgstr "Anulați mai multe oferte (sau comenzi de vânzare) navigând la tabloul de bord :menuselection:`Aplicația Vânzări --> Comenzi --> Oferte`, ajungând implicit în vizualizarea de listă. Apoi, pe partea stângă a tabelului, bifați casetele pentru ofertele care urmează să fie anulate."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:253
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:257
 msgid "Select all records in the table by selecting the checkbox column header at the top-left of the table; the total number of selected items are displayed at the top of the page."
 msgstr "Selectați toate înregistrările din tabel bifând antetul coloanei de selectare din colțul din stânga sus al tabelului; numărul total de elemente selectate este afișat în partea de sus a paginii."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:256
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:260
 msgid "Then, with the desired quotations (or sales orders) selected from the list view on the :guilabel:`Quotations` page, click the :icon:`fa-cog` :guilabel:`Actions` button to reveal a drop-down menu."
 msgstr "Apoi, cu ofertele (sau comenzile de vânzare) dorite selectate din vizualizarea de listă de pe pagina :guilabel:`Oferte`, faceți clic pe butonul :icon:`fa-cog` :guilabel:`Acțiuni` pentru a afișa un meniu derulant."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:260
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:264
 msgid "From this drop-down menu, select :guilabel:`Cancel quotations`."
 msgstr "Din acest meniu derulant, selectați :guilabel:`Anulează oferte`."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:271
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:275
 msgid "This action can be performed for quotations in *any* stage, even if it is confirmed as a sales order."
 msgstr "Această acțiune poate fi efectuată pentru oferte aflate în *orice* stadiu, chiar dacă sunt confirmate ca și comenzi de vânzare."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:274
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:278
 msgid "Upon selecting the :guilabel:`Cancel quotations` option, a :guilabel:`Cancel quotations` confirmation pop-up window appears. To complete the cancellation, click the :guilabel:`Cancel quotations` button."
 msgstr "După selectarea opțiunii :guilabel:`Anulează oferte`, apare o fereastră pop-up de confirmare :guilabel:`Anulează oferte`. Pentru a finaliza anularea, faceți clic pe butonul :guilabel:`Anulează oferte`."
 
-#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:279
+#: ../../content/applications/sales/sales/sales_quotations/quote_template.rst:283
 msgid "An error pop-up message appears when attempting to cancel an order for an ongoing subscription that has an invoice."
 msgstr "Un mesaj pop-up de eroare apare atunci când încercați să anulați o comandă pentru un abonament activ care are o factură."
 
@@ -19687,6 +19695,12 @@ msgstr "Cum procesează agenții o retragere confirmată: :doc:`backend`"
 #: ../../content/applications/sales/withdrawal/consumer_portal.rst:160
 msgid "Withdrawal period and deadlines: :doc:`configuration`"
 msgstr "Perioada de retragere și termenele limită: :doc:`configuration`"
+
+#~ msgid "a link directly above the :guilabel:`Pay now` button at the payment step;"
+#~ msgstr "un link chiar deasupra butonului :guilabel:`Plătește acum` la pasul de plată;"
+
+#~ msgid ":guilabel:`On All Order Lines`: Add the specified discount percentage (configured in the :guilabel:`Discount` field of the pop-up window) on all existing order lines of the sales order."
+#~ msgstr ":guilabel:`Pe toate liniile comenzii`: Adaugă procentul de reducere specificat (configurat în câmpul :guilabel:`Reducere` din fereastra pop-up) pe toate liniile existente ale comenzii de vânzare."
 
 #~ msgid "To mark an opportunity as *won* or *lost*, return to the opportunity using the breadcrumbs at the top-left of the quotation form. Or navigate to :menuselection:`CRM app --> Sales --> My Pipeline` and click on the correct opportunity to open it."
 #~ msgstr "Pentru a marca o oportunitate ca *câștigă* sau *pierdută*, reveniți la oportunitate folosind pesmeturile din partea stângă sus a formularului de ofertă. Sau navigați la :menuselection:`CRM app --> Sales --> My Pipeline` și faceți clic pe oportunitatea corectă pentru ao deschide."

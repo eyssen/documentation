@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:25+0100\n"
+"POT-Creation-Date: 2026-12-22 22:52+0100\n"
 "PO-Revision-Date: 2025-11-19 20:11+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Romanian <https://translate.odoo.com/projects/odoo-18-doc/hr/ro/>\n"
@@ -182,7 +182,7 @@ msgid "When the **Planning** application is installed and its :guilabel:`Keep pl
 msgstr "Când aplicația **Planning** este instalată și setarea sa :guilabel:`Păstrează separat planul și datele efective` este activată, pontajele la intrare și la ieșire completează și panoul de începere a turei din deschiderile de tură active: pontajul la intrare marchează angajatul ca prezent sau întârziat la tura sa, iar pontajul la ieșire înregistrează momentul plecării. Consultați :doc:`/applications/services/planning/attendance`."
 
 #: ../../content/applications/hr/attendances.rst:156
-#: ../../content/applications/hr/time_off.rst:559
+#: ../../content/applications/hr/time_off.rst:561
 msgid "Overview"
 msgstr "Imagine de ansamblu"
 
@@ -987,95 +987,99 @@ msgstr "Aprobări și respingeri"
 msgid "Attendance records can be approved and refused directly from the :ref:`Management dashboard <attendances/dashboard>`. At the far-right of each record, :icon:`fa-check` :guilabel:`Approve` and :icon:`fa-times` :guilabel:`Refuse` buttons appear. Click the corresponding button to either approve or refuse the logged attendance record."
 msgstr "Înregistrările de prezență pot fi aprobate sau respinse direct din :ref:`panoul de management <attendances/dashboard>`. În partea dreaptă a fiecărei înregistrări apar butoanele :icon:`fa-check` :guilabel:`Aprobă` și :icon:`fa-times` :guilabel:`Respinge`. Apasă butonul corespunzător pentru a aproba sau respinge înregistrarea de prezență."
 
-#: ../../content/applications/hr/attendances/management.rst:51
+#: ../../content/applications/hr/attendances/management.rst:50
+msgid "These buttons are only displayed to users who manage attendances. Other users can see the approval status of the extra hours, but cannot change it."
+msgstr "Aceste butoane sunt afișate numai utilizatorilor care gestionează prezențele. Ceilalți utilizatori pot vedea starea de aprobare a orelor suplimentare, dar nu o pot modifica."
+
+#: ../../content/applications/hr/attendances/management.rst:54
 msgid "When approving or refusing attendance records from the :guilabel:`Management` dashboard, it is **not** possible to view the details of the attendance record."
 msgstr "Când se aprobă sau se resping înregistrări de prezență din panoul :guilabel:`Management`, **nu** este posibilă vizualizarea detaliilor înregistrării respective."
 
-#: ../../content/applications/hr/attendances/management.rst:55
+#: ../../content/applications/hr/attendances/management.rst:58
 msgid "Partial approvals"
 msgstr "Aprobări parțiale"
 
-#: ../../content/applications/hr/attendances/management.rst:57
+#: ../../content/applications/hr/attendances/management.rst:60
 msgid "It is possible to approve a portion of the logged :guilabel:`Extra Hours` and not the full amount. To approve only a portion of overtime, click into an attendance record to view the details."
 msgstr "Este posibil să aprobi doar o parte din :guilabel:`Orele suplimentare` înregistrate, nu întreaga cantitate. Pentru a aproba doar o parte din orele suplimentare, accesează detaliile unei înregistrări de prezență."
 
-#: ../../content/applications/hr/attendances/management.rst:60
+#: ../../content/applications/hr/attendances/management.rst:63
 msgid "Click into the :guilabel:`Extra Hours` field and enter the amount of hours being approved. After editing the :guilabel:`Extra Hours field`, the :guilabel:`Worked Extra Hours` field becomes visible to display the difference between the :guilabel:`Worked Time` and :guilabel:`Extra Hours` fields."
 msgstr "Fă clic pe câmpul :guilabel:`Ore suplimentare` și introdu numărul de ore care se aprobă. După editarea câmpului :guilabel:`Ore suplimentare`, câmpul :guilabel:`Ore suplimentare lucrate` devine vizibil pentru a afișa diferența dintre :guilabel:`Timp lucrat` și :guilabel:`Ore suplimentare`."
 
-#: ../../content/applications/hr/attendances/management.rst:65
+#: ../../content/applications/hr/attendances/management.rst:68
 msgid "The :guilabel:`Worked Time` field is the total hours the employee logged (the :guilabel:`Worked Time` and :guilabel:`Extra Hours` combined). For example, if an employee is scheduled to work eight hours, and worked five extra hours, the :guilabel:`Worked Time` is thirteen hours, and the :guilabel:`Extra Hours` is five hours. The :guilabel:`worked Time` field **cannot** be modified."
 msgstr "Câmpul :guilabel:`Timp lucrat` reprezintă totalul orelor înregistrate de angajat (suma dintre :guilabel:`Timp lucrat` și :guilabel:`Ore suplimentare`). De exemplu, dacă un angajat are programate opt ore și a lucrat cinci ore suplimentare, :guilabel:`Timp lucrat` va fi treisprezece ore, iar :guilabel:`Ore suplimentare` va fi cinci ore. Câmpul :guilabel:`Timp lucrat` **nu** poate fi modificat."
 
-#: ../../content/applications/hr/attendances/management.rst:70
+#: ../../content/applications/hr/attendances/management.rst:73
 msgid "Click :icon:`fa-check` :guilabel:`Approve` to approve the updated :guilabel:`Extra Hours`. Once partially approved, the :guilabel:`Worked Extra Hours` field disappears, along with the :icon:`fa-check` :guilabel:`Approve` button. The difference in hours appears in the :guilabel:`Extra Hours` field."
 msgstr "Faceți clic pe :icon:`fa-check` :guilabel:`Aprobă` pentru a aproba orele suplimentare actualizate. Odată aprobate parțial, câmpul :guilabel:`Ore suplimentare lucrate` dispare, la fel ca și butonul :icon:`fa-check` :guilabel:`Aprobă`. Diferența de ore apare în câmpul :guilabel:`Ore suplimentare`."
 
-#: ../../content/applications/hr/attendances/management.rst:75
+#: ../../content/applications/hr/attendances/management.rst:78
 msgid "Once overtime hours are partially approved, the status changes to :guilabel:`Approved`."
 msgstr "Odată ce orele suplimentare sunt aprobate parțial, statusul se schimbă în :guilabel:`Aprobat`."
 
-#: ../../content/applications/hr/attendances/management.rst:86
+#: ../../content/applications/hr/attendances/management.rst:89
 msgid "Once partial overtime is approved, it is still possible to deny overtime by clicking :icon:`fa-times` :guilabel:`Refuse`. The record can be modified as many times as needed."
 msgstr "După aprobarea parțială a orelor suplimentare, este în continuare posibilă refuzarea acestora făcând clic pe :icon:`fa-times` :guilabel:`Refuză`. Înregistrarea poate fi modificată de câte ori este nevoie."
 
-#: ../../content/applications/hr/attendances/management.rst:90
+#: ../../content/applications/hr/attendances/management.rst:93
 msgid "Occasionally, verifying an employee's location when checking-in may be needed. The method the employee checked-in to work is found on the individual record, in the :guilabel:`Mode` field."
 msgstr "Ocazional, poate fi necesară verificarea locației angajatului la pontare. Metoda prin care angajatul s-a pontat la lucru se găsește pe fișa individuală, în câmpul :guilabel:`Mod`."
 
-#: ../../content/applications/hr/attendances/management.rst:93
+#: ../../content/applications/hr/attendances/management.rst:96
 msgid "The :guilabel:`Mode` field is not modifiable, as it only log the method the attendance record was created."
 msgstr "Câmpul :guilabel:`Mod` nu este modificabil, deoarece doar înregistrează metoda prin care a fost creată fișa de pontaj."
 
-#: ../../content/applications/hr/attendances/management.rst:96
+#: ../../content/applications/hr/attendances/management.rst:99
 msgid "The possible options are:"
 msgstr "Opțiunile posibile sunt:"
 
-#: ../../content/applications/hr/attendances/management.rst:98
+#: ../../content/applications/hr/attendances/management.rst:101
 msgid ":guilabel:`Kiosk`: the employee physically checked in or out using a :doc:`kiosk <kiosks>` device. The employee was present at the kiosk to check-in."
 msgstr ":guilabel:`Kiosk`: angajatul s-a pontat fizic la intrare sau ieșire folosind un dispozitiv :doc:`kiosk <kiosks>`. Angajatul a fost prezent la kiosk pentru pontare."
 
-#: ../../content/applications/hr/attendances/management.rst:100
+#: ../../content/applications/hr/attendances/management.rst:103
 msgid ":guilabel:`Systray`: the employee checked in or out :doc:`directly from the database <check_in_check_out>`. Depending on the :guilabel:`IP Address` displayed on the detailed attendance record, the employee's location at the time of check-in can be determined."
 msgstr ":guilabel:`Systray`: angajatul s-a pontat la intrare sau ieșire :doc:`direct din baza de date <check_in_check_out>`. În funcție de :guilabel:`Adresa IP` afișată pe fișa detaliată de pontaj, se poate determina locația angajatului la momentul pontării."
 
-#: ../../content/applications/hr/attendances/management.rst:103
+#: ../../content/applications/hr/attendances/management.rst:106
 msgid ":guilabel:`Manual`: the record was created manually in the **Attendances** app. This is typically done by management, to add a missing record."
 msgstr ":guilabel:`Manual`: înregistrarea a fost creată manual în aplicația **Pontaje**. Acest lucru este realizat de obicei de către management, pentru a adăuga o înregistrare lipsă."
 
-#: ../../content/applications/hr/attendances/management.rst:107
+#: ../../content/applications/hr/attendances/management.rst:110
 msgid "Create attendance records"
 msgstr "Creare fișe de pontaj"
 
-#: ../../content/applications/hr/attendances/management.rst:109
+#: ../../content/applications/hr/attendances/management.rst:112
 msgid "When necessary, users with the required :ref:`access rights <employees/work-info-tab>` are able to create attendance records manually in the **Attendances** app. Some situations requiring this is when employees forget to check in and out for shifts, as employees cannot retroactively create attendance records."
 msgstr "Atunci când este necesar, utilizatorii cu :ref:`drepturi de acces <employees/work-info-tab>` pot crea manual fișe de pontaj în aplicația **Pontaje**. Unele situații care necesită acest lucru sunt atunci când angajații uită să se ponteze la începutul sau sfârșitul turei, deoarece angajații nu pot crea retroactiv fișe de pontaj."
 
-#: ../../content/applications/hr/attendances/management.rst:114
+#: ../../content/applications/hr/attendances/management.rst:117
 msgid "To add a missing attendance record, navigate to :menuselection:`Attendances app --> Overview`. Click the :guilabel:`New` button in the upper-left corner. In the :guilabel:`Create` pop-up window, enter the following information on the form:"
 msgstr "Pentru a adăuga o fișă de pontaj lipsă, navigați la :menuselection:`Aplicația Pontaje --> Prezentare generală`. Faceți clic pe butonul :guilabel:`Nou` din colțul din stânga sus. În fereastra pop-up :guilabel:`Creare`, introduceți următoarele informații în formular:"
 
-#: ../../content/applications/hr/attendances/management.rst:118
+#: ../../content/applications/hr/attendances/management.rst:121
 msgid ":guilabel:`Employee`: select the employee the record is being created for. The signed-in user populates this field, by default."
 msgstr ":guilabel:`Angajat`: selectați angajatul pentru care se creează fișa. Utilizatorul autentificat completează acest câmp, implicit."
 
-#: ../../content/applications/hr/attendances/management.rst:120
+#: ../../content/applications/hr/attendances/management.rst:123
 msgid ":guilabel:`Check In`: using the calendar modal, select the check in date and time, then click :icon:`fa-check` :guilabel:`Apply`. By default, the current date is selected, and the time is set to `00:00:00`."
 msgstr ":guilabel:`Intrare`: folosind calendarul, selectați data și ora de intrare, apoi faceți clic pe :icon:`fa-check` :guilabel:`Aplică`. Implicit, este selectată data curentă, iar ora este setată la `00:00:00`."
 
-#: ../../content/applications/hr/attendances/management.rst:123
+#: ../../content/applications/hr/attendances/management.rst:126
 msgid ":guilabel:`Check Out`: using the calendar modal, select the check out date and time, then click :icon:`fa-check` :guilabel:`Apply`. By default, the following date is selected, and the time is set to `00:00:00`."
 msgstr ":guilabel:`Ieșire`: folosind calendarul, selectați data și ora de ieșire, apoi faceți clic pe :icon:`fa-check` :guilabel:`Aplică`. Implicit, este selectată ziua următoare, iar ora este setată la `00:00:00`."
 
-#: ../../content/applications/hr/attendances/management.rst:126
+#: ../../content/applications/hr/attendances/management.rst:129
 msgid ":guilabel:`Worked Time`: this field is automatically populated with the difference from the selected :guilabel:`Check In` and :guilabel:`Check Out` times. This field **cannot** be modified."
 msgstr ":guilabel:`Timp lucrat`: acest câmp este completat automat cu diferența dintre orele selectate la :guilabel:`Intrare` și :guilabel:`Ieșire`. Acest câmp **nu poate** fi modificat."
 
-#: ../../content/applications/hr/attendances/management.rst:128
+#: ../../content/applications/hr/attendances/management.rst:131
 msgid ":guilabel:`Extra Hours`: enter the number of overtime hours, if any, to be approved."
 msgstr ":guilabel:`Ore suplimentare`: introduceți numărul de ore suplimentare, dacă există, care urmează să fie aprobate."
 
-#: ../../content/applications/hr/attendances/management.rst:131
+#: ../../content/applications/hr/attendances/management.rst:134
 msgid "Once :guilabel:`Extra Hours` are added, they are automatically approved by the system. However, it is possible to manually refuse them, as explained in the :ref:`Approvals and Refusals <attendances/approve-refuse>` section."
 msgstr "Odată ce :guilabel:`Orele suplimentare` sunt adăugate, acestea sunt aprobate automat de sistem. Totuși, este posibil să fie refuzate manual, așa cum este explicat în secțiunea :ref:`Aprobări și Refuzuri <attendances/approve-refuse>`."
 
@@ -2549,8 +2553,8 @@ msgid ":guilabel:`PIN Code`: enter the employee's pin number in this field. This
 msgstr ":guilabel:`Cod PIN`: introdu codul PIN al angajatului în acest câmp. Acest cod este folosit pentru autentificarea la chioșcurile aplicației **Prezențe** și la un sistem :abbr:`POS (Punct de vânzare)`."
 
 #: ../../content/applications/hr/employees/new_employee.rst:665
-msgid ":guilabel:`Badge ID`: click :guilabel:`Generate` at the end of the :guilabel:`Badge ID` line to create a badge number. Once generated, the badge number populates the :guilabel:`Badge ID` field, and :guilabel:`Generate` changes to :guilabel:`Print Badge`. Click :guilabel:`Print Badge` to create a PDF file of the employee's badge. The badge can be printed and used to log into a :abbr:`POS (point of sale)` system or :ref:`check-in <attendances/kiosk-mode-entry>` on an **Attendances** app kiosk."
-msgstr ":guilabel:`ID legitimație`: apasă :guilabel:`Generează` la finalul liniei :guilabel:`ID legitimație` pentru a crea un număr de legitimație. Odată generat, numărul va completa câmpul :guilabel:`ID legitimație`, iar butonul :guilabel:`Generează` se va transforma în :guilabel:`Printează legitimația`. Apasă :guilabel:`Printează legitimația` pentru a crea un fișier PDF cu legitimația angajatului. Legitimația poate fi printată și folosită pentru autentificare la un sistem :abbr:`POS (punct de vânzare)` sau pentru :ref:`pontaj <attendances/kiosk-mode-entry>` la un chioșc din aplicația **Prezențe**."
+msgid ":guilabel:`Badge ID`: click :guilabel:`Generate` at the end of the :guilabel:`Badge ID` line to create a badge number, or enter one manually (up to 18 letters, digits, or symbols, without spaces or accented characters). Once generated, the badge number populates the :guilabel:`Badge ID` field, and :guilabel:`Generate` changes to :guilabel:`Print Badge`. Click :guilabel:`Print Badge` to create a PDF file of the employee's badge. The badge can be printed and used to log into a :abbr:`POS (point of sale)` system or :ref:`check-in <attendances/kiosk-mode-entry>` on an **Attendances** app kiosk."
+msgstr ":guilabel:`ID ecuson`: faceți clic pe :guilabel:`Generează` la finalul liniei :guilabel:`ID ecuson` pentru a crea un număr de ecuson sau introduceți unul manual (cel mult 18 litere, cifre sau simboluri, fără spații sau caractere cu accente). După generare, numărul de ecuson completează câmpul :guilabel:`ID ecuson`, iar :guilabel:`Generează` se transformă în :guilabel:`Tipărește ecuson`. Faceți clic pe :guilabel:`Tipărește ecuson` pentru a crea un fișier PDF cu ecusonul angajatului. Ecusonul poate fi tipărit și folosit pentru autentificare într-un sistem :abbr:`POS (punct de vânzare)` sau pentru :ref:`pontaj <attendances/kiosk-mode-entry>` la un chioșc al aplicației **Prezențe**."
 
 #: ../../content/applications/hr/employees/offboarding.rst:3
 msgid "Offboarding"
@@ -2636,7 +2640,7 @@ msgstr "Pentru a crea un plan nou de offboarding, accesează :menuselection:`Apl
 #: ../../content/applications/hr/employees/offboarding.rst:86
 #: ../../content/applications/hr/fleet/accidents.rst:48
 #: ../../content/applications/hr/lunch/products.rst:12
-#: ../../content/applications/hr/time_off.rst:263
+#: ../../content/applications/hr/time_off.rst:265
 msgid "Enter the following information on the form:"
 msgstr "Introduceți următoarele informații în formular:"
 
@@ -2729,7 +2733,7 @@ msgid "The employee form loads, displaying all their information. Click the :ico
 msgstr "Formularul angajatului se încarcă, afișând toate informațiile sale. Apasă pe pictograma :icon:`fa-gear` :guilabel:`(roată dințată)` din colțul stânga sus, iar un meniu derulant va apărea. Apasă :icon:`oi-archive` :guilabel:`Arhivează`, iar o fereastră pop-up :guilabel:`Terminare angajat` va apărea."
 
 #: ../../content/applications/hr/employees/offboarding.rst:183
-#: ../../content/applications/hr/time_off.rst:324
+#: ../../content/applications/hr/time_off.rst:326
 msgid "Fill out the following fields on the form:"
 msgstr "Completați următoarele câmpuri din formular:"
 
@@ -11166,471 +11170,471 @@ msgid "Negative cap section"
 msgstr "Secțiunea Limită negativă"
 
 #: ../../content/applications/hr/time_off.rst:185
-msgid "Enable the :guilabel:`Allow Negative Cap` option if employees are able to request more time off than they currently have, allowing a negative balance. If enabled, an :guilabel:`Maximum Excess Amount` field appears. In this field, enter the maximum amount of negative time allowed, in days."
-msgstr "Activați opțiunea :guilabel:`Permite limita negativă` dacă angajații pot solicita mai mult concediu decât au în prezent, permițând un sold negativ. Dacă este activată, apare un câmp :guilabel:`Valoare maximă excedent`. În acest câmp, introduceți cantitatea maximă de timp negativ permisă, în zile."
+msgid "Enable the :guilabel:`Allow Negative Cap` option if employees are able to request more time off than they currently have, allowing a negative balance. If enabled, an :guilabel:`Maximum Excess Amount` field appears. In this field, enter the maximum amount of negative time allowed, in the unit of the time off type: hours if the time off is taken in hours, days otherwise. The value must be at least `1`."
+msgstr "Activați opțiunea :guilabel:`Permite limita negativă` dacă angajații pot solicita mai mult concediu decât au în prezent, permițând un sold negativ. Dacă este activată, apare un câmp :guilabel:`Valoare maximă excedent`. În acest câmp, introduceți cantitatea maximă de timp negativ permisă, în unitatea tipului de concediu: ore dacă concediul se ia în ore, zile în caz contrar. Valoarea trebuie să fie cel puțin `1`."
 
-#: ../../content/applications/hr/time_off.rst:190
+#: ../../content/applications/hr/time_off.rst:192
 msgid "Sara currently has three days of the time off type `Vacation`. She is planning a trip that requires five days of time off."
 msgstr "În prezent, Sara are trei zile libere de tip `Vacanta`. Ea plănuiește o călătorie care necesită cinci zile libere."
 
-#: ../../content/applications/hr/time_off.rst:193
+#: ../../content/applications/hr/time_off.rst:195
 msgid "The `Vacation` time off type has the :guilabel:`Allow Negative Cap` option enabled, and the :guilabel:`Maximum Excess Amount` is set to five."
 msgstr "Tipul de concediu `Vacation` are opțiunea :guilabel:`Permite limita negativă` activată, iar :guilabel:`Valoare maximă excedent` este setat la cinci."
 
-#: ../../content/applications/hr/time_off.rst:196
+#: ../../content/applications/hr/time_off.rst:198
 msgid "These settings allow Sara to submit a request for five days of the `Vacation` time off type. If approved, her `Vacation` time off balance will be negative two (-2) days."
 msgstr "Aceste setări îi permit lui Sara să trimită o solicitare pentru cinci zile de tip concediu `Vacanță`. Dacă este aprobat, soldul ei de concediu pentru `vacanță` va fi negativ de două (-2) zile."
 
-#: ../../content/applications/hr/time_off.rst:207
+#: ../../content/applications/hr/time_off.rst:209
 msgid "Salary section"
 msgstr "Secțiunea Salariu"
 
-#: ../../content/applications/hr/time_off.rst:209
+#: ../../content/applications/hr/time_off.rst:211
 msgid "If the **Salary** application is installed, two fields decide how absences of this type reach the :doc:`salary sheet <salary/salary_sheets>`:"
 msgstr "Dacă aplicația **Salariu** este instalată, două câmpuri decid cum ajung absențele de acest tip în :doc:`fișa de salariu <salary/salary_sheets>`:"
 
-#: ../../content/applications/hr/time_off.rst:212
+#: ../../content/applications/hr/time_off.rst:214
 msgid ":guilabel:`Suspends the Engagement`: a validated time off of this type suspends the employment relationship while it lasts."
 msgstr ":guilabel:`Suspendă angajarea`: un concediu validat de acest tip suspendă raportul de muncă cât timp durează."
 
-#: ../../content/applications/hr/time_off.rst:214
+#: ../../content/applications/hr/time_off.rst:216
 msgid ":guilabel:`Salary Component`: the day component the absence is counted under. Its day type decides which day bucket of the salary sheet — worked, paid leave, sick or unpaid — the days are added to."
 msgstr ":guilabel:`Componentă salarială`: componenta de tip zi sub care este contorizată absența. Tipul ei de zi decide la ce categorie de zile a fișei de salariu — lucrate, concediu plătit, boală sau neplătite — sunt adăugate zilele."
 
-#: ../../content/applications/hr/time_off.rst:218
+#: ../../content/applications/hr/time_off.rst:220
 msgid "Timesheets section"
 msgstr "Secțiunea Foi de pontaj"
 
-#: ../../content/applications/hr/time_off.rst:221
+#: ../../content/applications/hr/time_off.rst:223
 msgid "The :guilabel:`Timesheets` section only appears if the user is in developer mode. Refer to the :ref:`developer-mode` document for details on how to access the developer mode."
 msgstr "Secțiunea :guilabel:`Foi de pontaj` apare numai dacă utilizatorul este în modul dezvoltator. Consultați documentul :ref:`developer-mode` pentru detalii despre cum să accesați modul dezvoltator."
 
-#: ../../content/applications/hr/time_off.rst:224
+#: ../../content/applications/hr/time_off.rst:226
 msgid "When an employee takes time off, and is also using timesheets, Odoo creates entries in the **Timesheets** app for the time off. This section defines how they are entered."
 msgstr "Când un angajat își ia concediu și folosește și pontajul, Odoo creează înregistrări în aplicația **Pontaj** pentru perioada de concediu. Această secțiune definește modul în care sunt introduse aceste înregistrări."
 
-#: ../../content/applications/hr/time_off.rst:227
+#: ../../content/applications/hr/time_off.rst:229
 msgid ":guilabel:`Project`: Select the project the time off type entries appear in."
 msgstr ":guilabel:`Proiect`: Selectați proiectul în care apar înregistrările pentru acest tip de concediu."
 
-#: ../../content/applications/hr/time_off.rst:228
+#: ../../content/applications/hr/time_off.rst:230
 msgid ":guilabel:`Task`: Select the task that appears in the timesheet for this time off type. The default options are: :guilabel:`Time Off`, :guilabel:`Meeting`, or :guilabel:`Training`."
 msgstr ":guilabel:`Sarcină`: Selectați sarcina care apare în pontaj pentru acest tip de concediu. Opțiunile implicite sunt: :guilabel:`Concediu`, :guilabel:`Întâlnire` sau :guilabel:`Instruire`."
 
-#: ../../content/applications/hr/time_off.rst:232
+#: ../../content/applications/hr/time_off.rst:234
 msgid "Display option section"
 msgstr "Secțiunea Opțiuni de afișare"
 
-#: ../../content/applications/hr/time_off.rst:234
+#: ../../content/applications/hr/time_off.rst:236
 msgid ":guilabel:`Color`: Select a color to be used in the **Time Off** app dashboard."
 msgstr ":guilabel:`Culoare`: Selectați o culoare care va fi folosită în tabloul de bord al aplicației **Concedii**."
 
-#: ../../content/applications/hr/time_off.rst:235
+#: ../../content/applications/hr/time_off.rst:237
 msgid ":guilabel:`Cover Image`: Select an icon to be used in the **Time Off** app dashboard."
 msgstr ":guilabel:`Imagine de copertă`: Selectați o pictogramă care va fi folosită în tabloul de bord al aplicației **Concedii**."
 
-#: ../../content/applications/hr/time_off.rst:247
+#: ../../content/applications/hr/time_off.rst:249
 msgid "Accrual plans"
 msgstr "Planuri de acumulare"
 
-#: ../../content/applications/hr/time_off.rst:249
+#: ../../content/applications/hr/time_off.rst:251
 msgid "Some time off is earned through an accrual plan, meaning that for every specified amount of time an employee works (hour, day, week, etc), they earn or *accrue* a specified amount of time off."
 msgstr "O parte din timpul liber este câștigat printr-un plan de acumulare, ceea ce înseamnă că pentru fiecare perioadă specificată de timp în care lucrează un angajat (oră, zi, săptămână etc.), acesta câștigă sau *acumulează* o anumită perioadă de timp liber."
 
-#: ../../content/applications/hr/time_off.rst:253
+#: ../../content/applications/hr/time_off.rst:255
 msgid "If an employee accrues a vacation day for every week they work, they would earn 0.2 vacation days for each hour they work. At the end of a forty hour work week, they would earn one whole vacation day (8 hours)."
 msgstr "Dacă un angajat acumulează o zi de concediu pentru fiecare săptămână în care lucrează, ar câștiga 0,2 zile de concediu pentru fiecare oră de muncă. La sfârșitul unei săptămâni de lucru de patruzeci de ore, aceștia ar câștiga o zi întreagă de vacanță (8 ore)."
 
-#: ../../content/applications/hr/time_off.rst:258
+#: ../../content/applications/hr/time_off.rst:260
 msgid "Create accrual plan"
 msgstr "Creați un plan de acumulare"
 
-#: ../../content/applications/hr/time_off.rst:260
+#: ../../content/applications/hr/time_off.rst:262
 msgid "To create a new accrual plan, navigate to :menuselection:`Time Off app --> Configuration --> Accrual Plans`. Then, click the :guilabel:`New` button, which reveals a blank accrual plan form."
 msgstr "Pentru a crea un nou plan de acumulare, navigați la :menuselection:`Aplicația Time Off --> Configurare --> Planuri de acumulare`. Apoi, faceți clic pe butonul :guilabel:`Nou`, care dezvăluie un formular de plan de acumulare necompletat."
 
-#: ../../content/applications/hr/time_off.rst:265
+#: ../../content/applications/hr/time_off.rst:267
 msgid ":guilabel:`Name`: Enter the accrual plan name."
 msgstr ":guilabel:`Nume`: Introduceți numele planului de acumulare."
 
-#: ../../content/applications/hr/time_off.rst:266
+#: ../../content/applications/hr/time_off.rst:268
 msgid ":guilabel:`Accrued Gain Time`: Select when the employee begins to accrue time off, either :guilabel:`At the start of the accrual period` or :guilabel:`At the end of the accrual period`."
 msgstr ":guilabel:`Timp acumulat`: Selectați când începe angajatul să acumuleze concediu, fie :guilabel:`La începutul perioadei de acumulare`, fie :guilabel:`La sfârșitul perioadei de acumulare`."
 
-#: ../../content/applications/hr/time_off.rst:268
+#: ../../content/applications/hr/time_off.rst:270
 msgid ":guilabel:`Carry-Over Time`: Select when the employee received previously earned time. The options are:"
 msgstr ":guilabel:`Report timp acumulat`: Selectați când primește angajatul timpul acumulat anterior. Opțiunile sunt:"
 
-#: ../../content/applications/hr/time_off.rst:271
+#: ../../content/applications/hr/time_off.rst:273
 msgid ":guilabel:`At the start of the year`: Select this if the accrual rolls over on January 1 of the upcoming year."
 msgstr ":guilabel:`La începutul anului`: Selectați această opțiune dacă acumularea se reportează la 1 ianuarie al anului următor."
 
-#: ../../content/applications/hr/time_off.rst:273
+#: ../../content/applications/hr/time_off.rst:275
 msgid ":guilabel:`At the allocation date`: Select this if the accrual rolls over as soon as time is allocated to the employee."
 msgstr ":guilabel:`La data alocării`: Selectați această opțiune dacă acumularea se reportează imediat ce timpul este alocat angajatului."
 
-#: ../../content/applications/hr/time_off.rst:275
+#: ../../content/applications/hr/time_off.rst:277
 msgid ":guilabel:`Other`: Select this option if neither of the other two options are applicable. When selected, a :guilabel:`Carry-Over Date` field appears. Select the date using the two drop-down menus, one for the day and one for the month."
 msgstr ":guilabel:`Altul`: Selectați această opțiune dacă niciuna dintre celelalte două nu se aplică. Când este selectată, apare câmpul :guilabel:`Dată report`. Selectați data folosind cele două meniuri derulante, unul pentru zi și unul pentru lună."
 
-#: ../../content/applications/hr/time_off.rst:279
+#: ../../content/applications/hr/time_off.rst:281
 msgid ":guilabel:`Based on worked time`: Enable this option if time off accrual is determined by the employee's worked hours. Days **not** considered as worked time do **not** contribute to the accrual plan in Odoo."
 msgstr ":guilabel:`Pe baza timpului lucrat`: Activați această opțiune dacă acumularea concediului se bazează pe orele lucrate de angajat. Zilele care **nu** sunt considerate timp lucrat **nu** contribuie la planul de acumulare în Odoo."
 
-#: ../../content/applications/hr/time_off.rst:284
+#: ../../content/applications/hr/time_off.rst:286
 msgid "An employee is granted time off from an accrual plan configured to accrue one day of vacation for every five days worked. The accrual plan is based on the employee's worked time (the :guilabel:`Based on worked time` checkbox is ticked), which means they **only** earn vacation time for the five weekdays they work, *not* the entire seven day week period."
 msgstr "Unui angajat i se acordă concediu dintr-un plan de acumulare configurat să acumuleze o zi de vacanță pentru fiecare cinci zile lucrate. Planul de acumulare se bazează pe timpul lucrat al angajatului (caseta :guilabel:`Pe baza timpului lucrat` este bifată), ceea ce înseamnă că acesta câștigă timp de vacanță **numai** pentru cele cinci zile lucrătoare pe care le lucrează, *nu* pentru întreaga perioadă a săptămânii de șapte zile."
 
-#: ../../content/applications/hr/time_off.rst:289
+#: ../../content/applications/hr/time_off.rst:291
 msgid "The employee works standard 40-hour weeks. According to the accrual plan, they should earn four vacation days per month."
 msgstr "Angajatul lucrează săptămâni standard de 40 de ore. Conform planului de acumulare, ar trebui să câștige patru zile de vacanță pe lună."
 
-#: ../../content/applications/hr/time_off.rst:292
+#: ../../content/applications/hr/time_off.rst:294
 msgid "The employee takes five days off using a :ref:`time off type <time_off/time-off-types>` with the :guilabel:`Kind of Time Off` set as an :guilabel:`Absence`. Because the plan grants vacation only for worked time, those five days do not count toward accrual."
 msgstr "Angajatul ia cinci zile libere folosind un :ref:`tip de concediu <time_off/time-off-types>` cu :guilabel:`Tip de concediu` setat ca :guilabel:`Absență`. Deoarece planul acordă vacanță numai pentru timpul lucrat, acele cinci zile nu contează pentru acumulare."
 
-#: ../../content/applications/hr/time_off.rst:296
+#: ../../content/applications/hr/time_off.rst:298
 msgid "As a result, the employee accrues only three vacation days that month instead of four."
 msgstr "Ca urmare, angajatul acumulează în acea lună doar trei zile de vacanță în loc de patru."
 
-#: ../../content/applications/hr/time_off.rst:298
+#: ../../content/applications/hr/time_off.rst:300
 msgid ":guilabel:`Milestone Transition`: This field is **only** visible after a minimum of two :ref:`rules <time_off/rules>` have been configured on the accrual plan. This selection determines when employees move up to a new milestone. If they qualify to change milestones in the middle of a pay period, decide whether the employee changes milestones :guilabel:`Immediately` or :guilabel:`After this accrual's period` (after the current pay period)."
 msgstr ":guilabel:`Tranziție prag`: Acest câmp este vizibil **doar** după ce au fost configurate cel puțin două :ref:`reguli <time_off/rules>` pe planul de acumulare. Această selecție stabilește când angajații trec la un nou prag. Dacă se califică pentru a schimba pragul în mijlocul unei perioade de plată, decideți dacă angajatul schimbă pragul :guilabel:`Imediat` sau :guilabel:`După această perioadă de acumulare` (după perioada de plată curentă)."
 
-#: ../../content/applications/hr/time_off.rst:303
+#: ../../content/applications/hr/time_off.rst:305
 msgid ":guilabel:`Company`: This field **only** appears in a multi-company database. Using the drop-down menu, select the company the accrual plan applies to. If left blank, the accrual plan is available for all companies."
 msgstr ":guilabel:`Companie`: acest câmp apare **numai** într-o bază de date cu mai multe companii. Folosind meniul derulant, selectați compania căreia i se aplică planul de acumulare. Dacă este lăsat necompletat, planul de acumulare este disponibil pentru toate companiile."
 
-#: ../../content/applications/hr/time_off.rst:317
+#: ../../content/applications/hr/time_off.rst:319
 msgid "Rules"
 msgstr "Reguli"
 
-#: ../../content/applications/hr/time_off.rst:319
+#: ../../content/applications/hr/time_off.rst:321
 msgid "Rules must be created in order for employees to accrue time off from the accrual plan."
 msgstr "Trebuie create reguli pentru ca angajații să acumuleze timp liber din planul de acumulare."
 
-#: ../../content/applications/hr/time_off.rst:321
+#: ../../content/applications/hr/time_off.rst:323
 msgid "To create a new rule, click the :guilabel:`New Milestone` button in the gray :guilabel:`Rules` section, and a :guilabel:`Create Milestone` modal form appears."
 msgstr "Pentru a crea o regulă nouă, faceți clic pe butonul :guilabel:`New Milestone` din secțiunea gri :guilabel:`Rules` și va apărea un formular modal :guilabel:`Create Milestone`."
 
-#: ../../content/applications/hr/time_off.rst:328
+#: ../../content/applications/hr/time_off.rst:330
 msgid ":guilabel:`Employee accrue`: Select the parameters for earned time off in this section."
 msgstr ":guilabel:`Acumulare angajat`: Selectați parametrii pentru concediul câștigat în această secțiune."
 
-#: ../../content/applications/hr/time_off.rst:330
+#: ../../content/applications/hr/time_off.rst:332
 msgid "First, select either :guilabel:`Days` or :guilabel:`Hours` for the increment of accrued time using the drop-down menu."
 msgstr "Mai întâi, selectați fie :guilabel:`Zile`, fie :guilabel:`Ore` pentru creșterea timpului acumulat folosind meniul derulant."
 
-#: ../../content/applications/hr/time_off.rst:333
+#: ../../content/applications/hr/time_off.rst:335
 msgid "Next, enter the numerical amount of the selected parameter that is accrued. The numerical format is `X.XXXX`, so that partial days or hours can also be configured."
 msgstr "Apoi, introduceți suma numerică a parametrului selectat care este acumulat. Formatul numeric este `X.XXXX`, astfel încât zilele sau orele parțiale pot fi, de asemenea, configurate."
 
-#: ../../content/applications/hr/time_off.rst:336
+#: ../../content/applications/hr/time_off.rst:338
 msgid "Last, select how often the time is accrued using the drop-down menu. The default options are :guilabel:`Hourly`, :guilabel:`Daily`, :guilabel:`Weekly`, :guilabel:`Twice a month`, :guilabel:`Monthly`, :guilabel:`Twice a year`, and :guilabel:`Yearly`."
 msgstr "În sfârșit, selectați cât de des se acumulează timpul utilizând meniul derulant. Opțiunile implicite sunt :guilabel:`Hourly`, :guilabel:`Daily`, :guilabel:`Săptămânal`, :guilabel:`De două ori pe lună`, :guilabel:`Monthly`, :guilabel:`De două ori pe an`, și :guilabel:`Anual`."
 
-#: ../../content/applications/hr/time_off.rst:340
+#: ../../content/applications/hr/time_off.rst:342
 msgid "Depending on which option is selected, additional fields may appear. For example, if :guilabel:`Twice a month` is selected, two additional fields appear, to specify the two days of each month the milestone occurs."
 msgstr "În funcție de opțiunea selectată, pot apărea câmpuri suplimentare. De exemplu, dacă se selectează :guilabel:`De două ori pe lună`, apar două câmpuri suplimentare pentru a specifica cele două zile din fiecare lună când are loc pragul."
 
-#: ../../content/applications/hr/time_off.rst:343
+#: ../../content/applications/hr/time_off.rst:345
 msgid ":guilabel:`Cap accrued time`: If there is a maximum amount of time the employee can accrue with this plan, enable this option."
 msgstr ":guilabel:`Plafon timp acumulat`: dacă există o cantitate maximă de timp pe care angajatul o poate acumula cu acest plan, activați această opțiune."
 
-#: ../../content/applications/hr/time_off.rst:346
+#: ../../content/applications/hr/time_off.rst:348
 msgid "When enabled, two additional fields appear to the right of the checkbox. The second field is populated with either :guilabel:`Days` or :guilabel:`Hours`, matching the selection made in the :ref:`Employee Accrue <time_off/accrue>` section."
 msgstr "Când este activată, două câmpuri suplimentare apar în dreapta casetei de selectare. Al doilea câmp este completat fie cu :guilabel:`Zile`, fie cu :guilabel:`Ore`, potrivit selecției făcute în secțiunea :ref:`Employee Accrue <time_off/accrue>`."
 
-#: ../../content/applications/hr/time_off.rst:350
+#: ../../content/applications/hr/time_off.rst:352
 msgid "Enter a numerical value in the first field to specify the maximum amount of time that can be accrued, in the specified increments."
 msgstr "Introduceți o valoare numerică în primul câmp pentru a specifica cantitatea maximă de timp care poate fi acumulată, în incrementele specificate."
 
-#: ../../content/applications/hr/time_off.rst:352
+#: ../../content/applications/hr/time_off.rst:354
 msgid ":guilabel:`Start Accruing`: Enter the number and value of the time period that must pass before the employee starts to accumulate time off."
 msgstr ":guilabel:`Începe acumularea`: introduceți numărul și valoarea perioadei de timp care trebuie să treacă înainte ca angajatul să înceapă să acumuleze concediu."
 
-#: ../../content/applications/hr/time_off.rst:355
+#: ../../content/applications/hr/time_off.rst:357
 msgid "Use the first field to enter a numerical value, then set the second field to the desired time increment (either :guilabel:`Days`, :guilabel:`Months`, or :guilabel:`Years`)."
 msgstr "Folosiți primul câmp pentru a introduce o valoare numerică, apoi setați al doilea câmp la incrementul de timp dorit (fie :guilabel:`Zile`, :guilabel:`Luni` sau :guilabel:`Ani`)."
 
-#: ../../content/applications/hr/time_off.rst:357
+#: ../../content/applications/hr/time_off.rst:359
 msgid ":guilabel:`Carry over`: select how any unused time off is handled. The options are either:"
 msgstr ":guilabel:`Carry over`: selectați modul în care este gestionat orice timp liber neutilizat. Opțiunile sunt fie:"
 
-#: ../../content/applications/hr/time_off.rst:359
+#: ../../content/applications/hr/time_off.rst:361
 msgid ":guilabel:`None. Accrued time reset to 0`: Any unused time off is lost."
 msgstr ":guilabel:`Niciuna. Timpul acumulat se resetează la 0`: orice concediu neutilizat se pierde."
 
-#: ../../content/applications/hr/time_off.rst:360
+#: ../../content/applications/hr/time_off.rst:362
 msgid ":guilabel:`All accrued time carried over`: All unused time off is rolled over to the next calendar year."
 msgstr ":guilabel:`Tot timpul acumulat reportat`: Tot timpul liber neutilizat este reportat în anul calendaristic următor."
 
-#: ../../content/applications/hr/time_off.rst:362
+#: ../../content/applications/hr/time_off.rst:364
 msgid ":guilabel:`Carry over with a maximum`: Unused time off is rolled over to the next calendar year, but there is a cap. An :guilabel:`Up to` field appears if this is selected."
 msgstr ":guilabel:`Reportare cu o valoare maximă`: concediul neutilizat este reportat în anul calendaristic următor, dar există o limită. Dacă este selectată această opțiune, apare un câmp :guilabel:`Până la`."
 
-#: ../../content/applications/hr/time_off.rst:365
+#: ../../content/applications/hr/time_off.rst:367
 msgid "Enter the maximum number of :guilabel:`Hours` or :guilabel:`Days` that can roll over to the following year. The presented time increment is determined by how the :ref:`Employee Accrue <time_off/accrue>` section is configured."
 msgstr "Introduceți numărul maxim de :guilabel:`Ore` sau :guilabel:`Zile` care pot fi reportate în anul următor. Incrementul de timp prezentat este determinat de modul în care este configurată secțiunea :ref:`Employee Accrue <time_off/accrue>`."
 
-#: ../../content/applications/hr/time_off.rst:369
+#: ../../content/applications/hr/time_off.rst:371
 msgid "Any time off beyond this parameter is lost."
 msgstr "Orice concediu peste acest parametru se pierde."
 
-#: ../../content/applications/hr/time_off.rst:372
+#: ../../content/applications/hr/time_off.rst:374
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrued time reset to 0`, that rule *overrides* the :guilabel:`Carry-Over Time` set on the accrual plan."
 msgstr "Dacă câmpul :guilabel:`Reportare` este setat la :guilabel:`Niciuna. Timpul acumulat resetat la 0`, această regulă *suprascrie* valoarea :guilabel:`Timp reportat` setată pe planul de acumulare."
 
-#: ../../content/applications/hr/time_off.rst:375
+#: ../../content/applications/hr/time_off.rst:377
 msgid "If a company creates an accrual plan, granting employees time off :guilabel:`At the start of the accrual period` (i.e., the beginning of the year), and sets the :guilabel:`Carry-Over Time` on the *accrual plan* to :guilabel:`At the start of the year`, it allows unused vacation time to rollover to the following year."
 msgstr "Dacă o companie creează un plan de acumulare, acordând angajaților timp liber :guilabel:`La începutul perioadei de acumulare` (adică la începutul anului) și setează :guilabel:`Timp reportat` pe *planul de acumulare* la :guilabel:`La începutul anului`, permite reportarea timpului de vacanță neutilizat în anul următor."
 
-#: ../../content/applications/hr/time_off.rst:380
+#: ../../content/applications/hr/time_off.rst:382
 msgid "Then, the company adds rules to the accrual plan, allocating five days of vacation, annually, on the first of the year (one week of vacation allocated on January 1st)."
 msgstr "Apoi, compania adaugă reguli la planul de acumulare, alocând cinci zile de vacanță anual, la începutul anului (o săptămână de vacanță alocată pe 1 ianuarie)."
 
-#: ../../content/applications/hr/time_off.rst:383
+#: ../../content/applications/hr/time_off.rst:385
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrual time reset to 0` on the :guilabel:`Create Milestone` pop-up for, any unused vacation time *does not* carry over, even though on the :guilabel:`Accrual Plan` form, the :guilabel:`Carry-Over Time` is set to :guilabel:`At the start of the year`."
 msgstr "Dacă câmpul :guilabel:`Reportare` este setat la :guilabel:`Niciuna. Timpul acumulat resetat la 0` în fereastra :guilabel:`Creare prag`, orice timp de vacanță neutilizat *nu* se reportează, chiar dacă pe formularul :guilabel:`Plan de acumulare`, :guilabel:`Timp reportat` este setat la :guilabel:`La începutul anului`."
 
-#: ../../content/applications/hr/time_off.rst:388
+#: ../../content/applications/hr/time_off.rst:390
 msgid "The carry over set on the *rule* takes precedence over the carry over set on the *accrual plan form*."
 msgstr "Reportarea setată pe *regulă* are prioritate față de reportarea setată pe *formularul planului de acumulare*."
 
-#: ../../content/applications/hr/time_off.rst:391
+#: ../../content/applications/hr/time_off.rst:393
 msgid ":guilabel:`Milestone cap`: Tick this checkbox to set a limit on the total amount of time that can be accrued every calendar year. Enter the total maximum number of :guilabel:`Hours` or :guilabel:`Days` the employee can accrue during a year. The presented time increment is determined by how the :ref:`Employee Accrue <time_off/accrue>`  section is configured."
 msgstr ":guilabel:`Plafon etapă`: bifați această casetă pentru a stabili o limită a cantității totale de timp care poate fi acumulată în fiecare an calendaristic. Introduceți numărul total maxim de :guilabel:`Ore` sau :guilabel:`Zile` pe care angajatul le poate acumula într-un an. Incrementul de timp prezentat este determinat de modul în care este configurată secțiunea :ref:`Employee Accrue <time_off/accrue>`."
 
-#: ../../content/applications/hr/time_off.rst:396
+#: ../../content/applications/hr/time_off.rst:398
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrued time reset to 0`, the :guilabel:`Milestone cap` field does not appear."
 msgstr "Dacă câmpul :guilabel:`Reportare` este setat la :guilabel:`Niciuna. Timpul acumulat se resetează la 0`, câmpul :guilabel:`Plafon etapă` nu apare."
 
-#: ../../content/applications/hr/time_off.rst:398
+#: ../../content/applications/hr/time_off.rst:400
 msgid ":guilabel:`Carry Over Validity`: Tick this checkbox to set a time-limit on how long the employee has to use any rolled over time off. First, set the second field to the desired time-period using the drop-down menu, either :guilabel:`Days` or :guilabel:`Months`."
 msgstr ":guilabel:`Valabilitate reportare`: bifați această casetă pentru a stabili o limită de timp în care angajatul trebuie să folosească orice concediu reportat. Mai întâi, setați al doilea câmp la perioada de timp dorită folosind meniul derulant, fie :guilabel:`Zile`, fie :guilabel:`Luni`."
 
-#: ../../content/applications/hr/time_off.rst:402
+#: ../../content/applications/hr/time_off.rst:404
 msgid "Next, enter the maximum number of :guilabel:`Days` or :guilabel:`Months` the employee has to use their rolled over time off. After that time period passes, any unused rolled over time will expire."
 msgstr "Apoi introduceți numărul maxim de :guilabel:`Zile` sau :guilabel:`Luni` în care angajatul trebuie să își folosească concediul reportat. După trecerea acelei perioade, orice timp reportat neutilizat expiră."
 
-#: ../../content/applications/hr/time_off.rst:406
+#: ../../content/applications/hr/time_off.rst:408
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrued time reset to 0`, the :guilabel:`Carry Over Validity` field does not appear."
 msgstr "Dacă câmpul :guilabel:`Reportare` este setat la :guilabel:`Niciuna. Timpul acumulat se resetează la 0`, câmpul :guilabel:`Valabilitate reportare` nu apare."
 
-#: ../../content/applications/hr/time_off.rst:409
+#: ../../content/applications/hr/time_off.rst:411
 msgid "Once the form is completed, click :guilabel:`Save & Close` to save the :guilabel:`Create Milestone` form, and close the modal, or click :guilabel:`Save & New` to save the form and create another milestone. Add as many milestones as desired."
 msgstr "După ce formularul este completat, apasă :guilabel:`Salvează & Închide` pentru a salva formularul :guilabel:`Creează etapă` și a închide fereastra, sau apasă :guilabel:`Salvează & Nou` pentru a salva formularul și a crea o altă etapă. Adaugă oricâte etape dorești."
 
-#: ../../content/applications/hr/time_off.rst:414
+#: ../../content/applications/hr/time_off.rst:416
 msgid "This milestone form is configured so the employee earns five days a year. They start to earn this time yearly, on January 1st."
 msgstr "Acest formular de etapă este configurat astfel încât angajatul să câștige cinci zile pe an. Acesta începe să câștige acest timp anual, la 1 ianuarie."
 
-#: ../../content/applications/hr/time_off.rst:417
+#: ../../content/applications/hr/time_off.rst:419
 msgid "The employee can never accrue more than 120 days of time off with this accrual plan. Anytime they have 120 days banked, they will stop accruing more time off."
 msgstr "Angajatul nu poate acumula niciodată mai mult de 120 de zile de concediu cu acest plan de acumulare. Ori de câte ori are 120 de zile acumulate, încetează să mai acumuleze concediu."
 
-#: ../../content/applications/hr/time_off.rst:420
+#: ../../content/applications/hr/time_off.rst:422
 msgid "Additionally, they can roll over up to 100 days of time off to the next year, and they have three months to use that rollover time."
 msgstr "În plus, poate reporta până la 100 de zile de concediu în anul următor și are trei luni pentru a folosi acel concediu reportat."
 
-#: ../../content/applications/hr/time_off.rst:423
+#: ../../content/applications/hr/time_off.rst:425
 msgid "Note that due to the :guilabel:`Capped accrued time` of 120 days, the employee cannot carry over any time off that exceeds 120 days in total."
 msgstr "Rețineți că, din cauza :guilabel:`Capped accrued time` de 120 de zile, angajatul nu poate reporta niciun concediu care depășește 120 de zile în total."
 
-#: ../../content/applications/hr/time_off.rst:436
+#: ../../content/applications/hr/time_off.rst:438
 msgid "Public holidays"
 msgstr "Sărbători legale"
 
-#: ../../content/applications/hr/time_off.rst:438
+#: ../../content/applications/hr/time_off.rst:440
 msgid "Since holidays vary from country to country, or even city to city, there are no public holidays preconfigured in Odoo. To observe public or national holidays, and provide extra days off as holidays to employees, configure the observed public holidays in Odoo."
 msgstr "Deoarece sărbătorile diferă de la o țară la alta sau chiar de la un oraș la altul, în Odoo nu există sărbători legale preconfigurate. Pentru a respecta sărbătorile legale sau naționale și a oferi angajaților zile libere suplimentare ca sărbători, configurați sărbătorile legale respectate în Odoo."
 
-#: ../../content/applications/hr/time_off.rst:442
+#: ../../content/applications/hr/time_off.rst:444
 msgid "It is important to configure public holidays in Odoo, so employees are aware of the days they have off, and do not request time off on days that are already set as a public holiday (non-working days)."
 msgstr "Este important să configurați sărbătorile legale în Odoo, astfel încât angajații să cunoască zilele libere și să nu solicite concediu în zile care sunt deja setate ca sărbătoare legală (zile nelucrătoare)."
 
-#: ../../content/applications/hr/time_off.rst:446
+#: ../../content/applications/hr/time_off.rst:448
 msgid "Additionally, all public holidays configured in the **Time Off** app are also reflected in any app that uses working schedules, such as **Calendar**, **Planning**, **Manufacturing**, and more."
 msgstr "De asemenea, toate sărbătorile legale configurate în aplicația **Concedii** sunt reflectate și în orice altă aplicație care folosește programe de lucru, precum **Calendar**, **Planificare**, **Producție** și altele."
 
-#: ../../content/applications/hr/time_off.rst:449
+#: ../../content/applications/hr/time_off.rst:451
 msgid "Due to Odoo's integration with other apps that use working schedules, it is considered best practice to ensure *all* public holidays are configured."
 msgstr "Datorită integrării Odoo cu alte aplicații care folosesc programe de lucru, se consideră cea mai bună practică să se asigure că *toate* sărbătorile legale sunt configurate."
 
-#: ../../content/applications/hr/time_off.rst:453
+#: ../../content/applications/hr/time_off.rst:455
 msgid "For an employee on a **Planning** rotation pattern, the shifts of the pattern replace the working schedule while they are on it: a day of time off covers the shifts that start on that day, the rest days of the pattern are greyed in the calendar, and the pattern decides whether a public holiday is a working day. See :doc:`/applications/services/planning/time_off`."
 msgstr "Pentru un angajat aflat pe un model de rotație din **Planning**, turele modelului înlocuiesc programul de lucru cât timp acesta este pe model: o zi de concediu acoperă turele care încep în acea zi, zilele de odihnă ale modelului sunt gri în calendar, iar modelul decide dacă o sărbătoare legală este zi lucrătoare. Consultați :doc:`/applications/services/planning/time_off`."
 
-#: ../../content/applications/hr/time_off.rst:459
+#: ../../content/applications/hr/time_off.rst:461
 msgid "Create public holidays"
 msgstr "Crearea sărbătorilor legale"
 
-#: ../../content/applications/hr/time_off.rst:461
+#: ../../content/applications/hr/time_off.rst:463
 msgid "To create a public holiday, navigate to :menuselection:`Time Off app --> Configuration --> Public Holidays`. All currently configured public holidays appear in a default list view."
 msgstr "Pentru a crea o sărbătoare legală, accesați :menuselection:`Aplicația Concediu --> Configurare --> Sărbători legale`. Toate sărbătorile legale configurate în prezent apar într-o vizualizare listă implicită."
 
-#: ../../content/applications/hr/time_off.rst:464
+#: ../../content/applications/hr/time_off.rst:466
 msgid "Click the :guilabel:`New` button, and a new line appears at the bottom of the list."
 msgstr "Faceți clic pe butonul :guilabel:`Nou` și o nouă linie apare în partea de jos a listei."
 
-#: ../../content/applications/hr/time_off.rst:466
-#: ../../content/applications/hr/time_off.rst:529
+#: ../../content/applications/hr/time_off.rst:468
+#: ../../content/applications/hr/time_off.rst:531
 msgid "Enter the following information on that new line:"
 msgstr "Introduceți următoarele informații pe acea nouă linie:"
 
-#: ../../content/applications/hr/time_off.rst:468
+#: ../../content/applications/hr/time_off.rst:470
 msgid ":guilabel:`Name`: Enter the name of the holiday."
 msgstr ":guilabel:`Nume`: Introdu numele sărbătorii."
 
-#: ../../content/applications/hr/time_off.rst:469
+#: ../../content/applications/hr/time_off.rst:471
 msgid ":guilabel:`Company`: If in a multi-company database, the current company populates this field by default. It is **not** possible to edit this field."
 msgstr ":guilabel:`Companie`: Dacă este o bază de date multi-companie, compania curentă completează acest câmp implicit. **Nu** este posibilă editarea acestui câmp."
 
-#: ../../content/applications/hr/time_off.rst:473
+#: ../../content/applications/hr/time_off.rst:475
 msgid "The :guilabel:`Company` field is hidden, by default. To view this field, click the :icon:`oi-settings-adjust` :guilabel:`(settings adjusts)` icon in the top-right corner of the list, to the far-right of the column titles, and activate the :guilabel:`Company` selection from the drop-down menu that appears."
 msgstr "Câmpul :guilabel:`Companie` este ascuns implicit. Pentru a vedea acest câmp, faceți clic pe pictograma :icon:`oi-settings-adjust` :guilabel:`(reglare setări)` din colțul din dreapta sus al listei, în extrema dreaptă a titlurilor coloanelor, și activați selecția :guilabel:`Companie` din meniul derulant care apare."
 
-#: ../../content/applications/hr/time_off.rst:478
+#: ../../content/applications/hr/time_off.rst:480
 msgid ":guilabel:`Start Date`: Using the date and time picker, select the date and time the holiday starts, then click :icon:`fa-check` :guilabel:`Apply`. By default, this field is configured for the current date. The start time is set according to the start time for the company (according to the :doc:`working schedules <employees/working_schedules>`). If the user's computer is set to a different time zone, the start time is adjusted accordingly, compared to the company's time zone."
 msgstr ":guilabel:`Dată început`: folosind selectorul de dată și oră, selectați data și ora la care începe sărbătoarea, apoi faceți clic pe :icon:`fa-check` :guilabel:`Aplică`. Implicit, acest câmp este configurat pentru data curentă. Ora de început este setată conform orei de început a companiei (conform :doc:`programelor de lucru <employees/working_schedules>`). Dacă computerul utilizatorului este setat pe un alt fus orar, ora de început este ajustată în consecință, în comparație cu fusul orar al companiei."
 
-#: ../../content/applications/hr/time_off.rst:483
+#: ../../content/applications/hr/time_off.rst:485
 msgid ":guilabel:`End Date`: Using the date and time picker, select the date and time the holiday ends, then click :icon:`fa-check` :guilabel:`Apply`. By default, this field is configured for the current date, and the time is set to the end time for the company (according to the :doc:`working schedules <employees/working_schedules>`). If the user's computer is set to a different time zone, the start time is adjusted accordingly, compared to the company's time zone."
 msgstr ":guilabel:`Dată sfârșit`: folosind selectorul de dată și oră, selectați data și ora la care se termină sărbătoarea, apoi faceți clic pe :icon:`fa-check` :guilabel:`Aplică`. Implicit, acest câmp este configurat pentru data curentă, iar ora este setată la ora de sfârșit a companiei (conform :doc:`programelor de lucru <employees/working_schedules>`). Dacă computerul utilizatorului este setat pe un alt fus orar, ora de început este ajustată în consecință, în comparație cu fusul orar al companiei."
 
-#: ../../content/applications/hr/time_off.rst:490
+#: ../../content/applications/hr/time_off.rst:492
 msgid "A company located in San Francisco operates from 9:00 AM - 6:00 PM, with an eight hour work day and one hour lunch break."
 msgstr "O companie situată în San Francisco operează între orele 9:00 - 18:00, cu o zi de lucru de opt ore și o pauză de prânz."
 
-#: ../../content/applications/hr/time_off.rst:493
+#: ../../content/applications/hr/time_off.rst:495
 msgid "For a user in New York, with a computer time zone set to Eastern Standard Time, a created public holiday displays a start time of 12:00 PM - 9:00 PM, accounting for the three hour time zone difference."
 msgstr "Pentru un utilizator din New York, cu un fus orar al computerului setat la Ora standard de est, o sărbătoare publică creată afișează o oră de începere de 12:00 PM - 9:00 PM, luând în considerare diferența de fus orar de trei ore."
 
-#: ../../content/applications/hr/time_off.rst:497
+#: ../../content/applications/hr/time_off.rst:499
 msgid "Similarly, a user located in Los Angeles, with a computer time zone set to Pacific Standard Time, sees a public holiday time as 9:00 AM - 6:00 PM."
 msgstr "În mod similar, un utilizator situat în Los Angeles, cu un fus orar al computerului setat la Ora standard a Pacificului, vede o oră de sărbătoare publică ca fiind 9:00 AM - 6:00 PM."
 
-#: ../../content/applications/hr/time_off.rst:500
+#: ../../content/applications/hr/time_off.rst:502
 msgid ":guilabel:`Working Hours`: If the holiday should only apply to employees who have a specific set of working hours, select the working hours from the drop-down menu. If left blank, the holiday applies to all employees."
 msgstr ":guilabel:`Ore de lucru`: Dacă sărbătoarea ar trebui să se aplice doar angajaților care au un anumit program de lucru, selectează programul din meniul derulant. Dacă este lăsat necompletat, sărbătoarea se aplică tuturor angajaților."
 
-#: ../../content/applications/hr/time_off.rst:512
+#: ../../content/applications/hr/time_off.rst:514
 msgid "Mandatory days"
 msgstr "Zile obligatorii"
 
-#: ../../content/applications/hr/time_off.rst:514
+#: ../../content/applications/hr/time_off.rst:516
 msgid "Some companies have special days where specific departments, or the entire staff, is required to be present, and time off is not allowed on those specific days."
 msgstr "Unele companii au zile speciale în care anumite departamente, sau întregul personal, trebuie să fie prezente, iar timpul liber nu este permis în acele zile specifice."
 
-#: ../../content/applications/hr/time_off.rst:517
+#: ../../content/applications/hr/time_off.rst:519
 msgid "These types of days are called *mandatory days* in Odoo. These can be configured to be company-wide, or department specific. When configured, employees in the specified department or company are unable to submit time off requests for these mandatory days."
 msgstr "Aceste tipuri de zile sunt numite *zile obligatorii* în Odoo. Acestea pot fi configurate pentru a fi la nivel de companie sau specifice departamentului. Când sunt configurați, angajații din departamentul sau compania specificate nu pot trimite cereri de concediu pentru aceste zile obligatorii."
 
-#: ../../content/applications/hr/time_off.rst:522
+#: ../../content/applications/hr/time_off.rst:524
 msgid "Create mandatory days"
 msgstr "Creați zile obligatorii"
 
-#: ../../content/applications/hr/time_off.rst:524
+#: ../../content/applications/hr/time_off.rst:526
 msgid "No mandatory days are configured in Odoo by default. To create a mandatory day, navigate to :menuselection:`Time Off app --> Configuration --> Mandatory Days`."
 msgstr "Nu sunt configurate zile obligatorii în Odoo în mod implicit. Pentru a crea o zi obligatorie, navigați la :menuselection:`Time Off app --> Configuration --> Mandatory Days`."
 
-#: ../../content/applications/hr/time_off.rst:527
+#: ../../content/applications/hr/time_off.rst:529
 msgid "Click the :guilabel:`New` button in the top-left corner, and a blank line appears in the list."
 msgstr "Faceți clic pe butonul :guilabel:`Nou` din colțul din stânga sus și va apărea o linie goală în listă."
 
-#: ../../content/applications/hr/time_off.rst:531
+#: ../../content/applications/hr/time_off.rst:533
 msgid ":guilabel:`Name`: Enter the name of the mandatory day."
 msgstr ":guilabel:`Nume`: Introdu numele zilei obligatorii."
 
-#: ../../content/applications/hr/time_off.rst:532
+#: ../../content/applications/hr/time_off.rst:534
 msgid ":guilabel:`Company`: If in a multi-company database, this field is visible, and the current company populates this field, by default. Using the drop-down menu, select the company the mandatory day is for."
 msgstr ":guilabel:`Companie`: Dacă baza de date este multi-companie, acest câmp este vizibil, iar compania curentă îl completează implicit. Folosiți meniul derulant pentru a selecta compania pentru ziua obligatorie."
 
-#: ../../content/applications/hr/time_off.rst:535
+#: ../../content/applications/hr/time_off.rst:537
 msgid ":guilabel:`Departments`: This column is hidden by default. First, click the :icon:`oi-settings-adjust` :guilabel:`(additional options)` icon in the top-right corner, next to :guilabel:`Color`, and then tick the checkbox next to :guilabel:`Departments` to reveal that column."
 msgstr ":guilabel:`Departamente`: Această coloană este ascunsă implicit. Mai întâi, faceți clic pe pictograma :icon:`oi-settings-adjust` :guilabel:`(opțiuni suplimentare)` din colțul din dreapta sus, lângă :guilabel:`Culoare`, apoi bifați caseta de lângă :guilabel:`Departamente` pentru a o afișa."
 
-#: ../../content/applications/hr/time_off.rst:540
+#: ../../content/applications/hr/time_off.rst:542
 msgid "Next, select the desired departments from the drop-down menu. Multiple departments can be selected, and there is no limit to the amount of departments that can be added."
 msgstr "Apoi, selectați departamentele dorite din meniul derulant. Pot fi selectate mai multe departamente și nu există o limită a numărului de departamente care pot fi adăugate."
 
-#: ../../content/applications/hr/time_off.rst:543
+#: ../../content/applications/hr/time_off.rst:545
 msgid "If this field is left blank, the mandatory day applies to the entire company."
 msgstr "Dacă acest câmp este lăsat necompletat, ziua obligatorie se aplică întregii companii."
 
-#: ../../content/applications/hr/time_off.rst:544
+#: ../../content/applications/hr/time_off.rst:546
 msgid ":guilabel:`Start Date`: Using the calendar picker, select the date the mandatory day starts."
 msgstr ":guilabel:`Data de început`: Folosiți selectorul de calendar pentru a alege data la care începe ziua obligatorie."
 
-#: ../../content/applications/hr/time_off.rst:545
+#: ../../content/applications/hr/time_off.rst:547
 msgid ":guilabel:`End Date`: Using the calendar picker, select the date the mandatory day ends. If creating a single mandatory day, the end date should be the same as the start date."
 msgstr ":guilabel:`Data de sfârșit`: Folosiți selectorul de calendar pentru a alege data la care se termină ziua obligatorie. Dacă creați o singură zi obligatorie, data de sfârșit trebuie să fie aceeași cu data de început."
 
-#: ../../content/applications/hr/time_off.rst:547
+#: ../../content/applications/hr/time_off.rst:549
 msgid ":guilabel:`Color`: If desired, select a color from the available presented options. If no color is desired, select the `No color` option, represented by a white box with. The selected color appears on the main **Time Off** app dashboard, in both the calendar and in the legend."
 msgstr ":guilabel:`Culoare`: dacă doriți, selectați o culoare dintre opțiunile prezentate. Dacă nu doriți nicio culoare, selectați opțiunea `No color`, reprezentată de o casetă albă. Culoarea selectată apare pe tabloul de bord principal al aplicației **Concediu**, atât în calendar, cât și în legendă."
 
-#: ../../content/applications/hr/time_off.rst:561
+#: ../../content/applications/hr/time_off.rst:563
 msgid "To view a color-coded schedule of the user's time off, and/or of the team managed by them, navigate to :menuselection:`Time Off app --> Overview`. This presents a calendar with the default filter of `My Team`, in a quarterly (three month) view."
 msgstr "Pentru a vedea un program codat pe culori al concediilor utilizatorului și/sau ale echipei gestionate de acesta, accesați :menuselection:`Aplicația Concediu --> Prezentare generală`. Aceasta prezintă un calendar cu filtrul implicit `My Team`, într-o vizualizare trimestrială (trei luni)."
 
-#: ../../content/applications/hr/time_off.rst:565
+#: ../../content/applications/hr/time_off.rst:567
 msgid "To change the time period displayed, click on the :icon:`fa-calendar` :guilabel:`(time period)` button to reveal a drop-down menu. Then, select either :guilabel:`Today`, :guilabel:`This week`, :guilabel:`This month`, :guilabel:`This year`, or a custom time period, to present the calendar in that corresponding view."
 msgstr "Pentru a schimba perioada de timp afișată, faceți clic pe butonul :icon:`fa-calendar` :guilabel:`(perioadă de timp)` pentru a afișa un meniu derulant. Apoi selectați fie :guilabel:`Astăzi`, :guilabel:`This week`, :guilabel:`This month`, :guilabel:`This year`, fie o perioadă de timp personalizată, pentru a prezenta calendarul în vizualizarea corespunzătoare."
 
-#: ../../content/applications/hr/time_off.rst:570
+#: ../../content/applications/hr/time_off.rst:572
 msgid "To navigate forward or backward in time, in the selected increment (:guilabel:`Month`, :guilabel:`Week`, etc.), click the :icon:`oi-arrow-left` :guilabel:`(left arrow)` or :icon:`oi-arrow-right` :guilabel:`(right arrow)` buttons to move either forward or backward in that specified amount of time. For example, if :guilabel:`Month` is selected, the arrows adjust the view by one month."
 msgstr "Pentru a naviga înainte sau înapoi în timp, în incrementul selectat (:guilabel:`Lună`, :guilabel:`Săptămână` etc.), faceți clic pe butoanele :icon:`oi-arrow-left` :guilabel:`(săgeată stânga)` sau :icon:`oi-arrow-right` :guilabel:`(săgeată dreapta)` pentru a vă deplasa înainte sau înapoi cu acea cantitate de timp specificată. De exemplu, dacă este selectat :guilabel:`Lună`, săgețile ajustează vizualizarea cu o lună."
 
-#: ../../content/applications/hr/time_off.rst:576
+#: ../../content/applications/hr/time_off.rst:578
 msgid "To return to a view containing the current day, click the :icon:`fa-crosshairs` :guilabel:`(Focus Today)` button at any time."
 msgstr "Pentru a reveni la o vizualizare care conține ziua curentă, faceți clic pe butonul :icon:`fa-crosshairs` :guilabel:`(Focalizează pe astăzi)` în orice moment."
 
-#: ../../content/applications/hr/time_off.rst:579
+#: ../../content/applications/hr/time_off.rst:581
 msgid "Team members are listed alphabetically on individual lines, and their requested time off, regardless of the status (*validated* or *to approve*), is visible on the calendar."
 msgstr "Membrii echipei sunt listați alfabetic pe rânduri individuale, iar timpul liber solicitat, indiferent de stare (*validat* sau *de aprobat*), este vizibil în calendar."
 
-#: ../../content/applications/hr/time_off.rst:582
+#: ../../content/applications/hr/time_off.rst:584
 msgid "Each employee is color-coded. The employee's color is selected at random, and does *not* correspond to the type of time off they requested."
 msgstr "Fiecare angajat are un cod de culoare. Culoarea angajatului este aleasă la întâmplare și *nu* corespunde tipului de concediu pe care l-a solicitat."
 
-#: ../../content/applications/hr/time_off.rst:585
+#: ../../content/applications/hr/time_off.rst:587
 msgid "The status of the time off is represented by the color detail of the request, either appearing solid (*validated*) or striped (*to approve*)."
 msgstr "Starea timpului liber este reprezentată de detaliul de culoare al cererii, fie arătând solid (*validat*), fie în dungi (*pentru aprobare*)."
 
-#: ../../content/applications/hr/time_off.rst:588
+#: ../../content/applications/hr/time_off.rst:590
 msgid "The number of days or hours requested is written on the request (if there is enough space)."
 msgstr "Pe cerere este scris numărul de zile sau de ore solicitate (dacă este suficient spațiu)."
 
-#: ../../content/applications/hr/time_off.rst:590
+#: ../../content/applications/hr/time_off.rst:592
 msgid "At the bottom of the calendar, in the :guilabel:`Total` line, a bar graph shows how many people are projected to be out on any given day. The number on each individual bar represents the number of employees out for those highlighted days."
 msgstr "În partea de jos a calendarului, în linia :guilabel:`Total`, un grafic cu bare arată câte persoane se preconizează că vor fi afară într-o zi dată. Numărul de pe fiecare bară individuală reprezintă numărul de angajați plecați pentru acele zile evidențiate."
 
-#: ../../content/applications/hr/time_off.rst:594
+#: ../../content/applications/hr/time_off.rst:596
 msgid "Click on a time off entry to view the details for the specific time off entry. The total number of hours or days are listed, along with the start and end time of the time off. To view the details of the time off request in a modal, click the :guilabel:`View` button."
 msgstr "Faceți clic pe o intrare de timp liber pentru a vedea detaliile pentru intrarea de timp liber specific. Sunt listate numărul total de ore sau zile, împreună cu ora de începere și de sfârșit a timpului liber. Pentru a vedea detaliile cererii de timp liber într-un mod, faceți clic pe butonul :guilabel:`Vizualizare`."
 
-#: ../../content/applications/hr/time_off.rst:606
+#: ../../content/applications/hr/time_off.rst:608
 msgid ":doc:`time_off/allocations`"
 msgstr ":doc:`time_off/allocations`"
 
-#: ../../content/applications/hr/time_off.rst:607
+#: ../../content/applications/hr/time_off.rst:609
 msgid ":doc:`time_off/request_time_off`"
 msgstr ":doc:`time_off/request_time_off`"
 
-#: ../../content/applications/hr/time_off.rst:608
+#: ../../content/applications/hr/time_off.rst:610
 msgid ":doc:`time_off/my_time`"
 msgstr ":doc:`time_off/my_time`"
 
-#: ../../content/applications/hr/time_off.rst:609
+#: ../../content/applications/hr/time_off.rst:611
 msgid ":doc:`time_off/management`"
 msgstr ":doc:`time_off/management`"
 
-#: ../../content/applications/hr/time_off.rst:610
+#: ../../content/applications/hr/time_off.rst:612
 msgid ":doc:`time_off/reporting`"
 msgstr ":doc:`time_off/reporting`"
 
-#: ../../content/applications/hr/time_off.rst:611
+#: ../../content/applications/hr/time_off.rst:613
 msgid ":doc:`/applications/services/planning/time_off`"
 msgstr ":doc:`/applications/services/planning/time_off`"
 
@@ -12293,6 +12297,12 @@ msgstr ":guilabel:`Document justificativ`: acest câmp apare **numai** dacă :re
 #: ../../content/applications/hr/time_off/request_time_off.rst:78
 msgid "Navigate to the desired files that should be attached, select them, then click The :guilabel:`Open` button. The files then appear on the time off request form. Multiple documents can be attached, if necessary."
 msgstr "Navigați la fișierele dorite care ar trebui să fie atașate, selectați-le, apoi faceți clic pe butonul :guilabel:`Deschide`. Fișierele apar apoi în formularul de solicitare a timpului liber. Se pot atașa mai multe documente, dacă este necesar."
+
+#~ msgid ":guilabel:`Badge ID`: click :guilabel:`Generate` at the end of the :guilabel:`Badge ID` line to create a badge number. Once generated, the badge number populates the :guilabel:`Badge ID` field, and :guilabel:`Generate` changes to :guilabel:`Print Badge`. Click :guilabel:`Print Badge` to create a PDF file of the employee's badge. The badge can be printed and used to log into a :abbr:`POS (point of sale)` system or :ref:`check-in <attendances/kiosk-mode-entry>` on an **Attendances** app kiosk."
+#~ msgstr ":guilabel:`ID legitimație`: apasă :guilabel:`Generează` la finalul liniei :guilabel:`ID legitimație` pentru a crea un număr de legitimație. Odată generat, numărul va completa câmpul :guilabel:`ID legitimație`, iar butonul :guilabel:`Generează` se va transforma în :guilabel:`Printează legitimația`. Apasă :guilabel:`Printează legitimația` pentru a crea un fișier PDF cu legitimația angajatului. Legitimația poate fi printată și folosită pentru autentificare la un sistem :abbr:`POS (punct de vânzare)` sau pentru :ref:`pontaj <attendances/kiosk-mode-entry>` la un chioșc din aplicația **Prezențe**."
+
+#~ msgid "Enable the :guilabel:`Allow Negative Cap` option if employees are able to request more time off than they currently have, allowing a negative balance. If enabled, an :guilabel:`Maximum Excess Amount` field appears. In this field, enter the maximum amount of negative time allowed, in days."
+#~ msgstr "Activați opțiunea :guilabel:`Permite limita negativă` dacă angajații pot solicita mai mult concediu decât au în prezent, permițând un sold negativ. Dacă este activată, apare un câmp :guilabel:`Valoare maximă excedent`. În acest câmp, introduceți cantitatea maximă de timp negativ permisă, în zile."
 
 #~ msgid ":guilabel:`Flexible Hours`: tick this checkbox when employees may work their hours freely rather than at fixed times. The :guilabel:`Working Hours` tab then disappears, the :guilabel:`Company Full Time` field is relabeled :guilabel:`Hours per Week`, and :guilabel:`Average Hour per Day` becomes editable."
 #~ msgstr ":guilabel:`Ore flexibile`: bifați această casetă atunci când angajații își pot lucra orele liber, nu la ore fixe. Fila :guilabel:`Program de lucru` dispare atunci, câmpul :guilabel:`Companie normă întreagă` este redenumit :guilabel:`Ore pe săptămână`, iar :guilabel:`Ora medie pe zi` devine editabil."

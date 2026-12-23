@@ -1,4 +1,4 @@
-# Pictures that are still missing (151)
+# Pictures that are still missing (150)
 
 Generated from the `screenshot` placeholders of the pages that have no picture yet.
 
@@ -283,10 +283,6 @@ Generated from the `screenshot` placeholders of the pages that have no picture y
 ## content/applications/sales/subscriptions/automatic_payments.rst
 
 - `sales-subscriptions-sepa-contract`: The Payment group of a contract with the Direct Debit Payment Mode "Collection remittance (SEPA) - CaixaBank" and the SEPA Mandate reference filled in, and no Payment Token field.
-
-## content/applications/services/project/gantt_planning.rst
-
-- `services-project-gantt-view`: The Gantt view of project tasks on the Month scale, grouped by assignee, with several bars, one milestone diamond, a dependency arrow between two tasks, and one bar highlighted in red.
 
 ## content/applications/services/timesheets/logging_time.rst
 

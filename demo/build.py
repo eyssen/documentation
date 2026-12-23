@@ -597,11 +597,15 @@ class Story:
             lead.action_set_lost(lost_reason_id=self.env.ref(f"crm.lost_reason_{s.get('reason', 1)}").id)
 
     def step_call(self, s):
-        """What a scheduled job would have done by now."""
+        """What a scheduled job or a screen without a form would have done by now."""
         if 'at' in s:
             self.at(s['at'])
         self.env.cr.commit()
-        getattr(self.env[s['model']].sudo(), s['method'])()
+        def plain(val):
+            val = [plain(v) for v in val] if isinstance(val, list) else self.value(val)
+            return odoo.fields.Datetime.to_string(val) if isinstance(val, datetime.datetime) else val
+        records = self.env[self.models[s['key']]].browse(self.ids[s['key']]) if 'key' in s else self.env[s['model']]
+        getattr(records.sudo(), s['method'])(*plain(s.get('args', [])))
 
     def step_activity(self, s):
         self.at(s.get('at'))

@@ -1,0 +1,121 @@
+# Job positions, applicants, interviews and the reports about them.
+base: recruitment
+app: hr_recruitment.menu_hr_recruitment_root
+modules: [contacts, calendar, sms, survey, hr, hr_recruitment, hr_recruitment_survey, hr_recruitment_skills, hr_recruitment_sms]
+
+steps:
+  - settings: {group_applicant_cv_display: true}
+  - record: {key: store, model: hr.department, values: {name: {en: Warehouse, hu: Raktár, es: Almacén, ro: Depozit}}}
+  - record: {key: shop, model: hr.department, values: {name: {en: Sales, hu: Értékesítés, es: Ventas, ro: Vânzări}}}
+  - record: {key: u1, model: res.users, values: {login: laura, name: {en: "Laura Bennett", hu: "Szabó Eszter", es: "Marta Serrano Gil", ro: "Ioana Stan"}, email: laura@eyssen.example}}
+  - record: {key: s0, model: survey.survey, values: {survey_type: recruitment, title: {en: "Warehouse screening", hu: "Raktári előszűrés", es: "Preselección de almacén", ro: "Preselecție depozit"}, question_and_page_ids: [{title: {en: "Do you have a forklift license?", hu: "Van targoncavezetői engedélyed?", es: "¿Tiene carné de carretillero?", ro: "Aveți autorizație de stivuitorist?"}, question_type: simple_choice, suggested_answer_ids: [{value: {en: "Yes", hu: Igen, es: Sí, ro: Da}}, {value: {en: "No", hu: Nem, es: "No", ro: Nu}}]}]}}
+  - find: {key: perm, model: hr.contract.type, domain: [[id, "=", "@xml:hr.contract_type_permanent"]]}
+  - find: {key: me_user, model: res.users, domain: [[id, "=", "@me.user_id"]]}
+  - write: {key: me_user, values: {tz: {en: America/Chicago, hu: Europe/Budapest, es: Europe/Madrid, ro: Europe/Bucharest}}}
+  - record: {key: j1, model: hr.job, values: {name: &coord {en: "Warehouse Coordinator", hu: "Raktári koordinátor", es: "Coordinador de almacén", ro: "Coordonator depozit"}, department_id: "@store", no_of_recruitment: 2, user_id: "@me_user", interviewer_ids: ["@u1"], contract_type_id: "@perm", address_id: "@company.partner_id", survey_id: "@s0", description: {en: "You plan incoming and outgoing deliveries, keep the stock records up to date and lead a team of four.", hu: "Megtervezed a bejövő és kimenő szállításokat, naprakészen tartod a készletet, és egy négyfős csapatot vezetsz.", es: "Planificará las entregas entrantes y salientes, mantendrá al día el inventario y dirigirá un equipo de cuatro personas.", ro: "Veți planifica livrările, veți ține la zi evidența stocului și veți conduce o echipă de patru persoane."}}}
+  - record: {key: j2, model: hr.job, values: {name: {en: "Sales Representative", hu: Értékesítő, es: "Representante de ventas", ro: "Reprezentant de vânzări"}, department_id: "@shop", no_of_recruitment: 1, user_id: "@u1"}}
+  - record: {key: j3, model: hr.job, values: {name: {en: "Furniture Assembler", hu: Bútorszerelő, es: "Montador de muebles", ro: "Montator de mobilă"}, department_id: "@store", no_of_recruitment: 3, user_id: "@me_user"}}
+  - find: {key: st0, model: hr.recruitment.stage, domain: [[id, "=", "@xml:hr_recruitment.stage_job0"]]}
+  - find: {key: st1, model: hr.recruitment.stage, domain: [[id, "=", "@xml:hr_recruitment.stage_job1"]]}
+  - find: {key: st2, model: hr.recruitment.stage, domain: [[id, "=", "@xml:hr_recruitment.stage_job2"]]}
+  - find: {key: st5, model: hr.recruitment.stage, domain: [[id, "=", "@xml:hr_recruitment.stage_job5"]]}
+  - find: {key: bach, model: hr.recruitment.degree, domain: [], order: sequence}
+  - find: {key: linkedin, model: utm.source, domain: [[name, ilike, LinkedIn]]}
+  - find: {key: web, model: utm.medium, domain: [[name, ilike, Website]]}
+  - record: {key: board, model: utm.source, values: {name: {en: "Job board", hu: Állásportál, es: "Portal de empleo", ro: "Portal de joburi"}}}
+  - record: {key: tag, model: hr.applicant.category, values: {name: {en: Forklift, hu: Targonca, es: Carretilla, ro: Stivuitor}, color: 4}}
+
+  # --- Applicants ------------------------------------------------------------------------------------
+  - record: {key: c1, model: hr.candidate, values: {partner_name: {en: "Daniel Foster", hu: "Tóth János", es: "Javier Ortega Ruiz", ro: "Mihai Stoica"}, email_from: {en: daniel.foster@example.com, hu: toth.janos@example.com, es: javier.ortega@example.com, ro: mihai.stoica@example.com}, partner_phone: {en: "+1 512 555 0171", hu: "+36 20 555 0171", es: "+34 600 555 171", ro: "+40 720 555 171"}, linkedin_profile: "https://www.linkedin.com/in/example", type_id: "@bach", availability: "2026-04-01"}}
+  - record: {key: c2, model: hr.candidate, values: {partner_name: {en: "Olivia Reed", hu: "Farkas Nóra", es: "Lucía Prieto Mora", ro: "Andreea Pavel"}, email_from: olivia@example.com}}
+  - record: {key: c3, model: hr.candidate, values: {partner_name: {en: "Samuel Price", hu: "Balogh Márton", es: "Pablo Iglesias Cano", ro: "Cristian Neagu"}, email_from: samuel@example.com}}
+  - record: {key: c4, model: hr.candidate, values: {partner_name: {en: "Emily Ward", hu: "Lakatos Réka", es: "Sara Molina Gil", ro: "Bianca Toma"}, email_from: emily@example.com}}
+  - record: {key: c5, model: hr.candidate, values: {partner_name: {en: "Henry Cole", hu: "Vass Dániel", es: "Hugo Vidal Soler", ro: "Vlad Ene"}, email_from: henry@example.com}}
+  - record: {key: c6, model: hr.candidate, values: {partner_name: {en: "Chloe Barnes", hu: "Orosz Petra", es: "Alba Ramos Vera", ro: "Daria Luca"}, email_from: chloe@example.com}}
+  - record: {key: old, at: -90, model: hr.applicant, values: {candidate_id: "@c1", job_id: "@j3", stage_id: "@st1", source_id: "@board", medium_id: "@web"}}
+  - record: {key: a1, at: -6, model: hr.applicant, values: {candidate_id: "@c1", job_id: "@j1", stage_id: "@st0", source_id: "@board", medium_id: "@web", categ_ids: ["@tag"], user_id: "@me_user", interviewer_ids: ["@u1"], salary_expected: {en: 4200, hu: 620000, es: 2100, ro: 6500}, salary_proposed: {en: 4000, hu: 600000, es: 2000, ro: 6200}, salary_proposed_extra: {en: "Company phone", hu: "Céges telefon", es: "Teléfono de empresa", ro: "Telefon de serviciu"}, kanban_state: normal}}
+  - record: {key: a2, at: -4, model: hr.applicant, values: {candidate_id: "@c2", job_id: "@j1", stage_id: "@st0", source_id: "@linkedin", kanban_state: done, user_id: "@me_user"}}
+  - record: {key: a3, at: -9, model: hr.applicant, values: {candidate_id: "@c3", job_id: "@j1", stage_id: "@st1", source_id: "@linkedin", kanban_state: blocked, user_id: "@me_user"}}
+  - record: {key: a4, at: -14, model: hr.applicant, values: {candidate_id: "@c4", job_id: "@j1", stage_id: "@st2", source_id: "@board", kanban_state: done, user_id: "@me_user"}}
+  - record: {key: a5, at: -11, model: hr.applicant, values: {candidate_id: "@c5", job_id: "@j2", stage_id: "@st1", source_id: "@linkedin", user_id: "@u1"}}
+  - record: {key: a6, at: -2, model: hr.applicant, values: {candidate_id: "@c6", job_id: "@j3", stage_id: "@st0", source_id: "@board", user_id: "@me_user"}}
+
+  # --- Job positions ---------------------------------------------------------------------------------
+  - shot: {id: hr-recruitment-job-positions, open: &jobs hr_recruitment.action_hr_job, view: kanban, mark: "first: .o_kanban_record button.btn-primary"}
+  - shot: {id: hr-recruitment-job-position-card, open: *jobs, view: kanban, domain: [[id, "=", "@j1"]], mark: ".o_kanban_record button.btn-primary", crop: "first: .o_kanban_record"}
+  - shot: {id: hr-recruitment-new-job-position, open: *jobs, view: kanban, do: [{click: .o-kanban-button-new}, {fill: ["%name input", *coord]}], mark: "%name", crop: [".modal-content, .o_kanban_quick_create"]}
+  - shot: {id: hr-recruitment-job-position-form, record: j1, open: *jobs, mark: "%no_of_recruitment"}
+  - shot: {id: hr-recruitment-job-position-recruitment-tab, record: j1, open: *jobs, tab: recruitment_page, mark: "%user_id, %interviewer_ids", crop: form}
+  - shot: {id: hr-recruitment-job-position-summary, record: j1, open: *jobs, tab: job_description_page, mark: "%description", crop: form}
+  - shot:
+      id: hr-recruitment-interview-form-new
+      record: j2
+      open: *jobs
+      tab: recruitment_page
+      do: [{fill: ["%survey_id input", {en: "Sales screening", hu: "Értékesítői előszűrés", es: "Preselección de ventas", ro: "Preselecție vânzări"}]}, {click: "last: .o-autocomplete--dropdown-item"}, {wait: .modal-content}]
+      mark: ".modal %survey_type"
+      crop: modal
+
+  # --- The pipeline ----------------------------------------------------------------------------------
+  - shot: {id: hr-recruitment-kanban-status, open: &pipe hr_recruitment.action_hr_job_applications, view: kanban, context: &job {active_id: "@j1", default_job_id: "@j1"}, domain: &mine [[job_id, "=", "@j1"]], mark: "first: %kanban_state"}
+  - shot: {id: hr-recruitment-add-stage, open: *pipe, view: kanban, context: *job, domain: *mine, width: 2200, mark: ".o_column_quick_create", crop: .o_action_manager}
+  - shot: {id: hr-recruitment-stage-menu, open: *pipe, view: kanban, context: *job, domain: *mine, do: [{hover: ".o_kanban_group:nth-child(2) .o_kanban_header"}, {click: ".o_kanban_group:nth-child(2) .o_kanban_config button"}], mark: .o-dropdown--menu, crop: .o_action_manager}
+  - shot: {id: hr-recruitment-folded-stage, open: *pipe, view: kanban, context: *job, domain: *mine, width: 2200, mark: ".o_column_folded", crop: .o_action_manager}
+  - shot:
+      id: hr-recruitment-quick-add
+      open: *pipe
+      view: kanban
+      context: *job
+      domain: *mine
+      do: [{click: ".o_kanban_group:nth-child(1) .o_kanban_quick_add"}, {fill: ["first: .o_kanban_quick_create input", {en: "Nora Hughes", hu: "Pintér Áron", es: "Iván Serra Pla", ro: "Sorina Dinu"}]}]
+      mark: .o_kanban_quick_create
+      crop: .o_action_manager
+  - shot: {id: hr-recruitment-applicant-candidate, record: a1, open: *pipe, context: *job, mark: "%candidate_id, %email_from, %partner_phone, %linkedin_profile"}
+  - shot: {id: hr-recruitment-applicant-sourcing, record: a1, open: *pipe, context: *job, tab: application_details, mark: "%source_id, %medium_id", crop: form}
+  - shot: {id: hr-recruitment-proposed-salary, record: a1, open: *pipe, context: *job, tab: application_details, mark: "%salary_proposed, %salary_proposed_extra", crop: form}
+  - shot: {id: hr-recruitment-candidate-form, record: c1, open: hr_recruitment.action_hr_candidate, mark: "button[name=action_open_applications]"}
+  - shot: {id: hr-recruitment-flow-stage-change, record: a1, open: *pipe, context: *job, mark: .o_statusbar_status, crop: form}
+  - shot:
+      id: hr-recruitment-send-email
+      record: a1
+      open: *pipe
+      context: *job
+      do: [{click: .o-mail-Chatter-sendMessage}, {click: .o-mail-Composer-fullComposer}, {wait: .modal-content}, {click: ".modal .o_field_mail_composer_template_selector button, .modal .mail-composer-template-dropdown-btn"}]
+      mark: ".mail-composer-template-dropdown, .o-dropdown--menu"
+      crop: ".modal-content, .mail-composer-template-dropdown, .o-dropdown--menu"
+  - shot: &interview {id: hr-recruitment-send-interview, record: a1, open: *pipe, context: *job, do: [{click: "button[name=action_send_survey]"}, {wait: .modal-content}], mark: ".modal %survey_id, .modal %survey_start_url", crop: modal}
+  - shot: {<<: *interview, id: hr-recruitment-flow-send-interview}
+
+  # --- Interviews ------------------------------------------------------------------------------------
+  - record: {key: ev1, model: calendar.event, values: {name: {en: "Interview – Daniel Foster", hu: "Állásinterjú – Tóth János", es: "Entrevista – Javier Ortega Ruiz", ro: "Interviu – Mihai Stoica"}, start: {day: 1, hour: "10:00"}, stop: {day: 1, hour: "11:00"}, partner_ids: ["@me_user.partner_id", "@u1.partner_id", "@a1.partner_id"], applicant_id: "@a1", res_model_id: "@xml:hr_recruitment.model_hr_applicant", res_id: "@a1", user_id: "@me_user"}}
+  - record: {key: ev2, model: calendar.event, values: {name: {en: "Interview – Samuel Price", hu: "Állásinterjú – Balogh Márton", es: "Entrevista – Pablo Iglesias Cano", ro: "Interviu – Cristian Neagu"}, start: {day: 2, hour: "13:00"}, stop: {day: 2, hour: "14:00"}, partner_ids: ["@me_user.partner_id"], applicant_id: "@a3", user_id: "@me_user"}}
+  - record: {key: ev3, model: calendar.event, values: {name: {en: "Interview – Henry Cole", hu: "Állásinterjú – Vass Dániel", es: "Entrevista – Hugo Vidal Soler", ro: "Interviu – Vlad Ene"}, start: {day: 0, hour: "9:00"}, stop: {day: 0, hour: "10:00"}, partner_ids: ["@me_user.partner_id", "@u1.partner_id"], applicant_id: "@a5", user_id: "@me_user"}}
+  - shot: {id: hr-recruitment-interviews-calendar, open: calendar.action_calendar_event, app: calendar.mail_menu_calendar, view: calendar, mark: ".o_calendar_filter"}
+  - shot: {id: hr-recruitment-interview-event, record: ev1, open: calendar.action_calendar_event, app: calendar.mail_menu_calendar, mark: "%partner_ids, %start, %duration", crop: form}
+  - shot: {id: hr-recruitment-interview-email, record: ev1, open: calendar.action_calendar_event, app: calendar.mail_menu_calendar, do: [{click: "button[name=action_open_composer]"}, {wait: .modal-content}], mark: ".modal %partner_ids", crop: modal}
+  - shot: {id: hr-recruitment-interview-sms, record: ev1, open: calendar.action_calendar_event, app: calendar.mail_menu_calendar, do: [{click: "button[name=action_send_sms]"}, {wait: .modal-content}], mark: ".modal %body", crop: modal}
+
+  # --- Hired and refused -----------------------------------------------------------------------------
+  - record: {key: portal, model: hr.job.platform, values: {name: Jobs Example, email: noreply@jobs.example.com, regex: "New application:.*from (.*)"}}
+  - shot: {id: hr-recruitment-job-board-email, record: portal, open: hr_recruitment.action_hr_job_platforms, mark: "%regex", crop: form}
+  - shot:
+      id: hr-recruitment-refuse-dialog
+      record: a3
+      open: *pipe
+      context: *job
+      do: [{click: "button[name=archive_applicant]"}, {wait: .modal-content}, {click: "first: .modal %refuse_reason_id .o_selection_badge, .modal %refuse_reason_id input"}]
+      mark: ".modal %refuse_reason_id"
+      crop: modal
+  - find: {key: reason, model: hr.applicant.refuse.reason, domain: [], order: id}
+  - write: {key: a3, values: {refuse_reason_id: "@reason", active: false}}
+  - shot: {id: hr-recruitment-refused-banner, record: a3, open: *pipe, context: *job, mark: ".ribbon, .o_widget_web_ribbon", crop: form}
+  - write: {key: a4, values: {stage_id: "@st5"}}
+  - shot: {id: hr-recruitment-hired-banner, record: a4, open: *pipe, context: *job, mark: ".ribbon, .o_widget_web_ribbon", crop: form}
+  - write: {key: old, values: {stage_id: "@st5"}}
+
+  # --- Report ----------------------------------------------------------------------------------------
+  - shot: {id: hr-recruitment-analysis-default, open: &report hr_recruitment.hr_applicant_action_analysis, mark: .o_searchview_input_container}
+  - shot: {id: hr-recruitment-analysis-pivot, open: *report, view: pivot, context: {pivot_measures: [__count], pivot_row_groupby: [source_id], pivot_column_groupby: [job_id]}, mark: ".o_pivot tbody td:last-of-type", crop: .o_pivot}
+  - record: {key: cv, model: ir.attachment, sudo: true, values: {name: CV.pdf, res_model: hr.applicant, res_id: "@a1", mimetype: application/pdf, datas: {pdf: {title: {en: "Curriculum vitae", hu: "Önéletrajz", es: "Currículum", ro: "Curriculum vitae"}, lines: [{field: [c1, partner_name]}, "2019-2026", {en: "Warehouse worker, forklift driver", hu: "Raktáros, targoncavezető", es: "Mozo de almacén, carretillero", ro: "Lucrător depozit, stivuitorist"}, "2015-2019", {en: "Vocational school, logistics", hu: "Szakközépiskola, logisztika", es: "Formación profesional, logística", ro: "Școală profesională, logistică"}]}}}}
+  - write: {key: a1, sudo: true, values: {message_main_attachment_id: "@cv"}}
+  - shot: {id: hr-recruitment-cv-display, record: a1, open: hr_recruitment.crm_case_categ0_act_job, width: 1800, height: 1000, do: [{wait: .o_attachment_preview iframe}, {pause: 2500}], mark: .o_attachment_preview}

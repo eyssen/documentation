@@ -134,12 +134,22 @@ async function shot(s) {
     // In developer mode the user menu shows the name of the test database.
     await page.addStyleTag({ content: ".o_user_menu mark { display: none !important; }" });
     // Links that the browser builds itself hold the address of the test server.
-    await page.evaluate(() => document.querySelectorAll("input").forEach((e) => {
-        if (e.value.startsWith(location.origin)) e.value = e.value.replace(location.origin, "https://erp.eyssen.example");
-    }));
+    await page.evaluate(() => {
+        const own = "https://erp.eyssen.example";
+        document.querySelectorAll("input").forEach((e) => {
+            if (e.value.startsWith(location.origin)) e.value = e.value.replace(location.origin, own);
+        });
+        const texts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        while (texts.nextNode()) {
+            const text = texts.currentNode;
+            if (text.data.includes(location.origin)) text.data = text.data.replaceAll(location.origin, own);
+        }
+    });
     if (s.hide) await page.addStyleTag({ content: `${s.hide} { display: none !important; }` });
+    // A tooltip is open only as long as the mouse stays where it is.
+    const tooltip = s.do?.some((d) => d.hover) && s.highlight?.some((m) => m.includes(".o_popover"));
     if (s.full || !s.crop) { // the whole window, menu included
-        await page.mouse.move(0, 0);
+        if (!tooltip) await page.mouse.move(0, 0);
         await page.waitForTimeout(200);
         const marks = s.highlight ? await boxes(s.highlight) : [];
         await page.screenshot({ path: s.out, caret: "hide", animations: "disabled" });
@@ -161,7 +171,7 @@ async function shot(s) {
     // The marks are drawn later (lib/mark.py), only their place in the picture is noted here.
     const marks = (s.highlight ? await boxes(s.highlight) : []).map((m) => ({ x: m.x - x, y: m.y - y, r: m.r - x, b: m.b - y }));
     // No blinking caret and no hover effect in the picture.
-    await page.mouse.move(0, 0);
+    if (!tooltip) await page.mouse.move(0, 0);
     await page.screenshot({ path: s.out, caret: "hide", animations: "disabled", clip: { x, y, width: r - x, height: b - y } });
     return { marks };
 }

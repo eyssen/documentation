@@ -57,6 +57,21 @@ steps:
   - shot: {id: ecommerce-products-size-chart-form, record: chart, open: website_product_size_chart.action_product_size_chart, tab: targeting, mark: "%public_category_ids, %product_attribute_value_ids"}
   - shot: {id: ecommerce-products-size-chart-modal, record: shirt, website: true, guest: true, do: [{click: .o_product_size_chart_btn}, {wait: ".o_size_chart_content table"}], mark: .o_product_size_chart_btn}
   - write: {key: drawer_template, values: {website_ribbon_id: "@sale_ribbon"}}
+  - record:
+      key: manual
+      model: product.document
+      values:
+        name: {en: assembly-guide.pdf, hu: osszeszerelesi-utmutato.pdf, es: guia-de-montaje.pdf, ro: ghid-de-montaj.pdf}
+        res_model: product.template
+        res_id: "@desk_template"
+        shown_on_product_page: true
+        datas: {pdf: {title: {en: Assembly guide, hu: Összeszerelési útmutató, es: Guía de montaje, ro: Ghid de montaj}, lines: [{en: Oak desk, hu: Tölgyfa íróasztal, es: Escritorio de roble, ro: Birou din stejar}]}}
+  - shot: {id: ecommerce-products-digital-files, record: desk_template, website: true, guest: true, mark: "#product_documents a, #product_documents"}
+  - write: {key: manual, values: {shown_on_product_page: false}}
+  - shot: {id: ecommerce-catalog-catalog-panel-categories, path: "/odoo/action-website.website_preview?path=/shop&enable_editor=1", ready: "#oe_snippets", do: [{wait: "#oe_snippets .o_we_website_top_actions"}, {inside: [iframe.o_iframe, "#products_grid .oe_product"]}, {wait: "#oe_snippets #o_wsale_grid_left_panel, #oe_snippets we-row:has([data-name=categories_opt])"}], mark: "#oe_snippets we-row:has([data-name=categories_opt])", crop: [iframe.o_iframe, "#oe_snippets"], pad: 0}
+  - record: {key: offers_view, model: ir.ui.view, values: {name: Offers page, type: qweb, key: website.demo_offers, arch: "<t t-name=\"website.demo_offers\"><t t-call=\"website.layout\"><div id=\"wrap\" class=\"oe_structure\"><section class=\"s_dynamic_snippet_products s_dynamic s_dynamic_empty pt32 pb32\" data-snippet=\"s_dynamic_snippet_products\" t-att-data-filter-id=\"request.env.ref('website_sale.dynamic_filter_newest_products').id\" data-template-key=\"website_sale.dynamic_filter_template_product_product_borderless_1\" data-product-category-id=\"all\" data-number-of-elements=\"4\" data-number-of-records=\"4\" data-custom-template-data=\"{}\"><div class=\"container\"><div class=\"row s_nb_column_fixed\"><section class=\"s_dynamic_snippet_title d-flex\"><h4 t-out=\"main_object.name\"/></section><section class=\"s_dynamic_snippet_content col\"><div class=\"dynamic_snippet_template\"/></section></div></div></section></div></t></t>"}}
+  - record: {key: offers, model: website.page, values: {name: &offers {en: New products, hu: Új termékek, es: Productos nuevos, ro: Produse noi}, url: /new-products, view_id: "@offers_view", is_published: true, website_id: "@site"}}
+  - shot: {id: ecommerce-products-products-block, path: /new-products, guest: true, do: [{wait: ".s_dynamic_snippet_products .o_carousel_product_card, .s_dynamic_snippet_products .card, .s_dynamic_snippet_products img"}, {pause: 1500}], mark: .s_dynamic_snippet_products}
   - shot: {id: ecommerce-catalog-catalog-product-highlighting, path: /shop, guest: true, mark: "first: .o_ribbon_left"}
   - record: {key: t1, model: product.pricelist.tag, values: {name: {en: Sale, hu: Akció, es: Oferta, ro: Reducere}}}
   - record: {key: t2, model: product.pricelist.tag, values: {name: {en: Outlet, hu: Outlet, es: Outlet, ro: Outlet}}}

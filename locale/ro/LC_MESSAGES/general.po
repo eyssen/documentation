@@ -118,7 +118,7 @@ msgstr "Caseta :guilabel:`Afișează tot` este bifată la deschiderea ferestrei,
 
 #: ../../content/applications/general/apps_modules.rst:95
 msgid "The :guilabel:`Documents to Delete` section lists the database records to be deleted."
-msgstr "Secțiunea :guilabel:`Documente de Șters` listează înregistrările din baza de date care urmează să fie șterse."
+msgstr "Secțiunea :guilabel:`Documente de șters` listează înregistrările din baza de date care urmează să fie șterse."
 
 #: ../../content/applications/general/apps_modules.rst:97
 msgid "To proceed with uninstalling the app, its dependencies, and all related database records, click :guilabel:`Uninstall`."
@@ -223,7 +223,7 @@ msgstr "Din meniul Audit"
 
 #: ../../content/applications/general/audit_log.rst:83
 msgid ":menuselection:`Settings --> Technical --> Audit --> Logs` lists all the logged operations with their date, :guilabel:`User`, :guilabel:`Model`, :guilabel:`Resource Name`, :guilabel:`Resource ID`, and method (*create*, *read*, *write*, or *unlink*). Open a log to see the :guilabel:`Fields updated` list, with the technical name and the description of each field, and its old and new value. The list can be grouped by user, model, record, date, user session, or HTTP request."
-msgstr ":menuselection:`Setări --> Tehnic --> Audit --> Jurnale` listează toate operațiile înregistrate cu data, :guilabel:`Utilizator`, :guilabel:`Model`, :guilabel:`Nume resursă`, :guilabel:`ID resursă` și metoda (*create*, *read*, *write* sau *unlink*). Deschideți un jurnal pentru a vedea lista :guilabel:`Columne actualizate`, cu numele tehnic și descrierea fiecărui câmp, precum și valoarea veche și cea nouă. Lista poate fi grupată după utilizator, model, înregistrare, dată, sesiune de utilizator sau cerere HTTP."
+msgstr ":menuselection:`Setări --> Tehnic --> Audit --> Registre` listează toate operațiile înregistrate cu data, :guilabel:`Utilizator`, :guilabel:`Model`, :guilabel:`Nume resursă`, :guilabel:`ID resursă` și metoda (*create*, *read*, *write* sau *unlink*). Deschideți un jurnal pentru a vedea lista :guilabel:`Columne actualizate`, cu numele tehnic și descrierea fiecărui câmp, precum și valoarea veche și cea nouă. Lista poate fi grupată după utilizator, model, înregistrare, dată, sesiune de utilizator sau cerere HTTP."
 
 #: ../../content/applications/general/audit_log.rst:89
 msgid ":menuselection:`Settings --> Technical --> Audit --> Log Lines` lists the field changes of all the logs in a single list, grouped by model. It is the most convenient view to follow the successive values of one field."
@@ -262,7 +262,7 @@ msgstr "Acțiunea programată *Golire automată jurnale de audit* șterge jurnal
 
 #: ../../content/applications/general/audit_log.rst:127
 msgid "To enable it, go to :menuselection:`Settings --> Technical --> Automation --> Scheduled Actions`, open :guilabel:`Auto-vacuum audit logs`, and turn on the :guilabel:`Active` toggle. To keep the logs for a different period, change the number of days in the code of the action, e.g., `model.autovacuum(365)` for one year."
-msgstr "Pentru a o activa, accesați :menuselection:`Setări --> Tehnic --> Automatizare --> Acțiuni programate`, deschideți :guilabel:`Golire automată jurnale de audit` și activați comutatorul :guilabel:`Activ`. Pentru a păstra jurnalele pe o altă perioadă, modificați numărul de zile din codul acțiunii, de ex. `model.autovacuum(365)` pentru un an."
+msgstr "Pentru a o activa, accesați :menuselection:`Setări --> Tehnic --> Automatizare --> Acțiuni planificate`, deschideți :guilabel:`Golire automată jurnale de audit` și activați comutatorul :guilabel:`Activ`. Pentru a păstra jurnalele pe o altă perioadă, modificați numărul de zile din codul acțiunii, de ex. `model.autovacuum(365)` pentru un an."
 
 #: ../../content/applications/general/audit_log.rst:133
 #: ../../content/applications/general/eyssen_erp_settings.rst:738
@@ -491,7 +491,7 @@ msgstr "Un mesaj pe ecran indică întârzierea posibilă după declanșarea pro
 
 #: ../../content/applications/general/automation_rules.rst:211
 msgid "To view or manually edit the frequency of the scheduler, with :ref:`developer mode activated <developer-mode>`, go to :menuselection:`Settings --> Technical --> Scheduled Actions` to see all scheduled actions for your database."
-msgstr "Pentru a vizualiza sau edita manual frecvența planificatorului, cu :ref:`modul dezvoltator activat <developer-mode>`, accesați :menuselection:`Setări --> Tehnic --> Acțiuni programate` pentru a vedea toate acțiunile programate ale bazei de date."
+msgstr "Pentru a vizualiza sau edita manual frecvența planificatorului, cu :ref:`modul dezvoltator activat <developer-mode>`, accesați :menuselection:`Setări --> Tehnic --> Acțiuni planificate` pentru a vedea toate acțiunile programate ale bazei de date."
 
 #: ../../content/applications/general/automation_rules.rst:215
 msgid "Enter `Automation` in the search bar, then, in the list of results, click :guilabel:`Automation Rules: check and execute`. If desired, update the value of the :guilabel:`Execute Every` field. Click :guilabel:`Run Manually` at any time to manually trigger this scheduled action."
@@ -640,7 +640,7 @@ msgstr "Pentru a viza dinamic un utilizator legat de înregistrare, selectați :
 
 #: ../../content/applications/general/automation_rules.rst:394
 msgid "After a lead is turned into an opportunity, you want the automated action to set up a call for the user responsible for the lead. To do so, set the :guilabel:`Activity Type` to :guilabel:`Call` and the :guilabel:`User Type` to :guilabel:`Dynamic User (based on record)`."
-msgstr "După ce o pistă este transformată în oportunitate, doriți ca acțiunea automatizată să programeze un apel pentru utilizatorul responsabil de pistă. Pentru aceasta, setați :guilabel:`Tip activitate` la :guilabel:`Apel` și :guilabel:`Tip utilizator` la :guilabel:`Utilizator dinamic (bazat pe înregistrare)`."
+msgstr "După ce o pistă este transformată în oportunitate, doriți ca acțiunea automatizată să programeze un apel pentru utilizatorul responsabil de pistă. Pentru aceasta, setați :guilabel:`Tip activitate` la :guilabel:`Apel` și :guilabel:`Tip de utilizator` la :guilabel:`Utilizator dinamic (bazat pe înregistrare)`."
 
 #: ../../content/applications/general/automation_rules.rst:409
 msgid "Send Email and Send SMS"
@@ -760,7 +760,7 @@ msgstr "`action = {...}`: pentru a returna o acțiune"
 
 #: ../../content/applications/general/automation_rules.rst:483
 msgid "The available variables are described both in the :guilabel:`Code` and :guilabel:`Help` tabs."
-msgstr "Variabilele disponibile sunt descrise atât în fila :guilabel:`Cod`, cât și în fila :guilabel:`Ajutor`."
+msgstr "Variabilele disponibile sunt descrise atât în fila :guilabel:`Cod`, cât și în fila :guilabel:`Asistență`."
 
 #: ../../content/applications/general/automation_rules.rst:486
 msgid "`Odoo's ORM capabilities <https://www.odoo.com/documentation/18.0/developer/reference/backend/orm.html>`_"
@@ -1345,7 +1345,7 @@ msgstr "Companie"
 
 #: ../../content/applications/general/companies.rst:30
 msgid "To create a company, open the Settings app, navigate to the :guilabel:`Companies` section, and click :icon:`oi-arrow-right` :guilabel:`Manage Companies`. In the :guilabel:`Companies` list view, click :guilabel:`New` and configure the following fields:"
-msgstr "Pentru a crea o companie, deschideți aplicația Setări, navigați la secțiunea :guilabel:`Companii` și faceți clic pe :icon:`oi-arrow-right` :guilabel:`Gestionează Companiile`. În vizualizarea listei :guilabel:`Companii`, faceți clic pe :guilabel:`Nou` și configurați următoarele câmpuri:"
+msgstr "Pentru a crea o companie, deschideți aplicația Setări, navigați la secțiunea :guilabel:`Companii` și faceți clic pe :icon:`oi-arrow-right` :guilabel:`Gestionează companii`. În vizualizarea listei :guilabel:`Companii`, faceți clic pe :guilabel:`Nou` și configurați următoarele câmpuri:"
 
 #: ../../content/applications/general/companies.rst:34
 msgid ":guilabel:`Company Name`"
@@ -1353,7 +1353,7 @@ msgstr ":guilabel:`Numele companiei`"
 
 #: ../../content/applications/general/companies.rst:35
 msgid ":guilabel:`Address`"
-msgstr ":guilabel:`Adresa`"
+msgstr ":guilabel:`Adresă`"
 
 #: ../../content/applications/general/companies.rst:36
 msgid ":guilabel:`Tax ID`: tax identification number."
@@ -1377,11 +1377,11 @@ msgstr ":guilabel:`E-mail`"
 
 #: ../../content/applications/general/companies.rst:41
 msgid ":guilabel:`Website`"
-msgstr ":guilabel:`Site Web`"
+msgstr ":guilabel:`Site web`"
 
 #: ../../content/applications/general/companies.rst:42
 msgid ":guilabel:`Email Domain`"
-msgstr ":guilabel:`Domeniul Email`"
+msgstr ":guilabel:`Domeniu e-mail`"
 
 #: ../../content/applications/general/companies.rst:43
 msgid ":guilabel:`Color`"
@@ -1394,7 +1394,7 @@ msgstr "Încărcați logo-ul companiei și faceți clic pe :guilabel:`Salvează`
 #: ../../content/applications/general/companies.rst:48
 #: ../../content/applications/general/companies/multi_company.rst:29
 msgid "Alternatively, it is possible to create a company by going to :menuselection:`Settings --> Users & Companies --> Companies`."
-msgstr "Alternativ, este posibil să creați o companie mergând la :menuselection:`Setări --> Utilizatori & Companii --> Companii`."
+msgstr "Alternativ, este posibil să creați o companie mergând la :menuselection:`Setări --> Utilizatori și companii --> Companii`."
 
 #: ../../content/applications/general/companies.rst:50
 msgid "The company's :guilabel:`General information` may vary based on the :doc:`fiscal localization <../finance/fiscal_localizations>`."
@@ -1508,7 +1508,7 @@ msgstr "Pentru a crea o filială, urmați acești pași în aplicația Setări:"
 
 #: ../../content/applications/general/companies.rst:146
 msgid "Navigate to the :guilabel:`Companies` section, click :icon:`oi-arrow-right` :guilabel:`Manage Companies`, or go to :menuselection:`Settings --> Users & Companies --> Companies`."
-msgstr "Navigați la secțiunea :guilabel:`Companii`, faceți clic pe :icon:`oi-arrow-right` :guilabel:`Gestionați Companiile`, sau mergeți la :menuselection:`Setări --> Utilizatori și Companii --> Companii`."
+msgstr "Navigați la secțiunea :guilabel:`Companii`, faceți clic pe :icon:`oi-arrow-right` :guilabel:`Gestionează companii`, sau mergeți la :menuselection:`Setări --> Utilizatori și companii --> Companii`."
 
 #: ../../content/applications/general/companies.rst:148
 msgid "In the :guilabel:`Companies` list view, open the desired parent company form."
@@ -1516,11 +1516,11 @@ msgstr "În vizualizarea cu listă :guilabel:`Companii`, deschideți formularul 
 
 #: ../../content/applications/general/companies.rst:149
 msgid "In the :guilabel:`Branches` tab, click :guilabel:`Add a line` and fill in the :ref:`General Information <general/companies/company>` fields in the :guilabel:`Create Branches` window."
-msgstr "În fila :guilabel:`Filiale`, faceți clic pe :guilabel:`Adăugați o linie` și completați câmpurile :ref:`Informații Generale <general/companies/company>` din fereastra :guilabel:`Creați Filiale`."
+msgstr "În fila :guilabel:`Filiale`, faceți clic pe :guilabel:`Adaugă o linie` și completați câmpurile :ref:`Informații Generale <general/companies/company>` din fereastra :guilabel:`Creați Filiale`."
 
 #: ../../content/applications/general/companies.rst:152
 msgid "To create branches from a branch and create a multi-level architecture, click :guilabel:`Add a line` in the new branch's :guilabel:`Branches` tab."
-msgstr "Pentru a crea filiale dintr-o filială și a crea o arhitectură multi-nivel, faceți clic pe :guilabel:`Adăugați o linie` în fila :guilabel:`Filiale` a noii filiale."
+msgstr "Pentru a crea filiale dintr-o filială și a crea o arhitectură multi-nivel, faceți clic pe :guilabel:`Adaugă o linie` în fila :guilabel:`Filiale` a noii filiale."
 
 #: ../../content/applications/general/companies.rst:156
 msgid "Activate the :ref:`developer mode <developer-mode>` to set social media accounts and company-specific :doc:`email <email_communication>` system parameters."
@@ -1589,7 +1589,7 @@ msgstr "*E-mailurile cu rezumat* sunt instantanee periodice trimise prin e-mail 
 
 #: ../../content/applications/general/companies/digest_emails.rst:8
 msgid "To start sending digest emails, begin by navigating to :menuselection:`Settings app --> Statistics section`, activate the :guilabel:`Digest Emails` feature, and click :guilabel:`Save`."
-msgstr "Pentru a începe să trimiteți e-mailuri cu rezumat, începeți prin a naviga la :menuselection:`Settings app --> Statistics section`, activați funcția :guilabel:`Email rezumat` și faceți clic pe :guilabel:`Salvați`."
+msgstr "Pentru a începe să trimiteți e-mailuri cu rezumat, începeți prin a naviga la :menuselection:`Settings app --> Statistics section`, activați funcția :guilabel:`Email rezumat` și faceți clic pe :guilabel:`Salvează`."
 
 #: ../../content/applications/general/companies/digest_emails.rst:19
 msgid "A variety of settings can be configured for digest emails, such as:"
@@ -1625,7 +1625,7 @@ msgstr "Atunci când se creează duplicate ale bazelor de date care au capacită
 
 #: ../../content/applications/general/companies/digest_emails.rst:36
 msgid "To deactivate the digest email, navigate to :menuselection:`Settings --> Statistics section`. Then, deactivate the :guilabel:`Digest Emails` feature, by un-ticking the checkbox, and clicking :guilabel:`Save`. See the section on :ref:`digest-emails/deactivate`."
-msgstr "Pentru a dezactiva e-mailul digest, navigați la :menuselection:`Setări --> secțiunea Statistici`. Apoi, dezactivați funcția :guilabel:`Email rezumat`, debifând caseta de selectare și făcând clic pe :guilabel:`Salvați`. Consultați secțiunea despre :ref:`digest-emails/deactivate`."
+msgstr "Pentru a dezactiva e-mailul digest, navigați la :menuselection:`Setări --> secțiunea Statistici`. Apoi, dezactivați funcția :guilabel:`Email rezumat`, debifând caseta de selectare și făcând clic pe :guilabel:`Salvează`. Consultați secțiunea despre :ref:`digest-emails/deactivate`."
 
 #: ../../content/applications/general/companies/digest_emails.rst:43
 msgid "Customize default digest email"
@@ -1674,7 +1674,7 @@ msgstr "Dezactivați e-mailul de digest"
 
 #: ../../content/applications/general/companies/digest_emails.rst:78
 msgid "To manually deactivate an individual digest email, first navigate to :menuselection:`Settings app --> Statistics section`, and click :guilabel:`Configure Digest Emails`. Then, select the desired digest email from the list that should be deactivated."
-msgstr "Pentru a dezactiva manual un e-mail de rezumat individual, mai întâi navigați la :menuselection:`Settings app --> Statistics section`, și faceți clic pe :guilabel:`Configurare Digest Emails`. Apoi, selectați e-mailul de rezumat dorit din lista care ar trebui să fie dezactivat."
+msgstr "Pentru a dezactiva manual un e-mail de rezumat individual, mai întâi navigați la :menuselection:`Settings app --> Statistics section`, și faceți clic pe :guilabel:`Configurare Rezumat Mail`. Apoi, selectați e-mailul de rezumat dorit din lista care ar trebui să fie dezactivat."
 
 #: ../../content/applications/general/companies/digest_emails.rst:82
 msgid "Next, click :guilabel:`Deactivate` to deactivate the digest email for everyone. A deactivated digest can be reactivated with the :guilabel:`Activate` button. Both buttons are located at the top of the form, next to the :guilabel:`Send Now` button, which sends the digest immediately."
@@ -1690,7 +1690,7 @@ msgstr "Trimiteți manual un e-mail cu rezumat"
 
 #: ../../content/applications/general/companies/digest_emails.rst:93
 msgid "To manually send a digest email, first navigate to :menuselection:`Settings app --> Statistics section`, and click :guilabel:`Configure Digest Emails`. Then, select the desired digest email, and click :guilabel:`SEND NOW`. This button is located in the top menu, just above the :guilabel:`Digest Name`."
-msgstr "Pentru a trimite manual un e-mail de rezumat, mai întâi navigați la :menuselection:`Settings app --> Statistics section`, și faceți clic pe :guilabel:`Configurare Digest Emails`. Apoi, selectați e-mailul de rezumat dorit și faceți clic pe :guilabel:`TRIMITĂ ACUM`. Acest buton este situat în meniul de sus, chiar deasupra :guilabel:`Nume Rezumat`."
+msgstr "Pentru a trimite manual un e-mail de rezumat, mai întâi navigați la :menuselection:`Settings app --> Statistics section`, și faceți clic pe :guilabel:`Configurare Rezumat Mail`. Apoi, selectați e-mailul de rezumat dorit și faceți clic pe :guilabel:`TRIMITĂ ACUM`. Acest buton este situat în meniul de sus, chiar deasupra :guilabel:`Nume Rezumat`."
 
 #: ../../content/applications/general/companies/digest_emails.rst:101
 msgid "KPIs"
@@ -1702,7 +1702,7 @@ msgstr ":abbr:`KPI-uri (indicatori cheie de performanță)` preconfigurați pot 
 
 #: ../../content/applications/general/companies/digest_emails.rst:106
 msgid "First, navigate to :menuselection:`Settings app --> Statistics section`, and click :guilabel:`Configure Digest Emails`."
-msgstr "Mai întâi, navigați la :menuselection:`Settings app --> Statistics section`, și faceți clic pe :guilabel:`Configurare Digest Emails`."
+msgstr "Mai întâi, navigați la :menuselection:`Settings app --> Statistics section`, și faceți clic pe :guilabel:`Configurare Rezumat Mail`."
 
 #: ../../content/applications/general/companies/digest_emails.rst:109
 msgid "Then, select the desired digest email, and open the :guilabel:`KPIs` tab."
@@ -1710,7 +1710,7 @@ msgstr "Apoi, selectați e-mailul de rezumat dorit și deschideți fila :guilabe
 
 #: ../../content/applications/general/companies/digest_emails.rst:111
 msgid "To add a :abbr:`KPI (key performance indicator)` to the digest email, tick the checkbox next to the desired :abbr:`KPI (key performance indicator)`. After all :abbr:`KPIs (key performance indicators)` are added (or deselected), click :guilabel:`Save`."
-msgstr "Pentru a adăuga un :abbr:`KPI (indicator cheie de performanță)` la e-mailul cu rezumat, bifați caseta de selectare de lângă :abbr:`KPI (indicator cheie de performanță)` dorit. După ce toate :abbr:`KPI-urile (indicatorii cheie de performanță)` sunt adăugate (sau deselectate), faceți clic pe :guilabel:`Salvați`."
+msgstr "Pentru a adăuga un :abbr:`KPI (indicator cheie de performanță)` la e-mailul cu rezumat, bifați caseta de selectare de lângă :abbr:`KPI (indicator cheie de performanță)` dorit. După ce toate :abbr:`KPI-urile (indicatorii cheie de performanță)` sunt adăugate (sau deselectate), faceți clic pe :guilabel:`Salvează`."
 
 #: ../../content/applications/general/companies/digest_emails.rst:115
 msgid "The following :abbr:`KPIs (key performance indicators)` are available in the :guilabel:`KPIs` tab on a digest email template form out-of-box in Odoo:"
@@ -1766,11 +1766,11 @@ msgstr ":guilabel:`Toate vânzările`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:141
 msgid ":guilabel:`eCommerce Sales`"
-msgstr ":guilabel:`Vânzări de comerț electronic`"
+msgstr ":guilabel:`Vânzări eCommerce`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:144
 msgid ":guilabel:`Point of Sale`"
-msgstr ":guilabel:`Punctul de vânzare`"
+msgstr ":guilabel:`Punct de vânzare`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:144
 msgid ":guilabel:`POS Sales`"
@@ -1790,7 +1790,7 @@ msgstr ":guilabel:`Conversații gestionate`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:149
 msgid ":guilabel:`Time to answer (sec)`"
-msgstr ":guilabel:`Timp pentru a răspunde (sec)`"
+msgstr ":guilabel:`Timp de răspuns (sec)`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:152
 msgid ":guilabel:`Invoicing`"
@@ -1814,15 +1814,15 @@ msgstr "Destinatarii e-mail-ului Digest sunt adăugați din fila :guilabel:`Dest
 
 #: ../../content/applications/general/companies/digest_emails.rst:165
 msgid "To add a recipient, navigate to :menuselection:`Settings app --> Statistics section`, and click :guilabel:`Configure Digest Emails`. Then, select the desired digest email, and open the :guilabel:`Recipients` tab."
-msgstr "Pentru a adăuga un destinatar, navigați la :menuselection:`Settings app --> Statistics section`, și faceți clic pe :guilabel:`Configurare Digest Emails`. Apoi, selectați e-mailul de rezumat dorit și deschideți fila :guilabel:`Destinatari`."
+msgstr "Pentru a adăuga un destinatar, navigați la :menuselection:`Settings app --> Statistics section`, și faceți clic pe :guilabel:`Configurare Rezumat Mail`. Apoi, selectați e-mailul de rezumat dorit și deschideți fila :guilabel:`Destinatari`."
 
 #: ../../content/applications/general/companies/digest_emails.rst:169
 msgid "To add a recipient, click :guilabel:`Add a line`, and an :guilabel:`Add Recipients` pop-up window appears, with all available users to add as recipients."
-msgstr "Pentru a adăuga un destinatar, faceți clic pe :guilabel:`Adăugați o linie` și va apărea o fereastră pop-up :guilabel:`Adăugați destinatari`, cu toți utilizatorii disponibili pentru a adăuga ca destinatari."
+msgstr "Pentru a adăuga un destinatar, faceți clic pe :guilabel:`Adaugă o linie` și va apărea o fereastră pop-up :guilabel:`Adăugați destinatari`, cu toți utilizatorii disponibili pentru a adăuga ca destinatari."
 
 #: ../../content/applications/general/companies/digest_emails.rst:172
 msgid "From the pop-up window, tick the checkbox next to the :guilabel:`Name` of the user(s), and click the :guilabel:`Select` button."
-msgstr "Din fereastra pop-up, bifați caseta de selectare de lângă :guilabel:`Numele` utilizatorului(lor) și faceți clic pe butonul :guilabel:`Selectați`."
+msgstr "Din fereastra pop-up, bifați caseta de selectare de lângă :guilabel:`Numele` utilizatorului(lor) și faceți clic pe butonul :guilabel:`Selectează`."
 
 #: ../../content/applications/general/companies/digest_emails.rst:175
 msgid "To remove a user as a recipient, click the :guilabel:`❌ (remove)` icon to the far-right of the user listed in the :guilabel:`Recipients` tab."
@@ -1830,7 +1830,7 @@ msgstr "Pentru a elimina un utilizator ca destinatar, faceți clic pe pictograma
 
 #: ../../content/applications/general/companies/digest_emails.rst:178
 msgid "Click :guilabel:`Save` to implement the changes."
-msgstr "Faceți clic pe :guilabel:`Salvați` pentru a implementa modificările."
+msgstr "Faceți clic pe :guilabel:`Salvează` pentru a implementa modificările."
 
 #: ../../content/applications/general/companies/digest_emails.rst:183
 msgid "Create digest emails"
@@ -1850,7 +1850,7 @@ msgstr "De acolo, dați e-mailului de rezumat un :guilabel:`Titlu Rezumat`, spec
 
 #: ../../content/applications/general/companies/digest_emails.rst:206
 msgid "After clicking :guilabel:`Save`, the new custom digest email is available as a selection in the :guilabel:`Digest Email` field, located in the :menuselection:`Settings app --> Statistics section`."
-msgstr "După ce faceți clic pe :guilabel:`Salvați`, noul e-mail personalizat de rezumat este disponibil ca selecție în câmpul :guilabel:`E-mail de rezumat`, situat în :menuselection:`Aplicația Setări --> secțiunea Statistici`."
+msgstr "După ce faceți clic pe :guilabel:`Salvează`, noul e-mail personalizat de rezumat este disponibil ca selecție în câmpul :guilabel:`Rezumat Email`, situat în :menuselection:`Aplicația Setări --> secțiunea Statistici`."
 
 #: ../../content/applications/general/companies/digest_emails.rst:212
 msgid "Custom KPIs"
@@ -2010,7 +2010,7 @@ msgstr "Modelele de email în Odoo folosesc QWeb sau XML, ceea ce permite editar
 
 #: ../../content/applications/general/companies/email_template.rst:19
 msgid "Access email templates in :ref:`developer mode <developer-mode>` by navigating to :menuselection:`Settings app --> Technical menu --> Email --> Email Templates`."
-msgstr "Accesați modelele de email în :ref:`modul dezvoltator <developer-mode>` navigând la :menuselection:`Aplicația Setări --> Meniul tehnic --> E-mail --> Modele de email`."
+msgstr "Accesați modelele de email în :ref:`modul dezvoltator <developer-mode>` navigând la :menuselection:`Aplicația Setări --> Meniul tehnic --> E-mail --> Șabloane e-mail`."
 
 #: ../../content/applications/general/companies/email_template.rst:23
 msgid "Editing email templates"
@@ -2042,7 +2042,7 @@ msgstr ":guilabel:`Structură`"
 
 #: ../../content/applications/general/companies/email_template.rst:45
 msgid ":guilabel:`Bulleted list`: Create a simple bulleted list."
-msgstr ":guilabel:`Listă cu marcatori`: Creați o listă simplă cu marcatori."
+msgstr ":guilabel:`Listă cu puncte`: Creați o listă simplă cu marcatori."
 
 #: ../../content/applications/general/companies/email_template.rst:46
 msgid ":guilabel:`Numbered list`: Create a list with numbering."
@@ -2098,7 +2098,7 @@ msgstr ":guilabel:`Titlu 3`: Antet de secțiune mic."
 
 #: ../../content/applications/general/companies/email_template.rst:61
 msgid ":guilabel:`Switch direction`: Switch the text's direction."
-msgstr ":guilabel:`Comutați direcția`: Comutați direcția textului."
+msgstr ":guilabel:`Schimbă direcția`: Comutați direcția textului."
 
 #: ../../content/applications/general/companies/email_template.rst:62
 msgid ":guilabel:`Text`: Paragraph block."
@@ -2130,11 +2130,11 @@ msgstr ":guilabel:`Widget-uri`"
 
 #: ../../content/applications/general/companies/email_template.rst:75
 msgid ":guilabel:`3 Stars`: Insert a rating over three stars."
-msgstr ":guilabel:`3 stele`: Introduceți o evaluare peste trei stele."
+msgstr ":guilabel:`3 Stele`: Introduceți o evaluare peste trei stele."
 
 #: ../../content/applications/general/companies/email_template.rst:76
 msgid ":guilabel:`5 Stars`: Insert a rating over five stars."
-msgstr ":guilabel:`5 stele`: Introduceți o evaluare peste cinci stele."
+msgstr ":guilabel:`5 Stele`: Introduceți o evaluare peste cinci stele."
 
 #: ../../content/applications/general/companies/email_template.rst:78
 msgid ":guilabel:`Basic Blocks`"
@@ -2146,7 +2146,7 @@ msgstr ":guilabel:`Semnătură`: Introduceți semnătura dvs."
 
 #: ../../content/applications/general/companies/email_template.rst:82
 msgid ":guilabel:`Marketing Tools`"
-msgstr ":guilabel:`Instrumente de marketing`"
+msgstr ":guilabel:`Unelte de marketing`"
 
 #: ../../content/applications/general/companies/email_template.rst:84
 msgid ":guilabel:`Dynamic Placeholders`: Insert personalized content."
@@ -2154,7 +2154,7 @@ msgstr ":guilabel:`Locații dinamice`: Introduceți conținut personalizat."
 
 #: ../../content/applications/general/companies/email_template.rst:87
 msgid "To use any of these options, click on the desired feature from the powerbox drop-down menu. To format existing text with a text-related option (e.g. :guilabel:`Heading 1`, :guilabel:`Switch direction`, etc.), highlight the text, then type in the activator key (forward slash) `/`, and select the desired option from the drop-down menu."
-msgstr "Pentru a utiliza oricare dintre aceste opțiuni, faceți clic pe caracteristica dorită din meniul derulant Powerbox. Pentru a formata textul existent cu o opțiune legată de text (de ex. :guilabel:`Tittul 1`, :guilabel:`Comutare direcție` etc.), evidențiați textul, apoi tastați tasta de activare (slash) `/`, și selectați opțiunea dorită din meniul derulant."
+msgstr "Pentru a utiliza oricare dintre aceste opțiuni, faceți clic pe caracteristica dorită din meniul derulant Powerbox. Pentru a formata textul existent cu o opțiune legată de text (de ex. :guilabel:`Titlu 1`, :guilabel:`Schimbă direcția` etc.), evidențiați textul, apoi tastați tasta de activare (slash) `/`, și selectați opțiunea dorită din meniul derulant."
 
 #: ../../content/applications/general/companies/email_template.rst:101
 msgid ":ref:`Using dynamic placeholders <email_template/dynamic-placeholders>`"
@@ -2186,11 +2186,11 @@ msgstr "Multe companii le place să-și personalizeze e-mailurile cu informații
 
 #: ../../content/applications/general/companies/email_template.rst:139
 msgid "Dynamic placeholders are encoded to display fields from within the database. Dynamic placeholders can be used in the :guilabel:`Body` (:guilabel:`Content` Tab) of the email template. They can also be used in the fields present in the :guilabel:`Email Configuration` tab, the :guilabel:`Subject` of the email, and the :guilabel:`Language`."
-msgstr "Substituenții dinamici sunt codificați pentru a afișa câmpuri din baza de date. Substituenții dinamici pot fi utilizați în :guilabel:`Conținut` (:guilabel:`Fila Conținut`) a șablonului de e-mail. Ele pot fi folosite și în câmpurile prezente în fila :guilabel:`Configurare e-mail`, :guilabel:`Subiect` a e-mailului și :guilabel:`Limba`."
+msgstr "Substituenții dinamici sunt codificați pentru a afișa câmpuri din baza de date. Substituenții dinamici pot fi utilizați în :guilabel:`Conținut` (:guilabel:`Conținut`) a șablonului de e-mail. Ele pot fi folosite și în câmpurile prezente în fila :guilabel:`Configurare e-mail`, :guilabel:`Subiect` a e-mailului și :guilabel:`Limba`."
 
 #: ../../content/applications/general/companies/email_template.rst:144
 msgid "To use the dynamic placeholders in the :guilabel:`Body` of an email open the **powerbox** feature by typing in `/` into the body of the email template under the :guilabel:`Content` tab. Scroll to the bottom of the options list, to :guilabel:`Marketing Tools`. Next, select :guilabel:`Dynamic Placeholder`. Then select the dynamic placeholder from a list of available options and follow the prompts to configure it with the desired corresponding Odoo field. Each dynamic placeholder will vary in configuration."
-msgstr "Pentru a utiliza substituenții dinamici din :guilabel:`Corpul` unui e-mail, deschideți caracteristica **powerbox** tastând `/` în corpul șablonului de e-mail în fila :guilabel:`Conținut`. Derulați până în partea de jos a listei de opțiuni, la :guilabel:`Instrumente de marketing`. Apoi, selectați :guilabel:`Sustituent dinamic`. Apoi selectați substituentul dinamic dintr-o listă de opțiuni disponibile și urmați instrucțiunile pentru a-l configura cu câmpul Odoo corespunzător dorit. Fiecare substituent dinamic va varia în configurație."
+msgstr "Pentru a utiliza substituenții dinamici din :guilabel:`Conținut` al unui e-mail, deschideți caracteristica **powerbox** tastând `/` în corpul șablonului de e-mail în fila :guilabel:`Conținut`. Derulați până în partea de jos a listei de opțiuni, la :guilabel:`Unelte de marketing`. Apoi, selectați :guilabel:`Substituent dinamic`. Apoi selectați substituentul dinamic dintr-o listă de opțiuni disponibile și urmați instrucțiunile pentru a-l configura cu câmpul Odoo corespunzător dorit. Fiecare substituent dinamic va varia în configurație."
 
 #: ../../content/applications/general/companies/email_template.rst:160
 msgid "Each unique combination of :guilabel:`Fields`, :guilabel:`Sub-models` and :guilabel:`Sub-fields` creates a different dynamic placeholder. Imagine it as a combination to the field that is being created."
@@ -2218,7 +2218,7 @@ msgstr "Resetarea șabloanelor de e-mail"
 
 #: ../../content/applications/general/companies/email_template.rst:188
 msgid "Should the email template not work because the code has been altered it can be reset to restore it back to the out-of-box default template. Simply click on the :guilabel:`Reset Template` button in the upper left-hand of the screen and the template will be reset."
-msgstr "În cazul în care șablonul de e-mail nu funcționează, deoarece codul a fost modificat, acesta poate fi resetat pentru a-l restabili la șablonul prestabilit. Pur și simplu faceți clic pe butonul :guilabel:`Resetați șablonul` din partea stângă sus a ecranului și șablonul va fi resetat."
+msgstr "În cazul în care șablonul de e-mail nu funcționează, deoarece codul a fost modificat, acesta poate fi resetat pentru a-l restabili la șablonul prestabilit. Pur și simplu faceți clic pe butonul :guilabel:`Resetează șablonul` din partea stângă sus a ecranului și șablonul va fi resetat."
 
 #: ../../content/applications/general/companies/email_template.rst:201
 msgid "Default reply on email templates"
@@ -2226,7 +2226,7 @@ msgstr "Răspuns implicit pe șabloanele de e-mail"
 
 #: ../../content/applications/general/companies/email_template.rst:203
 msgid "Under the :guilabel:`Email Configuration` tab on an email template, there is a :guilabel:`Reply To` field. In this field, add email addresses to which replies are redirected when sending emails en masse using this template."
-msgstr "Sub fila :guilabel:`Configurare e-mail` dintr-un șablon de e-mail, există un câmp :guilabel:`Răspuns la`. În acest câmp, adăugați adrese de e-mail către care răspunsurile sunt redirecționate atunci când trimiteți e-mailuri în masă folosind acest șablon."
+msgstr "Sub fila :guilabel:`Configurare e-mail` dintr-un șablon de e-mail, există un câmp :guilabel:`Răspunde la`. În acest câmp, adăugați adrese de e-mail către care răspunsurile sunt redirecționate atunci când trimiteți e-mailuri în masă folosind acest șablon."
 
 #: ../../content/applications/general/companies/email_template.rst:208
 msgid "Add multiple email addresses by adding a comma `,` between the addresses or dynamic placeholders."
@@ -2318,7 +2318,7 @@ msgstr "Dacă nu există mai multe limbi instalate și activate în baza de date
 
 #: ../../content/applications/general/companies/email_template.rst:320
 msgid "A pop-up window with the different languages installed on the database appears. From this pop-up, editing of translations is possible. When the desired changes have been made, click the :guilabel:`Save` button to save the changes."
-msgstr "Apare o fereastră pop-up cu diferitele limbi instalate în baza de date. Din această fereastră pop-up, este posibilă editarea traducerilor. După ce au fost făcute modificările dorite, faceți clic pe butonul :guilabel:`Salvare` pentru a salva modificările."
+msgstr "Apare o fereastră pop-up cu diferitele limbi instalate în baza de date. Din această fereastră pop-up, este posibilă editarea traducerilor. După ce au fost făcute modificările dorite, faceți clic pe butonul :guilabel:`Salvează` pentru a salva modificările."
 
 #: ../../content/applications/general/companies/email_template.rst:333
 msgid "When editing the translations, the default language set in the database appears in **bold**."
@@ -2342,7 +2342,7 @@ msgstr "Un mediu de management centralizat permite utilizatorilor autorizați s�
 
 #: ../../content/applications/general/companies/multi_company.rst:23
 msgid "Open the Settings app, navigate to the :guilabel:`Companies` section, and click :icon:`oi-arrow-right` :guilabel:`Manage Companies`. Then, click :guilabel:`New` and :ref:`fill in the form with the company's information <general/companies/company>` or select an existing company to edit it."
-msgstr "Deschideți aplicația Setări, navigați la secțiunea :guilabel:`Companii`, și faceți clic pe :icon:`oi-arrow-right` :guilabel:`Gestionați Companiile`. Apoi, faceți clic pe :guilabel:`Nou` și :ref:`completați formularul cu informațiile companiei <general/companies/company>` sau selectați o companie existentă pentru a o edita."
+msgstr "Deschideți aplicația Setări, navigați la secțiunea :guilabel:`Companii`, și faceți clic pe :icon:`oi-arrow-right` :guilabel:`Gestionează companii`. Apoi, faceți clic pe :guilabel:`Nou` și :ref:`completați formularul cu informațiile companiei <general/companies/company>` sau selectați o companie existentă pentru a o edita."
 
 #: ../../content/applications/general/companies/multi_company.rst:33
 msgid "To archive a company, follow these steps:"
@@ -2350,7 +2350,7 @@ msgstr "Pentru a arhiva o companie, urmați acești pași:"
 
 #: ../../content/applications/general/companies/multi_company.rst:35
 msgid "In the Settings app, navigate to the :guilabel:`Companies` section and click :icon:`oi-arrow-right` :guilabel:`Manage Companies`."
-msgstr "În aplicația Setări, navigați la secțiunea :guilabel:`Companii` și faceți clic pe :icon:`oi-arrow-right` :guilabel:`Gestionați Companiile`."
+msgstr "În aplicația Setări, navigați la secțiunea :guilabel:`Companii` și faceți clic pe :icon:`oi-arrow-right` :guilabel:`Gestionează companii`."
 
 #: ../../content/applications/general/companies/multi_company.rst:37
 msgid "In the :guilabel:`Companies` list view, select the company to be archived."
@@ -3031,7 +3031,7 @@ msgstr "Vizitați documentația :ref:`From Filtering <email-outbound-different-s
 #: ../../content/applications/general/email_communication/azure_oauth.rst:216
 #: ../../content/applications/general/email_communication/azure_oauth.rst:264
 msgid "The :guilabel:`System Parameters` can be accessed by activating :ref:`developer-mode` in the :menuselection:`Settings --> Technical --> Parameters --> System Parameters` menu."
-msgstr ":guilabel:`Parametrii de sistem` poate fi accesat activând :ref:`developer-mode` în meniul :menuselection:`Setări --> Tehnic --> Parametri --> Parametri de sistem`."
+msgstr ":guilabel:`Parametri sistem` poate fi accesat activând :ref:`developer-mode` în meniul :menuselection:`Setări --> Tehnic --> Parametri --> Parametri sistem`."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:219
 msgid "When using this configuration, every email that is sent from the database will use the address of the configured `notification` mailbox. However it should be noted that the name of the sender will appear but their email address will change:"
@@ -3845,7 +3845,7 @@ msgstr ":guilabel:`Prioritate`: serverul cu cea mai mică valoare este utilizat 
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:150
 msgid "Once completed, click :guilabel:`Test Connection`. Note that a successful test connection does not confirm that the email will go out as some restriction might remain on the provider side, thus, it is recommended to consult your provider’s documentation."
-msgstr "După finalizare, faceți clic pe :guilabel:`Testare conexiune`. Rețineți că o conexiune de test reușită nu confirmă că e-mailul va fi trimis, deoarece pot exista restricții suplimentare din partea furnizorului. Prin urmare, este recomandat să consultați documentația furnizorului."
+msgstr "După finalizare, faceți clic pe :guilabel:`Test conexiune`. Rețineți că o conexiune de test reușită nu confirmă că e-mailul va fi trimis, deoarece pot exista restricții suplimentare din partea furnizorului. Prin urmare, este recomandat să consultați documentația furnizorului."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:157
 msgid "Local-part values"
@@ -4013,7 +4013,7 @@ msgstr "Orice modificare a domeniului alias trebuie făcută foarte atent. Dacă
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:333
 msgid "The :guilabel:`Default From Alias` field can be filled with a local-part of the email address (by default `notifications`) or a full email address. Configure it to determine the `FROM` header of your emails. If a full email address is used, all outgoing emails will be overwritten with this address."
-msgstr "Câmpul :guilabel:`Alias Implicit From` poate fi completat cu partea locală a adresei de e-mail (implicit `notifications`) sau cu o adresă de e-mail completă. Configurați-l pentru a determina antetul `FROM` al e-mailurilor dvs. Dacă este folosită o adresă de e-mail completă, toate e-mailurile de ieșire vor fi suprascrise cu această adresă."
+msgstr "Câmpul :guilabel:`Implicit de la Alias` poate fi completat cu partea locală a adresei de e-mail (implicit `notifications`) sau cu o adresă de e-mail completă. Configurați-l pentru a determina antetul `FROM` al e-mailurilor dvs. Dacă este folosită o adresă de e-mail completă, toate e-mailurile de ieșire vor fi suprascrise cu această adresă."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:341
 msgid "Notification system"
@@ -4045,11 +4045,11 @@ msgstr "Folosirea unei adrese de e-mail unice pentru toate e-mailurile de ieșir
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:369
 msgid "To force the email address from which emails are sent, activate the :ref:`developer-mode`, and go to :menuselection:`Settings --> Technical --> Email: Alias Domains`. On the :guilabel:`Default From Alias`, use the local-part or a complete email address as the value."
-msgstr "Pentru a forța adresa de e-mail de la care sunt trimise e-mailurile, activați :ref:`developer-mode`, și mergeți la :menuselection:`Setări --> Tehnic --> E-mail: Domenii Alias`. La :guilabel:`Alias Implicit From`, folosiți partea locală sau o adresă de e-mail completă ca valoare."
+msgstr "Pentru a forța adresa de e-mail de la care sunt trimise e-mailurile, activați :ref:`developer-mode`, și mergeți la :menuselection:`Setări --> Tehnic --> E-mail: Domenii Alias`. La :guilabel:`Implicit de la Alias`, folosiți partea locală sau o adresă de e-mail completă ca valoare."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:374
 msgid "If a **complete address** is used as the :guilabel:`Default From Alias` value, **all** outgoing emails will be overwritten by this address."
-msgstr "Dacă o **adresă completă** este folosită ca valoare :guilabel:`Alias Implicit From`, **toate** e-mailurile de ieșire vor fi suprascrise de această adresă."
+msgstr "Dacă o **adresă completă** este folosită ca valoare :guilabel:`Implicit de la Alias`, **toate** e-mailurile de ieșire vor fi suprascrise de această adresă."
 
 #: ../../content/applications/general/email_communication/faq.rst:3
 msgid "Common emailing issues and solutions"
@@ -4121,7 +4121,7 @@ msgstr "Faceți clic pe :guilabel:`Vezi detalii eroare` pentru a obține informa
 
 #: ../../content/applications/general/email_communication/faq.rst:81
 msgid "Click :guilabel:`Send & close` to retry sending the email to all **toggled-on** (:icon:`fa-toggle-on`) recipients under the :guilabel:`Try Again` column. All **toggled-off** (:icon:`fa-toggle-off`) recipients will be ignored."
-msgstr "Faceți clic pe :guilabel:`Trimite și închide` pentru a încerca din nou trimiterea e-mailului către toți destinatarii **activați** (:icon:`fa-toggle-on`) din coloana :guilabel:`Încercați din nou`. Toți destinatarii **dezactivați** (:icon:`fa-toggle-off`) vor fi ignorați."
+msgstr "Faceți clic pe :guilabel:`Trimite și închide` pentru a încerca din nou trimiterea e-mailului către toți destinatarii **activați** (:icon:`fa-toggle-on`) din coloana :guilabel:`Încearcă din nou`. Toți destinatarii **dezactivați** (:icon:`fa-toggle-off`) vor fi ignorați."
 
 #: ../../content/applications/general/email_communication/faq.rst:85
 msgid "Click :guilabel:`Ignore all` to ignore all currently failing emails and turn the envelope icon from red to white."
@@ -4133,11 +4133,11 @@ msgstr "E-mailurile netrimise apar și în coada de e-mailuri Odoo. Pentru a o a
 
 #: ../../content/applications/general/email_communication/faq.rst:98
 msgid "Failed emails display the :guilabel:`Delivery Failed` status. Click :guilabel:`Retry` to put a failed email in the email queue again. It will then appear with the :guilabel:`Outgoing` status. The email will be sent again the next time the scheduled action for the email queue runs."
-msgstr "E-mailurile eșuate afișează starea :guilabel:`Livrare eșuată`. Faceți clic pe :guilabel:`Reîncercare` pentru a pune din nou un e-mail eșuat în coada de e-mailuri. Acesta va apărea apoi cu starea :guilabel:`În curs de trimitere`. E-mailul va fi trimis din nou data viitoare când va rula acțiunea programată pentru coada de e-mailuri."
+msgstr "E-mailurile eșuate afișează starea :guilabel:`Livrare eșuată`. Faceți clic pe :guilabel:`Reîncearcă` pentru a pune din nou un e-mail eșuat în coada de e-mailuri. Acesta va apărea apoi cu starea :guilabel:`Ieșire`. E-mailul va fi trimis din nou data viitoare când va rula acțiunea programată pentru coada de e-mailuri."
 
 #: ../../content/applications/general/email_communication/faq.rst:102
 msgid "Optionally, queued emails can be sent immediately by clicking :guilabel:`Send Now`. Click :guilabel:`Cancel Email` to remove it from the email queue."
-msgstr "Opțional, e-mailurile din coadă pot fi trimise imediat prin clic pe :guilabel:`Trimite acum`. Faceți clic pe :guilabel:`Anulează e-mailul` pentru a-l elimina din coada de e-mailuri."
+msgstr "Opțional, e-mailurile din coadă pot fi trimise imediat prin clic pe :guilabel:`Trimite acum`. Faceți clic pe :guilabel:`Anulează e-mail` pentru a-l elimina din coada de e-mailuri."
 
 #: ../../content/applications/general/email_communication/faq.rst:106
 msgid "Sent emails are periodically cleaned from the queue. This is controlled by the *Auto-Vacuum* scheduled action that cleans redundant data on your Odoo database."
@@ -4524,7 +4524,7 @@ msgstr "Apoi, navigați la :menuselection:`Setări --> Setări generale`, iar î
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:128
 msgid "To configure the external Gmail account, return to the top of the :guilabel:`Custom Email Servers` setting and then click the :guilabel:`Outgoing Email Servers` link."
-msgstr "Pentru a configura contul extern Gmail, reveniți în partea de sus a setării :guilabel:`Servere de e-mail personalizate` și apoi faceți clic pe linkul :guilabel:`Servere de e-mail de expediere`."
+msgstr "Pentru a configura contul extern Gmail, reveniți în partea de sus a setării :guilabel:`Servere de e-mail personalizate` și apoi faceți clic pe linkul :guilabel:`Servere de e-mail de ieșire`."
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:138
 msgid "Then, click :guilabel:`New` to create a new email server, and fill in the :guilabel:`Name`, :guilabel:`Description`, and the email :guilabel:`Username` (if required)."
@@ -4796,7 +4796,7 @@ msgstr "Configurare în Odoo"
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:170
 msgid "To complete the setup, navigate to the Odoo database and go to the :guilabel:`Settings`. With :ref:`developer-mode` turned on, go to the :menuselection:`Technical Menu --> Email --> Outgoing Mail Servers`. Then, create a new outgoing server configuration by clicking on the :guilabel:`Create` button."
-msgstr "Pentru a finaliza configurarea, navigați către baza de date Odoo și accesați :guilabel:`Setări`. Cu :ref:`developer-mode` activat, accesați :menuselection:`Meniu tehnic --> E-mail --> Servere de email ieșire`. Apoi, creați o nouă configurație a serverului de email ieșire făcând clic pe butonul :guilabel:`Crează`."
+msgstr "Pentru a finaliza configurarea, navigați către baza de date Odoo și accesați :guilabel:`Setări`. Cu :ref:`developer-mode` activat, accesați :menuselection:`Meniu tehnic --> E-mail --> Servere Ieșire E-mail-uri`. Apoi, creați o nouă configurație a serverului de email ieșire făcând clic pe butonul :guilabel:`Creează`."
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:175
 msgid "Next, input the `SMTP server` (in-v3.mailjet.com), `port number` (587 or 465), and `Security (SSL/TLS)` that was copied earlier from the Mailjet account. They can also be found `here <https://app.mailjet.com/account/setup>`_. It is recommended to use :abbr:`SSL (Secure Sockets Layer)`/:abbr:`TLS (Transport Layer Security)` even though Mailjet may not require it."
@@ -4804,7 +4804,7 @@ msgstr "În continuare, introduceți `serverul SMTP` (in-v3.mailjet.com), `numă
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:180
 msgid "For the :guilabel:`Username`, input the :guilabel:`API KEY`. For the :guilabel:`Password`, input the :guilabel:`SECRET KEY` that was copied from the Mailjet account to the notepad earlier. These settings can be found on :menuselection:`Mailjet -->  Account Settings --> SMTP and SEND API Settings`."
-msgstr "Pentru :guilabel:`Numele de utilizator`, introduceți: :guilabel:`CHEIA API`. Pentru :guilabel:`Parola`, introduceți: :guilabel:`CHEIA SECRETĂ` care a fost copiată din contul Mailjet pe notiță. Aceste setări pot fi găsite în :menuselection:`Mailjet -->  Setări cont --> Setări SMTP și API SEND`."
+msgstr "Pentru :guilabel:`Nume utilizator`, introduceți: :guilabel:`CHEIA API`. Pentru :guilabel:`Parola`, introduceți: :guilabel:`CHEIA SECRETĂ` care a fost copiată din contul Mailjet pe notiță. Aceste setări pot fi găsite în :menuselection:`Mailjet -->  Setări cont --> Setări SMTP și API SEND`."
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:185
 msgid "Then, if the Mailjet server is used for mass emailing, set the :guilabel:`Priority` value higher than that of any transactional email server(s). Finally, save the settings and :guilabel:`Test the Connection`."
@@ -5760,7 +5760,7 @@ msgstr ":doc:`../finance/fiscal_localizations/hungary/kvtd`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:388
 msgid ":guilabel:`Hungarian EPR`"
-msgstr ":guilabel:`EPR Ungaria`"
+msgstr ":guilabel:`EPR maghiar`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:389
 msgid "`l10n_hu_epr`"
@@ -6302,7 +6302,7 @@ msgstr "Aplicația eYssen de rezervare a programărilor și punțile ei."
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:617
 msgid ":guilabel:`Appointment`"
-msgstr ":guilabel:`Programare`"
+msgstr ":guilabel:`Întâlnire`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:618
 msgid "`appointment`"
@@ -6319,7 +6319,7 @@ msgstr ":doc:`../productivity/appointments`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:620
 msgid ":guilabel:`Appointment` ‣ :guilabel:`CRM`"
-msgstr ":guilabel:`Programare` ‣ :guilabel:`CRM`"
+msgstr ":guilabel:`Întâlnire` ‣ :guilabel:`CRM`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:621
 msgid "`appointment_crm`"
@@ -6331,7 +6331,7 @@ msgstr ":doc:`../productivity/appointments/create-opps`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:623
 msgid ":guilabel:`Appointment` ‣ :guilabel:`eLearning`"
-msgstr ":guilabel:`Programare` ‣ :guilabel:`eLearning`"
+msgstr ":guilabel:`Întâlnire` ‣ :guilabel:`eLearning`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:624
 msgid "`appointment_elearning`"
@@ -6339,7 +6339,7 @@ msgstr "`appointment_elearning`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:626
 msgid ":guilabel:`Appointment` ‣ :guilabel:`HelpDesk`"
-msgstr ":guilabel:`Programare` ‣ :guilabel:`HelpDesk`"
+msgstr ":guilabel:`Întâlnire` ‣ :guilabel:`HelpDesk`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:627
 msgid "`appointment_helpdesk`"
@@ -6351,7 +6351,7 @@ msgstr "—"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:629
 msgid ":guilabel:`Appointment` ‣ :guilabel:`HR`"
-msgstr ":guilabel:`Programare` ‣ :guilabel:`HR`"
+msgstr ":guilabel:`Întâlnire` ‣ :guilabel:`HR`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:630
 msgid "`appointment_hr`"
@@ -6359,7 +6359,7 @@ msgstr "`appointment_hr`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:632
 msgid ":guilabel:`Appointment` ‣ :guilabel:`Pass`"
-msgstr ":guilabel:`Programare` ‣ :guilabel:`Admis`"
+msgstr ":guilabel:`Întâlnire` ‣ :guilabel:`Admis`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:633
 msgid "`appointment_pass`"
@@ -6367,7 +6367,7 @@ msgstr "`appointment_pass`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:635
 msgid ":guilabel:`Appointment` ‣ :guilabel:`Payment`"
-msgstr ":guilabel:`Programare` ‣ :guilabel:`Plată`"
+msgstr ":guilabel:`Întâlnire` ‣ :guilabel:`Plată`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:636
 msgid "`appointment_payment`"
@@ -6375,7 +6375,7 @@ msgstr "`appointment_payment`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:638
 msgid ":guilabel:`Appointment` ‣ :guilabel:`Reports`"
-msgstr ":guilabel:`Programare` ‣ :guilabel:`Rapoarte`"
+msgstr ":guilabel:`Întâlnire` ‣ :guilabel:`Rapoarte`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:639
 msgid "`appointment_reports`"
@@ -6383,7 +6383,7 @@ msgstr "`appointment_reports`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:641
 msgid ":guilabel:`Appointment` ‣ :guilabel:`Website`"
-msgstr ":guilabel:`Programare` ‣ :guilabel:`Site web`"
+msgstr ":guilabel:`Întâlnire` ‣ :guilabel:`Site web`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:642
 msgid "`appointment_website`"
@@ -6570,11 +6570,11 @@ msgstr "Deschideți aplicația :guilabel:`Setări` și selectați :guilabel:`Sto
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:104
 msgid "Select :guilabel:`Google Cloud Storage` as the :guilabel:`Cloud Storage Provider for new attachments`."
-msgstr "Selectați :guilabel:`Google Cloud Storage` ca :guilabel:`Furnizor de Stocare în Cloud pentru atașamente noi`."
+msgstr "Selectați :guilabel:`Google Cloud Storage` ca :guilabel:`Furnizor de stocare în cloud pentru atașamente noi`."
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:106
 msgid "Enter the :guilabel:`Google Bucket Name` as :ref:`previously set <cloud-storage/google/bucket>`."
-msgstr "Introduceți :guilabel:`Numele Bucket-ului Google` conform :ref:`setat anterior <cloud-storage/google/bucket>`."
+msgstr "Introduceți :guilabel:`Nume bucket Google` conform :ref:`setat anterior <cloud-storage/google/bucket>`."
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:107
 msgid "Click :guilabel:`Upload your file` next to :guilabel:`Google Service Account Key` and select the :ref:`downloaded JSON file <cloud-storage/google/service>`."
@@ -6582,7 +6582,7 @@ msgstr "Faceți clic pe :guilabel:`Încarcă fișier` lângă :guilabel:`Cheie c
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:109
 msgid "Set a :guilabel:`Minimum File Size (bytes)` for attachments to be stored on Google Cloud."
-msgstr "Setați o :guilabel:`Dimensiune Minimă a Fișierului (octeți)` pentru ca atașamentele să fie stocate pe Google Cloud."
+msgstr "Setați o :guilabel:`Dimensiune minimă fișier (octeți)` pentru ca atașamentele să fie stocate pe Google Cloud."
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:121
 msgid "Microsoft Azure"
@@ -7013,7 +7013,7 @@ msgstr "**Nu** partajați cheia API în mod public sau expuneți-o în codul cli
 
 #: ../../content/applications/general/integrations/google_translate.rst:102
 msgid "To access the integration in Odoo, navigate to the :menuselection:`Settings app --> Discuss section`. Enter the API key into the field labeled :guilabel:`Message Translation`. Then, :guilabel:`Save` the settings, and *Google Translate* can be used in any chatter throughout the database."
-msgstr "Pentru a accesa integrarea în Odoo, navigați la :menuselection:`Settings app --> Discus section`. Introduceți cheia API în câmpul etichetat :guilabel:`Traducerea mesajelor`. Apoi, :guilabel:`Salvează` setările, iar *Google Translate* poate fi folosit în orice conversație din baza de date."
+msgstr "Pentru a accesa integrarea în Odoo, navigați la :menuselection:`Settings app --> Discus section`. Introduceți cheia API în câmpul etichetat :guilabel:`Traducere mesaj`. Apoi, :guilabel:`Salvează` setările, iar *Google Translate* poate fi folosit în orice conversație din baza de date."
 
 #: ../../content/applications/general/integrations/google_translate.rst:115
 msgid "Translate chatter"
@@ -7021,7 +7021,7 @@ msgstr "Traduceți chatter"
 
 #: ../../content/applications/general/integrations/google_translate.rst:117
 msgid "To translate a user's text from another language, click the :guilabel:`... (three dot)` icon menu to the right of the chatter. Then, select :guilabel:`Translate`. The content translates to the *language* set on the user's preferences."
-msgstr "Pentru a traduce textul unui utilizator dintr-o altă limbă, faceți clic pe meniul pictogramă :guilabel:`... (trei puncte)` din dreapta conversației. Apoi, selectați :guilabel:`Traduceți`. Conținutul se traduce în *limba* setată pe preferințele utilizatorului."
+msgstr "Pentru a traduce textul unui utilizator dintr-o altă limbă, faceți clic pe meniul pictogramă :guilabel:`... (trei puncte)` din dreapta conversației. Apoi, selectați :guilabel:`Tradu`. Conținutul se traduce în *limba* setată pe preferințele utilizatorului."
 
 #: ../../content/applications/general/integrations/google_translate.rst:130
 msgid ":ref:`language/install`"
@@ -7077,7 +7077,7 @@ msgstr "Îmbogățirea pistelor utilizează *serviciul de Generare de Piste IAP 
 
 #: ../../content/applications/general/integrations/mail_plugins.rst:45
 msgid "To buy credits, go to :menuselection:`Settings --> CRM --> Lead Enrichment --> Buy credits` and select a package."
-msgstr "Pentru a cumpăra credite, mergeți la :menuselection:`Setări --> CRM --> Îmbogățirea pistelor --> Cumpărați credite` și selectați un pachet."
+msgstr "Pentru a cumpăra credite, mergeți la :menuselection:`Setări --> CRM --> Îmbogățire piste --> Cumpără credite` și selectați un pachet."
 
 #: ../../content/applications/general/integrations/mail_plugins.rst:49
 msgid "If you are out of credits, the only information populated when clicking on the suggested company is its website link and logo."
@@ -7161,7 +7161,7 @@ msgstr "Configurare baza de date Odoo"
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:66
 msgid "The :guilabel:`Mail Plugin` feature must be enabled in the Odoo database in order to use the Gmail Plugin. To enable the feature, go to :menuselection:`Settings --> General Settings`. Under the :guilabel:`Integrations` section, activate :guilabel:`Mail Plugin`, and then click :guilabel:`Save`."
-msgstr "Funcția :guilabel:`Plugin Email` trebuie să fie activată în baza de date Odoo pentru a utiliza pluginul Gmail. Pentru a activa funcția, mergeți în :menuselection:`Setări --> Setări generale`. Sub secțiunea :guilabel:`Integrări`, activați :guilabel:`Plugin Email`, apoi faceți clic pe :guilabel:`Salvați`."
+msgstr "Funcția :guilabel:`Plugin email` trebuie să fie activată în baza de date Odoo pentru a utiliza pluginul Gmail. Pentru a activa funcția, mergeți în :menuselection:`Setări --> Setări generale`. Sub secțiunea :guilabel:`Integrări`, activați :guilabel:`Plugin email`, apoi faceți clic pe :guilabel:`Salvează`."
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:78
 msgid "Configure the Gmail inbox"
@@ -7185,7 +7185,7 @@ msgstr "Utilizați URL-ul general al bazei de date, nu URL-ul unei pagini specif
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:96
 msgid "Finally, click :guilabel:`Allow` to let Gmail access the Odoo database. The browser will then show a :guilabel:`Success!` message. After that, close the window. The Gmail inbox and Odoo database are now connected."
-msgstr "În cele din urmă, faceți clic pe :guilabel:`Permiteți` pentru a permite Gmail să acceseze baza de date Odoo. Browser-ul va afișa apoi un mesaj :guilabel:`Succes!`. După aceea, închideți fereastra. Casuța de email Gmail și baza de date Odoo sunt acum conectate."
+msgstr "În cele din urmă, faceți clic pe :guilabel:`Permite` pentru a permite Gmail să acceseze baza de date Odoo. Browser-ul va afișa apoi un mesaj :guilabel:`Succes!`. După aceea, închideți fereastra. Casuța de email Gmail și baza de date Odoo sunt acum conectate."
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:3
 msgid "Outlook Plugin"
@@ -7205,7 +7205,7 @@ msgstr "Activați Mail Plugin"
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:19
 msgid "First, enable the *Mail Plugin* feature in the database. Go to :menuselection:`Settings --> General Settings --> Integrations`, enable :guilabel:`Mail Plugin`, and :guilabel:`Save` the configuration."
-msgstr "Mai întâi, activați caracteristica *Mail Plugin* în baza de date. Accesați :menuselection:`Setări --> Setări generale --> Integrari`, activați :guilabel:`Pluginul de e-mail` și :guilabel:`Salvați` configurația."
+msgstr "Mai întâi, activați caracteristica *Mail Plugin* în baza de date. Accesați :menuselection:`Setări --> Setări generale --> Integrări`, activați :guilabel:`Plugin email` și :guilabel:`Salvați` configurația."
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:25
 msgid "Install the Outlook Plugin"
@@ -7377,7 +7377,7 @@ msgstr "Pe pagina de detalii ale aplicației, derulați în jos la secțiunea :g
 
 #: ../../content/applications/general/integrations/unsplash.rst:22
 msgid "In Odoo, go to :menuselection:`General Settings` and enable the :guilabel:`Unsplash Image Library` feature. Then, enter the Unsplash :guilabel:`Access Key` and :guilabel:`Application ID`."
-msgstr "În Odoo, accesați :menuselection:`Setări generale` și activați caracteristica :guilabel:`Biblioteca de imagini Unsplash`. Apoi, introduceți Unsplash :guilabel:`Cheia de acces` și :guilabel:`IDul aplicației`."
+msgstr "În Odoo, accesați :menuselection:`Setări generale` și activați caracteristica :guilabel:`Biblioteca de imagini Unsplash`. Apoi, introduceți Unsplash :guilabel:`Cheie Acces` și :guilabel:`ID aplicație`."
 
 #: ../../content/applications/general/integrations/unsplash.rst:33
 msgid "New Unsplash applications are in *demo* mode, limited to 50 Unsplash requests per hour, until they are approved for production by Unsplash."
@@ -8138,7 +8138,7 @@ msgstr "Pentru a modifica această setare, accesați secțiunea :menuselection:`
 
 #: ../../content/applications/general/users.rst:145
 msgid "On the login page, click :guilabel:`Reset Password` to initiate the password reset process, and have a reset-token sent to the email on file."
-msgstr "Pe pagina de autentificare, faceți clic pe :guilabel:`Resetare parolă` pentru a iniția procesul de resetare a parolei și pentru a primi un token de resetare pe e-mailul înregistrat."
+msgstr "Pe pagina de autentificare, faceți clic pe :guilabel:`Resetează parola` pentru a iniția procesul de resetare a parolei și pentru a primi un token de resetare pe e-mailul înregistrat."
 
 #: ../../content/applications/general/users.rst:151
 msgid "Send reset instructions"
@@ -8146,7 +8146,7 @@ msgstr "Trimiteți instrucțiuni de resetare"
 
 #: ../../content/applications/general/users.rst:153
 msgid "Go to :menuselection:`Settings app --> Users & Companies --> Users`, select the user from the list, and click on :guilabel:`Send Password Reset Instructions` on the user form. An email is automatically sent to them with password reset instructions."
-msgstr "Accesați :menuselection:`Settings app --> Utilizatori și companii --> Utilizatori`, selectați utilizatorul din listă și faceți clic pe :guilabel:`Trimiteți instrucțiuni de resetare a parolei` din formularul de utilizator. Le este trimis automat un e-mail cu instrucțiuni de resetare a parolei."
+msgstr "Accesați :menuselection:`Settings app --> Utilizatori și companii --> Utilizatori`, selectați utilizatorul din listă și faceți clic pe :guilabel:`Trimite instrucțiuni de resetare a parolei` din formularul de utilizator. Le este trimis automat un e-mail cu instrucțiuni de resetare a parolei."
 
 #: ../../content/applications/general/users.rst:158
 msgid "The :guilabel:`Send Password Reset Instructions` button **only** appears if the Odoo invitation email has already been confirmed by the user. Otherwise, a :guilabel:`Re-send Invitation Email` button appears."
@@ -8170,7 +8170,7 @@ msgstr "Această operațiune modifică doar parola utilizatorilor din această b
 
 #: ../../content/applications/general/users.rst:194
 msgid "After clicking :guilabel:`Change Password`, the page is redirected to an Odoo login page where the database can be re-accessed using the new password."
-msgstr "După ce faceți clic pe :guilabel:`Schimbați parola`, pagina este redirecționată către o pagină de conectare Odoo unde baza de date poate fi re-accesată folosind noua parolă."
+msgstr "După ce faceți clic pe :guilabel:`Schimbă parola`, pagina este redirecționată către o pagină de conectare Odoo unde baza de date poate fi re-accesată folosind noua parolă."
 
 #: ../../content/applications/general/users.rst:200
 msgid "Default access rights"
@@ -8186,7 +8186,7 @@ msgstr "Securitatea contului"
 
 #: ../../content/applications/general/users.rst:222
 msgid "Each user can manage the security of their account from their preferences: click the avatar in the upper-right corner, select :guilabel:`My Profile`, and open the :guilabel:`Account Security` tab. The following options are available:"
-msgstr "Fiecare utilizator poate gestiona securitatea contului său din preferințe: faceți clic pe avatarul din colțul din dreapta sus, selectați :guilabel:`Profilul meu` și deschideți fila :guilabel:`Securitatea contului`. Sunt disponibile următoarele opțiuni:"
+msgstr "Fiecare utilizator poate gestiona securitatea contului său din preferințe: faceți clic pe avatarul din colțul din dreapta sus, selectați :guilabel:`Profilul meu` și deschideți fila :guilabel:`Securitate cont`. Sunt disponibile următoarele opțiuni:"
 
 #: ../../content/applications/general/users.rst:226
 msgid ":guilabel:`Change password`: set a new password after confirming the current one."
@@ -8687,7 +8687,7 @@ msgstr "Odată ajuns la setare, un administrator deja existent **trebuie** să s
 
 #: ../../content/applications/general/users/access_rights.rst:32
 msgid "Once complete, click :guilabel:`Save` to save the changes, and implement the user as an administrator."
-msgstr "Odată finalizat, faceți clic pe :guilabel:`Salvați` pentru a salva modificările și implementați utilizatorul ca administrator."
+msgstr "Odată finalizat, faceți clic pe :guilabel:`Salvează` pentru a salva modificările și implementați utilizatorul ca administrator."
 
 #: ../../content/applications/general/users/access_rights.rst:40
 msgid "The access rights for :ref:`individual users <users/add-individual>` are set when the user is added to the database, but they can be adjusted at any point in the user's profile."
@@ -8727,7 +8727,7 @@ msgstr "Pentru a accesa grupuri, mai întâi activați :ref:`modul dezvoltator a
 
 #: ../../content/applications/general/users/access_rights.rst:98
 msgid "To create a new group from the :guilabel:`Groups` page, click :guilabel:`Create`. Then, from the blank group form, select an :guilabel:`Application`, and complete the group form (detailed below)."
-msgstr "Pentru a crea un grup nou din pagina :guilabel:`Grupuri`, faceți clic pe :guilabel:`Creați`. Apoi, din formularul de grup gol, selectați o :guilabel:`Aplicație` și completați formularul de grup (detaliat mai jos)."
+msgstr "Pentru a crea un grup nou din pagina :guilabel:`Grupuri`, faceți clic pe :guilabel:`Creează`. Apoi, din formularul de grup gol, selectați o :guilabel:`Aplicație` și completați formularul de grup (detaliat mai jos)."
 
 #: ../../content/applications/general/users/access_rights.rst:101
 msgid "To modify existing groups, click on an existing group from the list displayed on the :guilabel:`Groups` page, and edit the contents of the form."
@@ -8747,7 +8747,7 @@ msgstr "Formularul grupului conține mai multe file pentru gestionarea tuturor e
 
 #: ../../content/applications/general/users/access_rights.rst:122
 msgid ":guilabel:`Users` tab: lists the current users in the group. Users listed in black have administrative rights. Users without administrative access appear in blue. Click :guilabel:`Add a line` to add users to this group."
-msgstr ":guilabel:Fila „:guilabel:`Utilizatori`”: listează utilizatorii actuali din grup. Utilizatorii enumerați cu negru au drepturi administrative. Utilizatorii fără acces administrativ apar în albastru. Faceți clic pe :guilabel:`Adăugați o linie` pentru a adăuga utilizatori la acest grup."
+msgstr ":guilabel:Fila „:guilabel:`Utilizatori`”: listează utilizatorii actuali din grup. Utilizatorii enumerați cu negru au drepturi administrative. Utilizatorii fără acces administrativ apar în albastru. Faceți clic pe :guilabel:`Adaugă o linie` pentru a adăuga utilizatori la acest grup."
 
 #: ../../content/applications/general/users/access_rights.rst:125
 msgid ":guilabel:`Inherited` tab: Inherited means that users added to this group are automatically added to the groups listed on this tab. Click :guilabel:`Add a line` to add inherited groups."
@@ -8763,7 +8763,7 @@ msgstr "Fila :guilabel:`Meniuri`: definește la ce modele poate avea acces grupu
 
 #: ../../content/applications/general/users/access_rights.rst:135
 msgid ":guilabel:`Views` tab: lists which views in Odoo the group has access to. Click :guilabel:`Add a line` to add a view to the group."
-msgstr "Fila :guilabel:`Vizualizări`: listează vizualizările din Odoo la care grupul are acces. Faceți clic pe :guilabel:`Adăugați o linie` pentru a adăuga o vizualizare la grup."
+msgstr "Fila :guilabel:`Vizualizări`: listează vizualizările din Odoo la care grupul are acces. Faceți clic pe :guilabel:`Adaugă o linie` pentru a adăuga o vizualizare la grup."
 
 #: ../../content/applications/general/users/access_rights.rst:137
 msgid ":guilabel:`Access Rights` tab: lists the first level of rights (models) that this group has. The :guilabel:`Name` column represents the name for the current group's access to the model selected in the :guilabel:`Model` column."
@@ -8803,7 +8803,7 @@ msgstr "Pentru a găsi denumirea tehnică a modelului din vizualizarea curentă,
 
 #: ../../content/applications/general/users/access_rights.rst:169
 msgid ":guilabel:`Record Rules`: lists the second layer of editing and visibility rights. :guilabel:`Record Rules` overwrite, or refine, the group's access rights. Click :guilabel:`Add a line` to add a record rule to this group. For each rule, choose values for the following options:"
-msgstr ":guilabel:`Reguli de înregistrare`: listează al doilea strat de drepturi de editare și vizibilitate. :guilabel:`Regulile de înregistrare` suprascrie sau rafinează drepturile de acces ale grupului. Faceți clic pe :guilabel:`Adăugați o linie` pentru a adăuga o regulă de înregistrare la acest grup. Pentru fiecare regulă, alegeți valori pentru următoarele opțiuni:"
+msgstr ":guilabel:`Reguli de înregistrare`: listează al doilea strat de drepturi de editare și vizibilitate. :guilabel:`Regulile de înregistrare` suprascrie sau rafinează drepturile de acces ale grupului. Faceți clic pe :guilabel:`Adaugă o linie` pentru a adăuga o regulă de înregistrare la acest grup. Pentru fiecare regulă, alegeți valori pentru următoarele opțiuni:"
 
 #: ../../content/applications/general/users/access_rights.rst:173
 msgid ":guilabel:`Apply for Read`."
@@ -8847,7 +8847,7 @@ msgstr "Modul *Superuser* permite utilizatorului să ocolească regulile de înr
 
 #: ../../content/applications/general/users/access_rights.rst:199
 msgid "Finally, towards the bottom of the menu, click :guilabel:`Become Superuser`."
-msgstr "În cele din urmă, în partea de jos a meniului, faceți clic pe :guilabel:`Deveniți super-utilizator`."
+msgstr "În cele din urmă, în partea de jos a meniului, faceți clic pe :guilabel:`Devino Superuser`."
 
 #: ../../content/applications/general/users/access_rights.rst:202
 msgid "Only users with *Settings* access for the *Administration* section of the *Access Rights* (in their user profile) are allowed to log in to *Superuser mode*."
@@ -8867,7 +8867,7 @@ msgstr "În acest caz, contactați administratorul de sistem sau furnizorul de g
 
 #: ../../content/applications/general/users/access_rights.rst:216
 msgid "To leave *Superuser mode*, log out of the account, by navigating to the upper-right corner, and clicking on the :guilabel:`OdooBot` username. Then, select the :guilabel:`Log out` option."
-msgstr "Pentru a părăsi *modul Super-utilizator*, deconectați-vă din cont, navigând în colțul din dreapta sus și făcând clic pe numele de utilizator :guilabel:`OdooBot`. Apoi, selectați opțiunea :guilabel:`Deconectați`."
+msgstr "Pentru a părăsi *modul Super-utilizator*, deconectați-vă din cont, navigând în colțul din dreapta sus și făcând clic pe numele de utilizator :guilabel:`OdooBot`. Apoi, selectați opțiunea :guilabel:`Deconectare`."
 
 #: ../../content/applications/general/users/access_rights.rst:220
 msgid "An alternative way to activate *Superuser mode* is to login as a superuser. To do that, navigate to the login screen, and enter the appropriate :guilabel:`Email` and :guilabel:`Password`."
@@ -9241,7 +9241,7 @@ msgstr "Un model are o singură regulă pentru toți. A doua este refuzată cu m
 
 #: ../../content/applications/general/users/access_roles/audit_log.rst:109
 msgid "**Archive** a rule (:icon:`fa-cog` :guilabel:`Actions` menu --> :guilabel:`Archive`) to stop logging the model for everyone for a while. Unarchive it to start again."
-msgstr "**Arhivați** o regulă (meniul :icon:`fa-cog` :guilabel:`Acțiuni` --> :guilabel:`Arhivează`) pentru a înceta pentru un timp înregistrarea modelului pentru toți. Dezarhivați-o pentru a relua."
+msgstr "**Arhivați** o regulă (meniul :icon:`fa-cog` :guilabel:`Acțiuni` --> :guilabel:`Arhivare`) pentru a înceta pentru un timp înregistrarea modelului pentru toți. Dezarhivați-o pentru a relua."
 
 #: ../../content/applications/general/users/access_roles/audit_log.rst:111
 msgid "**Delete** a rule to stop logging the model for everyone for good."
@@ -10167,7 +10167,7 @@ msgstr ":guilabel:`Fără import`: importul dispare din liste, iar un import est
 
 #: ../../content/applications/general/users/access_roles/models_and_records.rst:117
 msgid ":guilabel:`No Duplicate`: :guilabel:`Duplicate` leaves the forms and lists, and duplicating is refused."
-msgstr ":guilabel:`Fără duplicare`: :guilabel:`Duplică` dispare din formulare și liste, iar duplicarea este refuzată."
+msgstr ":guilabel:`Fără duplicare`: :guilabel:`Duplicare` dispare din formulare și liste, iar duplicarea este refuzată."
 
 #: ../../content/applications/general/users/access_roles/models_and_records.rst:119
 msgid ":guilabel:`No Archive`: the field that archives the records becomes read-only, so archiving and restoring are refused. On a model that cannot be archived, the line warns: *This model has no active field: the archive switch does nothing.*"
@@ -10755,7 +10755,7 @@ msgstr "Arhivarea, duplicarea și ștergerea unui rol"
 
 #: ../../content/applications/general/users/access_roles/roles_and_users.rst:185
 msgid "**Archive** a role that is no longer used (:icon:`fa-cog` :guilabel:`Actions` menu --> :guilabel:`Archive`). Its members lose its restrictions and the groups it gave them; a member for whom it was the only active role keeps the groups they have. Its child roles still inherit from it. A role on the list of a restricted record keeps that record restricted while it is archived, and is shown there with *(archived)*."
-msgstr "**Arhivați** un rol care nu mai este folosit (meniul :icon:`fa-cog` :guilabel:`Acțiuni` --> :guilabel:`Arhivează`). Membrii săi pierd restricțiile lui și grupurile pe care li le-a dat; un membru pentru care a fost singurul rol activ păstrează grupurile pe care le are. Rolurile sale copil îl moștenesc în continuare. Un rol de pe lista unei înregistrări restricționate păstrează acea înregistrare restricționată cât timp este arhivat și este afișat acolo cu *(arhivat)*."
+msgstr "**Arhivați** un rol care nu mai este folosit (meniul :icon:`fa-cog` :guilabel:`Acțiuni` --> :guilabel:`Arhivare`). Membrii săi pierd restricțiile lui și grupurile pe care li le-a dat; un membru pentru care a fost singurul rol activ păstrează grupurile pe care le are. Rolurile sale copil îl moștenesc în continuare. Un rol de pe lista unei înregistrări restricționate păstrează acea înregistrare restricționată cât timp este arhivat și este afișat acolo cu *(arhivat)*."
 
 #: ../../content/applications/general/users/access_roles/roles_and_users.rst:190
 msgid "**Duplicate** a role to start a similar one: the copy gets all the lines, but no member, and is not a default role."
@@ -11009,7 +11009,7 @@ msgstr "Mai întâi activați :ref:`developer mode <developer-mode>`, apoi acces
 
 #: ../../content/applications/general/users/azure.rst:30
 msgid "Click :guilabel:`Create` and on the new/blank form that appears, add the following system parameter `auth_oauth.authorization_header` to the :guilabel:`Key` field, and set the :guilabel:`Value` to `1`. Then click :guilabel:`Save` to finish."
-msgstr "Faceți clic pe :guilabel:`Creează` și pe formularul nou/gol care apare, adăugați următorul parametru de sistem `auth_oauth.authorization_header` la câmpul :guilabel:`Cheie` și setați :guilabel:`Valoare` la `1` . Apoi faceți clic pe :guilabel:`Salvați` pentru a finaliza."
+msgstr "Faceți clic pe :guilabel:`Creează` și pe formularul nou/gol care apare, adăugați următorul parametru de sistem `auth_oauth.authorization_header` la câmpul :guilabel:`Cheie` și setați :guilabel:`Valoare` la `1` . Apoi faceți clic pe :guilabel:`Salvează` pentru a finaliza."
 
 #: ../../content/applications/general/users/azure.rst:35
 msgid "Microsoft Azure dashboard"
@@ -11086,7 +11086,7 @@ msgstr "Configurare Odoo"
 
 #: ../../content/applications/general/users/azure.rst:114
 msgid "Finally, the last step in the Microsoft Azure OAuth configuration is to configure some settings in Odoo. Navigate to :menuselection:`Settings --> Integrations --> OAuth Authentication` and check the box to activate the OAuth login feature. Click :guilabel:`Save` to ensure the progress is saved. Then, sign in to the database once the login screen loads."
-msgstr "În cele din urmă, ultimul pas în configurația Microsoft Azure OAuth este configurarea unor setări în Odoo. Navigați la :menuselection:`Setări --> Integrări --> Autentificare OAuth` și bifați caseta pentru a activa funcția de conectare OAuth. Faceți clic pe :guilabel:`Salvați` pentru a vă asigura că progresul este salvat. Apoi, conectați-vă la baza de date după ce se încarcă ecranul de conectare."
+msgstr "În cele din urmă, ultimul pas în configurația Microsoft Azure OAuth este configurarea unor setări în Odoo. Navigați la :menuselection:`Setări --> Integrări --> Autentificare OAuth` și bifați caseta pentru a activa funcția de conectare OAuth. Faceți clic pe :guilabel:`Salvează` pentru a vă asigura că progresul este salvat. Apoi, conectați-vă la baza de date după ce se încarcă ecranul de conectare."
 
 #: ../../content/applications/general/users/azure.rst:119
 msgid "Once again, navigate to :menuselection:`Settings --> Integrations --> OAuth Authentication` and click on :guilabel:`OAuth Providers`. Now, select :guilabel:`New` in the upper-left corner and name the provider `Azure`."
@@ -11106,7 +11106,7 @@ msgstr "În câmpul :guilabel:`Domeniu`, inserați următoarea valoare: `openid 
 
 #: ../../content/applications/general/users/azure.rst:134
 msgid "Check the box next to the :guilabel:`Allowed` field to enable the OAuth provider. Finally, add `Microsoft Azure` to the :guilabel:`Login button label` field. This text will appear next to the Windows logo on the login page."
-msgstr "Bifați caseta de lângă câmpul :guilabel:`Permis` pentru a activa furnizorul OAuth. În cele din urmă, adăugați `Microsoft Azure` la câmpul :guilabel:`Eticheta butonului de conectare`. Acest text va apărea lângă sigla Windows pe pagina de conectare."
+msgstr "Bifați caseta de lângă câmpul :guilabel:`Permis` pentru a activa furnizorul OAuth. În cele din urmă, adăugați `Microsoft Azure` la câmpul :guilabel:`Etichetă buton autentificare`. Acest text va apărea lângă sigla Windows pe pagina de conectare."
 
 #: ../../content/applications/general/users/azure.rst:145
 msgid ":guilabel:`Save` the changes to complete the OAuth authentication setup in Odoo."
@@ -11390,7 +11390,7 @@ msgstr "Activare Odoo"
 
 #: ../../content/applications/general/users/google.rst:138
 msgid "Go to :menuselection:`Odoo General Settings --> Integrations` and activate :guilabel:`OAuth Authentication`."
-msgstr "Accesați :menuselection:`Setări generale Odoo --> Integrații` și activați :guilabel:`Autentificare OAuth`."
+msgstr "Accesați :menuselection:`Setări generale Odoo --> Integrări` și activați :guilabel:`Autentificare OAuth`."
 
 #: ../../content/applications/general/users/google.rst:142
 msgid "Odoo may prompt the user to log-in again after this step."
@@ -11398,11 +11398,11 @@ msgstr "Odoo poate solicita utilizatorului să se conecteze din nou după acest 
 
 #: ../../content/applications/general/users/google.rst:144
 msgid "Go back to :menuselection:`General Settings --> Integrations --> OAuth Authentication`, activate the selection and :guilabel:`Save`. Next, return to :menuselection:`General Settings --> Integrations --> Google Authentication` and activate the selection. Then fill out the :guilabel:`Client ID` with the key from the Google API Dashboard, and :guilabel:`Save`."
-msgstr "Reveniți la :menuselection:`Setări generale --> Integrari --> Autentificare OAuth`, activați selecția și :guilabel:`Salvează`. Apoi, reveniți la :menuselection:`Setări generale --> Integrari --> Autentificare Google` și activați selecția. Apoi completați :guilabel:`ID client` cu cheia din Google API Dashboard și :guilabel:`Salvează`."
+msgstr "Reveniți la :menuselection:`Setări generale --> Integrări --> Autentificare OAuth`, activați selecția și :guilabel:`Salvează`. Apoi, reveniți la :menuselection:`Setări generale --> Integrări --> Autentificare Google` și activați selecția. Apoi completați :guilabel:`ID client` cu cheia din Google API Dashboard și :guilabel:`Salvează`."
 
 #: ../../content/applications/general/users/google.rst:157
 msgid "Google OAuth2 configuration can also be accessed by clicking on :guilabel:`OAuth Providers` under the :guilabel:`OAuth Authentication` heading in :menuselection:`Integrations`."
-msgstr "Configurația Google OAuth2 poate fi accesată și făcând clic pe :guilabel:`Furnizori OAuth` sub titlul :guilabel:`Autentificare OAuth` din :menuselection:`Integrații`."
+msgstr "Configurația Google OAuth2 poate fi accesată și făcând clic pe :guilabel:`Furnizori OAuth` sub titlul :guilabel:`Autentificare OAuth` din :menuselection:`Integrări`."
 
 #: ../../content/applications/general/users/google.rst:163
 msgid "Log in to Odoo with Google"
@@ -11410,11 +11410,11 @@ msgstr "Autentificați-vă în Odoo cu Google"
 
 #: ../../content/applications/general/users/google.rst:165
 msgid "To link the Google account to the Odoo profile, click on :guilabel:`Log in with Google` when first logging into Odoo."
-msgstr "Pentru a conecta contul Google la profilul Odoo, faceți clic pe :guilabel:`Conectați-vă cu Google` când vă conectați pentru prima dată la Odoo."
+msgstr "Pentru a conecta contul Google la profilul Odoo, faceți clic pe :guilabel:`Autentificare cu Google` când vă conectați pentru prima dată la Odoo."
 
 #: ../../content/applications/general/users/google.rst:176
 msgid "Existing users must :ref:`reset their password <users/reset-password>` to access the :menuselection:`Reset Password` page, while new users can directly click on :guilabel:`Log in with Google`, instead of choosing a new password."
-msgstr "Utilizatorii existenți trebuie să :ref:`resetați parola <users/reset-password>` pentru a accesa pagina :menuselection:`Resetați parola`, în timp ce utilizatorii noi pot face clic direct pe :guilabel:`Autentificare cu Google`, în loc să aleagă o nouă parolă."
+msgstr "Utilizatorii existenți trebuie să :ref:`resetați parola <users/reset-password>` pentru a accesa pagina :menuselection:`Resetează parola`, în timp ce utilizatorii noi pot face clic direct pe :guilabel:`Autentificare cu Google`, în loc să aleagă o nouă parolă."
 
 #: ../../content/applications/general/users/google.rst:181
 msgid "`Google Cloud Platform Console Help - Setting up OAuth 2.0 <https://support.google.com/cloud/answer/6158849>`_"
@@ -11511,7 +11511,7 @@ msgstr "Activați :guilabel:`Folosește TLS` pentru a solicita criptare TLS/SSL 
 
 #: ../../content/applications/general/users/ldap.rst:17
 msgid "In the :guilabel:`Login Information` section, enter the ID and password of the account used to query the server in the :guilabel:`LDAP binddn` and :guilabel:`LDAP password` fields, respectively. If the fields are left empty, the server will perform the query anonymously."
-msgstr "În secțiunea :guilabel:`Informații de autentificare`, introduceți ID-ul și parola contului utilizat pentru interogarea serverului în câmpurile :guilabel:`LDAP binddn`, respectiv :guilabel:`Parolă LDAP`. Dacă aceste câmpuri sunt lăsate goale, serverul va efectua interogarea în mod anonim."
+msgstr "În secțiunea :guilabel:`Informații autentificare`, introduceți ID-ul și parola contului utilizat pentru interogarea serverului în câmpurile :guilabel:`LDAP binddn`, respectiv :guilabel:`Parolă LDAP`. Dacă aceste câmpuri sunt lăsate goale, serverul va efectua interogarea în mod anonim."
 
 #: ../../content/applications/general/users/ldap.rst:20
 msgid "In the :guilabel:`Process Parameter` section, enter:"
@@ -11547,7 +11547,7 @@ msgstr ":ref:`Activați modul dezvoltator. <developer-mode>`"
 
 #: ../../content/applications/general/users/ldap.rst:47
 msgid "Go to :menuselection:`Settings --> Technical --> System Parameters` and click :guilabel:`New`."
-msgstr "Accesați :menuselection:`Setări --> Tehnic --> Parametri de sistem` și faceți clic pe :guilabel:`Nou`."
+msgstr "Accesați :menuselection:`Setări --> Tehnic --> Parametri sistem` și faceți clic pe :guilabel:`Nou`."
 
 #: ../../content/applications/general/users/ldap.rst:49
 msgid "Fill in the fields:"
@@ -11675,7 +11675,7 @@ msgstr ":doc:`Consultați documentația despre setarea drepturilor de acces </ap
 
 #: ../../content/applications/general/users/portal.rst:104
 msgid "First, navigate to :menuselection:`Settings app --> Users`. Then, under :guilabel:`Filters`, select :guilabel:`Portal Users`, or select :guilabel:`Add Custom Filter` and set the following configuration :guilabel:`Groups` > :guilabel:`contains` > `portal`. After making this selection, search for (and open) the portal user that needs to be edited."
-msgstr "Mai întâi, navigați la :menuselection:`Settings app --> Utilizatori`. Apoi, sub :guilabel:`Filtre`, selectați :guilabel:`Utilizatori de portal`, sau selectați :guilabel:`Adăugați filtru personalizat` și setați următoarea configurație :guilabel:`Grupuri` > :guilabel:`conține` > `portal`. După ce ați făcut această selecție, căutați (și deschideți) utilizatorul portalului care trebuie editat."
+msgstr "Mai întâi, navigați la :menuselection:`Settings app --> Utilizatori`. Apoi, sub :guilabel:`Filtre`, selectați :guilabel:`Utilizatori Portal`, sau selectați :guilabel:`Adaugă filtru personalizat` și setați următoarea configurație :guilabel:`Grupuri` > :guilabel:`conține` > `portal`. După ce ați făcut această selecție, căutați (și deschideți) utilizatorul portalului care trebuie editat."
 
 #: ../../content/applications/general/users/portal.rst:109
 msgid "Next, click into the :guilabel:`Email Address` field, and proceed to make any necessary changes to this field. The :guilabel:`Email Address` field is used to log into the Odoo portal."
@@ -11711,7 +11711,7 @@ msgstr ":ref:`Documentația de acces la portal <portal/main>`."
 
 #: ../../content/applications/general/users/portal.rst:141
 msgid "Next, navigate to the upper-right corner of the portal, and click the :guilabel:`Edit` button, next to the :guilabel:`Details` section. Then, change the pertinent information, and click :guilabel:`Confirm`."
-msgstr "Apoi, navigați în colțul din dreapta sus al portalului și faceți clic pe butonul :guilabel:`Editați`, lângă secțiunea :guilabel:`Detalii`. Apoi, modificați informațiile pertinente și faceți clic pe :guilabel:`Confirmă`."
+msgstr "Apoi, navigați în colțul din dreapta sus al portalului și faceți clic pe butonul :guilabel:`Editează`, lângă secțiunea :guilabel:`Detalii`. Apoi, modificați informațiile pertinente și faceți clic pe :guilabel:`Confirmă`."
 
 #: ../../content/applications/general/users/portal.rst:146
 msgid "Change password"
@@ -11725,7 +11725,7 @@ msgstr "Mai întâi introduceți numele de utilizator și parola (login) în pag
 
 #: ../../content/applications/general/users/portal.rst:151
 msgid "If the customer would like to change their password for portal access, click on the :guilabel:`Edit Security Settings` link, below the :guilabel:`Account Security` section. Then, make the necessary changes, by typing in the current :guilabel:`Password`, :guilabel:`New Password`, and verify the new password. Lastly, click on :guilabel:`Change Password` to complete the password change."
-msgstr "Dacă clientul dorește să-și schimbe parola pentru acces la portal, faceți clic pe linkul :guilabel:`Editați setările de securitate`, sub secțiunea :guilabel:`Securitatea contului`. Apoi, faceți modificările necesare, tastând :guilabel:`Parolă` curentă, :guilabel:`Parolă nouă` și verificați noua parolă. În cele din urmă, faceți clic pe :guilabel:`Schimbați parola` pentru a finaliza schimbarea parolei."
+msgstr "Dacă clientul dorește să-și schimbe parola pentru acces la portal, faceți clic pe linkul :guilabel:`Editați setările de securitate`, sub secțiunea :guilabel:`Securitate cont`. Apoi, faceți modificările necesare, tastând :guilabel:`Parolă` curentă, :guilabel:`Parolă nouă` și verificați noua parolă. În cele din urmă, faceți clic pe :guilabel:`Schimbă parola` pentru a finaliza schimbarea parolei."
 
 #: ../../content/applications/general/users/portal.rst:157
 msgid "If a customer would like to change the login, as documented above, contact the Odoo database point-of-contact. :ref:`See above documentation on changing the portal username <portal/login>`."
@@ -11737,11 +11737,11 @@ msgstr "Adăugați autentificare cu doi factori"
 
 #: ../../content/applications/general/users/portal.rst:166
 msgid "If the customer would like to turn on two-factor authentication (2FA) for portal access, click on the :guilabel:`Edit Security Settings` link, below the :guilabel:`Account Security` section."
-msgstr "Dacă clientul dorește să activeze autentificarea cu doi factori (2FA) pentru accesul la portal, faceți clic pe linkul :guilabel:`Editați setările de securitate`, sub secțiunea :guilabel:`Securitatea contului`."
+msgstr "Dacă clientul dorește să activeze autentificarea cu doi factori (2FA) pentru accesul la portal, faceți clic pe linkul :guilabel:`Editați setările de securitate`, sub secțiunea :guilabel:`Securitate cont`."
 
 #: ../../content/applications/general/users/portal.rst:169
 msgid "Click on :guilabel:`Enable two-factor authentication` to turn on :abbr:`2FA (two-factor authentication)`. Confirm the current portal password in the :guilabel:`Password` field. Then, click on :guilabel:`Confirm Password`. Next, activate :abbr:`2FA (two-factor authentication)` in a :abbr:`2FA (two-factor authentication)` app (Google Authenticator, Authy, etc.), by scanning the :guilabel:`QR code` or entering a :guilabel:`Verification Code`."
-msgstr "Faceți clic pe :guilabel:`Activați autentificarea cu doi factori` pentru a activa :abbr:`2FA (autentificarea cu doi factori)`. Confirmați parola actuală a portalului în câmpul :guilabel:`Parolă`. Apoi, faceți clic pe :guilabel:`Confirmați parola`. Apoi, activați :abbr:`2FA (autentificare cu doi factori)` într-o aplicație :abbr:`2FA (autentificare cu doi factori)` (Google Authenticator, Authy etc.), prin scanarea :guilabel:`codul QR` sau introducerea unui :guilabel:`Cod de verificare`."
+msgstr "Faceți clic pe :guilabel:`Activați autentificarea cu doi factori` pentru a activa :abbr:`2FA (autentificarea cu doi factori)`. Confirmați parola actuală a portalului în câmpul :guilabel:`Parolă`. Apoi, faceți clic pe :guilabel:`Confirmă parola`. Apoi, activați :abbr:`2FA (autentificare cu doi factori)` într-o aplicație :abbr:`2FA (autentificare cu doi factori)` (Google Authenticator, Authy etc.), prin scanarea :guilabel:`codul QR` sau introducerea unui :guilabel:`Cod de verificare`."
 
 #: ../../content/applications/general/users/portal.rst:175
 msgid "Finally, click :guilabel:`Enable two-factor authentication` to complete the setup."

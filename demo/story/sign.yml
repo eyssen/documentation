@@ -1,0 +1,86 @@
+# Sign: templates with fields on a PDF, requests, the page of the signer, workflows, bulk requests and the audit trail.
+base: sign
+app: &app sign.menu_sign_root
+modules: [contacts, sale_management, account, website, sign, eyssen_esign]
+
+steps:
+  - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - find: {key: admin, field: [me_user, partner_id]}
+  - record:
+      key: pdf
+      model: ir.attachment
+      values:
+        name: {en: "Confidentiality agreement.pdf", hu: "Titoktartási megállapodás.pdf", es: "Acuerdo de confidencialidad.pdf", ro: "Acord de confidențialitate.pdf"}
+        datas: &nda
+          pdf:
+            title: &t1 {en: "Confidentiality agreement", hu: "Titoktartási megállapodás", es: "Acuerdo de confidencialidad", ro: "Acord de confidențialitate"}
+            lines:
+              - {en: "The parties treat all business information they receive from each other as confidential.", hu: "A felek az egymástól kapott minden üzleti információt bizalmasan kezelnek.", es: "Las partes tratan como confidencial toda la información que reciben la una de la otra.", ro: "Părțile tratează ca fiind confidențiale toate informațiile primite una de la alta."}
+              - {en: "They use it only for the furniture project they carry out together.", hu: "Csak a közösen végzett bútorprojekthez használják fel.", es: "La usan solo para el proyecto de mobiliario que realizan juntas.", ro: "Le folosesc doar pentru proiectul de mobilier pe care îl realizează împreună."}
+              - {en: "This obligation stays in force for three years after the project ends.", hu: "A kötelezettség a projekt lezárása után három évig érvényes.", es: "Esta obligación sigue vigente tres años después del fin del proyecto.", ro: "Obligația rămâne valabilă trei ani după încheierea proiectului."}
+  - record: {key: role1, model: sign.item.role, values: {name: {en: Client, hu: Megrendelő, es: Cliente, ro: Beneficiar}, color: 1}}
+  - record: {key: role2, model: sign.item.role, values: {name: {en: Supplier, hu: Szállító, es: Proveedor, ro: Furnizor}, color: 3}}
+  - record: {key: nda, model: sign.template, at: -20, values: {name: *t1, attachment_id: "@pdf", sign_item_ids: [
+      &s1 {type_id: "@xml:sign.sign_item_type_signature", role_id: "@role1", page: 1, posX: 0.1, posY: 0.62, width: 0.3, height: 0.06},
+      &d1 {type_id: "@xml:sign.sign_item_type_date", role_id: "@role1", page: 1, posX: 0.1, posY: 0.71, width: 0.2, height: 0.03},
+      &s2 {type_id: "@xml:sign.sign_item_type_signature", role_id: "@role2", page: 1, posX: 0.58, posY: 0.62, width: 0.3, height: 0.06}]}}
+  - shot: {id: productivity-sign-template-editor, height: 1350, record: nda, open: &tpl sign.sign_template_action, do: [{wait: .o_sign_item}], mark: [.o_sign_field_types, "first: .o_sign_item"]}
+  - record: {key: pdf2, model: ir.attachment, values: {name: {en: "Acceptance of delivery.pdf", hu: "Átvételi elismervény.pdf", es: "Recepción de la entrega.pdf", ro: "Proces-verbal de recepție.pdf"}, datas: {pdf: {title: &t2 {en: "Acceptance of delivery", hu: "Átvételi elismervény", es: "Recepción de la entrega", ro: "Proces-verbal de recepție"}, lines: [{en: "The furniture arrived complete and undamaged.", hu: "A bútor hiánytalanul és sérülésmentesen érkezett meg.", es: "Los muebles han llegado completos y sin daños.", ro: "Mobilierul a sosit complet și nedeteriorat."}]}}}}
+  - record: {key: acc, model: sign.template, at: -15, values: {name: *t2, attachment_id: "@pdf2", sign_item_ids: [*s1]}}
+  - write: {key: acc, then: [action_share]}
+  - record: {key: pdf3, model: ir.attachment, values: {name: {en: "Supply contract.pdf", hu: "Szállítási szerződés.pdf", es: "Contrato de suministro.pdf", ro: "Contract de furnizare.pdf"}, datas: {pdf: {title: &t3 {en: "Supply contract", hu: "Szállítási szerződés", es: "Contrato de suministro", ro: "Contract de furnizare"}, lines: [{en: "Delivery takes place within thirty days after both signatures.", hu: "A szállítás a két aláírást követő harminc napon belül történik.", es: "La entrega se realiza en los treinta días siguientes a las dos firmas.", ro: "Livrarea are loc în treizeci de zile de la ambele semnături."}]}}}}
+  - record: {key: con, model: sign.template, at: -12, values: {name: *t3, attachment_id: "@pdf3", sign_item_ids: [*s1, *s2]}}
+
+  # --- Versions --------------------------------------------------------------------------------------
+  - ui: {record: nda, open: *tpl, do: [{click: "button[name=action_new_version]"}, {click: ".modal .btn-primary"}, {wait: "button[name=action_compare_versions]"}]}
+  - find: {key: nda2, model: sign.template, domain: [[previous_version_id, "=", "@nda"]]}
+  - find: {key: d2, model: sign.item, domain: [[template_id, "=", "@nda2"], [type_id, "=", "@xml:sign.sign_item_type_date"]]}
+  - write: {key: d2, values: {posX: 0.1, posY: 0.75, width: 0.25}}
+  - record: {key: n2, model: sign.item, values: {template_id: "@nda2", type_id: "@xml:sign.sign_item_type_name", role_id: "@role2", page: 1, posX: 0.58, posY: 0.71, width: 0.3, height: 0.03}}
+  # The list of the comparison leaves out archived versions.
+  - write: {key: nda, values: {active: true}}
+  - shot: {id: productivity-sign-version-compare, record: nda2, open: *tpl, do: [{click: "button[name=action_compare_versions]"}, {select: [".o_sign_vc_header select", "@nda"]}, {wait: .o_sign_vc_item}, {pause: 1000}], height: 1350}
+
+  # --- Requests --------------------------------------------------------------------------------------
+  - record: {key: r1, model: sign.request, at: -5, values: {template_id: "@nda2", reference: {en: "Confidentiality agreement - Willow Lane Offices", hu: "Titoktartási megállapodás - iroda", es: "Acuerdo de confidencialidad - oficinas", ro: "Acord de confidențialitate - birouri"}, expiry_date: {day: 10}, request_item_ids: [{role_id: "@role1", partner_id: "@office_customer", signer_email: "@office_customer.email"}, {role_id: "@role2", partner_id: "@admin", signer_email: "@admin.email"}]}, then: [action_send]}
+  - find: {key: r1a, model: sign.request.item, domain: [[sign_request_id, "=", "@r1"], [role_id, "=", "@role1"]]}
+  - find: {key: r1b, model: sign.request.item, domain: [[sign_request_id, "=", "@r1"], [role_id, "=", "@role2"]]}
+  - record: {key: lg1, model: sign.log, sudo: true, at: -4, values: {request_id: "@r1", action: signer_opened, partner_id: "@office_customer", ip_address: 192.0.2.24}}
+  - record: {key: lg2, model: sign.log, sudo: true, at: -4, values: {request_id: "@r1", action: signer_completed, partner_id: "@office_customer", ip_address: 192.0.2.24}}
+  - write: {key: r1a, sudo: true, at: -4, values: {state: completed, signed_date: {day: -4, hour: "10:12"}}}
+  - shot: {id: productivity-sign-request-form, record: r1, open: &req sign.action_sign_request, mark: "button[name=action_manage_signers]"}
+  - shot: {id: productivity-sign-audit-log, record: r1, open: *req, do: [{click: "last: .o_notebook .nav-link"}], crop: form}
+  - shot: {id: productivity-sign-portal, path: "/sign/@r1b.access_token", ready: "#pdf-pages canvas", mark: "last: .sign_head .sign_row"}
+  - record: {key: r2, model: sign.request, at: -1, values: {template_id: "@con", reference: *t3, require_2fa: true, tfa_method: email, request_item_ids: [{role_id: "@role1", partner_id: "@school", signer_email: "@school.email"}, {role_id: "@role2", partner_id: "@admin", signer_email: "@admin.email"}]}, then: [action_send]}
+  - find: {key: r2a, model: sign.request.item, domain: [[sign_request_id, "=", "@r2"], [role_id, "=", "@role1"]]}
+  - shot: {id: productivity-sign-otp, path: "/sign/@r2a.access_token", ready: .o_sign_otp_verify_btn, crop: .sign_head}
+  - record: {key: r3, model: sign.request, at: 0, values: {template_id: "@acc", reference: *t2, request_item_ids: [{role_id: "@role1", partner_id: "@admin", signer_email: "@admin.email"}]}, then: [action_send]}
+  - find: {key: r3a, model: sign.request.item, domain: [[sign_request_id, "=", "@r3"]]}
+  - write: {key: r3a, sudo: true, values: {state: completed, signed_date: {day: 0, hour: "9:05"}}}
+  - write: {key: r3, sudo: true, then: [_complete]}
+  - record: {key: r4, model: sign.request, at: -2, values: {template_id: "@acc", reference: *t2, request_item_ids: [{role_id: "@role1", partner_id: "@restaurant", signer_email: "@restaurant.email"}]}, then: [action_send]}
+  - record: {key: r5, model: sign.request, at: -3, values: {template_id: "@acc", reference: *t2, request_item_ids: [{role_id: "@role1", partner_id: "@library", signer_email: "@library.email"}]}, then: [action_send]}
+  - shot: {id: productivity-sign-dashboard, open: sign.action_sign_dashboard, ready: .o_sign_dashboard_card}
+  - shot: {id: productivity-sign-my-signatures, path: /my/signatures}
+  - shot: {id: productivity-sign-share-link, path: "/sign/share/@acc.share_link", crop: main}
+  - shot: {id: productivity-sign-send-wizard, open: sign.action_sign_request_wizard, ready: ".modal %template_id, %template_id", do: [{click: "%template_id input"}, {click: ".o-autocomplete--dropdown-item:has-text('@con.name')"}, {click: "button[name=action_people]"}, {wait: "%signer_ids tr.o_data_row"}, {click: "%signer_ids tr.o_data_row:nth-child(1) td[name=partner_id]"}, {type: ["%signer_ids tr.o_data_row:nth-child(1) td[name=partner_id] input", "@office_customer.name"]}, {click: "first: .o-autocomplete--dropdown-item"}, {click: "%signer_ids tr.o_data_row:nth-child(2) td[name=partner_id]"}, {type: ["%signer_ids tr.o_data_row:nth-child(2) td[name=partner_id] input", "@admin.name"]}, {click: "first: .o-autocomplete--dropdown-item"}], mark: "%signer_ids"}
+
+  # --- Workflow, bulk, webhook, settings ------------------------------------------------------------
+  - record: {key: wf, model: sign.workflow, values: {name: {en: "Contract approval", hu: "Szerződés jóváhagyása", es: "Aprobación de contratos", ro: "Aprobarea contractului"}, template_id: "@con"}}
+  - record: {key: w1, model: sign.workflow.node, values: {workflow_id: "@wf", name: Start, node_type: start, sequence: 1, position_x: 40, position_y: 180}}
+  - record: {key: w2, model: sign.workflow.node, values: {workflow_id: "@wf", name: {en: "Manager approval", hu: "Vezetői jóváhagyás", es: "Aprobación del responsable", ro: "Aprobarea managerului"}, node_type: approve, role_id: "@role2", sequence: 2, position_x: 270, position_y: 180}}
+  - record: {key: w3, model: sign.workflow.node, values: {workflow_id: "@wf", name: {en: "Customer signature", hu: "Ügyfél aláírása", es: "Firma del cliente", ro: "Semnătura clientului"}, node_type: sign, role_id: "@role1", sequence: 3, position_x: 500, position_y: 180}}
+  - record: {key: w4, model: sign.workflow.node, values: {workflow_id: "@wf", name: {en: End, hu: Vége, es: Fin, ro: Final}, node_type: end, sequence: 4, position_x: 730, position_y: 180}}
+  - record: {key: x1, model: sign.workflow.transition, values: {workflow_id: "@wf", source_node_id: "@w1", target_node_id: "@w2"}}
+  - record: {key: x2, model: sign.workflow.transition, values: {workflow_id: "@wf", source_node_id: "@w2", target_node_id: "@w3"}}
+  - record: {key: x3, model: sign.workflow.transition, values: {workflow_id: "@wf", source_node_id: "@w3", target_node_id: "@w4"}}
+  - shot: {id: productivity-sign-workflow-builder, record: wf, open: sign.action_sign_workflow, do: [{click: "button[name=action_open_builder]"}, {wait: .o_wf_node}, {click: ".o_wf_node:has-text('@w2.name') .o_wf_node_header"}]}
+  - record: {key: bulk, model: sign.bulk.send.wizard, values: {template_id: "@acc", partner_ids: ["@school", "@library", "@restaurant"], expiry_date: {day: 14}}}
+  - shot: {id: productivity-sign-bulk-send, record: bulk, crop: .o_form_view}
+  - record: {key: hook, model: sign.webhook, values: {name: {en: "Contract archive", hu: Szerződéstár, es: "Archivo de contratos", ro: "Arhiva de contracte"}, url: "https://archive.example.com/hooks/sign", secret_key: example-secret, event_type_ids: "request_signed,request_refused"}}
+  - record: {key: hl, model: sign.webhook.log, sudo: true, at: 0, values: {webhook_id: "@hook", request_id: "@r3", event: request_signed, payload: "{}", state: delivered, http_status: 200, delivered_at: {day: 0, hour: "9:06"}}}
+  - shot: {id: productivity-sign-webhook, record: hook, open: sign.action_sign_webhook, crop: form}
+  - write: {key: company, values: {sign_terms: {en: "<p>By signing, you agree that your electronic signature is as binding as a handwritten one.</p>", hu: "<p>Az aláírással elfogadja, hogy elektronikus aláírása ugyanúgy kötelezi, mint a kézzel írott.</p>", es: "<p>Al firmar, acepta que su firma electrónica le obliga igual que la manuscrita.</p>", ro: "<p>Prin semnare, acceptați că semnătura electronică vă obligă la fel ca cea olografă.</p>"}}}
+  - shot: {id: productivity-sign-settings, open: base_setup.action_general_configuration, app: base.menu_administration, do: [{click: ".settings_tab .tab[data-key=sign]"}, {wait: "%sign_terms"}], crop: .o_action_manager}
+  - find: {key: rep, model: ir.actions.report, domain: [[id, "=", "@xml:account.account_invoices"]]}
+  - shot: {id: productivity-sign-esign-report, record: rep, open: base.ir_action_report, app: base.menu_administration, mark: "%esign", crop: form}

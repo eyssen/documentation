@@ -1,0 +1,119 @@
+# Attendances and Time Off.
+base: hr
+app: hr_holidays.menu_hr_holidays_root
+modules: [contacts, hr, hr_org_chart, hr_skills, hr_skills_survey, hr_contract, hr_gamification, hr_maintenance, hr_homeworking, hr_employee_extra, hr_attendance, hr_holidays]
+
+steps:
+  - find: {key: company, model: res.company, domain: []}
+  - find: {key: week, model: resource.calendar, domain: []}
+  - write: {key: week, values: {tz: {en: America/Chicago, hu: Europe/Budapest, es: Europe/Madrid, ro: Europe/Bucharest}}}
+  - record: {key: store, model: hr.department, values: {name: {en: Warehouse, hu: Raktár, es: Almacén, ro: Depozit}}}
+  - find: {key: me, model: hr.employee, domain: [[user_id, "!=", false]]}
+  - record: {key: boss, model: hr.employee, values: {name: {en: Robert Hayes, hu: Németh Gábor, es: Carlos Navarro Ruiz, ro: Andrei Dumitru}, department_id: "@store", pin: "1234"}}
+  - write: {key: me, values: {department_id: "@store", parent_id: "@boss", barcode: "0411000000014", pin: "1234"}}
+  - record: {key: e1, model: hr.employee, values: {name: {en: Laura Bennett, hu: Szabó Eszter, es: Marta Serrano Gil, ro: Ioana Stan}, department_id: "@store", parent_id: "@me", pin: "1234"}}
+  - record: {key: e2, model: hr.employee, values: {name: {en: Michael Torres, hu: Kiss Péter, es: Diego Molina Vega, ro: Radu Marin}, department_id: "@store", parent_id: "@me", pin: "1234"}}
+  - record: {key: e3, model: hr.employee, values: {name: {en: Grace Miller, hu: Varga Júlia, es: Elena Castro León, ro: Elena Munteanu}, department_id: "@store", parent_id: "@me", pin: "1234"}}
+
+  # --- Attendances -----------------------------------------------------------------------------------
+  - settings: {attendance_kiosk_mode: barcode_manual, attendance_kiosk_use_pin: true, attendance_overtime_validation: by_manager, attendance_from_systray: true, hr_attendance_display_overtime: true}
+  - shot: {id: hr-attendances-kiosk-settings, open: hr_attendance.action_hr_attendance_settings, app: &att hr_attendance.menu_hr_attendance_root, mark: "%attendance_kiosk_url"}
+  - attendance: {employees: [me, boss, e1, e2, e3], from: -68, to: -1, extra: {me: 7, e2: 11}, absent: {e3: 4, e1: 13}}
+  - shot: {id: hr-attendances-reporting-default, open: &report hr_attendance.hr_attendance_reporting, app: *att, mark: .o_cp_switch_buttons}
+  - shot: {id: hr-attendances-reporting-overtime, open: *report, app: *att, view: pivot, context: {pivot_measures: [overtime_hours], pivot_row_groupby: [employee_id], pivot_column_groupby: ["check_in:month"]}, mark: [".o_pivot_buttons .dropdown-toggle", ".o_pivot td.o_pivot_cell_value"], crop: [.o_control_panel, .o_pivot table], pad: 0}
+  - shot: {id: hr-attendances-reporting-absentee, open: *report, app: *att, view: graph, context: {graph_measure: worked_hours, graph_groupbys: [employee_id], graph_mode: bar, graph_order: DESC}, crop: .o_action_manager}
+  - record: {key: long, model: hr.attendance, values: {employee_id: "@me", check_in: {day: 0, hour: "0:05"}, check_out: {day: 0, hour: "1:00"}}}
+  - find: {key: extra, model: hr.attendance, domain: [[employee_id, "=", "@me"], [overtime_hours, ">", 1]], order: check_in desc}
+  - shot: {id: hr-attendances-management-list, open: &manage hr_attendance.hr_attendance_management_action, app: *att, mark: "th[data-name=overtime_hours], td[name=overtime_hours]"}
+  - shot: {id: hr-attendances-record-detail, record: extra, open: *manage, app: *att, mark: ["%overtime_hours, %validated_overtime_hours", "button[name=action_approve_overtime]"], crop: form}
+  - shot: {id: hr-attendances-systray-check-in, open: hr.open_view_employee_list_my, app: hr.menu_hr_root, do: &clock [{click: ".o_menu_systray button:has(i[aria-label])"}, {wait: .o_att_menu_container}], mark: .o_att_menu_container .btn-success}
+  - record: {key: now, model: hr.attendance, values: {employee_id: "@me", check_in: {day: 0, hour: "8:02"}}}
+  - shot: {id: hr-attendances-systray-checked-in, open: hr.open_view_employee_list_my, app: hr.menu_hr_root, do: *clock, mark: ".o_att_menu_container .att_container .text-info", crop: [.o_att_menu_container, .o_menu_systray]}
+  - paper: {id: hr-attendances-employee-badge, report: hr.hr_employee_print_badge, record: me, pages: [1]}
+  - record: {key: night, model: hr.attendance, values: {employee_id: "@e1", check_in: {day: 0, hour: "0:00"}}}
+  - shot:
+      id: hr-attendances-new-record
+      open: hr_attendance.hr_attendance_action
+      app: *att
+      do: [{click: .o_list_button_add}, {click: "%employee_id input"}, {click: ".o-autocomplete--dropdown-item:nth-child(3)"}, {fill: ["%check_in input", {en: "03/09/2026 08:00:00", hu: "2026-03-09 08:00:00", es: "09/03/2026 08:00:00", ro: "09.03.2026 08:00:00"}]}, {key: Tab}, {fill: ["%check_out input", {en: "03/09/2026 16:00:00", hu: "2026-03-09 16:00:00", es: "09/03/2026 16:00:00", ro: "09.03.2026 16:00:00"}]}, {key: Tab}]
+      mark: "%check_in, %check_out"
+      crop: form
+  - shot: &kiosk {id: hr-attendances-kiosk-scan, path: /hr_attendance/@company.attendance_kiosk_key, guest: true, ready: .o_hr_attendance_kiosk_mode, mark: ".o_hr_kiosk_mode_main img, .o_mobile_barcode"}
+  - shot:
+      <<: *kiosk
+      id: hr-attendances-kiosk-pin
+      do: &choose [{click: ".o_hr_kiosk_mode_bottom button.btn-light"}, {click: {en: ".o_hr_kiosk_manual_selection .col:has-text('Laura Bennett')", hu: ".o_hr_kiosk_manual_selection .col:has-text('Szabó Eszter')", es: ".o_hr_kiosk_manual_selection .col:has-text('Marta Serrano')", ro: ".o_hr_kiosk_manual_selection .col:has-text('Ioana Stan')"}}, {wait: .o_hr_attendance_PINbox_button}]
+      mark: ".o_hr_attendance_kiosk_card_wrapper, .o_hr_kiosk_mode_main .card"
+  - shot:
+      <<: *kiosk
+      id: hr-attendances-kiosk-goodbye
+      do: [{click: ".o_hr_kiosk_mode_bottom button.btn-light"}, {click: {en: ".o_hr_kiosk_manual_selection .col:has-text('Laura Bennett')", hu: ".o_hr_kiosk_manual_selection .col:has-text('Szabó Eszter')", es: ".o_hr_kiosk_manual_selection .col:has-text('Marta Serrano')", ro: ".o_hr_kiosk_manual_selection .col:has-text('Ioana Stan')"}}, {wait: .o_hr_attendance_PINbox_button}, {click: "first: .o_hr_attendance_PINbox_button:text-is('1')"}, {click: "first: .o_hr_attendance_PINbox_button:text-is('2')"}, {click: "first: .o_hr_attendance_PINbox_button:text-is('3')"}, {click: "first: .o_hr_attendance_PINbox_button:text-is('4')"}, {click: "last: .o_hr_attendance_PINbox_button"}, {wait: .o_hr_attendance_kiosk_card_main}]
+      mark: .o_hr_attendance_kiosk_card_bottom
+
+  # --- Time off types and accrual plans --------------------------------------------------------------
+  - find: {key: paid, model: hr.leave.type, domain: [[id, "=", "@xml:hr_holidays.holiday_status_cl"]]}
+  - find: {key: sick, model: hr.leave.type, domain: [[id, "=", "@xml:hr_holidays.holiday_status_sl"]]}
+  - find: {key: comp, model: hr.leave.type, domain: [[id, "=", "@xml:hr_holidays.holiday_status_comp"]]}
+  - write: {key: paid, values: {request_unit: hour}}
+  - write: {key: comp, values: {employee_requests: "yes"}}
+  - record: {key: study, model: hr.leave.type, values: {name: {en: Training Time Off, hu: Tanulmányi szabadság, es: Permiso de formación, ro: Concediu de studii}, requires_allocation: "yes", employee_requests: "yes", leave_validation_type: hr, allows_negative: true, max_allowed_negative: 2, color: 4, icon_id: "@xml:hr_holidays.icon_26", responsible_ids: ["@xml:base.user_admin"]}}
+  - shot: {id: hr-time-off-type-form-top, record: study, open: &types hr_holidays.open_view_holiday_status, mark: "%allows_negative, %max_allowed_negative"}
+  - shot: {id: hr-time-off-type-form-bottom, record: study, open: *types, mark: "%color, %icon_id", crop: [".o_group:has(> .o_inner_group %responsible_ids), .o_inner_group:has(%responsible_ids)", ".o_inner_group:has(%icon_id), %icon_id"], pad: 16}
+  - record: {key: plan, model: hr.leave.accrual.plan, values: {name: {en: Annual leave accrual, hu: Éves szabadság gyűjtése, es: Devengo de vacaciones anuales, ro: Acumulare concediu anual}, accrued_gain_time: end, carryover_date: year_start, level_ids: [{start_count: 12, start_type: month, added_value: 1.75, added_value_type: day, frequency: monthly, first_day: 1, cap_accrued_time: true, maximum_leave: 30, action_with_unused_accruals: all}]}}
+  - shot: {id: hr-time-off-accrual-plan, record: plan, open: &plans hr_holidays.open_view_accrual_plans, mark: "%level_ids"}
+  - shot: {id: hr-time-off-accrual-milestone, record: plan, open: *plans, do: [{click: "first: %level_ids .o_kanban_record:not(.o_kanban_ghost)"}, {wait: ".modal %added_value"}], mark: ".modal %added_value, .modal %frequency", crop: modal}
+
+  # --- Public holidays and mandatory days ------------------------------------------------------------
+  - record: {key: h1, model: resource.calendar.leaves, values: {name: {en: New Year's Day, hu: Újév, es: Año Nuevo, ro: Anul Nou}, date_from: {day: "2026-01-01", hour: "0:00"}, date_to: {day: "2026-01-01", hour: "23:59"}}}
+  - record: {key: h2, model: resource.calendar.leaves, values: {name: {en: Martin Luther King Jr. Day, hu: Nagypéntek, es: Epifanía del Señor, ro: Vinerea Mare}, date_from: {en: {day: "2026-01-19", hour: "0:00"}, hu: {day: "2026-04-03", hour: "0:00"}, es: {day: "2026-01-06", hour: "0:00"}, ro: {day: "2026-04-10", hour: "0:00"}}, date_to: {en: {day: "2026-01-19", hour: "23:59"}, hu: {day: "2026-04-03", hour: "23:59"}, es: {day: "2026-01-06", hour: "23:59"}, ro: {day: "2026-04-10", hour: "23:59"}}}}
+  - record: {key: h3, model: resource.calendar.leaves, values: {name: {en: Memorial Day, hu: A munka ünnepe, es: Fiesta del Trabajo, ro: Ziua Muncii}, date_from: {en: {day: "2026-05-25", hour: "0:00"}, hu: {day: "2026-05-01", hour: "0:00"}, es: {day: "2026-05-01", hour: "0:00"}, ro: {day: "2026-05-01", hour: "0:00"}}, date_to: {en: {day: "2026-05-25", hour: "23:59"}, hu: {day: "2026-05-01", hour: "23:59"}, es: {day: "2026-05-01", hour: "23:59"}, ro: {day: "2026-05-01", hour: "23:59"}}}}
+  - record: {key: h4, model: resource.calendar.leaves, values: {name: {en: Independence Day, hu: Államalapítás ünnepe, es: Fiesta Nacional de España, ro: Ziua Copilului}, date_from: {en: {day: "2026-07-03", hour: "0:00"}, hu: {day: "2026-08-20", hour: "0:00"}, es: {day: "2026-10-12", hour: "0:00"}, ro: {day: "2026-06-01", hour: "0:00"}}, date_to: {en: {day: "2026-07-03", hour: "23:59"}, hu: {day: "2026-08-20", hour: "23:59"}, es: {day: "2026-10-12", hour: "23:59"}, ro: {day: "2026-06-01", hour: "23:59"}}}}
+  - record: {key: h5, model: resource.calendar.leaves, values: {name: {en: Christmas Day, hu: Karácsony, es: Navidad, ro: Crăciunul}, date_from: {day: "2026-12-25", hour: "0:00"}, date_to: {day: "2026-12-25", hour: "23:59"}}}
+  - shot: {id: hr-time-off-public-holidays, open: hr_holidays.open_view_public_holiday, mark: "th[data-name=date_from], th[data-name=date_to], td[name=date_from], td[name=date_to]"}
+  - record: {key: m1, model: hr.leave.mandatory.day, values: {name: {en: Year-end stock count, hu: Év végi leltár, es: Inventario de fin de año, ro: Inventar de sfârșit de an}, start_date: "2026-12-29", end_date: "2026-12-30", department_ids: ["@store"], color: 1}}
+  - record: {key: m2, model: hr.leave.mandatory.day, values: {name: {en: Stock count preparation, hu: Leltár előkészítése, es: Preparación del inventario, ro: Pregătirea inventarului}, start_date: "2026-12-28", end_date: "2026-12-28", department_ids: ["@store"], color: 2}}
+  - record: {key: m3, model: hr.leave.mandatory.day, values: {name: {en: Opening day of the season, hu: Szezonnyitó nap, es: Apertura de temporada, ro: Deschiderea sezonului}, start_date: "2026-05-11", end_date: "2026-05-11", color: 4}}
+  - shot: {id: hr-time-off-mandatory-days, open: hr_holidays.hr_leave_mandatory_day_action, mark: "th[data-name=start_date], th[data-name=end_date], td[name=start_date], td[name=end_date]", crop: list}
+
+  # --- Allocations -----------------------------------------------------------------------------------
+  - record: {key: a1, model: hr.leave.allocation, values: &alloc {name: {en: Paid time off 2026, hu: Éves szabadság 2026, es: Vacaciones 2026, ro: Concediu 2026}, holiday_status_id: "@paid", employee_id: "@me", number_of_days: 20, date_from: "2026-01-01", date_to: "2026-12-31"}, then: [action_approve]}
+  - record: {key: a2, model: hr.leave.allocation, values: {<<: *alloc, employee_id: "@e1"}, then: [action_approve]}
+  - record: {key: a3, model: hr.leave.allocation, values: {<<: *alloc, employee_id: "@e2"}, then: [action_approve]}
+  - record: {key: a4, model: hr.leave.allocation, values: {<<: *alloc, employee_id: "@e3", number_of_days: 25}, then: [action_approve]}
+  - record: {key: a5, model: hr.leave.allocation, values: {<<: *alloc, employee_id: "@boss", number_of_days: 25}, then: [action_approve]}
+  - record: {key: a6, model: hr.leave.allocation, values: {name: {en: Forklift training, hu: Targoncavezetői tanfolyam, es: Curso de carretillero, ro: Curs de stivuitorist}, holiday_status_id: "@study", employee_id: "@me", number_of_days: 5, date_from: "2026-01-01", date_to: "2026-12-31"}, then: [action_approve]}
+  - record: {key: a7, model: hr.leave.allocation, values: {name: {en: Year-end stock count, hu: Év végi leltár, es: Inventario de fin de año, ro: Inventar de sfârșit de an}, holiday_status_id: "@comp", employee_id: "@me", number_of_days: 2, date_from: "2026-01-01", date_to: "2026-06-30"}, then: [action_approve]}
+  - record: {key: a8, model: hr.leave.allocation, values: {name: {en: Extra training days, hu: További tanulmányi napok, es: Días extra de formación, ro: Zile suplimentare de studii}, holiday_status_id: "@study", employee_id: "@me", number_of_days: 5, date_from: "2026-03-01", date_to: "2026-12-31", notes: {en: Preparing for the logistics exam in June., hu: Felkészülés a júniusi logisztikai vizsgára., es: Preparación del examen de logística de junio., ro: Pregătire pentru examenul de logistică din iunie.}}}
+  - record: {key: a9, model: hr.leave.allocation, values: {name: {en: Annual paid time off, hu: Éves szabadság, es: Vacaciones anuales, ro: Concediu anual}, holiday_status_id: "@paid", employee_id: "@e2", number_of_days: 10, date_from: "2026-01-01", date_to: "2026-12-31"}}
+  - shot: {id: hr-time-off-new-allocation, record: a9, open: &allocations hr_holidays.hr_leave_allocation_action_approve_department, mark: "%number_of_days_display, %number_of_hours_display"}
+  - record: {key: multi, model: hr.leave.allocation.generate.multi.wizard, values: {name: {en: Bonus day, hu: Jutalomnap, es: Día extra, ro: Zi bonus}, holiday_status_id: "@comp", duration: 1, allocation_mode: employee, employee_ids: ["@e1", "@e2", "@e3"], date_from: "2026-03-10"}}
+  - shot: {id: hr-time-off-allocation-multiple, record: multi, open: hr_holidays.action_hr_leave_allocation_generate_multi_wizard, ready: ".modal %employee_ids", mark: ".modal %employee_ids", crop: modal}
+  - shot: {id: hr-time-off-allocation-request, record: a8, open: hr_holidays.hr_leave_allocation_action_my, mark: "%notes", crop: form}
+  - shot: {id: hr-time-off-manage-allocations, open: *allocations, mark: "th[data-name=state], td[name=state]"}
+
+  # --- Requests --------------------------------------------------------------------------------------
+  - record: {key: r1, model: hr.leave, values: {holiday_status_id: "@paid", employee_id: "@me", request_date_from: "2026-01-26", request_date_to: "2026-01-30", name: {en: Winter break, hu: Téli szünet, es: Descanso de invierno, ro: Vacanță de iarnă}}, then: &both [action_approve, action_validate]}
+  - record: {key: r2, model: hr.leave, values: {holiday_status_id: "@sick", employee_id: "@me", request_date_from: "2026-02-16", request_date_to: "2026-02-18", name: &flu {en: Flu, hu: Influenza, es: Gripe, ro: Gripă}}, then: [action_approve]}
+  - record: {key: r3, model: hr.leave, values: {holiday_status_id: "@paid", employee_id: "@me", request_date_from: "2026-04-07", request_date_to: "2026-04-08", name: {en: Family visit, hu: Családlátogatás, es: Visita familiar, ro: Vizită în familie}}}
+  - record: {key: r4, model: hr.leave, values: {holiday_status_id: "@study", employee_id: "@me", request_date_from: "2026-03-19", request_date_to: "2026-03-20", name: {en: Forklift training, hu: Targoncavezetői tanfolyam, es: Curso de carretillero, ro: Curs de stivuitorist}}, then: [action_approve]}
+  - record: {key: r5, model: hr.leave, values: {holiday_status_id: "@paid", employee_id: "@e1", request_date_from: "2026-03-16", request_date_to: "2026-03-18", name: {en: Short trip, hu: Rövid utazás, es: Viaje corto, ro: Excursie scurtă}}, then: *both}
+  - record: {key: r6, model: hr.leave, values: {holiday_status_id: "@sick", employee_id: "@e2", request_date_from: "2026-03-09", request_date_to: "2026-03-10", name: *flu}, then: [action_approve]}
+  - record: {key: r7, model: hr.leave, values: {holiday_status_id: "@paid", employee_id: "@e3", request_date_from: "2026-03-23", request_date_to: "2026-03-27", name: {en: Moving house, hu: Költözés, es: Mudanza, ro: Mutare}}}
+  - record: {key: r8, model: hr.leave, values: {holiday_status_id: "@paid", employee_id: "@boss", request_date_from: "2026-03-30", request_date_to: "2026-04-01", name: {en: Spring break, hu: Tavaszi szünet, es: Descanso de primavera, ro: Vacanță de primăvară}}}
+  - record: {key: r9, model: hr.leave, values: {holiday_status_id: "@sick", employee_id: "@me", request_date_from: "2026-04-20", request_date_to: "2026-04-22", name: *flu}}
+  - record: {key: note, model: ir.attachment, values: {name: {en: doctors-note.pdf, hu: orvosi-igazolas.pdf, es: justificante-medico.pdf, ro: adeverinta-medicala.pdf}, res_model: hr.leave, res_id: "@r9", raw: {pdf: {title: {en: Doctor's note, hu: Orvosi igazolás, es: Justificante médico, ro: Adeverință medicală}}}}}
+  - write: {key: r9, values: {supported_attachment_ids: ["@note"]}}
+  - shot: {id: hr-time-off-request-form, record: r9, open: &mine hr_holidays.hr_leave_action_my, mark: ["%holiday_status_id", "%request_date_from"]}
+  - record: {key: r10, model: hr.leave, values: {holiday_status_id: "@paid", employee_id: "@me", request_date_from: "2026-04-23", request_date_to: "2026-04-23", request_unit_hours: true, request_hour_from: 14, request_hour_to: 17, name: {en: School event, hu: Iskolai rendezvény, es: Acto escolar, ro: Eveniment școlar}}}
+  - shot: {id: hr-time-off-request-hours, record: r10, open: *mine, mark: "%request_unit_hours, %request_hour_from, %request_hour_to", crop: form}
+  - shot: {id: hr-time-off-my-requests, open: *mine, mark: "th[data-name=state], td[name=state]", crop: list}
+  - shot: {id: hr-time-off-my-allocations, open: hr_holidays.hr_leave_allocation_action_my, mark: "th[data-name=duration_display], td[name=duration_display]", crop: list}
+  - shot: {id: hr-time-off-manage-requests, open: hr_holidays.hr_leave_action_action_approve_department, mark: ["th[data-name=state], td[name=state]", "td.o_list_button"]}
+  - shot: {id: hr-time-off-dashboard, open: &dashboard hr_holidays.hr_leave_action_new_request, mark: .o_timeoff_dashboard, crop: .o_action_manager}
+  - shot: {id: hr-time-off-balance-details, open: *dashboard, do: [{click: "first: .o_timeoff_card .o_timeoff_info"}, {wait: ".o_popover li"}], mark: ".o_popover li:last-child"}
+  - shot: {id: hr-time-off-overview, open: hr_holidays.action_hr_holidays_dashboard, mark: "first: .o_event.o_event_hatched, .o_event_hatched"}
+
+  # --- Reports ---------------------------------------------------------------------------------------
+  - shot: {id: hr-time-off-report-by-employee, open: hr_holidays.action_hr_available_holidays_report, view: list, mark: "th[data-name=number_of_days], td[name=number_of_days], .o_group_header .o_list_number"}
+  - shot: {id: hr-time-off-report-by-type, open: hr_holidays.action_hr_leave_report, view: graph, crop: .o_action_manager}
+  - shot: {id: hr-time-off-report-balance, open: hr_holidays.action_hr_holidays_by_employee_and_type_report, width: 2200, mark: "last: .o_pivot thead th", crop: .o_action_manager}

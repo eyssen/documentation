@@ -8,6 +8,7 @@ UI step and picture happens in the order in which it is written there. See demo/
 """
 import argparse
 import base64
+import ast
 import datetime
 import glob
 import html
@@ -22,6 +23,7 @@ import sys
 import tempfile
 import traceback
 import uuid
+import unicodedata
 import zoneinfo
 from pathlib import Path
 
@@ -180,7 +182,10 @@ class Story:
             return self.env.ref(val[5:]).id
         if isinstance(val, str) and val.startswith('@'):
             key, _, name = val[1:].partition('.')
-            return self.env[self.models[key]].browse(self.ids[key])[name] if name else self.ids[key]
+            if not name:
+                return self.ids[key]
+            value = self.env[self.models[key]].browse(self.ids[key])[name]
+            return value.id if isinstance(value, odoo.models.BaseModel) and len(value) < 2 else value
         if isinstance(val, dict) and set(val) == set(LANGS):
             return self.value(val[self.lang])
         if isinstance(val, dict) and set(val) == {'day'}:
@@ -365,12 +370,70 @@ class Story:
     def step_settings(self, s):
         self.env['res.config.settings'].create({k: self.value(v) for k, v in s.items()}).execute()
 
+    def step_delete(self, s):
+        self.env[self.models[s['key']]].browse(self.ids[s['key']]).unlink()
+
+    def step_clicks(self, s):
+        """Clicks on a tracked link, spread over the last days and a few countries."""
+        countries = [self.env.ref(f'base.{code}').id for code in ('us', 'es', 'hu', 'ro', 'at', 'mx')]
+        for i in range(s['count']):
+            click = self.env['link.tracker.click'].create({'link_id': self.ids[s['link']], 'ip': f'192.0.2.{i % 250 + 1}',
+                                                           'country_id': countries[i * i % 7 % len(countries)]})
+            moment = self.at(-(i * i * 3 % s['days']))
+            self.env.cr.execute('UPDATE link_tracker_click SET create_date = %s WHERE id = %s', (moment, click.id))
+        self.env.invalidate_all()
+
+    def step_outbox(self, s):
+        """Events for Google and Meta as the queue shows them; nothing is sent. Rows: provider, event, state, attempts, day."""
+        for i, (provider, name, state, attempts, day) in enumerate(s['rows'], 1):
+            moment = self.at(day)
+            row = self.env['website.tracking.outbox'].create({
+                'provider': provider, 'event_name': name, 'event_id': f'evt-{i:04}', 'state': state, 'attempts': attempts, 'payload': '{}',
+                'website_id': self.env['website'].search([], limit=1).id, **({'sent_date': moment} if state == 'sent' else {})})
+            self.env.cr.execute('UPDATE website_tracking_outbox SET create_date = %s WHERE id = %s', (moment, row.id))
+        self.env.invalidate_all()
+
+    def step_ship(self, s):
+        """Put a delivery method with its price on an order, as the pop-up of the order does."""
+        self.env.invalidate_all()
+        order = self.env['sale.order'].browse(self.ids[s['order']])
+        carrier = self.env['delivery.carrier'].browse(self.ids[s['carrier']])
+        price = carrier.fixed_price if carrier.delivery_type not in ('fixed', 'base_on_rule') else carrier.rate_shipment(order)['price']
+        order.set_delivery_line(carrier, price)
+
+    def step_done(self, s):
+        """A finished delivery of a carrier with a connection: written down as sent, the carrier is never called."""
+        moment = self.at(s.get('at'))
+        self.env.invalidate_all()
+        picking = self.env['stock.picking'].browse(self.ids[s['record']])
+        carrier, picking.carrier_id = picking.carrier_id, False
+        picking.with_context(skip_backorder=True).button_validate()
+        picking.write({'carrier_id': carrier.id, 'carrier_tracking_ref': s['tracking'], 'date_done': moment})
+
+    def step_checker(self, s):
+        """The note that the cash-on-delivery check leaves at a customer; the service itself is not asked."""
+        partner = self.env['res.partner'].browse(self.ids[s['partner']])
+        self.env['utanvetellenor.api']._log_to_partner(partner, self.env.company, 200, {
+            'raw': {'result': {'good': 1, 'bad': 4, 'reputation': -0.6}}, 'blocked': True, 'reason': 'reputation'})
+
+    def step_language(self, s):
+        """A second language, for the program and the website: {en: es_ES, hu: en_US, ...}."""
+        code = self.value(s)
+        lang = self.env['res.lang'].with_context(active_test=False).search([('code', '=', code)])
+        self.env['base.language.install'].create({'lang_ids': [(6, 0, lang.ids)]}).lang_install()
+        self.keep('second_lang', lang)
+        if 'website' in self.env:
+            self.env['website'].search([]).write({'language_ids': [(4, lang.id)]})
+
     def step_record(self, s):
         self.at(s.get('at'))
         def plain(value):
             return [plain(v) for v in value] if isinstance(value, list) else self.value(value)
         context = {k: plain(v) for k, v in s.get('context', {}).items()}
-        record = self.env[s['model']].with_user(self.user).with_context(**context).create({k: self.value(v) for k, v in s['values'].items()})
+        vals = {k: self.value(v) for k, v in s['values'].items()}
+        if s['model'] == 'res.users':
+            vals.setdefault('lang', self.conf['code'])
+        record = self.env[s['model']].with_user(self.user).with_context(**context).create(vals)
         self.keep(s['key'], record)
         for method in s.get('then', []):
             getattr(record, method)()
@@ -393,6 +456,8 @@ class Story:
         else:
             domain = [tuple(self.value(v) for v in term) if isinstance(term, list) else term for term in s['domain']]
             self.keep(s['key'], self.env[s['model']].search(domain, order=s.get('order'), limit=1))
+            if s.get('all'):  # every record that fits, for a write
+                self.ids[s['key']] = self.env[s['model']].search(domain, order=s.get('order')).ids
 
     def step_lead(self, s):
         """A lead or an opportunity. `revenue` is in USD, `won` and `lost` are the day on which it was closed."""
@@ -438,14 +503,111 @@ class Story:
         else:
             record.with_context(mail_notify_force_send=False).message_post(
                 body=markupsafe.Markup(self.value(s['text'])), author_id=author, email_from=s.get('email'),
-                message_type=s.get('kind', 'comment'), subtype_xmlid='mail.mt_comment', notify_author=False)
+                message_type=s.get('kind', 'comment'), subtype_xmlid='mail.mt_note' if s.get('note') else 'mail.mt_comment', notify_author=False)
+
+    def step_chat(self, s):
+        """A live chat conversation: `lines` of [visitor|agent, text], and the visitor's rating at the end."""
+        start = self.at(s.get('at'))
+        if 'hour' in s:
+            hour, minute = map(int, str(s['hour']).split(':'))
+            start = start.replace(hour=hour, minute=minute)
+        now = start
+        visitor, agent = self.value(s['visitor']), self.env['res.partner'].browse(self.ids[s['agent']])
+        guest = self.env['mail.guest'].create({'name': visitor})
+        chat = self.env['discuss.channel'].create({
+            'name': f'{visitor} {agent.name}', 'channel_type': 'livechat', 'livechat_channel_id': self.ids[s['channel']],
+            'livechat_operator_id': agent.id, 'anonymous_name': visitor, 'livechat_active': s.get('open', False),
+            'channel_member_ids': [(0, 0, {'partner_id': agent.id}), (0, 0, {'guest_id': guest.id})]})
+        self.env.cr.flush()
+        messages = self.env['mail.message']
+        for who, text in s['lines']:
+            now += datetime.timedelta(seconds=s.get('pace', 50))
+            message = chat.with_context(mail_create_nosubscribe=True).message_post(
+                body=self.value(text), author_id=agent.id if who == 'agent' else False, email_from=False,
+                message_type='comment', subtype_xmlid='mail.mt_comment')
+            message.write({'date': now, **({'author_guest_id': guest.id, 'author_id': False} if who == 'visitor' else {})})
+            messages += message
+        self.env.flush_all()
+        self.env.cr.execute('UPDATE discuss_channel SET create_date = %s, last_interest_dt = %s WHERE id = %s', (start, now, chat.id))
+        self.env.invalidate_all()
+        if 'rating' in s:
+            rating = self.env['rating.rating'].create({
+                'rating': s['rating'], 'consumed': True, 'feedback': self.value(s.get('feedback', '')), 'is_internal': False,
+                'res_id': chat.id, 'res_model_id': self.env['ir.model']._get_id('discuss.channel'), 'rated_partner_id': agent.id})
+            self.env.flush_all()
+            self.env.cr.execute('UPDATE rating_rating SET create_date = %s, write_date = %s WHERE id = %s', (now, now, rating.id))
+            self.env.invalidate_all()
+            self.keep(s.get('key', 'chat') + '_rating', rating)
+        self.keep(s.get('key', 'chat'), chat)
+
+    def step_people(self, s):
+        """`count` made-up mailing contacts on mailing lists, from the first and last names of the story file."""
+        first, last = (self.story['names'][part][self.lang] for part in ('first', 'last'))
+        mobile = {'en': '+1 512-555-0{:03d}', 'hu': '+36 20 555 0{:03d}', 'es': '+34 600 000 {:03d}', 'ro': '+40 740 000 {:03d}'}[self.lang]
+        rows = []
+        for i in range(s.get('from', 0), s.get('from', 0) + s['count']):
+            a, b = first[i % len(first)], last[(i * 5 + i // len(first)) % len(last)]
+            plain = unicodedata.normalize('NFKD', f'{a}.{b}{i if i >= len(first) * 5 else ""}').encode('ascii', 'ignore').decode().lower().replace(' ', '')
+            rows.append({'name': f'{b} {a}' if self.lang == 'hu' else f'{a} {b}', 'email': f'{plain}@mail.example',
+                         'list_ids': [(6, 0, [self.ids[key] for key in s['lists']])], 'country_id': self.env.company.country_id.id,
+                         **({'mobile': mobile.format(100 + i)} if s.get('mobile') and i < 100 else {})})
+        self.at(s.get('at', -90))
+        self.keep(s.get('key', 'people'), self.env['mailing.contact'].create(rows)[:1])
+
+    def step_mailing(self, s):
+        """A mailing. With `sent`, it is written down as sent, with that share (%) of recipients who opened, clicked, …; nothing goes out."""
+        moment = self.at(s.get('at'))
+        sms = s.get('kind') == 'sms'
+        vals = {k: self.value(v) for k, v in s.get('values', {}).items()}
+        vals.update(subject=self.value(s['subject']), mailing_type='sms' if sms else 'mail', user_id=self.user.id)
+        if sms:
+            vals['body_plaintext'] = self.value(s.get('body', ''))
+        elif s.get('body'):
+            vals['body_arch'] = vals['body_html'] = self.value(s['body'])
+        model = s.get('model', 'mailing.list')
+        vals['mailing_model_id'] = self.env['ir.model']._get_id(model)
+        if model == 'mailing.list':
+            vals['contact_list_ids'] = [(6, 0, [self.ids[key] for key in s['lists']])]
+        else:
+            vals['mailing_domain'] = self.value(s['domain'])
+        mailing = self.env['mailing.mailing'].with_user(self.user).create(vals)
+        self.keep(s['key'], mailing)
+        if s.get('sent'):
+            field = 'mobile' if sms else 'email'
+            people = (self.env['mailing.contact'].search([('list_ids', 'in', mailing.contact_list_ids.ids), (field, '!=', False)], order='id')
+                      if model == 'mailing.list' else self.env[model].with_context(active_test=False).search(ast.literal_eval(vals['mailing_domain'])))
+            total, traces = len(people), []
+            limit = {k: round(total * s.get(k, 0) / 100) for k in ('opened', 'clicked', 'replied', 'bounced')}
+            for i, one in enumerate(people):
+                order = (i * 37) % total if total % 37 else i  # spread the results over the list
+                number = one[field] if sms else (one.email if model == 'mailing.list' else one.email_from)
+                seen = moment + datetime.timedelta(minutes=5 + order * 3)
+                trace = {'trace_type': 'sms' if sms else 'mail', 'model': one._name, 'res_id': one.id, 'mass_mailing_id': mailing.id,
+                         'sms_number' if sms else 'email': number, 'sent_datetime': moment, 'trace_status': 'sent'}
+                if order >= total - limit['bounced']:
+                    trace.update(trace_status='bounce', failure_type='sms_number_format' if sms else 'mail_bounce')
+                elif order < limit['replied']:
+                    trace.update(trace_status='reply', open_datetime=seen, reply_datetime=seen)
+                elif order < limit['opened']:
+                    trace.update(trace_status='open', open_datetime=seen)
+                if order < limit['clicked']:
+                    trace.update(links_click_datetime=seen)
+                traces.append(trace)
+            self.env['mailing.trace'].create(traces)
+            mailing.write({'state': 'done', 'sent_date': moment})
+        if s.get('schedule'):
+            mailing.write({'schedule_type': 'scheduled', 'schedule_date': self.value(s['schedule']), 'state': 'in_queue'})
 
     def step_deliver(self, s):
         """Send out everything that is left on an order, or do one transfer."""
         self.at(s.get('at'))
         self.env.invalidate_all()
         if 'record' in s:
-            self.env['stock.picking'].with_user(self.user).browse(self.ids[s['record']]).with_context(skip_backorder=True).button_validate()
+            # Lines nobody filled in become a backorder with `backorder`, otherwise the transfer is done as a whole.
+            picking = self.env['stock.picking'].with_user(self.user).browse(self.ids[s['record']])
+            if s.get('backorder'):
+                picking.move_ids.filtered('quantity').picked = True
+            picking.with_context(skip_backorder=True).button_validate()
             return
         order = self.env['sale.order'].with_user(self.user).browse(self.ids[s['order']])
         order.picking_ids.filtered(lambda p: p.state not in ('done', 'cancel')).with_context(skip_backorder=True).button_validate()
@@ -566,10 +728,14 @@ class Story:
     def path(self, s):
         if 'path' in s:  # may name records: /odoo/m-res.currency/@xml:base.EUR
             return re.sub(r'@[\w:.]+', lambda m: str(self.value(m[0])), self.value(s['path']))
+        if link := s.get('unsubscribe'):  # the link at the bottom of a mailing
+            contact = self.env['mailing.contact'].browse(self.ids[link['contact']])
+            url = self.env['mailing.mailing'].browse(self.ids[link['mailing']])._get_unsubscribe_url(contact.email, contact.id)
+            return url[url.index('/mailing/'):]
         if s.get('website'):
             return self.env[self.models[s['record']]].browse(self.ids[s['record']]).website_url
         if s.get('pos'):  # the till itself
-            return f"/pos/ui?config_id={self.ids[s['pos']]}"
+            return f"/pos/ui?config_id={self.ids[s['pos']]}&from_backend=1"
         if s.get('portal'):
             return self.env[self.models[s['record']]].browse(self.ids[s['record']]).get_portal_url()
         action = s['open'] if 'open' in s else ACTIONS.get(self.models[s['record']])
@@ -602,6 +768,36 @@ class Story:
                 'project_id': task.project_id.id, 'task_id': task.id, 'date': moment.date(), 'unit_amount': hours,
                 'name': self.value(text), 'employee_id': self.ids[who],
                 **{k: self.value(v) for k, v in s.get('values', {}).items()}})
+
+    def step_respond(self, s):
+        """Someone fills in a survey. `answers` follow the questions: the number of an option (a list for several),
+        the row numbers with their choices for a matrix, a text or {number: x}; null skips the question."""
+        self.at(s.get('at'))
+        survey = self.env['survey.survey'].browse(self.ids[s['survey']])
+        partner = self.env['res.partner'].browse(self.ids[s['partner']]) if s.get('partner') else self.env['res.partner']
+        entry = survey.sudo()._create_answer(partner=partner, email=s.get('email'), check_attempts=False)
+        self.env.cr.execute('UPDATE survey_user_input SET start_datetime = %s WHERE id = %s',
+                            [entry.create_date - datetime.timedelta(minutes=s.get('minutes', 3)), entry.id])
+        entry.invalidate_recordset()
+        for question, answer in zip(survey.question_ids.sorted('sequence'), s['answers']):
+            options = question.suggested_answer_ids.sorted('sequence')
+            if isinstance(answer, dict) and set(answer) == {'number'}:
+                answer = str(answer['number'])
+            elif isinstance(answer, dict) and question.question_type == 'matrix':
+                rows = question.matrix_row_ids.sorted('sequence')
+                answer = {str(rows[row - 1].id): [str(options[choice - 1].id)] for row, choice in answer.items()}
+            elif isinstance(answer, int):
+                answer = str(options[answer - 1].id)
+            elif isinstance(answer, list):
+                answer = [str(options[number - 1].id) for number in answer]
+            else:
+                answer = self.value(answer)
+            entry._save_lines(question, answer or ([] if question.question_type == 'multiple_choice' else ''))
+        if not s.get('open'):
+            entry._mark_done()
+        else:
+            entry.state = 'in_progress'
+        self.keep(s.get('key', 'answer'), entry)
 
     def step_make(self, s):
         """Short form for a manufacturing order. `done` is the quantity that is produced at once."""
@@ -714,6 +910,7 @@ class Story:
             if isinstance(value, str):
                 value = re.sub(r'@name:([\w.]+)', lambda m: self.env.ref(m[1]).display_name, value)  # entries of the Actions menu
                 value = re.sub(r'@xml:([\w.]+)', lambda m: str(self.env.ref(m[1]).id), value)  # buttons of actions
+                value = re.sub(r'@(\w+)(\.\w+)?', lambda m: str(self.value(m[0])) if m[1] in self.ids else m[0], value)  # names and ids of records
                 return re.sub(r'%([a-z]\w*)', r'.o_field_widget[name=\1]', value)
             if isinstance(value, list):
                 return [fields(v) for v in value]
@@ -741,12 +938,12 @@ class Story:
         path = self.path(s)  # may write the access token of a portal page
         action = before = None
         if 'context' in s or 'domain' in s:  # other default filters, groupings and records, for this picture only
-            action = self.env.ref(s['open'])
+            action = self.env.ref(s.pop('window', s.get('open')))  # `window`: the one a server action opens
             before = {name: action[name] for name in ('context', 'domain')}
             if 'context' in s:
                 action.context = repr({k: self.value(v) if isinstance(v, str) else v for k, v in s.pop('context').items()})
             if 'domain' in s:
-                action.domain = repr([tuple(self.value(v) for v in term) for term in s.pop('domain')])
+                action.domain = repr([tuple(self.value(v) for v in term) if isinstance(term, list) else term for term in s.pop('domain')])
         self.env.cr.commit()
         self.start_browser()
         self.browser('clock', {'now': self.today.isoformat() + 'Z'})

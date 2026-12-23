@@ -38,8 +38,12 @@ async function start() {
 
 async function act(step) {
     const [[verb, arg]] = Object.entries(step);
-    const first = (s) => s.startsWith("last: ") ? page.locator(s.slice(6)).filter({ visible: true }).last()
-        : page.locator(s.replace(/^first: /, "")).filter({ visible: true }).first();
+    const first = (s) => { // "in: .x" looks inside the page that is shown in the website editor
+        const root = s.startsWith("in: ") ? page.frameLocator("iframe.o_iframe") : page;
+        const css = s.replace(/^in: /, "");
+        const found = root.locator(css.replace(/^(first|last): /, "")).filter({ visible: true });
+        return css.startsWith("last: ") ? found.last() : found.first();
+    };
     if (verb === "click") await first(arg).click();
     else if (verb === "hover") await first(arg).hover();
     else if (verb === "fill") await first(arg[0]).fill(String(arg[1]));
@@ -56,14 +60,17 @@ async function act(step) {
 
 // Union of the visible boxes of all selectors, in page coordinates. A missing selector is an error:
 // a changed screen must fail loudly instead of giving a wrong picture.
-const boxes = (selectors) => page.evaluate((list) => list.map((sel) => {
+const boxes = (selectors) => page.evaluate((list) => list.map((name) => {
+    const frame = name.startsWith("in: ") && document.querySelector("iframe.o_iframe"), sel = name.replace(/^in: /, "");
+    const edge = frame ? frame.getBoundingClientRect() : { left: 0, top: 0, right: Infinity, bottom: Infinity };
     // "first: .x" and "last: .x" take only one visible match instead of the union of all.
     const [, one, list_] = sel.match(/^(?:(first|last): )?(.*)$/s);
     const parts = (e) => e.matches(".o_field_widget") ? [e, ...e.querySelectorAll(".o_list_renderer")] : [e]; // the head of a list sticks out of its field
     const [, css, text] = list_.match(/^(.*):has-text\('(.*)'\)$/s) || [, list_]; // text only at the very end
-    let found = [...document.querySelectorAll(css)].filter((e) => !text || e.textContent.includes(text)).flatMap(parts).map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height);
+    let found = [...(frame ? frame.contentDocument : document).querySelectorAll(css)].filter((e) => !text || e.textContent.includes(text)).flatMap(parts).map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height);
     if (one) found = one === "first" ? found.slice(0, 1) : found.slice(-1);
-    if (!found.length) throw new Error("nothing visible for " + sel);
+    if (!found.length) throw new Error("nothing visible for " + name);
+    if (frame) found = found.map((r) => ({ left: r.left + edge.left, top: Math.max(r.top, 0) + edge.top, right: Math.min(r.right + edge.left, edge.right), bottom: Math.min(r.bottom + edge.top, edge.bottom) }));
     const x = Math.min(...found.map((r) => r.left)), y = Math.min(...found.map((r) => r.top));
     return { x, y, r: Math.max(...found.map((r) => r.right)), b: Math.max(...found.map((r) => r.bottom)) };
 }), selectors);
@@ -102,8 +109,9 @@ async function shot(s) {
     await settle(page);
     for (const step of s.do || []) await act(step);
     // Everything in the crop (or the mark, in a full window) has to fit into the window, inner scroll areas included.
-    const target = (s.crop || (s.full && s.highlight) || [])[0];
-    if (target) await page.locator(target.replace(/^(first|last): /, ""))[target.startsWith("last: ") ? "last" : "first"]().evaluate((e) => {
+    const target = (s.crop || s.highlight || [])[0];
+    if (target?.startsWith("in: ")) await page.frameLocator("iframe.o_iframe").locator(target.slice(4).replace(/^(first|last): /, "")).first().scrollIntoViewIfNeeded();
+    else if (target) await page.locator(target.replace(/^(first|last): /, ""))[target.startsWith("last: ") ? "last" : "first"]().evaluate((e) => {
         e = e.closest(".o_setting_box") || e;
         const box = e.getBoundingClientRect();
         if (box.top < 0 || box.bottom > innerHeight - 180) e.scrollIntoView({ block: "center" });

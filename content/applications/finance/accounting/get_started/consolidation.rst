@@ -148,7 +148,7 @@ field is required.
 
 Second, rework it in a spreadsheet adding the desired code for each company on desired accounts.
 
-Third, to reimport the file (xlsx or csv format) in Odoo, click the :icon:`fa-cog` icon next to
+Third, to reimport the file (xlsx or csv format) in eYssen, click the :icon:`fa-cog` icon next to
 the view title, select :guilabel:`Import records`, click :guilabel:`Upload File`, select the file,
 check the field mapping, and click :guilabel:`Import`.
 

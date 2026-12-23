@@ -6,11 +6,11 @@ The eYssen Hungarian modules and the Romanian localization can be installed in t
 together with companies of other countries (for example Spain). This page explains how the
 companies coexist, and what to check before going live.
 
-How Odoo decides that a company is Hungarian
-============================================
+How eYssen decides that a company is Hungarian
+==============================================
 
 The Hungarian features (invoice layouts, NAV, *KVTD*, POS receipts, assets and so on) only apply to
-a company if it is considered Hungarian. Odoo checks, in this order:
+a company if it is considered Hungarian. eYssen checks, in this order:
 
 #. the **fiscal country** of the company (:menuselection:`Accounting --> Configuration --> Settings`,
    :guilabel:`Taxes` section, :guilabel:`Fiscal Country`);
@@ -39,7 +39,7 @@ For a company that is not Hungarian:
   journals for account managers) turns off the eYssen cash register. When the cash register is
   installed as a dependency of `l10n_ro_cash` on an existing database, it is switched on
   automatically for the non-Romanian companies that already have entries. Their cash journals work
-  as in standard Odoo. See :doc:`cash`.
+  in the standard way. See :doc:`cash`.
 - The default exchange rate provider is chosen from the fiscal country first, then from the address
   country. The MNB provider is only proposed for Hungarian companies (see :doc:`exchange_rates`).
 
@@ -47,9 +47,9 @@ Document layouts
 ================
 
 The Hungarian layouts of the invoice, sales order, purchase order and portal are kept as they are
-for Hungarian companies. The documents of the other companies are printed with the standard Odoo
-(*core*) layout. If a print contains documents of Hungarian and non-Hungarian companies, each
-document uses its own layout.
+for Hungarian companies. The documents of the other companies are printed with the standard (*core*)
+layout. If a print contains documents of Hungarian and non-Hungarian companies, each document uses
+its own layout.
 
 In the core layout, the Hungarian layout views and the customizations that extend them are
 skipped. Views of the `l10n_ro` modules that extend these templates only apply to the core layout.
@@ -58,7 +58,7 @@ skipped. Views of the `l10n_ro` modules that extend these templates only apply t
    Custom views that extend the Hungarian layout templates (for example
    `eyssen_l10n_hu.report_invoice_document`), or that use an XPath on a node created by them, only
    apply to the Hungarian layout and are skipped in the core layout. A customization meant for the
-   documents of all the companies must extend the standard Odoo template and must not depend on a
+   documents of all the companies must extend the standard template and must not depend on a
    Hungarian node.
 
 Menus
@@ -76,7 +76,7 @@ Check the data before go-live
 =============================
 
 The script `scripts/check_fiscal_country.py` is read-only. It lists the companies where the new
-country logic could behave differently from the previous one. Run it either in the Odoo shell:
+country logic could behave differently from the previous one. Run it either in the eYssen shell:
 
 .. code-block:: console
 
@@ -144,7 +144,7 @@ Checklist
    menus are reloaded.
 #. A document of each company type (Hungarian, Romanian, other) is printed and checked.
 #. A Hungarian partner invoiced from a Romanian company has a valid EU VAT number: the fiscal
-   position detection of that company uses the standard Odoo VAT check, not the Hungarian rule.
+   position detection of that company uses the standard VAT check, not the Hungarian rule.
 
 .. seealso::
    - :doc:`../romania`

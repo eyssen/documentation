@@ -7,8 +7,8 @@ supports more than 100 payment methods.
 
 .. _payment_providers/razorpay/oauth-connection:
 
-Create a Razorpay account with Odoo (Indian companies only)
-===========================================================
+Create a Razorpay account with eYssen (Indian companies only)
+=============================================================
 
 .. note::
    - This method is only available for Indian companies.
@@ -20,10 +20,10 @@ Create a Razorpay account with Odoo (Indian companies only)
 
    .. tip::
       If you already have a Razorpay account, enter your Razorpay credentials, select the account
-      you want to link to your Odoo database (if applicable), then click :guilabel:`Continue`.
+      you want to link to your eYssen database (if applicable), then click :guilabel:`Continue`.
 
 #. At the end of the process, click :guilabel:`Authorize`. If all required information
-   has been submitted, you are then redirected to Odoo, and the payment provider is
+   has been submitted, you are then redirected to eYssen, and the payment provider is
    :guilabel:`Enabled`.
 
 .. _payment_providers/razorpay/manual-connection:
@@ -47,7 +47,7 @@ Razorpay configuration
    later.
 #. Click :guilabel:`Account & Settings` in the left menu, then, under :guilabel:`Website and app
    settings`, select `Webhooks <https://dashboard.razorpay.com/app/website-app-settings/webhooks>`_.
-#. | Click :guilabel:`Add New Webhook`, then enter your Odoo database URL followed by
+#. | Click :guilabel:`Add New Webhook`, then enter your eYssen database URL followed by
      `/payment/razorpay/webhook` in the :guilabel:`Webhook URL` field.
    | For example: `https://example.com/payment/razorpay/webhook`.
 #. Fill the :guilabel:`Secret` field with a password of your choice and save it for later.
@@ -64,8 +64,8 @@ Razorpay configuration
 
 .. _payment_providers/razorpay/configure_odoo:
 
-Odoo configuration
-------------------
+eYssen configuration
+--------------------
 
 #. Activate :ref:`developer mode <developer-mode>`.
 #. :ref:`Navigate to the Razorpay payment provider <payment_providers/add_new>`.
@@ -77,7 +77,7 @@ Odoo configuration
    trying Razorpay as a :ref:`test <payment_providers/test-mode>`).
 
 .. important::
-   If you configure Odoo to :ref:`capture amounts manually <payment_providers/manual_capture>`:
+   If you configure eYssen to :ref:`capture amounts manually <payment_providers/manual_capture>`:
 
    - **Manual voiding** of a transaction is not supported by Razorpay.
    - Transactions that remain uncaptured for more than **five days** are automatically **voided**.

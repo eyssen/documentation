@@ -22,7 +22,7 @@ Settings`, and scroll down to the :guilabel:`Vendor Payments` section. There, yo
      automatically set up in the :guilabel:`Outgoing Payments` tabs of **bank** journals.
    - The available check layouts are provided by country-specific modules. If no layout is
      available (:guilabel:`None`), check numbers can still be tracked, but checks cannot be printed
-     from Odoo.
+     from eYssen.
 
 Pay a supplier bill with a check
 ================================

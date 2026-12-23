@@ -82,8 +82,8 @@ The **chart of accounts** lists all the company's accounts: both Balance sheet a
 accounts. Every transaction is recorded by debiting and crediting multiple accounts in a journal
 entry. In a way, a chart of accounts is like a company's DNA!
 
-Every account listed in the chart of accounts belongs to a specific category. In Odoo, each account
-has a unique code and belongs to one of these categories:
+Every account listed in the chart of accounts belongs to a specific category. In eYssen, each
+account has a unique code and belongs to one of these categories:
 
 - **Equity and subordinated debts**
      - **Equity** is the amount of money invested by a company's shareholders to finance the
@@ -199,8 +199,8 @@ statement, it can be:
   related invoice when processing the bank statement.
 - **recorded as another transaction**: bank transfer, direct charge, etc.
 
-Odoo should automatically reconcile most transactions; only a few should need manual review. When
-the bank reconciliation process is finished, the balance on the bank account in Odoo should match
+eYssen should automatically reconcile most transactions; only a few should need manual review. When
+the bank reconciliation process is finished, the balance on the bank account in eYssen should match
 the bank statement's balance.
 
 .. rst-class:: checks-handling

@@ -15,13 +15,13 @@ on-hand. Inventory valuation is used to:
 - report on flow of goods throughout the quarter.
 
 Because |AVCO| uses the weighted average to evaluate the cost, it is a good fit for companies that
-sell only a few different products in large quantities. In Odoo, this costing analysis is
+sell only a few different products in large quantities. In eYssen, this costing analysis is
 *automatically updated* each time products are received.
 
-Thus, when shipments are returned to their supplier, Odoo automatically generates accounting entries
-to reflect the change in inventory valuation. However, Odoo does **not** automatically update the
-|AVCO| calculation, because :ref:`this can potentially create inconsistencies with inventory
-valuation <inventory/avg_price/leaving_inventory>`.
+Thus, when shipments are returned to their supplier, eYssen automatically generates accounting
+entries to reflect the change in inventory valuation. However, eYssen does **not** automatically
+update the |AVCO| calculation, because :ref:`this can potentially create inconsistencies with
+inventory valuation <inventory/avg_price/leaving_inventory>`.
 
 .. note::
    This document addresses a specific use case for theoretical purposes. For instructions on how to
@@ -120,7 +120,7 @@ valuation is affected.
    - `$80` is divided by the total amount of tables to store, `8`;
    - `$10` is the average cost of a single table from the first shipment.
 
-   To verify this in Odoo, in the *Purchase* app, order `8` quantities of a new product, `Table`,
+   To verify this in eYssen, in the *Purchase* app, order `8` quantities of a new product, `Table`,
    with no previous stock moves, for `$10` each.
 
    In the table's :guilabel:`Product Category` field in the :guilabel:`General Information` tab of
@@ -174,7 +174,7 @@ customer location.
       value* (`$24`) is divided by the on-hand quantity (`2`);
    #. `$24 / 2 = $12`, which is the same average cost as the previous operation.
 
-   To verify this in Odoo, sell `10` tables in the *Sales* app, validate the delivery, and then
+   To verify this in eYssen, sell `10` tables in the *Sales* app, validate the delivery, and then
    review the inventory valuation record by going to in :menuselection:`Inventory --> Reporting -->
    Valuation`. In the topmost valuation layer, delivering `10` tables reduces the
    product's value by `-$120`.
@@ -196,7 +196,7 @@ Return items to supplier (use case)
 ===================================
 
 Because the price paid to suppliers can differ from the price the product is valued at with the
-|AVCO| method, Odoo handles returned items in a specific way.
+|AVCO| method, eYssen handles returned items in a specific way.
 
 #. Products are returned to suppliers at the original purchase price, but;
 #. The internal cost valuation remains unchanged.
@@ -211,8 +211,8 @@ The above :ref:`example table <inventory/avg_cost/math_table>` is updated as fol
 | Return 1 table bought at $10   | -1 * $12      | $12               | 1             | $12        |
 +--------------------------------+---------------+-------------------+---------------+------------+
 
-In other words, returns to vendors are perceived by Odoo as another form of a product exiting the
-warehouse. To Odoo, because the table is valued at $12 per unit, the inventory value is reduced by
+In other words, returns to vendors are perceived by eYssen as another form of a product exiting the
+warehouse. To eYssen, because the table is valued at $12 per unit, the inventory value is reduced by
 `$12` when the product is returned; the initial purchase price of `$10` is unrelated to the table's
 average cost.
 
@@ -311,7 +311,7 @@ Product reception
 Summary
 ~~~~~~~
 
-At product reception, Odoo ensures companies can pay for goods that were purchased by preemptively
+At product reception, eYssen ensures companies can pay for goods that were purchased by preemptively
 moving an amount matching the price of received goods into the :doc:`liability account
 </applications/finance/accounting/get_started/cheat_sheet>`, **Stock Input**. Then, once the bill
 has been received, the amount in the holding account is transferred to *Accounts Payable*. Transfers
@@ -336,10 +336,10 @@ are received from the vendor:
 #. `$80` worth of tables came **in** (**debit** the *Inventory Value* account `$80`), and
 #. `$80` must be paid **out** for received goods (**credit** the *Stock Input* account `$80`).
 
-In Odoo
-*******
+In eYssen
+*********
 
-Odoo generates an accounting journal entry when shipments that use |AVCO| costing method are
+eYssen generates an accounting journal entry when shipments that use |AVCO| costing method are
 received.
 
 .. note::
@@ -399,8 +399,8 @@ received from the vendor. When the bill is received from vendor for 8 tables:
 #. Credit **Accounts payable** `$80`. This account stores the amount the company owes others, so
    accountants use the amount to write checks to vendors.
 
-In Odoo
-*******
+In eYssen
+*********
 
 Once the vendor requests payment, navigate to the :menuselection:`Purchase --> Orders -->
 Purchase Orders` and select the :abbr:`PO (Purchase Order)` for 8 tables. Inside the :abbr:`PO (Purchase

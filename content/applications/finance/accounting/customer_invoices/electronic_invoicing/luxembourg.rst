@@ -1,10 +1,10 @@
 :orphan:
 
-=======================================
-Odoo electronic invoicing in Luxembourg
-=======================================
+=========================================
+eYssen electronic invoicing in Luxembourg
+=========================================
 
-Odoo Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
+eYssen Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
 solutions tailored to Luxembourg's regulatory standards.
 
 Legal framework for e-invoicing in Luxembourg
@@ -21,17 +21,17 @@ compliance across industries.
 Compliance with Luxembourgish e-invoicing regulations
 =====================================================
 
-Odoo invoicing is equipped to support businesses in adhering to Luxembourg's e-invoicing standards.
-Here is how Odoo ensures compliance:
+eYssen invoicing is equipped to support businesses in adhering to Luxembourg's e-invoicing
+standards. Here is how eYssen ensures compliance:
 
-- **Supported formats**: Odoo supports the XML :abbr:`UBL (Universal Business Language)` format,
+- **Supported formats**: eYssen supports the XML :abbr:`UBL (Universal Business Language)` format,
   compliant with European Standard EN 16931, meeting the requirements for public sector e-invoicing
   in Luxembourg. It also facilitates e-invoicing through the Peppol network, ensuring
   interoperability for cross-border invoicing.
 - **Secure storage and retrieval**: In line with Luxembourg’s requirement to retain invoices for a
-  minimum of ten years, Odoo securely archives all invoices in a tamper-proof system, ensuring easy
-  access during audits or inspections.
-- **Automatic VAT calculation and reporting**: Odoo Invoicing ensures full compliance with
+  minimum of ten years, eYssen securely archives all invoices in a tamper-proof system, ensuring
+  easy access during audits or inspections.
+- **Automatic VAT calculation and reporting**: eYssen Invoicing ensures full compliance with
   Luxembourg's VAT regulations by automating VAT calculations and formatting invoices to meet the
   legal standards for :abbr:`B2G (business-to-government)` and B2B transactions.
 
@@ -40,7 +40,7 @@ Here is how Odoo ensures compliance:
 
 .. admonition:: Disclaimer
 
-   This page provides an overview of Luxembourg's e-invoicing laws and how Odoo Invoicing supports
+   This page provides an overview of Luxembourg's e-invoicing laws and how eYssen Invoicing supports
    compliance with EU Directive 2014/55/EU, European Standard EN 16931, Peppol standards, and other
    relevant regulations. It does not constitute legal advice. We recommend consulting with a tax
    advisor or legal professional familiar with Luxembourg’s e-invoicing regulations to ensure

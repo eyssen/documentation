@@ -69,7 +69,7 @@ of their naming convention.
 .. seealso::
    :doc:`Taxes documentation <../../../applications/finance/accounting/taxes>`
 
-These are the taxes in Odoo.
+These are the taxes in eYssen.
 
 .. list-table::
    :widths: 25 25 25 25
@@ -118,10 +118,10 @@ The **Goods and Services Tax (GST) report** is a critical tax reporting requirem
 registered for GST. The GST return is used to report and remit GST to the **Inland Revenue
 Department (IRD)**.
 
-The base and tax amounts are collected from the **GST** taxes, which are pre-configured in Odoo to
+The base and tax amounts are collected from the **GST** taxes, which are pre-configured in eYssen to
 align with GST Return requirements (Boxes 1-15) through their tax grids. The **GST** taxes can also
 be manually configured for special use cases, such as specific GST treatments (e.g., zero-rating
-for exported agricultural goods). Once the **GST** setup for each tax is complete, Odoo
+for exported agricultural goods). Once the **GST** setup for each tax is complete, eYssen
 automatically categorizes journal items into the appropriate boxes, which are shown in the
 :doc:`tax report <../accounting/reporting/dynamic_reports>`.
 
@@ -133,7 +133,7 @@ automatically categorizes journal items into the appropriate boxes, which are sh
    :notes: English UI, light theme, 1440px width.
 
 .. important::
-   The **GST** report is not submitted directly to the **IRD**. Instead, Odoo
+   The **GST** report is not submitted directly to the **IRD**. Instead, eYssen
    automatically calculates the required values for each section, providing options to audit
    and review the data. Businesses can then submit these values to the `IRD portal
    <https://myir.ird.govt.nz/_/>`_.
@@ -167,7 +167,7 @@ Accounting
 E-invoicing
 -----------
 
-Odoo allows :ref:`electronic invoicing <accounting/e-invoicing/configuration>` settings to be
+eYssen allows :ref:`electronic invoicing <accounting/e-invoicing/configuration>` settings to be
 configured per contact.
 
 .. screenshot:: finance-fl-new-zealand-peppol-contact-new
@@ -180,8 +180,8 @@ configured per contact.
 
 .. important::
    Validating an invoice or credit note for a contact on the PEPPOL network will download a
-   compliant XML file that can be manually uploaded to the PEPPOL network. Odoo is currently in the
-   process of becoming an access point for the ANZ region.
+   compliant XML file that can be manually uploaded to the PEPPOL network. Odoo S.A. is currently in
+   the process of becoming an access point for the ANZ region.
 
 .. seealso::
    `PEPPOL requirements <https://peppol.org/learn-more/country-profiles/new-zealand/>`_
@@ -211,12 +211,12 @@ are available via the `Stripe <https://stripe.com/au/payments/payment-methods>`_
 Point of Sale terminals
 -----------------------
 
-To have a direct connection between Odoo and a PoS terminal, a :doc:`Stripe terminal
-<../../../applications/sales/point_of_sale/payment_methods/terminals/stripe>` is needed. Odoo
+To have a direct connection between eYssen and a PoS terminal, a :doc:`Stripe terminal
+<../../../applications/sales/point_of_sale/payment_methods/terminals/stripe>` is needed. eYssen
 supports the **EFTPOS** payment solution.
 
 .. note::
-   A Stripe payment terminal is not needed to use Odoo as the main POS system. The only drawback
+   A Stripe payment terminal is not needed to use eYssen as the main POS system. The only drawback
    of not using Stripe is that cashiers must manually enter the final payment amount on the
    terminal.
 

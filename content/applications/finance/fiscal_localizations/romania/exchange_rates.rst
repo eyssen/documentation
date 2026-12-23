@@ -26,7 +26,7 @@ enabled), select :guilabel:`National Bank of Romania (BNR)` in the :guilabel:`Pr
 the :guilabel:`Interval`, then use the refresh icon next to :guilabel:`Next run` to update the
 rates immediately.
 
-Odoo reads the rates published by BNR on its last banking day and stores them with their
+eYssen reads the rates published by BNR on its last banking day and stores them with their
 **publication date**. On weekends and bank holidays BNR publishes nothing, so no new rate is
 created for those days. The rates that BNR quotes per several units of a currency (for example
 100 HUF or 100 JPY) are converted to the rate of one unit. If the currency of the company is not
@@ -104,7 +104,7 @@ when the :guilabel:`Multi-Currencies` option is enabled) offers two rules:
        is the :guilabel:`Delivery Date` of the invoice if it is set and earlier than the invoice
        date, otherwise the invoice date.
    * - :guilabel:`Rate of the invoice date (standard)`
-     - The standard Odoo behavior: the rate of the invoice date.
+     - The standard behavior: the rate of the invoice date.
 
 For example, with the default rule, an invoice dated Tuesday uses the rate published on Monday,
 and an invoice dated Monday uses the rate published on the previous Friday, since BNR publishes

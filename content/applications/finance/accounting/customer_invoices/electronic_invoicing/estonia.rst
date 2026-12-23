@@ -1,10 +1,10 @@
 :orphan:
 
-====================================
-Odoo electronic invoicing in Estonia
-====================================
+======================================
+eYssen electronic invoicing in Estonia
+======================================
 
-Odoo Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
+eYssen Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
 solutions tailored to Estonia's regulatory standards.
 
 Legal framework for e-invoicing in Estonia
@@ -23,24 +23,24 @@ transactions, promoting better transparency, efficiency, and compliance with VAT
 Compliance with Estonian e-invoicing regulations
 ================================================
 
-Odoo Invoicing makes it easy for businesses to send, store, and ensure the integrity of their
-invoices. Here is how Odoo ensures compliance:
+eYssen Invoicing makes it easy for businesses to send, store, and ensure the integrity of their
+invoices. Here is how eYssen ensures compliance:
 
-- **Supported formats**: Odoo supports standard e-invoice formats, such as XML in :abbr:`UBL
+- **Supported formats**: eYssen supports standard e-invoice formats, such as XML in :abbr:`UBL
   (Universal Business Language)` format, which is fully compatible with Estonia's Rik’s e-Invoicing
-  System for public procurement transactions. Additionally, Odoo enables seamless transmission of
+  System for public procurement transactions. Additionally, eYssen enables seamless transmission of
   e-invoices through platforms connected to the Peppol network, ensuring compliance with Estonian
   and EU e-invoicing standards.
 - **Secure storage and retrival**: In accordance with Estonian regulations to store invoices for a
-  minimum of seven years, Odoo securely archives all invoices in a tamper-proof system, making them
-  easily retrievable during audits.
-- **Automatic VAT calculation and reporting**: Odoo Invoicing automates VAT calculations and ensures
-  invoices are formatted to meet Denmark’s legal requirements for :abbr:`B2G
+  minimum of seven years, eYssen securely archives all invoices in a tamper-proof system, making
+  them easily retrievable during audits.
+- **Automatic VAT calculation and reporting**: eYssen Invoicing automates VAT calculations and
+  ensures invoices are formatted to meet Denmark’s legal requirements for :abbr:`B2G
   (business-to-government)` and B2B transactions, helping businesses compliant with local tax laws.
 
 .. admonition:: Disclaimer
 
-   This page provides an overview of Estonian e-invoicing laws and how Odoo Invoicing supports
+   This page provides an overview of Estonian e-invoicing laws and how eYssen Invoicing supports
    compliance with the Accounting Act, Peppol standards, and other relevant regulations. It does not
    constitute legal advice. We recommend consulting with a tax advisor or legal professional
    familiar with Estonian e-invoicing regulations to ensure compliance tailored to your specific

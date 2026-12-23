@@ -46,8 +46,8 @@ Once the expenses have been selected, click the :guilabel:`Create Report` button
 
 .. tip::
   Another way to add *all* expenses that are not currently on an expense report is to click the
-  :guilabel:`Create Report` button, *without* selecting any expenses, and Odoo automatically selects
-  all expenses with a status of :guilabel:`To Submit` that are not already on a report.
+  :guilabel:`Create Report` button, *without* selecting any expenses, and eYssen automatically
+  selects all expenses with a status of :guilabel:`To Submit` that are not already on a report.
 
 The new report loads with all the expenses listed in the :guilabel:`Expense` tab. If there is a
 receipt attached to an individual expense, a :icon:`fa-paperclip` :guilabel:`(paperclip)` icon

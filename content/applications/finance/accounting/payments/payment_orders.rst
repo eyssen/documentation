@@ -92,11 +92,10 @@ Management --> Payment Modes`, and click :guilabel:`New`:
 Outstanding account of the payment method
 -----------------------------------------
 
-When a payment order is uploaded, Odoo registers one payment per transaction with the payment
+When a payment order is uploaded, eYssen registers one payment per transaction with the payment
 method line of the bank journal. With the accounting app installed, a payment only gets a journal
 entry if that payment method line has an outstanding account. Without it, the order would be
-uploaded and the invoices would stay unpaid without any message, so eYssen stops the order
-instead.
+uploaded and the invoices would stay unpaid without any message, so the order is stopped instead.
 
 Before you use a payment mode for the first time, make sure the bank journal is ready:
 
@@ -253,7 +252,7 @@ Do it well before 15 November 2026, and outside a period where you have to send 
    Select :guilabel:`pain.001.001.09` in :guilabel:`Credit Transfer Format` and
    :guilabel:`pain.008.001.08` in :guilabel:`Direct Debit Format`, select :guilabel:`Structured` in
    the two :guilabel:`Address Mode` fields, and click :guilabel:`Save`.
-#. **Generate a first file** with a small order and upload it to the bank. Odoo validates every
+#. **Generate a first file** with a small order and upload it to the bank. eYssen validates every
    file against the official XML schema and refuses to attach an invalid one. Check that the bank
    accepts the file and that the debits or transfers are processed as expected.
 #. If you import the reports of the bank, note that the new status reports (pain.002.001.10) can be
@@ -430,7 +429,7 @@ from the new report structure as well.
 
 .. note::
    The bank journal of the return is detected from the account number of the report, so the bank
-   account of your company must be known in Odoo. If the file is not recognised, the import stops
+   account of your company must be known in eYssen. If the file is not recognised, the import stops
    with an error: make sure the module for the format is installed.
 
 To debit the invoice again in a later debit order, tick :guilabel:`Include move lines from

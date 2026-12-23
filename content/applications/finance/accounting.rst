@@ -4,7 +4,7 @@
 Accounting and Invoicing
 ========================
 
-Odoo Invoicing is a standalone app designed to create invoices, send them to customers, and manage
+eYssen Invoicing is a standalone app designed to create invoices, send them to customers, and manage
 payments. It also handles flows involving vendor bills. With the eYssen accounting modules (*Odoo 18
 Accounting Community*, *eYssen Accountant* and their dependencies), the app becomes **Accounting**,
 a comprehensive accounting solution that allows the same actions and includes additional features
@@ -53,10 +53,11 @@ such as financial reports, bank reconciliation, budgets, asset management, lock 
 Double-entry bookkeeping
 ========================
 
-Odoo automatically creates all the underlying journal entries for all accounting transactions (e.g.,
-customer invoices, vendor bills, point-of-sales orders, expenses, inventory valuations, etc.).
+eYssen automatically creates all the underlying journal entries for all accounting transactions
+(e.g., customer invoices, vendor bills, point-of-sales orders, expenses, inventory valuations,
+etc.).
 
-Odoo uses the double-entry bookkeeping system, whereby every entry needs a corresponding and
+eYssen uses the double-entry bookkeeping system, whereby every entry needs a corresponding and
 opposite counterpart in a different account, with one account debited and the other credited.
 It ensures that all transactions are recorded accurately and consistently and that the accounts
 always balance.
@@ -69,7 +70,7 @@ always balance.
 Accrual and cash basis
 ======================
 
-Both accrual and cash basis accounting are supported in Odoo. This allows reporting income and
+Both accrual and cash basis accounting are supported in eYssen. This allows reporting income and
 expense either when the transaction occurs (accrual basis) or when the payment is made or received
 (cash basis).
 
@@ -97,10 +98,10 @@ Multi-currency environment
 ==========================
 
 A :doc:`multi-currency <accounting/get_started/multi_currency>` environment with an automated
-exchange rate to ease international transactions is available in Odoo. Every transaction is recorded
-in the company's default currency; for transactions occurring in another currency, Odoo stores both
-the value in the company's currency and the transactions' currency value. Odoo generates currency
-gains and losses after reconciling the journal items.
+exchange rate to ease international transactions is available in eYssen. Every transaction is
+recorded in the company's default currency; for transactions occurring in another currency, eYssen
+stores both the value in the company's currency and the transactions' currency value. eYssen
+generates currency gains and losses after reconciling the journal items.
 
 .. seealso::
    :doc:`Manage a bank in a foreign currency <accounting/bank/foreign_currency>`
@@ -158,7 +159,7 @@ needed.
 International standards
 =======================
 
-Odoo Accounting supports over 100 countries and provides standardized features and mechanisms
+eYssen Accounting supports over 100 countries and provides standardized features and mechanisms
 applicable across all regions. Country-specific modules are included to comply with local accounting
 regulations. :doc:`Fiscal localizations <fiscal_localizations>` handle regional requirements, such
 as charts of accounts, taxes, or any other legal obligations.
@@ -227,7 +228,7 @@ the other sections of the :menuselection:`Accounting --> Reporting` menu.
 Tax return
 ----------
 
-In the :ref:`Tax return <tax-returns/report>`, Odoo computes all accounting transactions for the
+In the :ref:`Tax return <tax-returns/report>`, eYssen computes all accounting transactions for the
 specific tax period and uses these totals to calculate the tax obligation.
 
 .. note::
@@ -251,7 +252,7 @@ into an online banking system or waiting for paper bank statements.
 Inventory valuation
 ===================
 
-Both periodic (manual) and perpetual (automated) inventory valuations are supported in Odoo. The
+Both periodic (manual) and perpetual (automated) inventory valuations are supported in eYssen. The
 available methods are standard price, average price, :abbr:`LIFO (Last-In, First-Out)` and
 :abbr:`FIFO (First-In, First-Out).`
 
@@ -263,7 +264,7 @@ available methods are standard price, average price, :abbr:`LIFO (Last-In, First
 Retained earnings
 =================
 
-Retained earnings are the portion of income retained by a business. Odoo calculates current year
+Retained earnings are the portion of income retained by a business. eYssen calculates current year
 earnings in real-time, so no year-end journal or rollover is required. The profit
 and loss balance is automatically reported on the balance sheet report.
 

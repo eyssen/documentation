@@ -4,7 +4,7 @@ Batch bank transfers (Hungary)
 
 The *Batch Bank Transfer* module prepares the **bank file** for paying many vendor bills at once.
 You collect the open bills in a *batch*, check the amounts and the expected bank balance, and click
-:guilabel:`Approve`: Odoo generates the transfer file in the format of your bank, which you upload
+:guilabel:`Approve`: eYssen generates the transfer file in the format of your bank, which you upload
 in your online banking. The formats of the main Hungarian banks are supported.
 
 .. note::
@@ -175,7 +175,7 @@ updated when you change the lines.
 Approve the batch and send the file
 ===================================
 
-Click :guilabel:`Approve`. Odoo checks the batch, generates the file, attaches it to the batch and
+Click :guilabel:`Approve`. eYssen checks the batch, generates the file, attaches it to the batch and
 downloads it. The status changes from :guilabel:`Draft` to :guilabel:`Sent to Bank`, the
 :guilabel:`Date` becomes today, and the lines can no longer be edited. Upload the file in your
 online banking and authorize the transfers there.

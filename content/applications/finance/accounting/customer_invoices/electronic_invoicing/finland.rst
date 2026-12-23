@@ -1,10 +1,10 @@
 :orphan:
 
-====================================
-Odoo electronic invoicing in Finland
-====================================
+======================================
+eYssen electronic invoicing in Finland
+======================================
 
-Odoo Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
+eYssen Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
 solutions tailored to Finland's regulatory standards.
 
 Legal framework for e-invoicing in Finland
@@ -24,23 +24,23 @@ promoting efficient processes and improved tax compliance.
 Compliance with Finnish e-invoicing regulations
 ===============================================
 
-Odoo invoicing module makes it easy for businesses to adhere to Finland's e-invoicing regulations.
-Here is how Odoo ensures compliance:
+eYssen invoicing module makes it easy for businesses to adhere to Finland's e-invoicing regulations.
+Here is how eYssen ensures compliance:
 
-- **Supported formats**: Odoo supports the standardized XML in :abbr:`UBL (Universal Business
+- **Supported formats**: eYssen supports the standardized XML in :abbr:`UBL (Universal Business
   Language)` format required for Peppol compliance. This ensures compatibility with regulations for
   sending invoices to the Finnish government, as well as sending invoices to customers and receiving
   invoices from vendors.
 - **Secure storage and retrieval**: In accordance with Finnish regulations requiring businesses to
-  store invoices for a minimum of seven years, Odoo securely archives all invoices in a tamper-proof
-  system, allowing for easy retrieval during audits.
-- **Automatic VAT calculation and reporting**: Odoo Invoicing ensures compliance with Finnish VAT
+  store invoices for a minimum of seven years, eYssen securely archives all invoices in a
+  tamper-proof system, allowing for easy retrieval during audits.
+- **Automatic VAT calculation and reporting**: eYssen Invoicing ensures compliance with Finnish VAT
   requirements by automatically calculating and including VAT in invoices and formatting them to
   meet the legal standards for both B2B and :abbr:`B2G (business-to-government)` transactions.
 
 .. admonition:: Disclaimer
 
-   This page provides an overview of Finnish e-invoicing laws and how Odoo Invoicing supports
+   This page provides an overview of Finnish e-invoicing laws and how eYssen Invoicing supports
    compliance with the Act on Electronic Invoicing, Peppol standards, and other relevant
    regulations. It is not intended as legal advice. We recommend consulting with a tax advisor or
    legal professional familiar with Finnish e-invoicing regulations to ensure compliance tailored to

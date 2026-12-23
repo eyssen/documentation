@@ -55,7 +55,7 @@ Send a mandate to a customer
    :module: sign_sepa_mandate
    :notes: English UI, light theme, crop to the dialog.
 
-Odoo reserves the mandate reference, generates a one-page mandate form in the language of the
+eYssen reserves the mandate reference, generates a one-page mandate form in the language of the
 customer (creditor, creditor identifier, mandate reference, scheme text, type of payment) and sends
 the signature request. The signature request opens on screen; it is also listed under
 :menuselection:`eYssen Sign --> Sign Requests`, with the reference *SEPA mandate* followed by the

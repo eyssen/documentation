@@ -99,7 +99,7 @@ the result account in the same entry, then the balance of the result account is 
 Step 4: closing balance sheet and opening entries
 =================================================
 
-Odoo carries the balances of the balance sheet accounts into the next year by itself. To also have
+eYssen carries the balances of the balance sheet accounts into the next year by itself. To also have
 the formal closing and opening entries of the Hungarian practice, keep :guilabel:`Formal Closing and
 Opening Entries` enabled and click :guilabel:`Generate Step 4` once step 3 is posted. Two draft
 entries are created:
@@ -142,7 +142,7 @@ Rules and safeguards
 ====================
 
 - Each step requires the entry of the previous step to be **posted on its own date** (the last day
-  of the fiscal year, or the opening date). If Odoo moved an entry to a later date on posting
+  of the fiscal year, or the opening date). If eYssen moved an entry to a later date on posting
   because of a lock date, reset it to draft, correct the date and post it again.
 - A step can be generated again while its entry is in draft; the draft entries of the later steps
   are then deleted, because they were computed from the old entry. A step cannot be regenerated

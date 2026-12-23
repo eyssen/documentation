@@ -72,4 +72,4 @@ enter its figures in the OSS return on the NAV portal.
    quarter is proposed in January–March, and the amounts of invoices issued in a currency other than
    the company currency are converted incorrectly. The VAT amount is recomputed from the base and the
    rate, and the amounts are converted to EUR with the rate of the last day of the quarter stored in
-   Odoo.
+   eYssen.

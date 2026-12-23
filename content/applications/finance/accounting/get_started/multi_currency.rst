@@ -2,7 +2,7 @@
 Multi-currency system
 =====================
 
-Odoo allows you to issue invoices, receive bills, and record transactions in currencies other than
+eYssen allows you to issue invoices, receive bills, and record transactions in currencies other than
 the main currency configured for your company. You can also set up bank accounts in other currencies
 and run reports on your foreign currency activities.
 
@@ -143,7 +143,7 @@ the same as with the earlier updater (see :ref:`multi-currency/fixed-rate`).
 Exchange difference entries
 ---------------------------
 
-Odoo automatically records exchange differences entries on dedicated accounts, in a dedicated
+eYssen automatically records exchange differences entries on dedicated accounts, in a dedicated
 journal.
 
 You can define which journal and accounts to use to **post exchange difference entries** by
@@ -154,7 +154,7 @@ difference entries` setting in the :guilabel:`Default Accounts` section.
 .. example::
    If you receive a payment for a customer invoice one month after it was issued, the exchange rate
    has likely changed since. Therefore, this fluctuation implies some profit or loss due to the
-   exchange difference, which Odoo automatically records in the default **Exchange Difference**
+   exchange difference, which eYssen automatically records in the default **Exchange Difference**
    journal.
 
 .. _multi-currency/config-coa:
@@ -265,7 +265,7 @@ enter the :guilabel:`Amount` in the journal's currency and the amount in the for
    :module: account, om_account_accountant
    :notes: English UI, light theme, 1440px width.
 
-When reconciling, Odoo displays both the foreign currency amount and the equivalent amount in your
+When reconciling, eYssen displays both the foreign currency amount and the equivalent amount in your
 company's main currency.
 
 .. _multi-currency/mca-exch-entries:

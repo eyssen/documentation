@@ -153,7 +153,7 @@ Apply a cash discount to a customer invoice
 ===========================================
 
 On a customer invoice, apply a cash discount by selecting the :ref:`payment terms you created
-<cash-discounts/payment-terms>`. Odoo automatically computes the correct amounts, tax amounts, due
+<cash-discounts/payment-terms>`. eYssen automatically computes the correct amounts, tax amounts, due
 dates, and accounting records.
 
 Under the :guilabel:`Journal Items` tab, you can display the discount details by clicking on the
@@ -183,7 +183,7 @@ Payment reconciliation
 ----------------------
 
 When you record a :doc:`payment <../payments>` or :doc:`reconcile your bank transactions
-<../bank/reconciliation>`, Odoo takes the customer payment's date into account to determine if the
+<../bank/reconciliation>`, eYssen takes the customer payment's date into account to determine if the
 customer can benefit from the cash discount or not.
 
 .. note::

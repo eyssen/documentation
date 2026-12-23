@@ -60,7 +60,7 @@ while GSTIN is required for generating e-Invoices and E-waybills.
 e-Invoice system
 ================
 
-Odoo is compliant with the **Indian Goods and Services Tax (GST) e-Invoice system** requirements.
+eYssen is compliant with the **Indian Goods and Services Tax (GST) e-Invoice system** requirements.
 
 Setup
 -----
@@ -71,7 +71,7 @@ NIC e-Invoice registration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You must register on the :abbr:`NIC (National Informatics Centre)` e-Invoice portal to get your
-**API credentials**. You need these credentials to :ref:`configure your Odoo Accounting app
+**API credentials**. You need these credentials to :ref:`configure your eYssen Accounting app
 <india/e-invoicing-configuration>`.
 
 #. Log in to the `NIC e-Invoice portal <https://einvoice1.gst.gov.in/>`_ by clicking
@@ -106,10 +106,10 @@ You must register on the :abbr:`NIC (National Informatics Centre)` e-Invoice por
 
 .. _india/e-invoicing-configuration:
 
-Configuration in Odoo
-~~~~~~~~~~~~~~~~~~~~~
+Configuration in eYssen
+~~~~~~~~~~~~~~~~~~~~~~~
 
-To enable the e-Invoice service in Odoo, go to :menuselection:`Accounting --> Configuration -->
+To enable the e-Invoice service in eYssen, go to :menuselection:`Accounting --> Configuration -->
 Settings --> Indian Electronic Invoicing`, and enter the :guilabel:`Username` and
 :guilabel:`Password` previously set for the API.
 
@@ -141,7 +141,7 @@ Workflow
 Invoice validation
 ~~~~~~~~~~~~~~~~~~
 
-Once an invoice is validated, a confirmation message is displayed at the top. Odoo automatically
+Once an invoice is validated, a confirmation message is displayed at the top. eYssen automatically
 uploads the JSON-signed file of validated invoices to the NIC e-Invoice portal after some time. If
 you want to process the invoice immediately, click :guilabel:`Process now`.
 
@@ -201,7 +201,7 @@ Cancel`.
 .. note::
    - If you want to abort the cancellation before processing the invoice, then click :guilabel:`Call
      Off EDI Cancellation`.
-   - Once you request to cancel the e-Invoice, Odoo automatically submits the JSON-signed file to
+   - Once you request to cancel the e-Invoice, eYssen automatically submits the JSON-signed file to
      the NIC e-Invoice portal. You can click :guilabel:`Process now` if you want to process the
      invoice immediately.
 
@@ -213,7 +213,7 @@ Management of negative lines in e-Invoices
 Negative lines are typically used to represent discounts or adjustments associated with specific
 products or global discounts. The government portal prohibits the submission of data with negative
 lines, which means they need to be converted based on the HSN code and GST rate. This is done
-automatically by Odoo.
+automatically by eYssen.
 
 .. example::
 
@@ -289,7 +289,7 @@ E-Way bill
 Setup
 -----
 
-Odoo is compliant with the **Indian Goods and Services Tax (GST) E-waybill system** requirements.
+eYssen is compliant with the **Indian Goods and Services Tax (GST) E-waybill system** requirements.
 
 .. _india/e-waybill-api:
 
@@ -297,7 +297,7 @@ API registration on NIC E-Way bill
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 You must register on the :abbr:`NIC (National Informatics Centre)` E-Way bill portal to create your
-**API credentials**. You need these credentials to :ref:`configure your Odoo Accounting app
+**API credentials**. You need these credentials to :ref:`configure your eYssen Accounting app
 <india/e-waybill-configuration>`.
 
 #. Log in to the `NIC E-Way bill portal <https://ewaybillgst.gov.in/>`_ by clicking
@@ -329,8 +329,8 @@ You must register on the :abbr:`NIC (National Informatics Centre)` E-Way bill po
 
 .. _india/e-waybill-configuration:
 
-Configuration in Odoo
-~~~~~~~~~~~~~~~~~~~~~
+Configuration in eYssen
+~~~~~~~~~~~~~~~~~~~~~~~
 
 To set up the E-Way bill service, go to :menuselection:`Accounting --> Configuration --> Settings
 --> Indian Electronic WayBill --> Setup E-Way bill`, and enter your :guilabel:`Username` and
@@ -383,8 +383,8 @@ message is displayed.
 
 .. note::
    - You can find the JSON-signed file in the attached files in the chatter.
-   - Odoo automatically uploads the JSON-signed file to the government portal after some time. Click
-     :guilabel:`Process now` if you want to process the invoice/bill immediately.
+   - eYssen automatically uploads the JSON-signed file to the government portal after some time.
+     Click :guilabel:`Process now` if you want to process the invoice/bill immediately.
 
 Invoice PDF report
 ~~~~~~~~~~~~~~~~~~
@@ -424,7 +424,7 @@ click :guilabel:`Request EDI Cancellation`.
 .. note::
    - If you want to abort the cancellation before processing the invoice, click :guilabel:`Call Off
      EDI Cancellation`.
-   - Once you request to cancel the E-Way bill, Odoo automatically submits the JSON-signed file to
+   - Once you request to cancel the E-Way bill, eYssen automatically submits the JSON-signed file to
      the government portal. You can click :guilabel:`Process Now` if you want to process the invoice
      immediately.
 
@@ -468,7 +468,7 @@ Indian Check GSTIN Status
 =========================
 
 The :guilabel:`Indian - Check GST Number Status` module allows you to verify the status of a
-:abbr:`GSTIN (Goods and Services Tax Identification Number)` directly from Odoo.
+:abbr:`GSTIN (Goods and Services Tax Identification Number)` directly from eYssen.
 
 To verify the status of a contact's GST number, access the customer's/vendor's form and click
 :guilabel:`Check GSTIN Status` next to the :guilabel:`GSTIN` field.
@@ -499,8 +499,8 @@ under Indian law, triggered when transaction amounts exceed specified thresholds
 notifies users when the value of invoices or bills surpasses these limits, prompting the application
 of the appropriate TDS/TCS.
 
-To configure Odoo to advise you on when to apply TDS/TCS, set the :guilabel:`TDS/TCS section`
-field on the corresponding account in the chart of accounts. Odoo will display a banner suggesting
+To configure eYssen to advise you on when to apply TDS/TCS, set the :guilabel:`TDS/TCS section`
+field on the corresponding account in the chart of accounts. eYssen will display a banner suggesting
 the TDS/TCS section under which tax might be applicable when recording an invoice or bill.
 
 Configuration
@@ -528,10 +528,10 @@ Configuration
 Applying TCS/TDS on invoices and bills
 --------------------------------------
 
-Based on the account used on the customer invoice or vendor bill, Odoo checks the TCS/TDS threshold
-limit. If the limit specified in the :guilabel:`TCS/TDS Section` of the account is exceeded, Odoo
-displays an alert that suggests applying the appropriate TCS/TDS. The alert will disappear once the
-TCS/TDS is applied.
+Based on the account used on the customer invoice or vendor bill, eYssen checks the TCS/TDS
+threshold limit. If the limit specified in the :guilabel:`TCS/TDS Section` of the account is
+exceeded, eYssen displays an alert that suggests applying the appropriate TCS/TDS. The alert will
+disappear once the TCS/TDS is applied.
 
 .. screenshot:: finance-fl-india-tcs-warning
    :menu: Accounting ‣ Customers ‣ Invoices ‣ (an invoice above the threshold)
@@ -553,7 +553,7 @@ the TDS details. Confirm the entry to apply the TDS.
    :module: l10n_in_withholding
    :notes: English UI, light theme, 1440px width.
 
-In Odoo, the aggregate total is calculated for partners sharing the same PAN number, across all
+In eYssen, the aggregate total is calculated for partners sharing the same PAN number, across all
 company branches.
 
 .. example::

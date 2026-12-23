@@ -18,7 +18,7 @@ grids, the QR-bill printing and the QR reference numbers described below.
 QR-bill
 =======
 
-The QR-bill (*QR-Rechnung*) replaced the former ISR payment slips. Odoo prints a compliant QR-bill
+The QR-bill (*QR-Rechnung*) replaced the former ISR payment slips. eYssen prints a compliant QR-bill
 (payment part and receipt) for customer invoices whose recipient bank account is a Swiss IBAN or
 QR-IBAN, when the invoice currency is CHF or EUR and both the company and the customer have a
 complete postal address.

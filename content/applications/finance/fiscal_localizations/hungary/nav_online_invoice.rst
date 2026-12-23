@@ -4,7 +4,7 @@ NAV Online Számla reporting
 
 Hungarian taxpayers must report the data of every issued invoice to the *Online Számla* system of
 the :abbr:`NAV (Nemzeti Adó- és Vámhivatal, National Tax and Customs Administration)` in real time.
-With the `eyssen_l10n_hu` module, Odoo sends the customer invoices, corrective invoices and credit
+With the `eyssen_l10n_hu` module, eYssen sends the customer invoices, corrective invoices and credit
 notes to NAV automatically after they are confirmed, follows the processing of the reports, and can
 import the invoices that suppliers reported on the company's tax number.
 
@@ -19,7 +19,7 @@ Technical user
 Create a *technical user* on the `Online Számla website <https://onlineszamla.nav.gov.hu>`_ (or, for
 testing, on the `test website <https://onlineszamla-test.nav.gov.hu>`_) and generate its **signing
 key** (*XML aláírókulcs*) and **exchange key** (*XML cserekulcs*). The user name, the password and the
-two keys are needed in Odoo.
+two keys are needed in eYssen.
 
 Settings
 --------
@@ -72,7 +72,7 @@ The user names, passwords and keys are masked on the screen, both here and on th
 Reporting invoices
 ==================
 
-When a customer invoice, corrective invoice or credit note is **confirmed**, Odoo first checks the
+When a customer invoice, corrective invoice or credit note is **confirmed**, eYssen first checks the
 :ref:`mandatory data <localizations/hungary/invoice-checks>`, then queues the data report. The
 report is sent by a background job about one minute later and is retried every five minutes until
 NAV accepts it. Nothing else has to be done by the user.
@@ -166,7 +166,7 @@ and set, in the :guilabel:`Hungarian Invoicing` section of the :guilabel:`Journa
   that were issued elsewhere under a foreign VAT registration (requires the first two options).
 
 .. warning::
-   Never use such a journal for invoices issued from Odoo: the continuous numbering and the data
+   Never use such a journal for invoices issued from eYssen: the continuous numbering and the data
    reporting obligation apply to every invoice issued by the company.
 
 .. _localizations/hungary/nav-import:
@@ -295,7 +295,7 @@ Technical annulment
 
 A data report that was sent with wrong data because of a technical error can be withdrawn with a
 *technical annulment* (*technikai érvénytelenítés*). It does not cancel the invoice itself, only the
-data report, and nothing changes on the invoice in Odoo.
+data report, and nothing changes on the invoice in eYssen.
 
 In the :ref:`settings <localizations/hungary/nav-settings>`, click :guilabel:`NAV technical
 annulment` and fill in:

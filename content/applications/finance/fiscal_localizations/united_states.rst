@@ -12,7 +12,7 @@ United States
 .. |NACHA| replace:: :abbr:`NACHA (National Automated Clearing House Association)`
 .. |ACH| replace:: :abbr:`ACH (Automated Clearing House)`
 
-The Odoo fiscal localization package for the United States follows the Generally Acceptable
+The eYssen fiscal localization package for the United States follows the Generally Acceptable
 Accounting Principles (GAAP) accounting standards and rules used to prepare financial statements,
 as outlined by the Financial Accounting Standards Board (FASB) and adopted by the Securities and
 Exchange Commission (SEC).
@@ -24,17 +24,17 @@ Exchange Commission (SEC).
 Configuration
 =============
 
-Below are the available modules in Odoo for accounting use in the United States.
+Below are the available modules in eYssen for accounting use in the United States.
 
 .. note::
    The modules listed below are either for reference only or are optional, as the core requirements
-   to operate under the US fiscal localization in Odoo are already included under the default
+   to operate under the US fiscal localization in eYssen are already included under the default
    package that came installed during database initialization.
 
    Verify the default package is in use by navigating to :menuselection:`Accounting App -->
    Settings` and under the :guilabel:`Fiscal Localization` section at the top, look for the `Generic
    Chart Template` selection to be listed next to the :guilabel:`Package` field label. This chart
-   template includes the necessary settings for the US localization for the Odoo *Accounting* app.
+   template includes the necessary settings for the US localization for the eYssen *Accounting* app.
 
    .. screenshot:: finance-fl-united-states-us-l10n-generic-chart-template
       :menu: Accounting ‣ Configuration ‣ Settings ‣ Fiscal Localization
@@ -75,7 +75,7 @@ Chart of accounts
 =================
 
 The :doc:`chart of accounts (COA) <../accounting/get_started/chart_of_accounts>` for the United
-States localization, in Odoo, follows the standard |GAAP| structure, with accounts grouped into
+States localization, in eYssen, follows the standard |GAAP| structure, with accounts grouped into
 seven main categories, with corresponding numeric values that prefix individual journal entries:
 
 - **Receivable**: the balance of money (or credit) due to the business for goods or services
@@ -101,10 +101,10 @@ seven main categories, with corresponding numeric values that prefix individual 
   indicated by the journal code labeled (or beginning) with a :guilabel:`6`.
 
 .. tip::
-   Predefined accounts are included in Odoo, as part of the |CoA| that's installed with the US
+   Predefined accounts are included in eYssen, as part of the |CoA| that's installed with the US
    localization package. The accounts listed below are preconfigured to perform certain operations
-   within Odoo. It is recommended to **not** delete these accounts; however, if changes are needed,
-   rename the accounts instead.
+   within eYssen. It is recommended to **not** delete these accounts; however, if changes are
+   needed, rename the accounts instead.
 
    .. list-table::
      :header-rows: 1
@@ -143,7 +143,7 @@ seven main categories, with corresponding numeric values that prefix individual 
 View, edit, and sort accounts
 -----------------------------
 
-Access the *Chart of Accounts* dashboard in Odoo by navigating to :menuselection:`Accounting app
+Access the *Chart of Accounts* dashboard in eYssen by navigating to :menuselection:`Accounting app
 --> Configuration --> Accounting: Chart of Accounts`.
 
 From the :guilabel:`Chart of Accounts` dashboard, create new accounts by clicking the
@@ -198,9 +198,9 @@ Taxes
 =====
 
 In the United States, tax rates and what is considered taxable vary by jurisdiction. Default *Sales*
-and *Purchase* taxes are created automatically when the Odoo *Accounting* application is installed.
-To manage existing or configure additional taxes, navigate to :menuselection:`Accounting -->
-Configuration --> Taxes`.
+and *Purchase* taxes are created automatically when the eYssen *Accounting* application is
+installed. To manage existing or configure additional taxes, navigate to :menuselection:`Accounting
+--> Configuration --> Taxes`.
 
 .. _l10n_us/cash-discount:
 
@@ -225,11 +225,11 @@ direct deposits, bill payments, and business transactions.
 Receive ACH payments: payment provider integration
 --------------------------------------------------
 
-|ACH| payments are supported by *Authorize.net* and *Stripe* payment integrations in Odoo.
+|ACH| payments are supported by *Authorize.net* and *Stripe* payment integrations in eYssen.
 
 .. seealso::
-   - :ref:`Setting up Authorize.net for ACH payments (Odoo) <authorize/ach_payments>`
+   - :ref:`Setting up Authorize.net for ACH payments (eYssen) <authorize/ach_payments>`
    - `Authorize.net's ACH payment processing for small businesses documentation
      <https://www.authorize.net/resources/blog/2021/ach-payments-for-small-businesses.html>`_
-   - :doc:`Setting up Stripe for ACH payments (Odoo) <../payment_providers/stripe>`
+   - :doc:`Setting up Stripe for ACH payments (eYssen) <../payment_providers/stripe>`
    - `Stripe's ACH Direct Debit documentation <https://docs.stripe.com/payments/ach-debit>`_

@@ -4,7 +4,7 @@ Cash register logs (NAV)
 
 Online cash registers and e-cash registers send their data to :abbr:`NAV (Nemzeti Adó- és
 Vámhivatal, National Tax and Customs Administration)`. The NAV *Online Pénztárgépnapló-lekérdező*
-(online cash register log query) service gives this data back to the taxpayer. Odoo downloads the
+(online cash register log query) service gives this data back to the taxpayer. eYssen downloads the
 log files of the company's cash registers from this service, keeps every file exactly as it was
 received, turns the files into documents and fiscal days, checks each fiscal day against its daily
 closing and posts the turnover to accounting in the posting mode chosen for the company or for the
@@ -111,7 +111,7 @@ register can have its own journals):
 What is created when the feature is enabled
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The first time :guilabel:`Cash Register Log Query` is enabled for a company, Odoo fills in what is
+The first time :guilabel:`Cash Register Log Query` is enabled for a company, eYssen fills in what is
 still empty (enabling it again later does not overwrite anything):
 
 - the miscellaneous journal *Cash Registers* (code `PTG`), set as :guilabel:`Cash Register
@@ -219,7 +219,7 @@ Missing files
 -------------
 
 The log files of a cash register are numbered consecutively. :guilabel:`Missing Files` lists the
-file numbers between the first and the last file held in Odoo that were never received. When files
+file numbers between the first and the last file held in eYssen that were never received. When files
 are missing:
 
 - the cash register is highlighted in the list, and the :guilabel:`Missing Files` filter finds it;
@@ -260,9 +260,9 @@ A failure on one cash register does not stop the others.
 How a download works
 --------------------
 
-For each cash register, Odoo first downloads the files above the last downloaded one (or from the
+For each cash register, eYssen first downloads the files above the last downloaded one (or from the
 first file NAV still serves), and then the gaps between the files already held that NAV can still
-serve. NAV returns a limited amount of data per answer: Odoo continues the download automatically
+serve. NAV returns a limited amount of data per answer: eYssen continues the download automatically
 until every available file is received, and skips the numbers that NAV no longer serves. Every file
 is saved as soon as it is received, even if a later step fails. :guilabel:`Last Download Result`
 shows the number of new files and, if NAV answered with an error, its message.
@@ -339,11 +339,11 @@ click :guilabel:`Import`. Accepted files:
 - ZIP files holding any number of these.
 
 The cash register is identified from the content of each file (a cash register that does not exist
-yet is created). A file already held in Odoo (the same file number of the same cash register, or the
-same content when the file has no number) is skipped and left as it is. The result lists the number
-of imported files, the files that were already there, and the files that could not be imported or
-read, with the reason; :guilabel:`Open the Files` shows the imported files. Imported files go through
-the same processing, checks and posting as the downloaded ones.
+yet is created). A file already held in eYssen (the same file number of the same cash register, or
+the same content when the file has no number) is skipped and left as it is. The result lists the
+number of imported files, the files that were already there, and the files that could not be
+imported or read, with the reason; :guilabel:`Open the Files` shows the imported files. Imported
+files go through the same processing, checks and posting as the downloaded ones.
 
 .. screenshot:: finance-fl-hungary-opf-import-wizard
    :menu: Accounting ‣ Cash Registers ‣ Import Log Files
@@ -562,7 +562,7 @@ with the number of the daily closing, or the AP number and the document number.
 - **Payment instruments**: each payment instrument of the documents is debited to its mapped
   account.
 - **VAT collectors** of receipts: each VAT collector is credited to its income account, net of VAT,
-  with the mapped sales tax; Odoo adds the tax line.
+  with the mapped sales tax; eYssen adds the tax line.
 - **Invoices issued on the cash register** (simplified invoices and the invoices of e-cash
   registers): see :ref:`below <localizations/hungary/cash-register-logs/invoices>`. The entry
   credits the receivable of the customer instead of income.
@@ -607,7 +607,7 @@ the cash register (or the company's :guilabel:`Cash Register Invoice Journal`):
   NAV again**.
 
 The cancellation or the return of an invoice becomes a **credit note** of the original invoice when
-the original invoice is known in Odoo. Otherwise, it is posted against income, like a receipt.
+the original invoice is known in eYssen. Otherwise, it is posted against income, like a receipt.
 
 When the entries of the day are posted, the invoices are posted first, then the turnover entries,
 and the receivable lines of the entries are reconciled with the invoices they pay.
@@ -691,7 +691,7 @@ available.
 Point of Sale reconciliation
 ============================
 
-When a cash register is driven by an Odoo Point of Sale, its turnover is already posted by the POS
+When a cash register is driven by an eYssen Point of Sale, its turnover is already posted by the POS
 sessions; posting it again from the NAV log would double the revenue. With the *Point of Sale* app
 installed:
 

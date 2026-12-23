@@ -39,20 +39,20 @@ test environment and one for production. In each of them, collect the following 
 - the **secret key** of the terminal (:dfn:`clave secreta de firma`).
 
 .. important::
-   Odoo only accepts messages signed with the **HMAC_SHA512_V2** signature version. Make sure your
+   eYssen only accepts messages signed with the **HMAC_SHA512_V2** signature version. Make sure your
    terminal is configured to use it in the Redsys administration portal; if you do not know how,
    ask your bank. Messages signed with another version, such as ``HMAC_SHA256_V1``, are rejected
    (see :ref:`payment_providers/redsys/troubleshooting`).
 
 .. note::
-   The URLs Redsys uses to report the payment result to Odoo (the online notification and the
+   The URLs Redsys uses to report the payment result to eYssen (the online notification and the
    customer return URLs) are sent to Redsys with each payment request, so you do not need to enter
    them in the Redsys administration portal.
 
 .. _payment_providers/redsys/configure_odoo:
 
-Odoo configuration
-==================
+eYssen configuration
+====================
 
 #. :ref:`Navigate to the payment provider Redsys <payment_providers/add_new>`.
 #. In the :guilabel:`Credentials` tab, fill in the fields with the values collected in the
@@ -97,7 +97,7 @@ to Redsys in the smallest unit of the currency (for example, cents for the euro)
 Test mode and production
 ========================
 
-The environment Odoo talks to follows the :guilabel:`State` of the payment provider:
+The environment eYssen talks to follows the :guilabel:`State` of the payment provider:
 
 .. list-table::
    :header-rows: 1
@@ -134,13 +134,13 @@ How payments are processed
 ==========================
 
 #. The customer selects Redsys (or Bizum) on the payment form and clicks :guilabel:`Pay`.
-#. Odoo generates a unique **order number** of 12 characters for the transaction: 4 digits followed
-   by 8 digits or capital letters. It identifies the payment in the Redsys administration portal
-   and is stored in the :guilabel:`Redsys Order Number` field of the transaction. It is also used
-   as the provider reference.
+#. eYssen generates a unique **order number** of 12 characters for the transaction: 4 digits
+   followed by 8 digits or capital letters. It identifies the payment in the Redsys administration
+   portal and is stored in the :guilabel:`Redsys Order Number` field of the transaction. It is also
+   used as the provider reference.
 #. The customer is redirected to the Redsys payment page, where they pay and, if required by their
    bank, authenticate.
-#. Redsys sends a signed notification to Odoo, and brings the customer back to the payment status
+#. Redsys sends a signed notification to eYssen, and brings the customer back to the payment status
    page of your database. The notification is the reference for the payment result; the customer
    return is only used if it carries the signed data.
 #. The state of the transaction is derived from the Redsys response code (``Ds_Response``):
@@ -160,7 +160,7 @@ How payments are processed
       * - Any other code
         - Error, with the reason shown when known, followed by the Redsys code
 
-Odoo also checks that the amount and the currency reported by Redsys match those of the
+eYssen also checks that the amount and the currency reported by Redsys match those of the
 transaction; if they do not, the transaction is set to error.
 
 .. _payment_providers/redsys/bizum:
@@ -187,11 +187,11 @@ payment method is activated on the Redsys provider (see :ref:`payment_providers/
 Refunds
 =======
 
-Full and partial :ref:`refunds <payment_providers/refunds>` can be made directly from Odoo, for card
-and Bizum payments. To refund a payment, navigate to it and click the :guilabel:`Refund` button, as
-explained in :ref:`payment_providers/refunds`.
+Full and partial :ref:`refunds <payment_providers/refunds>` can be made directly from eYssen, for
+card and Bizum payments. To refund a payment, navigate to it and click the :guilabel:`Refund`
+button, as explained in :ref:`payment_providers/refunds`.
 
-Odoo sends the refund request to Redsys immediately and the refund transaction is set to done when
+eYssen sends the refund request to Redsys immediately and the refund transaction is set to done when
 Redsys approves it (response code 900). If Redsys declines it (for example, *Refund not allowed*)
 or cannot be reached, the refund transaction is set to error with the reason.
 
@@ -211,7 +211,7 @@ following situations are the most common.
 The message is signed with an unsupported version
 -------------------------------------------------
 
-Odoo rejects the notification or the response with the message *The message is signed with version
+eYssen rejects the notification or the response with the message *The message is signed with version
 HMAC_SHA256_V1, but only HMAC_SHA512_V2 is supported. Configure the terminal to use
 HMAC_SHA512_V2.* Change the signature type of your terminal to HMAC_SHA512_V2 in the Redsys
 administration portal, or ask your bank to do it.

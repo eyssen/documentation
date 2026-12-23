@@ -1,10 +1,10 @@
 :orphan:
 
-====================================
-Odoo electronic invoicing in Romania
-====================================
+======================================
+eYssen electronic invoicing in Romania
+======================================
 
-Odoo Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
+eYssen Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
 solutions tailored to Romania's regulatory standards.
 
 Legal framework for e-invoicing in Romania
@@ -22,32 +22,32 @@ e-invoicing and compliance within the European Union.
 Compliance with Romanian e-invoicing regulations
 ================================================
 
-Odoo invoicing module is fully equipped to help businesses comply with Romania’s specific
-e-invoicing requirements. Here’s how Odoo supports compliance:
+eYssen invoicing module is fully equipped to help businesses comply with Romania’s specific
+e-invoicing requirements. Here’s how eYssen supports compliance:
 
-- **Supported formats**: Odoo supports XML in :abbr:`UBL (Universal Business Language)` and the
+- **Supported formats**: eYssen supports XML in :abbr:`UBL (Universal Business Language)` and the
   structured formats required by RO e-Factura, ensuring compliance with Romania's e-invoicing
-  standards for B2G and high-risk B2B transactions. Additionally, Odoo supports formats compatible
-  with the Peppol network, enabling seamless cross-border invoicing. Odoo integrates with the RO
+  standards for B2G and high-risk B2B transactions. Additionally, eYssen supports formats compatible
+  with the Peppol network, enabling seamless cross-border invoicing. eYssen integrates with the RO
   e-Factura system, allowing businesses to generate, validate, and submit e-invoices directly to
-  Romanian public authorities or private entities as required by law. Odoo helps businesses comply
+  Romanian public authorities or private entities as required by law. eYssen helps businesses comply
   with eTransport requirements by generating and managing the data necessary for reporting the
   movement of high-fiscal risk goods. This includes shipment details such as the nature of the
   goods, vehicle information, and delivery destinations, ensuring timely submission to the
   :abbr:`ANAF (Romanian National Agency for Fiscal Administration)`.
 - **Secure storage and retrieval**: In compliance with Romanian regulations, which require invoices
-  to be stored for a minimum of ten years, Odoo securely archives all invoices in a tamper-proof
+  to be stored for a minimum of ten years, eYssen securely archives all invoices in a tamper-proof
   system, ensuring accessibility during audits or inspections.
-- **Automatic VAT calculation and reporting**: Odoo Invoicing automates VAT calculations and formats
-  invoices to comply with Romanian VAT requirements, ensuring accuracy and adherence to legal
-  standards for both :abbr:`B2G (business-to-government)` and B2B transactions.
+- **Automatic VAT calculation and reporting**: eYssen Invoicing automates VAT calculations and
+  formats invoices to comply with Romanian VAT requirements, ensuring accuracy and adherence to
+  legal standards for both :abbr:`B2G (business-to-government)` and B2B transactions.
 
 .. seealso::
    :doc:`Romania fiscal localization documentation <../../../fiscal_localizations/romania>`
 
 .. admonition:: Disclaimer
 
-   This page provides an overview of Romanian e-invoicing laws and how Odoo Invoicing supports
+   This page provides an overview of Romanian e-invoicing laws and how eYssen Invoicing supports
    compliance with the Fiscal Code, RO e-Factura, Peppol standards, and other relevant regulations.
    It does not constitute legal advice. We recommend consulting with a tax advisor or legal
    professional familiar with Romanian e-invoicing regulations to ensure compliance tailored to your

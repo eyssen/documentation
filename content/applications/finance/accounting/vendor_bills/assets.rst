@@ -16,9 +16,9 @@ Depreciation** amount reported on the balance sheet equals $ 20,000, leaving us 
 **Not Depreciable Value**, or Salvage value.
 
 Assets are managed by the *Odoo 18 Assets Management* (`om_account_asset`) module. For each asset,
-Odoo computes a **depreciation board** and creates the depreciation entries periodically.
+eYssen computes a **depreciation board** and creates the depreciation entries periodically.
 
-Odoo supports the following depreciation methods (:guilabel:`Computation Method`):
+eYssen supports the following depreciation methods (:guilabel:`Computation Method`):
 
 - :guilabel:`Linear`: the depreciation amount is the gross value divided by the number of
   depreciations.

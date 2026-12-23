@@ -32,8 +32,8 @@ Configuration on the Nuvei Dashboard
 
 .. _payment_providers/nuvei/odoo:
 
-Configuration on Odoo
-=====================
+Configuration on eYssen
+=======================
 
 #. :ref:`Navigate to the payment provider Nuvei <payment_providers/add_new>` and fill in the
    :guilabel:`Merchant Identifier`, :guilabel:`Site Identifier`, and :guilabel:`Secret Key` fields

@@ -22,13 +22,13 @@ localization.
        :abbr:`SII (Servicio de Impuestos Internos)` regulations and guidelines.
 
 .. note::
-   - Odoo automatically installs the appropriate package for the company according to the country
+   - eYssen automatically installs the appropriate package for the company according to the country
      selected at the creation of the database.
    - Electronic invoicing with the :abbr:`SII (Servicio de Impuestos Internos)` (DTE emission and
      reception, CAF folios, electronic receipts, delivery guides, electronic exports, the
      eCommerce and Point of Sale electronic documents) and the *Propuesta F29* / *Balance
      Tributario (8 columnas)* reports are **not** available in this edition. Documents are numbered
-     with the SII document types and printed by Odoo; the electronic documents must be issued
+     with the SII document types and printed by eYssen; the electronic documents must be issued
      through the SII portal (*Facturación MiPyme*) or another certified system.
 
 Company information
@@ -128,7 +128,7 @@ The document type on each transaction is determined by:
 Journals
 ========
 
-*Sales journals* in Odoo usually represent a business unit or location.
+*Sales journals* in eYssen usually represent a business unit or location.
 
 .. example::
    - Ventas Santiago.

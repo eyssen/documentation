@@ -7,7 +7,7 @@ Customer invoices
 A customer invoice is a document issued by a company for products and/or services sold to a
 customer. It records receivables as they are sent to customers. Customer invoices can include
 amounts due for the goods and/or services provided, applicable sales taxes, shipping and handling
-fees, and other charges. Odoo supports multiple invoicing and payment workflows.
+fees, and other charges. eYssen supports multiple invoicing and payment workflows.
 
 .. seealso::
    :doc:`/applications/finance/accounting/customer_invoices/overview`
@@ -34,7 +34,7 @@ manually from :menuselection:`Accounting --> Customers --> Invoices`, or from th
 An invoice must include the required information to enable the customer to pay promptly for their
 goods and services. Make sure the following fields are appropriately completed:
 
-- :guilabel:`Customer`: When a customer is selected, Odoo automatically pulls information from the
+- :guilabel:`Customer`: When a customer is selected, eYssen automatically pulls information from the
   customer record like the invoice address,
   :doc:`preferred payment terms <customer_invoices/payment_terms>`,
   :doc:`fiscal positions <taxes/fiscal_positions>`, receivable account, and more onto the invoice.
@@ -190,7 +190,7 @@ Positions <taxes/fiscal_positions>`, :doc:`Incoterms <customer_invoices/incoterm
 added or modified in the :guilabel:`Other Info` tab.
 
 .. note::
-   Odoo initially creates invoices in :guilabel:`Draft` status. Draft invoices have no accounting
+   eYssen initially creates invoices in :guilabel:`Draft` status. Draft invoices have no accounting
    impact until they are :ref:`confirmed <accounting/invoice/confirmation>`.
 
 .. seealso::
@@ -203,7 +203,7 @@ Invoice confirmation
 
 Click :guilabel:`Confirm` when the invoice is completed. The invoice's status changes to
 :guilabel:`Posted`, and a journal entry is generated based on the invoice configuration. On
-confirmation, Odoo assigns each invoice a unique number from a defined :doc:`sequence
+confirmation, eYssen assigns each invoice a unique number from a defined :doc:`sequence
 <customer_invoices/sequence>`.
 
 .. note::
@@ -259,8 +259,8 @@ is installed), select the preferred :guilabel:`Invoice sending`
 method in the :guilabel:`Customer Invoices` section.
 
 .. note::
-   Sending letters in Odoo requires :doc:`In-App Purchase (IAP) <../../essentials/in_app_purchase>`
-   credit or tokens.
+   Sending letters in eYssen requires :doc:`In-App Purchase (IAP)
+   <../../essentials/in_app_purchase>` credit or tokens.
 
 To send the invoice to the customer, navigate back to the invoice record and follow these steps:
 
@@ -325,7 +325,7 @@ To check all invoices that have not yet been sent, go to :menuselection:`Account
 Payment and reconciliation
 ==========================
 
-In Odoo, an invoice is considered :guilabel:`Paid` when the associated accounting entry has been
+In eYssen, an invoice is considered :guilabel:`Paid` when the associated accounting entry has been
 reconciled with a corresponding bank transaction.
 
 .. seealso::
@@ -337,11 +337,11 @@ reconciled with a corresponding bank transaction.
 Payment follow-up
 =================
 
-Odoo's :doc:`follow-up actions <payments/follow_up>` help companies follow up on customer invoices.
-Different actions can be set up to remind customers to pay their outstanding invoices, depending on
-how much the customer is overdue. These actions are bundled into follow-up levels that trigger when
-an invoice is overdue by a certain number of days. If there are multiple overdue invoices for the
-same customer, the actions are performed on the most overdue invoice.
+eYssen's :doc:`follow-up actions <payments/follow_up>` help companies follow up on customer
+invoices. Different actions can be set up to remind customers to pay their outstanding invoices,
+depending on how much the customer is overdue. These actions are bundled into follow-up levels that
+trigger when an invoice is overdue by a certain number of days. If there are multiple overdue
+invoices for the same customer, the actions are performed on the most overdue invoice.
 
 .. _accounting/invoice/reporting:
 

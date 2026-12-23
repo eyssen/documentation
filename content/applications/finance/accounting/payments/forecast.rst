@@ -2,12 +2,12 @@
 Forecast future bills to pay
 ============================
 
-In Odoo, you can manage payments by setting automatic **Payments Terms** and **follow-ups**.
+In eYssen, you can manage payments by setting automatic **Payments Terms** and **follow-ups**.
 
 Configuration: payment terms
 ============================
 
-In order to track vendor conditions, we use **Payment Terms** in Odoo. They allow keeping track of
+In order to track vendor conditions, we use **Payment Terms** in eYssen. They allow keeping track of
 due dates on invoices. Examples of **Payment Terms** are:
 
 -  50% within 30 days
@@ -21,8 +21,8 @@ and click :guilabel:`New` to add new terms, or click existing ones to modify the
 
 Once **Payment Terms** are defined, you can assign them to your vendor by default. To do so, go to
 :menuselection:`Accounting --> Vendors --> Vendors`, select a vendor, click the :guilabel:`Sales &
-Purchase` tab, and select a specific **Payment Term** in the :guilabel:`Purchase` section. This way, every time you purchase from this vendor, Odoo
-automatically proposes the chosen Payment Term.
+Purchase` tab, and select a specific **Payment Term** in the :guilabel:`Purchase` section. This way,
+every time you purchase from this vendor, eYssen automatically proposes the chosen Payment Term.
 
 .. note::
    If you do not set a specific Payment Term on a vendor, you can still set one on the vendor bill.

@@ -2,7 +2,7 @@
 Internal transfers
 ==================
 
-Internal money transfers can be handled in Odoo. At least two bank or cash accounts are needed to
+Internal money transfers can be handled in eYssen. At least two bank or cash accounts are needed to
 make internal transfers.
 
 .. seealso::

@@ -4,8 +4,8 @@
 Payments
 ========
 
-In Odoo, payments can either be automatically linked to an invoice or bill or be stand-alone records
-for use at a later date:
+In eYssen, payments can either be automatically linked to an invoice or bill or be stand-alone
+records for use at a later date:
 
 - If a payment is **linked to an invoice or bill**, it reduces/settles the amount due on the
   invoice. Multiple payments on the same invoice are possible.
@@ -23,11 +23,11 @@ for use at a later date:
 Payment methods
 ===============
 
-Several payment methods are available in Odoo to allow different configurations for different types
-of payments. Examples of payment methods include manual payments (such as cash), :doc:`checks
-<payments/pay_checks>`, and :doc:`online payment providers <payments/online>`. Payment methods can be
-configured in the :guilabel:`Incoming Payments` and :guilabel:`Outgoing Payments` tabs of a bank or
-cash journal.
+Several payment methods are available in eYssen to allow different configurations for different
+types of payments. Examples of payment methods include manual payments (such as cash), :doc:`checks
+<payments/pay_checks>`, and :doc:`online payment providers <payments/online>`. Payment methods can
+be configured in the :guilabel:`Incoming Payments` and :guilabel:`Outgoing Payments` tabs of a bank
+or cash journal.
 
 .. seealso::
    :doc:`../../sales/point_of_sale/payment_methods` for Point of Sale
@@ -58,7 +58,7 @@ Checks
 ------
 
 :doc:`Vendor bills can be paid by check <payments/pay_checks>` using a dedicated outgoing payment
-method, which allows check numbers to be tracked and checks to be printed directly from Odoo.
+method, which allows check numbers to be tracked and checks to be printed directly from eYssen.
 
 For incoming customer check payments, you can use the default :guilabel:`Manual Payment` payment
 method, or you can create a payment method specifically for checks to help identify such payments
@@ -75,9 +75,9 @@ When registering a customer payment :ref:`on an invoice <accounting/payments/fro
 payment method.
 
 .. note::
-   Registering a customer payment by check in Odoo does not move funds. Checks must be deposited in
-   order to make the payment. Once deposited to your bank, the check should appear as a :doc:`bank
-   transaction <bank/transactions>`, at which point it can be :doc:`reconciled
+   Registering a customer payment by check in eYssen does not move funds. Checks must be deposited
+   in order to make the payment. Once deposited to your bank, the check should appear as a
+   :doc:`bank transaction <bank/transactions>`, at which point it can be :doc:`reconciled
    <bank/reconciliation>` with the registered payment.
 
 .. tip::
@@ -125,8 +125,8 @@ After the payment is registered, the customer invoice or vendor bill is marked a
 
    .. group-tab:: Using outstanding accounts
 
-      By default, payments in Odoo do not create journal entries, but they can easily be configured
-      to create journal entries using :ref:`outstanding accounts
+      By default, payments in eYssen do not create journal entries, but they can easily be
+      configured to create journal entries using :ref:`outstanding accounts
       <accounting/journals/outstanding-accounts>`.
 
       Registering a payment on a customer invoice or vendor bill generates a new journal entry and
@@ -205,7 +205,7 @@ For a single invoice or bill
 
    .. group-tab:: Without outstanding accounts
 
-      By default, payments in Odoo do not create journal entries. As a result, there is no payment
+      By default, payments in eYssen do not create journal entries. As a result, there is no payment
       to match.
 
    .. group-tab:: Using outstanding accounts

@@ -25,8 +25,8 @@ standard import tool. Go to the :guilabel:`Accounting Dashboard`, click the :ico
 :guilabel:`(ellipsis)` icon on the :guilabel:`Bank` journal and select :guilabel:`Transactions`,
 then click the :icon:`fa-cog` :guilabel:`(gear)` icon and select :guilabel:`Import records`.
 
-After setting the necessary formatting options and mapping the file columns with their related Odoo
-fields, you can run a :guilabel:`Test` and :guilabel:`Import` your bank transactions.
+After setting the necessary formatting options and mapping the file columns with their related
+eYssen fields, you can run a :guilabel:`Test` and :guilabel:`Import` your bank transactions.
 
 .. tip::
    For the banks covered by a dedicated importer (OTP, K&H, CIB, Raiffeisen, Wise), use the
@@ -54,7 +54,7 @@ Statements
 A **bank statement** is a document provided by a bank or financial institution that lists the
 transactions that have occurred in a particular bank account over a specified period of time.
 
-In Odoo Accounting, it is optional to group transactions by their related statement, but depending
+In eYssen Accounting, it is optional to group transactions by their related statement, but depending
 on your business flow, you may want to record them for control purposes.
 
 .. important::
@@ -78,7 +78,7 @@ belonging to the bank statement and, in the :guilabel:`Statement` column, either
 statement or type a reference and click :guilabel:`Create and edit...` to open the statement form.
 
 A statement can also be created directly from :guilabel:`Statements`: click :guilabel:`New`, and
-Odoo proposes a :guilabel:`Reference` built from the journal code and the date, and carries the
+eYssen proposes a :guilabel:`Reference` built from the journal code and the date, and carries the
 :guilabel:`Starting Balance` over from the journal's previous statement.
 
 On the statement form, fill out the :guilabel:`Reference`, the :guilabel:`Date`, the

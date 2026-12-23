@@ -8,7 +8,7 @@ your business records, such as :doc:`customer invoices <../customer_invoices>`, 
 businesses, but it also offers several benefits, such as reduced risk of errors in financial
 reports, detection of fraudulent activities, and improved cash flow management.
 
-Thanks to the bank :doc:`reconciliation models <reconciliation_models>`, Odoo pre-selects the
+Thanks to the bank :doc:`reconciliation models <reconciliation_models>`, eYssen pre-selects the
 matching entries automatically.
 
 .. seealso::
@@ -104,7 +104,7 @@ Transactions can be matched automatically with the use of :doc:`reconciliation m
      balanced, the button reads :guilabel:`Reconcile` and cannot be clicked.
    - :guilabel:`Reset reconciliation` clears everything you selected on the transaction and starts
      over from the automatic proposal.
-   - :guilabel:`Unreconcile` undoes a reconciliation that was already validated. Odoo asks for a
+   - :guilabel:`Unreconcile` undoes a reconciliation that was already validated. eYssen asks for a
      confirmation first.
    - :guilabel:`View move` opens the journal entry generated for the transaction.
 
@@ -185,8 +185,8 @@ Automatic reconciliation
 ========================
 
 When a reconciliation model has :guilabel:`Auto-validate` enabled and its conditions are perfectly
-met, Odoo reconciles the transaction on its own, without waiting for you. Lines reconciled this way
-carry the :guilabel:`Automatic` provenance and name the rule that matched them, so an automatic
+met, eYssen reconciles the transaction on its own, without waiting for you. Lines reconciled this
+way carry the :guilabel:`Automatic` provenance and name the rule that matched them, so an automatic
 match can always be traced back.
 
 Transactions that could not be matched at import time are retried once a day by the *eYssen

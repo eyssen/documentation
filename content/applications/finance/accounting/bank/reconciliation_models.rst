@@ -47,7 +47,7 @@ automatically` or is :guilabel:`Manual only`.
 Default reconciliation models
 =============================
 
-In Odoo, different models are available by default depending on the company's fiscal localization.
+In eYssen, different models are available by default depending on the company's fiscal localization.
 These can be updated if needed. Users can also create their own reconciliation models by clicking
 :guilabel:`New`.
 
@@ -67,8 +67,8 @@ These can be updated if needed. Users can also create their own reconciliation m
 Invoices/Bills perfect match
 ----------------------------
 
-This model should be at the top of the *sequence* of models, as it enables Odoo to suggest matching
-existing invoices or bills with a bank transaction based on set conditions.
+This model should be at the top of the *sequence* of models, as it enables eYssen to suggest
+matching existing invoices or bills with a bank transaction based on set conditions.
 
 .. screenshot:: accounting-reconciliation-models-perfect-match
    :menu: Accounting ‣ Configuration ‣ Banks ‣ Reconciliation Models ‣ Invoices/Bills perfect match
@@ -79,7 +79,7 @@ existing invoices or bills with a bank transaction based on set conditions.
    :module: account, account_reconcile_model_oca, eyssen_accountant
    :notes: English UI, light theme, 1440px width.
 
-Odoo automatically reconciles the payment when the :guilabel:`Reconcile automatically` option is
+eYssen automatically reconciles the payment when the :guilabel:`Reconcile automatically` option is
 enabled, and the model conditions are perfectly met. In this case, it expects to find on the bank statement's
 line the invoice/payment's reference (as :guilabel:`Label` is selected) and the partner's name
 (as :guilabel:`Partner is set` is selected) to suggest the correct counterpart entry and reconcile
@@ -134,12 +134,12 @@ reconciliation model :guilabel:`Type` is :guilabel:`Rule to suggest counterpart 
 
 .. note::
    `Regular expressions <https://regexone.com/>`_, often abbreviated as **Regex**, can be used in
-   Odoo in various ways to search, validate, and manipulate data within the system. Regex can be
+   eYssen in various ways to search, validate, and manipulate data within the system. Regex can be
    powerful but also complex, so it's essential to use it judiciously and with a good understanding
    of the patterns you're working with.
 
    To use regular expressions in your reconciliation models, set the :guilabel:`Transaction Type`
-   to :guilabel:`Match Regex` and add your expression. Odoo automatically retrieves the
+   to :guilabel:`Match Regex` and add your expression. eYssen automatically retrieves the
    transactions that match your Regex expression and the conditions specified in your model.
 
    .. screenshot:: accounting-reconciliation-models-regex
@@ -158,7 +158,7 @@ Partner mapping allows you to establish rules for automatically matching transac
 partner account, saving time and reducing the risk of errors that can occur during manual
 reconciliation. For example, you can create a partner mapping rule for incoming payments with
 specific reference numbers or keywords in the transaction description. When an incoming payment
-meets these criteria, Odoo automatically maps it to the corresponding customer's account.
+meets these criteria, eYssen automatically maps it to the corresponding customer's account.
 
 To create a partner mapping rule, go to the :guilabel:`Partner Mapping` tab and enter the
 :guilabel:`Find Text in Label`, :guilabel:`Find Text in Notes`, and :guilabel:`Partner`.

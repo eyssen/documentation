@@ -30,7 +30,7 @@ Fiscal years can also be managed from :menuselection:`Accounting --> Configurati
 --> Fiscal Year`.
 
 .. note::
-   Once the set fiscal period is over, Odoo automatically reverts to the default periodicity,
+   Once the set fiscal period is over, eYssen automatically reverts to the default periodicity,
    considering the value specified in the :guilabel:`Last Day` field.
 
 .. _year-end/checklist:
@@ -67,7 +67,8 @@ Then, to close the fiscal year:
   correct.
 - Reconcile all accounts on the :ref:`balance sheet <accounting/reporting/balance-sheet>`:
 
-  - Update the bank balances in Odoo according to the actual balances found on the bank statements.
+  - Update the bank balances in eYssen according to the actual balances found on the bank
+    statements.
   - Reconcile all transactions in the cash and bank accounts by running the :ref:`aged receivables
     <accounting/reporting/aged-receivable>` and :ref:`aged payables
     <accounting/reporting/aged-payable>` reports.
@@ -89,7 +90,7 @@ Next, the accountant likely verifies balance sheet items and book entries for:
 
 During the year-end audit, the accountant may print paper copies of all balance sheet items (e.g.,
 loans, bank accounts, prepayments, sales tax statements) to compare them against the balances
-recorded in Odoo.
+recorded in eYssen.
 
 .. tip::
    As part of this process, setting a :ref:`lock date <year-end/lock-dates>` to the last day
@@ -145,7 +146,7 @@ in the :guilabel:`Fiscal Period Closing` section.
 Current year's earnings
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-Odoo uses a unique account type called **current year's earnings** to display the difference
+eYssen uses a unique account type called **current year's earnings** to display the difference
 between the **income** and **expense** accounts.
 
 .. note::

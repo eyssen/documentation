@@ -1,10 +1,10 @@
 :orphan:
 
-====================================
-Odoo electronic invoicing in Ireland
-====================================
+======================================
+eYssen electronic invoicing in Ireland
+======================================
 
-Odoo Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
+eYssen Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
 solutions tailored to Ireland's regulatory standards.
 
 Legal framework for e-invoicing in Ireland
@@ -22,24 +22,24 @@ e-invoicing is increasingly encouraged to enhance efficiency, transparency, and 
 Compliance with Irish e-invoicing regulations
 =============================================
 
-Odoo Invoicing is equipped to meet Ireland's e-invoicing requirements, ensuring businesses
-can operate with confidence. Here is how Odoo ensures compliance:
+eYssen Invoicing is equipped to meet Ireland's e-invoicing requirements, ensuring businesses
+can operate with confidence. Here is how eYssen ensures compliance:
 
-- **Supported formats**: Odoo supports the XML and :abbr:`UBL (Universal Business Language)` formats
-  required for Peppol compliance and ensures compatibility with the European Standard EN 16931,
-  which is the basis for public sector e-invoicing in Ireland. Odoo seamlessly integrates with the
-  Peppol network, enabling businesses to send compliant e-invoices directly to Irish public sector
-  bodies and facilitating cross-border invoicing in line with EU standards.
+- **Supported formats**: eYssen supports the XML and :abbr:`UBL (Universal Business Language)`
+  formats required for Peppol compliance and ensures compatibility with the European Standard EN
+  16931, which is the basis for public sector e-invoicing in Ireland. eYssen seamlessly integrates
+  with the Peppol network, enabling businesses to send compliant e-invoices directly to Irish public
+  sector bodies and facilitating cross-border invoicing in line with EU standards.
 - **Secure storage and retrieval**: In accordance with Irish regulations that require businesses to
-  retain invoices for a minimum of six years, Odoo securely archives all invoices in a tamper-proof
-  system, ensuring they can be easily accessed during audits or inspections.
-- **Automatic VAT calculation and reporting**: Odoo Invoicing ensures full compliance with Irish VAT
-  regulations by automatically calculating and including VAT in invoices, while formatting them to
-  meet the legal requirements for both B2B and :abbr:`B2G (business-to-government)` transactions.
+  retain invoices for a minimum of six years, eYssen securely archives all invoices in a
+  tamper-proof system, ensuring they can be easily accessed during audits or inspections.
+- **Automatic VAT calculation and reporting**: eYssen Invoicing ensures full compliance with Irish
+  VAT regulations by automatically calculating and including VAT in invoices, while formatting them
+  to meet the legal requirements for both B2B and :abbr:`B2G (business-to-government)` transactions.
 
 .. admonition:: Disclaimer
 
-   This page provides an overview of Irish e-invoicing laws and how Odoo Invoicing supports
+   This page provides an overview of Irish e-invoicing laws and how eYssen Invoicing supports
    compliance with EU Directive 2014/55/EU, Peppol standards, and other relevant regulations. It
    does not constitute legal advice. We recommend consulting with a tax advisor or legal
    professional familiar with Irish e-invoicing regulations to ensure compliance tailored to your

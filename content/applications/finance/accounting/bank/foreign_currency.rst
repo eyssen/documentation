@@ -2,9 +2,9 @@
 Manage a bank account in a foreign currency
 ===========================================
 
-In Odoo, every transaction is recorded in the default currency of the company, and reports are all
+In eYssen, every transaction is recorded in the default currency of the company, and reports are all
 based on that default currency. When you have a bank account in a foreign currency, for every
-transaction, Odoo stores two values:
+transaction, eYssen stores two values:
 
 -  The debit/credit in the currency of the *company*;
 -  The debit/credit in the currency of the *bank account*.
@@ -42,15 +42,15 @@ save.
    :module: account
    :notes: English UI, light theme, 1440px width.
 
-Upon creation of the journal, Odoo automatically links the bank account to the journal. It can be
+Upon creation of the journal, eYssen automatically links the bank account to the journal. It can be
 found under :menuselection:`Accounting --> Configuration --> Accounting: Chart of Accounts`.
 
 Vendor bill in a foreign currency
 =================================
 
 To pay a bill in a foreign currency, simply select the currency next to the :guilabel:`Journal`
-field and register the payment. Odoo automatically creates and posts the foreign **exchange gain or
-loss** as a new journal entry.
+field and register the payment. eYssen automatically creates and posts the foreign **exchange gain
+or loss** as a new journal entry.
 
 .. screenshot:: accounting-foreign-currency-bill
    :menu: Accounting ‣ Vendors ‣ Bills ‣ (a bill)
@@ -62,7 +62,7 @@ loss** as a new journal entry.
    :notes: English UI, light theme, crop to the header.
 
 .. note::
-   Note that you can pay a foreign bill with another currency. In that case, Odoo automatically
+   Note that you can pay a foreign bill with another currency. In that case, eYssen automatically
    converts between the two currencies.
 
 Exchange differences

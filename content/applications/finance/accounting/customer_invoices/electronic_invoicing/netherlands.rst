@@ -1,10 +1,10 @@
 :orphan:
 
-============================================
-Odoo electronic invoicing in the Netherlands
-============================================
+==============================================
+eYssen electronic invoicing in the Netherlands
+==============================================
 
-Odoo Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
+eYssen Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
 solutions tailored to the Netherlands' regulatory standards.
 
 Legal framework for e-invoicing in the Netherlands
@@ -21,17 +21,17 @@ strongly encouraged to enhance transparency and efficiency in business processes
 Compliance with Dutch e-invoicing regulations
 =============================================
 
-Odoo invoicing is equipped to support businesses with the Netherlands' e-invoicing requirements.
-Here is how Odoo ensures compliance:
+eYssen invoicing is equipped to support businesses with the Netherlands' e-invoicing requirements.
+Here is how eYssen ensures compliance:
 
-- **Supported formats**: Odoo supports :abbr:`UBL (Universal Business Language)` XML, which is the
+- **Supported formats**: eYssen supports :abbr:`UBL (Universal Business Language)` XML, which is the
   standard format for e-invoicing in the Netherlands. It ensures compatibility with both Digipoort
   for domestic B2G transactions and the Peppol network for international e-invoicing.
 - **Secure storage and retrieval**: In accordance with Dutch regulations, which require businesses
-  to store invoices for a minimum of seven years, Odoo securely archives all invoices in a
+  to store invoices for a minimum of seven years, eYssen securely archives all invoices in a
   tamper-proof system, ensuring they are accessible during audits or inspections.
-- **Automatic VAT calculation and reporting**: Odoo Invoicing automates VAT calculations and formats
-  invoices to meet Dutch VAT requirements, ensuring compliance with legal standards for both
+- **Automatic VAT calculation and reporting**: eYssen Invoicing automates VAT calculations and
+  formats invoices to meet Dutch VAT requirements, ensuring compliance with legal standards for both
   :abbr:`B2G (business-to-government)` and B2B transactions.
 
 .. seealso::
@@ -39,7 +39,7 @@ Here is how Odoo ensures compliance:
 
 .. admonition:: Disclaimer
 
-   This page provides an overview of Dutch e-invoicing laws and how Odoo Invoicing supports
+   This page provides an overview of Dutch e-invoicing laws and how eYssen Invoicing supports
    compliance with EU Directive 2014/55/EU, Digipoort, Peppol standards, and other relevant
    regulations. It does not constitute legal advice. We recommend consulting with a tax advisor or
    legal professional familiar with Dutch e-invoicing regulations to ensure compliance tailored to

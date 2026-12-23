@@ -25,7 +25,7 @@ The cash register manages **every** cash journal of the database: vouchers, cash
 numbering and locks. When `l10n_ro_cash` installs the cash register as a dependency in a database
 that already contains companies of other countries, the cash register is **disabled** for the
 non-Romanian companies that already have journal entries: their cash journals keep working as
-before, as in standard Odoo. The companies without entries, the new companies and the Romanian
+before, in the standard way. The companies without entries, the new companies and the Romanian
 companies get the cash register.
 
 The setting is the :guilabel:`Cash Register Disabled` field, displayed on the cash journals
@@ -173,7 +173,7 @@ adapt them if the law changes.
 How the limits are checked
 --------------------------
 
-Each time a cash payment is posted or a cash line is recorded, Odoo adds up, for the partner and
+Each time a cash payment is posted or a cash line is recorded, eYssen adds up, for the partner and
 the day of the operation, the operations of **all the cash journals of the company** on that
 day (cancelled vouchers excluded), converted into the currency of the company. A contact that is
 a company is a legal entity; any other contact is an individual. The partner is the commercial

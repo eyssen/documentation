@@ -6,11 +6,11 @@ Romania
 =======
 
 The Romanian localization combines the standard :guilabel:`Romania - Accounting` package, the
-standard E-Factura and E-Transport integrations of Odoo, and a set of *eYssen* modules. Together
-they cover invoicing according to the Fiscal Code, the exchange rates of the National Bank of
-Romania (BNR), bank statement and cash documents, E-Factura for businesses and individuals, the
-declarations to the ANAF (*D300*, *D390*, *D394*, *D101*, SAF-T *D406*), the annual financial
-statements, the mandatory accounting registers, fixed assets and stock accounting.
+standard E-Factura and E-Transport integrations, and a set of *eYssen* modules. Together they cover
+invoicing according to the Fiscal Code, the exchange rates of the National Bank of Romania (BNR),
+bank statement and cash documents, E-Factura for businesses and individuals, the declarations to the
+ANAF (*D300*, *D390*, *D394*, *D101*, SAF-T *D406*), the annual financial statements, the mandatory
+accounting registers, fixed assets and stock accounting.
 
 The Romanian features only apply to the companies whose **fiscal country** is Romania, so the
 localization can be installed in a database that also contains Hungarian or Spanish companies (see
@@ -220,7 +220,7 @@ provided by the eYssen *Romania - E-Factura Extensions* module.
 Connection to the SPV
 ---------------------
 
-Odoo sends the invoices to the ANAF *Spațiul Privat Virtual* (SPV) with the company's own OAuth
+eYssen sends the invoices to the ANAF *Spațiul Privat Virtual* (SPV) with the company's own OAuth
 credentials. In :menuselection:`Accounting --> Configuration --> Settings --> Romanian E-Factura`:
 
 #. Register an application on the ANAF developer portal with the :guilabel:`Callback URL` shown in

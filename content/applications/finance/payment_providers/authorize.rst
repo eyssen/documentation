@@ -14,7 +14,7 @@ Configuration
 Credentials tab
 ---------------
 
-Odoo needs your **API Credentials & Keys** to connect with your Authorize.Net account, which
+eYssen needs your **API Credentials & Keys** to connect with your Authorize.Net account, which
 comprise:
 
 - **API Login ID**: The ID solely used to identify the account with Authorize.Net.
@@ -24,12 +24,12 @@ comprise:
 
 To retrieve them, log into your Authorize.Net account, go to :menuselection:`Account --> Settings
 --> Security Settings --> API Credentials & Keys`, generate your **Transaction Key** and
-**Signature Key**, and paste them on the related fields in Odoo. Then, click on **Generate Client
+**Signature Key**, and paste them on the related fields in eYssen. Then, click on **Generate Client
 Key**.
 
 .. important::
    To test Authorize.Net with a *sandbox* account, change the :guilabel:`State` to :guilabel:`Test
-   Mode`. We recommend doing this on a test Odoo database, rather than on your main database.
+   Mode`. We recommend doing this on a test eYssen database, rather than on your main database.
 
    If you use the :guilabel:`Test Mode` with a regular account, it results in the following error:
    *The merchant login ID or password is invalid or the account is inactive*.
@@ -63,10 +63,10 @@ Configuration
 
 To give customers the possibility to pay using ACH, `sign up for Authorize.Net eCheck's service
 <https://www.authorize.net/payments/echeck.html>`_. Once eCheck is activated, duplicate the
-previously configured Authorize.Net payment provider on Odoo by going to :menuselection:`Accounting
---> Configuration --> Payment Providers --> Authorize.net`. Then, click the cog icon
-(:guilabel:`⛭`) and select :guilabel:`Duplicate`. Change the provider's name to differentiate both
-versions (e.g., `Authorize.net - Banks`).
+previously configured Authorize.Net payment provider on eYssen by going to
+:menuselection:`Accounting --> Configuration --> Payment Providers --> Authorize.net`. Then, click
+the cog icon (:guilabel:`⛭`) and select :guilabel:`Duplicate`. Change the provider's name to
+differentiate both versions (e.g., `Authorize.net - Banks`).
 
 When ready, change the provider's :guilabel:`State` to :guilabel:`Enabled` for a regular account or
 :guilabel:`Test Mode` for a sandbox account.
@@ -86,7 +86,7 @@ Export from Authorize.Net
 - Log in to Authorize.Net.
 - Go to :menuselection:`Account --> Statements --> eCheck.Net Settlement Statement`.
 - Define an export range using an *opening* and *closing* batch settlement. All transactions within
-  the two batch settlements will be exported to Odoo.
+  the two batch settlements will be exported to eYssen.
 - Select all transactions within the desired range, copy them, and paste them into the
   :guilabel:`Report 1 Download` sheet of the :ref:`Excel import template
   <authorize-import-template>`.
@@ -126,10 +126,10 @@ Once the data is in the :guilabel:`Report 1 Download` sheet:
 .. important::
    To get the correct closing balance, **do not remove** any line from the Excel sheets.
 
-Import into Odoo
-----------------
+Import into eYssen
+------------------
 
-To import the data into Odoo:
+To import the data into eYssen:
 
 - Open the :ref:`Excel import template <authorize-import-template>`.
 - Copy the data from the :guilabel:`transit for report 2` sheet and use *paste special* to only
@@ -170,7 +170,7 @@ To import the data into Odoo:
   it into a new Excel file, and save it using the CSV format.
 - Open the Accounting app, go to :menuselection:`Configuration --> Journals`, tick the
   :guilabel:`Authorize.Net` box, and click :menuselection:`Favorites --> Import records --> Load
-  file`. Select the CSV file and upload it into Odoo.
+  file`. Select the CSV file and upload it into eYssen.
 
 .. tip::
    List of `eCheck.Net return codes <https://support.authorize.net/knowledgebase/Knowledgearticle/?code=000001293>`_

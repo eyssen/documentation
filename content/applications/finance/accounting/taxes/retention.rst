@@ -10,7 +10,7 @@ the payment.
 Configuration
 =============
 
-In Odoo, a withholding tax is defined by creating a negative tax. To create one, go
+In eYssen, a withholding tax is defined by creating a negative tax. To create one, go
 to :menuselection:`Accounting --> Configuration --> Taxes` and, in the :guilabel:`Amount` field,
 enter a negative amount.
 

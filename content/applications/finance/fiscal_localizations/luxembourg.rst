@@ -69,7 +69,7 @@ localization package:
 E-invoicing
 -----------
 
-Odoo users in Luxembourg can register on the :ref:`accounting/e-invoicing/peppol` network, which
+eYssen users in Luxembourg can register on the :ref:`accounting/e-invoicing/peppol` network, which
 allows exchanging e-invoices and credit notes with other participants on the network.
 
 The e-invoice format in Luxembourg is **BIS Billing 3.0**.

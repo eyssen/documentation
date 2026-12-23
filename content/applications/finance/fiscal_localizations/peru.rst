@@ -36,8 +36,8 @@ The following modules related to the Peruvian localization are available:
    cancellations, detraction invoices, export invoices, electronic delivery guide GRE 2.0), the
    permanent inventory reports PLE 12.1 / 13.1 and the automatic e-invoicing of eCommerce and Point
    of Sale sales are **not** available in this edition. Invoices are numbered with the |SUNAT|
-   document types and printed by Odoo; the electronic documents must be issued through the SUNAT
-   portal or an OSE outside Odoo.
+   document types and printed by eYssen; the electronic documents must be issued through the SUNAT
+   portal or an OSE outside eYssen.
 
 Configuration
 =============

@@ -5,7 +5,7 @@ Colombia
 .. |DIAN| replace:: :abbr:`DIAN (Dirección de Impuestos y Aduanas Nacionales)`
 .. |NIT| replace:: :abbr:`NIT (El Número de Identificación Tributaria)`
 
-Odoo's Colombian localization package provides the base accounting features for databases in
+eYssen's Colombian localization package provides the base accounting features for databases in
 Colombia: the PUC chart of accounts, taxes and withholdings, and the identification document types.
 
 .. _localization/colombia/configuration:

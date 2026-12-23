@@ -175,9 +175,9 @@ click :guilabel:`New`. Set the :guilabel:`Year` and the :guilabel:`Period` (mont
 :guilabel:`Type` (:guilabel:`Arrivals` or :guilabel:`Dispatches`), the :guilabel:`Action` and the
 :guilabel:`Reporting Level`, then:
 
-#. Click :guilabel:`Generate Lines from Invoices`. Odoo collects the invoice lines of the period and
-   fills the :guilabel:`Transactions` tab with one computation line per invoice line, each carrying
-   the commodity code, the country, the transaction and transport codes, the weight, the
+#. Click :guilabel:`Generate Lines from Invoices`. eYssen collects the invoice lines of the period
+   and fills the :guilabel:`Transactions` tab with one computation line per invoice line, each
+   carrying the commodity code, the country, the transaction and transport codes, the weight, the
    supplementary units and the fiscal value. Anything missing is reported so it can be corrected on
    the source document.
 #. Review the :guilabel:`Declaration Lines` tab, where the computation lines are aggregated the way

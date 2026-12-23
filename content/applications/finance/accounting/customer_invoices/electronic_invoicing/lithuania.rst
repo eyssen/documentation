@@ -1,10 +1,10 @@
 :orphan:
 
-======================================
-Odoo electronic invoicing in Lithuania
-======================================
+========================================
+eYssen electronic invoicing in Lithuania
+========================================
 
-Odoo Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
+eYssen Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
 solutions tailored to Lithuania's regulatory standards.
 
 Legal framework for e-invoicing in Lithuania
@@ -19,21 +19,21 @@ optional, its use is encouraged to enhance tax compliance and operational effici
 Compliance with Lithuanian e-invoicing regulations
 ==================================================
 
-Odoo invoicing module is fully equipped to meet Lithuania's e-invoicing requirements and ensure
-compliance with local and EU standards. Here is how Odoo ensures compliance:
+eYssen invoicing module is fully equipped to meet Lithuania's e-invoicing requirements and ensure
+compliance with local and EU standards. Here is how eYssen ensures compliance:
 
-- **Supported formats**: Odoo supports Peppol BIS Billing 3.0 and XML formats ensuring e-invoices
+- **Supported formats**: eYssen supports Peppol BIS Billing 3.0 and XML formats ensuring e-invoices
   meet the mandatory standards for public procurement and cross-border transactions.
 - **Secure storage and retrieval**: In compliance with Lithuanian regulations, which require
-  invoices to be stored for a minimum of ten years, Odoo securely archives all invoices in a
+  invoices to be stored for a minimum of ten years, eYssen securely archives all invoices in a
   tamper-proof system, ensuring they are accessible for audits and tax inspections.
-- **Automatic VAT calculation and reporting**: Odoo Invoicing automates VAT calculations and ensures
-  invoices meet Lithuania’s VAT requirements for both B2G and B2B transactions, reducing the risk of
-  non-compliance.
+- **Automatic VAT calculation and reporting**: eYssen Invoicing automates VAT calculations and
+  ensures invoices meet Lithuania’s VAT requirements for both B2G and B2B transactions, reducing the
+  risk of non-compliance.
 
 .. admonition:: Disclaimer
 
-   This page provides an overview of Lithuanian e-invoicing laws and how Odoo Invoicing supports
+   This page provides an overview of Lithuanian e-invoicing laws and how eYssen Invoicing supports
    compliance with Peppol standards, and other relevant regulations. It does not constitute legal
    advice. We recommend consulting with a tax advisor or legal professional familiar with Lithuanian
    e-invoicing regulations to ensure compliance tailored to your specific business needs.

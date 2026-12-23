@@ -25,7 +25,7 @@ Online payments
    payment_providers/worldline
    payment_providers/xendit
 
-Odoo embeds several **payment providers** that allow your customers to pay online, on their
+eYssen embeds several **payment providers** that allow your customers to pay online, on their
 *customer portals*, or on your *eCommerce website*. They can pay sales orders, invoices, or
 subscriptions with recurring payments using their favorite payment methods, such as
 **credit cards**.
@@ -41,10 +41,10 @@ Each payment provider is linked to a list of supported :ref:`payment methods
    :notes: English UI, light theme, 1440px width.
 
 .. note::
-   Odoo apps delegate the handling of sensitive information to the certified payment provider so
+   eYssen apps delegate the handling of sensitive information to the certified payment provider so
    that you don't ever have to worry about PCI compliance. No sensitive information (such as credit
-   card numbers) is stored on Odoo servers or Odoo databases hosted elsewhere. Instead, Odoo apps
-   use a unique reference number for the data stored safely in the payment providers' systems.
+   card numbers) is stored on eYssen servers or eYssen databases hosted elsewhere. Instead, eYssen
+   apps use a unique reference number for the data stored safely in the payment providers' systems.
 
 .. _payment_providers/supported_providers:
 
@@ -72,7 +72,7 @@ Online payment providers
      - :ref:`Refunds <payment_providers/refunds>`
      - :ref:`Express checkout <payment_providers/express_checkout>`
    * - :doc:`Adyen <payment_providers/adyen>`
-     - Odoo
+     - eYssen
      - |V|
      - Full and partial
      - Full and partial
@@ -90,7 +90,7 @@ Online payment providers
      -
      -
    * - :doc:`Authorize.Net <payment_providers/authorize>`
-     - Odoo
+     - eYssen
      - |V|
      - Full only
      - Full only
@@ -126,13 +126,13 @@ Online payment providers
      -
      -
    * - :doc:`PayPal <payment_providers/paypal>`
-     - Odoo
+     - eYssen
      -
      -
      -
      -
    * - :doc:`Razorpay <payment_providers/razorpay>`
-     - Odoo
+     - eYssen
      - |V|
      - Full only
      - Full and partial
@@ -144,7 +144,7 @@ Online payment providers
      - Full and partial
      -
    * - :doc:`Stripe <payment_providers/stripe>`
-     - Odoo
+     - eYssen
      - |V|
      - Full only
      - Full and partial
@@ -156,7 +156,7 @@ Online payment providers
      -
      -
    * - :doc:`Xendit <payment_providers/xendit>`
-     - Odoo or the provider's website
+     - eYssen or the provider's website
      - |V| *
      -
      -
@@ -176,7 +176,7 @@ Online payment providers
 
 .. tip::
    In addition to the regular payment providers that integrate with an API, such as Stripe, PayPal,
-   or Adyen, Odoo bundles the :doc:`Demo payment provider <payment_providers/demo>`. This payment
+   or Adyen, eYssen bundles the :doc:`Demo payment provider <payment_providers/demo>`. This payment
    provider allows you to test business flows involving online payments. No credentials are required
    as the demo payments are dummy payments.
 
@@ -186,7 +186,7 @@ Bank payments
 -------------
 
 - | :doc:`Wire Transfer <payment_providers/wire_transfer>`
-  | When selected, Odoo displays your payment information with a payment reference. You have to
+  | When selected, eYssen displays your payment information with a payment reference. You have to
     approve the payment manually once you have received it in your bank account.
 
 .. _payment_providers/add_new:
@@ -198,10 +198,10 @@ To add a new payment provider and make its related payment methods available to 
 proceed as follows:
 
 #. Go to the payment provider's website, create an account, and make sure you have the API
-   credentials requested for third-party use. These are necessary for Odoo to communicate with the
+   credentials requested for third-party use. These are necessary for eYssen to communicate with the
    payment provider.
-#. In Odoo, navigate to the :guilabel:`Payment providers` by going to :menuselection:`Accounting -->
-   Configuration --> Payment Providers`, :menuselection:`Website --> Configuration --> Payment
+#. In eYssen, navigate to the :guilabel:`Payment providers` by going to :menuselection:`Accounting
+   --> Configuration --> Payment Providers`, :menuselection:`Website --> Configuration --> Payment
    Providers`, or :menuselection:`Sales --> Configuration --> Payment Providers`.
 #. Select the provider and configure the :guilabel:`Credentials` tab.
 #. Set the :guilabel:`State` field to :guilabel:`Enabled`.
@@ -277,8 +277,8 @@ features.
 
 .. danger::
    - Each payment method is preconfigured in a way that aligns with the payment providers'
-     behavior and their integration with Odoo. Any change to this configuration may result in errors
-     and should be tested on a duplicate or test database first.
+     behavior and their integration with eYssen. Any change to this configuration may result in
+     errors and should be tested on a duplicate or test database first.
    - Modifications to the payment method's configuration only work to the extent of the method's
      and provider's capabilities. For example, adding :ref:`countries
      <payment_providers/currencies_countries>` for a payment method only supported in one country or
@@ -295,7 +295,7 @@ can save their payment method details for later. To enable this feature, go to t
 :guilabel:`Configuration` tab of the selected payment provider and enable :guilabel:`Allow Saving
 Payment Methods`.
 
-In this case, a **payment token** is created in Odoo to be used as a payment method for subsequent
+In this case, a **payment token** is created in eYssen to be used as a payment method for subsequent
 payments without the customer having to enter their payment method details again. This is
 particularly useful for the eCommerce conversion rate and subscriptions that use recurring payments.
 
@@ -305,11 +305,11 @@ particularly useful for the eCommerce conversion rate and subscriptions that use
 
 .. admonition:: PCI DSS and Attestation of Compliance
 
-   Odoo is not `PCI <https://www.pcisecuritystandards.org>`_ DSS-certified because it does not
+   eYssen is not `PCI <https://www.pcisecuritystandards.org>`_ DSS-certified because it does not
    store cardholder data or process payments. Instead, it outsources tokenization and payment to
    :ref:`external payment providers <payment_providers/online_providers>`, which means that as an
-   Odoo customer, you only need to complete the minimal Self-Assessment Questionnaire (SAQ) with
-   the provider to obtain the Attestation of Compliance (AoC) and achieve PCI compliance. Odoo
+   eYssen customer, you only need to complete the minimal Self-Assessment Questionnaire (SAQ) with
+   the provider to obtain the Attestation of Compliance (AoC) and achieve PCI compliance. eYssen
    should not be mentioned as a payment processor or a third-party service provider in the
    :abbr:`SAQ (Self-Assessment Questionnaire)`.
 
@@ -355,8 +355,8 @@ Transaction` button.
 Refunds
 =======
 
-If your payment provider supports this feature, you can refund payments directly from Odoo. It does
-not need to be enabled first. To refund a customer payment, navigate to it and click the
+If your payment provider supports this feature, you can refund payments directly from eYssen. It
+does not need to be enabled first. To refund a customer payment, navigate to it and click the
 :guilabel:`Refund` button.
 
 .. note::
@@ -417,7 +417,7 @@ adding or removing a payment provider's supported currencies or countries is pos
    - :ref:`Payment methods <payment_providers/payment_methods>` also have their own list of
      available currencies and countries that serves as another filter during payment operations.
    - If the list of supported currencies or countries is empty, it means the list is too long to be
-     displayed, or Odoo does not have information on that payment provider. The payment provider
+     displayed, or eYssen does not have information on that payment provider. The payment provider
      remains available, even though it is possible the payment will be refused at a later stage
      should the country or currency not be supported.
 

@@ -239,7 +239,7 @@ Modelo 390
 
 Modelos 111 and 115
    The withholdings are computed from the withholding taxes of the vendor bills. In the modelo 111,
-   fill in the boxes that Odoo cannot compute, such as the work income paid outside Odoo. The
+   fill in the boxes that eYssen cannot compute, such as the work income paid outside eYssen. The
    in-kind withholdings of professional activities, such as *7% Withholding income tax in cash* and
    *15% Withholding income tax in cash*, are reported in boxes [11] and [12]. The annual summaries
    are the modelos 190 (for the 111) and 180 (for the 115, see
@@ -471,7 +471,7 @@ last tax period whose deadline has expired (the tax, minus deductions, bonuses, 
 payments on account). :guilabel:`[03] To pay` is 18 % of it. For a complementary declaration, enter
 the result of the previous declaration in :guilabel:`[02] Result of the previous declaration`.
 
-**Modality of art. 40.3 LIS.** Odoo computes from the accounting, from the start of the tax period
+**Modality of art. 40.3 LIS.** eYssen computes from the accounting, from the start of the tax period
 to the end of the months of the instalment:
 
 - :guilabel:`[04] Accounting result after taxes`: profit and loss accounts of the groups 6 and 7;

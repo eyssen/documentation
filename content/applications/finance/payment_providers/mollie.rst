@@ -19,8 +19,8 @@ Mollie configuration
 
 .. _payment_providers/mollie/configure_odoo:
 
-Odoo configuration
-==================
+eYssen configuration
+====================
 
 #. :ref:`Navigate to the payment provider Mollie <payment_providers/add_new>`
 #. Fill in the :guilabel:`API Key` with the value :ref:`previously saved

@@ -36,7 +36,7 @@ Configuration on the Xendit Dashboard
    the webhook token.
 #. Under :guilabel:`Webhook verification token`, click :guilabel:`View Webhook Verification Token`,
    then confirm your password to display the token. Save it for later.
-#. In the :guilabel:`Webhook URL` section, enter your Odoo database's URL, followed by
+#. In the :guilabel:`Webhook URL` section, enter your eYssen database's URL, followed by
    `/payment/xendit/webhook` (e.g., `https://example.com/payment/xendit/webhook`) in **both** the
    :guilabel:`Payment Status` and the :guilabel:`Payment Token Status` fields. Click the
    :guilabel:`Test and save` button next to each of them.
@@ -47,12 +47,12 @@ Configuration on the Xendit Dashboard
 
 .. important::
    If only the :guilabel:`Invoices paid` field is filled in, payments and saved cards may not be
-   updated in Odoo. Fill in the two fields above instead. Administrators may receive a one-time
+   updated in eYssen. Fill in the two fields above instead. Administrators may receive a one-time
    reminder, the activity *Update the Xendit webhook configuration*, on the company's contact. Check
    the two fields and mark the activity as done.
 
-Configuration on Odoo
-=====================
+Configuration on eYssen
+=======================
 
 #. :ref:`Navigate to the payment provider Xendit <payment_providers/add_new>` and change its state
    to :guilabel:`Enabled`.

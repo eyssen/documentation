@@ -15,7 +15,7 @@ Configuration on APS Dashboard
    :guilabel:`Access Code` if none has been generated yet. Copy the values of the
    :guilabel:`Merchant Identifier`, :guilabel:`Access Code`, :guilabel:`SHA Request Phrase` and
    :guilabel:`SHA Response Phrase` fields, and save them for later.
-#. Enter your Odoo database URL in the :guilabel:`Origin URL`, for example:
+#. Enter your eYssen database URL in the :guilabel:`Origin URL`, for example:
    `https://yourcompany.com/`. Then, click on :guilabel:`Save Changes`.
 #. Navigate to :menuselection:`Integration Settings --> Technical Settings` and click on
    :guilabel:`Redirection`. Make sure :guilabel:`Status` is set to `Active` and select your
@@ -33,8 +33,8 @@ Configuration on APS Dashboard
 
 .. _payment_providers/aps/configure-odoo:
 
-Configuration on Odoo
-=====================
+Configuration on eYssen
+=======================
 
 #. :ref:`Navigate to the payment provider Amazon Payment Services <payment_providers/add_new>`,
    change its state to :guilabel:`Enabled`, and make sure it is :guilabel:`Published`.

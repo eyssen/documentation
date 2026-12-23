@@ -171,7 +171,7 @@ Instead of individually creating each expense in the **Expenses** app, expenses 
 created by sending an email to an email alias.
 
 .. note::
-   For security purposes, only authenticated employee emails are accepted by Odoo when creating an
+   For security purposes, only authenticated employee emails are accepted by eYssen when creating an
    expense from an email. To confirm an authenticated employee email address, go to the employee
    card in the :menuselection:`Employees app`, and refer to the :guilabel:`Work Email` field.
 
@@ -200,12 +200,12 @@ in the field to the right of :guilabel:`Alias`. Then, click :guilabel:`Save`.
    :guilabel:`Incoming Emails` feature on the :guilabel:`Settings` page in the **Expenses** app.
 
 Once the email address has been entered, emails can be sent to that alias to create new expenses,
-without having to be in the Odoo database.
+without having to be in the eYssen database.
 
 To submit an expense via email, create a new email, and enter the product's *reference* code (if
 available) and the amount of the expense as the subject of the email. Next, attach the receipt to
-the email. Odoo creates the expense by taking the information in the email subject, and combining it
-with the receipt.
+the email. eYssen creates the expense by taking the information in the email subject, and combining
+it with the receipt.
 
 .. tip::
    To check an expense category's reference code, go to :menuselection:`Expenses app -->

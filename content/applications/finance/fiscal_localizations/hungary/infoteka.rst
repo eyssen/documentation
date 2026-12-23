@@ -16,7 +16,7 @@ Configuration
 =============
 
 Kontír.NET identifies accounts, VAT collectors and fixed assets by its own codes. Set them where
-they differ from the data in Odoo:
+they differ from the data in eYssen:
 
 - **Accounts** (:menuselection:`Accounting --> Configuration --> Chart of Accounts`):
   :guilabel:`Infotéka account code`, next to the account code (also available as a column of the
@@ -69,11 +69,11 @@ Export the file
    :guilabel:`End date` (today by default).
 #. Click :guilabel:`Export`.
 
-Odoo collects the posted entries of the current company dated in the period, builds the file, checks
-it against the Kontír.NET schema and names it `Infoteka_export_<start>_<end>.xml`. Without warnings
-the file is downloaded immediately. Otherwise the dialog stays open with the message that some checks
-found problems and the list of :guilabel:`Warnings`; review them before handing the file over, and
-click :guilabel:`Download` to get the file.
+eYssen collects the posted entries of the current company dated in the period, builds the file,
+checks it against the Kontír.NET schema and names it `Infoteka_export_<start>_<end>.xml`. Without
+warnings the file is downloaded immediately. Otherwise the dialog stays open with the message that
+some checks found problems and the list of :guilabel:`Warnings`; review them before handing the file
+over, and click :guilabel:`Download` to get the file.
 
 .. screenshot:: finance-fl-hungary-infoteka-export
    :menu: Accounting ‣ Reporting ‣ Infotéka export

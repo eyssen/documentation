@@ -16,7 +16,7 @@ books of a company in Guatemala according to the rules of the |SAT|.
    Electronic invoicing (FEL) through the Infile provider — the electronic FACT / FCAM / FPEQ /
    NCRE / NDEB / NABN / FCAP documents, the export complement, and the related company fields such
    as the establishment code and phrases — is **not** available in this edition. Electronic
-   documents must be issued through the SAT portal or a certified provider outside Odoo.
+   documents must be issued through the SAT portal or a certified provider outside eYssen.
 
 Glossary
 --------

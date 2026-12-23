@@ -28,22 +28,18 @@ localization:
 Egyptian e-invoicing
 ====================
 
-Odoo is compliant with the **Egyptian Tax Authority (ETA) e-invoicing** requirements.
+eYssen is compliant with the **Egyptian Tax Authority (ETA) e-invoicing** requirements.
 
 .. important::
-   Egyptian e-invoicing is available from Odoo 15.0. If needed, upgrade your
-   database.
-
-.. seealso::
-   - `Video: Egypt E-invoicing <https://www.youtube.com/watch?v=NXuBPLR4pVw>`_
+   Egyptian e-invoicing is available in every version of eYssen.
 
 .. _egypt/e-invoicing-eta-portal:
 
-Register Odoo on your ETA portal
---------------------------------
+Register eYssen on your ETA portal
+----------------------------------
 
-You must register your Odoo ERP system on your ETA portal to get your API credentials. You need
-these codes to :ref:`configure your Odoo Accounting app <egypt/e-invoicing-configuration>`.
+You must register your eYssen system on your ETA portal to get your API credentials. You need
+these codes to :ref:`configure your eYssen Accounting app <egypt/e-invoicing-configuration>`.
 
 Access your company profile on the ETA portal by clicking on :guilabel:`View Taxpayer Profile`.
 
@@ -71,12 +67,12 @@ Once successfully registered, the website displays your API credentials:
 
 .. _egypt/e-invoicing-configuration:
 
-Configuration on Odoo
----------------------
+Configuration on eYssen
+-----------------------
 
-To connect your Odoo database to your ETA portal account, go to :menuselection:`Accounting -->
+To connect your eYssen database to your ETA portal account, go to :menuselection:`Accounting -->
 Configuration --> Settings --> ETA E-Invoicing Settings`, and set the :guilabel:`ETA Client ID` and
-:guilabel:`ETA Secret` that you retrieved when you :ref:`registered Odoo on your ETA portal
+:guilabel:`ETA Secret` that you retrieved when you :ref:`registered eYssen on your ETA portal
 <egypt/e-invoicing-eta-portal>`. Set an invoicing threshold if needed.
 
 .. screenshot:: finance-fl-egypt-eta-api-integration
@@ -91,7 +87,7 @@ Configuration --> Settings --> ETA E-Invoicing Settings`, and set the :guilabel:
    - **Test on your preproduction portal** before starting to issue real invoices on the production
      ETA portal.
    - **Credentials** for preproduction and production environments are different. Make sure to
-     update them on Odoo when you move from one environment to another.
+     update them on eYssen when you move from one environment to another.
    - If not done yet, fill out your company details with your company's full address, country, and
      Tax ID.
 
@@ -103,7 +99,7 @@ ETA codes
 E-invoicing works with a set of codes provided by the ETA. You can use the `ETA documentation
 <https://sdk.preprod.invoicing.eta.gov.eg/codes/>`_ to code your business attributes.
 
-Most of these codes are handled automatically by Odoo, provided that your :ref:`branches
+Most of these codes are handled automatically by eYssen, provided that your :ref:`branches
 <egypt/e-invoicing-branches>`, :ref:`customers <egypt/e-invoicing-customers>`, and :ref:`products
 <egypt/e-invoicing-products>` are correctly configured.
 
@@ -119,7 +115,7 @@ Most of these codes are handled automatically by Odoo, provided that your :ref:`
   - | Product Codes
     | Your company's products should be coded and matched with their **GS1** or **EGS** codes.
   - | Tax Codes
-    | Most of the taxes codes are already configured on Odoo in the :guilabel:`ETA Code (Egypt)`
+    | Most of the taxes codes are already configured on eYssen in the :guilabel:`ETA Code (Egypt)`
       field. We advise you to make sure these codes match your company's taxes.
 
 .. seealso::
@@ -181,7 +177,7 @@ Products
 Make sure your products are correctly configured so your e-invoices are valid:
 
 - :guilabel:`Product Type`: storable products, consumables, or services.
-- :guilabel:`Unit of Measure`: if you also use Odoo Inventory and have enabled :doc:`Units of
+- :guilabel:`Unit of Measure`: if you also use eYssen Inventory and have enabled :doc:`Units of
   Measure <../../inventory_and_mrp/inventory/product_management/configure/uom>`.
 - :guilabel:`Barcode`: **GS1** or **EGS** barcode
 - :guilabel:`ETA Item code` (under the :menuselection:`Accounting` tab): if the barcode doesn't
@@ -204,10 +200,10 @@ send invoices to the ETA portal through an ERP.
 
 .. _egypt/e-invoicing-local-proxy:
 
-Install Odoo as a local proxy on your computer
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Install a local proxy on your computer
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-An Odoo local server works as a bridge between your computer and your Odoo database hosted online.
+A local Odoo server works as a bridge between your computer and your eYssen database hosted online.
 
 Download the Odoo Community installer from the page https://www.odoo.com/page/download and start the
 installation on your computer.
@@ -223,8 +219,7 @@ Select :guilabel:`Odoo IoT` as the type of install.
    :notes: English UI, light theme, 1440px width.
 
 .. note::
-   This installation of Odoo only works as a server and does not install any Odoo apps on your
-   computer.
+   This installation only works as a server and does not install any apps on your computer.
 
 Once the installation is complete, the installer displays your **access token** for the Odoo Local
 Proxy. Copy the token and save it in a safe place for later use.
@@ -238,7 +233,8 @@ Proxy. Copy the token and save it in a safe place for later use.
 Configure the USB key
 ~~~~~~~~~~~~~~~~~~~~~
 
-Once the local proxy server is installed on your computer, you can link it with your Odoo database.
+Once the local proxy server is installed on your computer, you can link it with your eYssen
+database.
 
 #. Go to :menuselection:`Accounting --> Configurations --> Thumb Drive` and click on
    :guilabel:`Create`.

@@ -39,7 +39,7 @@ select a package in the :guilabel:`Fiscal Localization` section.
 Spanish setup and supported module combination
 ----------------------------------------------
 
-The Spanish localization of eYssen is a *hybrid* localization: it combines the standard Odoo modules
+The Spanish localization of eYssen is a *hybrid* localization: it combines the standard modules
 (charts of accounts, Veri*Factu, Facturae, TicketBAI, Point of Sale) with the Spanish community
 modules (OCA) for everything that the standard localization lacks (AEAT tax declarations, VAT books,
 SII, Spanish contact and bank data, and others). The *Spain - Accounting (PGCE 2008)* module
@@ -307,8 +307,8 @@ Supported module combination
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 For several features, an alternative from the community localization (OCA) or from the standard
-Odoo localization exists, but only one of them is supported. Odoo refuses to install the
-alternative when the supported module is installed, and the other way round.
+localization exists, but only one of them is supported. eYssen refuses to install the alternative
+when the supported module is installed, and the other way round.
 
 .. list-table::
    :header-rows: 1
@@ -348,12 +348,12 @@ alternatives are refused only once the supported module of the pair (*AEAT Base*
 or *Spain - Fixed Assets*) is installed: the standard OSS module, for example, remains available for
 a Hungarian company that does not use the Spanish OSS. The refusal applies to installations from the
 Apps menu and from the command line. It shows the message *The Spanish localisation supports one
-module of each of these pairs only* or the message that Odoo shows for incompatible modules.
+module of each of these pairs only* or the message that eYssen shows for incompatible modules.
 
 .. warning::
    If an alternative module is already installed, uninstall it before installing the supported one.
    Ask your system administrator before uninstalling a module, as its data is deleted. If a
-   database already contains both modules of a pair, Odoo does not block other installations, but
+   database already contains both modules of a pair, eYssen does not block other installations, but
    it writes a warning in the server log when one of them is updated.
 
 .. _localizations/spain/promissory-notes:
@@ -490,8 +490,9 @@ Veri*Factu
 taxpayers in Spain, except for those who use the SII system or are under a regional tax regime
 (i.e., TicketBai).
 
-Odoo allows :ref:`invoices <localizations/spain/veri-factu-invoices>` and Point of Sale :ref:`orders
-<localizations/spain/veri-factu-orders>` to be automatically sent to the tax authorities.
+eYssen allows :ref:`invoices <localizations/spain/veri-factu-invoices>` and Point of Sale
+:ref:`orders <localizations/spain/veri-factu-orders>` to be automatically sent to the tax
+authorities.
 
 .. _localizations/spain/veri-factu-registration:
 
@@ -693,7 +694,7 @@ header. It is :guilabel:`Request Veri*Factu Cancellation`. A warning is shown ab
 and a confirmation question is asked before the record is sent.
 
 The cancellation is sent to the AEAT registry currently selected on the company. If the AEAT
-accepts it, the invoice is cancelled in Odoo as well, and the same invoice number cannot be
+accepts it, the invoice is cancelled in eYssen as well, and the same invoice number cannot be
 submitted again.
 
 .. _localizations/spain/veri-factu-orders:
@@ -795,7 +796,7 @@ As long as a condition is not met:
 - the :guilabel:`Test Environment` option is read-only and a warning, :guilabel:`Production mode is
   not available`, lists the problems below the option. Records are still sent to the test servers,
   with the data shown in the section;
-- Odoo refuses to generate or send production records, with the message *Veri\*Factu production
+- eYssen refuses to generate or send production records, with the message *Veri\*Factu production
   submission is blocked until the software producer data is complete* followed by the list of
   problems;
 - accounting managers see a warning in the :ref:`pending records indicator
@@ -830,7 +831,7 @@ not sent yet is *pending*.
   --> Pending Records`.
 
 If a record is sent more than **240 seconds** after it was generated (for example because the AEAT
-was unavailable or Odoo was not running), it is sent flagged as an *incident* (*Incidencia = S*)
+was unavailable or eYssen was not running), it is sent flagged as an *incident* (*Incidencia = S*)
 automatically, so that the AEAT does not register it with error 2004. Nothing has to be done.
 
 TicketBAI
@@ -840,7 +841,7 @@ TicketBAI
 system used by the Basque government and its three provincial councils (Álava, Biscay, and
 Gipuzkoa).
 
-Odoo supports the **TicketBAI (TBAI)** electronic invoicing format for all three regions of the
+eYssen supports the **TicketBAI (TBAI)** electronic invoicing format for all three regions of the
 **Basque Country**. To enable **TicketBAI**, set your company's :guilabel:`Country` and
 :guilabel:`Tax ID` under :menuselection:`Settings --> General Settings` in the :guilabel:`Companies`
 section.
@@ -871,7 +872,7 @@ a TicketBAI **banner** appears at the top.
    :module: l10n_es_edi_tbai
    :notes: English UI, light theme, 1440px width.
 
-Odoo sends invoices through TicketBAI automatically every **24 hours**. However, you can click
+eYssen sends invoices through TicketBAI automatically every **24 hours**. However, you can click
 :guilabel:`Process now` to send the invoice immediately.
 
 When the invoice is **sent**, the status of the field :guilabel:`Electronic Invoice` changes to

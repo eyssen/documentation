@@ -35,8 +35,8 @@ localization:
    Electronic invoicing through the AFIP web services (CAE request, *Consult Invoice* in AFIP,
    vendor bill validation in AFIP, Electronic Fiscal Bond, FCE MiPyME, liquidity product direct
    sales) and the Argentinean VAT Book / VAT summary / IIBB reports are **not** available in this
-   edition. Invoices are numbered and printed by Odoo with the AFIP document types, and the
-   authorization (CAE) must be obtained outside Odoo when required.
+   edition. Invoices are numbered and printed by eYssen with the AFIP document types, and the
+   authorization (CAE) must be obtained outside eYssen when required.
 
 .. _argentina/configure-your-company:
 
@@ -97,7 +97,7 @@ As part of the Argentinean localization, document types defined by the AFIP are 
    :notes: English UI, light theme, 1440px width.
 
 .. note::
-   The complete list of :guilabel:`Identification Types` defined by the AFIP is included in Odoo,
+   The complete list of :guilabel:`Identification Types` defined by the AFIP is included in eYssen,
    but only the common ones are active.
 
 AFIP responsibility type
@@ -141,7 +141,7 @@ Special taxes
 *************
 
 Some Argentinean taxes are not commonly used for all companies, and those less common options are
-labeled as inactive in Odoo by default. Before creating a new tax, be sure to check if that tax is
+labeled as inactive in eYssen by default. Before creating a new tax, be sure to check if that tax is
 not already included as inactive.
 
 .. screenshot:: finance-fl-argentina-special-inactive-taxes
@@ -244,7 +244,7 @@ The available :guilabel:`AFIP POS System` values are :guilabel:`Pre-printed Invo
 :guilabel:`Online Invoice`, :guilabel:`Electronic Fiscal Bond - Online Invoice`, :guilabel:`Export
 Voucher - Billing Plus`, :guilabel:`Export Voucher - Online Invoice`, and :guilabel:`Product Coding
 - Online Voucher`. They correspond to the invoicing systems registered in the AFIP for the POS
-(pre-printed forms or the AFIP online invoicing portal); Odoo does **not** call the AFIP web
+(pre-printed forms or the AFIP online invoicing portal); eYssen does **not** call the AFIP web
 services itself.
 
 .. screenshot:: finance-fl-argentina-sales-journal
@@ -413,7 +413,7 @@ Voucher - Billing Plus`) so that the proper document type(s) can be associated.
    :notes: English UI, light theme, 1440px width.
 
 When the customer selected in the invoice is configured with an AFIP responsibility type
-:guilabel:`Cliente / Proveedor del Exterior` - :guilabel:`Ley N° 19.640`, Odoo automatically
+:guilabel:`Cliente / Proveedor del Exterior` - :guilabel:`Ley N° 19.640`, eYssen automatically
 assigns the:
 
 - Journal related to the exportation AFIP POS;
@@ -548,7 +548,7 @@ and vendors.
 Configuration
 ~~~~~~~~~~~~~
 
-While Odoo already creates most of the required withholdings inside the :guilabel:`Taxes`
+While eYssen already creates most of the required withholdings inside the :guilabel:`Taxes`
 menu, in several cases, it is necessary to apply or modify certain configurations to correctly
 calculate the withholding amount on vendor payments. The following withholding types are available:
 
@@ -562,7 +562,7 @@ calculate the withholding amount on vendor payments. The following withholding t
 Earnings
 ********
 
-For :guilabel:`Earnings` withholdings, Odoo already has a record for each regime group, which is
+For :guilabel:`Earnings` withholdings, eYssen already has a record for each regime group, which is
 stated under the name of the tax and the AFIP code.
 
 Each of these records are ready to be used. As a good practice, the configuration should be double
@@ -597,7 +597,7 @@ To view, modify, or create new scales, navigate to :menuselection:`Accounting ap
 However, scales should be created and updated as necessary to suit a business's needs.
 
 .. note::
-   Earnings scales are cumulative, which means that Odoo keeps track of the different records
+   Earnings scales are cumulative, which means that eYssen keeps track of the different records
    created for a bill and automatically calculates the proper withholding amount.
 
 .. _l10n_ar/iib-total-amount-withholdings:
@@ -607,7 +607,7 @@ IIBB Total Amount
 
 In this case, the necessary records related to the applicable province need to be created. The
 withholding amount is calculated based on the percentage :guilabel:`Amount` set on the tax
-configuration. Since Odoo does not automatically synchronize the percentages applicable to each
+configuration. Since eYssen does not automatically synchronize the percentages applicable to each
 province, this information needs to be manually updated.
 
 The recommendation, in this case, is to always duplicate and apply the different configurations for
@@ -621,7 +621,7 @@ IIBB Untaxed
 
 The configuration of non-taxable gross income withholdings is very similar to that of a :ref:`total
 amount withholding <l10n_ar/iib-total-amount-withholdings>`, so the percentage :guilabel:`Amount` in
-each of the records needs to be maintained. However, Odoo comes preconfigured with several records
+each of the records needs to be maintained. However, eYssen comes preconfigured with several records
 that apply to different provinces. The difference, in this case, is that it is not necessary to
 establish a non-taxable amount or minimum withholding for this record type.
 
@@ -647,7 +647,7 @@ accessible from the :icon:`oi-settings-adjust` :guilabel:`(adjust settings)` men
 Automatic withholding calculation and application per payment
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-By applying new payments to vendor bills, Odoo automatically applies and calculates the proper
+By applying new payments to vendor bills, eYssen automatically applies and calculates the proper
 withholding into the payment. Based on the record's configuration, it may be necessary to use a
 reference number for each withholding line.
 
@@ -662,7 +662,7 @@ More withholdings can be added, or computed withholdings can be edited if necess
    :notes: English UI, light theme, 1440px width.
 
 .. important::
-   The total amount of the debt to be canceled is the total amount of the payment. However, Odoo
+   The total amount of the debt to be canceled is the total amount of the payment. However, eYssen
    still captures the net amount (i.e. the amount to be reconciled with the bank), which will be
    represented as the payment amount after the withholding application.
 
@@ -771,7 +771,7 @@ delete the :guilabel:`No Bank Matching` filter by clicking on the :guilabel:`X` 
 Cancel an own check
 *******************
 
-To cancel an own check created in Odoo, navigate to :menuselection:`Accounting --> Vendors --> Own
+To cancel an own check created in eYssen, navigate to :menuselection:`Accounting --> Vendors --> Own
 Checks` and select the check to be cancelled, then click on the :guilabel:`Void Check` button. This
 will break the reconciliation with the vendor bills and the bank statements and leave the check in a
 **cancelled** state.

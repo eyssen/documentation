@@ -1,10 +1,10 @@
 :orphan:
 
-===================================
-Odoo electronic invoicing in Norway
-===================================
+=====================================
+eYssen electronic invoicing in Norway
+=====================================
 
-Odoo Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
+eYssen Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
 solutions tailored to Norway's regulatory standards.
 
 Legal framework for e-invoicing in Norway
@@ -21,23 +21,23 @@ sector to boost efficiency, transparency, and compliance.
 Compliance with Norwegian e-invoicing regulations
 =================================================
 
-Odoo invoicing is designed to fully support businesses in meeting Norway's e-invoicing standards.
-Here is how Odoo ensures compliance:
+eYssen invoicing is designed to fully support businesses in meeting Norway's e-invoicing standards.
+Here is how eYssen ensures compliance:
 
-- **Supported formats**: Odoo supports the EHF (Elektronisk Handelsformat) standard, which is
-  required for public sector e-invoicing in Norway. Odoo is also compatible with :abbr:`UBL
+- **Supported formats**: eYssen supports the EHF (Elektronisk Handelsformat) standard, which is
+  required for public sector e-invoicing in Norway. eYssen is also compatible with :abbr:`UBL
   (Universal Business Language)` XML for transactions through the Peppol network, ensuring adherence
   to both Norwegian and EU e-invoicing requirements.
 - **Secure storage and retrieval**: In compliance with Norwegian regulations that mandate the
-  retention of invoices for a minimum of five years, Odoo securely archives all invoices in a
+  retention of invoices for a minimum of five years, eYssen securely archives all invoices in a
   tamper-proof system, ensuring accessibility and security during audits or inspections.
-- **Automatic VAT calculation and reporting**: Odoo Invoicing automates VAT calculations, ensuring
+- **Automatic VAT calculation and reporting**: eYssen Invoicing automates VAT calculations, ensuring
   that invoices meet Norwegian VAT requirements while adhering to the correct format for both
   :abbr:`B2G (business-to-government)` and B2B transactions.
 
 .. admonition:: Disclaimer
 
-   This page provides an overview of Norwegian e-invoicing laws and how Odoo Invoicing supports
+   This page provides an overview of Norwegian e-invoicing laws and how eYssen Invoicing supports
    compliance with the EHF standard, Peppol network, and other relevant regulations. It does not
    constitute legal advice. We recommend consulting with a tax advisor or legal professional
    familiar with Norwegian e-invoicing regulations to ensure compliance tailored to your specific

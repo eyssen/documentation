@@ -5,13 +5,13 @@
 Cash register
 =============
 
-The **Cash register** (*Házipénztár*) turns an Odoo cash journal into a Hungarian
+The **Cash register** (*Házipénztár*) turns an eYssen cash journal into a Hungarian
 strict-accountability (*szigorú számadás*) cash book. Every cash movement becomes a numbered cash
 voucher (*pénztárbizonylat*), the vouchers are collected on cash-book pages that are closed with a
 serial number and locked, and each page prints as a cash report (*pénztárjelentés*) together with
 the cash count of the drawer.
 
-The module builds on standard Odoo :ref:`cash journals <accounting/journals/cash>`, the
+The module builds on the standard :ref:`cash journals <accounting/journals/cash>`, the
 :guilabel:`Accounting Dashboard` and the reconciliation view of the statement lines; it does not
 replace them, it extends them with the controls a strict-accountability cash book requires.
 

@@ -14,7 +14,7 @@ requirements.
 Configuration
 =============
 
-Odoo should automatically install the fiscal localization's core modules based on the company's
+eYssen should automatically install the fiscal localization's core modules based on the company's
 country when the related app is installed. The rest can be manually :ref:`installed
 <general/install>`. Refer to the :ref:`list of countries <fiscal_localizations/countries-list>` to
 view the currently supported countries and access their specific documentation.
@@ -40,7 +40,7 @@ List of countries
 Fiscal localization modules are available for the countries listed below.
 
 .. note::
-   New countries are frequently added to this list and Odoo keeps expanding and improving existing
+   New countries are frequently added to this list and eYssen keeps expanding and improving existing
    localizations and the related documentation.
 
 - Algeria

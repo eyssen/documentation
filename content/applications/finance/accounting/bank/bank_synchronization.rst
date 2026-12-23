@@ -2,8 +2,8 @@
 Bank synchronization
 =====================
 
-Odoo can fetch your bank transactions automatically instead of having you upload a statement file
-every day. The *Online Bank Sync* modules connect a bank or payment account to an Odoo journal,
+eYssen can fetch your bank transactions automatically instead of having you upload a statement file
+every day. The *Online Bank Sync* modules connect a bank or payment account to an eYssen journal,
 poll the provider at a fixed interval, and create the matching bank statement lines, ready for
 :doc:`reconciliation <reconciliation>`.
 
@@ -137,10 +137,10 @@ Nyíltbankolás Partner
 The aggregator connects to the Hungarian banks on your behalf. Enter the :guilabel:`Nyíltbankolás
 entity id` and the :guilabel:`Nyíltbankolás API key` you received from the service, then click
 :guilabel:`Get connection code`.
-Odoo requests a connection code, which is displayed in the :guilabel:`Connection code` field: use it
-on the provider's site to authorize your bank accounts. Once the authorization is done, click
+eYssen requests a connection code, which is displayed in the :guilabel:`Connection code` field: use
+it on the provider's site to authorize your bank accounts. Once the authorization is done, click
 :guilabel:`Refresh / discover`: the connection becomes :guilabel:`Connected` and the list of
-authorized accounts is pulled into Odoo. Requesting a new connection code sets the connection back
+authorized accounts is pulled into eYssen. Requesting a new connection code sets the connection back
 to :guilabel:`Draft` until the pairing is finished again.
 
 .. _accounting/bank-sync/wise:
@@ -152,7 +152,7 @@ Enter the :guilabel:`Wise profile id` and the :guilabel:`Wise API token`. For pa
 requires a :guilabel:`Wise SCA RSA private key (PEM)` used to sign strong-customer-authentication
 challenges, and for webhook delivery the :guilabel:`Wise webhook public key (PEM)` published by Wise
 for the chosen environment. Use
-:guilabel:`Subscribe webhooks` to register Odoo with Wise so that new transactions trigger an
+:guilabel:`Subscribe webhooks` to register eYssen with Wise so that new transactions trigger an
 immediate refresh, and :guilabel:`Unsubscribe webhooks` to stop them.
 
 .. important::
@@ -166,7 +166,7 @@ Bank consent and expiry
 =======================
 
 Providers that read your accounts through PSD2 (currently Enable Banking) do not use a password
-stored in Odoo. Instead, you give a **consent** at your bank, with the bank's own strong customer
+stored in eYssen. Instead, you give a **consent** at your bank, with the bank's own strong customer
 authentication. The :guilabel:`Bank consent` section of the connection, shown for such providers,
 holds the settings:
 
@@ -181,7 +181,7 @@ holds the settings:
   account and day (see :ref:`accounting/bank-sync/run`). Enable Banking sets 4.
 
 Click :guilabel:`Connect to bank` to open the authorization page of the bank. When you come back to
-Odoo, the connection is :guilabel:`Connected` and :guilabel:`Consent valid until` is filled in. A
+eYssen, the connection is :guilabel:`Connected` and :guilabel:`Consent valid until` is filled in. A
 message is logged in the chatter of the connection. If the authorization is refused or takes longer
 than an hour, an error page is displayed with a link back to the connections; start again with
 :guilabel:`Connect to bank`.
@@ -203,7 +203,7 @@ last successful run (within what the bank still delivers).
 Map the remote accounts to journals
 ===================================
 
-On a connected connection, click :guilabel:`Discover accounts`. Odoo queries the provider and
+On a connected connection, click :guilabel:`Discover accounts`. eYssen queries the provider and
 creates one :guilabel:`Bank Sync Account` record per remote account or balance. Open
 :menuselection:`Accounting --> Bank Sync --> Accounts` and set, for each of them:
 
@@ -212,7 +212,7 @@ creates one :guilabel:`Bank Sync Account` record per remote account or balance. 
 - :guilabel:`Sync enabled`: activates the scheduled import for this account. It is off by default,
   also for the accounts discovered by a provider.
 - :guilabel:`Sync every`: the polling interval (for example, 1 hour). For a provider with a daily
-  call limit, Odoo never polls more often than the limit allows (every 6 hours for 4 calls a day).
+  call limit, eYssen never polls more often than the limit allows (every 6 hours for 4 calls a day).
 
 The list view shows :guilabel:`Last successful run` and a colored :guilabel:`Last state` badge
 (:guilabel:`OK`, :guilabel:`Running`, :guilabel:`Error`), so you can spot an account that has
@@ -287,7 +287,7 @@ result in the :guilabel:`Balance check` section (:guilabel:`Balance`, :guilabel:
 When the two differ, the journal card of the :guilabel:`Accounting Dashboard` shows a
 :guilabel:`Balance differs` warning next to :guilabel:`Sync now`. The usual reasons are:
 
-- the balance of the account before the first imported transaction was never booked in Odoo. Post
+- the balance of the account before the first imported transaction was never booked in eYssen. Post
   an opening balance entry in the journal's bank account;
 - transactions are still missing, for example because the history was not back-filled;
 - a transaction is still pending at the bank: Enable Banking only imports booked transactions.
@@ -299,8 +299,8 @@ The check is a control, not a correction: nothing is booked automatically.
 Outbound payouts
 ================
 
-Providers that support payouts (currently Wise) can also send money out of Odoo. Because this moves
-real funds, payouts are protected by a maker–checker workflow.
+Providers that support payouts (currently Wise) can also send money out of eYssen. Because this
+moves real funds, payouts are protected by a maker–checker workflow.
 
 Configuration
 -------------

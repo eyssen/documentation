@@ -22,7 +22,7 @@ Configuration on AsiaPay Dashboard
    :guilabel:`Currency` and :guilabel:`Secure Hash` fields and save them for later.
 #. | Go to :menuselection:`Profile --> Payment Account Settings` and enable the option
      :guilabel:`Return Value Link (Datefeed)`;
-   | Enter your Odoo database URL followed by `/payment/asiapay/webhook` in the
+   | Enter your eYssen database URL followed by `/payment/asiapay/webhook` in the
      :guilabel:`Return Value Link (Datefeed)` text field. For example:
      `https://yourcompany.com/payment/asiapay/webhook`;
    | Click on :guilabel:`Test` to check if the webhook is working correctly.
@@ -30,8 +30,8 @@ Configuration on AsiaPay Dashboard
 
 .. _payment_providers/asiapay/configure_odoo:
 
-Configuration on Odoo
-=====================
+Configuration on eYssen
+=======================
 
 #. :ref:`Navigate to the payment provider AsiaPay <payment_providers/add_new>` and change its state
    to :guilabel:`Enabled`.

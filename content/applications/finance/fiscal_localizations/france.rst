@@ -82,8 +82,8 @@ The `Chorus Pro <https://portail.chorus-pro.gouv.fr/aife_csm>`_ portal, managed 
 pour l'Informatique financière de l'État), is the official platform for submitting electronic
 invoices to French public entities. It allows businesses to send and manage invoices, track their
 processing status, and access payment updates. Since January 2020, electronic invoicing has been
-mandatory for all business-to-government (B2G) transactions in France. Odoo supports integration
-with Chorus Pro to submit invoices generated in Odoo.
+mandatory for all business-to-government (B2G) transactions in France. eYssen supports integration
+with Chorus Pro to submit invoices generated in eYssen.
 
 .. _localizations/france/e-invoicing-configuration:
 
@@ -95,7 +95,7 @@ To send invoices to Chorus Pro, the following configuration is required:
 #. :doc:`Install </applications/general/apps_modules>` the :guilabel:`France - Factur-X integration
    with Chorus Pro` (`l10n_fr_facturx_chorus_pro`) module.
 #. :ref:`Register <accounting/e-invoicing/peppol-registration>` with Peppol, as invoices are sent
-   from Odoo to Chorus Pro via the :ref:`Peppol <accounting/e-invoicing/peppol>` network.
+   from eYssen to Chorus Pro via the :ref:`Peppol <accounting/e-invoicing/peppol>` network.
 #. If you don’t already have a Chorus Pro account, go to the `Chorus Pro
    <https://portail.chorus-pro.gouv.fr/aife_csm>`_ page, click :guilabel:`Créer un compte`, and
    create one.
@@ -262,10 +262,9 @@ VAT anti-fraud certification
 
 Since January 2018, new anti-fraud legislation has been in effect in France and its overseas
 territories (DOM-TOM). This legislation establishes specific requirements for the integrity,
-security, storage, and archiving of sales data. Odoo complies with these legal requirements by
-providing a dedicated module.
+security, storage, and archiving of sales data. A dedicated module covers these legal requirements.
 
-Anti-fraud cash register software, such as Odoo (CGI art. 286, I. 3° bis), is required for companies
+Anti-fraud cash register software (CGI art. 286, I. 3° bis) is required for companies
 taxable in France or DOM-TOM, where some customers are private individuals (B2C). This rule applies
 to all company sizes, but auto-entrepreneurs exempt from VAT are unaffected.
 
@@ -375,8 +374,8 @@ Responsibilities
 Uninstalling this module will reset the security hashes. This means the system will no longer
 guarantee the integrity of the past data.
 
-Users are responsible for their Odoo system and must operate it carefully. Modifying source code
+Users are responsible for their eYssen system and must operate it carefully. Modifying source code
 responsible for ensuring data integrity is not allowed.
 
-Odoo is not responsible for any issues with this module's functionality if caused by uncertified
+eYssen is not responsible for any issues with this module's functionality if caused by uncertified
 third-party applications.

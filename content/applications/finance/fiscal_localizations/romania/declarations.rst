@@ -58,8 +58,8 @@ same period), and the D101 module requires the financial statements module.
      is refused if the company currency is not RON.
    - The amounts of the declarations are rounded to whole lei (half up), as required by the ANAF
      forms.
-   - The declarations are prepared in Odoo, but **filing them with ANAF is a manual step** outside
-     Odoo, see :ref:`localizations/romania/declarations/filing`.
+   - The declarations are prepared in eYssen, but **filing them with ANAF is a manual step** outside
+     eYssen, see :ref:`localizations/romania/declarations/filing`.
 
 .. _localizations/romania/declarations/configuration:
 
@@ -159,7 +159,7 @@ Romania (ANAF) --> Declarations` and click :guilabel:`New`.
    checks run at the same time and their findings are listed in the :guilabel:`Validation` tab.
 #. Review the rows and complete the data that cannot be computed from the accounting. Edited values
    are kept when the declaration is recomputed with :guilabel:`Recompute`.
-#. Click :guilabel:`Validate`. Odoo runs the local checks again, builds the XML, checks it against
+#. Click :guilabel:`Validate`. eYssen runs the local checks again, builds the XML, checks it against
    the official XSD schema, and, if the DUK validator is configured, validates it with
    DUKIntegrator. If no finding is an error, the declaration moves to :guilabel:`Validated`;
    otherwise it stays :guilabel:`Computed`.
@@ -217,8 +217,8 @@ Corrections
 -----------
 
 A declaration that is exported, submitted or archived cannot be modified. To correct it, click
-:guilabel:`Create Rectificative` (:guilabel:`Create Corrected Declaration` in the D394). Odoo copies
-the declaration as a new version of the same period (:guilabel:`Declaration Type`
+:guilabel:`Create Rectificative` (:guilabel:`Create Corrected Declaration` in the D394). eYssen
+copies the declaration as a new version of the same period (:guilabel:`Declaration Type`
 :guilabel:`Rectificative`, :guilabel:`Version` + 1), linked to the declaration it corrects, and you
 compute, validate, export and file it like the first one. When the corrected version is marked as
 submitted, the previous versions are archived. The exact content of a rectificative depends on the
@@ -243,11 +243,11 @@ Validation with DUKIntegrator
 =============================
 
 *DUKIntegrator* is the Java program with which ANAF checks the declarations before they are filed;
-it contains the official validation rules of each form. Odoo checks every XML against the XSD schema
-bundled with the module on its own, but the ANAF rules are stricter. Odoo therefore sends the XML to
-a small **DUK validator service**, which runs DUKIntegrator and returns the result. The service is
-shipped with the module in `addons/l10n_ro_declaration/tools/duk_service` and is installed
-separately from Odoo, on a server that can reach `static.anaf.ro`.
+it contains the official validation rules of each form. eYssen checks every XML against the XSD
+schema bundled with the module on its own, but the ANAF rules are stricter. eYssen therefore sends
+the XML to a small **DUK validator service**, which runs DUKIntegrator and returns the result. The
+service is shipped with the module in `addons/l10n_ro_declaration/tools/duk_service` and is
+installed separately from eYssen, on a server that can reach `static.anaf.ro`.
 
 .. note::
    The ANAF programs (jar files) are not part of the module and are not redistributed: they are
@@ -256,8 +256,8 @@ separately from Odoo, on a server that can reach `static.anaf.ro`.
 What the validation checks
 --------------------------
 
-When you click :guilabel:`Validate`, Odoo runs three checks in this order and records the result in
-the :guilabel:`Validation` tab:
+When you click :guilabel:`Validate`, eYssen runs three checks in this order and records the result
+in the :guilabel:`Validation` tab:
 
 #. The **local checks** of the declaration (company data, declarant, rules of the form,
    cross-checks with other declarations).
@@ -287,11 +287,11 @@ the :guilabel:`Validation` tab:
        rules.
    * - :guilabel:`Service unavailable`
      - The service did not answer, answered with an error (for example, the token is wrong), or
-       DUKIntegrator could not run (for example, the validator of the form is not installed). Odoo
+       DUKIntegrator could not run (for example, the validator of the form is not installed). eYssen
        records a warning, which does not block the validation.
 
 .. warning::
-   :guilabel:`Validated` only means that Odoo found no error. If :guilabel:`DUK Validation` is
+   :guilabel:`Validated` only means that eYssen found no error. If :guilabel:`DUK Validation` is
    :guilabel:`Not configured` or :guilabel:`Service unavailable`, the declaration has **not** been
    validated by DUKIntegrator. Install the service and make sure the status is :guilabel:`Valid`
    before filing.
@@ -323,7 +323,7 @@ Python.
    is requested, the script also installs `DUKIntegrator_AnLunaUI.jar`, the period-aware validator
    used for the SAF-T file (see :doc:`saft_d406`). Run the script again when ANAF publishes new
    versions of the validators.
-#. **Choose a token.** The service **refuses to start without a token** (`DUK_TOKEN`), which Odoo
+#. **Choose a token.** The service **refuses to start without a token** (`DUK_TOKEN`), which eYssen
    sends as a bearer token. Use a long random secret. The `--insecure` option starts the service
    without a token and is only meant for private test machines.
 #. **Start the service.** For example, with Docker:
@@ -341,7 +341,7 @@ Python.
 
 .. important::
    Do not expose the service on the Internet. Publish the port on a private interface or a private
-   network that only the Odoo server can reach, and keep the token secret.
+   network that only the eYssen server can reach, and keep the token secret.
 
 The service is configured with environment variables:
 
@@ -375,8 +375,8 @@ The service is configured with environment variables:
      - `java`
      - Java executable and extra options, for example `-Xmx4g` for large SAF-T files.
 
-Connect Odoo to the service
----------------------------
+Connect eYssen to the service
+-----------------------------
 
 Go to :menuselection:`Accounting --> Configuration --> Settings`, section :guilabel:`Romanian ANAF
 Declarations`, setting :guilabel:`DUKIntegrator Validation`, and fill in:
@@ -401,7 +401,7 @@ service) can also be set.
 Filing with ANAF
 ================
 
-Odoo prepares and checks the declarations, but it **does not send them to ANAF**: there is no
+eYssen prepares and checks the declarations, but it **does not send them to ANAF**: there is no
 connection to the ANAF filing services in the declaration modules. After the validation:
 
 #. Click :guilabel:`Export XML` and, if it was requested, open the :guilabel:`DUK PDF` in the
@@ -409,9 +409,9 @@ connection to the ANAF filing services in the declaration modules. After the val
 #. File the declaration with ANAF yourself, for example through the *SPV* (*Spațiul Privat Virtual*,
    the private virtual space of the taxpayer on the ANAF portal), with the file that the portal
    requires for the form.
-#. Back in Odoo, click :guilabel:`Mark as Submitted`. Optionally, enter the :guilabel:`Submission
+#. Back in eYssen, click :guilabel:`Mark as Submitted`. Optionally, enter the :guilabel:`Submission
    Date` and the :guilabel:`Registration Number` (*număr de înregistrare*) that ANAF gave to the
-   declaration. These two fields are informative: Odoo does not check them.
+   declaration. These two fields are informative: eYssen does not check them.
 
 .. note::
    The :doc:`e-Factura <e_factura>` integration, which sends invoices to the SPV, is a separate

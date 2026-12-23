@@ -1,10 +1,10 @@
 :orphan:
 
-====================================
-Odoo electronic invoicing in Austria
-====================================
+======================================
+eYssen electronic invoicing in Austria
+======================================
 
-Odoo Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
+eYssen Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
 solutions tailored to Austria's regulatory standards, and compatible with the European `Peppol
 <https://peppol.org/about/>`_ framework.
 
@@ -23,19 +23,19 @@ tax compliance and transparency.
 Compliance with Austrian e-invoicing regulations
 ================================================
 
-Odoo Invoicing makes it easy for businesses to send, store, and ensure the integrity of their
-invoices. Here is how Odoo ensures compliance:
+eYssen Invoicing makes it easy for businesses to send, store, and ensure the integrity of their
+invoices. Here is how eYssen ensures compliance:
 
-- **Supported format**: Odoo supports standard e-invoice formats such as PDF with digital signatures
-  and XML in :abbr:`UBL (Universal Business Language)` format, which are fully compatible with
-  e-rechnung.gv.at, Austria's central electronic invoicing platform for public procurement
+- **Supported format**: eYssen supports standard e-invoice formats such as PDF with digital
+  signatures and XML in :abbr:`UBL (Universal Business Language)` format, which are fully compatible
+  with e-rechnung.gv.at, Austria's central electronic invoicing platform for public procurement
   transactions. Any platform can be used if connected to the authentication services of the Federal
   Service Portal (:abbr:`USP (Unternehmensserviceportal)`) e-rechnung.gv.at for e-invoicing
   transmission.
 - **Secure storage and retrieval**: In accordance with the Austrian requirement to store invoices
-  for a minimum of seven years, Odoo securely archives all invoices in a tamper-proof system,
+  for a minimum of seven years, eYssen securely archives all invoices in a tamper-proof system,
   ensuring that they can be easily retrieved during audits.
-- **Automatic VAT calculation and reporting**: Odoo Invoicing helps businesses stay in line with
+- **Automatic VAT calculation and reporting**: eYssen Invoicing helps businesses stay in line with
   Austrian VAT requirements by automatically calculating and including VAT in invoices and ensuring
   that each invoice follows the legal format for B2B and :abbr:`B2G (business-to-government)`
   transactions.
@@ -45,7 +45,7 @@ invoices. Here is how Odoo ensures compliance:
 
 .. admonition:: Disclaimer
 
-   This page provides an overview of Austrian e-invoicing laws and how Odoo Invoicing supports
+   This page provides an overview of Austrian e-invoicing laws and how eYssen Invoicing supports
    compliance with the Austrian VAT Act (UStG) and related regulations. It does does not constitute
    legal advice. We recommend consulting with a tax advisor or legal professional familiar with
    Austrian e-invoicing regulations to ensure full compliance tailored to your specific business

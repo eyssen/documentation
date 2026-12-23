@@ -4,7 +4,7 @@
 Vendor bills
 ============
 
-Vendor bills can be registered either **manually** or **automatically** in Odoo. The
+Vendor bills can be registered either **manually** or **automatically** in eYssen. The
 :ref:`Aged Payable report <accounting/vendor_bills/age-payable-report>` provides an overview of all
 outstanding bills to help ensure timely payment of the correct amounts.
 
@@ -65,7 +65,7 @@ Bill completion
 Whether the bill is created manually or automatically, make sure the following fields are
 appropriately completed:
 
-- :guilabel:`Vendor`: Odoo automatically fills in some information based on the information on the
+- :guilabel:`Vendor`: eYssen automatically fills in some information based on the information on the
   vendor's contact record as well as previous purchase orders and bills.
 - :guilabel:`Bill Reference`: Add the invoice number of the vendor, or the sales order reference
   provided by the vendor. This field is used to :ref:`match <accounting/payments/payments-matching>`
@@ -139,8 +139,8 @@ Bill confirmation
 =================
 
 Click :guilabel:`Confirm` when the document is completed. The status changes to :guilabel:`Posted`,
-and a journal entry is generated based on the vendor bill information. On confirmation, Odoo assigns
-each vendor bill a unique number from a defined :doc:`sequence <vendor_bills/sequence>`.
+and a journal entry is generated based on the vendor bill information. On confirmation, eYssen
+assigns each vendor bill a unique number from a defined :doc:`sequence <vendor_bills/sequence>`.
 
 .. note::
    - Once confirmed, a vendor bill can no longer be updated. Click :guilabel:`Reset to draft` if

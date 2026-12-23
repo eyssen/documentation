@@ -122,10 +122,10 @@ Corrections and limits
   minimum turnover tax are not covered. The prepayments of banks (type `102`) can be selected, but
   their computation is left to you.
 - The XSD schema that ANAF publishes for the D101 is not usable (it is not well-formed XML and
-  describes an older version of the form). Odoo therefore checks the XML against a schema built from
-  the official structure of the form: a valid :guilabel:`XSD Check` does not replace the
-  **DUKIntegrator validation**, which is the reference. Use a configured
-  :ref:`DUK validator service <localizations/romania/declarations/duk>`.
+  describes an older version of the form). eYssen therefore checks the XML against a schema built
+  from the official structure of the form: a valid :guilabel:`XSD Check` does not replace the
+  **DUKIntegrator validation**, which is the reference. Use a configured :ref:`DUK validator service
+  <localizations/romania/declarations/duk>`.
 - The D101 is validated by DUKIntegrator without the PDF, because the PDF of the return contains
   the annexes of the declaration, which are assembled with the ANAF assistance program.
 
@@ -135,7 +135,7 @@ Micro-enterprise tax
 ====================
 
 The micro-enterprise tax is declared and paid with the form **100 (D100)** by the 25th of the month
-following each quarter. **Odoo does not generate the D100 or its XML**: the module computes the
+following each quarter. **eYssen does not generate the D100 or its XML**: the module computes the
 amount of the quarter, and you enter it in the ANAF assistance program for the form 100.
 
 Go to :menuselection:`Accounting --> Romania (ANAF) --> Declarations --> Micro-enterprise Tax` and
@@ -143,12 +143,12 @@ click :guilabel:`New`, then choose the :guilabel:`Year` and the :guilabel:`Quart
 per company and quarter can exist.
 
 #. Choose the :guilabel:`Tax Rate` (1% or 3%). The rates allowed depend on the year: in 2025, 1% or
-   3%; from 2026, a single rate of 1%. Odoo does not choose the rate for you: for 2025, it shows a
+   3%; from 2026, a single rate of 1%. eYssen does not choose the rate for you: for 2025, it shows a
    note when the cumulated base exceeds 60,000 EUR while the rate is 1%, so that you check whether the
    3% rate applies.
 #. In the group :guilabel:`Eligibility`, tick :guilabel:`At Least One Employee` and
    :guilabel:`Shareholders Condition Met` once you have checked these two conditions of art. 47 of
-   the Fiscal Code. Odoo cannot know them and reminds you in the notes until they are ticked.
+   the Fiscal Code. eYssen cannot know them and reminds you in the notes until they are ticked.
 #. Click :guilabel:`Compute`.
 
 The computation works on the figures cumulated from 1 January. The cumulated **tax base** is the
@@ -162,11 +162,11 @@ listed at the bottom of the form.
 
 The **thresholds** are 250,000 EUR in 2025 and 100,000 EUR from 2026. The cumulated tax base (shown
 as :guilabel:`Cumulated Revenue in EUR`) is converted with the exchange rate (EUR to RON) of 31
-December of the previous year, taken from the currency rates of Odoo. If the threshold is exceeded,
-the line is shown in red and a note explains that the company becomes a profit tax payer from that
-quarter: file the D101 for the rest of the year with :guilabel:`Profit Tax Payer from Quarter` set
-to that quarter. If there is no EUR rate at 31 December, the threshold cannot be checked and a note
-says so.
+December of the previous year, taken from the currency rates of eYssen. If the threshold is
+exceeded, the line is shown in red and a note explains that the company becomes a profit tax payer
+from that quarter: file the D101 for the rest of the year with :guilabel:`Profit Tax Payer from
+Quarter` set to that quarter. If there is no EUR rate at 31 December, the threshold cannot be
+checked and a note says so.
 
 When the amount is correct, click :guilabel:`Mark as Done`. Click :guilabel:`Create Journal Entry` to
 create the accrual of the tax of the quarter (debit account 698, credit account 4418) in a

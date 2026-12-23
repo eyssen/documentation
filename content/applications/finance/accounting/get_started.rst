@@ -12,7 +12,7 @@ The settings visible in the onboarding banner can still be modified later by goi
 :menuselection:`Accounting --> Configuration --> Settings`.
 
 .. note::
-   - Odoo automatically installs the appropriate **Fiscal Localization Package** for your company,
+   - eYssen automatically installs the appropriate **Fiscal Localization Package** for your company,
      according to the country selected at the creation of the database. This way, the right
      accounts, reports, and taxes are ready-to-go. :ref:`Click here <fiscal_localizations/packages>`
      for more information about Fiscal Localization Packages.

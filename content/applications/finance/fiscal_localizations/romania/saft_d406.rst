@@ -9,13 +9,13 @@ entries, invoices, payments and, depending on the variant, fixed assets or stock
 the :abbr:`ANAF (Agenția Națională de Administrare Fiscală, National Agency for Fiscal
 Administration)`.
 
-The eYssen modules generate the file from the accounting data of Odoo, check it and prepare it for
+The eYssen modules generate the file from the accounting data, check it and prepare it for
 the upload to ANAF. They implement the ANAF schema version 2.4.9 and are aligned with the
 *DUKIntegrator* validator version J2.2.18 (February 2026).
 
 .. note::
-   Odoo creates, checks and exports the file. It does not transmit it to ANAF: upload the exported
-   file to the ANAF platform yourself, then record the submission in Odoo (see :ref:`Mark as
+   eYssen creates, checks and exports the file. It does not transmit it to ANAF: upload the exported
+   file to the ANAF platform yourself, then record the submission in eYssen (see :ref:`Mark as
    submitted <localizations/romania/saft/submit>`).
 
 .. _localizations/romania/saft/modules:
@@ -47,7 +47,7 @@ installs the declarations framework (:doc:`declarations`) as a dependency.
      - The *Inventory* variant, filed on request of ANAF. It is installed automatically when the
        *D406* module and the Inventory valuation (`stock_account`) are installed.
 
-If you create a declaration of a variant whose module is missing, Odoo refuses to generate it and
+If you create a declaration of a variant whose module is missing, eYssen refuses to generate it and
 tells you which module to install.
 
 .. _localizations/romania/saft/variants:
@@ -55,7 +55,7 @@ tells you which module to install.
 The D406 variants
 =================
 
-All variants are the same document type in Odoo (:menuselection:`Accounting --> Romania (ANAF) -->
+All variants are the same document type in eYssen (:menuselection:`Accounting --> Romania (ANAF) -->
 Declarations --> SAF-T D406`). The :guilabel:`D406 Type` decides the period and the content of the
 file.
 
@@ -107,7 +107,7 @@ Configuration
 Prerequisites
 -------------
 
-Odoo only generates a D406 for a company that fulfils the following conditions:
+eYssen only generates a D406 for a company that fulfils the following conditions:
 
 - the **fiscal country** of the company is Romania. Only these companies are listed in the
   declarations, and the other companies of a multi-company database are ignored (see
@@ -176,11 +176,11 @@ Accounts
    - :guilabel:`SAF-T Account Type`: :guilabel:`Activ (debit balance)`, :guilabel:`Pasiv (credit
      balance)` or :guilabel:`Bifunctional (debit or credit)`. If empty, the bifunctional accounts
      of the chart (for example 121, 4428 and 473) are recognized by their number, the contra-asset
-     accounts (28x, 29x, 39x, 49x, 59x) are *Pasiv*, and the other accounts follow the Odoo account
-     type.
+     accounts (28x, 29x, 39x, 49x, 59x) are *Pasiv*, and the other accounts follow the eYssen
+     account type.
 
 Taxes
-   On a tax, the :guilabel:`SAF-T Tax Code` field sets the code explicitly. If it is empty, Odoo
+   On a tax, the :guilabel:`SAF-T Tax Code` field sets the code explicitly. If it is empty, eYssen
    uses, in this order: the default of the chart of accounts template, the :guilabel:`Tax Mapping
    Rules` of the form D406 and the :guilabel:`Romanian Tax Codes` of the tax with the SAF-T codes
    defined by rate. Historic 19%, 9% and 5% taxes are mapped as well. Invoice lines without a tax
@@ -193,8 +193,8 @@ Taxes
 
 Partners
    On the :guilabel:`Invoicing` tab of a contact, the :guilabel:`SAF-T Identifier` field overrides the
-   identifier of the customer or supplier. Otherwise Odoo builds it from the data of the commercial
-   partner:
+   identifier of the customer or supplier. Otherwise eYssen builds it from the data of the
+   commercial partner:
 
    .. list-table::
       :header-rows: 1
@@ -218,7 +218,7 @@ Partners
 
 Units and products
    On a unit of measure, :guilabel:`SAF-T Unit of Measure` selects the code of the ANAF nomenclature
-   (UN/ECE recommendation 20/21). If empty, the code is deduced from the standard Odoo unit, or `H87`
+   (UN/ECE recommendation 20/21). If empty, the code is deduced from the standard unit, or `H87`
    (piece) otherwise. On the :guilabel:`Accounting` tab of a product, :guilabel:`NC Code (SAF-T)`
    holds the 8-digit Combined Nomenclature code. Fill it where the law requires it (imports and
    exports, intra-Community movements, reverse charge by NC code, excise goods); it is reported as
@@ -331,13 +331,13 @@ Export and submit the file
    downloaded, and the declaration moves to :guilabel:`Exported`. Use :guilabel:`Export XML Again`
    to download it again.
 #. Upload the file to ANAF, in the SPV (*Spațiul Privat Virtual*, the ANAF online portal).
-#. Back in Odoo, click :guilabel:`Mark as Submitted`. The :guilabel:`Submission Date` is set to today
-   if it is empty. Fill in the :guilabel:`Submission Date` and the :guilabel:`Registration Number`
-   given by ANAF in the :guilabel:`Validation` tab.
+#. Back in eYssen, click :guilabel:`Mark as Submitted`. The :guilabel:`Submission Date` is set to
+   today if it is empty. Fill in the :guilabel:`Submission Date` and the :guilabel:`Registration
+   Number` given by ANAF in the :guilabel:`Validation` tab.
 
 .. note::
-   Odoo does not transmit the file to ANAF. :guilabel:`Mark as Submitted` only records that you did
-   it.
+   eYssen does not transmit the file to ANAF. :guilabel:`Mark as Submitted` only records that you
+   did it.
 
 The :guilabel:`Files` tab lists each file with its size and its XSD and DUK status, and lets you
 download it. If a DUK report was requested in the settings, the PDF is available there too. The

@@ -3,7 +3,7 @@ VAT return with NAV eÁFA (eVAT M2M)
 ===================================
 
 The :guilabel:`Hungary - eVAT (eÁFA M2M) VAT Return` (`l10n_hu_evat`) module files the Hungarian VAT
-return through the *eÁFA* machine-to-machine interface of NAV instead of an ÁNYK form. Odoo builds
+return through the *eÁFA* machine-to-machine interface of NAV instead of an ÁNYK form. eYssen builds
 the VAT **analytics** of the period from the posted journal entries (one line per source document,
 classified with the *standard tax codes* of NAV), validates them with the rules and the XML schema
 published by NAV, uploads them in the background, follows the processing at NAV, and finally an

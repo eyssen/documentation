@@ -20,7 +20,7 @@ Installation
 Enable :guilabel:`SII Taxpayer` in the :ref:`fiscal profile <localizations/spain/fiscal-profile>`
 (:menuselection:`Accounting --> Configuration --> Settings`, :guilabel:`Spain` section) and save, or
 select :guilabel:`SII taxpayer` in step :guilabel:`2. Fiscal profile` of the :ref:`company setup
-wizard <localizations/spain/setup-wizard>`. Odoo installs the SII module and its extensions:
+wizard <localizations/spain/setup-wizard>`. eYssen installs the SII module and its extensions:
 the OSS operations, the matching of the invoices with the AEAT records, and the summary of the
 simplified invoices of the Point of Sale.
 

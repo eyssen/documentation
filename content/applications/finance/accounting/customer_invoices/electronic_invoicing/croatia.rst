@@ -1,10 +1,10 @@
 :orphan:
 
-====================================
-Odoo electronic invoicing in Croatia
-====================================
+======================================
+eYssen electronic invoicing in Croatia
+======================================
 
-Odoo Invoicing is our trusted partner for safe, efficient, and legally compliant e-invoicing
+eYssen Invoicing is our trusted partner for safe, efficient, and legally compliant e-invoicing
 solutions tailored to Croatia's regulatory standards.
 
 Legal framework for e-invoicing in Croatia
@@ -24,26 +24,26 @@ greater transparency and tax compliance.
 Compliance with Croatian e-invoicing regulations
 ================================================
 
-Odoo Invoicing makes it easy for businesses to send, store, and ensure the integrity of their
-invoices. Here is how Odoo ensures compliance:
+eYssen Invoicing makes it easy for businesses to send, store, and ensure the integrity of their
+invoices. Here is how eYssen ensures compliance:
 
-- **Supported formats**: Odoo supports standard e-invoice formats, such as PDF with digital
+- **Supported formats**: eYssen supports standard e-invoice formats, such as PDF with digital
   signatures and XML in :abbr:`UBL (Universal Business Language)` format, which are fully compatible
   with Croatia's :abbr:`CIS (Central Invoice System)` for public procurement transactions.
-  Additionally, Odoo enables transmission of e-invoices through any platform connected to the Peppol
-  network, as the *Servis eRačun za državu* reached via Peppol, ensuring compliance with both
+  Additionally, eYssen enables transmission of e-invoices through any platform connected to the
+  Peppol network, as the *Servis eRačun za državu* reached via Peppol, ensuring compliance with both
   Croatian and EU standards.
 - **Secure storage and retrieval**: In accordance with Croatian regulations to store invoices for a
-  minimum of eleven years, Odoo securely archives all invoices in a tamper-proof system, ensuring
+  minimum of eleven years, eYssen securely archives all invoices in a tamper-proof system, ensuring
   they can be easily retrieved during audits.
-- **Automatic VAT calculation and reporting**: Odoo Invoicing helps businesses stay in line with
+- **Automatic VAT calculation and reporting**: eYssen Invoicing helps businesses stay in line with
   Croatian VAT requirements by automatically calculating and including VAT in invoices and ensuring
   that each invoice follows the legal format for both B2B and :abbr:`B2G (business-to-government)`
   transactions.
 
 .. admonition:: Disclaimer
 
-   This page provides an overview of Croatian e-invoicing laws and how Odoo Invoicing supports
+   This page provides an overview of Croatian e-invoicing laws and how eYssen Invoicing supports
    compliance with the Fiscalization Act, Peppol standards, and other relevant regulations. It does
    not constitute legal adviceWe recommend consulting with a tax advisor or legal professional
    familiar with Croatian e-invoicing regulations to ensure compliance tailored to your specific

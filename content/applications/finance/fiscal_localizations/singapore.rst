@@ -66,6 +66,6 @@ QR-code` option to *EMV Merchant-Presented QR-code*.
    :module: account_qr_code_emv
    :notes: English UI, light theme, 1440px width.
 
-Ensure that the :guilabel:`Recipient Bank` is the one you configured, as Odoo uses this field to
+Ensure that the :guilabel:`Recipient Bank` is the one you configured, as eYssen uses this field to
 generate the PayNow QR code.
 

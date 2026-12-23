@@ -62,7 +62,7 @@ to the :guilabel:`NRC`, for the contacts of Romanian companies. The CNP (*Cod Nu
 of the buyer is printed on the :doc:`invoices <invoicing>` and identifies the buyer of the
 individual invoices sent to :doc:`RO e-Factura <e_factura>`.
 
-Odoo validates the CNP when you save the contact, if the country of the contact is Romania or is
+eYssen validates the CNP when you save the contact, if the country of the contact is Romania or is
 not set: it has 13 digits and does not start with 0; its birth date is valid and not in the
 future; the county code (digits 8 and 9) is valid; the sequence number (digits 10 to 12) is not
 `000`; and the control digit is correct. Spaces are removed when you type. A foreign contact is
@@ -77,14 +77,14 @@ not checked.
 Contacts and the ANAF register
 ==============================
 
-Odoo queries the public web service of ANAF for the taxpayers (*PlatitorTvaRest*, version 9). No
+eYssen queries the public web service of ANAF for the taxpayers (*PlatitorTvaRest*, version 9). No
 credentials are needed; the requests are limited to one per second.
 
 Autocomplete of new contacts
 ----------------------------
 
 When you create a contact and type a valid Romanian fiscal code (CUI) as its **name** (or as its
-**Tax ID**, while the name is still empty), with or without the `RO` prefix, Odoo fills the
+**Tax ID**, while the name is still empty), with or without the `RO` prefix, eYssen fills the
 contact with the official data: the
 name, the trade register number (:guilabel:`NRC`), the address with the county, the phone number
 (if there is none), and the Tax ID, which gets the `RO` prefix only if the company is a VAT payer.

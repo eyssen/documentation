@@ -13,7 +13,7 @@ Settings in Worldline
 Create an API user
 ------------------
 
-It is recommended to set up an **API user** to create transactions from Odoo to ensure that your
+It is recommended to set up an **API user** to create transactions from eYssen to ensure that your
 Worldline configuration remains safe even if credentials are compromised. Additionally, API users do
 not require frequent password updates like regular accounts.
 
@@ -37,10 +37,10 @@ To create an **API user**, proceed as follows:
 
 .. _worldline/set-up:
 
-Set up Worldline for Odoo
--------------------------
+Set up Worldline for eYssen
+---------------------------
 
-Worldline must now be configured to accept payments from Odoo.
+Worldline must now be configured to accept payments from eYssen.
 
 #. From your merchant portal, go to :menuselection:`Developer --> Payment API` and click on
    :guilabel:`Generate API key`. Copy the :guilabel:`API key ID` and the :guilabel:`Secret API key`
@@ -48,23 +48,23 @@ Worldline must now be configured to accept payments from Odoo.
 #. Go to :menuselection:`Developer --> Webhooks` and click on :guilabel:`Generate webhook keys`.
    Copy the :guilabel:`Webhook ID` and the associated :guilabel:`Secret webhook key` and
    save them for :ref:`later <wordline/odoo-configuration>`.
-#. | Click :guilabel:`Add webhook endpoint`, enter your Odoo database's URL followed by
+#. | Click :guilabel:`Add webhook endpoint`, enter your eYssen database's URL followed by
      `/payment/worldline/webhook` in the :guilabel:`Endpoint url` field, and :guilabel:`Confirm`.
    | For example: `https://example.com/payment/worldline/webhook`.
 
 .. _wordline/odoo-configuration:
 
-Settings in Odoo
-================
+Settings in eYssen
+==================
 
-To set up Worldline in Odoo:
+To set up Worldline in eYssen:
 
 #. :ref:`Navigate to the payment provider Worldline <payment_providers/add_new>` and change its
    state to :guilabel:`Enabled`.
 #. In the :guilabel:`Credentials` tab, enter the :guilabel:`PSPID` of your Worldline account and
    fill in the :guilabel:`API Key`, :guilabel:`API Secret`, :guilabel:`Webhook Key`, and
    :guilabel:`Webhook Secret` with the values you saved at the step :ref:`Set up Worldline for
-   Odoo <worldline/set-up>`.
+   eYssen <worldline/set-up>`.
 #. Configure the rest of the options to your liking.
 
 .. seealso::

@@ -49,7 +49,7 @@ Tremol G03 fiscal device
 ========================
 
 The `Kenya Revenue Authority (KRA) <https://www.kra.go.ke/>`_ requires invoices to be signed by a
-certified control unit. Odoo integrates with the **Tremol G03** control unit device: the invoice
+certified control unit. eYssen integrates with the **Tremol G03** control unit device: the invoice
 data is sent to the device, which signs it, stores it, transmits it to the KRA (TIMS) and returns
 the control unit invoice number and a QR code that are printed on the invoice.
 
@@ -57,8 +57,8 @@ Proxy server
 ------------
 
 The Tremol device is connected (by USB or network) to a computer on the same network as the device,
-on which a *proxy server* must run. The proxy is a small Odoo server started on that computer (for
-example with the Odoo Community Windows installer, *Odoo IoT* type of install, or an Odoo instance
+on which a *proxy server* must run. The proxy is a small server started on that computer (for
+example with the Odoo Community Windows installer, *Odoo IoT* type of install, or an eYssen instance
 started with the `l10n_ke_edi_tremol` module available) that exposes the device on a local address.
 
 In :menuselection:`Accounting --> Configuration --> Settings --> Tremol Device Settings`, enter the
@@ -76,7 +76,7 @@ Sending invoices to the device
 ------------------------------
 
 Once a customer invoice or credit note is posted, click :guilabel:`Send To Fiscal Device` in the
-header of the invoice. Before sending, Odoo checks that:
+header of the invoice. Before sending, eYssen checks that:
 
 - the company is Kenyan and its currency is the Kenyan shilling (KES);
 - the document is a posted invoice or credit note that has not been sent yet;

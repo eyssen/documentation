@@ -18,7 +18,7 @@ The Spanish localization (*Spain - Accounting (PGCE 2008)*, `l10n_es`) supports 
   VAT of that supplier's invoices when they pay them (LIVA art. 163 quinquiesdecies).
 
 .. important::
-   Odoo does not check that the company meets the conditions to opt for the regime, or that the
+   eYssen does not check that the company meets the conditions to opt for the regime, or that the
    option has been communicated to the tax agency. Confirm with your tax advisor before enabling it.
 
 .. note::
@@ -44,7 +44,7 @@ Enable the regime
 The :guilabel:`VAT regime` can also be chosen in the :ref:`Spanish company setup wizard
 <localizations/spain/setup-wizard>` (step :guilabel:`3. Tax regime`).
 
-When the regime is saved for a company, Odoo:
+When the regime is saved for a company, eYssen:
 
 - activates the **RECC taxes** (see below);
 - enables the cash basis feature of the Accounting settings, if it is not enabled yet, and sets the
@@ -90,7 +90,7 @@ Sales and purchases
 ===================
 
 Once the regime is enabled, you work as usual. When taxes are computed on an invoice line, and
-again when the invoice is posted, Odoo replaces the ordinary domestic VAT tax by its RECC twin:
+again when the invoice is posted, eYssen replaces the ordinary domestic VAT tax by its RECC twin:
 
 - on **customer invoices and vendor bills** of a company under the regime;
 - on **vendor bills** from a supplier flagged as being under the regime (see :ref:`below
@@ -225,7 +225,7 @@ Gotchas
 - Enable the regime **before** posting the first invoice of the period it applies to: the taxes of
   the invoices that are already posted are not changed.
 - The RECC taxes are archived until the company opts for the regime (or buys from a supplier under
-  it). Do not archive them again while the regime is in use: Odoo activates them again when it
+  it). Do not archive them again while the regime is in use: eYssen activates them again when it
   needs them.
 - The accrual on the deadline depends on the scheduled action: check that it is active if a
   deadline is missed.

@@ -26,8 +26,8 @@ Configuration on Mercado Pago Dashboard
 
 .. _payment_providers/mercado_pago/configure_odoo:
 
-Configuration on Odoo
-=====================
+Configuration on eYssen
+=======================
 
 #. :ref:`Navigate to the payment provider Mercado Pago <payment_providers/add_new>` and change its
    state to :guilabel:`Enabled`.
@@ -37,4 +37,3 @@ Configuration on Odoo
 
 .. seealso::
    - :doc:`../payment_providers`
-   - `Mercado Pago Odoo webinar <https://www.youtube.com/watch?v=CX8vPHMb1ic>`_

@@ -2,7 +2,7 @@
 Approve expenses
 ================
 
-In Odoo, most users cannot approve expense reports; only users with the necessary access rights or
+In eYssen, most users cannot approve expense reports; only users with the necessary access rights or
 permissions can. This means that a user **must** have at least *Team Approver* rights for the
 **Expenses** app. Employees with the necessary rights can review expense reports, approve or refuse
 them, and provide feedback with an integrated :ref:`Refuse Expense <expenses/refuse-report>`

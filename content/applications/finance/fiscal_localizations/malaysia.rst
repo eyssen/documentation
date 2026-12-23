@@ -69,7 +69,7 @@ E-invoicing integration with MyInvois
 
 The MyInvois Portal is a platform provided by the :abbr:`IRBM (Inland Revenue Board of Malaysia)`
 that facilitates the implementation of e-invoices for Malaysian taxpayers.
-Odoo supports integration with MyInvois to submit the invoices generated in Odoo.
+eYssen supports integration with MyInvois to submit the invoices generated in eYssen.
 
 .. note::
    The :guilabel:`Malaysia - E-invoicing module` must be installed to submit invoices to MyInvois.
@@ -85,7 +85,7 @@ MyInvois registration
 ~~~~~~~~~~~~~~~~~~~~~
 
 To send electronic invoices to MyInvois, you first need to register and log in to the MyInvois
-portal to grant Odoo the **right to invoice** as an intermediary for your company.
+portal to grant Odoo S.A. the **right to invoice** as an intermediary for your company.
 
 .. note::
    If this is the first time you log into the MyInvois portal, click :guilabel:`User Manual` on
@@ -128,8 +128,8 @@ portal to grant Odoo the **right to invoice** as an intermediary for your compan
 
    .. note::
       - Access can be revoked in the future if needed.
-      - Odoo, as an intermediary, does not store invoices sent on behalf of the client on the proxy
-        server.
+      - Odoo S.A., as an intermediary, does not store invoices sent on behalf of the client on the
+        proxy server.
 
 #. Click :guilabel:`Save`. The status for `ODOO S.A.` is then :guilabel:`Active`.
 
@@ -143,8 +143,8 @@ portal to grant Odoo the **right to invoice** as an intermediary for your compan
 
 .. _malaysia/myinvois/setup/odoo:
 
-Configuration in Odoo
-~~~~~~~~~~~~~~~~~~~~~
+Configuration in eYssen
+~~~~~~~~~~~~~~~~~~~~~~~
 
 .. _malaysia/myinvois/setup/odoo/einvoicing:
 
@@ -167,7 +167,8 @@ Go to :menuselection:`Accounting --> Configuration --> Settings`. In the
 :guilabel:`Malaysian Electronic Invoicing` section, select the relevant :guilabel:`MyInvois mode`
 based on the environment used for the company's MyInvois registration.
 
-Make sure to allow Odoo to process e-invoices by checking the box, then click :guilabel:`Register`.
+Make sure to allow eYssen to process e-invoices by checking the box, then click
+:guilabel:`Register`.
 
 .. note::
    To change the :abbr:`TIN (tax identification number)` reference, click :guilabel:`Unregister`,
@@ -251,7 +252,7 @@ bill is confirmed, click :guilabel:`Send To MyInvois`.
    - In `MyInvois <https://preprod.myinvois.hasil.gov.my/content>`_, these vendor bills are
      categorized as :guilabel:`Self-billed Invoice`.
 
-   - If a :guilabel:`Bill Reference` field is empty, Odoo's vendor bill number is used as the
+   - If a :guilabel:`Bill Reference` field is empty, eYssen's vendor bill number is used as the
      MyInvois number. If a reference is entered in the :guilabel:`Bill Reference` field, that
      reference is used instead.
 
@@ -270,7 +271,7 @@ within the :guilabel:`MyInvois` tab.
    from MyInvois.
 
 .. note::
-   Odoo automatically checks and updates the
+   eYssen automatically checks and updates the
    status every hour. To update it manually at any time, click :guilabel:`Update MyInvois Status`.
 
 .. _malaysia/myinvois/workflow/cancellation:
@@ -289,12 +290,12 @@ Send credit notes to MyInvois
 Before sending a credit note, the original invoice must be successfully submitted to MyInvois.
 Otherwise, the credit note's :guilabel:`MyInvois State` is updated to :guilabel:`Invalid`.
 
-While Odoo uses a single :guilabel:`credit note` document, MyInvois categorizes these into two
+While eYssen uses a single :guilabel:`credit note` document, MyInvois categorizes these into two
 types: :guilabel:`credit note` and :guilabel:`refund note`, depending on how they are reconciled.
 
-- :guilabel:`MyInvois Credit Note`: This is created when an Odoo credit note is reconciled with the
-  original invoice.
-- :guilabel:`MyInvois Refund Note`: This is created when an Odoo credit note is reconciled with a
+- :guilabel:`MyInvois Credit Note`: This is created when an eYssen credit note is reconciled with
+  the original invoice.
+- :guilabel:`MyInvois Refund Note`: This is created when an eYssen credit note is reconciled with a
   full payment instead of the original invoice.
 
 .. note::
@@ -303,7 +304,7 @@ types: :guilabel:`credit note` and :guilabel:`refund note`, depending on how the
 
 .. tip::
    To issue both a credit note and a refund note for the same original invoice:
-    - Create two separate credit notes in Odoo from the original invoice.
+    - Create two separate credit notes in eYssen from the original invoice.
     - For a MyInvois :guilabel:`Refund Note`: Register a payment before sending it.
     - For a MyInvois :guilabel:`Credit Note`: Do not register a payment before sending it.
 

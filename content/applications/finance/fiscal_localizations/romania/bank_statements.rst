@@ -45,11 +45,11 @@ fiscal country is Romania):
      - Date given to the imported lines: :guilabel:`Booking date` (the default; the value date is
        used if the bank provides no booking date) or :guilabel:`Value date`.
    * - :guilabel:`Find partners by CUI / IBAN`
-     - Enabled by default. When the bank does not identify the account of the counterparty, Odoo
+     - Enabled by default. When the bank does not identify the account of the counterparty, eYssen
        looks for an IBAN or a Romanian fiscal code in the details of the transaction, and sets the
        partner.
 
-Set the bank account number (IBAN) of the company on the journal, so that Odoo can find the
+Set the bank account number (IBAN) of the company on the journal, so that eYssen can find the
 journal of a file from the account number it contains.
 
 Import a statement
@@ -57,11 +57,11 @@ Import a statement
 
 Open the import dialog with :menuselection:`Accounting --> Accounting --> Import Statement`, or
 from the card of the bank journal on the :guilabel:`Accounting Dashboard`, as described in
-:ref:`accounting/bank/import-standard-files`, and select the file. Odoo recognizes MT940 files by
+:ref:`accounting/bank/import-standard-files`, and select the file. eYssen recognizes MT940 files by
 their content. A file can contain several statements (several accounts or several days); they are
 all imported.
 
-For each MT940 statement, Odoo creates a bank statement with the opening and closing balance of
+For each MT940 statement, eYssen creates a bank statement with the opening and closing balance of
 the file. Each transaction line gets:
 
 - the date, according to the :guilabel:`MT940 transaction date` of the journal;

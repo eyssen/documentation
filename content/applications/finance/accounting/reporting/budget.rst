@@ -7,7 +7,7 @@ intentional with the way money is spent and direct people to organize and priori
 meet financial goals. They allow the planning of a desired financial outcome and then measure the
 actual performance against the plan.
 
-Budgets in Odoo are built from two elements: **budgetary positions**, which say *which accounts* a
+Budgets in eYssen are built from two elements: **budgetary positions**, which say *which accounts* a
 budget line follows, and **budgets**, which say *how much* is planned on those positions over a
 period, optionally per analytic account.
 

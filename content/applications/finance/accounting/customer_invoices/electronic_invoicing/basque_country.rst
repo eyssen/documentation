@@ -1,10 +1,10 @@
 :orphan:
 
-===============================================
-Odoo electronic invoicing in the Basque Country
-===============================================
+=================================================
+eYssen electronic invoicing in the Basque Country
+=================================================
 
-Odoo Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
+eYssen Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
 solutions tailored to meet Basque Country's regulatory standards.
 
 Legal framework for e-invoicing in the Basque Country
@@ -23,27 +23,27 @@ transparency.
 Compliance with Basque e-invoicing regulations
 ==============================================
 
-Odoo Invoicing is fully prepared to help businesses meet the Basque Country's e-invoicing
-requirements while complying with broader Spanish and EU standards. Here is how Odoo ensures
+eYssen Invoicing is fully prepared to help businesses meet the Basque Country's e-invoicing
+requirements while complying with broader Spanish and EU standards. Here is how eYssen ensures
 compliance:
 
-- **Supported formats**: Odoo supports formats such as Facturae XML, required for compliance with
-  the FACe and e-Factura Euskadi platforms. Additionally, Odoo integrates with the TicketBAI system,
-  ensuring all invoices meet the technical and legal standards for secure submission to tax
-  authorities. Odoo enables businesses to submit e-invoices seamlessly to the FACe platform for
+- **Supported formats**: eYssen supports formats such as Facturae XML, required for compliance with
+  the FACe and e-Factura Euskadi platforms. Additionally, eYssen integrates with the TicketBAI
+  system, ensuring all invoices meet the technical and legal standards for secure submission to tax
+  authorities. eYssen enables businesses to submit e-invoices seamlessly to the FACe platform for
   national compliance and the e-Factura Euskadi system for regional public administration
-  transactions. Furthermore, Odoo supports compliance with the TicketBAI initiative, specific to the
-  Basque Country.
+  transactions. Furthermore, eYssen supports compliance with the TicketBAI initiative, specific to
+  the Basque Country.
 - **Secure storage and retrieval**: In accordance with regulations requiring invoices to be stored
-  for a minimum of 6 years, Odoo provides a secure, tamper-proof archive for all invoices, allowing
-  easy access for audits and tax reviews.
-- **Automatic VAT calculation and reporting**: Odoo Invoicing automates VAT calculations, ensuring
+  for a minimum of 6 years, eYssen provides a secure, tamper-proof archive for all invoices,
+  allowing easy access for audits and tax reviews.
+- **Automatic VAT calculation and reporting**: eYssen Invoicing automates VAT calculations, ensuring
   invoices adhere to Basque Country VAT requirements for B2G and B2B transactions while facilitating
   compliance with the SII (Immediate Supply of Information) system for real-time VAT reporting.
 
 .. admonition:: Disclaimer
 
-   This page provides an overview of e-invoicing laws in the Basque Country and how Odoo Invoicing
+   This page provides an overview of e-invoicing laws in the Basque Country and how eYssen Invoicing
    supports compliance with the Ley de Facturación Electrónica, e-Factura Euskadi, TicketBAI system,
    and FACe platform. It is not intended as legal advice. We recommend consulting with a tax advisor
    or legal professional familiar with e-invoicing regulations in the Basque Country to ensure

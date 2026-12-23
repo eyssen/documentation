@@ -30,7 +30,7 @@ Go to :menuselection:`Accounting --> Configuration --> Management --> Cash Round
 Define here your :guilabel:`Rounding Precision`, :guilabel:`Rounding Strategy`, and
 :guilabel:`Rounding Method` (:guilabel:`Up`, :guilabel:`Down`, or :guilabel:`Nearest`).
 
-Odoo supports two **rounding strategies**:
+eYssen supports two **rounding strategies**:
 
 1. :guilabel:`Add a rounding line`: a *rounding* line is added on the invoice. You have to define
    which accounts record the cash rounding profits and losses.

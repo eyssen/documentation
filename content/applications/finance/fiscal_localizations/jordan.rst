@@ -79,16 +79,16 @@ Excel and PDF formats.
 E-invoicing with JoFotara
 =========================
 
-E-invoicing with JoFotara is integrated with Odoo, ensuring compliance with Jordanian government's
-technical and legal requirements for electronic invoicing. The JoFotara integration in Odoo directly
-connects with the Jordanian e-invoicing platform, allowing companies to:
+E-invoicing with JoFotara is integrated with eYssen, ensuring compliance with Jordanian government's
+technical and legal requirements for electronic invoicing. The JoFotara integration in eYssen
+directly connects with the Jordanian e-invoicing platform, allowing companies to:
 
 - generate compliant electronic invoices
 - submit invoices in real time for validation
-- track invoice statuses directly within Odoo
+- track invoice statuses directly within eYssen
 
 The integration requires first creating an account with JoFotara, then generating API credentials,
-and finally entering those credentials in your Odoo database to link the two.
+and finally entering those credentials in your eYssen database to link the two.
 
 .. _manuals: https://istd.gov.jo/EN/List/Electronic_billing_User_Manual
 
@@ -102,8 +102,8 @@ Configuration
 
 .. _localizations/jordan/linking-jofotara:
 
-Link Odoo to JoFotara
-~~~~~~~~~~~~~~~~~~~~~
+Link eYssen to JoFotara
+~~~~~~~~~~~~~~~~~~~~~~~
 
 #. If you don't already have an account, create one by going to the `government manuals <manuals_>`_
    page and following the steps in the **Procedure Manual for Joining the Jordanian National
@@ -111,7 +111,7 @@ Link Odoo to JoFotara
 #. Generate API credentials (Activity Number, Secret Key, and Client ID) by going to the `government
    manuals <manuals_>`_ page and following the steps in **Procedure Manual for Linking to the
    Jordanian National Electronic Invoicing System**.
-#. In your Odoo database, go to :menuselection:`Accounting --> Configuration --> Settings`. In the
+#. In your eYssen database, go to :menuselection:`Accounting --> Configuration --> Settings`. In the
    :guilabel:`Electronic Invoicing (Jordan)` section, enter the API credentials generated
    previously:
 
@@ -165,12 +165,12 @@ invoices and the customers who receive them:
 
 .. _localizations/jordan/sending-invoices:
 
-Sending invoices to JoFotara via Odoo
--------------------------------------
+Sending invoices to JoFotara via eYssen
+---------------------------------------
 
 Once the company has been :ref:`linked with JoFotara <localizations/jordan/linking-jofotara>` and
 the :ref:`company and customers have been properly configured
-<localizations/jordan/company-and-contacts>`, invoices can be sent to JoFotara via Odoo:
+<localizations/jordan/company-and-contacts>`, invoices can be sent to JoFotara via eYssen:
 
 #. Go to :menuselection:`Accounting --> Customers --> Invoices` and open a confirmed (posted)
    invoice.
@@ -178,7 +178,7 @@ the :ref:`company and customers have been properly configured
 #. In the :guilabel:`Send` window, select :guilabel:`JoFotara (Jordan EDI)` and click
    :guilabel:`Send`.
 
-When an invoice is sent to JoFotara, Odoo does the following:
+When an invoice is sent to JoFotara, eYssen does the following:
 
 - generates the invoice in the required format (UBL 1.2)
 - submits the invoice to JoFotara for validation
@@ -194,11 +194,11 @@ When an invoice is sent to JoFotara, Odoo does the following:
      any errors in the list view, respectively.
 
 .. important::
-   There is an inherent difference in how values are approximated in Odoo and ISTD due to the
-   differing system architectures. JOD values in Odoo are stored and approximated to three decimals,
-   whereas ISTD expects values to have nine decimals. As a result, an insignificant difference is
-   inevitable and arises between the values stores in Odoo and the values reported to ISTD, which
-   can have an error margin of <0.001.
+   There is an inherent difference in how values are approximated in eYssen and ISTD due to the
+   differing system architectures. JOD values in eYssen are stored and approximated to three
+   decimals, whereas ISTD expects values to have nine decimals. As a result, an insignificant
+   difference is inevitable and arises between the values stores in eYssen and the values reported
+   to ISTD, which can have an error margin of <0.001.
 
 .. _localizations/jordan/jofotara-state:
 
@@ -207,8 +207,8 @@ JoFotara State
 
 The :guilabel:`JoFotara State` field in the :guilabel:`Other Info` tab of confirmed invoices
 reflects the current state of the document in JoFotara. It can be changed manually to reflect the
-actual state of the invoices in cases where a technical error or timeout prevents Odoo from updating
-it automatically.
+actual state of the invoices in cases where a technical error or timeout prevents eYssen from
+updating it automatically.
 
 .. _localizations/jordan/qr-codes:
 

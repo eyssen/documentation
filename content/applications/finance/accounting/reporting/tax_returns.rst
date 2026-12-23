@@ -24,7 +24,7 @@ Prerequisites
 Tax Grids
 ---------
 
-Odoo generates tax reports based on the :guilabel:`Tax Grids` settings that are configured on your
+eYssen generates tax reports based on the :guilabel:`Tax Grids` settings that are configured on your
 taxes. Therefore, it is crucial to make sure that all recorded transactions use the right taxes.
 You can see the :guilabel:`Tax Grids` by opening the :guilabel:`Journal Items` tab of any
 invoice and bill.
@@ -43,9 +43,9 @@ and open the tax you want to modify. There, you can edit your tax settings, alon
 grids that are used to record invoices or refunds.
 
 .. note::
-   Taxes and reports are usually already pre-configured in Odoo: a :ref:`fiscal localization package
-   <fiscal_localizations/packages>` is installed according to the country you select at the creation
-   of your database.
+   Taxes and reports are usually already pre-configured in eYssen: a :ref:`fiscal localization
+   package <fiscal_localizations/packages>` is installed according to the country you select at the
+   creation of your database.
 
 .. _tax-returns/close:
 

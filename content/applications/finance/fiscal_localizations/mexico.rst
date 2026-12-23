@@ -37,8 +37,8 @@ The following modules related to the Mexican localization are available:
    cancellations, global invoices, external trade complement, delivery guide / *carta porte*,
    customs numbers), the Mexican electronic accounting reports (chart of accounts and trial balance
    XML, DIOT, *pólizas*), the Point of Sale, eCommerce and subscription CFDI extensions, and the
-   Mexican payroll are **not** available in this edition. Invoices are printed by Odoo and must be
-   stamped through the |SAT| portal or a |PAC| outside Odoo.
+   Mexican payroll are **not** available in this edition. Invoices are printed by eYssen and must be
+   stamped through the |SAT| portal or a |PAC| outside eYssen.
 
 .. _l10n/mx/company:
 
@@ -80,7 +80,7 @@ taxes. If new taxes are created, these fields must be set. To do so, go to
 :menuselection:`Accounting --> Configuration --> Taxes`, then fill both fields in the
 :guilabel:`Advanced Options` tab.
 
-Odoo supports four groups of :guilabel:`SAT Tax Types`: :guilabel:`IVA`, :guilabel:`ISR`,
+eYssen supports four groups of :guilabel:`SAT Tax Types`: :guilabel:`IVA`, :guilabel:`ISR`,
 :guilabel:`IEPS`, and :guilabel:`Local`. The :guilabel:`Factor Type` is :guilabel:`Tasa` (rate),
 :guilabel:`Cuota` (fixed amount), or :guilabel:`Exento` (exempt).
 
@@ -104,7 +104,7 @@ Cash basis taxes
 ----------------
 
 The Mexican Localization uses :doc:`cash basis taxes <../../finance/accounting/taxes/cash_basis>`.
-When registering a payment, Odoo carries out the movement of taxes from the *Cash Basis Transition
+When registering a payment, eYssen carries out the movement of taxes from the *Cash Basis Transition
 Account* to the account set in the :guilabel:`Definition` tab of the tax record set on the invoice
 or bill line. For such movement, a tax base account is used: (:guilabel:`899.01.99 Base Imponible de
 Impuestos en Base a Flujo de Efectivo`) in the journal entry when reclassifying taxes. **Do not
@@ -115,7 +115,7 @@ Chart of accounts
 
 The chart of accounts follows the |SAT| grouping code structure (*código agrupador*): each account
 code starts with the |SAT| group (e.g. `101.01` *Caja*), which makes it possible to build the
-electronic accounting files from the general ledger outside Odoo. See the
+electronic accounting files from the general ledger outside eYssen. See the
 :doc:`chart of accounts <../accounting/get_started/chart_of_accounts>` documentation for how to
 add or edit accounts.
 

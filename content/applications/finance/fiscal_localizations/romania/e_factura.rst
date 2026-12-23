@@ -33,7 +33,7 @@ E-Factura` connection settings.
 Which invoices are sent
 =======================
 
-When a customer invoice or credit note is posted, Odoo decides how it is handled by RO e-Factura
+When a customer invoice or credit note is posted, eYssen decides how it is handled by RO e-Factura
 and stores the decision in the :guilabel:`RO e-Factura Obligation` field.
 
 .. list-table::
@@ -217,7 +217,7 @@ Check of the customer at ANAF
 
 Enable :guilabel:`Check Partner at ANAF before Sending` (:guilabel:`ANAF Check before Sending`
 setting) to check the customer when an invoice is sent. If the ANAF data of the customer was last
-refreshed more than :guilabel:`ANAF Data Maximum Age (days)` ago (30 by default), Odoo refreshes
+refreshed more than :guilabel:`ANAF Data Maximum Age (days)` ago (30 by default), eYssen refreshes
 its VAT statuses (see :ref:`localizations/romania/anaf-partners`) and notes in the chatter of the
 invoice if the lookup failed or if the fiscal code is not in the ANAF register.
 

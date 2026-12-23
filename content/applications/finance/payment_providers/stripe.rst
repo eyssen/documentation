@@ -14,10 +14,10 @@ businesses to accept **credit cards** and other payment methods.
 
 .. _payment_providers/stripe/create_account:
 
-Create your Stripe account with Odoo
-====================================
+Create your Stripe account with eYssen
+======================================
 
-To create a new Stripe account and link it to your Odoo database, make sure the company's
+To create a new Stripe account and link it to your eYssen database, make sure the company's
 :guilabel:`Email` is configured in the :ref:`company's settings <general/companies/company>`, then
 follow the steps below:
 
@@ -26,7 +26,7 @@ follow the steps below:
 #. Go through the setup process and confirm your email address when Stripe sends you a
    confirmation email.
 #. At the end of the process, click :guilabel:`Agree and submit`; you are then redirected to
-   the payment provider **Stripe** in Odoo.
+   the payment provider **Stripe** in eYssen.
 #. :ref:`Fill in your credentials <payment_providers/stripe/manual_input>`.
 #. Set the :guilabel:`State` field to :guilabel:`Enabled`.
 
@@ -48,7 +48,7 @@ Manual credential input
 =======================
 
 Manual credential input is needed, for example, when linking an existing Stripe account to your
-Odoo database, when using an account :ref:`created with the Connect Stripe button
+eYssen database, when using an account :ref:`created with the Connect Stripe button
 <payment_providers/stripe/create_account>`, or when :ref:`testing Stripe without affecting live
 transactions <payment_providers/test-mode>`.
 
@@ -65,8 +65,8 @@ Stripe configuration
 
 .. _payment_providers/stripe/odoo-configuration:
 
-Odoo configuration
-------------------
+eYssen configuration
+--------------------
 
 #. :ref:`Enable the developer mode <developer-mode>`.
 #. :ref:`Navigate to the Stripe payment provider <payment_providers/supported_providers>`.
@@ -105,4 +105,4 @@ the Stripe payment provider <payment_providers/supported_providers>`, then go to
 
 .. tip::
    Stripe allows to :ref:`manually capture <payment_providers/manual_capture>` and :ref:`refund
-   <payment_providers/refunds>` payments either from Odoo or directly from the Stripe dashboard.
+   <payment_providers/refunds>` payments either from eYssen or directly from the Stripe dashboard.

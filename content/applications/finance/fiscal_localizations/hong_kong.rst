@@ -91,5 +91,5 @@ QR-code` option to :guilabel:`EMV Merchant-Presented QR-code`.
    :module: account_qr_code_emv
    :notes: English UI, light theme, 1440px width.
 
-Ensure that the :guilabel:`Recipient Bank` is configured, as Odoo uses this field to generate the
+Ensure that the :guilabel:`Recipient Bank` is configured, as eYssen uses this field to generate the
 FPS QR code.

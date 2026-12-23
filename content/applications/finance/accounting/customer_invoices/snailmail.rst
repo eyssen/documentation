@@ -5,8 +5,8 @@ Snailmail
 =========
 
 Sending direct mail can be an effective strategy for grabbing people's attention, especially when
-their email inboxes are overflowing. With Odoo, you have the ability to send invoices and follow-up
-reports through postal mail worldwide, all from within your database.
+their email inboxes are overflowing. With eYssen, you have the ability to send invoices and
+follow-up reports through postal mail worldwide, all from within your database.
 
 Configuration
 =============
@@ -32,12 +32,12 @@ set. Click :guilabel:`Send`, select :guilabel:`by Post`, then :guilabel:`Send` t
      :ref:`developer mode <developer-mode>` and go to :menuselection:`Settings --> Technical -->
      Paper Format`.
    - A square of **15mm by 15mm** on the bottom left corner must remain clear.
-   - Odoo fills these areas with white before sending the letter; any overflowing content will be
+   - eYssen fills these areas with white before sending the letter; any overflowing content will be
      cut.
    - The **postage area** must remain clear (download the :download:`snailmail PDF template
      <snailmail/snailmail-template.pdf>` for details).
-   - Pingen (Odoo's snailmail service provider) scans the **address area** to obtain the address.
-     Any text outside the address area is not considered part of the address.
+   - Pingen (the snailmail service provider of Odoo S.A.) scans the **address area** to obtain the
+     address. Any text outside the address area is not considered part of the address.
 
 Pricing
 =======

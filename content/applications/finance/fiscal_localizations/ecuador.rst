@@ -89,7 +89,7 @@ the tax type, the following options may be required for additional configuration
 - :guilabel:`Code ATS`: Configure only for income tax withholding codes.
 
 The tax group of each tax carries a :guilabel:`Type Ecuadorian Tax` (e.g., *VAT*, *Profit Withhold
-on Purchases*, *VAT Withhold on Purchases*) that tells Odoo how the tax must be treated.
+on Purchases*, *VAT Withhold on Purchases*) that tells eYssen how the tax must be treated.
 
 In the :guilabel:`Definition` tab:
 

@@ -106,7 +106,7 @@ Fiscal positions
 Fiscal positions carry an :guilabel:`Interstate Fiscal Position Type` (:guilabel:`Internal`,
 :guilabel:`South/Southeast selling to North/Northeast/Midwest`, or :guilabel:`Other interstate`)
 so that the ICMS taxes of interstate operations can be mapped correctly. Assign the fiscal position
-to the customer or vendor, or let Odoo detect it automatically from the partner's state.
+to the customer or vendor, or let eYssen detect it automatically from the partner's state.
 
 .. _localizations/brazil/company-and-contacts:
 

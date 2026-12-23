@@ -5,7 +5,7 @@ Taxes
 =====
 
 There are numerous types of **taxes**, and their application varies greatly, depending mostly on
-your company's localization. To make sure they are recorded with accuracy, Odoo's tax engine
+your company's localization. To make sure they are recorded with accuracy, eYssen's tax engine
 supports all kinds of uses and computations.
 
 .. _taxes/default:
@@ -392,8 +392,8 @@ imposed by governments. These extra taxes can be **luxury** taxes, **environment
    The method to compute these taxes varies across different countries. We recommend consulting your
    country's regulations to understand how to calculate them for your business.
 
-To compute an extra tax in Odoo, :ref:`create a tax <taxes/configuration>`, enter a tax name, select
-a :ref:`Tax Computation <taxes/configuration>`, set an :guilabel:`Amount`, and in the
+To compute an extra tax in eYssen, :ref:`create a tax <taxes/configuration>`, enter a tax name,
+select a :ref:`Tax Computation <taxes/configuration>`, set an :guilabel:`Amount`, and in the
 :guilabel:`Advanced Options` tab, check :guilabel:`Affect Base of Subsequent Taxes`. Then, drag and
 drop the taxes in the :ref:`order they should be computed <taxes/base-subsequent>`.
 

@@ -61,7 +61,7 @@ Non-deductible taxes
 In Belgium, some taxes are not fully deductible, such as taxes on the maintenance of cars. This
 means a part of these taxes is considered as an expense.
 
-In Odoo, you can configure non-deductible taxes by creating tax rules for these taxes and linking
+In eYssen, you can configure non-deductible taxes by creating tax rules for these taxes and linking
 them to the corresponding accounts. This way, the system automatically calculates the taxes and
 allocates them to the appropriate accounts.
 
@@ -98,7 +98,7 @@ the tax amount and allocates it to the corresponding accounts based on the tax r
 Electronic invoicing
 ====================
 
-Odoo supports the **Peppol BIS Billing 3.0 (UBL)** electronic invoicing format. To enable it for a
+eYssen supports the **Peppol BIS Billing 3.0 (UBL)** electronic invoicing format. To enable it for a
 customer, go to :menuselection:`Accounting --> Customers --> Customers`, open their contact form,
 and under the :guilabel:`Accounting` tab, select the :guilabel:`Peppol BIS Billing 3.0` format.
 

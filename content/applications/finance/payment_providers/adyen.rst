@@ -31,7 +31,7 @@ Adyen configuration
 #. In the :guilabel:`Client settings` section, click :guilabel:`Generate client key`, then
    click the :icon:`fa-copy` (:guilabel:`Copy API key`) icon and save the value for
    the :ref:`payment_providers/adyen/configure_odoo` step.
-#. Enter your Odoo website URL in the :guilabel:`Add allowed origins` field, then click
+#. Enter your eYssen website URL in the :guilabel:`Add allowed origins` field, then click
    :guilabel:`Add`.
 #. Click :guilabel:`Save changes` at the bottom of the page.
 #. Go to :menuselection:`Developers --> Webhooks` in the left menu and click :guilabel:`Create new
@@ -39,7 +39,7 @@ Adyen configuration
 #. In the :guilabel:`Create new webhook` popup, click :guilabel:`Add` on to the :guilabel:`Standard
    webhook` line.
 #. On the :guilabel:`Webhook generation` form, in the :guilabel:`Server configuration` section,
-   enter your Odoo database :guilabel:`URL` followed by `/payment/adyen/notification`.
+   enter your eYssen database :guilabel:`URL` followed by `/payment/adyen/notification`.
 #. In the :guilabel:`Security` section, click :guilabel:`Generate` under :guilabel:`HMAC`, then
    click the :icon:`fa-copy` (:guilabel:`Copy HMAC to the clipboard`) icon and save the value for
    the :ref:`payment_providers/adyen/configure_odoo` step.
@@ -49,8 +49,8 @@ Adyen configuration
 
 .. _payment_providers/adyen/configure_odoo:
 
-Odoo configuration
-==================
+eYssen configuration
+====================
 
 #. :ref:`Navigate to the Adyen payment provider<payment_providers/add_new>`.
 #. Fill in the :guilabel:`Merchant account`, :guilabel:`API Key`, :guilabel:`Client Key`,

@@ -23,7 +23,7 @@ Configuration in PayPal
 
 .. important::
    If you use customer names or addresses that include accented or non-Latin characters, you
-   **must** configure the encoding format of the payment request sent by Odoo to PayPal to avoid
+   **must** configure the encoding format of the payment request sent by eYssen to PayPal to avoid
    transaction failures without notice. To do so, access the `PayPal button language encoding
    setting <https://www.paypal.com/cgi-bin/websrc?cmd=_profile-language-encoding>`_, click
    :guilabel:`More Options`, and set the :guilabel:`Encoding` field to :guilabel:`UTF-8`.
@@ -38,8 +38,8 @@ Configuration in PayPal
 
 .. _payment_providers/paypal/configuration-odoo:
 
-Configuration in Odoo
-=====================
+Configuration in eYssen
+=======================
 
 #. :ref:`Navigate to the payment provider PayPal <payment_providers/add_new>`.
 #. In the :guilabel:`Credentials` tab, enter the :guilabel:`Email` linked to your PayPal account,
@@ -61,7 +61,7 @@ PayPal provides two sandbox accounts that you can use to simulate live transacti
 -  A default personal account (to use as the shopper account, e.g.,
    `ba-9cba87654321@personal.example.com`).
 
-To test the PayPal payment workflow in Odoo:
+To test the PayPal payment workflow in eYssen:
 
 #. Log into the `Paypal Developer Site <https://developer.paypal.com/>`_ using your PayPal
    credentials and go to :menuselection:`Testing Tools --> Sandbox Accounts`.
@@ -69,11 +69,11 @@ To test the PayPal payment workflow in Odoo:
    and select :guilabel:`View/Edit account`.
 #. Copy the :guilabel:`Email`, :guilabel:`Client ID`, and :guilabel:`Secret` and save them for the
    next step.
-#. In Odoo, :ref:`configure the PayPal payment provider <payment_providers/paypal/configuration-odoo>`
-   with the values saved at the previous step and set the :guilabel:`State` field to
-   :guilabel:`Test Mode`.
+#. In eYssen, :ref:`configure the PayPal payment provider
+   <payment_providers/paypal/configuration-odoo>` with the values saved at the previous step and set
+   the :guilabel:`State` field to :guilabel:`Test Mode`.
 
-You can then run a test transaction from Odoo using the sandbox personal account.
+You can then run a test transaction from eYssen using the sandbox personal account.
 
 .. seealso::
    - :ref:`payment_providers/test-mode`

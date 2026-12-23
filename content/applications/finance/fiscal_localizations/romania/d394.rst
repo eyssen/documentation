@@ -56,7 +56,7 @@ The quality of the D394 depends on the data of the partners, products and invoic
 
 Partners
    The :guilabel:`D394 Partner Type` of a contact (next to the CNP) decides in which part of the
-   statement the partner is reported. If it is empty, Odoo derives it: a Romanian Tax ID with the
+   statement the partner is reported. If it is empty, eYssen derives it: a Romanian Tax ID with the
    `RO` prefix, or a VAT payer in the ANAF register, is type 1; a Romanian partner not registered
    for VAT, and individuals, are type 2; a company of another EU member state is type 3; a company
    outside the EU is type 4. Set the field only to override this rule. Individuals (type 2) need the
@@ -178,7 +178,7 @@ Data to handle manually
 Listed activities (CAEN)
    The :guilabel:`Listed Activities` table (tab :guilabel:`Cash Registers`) is the list of CAEN
    activities of the form for which the supplies are declared separately. It is never filled in
-   automatically: Odoo does not know which of your supplies belong to these activities. If the
+   automatically: eYssen does not know which of your supplies belong to these activities. If the
    company carries out one of them, add a line for each combination of activity, :guilabel:`VAT
    Rate` and :guilabel:`Operation` (supplies of goods or of services), with the
    :guilabel:`Value of Supplies` and the :guilabel:`VAT`. The activities available in the list are
@@ -214,7 +214,7 @@ In addition to the common checks, the validation of the D394 verifies, among oth
   per type and rate, and the individuals without CNP have an address;
 - the reverse charge operations and the acquisitions from individuals have a goods code;
 - when supplies are declared, the invoice series of type 1 (allocated ranges) and of type 2
-  (invoices issued in the period) are present; without a configured range, Odoo falls back to the
+  (invoices issued in the period) are present; without a configured range, eYssen falls back to the
   ranges actually issued and shows a warning;
 - the cash register amounts are positive, the receipts are not lower than the bases, and the months
   are within the period;
@@ -227,10 +227,10 @@ Corrections
 -----------
 
 A corrected D394 is a **complete new statement** that replaces the one filed. Click
-:guilabel:`Create Corrected Declaration` on an exported or submitted statement: Odoo creates the next
-version of the period as a draft copy of the statement, with its lines. Click :guilabel:`Compute` to
-refresh it from the accounting: the lines flagged :guilabel:`Manual` are kept. The XML has no
-rectification flag.
+:guilabel:`Create Corrected Declaration` on an exported or submitted statement: eYssen creates the
+next version of the period as a draft copy of the statement, with its lines. Click
+:guilabel:`Compute` to refresh it from the accounting: the lines flagged :guilabel:`Manual` are
+kept. The XML has no rectification flag.
 
 .. seealso::
    - :doc:`declarations`

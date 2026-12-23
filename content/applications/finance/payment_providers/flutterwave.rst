@@ -13,7 +13,7 @@ Configuration on Flutterwave Dashboard
 #. Log into `Flutterwave Dashboard <https://dashboard.flutterwave.com/>`_ and go to
    :menuselection:`Settings --> API`. Copy the values of the :guilabel:`Public Key` and
    :guilabel:`Secret Key` fields and save them for later.
-#. | Go to :menuselection:`Settings --> Webhooks` and enter your Odoo database URL followed by
+#. | Go to :menuselection:`Settings --> Webhooks` and enter your eYssen database URL followed by
      `/payment/flutterwave/webhook` in the :guilabel:`URL` text field.
    | For example: `https://yourcompany.com/payment/flutterwave/webhook`.
 #. Fill the :guilabel:`Secret hash` with a password that you generate and save its value for later.
@@ -25,8 +25,8 @@ Configuration on Flutterwave Dashboard
 
 .. _payment_providers/flutterwave/configure_odoo:
 
-Configuration on Odoo
-=====================
+Configuration on eYssen
+=======================
 
 #. :ref:`Navigate to the payment provider Flutterwave <payment_providers/add_new>` and change its
    state to :guilabel:`Enabled`.

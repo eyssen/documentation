@@ -6,13 +6,13 @@ Canada
 .. |AR| replace:: :abbr:`AR (Accounts Receivable)`
 .. |AP| replace:: :abbr:`AP (Accounts Payable)`
 
-The Odoo Canada localization package provides tailored features and configurations for Canadian
+The eYssen Canada localization package provides tailored features and configurations for Canadian
 businesses.
 
 Configuration
 =============
 
-Below are the available modules in Odoo for accounting use in Canada.
+Below are the available modules in eYssen for accounting use in Canada.
 
 Modules installation
 --------------------
@@ -43,7 +43,7 @@ Chart of accounts
 =================
 
 The :doc:`chart of accounts (COA) <../accounting/get_started/chart_of_accounts>` for the Canadian
-localization, in Odoo, has accounts grouped into seven main categories, with corresponding numeric
+localization, in eYssen, has accounts grouped into seven main categories, with corresponding numeric
 values that prefix individual journal entries:
 
 - **Receivable**: the balance of money (or credit) due to the business for goods or services
@@ -69,10 +69,10 @@ values that prefix individual journal entries:
   indicated by the journal code labeled (or beginning) with a :guilabel:`6`.
 
 .. tip::
-   Predefined accounts are included in Odoo, as part of the |COA| that's installed with the Canadian
-   localization package. The accounts listed below are preconfigured to perform certain operations
-   within Odoo. It is recommended to **not** delete these accounts; however, if changes are needed,
-   rename the accounts instead.
+   Predefined accounts are included in eYssen, as part of the |COA| that's installed with the
+   Canadian localization package. The accounts listed below are preconfigured to perform certain
+   operations within eYssen. It is recommended to **not** delete these accounts; however, if changes
+   are needed, rename the accounts instead.
 
    .. list-table::
       :header-rows: 1
@@ -114,9 +114,9 @@ Fiscal positions
 ================
 
 Canadian tax rates and taxable items vary by province and territory. Default fiscal positions are
-automatically created when the Odoo **Accounting** application is installed. To manage or configure
-additional fiscal positions, navigate to :menuselection:`Accounting --> Configuration --> Fiscal
-Positions`.
+automatically created when the eYssen **Accounting** application is installed. To manage or
+configure additional fiscal positions, navigate to :menuselection:`Accounting --> Configuration -->
+Fiscal Positions`.
 
 The following fiscal positions are available by default:
 
@@ -166,7 +166,7 @@ Taxes
 =====
 
 In Canada, tax rates and what is considered taxable vary by province and territory. Default *Sales*
-and *Purchases* taxes are created automatically when the Odoo **Accounting** application is
+and *Purchases* taxes are created automatically when the eYssen **Accounting** application is
 installed. To manage existing or configure additional taxes, navigate to :menuselection:`Accounting
 --> Configuration --> Taxes`.
 

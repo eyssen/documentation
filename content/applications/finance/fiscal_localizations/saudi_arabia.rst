@@ -75,7 +75,7 @@ simulation portal.
 ZATCA API integration
 ~~~~~~~~~~~~~~~~~~~~~
 
-On Odoo, go to :menuselection:`Accounting --> Configuration --> Settings`. Under :guilabel:`ZATCA
+On eYssen, go to :menuselection:`Accounting --> Configuration --> Settings`. Under :guilabel:`ZATCA
 API Integration`, select the :guilabel:`Simulation (Pre-Production)` :guilabel:`API mode` and click
 :guilabel:`Save`.
 
@@ -84,7 +84,7 @@ API Integration`, select the :guilabel:`Simulation (Pre-Production)` :guilabel:`
 Sales journals
 ~~~~~~~~~~~~~~
 
-Each sales journal on Odoo needs to be configured. To do so, go to :menuselection:`Accounting -->
+Each sales journal on eYssen needs to be configured. To do so, go to :menuselection:`Accounting -->
 Configuration --> Journals`, open any sales journal (e.g., Customer Invoices), and go to the
 :guilabel:`ZATCA` tab. Once there, enter any :guilabel:`Serial Number` to identify the journal.
 
@@ -95,7 +95,7 @@ Next, click :guilabel:`Onboard Journal`. In the dialog box, providing an :abbr:`
 password)` code is required. To retrieve it, open the `Fatoora simulation portal
 <https://fatoora.zatca.gov.sa/>`_, click :guilabel:`Onboard New Solution Unit/Device`, choose the
 number of OTP codes to generate (one per journal to configure), and click :guilabel:`Generate OTP
-Code`. Copy an OTP code, it into the dialog box on Odoo, and click :guilabel:`Request`.
+Code`. Copy an OTP code, it into the dialog box on eYssen, and click :guilabel:`Request`.
 
 .. note::
    OTP codes expire after one hour.
@@ -107,15 +107,15 @@ Testing
 ~~~~~~~
 
 When confirming an invoice, there is now an option to process the invoice, sending it directly the
-Fatoora simulation portal. Odoo displays the portal's response after each submission. Only rejected
-invoices can be reset to draft and edited on Odoo. Furthermore, at the end of each day, Odoo sends
-all unprocessed invoices to the portal.
+Fatoora simulation portal. eYssen displays the portal's response after each submission. Only
+rejected invoices can be reset to draft and edited on eYssen. Furthermore, at the end of each day,
+eYssen sends all unprocessed invoices to the portal.
 
 .. tip::
    - Testing all invoicing workflows, preferably with real invoices and for a reasonable amount of
      time, is recommended.
    - Compare the invoices received statistics page on the Fatoora simulation portal with the list of
-     invoices on Odoo to ensure both align.
+     invoices on eYssen to ensure both align.
 
 Taxes
 ~~~~~

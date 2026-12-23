@@ -26,7 +26,7 @@ features of the Thai localization:
 Chart of accounts and taxes
 ===========================
 
-Odoo's fiscal localization package for Thailand includes the following taxes:
+eYssen's fiscal localization package for Thailand includes the following taxes:
 
 - VAT 7%
 - VAT-exempted
@@ -36,9 +36,9 @@ Odoo's fiscal localization package for Thailand includes the following taxes:
 Tax invoice
 ===========
 
-The **tax invoice PDF** report can be generated from Odoo through the **Invoicing** module. Users
+The **tax invoice PDF** report can be generated from eYssen through the **Invoicing** module. Users
 have the  option to print PDF reports for normal invoices and tax invoices. To print out
-**tax invoices**, users can click on :guilabel:`Print Invoices` in Odoo. Regular invoices can be
+**tax invoices**, users can click on :guilabel:`Print Invoices` in eYssen. Regular invoices can be
 printed as **commercial invoices** by clicking on :menuselection:`Cog button (⚙️) --> Print -->
 Commercial Invoice`.
 
@@ -138,5 +138,5 @@ QR-code` option to :guilabel:`EMV Merchant-Presented QR-code`.
    :module: account_qr_code_emv
    :notes: English UI, light theme, 1440px width.
 
-Ensure that the :guilabel:`Recipient Bank` is the one you configured, as Odoo uses this field to
+Ensure that the :guilabel:`Recipient Bank` is the one you configured, as eYssen uses this field to
 generate the PromptPay QR code.

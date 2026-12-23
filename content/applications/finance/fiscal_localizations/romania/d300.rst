@@ -66,7 +66,7 @@ The return takes the **posted journal items** whose accounting date falls in the
 VAT is **exigible**. For the taxes with *VAT on payment* (*TVA la încasare*), the amount is reported
 through the cash basis entries, in the period of the payment.
 
-For each journal item and tax, Odoo finds the row in this order:
+For each journal item and tax, eYssen finds the row in this order:
 
 #. a **tax mapping rule** of the form D300 that matches the tax;
 #. otherwise the **D300 tax grids** of the Romanian chart of accounts (for example, `09 - TAX BASE`
@@ -139,7 +139,7 @@ Invoice counters
    :guilabel:`Invoices Issued: Base`, :guilabel:`Invoices Issued: VAT`, and the same for the
    invoices received), and, if the VAT code was cancelled during the period, the invoices issued
    in that time. The group :guilabel:`Services to Non-taxable Persons in Other Member States` holds
-   the totals of the previous and of the current year. Odoo does not compute these figures. Those
+   the totals of the previous and of the current year. eYssen does not compute these figures. Those
    of the first two lines are part of the control sum of the XML file.
 
 Checks
@@ -168,9 +168,9 @@ Reconciliation with RO e-TVA
 
 *RO e-TVA* is the ANAF system that prepares, for every VAT payer, a **pre-filled VAT return** (the
 *P300*) from the data reported by the taxpayer and its partners. ANAF compares it with the return
-that the taxpayer files. Odoo helps to find the differences **before** the return is filed.
+that the taxpayer files. eYssen helps to find the differences **before** the return is filed.
 
-Odoo does not download the pre-filled return from ANAF. Obtain the values yourself, then:
+eYssen does not download the pre-filled return from ANAF. Obtain the values yourself, then:
 
 #. Compute the return, then click :guilabel:`Import e-TVA` (available when the return is not in
    the :guilabel:`Draft` status). The :guilabel:`Import RO e-TVA (P300)` window opens.

@@ -17,7 +17,7 @@ needed to number and print the documents of a company in Uruguay.
    Electronic invoicing (CFE) through the Uruware provider — the XML generation, electronic
    signature, connection to the |DGI|, CAE management, *addendas* and *leyendas* — is **not**
    available in this edition. Electronic documents must be issued through the |DGI| portal or a
-   certified provider outside Odoo.
+   certified provider outside eYssen.
 
 Glossary
 --------

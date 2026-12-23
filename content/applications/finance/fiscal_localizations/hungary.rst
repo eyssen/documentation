@@ -228,7 +228,7 @@ Query the taxpayer data from NAV
 --------------------------------
 
 When the :ref:`NAV data reporting <localizations/hungary/nav-settings>` is enabled, entering the
-first eight digits of the :guilabel:`VAT Number` is enough: Odoo queries the taxpayer from NAV and
+first eight digits of the :guilabel:`VAT Number` is enough: eYssen queries the taxpayer from NAV and
 
 - completes the tax number with the VAT code and the county code, and fills in the
   :guilabel:`Group VAT Number` if the partner belongs to a VAT group;

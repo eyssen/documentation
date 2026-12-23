@@ -62,7 +62,7 @@ section, click :guilabel:`Update info`. From here, fill out the fields:
 Taxes configuration
 -------------------
 
-Many of the e-invoicing features are implemented using Odoo's tax system. As such, taxes must be
+Many of the e-invoicing features are implemented using eYssen's tax system. As such, taxes must be
 properly configured to generate invoices correctly and handle other billing use cases.
 
 The **Italian** localization contains predefined **examples** of taxes for various purposes.
@@ -127,7 +127,7 @@ Invoices
 
 **Reverse-charged** customer invoices show no VAT amount, but the :abbr:`AdE (Agenzia delle
 Entrate)` requires the seller to specify the :guilabel:`Exoneration` reason and the :guilabel:`Law
-Reference` that enable the reverse-charge mechanism. Odoo provides a set of special 0% taxes that
+Reference` that enable the reverse-charge mechanism. eYssen provides a set of special 0% taxes that
 can be assigned to each reverse-charged invoice lines, representing the most commonly used
 configurations.
 
@@ -176,25 +176,25 @@ and receiving of electronic invoices to and from customers. The documents must b
 system before being delivered.
 
 To be able to receive invoices and notifications, the :abbr:`SdI (Sistema di Interscambio)` service
-must be notified that the user's files need to be sent to Odoo and processed on their behalf. To do
-so, you must set up Odoo's :guilabel:`Destination Code` on the :abbr:`AdE (Agenzia Delle
-Entrate)` portal.
+must be notified that the user's files need to be sent to Odoo S.A. and processed on their behalf.
+To do so, you must set up the :guilabel:`Destination Code` of Odoo S.A. on the :abbr:`AdE (Agenzia
+Delle Entrate)` portal.
 
 #. Go to `Italian authorities portal <https://ivaservizi.agenziaentrate.gov.it/portale>`_ and
    authenticate;
 #. Go to section :menuselection:`Fatture e Corrispettivi`;
 #. Set the user as Legal Party for the VAT number you wish to configure the electronic address;
 #. In :menuselection:`Servizi Disponibili --> Fatturazione Elettronica --> Registrazione
-   dell’indirizzo telematico dove ricevere tutte le fatture elettroniche`, insert Odoo's
+   dell’indirizzo telematico dove ricevere tutte le fatture elettroniche`, insert eYssen's
    :guilabel:`Destination Code` `K95IV18`, and confirm.
 
 EDI Mode and authorization
 --------------------------
 
-Since the files are transmitted through Odoo's server before being sent to the :abbr:`SdI (Sistema
-di Interscambio)` or received by your database, you need to authorize Odoo to process your files
-from your database. To do so, go to :menuselection:`Accounting --> Configuration --> Settings -->
-Electronic Document Invoicing`.
+Since the files are transmitted through the server of Odoo S.A. before being sent to the :abbr:`SdI
+(Sistema di Interscambio)` or received by your database, you need to authorize Odoo S.A. to process
+your files from your database. To do so, go to :menuselection:`Accounting --> Configuration -->
+Settings --> Electronic Document Invoicing`.
 
 There are three modes available:
 
@@ -211,7 +211,7 @@ There are three modes available:
     Entrate)`.
 
 Once a mode is selected, you need to accept the **terms and conditions** by ticking :guilabel:`Allow
-Odoo to process invoices`, and then :guilabel:`Save`. You can now record your transactions in Odoo
+Odoo to process invoices`, and then :guilabel:`Save`. You can now record your transactions in eYssen
 Accounting.
 
 .. warning::
@@ -256,8 +256,8 @@ process used for the mandatory transmission of tax documents in XML format betwe
 XML Documents creation
 ~~~~~~~~~~~~~~~~~~~~~~
 
-Odoo generates the required XML files as attachments to invoices in the `FatturaPA` format required
-by the :abbr:`AdE (Agenzia delle Entrate)`. Once the invoices needed are selected, go to
+eYssen generates the required XML files as attachments to invoices in the `FatturaPA` format
+required by the :abbr:`AdE (Agenzia delle Entrate)`. Once the invoices needed are selected, go to
 :guilabel:`Action` and click on :guilabel:`Send and Print`.
 
 .. screenshot:: finance-fl-italy-edi-menu
@@ -322,7 +322,7 @@ delle Entrate)`, which will proceed with archiving in :guilabel:`Substitute Stor
 Sostitutiva)` if explicitly requested on the Agency's portal.
 
 .. warning::
-   Odoo does not offer the `Conservazione Sostitutiva
+   eYssen does not offer the `Conservazione Sostitutiva
    <https://www.agid.gov.it/index.php/it/piattaforme/conservazione>`_ requirements. Other providers
    and :abbr:`AdE (Agenzia delle Entrate)` supply free and certified storage to meet the
    specifications requested by law.
@@ -387,7 +387,7 @@ was tax exempt becomes taxable for any reason.
      | When, as a business owner, you use an asset that you bought for business for personal reasons
        instead, you have to pay those taxes you originally deducted as a business cost for it.
 
-Odoo may detect that your vendor bill can be interpreted as a document of a type that needs tax
+eYssen may detect that your vendor bill can be interpreted as a document of a type that needs tax
 integration, as detailed in the :ref:`italy/document-types` section.
 
 .. important::
@@ -429,7 +429,7 @@ TD02 - Down payments
 **Down payment** invoices are imported/exported with a different :guilabel:`Document Type` code
 `TDO2` than regular invoices. Upon import of the invoice, a regular vendor bill is created.
 
-Odoo exports transactions as `TD02` if the following conditions are met:
+eYssen exports transactions as `TD02` if the following conditions are met:
 
 #. It is an invoice;
 #. All invoice lines are related to down payment sales order lines.
@@ -458,7 +458,7 @@ For a simplified invoice to be established, it must include:
 #. :guilabel:`VAT`: the **buyer**'s VAT/TIN number (on the partner form);
 #. :guilabel:`Total`: the total **amount** (VAT included) of the invoice.
 
-In the :abbr:`EDI (Electronic Data Interchange)`, Odoo exports invoices as simplified if:
+In the :abbr:`EDI (Electronic Data Interchange)`, eYssen exports invoices as simplified if:
 
 #. It is a domestic transaction (i.e., the partner is from Italy);
 #. Your company's **required fields** (:guilabel:`VAT Number` or :guilabel:`Codice Fiscale`,
@@ -492,7 +492,7 @@ in Italy.
   Italy (i.e., **vendor bill tax integration**);
 - Non-EU: the *buyer* sends themselves an invoice (i.e., **self-billing**).
 
-Odoo exports a transaction as `TD17` if the following conditions are met:
+eYssen exports a transaction as `TD17` if the following conditions are met:
 
 - It is a vendor bill;
 - It has at least **one tax** on the invoice lines that targets the tax grid :ref:`VJ3
@@ -506,7 +506,7 @@ TD18 - Buying goods from EU
 Invoices issued within the EU follow a **standard format**, therefore only an integration of the
 existing invoice is required.
 
-Odoo exports a transaction as `TD18` if the following conditions are met:
+eYssen exports a transaction as `TD18` if the following conditions are met:
 
 - It is a vendor bill;
 - The **partner** is from an **EU** country;
@@ -524,7 +524,7 @@ deposit**.
   Italy (i.e., **vendor bill tax integration**);
 - Non-EU: the *buyer* sends an invoice to *themselves* (i.e., **self-billing**).
 
-Odoo exports a transaction as a `TD19` if the following conditions are met:
+eYssen exports a transaction as a `TD19` if the following conditions are met:
 
 - It is a vendor bill;
 - It has at least one tax on the invoice lines that targets the tax grid :ref:`VJ3 <italy/grids>`;
@@ -551,7 +551,7 @@ all the **DDTs** information for better tracing.
    E-invoicing of deferred invoices requires the `l10n_it_stock_ddt` :ref:`module <italy/modules>`.
    In this case, a dedicated :guilabel:`Document Type` `TD24` is used in the e-invoice.
 
-Odoo exports transactions as `TD24` if the following conditions are met:
+eYssen exports transactions as `TD24` if the following conditions are met:
 
 #. It is an invoice;
 #. It is associated with deliveries whose **DDTs** have a **different** date than the issue date of
@@ -566,7 +566,7 @@ Invoices
 San Marino and Italy have special agreements on e-invoicing operations. As such, **invoices** follow
 the regular **reverse charge** rules. You can use the proper :guilabel:`Document Type` depending on
 the invoice type: `TD01`, `TD04`, `TD05`, `TD24`, `TD25`. Additional requirements are not enforced
-by Odoo. However, the user is requested by the **State** to:
+by eYssen. However, the user is requested by the **State** to:
 
 - Select a tax with the :guilabel:`Exoneration` set to `N3.3`;
 - Use the generic :abbr:`SdI (Sistema di Interscambio)` :guilabel:`Destination Code` `2R4GTO8`.
@@ -580,7 +580,7 @@ When a **paper bill** is received from San Marino, any Italian company **must** 
 to the :abbr:`AdE (Agenzia delle Entrate)` by indicating the e-invoice's :guilabel:`Document Type`
 field with the special value `TD28`.
 
-Odoo exports a transaction as `TD28` if the following conditions are met:
+eYssen exports a transaction as `TD28` if the following conditions are met:
 
 #. It is a vendor bill;
 #. It has at least one tax on the invoice lines that targets the tax grids :ref:`VJ <italy/grids>`;
@@ -658,7 +658,7 @@ when the invoice's partner has a 6-digit long :guilabel:`Destination Code` (whic
 
 .. note::
    When such an invoice is transmitted to the Tax Agency, the generated `.xml` file is signed on the
-   Odoo servers, returned to the database, and attached to the invoice automatically.
+   servers of Odoo S.A., returned to the database, and attached to the invoice automatically.
 
 Acceptance or Refusal
 ~~~~~~~~~~~~~~~~~~~~~

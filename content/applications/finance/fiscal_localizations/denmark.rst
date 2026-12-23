@@ -86,7 +86,7 @@ Bookkeeping Act compliance
 The Danish Bookkeeping Act requires a digital bookkeeping system to retain transactions and
 receipts for five years, to prevent the deletion or backdating of recorded transactions, to keep
 the data accessible in a machine-readable format, and to be able to deliver it in decrypted form.
-Odoo's accounting supports these requirements through immutable posted entries (posted documents
+eYssen's accounting supports these requirements through immutable posted entries (posted documents
 cannot be deleted, all changes are logged in the chatter), receipts stored as attachments in the
 database, and standard database backups (SQL dump + ZIP archive of the attachments). The
 registration of the system with the Danish Business Authority and the backup retention guarantees

@@ -8,9 +8,9 @@ You can manage as many bank or cash accounts as needed on your database. Configu
 allows you to have all your banking data up-to-date and ready for :doc:`reconciliation
 <bank/reconciliation>` with your journal entries.
 
-In Odoo Accounting, each bank account has a dedicated journal set to post all entries in a dedicated
-account. Both the journal and the account are automatically created and configured whenever you add
-a bank account.
+In eYssen Accounting, each bank account has a dedicated journal set to post all entries in a
+dedicated account. Both the journal and the account are automatically created and configured
+whenever you add a bank account.
 
 .. note::
    :ref:`Cash journals <accounting/journals/cash>` and accounts must be configured manually.
@@ -45,7 +45,7 @@ that has no bank account yet, click :guilabel:`Bank Setup`. Fill out the bank in
 number, bank, and the journal the account is linked to) and click :guilabel:`Create`.
 
 .. note::
-   - Odoo automatically detects the bank account type (e.g., IBAN) and enables some features
+   - eYssen automatically detects the bank account type (e.g., IBAN) and enables some features
      accordingly.
    - A default :ref:`bank journal <accounting/journals/bank>` is available and can be used to
      configure your bank account by going to :menuselection:`Accounting --> Configuration -->
@@ -59,7 +59,7 @@ number, bank, and the journal the account is linked to) and click :guilabel:`Cre
 Connect a bank for automatic synchronization
 --------------------------------------------
 
-Instead of importing statements by hand, you can let Odoo fetch the transactions from your bank or
+Instead of importing statements by hand, you can let eYssen fetch the transactions from your bank or
 from a payment institution. Synchronization is provided by the *Online Bank Sync* modules, which
 connect a journal to a remote account and book the incoming transactions as bank statement lines.
 
@@ -72,8 +72,8 @@ Import statement files
 ----------------------
 
 If your bank is not covered by a synchronization provider, upload the statement files your bank
-produces. Odoo reads the common exchange formats, and dedicated modules read the proprietary export
-formats of several Hungarian banks.
+produces. eYssen reads the common exchange formats, and dedicated modules read the proprietary
+export formats of several Hungarian banks.
 
 .. seealso::
    :doc:`bank/statement_import`

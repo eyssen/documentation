@@ -11,7 +11,7 @@ The EDI feature allows companies to automate administrative processes. It may al
 some governments for fiscal control or to support administrative procedures. Electronic sending of
 documents such as customer invoices, credit notes, or vendor bills is one application of EDI.
 
-Odoo supports e-invoicing in many countries. Refer to the :ref:`country's page
+eYssen supports e-invoicing in many countries. Refer to the :ref:`country's page
 <accounting/e-invoicing/peppol-country-specific>` for more details.
 
 .. seealso::
@@ -48,16 +48,16 @@ between companies and governmental authorities. It is primarily used for electro
 its access points (connectors to the Peppol network) allow companies to send electronic documents
 such as customer invoices and credit notes and receive documents like vendor bills and refunds.
 
-In this case, Odoo acts as both an **access point** and an :abbr:`SMP (Service Metadata Publisher)`
-and enables electronic invoicing transactions without the need to send invoices or bills by email or
-post.
+In this case, Odoo S.A. acts as both an **access point** and an :abbr:`SMP (Service Metadata
+Publisher)` and enables electronic invoicing transactions without the need to send invoices or bills
+by email or post.
 
 .. note::
    - Peppol registration is **free**. The Peppol connection uses the access point service of Odoo
      S.A. (through the *Odoo Proxy* connection of the `account_peppol` module).
    - Supported formats for sending documents include **BIS Billing 3.0, XRechnung CIUS, and
      NLCIUS**.
-   - | The following **countries** are eligible for **Peppol registration in Odoo**:
+   - | The following **countries** are eligible for **Peppol registration in eYssen**:
      | Andorra, Albania, Austria, Bosnia and Herzegovina, Belgium, Bulgaria, Switzerland, Cyprus,
        Czech Republic, Germany, Denmark, Estonia, Spain, Finland, France, United Kingdom, Greece,
        Croatia, Hungary, Ireland, Iceland, Italy, Liechtenstein, Lithuania, Luxembourg, Latvia,
@@ -81,10 +81,10 @@ to the :guilabel:`PEPPOL Electronic Invoicing` section. Then, follow these steps
    - :guilabel:`Email`
 
 #. Read the conditions displayed in the window. By continuing, you confirm that you are authorized
-   to register the company as a legal representative, and you authorize Odoo to send and receive
-   e-invoices on its behalf.
+   to register the company as a legal representative, and you authorize Odoo S.A. to send and
+   receive e-invoices on its behalf.
 #. Click :guilabel:`Activate Peppol`. For some identifiers, a web page opens to verify your
-   identity; follow its instructions to return to Odoo and complete the registration. The
+   identity; follow its instructions to return to eYssen and complete the registration. The
    registration is then pending activation.
 
    .. seealso::
@@ -146,7 +146,7 @@ participant. To do so, follow these steps:
    :notes: English UI, light theme, 1440px width. Use demo mode (Odoo Demo ID).
 
 .. important::
-   While Odoo prefills the endpoint number based on the information available for a contact,
+   While eYssen prefills the endpoint number based on the information available for a contact,
    verifying these details with the contact is recommended.
 
 .. _accounting/e-invoicing/send-invoices:
@@ -217,17 +217,17 @@ view.
 
 .. _accounting/e-invoicing/peppol-deregister:
 
-Peppol deregistration from Odoo
--------------------------------
+Peppol deregistration from eYssen
+---------------------------------
 
 Only one Peppol receiver registration can be active for each Peppol endpoint identifier at a time.
-To stop using Odoo as the Peppol access point, e.g., to switch to another provider or reconfigure
-the registration for a new database, you must first deregister from Peppol. To do so, go to
-:menuselection:`Accounting --> Configuration --> Settings`, scroll down to the :guilabel:`PEPPOL
+To stop using Odoo S.A. as the Peppol access point, e.g., to switch to another provider or
+reconfigure the registration for a new database, you must first deregister from Peppol. To do so, go
+to :menuselection:`Accounting --> Configuration --> Settings`, scroll down to the :guilabel:`PEPPOL
 Electronic Invoicing` section, click :guilabel:`Remove from Peppol`, and confirm.
 
 Once removed, the Peppol registration is deleted from the database, and documents can no longer be
-sent or received via Peppol in Odoo.
+sent or received via Peppol in eYssen.
 
 .. _accounting/e-invoicing/peppol-country-specific:
 
@@ -288,7 +288,7 @@ certificate, which is only used to sign the offline invoices. Then:
 - The invoice is issued with two QR codes on its PDF, and its status is :guilabel:`Offline
   (Pending)`. It is sent automatically once KSeF is available again.
 - The :guilabel:`Offline24 Submission Deadline` in the :guilabel:`PL Extra` tab shows by when KSeF
-  must receive the invoice. If the status is :guilabel:`Offline (Failed)`, Odoo tries again
+  must receive the invoice. If the status is :guilabel:`Offline (Failed)`, eYssen tries again
   automatically, usually after one hour. Check the error and correct its cause before the deadline.
 - The invoice can no longer be reset to draft or cancelled. To correct it, create a credit note,
   which can be sent once KSeF has accepted the original invoice.
@@ -304,7 +304,7 @@ by its :guilabel:`DIČ`, and the :ref:`registration <accounting/e-invoicing/pepp
 additional steps, listed in the registration window:
 
 #. On the `Slovak government portal <https://vpds.financnasprava.sk>`_, register the company and
-   designate Odoo as its service provider.
+   designate Odoo S.A. as its service provider.
 #. The portal sends a verification token by email. Enter it in the registration window.
 #. Click :guilabel:`Activate Peppol`.
 

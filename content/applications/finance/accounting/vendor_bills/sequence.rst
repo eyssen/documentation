@@ -2,9 +2,9 @@
 Vendor bill sequence
 ====================
 
-When confirming a vendor bill, Odoo generates a unique vendor bill reference number. By default, it
-uses the sequence format `BILL/year/month/incrementing-number` (e.g., `BILL/2025/01/00001`), which
-restarts from `00001` each year.
+When confirming a vendor bill, eYssen generates a unique vendor bill reference number. By default,
+it uses the sequence format `BILL/year/month/incrementing-number` (e.g., `BILL/2025/01/00001`),
+which restarts from `00001` each year.
 
 However, it is possible to :ref:`change the sequence format <accounting/vendor_bills/resequencing>`
 and its periodicity, and to :ref:`mass-resequence vendor bills
@@ -29,9 +29,9 @@ Draft`, and edit the vendor bill's reference number.
    :module: account
    :notes: English UI, light theme, 1440px width.
 
-Odoo then explains how the detected format will be applied to all future vendor bills. For example,
-if the current vendor bill's month is withdrawn, the sequence's periodicity will change to every
-year instead of every month.
+eYssen then explains how the detected format will be applied to all future vendor bills. For
+example, if the current vendor bill's month is withdrawn, the sequence's periodicity will change to
+every year instead of every month.
 
 .. screenshot:: accounting-bill-sequence-periodicity
    :menu: Accounting ‣ Vendors ‣ Bills ‣ (edited draft bill)

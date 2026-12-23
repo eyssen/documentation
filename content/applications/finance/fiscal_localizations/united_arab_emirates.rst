@@ -38,11 +38,11 @@ Emirates** localization:
 Electronic invoicing (PINT AE)
 ==============================
 
-With the :guilabel:`United Arab Emirates - UBL PINT` module installed, Odoo creates and imports
+With the :guilabel:`United Arab Emirates - UBL PINT` module installed, eYssen creates and imports
 electronic invoices in the PINT AE format of the Federal Tax Authority (FTA).
 
 .. important::
-   Companies in the United Arab Emirates cannot be :ref:`registered on Peppol from Odoo
+   Companies in the United Arab Emirates cannot be :ref:`registered on Peppol from eYssen
    <accounting/e-invoicing/peppol-registration>`, so the :guilabel:`by Peppol` sending method is not
    available to them. The electronic invoice is created as an XML file attached to the invoice.
 
@@ -117,7 +117,7 @@ to your needs.
 .. important::
    - Always keep at least one **receivable account** and one **payable account** active.
    - It is also advised to **keep the accounts below active**, as they are used either as transitory
-     accounts by Odoo or are specific to the **UAE localization package**.
+     accounts by eYssen or are specific to the **UAE localization package**.
 
      .. list-table::
         :header-rows: 1
@@ -195,7 +195,7 @@ tax group, as other groups do not need closing. To do so, enable the :doc:`devel
 :guilabel:`Advance Tax payment account` for the **5%** group.
 
 .. note::
-   The :abbr:`RCM (Reverse Charge Mechanism)` is supported by Odoo.
+   The :abbr:`RCM (Reverse Charge Mechanism)` is supported by eYssen.
 
 .. screenshot:: finance-fl-uae-taxes
    :menu: Accounting ‣ Configuration ‣ Taxes

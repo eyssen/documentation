@@ -18,7 +18,7 @@ The *Spain - Fixed Assets* module adds the Spanish depreciation rules to the :do
      <localizations/spain/fiscal-profile>` when it is available on the server. It depends on the
      *Odoo 18 Assets Management* module and on *AEAT Base*.
    - The alternative community fixed asset modules (*Assets Management* and its Spanish version)
-     cannot be installed together with it: Odoo refuses the installation, also from the command
+     cannot be installed together with it: eYssen refuses the installation, also from the command
      line.
    - The Spanish rules only apply to assets. Deferred revenues keep the standard depreciation
      engine.

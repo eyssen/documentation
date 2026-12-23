@@ -66,7 +66,7 @@ Open the menu of your bank, then:
 How transactions are assigned to a journal
 ------------------------------------------
 
-For the bank importers, each row of the file carries the account number it belongs to. Odoo
+For the bank importers, each row of the file carries the account number it belongs to. eYssen
 normalizes that number, looks for the matching :guilabel:`Bank Account` in the right currency, and
 books the row in the journal linked to it. This means one file may contain several accounts, and
 each account is booked in its own journal.
@@ -122,8 +122,8 @@ time, and a message tells you how many were ignored.
 Which journal is used
 ---------------------
 
-If the file contains the account number, Odoo looks for the bank journal whose bank account has that
-number, and checks that the currency of the file is the one of the journal. When the dialog was
+If the file contains the account number, eYssen looks for the bank journal whose bank account has
+that number, and checks that the currency of the file is the one of the journal. When the dialog was
 opened from a journal card, that journal must be the one found for the file.
 
 Some formats do not contain the account number. For them, open the dialog from the card of the right
@@ -150,7 +150,7 @@ bank journal on the :guilabel:`Accounting Dashboard`.
    * - *The currency of the bank statement (...) is not the same as the currency of the journal
        '...' (...).*
      - Set the currency on the journal, or import the file into the journal of the right currency.
-   * - *The bank statement file uses currency '...' but there is no such currency in Odoo.*
+   * - *The bank statement file uses currency '...' but there is no such currency in eYssen.*
      - Activate the currency.
    * - *The Bank Accounting Account is not set on the journal '...'.*
      - Set the :guilabel:`Bank Account` of the journal in its :guilabel:`Journal Entries` tab.
@@ -169,7 +169,7 @@ Preview an import
 -----------------
 
 Click :guilabel:`Preview` instead of :guilabel:`Import and View` to see the result without importing
-anything. Odoo reads the file and runs the whole import, then cancels it: no statement, no
+anything. eYssen reads the file and runs the whole import, then cancels it: no statement, no
 transaction, no attachment is kept, and the :guilabel:`Bank Feeds` setting of the journal is not
 changed. A message is displayed, titled *Statement import preview*:
 
@@ -256,7 +256,7 @@ charges. The fields are read-only and are only filled by the import.
 Recognizing the partner
 -----------------------
 
-With :guilabel:`Partner search for N43 import`, Odoo tries to set the partner of every imported
+With :guilabel:`Partner search for N43 import`, eYssen tries to set the partner of every imported
 transaction from the complementary records of the movement. The counterparty name of the bank is
 also kept in the transaction whether or not a partner is found. The options are :guilabel:`None`
 (no search), one bank (:guilabel:`CaixaBank`, :guilabel:`Santander`, :guilabel:`Sabadell`,
@@ -384,8 +384,8 @@ The matching is configured on the bank journal, in the :guilabel:`Bank Account N
   line. Banks often give a different date for the same transaction (value date or booking date, or
   a weekend in between).
 
-If every line of the file was skipped, Odoo reports that the file was already imported, and adds the
-list of the lines recognized as synchronized. The message lists at most 20 lines.
+If every line of the file was skipped, eYssen reports that the file was already imported, and adds
+the list of the lines recognized as synchronized. The message lists at most 20 lines.
 
 .. warning::
    The check works in one direction only: a later synchronization does not look at the lines that

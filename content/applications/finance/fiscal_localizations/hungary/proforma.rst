@@ -161,7 +161,7 @@ dialog:
 - keep or clear the :guilabel:`Email Template` to send or not to send the advance invoice to the
   customer (:guilabel:`Send Invoice`).
 
-Click :guilabel:`Register Payment`. In a single step, Odoo
+Click :guilabel:`Register Payment`. In a single step, eYssen
 
 #. creates the advance invoice with today's invoice date and the given fulfillment and accounting
    date, with lines named after the pro-forma lines and the pro-forma number. The

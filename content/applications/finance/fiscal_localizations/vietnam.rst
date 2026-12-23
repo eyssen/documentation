@@ -55,7 +55,8 @@ E-invoicing with SInvoice
 =========================
 
 SInvoice_ is an e-invoice service platform provided by Viettel, one of the biggest e-invoice service
-providers in Vietnam. Odoo supports integration with SInvoice to submit invoices generated in Odoo.
+providers in Vietnam. eYssen supports integration with SInvoice to submit invoices generated in
+eYssen.
 
 Configuration
 -------------
@@ -160,13 +161,13 @@ On the left side of the main screen, in the :guilabel:`Release management` menu,
 
 .. _localizations/vietnam/sinvoice-odoo:
 
-Odoo database
-~~~~~~~~~~~~~
+eYssen database
+~~~~~~~~~~~~~~~
 
-Link Odoo to SInvoice
-*********************
+Link eYssen to SInvoice
+***********************
 
-To connect Odoo with SInvoice, go to :menuselection:`Accounting --> Configuration --> Settings`.
+To connect eYssen with SInvoice, go to :menuselection:`Accounting --> Configuration --> Settings`.
 In the :guilabel:`Vietnamese Integration` section, fill in your SInvoice :guilabel:`Username` and
 :guilabel:`Password`. Add a :guilabel:`Default symbol` to generate a prefix for the invoice number
 managed in SInvoice if needed.
@@ -178,7 +179,7 @@ To create SInvoice templates, go to :menuselection:`Accounting --> Configuration
 Click :guilabel:`New` and add a :guilabel:`Template code` and a :guilabel:`Template Invoice Type`.
 The :guilabel:`Template code` is the initial sequence of digits in the name assigned by SInvoice.
 For example, if the invoice template is `1/001 - Hóa đơn GTGT - ND123`, the :guilabel:`Template
-code` is `1/001`. The SInvoice templates in Odoo must match the ones in SInvoice.
+code` is `1/001`. The SInvoice templates in eYssen must match the ones in SInvoice.
 
 To add :guilabel:`Invoice Symbols`, click :guilabel:`Add a new line`.
 
@@ -268,5 +269,5 @@ When creating a new invoice, open the :guilabel:`Other Info` tab and select :gui
 Merchant-Presented QR-code` in the :guilabel:`Payment QR-code` field.
 
 .. note::
-   Ensure the :guilabel:`Recipient Bank` is configured, as Odoo uses this field to generate QR
+   Ensure the :guilabel:`Recipient Bank` is configured, as eYssen uses this field to generate QR
    codes.

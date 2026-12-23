@@ -45,7 +45,7 @@ The KF code has 8 characters:
 
    * - Characters
      - Meaning
-     - Where it comes from in Odoo
+     - Where it comes from in eYssen
    * - 1–2
      - Product stream (11 packaging, 12 single-use plastic, 13 EEE, …)
      - EPR component of the product

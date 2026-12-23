@@ -108,9 +108,9 @@ The :guilabel:`Days end of month on the` option allows users to add a buffer per
 invoice registered at the end of the month isn't due at the beginning of the month that immediately
 follows.
 
-When using this option, Odoo calculates the due date by taking the invoice date, adding the integer
-in the :guilabel:`After` field, going to the end of the resulting month, and then adding the integer
-from the :guilabel:`Days on the next month` field.
+When using this option, eYssen calculates the due date by taking the invoice date, adding the
+integer in the :guilabel:`After` field, going to the end of the resulting month, and then adding the
+integer from the :guilabel:`Days on the next month` field.
 
 .. example::
    For example, take two invoices, one dated 5 March and the other dated 28 March. Both use the same
@@ -165,7 +165,7 @@ Invoices with specific payment terms generate different *journal entries*, with 
 for every computed *due date*.
 
 This makes for easier :doc:`follow-ups </applications/finance/accounting/payments/follow_up>` and
-:doc:`reconciliation </applications/finance/accounting/bank/reconciliation>` since Odoo takes each
+:doc:`reconciliation </applications/finance/accounting/bank/reconciliation>` since eYssen takes each
 due date into account, rather than just the balance due date. It also helps to get an accurate
 :ref:`aged receivable report <accounting/invoices/aging-report>`.
 

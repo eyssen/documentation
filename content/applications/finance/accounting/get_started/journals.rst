@@ -3,7 +3,7 @@ Journals
 ========
 
 Journal entries are recorded in different **journals** to maintain an organized record of a
-company's financial transactions. Odoo uses six different types of journals to organize accounting
+company's financial transactions. eYssen uses six different types of journals to organize accounting
 records:
 
 - :ref:`Bank <accounting/journals/bank>`
@@ -99,7 +99,7 @@ available depending on the journal type. If desired, set :ref:`outstanding accou
 Outstanding accounts
 --------------------
 
-By default, payments in Odoo do not create journal entries, but they can be configured to create
+By default, payments in eYssen do not create journal entries, but they can be configured to create
 journal entries by using **outstanding accounts** on :ref:`bank <accounting/journals/bank>` and
 :ref:`cash <accounting/journals/cash>` journals.
 
@@ -111,11 +111,11 @@ journal entries by using **outstanding accounts** on :ref:`bank <accounting/jour
 These accounts are usually of :ref:`type <chart-of-account/type>` :guilabel:`Current Assets` and
 :guilabel:`Current Liabilities`.
 
-Payments that are registered in Odoo are posted to the outstanding receipts and outstanding payments
-accounts until they are reconciled. At any moment, the outstanding receipts account's balance in the
-general ledger shows the balance of registered incoming payments that have not yet been reconciled,
-and the outstanding payments account's balance in the general ledger shows the balance of registered
-outgoing payments that have not yet been reconciled.
+Payments that are registered in eYssen are posted to the outstanding receipts and outstanding
+payments accounts until they are reconciled. At any moment, the outstanding receipts account's
+balance in the general ledger shows the balance of registered incoming payments that have not yet
+been reconciled, and the outstanding payments account's balance in the general ledger shows the
+balance of registered outgoing payments that have not yet been reconciled.
 
 Configuration
 ~~~~~~~~~~~~~

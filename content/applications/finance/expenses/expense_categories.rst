@@ -2,20 +2,17 @@
 Expense categories
 ==================
 
-Odoo **Expenses** streamlines the management of expenses. After an employee :doc:`logs their
+eYssen **Expenses** streamlines the management of expenses. After an employee :doc:`logs their
 expenses <../expenses/log_expenses>` and :doc:`submits their expense report
-<../expenses/expense_reports>` in Odoo, expenses are reviewed by management and accounting teams.
+<../expenses/expense_reports>` in eYssen, expenses are reviewed by management and accounting teams.
 Once :doc:`approved <../expenses/approve_expenses>`, payments can be processed and :doc:`disbursed
 back to the employee <../expenses/reimburse>` for reimbursement.
-
-.. seealso::
-   `Odoo Expenses: product page <https://www.odoo.com/app/expenses>`_
 
 View expense categories
 =======================
 
 The first step to track expenses is configuring the different types of expenses for the company
-(managed as *expense categories* in Odoo). Each category can be as specific or generalized as
+(managed as *expense categories* in eYssen). Each category can be as specific or generalized as
 needed. Additionally, expense categories can be configured to repay expenses at either a set price
 or allow for specific prices to be reported.
 
@@ -52,8 +49,8 @@ To create a new expense category, navigate to :menuselection:`Expenses app --> C
 Expense Categories`. Click :guilabel:`New`, and a new expense category form loads.
 
 .. note::
-   Expense *categories* are managed like *products* in Odoo. The expense category form follows the
-   standard product form in Odoo, and the information entered is similar. Expense *products* are
+   Expense *categories* are managed like *products* in eYssen. The expense category form follows the
+   standard product form in eYssen, and the information entered is similar. Expense *products* are
    referred to as expense *categories* throughout this document since the main menu refers to these
    as :guilabel:`Expense Categories`.
 
@@ -103,8 +100,8 @@ Enter the following fields on the form:
      An expense category for expenses related to working from home may have a :guilabel:`Name` of
      `WFH`, and the :guilabel:`Guideline` may say `Monitors, Chairs, & Other Home Working Costs`.
 
-- :guilabel:`Expense Account`: If using the Odoo **Accounting** app, select the :abbr:`CoA (Chart of
-  Accounts)` the expense should be logged on.
+- :guilabel:`Expense Account`: If using the eYssen **Accounting** app, select the :abbr:`CoA (Chart
+  of Accounts)` the expense should be logged on.
 
   .. important::
      Check with the accounting department to determine the correct account to reference in this

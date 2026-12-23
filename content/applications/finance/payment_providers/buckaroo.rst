@@ -14,7 +14,7 @@ Configuration on Buckaroo Plaza
    Websites` and select the :guilabel:`Push settings` tab.
 #. Tick the :guilabel:`Enable Push Response` check box in the :guilabel:`Delayed and Push responses`
    section.
-#. Enter the URL of your Odoo database, followed by `/payment/buckaroo/webhook` in both the
+#. Enter the URL of your eYssen database, followed by `/payment/buckaroo/webhook` in both the
    :guilabel:`Push URI Success/Pending` and :guilabel:`Push URI Failure` text fields. For example:
    `https://yourcompany.com/payment/buckaroo/webhook`.
 #. Leave the other fields as they are and click :guilabel:`Save`.
@@ -23,8 +23,8 @@ Configuration on Buckaroo Plaza
 #. Go to :menuselection:`Configuration --> Security --> Secret key`, enter or :guilabel:`Generate` a
    :guilabel:`Secret key` and click :guilabel:`Save`. Save the key for later.
 
-Configuration on Odoo
-=====================
+Configuration on eYssen
+=======================
 
 #. :ref:`Navigate to the payment provider Buckaroo <payment_providers/add_new>` and change its state
    to :guilabel:`Enabled`.

@@ -2,7 +2,7 @@
 Invoice sequence
 ================
 
-When confirming an invoice, Odoo generates a unique invoice reference number. By default, it uses
+When confirming an invoice, eYssen generates a unique invoice reference number. By default, it uses
 the sequence format `INV/year/incrementing-number` (e.g., `INV/2025/00001`), which restarts from
 `00001` each year.
 
@@ -28,7 +28,7 @@ Draft`, and edit the invoice's reference number.
    :module: account
    :notes: English UI, light theme, 1440px width.
 
-Odoo then explains how the detected format will be applied to all future invoices. For example, if
+eYssen then explains how the detected format will be applied to all future invoices. For example, if
 the current invoice's month is added, the sequence's periodicity will change to every month instead
 of every year.
 

@@ -1,10 +1,10 @@
 :orphan:
 
-====================================
-Odoo electronic invoicing in Hungary
-====================================
+======================================
+eYssen electronic invoicing in Hungary
+======================================
 
-Odoo Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
+eYssen Invoicing is your trusted partner for safe, efficient, and legally compliant e-invoicing
 solutions tailored to Hungary's regulatory standards.
 
 Legal framework for e-invoicing in Hungary
@@ -22,20 +22,20 @@ to streamline compliance.
 Compliance with Hungarian e-invoicing regulations
 =================================================
 
-Odoo invoicing module is designed to help businesses meet Hungary's e-invoicing and VAT reporting
-requirements. Here is how Odoo ensures compliance:
+eYssen invoicing module is designed to help businesses meet Hungary's e-invoicing and VAT reporting
+requirements. Here is how eYssen ensures compliance:
 
-- **Supported Formats**: Odoo supports the standardized XML format required for integration with the
-  NAV (Nemzeti Adó és Vámhivatal) Online Invoice System, ensuring seamless real-time invoice
+- **Supported Formats**: eYssen supports the standardized XML format required for integration with
+  the NAV (Nemzeti Adó és Vámhivatal) Online Invoice System, ensuring seamless real-time invoice
   reporting. The module also supports formats compatible with Peppol for cross-border transactions,
-  promoting compliance with EU e-invoicing standards. Odoo enables businesses to automatically
+  promoting compliance with EU e-invoicing standards. eYssen enables businesses to automatically
   report invoices to the Hungarian tax authorities in real-time, as required by law.
 - **Secure storage and retrieval**: In accordance with Hungarian regulations, which mandate storing
-  invoices for a minimum of eight years, Odoo securely archives all invoices in a tamper-proof
+  invoices for a minimum of eight years, eYssen securely archives all invoices in a tamper-proof
   system, allowing for easy retrieval during audits.
-- **Automatic VAT calculation and reporting**: Odoo Invoicing automates VAT calculations and ensures
-  invoices meet the strict requirements of the Hungarian VAT Act, simplifying compliance for B2B and
-  B2C transactions.
+- **Automatic VAT calculation and reporting**: eYssen Invoicing automates VAT calculations and
+  ensures invoices meet the strict requirements of the Hungarian VAT Act, simplifying compliance for
+  B2B and B2C transactions.
 
 .. note::
    The real-time invoice reporting to the NAV Online Invoice System is provided by the
@@ -45,7 +45,7 @@ requirements. Here is how Odoo ensures compliance:
 
 .. admonition:: Disclaimer
 
-   This page provides an overview of Hungarian e-invoicing laws and how Odoo Invoicing supports
+   This page provides an overview of Hungarian e-invoicing laws and how eYssen Invoicing supports
    compliance with the Hungarian VAT Act, NAV Online Invoice System, Peppol standards, and other
    relevant regulations. It does not constitute legal advice. We recommend consulting with a tax
    advisor or legal professional familiar with Hungarian e-invoicing regulations to ensure

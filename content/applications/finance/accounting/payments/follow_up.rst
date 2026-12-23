@@ -2,7 +2,7 @@
 Follow-up on invoices
 =====================
 
-Follow-up messages can be sent to customers when payments are overdue. eYssen ERP helps identify
+Follow-up messages can be sent to customers when payments are overdue. eYssen helps identify
 late payments and lets you schedule and send the appropriate reminders using **follow-up levels**
 according to the number of overdue days. Reminders can be sent through several channels: email,
 SMS, postal letter, an online **Pay Now** link, and scheduled activities.

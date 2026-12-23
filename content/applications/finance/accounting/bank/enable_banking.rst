@@ -3,10 +3,10 @@ Enable Banking (PSD2)
 =====================
 
 *Enable Banking* is an account information provider for the :doc:`online bank synchronization
-<bank_synchronization>`. It connects Odoo to the bank accounts of Spanish banks and of many other
+<bank_synchronization>`. It connects eYssen to the bank accounts of Spanish banks and of many other
 European banks, using the PSD2 interface every bank has to offer. You give a consent at your bank
-once, and Odoo then imports the booked transactions into the matching bank journal, several times a
-day, without you handing over your online banking password.
+once, and eYssen then imports the booked transactions into the matching bank journal, several times
+a day, without you handing over your online banking password.
 
 Use it when your bank does not offer a file export you want to upload every day, or when you manage
 many accounts and want the transactions and the balance check to be up to date on their own.
@@ -23,29 +23,29 @@ Before you start
   person who enters the private key needs :guilabel:`Bank Sync / Admin` (see
   :ref:`accounting/bank-sync/access-rights`).
 - Your database must be served over https, and the *web.base.url* system parameter must hold the
-  address your users type in their browser: Odoo builds the return address of the bank consent from
-  it, and the bank sends your browser back to that address.
+  address your users type in their browser: eYssen builds the return address of the bank consent
+  from it, and the bank sends your browser back to that address.
 - Your bank must be one of those offered by Enable Banking for its country. The list is loaded from
   Enable Banking when you set up the connection.
 - Each bank account should have its own :ref:`bank journal <accounting/bank/create>`, or you let
-  Odoo create the journals from the IBANs delivered by the bank.
+  eYssen create the journals from the IBANs delivered by the bank.
 
 .. _accounting/bank-sync/enablebanking/application:
 
 Register an application at Enable Banking
 =========================================
 
-This is done on the Enable Banking site (its *Control Panel*), not in Odoo. Create an application
+This is done on the Enable Banking site (its *Control Panel*), not in eYssen. Create an application
 with the following properties:
 
 - **Environment**: :guilabel:`Sandbox` gives you mock banks to try the connection without touching
   real accounts; :guilabel:`Production` gives you your real banks. The environment is a property of
   the application, so register one application per environment.
 - **Redirect URL**: ``https://<your database address>/bank_sync/callback/enablebanking``. This is
-  the page where the bank sends you back to Odoo after the consent. It must be identical to the
-  address Odoo uses, including the ``https://`` scheme, otherwise the consent is refused.
-- **Key pair**: Odoo signs every request with the private key of the application. Generate the pair
-  on your own computer and upload only the public certificate, for example:
+  the page where the bank sends you back to eYssen after the consent. It must be identical to the
+  address eYssen uses, including the ``https://`` scheme, otherwise the consent is refused.
+- **Key pair**: eYssen signs every request with the private key of the application. Generate the
+  pair on your own computer and upload only the public certificate, for example:
 
   .. code-block:: console
 
@@ -55,7 +55,7 @@ with the following properties:
   Alternatively, let the Control Panel generate the pair and download the ``.pem`` file.
 
 Enable Banking then shows the **application id** of the application. You need this id and the
-private key file (PEM format) in Odoo.
+private key file (PEM format) in eYssen.
 
 .. warning::
    The private key allows anyone who holds it to access the accounts you connect. Keep the file in
@@ -69,8 +69,8 @@ private key file (PEM format) in Odoo.
 
 .. _accounting/bank-sync/enablebanking/settings:
 
-Enter the credentials in Odoo
-=============================
+Enter the credentials in eYssen
+===============================
 
 Go to :menuselection:`Accounting --> Configuration --> Settings` and, in the :guilabel:`Bank & Cash`
 section, find :guilabel:`Enable Banking (PSD2)`. The setting is stored per company. Fill out:
@@ -115,7 +115,7 @@ Connect a bank
 #. Go to :menuselection:`Accounting --> Bank Sync --> Connections` and click :guilabel:`New`.
 #. Enter a :guilabel:`Name` and select :guilabel:`Enable Banking (PSD2)` as :guilabel:`Provider`.
    The :guilabel:`Environment` is filled in from the settings.
-#. Click :guilabel:`Test connection`. Odoo signs a request with your key: the message *Enable
+#. Click :guilabel:`Test connection`. eYssen signs a request with your key: the message *Enable
    Banking application ... works.* confirms that the application id and the key are correct. If
    the environment of the connection differs from the one of the application, the message tells you
    so; correct the :guilabel:`Environment` of the connection.
@@ -123,12 +123,12 @@ Connect a bank
    default) or change it, and set the :guilabel:`Account holder type` of the :guilabel:`Bank
    consent` section: :guilabel:`Business` if you log in to the online banking of the company,
    :guilabel:`Personal` otherwise.
-#. Click :guilabel:`Load banks`. Odoo reads the banks that Enable Banking offers for the country and
-   the holder type, and confirms it with *N banks available in ES.* Select your bank in the
+#. Click :guilabel:`Load banks`. eYssen reads the banks that Enable Banking offers for the country
+   and the holder type, and confirms it with *N banks available in ES.* Select your bank in the
    :guilabel:`Bank` field.
 #. Click :guilabel:`Connect to bank`. Your browser opens the login page of your bank; identify
    yourself and authorize the access to your accounts, as you do for any online banking operation.
-#. The bank sends you back to Odoo, on the connection. It is now :guilabel:`Connected`, and
+#. The bank sends you back to eYssen, on the connection. It is now :guilabel:`Connected`, and
    :guilabel:`Consent valid until` shows the end of the consent. The :guilabel:`Session status`
    field shows the state of the session at Enable Banking.
 
@@ -162,13 +162,13 @@ whether the bank offers business and/or personal logins.
 The accounts and their journals
 ===============================
 
-When the consent is completed, Odoo reads the accounts of the bank session and creates one
+When the consent is completed, eYssen reads the accounts of the bank session and creates one
 :guilabel:`Bank Sync Account` for each of them, in :menuselection:`Accounting --> Bank Sync -->
 Accounts`. Each account is linked to a bank journal:
 
 - if a bank journal of the company already has a bank account with the **same IBAN**, that journal
   is used;
-- otherwise, Odoo creates a bank journal named after the account, with a code starting with
+- otherwise, eYssen creates a bank journal named after the account, with a code starting with
   ``EB`` and the IBAN set as its bank account. The journal takes the currency of the account when
   it differs from the company currency.
 
@@ -185,7 +185,7 @@ time to get the first transactions immediately.
 
 .. tip::
    Check the :guilabel:`Journal` of every new account. If your bank did not deliver the IBAN, or if
-   the journal's bank account has a different number, Odoo creates a new journal instead of using
+   the journal's bank account has a different number, eYssen creates a new journal instead of using
    your existing one. Change the :guilabel:`Journal` of the account, and archive the journal that
    was created by mistake.
 
@@ -195,7 +195,7 @@ example after the bank added an account to the consent.
 What is imported
 ================
 
-Odoo asks the bank for the transactions since the last successful run, with a 48-hour overlap, and
+eYssen asks the bank for the transactions since the last successful run, with a 48-hour overlap, and
 books the following as bank statement lines:
 
 - only **booked** transactions. Pending ones are ignored until the bank has booked them;
@@ -208,14 +208,14 @@ books the following as bank statement lines:
 - a note with the bank's transaction description, reference number and remark.
 
 Every line keeps the transaction id of the bank, prefixed with ``EB-``. When the bank does not send
-any id, Odoo builds a stable one from the date, the amount, the label and the counterparty. This id
-is what prevents duplicates: running a synchronization again, or renewing the consent, never books a
-transaction twice.
+any id, eYssen builds a stable one from the date, the amount, the label and the counterparty. This
+id is what prevents duplicates: running a synchronization again, or renewing the consent, never
+books a transaction twice.
 
 The first synchronization only reaches back a short time. If you need the history that precedes the
 connection, import a statement file: :ref:`accounting/bank/import-backfill`.
 
-After the transactions, Odoo reads the balance of the account and runs the :ref:`balance check
+After the transactions, eYssen reads the balance of the account and runs the :ref:`balance check
 <accounting/bank-sync/balance-check>`. It uses the booked closing balance of the bank; if the bank
 does not report one, the interim, expected, opening or available balance is used, in that order.
 With an available balance the comparison can differ from your books by the amount of the pending
@@ -225,12 +225,12 @@ Limits of the bank interface
 ============================
 
 PSD2 allows the bank to limit the automatic calls made while you are not in front of your screen to
-**4 per account and day**. Odoo respects that limit:
+**4 per account and day**. eYssen respects that limit:
 
 - the connection has :guilabel:`Max. unattended syncs per day` set to 4, and the scheduled runs of
   an account are spread at least 6 hours apart. Once the 4 runs of the day (UTC) are used, the next
   scheduled run waits for the next day;
-- :guilabel:`Sync now` is a run made while you are present. Odoo does not count it, and tells the
+- :guilabel:`Sync now` is a run made while you are present. eYssen does not count it, and tells the
   bank that the request comes from the customer.
 
 If the bank refuses a request because the limit was reached anyway, the account shows the message
@@ -248,11 +248,11 @@ The consent ends at :guilabel:`Consent valid until`. Seven days before (or the n
 
 #. Open the connection and click :guilabel:`Renew consent`.
 #. Authorize the access again at your bank, as for the first consent.
-#. Back in Odoo, check that :guilabel:`Consent valid until` moved forward.
+#. Back in eYssen, check that :guilabel:`Consent valid until` moved forward.
 
 You can renew at any time, also after the connection has expired. A renewal creates a new session at
 Enable Banking and closes the previous one. Because a bank can give a new identifier to each account
-of a new session, Odoo recognizes the accounts again by their stable account identity or, failing
+of a new session, eYssen recognizes the accounts again by their stable account identity or, failing
 that, their IBAN: your journals, the synchronization settings and the imported transactions are
 kept. Some banks only accept one active consent per customer and application, so a new consent can
 end the previous one.
@@ -291,7 +291,7 @@ a dialog. Keys and tokens are removed from the messages.
      - The session expired or was closed or revoked at the bank. The connection is set to
        :guilabel:`Expired`: click :guilabel:`Renew consent`.
    * - *The bank consent expired on ... Renew it on the connection.*
-     - Same as above; Odoo stopped calling the bank when the consent ended.
+     - Same as above; eYssen stopped calling the bank when the consent ended.
    * - *The bank refused the request: daily access limit reached ...*
      - Wait for the next day, or click :guilabel:`Sync now`.
    * - *Enable Banking is not reachable: ...*
@@ -300,7 +300,7 @@ a dialog. Keys and tokens are removed from the messages.
      - The answer of Enable Banking, unchanged. A 4xx status usually points to the application (for
        instance an unknown redirect URL or an environment mismatch), a 5xx status to a temporary
        problem at Enable Banking or the bank.
-   * - The bank returns you to Odoo with *Bank authorization failed*
+   * - The bank returns you to eYssen with *Bank authorization failed*
      - The bank or Enable Banking refused the consent; the reason is displayed. Fix it and click
        :guilabel:`Connect to bank` again. If the redirect URL is refused, compare it with the one
        registered in the Control Panel.

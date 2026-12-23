@@ -45,9 +45,9 @@ Which statement applies
    * - S1027
      - F10 abridged balance sheet, F20, F30 at 30 June.
      - Half-year accounting report. The structure bundled is the one of 30 June 2025; the half-year
-       report was eliminated for 2026, and Odoo shows a warning for a 2026 report.
+       report was eliminated for 2026, and eYssen shows a warning for a 2026 report.
 
-The form depends on the **category of the entity**, which Odoo helps to determine in the
+The form depends on the **category of the entity**, which eYssen helps to determine in the
 :guilabel:`Classification` tab. The thresholds are those of OMFP 1802/2014 as amended by OMF
 4164/2024; an entity belongs to a category when it does **not exceed two of the three limits** at
 the balance sheet date:
@@ -109,7 +109,7 @@ Prepare the financial statements
    the year (45 days for the half-year report), moved to the next working day.
 #. In the :guilabel:`Classification` tab, enter the :guilabel:`Average Number of Employees` and the
    number of employees at year end, for the current and the previous year, then click
-   :guilabel:`Compute`. Odoo shows the :guilabel:`Total Assets`, :guilabel:`Net Turnover` and the
+   :guilabel:`Compute`. eYssen shows the :guilabel:`Total Assets`, :guilabel:`Net Turnover` and the
    :guilabel:`Suggested Category`. Confirm the category with :guilabel:`Use Suggested Category`, or
    select it in :guilabel:`Entity Category` and tick :guilabel:`Category Confirmed`; the form
    follows the category. Tick :guilabel:`Public Interest Entity` where it applies.
@@ -122,15 +122,15 @@ Prepare the financial statements
    adjustments (see below), and click :guilabel:`Recompute` to refresh the totals.
 #. Click :guilabel:`Validate`, resolve the errors, then click :guilabel:`Export XML`. The button
    :guilabel:`Print Summary` prints a summary of the statements.
-#. Complete the filing outside Odoo (see below) and click :guilabel:`Mark as Submitted`.
+#. Complete the filing outside eYssen (see below) and click :guilabel:`Mark as Submitted`.
 
 How the amounts are computed
 ----------------------------
 
 The account balances are **not computed by this module**. They come from the computation of the
 Romanian **trial balance** (*Balanța de verificare*) of the accounting registers, the single place
-where Odoo computes the Romanian account balances. The trial balance, the general ledger, the account
-sheet, the inventory register, the financial statements, the :doc:`D101 <d101>` and the
+where eYssen computes the Romanian account balances. The trial balance, the general ledger, the
+account sheet, the inventory register, the financial statements, the :doc:`D101 <d101>` and the
 micro-enterprise tax therefore always show the same figures. Only the **posted** journal entries are
 included.
 
@@ -140,7 +140,7 @@ F10 balance sheet
    expense accounts (classes 6 and 7) are not balance sheet accounts: the result of the year that is
    not yet closed into account 121 is added to a virtual account 121, and the unclosed results of
    earlier years to a virtual account 117 (retained earnings). The account class decides, not the
-   type of the account in Odoo.
+   type of the account in eYssen.
 
 F20 profit and loss account
    The turnovers of the period of the income and expense accounts (the previous year in column 1).
@@ -170,8 +170,8 @@ Four kinds of data need your attention:
 
 - **Accounts to be split by nature.** Some accounts of the official form must be divided between two
   rows (for example, the debts due within and after one year, the prepaid items and the short and
-  long term parts of 267, 296, 471, 472, 475 and 478). Odoo puts the whole balance in the first row
-  of the official balance import; enter the other part as an **adjustment** in both rows.
+  long term parts of 267, 296, 471, 472, 475 and 478). eYssen puts the whole balance in the first
+  row of the official balance import; enter the other part as an **adjustment** in both rows.
 - **Manual rows.** The rows with the computation :guilabel:`Manual`, mostly in the F30 informative
   data, hold data that the accounting cannot provide: arrears, research and development, dividends,
   public ownership data, the "of which ... affiliated entities" rows and the long-term debts. Fill
@@ -209,8 +209,8 @@ Click :guilabel:`Create Rectificative` on an exported or submitted statement to 
 version. The statements follow the calendar year: for a financial year that differs from the calendar
 year, use the S1004 and adjust the amounts.
 
-The following are **not** produced by Odoo: the notes to the financial statements, the statement of
-changes in equity, the cash flow statement and the reports (management report, auditor report,
+The following are **not** produced by eYssen: the notes to the financial statements, the statement
+of changes in equity, the cash flow statement and the reports (management report, auditor report,
 approval), consolidated statements (S1030), IFRS statements, the forms of banks, insurers and
 financial investment companies (ASF), and the declaration of inactive entities (S1046).
 
@@ -224,11 +224,11 @@ and with DUKIntegrator if the :ref:`DUK validator service <localizations/romania
 configured (install the validators of the forms `S1002`, `S1003`, `S1004`, `S1005` and `S1027` that
 you use). The validation is done **without the PDF**: the official PDF of the financial statements
 contains the mandatory ZIP file of the annexes (notes, reports, approval), which is assembled with
-the ANAF assistance program and not with Odoo.
+the ANAF assistance program and not with eYssen.
 
 .. important::
-   Odoo does not send the financial statements to ANAF. The filing package, with its annexes, is
-   prepared and filed outside Odoo (see :ref:`localizations/romania/declarations/filing`).
+   eYssen does not send the financial statements to ANAF. The filing package, with its annexes, is
+   prepared and filed outside eYssen (see :ref:`localizations/romania/declarations/filing`).
 
 .. seealso::
    - :doc:`declarations`

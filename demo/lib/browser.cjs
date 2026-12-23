@@ -108,7 +108,7 @@ async function shot(s) {
             const request = indexedDB.deleteDatabase(name); request.onsuccess = request.onerror = request.onblocked = done; }); });
     }
     await page.goto(s.path.startsWith("file:") ? s.path : conf.url + s.path);
-    await page.waitForSelector(s.ready || ".o_action_manager .o_view_controller, .o_action_manager .o_form_view, #wrapwrap, .modal .o_form_view",
+    await page.waitForSelector(s.ready || ".o_action_manager .o_view_controller, .o_action_manager .o_form_view, .o_action_manager .o-mail-Discuss-content, #wrapwrap, .modal .o_form_view",
         { timeout: s.ready ? 60000 : 20000 }); // the website editor takes long to start
     await settle(page);
     for (const step of s.do || []) await act(step);

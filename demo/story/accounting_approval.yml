@@ -1,0 +1,29 @@
+# Accounting: approval of invoices and bills. The module asks for a rule for every invoice, so it has a base of its own.
+base: accounting_approval
+app: account.menu_finance
+modules: [contacts, sale_management, purchase, eyssen_accountant, account_approval]
+
+steps:
+  - settings: {use_invoice_terms: false}
+  - record: {key: chief, model: res.users, values: {name: {en: Michael Reed, hu: Nagy Balázs, es: Carlos Ortega Ruiz, ro: Andrei Munteanu}, login: chief, email: chief@eyssen.example, lang: {en: en_US, hu: hu_HU, es: es_ES, ro: ro_RO}, groups_id: ["@xml:base.group_user", "@xml:account.group_account_manager"]}}
+  - record: {key: owner, model: res.users, values: {name: {en: Susan Blake, hu: Farkas Katalin, es: Elena Navarro Soler, ro: Ioana Stan}, login: owner, email: owner@eyssen.example, lang: {en: en_US, hu: hu_HU, es: es_ES, ro: ro_RO}, groups_id: ["@xml:base.group_user", "@xml:account.group_account_manager"]}}
+  - record:
+      key: rule
+      model: approval.account.move.rule
+      values:
+        name: {en: Vendor bills over $1500, hu: Szállítói számlák 600 000 Ft felett, es: Facturas de proveedor de más de 1500 €, ro: Facturi furnizori peste 7500 lei}
+        direction: inbound
+        min_amount: {round: 1500}
+        based_on: untaxed
+        line_ids: [{user_ids: ["@chief"], max_amount: {round: 6000}}, {user_ids: ["@owner"], max_amount: 0}]
+  - shot: {id: accounting-invoice-approval-rule, record: rule, open: account_approval.approval_account_move_rule_action, mark: ["%direction, %currency_id, %min_amount, %based_on", "%line_ids"]}
+  - move: {key: ap1, type: in_invoice, partner: installer, lines: [[{en: Showroom installation, hu: Bemutatóterem kivitelezése, es: Instalación de la sala de exposición, ro: Amenajarea showroomului}, 1, 2400]], values: {ref: "00091"}}
+  - shot:
+      id: accounting-invoice-approval-request
+      record: ap1
+      open: &bills account.action_move_in_invoice_type
+      do: &ask [{click: "button[name=action_post]"}, {wait: ".modal %approving_user_id"}]
+      mark: ".modal %approving_user_id"
+      crop: modal
+  - ui: {record: ap1, open: *bills, do: [{click: "button[name=action_post]"}, {click: ".modal %approving_user_id input"}, {click: ".o-autocomplete--dropdown-item"}, {click: ".modal button[name=send_request]"}]}
+  - shot: {id: accounting-invoice-approval-banner, record: ap1, open: *bills, mark: ".alert:has(button[name=action_approval_approve])", crop: form}

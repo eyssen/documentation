@@ -1055,6 +1055,8 @@ class Story:
             if isinstance(value, list):
                 return [fields(v) for v in value]
             return value
+        if 'hide' in self.story:
+            s = {'hide': self.story['hide'], **s}
         for name in ('highlight', 'crop', 'ready', 'hide'):
             if name in s:
                 s[name] = fields(s[name])

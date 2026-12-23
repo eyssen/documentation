@@ -1,0 +1,57 @@
+# Calendar, its synchronisation settings, and to-dos.
+base: office
+app: calendar.mail_menu_calendar
+modules: [contacts, calendar, google_calendar, microsoft_calendar, project, project_todo]
+
+steps:
+  - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - write: {key: me_user, values: {tz: {en: America/Chicago, hu: Europe/Budapest, es: Europe/Madrid, ro: Europe/Bucharest}}}
+  - record: {key: u1, model: res.users, values: {login: laura, name: {en: "Laura Bennett", hu: "Szabó Eszter", es: "Marta Serrano Gil", ro: "Ioana Stan"}, email: laura@eyssen.example}}
+  - record: {key: u2, model: res.users, values: {login: michael, name: {en: "Michael Torres", hu: "Kiss Péter", es: "Diego Molina Vega", ro: "Radu Marin"}, email: michael@eyssen.example}}
+  - record: {key: tag, model: calendar.event.type, values: {name: {en: "Customer meeting", hu: Ügyféltalálkozó, es: "Reunión con cliente", ro: "Întâlnire cu clientul"}, color: 4}}
+  - record: {key: m1, model: calendar.event, values: {name: {en: "Project kickoff", hu: "Projektindító megbeszélés", es: "Inicio del proyecto", ro: "Lansarea proiectului"}, start: {day: 1, hour: "10:00"}, stop: {day: 1, hour: "11:00"}, user_id: "@me_user", partner_ids: ["@me_user.partner_id", "@u1.partner_id"], categ_ids: ["@tag"], location: {en: "Meeting room", hu: Tárgyaló, es: "Sala de reuniones", ro: "Sala de ședințe"}, description: {en: "Goals and schedule of the library project.", hu: "A könyvtári projekt céljai és ütemezése.", es: "Objetivos y calendario del proyecto de la biblioteca.", ro: "Obiectivele și calendarul proiectului bibliotecii."}}}
+  - record: {key: m2, model: calendar.event, values: {name: {en: "Weekly sales review", hu: "Heti értékesítési egyeztetés", es: "Revisión semanal de ventas", ro: "Analiza săptămânală a vânzărilor"}, start: {day: -1, hour: "9:00"}, stop: {day: -1, hour: "10:00"}, user_id: "@me_user", partner_ids: ["@me_user.partner_id", "@u1.partner_id", "@u2.partner_id"]}}
+  - record: {key: m3, model: calendar.event, values: {name: {en: "Supplier call", hu: "Hívás a beszállítóval", es: "Llamada con el proveedor", ro: "Apel cu furnizorul"}, start: {day: 0, hour: "14:00"}, stop: {day: 0, hour: "14:30"}, user_id: "@me_user", partner_ids: ["@me_user.partner_id"]}}
+  - record: {key: m4, model: calendar.event, values: {name: {en: "Showroom visit", hu: Bemutatóterem-látogatás, es: "Visita a la exposición", ro: "Vizită la showroom"}, start: {day: 2, hour: "13:00"}, stop: {day: 2, hour: "15:00"}, user_id: "@u2", partner_ids: ["@u2.partner_id", "@u1.partner_id"]}}
+  - record: {key: m5, model: calendar.event, values: {name: {en: "Budget planning", hu: Költségvetés-tervezés, es: "Planificación del presupuesto", ro: "Planificarea bugetului"}, start: {day: 3, hour: "11:00"}, stop: {day: 3, hour: "12:00"}, user_id: "@u1", partner_ids: ["@u1.partner_id"]}}
+  - record: {key: f1, model: calendar.filters, values: {user_id: "@me_user", partner_id: "@u1.partner_id", partner_checked: true}}
+  - record: {key: f2, model: calendar.filters, values: {user_id: "@me_user", partner_id: "@u2.partner_id", partner_checked: true}}
+  - shot: {id: productivity-calendar-overview, open: &cal calendar.action_calendar_event, view: calendar}
+  - shot: {id: productivity-calendar-attendees, open: *cal, view: calendar, mark: ".o_calendar_filter", crop: .o_action_manager}
+  - shot:
+      id: productivity-calendar-new-event-popup
+      open: *cal
+      view: calendar
+      do: [{click: ".fc-timegrid-slot-lane[data-time='16:00:00']"}, {wait: .modal-content}, {fill: [".modal %name input, .modal %name textarea", {en: "Project kickoff", hu: "Projektindító megbeszélés", es: "Inicio del proyecto", ro: "Lansarea proiectului"}]}]
+      mark: ".modal %videocall_location, .modal button[name=set_discuss_videocall_location]"
+      crop: modal
+  - shot: {id: productivity-calendar-event-form, record: m1, open: *cal, crop: form}
+
+  # --- Google and Outlook ----------------------------------------------------------------------------
+  - shot: {id: google-calendar-odoo-settings, open: base_setup.action_general_configuration, app: base.menu_administration, do: [{click: ".settings_tab .tab[data-key=calendar]"}, {pause: 500}], mark: ".o_setting_box:has(%module_google_calendar), .o_setting_box:has(%cal_client_id)"}
+  - shot: {id: outlook-calendar-odoo-setting, open: base_setup.action_general_configuration, app: base.menu_administration, do: [{click: ".settings_tab .tab[data-key=calendar]"}, {pause: 500}], mark: ".o_setting_box:has(%module_microsoft_calendar), .o_setting_box:has(%cal_microsoft_client_id)"}
+  - settings: {cal_client_id: example-client-id, cal_client_secret: example-secret, cal_microsoft_client_id: example-client-id, cal_microsoft_client_secret: example-secret}
+  - shot: {id: google-calendar-sync-button, open: *cal, view: calendar, mark: "#google_calendar_sync, #google_sync_pending"}
+  - shot: {id: outlook-calendar-sync-button, open: *cal, view: calendar, mark: "#microsoft_calendar_sync, #microsoft_sync_pending"}
+  - shot: {id: google-calendar-reset-buttons, record: me_user, open: &users base.action_res_users, app: base.menu_administration, debug: true, tab: calendar, mark: "button[name='@xml:google_calendar.google_calendar_reset_account_action']", crop: form}
+  - shot: {id: outlook-calendar-reset-buttons, record: me_user, open: *users, app: base.menu_administration, debug: true, tab: calendar, mark: "button[name='@xml:microsoft_calendar.microsoft_calendar_reset_account_action']", crop: form}
+  - shot: {id: google-calendar-reset-options, record: me_user, open: *users, app: base.menu_administration, debug: true, tab: calendar, do: [{click: "button[name='@xml:google_calendar.google_calendar_reset_account_action']"}, {wait: .modal-content}], crop: modal}
+  - shot: {id: outlook-calendar-reset-options, record: me_user, open: *users, app: base.menu_administration, debug: true, tab: calendar, do: [{click: "button[name='@xml:microsoft_calendar.microsoft_calendar_reset_account_action']"}, {wait: .modal-content}], crop: modal}
+
+  # --- To-dos ----------------------------------------------------------------------------------------
+  - find: {key: p1, model: project.task.type, domain: [[user_id, "=", "@me_user"]], order: sequence}
+  - find: {key: p2, model: project.task.type, domain: [[user_id, "=", "@me_user"], [sequence, ">", "@p1.sequence"]], order: sequence}
+  - find: {key: p3, model: project.task.type, domain: [[user_id, "=", "@me_user"], [sequence, ">", "@p2.sequence"]], order: sequence}
+  - record: {key: t1, model: project.task, values: {name: {en: "Prepare quarterly report", hu: "Negyedéves jelentés elkészítése", es: "Preparar el informe trimestral", ro: "Pregătirea raportului trimestrial"}, user_ids: ["@me_user"], personal_stage_type_id: "@p2", description: {en: "Collect the sales figures and the open orders.", hu: "Az értékesítési adatok és a nyitott rendelések összegyűjtése.", es: "Reunir las cifras de ventas y los pedidos abiertos.", ro: "Colectați cifrele de vânzări și comenzile deschise."}}}
+  - record: {key: t2, model: project.task, values: {name: {en: "Call the timber supplier", hu: "Faanyag-beszállító felhívása", es: "Llamar al proveedor de madera", ro: "Sunați furnizorul de cherestea"}, user_ids: ["@me_user"], personal_stage_type_id: "@p2"}}
+  - record: {key: t3, model: project.task, values: {name: {en: "Order visit cards", hu: "Névjegykártyák rendelése", es: "Pedir tarjetas de visita", ro: "Comandați cărți de vizită"}, user_ids: ["@me_user"], personal_stage_type_id: "@p1"}}
+  - record: {key: t4, model: project.task, values: {name: {en: "Book the trade fair stand", hu: "Kiállítási stand foglalása", es: "Reservar el stand de la feria", ro: "Rezervați standul la târg"}, user_ids: ["@me_user"], personal_stage_type_id: "@p3"}}
+  - record: {key: t5, model: project.task, values: {name: {en: "Update the price list", hu: "Árlista frissítése", es: "Actualizar la tarifa", ro: "Actualizați lista de prețuri"}, user_ids: ["@me_user"], personal_stage_type_id: "@p3"}}
+  - record: {key: proj, model: project.project, values: {name: {en: "Library furniture", hu: "Könyvtári bútorok", es: "Mobiliario de biblioteca", ro: "Mobilier de bibliotecă"}}}
+  - record: {key: t6, model: project.task, values: {name: {en: "Measure the reading room", hu: "Olvasóterem felmérése", es: "Medir la sala de lectura", ro: "Măsurarea sălii de lectură"}, project_id: "@proj", user_ids: ["@me_user"], personal_stage_type_id: "@p2"}}
+  - shot: {id: productivity-to-do-pipeline, open: &todo project_todo.project_task_action_todo, app: &todos project_todo.menu_todo_todos, view: kanban}
+  - shot: {id: productivity-to-do-add-on-the-fly, open: *todo, app: *todos, do: [{key: Meta+k}, {wait: .o_command_palette}, {click: "last: .o_command_palette .o_command"}, {wait: ".modal %summary"}], mark: .modal-content}
+  - shot: {id: productivity-to-do-convert, record: t1, open: *todo, app: *todos, do: [{click: ".o_cp_action_menus .dropdown-toggle"}], mark: ".o-dropdown--menu .o_menu_item:has-text('@name:project_todo.project_task_action_convert_todo_to_task')", crop: .o_action_manager}
+  - shot: {id: productivity-to-do-stage-options, open: *todo, app: *todos, view: kanban, do: [{hover: ".o_kanban_group:nth-child(2) .o_kanban_header"}, {click: ".o_kanban_group:nth-child(2) .o_kanban_config button"}], mark: .o-dropdown--menu, crop: .o_action_manager}
+  - shot: {id: productivity-to-do-schedule-activity, record: t1, open: *todo, app: *todos, do: [{click: .todo_toggle_chatter}, {click: ".o-mail-Chatter-activity"}, {wait: .modal-content}], crop: modal}
+  - shot: {id: productivity-to-do-my-tasks, open: project.action_view_my_task, app: project.menu_main_pm, view: kanban, mark: ".o_kanban_record .fa-lock"}

@@ -1,0 +1,149 @@
+# Pages about one country each: a company of that country, the same in every language; only the screen is translated.
+base: countries
+app: &acc account.menu_finance
+modules: [contacts, purchase, eyssen_accountant, l10n_au, l10n_anz_ubl_pint, l10n_be, l10n_br, l10n_ca, l10n_cl, l10n_co, l10n_dk_fik, l10n_dk_nemhandel, l10n_ec, l10n_eg_edi_eta, l10n_hk, l10n_id_efaktur_coretax, l10n_ke_edi_tremol, l10n_my_edi, l10n_mx, l10n_nz, l10n_pe, l10n_ph, l10n_sg, l10n_ch, l10n_th, l10n_ae, l10n_uy, account_dynamic_reports]
+
+steps:
+  - settings: {group_uom: true}
+  - land: {key: co_au, name: "eYssen Australia Pty Ltd", country: au, values: {street: "14 Example Street", city: Sydney, zip: "2000", vat: "51 824 753 556"}}
+  - shot: {id: finance-fl-australia-default-taxes, open: account.action_tax_form, view: list}
+  - record: {key: ov, model: res.partner, values: {name: "Overseas Supplier Ltd", is_company: true, country_id: "@xml:base.cn"}}
+  - find: {key: tps, model: account.tax, domain: [[company_id, "=", "@company"], [type_tax_use, "=", purchase], [name, ilike, TPS]], order: "id"}
+  - record: {key: po_au, model: purchase.order, values: {partner_id: "@ov", company_id: "@company", currency_id: "@xml:base.AUD", order_line: [{product_id: "@desk", product_qty: 50, price_unit: 400, taxes_id: ["@tps"]}]}}
+  - shot: {id: finance-fl-australia-dgst-po-tax, record: po_au, open: purchase.purchase_rfq, app: purchase.menu_purchase_root, mark: "%order_line th[data-name=taxes_id], %order_line td[name=taxes_id]"}
+  - record: {key: ve_au, model: res.partner, values: {name: "Harbour Timber Ltd", is_company: true, country_id: "@xml:base.au"}}
+  - move: {key: bill_au, partner: ve_au, type: in_invoice, at: -6, raw: true, lines: [["Oak boards", 1, 1500]], values: {ref: "HT-1187"}, post: true, pay: true}
+  - find: {key: pay_au, model: account.payment, domain: [[partner_id, "=", "@ve_au"]], order: "id desc"}
+  - paper: {id: finance-fl-australia-remittance, report: account.action_report_payment_receipt, record: pay_au, pages: [1]}
+  - record: {key: pau, model: res.partner, values: {name: "Aussie Customer Pty Ltd", is_company: true, country_id: "@xml:base.au", vat: "51 824 753 556", city: Melbourne, zip: "3000"}}
+  - shot: {id: finance-fl-australia-partner-einvoicing, record: pau, open: account.res_partner_action_customer, tab: accounting, mark: "%invoice_edi_format, %peppol_eas, %peppol_endpoint", crop: form}
+  - land: {key: co_be, name: "eYssen Belgium BV", country: be, chart: be_comp, values: {city: Gent, zip: "9000"}}
+  - find: {key: car, model: account.tax, domain: [[company_id, "=", "@company"], [name, ilike, D50], [amount, "=", 21]], order: "id"}
+  - shot: {id: finance-fl-belgium-deductible-tax, record: car, open: account.action_tax_form, tab: definition, mark: "%invoice_repartition_line_ids tr.o_data_row"}
+  - land: {key: co_br, name: "eYssen Brasil Ltda", country: br, values: {city: "São Paulo", state_id: "@xml:base.state_br_sp", zip: "01310-100"}}
+  - find: {key: icms, model: account.tax, domain: [[company_id, "=", "@company"], [name, ilike, ICMS], [type_tax_use, "=", sale]], order: "id"}
+  - shot: {id: finance-fl-brazil-tax-form, record: icms, open: account.action_tax_form, tab: advanced_options, mark: ["%tax_discount", "%base_reduction", "%amount_mva"]}
+  - record: {key: pbr, model: res.partner, values: {name: "Empresa Exemplo Ltda", is_company: true, country_id: "@xml:base.br", vat: "51494569013170", street: "Avenida Exemplo 1400", street2: Bela Vista, city: "São Paulo", state_id: "@xml:base.state_br_sp", zip: "01310-100", l10n_br_ie_code: "110.042.490.114", l10n_br_im_code: "3.456.789-0", l10n_br_isuf_code: "20.0001.30-9"}}
+  - shot: {id: finance-fl-brazil-partner-fields, record: pbr, open: contacts.action_contacts, app: contacts.menu_contacts, mark: ["%l10n_br_ie_code", "%l10n_br_im_code", "%l10n_br_isuf_code"]}
+  - land: {key: co_ca, name: "eYssen Canada Inc.", country: ca, chart: ca_2023, values: {city: Toronto, state_id: "@xml:base.state_ca_on", zip: "M5H 2N2"}}
+  - shot: {id: finance-fl-canada-fiscal-positions, open: account.action_account_fiscal_position_form, view: list}
+  - land: {key: co_cl, name: "eYssen Chile SpA", country: cl, values: {city: Santiago, vat: "76086428-5"}}
+  - record: {key: pcl, model: res.partner, values: {name: "Comercial Ejemplo SpA", is_company: true, country_id: "@xml:base.cl", vat: "76086428-5", city: Santiago, l10n_latam_identification_type_id: "@xml:l10n_latam_base.it_vat", l10n_cl_sii_taxpayer_type: "1", l10n_cl_activity_description: "Venta de muebles de oficina"}}
+  - shot: {id: finance-fl-chile-partner-fields, record: pcl, open: contacts.action_contacts, app: contacts.menu_contacts, tab: sales_purchases, mark: ["%l10n_cl_sii_taxpayer_type", "%l10n_cl_activity_description"]}
+  - shot: {id: finance-fl-chile-document-types, open: l10n_latam_invoice_document.action_document_type, view: list, domain: [["country_id.code", "=", CL]]}
+  - land: {key: co_co, name: "eYssen Colombia S.A.S.", country: co, values: {city: "Bogotá"}}
+  - find: {key: pco, model: res.partner, domain: [[id, "=", {field: [company, partner_id]}]], order: "id"}
+  - write: {key: pco, values: {l10n_latam_identification_type_id: "@xml:l10n_co.rut", vat: "213.123.432-1"}}
+  - shot: {id: finance-fl-colombia-company-identification, record: pco, open: contacts.action_contacts, app: contacts.menu_contacts, mark: ["%l10n_latam_identification_type_id", "%vat"]}
+  - shot: {id: finance-fl-colombia-taxes, open: account.action_tax_form, view: list}
+  - land: {key: co_dk, name: "eYssen Danmark ApS", country: dk, values: {city: "København", zip: "1050", vat: DK58403288}}
+  - write: {key: bank, values: {bank_acc_number: DK5000400440116243}}
+  - write: {key: sale, values: {invoice_reference_model: dk_fik_71, l10n_dk_fik_creditor_number: "81234567"}}
+  - shot: {id: finance-fl-denmark-fik-journal, record: sale, open: account.action_account_journal_form, tab: advanced_settings, mark: ["%invoice_reference_model", "%l10n_dk_fik_creditor_number"], crop: form}
+  - write: {key: company, values: {l10n_dk_nemhandel_proxy_state: receiver, nemhandel_identifier_type: "0184", nemhandel_identifier_value: "58403288", nemhandel_contact_email: info@eyssen.example}}
+  - shot: {id: finance-fl-denmark-nemhandel-settings, open: account.action_account_config, setting: "%nemhandel_contact_email", mark: "%nemhandel_contact_email, %nemhandel_purchase_journal_id"}
+  - land: {key: co_ec, name: "eYssen Ecuador S.A.", country: ec, chart: ec, values: {city: Quito}}
+  - find: {key: iva, model: account.tax, domain: [[company_id, "=", "@company"], [name, ilike, "15%"], [type_tax_use, "=", sale]], order: "id"}
+  - shot: {id: finance-fl-ecuador-tax-codes, record: iva, open: account.action_tax_form, debug: true, tab: advanced_options, mark: ["%l10n_ec_code_base", "%l10n_ec_code_applied", "%l10n_ec_code_ats"]}
+  - write: {key: sale, values: {l10n_ec_entity: "001", l10n_ec_emission: "001"}}
+  - shot: {id: finance-fl-ecuador-journal-emission, record: sale, open: account.action_account_journal_form, mark: ["%l10n_ec_entity", "%l10n_ec_emission"], crop: form}
+  - land: {key: co_eg, name: "eYssen Egypt LLC", country: eg, values: {city: Cairo, zip: "11511"}}
+  - write: {key: company, values: {l10n_eg_client_identifier: demo-client-id, l10n_eg_client_secret: demo-secret, l10n_eg_invoicing_threshold: 50000}}
+  - shot: {id: finance-fl-egypt-eta-api-integration, open: account.action_account_config, setting: "%l10n_eg_client_identifier", mark: ["%l10n_eg_client_identifier", "%l10n_eg_client_secret"]}
+  - write: {key: sale, values: {l10n_eg_branch_id: {field: [company, partner_id]}, l10n_eg_branch_identifier: "0"}}
+  - shot: {id: finance-fl-egypt-branch-journal, record: sale, open: account.action_account_journal_form, tab: advanced_settings, mark: ["%l10n_eg_branch_id", "%l10n_eg_activity_type_id", "%l10n_eg_branch_identifier"], crop: form}
+  - record: {key: drive, model: l10n_eg_edi.thumb.drive, values: {company_id: "@company", user_id: "@xml:base.user_admin", pin: "123456", access_token: demo-token}}
+  - shot: {id: finance-fl-egypt-thumb-drive, open: l10n_eg_edi_eta.action_eta_thumb_drive_tree, view: list, mark: "button[name=action_set_certificate_from_usb]"}
+  - land: {key: co_hk, name: "eYssen Hong Kong Ltd", country: hk, values: {city: "Hong Kong"}}
+  - record: {key: bk_hk, model: res.bank, values: {name: "Example Bank Hong Kong", country: "@xml:base.hk"}}
+  - write: {key: bank, values: {bank_acc_number: "012-345-67890-1", bank_id: "@bk_hk"}}
+  - find: {key: acc_hk, field: [bank, bank_account_id]}
+  - write: {key: acc_hk, values: {allow_out_payment: true, proxy_type: id, proxy_value: "1234567", include_reference: true}}
+  - shot: {id: finance-fl-hong-kong-hk-fps-bank-setting, record: acc_hk, open: base.action_res_partner_bank_account_form, app: contacts.menu_contacts, mark: ["%proxy_type", "%proxy_value", "%include_reference"]}
+  - shot: {id: finance-fl-hong-kong-hk-bank-account-journal-setting, record: bank, open: account.action_account_journal_form, tab: bank_account, mark: ["%bank_acc_number, %bank_account_id", "%bank_id"], crop: form}
+  - record: {key: cu_hk, model: res.partner, values: {name: "Victoria Offices Ltd", is_company: true, country_id: "@xml:base.hk"}}
+  - write: {key: company, values: {qr_code: true}}
+  - move: {key: inv_hk, partner: cu_hk, at: 0, raw: true, lines: [[desk, 2, 480]], values: {partner_bank_id: "@acc_hk", qr_code_method: emv_qr}}
+  - shot: {id: finance-fl-hong-kong-hk-qr-code-invoice-setting, record: inv_hk, open: account.action_move_out_invoice, tab: other_info, mark: "%qr_code_method", crop: form}
+  - land: {key: co_id, name: "eYssen Indonesia PT", country: id, values: {city: Jakarta}}
+  - find: {key: icode, model: l10n_id_efaktur_coretax.product.code, domain: [[code, "=", "000000"]], order: "id"}
+  - write: {key: desk_template, values: {l10n_id_product_code: "@icode"}}
+  - shot: {id: finance-fl-indonesia-efaktur-product, record: desk_template, open: account.product_product_action_sellable, tab: general_information, mark: "%l10n_id_product_code"}
+  - find: {key: ucat, model: uom.category, domain: [[id, "=", "@xml:uom.product_uom_categ_unit"]], order: "id"}
+  - shot: {id: finance-fl-indonesia-efaktur-uom, record: ucat, open: uom.product_uom_categ_form_action, mark: "%uom_ids th[data-name=l10n_id_uom_code], %uom_ids td[name=l10n_id_uom_code]"}
+  - record: {key: bk_id, model: res.bank, values: {name: "Bank Contoh Indonesia", country: "@xml:base.id"}}
+  - write: {key: bank, values: {bank_acc_number: "1234567890", bank_id: "@bk_id"}}
+  - find: {key: acc_id, field: [bank, bank_account_id]}
+  - shot: {id: finance-fl-indonesia-journal-bank-config, record: bank, open: account.action_account_journal_form, tab: bank_account, mark: ["%bank_acc_number, %bank_account_id", "%bank_id"], crop: form}
+  - record: {key: cu_id, model: res.partner, values: {name: "Kantor Melati PT", is_company: true, country_id: "@xml:base.id"}}
+  - write: {key: company, values: {qr_code: true}}
+  - move: {key: inv_id, partner: cu_id, at: 0, raw: true, lines: [[desk, 2, 480]], values: {partner_bank_id: "@acc_id", qr_code_method: id_qr}}
+  - shot: {id: finance-fl-indonesia-invoice-qris, record: inv_id, open: account.action_move_out_invoice, tab: other_info, mark: "%qr_code_method", crop: form}
+  - land: {key: co_ke, name: "eYssen Kenya Ltd", country: ke, values: {city: Nairobi, l10n_ke_cu_proxy_address: "http://192.168.1.50:8069"}}
+  - shot: {id: finance-fl-kenya-tremol-settings, open: account.action_account_config, setting: "%l10n_ke_cu_proxy_address", mark: "%l10n_ke_cu_proxy_address"}
+  - record: {key: pke, model: res.partner, values: {name: "Nairobi Offices Ltd", is_company: true, country_id: "@xml:base.ke", city: Nairobi}}
+  - move: {key: ike, partner: pke, at: 0, raw: true, lines: [[desk, 2, 48000]], post: true}
+  - write: {key: ike, values: {l10n_ke_cu_invoice_number: "0040798300000001270", l10n_ke_cu_serial_number: KRAMW004202207079830, l10n_ke_cu_qrcode: "https://eyssen.example/kra/0040798300000001270", l10n_ke_cu_datetime: {day: 0}}}
+  - shot: {id: finance-fl-kenya-invoice-cu-tab, record: ike, open: account.action_move_out_invoice, tab: page_tremol_go3_fiscal_device, mark: "%l10n_ke_cu_invoice_number"}
+  - land: {key: co_mx, name: "eYssen México S.A. de C.V.", country: mx, values: {city: "Ciudad de México"}}
+  - shot: {id: finance-fl-mexico-tax-factor-type, record: sale_tax, open: account.action_tax_form, tab: advanced_options, mark: "%l10n_mx_tax_type"}
+  - land: {key: co_nz, name: "eYssen New Zealand Ltd", country: nz, values: {city: Auckland}}
+  - record: {key: pn1, model: res.partner, values: {name: "Kiwi Offices Ltd", is_company: true, country_id: "@xml:base.nz", city: Wellington}}
+  - move: {key: in1, partner: pn1, at: -5, lines: [[desk, 4, 480]], post: true}
+  - shot: {id: finance-fl-new-zealand-gst-report, path: /odoo/action-account_dynamic_reports.action_tax_report, ready: ".o_action_manager table"}
+  - record: {key: ve_nz, model: res.partner, values: {name: "Harbour Timber Ltd", is_company: true, country_id: "@xml:base.nz"}}
+  - move: {key: bill_nz, partner: ve_nz, type: in_invoice, at: -6, raw: true, lines: [["Oak boards", 1, 1500]], values: {ref: "HT-1187"}, post: true, pay: true}
+  - find: {key: pay_nz, model: account.payment, domain: [[partner_id, "=", "@ve_nz"]], order: "id desc"}
+  - paper: {id: finance-fl-new-zealand-remitance-advice-new, report: account.action_report_payment_receipt, record: pay_nz, pages: [1]}
+  - record: {key: pnz, model: res.partner, values: {name: "Kiwi Customer Ltd", is_company: true, country_id: "@xml:base.nz", city: Auckland, peppol_eas: "0088", peppol_endpoint: "9429041234567"}}
+  - shot: {id: finance-fl-new-zealand-peppol-contact-new, record: pnz, open: account.res_partner_action_customer, tab: accounting, mark: "%invoice_edi_format, %peppol_eas, %peppol_endpoint", crop: form}
+  - land: {key: co_pe, name: "eYssen Perú S.A.C.", country: pe, values: {city: Lima, street: "Avenida Ejemplo 1400", vat: "20557912879"}}
+  - shot: {id: finance-fl-peru-company, record: company, open: base.action_res_company_form, app: base.menu_administration, mark: "%vat"}
+  - shot: {id: finance-fl-peru-taxes, record: sale_tax, open: account.action_tax_form, tab: advanced_options, mark: ["%l10n_pe_edi_tax_code", "%l10n_pe_edi_unece_category"]}
+  - find: {key: dis, model: l10n_pe.res.city.district, domain: [[name, "=", Miraflores]], order: "id"}
+  - record: {key: ppe, model: res.partner, values: {name: "Comercial Andina SAC", is_company: true, country_id: "@xml:base.pe", l10n_latam_identification_type_id: "@xml:l10n_pe.it_RUC", vat: "20557912879", city: Lima, l10n_pe_district: "@dis"}}
+  - shot: {id: finance-fl-peru-id-type, record: ppe, open: contacts.action_contacts, app: contacts.menu_contacts, mark: "%l10n_latam_identification_type_id"}
+  - land: {key: co_ph, name: "eYssen Philippines Inc.", country: ph, values: {city: Manila}}
+  - find: {key: atc, model: account.tax, domain: [[company_id, "=", "@company"], [l10n_ph_atc, "!=", false]], order: "id"}
+  - shot: {id: finance-fl-philippines-atc-code, record: atc, open: account.action_tax_form, tab: l10n_ph, mark: "%l10n_ph_atc"}
+  - land: {key: co_sg, name: "eYssen Singapore Pte. Ltd.", country: sg, values: {city: Singapore}}
+  - record: {key: bk_sg, model: res.bank, values: {name: "Example Bank Singapore", country: "@xml:base.sg"}}
+  - write: {key: bank, values: {bank_acc_number: "123-45678-9", bank_id: "@bk_sg"}}
+  - find: {key: acc_sg, field: [bank, bank_account_id]}
+  - write: {key: acc_sg, values: {allow_out_payment: true, proxy_type: uen, proxy_value: "200012345N", include_reference: true}}
+  - shot: {id: finance-fl-singapore-sg-paynow-bank-setting, record: acc_sg, open: base.action_res_partner_bank_account_form, app: contacts.menu_contacts, mark: ["%proxy_type", "%proxy_value", "%include_reference"]}
+  - shot: {id: finance-fl-singapore-sg-bank-account-journal-setting, record: bank, open: account.action_account_journal_form, tab: bank_account, mark: ["%bank_acc_number, %bank_account_id", "%bank_id"], crop: form}
+  - record: {key: cu_sg, model: res.partner, values: {name: "Marina Offices Pte. Ltd.", is_company: true, country_id: "@xml:base.sg"}}
+  - write: {key: company, values: {qr_code: true}}
+  - move: {key: inv_sg, partner: cu_sg, at: 0, raw: true, lines: [[desk, 2, 480]], values: {partner_bank_id: "@acc_sg", qr_code_method: emv_qr}}
+  - shot: {id: finance-fl-singapore-sg-qr-code-invoice-setting, record: inv_sg, open: account.action_move_out_invoice, tab: other_info, mark: "%qr_code_method", crop: form}
+  - land: {key: co_ch, name: "eYssen Schweiz GmbH", country: ch, values: {street: "Beispielstrasse 14", city: "Zürich", zip: "8001"}}
+  - write: {key: bank, values: {bank_acc_number: "CH44 3199 9123 0008 8901 2"}}
+  - find: {key: acc_ch, field: [bank, bank_account_id]}
+  - write: {key: acc_ch, values: {allow_out_payment: true}}
+  - shot: {id: finance-fl-switzerland-qr-iban, record: acc_ch, open: base.action_res_partner_bank_account_form, app: contacts.menu_contacts, mark: "%l10n_ch_qr_iban"}
+  - write: {key: sale, values: {invoice_reference_model: ch}}
+  - shot: {id: finance-fl-switzerland-journal-communication, record: sale, open: account.action_account_journal_form, tab: advanced_settings, mark: "%invoice_reference_model", crop: form}
+  - record: {key: pch, model: res.partner, values: {name: "Linden Büro AG", is_company: true, country_id: "@xml:base.ch", street: "Musterweg 22", city: Bern, zip: "3001"}}
+  - move: {key: ich, partner: pch, at: 0, raw: true, lines: [[desk, 2, 625]], values: {partner_bank_id: "@acc_ch"}, post: true}
+  - paper: {id: finance-fl-switzerland-qr-bill-pdf, report: l10n_ch.l10n_ch_qr_report, record: ich, pages: [1]}
+  - land: {key: co_th, name: "eYssen Thailand Co., Ltd.", country: th, values: {city: Bangkok}}
+  - record: {key: bk_th, model: res.bank, values: {name: "Example Bank Thailand", country: "@xml:base.th"}}
+  - write: {key: bank, values: {bank_acc_number: "123-4-56789-0", bank_id: "@bk_th"}}
+  - find: {key: acc_th, field: [bank, bank_account_id]}
+  - write: {key: acc_th, values: {allow_out_payment: true, proxy_type: mobile, proxy_value: "0812345678", include_reference: true}}
+  - shot: {id: finance-fl-thailand-qr-promptpay-bank, record: acc_th, open: base.action_res_partner_bank_account_form, app: contacts.menu_contacts, mark: ["%proxy_type", "%proxy_value", "%include_reference"]}
+  - shot: {id: finance-fl-thailand-qr-bank-journal, record: bank, open: account.action_account_journal_form, tab: bank_account, mark: ["%bank_acc_number, %bank_account_id", "%bank_id"], crop: form}
+  - record: {key: cu_th, model: res.partner, values: {name: "Bangkok Trading Co., Ltd.", is_company: true, country_id: "@xml:base.th"}}
+  - write: {key: company, values: {qr_code: true}}
+  - move: {key: inv_th, partner: cu_th, at: 0, raw: true, lines: [[desk, 2, 480]], values: {partner_bank_id: "@acc_th", qr_code_method: emv_qr}}
+  - shot: {id: finance-fl-thailand-qr-code-invoice-emv, record: inv_th, open: account.action_move_out_invoice, tab: other_info, mark: "%qr_code_method", crop: form}
+  - write: {key: cu_th, values: {company_registry: "00001"}}
+  - shot: {id: finance-fl-thailand-contact, record: cu_th, open: contacts.action_contacts, app: contacts.menu_contacts, tab: sales_purchases, mark: "%company_registry"}
+  - write: {key: inv_th, values: {}, then: [action_post]}
+  - shot: {id: finance-fl-thailand-tax-invoice, record: inv_th, open: account.action_move_out_invoice, do: [{click: "first: .o_cp_action_menus .dropdown-toggle"}, {hover: "first: .o-dropdown--menu .dropdown-toggle"}, {wait: ".o-dropdown--menu .o-dropdown-item:has-text('@name:l10n_th.action_report_commercial_invoice')"}], mark: ".o-dropdown--menu .o-dropdown-item:has-text('@name:l10n_th.action_report_commercial_invoice')"}
+  - land: {key: co_ae, name: "eYssen Middle East LLC", country: ae, values: {city: Dubai}}
+  - shot: {id: finance-fl-uae-taxes, open: account.action_tax_form, view: list}
+  - land: {key: co_uy, name: "eYssen Uruguay S.A.", country: uy, values: {city: Montevideo}}
+  - shot: {id: finance-fl-uruguay-taxes, open: account.action_tax_form, view: list}
+  - shot: {id: finance-fl-uruguay-document-types, open: l10n_latam_invoice_document.action_document_type, view: list, domain: [["country_id.code", "=", UY]]}

@@ -1,0 +1,159 @@
+# Prices of competitor websites: listings, history, recommendations.
+base: competitor_prices
+app: product_competitor_price.menu_competitor_price_root
+modules: [contacts, sale_management, eyssen_accountant, product_competitor_price, product_competitor_price_priceva]
+
+steps:
+  - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - record: {key: meet_template, model: product.template, values: {name: {en: "Meeting table", hu: "Tárgyalóasztal", es: "Mesa de reuniones", ro: "Masă de ședințe"}, list_price: {round: 690}, standard_price: {round: 380}, type: consu}}
+  - record: {key: stool_template, model: product.template, values: {name: {en: "Bar stool", hu: "Bárszék", es: "Taburete alto", ro: "Scaun de bar"}, list_price: {round: 145}, standard_price: {round: 80}, type: consu}}
+  - record: {key: board_template, model: product.template, values: {name: {en: "Whiteboard", hu: "Fehértábla", es: "Pizarra blanca", ro: "Tablă albă"}, list_price: {round: 120}, standard_price: {round: 66}, type: consu}}
+  - record: {key: coat_template, model: product.template, values: {name: {en: "Coat stand", hu: "Fogas", es: "Perchero", ro: "Cuier"}, list_price: {round: 85}, standard_price: {round: 47}, type: consu}}
+  - record: {key: sofa_template, model: product.template, values: {name: {en: "Two-seat sofa", hu: "Kétszemélyes kanapé", es: "Sofá de dos plazas", ro: "Canapea cu două locuri"}, list_price: {round: 780}, standard_price: {round: 429}, type: consu}}
+  - record: {key: panel_template, model: product.template, values: {name: {en: "Acoustic panel", hu: "Akusztikus panel", es: "Panel acústico", ro: "Panou acustic"}, list_price: {round: 96}, standard_price: {round: 53}, type: consu}}
+  - record: {key: w1, model: competitor.competitor, values: {name: {en: "Officenter", hu: "Irodacentrum", es: "Ofimarket Norte", ro: "Birocentru"}, website_url: "https://www.officenter.example", sequence: 1, currency_id: "@company.currency_id", country_id: "@company.country_id", prices_include_tax: false, fetch_enabled: false, is_key_competitor: true}}
+  - record: {key: w2, model: competitor.competitor, values: {name: {en: "Desk Depot West", hu: "Asztalbolt", es: "Mesas y Más", ro: "Lumea Birourilor"}, website_url: "https://www.desks.example", sequence: 2, currency_id: "@company.currency_id", country_id: "@company.country_id", prices_include_tax: false, fetch_enabled: false, is_key_competitor: false}}
+  - write: {key: w2, values: {terms_reviewed: true}}
+  - record: {key: w3, model: competitor.competitor, values: {name: {en: "Furnish Direct", hu: "Bútor Direkt", es: "Mueble Directo", ro: "Mobila Direct"}, website_url: "https://www.furnish.example", sequence: 3, currency_id: "@company.currency_id", country_id: "@company.country_id", prices_include_tax: false, fetch_enabled: false, is_key_competitor: false}}
+  - write: {key: w3, values: {terms_reviewed: true}}
+  - record: {key: w4, model: competitor.competitor, values: {name: {en: "Example Shop", hu: "Példabolt", es: "Tienda de ejemplo", ro: "Magazin exemplu"}, website_url: "https://shop.example", sequence: 9, currency_id: "@company.currency_id", country_id: "@company.country_id", platform: woocommerce, fetch_enabled: true, terms_reviewed: false}}
+  - write: {key: desk_template, values: {competitor_tracking: true}}
+  - record: {key: l_desk_w1, model: competitor.listing, values: {competitor_id: "@w1", product_tmpl_id: "@desk_template", url: "https://www.officenter.example/desk", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_desk_w1, at: -57, price: 1.04}
+  - reading: {listing: l_desk_w1, at: -50, price: 1.03}
+  - reading: {listing: l_desk_w1, at: -43, price: 1.02}
+  - reading: {listing: l_desk_w1, at: -36, price: 1.0}
+  - reading: {listing: l_desk_w1, at: -29, price: 0.99}
+  - reading: {listing: l_desk_w1, at: -22, price: 0.98}
+  - reading: {listing: l_desk_w1, at: -15, price: 0.96}
+  - reading: {listing: l_desk_w1, at: -8, price: 0.95}
+  - reading: {listing: l_desk_w1, at: -1, price: 0.93}
+  - record: {key: l_desk_w2, model: competitor.listing, values: {competitor_id: "@w2", product_tmpl_id: "@desk_template", url: "https://www.desks.example/desk", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_desk_w2, at: -57, price: 1.08}
+  - reading: {listing: l_desk_w2, at: -50, price: 1.07}
+  - reading: {listing: l_desk_w2, at: -43, price: 1.05}
+  - reading: {listing: l_desk_w2, at: -36, price: 1.06}
+  - reading: {listing: l_desk_w2, at: -29, price: 1.04}
+  - reading: {listing: l_desk_w2, at: -22, price: 1.03}
+  - reading: {listing: l_desk_w2, at: -15, price: 1.04}
+  - reading: {listing: l_desk_w2, at: -8, price: 1.03}
+  - reading: {listing: l_desk_w2, at: -1, price: 1.02}
+  - record: {key: l_desk_w3, model: competitor.listing, values: {competitor_id: "@w3", product_tmpl_id: "@desk_template", url: "https://www.furnish.example/desk", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_desk_w3, at: -57, price: 1.12}
+  - reading: {listing: l_desk_w3, at: -50, price: 1.13}
+  - reading: {listing: l_desk_w3, at: -43, price: 1.12}
+  - reading: {listing: l_desk_w3, at: -36, price: 1.11}
+  - reading: {listing: l_desk_w3, at: -29, price: 1.12}
+  - reading: {listing: l_desk_w3, at: -22, price: 1.09}
+  - reading: {listing: l_desk_w3, at: -15, price: 1.1}
+  - reading: {listing: l_desk_w3, at: -8, price: 1.09}
+  - reading: {listing: l_desk_w3, at: -1, price: 1.1}
+  - write: {key: chair_template, values: {competitor_tracking: true}}
+  - record: {key: l_chair_w1, model: competitor.listing, values: {competitor_id: "@w1", product_tmpl_id: "@chair_template", url: "https://www.officenter.example/chair", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_chair_w1, at: -20, price: 1.03}
+  - reading: {listing: l_chair_w1, at: -1, price: 0.99}
+  - record: {key: l_chair_w2, model: competitor.listing, values: {competitor_id: "@w2", product_tmpl_id: "@chair_template", url: "https://www.desks.example/chair", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_chair_w2, at: -19, price: 1.04}
+  - reading: {listing: l_chair_w2, at: -1, price: 1.00}
+  - record: {key: l_chair_w3, model: competitor.listing, values: {competitor_id: "@w3", product_tmpl_id: "@chair_template", url: "https://www.furnish.example/chair", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_chair_w3, at: -18, price: 1.09}
+  - reading: {listing: l_chair_w3, at: -1, price: 1.05}
+  - write: {key: lamp_template, values: {competitor_tracking: true}}
+  - record: {key: l_lamp_w1, model: competitor.listing, values: {competitor_id: "@w1", product_tmpl_id: "@lamp_template", url: "https://www.officenter.example/lamp", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_lamp_w1, at: -20, price: 1.03}
+  - reading: {listing: l_lamp_w1, at: -1, price: 0.99}
+  - record: {key: l_lamp_w2, model: competitor.listing, values: {competitor_id: "@w2", product_tmpl_id: "@lamp_template", url: "https://www.desks.example/lamp", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_lamp_w2, at: -19, price: 1.09}
+  - reading: {listing: l_lamp_w2, at: -1, price: 1.05}
+  - record: {key: l_lamp_w3, model: competitor.listing, values: {competitor_id: "@w3", product_tmpl_id: "@lamp_template", url: "https://www.furnish.example/lamp", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_lamp_w3, at: -18, price: 1.12}
+  - reading: {listing: l_lamp_w3, at: -1, price: 1.08}
+  - write: {key: drawer_template, values: {competitor_tracking: true}}
+  - record: {key: l_drawer_w1, model: competitor.listing, values: {competitor_id: "@w1", product_tmpl_id: "@drawer_template", url: "https://www.officenter.example/drawer", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_drawer_w1, at: -20, price: 0.98}
+  - reading: {listing: l_drawer_w1, at: -1, price: 0.94}
+  - record: {key: l_drawer_w2, model: competitor.listing, values: {competitor_id: "@w2", product_tmpl_id: "@drawer_template", url: "https://www.desks.example/drawer", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_drawer_w2, at: -19, price: 1.12}
+  - reading: {listing: l_drawer_w2, at: -1, price: 1.08}
+  - record: {key: l_drawer_w3, model: competitor.listing, values: {competitor_id: "@w3", product_tmpl_id: "@drawer_template", url: "https://www.furnish.example/drawer", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_drawer_w3, at: -18, price: 1.17}
+  - reading: {listing: l_drawer_w3, at: -1, price: 1.13}
+  - write: {key: shelf_template, values: {competitor_tracking: true}}
+  - record: {key: l_shelf_w1, model: competitor.listing, values: {competitor_id: "@w1", product_tmpl_id: "@shelf_template", url: "https://www.officenter.example/shelf", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_shelf_w1, at: -20, price: 1.03}
+  - reading: {listing: l_shelf_w1, at: -1, price: 0.99}
+  - record: {key: l_shelf_w2, model: competitor.listing, values: {competitor_id: "@w2", product_tmpl_id: "@shelf_template", url: "https://www.desks.example/shelf", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_shelf_w2, at: -19, price: 1.07}
+  - reading: {listing: l_shelf_w2, at: -1, price: 1.03}
+  - record: {key: l_shelf_w3, model: competitor.listing, values: {competitor_id: "@w3", product_tmpl_id: "@shelf_template", url: "https://www.furnish.example/shelf", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_shelf_w3, at: -18, price: 1.12}
+  - reading: {listing: l_shelf_w3, at: -1, price: 1.08}
+  - write: {key: cablebox_template, values: {competitor_tracking: true}}
+  - record: {key: l_cablebox_w1, model: competitor.listing, values: {competitor_id: "@w1", product_tmpl_id: "@cablebox_template", url: "https://www.officenter.example/cablebox", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_cablebox_w1, at: -20, price: 0.98}
+  - reading: {listing: l_cablebox_w1, at: -1, price: 0.94}
+  - record: {key: l_cablebox_w2, model: competitor.listing, values: {competitor_id: "@w2", product_tmpl_id: "@cablebox_template", url: "https://www.desks.example/cablebox", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_cablebox_w2, at: -19, price: 1.12}
+  - reading: {listing: l_cablebox_w2, at: -1, price: 1.08}
+  - record: {key: l_cablebox_w3, model: competitor.listing, values: {competitor_id: "@w3", product_tmpl_id: "@cablebox_template", url: "https://www.furnish.example/cablebox", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_cablebox_w3, at: -18, price: 1.09}
+  - reading: {listing: l_cablebox_w3, at: -1, price: 1.05, stock: false}
+  - write: {key: meet_template, values: {competitor_tracking: true}}
+  - record: {key: l_meet_w1, model: competitor.listing, values: {competitor_id: "@w1", product_tmpl_id: "@meet_template", url: "https://www.officenter.example/meet", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_meet_w1, at: -20, price: 0.95}
+  - reading: {listing: l_meet_w1, at: -1, price: 0.91}
+  - record: {key: l_meet_w2, model: competitor.listing, values: {competitor_id: "@w2", product_tmpl_id: "@meet_template", url: "https://www.desks.example/meet", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_meet_w2, at: -19, price: 1.07}
+  - reading: {listing: l_meet_w2, at: -1, price: 1.03, stock: false}
+  - write: {key: stool_template, values: {competitor_tracking: true}}
+  - record: {key: l_stool_w1, model: competitor.listing, values: {competitor_id: "@w1", product_tmpl_id: "@stool_template", url: "https://www.officenter.example/stool", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_stool_w1, at: -20, price: 0.95}
+  - reading: {listing: l_stool_w1, at: -1, price: 0.91, stock: false}
+  - record: {key: l_stool_w3, model: competitor.listing, values: {competitor_id: "@w3", product_tmpl_id: "@stool_template", url: "https://www.furnish.example/stool", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_stool_w3, at: -18, price: 1.14}
+  - reading: {listing: l_stool_w3, at: -1, price: 1.10}
+  - write: {key: board_template, values: {competitor_tracking: true}}
+  - record: {key: l_board_w2, model: competitor.listing, values: {competitor_id: "@w2", product_tmpl_id: "@board_template", url: "https://www.desks.example/board", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_board_w2, at: -19, price: 1.04}
+  - reading: {listing: l_board_w2, at: -1, price: 1.00}
+  - record: {key: l_board_w3, model: competitor.listing, values: {competitor_id: "@w3", product_tmpl_id: "@board_template", url: "https://www.furnish.example/board", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_board_w3, at: -18, price: 1.14}
+  - reading: {listing: l_board_w3, at: -1, price: 1.10}
+  - write: {key: coat_template, values: {competitor_tracking: true}}
+  - record: {key: l_coat_w1, model: competitor.listing, values: {competitor_id: "@w1", product_tmpl_id: "@coat_template", url: "https://www.officenter.example/coat", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_coat_w1, at: -20, price: 1.03}
+  - reading: {listing: l_coat_w1, at: -1, price: 0.99}
+  - record: {key: l_coat_w2, model: competitor.listing, values: {competitor_id: "@w2", product_tmpl_id: "@coat_template", url: "https://www.desks.example/coat", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_coat_w2, at: -19, price: 1.12}
+  - reading: {listing: l_coat_w2, at: -1, price: 1.08}
+  - record: {key: l_coat_w3, model: competitor.listing, values: {competitor_id: "@w3", product_tmpl_id: "@coat_template", url: "https://www.furnish.example/coat", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_coat_w3, at: -18, price: 1.17}
+  - reading: {listing: l_coat_w3, at: -1, price: 1.13}
+  - write: {key: sofa_template, values: {competitor_tracking: true}}
+  - record: {key: l_sofa_w1, model: competitor.listing, values: {competitor_id: "@w1", product_tmpl_id: "@sofa_template", url: "https://www.officenter.example/sofa", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_sofa_w1, at: -20, price: 1.03}
+  - reading: {listing: l_sofa_w1, at: -1, price: 0.99}
+  - record: {key: l_sofa_w2, model: competitor.listing, values: {competitor_id: "@w2", product_tmpl_id: "@sofa_template", url: "https://www.desks.example/sofa", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_sofa_w2, at: -19, price: 1.12}
+  - reading: {listing: l_sofa_w2, at: -1, price: 1.08}
+  - write: {key: panel_template, values: {competitor_tracking: true}}
+  - record: {key: l_panel_w1, model: competitor.listing, values: {competitor_id: "@w1", product_tmpl_id: "@panel_template", url: "https://www.officenter.example/panel", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_panel_w1, at: -20, price: 0.98}
+  - reading: {listing: l_panel_w1, at: -1, price: 0.94}
+  - record: {key: l_panel_w3, model: competitor.listing, values: {competitor_id: "@w3", product_tmpl_id: "@panel_template", url: "https://www.furnish.example/panel", state: confirmed, match_method: gtin}}
+  - reading: {listing: l_panel_w3, at: -18, price: 1.14}
+  - reading: {listing: l_panel_w3, at: -1, price: 1.10}
+  - record: {key: l_table, model: competitor.listing, values: {competitor_id: "@w4", product_tmpl_id: "@desk_template", url: "https://shop.example/table-oak", state: confirmed}}
+  - record: {key: l_chair, model: competitor.listing, values: {competitor_id: "@w4", product_tmpl_id: "@chair_template", url: "https://shop.example/chair-basic", state: broken}}
+  - write: {key: desk_template, values: {}, then: [action_competitor_recompute]}
+  - find: {key: reco, field: [desk_template, competitor_reco_id]}
+  - shot: {id: sales-competitor-prices-settings, open: &conf product_competitor_price.action_competitor_price_settings, mark: ".o_settings_container:has(.alert-warning) .alert-warning"}
+  - shot: {id: sales-competitor-prices-website-form, record: w4, open: product_competitor_price.action_competitor_competitor, tab: fetching, height: 1400, mark: ["button[name=action_confirm_terms_reviewed]", ".o_notebook"]}
+  - shot: {id: sales-competitor-prices-product-tab, record: desk_template, open: &products sale.product_template_action, app: sale.sale_menu_root, tab: competitor_prices, height: 1200, mark: ["%competitor_reco_explanation", "button[name=action_competitor_fetch_now]"]}
+  - shot: {id: sales-competitor-prices-history, open: product_competitor_price.action_competitor_price_observation, view: graph, context: {graph_groupbys: ["valid_from:week", competitor_id], graph_mode: line, graph_stacked: false}, mark: .o_graph_canvas_container, domain: [[product_tmpl_id, "=", "@desk_template"], [is_own, "=", false]], crop: .o_action_manager}
+  - find: {key: rule, model: competitor.pricing.policy, domain: [], order: id}
+  - shot: {id: sales-competitor-prices-pricing-rule, record: rule, open: product_competitor_price.action_competitor_pricing_policy, mark: ".o_inner_group:has(%min_margin_pct)"}
+  - shot: {id: sales-competitor-prices-recommendation, record: reco, open: product_competitor_price.action_competitor_price_recommendation, mark: ["%explanation", "%own_30d_lowest"], crop: form}
+  - shot: {id: sales-competitor-prices-position, open: product_competitor_price.action_competitor_price_position, view: list, mark: "th[data-name=price_index], td[name=price_index]"}
+  - record: {key: imp, model: competitor.import, values: {file: {data: {xlsx: [[Code, Name, Price], [DESK-01, Desk, 100]]}}, filename: priceva_export.xlsx}}
+  - shot: {id: sales-competitor-prices-priceva-import, record: imp, open: product_competitor_price_priceva.action_competitor_import, mark: ".o_inner_group:has(%match_by)"}

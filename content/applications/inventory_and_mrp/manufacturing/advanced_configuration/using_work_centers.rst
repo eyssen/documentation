@@ -186,7 +186,7 @@ Hours` field click the :icon:`fa-arrow-right` (:guilabel:`Internal link`), and t
 
    Once the day shift is saved, click the :icon:`fa-cog` :guilabel:`(cog)` icon and select
    :guilabel:`Duplicate`. Rename this new schedule `Night Shift` and change each :guilabel:`Work
-   from` to 1 PM and :guilabel:`Work from` to 9 PM.
+   from` to 1 PM and :guilabel:`Work to` to 9 PM.
 
    .. screenshot:: manufacturing-work-centers-shift-night
       :menu: Manufacturing ‣ Configuration ‣ Work Centers ‣ (work center) ‣ Working Hours ‣ Internal link

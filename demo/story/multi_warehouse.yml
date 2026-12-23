@@ -1,0 +1,85 @@
+# Several warehouses: transfers between them in steps, a warehouse on each order line, and the stock that the website shows.
+base: multi_warehouse
+app: &app stock.menu_stock_root
+modules: [contacts, sale_management, sale_stock, stock_delivery, website_sale_stock, point_of_sale, eyssen_stock_multi_warehouse, eyssen_stock_multi_warehouse_pos, eyssen_sale_multiple_warehouse, eyssen_website_sale_advanced_stock]
+
+steps:
+  - settings: {group_stock_multi_locations: true, group_stock_adv_location: true, group_stock_tracking_lot: true}
+  - find: {key: wh, model: stock.warehouse, domain: []}
+  - write: {key: wh, values: {name: {en: "Main Warehouse", hu: "Központi raktár", es: "Almacén central", ro: "Depozit central"}}}
+  - record: {key: store, model: stock.warehouse, values: {name: {en: Showroom, hu: Bemutatóterem, es: "Sala de exposición", ro: Showroom}, code: SHOP}}
+  - find: {key: stock, field: [wh, lot_stock_id]}
+  - find: {key: view, field: [wh, view_location_id]}
+  - find: {key: shop, field: [store, lot_stock_id]}
+  - find: {key: shopview, field: [store, view_location_id]}
+  - record: {key: ramp, model: stock.location, values: {name: {en: Dispatch, hu: Kiadó, es: Expedición, ro: Expediere}, location_id: "@view", usage: internal}}
+  - record: {key: dock, model: stock.location, values: {name: {en: Arrivals, hu: Beérkező, es: Llegadas, ro: Sosiri}, location_id: "@view", usage: internal}}
+  - record: {key: shopdock, model: stock.location, values: {name: {en: Arrivals, hu: Beérkező, es: Llegadas, ro: Sosiri}, location_id: "@shopview", usage: internal}}
+  - record: {key: shopramp, model: stock.location, values: {name: {en: Dispatch, hu: Kiadó, es: Expedición, ro: Expediere}, location_id: "@shopview", usage: internal}}
+  - record: {key: road, model: stock.location, values: {name: {en: "On the road", hu: Úton, es: "En tránsito", ro: "Pe drum"}, usage: transit, company_id: "@company"}}
+  - record: {key: t1, model: stock.picking.type, values: {name: &pick {en: "Pick for store", hu: "Kiszedés boltnak", es: "Recogida para tienda", ro: "Colectare pentru magazin"}, code: internal, sequence_code: ITP, warehouse_id: "@wh", default_location_src_id: "@stock", default_location_dest_id: "@ramp"}}
+  - record: {key: t2, model: stock.picking.type, values: {name: &ship {en: "Ship to store", hu: "Szállítás boltba", es: "Envío a tienda", ro: "Expediere la magazin"}, code: internal, sequence_code: ITS, warehouse_id: "@wh", default_location_src_id: "@ramp", default_location_dest_id: "@road"}}
+  - record: {key: t3, model: stock.picking.type, values: {name: &recv {en: "Receive from warehouse", hu: "Átvétel raktárból", es: "Recepción del almacén", ro: "Recepție din depozit"}, code: internal, sequence_code: ITR, warehouse_id: "@store", default_location_src_id: "@road", default_location_dest_id: "@shopdock"}}
+  - record: {key: t4, model: stock.picking.type, values: {name: &put {en: Store, hu: Betárolás, es: Almacenaje, ro: Depozitare}, code: internal, sequence_code: ITB, warehouse_id: "@store", default_location_src_id: "@shopdock", default_location_dest_id: "@shop"}}
+  - record: {key: t5, model: stock.picking.type, values: {name: *recv, code: internal, sequence_code: IWR, warehouse_id: "@wh", default_location_src_id: "@road", default_location_dest_id: "@dock"}}
+  - record: {key: t6, model: stock.picking.type, values: {name: *put, code: internal, sequence_code: IWB, warehouse_id: "@wh", default_location_src_id: "@dock", default_location_dest_id: "@stock"}}
+  - record: {key: t7, model: stock.picking.type, values: {name: *pick, code: internal, sequence_code: ISP, warehouse_id: "@store", default_location_src_id: "@shop", default_location_dest_id: "@shopramp"}}
+  - record: {key: t8, model: stock.picking.type, values: {name: *ship, code: internal, sequence_code: ISS, warehouse_id: "@store", default_location_src_id: "@shopramp", default_location_dest_id: "@road"}}
+  - write: {key: wh, values: {it_use: true, it_step_ids: [{sequence: 1, direction: out, picking_type_id: "@t1"}, {sequence: 2, direction: out, picking_type_id: "@t2"}, {sequence: 1, direction: in, picking_type_id: "@t5"}, {sequence: 2, direction: in, picking_type_id: "@t6"}]}}
+  - write: {key: store, values: {it_use: true, it_step_ids: [{sequence: 1, direction: in, picking_type_id: "@t3"}, {sequence: 2, direction: in, picking_type_id: "@t4"}, {sequence: 1, direction: out, picking_type_id: "@t7"}, {sequence: 2, direction: out, picking_type_id: "@t8"}]}}
+  - shot: {id: inventory-multi-warehouse-warehouse-steps, record: wh, open: &whs stock.action_warehouse_form, do: [{click: "last: .o_notebook .nav-link"}, {wait: "%it_step_out_ids"}], mark: ["%it_step_out_ids", "%it_step_in_ids", "%it_settings_valid_msg"]}
+  - shot: {id: inventory-multi-warehouse-warehouse-steps-list, open: eyssen_stock_multi_warehouse.action_stock_warehouse_step, view: list, crop: list}
+  - write: {key: t2, values: {force_packaging: true, allow_reverse_picking: true, reverse_picking_type_id: "@t5"}}
+  - shot: {id: inventory-multi-warehouse-operation-type-options, record: t2, open: stock.action_picking_type_list, mark: "%force_packaging, %force_unpacking, %all_in_packing, %allow_reverse_picking, %reverse_picking_type_id", crop: form}
+  - write: {key: t2, values: {force_packaging: false}}
+
+  # --- Transfers --------------------------------------------------------------------------------------
+  - write: {key: desk_template, values: {is_storable: true, is_published: true}}
+  - write: {key: chair_template, values: {is_storable: true, is_published: true}}
+  - write: {key: lamp_template, values: {is_storable: true, is_published: true}}
+  - stock: {at: -40, name: {en: "Opening stock", hu: Nyitókészlet, es: "Existencias iniciales", ro: "Stoc inițial"}, lines: [[desk, 40], [chair, 120], [lamp, 80]]}
+  - record: {key: van, model: product.product, values: {name: &van {en: "Own van", hu: "Saját furgon", es: "Furgoneta propia", ro: "Dubă proprie"}, type: service, list_price: 0}}
+  - record: {key: carrier, model: delivery.carrier, values: {name: *van, delivery_type: fixed, fixed_price: 0, product_id: "@van"}}
+  - record: {key: it4, model: stock.internal.transfer, at: -12, values: &it {source_warehouse_id: "@wh", destination_warehouse_id: "@store", carrier_id: "@carrier"}}
+  - write: {key: it4, then: [action_create_first_picking]}
+  - find: {key: p41, field: [it4, picking_ids]}
+  - write: {key: p41, values: {move_ids: [&mc {name: "@chair.name", product_id: "@chair", product_uom_qty: 6, location_id: "@stock", location_dest_id: "@ramp"}, &ml {name: "@lamp.name", product_id: "@lamp", product_uom_qty: 4, location_id: "@stock", location_dest_id: "@ramp"}]}}
+  - write: {key: it4, then: [action_start_transfer]}
+  - deliver: {record: p41, at: -12}
+  - find: {key: p42, model: stock.picking, domain: [[internal_transfer_id, "=", "@it4"], [state, "!=", done]]}
+  - deliver: {record: p42, at: -11}
+  - find: {key: p43, model: stock.picking, domain: [[internal_transfer_id, "=", "@it4"], [state, "!=", done]]}
+  - deliver: {record: p43, at: -10}
+  - find: {key: p44, model: stock.picking, domain: [[internal_transfer_id, "=", "@it4"], [state, "!=", done]]}
+  - deliver: {record: p44, at: -10}
+  - record: {key: it3, model: stock.internal.transfer, at: -2, values: *it}
+  - write: {key: it3, then: [action_create_first_picking]}
+  - find: {key: p31, field: [it3, picking_ids]}
+  - write: {key: p31, values: {move_ids: [*mc, *ml]}}
+  - write: {key: it3, then: [action_start_transfer]}
+  - deliver: {record: p31, at: -2}
+  - find: {key: p32, model: stock.picking, domain: [[internal_transfer_id, "=", "@it3"], [state, "!=", done]]}
+  - shot: {id: inventory-multi-warehouse-picking-header, record: p32, open: stock.action_picking_tree_all, mark: [".o_statusbar_buttons", "button[name=action_view_internal_transfer]"]}
+  - deliver: {record: p32, at: -1}
+  - find: {key: p33, model: stock.picking, domain: [[internal_transfer_id, "=", "@it3"], [state, "!=", done]]}
+  - deliver: {record: p33, at: 0}
+  - record: {key: it2, model: stock.internal.transfer, at: -1, values: *it}
+  - write: {key: it2, then: [action_create_first_picking]}
+  - find: {key: p21, field: [it2, picking_ids]}
+  - write: {key: p21, values: {move_ids: [*mc]}}
+  - write: {key: it2, then: [action_start_transfer]}
+  - record: {key: it1, model: stock.internal.transfer, at: 0, values: *it}
+  - shot: {id: inventory-multi-warehouse-transfer-draft, record: it1, open: &its eyssen_stock_multi_warehouse.action_stock_internal_transfer, mark: ".o_statusbar_buttons"}
+  - shot: {id: inventory-multi-warehouse-transfer-list, open: *its, view: list, context: {}, mark: "th[data-name=state], td[name=state]", crop: list}
+  - shot: {id: inventory-multi-warehouse-pickings-chain, record: it3, open: *its, mark: "%picking_ids", crop: form}
+  - shot: {id: inventory-multi-warehouse-new-store-wizard, open: eyssen_stock_multi_warehouse.action_stock_warehouse_setup_wizard, ready: ".modal %template_warehouse_id", do: [{fill: [".modal %name input", {en: "Riverside Store", hu: "Folyóparti Üzlet", es: "Tienda Ribera", ro: "Magazin Riviera"}]}, {fill: [".modal %code input", RIV]}, {click: ".modal %template_warehouse_id input"}, {click: ".o-autocomplete--dropdown-item:has-text('@store.name')"}], mark: [".modal %template_warehouse_id", ".modal button[name=action_create]"], crop: modal}
+
+  # --- Orders and the website -------------------------------------------------------------------------
+  - order: {key: so1, partner: office_customer, at: 0, lines: [[desk, 2], [chair, 4]]}
+  - write: {key: so1_chair, values: {warehouse_id: "@store"}}
+  - shot: {id: inventory-multi-warehouse-so-line-warehouse, record: so1, app: sale.sale_menu_root, do: [{click: "%order_line .o_optional_columns_dropdown button"}, {maybe: ".o-dropdown--menu .o-dropdown-item:has(input[name=warehouse_id]:not(:checked))"}, {key: Escape}], mark: "th[data-name=warehouse_id], td[name=warehouse_id]", crop: form}
+  - find: {key: site, model: website, domain: []}
+  - write: {key: site, values: {website_stock_mode: warehouse, website_warehouse_ids: ["@wh", "@store"]}}
+  - shot: {id: inventory-multi-warehouse-website-stock-mode, open: &wset website.action_website_configuration, app: website.menu_website_configuration, mark: ["%website_stock_mode", "%website_warehouse_ids"], crop: .o_action_manager}
+  - write: {key: site, values: {website_stock_mode: rules, ws_qty_type_available: free_qty, ws_enable_immediate: true, ws_qty_type_immediate: virtual_available, ws_b2b_enable: true}}
+  - shot: {id: inventory-multi-warehouse-website-stock-rules, open: *wset, app: website.menu_website_configuration, mark: ["%ws_domain_available, %ws_qty_type_available", "button[name=action_recompute_website_stock]"], crop: [".o_setting_box:has(button[name=action_recompute_website_stock])"], height: 1500}

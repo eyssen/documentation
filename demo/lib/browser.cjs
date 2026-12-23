@@ -72,6 +72,8 @@ async function shot(s) {
     await page.setViewportSize({ width: s.width || 1440, height: s.height || 1000 });
     // A blank page in between drops the state of the previous picture.
     await page.goto("about:blank");
+    // Forms that are not in a menu open under the app that was used last.
+    if (s.app) await context.addInitScript((id) => { try { sessionStorage.setItem("menu_id", id); } catch { /* about:blank */ } }, s.app);
     await page.goto(s.path.startsWith("file:") ? s.path : conf.url + s.path);
     await page.waitForSelector(s.ready || ".o_action_manager .o_view_controller, .o_action_manager .o_form_view, #wrapwrap");
     await settle(page);
@@ -85,6 +87,8 @@ async function shot(s) {
     // The theme styles a list in a form like a text field as soon as a line holds a text box (a section, a
     // long description), and that cuts off the heading of the list. To be removed when the theme is corrected.
     await page.addStyleTag({ content: ".o_field_widget:has(.o_list_renderer) { overflow: visible !important; background: none !important; }" });
+    // In developer mode the user menu shows the name of the test database.
+    await page.addStyleTag({ content: ".o_user_menu mark { display: none !important; }" });
     if (s.hide) await page.addStyleTag({ content: `${s.hide} { display: none !important; }` });
     if (s.full || !s.crop) { // the whole window, menu included
         await page.mouse.move(0, 0);

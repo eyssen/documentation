@@ -341,7 +341,9 @@ class Story:
         rate = {'USD': 1, 'HUF': 350, 'EUR': 0.9, 'RON': 4.5}[self.conf['currency']]
         partner = self.env['res.partner'].browse(self.ids[s['partner']]) if s.get('partner') else self.env['res.partner']
         values = {'name': self.value(s['name']), 'type': s.get('type', 'opportunity'), 'partner_id': partner.id,
-                  'user_id': self.user.id, 'expected_revenue': round(s.get('revenue', 0) * rate / 100) * 100,
+                  'user_id': self.user.id,
+                  'date_deadline': (self.today + datetime.timedelta(days=s.get('won', s.get('lost', 30)))).date(),
+                  'expected_revenue': round(s.get('revenue', 0) * rate / 100) * 100,
                   **({'stage_id': self.env.ref(f"crm.stage_lead{s['stage']}").id} if s.get('stage') else {}),
                   **{k: self.value(v) for k, v in s.get('values', {}).items()}}
         lead = self.env['crm.lead'].with_user(self.user).with_context(mail_create_nosubscribe=True).create(values)
@@ -353,6 +355,11 @@ class Story:
         if 'lost' in s:
             self.at(s['lost'])
             lead.action_set_lost(lost_reason_id=self.env.ref(f"crm.lost_reason_{s.get('reason', 1)}").id)
+
+    def step_call(self, s):
+        """What a scheduled job would have done by now."""
+        self.env.cr.commit()
+        getattr(self.env[s['model']].sudo(), s['method'])()
 
     def step_activity(self, s):
         self.at(s.get('at'))
@@ -497,6 +504,8 @@ class Story:
                 s[name] = fields(s[name])
         s['do'] = [{verb: [fields(arg[0]), *arg[1:]] if isinstance(arg, list) else fields(arg)}
                    for step in s.get('do', []) for verb, arg in step.items()]
+        if app := s.pop('app', self.story.get('app')):
+            s['app'] = self.env.ref(app).id
         return s
 
     def ui_steps(self, s):

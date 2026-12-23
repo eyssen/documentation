@@ -1,0 +1,389 @@
+# Sales > Products and prices: discounts, loyalty, currencies, pricelists, import, variants.
+base: sales_products
+modules: [contacts, sale_management, sale_loyalty, website_sale, website_sale_comparison, currency_rate_live,
+          product_images, base_import]
+
+steps:
+  - sequence: {code: sale.order, next: 41}
+  - settings: {group_product_variant: true, group_product_pricelist: true, group_discount_per_so_line: true,
+               group_multi_currency: true, use_invoice_terms: false, module_product_images: true,
+               product_weight_in_lbs: {en: "1", hu: "0", es: "0", ro: "0"}}
+
+  # --- Discount and loyalty programs ---------------------------------------------------------------
+  - shot:
+      id: sales-loyalty-program-templates
+      open: loyalty.loyalty_program_discount_loyalty_action
+      mark: .loyalty-templates-container
+      ready: .o_view_nocontent
+  - record:
+      key: prog_loyalty
+      model: loyalty.program
+      values:
+        name: {en: Office club, hu: Irodai törzsvásárlók, es: Club de oficina, ro: Clubul de birou}
+        program_type: loyalty
+        applies_on: both
+        trigger: auto
+        portal_visible: true
+        portal_point_name: {en: Loyalty points, hu: Hűségpont, es: Puntos de fidelidad, ro: Puncte de fidelitate}
+        rule_ids:
+          - {reward_point_amount: 1, reward_point_mode: money, minimum_amount: {amount: {USD: 100, HUF: 35000, EUR: 90, RON: 450}}, minimum_qty: 1}
+        reward_ids:
+          - {reward_type: discount, discount: 10, discount_mode: percent, discount_applicability: order, required_points: 500}
+  - record: {key: card1, model: loyalty.card, values: {program_id: "@prog_loyalty", partner_id: "@office_customer", points: 640}}
+  - record: {key: card2, model: loyalty.card, values: {program_id: "@prog_loyalty", partner_id: "@school", points: 210}}
+  - record: {key: card3, model: loyalty.card, values: {program_id: "@prog_loyalty", partner_id: "@library", points: 385}}
+  - shot: {id: sales-loyalty-program-form, record: prog_loyalty, open: &loyalty loyalty.loyalty_program_discount_loyalty_action, mark: "%program_type", crop: form}
+  - shot: {id: sales-loyalty-program-items-button, record: prog_loyalty, open: *loyalty, mark: "button[name=action_open_loyalty_cards]", crop: buttons}
+  - shot: {id: sales-loyalty-contact-cards-button, record: office_customer, open: base.action_partner_form, mark: "button[name=action_view_loyalty_cards]", crop: buttons}
+  - shot:
+      id: sales-loyalty-rules-rewards-tab
+      record: prog_loyalty
+      open: *loyalty
+      tab: rules_rewards
+      mark: ["%rule_ids .o-kanban-button-new, %rule_ids .o_kanban_renderer ~ button, %rule_ids button.btn-secondary", "%reward_ids .o-kanban-button-new, %reward_ids button.btn-secondary"]
+      crop: tab
+  - shot:
+      id: sales-loyalty-rule-popup
+      record: prog_loyalty
+      open: *loyalty
+      do: [{click: "%rule_ids .o_kanban_record"}, {wait: .modal-content}]
+      mark: ".modal %reward_point_amount, .modal %reward_point_mode"
+      crop: modal
+  - shot:
+      id: sales-loyalty-reward-popup
+      record: prog_loyalty
+      open: *loyalty
+      do: [{click: "%reward_ids .o_kanban_record"}, {wait: .modal-content}]
+      mark: ".modal %reward_type"
+      crop: modal
+
+  # --- eWallet and gift cards ----------------------------------------------------------------------
+  - record:
+      key: prog_ewallet
+      model: loyalty.program
+      values: {name: {en: eWallet, hu: Elektronikus pénztárca, es: Monedero electrónico, ro: Portofel electronic}, program_type: ewallet}
+  - record:
+      key: prog_gift
+      model: loyalty.program
+      values: {name: {en: Gift card, hu: Ajándékkártya, es: Tarjeta regalo, ro: Card cadou}, program_type: gift_card}
+  - shot: {id: sales-ewallet-program-form, record: prog_ewallet, open: &gift loyalty.loyalty_program_gift_ewallet_action, mark: "%program_type", crop: form}
+  - shot: {id: sales-giftcard-program-form, record: prog_gift, open: *gift, mark: "%program_type", crop: form}
+  - shot:
+      id: sales-ewallet-generate-share
+      record: prog_ewallet
+      open: *gift
+      do:
+        - click: ".o_statusbar_buttons button.btn-primary"
+        - type: [".modal %customer_ids input", {en: Daniel, hu: Tóth, es: Javier, ro: Mihai}]
+        - click: .o-autocomplete--dropdown-item
+        - fill: [".modal %points_granted input", {amount: {USD: 50, HUF: 20000, EUR: 50, RON: 250}}]
+        - fill: [".modal %description textarea", {en: Refund of a returned lamp, hu: Visszaküldött lámpa jóváírása, es: Abono de una lámpara devuelta, ro: Rambursarea unei lămpi returnate}]
+      mark: ".modal button[name=generate_coupons]"
+      crop: modal
+  - shot:
+      id: sales-giftcard-generate-share
+      record: prog_gift
+      open: *gift
+      do:
+        - click: ".o_statusbar_buttons button.btn-primary"
+        - click: ".modal %mode input[data-value=selected]"
+        - type: [".modal %customer_ids input", {en: Millbrook, hu: Malompataki, es: Biblioteca, ro: Biblioteca}]
+        - click: .o-autocomplete--dropdown-item
+        - type: [".modal %customer_ids input", {en: Larkfield, hu: Pacsirta, es: Colegio, ro: Școala}]
+        - click: .o-autocomplete--dropdown-item
+        - fill: [".modal %points_granted input", {amount: {USD: 25, HUF: 10000, EUR: 25, RON: 100}}]
+        - fill: [".modal %description textarea", {en: Thank you for your order, hu: Köszönjük a rendelését, es: Gracias por su pedido, ro: Vă mulțumim pentru comandă}]
+      mark: ".modal button[name=generate_coupons]"
+      crop: modal
+
+  - write: {key: "@xml:base.main_company", values: {exchange_rate_refresh_interval: daily}}
+  # --- Currencies ----------------------------------------------------------------------------------
+  - write: {key: "@xml:base.USD", values: {active: true}}
+  - write: {key: "@xml:base.EUR", values: {active: true}}
+  - write: {key: "@xml:base.HUF", values: {active: true}}
+  - record:
+      key: rate1
+      model: res.currency.rate
+      values: {name: {day: -8}, currency_id: &foreign {en: "@xml:base.EUR", hu: "@xml:base.EUR", es: "@xml:base.USD", ro: "@xml:base.EUR"}, inverse_company_rate: {en: 1.09, hu: 392.4, es: 0.92, ro: 5.02}}
+  - record:
+      key: rate2
+      model: res.currency.rate
+      values: {name: {day: -1}, currency_id: *foreign, inverse_company_rate: {en: 1.1, hu: 395.6, es: 0.91, ro: 5.04}}
+  - shot: {id: sales-currencies-main-currency-setting, setting: main_currency, open: account.action_account_config}
+  - shot: {id: sales-currencies-automatic-rates, setting: currency_rate_live_update, open: account.action_account_config, mark: "%exchange_provider, %exchange_rate_refresh_interval"}
+  - shot: {id: sales-currencies-list, open: base.action_currency_form, mark: "th[data-name=active], tr.o_data_row:nth-child(-n+12) td[name=active]", pad: 0, crop: [.o_control_panel, ".o_list_table thead", ".o_list_table tr.o_data_row:nth-child(-n+12)"]}
+  - shot: {id: sales-currencies-detail-form, path: {en: "/odoo/m-res.currency/@xml:base.EUR", hu: "/odoo/m-res.currency/@xml:base.EUR", es: "/odoo/m-res.currency/@xml:base.USD", ro: "/odoo/m-res.currency/@xml:base.EUR"}, mark: "%rate_ids", crop: form}
+  - shot: {id: sales-currencies-main-detail-form, path: {en: "/odoo/m-res.currency/@xml:base.USD", hu: "/odoo/m-res.currency/@xml:base.HUF", es: "/odoo/m-res.currency/@xml:base.EUR", ro: "/odoo/m-res.currency/@xml:base.RON"}, mark: ".alert, %rate_ids", crop: form}
+  - shot: {id: sales-currencies-new-form, open: base.action_currency_form, do: [{click: .o_list_button_add}], crop: form}
+
+  # --- Pricelists ----------------------------------------------------------------------------------
+  - record:
+      key: pl_foreign
+      model: product.pricelist
+      values:
+        name: {en: Europe, hu: Export, es: Exportación, ro: Export}
+        currency_id: *foreign
+        item_ids: [{applied_on: 1_product, product_tmpl_id: "@desk_template", compute_price: fixed, fixed_price: 385}]
+  - record:
+      key: pl_wholesale
+      model: product.pricelist
+      values:
+        name: {en: Wholesale, hu: Nagykereskedelmi, es: Mayorista, ro: Angro}
+        item_ids:
+          - {applied_on: 1_product, product_tmpl_id: "@chair_template", compute_price: percentage, percent_price: 20}
+  - record:
+      key: item_markup
+      model: product.pricelist.item
+      values: {pricelist_id: "@pl_wholesale", applied_on: 1_product, product_tmpl_id: "@desk_template", compute_price: formula, base: standard_price, price_markup: 30, price_min_margin: {amount: {USD: 5, HUF: 2000, EUR: 5, RON: 25}}}
+  - record:
+      key: item_round
+      model: product.pricelist.item
+      values: {pricelist_id: "@pl_wholesale", applied_on: 1_product, product_tmpl_id: "@shelf_template", compute_price: formula, base: list_price, price_discount: 20, price_round: {amount: {USD: 10, HUF: 1000, EUR: 10, RON: 10}}, price_surcharge: {amount: {USD: -0.01, HUF: -10, EUR: -0.01, RON: -0.01}}}
+  - shot: {id: sales-currencies-pricelist-rules, record: pl_foreign, open: &pricelists product.product_pricelist_action2, mark: ["%currency_id", "%item_ids tr.o_data_row"], crop: form}
+  - shot: {id: sales-pricing-setting, setting: "%group_product_pricelist", open: sale.action_sale_config_settings}
+  - shot: {id: sales-pricing-pricelists-list, open: *pricelists, mark: .o_list_button_add, crop: list}
+  - shot: {id: sales-pricing-pricelist-form, record: pl_wholesale, open: *pricelists, crop: form}
+  - shot:
+      id: sales-pricing-rule-discount
+      record: pl_wholesale
+      open: *pricelists
+      do: [{click: "%item_ids tr.o_data_row:nth-child(3) td"}, {wait: .modal-content}]
+      mark: [".modal %compute_price", ".modal div:has(> %percent_price)"]
+      crop: modal
+  - shot:
+      id: sales-pricing-rule-formula-markup
+      debug: true
+      record: pl_wholesale
+      open: *pricelists
+      do: [{click: "%item_ids tr.o_data_row:nth-child(2) td"}, {wait: .modal-content}]
+      mark: ".modal %price_min_margin, .modal %price_max_margin"
+      crop: modal
+  - shot:
+      id: sales-pricing-rule-formula-rounding
+      record: pl_wholesale
+      open: *pricelists
+      do: [{click: "%item_ids tr.o_data_row:nth-child(1) td"}, {wait: .modal-content}]
+      mark: [".modal %price_round", ".modal %price_surcharge"]
+      crop: modal
+  - write: {key: office_customer, values: {property_product_pricelist: "@pl_wholesale"}}
+  - shot: {id: sales-pricing-customer-form, record: office_customer, open: base.action_partner_form, crop: form}
+  - shot: {id: sales-pricing-customer-pricelist-field, record: office_customer, open: base.action_partner_form, tab: sales_purchases, mark: "%property_product_pricelist", crop: tab}
+  - order: {key: q_pricelist, partner: office_customer, at: -1, lines: [[chair, 6]]}
+  - shot: {id: sales-pricing-rule-discount-portal, record: q_pricelist, portal: true, mark: "#sales_order_table .text-danger", crop: ["#sales_order_table", "#total"]}
+
+  # --- Discounts on an order -----------------------------------------------------------------------
+  - order: {key: q_office, partner: school, at: 0, lines: [[desk, 2], [chair, 12], [lamp, 4]]}
+  - write: {key: q_office_chair, values: {discount: 10}}
+  - shot: {id: sales-discounts-order-line-column, record: q_office, mark: "%order_line th[data-name=discount], %order_line td[name=discount]", crop: "%order_line table"}
+  - write: {key: q_office_chair, values: {discount: 0}}
+  - shot: {id: sales-discounts-discount-button, record: q_office, mark: "button[name=action_open_discount_wizard]", crop: ["%order_line table", .oe_subtotal_footer, "button[name=action_open_discount_wizard]"]}
+  - record: {key: disc1, model: sale.order.discount, values: {sale_order_id: "@q_office", discount_type: so_discount, discount_percentage: 0.1}, then: [action_apply_discount]}
+  - shot: {id: sales-discounts-global-percentage, record: q_office, mark: "%order_line tr.o_data_row:nth-child(4)", crop: ["%order_line table", .oe_subtotal_footer]}
+  - order: {key: q_fixed, partner: library, at: 0, lines: [[desk, 2], [chair, 12], [lamp, 4]]}
+  - record: {key: disc2, model: sale.order.discount, values: {sale_order_id: "@q_fixed", discount_type: amount, discount_amount: {amount: {USD: 50, HUF: 20000, EUR: 50, RON: 200}}}, then: [action_apply_discount]}
+  - shot: {id: sales-discounts-fixed-amount, record: q_fixed, mark: "%order_line tr.o_data_row:nth-child(4)", crop: ["%order_line table", .oe_subtotal_footer]}
+
+  # --- Variants ------------------------------------------------------------------------------------
+  - shot: {id: sales-variants-setting, setting: "%group_product_variant", open: sale.action_sale_config_settings}
+  - shot: {id: sales-variants-attribute-form, open: product.attribute_action, do: [{click: .o_list_button_add}], crop: form}
+  - record: {key: cat_material, model: product.attribute.category, values: {name: {en: Materials and colors, hu: Anyag és szín, es: Materiales y colores, ro: Materiale și culori}}}
+  - record: {key: att_legs, model: product.attribute, values: {category_id: "@cat_material", name: {en: Legs, hu: Láb, es: Patas, ro: Picioare}, display_type: radio}}
+  - record: {key: legs_steel, model: product.attribute.value, values: {color: 1, attribute_id: "@att_legs", name: {en: Steel, hu: Acél, es: Acero, ro: Oțel}}}
+  - record: {key: legs_wood, model: product.attribute.value, values: {color: 2, attribute_id: "@att_legs", name: {en: Oak, hu: Tölgy, es: Roble, ro: Stejar}, default_extra_price: {amount: {USD: 20, HUF: 7000, EUR: 18, RON: 90}}}}
+  - record: {key: att_color, model: product.attribute, values: {category_id: "@cat_material", name: {en: Color, hu: Szín, es: Color, ro: Culoare}, display_type: color}}
+  - record: {key: color_white, model: product.attribute.value, values: {color: 3, attribute_id: "@att_color", name: {en: White, hu: Fehér, es: Blanco, ro: Alb}, html_color: "#f4f4f0"}}
+  - record: {key: color_black, model: product.attribute.value, values: {color: 4, attribute_id: "@att_color", name: {en: Black, hu: Fekete, es: Negro, ro: Negru}, html_color: "#22252b"}}
+  - record: {key: color_check, model: product.attribute.value, values: {color: 5, attribute_id: "@att_color", name: {en: Checked, hu: Kockás, es: A cuadros, ro: În carouri}, image: {image: pattern}}}
+  - record:
+      key: stool
+      model: product.template
+      values:
+        name: {en: Swivel stool, hu: Forgózsámoly, es: Taburete giratorio, ro: Taburet rotativ}
+        type: consu
+        image_1920: {image: stool}
+        list_price: {amount: {USD: 90, HUF: 32900, EUR: 82, RON: 410}}
+        is_published: true
+        attribute_line_ids:
+          - {attribute_id: "@att_legs", value_ids: ["@legs_steel", "@legs_wood"]}
+          - {attribute_id: "@att_color", value_ids: ["@color_white", "@color_black", "@color_check"]}
+  - shot: {id: sales-variants-attribute-category, record: cat_material, open: null, mark: "%name", crop: form}
+  - shot: {id: sales-variants-value-image, record: att_color, open: product.attribute_action, mark: "%value_ids tr.o_data_row:nth-child(3) td[name=image]", crop: tab}
+  - shot: {id: sales-variants-color-picker, record: att_color, open: product.attribute_action, mark: "first: %value_ids td[name=html_color]", crop: tab}
+  - shot: {id: sales-variants-product-attributes-tab, record: stool, open: &products sale.product_template_action, tab: variants, mark: "%attribute_line_ids tr.o_data_row", crop: tab}
+  - shot: {id: sales-variants-smart-button, record: stool, open: *products, mark: "button.oe_stat_button:has(%product_variant_count)", crop: buttons}
+  - shot:
+      id: sales-variants-configure-page
+      record: stool
+      open: *products
+      do: [{click: "a.nav-link[name=variants]"}, {click: "button[name=action_open_attribute_values]"}]
+      mark: "th[data-name=price_extra], td[name=price_extra]"
+      crop: list
+  - shot:
+      id: sales-variants-value-detail
+      record: stool
+      open: *products
+      do: [{click: "a.nav-link[name=variants]"}, {click: "button[name=action_open_attribute_values]"}, {click: "tr.o_data_row:nth-child(2) td[name=name]"}]
+      mark: "%price_extra"
+      crop: form
+  - shot:
+      id: sales-variants-list
+      record: stool
+      open: *products
+      do: [{click: "button.oe_stat_button:has(%product_variant_count)"}]
+      crop: list
+  - write: {key: pl_foreign, values: {active: false}}
+  # The same three sizes with every display type, on a product of its own.
+  - record: {key: ad1, model: product.attribute, values: {sequence: 31, name: {en: Radio, hu: Rádiógomb, es: Botón de opción, ro: Buton radio}, display_type: radio, create_variant: no_variant}}
+  - record: {key: ad2, model: product.attribute, values: {sequence: 32, name: {en: Pills, hu: Pirulák, es: Botones, ro: Pastile}, display_type: pills, create_variant: no_variant}}
+  - record: {key: ad3, model: product.attribute, values: {sequence: 33, name: {en: Select, hu: Legördülő, es: Selección, ro: Listă}, display_type: select, create_variant: no_variant}}
+  - record: {key: ad4, model: product.attribute, values: {sequence: 34, name: {en: Color, hu: Szín, es: Color, ro: Culoare}, display_type: color, create_variant: no_variant}}
+  - record: {key: ad5, model: product.attribute, values: {sequence: 35, name: {en: Multi-checkbox, hu: Több jelölőnégyzet, es: Casillas múltiples, ro: Căsuțe multiple}, display_type: multi, create_variant: no_variant}}
+  - values_for: {attributes: [ad1, ad2, ad3, ad5], names: [{en: Small, hu: Kicsi, es: Pequeño, ro: Mic}, {en: Medium, hu: Közepes, es: Mediano, ro: Mediu}, {en: Large, hu: Nagy, es: Grande, ro: Mare}]}
+  - values_for: {attributes: [ad4], colors: ["#f4f4f0", "#22252b", "#2f5f9e"], names: [{en: White, hu: Fehér, es: Blanco, ro: Alb}, {en: Black, hu: Fekete, es: Negro, ro: Negru}, {en: Blue, hu: Kék, es: Azul, ro: Albastru}]}
+  - record:
+      key: display_product
+      model: product.template
+      values:
+        name: {en: Storage box, hu: Tárolódoboz, es: Caja de almacenaje, ro: Cutie de depozitare}
+        image_1920: {image: drawer}
+        list_price: {amount: {USD: 30, HUF: 9900, EUR: 27, RON: 130}}
+        is_published: true
+        attribute_line_ids:
+          - {attribute_id: "@ad1", value_ids: ["@ad1_1", "@ad1_2", "@ad1_3"]}
+          - {attribute_id: "@ad2", value_ids: ["@ad2_1", "@ad2_2", "@ad2_3"]}
+          - {attribute_id: "@ad3", value_ids: ["@ad3_1", "@ad3_2", "@ad3_3"]}
+          - {attribute_id: "@ad4", value_ids: ["@ad4_1", "@ad4_2", "@ad4_3"]}
+          - {attribute_id: "@ad5", value_ids: ["@ad5_1", "@ad5_2", "@ad5_3"]}
+  - shot: {id: sales-variants-display-types, record: display_product, website: true, guest: true, crop: ".js_add_cart_variants"}
+  - shot: {id: sales-variants-pattern-on-shop, record: stool, website: true, guest: true, mark: "last: .css_attribute_color", crop: ["#product_detail_main"]}
+
+  # --- Pictures from the web -----------------------------------------------------------------------
+  - settings: {google_custom_search_key: EXAMPLE-API-KEY, google_pse_id: EXAMPLE-SEARCH-ENGINE-ID}
+  - shot:
+      id: sales-product-images-odoo-setting
+      setting: "%module_product_images"
+      mark: ["%google_custom_search_key", "%google_pse_id"]
+  # A reference number puts them at the top of the list; no picture yet, but a barcode.
+  - record: {key: img1, model: product.product, values: {default_code: FURN_201, barcode: "2000000002019", name: {en: Clothes hook, hu: Ruhaakasztó, es: Gancho para ropa, ro: Cârlig pentru haine}}}
+  - record: {key: img2, model: product.product, values: {default_code: FURN_202, barcode: "2000000002026", name: {en: Waste bin, hu: Szemetes, es: Papelera, ro: Coș de gunoi}}}
+  - record: {key: img3, model: product.product, values: {default_code: FURN_203, barcode: "2000000002033", name: {en: Wall clock, hu: Falióra, es: Reloj de pared, ro: Ceas de perete}}}
+  - shot:
+      id: sales-product-images-action-menu
+      open: product.product_normal_action_sell
+      do: &select3
+        - click: .o_switch_view.o_list
+        - click: "tr.o_data_row:nth-child(1) .o_list_record_selector"
+        - click: "tr.o_data_row:nth-child(2) .o_list_record_selector"
+        - click: "tr.o_data_row:nth-child(3) .o_list_record_selector"
+        - click: ".o_cp_action_menus .dropdown-toggle:has(.fa-cog)"
+      mark: ".o-dropdown--menu .o_menu_item:nth-last-child(2)"
+      pad: 0
+      crop: [.o_control_panel, .o_list_table, .o-dropdown--menu]
+  - shot:
+      id: sales-product-images-confirm-popup
+      open: product.product_normal_action_sell
+      do:
+        - click: .o_switch_view.o_list
+        - click: "tr.o_data_row:nth-child(1) .o_list_record_selector"
+        - click: "tr.o_data_row:nth-child(2) .o_list_record_selector"
+        - click: "tr.o_data_row:nth-child(3) .o_list_record_selector"
+        - click: ".o_cp_action_menus .dropdown-toggle:has(.fa-cog)"
+        - click: ".o-dropdown--menu .o_menu_item:nth-last-child(2)"
+        - wait: .modal-content
+      mark: ".modal button[name=action_fetch_image]"
+      crop: modal
+
+  # --- Import. Keep this last, it adds products -----------------------------------------------------
+  - shot:
+      id: sales-products-import-gear-menu
+      open: *products
+      do: [{click: ".o_cp_action_menus .dropdown-toggle:has(.fa-cog)"}]
+      mark: .o-dropdown--menu .o_import_menu
+  - shot: {id: sales-products-import-template-link, path: &import "/odoo/action-sale.product_template_action/import?active_model=product.template", ready: .o_import_action, mark: ".o_nocontent_help a.btn", pad: 0, crop: [.o_control_panel, .o_nocontent_help]}
+  - shot: {id: sales-products-import-upload-button, path: *import, ready: .o_import_action, mark: button.o_import_file, pad: 0, crop: [.o_control_panel, .o_nocontent_help]}
+  - shot:
+      id: sales-products-import-file-page
+      path: *import
+      ready: .o_import_action
+      do:
+        - upload:
+            - ".o_control_panel input[type=file]"
+            - xlsx: &good
+                - [{label: [product.template, name]}, {label: [product.template, default_code]}, {label: [product.template, list_price]}, {label: [product.template, standard_price]}, {label: [product.template, weight]}]
+                - [{en: Coat stand, hu: Állófogas, es: Perchero, ro: Cuier}, FURN_101, {amount: {USD: 75, HUF: 26900, EUR: 68, RON: 340}}, {amount: {USD: 41, HUF: 14800, EUR: 37, RON: 185}}, 6]
+                - [{en: Filing cabinet, hu: Irattartó szekrény, es: Archivador, ro: Fișet}, FURN_102, {amount: {USD: 260, HUF: 92900, EUR: 235, RON: 1175}}, {amount: {USD: 155, HUF: 55700, EUR: 141, RON: 705}}, 34]
+                - [{en: Footrest, hu: Lábtartó, es: Reposapiés, ro: Suport pentru picioare}, FURN_103, {amount: {USD: 35, HUF: 12900, EUR: 32, RON: 160}}, {amount: {USD: 18, HUF: 6400, EUR: 16, RON: 80}}, 3]
+                - [{en: Meeting table, hu: Tárgyalóasztal, es: Mesa de reuniones, ro: Masă de ședințe}, FURN_104, {amount: {USD: 690, HUF: 249900, EUR: 625, RON: 3125}}, {amount: {USD: 410, HUF: 149900, EUR: 375, RON: 1875}}, 62]
+                - [{en: Whiteboard, hu: Fehér tábla, es: Pizarra blanca, ro: Tablă albă}, FURN_105, {amount: {USD: 120, HUF: 42900, EUR: 108, RON: 540}}, {amount: {USD: 66, HUF: 23600, EUR: 59, RON: 297}}, 11]
+        - wait: .o_import_data_content table
+      pad: 0
+      crop: [.o_control_panel, .o_import_data_sidepanel, .o_import_data_content table]
+  - shot:
+      id: sales-products-import-field-mapping
+      path: *import
+      ready: .o_import_action
+      do:
+        - upload:
+            - ".o_control_panel input[type=file]"
+            - xlsx:
+                - [{label: [product.template, name]}, {label: [product.template, default_code]}, {en: Kilos, hu: Kilók, es: Kilos, ro: Kilograme}]
+                - [{en: Coat stand, hu: Állófogas, es: Perchero, ro: Cuier}, FURN_101, 6]
+        - wait: .o_import_data_content table
+        - click: ".o_import_data_content tbody tr:nth-child(3) .o_select_menu_toggler"
+      mark: .o_select_menu_menu
+      pad: 0
+      crop: [.o_control_panel, .o_import_data_sidepanel, .o_import_data_content table, .o_select_menu_menu]
+  - shot:
+      id: sales-products-import-valid-message
+      path: *import
+      ready: .o_import_action
+      do:
+        - upload: [".o_control_panel input[type=file]", {xlsx: *good}]
+        - wait: .o_import_data_content table
+        - click: ".o_control_panel .btn-primary + .btn-secondary"
+        - wait: .o_import_data_content .alert
+      mark: "first: .o_import_data_content .alert"
+      pad: 0
+      crop: [.o_control_panel, .o_import_data_sidepanel, .o_import_data_content table]
+  - shot:
+      id: sales-products-import-error-message
+      path: *import
+      ready: .o_import_action
+      do:
+        - upload:
+            - ".o_control_panel input[type=file]"
+            - xlsx:
+                - [{label: [product.template, name]}, {label: [product.template, default_code]}, {label: [product.template, categ_id]}]
+                - [{en: Coat stand, hu: Állófogas, es: Perchero, ro: Cuier}, FURN_101, {en: Hallway, hu: Előszoba, es: Recibidor, ro: Hol}]
+        - wait: .o_import_data_content table
+        - click: ".o_control_panel .btn-primary + .btn-secondary"
+        - wait: .o_import_data_content .alert
+      mark: "first: .o_import_data_content .alert"
+      pad: 0
+      crop: [.o_control_panel, .o_import_data_sidepanel, .o_import_data_content table]
+  - shot:
+      id: sales-products-import-success
+      path: *import
+      ready: .o_import_action
+      do:
+        - upload: [".o_control_panel input[type=file]", {xlsx: *good}]
+        - wait: .o_import_data_content table
+        - click: ".o_control_panel .btn-primary"
+        - wait: .o_notification
+      mark: .o_notification
+      full: true
+  - sheet:
+      id: sales-products-import-attributes-sheet
+      mark: [1, 4]
+      rows:
+        - [{label: [product.attribute, name]}, {label: [product.attribute, display_type]}, {label: [product.attribute, create_variant]}, {en: Values / Value, hu: Értékek / Érték, es: Valores / Valor, ro: Valori / Valoare}]
+        - [&c {en: Color, hu: Szín, es: Color, ro: Culoare}, *c, &i {en: Instantly, hu: Azonnal, es: Al instante, ro: Instant}, {en: White, hu: Fehér, es: Blanco, ro: Alb}]
+        - ["", "", "", {en: Black, hu: Fekete, es: Negro, ro: Negru}]
+        - ["", "", "", {en: Blue, hu: Kék, es: Azul, ro: Albastru}]
+  - sheet:
+      id: sales-products-import-variants-sheet
+      mark: [2, 3]
+      rows:
+        - [{label: [product.template, name]}, {en: Product Attributes / Attribute, hu: Termékjellemzők / Jellemző, es: Atributos del producto / Atributo, ro: Atribute produs / Atribut}, {en: Product Attributes / Values, hu: Termékjellemzők / Értékek, es: Atributos del producto / Valores, ro: Atribute produs / Valori}]
+        - [{en: Coat stand, hu: Állófogas, es: Perchero, ro: Cuier}, *c, {en: "White,Black", hu: "Fehér,Fekete", es: "Blanco,Negro", ro: "Alb,Negru"}]
+        - [{en: Footrest, hu: Lábtartó, es: Reposapiés, ro: Suport pentru picioare}, *c, {en: "Black,Blue", hu: "Fekete,Kék", es: "Negro,Azul", ro: "Negru,Albastru"}]

@@ -107,7 +107,7 @@ msgstr ":menuselection:`Actividades --> Todas las actividades`: todas las activi
 
 #: ../../content/applications/productivity/activities.rst:36
 msgid "Besides the standard fields, an activity carries a :guilabel:`Supervisor`, :guilabel:`Tags`, a :guilabel:`Priority`, a :guilabel:`Feedback` and, when it is cancelled, a :guilabel:`Cancel Reason`. Its status is shown as :guilabel:`Overdue`, :guilabel:`Today`, :guilabel:`Planned`, :guilabel:`Done`, or :guilabel:`Cancelled`."
-msgstr "Además de los campos estándar, una actividad tiene un :guilabel:`Supervisor`, :guilabel:`Etiquetas`, una :guilabel:`Prioridad`, unos :guilabel:`Comentarios` y, cuando se cancela, un :guilabel:`Motivo de cancelación`. Su estado se muestra como :guilabel:`Atrasada`, :guilabel:`Hoy`, :guilabel:`Planificado`, :guilabel:`Hecho` o :guilabel:`Cancelado`."
+msgstr "Además de los campos estándar, una actividad tiene un :guilabel:`Supervisor`, :guilabel:`Etiquetas`, una :guilabel:`Prioridad`, unos :guilabel:`Comentarios` y, cuando se cancela, un :guilabel:`Motivo de cancelación`. Su estado se muestra como :guilabel:`De retraso`, :guilabel:`Hoy`, :guilabel:`Planificado`, :guilabel:`Hecho` o :guilabel:`Cancelado`."
 
 #: ../../content/applications/productivity/activities.rst:49
 msgid "Multiple assignees"
@@ -3284,7 +3284,7 @@ msgstr "Requiere que la capacidad **Web access** esté habilitada para que se of
 
 #: ../../content/applications/productivity/ai/configuration.rst:180
 msgid ":guilabel:`Search Backend`"
-msgstr ":guilabel:`Backend de búsqueda`"
+msgstr ":guilabel:`Motor de búsqueda`"
 
 #: ../../content/applications/productivity/ai/configuration.rst:180
 msgid "``ai.web.provider`` used by ``web_search``. Empty = search off."
@@ -3802,7 +3802,7 @@ msgstr "IA en las acciones de servidor"
 
 #: ../../content/applications/productivity/ai/fields_and_automation.rst:65
 msgid "Two kinds of server action use AI. They need :doc:`developer mode <../../general/developer_mode>` to edit under :menuselection:`Settings --> Technical --> Server Actions`, and they can also be used as actions of an automation rule."
-msgstr "Dos tipos de acción de servidor usan IA. Para editarlas se necesita el :doc:`modo desarrollador <../../general/developer_mode>` en :menuselection:`Ajustes --> Técnico --> Acciones del servidor`, y también pueden usarse como acciones de una regla de automatización."
+msgstr "Dos tipos de acción de servidor usan IA. Para editarlas se necesita el :doc:`modo desarrollador <../../general/developer_mode>` en :menuselection:`Ajustes --> Técnico --> Acciones de servidor`, y también pueden usarse como acciones de una regla de automatización."
 
 #: ../../content/applications/productivity/ai/fields_and_automation.rst:70
 msgid ":guilabel:`Ask AI`: on an \"Update Record\" action, set the value type to :guilabel:`Ask AI` and describe in :guilabel:`AI instruction` what the model should put in the field (\"Describe what the AI should put in the field...\"). For each record the field is set from the model's answer, using the same engine and the same checks as AI fields. It works on saved records only."
@@ -3866,7 +3866,7 @@ msgstr "Asignar derechos de acceso"
 
 #: ../../content/applications/productivity/ai/getting_started.rst:32
 msgid "Open :menuselection:`Settings --> Users & Companies --> Users`."
-msgstr "Abra :menuselection:`Ajustes --> Usuarios y empresas --> Usuarios`."
+msgstr "Abra :menuselection:`Ajustes --> Usuarios y compañías --> Usuarios`."
 
 #: ../../content/applications/productivity/ai/getting_started.rst:33
 msgid "Every internal user is **AI: User** automatically (and users with the **Settings** right are **AI: Administrator**), so nothing is needed for them. Portal and public users never have the group. What the assistant may do for each person is limited by the capabilities and the access rules."
@@ -4342,7 +4342,7 @@ msgstr "Cree el agente en :menuselection:`IA --> Configuración --> Comportamien
 
 #: ../../content/applications/productivity/ai/livechat.rst:19
 msgid "Open your channel in :menuselection:`Live Chat --> Channels` and go to the tab :guilabel:`AI Agent`."
-msgstr "Abra su canal en :menuselection:`Chat en vivo --> Canales` y vaya a la pestaña :guilabel:`Agente de IA`."
+msgstr "Abra su canal en :menuselection:`Chat en directo --> Canales` y vaya a la pestaña :guilabel:`Agente de IA`."
 
 #: ../../content/applications/productivity/ai/livechat.rst:21
 msgid "Choose the :guilabel:`AI agent mode`: :guilabel:`AI first, hand over to a human` (every new chat starts with the agent) or :guilabel:`AI only when no operator is available` (the agent answers only when nobody is online; the chat button is shown even with no operator). :guilabel:`No AI` keeps the standard behaviour."
@@ -4982,7 +4982,7 @@ msgstr ":menuselection:`IA --> Supervisión --> Cola de lotes` (administradores 
 
 #: ../../content/applications/productivity/ai/monitoring.rst:50
 msgid "Some AI work does not need an immediate answer, and a provider that processes batches (eYssen AI Gate, OpenAI) does it at a lower price, with the answer arriving within 24 hours. Each request waiting for such an answer is a line of the queue: who asked for it, the record and field concerned, the model, the state (:guilabel:`Queued`, :guilabel:`Submitted`, :guilabel:`Done`, :guilabel:`Failed` or :guilabel:`Cancelled`) and the cost. A scheduled action sends the queued requests and collects the answers every few minutes, and the person who asked is notified when the values are in. The filters :guilabel:`Waiting`, :guilabel:`Failed`, :guilabel:`Done` and :guilabel:`My requests` narrow the list; on a failed line, :guilabel:`Retry` sends it again, and :guilabel:`Cancel` withdraws a request that is still waiting. The :guilabel:`Answer` and :guilabel:`Request` tabs show the answer received and the request sent."
-msgstr "Parte del trabajo de IA no necesita una respuesta inmediata, y un proveedor que procesa lotes (eYssen AI Gate, OpenAI) lo hace a menor precio, con la respuesta en un plazo de 24 horas. Cada solicitud que espera esa respuesta es una línea de la cola: quién la pidió, el registro y el campo afectados, el modelo, el estado (:guilabel:`En cola`, :guilabel:`Enviado`, :guilabel:`Hecho`, :guilabel:`Fallido` o :guilabel:`Cancelado`) y el coste. Una acción planificada envía las solicitudes en cola y recoge las respuestas cada pocos minutos, y se avisa a quien las pidió cuando los valores llegan. Los filtros :guilabel:`Esperando`, :guilabel:`Fallido`, :guilabel:`Hecho` y :guilabel:`Mis solicitudes` acotan la lista; en una línea fallida, :guilabel:`Reintentar` la envía de nuevo y :guilabel:`Cancelar` retira una solicitud que sigue esperando. Las pestañas :guilabel:`Respuesta` y :guilabel:`Solicitar` muestran la respuesta recibida y la solicitud enviada."
+msgstr "Parte del trabajo de IA no necesita una respuesta inmediata, y un proveedor que procesa lotes (eYssen AI Gate, OpenAI) lo hace a menor precio, con la respuesta en un plazo de 24 horas. Cada solicitud que espera esa respuesta es una línea de la cola: quién la pidió, el registro y el campo afectados, el modelo, el estado (:guilabel:`En cola`, :guilabel:`Enviado`, :guilabel:`Hecho`, :guilabel:`Fallido` o :guilabel:`Cancelado`) y el coste. Una acción planificada envía las solicitudes en cola y recoge las respuestas cada pocos minutos, y se avisa a quien las pidió cuando los valores llegan. Los filtros :guilabel:`En espera`, :guilabel:`Fallido`, :guilabel:`Hecho` y :guilabel:`Mis solicitudes` acotan la lista; en una línea fallida, :guilabel:`Reintentar` la envía de nuevo y :guilabel:`Cancelar` retira una solicitud que sigue esperando. Las pestañas :guilabel:`Respuesta` y :guilabel:`Solicitar` muestran la respuesta recibida y la solicitud enviada."
 
 #: ../../content/applications/productivity/ai/monitoring.rst:63
 msgid "The first feature to use the queue is :guilabel:`Fill AI fields later (cheaper)` (see :doc:`fields_and_automation`)."
@@ -5286,7 +5286,7 @@ msgstr "Su mensaje se guarda antes de que el modelo empiece a trabajar, y la res
 
 #: ../../content/applications/productivity/ai/panel.rst:105
 msgid "The panel does not poll the server. Conversations, answers, pending changes and change proposals are pushed to every open tab, so a message written by another tab or by an agent appears at once. If the pushes stop arriving, the panel says that live updates are unavailable and offers a :guilabel:`Refresh` button. Under every answer, the panel shows which provider and model produced it."
-msgstr "El panel no consulta al servidor de forma periódica. Las conversaciones, respuestas, cambios pendientes y propuestas de cambio se envían a todas las pestañas abiertas, de modo que un mensaje escrito por otra pestaña o por un agente aparece al instante. Si dejan de llegar los avisos, el panel indica que las actualizaciones en directo no están disponibles y ofrece un botón :guilabel:`Actualización`. Bajo cada respuesta, el panel muestra qué proveedor y modelo la produjo."
+msgstr "El panel no consulta al servidor de forma periódica. Las conversaciones, respuestas, cambios pendientes y propuestas de cambio se envían a todas las pestañas abiertas, de modo que un mensaje escrito por otra pestaña o por un agente aparece al instante. Si dejan de llegar los avisos, el panel indica que las actualizaciones en directo no están disponibles y ofrece un botón :guilabel:`Actualizar`. Bajo cada respuesta, el panel muestra qué proveedor y modelo la produjo."
 
 #: ../../content/applications/productivity/ai/panel.rst:111
 msgid "When a conversation reaches the maximum number of steps of a turn, the assistant makes one last call in which it says what it has completed and what is left, rather than stopping with an error. A very long conversation is summarised (see :guilabel:`Compact conversations longer than (characters)` in :doc:`configuration`), and the newest turns stay in full."
@@ -9256,7 +9256,7 @@ msgstr "En la pestaña :guilabel:`Restricciones`, :guilabel:`Dominios permitidos
 
 #: ../../content/applications/productivity/appointments.rst:144
 msgid "Click :guilabel:`Generate share link` to obtain a :guilabel:`Share URL` that can be sent to customers. :guilabel:`Regenerate` invalidates the previous link."
-msgstr "Haga clic en :guilabel:`Generar enlace para compartir` para obtener una :guilabel:`URL para compartir` que se puede enviar a los clientes. :guilabel:`Regenerar` invalida el enlace anterior."
+msgstr "Haga clic en :guilabel:`Generar enlace para compartir` para obtener :guilabel:`Compartir URL` que se puede enviar a los clientes. :guilabel:`Regenerar` invalida el enlace anterior."
 
 #: ../../content/applications/productivity/appointments.rst:148
 msgid "Pricing and payment"
@@ -9818,7 +9818,7 @@ msgstr "Para poner un evento en el calendario, abra la :menuselection:`aplicaci�
 
 #: ../../content/applications/productivity/calendar.rst:79
 msgid "The target date auto-populates in the :guilabel:`Start` field. This can be changed by clicking into the date section, and selecting a date from the calendar. For multi-day events, select the end date in the second field, then click :guilabel:`Apply`."
-msgstr "La fecha estará en el campo :guilabel:`Inicio` de forma automática. Puede cambiar esto si hace clic en la sección de la fecha y seleccionar una fecha del calendario. Para eventos de múltiples días, seleccione una fecha final en el segundo campo y después haga clic en :guilabel:`Aplicar`."
+msgstr "La fecha estará en el campo :guilabel:`Iniciar` de forma automática. Puede cambiar esto si hace clic en la sección de la fecha y seleccionar una fecha del calendario. Para eventos de múltiples días, seleccione una fecha final en el segundo campo y después haga clic en :guilabel:`Aplicar`."
 
 #: ../../content/applications/productivity/calendar.rst:83
 msgid "Tick the :guilabel:`All Day` checkbox if there is no specific start or end time."
@@ -9854,7 +9854,7 @@ msgstr "Haga clic en :guilabel:`Más opciones` para ir al formulario de la reuni
 
 #: ../../content/applications/productivity/calendar.rst:116
 msgid ":guilabel:`Duration`: Define the length of the meeting in :guilabel:`hours`, or toggle the :guilabel:`All Day` switch."
-msgstr ":guilabel:`Duración`: Defina la duración de la reunión en :guilabel:`Horas` o presione el botón :guilabel:`Todo el día`."
+msgstr ":guilabel:`Duración`: Defina la duración de la reunión en :guilabel:`horas` o presione el botón :guilabel:`Todo el día`."
 
 #: ../../content/applications/productivity/calendar.rst:118
 msgid ":guilabel:`Recurrent`: Tick the checkbox to create a recurring meeting. Once selected, this opens new fields:"
@@ -10082,7 +10082,7 @@ msgstr "Una vez que tenga el *ID del cliente* y el *secreto del cliente*, abra l
 
 #: ../../content/applications/productivity/calendar/google.rst:128
 msgid "Next, copy and paste the *Client ID* and the *Client Secret* from the Google Calendar API credentials page into their respective fields below the :guilabel:`Google Calendar` checkbox. Then, click :guilabel:`Save`."
-msgstr "Ahora, copie y pegue el *ID del cliente* y el *Secreto del cliente* desde la página de las credenciales del API del calendario de Google en los campos que aparecerán debajo dela opción :guilabel:`Google Calendar`. Después haga clic en :guilabel:`guardar`."
+msgstr "Ahora, copie y pegue el *ID del cliente* y el *Secreto del cliente* desde la página de las credenciales del API del calendario de Google en los campos que aparecerán debajo dela opción :guilabel:`Google Calendar`. Después haga clic en :guilabel:`Guardar`."
 
 #: ../../content/applications/productivity/calendar/google.rst:133
 msgid "Tick the :guilabel:`Pause Synchronization` checkbox to temporarily pause events from being updated. This allows for testing and troubleshooting without removing credentials or uninstalling the synchronization. To resume the sync, clear the checkbox and save."
@@ -10147,7 +10147,7 @@ msgstr "Es posible que en algunas ocasiones la cuenta de *Google Calendar* no se
 
 #: ../../content/applications/productivity/calendar/google.rst:182
 msgid "In these cases, the account needs troubleshooting. A reset can be performed using the :guilabel:`Reset Account` button, which can be accessed by navigating to :menuselection:`Settings app --> Manage Users`. Then, select the user to modify the calendar, and click the :guilabel:`Calendar` tab."
-msgstr "En estos casos es necesario solucionar los problemas de la cuenta y es posible restablecerla con el botón :guilabel:`Restablecer cuenta`. Vaya a :menuselection:`Ajustes --> Administrar usuarios`, seleccione el usuario del que se debe modificar el calendario y haga clic en la pestaña :guilabel:`Calendario`."
+msgstr "En estos casos es necesario solucionar los problemas de la cuenta y es posible restablecerla con el botón :guilabel:`Restablecer cuenta`. Vaya a :menuselection:`Ajustes --> Gestionar usuarios`, seleccione el usuario del que se debe modificar el calendario y haga clic en la pestaña :guilabel:`Calendario`."
 
 #: ../../content/applications/productivity/calendar/google.rst:194
 #: ../../content/applications/productivity/calendar/outlook.rst:235
@@ -10171,7 +10171,7 @@ msgstr ":guilabel:`Eventos existentes del usuario`:"
 #: ../../content/applications/productivity/calendar/google.rst:209
 #: ../../content/applications/productivity/calendar/outlook.rst:251
 msgid ":guilabel:`Leave them untouched`: no changes to the events."
-msgstr ":guilabel:`Dejarlos intactos`: no ocurren cambios en los eventos."
+msgstr ":guilabel:`Déjelos intactos`: no ocurren cambios en los eventos."
 
 #: ../../content/applications/productivity/calendar/google.rst:210
 msgid ":guilabel:`Delete from the current Google Calendar account`: delete the events from *Google Calendar*."
@@ -10193,7 +10193,7 @@ msgstr ":guilabel:`Siguiente sincronización`:"
 
 #: ../../content/applications/productivity/calendar/google.rst:217
 msgid ":guilabel:`Synchronize only new events`: sync new events on *Google Calendar* and/or Odoo calendar."
-msgstr ":guilabel:`Sincronizar solo los eventos nuevos`: sincroniza los nuevos eventos en *Google Calendar* y el calendario de Odoo."
+msgstr ":guilabel:`Sincronizar únicamente los eventos nuevos`: sincroniza los nuevos eventos en *Google Calendar* y el calendario de Odoo."
 
 #: ../../content/applications/productivity/calendar/google.rst:219
 msgid ":guilabel:`Synchronize all existing events`: sync all events on *Google Calendar* and/or Odoo calendar."
@@ -10218,7 +10218,7 @@ msgstr "Estado de publicación de producción y de prueba"
 
 #: ../../content/applications/productivity/calendar/google.rst:235
 msgid "Choosing :guilabel:`Production` as the :guilabel:`Publishing Status` (instead of :guilabel:`Testing`) displays the following warning message:"
-msgstr "Si elige :guilabel:`producción` como :guilabel:`estado de publicación` (en lugar de :guilabel:`prueba`) aparecerá el siguiente mensaje de advertencia:"
+msgstr "Si elige :guilabel:`Producción` como :guilabel:`estado de publicación` (en lugar de :guilabel:`Prueba`) aparecerá el siguiente mensaje de advertencia:"
 
 #: ../../content/applications/productivity/calendar/google.rst:238
 msgid "`OAuth is limited to 100 sensitive scope logins until the OAuth consent screen is verified. This may require a verification process that can take several days.`"
@@ -10342,7 +10342,7 @@ msgstr "Asegúrese de que la :abbr:`URL (Localizador de recursos uniforme)` de l
 
 #: ../../content/applications/productivity/calendar/outlook.rst:62
 msgid "Access the `web.base.url` by activating :ref:`developer mode <developer-mode>`, and navigating to :menuselection:`Settings app --> Technical header menu --> Parameters section --> System Parameters`. Then, select it from the :guilabel:`Key` list on the :guilabel:`System Parameters` page."
-msgstr "Active el :ref:`modo de desarrollador <developer-mode>` para acceder a `web.base.url` y vaya a :menuselection:`Ajustes --> menú de encabezado Técnico --> sección Parámetros --> Parámetros del sistema`. Después, selecciónelo en la lista :guilabel:`Clave`  de la página de :guilabel:`parámetros del sistema`."
+msgstr "Active el :ref:`modo de desarrollador <developer-mode>` para acceder a `web.base.url` y vaya a :menuselection:`Ajustes --> menú de encabezado Técnico --> sección Parámetros --> Parámetros del sistema`. Después, selecciónelo en la lista :guilabel:`Clave`  de la página de :guilabel:`Parámetros del sistema`."
 
 #: ../../content/applications/productivity/calendar/outlook.rst:None
 msgid "The \"Supported account type\" and \"Redirect URI\" settings in the Microsoft Entra ID portal."
@@ -10398,7 +10398,7 @@ msgstr "Restablecer la sincronización puede ser complicado, así que le recomen
 
 #: ../../content/applications/productivity/calendar/outlook.rst:112
 msgid "Copy the :guilabel:`Value` for use in the next section."
-msgstr "Copie el :guilabel:`valor`, deberá usarlo en la siguiente sección."
+msgstr "Copie el :guilabel:`Valor`, deberá usarlo en la siguiente sección."
 
 #: ../../content/applications/productivity/calendar/outlook.rst:115
 msgid "Client secret values cannot be viewed, except immediately after creation. Be sure to save the secret when created *before* leaving the page."
@@ -10422,7 +10422,7 @@ msgstr "El \"Client ID\" en el portal de Microsoft Azure."
 
 #: ../../content/applications/productivity/calendar/outlook.rst:143
 msgid "Copy the previously-acquired :guilabel:`Value` (Client Secret Value), and paste it into the :guilabel:`Client Secret` field in Odoo."
-msgstr "Copie el :guilabel:`valor` anterior (el valor del secreto de cliente)  y péguelo en el campo :guilabel:`Secreto de cliente` en Odoo."
+msgstr "Copie el :guilabel:`Valor` anterior (el valor del secreto de cliente)  y péguelo en el campo :guilabel:`Secreto de cliente` en Odoo."
 
 #: ../../content/applications/productivity/calendar/outlook.rst:None
 msgid "The \"Client Secret\" token to be copied from Microsoft to Odoo."
@@ -10430,7 +10430,7 @@ msgstr "El \"secreto de cliente\" que debe copiar de Microsoft a Odoo."
 
 #: ../../content/applications/productivity/calendar/outlook.rst:150
 msgid "Finally, on the Odoo :menuselection:`Settings --> General Settings` page, click :guilabel:`Save`."
-msgstr "En Odoo vaya a :menuselection:`Ajustes --> Ajustes generales` y haga clic en :guilabel:`Guardar`."
+msgstr "En Odoo vaya a :menuselection:`Ajustes --> Opciones generales` y haga clic en :guilabel:`Guardar`."
 
 #: ../../content/applications/productivity/calendar/outlook.rst:155
 msgid "Sync with Outlook"
@@ -10514,7 +10514,7 @@ msgstr "Es posible que en algunas ocasiones la cuenta del *calendario de Microso
 
 #: ../../content/applications/productivity/calendar/outlook.rst:223
 msgid "In these cases, the account needs troubleshooting. A reset can be performed using the :guilabel:`Reset Account` button, which can be accessed by navigating to :menuselection:`Settings app --> Manage Users`. Then, select the user to modify the calendar, and click on the :guilabel:`Calendar` tab."
-msgstr "En estos casos es necesario solucionar los problemas de la cuenta y es posible restablecerla con el botón :guilabel:`Restablecer cuenta`. Vaya a :menuselection:`Ajustes --> Administrar usuarios`, seleccione el usuario del que se debe modificar el calendario y haga clic en la pestaña :guilabel:`Calendario`."
+msgstr "En estos casos es necesario solucionar los problemas de la cuenta y es posible restablecerla con el botón :guilabel:`Restablecer cuenta`. Vaya a :menuselection:`Ajustes --> Gestionar usuarios`, seleccione el usuario del que se debe modificar el calendario y haga clic en la pestaña :guilabel:`Calendario`."
 
 #: ../../content/applications/productivity/calendar/outlook.rst:240
 msgid "The following reset options are available for troubleshooting *Microsoft Outlook Calendar* sync with Odoo:"
@@ -10530,7 +10530,7 @@ msgstr ":guilabel:`Eliminar de ambos`: elimina los eventos del *calendario de Mi
 
 #: ../../content/applications/productivity/calendar/outlook.rst:260
 msgid ":guilabel:`Synchronize only new events`: sync new events on *Microsoft Outlook Calendar* and/or Odoo calendar."
-msgstr ":guilabel:`Sincronizar solo los eventos nuevos`: sincroniza los nuevos eventos en el *calendario de Microsoft Outlook* y el calendario de Odoo."
+msgstr ":guilabel:`Sincronizar únicamente los eventos nuevos`: sincroniza los nuevos eventos en el *calendario de Microsoft Outlook* y el calendario de Odoo."
 
 #: ../../content/applications/productivity/calendar/outlook.rst:262
 msgid ":guilabel:`Synchronize all existing events`: sync all events on *Microsoft Outlook Calendar* and/or Odoo calendar."
@@ -10802,7 +10802,7 @@ msgstr ":guilabel:`Mostrar también en`: opcionalmente, el menú de otra aplicac
 
 #: ../../content/applications/productivity/dashboards/custom_dashboards.rst:44
 msgid ":guilabel:`Auto Refresh`: how often the dashboard reloads its data — :guilabel:`Off`, :guilabel:`15 seconds`, :guilabel:`30 seconds`, :guilabel:`1 minute`, or :guilabel:`5 minutes`."
-msgstr ":guilabel:`Actualización automática`: con qué frecuencia el tablero recarga sus datos: :guilabel:`Apagado`, :guilabel:`15 segundos`, :guilabel:`30 segundos`, :guilabel:`1 minuto` o :guilabel:`5 minutos`."
+msgstr ":guilabel:`Actualización automática`: con qué frecuencia el tablero recarga sus datos: :guilabel:`Desactivado`, :guilabel:`15 segundos`, :guilabel:`30 segundos`, :guilabel:`1 minuto` o :guilabel:`5 minutos`."
 
 #: ../../content/applications/productivity/dashboards/custom_dashboards.rst:46
 msgid ":guilabel:`Allowed Groups` and :guilabel:`Allowed Users`: who may open the dashboard. If both are empty, every user with :guilabel:`Dashboard / User` rights sees it."
@@ -10871,7 +10871,7 @@ msgstr "Configure el :guilabel:`Tipo de gráfico` como :guilabel:`Barra`, :guila
 
 #: ../../content/applications/productivity/dashboards/custom_dashboards.rst:117
 msgid "Depending on the chart type, further options appear: :guilabel:`Orientation` and :guilabel:`Stacking` for bars, :guilabel:`Smooth`, :guilabel:`Show Dots` and :guilabel:`Step` for lines, :guilabel:`Doughnut Style`, :guilabel:`Top N (0=all)`, :guilabel:`Group Others` and :guilabel:`Label Format` for pies, or :guilabel:`Min` and :guilabel:`Max` for gauges. :guilabel:`Show Legend` and :guilabel:`Show Labels` control the chart decorations, and :guilabel:`Theme` switches between the :guilabel:`Default`, :guilabel:`Dark`, and :guilabel:`Vintage` color themes."
-msgstr "Según el tipo de gráfico, aparecen más opciones: :guilabel:`Orientación` y :guilabel:`Apilado` para las barras; :guilabel:`Suave`, :guilabel:`Mostrar puntos` y :guilabel:`Escalonado` para las líneas; :guilabel:`Estilo de anillo`, :guilabel:`Top N (0=todos)`, :guilabel:`Agrupar otros` y :guilabel:`Formato de etiqueta` para los circulares; o :guilabel:`Mínimo` y :guilabel:`Max` para los indicadores. :guilabel:`Mostrar leyenda` y :guilabel:`Mostrar etiquetas` controlan los elementos decorativos del gráfico, y :guilabel:`Tema` alterna entre los temas de color :guilabel:`Por defecto`, :guilabel:`Oscuro` y :guilabel:`Añada`."
+msgstr "Según el tipo de gráfico, aparecen más opciones: :guilabel:`Orientación` y :guilabel:`Apilado` para las barras; :guilabel:`Suave`, :guilabel:`Mostrar puntos` y :guilabel:`Paso` para las líneas; :guilabel:`Estilo de anillo`, :guilabel:`Top N (0=todos)`, :guilabel:`Agrupar otros` y :guilabel:`Formato de etiqueta` para los circulares; o :guilabel:`Mínimo` y :guilabel:`Max` para los indicadores. :guilabel:`Mostrar leyenda` y :guilabel:`Mostrar etiquetas` controlan los elementos decorativos del gráfico, y :guilabel:`Tema` alterna entre los temas de color :guilabel:`Por defecto`, :guilabel:`Oscuro` y :guilabel:`Añada`."
 
 #: ../../content/applications/productivity/dashboards/custom_dashboards.rst:126
 msgid "Hierarchical chart types (treemap, sunburst, dual sunburst, sankey, hierarchical stacked bar, bubble) display two levels of data and therefore require a :guilabel:`Sub / Secondary Group By` field."
@@ -10963,7 +10963,7 @@ msgstr "Con la vista correspondiente abierta en su base de datos, haga clic en e
 
 #: ../../content/applications/productivity/dashboards/my_dashboard.rst:31
 msgid "Under :guilabel:`Add to my Dashboard`, rename the view if desired, then click :guilabel:`Add`."
-msgstr "En :guilabel:`Agregar a mi tablero`, cambie el nombre de la vista si lo desea y después haga clic en :guilabel:`Agregar`."
+msgstr "En :guilabel:`Agregar a mi tablero`, cambie el nombre de la vista si lo desea y después haga clic en :guilabel:`Añadir`."
 
 #: ../../content/applications/productivity/dashboards/my_dashboard.rst:41
 msgid "Refresh the page."
@@ -11035,11 +11035,11 @@ msgstr "El tablero :guilabel:`Reciclar registros` muestra los registros detectad
 
 #: ../../content/applications/productivity/data_cleaning.rst:20
 msgid "The :guilabel:`RECYCLE RULES` sidebar lists each of the active recycle rules. By default, the :guilabel:`All` option is selected, and the records are displayed with the following columns:"
-msgstr "La barra lateral :guilabel:`REGLAS DE RECICLAJE` muestra cada una de las reglas de reciclaje activas. De forma predeterminada, está seleccionada la opción :guilabel:`Todo`, y los registros se muestran con las siguientes columnas:"
+msgstr "La barra lateral :guilabel:`REGLAS DE RECICLAJE` muestra cada una de las reglas de reciclaje activas. De forma predeterminada, está seleccionada la opción :guilabel:`Todos`, y los registros se muestran con las siguientes columnas:"
 
 #: ../../content/applications/productivity/data_cleaning.rst:23
 msgid ":guilabel:`Record ID`: the ID of the original record;"
-msgstr ":guilabel:`ID del registro`: el ID del registro original;"
+msgstr ":guilabel:`ID de registro`: el ID del registro original;"
 
 #: ../../content/applications/productivity/data_cleaning.rst:24
 msgid ":guilabel:`Record Name`: the name or title of the original record."
@@ -11083,7 +11083,7 @@ msgstr "En el formulario de la regla, primero elija un :guilabel:`Modelo` al que
 
 #: ../../content/applications/productivity/data_cleaning.rst:63
 msgid "Optionally, configure a :guilabel:`Filter` to specify the records eligible for this rule. The number of eligible records is shown in the :icon:`oi-arrow-right` :guilabel:`# record(s)` link."
-msgstr "También puede configurar un :guilabel:`filtro` para especificar los registros elegibles para esta regla. El número de registros correspondientes aparece en el enlace :icon:`oi-arrow-right` :guilabel:`# de registros`."
+msgstr "También puede configurar un :guilabel:`Filtro` para especificar los registros elegibles para esta regla. El número de registros correspondientes aparece en el enlace :icon:`oi-arrow-right` :guilabel:`# de registros`."
 
 #: ../../content/applications/productivity/data_cleaning.rst:66
 msgid "Next, configure the field and time range the rule uses to detect the records to recycle:"
@@ -11099,15 +11099,15 @@ msgstr ":guilabel:`Delta`: escriba la duración, que debe ser un número entero 
 
 #: ../../content/applications/productivity/data_cleaning.rst:70
 msgid ":guilabel:`Delta Unit`: select the unit of time (:guilabel:`Days`, :guilabel:`Weeks`, :guilabel:`Months`, or :guilabel:`Years`)."
-msgstr ":guilabel:`Unidad delta`: Seleccione la unidad de tiempo (:guilabel:`días`, :guilabel:`semanas`, :guilabel:`meses` o :guilabel:`años`)."
+msgstr ":guilabel:`Unidad delta`: Seleccione la unidad de tiempo (:guilabel:`Días`, :guilabel:`Semanas`, :guilabel:`Meses` o :guilabel:`Años`)."
 
 #: ../../content/applications/productivity/data_cleaning.rst:73
 msgid "Then, select a :guilabel:`Recycle Mode`:"
-msgstr "Después, seleccione un :guilabel:`modo de reciclado`:"
+msgstr "Después, seleccione un :guilabel:`Modo de reciclar`:"
 
 #: ../../content/applications/productivity/data_cleaning.rst:75
 msgid ":guilabel:`Manual`: each detected record must be validated manually on the :ref:`Recycle Records dashboard <data_cleaning/recycle>`. This mode enables the :guilabel:`Notify Users` field, where the administrators to inform can be selected, together with the notification frequency (:guilabel:`Notify` every *n* :guilabel:`Days`, :guilabel:`Weeks`, or :guilabel:`Months`)."
-msgstr ":guilabel:`Manual`: cada registro detectado se debe validar manualmente en el :ref:`tablero Reciclar registros <data_cleaning/recycle>`. Este modo habilita el campo :guilabel:`Notificar a los usuarios`, donde se pueden seleccionar los administradores a informar, junto con la frecuencia de notificación (:guilabel:`Notificar` cada *n* :guilabel:`Días`, :guilabel:`Semanas` o :guilabel:`Meses`)."
+msgstr ":guilabel:`Manual`: cada registro detectado se debe validar manualmente en el :ref:`tablero Reciclar registros <data_cleaning/recycle>`. Este modo habilita el campo :guilabel:`Notificar usuarios`, donde se pueden seleccionar los administradores a informar, junto con la frecuencia de notificación (:guilabel:`Notificar` cada *n* :guilabel:`Días`, :guilabel:`Semanas` o :guilabel:`Meses`)."
 
 #: ../../content/applications/productivity/data_cleaning.rst:79
 msgid ":guilabel:`Automatic`: the detected records are recycled automatically, without notifying users."
@@ -11159,7 +11159,7 @@ msgstr ":guilabel:`Unidad delta`: :guilabel:`Años`"
 
 #: ../../content/applications/productivity/data_cleaning.rst:105
 msgid ":guilabel:`Recycle Mode`: :guilabel:`Automatic`"
-msgstr ":guilabel:`Modo de reciclado`: :guilabel:`Automático`"
+msgstr ":guilabel:`Modo de reciclar`: :guilabel:`Automático`"
 
 #: ../../content/applications/productivity/data_cleaning.rst:106
 msgid ":guilabel:`Recycle Action`: :guilabel:`Delete`"
@@ -11212,7 +11212,7 @@ msgstr "Al abrir la aplicación :menuselection:`Conversaciones`, aparece el tabl
 
 #: ../../content/applications/productivity/discuss.rst:23
 msgid "On the :guilabel:`Discuss` dashboard, unread messages are visible in the :icon:`fa-inbox` :guilabel:`Inbox`. :icon:`fa-star-o` :guilabel:`Starred` is where starred messages are stored. :icon:`fa-history` :guilabel:`History` shows chatter updates for records in the Odoo database the user has been assigned to, or tagged on."
-msgstr "En el tablero de :guilabel:`Conversaciones`, los mensajes no leídos se pueden ver en :icon:`fa-inbox` :guilabel:`Bandeja de entrada`. En :icon:`fa-star-o` :guilabel:`Destacados` se almacenan los mensajes destacados. :icon:`fa-history` :guilabel:`Historial` muestra las actualizaciones del chatter de los registros de la base de datos de Odoo a los que el usuario está asignado o en los que se le etiquetó."
+msgstr "En el tablero de :guilabel:`Conversaciones`, los mensajes no leídos se pueden ver en :icon:`fa-inbox` :guilabel:`Bandeja de entrada`. En :icon:`fa-star-o` :guilabel:`Destacado` se almacenan los mensajes destacados. :icon:`fa-history` :guilabel:`Historial` muestra las actualizaciones del chatter de los registros de la base de datos de Odoo a los que el usuario está asignado o en los que se le etiquetó."
 
 #: ../../content/applications/productivity/discuss.rst:29
 msgid "Direct messages"
@@ -11244,7 +11244,7 @@ msgstr ":icon:`fa-reply` :guilabel:`(Responder)`: responde al mensaje directo en
 
 #: ../../content/applications/productivity/discuss.rst:48
 msgid ":icon:`fa-star-o` :guilabel:`(Mark as Todo)`: add the message to the :guilabel:`Starred` tab."
-msgstr ":icon:`fa-star-o` :guilabel:`(Marcar como pendiente)`: agrega el mensaje a la pestaña :guilabel:`Destacados`."
+msgstr ":icon:`fa-star-o` :guilabel:`(Marcar como pendiente)`: agrega el mensaje a la pestaña :guilabel:`Destacado`."
 
 #: ../../content/applications/productivity/discuss.rst:49
 msgid ":icon:`fa-ellipsis-h` :guilabel:`(Expand)`: reveals more message actions, including:"
@@ -11276,15 +11276,15 @@ msgstr "Los iconos ubicados en la esquina superior derecha de una conversación 
 
 #: ../../content/applications/productivity/discuss.rst:62
 msgid "Click :icon:`fa-bell` :guilabel:`Notification Settings` to set up notification preferences for the conversation, or click :icon:`fa-phone` :guilabel:`Start a Call` to begin a meeting. See the :ref:`Meetings <discuss/meetings>` section for more information about meetings."
-msgstr "Haga clic en :icon:`fa-bell` :guilabel:`Ajustes de notificación` para configurar las preferencias de notificación de la conversación, o haga clic en :icon:`fa-phone` :guilabel:`Iniciar una llamada` para comenzar una reunión. Consulte la sección :ref:`Reuniones <discuss/meetings>` para obtener más información sobre las reuniones."
+msgstr "Haga clic en :icon:`fa-bell` :guilabel:`Ajustes de notificación` para configurar las preferencias de notificación de la conversación, o haga clic en :icon:`fa-phone` :guilabel:`Iniciar llamada` para comenzar una reunión. Consulte la sección :ref:`Reuniones <discuss/meetings>` para obtener más información sobre las reuniones."
 
 #: ../../content/applications/productivity/discuss.rst:66
 msgid "At the top of the direct message window, click the name of the direct message to change the group name, and choose to add a description in the adjacent :guilabel:`Add a description` field."
-msgstr "En la parte superior de la ventana de mensajes directos, haga clic en el nombre del mensaje directo para cambiar el nombre del grupo y, si lo desea, agregue una descripción en el campo adyacente :guilabel:`Agregar una descripción`."
+msgstr "En la parte superior de la ventana de mensajes directos, haga clic en el nombre del mensaje directo para cambiar el nombre del grupo y, si lo desea, agregue una descripción en el campo adyacente :guilabel:`Añadir una descripción`."
 
 #: ../../content/applications/productivity/discuss.rst:78
 msgid "The :guilabel:`Add a description` field is **only** available for group messages with more than two participants."
-msgstr "El campo :guilabel:`Agregar una descripción` **solo** está disponible para mensajes grupales con más de dos participantes."
+msgstr "El campo :guilabel:`Añadir una descripción` **solo** está disponible para mensajes grupales con más de dos participantes."
 
 #: ../../content/applications/productivity/discuss.rst:82
 msgid "Composer tools"
@@ -11364,7 +11364,7 @@ msgstr "Reuniones"
 
 #: ../../content/applications/productivity/discuss.rst:132
 msgid "In **Discuss**, *Meetings* are video calls. To start a meeting from the :guilabel:`Discuss` dashboard, click :guilabel:`Start a meeting` in the top-left corner, and select who to invite to the meeting, via the :guilabel:`Invite People` drop-down window that appears. To start a meeting from a direct message, click the :icon:`fa-phone` :guilabel:`Start a Call` icon in the top-right corner."
-msgstr "En **Conversaciones**, las *reuniones* son videollamadas. Para iniciar una reunión desde el tablero de :guilabel:`Conversaciones`, haga clic en :guilabel:`Iniciar una reunión` en la esquina superior izquierda y seleccione a quién invitar a la reunión mediante la ventana desplegable :guilabel:`Invitar personas` que aparece. Para iniciar una reunión desde un mensaje directo, haga clic en el icono :icon:`fa-phone` :guilabel:`Iniciar una llamada` en la esquina superior derecha."
+msgstr "En **Conversaciones**, las *reuniones* son videollamadas. Para iniciar una reunión desde el tablero de :guilabel:`Conversaciones`, haga clic en :guilabel:`Iniciar reunión` en la esquina superior izquierda y seleccione a quién invitar a la reunión mediante la ventana desplegable :guilabel:`Invitar gente` que aparece. Para iniciar una reunión desde un mensaje directo, haga clic en el icono :icon:`fa-phone` :guilabel:`Iniciar llamada` en la esquina superior derecha."
 
 #: ../../content/applications/productivity/discuss.rst:145
 msgid "Once a meeting has been started, the following buttons can be used:"
@@ -11388,7 +11388,7 @@ msgstr ":icon:`fa-microphone-slash`"
 
 #: ../../content/applications/productivity/discuss.rst:152
 msgid ":guilabel:`Unmute`"
-msgstr ":guilabel:`Activar sonido`"
+msgstr ":guilabel:`Desactivar silencio`"
 
 #: ../../content/applications/productivity/discuss.rst:154
 msgid ":icon:`fa-headphones`"
@@ -11396,7 +11396,7 @@ msgstr ":icon:`fa-headphones`"
 
 #: ../../content/applications/productivity/discuss.rst:154
 msgid ":guilabel:`Deafen`"
-msgstr ":guilabel:`Silenciar audio entrante`"
+msgstr ":guilabel:`Ensordecer`"
 
 #: ../../content/applications/productivity/discuss.rst:156
 msgid ":icon:`fa-deaf`"
@@ -11404,7 +11404,7 @@ msgstr ":icon:`fa-deaf`"
 
 #: ../../content/applications/productivity/discuss.rst:156
 msgid ":guilabel:`Undeafen`"
-msgstr ":guilabel:`Activar audio entrante`"
+msgstr ":guilabel:`Desactivar ensordecimiento`"
 
 #: ../../content/applications/productivity/discuss.rst:158
 msgid ":icon:`fa-video-camera`"
@@ -11436,7 +11436,7 @@ msgstr ":icon:`fa-arrows-alt`"
 
 #: ../../content/applications/productivity/discuss.rst:164
 msgid ":guilabel:`Enter Full Screen`"
-msgstr ":guilabel:`Pantalla completa`"
+msgstr ":guilabel:`Acceder a la pantalla completa`"
 
 #: ../../content/applications/productivity/discuss.rst:170
 msgid "User-specific notification preferences"
@@ -11444,7 +11444,7 @@ msgstr "Preferencias de notificación específicas del usuario"
 
 #: ../../content/applications/productivity/discuss.rst:172
 msgid "Access user-specific preferences for the **Discuss** app by navigating to :menuselection:`Settings app --> Manage Users`, select a user, then click the :guilabel:`Preferences` tab."
-msgstr "Para acceder a las preferencias específicas de un usuario para la aplicación **Conversaciones**, vaya a :menuselection:`Ajustes --> Administrar usuarios`, seleccione un usuario y después haga clic en la pestaña :guilabel:`Preferencias`."
+msgstr "Para acceder a las preferencias específicas de un usuario para la aplicación **Conversaciones**, vaya a :menuselection:`Ajustes --> Gestionar usuarios`, seleccione un usuario y después haga clic en la pestaña :guilabel:`Preferencias`."
 
 #: ../../content/applications/productivity/discuss.rst:182
 msgid "By default, the :guilabel:`Notification` field is set as :guilabel:`Handle by Emails`. With this setting enabled, a notification email is sent by Odoo every time a message is sent from the chatter of a record, a note is sent with an `@` mention (from the chatter of a record), or a notification is sent for a record the user follows."
@@ -11517,7 +11517,7 @@ msgstr "Las respuestas predefinidas constan de dos componentes principales: un *
 
 #: ../../content/applications/productivity/discuss/canned_responses.rst:49
 msgid "Type a shortcut command in the :guilabel:`Shortcut` field. Next, click on the :guilabel:`Substitution` field, and type the message that will replace the shortcut."
-msgstr "Escriba un comando de atajo en el campo :guilabel:`Atajo`. Después, haga clic en el campo :guilabel:`Sustitución` y escriba el mensaje que reemplazará al atajo."
+msgstr "Escriba un comando de atajo en el campo :guilabel:`Acceso rápido`. Después, haga clic en el campo :guilabel:`Sustitución` y escriba el mensaje que reemplazará al atajo."
 
 #: ../../content/applications/productivity/discuss/canned_responses.rst:53
 msgid "Try to connect the shortcut to the topic of the substitution. Not only does this make it easier to use the responses, it prevents the list of responses from becoming disorganized and overwhelming."
@@ -11545,7 +11545,7 @@ msgstr "Las respuestas predefinidas creadas por la base de datos se acreditan au
 
 #: ../../content/applications/productivity/discuss/canned_responses.rst:75
 msgid "Lastly, the :guilabel:`Last Used` field keeps track of the date and time each response was most recently used. This field cannot be edited."
-msgstr "Por último, el campo :guilabel:`Usado por última vez` registra la fecha y hora en que cada respuesta se utilizó por última vez. Este campo no se puede editar."
+msgstr "Por último, el campo :guilabel:`Último uso` registra la fecha y hora en que cada respuesta se utilizó por última vez. Este campo no se puede editar."
 
 #: ../../content/applications/productivity/discuss/canned_responses.rst:81
 msgid "Share responses"
@@ -11565,11 +11565,11 @@ msgstr "El acceso a las respuestas compartidas se otorga a nivel de :ref:`grupos
 
 #: ../../content/applications/productivity/discuss/canned_responses.rst:94
 msgid "To view the *Groups* a user is a member of, first enable :ref:`Developer mode <developer-mode>`, then navigate to :menuselection:`Settings app --> Users & Companies --> Users`. Select a user from the list, and click to open their :guilabel:`User Record`. Then, click the :guilabel:`Groups` smart button at the top of the page."
-msgstr "Para ver los *grupos* de los que un usuario es miembro, primero active el :ref:`Modo de desarrollador <developer-mode>` y después vaya a :menuselection:`Ajustes --> Usuarios y empresas --> Usuarios`. Seleccione un usuario de la lista y haga clic para abrir su :guilabel:`Registro de usuario`. Después, haga clic en el botón inteligente :guilabel:`Grupos` en la parte superior de la página."
+msgstr "Para ver los *grupos* de los que un usuario es miembro, primero active el :ref:`Modo de desarrollador <developer-mode>` y después vaya a :menuselection:`Ajustes --> Usuarios y compañías --> Usuarios`. Seleccione un usuario de la lista y haga clic para abrir su :guilabel:`Registro de usuario`. Después, haga clic en el botón inteligente :guilabel:`Grupos` en la parte superior de la página."
 
 #: ../../content/applications/productivity/discuss/canned_responses.rst:100
 msgid "To view a list of users in a specific group, first enable :doc:`Developer mode <../../general/developer_mode/>`. Next, navigate to :menuselection:`Settings app --> Users & Companies --> Groups`. Select a group from the list, then click to open the :guilabel:`Group Record`. A list of users is included on the :guilabel:`Users` tab."
-msgstr "Para ver la lista de usuarios en un grupo específico, primero active el :doc:`Modo de desarrollador <../../general/developer_mode/>`. Después, vaya a :menuselection:`Ajustes --> Usuarios y empresas --> Grupos`. Seleccione un grupo de la lista y haga clic para abrir el :guilabel:`Registro del grupo`. La lista de usuarios se incluye en la pestaña :guilabel:`Usuarios`."
+msgstr "Para ver la lista de usuarios en un grupo específico, primero active el :doc:`Modo de desarrollador <../../general/developer_mode/>`. Después, vaya a :menuselection:`Ajustes --> Usuarios y compañías --> Grupos`. Seleccione un grupo de la lista y haga clic para abrir el :guilabel:`Registro del grupo`. La lista de usuarios se incluye en la pestaña :guilabel:`Usuarios`."
 
 #: ../../content/applications/productivity/discuss/canned_responses.rst:105
 msgid "After determining what groups should have access to a response, they **must** :ref:`be added <discuss/created-canned-response>` to the :guilabel:`Authorized Groups` field for each canned response."
@@ -11786,7 +11786,7 @@ msgstr "Generar texto con IA"
 
 #: ../../content/applications/productivity/discuss/chatter.rst:209
 msgid "To generate message text using AI, click the AI icon from the expanded chatter composer. This opens a :guilabel:`Generate Text with AI` pop-up."
-msgstr "Para generar el texto del mensaje con IA, haga clic en el icono de IA del redactor del chatter expandido. Esto abre la ventana emergente :guilabel:`Generar texto con IA`."
+msgstr "Para generar el texto del mensaje con IA, haga clic en el icono de IA del redactor del chatter expandido. Esto abre la ventana emergente :guilabel:`Genere texto con inteligencia artificial`."
 
 #: ../../content/applications/productivity/discuss/chatter.rst:212
 msgid "Enter a prompt in the :guilabel:`Send a message` field to instruct the AI on the type of content needed, then press enter, or click the :icon:`fa-paper-plane` :guilabel:`(paper plane)` icon."
@@ -12019,7 +12019,7 @@ msgstr ":guilabel:`Automático` (predeterminado): junto al formulario en pantall
 
 #: ../../content/applications/productivity/discuss/chatter.rst:467
 msgid ":guilabel:`Side`: always next to the form."
-msgstr ":guilabel:`Al lado`: siempre junto al formulario."
+msgstr ":guilabel:`Lado`: siempre junto al formulario."
 
 #: ../../content/applications/productivity/discuss/chatter.rst:468
 msgid ":guilabel:`Bottom`: always under the form."
@@ -12031,7 +12031,7 @@ msgstr "Recargue la página después de guardar las preferencias. En un teléfon
 
 #: ../../content/applications/productivity/discuss/chatter.rst:473
 msgid "You can also move the chatter while you work. In the chatter bar of a form, click the :icon:`oi-panel-right` button at the end of the bar (its tooltip says *Move the chatter to the bottom* or *Move the chatter to the side*). The chatter moves at once, without reloading the page, and your choice is saved in your preferences as :guilabel:`Side` or :guilabel:`Bottom`. The button is not displayed on a phone, nor in a dialog."
-msgstr "También puede mover el chatter mientras trabaja. En la barra del chatter de un formulario, haga clic en el botón :icon:`oi-panel-right` del final de la barra (su información sobre herramientas dice *Mover el chatter abajo* o *Mover el chatter al lado*). El chatter se mueve de inmediato, sin recargar la página, y su elección se guarda en sus preferencias como :guilabel:`Al lado` o :guilabel:`Abajo`. El botón no se muestra en un teléfono ni en un diálogo."
+msgstr "También puede mover el chatter mientras trabaja. En la barra del chatter de un formulario, haga clic en el botón :icon:`oi-panel-right` del final de la barra (su información sobre herramientas dice *Mover el chatter abajo* o *Mover el chatter al lado*). El chatter se mueve de inmediato, sin recargar la página, y su elección se guarda en sus preferencias como :guilabel:`Lado` o :guilabel:`Abajo`. El botón no se muestra en un teléfono ni en un diálogo."
 
 #: ../../content/applications/productivity/discuss/chatter.rst:480
 msgid "If a record has an attachment preview, the preview keeps the side on wide screens when the chatter is at the bottom."
@@ -12047,7 +12047,7 @@ msgstr "Cuando se envía un correo electrónico desde el chatter, se hace seguim
 
 #: ../../content/applications/productivity/discuss/chatter.rst:492
 msgid "The complete list is available to administrators in :menuselection:`Settings --> Technical --> Email --> Tracking emails` and :guilabel:`Tracking events`. In :menuselection:`Settings --> General Settings --> Discuss`, the retention of these records can be limited with the maximum age in days."
-msgstr "Los administradores pueden consultar la lista completa en :menuselection:`Ajustes --> Técnico --> Correo electrónico --> Correos con seguimiento` y :guilabel:`Eventos de seguimiento`. En :menuselection:`Ajustes --> Ajustes generales --> Conversaciones`, la retención de estos registros se puede limitar con la antigüedad máxima en días."
+msgstr "Los administradores pueden consultar la lista completa en :menuselection:`Ajustes --> Técnico --> Correo electrónico --> Correos con seguimiento` y :guilabel:`Eventos de seguimiento`. En :menuselection:`Ajustes --> Opciones generales --> Conversaciones`, la retención de estos registros se puede limitar con la antigüedad máxima en días."
 
 #: ../../content/applications/productivity/discuss/chatter.rst:497
 msgid "Requires the *Email tracking* (``mail_tracking``) module."
@@ -12207,7 +12207,7 @@ msgstr "Conectar Twilio a Odoo"
 
 #: ../../content/applications/productivity/discuss/ice_servers.rst:51
 msgid "Open the Odoo database and go to :menuselection:`Settings --> General Settings --> Discuss`. Check the box next to :guilabel:`Use Twilio ICE servers` and enter the Twilio account's :guilabel:`Account SID` and :guilabel:`Auth Token`. Finally, click :guilabel:`Save` to apply these changes."
-msgstr "Abra la base de datos de Odoo y vaya a :menuselection:`Ajustes --> Ajustes generales --> Conversaciones`. Marque la casilla junto a :guilabel:`Usar los servidores ICE de Twilio` e ingrese el :guilabel:`SID de cuenta de Twilio` y el :guilabel:`Token de autentificación de cuenta de Twilio`. Para terminar, haga clic en :guilabel:`Guardar` para aplicar los cambios."
+msgstr "Abra la base de datos de Odoo y vaya a :menuselection:`Ajustes --> Opciones generales --> Conversaciones`. Marque la casilla junto a :guilabel:`Usar los servicios ICE de Twilio` e ingrese el :guilabel:`SID de la cuenta` y el :guilabel:`Token de autenticación`. Para terminar, haga clic en :guilabel:`Guardar` para aplicar los cambios."
 
 #: ../../content/applications/productivity/discuss/ice_servers.rst:65
 msgid "Define a list of custom ICE servers"
@@ -12219,11 +12219,11 @@ msgstr "Este paso no es necesario para configurar Twilio, pero si Twilio no est�
 
 #: ../../content/applications/productivity/discuss/ice_servers.rst:71
 msgid "In :menuselection:`Settings --> General Settings --> Discuss`, click the :guilabel:`ICE Servers` button under :guilabel:`Custom ICE server list`."
-msgstr "En :menuselection:`Ajustes --> Ajustes generales --> Conversaciones`, haga clic en el botón :guilabel:`Servidores ICE` que se encuentra en la categoría :guilabel:`Lista personalizada de servidores ICE`."
+msgstr "En :menuselection:`Ajustes --> Opciones generales --> Conversaciones`, haga clic en el botón :guilabel:`Servidores ICE` que se encuentra en la categoría :guilabel:`Lista personalizada de servidores ICE`."
 
 #: ../../content/applications/productivity/discuss/ice_servers.rst:81
 msgid "Odoo will redirect to the :guilabel:`ICE servers` page. Here you can define your own list of ICE servers."
-msgstr "Odoo le redirigirá a la página de :guilabel:`servidores ICE`. Aquí puede definir su propia lista de servidores ICE."
+msgstr "Odoo le redirigirá a la página de :guilabel:`Servidores ICE`. Aquí puede definir su propia lista de servidores ICE."
 
 #: ../../content/applications/productivity/discuss/ice_servers.rst:92
 msgid "For on-premise instances of Odoo, the package `python3-gevent` is necessary for the Discuss module to run calls/video calls on Ubuntu (Linux) servers."
@@ -12388,7 +12388,7 @@ msgstr "Para limitar el acceso al canal a un grupo específico, seleccione una o
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:46
 msgid "To automatically add members of a group as followers of the channel, click the :guilabel:`Auto Subscribe Groups` field, and select one or more groups from the list."
-msgstr "Para añadir automáticamente a los miembros de un grupo como seguidores del canal, haga clic en el campo :guilabel:`Grupos con suscripción automática` y seleccione uno o varios grupos de la lista."
+msgstr "Para añadir automáticamente a los miembros de un grupo como seguidores del canal, haga clic en el campo :guilabel:`Grupos de suscripción automática` y seleccione uno o varios grupos de la lista."
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:50
 msgid "Users who are automatically added as followers can manually edit their subscription to the channel, if necessary."
@@ -12396,7 +12396,7 @@ msgstr "Los usuarios añadidos automáticamente como seguidores pueden editar ma
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:53
 msgid "The option to :guilabel:`Auto Subscribe Groups` automatically adds users of that particular user group as followers. In other words, while :guilabel:`Authorized Groups` limits which users can access the channel, :guilabel:`Auto Subscribe Groups` automatically adds users as members as long as they are part of a specific user group. The same is true for :guilabel:`Auto Subscribe Departments`."
-msgstr "La opción :guilabel:`Grupos de suscripción automática` agregará usuarios que sean miembros de ese grupo específico como seguidores. En otras palabras, aunque la opción :guilabel:`Grupo autorizado` limita qué usuarios pueden acceder al canal, en :guilabel:`Grupos de suscripción automática` agrega a un usuario como miembro siempre y cuando sean parte de un grupo de usuarios. Lo mismo pasa con :guilabel:`Suscripción automática a departamentos`."
+msgstr "La opción :guilabel:`Grupos de suscripción automática` agregará usuarios que sean miembros de ese grupo específico como seguidores. En otras palabras, aunque la opción :guilabel:`Grupos autorizados` limita qué usuarios pueden acceder al canal, en :guilabel:`Grupos de suscripción automática` agrega a un usuario como miembro siempre y cuando sean parte de un grupo de usuarios. Lo mismo pasa con :guilabel:`Suscripción automática a departamentos`."
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:59
 msgid "Invite members to a channel"
@@ -12408,7 +12408,7 @@ msgstr "Para invitar miembros a un canal, haga clic en la pestaña :guilabel:`Mi
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:64
 msgid "Inviting members can also be done from the **Discuss** app's main dashboard, by selecting the channel, clicking the :icon:`fa-user-plus` :guilabel:`(add user)` icon in the top-right corner of the dashboard, and finally clicking :guilabel:`Invite to Channel` once all the users have been added."
-msgstr "También se pueden invitar miembros desde el panel principal de la aplicación **Conversaciones**, seleccionando el canal, haciendo clic en el icono :icon:`fa-user-plus` :guilabel:`(añadir usuario)` en la esquina superior derecha del panel y, finalmente, haciendo clic en :guilabel:`Invitar al canal` una vez añadidos todos los usuarios."
+msgstr "También se pueden invitar miembros desde el panel principal de la aplicación **Conversaciones**, seleccionando el canal, haciendo clic en el icono :icon:`fa-user-plus` :guilabel:`(añadir usuario)` en la esquina superior derecha del panel y, finalmente, haciendo clic en :guilabel:`Invitar a canal` una vez añadidos todos los usuarios."
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:77
 msgid "Quick search bar"
@@ -12416,7 +12416,7 @@ msgstr "Barra de búsqueda rápida"
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:79
 msgid "Once at least 20 channels, direct messages, or live chat conversations are pinned in the sidebar, a :guilabel:`Quick search…` bar is displayed. This feature is a convenient way to filter conversations and find relevant communications."
-msgstr "Cuando se fijan al menos 20 canales, mensajes directos o conversaciones de chat en vivo en la barra lateral, se muestra una barra de :guilabel:`Búsqueda rápida…`. Esta función es una manera práctica de filtrar las conversaciones y encontrar las comunicaciones relevantes."
+msgstr "Cuando se fijan al menos 20 canales, mensajes directos o conversaciones de chat en vivo en la barra lateral, se muestra una barra de :guilabel:`Búsqueda rápida...`. Esta función es una manera práctica de filtrar las conversaciones y encontrar las comunicaciones relevantes."
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:91
 msgid "Finding channels"
@@ -12428,7 +12428,7 @@ msgstr "Para ver todos los canales disponibles, haga clic en el icono :icon:`fa-
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:97
 msgid "There is also the ability to apply filtering criteria and save them for later use. The :guilabel:`Search...` function accepts wildcards by using the underscore character [ `_` ], and specific searches can be saved by using the :menuselection:`Favorites --> Save Current Search` drop-down menu."
-msgstr "También existe la posibilidad de aplicar filtros y guardarlos para después. La función :guilabel:`Buscar...` acepta caracteres comodín mediante el subrayado [ `_` ]. Puede guardar búsquedas específicas utilizando el menú desplegable :menuselection:`Favoritos --> Guardar búsqueda actual`."
+msgstr "También existe la posibilidad de aplicar filtros y guardarlos para después. La función :guilabel:`Buscar…` acepta caracteres comodín mediante el subrayado [ `_` ]. Puede guardar búsquedas específicas utilizando el menú desplegable :menuselection:`Favoritos --> Guardar búsqueda actual`."
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:103
 msgid "Linking channel in chatter"
@@ -12713,7 +12713,7 @@ msgstr "estructura: de :guilabel:`Título 1` a :guilabel:`Título 3`, :guilabel:
 
 #: ../../content/applications/productivity/knowledge.rst:87
 msgid "media and links: :guilabel:`Insert Link` (:command:`Ctrl` + :command:`K`), :guilabel:`Insert Image`, :guilabel:`Insert Video`, and :guilabel:`Insert File`."
-msgstr "contenido multimedia y enlaces: :guilabel:`Insert Link` (:command:`Ctrl` + :command:`K`), :guilabel:`Insertar imagen`, :guilabel:`Inserta vídeo` e :guilabel:`Insertar archivo`."
+msgstr "contenido multimedia y enlaces: :guilabel:`Insert Link` (:command:`Ctrl` + :command:`K`), :guilabel:`Insertar imagen`, :guilabel:`Insertar vídeo` e :guilabel:`Insertar archivo`."
 
 #: ../../content/applications/productivity/knowledge.rst:90
 msgid "Each time the body is saved, the page version is increased, and the page records who edited it and when. The top bar shows the current version and the last editor."
@@ -15579,15 +15579,15 @@ msgstr "Crear actividades pendientes"
 
 #: ../../content/applications/productivity/to_do.rst:10
 msgid "To create a to-do, click :guilabel:`New` or the plus button (:guilabel:`➕`) next to a stage name. Add a title to your to-do, then click :guilabel:`Add` to save it or :guilabel:`Edit` to access more options."
-msgstr "Para crear una actividad pendiente, haga clic en :guilabel:`Nuevo` o en el botón más (:guilabel:`➕`) que se encuentra junto al nombre de una etapa. Proporciónele un título a su actividad pendiente, luego haga clic en :guilabel:`Agregar` para guardarla o en :guilabel:`Editar` para acceder a más opciones."
+msgstr "Para crear una actividad pendiente, haga clic en :guilabel:`Nuevo` o en el botón más (:guilabel:`➕`) que se encuentra junto al nombre de una etapa. Proporciónele un título a su actividad pendiente, luego haga clic en :guilabel:`Añadir` para guardarla o en :guilabel:`Editar` para acceder a más opciones."
 
 #: ../../content/applications/productivity/to_do.rst:14
 msgid "If you choose to :guilabel:`Edit` a to-do, you have the option to add :guilabel:`Tags`, :guilabel:`Assignees`, or more information using the Odoo Editor."
-msgstr "Si elige :guilabel:`editar` una actividad pendiente, tiene la posibilidad de agregar :guilabel:`etiquetas`, :guilabel:`personas asignadas` o más información desde el editor de Odoo."
+msgstr "Si elige :guilabel:`Editar` una actividad pendiente, tiene la posibilidad de agregar :guilabel:`Etiquetas`, :guilabel:`Personas asignadas` o más información desde el editor de Odoo."
 
 #: ../../content/applications/productivity/to_do.rst:18
 msgid "Adding :guilabel:`Assignees` shares the to-do with the users selected."
-msgstr "Agregar :guilabel:`personas asignadas` comparte las actividades pendientes con los usuarios seleccionados."
+msgstr "Agregar :guilabel:`Personas asignadas` comparte las actividades pendientes con los usuarios seleccionados."
 
 #: ../../content/applications/productivity/to_do.rst:19
 msgid "Type `/` in the editor box to structure and format your content. You can also add media, links, and widgets."
@@ -15603,11 +15603,11 @@ msgstr "Convertir las actividades pendientes en tareas de proyectos"
 
 #: ../../content/applications/productivity/to_do.rst:37
 msgid "If you use the :doc:`Project app <../services/project>`, you can convert to-dos into project tasks. To do so, open a to-do and click the gear button (:guilabel:`⚙`), then :guilabel:`Convert to Task`."
-msgstr "Si utiliza la :doc:`aplicación Proyecto <../services/project>`, puede convertir las actividades pendientes en tareas de proyecto. Para hacerlo, abra una actividad pendiente y haga clic en el botón de engranaje (:guilabel:`⚙`), luego en :guilabel:`Convertir a tarea`."
+msgstr "Si utiliza la :doc:`aplicación Proyecto <../services/project>`, puede convertir las actividades pendientes en tareas de proyecto. Para hacerlo, abra una actividad pendiente y haga clic en el botón de engranaje (:guilabel:`⚙`), luego en :guilabel:`Convertir en tarea`."
 
 #: ../../content/applications/productivity/to_do.rst:40
 msgid "Next, select the :guilabel:`Project`, :guilabel:`Assignees`, and :guilabel:`Tags`, then click :guilabel:`Convert to Task`. The to-do is now a project task and appears in the selected project."
-msgstr "Seleccione el :guilabel:`proyecto`, las :guilabel:`personas asignadas` y las :guilabel:`etiquetas`, luego haga clic en :guilabel:`Convertir a tarea`. La actividad pendiente ahora es una tarea y aparece en el proyecto correspondiente."
+msgstr "Seleccione el :guilabel:`Proyecto`, las :guilabel:`Personas asignadas` y las :guilabel:`Etiquetas`, luego haga clic en :guilabel:`Convertir en tarea`. La actividad pendiente ahora es una tarea y aparece en el proyecto correspondiente."
 
 #: ../../content/applications/productivity/to_do.rst:52
 msgid "Managing the to-do pipeline"
@@ -15623,7 +15623,7 @@ msgstr "Haga clic en el botón :guilabel:`+ Etapa personal` que se encuentra sit
 
 #: ../../content/applications/productivity/to_do.rst:67
 msgid "Click the gear button (:guilabel:`⚙`) next to a stage to :guilabel:`Fold`, :guilabel:`Edit`, or :guilabel:`Delete` it."
-msgstr "Haga clic en el botón de engranaje (:guilabel:`⚙`) que se encuentra situado junto a una etapa para realizar alguna de estas acciones: :guilabel:`plegar`, :guilabel:`editar` o :guilabel:`eliminar`."
+msgstr "Haga clic en el botón de engranaje (:guilabel:`⚙`) que se encuentra situado junto a una etapa para realizar alguna de estas acciones: :guilabel:`Plegar`, :guilabel:`Editar` o :guilabel:`Eliminar`."
 
 #: ../../content/applications/productivity/to_do.rst:78
 msgid "Scheduling activities"
@@ -15639,19 +15639,19 @@ msgstr "Para crear la actividad:"
 
 #: ../../content/applications/productivity/to_do.rst:92
 msgid "Select an :guilabel:`Activity Type`."
-msgstr "Seleccione un :guilabel:`tipo de actividad`."
+msgstr "Seleccione un :guilabel:`Tipo de actividad`."
 
 #: ../../content/applications/productivity/to_do.rst:93
 msgid "Select a :guilabel:`Due date`."
-msgstr "Seleccione una :guilabel:`fecha límite`."
+msgstr "Seleccione una :guilabel:`Fecha límite`."
 
 #: ../../content/applications/productivity/to_do.rst:94
 msgid "Choose who the activity should be :guilabel:`Assigned to`."
-msgstr "Seleccione a una persona responsable para el campo :guilabel:`Asignar a`."
+msgstr "Seleccione a una persona responsable para el campo :guilabel:`Asignado a`."
 
 #: ../../content/applications/productivity/to_do.rst:95
 msgid "Add a brief :guilabel:`Summary` if needed. You can add a more elaborate description in the :guilabel:`Log a note` box."
-msgstr "Si es necesario, agregue un breve :guilabel:`resumen`. También puede agregar una descripción más detallada en el cuadro :guilabel:`Registrar una nota`."
+msgstr "Si es necesario, agregue un breve :guilabel:`Resumen`. También puede agregar una descripción más detallada en el cuadro :guilabel:`Registrar una nota`."
 
 #: ../../content/applications/productivity/to_do.rst:98
 msgid "Click :guilabel:`Schedule` to complete the action."
@@ -15659,7 +15659,7 @@ msgstr "Haga clic en :guilabel:`Programar` para completar la acción."
 
 #: ../../content/applications/productivity/to_do.rst:101
 msgid "The :guilabel:`To Do` activity is *not* a to-do task. Selecting it does not create a to-do task."
-msgstr "La :guilabel:`actividad pendiente` *no* es una tarea pendiente y seleccionarla no creará una tarea pendiente."
+msgstr "La actividad :guilabel:`Pendiente` *no* es una tarea pendiente y seleccionarla no creará una tarea pendiente."
 
 #: ../../content/applications/productivity/to_do.rst:104
 msgid "Viewing to-dos in the Project app"
@@ -15719,7 +15719,7 @@ msgstr "Plantilla de mensaje"
 
 #: ../../content/applications/productivity/whatsapp.rst:21
 msgid "To define the text proposed by default when sending a quotation or an invoice, go to :menuselection:`Settings --> General Settings`, scroll to the :guilabel:`Whatsapp` section, and fill in the :guilabel:`Message Template` field. The template is stored per company; if it is left empty, Odoo composes a default message containing the customer name, the document number, and the total amount."
-msgstr "Para definir el texto que se propone de forma predeterminada al enviar un presupuesto o una factura, vaya a :menuselection:`Ajustes --> Ajustes generales`, desplácese hasta la sección :guilabel:`WhatsApp` y complete el campo :guilabel:`Plantilla de mensaje`. La plantilla se almacena por compañía; si se deja vacía, Odoo redacta un mensaje predeterminado que contiene el nombre del cliente, el número del documento y el importe total."
+msgstr "Para definir el texto que se propone de forma predeterminada al enviar un presupuesto o una factura, vaya a :menuselection:`Ajustes --> Opciones generales`, desplácese hasta la sección :guilabel:`WhatsApp` y complete el campo :guilabel:`Plantilla de mensaje`. La plantilla se almacena por compañía; si se deja vacía, Odoo redacta un mensaje predeterminado que contiene el nombre del cliente, el número del documento y el importe total."
 
 #: ../../content/applications/productivity/whatsapp.rst:36
 msgid "Website chat button"

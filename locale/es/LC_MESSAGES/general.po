@@ -352,7 +352,7 @@ msgstr "El modelo al que se dirige la regla de automatización se establece en e
 
 #: ../../content/applications/general/automation_rules.rst:68
 msgid "Automation rules can be created from any kanban stage by clicking the :icon:`fa-cog` :guilabel:`(Settings)` icon that appears when hovering over the kanban stage name, then selecting :guilabel:`Automations`. In this case, the :guilabel:`Trigger` is set to :guilabel:`Stage is set to` by default, but it can be changed if necessary."
-msgstr "Las reglas de automatización se pueden crear desde cualquier etapa kanban haciendo clic en el icono :icon:`fa-cog` :guilabel:`(Ajustes)` que aparece al pasar el cursor sobre el nombre de la etapa kanban, y seleccionando :guilabel:`Automatizaciones`. En este caso, el :guilabel:`Desencadenante` se establece en :guilabel:`La etapa se establece en` de forma predeterminada, pero se puede cambiar si es necesario."
+msgstr "Las reglas de automatización se pueden crear desde cualquier etapa kanban haciendo clic en el icono :icon:`fa-cog` :guilabel:`(Ajustes)` que aparece al pasar el cursor sobre el nombre de la etapa kanban, y seleccionando :guilabel:`Automatizaciones`. En este caso, el :guilabel:`Activador` se establece en :guilabel:`La etapa está establecida como` de forma predeterminada, pero se puede cambiar si es necesario."
 
 #: ../../content/applications/general/automation_rules.rst:85
 msgid "Trigger"
@@ -360,7 +360,7 @@ msgstr "Desencadenante"
 
 #: ../../content/applications/general/automation_rules.rst:87
 msgid "The :guilabel:`Trigger` is used to define what kind of event needs to occur for the automation rule to run. The available triggers depend on the model. Five trigger categories are available overall:"
-msgstr "El :guilabel:`Desencadenante` se utiliza para definir qué tipo de evento debe producirse para que se ejecute la regla de automatización. Los desencadenantes disponibles dependen del modelo. En total hay cinco categorías de desencadenantes disponibles:"
+msgstr "El :guilabel:`Activador` se utiliza para definir qué tipo de evento debe producirse para que se ejecute la regla de automatización. Los desencadenantes disponibles dependen del modelo. En total hay cinco categorías de desencadenantes disponibles:"
 
 #: ../../content/applications/general/automation_rules.rst:91
 msgid ":ref:`general/automation-rules/trigger-values-updated`"
@@ -400,7 +400,7 @@ msgstr "Según el desencadenante elegido, es posible definir una o varias condic
 
 #: ../../content/applications/general/automation_rules.rst:113
 msgid "The :guilabel:`Before Update Domain` defines the conditions a record must meet *before* the trigger event occurs, e.g., the record must have `Type = Customer Invoice` and `Status = Posted`."
-msgstr "El :guilabel:`Dominio antes de la actualización` define las condiciones que un registro debe cumplir *antes* de que se produzca el evento desencadenante, por ejemplo, el registro debe tener `Type = Customer Invoice` y `Status = Posted`."
+msgstr "El campo :guilabel:`Antes de actualizar el dominio` define las condiciones que un registro debe cumplir *antes* de que se produzca el evento desencadenante, por ejemplo, el registro debe tener `Type = Customer Invoice` y `Status = Posted`."
 
 #: ../../content/applications/general/automation_rules.rst:116
 msgid "With :ref:`developer mode activated <developer-mode>`, click :guilabel:`Edit Domain`, if available, then :guilabel:`New Rule`."
@@ -408,7 +408,7 @@ msgstr "Con el :ref:`modo desarrollador activado <developer-mode>`, haga clic en
 
 #: ../../content/applications/general/automation_rules.rst:119
 msgid ":guilabel:`Extra Conditions`, or in some cases :guilabel:`Apply on` filters, define the conditions a record must meet *after* the trigger event occurs, e.g., the customer invoice must have `Payment Status = Partially Paid`."
-msgstr "Las :guilabel:`Condiciones adicionales`, o en algunos casos los filtros :guilabel:`Aplicar en`, definen las condiciones que un registro debe cumplir *después* de que se produzca el evento desencadenante, por ejemplo, la factura de cliente debe tener `Payment Status = Partially Paid`."
+msgstr "Las :guilabel:`Condiciones adicionales`, o en algunos casos los filtros :guilabel:`Aplicar a`, definen las condiciones que un registro debe cumplir *después* de que se produzca el evento desencadenante, por ejemplo, la factura de cliente debe tener `Payment Status = Partially Paid`."
 
 #: ../../content/applications/general/automation_rules.rst:123
 msgid "With :ref:`developer mode activated <developer-mode>` if needed, click :guilabel:`Add conditions` or :guilabel:`Edit Domain`, as relevant, then :guilabel:`New Rule`."
@@ -420,11 +420,11 @@ msgstr "Cuando se produce un :ref:`desencadenante <general/automation-rules/trig
 
 #: ../../content/applications/general/automation_rules.rst:131
 msgid "If the automated action should be executed when an email address is set for the first time (in contrast to modifying an email address) on an existing contact that is an individual rather than a company, use `Email is not set` and `Is a Company is not set` as the :guilabel:`Before Update Domain` and `Email is set` as the :guilabel:`Apply on` domain."
-msgstr "Si la acción automatizada debe ejecutarse cuando se establece una dirección de correo electrónico por primera vez (a diferencia de modificar una dirección de correo electrónico) en un contacto existente que es una persona física y no una empresa, utilice `Email is not set` y `Is a Company is not set` como :guilabel:`Dominio antes de la actualización` y `Email is set` como dominio :guilabel:`Aplicar en`."
+msgstr "Si la acción automatizada debe ejecutarse cuando se establece una dirección de correo electrónico por primera vez (a diferencia de modificar una dirección de correo electrónico) en un contacto existente que es una persona física y no una empresa, utilice `Email is not set` y `Is a Company is not set` como :guilabel:`Antes de actualizar el dominio` y `Email is set` como dominio :guilabel:`Aplicar a`."
 
 #: ../../content/applications/general/automation_rules.rst:146
 msgid "The :guilabel:`Before Update Domain` is not checked upon the creation of a record."
-msgstr "El :guilabel:`Dominio antes de la actualización` no se comprueba al crear un registro."
+msgstr "El campo :guilabel:`Antes de actualizar el dominio` no se comprueba al crear un registro."
 
 #: ../../content/applications/general/automation_rules.rst:151
 msgid "Values Updated"
@@ -468,15 +468,15 @@ msgstr "Desencadena acciones automatizadas en un momento determinado en relació
 
 #: ../../content/applications/general/automation_rules.rst:179
 msgid ":guilabel:`Based on date field`: The action is triggered a defined period of time before or after the date of the selected date field."
-msgstr ":guilabel:`Según el campo de fecha`: la acción se desencadena un periodo de tiempo determinado antes o después de la fecha del campo de fecha seleccionado."
+msgstr ":guilabel:`Basado en el campo de fecha`: la acción se desencadena un periodo de tiempo determinado antes o después de la fecha del campo de fecha seleccionado."
 
 #: ../../content/applications/general/automation_rules.rst:181
 msgid ":guilabel:`After creation`: The action is triggered a defined period of time after a record is created and saved."
-msgstr ":guilabel:`Tras la creación`: la acción se desencadena un periodo de tiempo determinado después de que se cree y guarde un registro."
+msgstr ":guilabel:`Después de la creación`: la acción se desencadena un periodo de tiempo determinado después de que se cree y guarde un registro."
 
 #: ../../content/applications/general/automation_rules.rst:183
 msgid ":guilabel:`After last update`: The action is triggered a defined period of time after an existing record is edited and saved."
-msgstr ":guilabel:`Tras la última actualización`: la acción se desencadena un periodo de tiempo determinado después de que se edite y guarde un registro existente."
+msgstr ":guilabel:`Después de la última actualización`: la acción se desencadena un periodo de tiempo determinado después de que se edite y guarde un registro existente."
 
 #: ../../content/applications/general/automation_rules.rst:186
 msgid "You can then define:"
@@ -484,7 +484,7 @@ msgstr "A continuación, puede definir:"
 
 #: ../../content/applications/general/automation_rules.rst:188
 msgid "a :guilabel:`Delay`: Specify the number of minutes, hours, days, or months. To have an action executed before the trigger date, specify a negative number. If you selected the :guilabel:`Based on date field` trigger, you must also select the date field to be used to determine the delay."
-msgstr "un :guilabel:`Retraso`: especifique el número de minutos, horas, días o meses. Para que una acción se ejecute antes de la fecha del desencadenante, especifique un número negativo. Si seleccionó el desencadenante :guilabel:`Según el campo de fecha`, también debe seleccionar el campo de fecha que se utilizará para determinar el retraso."
+msgstr "un :guilabel:`Retraso`: especifique el número de minutos, horas, días o meses. Para que una acción se ejecute antes de la fecha del desencadenante, especifique un número negativo. Si seleccionó el desencadenante :guilabel:`Basado en el campo de fecha`, también debe seleccionar el campo de fecha que se utilizará para determinar el retraso."
 
 #: ../../content/applications/general/automation_rules.rst:193
 msgid "By default, the scheduler checks for time-triggered automation rules every 240 minutes, or 4 hours. This frequency is generally sufficient for delays such as 3 months after the order date or 7 days after the last update."
@@ -516,7 +516,7 @@ msgstr "La acción se ejecuta cuando se alcanza el retraso y se cumplen las cond
 
 #: ../../content/applications/general/automation_rules.rst:225
 msgid "To send a reminder email 30 minutes *before* the start of a calendar event, select :guilabel:`Start (Calendar Event)` as the date field for the :guilabel:`Trigger` and set the :guilabel:`Delay` to `-30` :guilabel:`Minutes`."
-msgstr "Para enviar un correo electrónico de recordatorio 30 minutos *antes* del inicio de un evento de calendario, seleccione :guilabel:`Inicio (evento de calendario)` como campo de fecha para el :guilabel:`Desencadenante` y establezca el :guilabel:`Retraso` en `-30` :guilabel:`Minutos`."
+msgstr "Para enviar un correo electrónico de recordatorio 30 minutos *antes* del inicio de un evento de calendario, seleccione :guilabel:`Inicio (evento de calendario)` como campo de fecha para el :guilabel:`Activador` y establezca el :guilabel:`Retraso` en `-30` :guilabel:`Minutos`."
 
 #: ../../content/applications/general/automation_rules.rst:241
 msgid "Custom"
@@ -540,11 +540,11 @@ msgstr ":guilabel:`Al archivar` / :guilabel:`Al desarchivar`: cuando se archiva 
 
 #: ../../content/applications/general/automation_rules.rst:249
 msgid ":guilabel:`On UI change`: when a field's value is changed on the Form view, even before the record is saved."
-msgstr ":guilabel:`Al cambiar la interfaz`: cuando se cambia el valor de un campo en la vista de formulario, incluso antes de que se guarde el registro."
+msgstr ":guilabel:`Al cambio de la interfaz`: cuando se cambia el valor de un campo en la vista de formulario, incluso antes de que se guarde el registro."
 
 #: ../../content/applications/general/automation_rules.rst:252
 msgid "For the :guilabel:`On save` and :guilabel:`On UI change` triggers, you **must** then select the field(s) to be used to trigger the automation rule in the :guilabel:`When updating` field."
-msgstr "Para los desencadenantes :guilabel:`Al guardar` y :guilabel:`Al cambiar la interfaz`, **debe** seleccionar el o los campos que se utilizarán para desencadenar la regla de automatización en el campo :guilabel:`Al actualizar`."
+msgstr "Para los desencadenantes :guilabel:`Al guardar` y :guilabel:`Al cambio de la interfaz`, **debe** seleccionar el o los campos que se utilizarán para desencadenar la regla de automatización en el campo :guilabel:`Al actualizar`."
 
 #: ../../content/applications/general/automation_rules.rst:256
 msgid "If no field is selected in the :guilabel:`When updating` field, the automated action may be executed multiple times per record."
@@ -552,11 +552,11 @@ msgstr "Si no se selecciona ningún campo en el campo :guilabel:`Al actualizar`,
 
 #: ../../content/applications/general/automation_rules.rst:259
 msgid "Optionally, you can also define additional conditions to be met to trigger the automation rule in the :guilabel:`Apply on` field."
-msgstr "De forma opcional, también puede definir condiciones adicionales que se deben cumplir para desencadenar la regla de automatización en el campo :guilabel:`Aplicar en`."
+msgstr "De forma opcional, también puede definir condiciones adicionales que se deben cumplir para desencadenar la regla de automatización en el campo :guilabel:`Aplicar a`."
 
 #: ../../content/applications/general/automation_rules.rst:263
 msgid "To trigger an automated action *upon* the creation of a record, e.g., when a new contact is created, select the :ref:`On save <general/automation-rules/trigger-custom>` trigger and use `ID is not set` as the :guilabel:`Before Update Domain` and `ID is set` as the :guilabel:`Apply on` domain. Make sure the correct field is selected in the :guilabel:`When updating` field."
-msgstr "Para desencadenar una acción automatizada *al* crear un registro, por ejemplo, cuando se crea un nuevo contacto, seleccione el desencadenante :ref:`Al guardar <general/automation-rules/trigger-custom>` y utilice `ID is not set` como :guilabel:`Dominio antes de la actualización` e `ID is set` como dominio :guilabel:`Aplicar en`. Asegúrese de que se selecciona el campo correcto en el campo :guilabel:`Al actualizar`."
+msgstr "Para desencadenar una acción automatizada *al* crear un registro, por ejemplo, cuando se crea un nuevo contacto, seleccione el desencadenante :ref:`Al guardar <general/automation-rules/trigger-custom>` y utilice `ID is not set` como :guilabel:`Antes de actualizar el dominio` e `ID is set` como dominio :guilabel:`Aplicar a`. Asegúrese de que se selecciona el campo correcto en el campo :guilabel:`Al actualizar`."
 
 #: ../../content/applications/general/automation_rules.rst:269
 msgid "When a new contact is saved, it is automatically assigned a database ID, thereby triggering the automation rule."
@@ -564,7 +564,7 @@ msgstr "Cuando se guarda un nuevo contacto, se le asigna automáticamente un ID 
 
 #: ../../content/applications/general/automation_rules.rst:281
 msgid "The :guilabel:`On UI change` trigger can only be used with the :ref:`Execute Code <general/automation-rules/action-execute-code>` action and only works when a modification is made manually. The action is not executed if the field is changed through another automation rule."
-msgstr "El desencadenante :guilabel:`Al cambiar la interfaz` solo se puede utilizar con la acción :ref:`Ejecutar código <general/automation-rules/action-execute-code>` y solo funciona cuando la modificación se realiza manualmente. La acción no se ejecuta si el campo se modifica a través de otra regla de automatización."
+msgstr "El desencadenante :guilabel:`Al cambio de la interfaz` solo se puede utilizar con la acción :ref:`Ejecutar código <general/automation-rules/action-execute-code>` y solo funciona cuando la modificación se realiza manualmente. La acción no se ejecuta si el campo se modifica a través de otra regla de automatización."
 
 #: ../../content/applications/general/automation_rules.rst:288
 msgid "External"
@@ -597,7 +597,7 @@ msgstr "Acciones"
 
 #: ../../content/applications/general/automation_rules.rst:321
 msgid "Once you have defined the automation rule's :ref:`trigger <general/automation-rules/trigger>`, click :guilabel:`Add an action` in the :guilabel:`Actions To Do` tab to define the action to be executed."
-msgstr "Una vez que haya definido el :ref:`desencadenante <general/automation-rules/trigger>` de la regla de automatización, haga clic en :guilabel:`Añadir una acción` en la pestaña :guilabel:`Acciones por realizar` para definir la acción que se va a ejecutar."
+msgstr "Una vez que haya definido el :ref:`desencadenante <general/automation-rules/trigger>` de la regla de automatización, haga clic en :guilabel:`Añadir una acción` en la pestaña :guilabel:`Acciones pendientes` para definir la acción que se va a ejecutar."
 
 #: ../../content/applications/general/automation_rules.rst:325
 msgid "You can define multiple actions for the same automation rule. By default, actions are executed in the order in which they were defined."
@@ -621,7 +621,7 @@ msgstr "Esta acción actualiza uno de los campos (relacionados) del registro. Ha
 
 #: ../../content/applications/general/automation_rules.rst:346
 msgid "If you selected a many2many field, choose whether the field must be updated by :guilabel:`Adding`, :guilabel:`Removing`, or :guilabel:`Setting it to` the selected value or by :guilabel:`Clearing it`."
-msgstr "Si seleccionó un campo many2many, elija si el campo debe actualizarse :guilabel:`Añadiendo`, :guilabel:`Eliminando` o :guilabel:`Estableciéndolo en` el valor seleccionado, o :guilabel:`Vaciándolo`."
+msgstr "Si seleccionó un campo many2many, elija si el campo debe actualizarse :guilabel:`Añadir`, :guilabel:`Eliminando` o :guilabel:`Configurado a` el valor seleccionado, o :guilabel:`Vaciarlo`."
 
 #: ../../content/applications/general/automation_rules.rst:351
 msgid "If you want the automated action to remove a tag from the customer record, set the :guilabel:`Update` field to :guilabel:`Customer > Tags`, select :guilabel:`by Removing`, then select the tag."
@@ -629,7 +629,7 @@ msgstr "Si desea que la acción automatizada elimine una etiqueta del registro d
 
 #: ../../content/applications/general/automation_rules.rst:364
 msgid "Alternatively, you can also set a record's field dynamically using Python code. To do so, select :guilabel:`Compute` instead of :guilabel:`Update`, then enter the code to be used for computing the field's value. For example, if you want the automation rule to compute a custom datetime field when a task's priority is set to `High` (by starring the task), you can define the trigger :guilabel:`Priority is set to` to `High` and define the :guilabel:`Update Record` action as follows:"
-msgstr "También puede establecer el campo de un registro de forma dinámica mediante código Python. Para ello, seleccione :guilabel:`Calcular` en lugar de :guilabel:`Actualizar` e introduzca el código que se utilizará para calcular el valor del campo. Por ejemplo, si desea que la regla de automatización calcule un campo de fecha y hora personalizado cuando la prioridad de una tarea se establece en `High` (marcando la tarea con una estrella), puede definir el desencadenante :guilabel:`La prioridad se establece en` en `High` y definir la acción :guilabel:`Actualizar registro` de la siguiente manera:"
+msgstr "También puede establecer el campo de un registro de forma dinámica mediante código Python. Para ello, seleccione :guilabel:`Calcular` en lugar de :guilabel:`Actualizar` e introduzca el código que se utilizará para calcular el valor del campo. Por ejemplo, si desea que la regla de automatización calcule un campo de fecha y hora personalizado cuando la prioridad de una tarea se establece en `High` (marcando la tarea con una estrella), puede definir el desencadenante :guilabel:`La prioridad está establecida en` en `High` y definir la acción :guilabel:`Actualizar registro` de la siguiente manera:"
 
 #: ../../content/applications/general/automation_rules.rst:382
 msgid "Create Activity"
@@ -637,7 +637,7 @@ msgstr "Crear actividad"
 
 #: ../../content/applications/general/automation_rules.rst:384
 msgid "This action is used to schedule a new activity linked to the record. Select an :guilabel:`Activity Type`, enter a :guilabel:`Title` and description, then specify when you want the activity to be scheduled in the :guilabel:`Due Date In` field, and select a :guilabel:`User type`:"
-msgstr "Esta acción se utiliza para planificar una nueva actividad vinculada al registro. Seleccione un :guilabel:`Tipo de actividad`, introduzca un :guilabel:`Título` y una descripción, especifique cuándo desea que se planifique la actividad en el campo :guilabel:`Fecha límite en` y seleccione un :guilabel:`Tipo de usuario`:"
+msgstr "Esta acción se utiliza para planificar una nueva actividad vinculada al registro. Seleccione un :guilabel:`Tipo de actividad`, introduzca un :guilabel:`Título` y una descripción, especifique cuándo desea que se planifique la actividad en el campo :guilabel:`Fecha de vencimiento en` y seleccione un :guilabel:`Tipo de usuario`:"
 
 #: ../../content/applications/general/automation_rules.rst:388
 msgid "To always assign the activity to the same user, select :guilabel:`Specific User`, then add the user in the :guilabel:`Responsible` field;"
@@ -785,7 +785,7 @@ msgstr "Esta acción se utiliza para enviar una solicitud de API `POST` con los 
 
 #: ../../content/applications/general/automation_rules.rst:496
 msgid "The :guilabel:`Sample Payload` provides a preview of the data included in the request using a random record's data or dummy data if no record is available."
-msgstr "El :guilabel:`Payload de ejemplo` proporciona una vista previa de los datos incluidos en la solicitud, utilizando los datos de un registro aleatorio o datos ficticios si no hay ningún registro disponible."
+msgstr "La :guilabel:`Carga efectiva de ejemplo` proporciona una vista previa de los datos incluidos en la solicitud, utilizando los datos de un registro aleatorio o datos ficticios si no hay ningún registro disponible."
 
 #: ../../content/applications/general/automation_rules.rst:500
 msgid "It is also possible to set up an automated action that :doc:`uses a webhook to receive data from an external system <automation_rules/webhooks>` when a predefined event occurs in that system."
@@ -805,7 +805,7 @@ msgstr "Webhooks"
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:10
 msgid "Webhooks, which are automation rules with the :guilabel:`On webhook` trigger, allow you to automate an action in your Odoo database when a specific event occurs in another, external system."
-msgstr "Los webhooks, que son reglas de automatización con el desencadenante :guilabel:`Al recibir un webhook`, le permiten automatizar una acción en su base de datos de Odoo cuando se produce un evento específico en otro sistema externo."
+msgstr "Los webhooks, que son reglas de automatización con el desencadenante :guilabel:`Al usar webhook`, le permiten automatizar una acción en su base de datos de Odoo cuando se produce un evento específico en otro sistema externo."
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:13
 msgid "In practice, this works as follows: when the event occurs in the external system, a data file (the \"payload\") is sent to the Odoo webhook's URL via a `POST` API request, and a predefined action is performed in your Odoo database."
@@ -853,7 +853,7 @@ msgstr "Seleccione el :guilabel:`Modelo` adecuado en la lista desplegable."
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:58
 msgid "Set the :guilabel:`Trigger` to :guilabel:`On webhook`."
-msgstr "Establezca el :guilabel:`Desencadenante` en :guilabel:`Al recibir un webhook`."
+msgstr "Establezca el :guilabel:`Activador` en :guilabel:`Al usar webhook`."
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:60
 msgid "The webhook's URL is automatically generated, but can be changed if needed by clicking :guilabel:`Rotate Secret`. This is the URL that should be used when implementing the webhook in the external system that will send updates to the database."
@@ -877,7 +877,7 @@ msgstr "Si el webhook se utiliza para crear registros en la base de datos de Odo
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:80
 msgid "Click :guilabel:`Add an action` in the :guilabel:`Actions To Do` tab to define the :ref:`actions <general/automation-rules/action>` to be executed."
-msgstr "Haga clic en :guilabel:`Añadir una acción` en la pestaña :guilabel:`Acciones a realizar` para definir las :ref:`acciones <general/automation-rules/action>` que se ejecutarán."
+msgstr "Haga clic en :guilabel:`Añadir una acción` en la pestaña :guilabel:`Acciones pendientes` para definir las :ref:`acciones <general/automation-rules/action>` que se ejecutarán."
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:82
 msgid "Before implementing the webhook in the external system, :ref:`test <general/automation-rules/webhooks/test-webhook>` it to ensure it works as intended."
@@ -987,7 +987,7 @@ msgstr "Para crear este webhook, siga estos pasos:"
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:161
 msgid "Go to :menuselection:`Settings --> Technical --> Automation --> Automation Rules` and click :guilabel:`New`. Select the *Sales Order* model and set the :guilabel:`Trigger` to :guilabel:`On webhook`."
-msgstr "Vaya a :menuselection:`Ajustes --> Técnico --> Automatización --> Reglas de automatización` y haga clic en :guilabel:`Nuevo`. Seleccione el modelo *Pedido de venta* y establezca el :guilabel:`Desencadenante` en :guilabel:`Al recibir un webhook`."
+msgstr "Vaya a :menuselection:`Ajustes --> Técnico --> Automatización --> Reglas de automatización` y haga clic en :guilabel:`Nuevo`. Seleccione el modelo *Pedido de venta* y establezca el :guilabel:`Activador` en :guilabel:`Al usar webhook`."
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:164
 msgid "Set the :guilabel:`Target Record` to `model.env[payload.get('model')].browse(int(payload.get('id')))`, where:"
@@ -1016,7 +1016,7 @@ msgstr "En la sección :guilabel:`Tipo`, haga clic en :guilabel:`Actualizar regi
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:177
 msgid "In the :guilabel:`Action details` section, select :guilabel:`Update`, choose the field :guilabel:`Currency`, and select :guilabel:`USD`."
-msgstr "En la sección :guilabel:`Detalles de la acción`, seleccione :guilabel:`Actualizar`, elija el campo :guilabel:`Divisa` y seleccione :guilabel:`USD`."
+msgstr "En la sección :guilabel:`Detalles de la acción`, seleccione :guilabel:`Actualizar`, elija el campo :guilabel:`Moneda` y seleccione :guilabel:`USD`."
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:179
 #: ../../content/applications/general/automation_rules/webhooks.rst:255
@@ -1066,7 +1066,7 @@ msgstr "Este webhook utiliza código personalizado para crear un nuevo contacto 
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:224
 msgid "Go to :menuselection:`Settings --> Technical --> Automation --> Automation Rules` and click :guilabel:`New`. Select the *Contact* model and set the :guilabel:`Trigger` to :guilabel:`On webhook`."
-msgstr "Vaya a :menuselection:`Ajustes --> Técnico --> Automatización --> Reglas de automatización` y haga clic en :guilabel:`Nuevo`. Seleccione el modelo *Contacto* y establezca el :guilabel:`Desencadenante` en :guilabel:`Al recibir un webhook`."
+msgstr "Vaya a :menuselection:`Ajustes --> Técnico --> Automatización --> Reglas de automatización` y haga clic en :guilabel:`Nuevo`. Seleccione el modelo *Contacto* y establezca el :guilabel:`Activador` en :guilabel:`Al usar webhook`."
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:227
 msgid "Set the :guilabel:`Target Record` to `model.browse([2])`. This is essentially a placeholder as the code in the automated action tells the webhook what needs to be retrieved from the payload and in which model the record needs to be created."
@@ -1178,7 +1178,7 @@ msgstr "Apariencia de la empresa"
 
 #: ../../content/applications/general/backend_interface.rst:96
 msgid "To adapt the theme to the company, go to :menuselection:`Settings --> General Settings`, and scroll down to the :guilabel:`Companies` section:"
-msgstr "Para adaptar el tema a la empresa, vaya a :menuselection:`Ajustes --> Ajustes generales` y desplácese hasta la sección :guilabel:`Empresas`:"
+msgstr "Para adaptar el tema a la empresa, vaya a :menuselection:`Ajustes --> Opciones generales` y desplácese hasta la sección :guilabel:`Empresas`:"
 
 #: ../../content/applications/general/backend_interface.rst:99
 msgid ":guilabel:`Backend Theme Appearance`: upload the :guilabel:`Appsbar Image`, displayed at the bottom of the apps bar in the :guilabel:`Left Large` and :guilabel:`Right Large` positions. The setting is company-specific; when the theme is installed, the image and the :guilabel:`Favicon` of each company are initialized with the eYssen default images."
@@ -1202,7 +1202,7 @@ msgstr "El campo :guilabel:`Favicon` aún no se utiliza."
 
 #: ../../content/applications/general/backend_interface.rst:118
 msgid "On a new database, the colors of the email layout (:guilabel:`Document Layout`) are also set to the theme: ink for the header, deep blue for the buttons. They can be changed afterwards in the same settings."
-msgstr "En una base de datos nueva, los colores del diseño del correo electrónico (:guilabel:`Diseño del documento`) también se ajustan al tema: tinta para el encabezado y azul intenso para los botones. Se pueden cambiar después en los mismos ajustes."
+msgstr "En una base de datos nueva, los colores del diseño del correo electrónico (:guilabel:`Diseño de documento`) también se ajustan al tema: tinta para el encabezado y azul intenso para los botones. Se pueden cambiar después en los mismos ajustes."
 
 #: ../../content/applications/general/backend_interface.rst:132
 msgid "Color scheme (dark mode)"
@@ -1258,7 +1258,7 @@ msgstr "Con el módulo *MuK Dialog* (`muk_web_dialog`), las ventanas emergentes 
 
 #: ../../content/applications/general/backend_interface.rst:199
 msgid "click the :icon:`fa-expand` (:guilabel:`expand`) icon in the header of a dialog to enlarge it to the whole window, and the :icon:`fa-compress` (:guilabel:`compress`) icon to restore it;"
-msgstr "haga clic en el icono :icon:`fa-expand` (:guilabel:`expandir`) del encabezado de un diálogo para ampliarlo a toda la ventana, y en el icono :icon:`fa-compress` (:guilabel:`contraer`) para restaurarlo;"
+msgstr "haga clic en el icono :icon:`fa-expand` (:guilabel:`expandir`) del encabezado de un diálogo para ampliarlo a toda la ventana, y en el icono :icon:`fa-compress` (:guilabel:`comprimir`) para restaurarlo;"
 
 #: ../../content/applications/general/backend_interface.rst:201
 msgid "to choose the initial state of all dialogs, click the profile avatar, select :guilabel:`Preferences`, and set :guilabel:`Dialog Size` to :guilabel:`Minimize` (default) or :guilabel:`Maximize`."
@@ -1370,7 +1370,7 @@ msgstr ":guilabel:`NIF`: número de identificación fiscal."
 
 #: ../../content/applications/general/companies.rst:37
 msgid ":guilabel:`Company ID`: company's registry number, if different from :guilabel:`Tax ID`"
-msgstr ":guilabel:`ID de la empresa`: número de registro de la empresa, si es diferente del :guilabel:`NIF`"
+msgstr ":guilabel:`ID de la compañía`: número de registro de la empresa, si es diferente del :guilabel:`NIF`"
 
 #: ../../content/applications/general/companies.rst:38
 msgid ":ref:`Currency <multi-currency/config-main-currency>`"
@@ -1429,11 +1429,11 @@ msgstr "Diseño de documentos"
 
 #: ../../content/applications/general/companies.rst:69
 msgid "Configure the default layout of the company's printed and PDF documents (quotations, invoices, delivery slips, etc.). Go to :menuselection:`Settings`, then, in the :guilabel:`Companies` section, click :guilabel:`Configure Document Layout`. Layout settings are company-specific, but apply to all reports of that company."
-msgstr "Configure el diseño predeterminado de los documentos impresos y PDF de la empresa (presupuestos, facturas, albaranes de entrega, etc.). Vaya a :menuselection:`Ajustes` y, en la sección :guilabel:`Empresas`, haga clic en :guilabel:`Configurar diseño del documento`. Los ajustes de diseño son específicos de cada empresa, pero se aplican a todos los informes de esa empresa."
+msgstr "Configure el diseño predeterminado de los documentos impresos y PDF de la empresa (presupuestos, facturas, albaranes de entrega, etc.). Vaya a :menuselection:`Ajustes` y, en la sección :guilabel:`Compañías`, haga clic en :guilabel:`Configurar diseño de documento`. Los ajustes de diseño son específicos de cada empresa, pero se aplican a todos los informes de esa empresa."
 
 #: ../../content/applications/general/companies.rst:75
 msgid "The preview on the right side of the :guilabel:`Configure your document layout` window shows how the settings affect the documents."
-msgstr "La vista previa en el lado derecho de la ventana :guilabel:`Configure el diseño de su documento` muestra cómo afectan los ajustes a los documentos."
+msgstr "La vista previa en el lado derecho de la ventana :guilabel:`Configure el diseño de sus documentos` muestra cómo afectan los ajustes a los documentos."
 
 #: ../../content/applications/general/companies.rst:78
 msgid "The following settings are available:"
@@ -1465,7 +1465,7 @@ msgstr ":guilabel:`Dirección`: los datos de la empresa que se muestran en el en
 
 #: ../../content/applications/general/companies.rst:91
 msgid ":guilabel:`Tagline`: displayed in the header (Light, Striped, Bubble, Wave, and Folder layouts) or in the footer (Boxed and Bold layouts) of the documents."
-msgstr ":guilabel:`Eslogan`: se muestra en el encabezado (diseños Light, Striped, Bubble, Wave y Folder) o en el pie de página (diseños Boxed y Bold) de los documentos."
+msgstr ":guilabel:`Lema`: se muestra en el encabezado (diseños Light, Striped, Bubble, Wave y Folder) o en el pie de página (diseños Boxed y Bold) de los documentos."
 
 #: ../../content/applications/general/companies.rst:93
 msgid ":guilabel:`Footer`: the text displayed at the bottom of the documents, e.g., bank account details."
@@ -1525,11 +1525,11 @@ msgstr "En la vista de lista :guilabel:`Compañías`, abra el formulario de la c
 
 #: ../../content/applications/general/companies.rst:149
 msgid "In the :guilabel:`Branches` tab, click :guilabel:`Add a line` and fill in the :ref:`General Information <general/companies/company>` fields in the :guilabel:`Create Branches` window."
-msgstr "En la pestaña :guilabel:`Sucursales`, haga clic en :guilabel:`Agregar una línea` y complete los campos de :ref:`Información general <general/companies/company>` en la ventana :guilabel:`Crear sucursales`."
+msgstr "En la pestaña :guilabel:`Ramas`, haga clic en :guilabel:`Añadir una línea` y complete los campos de :ref:`Información general <general/companies/company>` en la ventana :guilabel:`Crear sucursales`."
 
 #: ../../content/applications/general/companies.rst:152
 msgid "To create branches from a branch and create a multi-level architecture, click :guilabel:`Add a line` in the new branch's :guilabel:`Branches` tab."
-msgstr "Para crear sucursales a partir de una sucursal y crear una arquitectura multinivel, haga clic en :guilabel:`Agregar una línea` en la pestaña :guilabel:`Sucursales` de la nueva sucursal."
+msgstr "Para crear sucursales a partir de una sucursal y crear una arquitectura multinivel, haga clic en :guilabel:`Añadir una línea` en la pestaña :guilabel:`Ramas` de la nueva sucursal."
 
 #: ../../content/applications/general/companies.rst:156
 msgid "Activate the :ref:`developer mode <developer-mode>` to set social media accounts and company-specific :doc:`email <email_communication>` system parameters."
@@ -1598,7 +1598,7 @@ msgstr "Los *correos electrónicos de resumen* son los resúmenes que los usuari
 
 #: ../../content/applications/general/companies/digest_emails.rst:8
 msgid "To start sending digest emails, begin by navigating to :menuselection:`Settings app --> Statistics section`, activate the :guilabel:`Digest Emails` feature, and click :guilabel:`Save`."
-msgstr "Para empezar a enviar correos electrónicos de resumen vaya a :menuselection:`Ajustes --> sección de Estadísticas`, active la función :guilabel:`Correos electrónicos de resumen` y haga clic en :guilabel:`Guardar`."
+msgstr "Para empezar a enviar correos electrónicos de resumen vaya a :menuselection:`Ajustes --> sección de Estadísticas`, active la función :guilabel:`Correos electrónicos del resumen` y haga clic en :guilabel:`Guardar`."
 
 #: ../../content/applications/general/companies/digest_emails.rst:19
 msgid "A variety of settings can be configured for digest emails, such as:"
@@ -1626,7 +1626,7 @@ msgstr "Agregar :abbr:`KPI (indicadores clave de rendimiento)` adicionales (requ
 
 #: ../../content/applications/general/companies/digest_emails.rst:28
 msgid "By default, the :guilabel:`Digest Email` feature is enabled. :guilabel:`Your Odoo Periodic Digest` serves as the primary template, which includes all :abbr:`KPI (key performance indicator)` measurements across the Odoo database, and is sent daily to administrators."
-msgstr "La función :guilabel:`Correos electrónicos de resumen` está habilitada de forma predeterminada. La plantilla principal es :guilabel:`Su resumen periódico de Odoo`, incluye todas las métricas de :abbr:`KPI (Indicador clave de rendimiento)` relacionadas a su base de datos de Odoo y los administradores la reciben todos los días."
+msgstr "La función :guilabel:`Correo electrónico del resumen` está habilitada de forma predeterminada. La plantilla principal es :guilabel:`Su resumen periódico de Odoo`, incluye todas las métricas de :abbr:`KPI (Indicador clave de rendimiento)` relacionadas a su base de datos de Odoo y los administradores la reciben todos los días."
 
 #: ../../content/applications/general/companies/digest_emails.rst:33
 msgid "When creating duplicates of databases that have sending capabilities (not testing-mode), the digest emails continue to send from the duplicate database, unless deactivated."
@@ -1634,7 +1634,7 @@ msgstr "Al crear duplicados de la base de datos desde los que se puedan enviar c
 
 #: ../../content/applications/general/companies/digest_emails.rst:36
 msgid "To deactivate the digest email, navigate to :menuselection:`Settings --> Statistics section`. Then, deactivate the :guilabel:`Digest Emails` feature, by un-ticking the checkbox, and clicking :guilabel:`Save`. See the section on :ref:`digest-emails/deactivate`."
-msgstr "Vaya a :menuselection:`Ajustes --> sección Estadísticas` para desactivar los correos de resumen. Después, desmarque la casilla junto a la opción :guilabel:`Correos electrónicos de resumen` para deshabilitar esta función y haga clic en :guilabel:`Guardar`. Consulte :ref:`digest-emails/deactivate` para obtener más información."
+msgstr "Vaya a :menuselection:`Ajustes --> sección Estadísticas` para desactivar los correos de resumen. Después, desmarque la casilla junto a la opción :guilabel:`Correos electrónicos del resumen` para deshabilitar esta función y haga clic en :guilabel:`Guardar`. Consulte :ref:`digest-emails/deactivate` para obtener más información."
 
 #: ../../content/applications/general/companies/digest_emails.rst:43
 msgid "Customize default digest email"
@@ -1656,12 +1656,12 @@ msgstr ":guilabel:`Título del resumen`: el nombre del correo electrónico de re
 #: ../../content/applications/general/companies/digest_emails.rst:52
 #: ../../content/applications/general/companies/digest_emails.rst:193
 msgid ":guilabel:`Periodicity`: control how often digest emails are sent (:guilabel:`Daily`, :guilabel:`Weekly`, :guilabel:`Monthly`, or :guilabel:`Quarterly`)."
-msgstr ":guilabel:`Periodicidad`: controla la frecuencia con la que se envían los correos de resumen (:guilabel:`Diario`, :guilabel:`Semanalmente`, :guilabel:`Mensualmente`, o :guilabel:`Trimestralmente`)."
+msgstr ":guilabel:`Periodicidad`: controla la frecuencia con la que se envían los correos de resumen (:guilabel:`Diariamente`, :guilabel:`Semanalmente`, :guilabel:`Mensualmente`, o :guilabel:`Trimestralmente`)."
 
 #: ../../content/applications/general/companies/digest_emails.rst:54
 #: ../../content/applications/general/companies/digest_emails.rst:195
 msgid ":guilabel:`Next Mailing Date`: the date on which the digest email will be sent again."
-msgstr ":guilabel:`Próxima fecha de envío`: la fecha en la que se volverá a enviar el correo electrónico de resumen."
+msgstr ":guilabel:`Fecha del próximo envío de correo`: la fecha en la que se volverá a enviar el correo electrónico de resumen."
 
 #: ../../content/applications/general/companies/digest_emails.rst:55
 #: ../../content/applications/general/companies/digest_emails.rst:196
@@ -1683,7 +1683,7 @@ msgstr "Desactivar el correo de resumen"
 
 #: ../../content/applications/general/companies/digest_emails.rst:78
 msgid "To manually deactivate an individual digest email, first navigate to :menuselection:`Settings app --> Statistics section`, and click :guilabel:`Configure Digest Emails`. Then, select the desired digest email from the list that should be deactivated."
-msgstr "Para desactivar un correo de resumen de manera individual, primero vaya a :menuselection:`Ajustes --> sección de Estadísticas` y haga clic en :guilabel:`Configure los correos electrónicos del resumen`. Después, seleccione el correo electrónico de resumen de esa lista que desea desactivar."
+msgstr "Para desactivar un correo de resumen de manera individual, primero vaya a :menuselection:`Ajustes --> sección de Estadísticas` y haga clic en :guilabel:`Configurar correos electrónicos del resumen`. Después, seleccione el correo electrónico de resumen de esa lista que desea desactivar."
 
 #: ../../content/applications/general/companies/digest_emails.rst:82
 msgid "Next, click :guilabel:`Deactivate` to deactivate the digest email for everyone. A deactivated digest can be reactivated with the :guilabel:`Activate` button. Both buttons are located at the top of the form, next to the :guilabel:`Send Now` button, which sends the digest immediately."
@@ -1699,7 +1699,7 @@ msgstr "Enviar el correo de resumen de forma manual"
 
 #: ../../content/applications/general/companies/digest_emails.rst:93
 msgid "To manually send a digest email, first navigate to :menuselection:`Settings app --> Statistics section`, and click :guilabel:`Configure Digest Emails`. Then, select the desired digest email, and click :guilabel:`SEND NOW`. This button is located in the top menu, just above the :guilabel:`Digest Name`."
-msgstr "Para enviar un correo de resumen de forma manual, primero vaya a :menuselection:`Ajustes --> sección de Estadísticas` y haga clic en :guilabel:`Configure los correos electrónicos del resumen`. Después, seleccione el correo electrónico de resumen deseado y haga clic en :guilabel:`enviar ahora`. Este botón se ubica en el menú superior, justo arriba de :guilabel:`Nombre del resumen`."
+msgstr "Para enviar un correo de resumen de forma manual, primero vaya a :menuselection:`Ajustes --> sección de Estadísticas` y haga clic en :guilabel:`Configurar correos electrónicos del resumen`. Después, seleccione el correo electrónico de resumen deseado y haga clic en :guilabel:`enviar ahora`. Este botón se ubica en el menú superior, justo arriba de :guilabel:`Nombre del resumen`."
 
 #: ../../content/applications/general/companies/digest_emails.rst:101
 msgid "KPIs"
@@ -1711,7 +1711,7 @@ msgstr "Puede agregar :abbr:`KPI (Indicador clave de rendimiento)` configurados 
 
 #: ../../content/applications/general/companies/digest_emails.rst:106
 msgid "First, navigate to :menuselection:`Settings app --> Statistics section`, and click :guilabel:`Configure Digest Emails`."
-msgstr "Primero, vaya a :menuselection:`Ajustes --> sección de Estadísticas` y haga clic en :guilabel:`Configure los correos electrónicos del resumen`."
+msgstr "Primero, vaya a :menuselection:`Ajustes --> sección de Estadísticas` y haga clic en :guilabel:`Configurar correos electrónicos del resumen`."
 
 #: ../../content/applications/general/companies/digest_emails.rst:109
 msgid "Then, select the desired digest email, and open the :guilabel:`KPIs` tab."
@@ -1759,7 +1759,7 @@ msgstr ":guilabel:`CRM`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:136
 msgid ":guilabel:`New Leads`"
-msgstr ":guilabel:`Nuevas iniciativas`"
+msgstr ":guilabel:`Nuevos leads`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:137
 msgid ":guilabel:`Opportunities Won`"
@@ -1783,11 +1783,11 @@ msgstr ":guilabel:`Punto de venta`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:144
 msgid ":guilabel:`POS Sales`"
-msgstr ":guilabel:`Ventas del punto de venta`"
+msgstr ":guilabel:`Ventas de TPV`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:149
 msgid ":guilabel:`Live Chat`"
-msgstr ":guilabel:`Chat en vivo`"
+msgstr ":guilabel:`Chat en directo`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:147
 msgid ":guilabel:`% of Happiness`"
@@ -1799,7 +1799,7 @@ msgstr ":guilabel:`Conversaciones gestionadas`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:149
 msgid ":guilabel:`Time to answer (sec)`"
-msgstr ":guilabel:`Tiempo de respuesta (seg)`"
+msgstr ":guilabel:`Tiempo para responder (seg)`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:152
 msgid ":guilabel:`Invoicing`"
@@ -1807,7 +1807,7 @@ msgstr ":guilabel:`Facturación`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:152
 msgid ":guilabel:`Revenue`"
-msgstr ":guilabel:`Ingresos`"
+msgstr ":guilabel:`Ingreso`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:155
 msgid "The KPIs of an app are only available if the app is installed."
@@ -1823,15 +1823,15 @@ msgstr "Los destinatarios del correo de resumen se agregan desde la pestaña :gu
 
 #: ../../content/applications/general/companies/digest_emails.rst:165
 msgid "To add a recipient, navigate to :menuselection:`Settings app --> Statistics section`, and click :guilabel:`Configure Digest Emails`. Then, select the desired digest email, and open the :guilabel:`Recipients` tab."
-msgstr "Para agregar un destinatario vaya a :menuselection:`Ajustes --> sección de Estadísticas` y haga clic en :guilabel:`Configure los correos electrónicos del resumen`. Después, seleccione el correo electrónico de resumen deseado y abra la pestaña :guilabel:`Destinatarios`."
+msgstr "Para agregar un destinatario vaya a :menuselection:`Ajustes --> sección de Estadísticas` y haga clic en :guilabel:`Configurar correos electrónicos del resumen`. Después, seleccione el correo electrónico de resumen deseado y abra la pestaña :guilabel:`Destinatarios`."
 
 #: ../../content/applications/general/companies/digest_emails.rst:169
 msgid "To add a recipient, click :guilabel:`Add a line`, and an :guilabel:`Add Recipients` pop-up window appears, with all available users to add as recipients."
-msgstr "Para agregar un destinatario, haga clic en :guilabel:`Agregar una línea` y aparecerá una ventana emergente para :guilabel:`agregar destinatarios`, donde podrá ver todos los usuarios que puede agregar como destinatarios."
+msgstr "Para agregar un destinatario, haga clic en :guilabel:`Añadir una línea` y aparecerá una ventana emergente para :guilabel:`agregar destinatarios`, donde podrá ver todos los usuarios que puede agregar como destinatarios."
 
 #: ../../content/applications/general/companies/digest_emails.rst:172
 msgid "From the pop-up window, tick the checkbox next to the :guilabel:`Name` of the user(s), and click the :guilabel:`Select` button."
-msgstr "En la ventana emergente, marque la casilla a un lado del :guilabel:`nombre` de los usuarios (o el usuario) y haga clic en el botón :guilabel:`Seleccionar`."
+msgstr "En la ventana emergente, marque la casilla a un lado del :guilabel:`Nombre` de los usuarios (o el usuario) y haga clic en el botón :guilabel:`Seleccionar`."
 
 #: ../../content/applications/general/companies/digest_emails.rst:175
 msgid "To remove a user as a recipient, click the :guilabel:`❌ (remove)` icon to the far-right of the user listed in the :guilabel:`Recipients` tab."
@@ -1847,7 +1847,7 @@ msgstr "Crear correos electrónicos de resumen"
 
 #: ../../content/applications/general/companies/digest_emails.rst:185
 msgid "To create a new digest email, navigate to :menuselection:`Settings app --> Statistics section`, and click :guilabel:`Configure Digest Emails`. Then, click :guilabel:`New` to create a new digest email."
-msgstr "Para crear un nuevo correo electrónico de resumen, vaya a :menuselection:`Aplicación Ajustes --> sección Estadísticas` y haga clic en :guilabel:`Configurar correos de resumen`. A continuación, haga clic en :guilabel:`Nuevo` para crear un nuevo correo electrónico de resumen."
+msgstr "Para crear un nuevo correo electrónico de resumen, vaya a :menuselection:`Aplicación Ajustes --> sección Estadísticas` y haga clic en :guilabel:`Configurar correos electrónicos del resumen`. A continuación, haga clic en :guilabel:`Nuevo` para crear un nuevo correo electrónico de resumen."
 
 #: ../../content/applications/general/companies/digest_emails.rst:189
 msgid "A separate page, with a blank digest email template appears, and presents a variety of editable settings, including:"
@@ -1859,7 +1859,7 @@ msgstr "Desde allí, asigne un :guilabel:`Título del resumen` al correo electr�
 
 #: ../../content/applications/general/companies/digest_emails.rst:206
 msgid "After clicking :guilabel:`Save`, the new custom digest email is available as a selection in the :guilabel:`Digest Email` field, located in the :menuselection:`Settings app --> Statistics section`."
-msgstr "Después de hacer clic en :guilabel:`guardar`, el nuevo correo electrónico de resumen estará disponible para seleccionarlo en el campo :guilabel:`Correo electrónico de resumen` situado en :menuselection:`Ajustes --> sección de Estadísticas`."
+msgstr "Después de hacer clic en :guilabel:`Guardar`, el nuevo correo electrónico de resumen estará disponible para seleccionarlo en el campo :guilabel:`Correo electrónico del resumen` situado en :menuselection:`Ajustes --> sección de Estadísticas`."
 
 #: ../../content/applications/general/companies/digest_emails.rst:212
 msgid "Custom KPIs"
@@ -2051,7 +2051,7 @@ msgstr ":guilabel:`Estructura`"
 
 #: ../../content/applications/general/companies/email_template.rst:45
 msgid ":guilabel:`Bulleted list`: Create a simple bulleted list."
-msgstr ":guilabel:`Lista con viñetas`: crea una lista con viñetas."
+msgstr ":guilabel:`Lista de viñetas`: crea una lista con viñetas."
 
 #: ../../content/applications/general/companies/email_template.rst:46
 msgid ":guilabel:`Numbered list`: Create a list with numbering."
@@ -2059,7 +2059,7 @@ msgstr ":guilabel:`Lista numerada`: crea una lista numerada."
 
 #: ../../content/applications/general/companies/email_template.rst:47
 msgid ":guilabel:`Checklist`: Track tasks with a checklist."
-msgstr ":guilabel:`Lista de pendientes`: lleva seguimiento de las tareas con una lista de pendientes."
+msgstr ":guilabel:`Lista de comprobación`: lleva seguimiento de las tareas con una lista de pendientes."
 
 #: ../../content/applications/general/companies/email_template.rst:48
 msgid ":guilabel:`Table`: Insert a table."
@@ -2115,7 +2115,7 @@ msgstr ":guilabel:`Texto`: bloque para un párrafo."
 
 #: ../../content/applications/general/companies/email_template.rst:64
 msgid ":guilabel:`Media`"
-msgstr ":guilabel:`Multimedia`"
+msgstr ":guilabel:`Medios`"
 
 #: ../../content/applications/general/companies/email_template.rst:66
 msgid ":guilabel:`Image`: Insert an image."
@@ -2163,7 +2163,7 @@ msgstr ":guilabel:`Marcadores de posición dinámicos`: agregue contenido person
 
 #: ../../content/applications/general/companies/email_template.rst:87
 msgid "To use any of these options, click on the desired feature from the powerbox drop-down menu. To format existing text with a text-related option (e.g. :guilabel:`Heading 1`, :guilabel:`Switch direction`, etc.), highlight the text, then type in the activator key (forward slash) `/`, and select the desired option from the drop-down menu."
-msgstr "Si desea usar cualquiera de estas opciones, haga clic en la función deseada desde el menú desplegable de la paleta de comandos. Para dar formato a un texto existente con una opción de texto (por ejemplo, :guilabel:`Encabezado 1`, :guilabel:`Cambiar dirección`, etc.), resalte el texto, teclee la tecla de activación (barra inclinada) `/` y seleccione la opción deseada en el menú desplegable."
+msgstr "Si desea usar cualquiera de estas opciones, haga clic en la función deseada desde el menú desplegable de la paleta de comandos. Para dar formato a un texto existente con una opción de texto (por ejemplo, :guilabel:`Título 1`, :guilabel:`Cambiar dirección`, etc.), resalte el texto, teclee la tecla de activación (barra inclinada) `/` y seleccione la opción deseada en el menú desplegable."
 
 #: ../../content/applications/general/companies/email_template.rst:101
 msgid ":ref:`Using dynamic placeholders <email_template/dynamic-placeholders>`"
@@ -2191,15 +2191,15 @@ msgstr "Los *marcadores de posición dinámicos* hacen referencia a ciertos camp
 
 #: ../../content/applications/general/companies/email_template.rst:133
 msgid "Many companies like to customize their emails with a personalized piece of customer information to grab attention. This can be accomplished in Odoo by referencing a field within a model by inserting a dynamic placeholder. For example, a customer's name can be referenced in the email from the :guilabel:`Customer` field on the :guilabel:`Sales Order` model. The dynamic placeholder for this field is: `{{ object.partner_id }}`."
-msgstr "A muchas empresas les gusta personalizar sus correos electrónicos con información personalizada del cliente para que destaquen. Esto es posible en Odoo si se hace referencia a un campo dentro de un modelo, solo es necesario insertar un marcador de posición dinámico. Por ejemplo, puede agregar el nombre de un cliente al correo electrónico con el campo :guilabel:`Cliente` en el modelo de la :guilabel:`orden de venta`. El marcador de posición dinámico para este campo es `{{ object.partner_id }}`."
+msgstr "A muchas empresas les gusta personalizar sus correos electrónicos con información personalizada del cliente para que destaquen. Esto es posible en Odoo si se hace referencia a un campo dentro de un modelo, solo es necesario insertar un marcador de posición dinámico. Por ejemplo, puede agregar el nombre de un cliente al correo electrónico con el campo :guilabel:`Cliente` en el modelo del :guilabel:`Pedido de venta`. El marcador de posición dinámico para este campo es `{{ object.partner_id }}`."
 
 #: ../../content/applications/general/companies/email_template.rst:139
 msgid "Dynamic placeholders are encoded to display fields from within the database. Dynamic placeholders can be used in the :guilabel:`Body` (:guilabel:`Content` Tab) of the email template. They can also be used in the fields present in the :guilabel:`Email Configuration` tab, the :guilabel:`Subject` of the email, and the :guilabel:`Language`."
-msgstr "Los marcadores de posición dinámicos están codificados para mostrar campos desde la base de datos y se pueden usar en el :guilabel:`cuerpo` (en la pestaña :guilabel:`Contenido`) de la plantilla de correo electrónico. También se pueden utilizar en los campos disponibles en la pestaña :guilabel:`Configuración de correo electrónico`, el :guilabel:`asunto` del correo electrónico y el :guilabel:`idioma`."
+msgstr "Los marcadores de posición dinámicos están codificados para mostrar campos desde la base de datos y se pueden usar en el :guilabel:`cuerpo` (en la pestaña :guilabel:`Cuerpo`) de la plantilla de correo electrónico. También se pueden utilizar en los campos disponibles en la pestaña :guilabel:`Configuración del correo electrónico`, el :guilabel:`Asunto` del correo electrónico y el :guilabel:`Idioma`."
 
 #: ../../content/applications/general/companies/email_template.rst:144
 msgid "To use the dynamic placeholders in the :guilabel:`Body` of an email open the **powerbox** feature by typing in `/` into the body of the email template under the :guilabel:`Content` tab. Scroll to the bottom of the options list, to :guilabel:`Marketing Tools`. Next, select :guilabel:`Dynamic Placeholder`. Then select the dynamic placeholder from a list of available options and follow the prompts to configure it with the desired corresponding Odoo field. Each dynamic placeholder will vary in configuration."
-msgstr "Para usar los marcadores de posición dinámicos en el :guilabel:`cuerpo` de un correo electrónico, abra la función **paleta de comandos**. Escriba `/` en el cuerpo de la plantilla de correo en la pestaña :guilabel:`Contenido`, vaya a la parte inferior de la lista de opciones, a :guilabel:`Herramientas de marketing` y después seleccione :guilabel:`marcador de posición dinámico`. Elija un marcador de posición dinámico en la lista de opciones disponibles y siga las instrucciones para configurarlo con el campo correspondiente deseado. Cada marcador de posición dinámico se configura de forma diferente."
+msgstr "Para usar los marcadores de posición dinámicos en el :guilabel:`cuerpo` de un correo electrónico, abra la función **paleta de comandos**. Escriba `/` en el cuerpo de la plantilla de correo en la pestaña :guilabel:`Cuerpo`, vaya a la parte inferior de la lista de opciones, a :guilabel:`Herramientas de marketing` y después seleccione :guilabel:`Marcador de posición dinámico`. Elija un marcador de posición dinámico en la lista de opciones disponibles y siga las instrucciones para configurarlo con el campo correspondiente deseado. Cada marcador de posición dinámico se configura de forma diferente."
 
 #: ../../content/applications/general/companies/email_template.rst:160
 msgid "Each unique combination of :guilabel:`Fields`, :guilabel:`Sub-models` and :guilabel:`Sub-fields` creates a different dynamic placeholder. Imagine it as a combination to the field that is being created."
@@ -2227,7 +2227,7 @@ msgstr "Restablecer plantillas de correo electrónico"
 
 #: ../../content/applications/general/companies/email_template.rst:188
 msgid "Should the email template not work because the code has been altered it can be reset to restore it back to the out-of-box default template. Simply click on the :guilabel:`Reset Template` button in the upper left-hand of the screen and the template will be reset."
-msgstr "Si la plantilla de correo electrónico no funciona porque el código ha sido alterado, se puede reestablecer de nuevo a la plantilla predeterminada. Simplemente haga clic en el botón :guilabel:`Reestablecer plantilla` situado en la parte superior izquierda de la pantalla y la plantilla se reestablecerá."
+msgstr "Si la plantilla de correo electrónico no funciona porque el código ha sido alterado, se puede reestablecer de nuevo a la plantilla predeterminada. Simplemente haga clic en el botón :guilabel:`Restablecer plantilla` situado en la parte superior izquierda de la pantalla y la plantilla se reestablecerá."
 
 #: ../../content/applications/general/companies/email_template.rst:201
 msgid "Default reply on email templates"
@@ -2235,7 +2235,7 @@ msgstr "Respuesta predeterminada en las plantillas de correo electrónico"
 
 #: ../../content/applications/general/companies/email_template.rst:203
 msgid "Under the :guilabel:`Email Configuration` tab on an email template, there is a :guilabel:`Reply To` field. In this field, add email addresses to which replies are redirected when sending emails en masse using this template."
-msgstr "En la pestaña de :guilabel:`Configuración de correo electrónico` en una plantilla de correo está el campo :guilabel:`Responder a`. En este campo, agregue las direcciones de correo electrónico a las que se redirigen las respuestas cuando se envían correos electrónicos en masa utilizando esta plantilla.     "
+msgstr "En la pestaña de :guilabel:`Configuración del correo electrónico` en una plantilla de correo está el campo :guilabel:`Responder a`. En este campo, agregue las direcciones de correo electrónico a las que se redirigen las respuestas cuando se envían correos electrónicos en masa utilizando esta plantilla.     "
 
 #: ../../content/applications/general/companies/email_template.rst:208
 msgid "Add multiple email addresses by adding a comma `,` between the addresses or dynamic placeholders."
@@ -2259,7 +2259,7 @@ msgstr "CC y CCO en las plantillas de correo electrónico"
 
 #: ../../content/applications/general/companies/email_template.rst:243
 msgid "In the :guilabel:`Email Configuration` tab of an email template, the :guilabel:`Cc` field contains the comma-separated addresses that receive a carbon copy of the emails sent with the template."
-msgstr "En la pestaña :guilabel:`Configuración de correo electrónico` de una plantilla de correo electrónico, el campo :guilabel:`CC` contiene las direcciones, separadas por comas, que reciben una copia de los correos electrónicos enviados con la plantilla."
+msgstr "En la pestaña :guilabel:`Configuración del correo electrónico` de una plantilla de correo electrónico, el campo :guilabel:`CC` contiene las direcciones, separadas por comas, que reciben una copia de los correos electrónicos enviados con la plantilla."
 
 #: ../../content/applications/general/companies/email_template.rst:246
 msgid "With the *Email CC and BCC* module (`mail_composer_cc_bcc`), a :guilabel:`Bcc` field is added under it, for blind carbon copy recipients, and default Cc and Bcc contacts can be set on the company. See :ref:`discuss/chatter-cc-bcc`."
@@ -2267,7 +2267,7 @@ msgstr "Con el módulo *Email CC and BCC* (`mail_composer_cc_bcc`), se añade de
 
 #: ../../content/applications/general/companies/email_template.rst:251
 msgid "Both fields are hidden when :guilabel:`Default recipients` is enabled on the template."
-msgstr "Ambos campos se ocultan cuando la opción :guilabel:`Destinatarios predeterminados` está habilitada en la plantilla."
+msgstr "Ambos campos se ocultan cuando la opción :guilabel:`Destinatarios por defecto` está habilitada en la plantilla."
 
 #: ../../content/applications/general/companies/email_template.rst:254
 msgid "Transactional emails and corresponding URLs"
@@ -2291,7 +2291,7 @@ msgstr "La clave `web.base.url` solo puede tener un valor, esto significa que si
 
 #: ../../content/applications/general/companies/email_template.rst:273
 msgid "If the :guilabel:`Value` of the :guilabel:`web.base.url` system parameter is equal to `https://www.mycompany.com` and there are two separate companies in Odoo with different website URLs: `https://www.mycompany2.com` and `https://www.mycompany1.com`, the links created by Odoo to share a document, or send a transactional email, come from the domain: `https://www.mycompany.com`, regardless of which company sends the document or email."
-msgstr "Si el :guilabel:`valor` del parámetro del sistema :guilabel:`web.base.url` es igual a `https://www.miempresa.com` y hay dos empresas separadas en Odoo con distintas URL para los sitios web `https://www.miempresa.com` y `https://www.miempresa1.com`, los enlaces que Odoo crea para compartir un documento o enviar un correo transaccional provienen del dominio `https://www.miempresa.com`, sin importar qué empresa envía el documento o correo electrónico."
+msgstr "Si el :guilabel:`Valor` del parámetro del sistema :guilabel:`web.base.url` es igual a `https://www.miempresa.com` y hay dos empresas separadas en Odoo con distintas URL para los sitios web `https://www.miempresa.com` y `https://www.miempresa1.com`, los enlaces que Odoo crea para compartir un documento o enviar un correo transaccional provienen del dominio `https://www.miempresa.com`, sin importar qué empresa envía el documento o correo electrónico."
 
 #: ../../content/applications/general/companies/email_template.rst:279
 msgid "This is not always the case, as some Odoo applications (*eCommerce*, for example) have a link established in the database with the *Website* application. In that case, if a specific domain is defined for the website, the URL generated in the email template uses the domain defined on the corresponding website of the company."
@@ -2327,7 +2327,7 @@ msgstr "El botón de idioma no aparecerá si no hay varios idiomas instalados y 
 
 #: ../../content/applications/general/companies/email_template.rst:320
 msgid "A pop-up window with the different languages installed on the database appears. From this pop-up, editing of translations is possible. When the desired changes have been made, click the :guilabel:`Save` button to save the changes."
-msgstr "Aparecerá una ventana emergente con los diferentes idiomas instalados en la base de datos, desde allí podrá editar las traducciones. Cuando haya realizado los cambios deseados, haga clic en el botón correspondiente para :guilabel:`guardar` los cambios."
+msgstr "Aparecerá una ventana emergente con los diferentes idiomas instalados en la base de datos, desde allí podrá editar las traducciones. Cuando haya realizado los cambios deseados, haga clic en el botón correspondiente para :guilabel:`Guardar` los cambios."
 
 #: ../../content/applications/general/companies/email_template.rst:333
 msgid "When editing the translations, the default language set in the database appears in **bold**."
@@ -2841,7 +2841,7 @@ msgstr "Primero vaya al `portal de Microsoft Azure <https://portal.azure.com/>`_
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:30
 msgid "Now, click on :guilabel:`Add (+)`, located in the top menu, and then select :guilabel:`App registration`. On the :guilabel:`Register an application` screen, rename the :guilabel:`Name` to `Odoo` or something recognizable. Under the :guilabel:`Supported account types` section select :guilabel:`Accounts in any organizational directory (Any Microsoft Entra ID directory - Multitenant) and personal Microsoft accounts (e.g. Skype, Xbox)`."
-msgstr "Ahora haga clic en :guilabel:`Agregar (+)` en la parte superior del menú y seleccione :guilabel:`Registro de aplicación`. En la pantalla :guilabel:`Registre una aplicación` cambie el :guilabel:`nombre` a `Odoo` o a algún otro que pueda reconocer. En la sección :guilabel:`Tipos de cuentas compatibles` seleccione :guilabel:`Cuentas en cualquier directorio organizacional (cualquier inquilino - multiinquilino de Microsoft Entra) y cuentas de Microsoft personales (por ejemplo, Skype, Xbox)`."
+msgstr "Ahora haga clic en :guilabel:`Agregar (+)` en la parte superior del menú y seleccione :guilabel:`Registro de aplicación`. En la pantalla :guilabel:`Registre una aplicación` cambie el :guilabel:`Nombre` a `Odoo` o a algún otro que pueda reconocer. En la sección :guilabel:`Tipos de cuentas compatibles` seleccione :guilabel:`Cuentas en cualquier directorio organizacional (cualquier inquilino - multiinquilino de Microsoft Entra) y cuentas de Microsoft personales (por ejemplo, Skype, Xbox)`."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:36
 msgid "Under the :guilabel:`Redirect URL` section, select :guilabel:`Web` as the platform, and then input `https://<web base url>/microsoft_outlook/confirm` in the :guilabel:`URL` field. The `web.base.url` is subject to change depending on the URL used to log in to the database."
@@ -2905,11 +2905,11 @@ msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:83
 msgid "In the left sidebar menu, select :guilabel:`Users and Groups`. Next, click on :guilabel:`(+) Add User/Group`. Depending on the account, either a :guilabel:`Group` and a :guilabel:`User` can be added, or only :guilabel:`Users`. Personal accounts will only allow for :guilabel:`Users` to be added."
-msgstr "En el menú del lado izquierdo, seleccione :guilabel:`Users and Groups` (usuarios y grupos). Después, haga clic en :guilabel:`(+) Add User/Group` (agregar un usuario o grupo). Dependiendo de la cuenta podrá agregar ya sea un :guilabel:`grupo` y un :guilabel:`usuario` o solo un :guilabel:`usuario`. En las cuentas personales solo es posible agregar :guilabel:`usuarios`."
+msgstr "En el menú del lado izquierdo, seleccione :guilabel:`Users and Groups` (usuarios y grupos). Después, haga clic en :guilabel:`(+) Add User/Group` (agregar un usuario o grupo). Dependiendo de la cuenta podrá agregar ya sea un :guilabel:`Grupo` y un :guilabel:`Usuario` o solo un :guilabel:`Usuario`. En las cuentas personales solo es posible agregar :guilabel:`Usuarios`."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:88
 msgid "Under :guilabel:`Users` or :guilabel:`Groups`, click on :guilabel:`None Selected` and add the users or group of users that will be sending emails from the :guilabel:`Microsoft account` in Odoo. :guilabel:`Add` the users/groups, click :guilabel:`Select`, and then :guilabel:`Assign` them to the application."
-msgstr "En :guilabel:`usuarios` o :guilabel:`grupos`, haga clic en :guilabel:`Ninguno seleccionado` y agregue los usuarios o el grupo de usuarios que enviará correos desde la :guilabel:`cuenta de Microsoft` en Odoo. :guilabel:`Agregue` a los usuarios y grupos, haga clic en :guilabel:`Seleccionar` y después :guilabel:`asígnelos` a la aplicación."
+msgstr "En :guilabel:`Usuarios` o :guilabel:`Grupos`, haga clic en :guilabel:`Ninguno seleccionado` y agregue los usuarios o el grupo de usuarios que enviará correos desde la :guilabel:`cuenta de Microsoft` en Odoo. :guilabel:`Agregue` a los usuarios y grupos, haga clic en :guilabel:`Seleccionar` y después :guilabel:`asígnelos` a la aplicación."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:94
 #: ../../content/applications/general/integrations/google_translate.rst:59
@@ -2975,7 +2975,7 @@ msgstr "Primero, abra la base de datos de Odoo y vaya al módulo :guilabel:`Apli
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:145
 msgid "Next, navigate to :menuselection:`Settings --> General Settings`, and under the :guilabel:`Discuss` section, ensure that the checkbox for :guilabel:`Custom Email Servers` is checked. This populates a new option for :guilabel:`Outlook Credentials`."
-msgstr "Vaya a :menuselection:`Ajustes --> Ajustes generales` y asegúrese de que el botón :guilabel:`Servidores personalizados de correo electrónico`, que se encuentra en la sección :guilabel:`Conversaciones` esté activado. De esta manera aparecerá una nueva opción llamada :guilabel:`credenciales de Outlook`."
+msgstr "Vaya a :menuselection:`Ajustes --> Opciones generales` y asegúrese de que el botón :guilabel:`Servidores personalizados de correo electrónico`, que se encuentra en la sección :guilabel:`Conversaciones` esté activado. De esta manera aparecerá una nueva opción llamada :guilabel:`credenciales de Outlook`."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:149
 msgid ":guilabel:`Save` the progress."
@@ -2992,11 +2992,11 @@ msgstr "Configurar servidor de correos electrónicos salientes"
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:164
 msgid "On the :guilabel:`General Settings` page, under the :guilabel:`Custom Email Servers` setting, click the :guilabel:`Outgoing Email Servers` link to configure the Microsoft account."
-msgstr "En la página de los :guilabel:`ajustes generales` vaya a la parte de :guilabel:`Servidores personalizados de correo electrónico` y haga clic en el enlace :guilabel:`Servidores de correo saliente` para configurar su cuenta de Microsoft."
+msgstr "En la página de :guilabel:`Opciones generales` vaya a la parte de :guilabel:`Servidores personalizados de correo electrónico` y haga clic en el enlace :guilabel:`Servidores de correo electrónico saliente` para configurar su cuenta de Microsoft."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:167
 msgid "Then, create a new email server and check the box for :guilabel:`Outlook`. Next, fill in the :guilabel:`Name` (it can be anything) and the Microsoft Outlook email :guilabel:`Username`."
-msgstr "Cree un nuevo servidor de correo electrónico y marque la casilla de :guilabel:`Outlook`. Ahora, llene el :guilabel:`nombre` (puede ser lo que sea) y el :guilabel:`nombre se usuario` del correo electrónico de Microsoft Outlook."
+msgstr "Cree un nuevo servidor de correo electrónico y marque la casilla de :guilabel:`Outlook`. Ahora, llene el :guilabel:`Nombre` (puede ser lo que sea) y el :guilabel:`Nombre de usuario` del correo electrónico de Microsoft Outlook."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:170
 msgid "If the :guilabel:`From Filter` field is empty, enter either a :ref:`domain or email address <email-outbound-unique-address>`."
@@ -3016,11 +3016,11 @@ msgstr "Página de permito para permitir el acceso entre la nueva aplicación y 
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:182
 msgid "Then, allow Odoo to access the Microsoft account by clicking on :guilabel:`Yes`. After this, the page will navigate back to the newly configured :guilabel:`Outgoing Mail Server` in Odoo. The configuration automatically loads the :guilabel:`token` in Odoo, and a tag stating :guilabel:`Outlook Token Valid` appears in green."
-msgstr "Haga clic en :guilabel:`sí` para permitir que Odoo acceda a su cuenta de Microsoft. Después, la página lo redireccionará de regreso al :guilabel:`Servidor de correos salientes` que acaba de crear. La configuración carga automáticamente el :guilabel:`token` en Odoo y también aparecerá una etiqueta verde llamada :guilabel:`Token de Outlook válido`."
+msgstr "Haga clic en :guilabel:`Sí` para permitir que Odoo acceda a su cuenta de Microsoft. Después, la página lo redireccionará de regreso al :guilabel:`Servidor de correo de salida` que acaba de crear. La configuración carga automáticamente el :guilabel:`token` en Odoo y también aparecerá una etiqueta verde llamada :guilabel:`Token de Outlook válido`."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:194
 msgid "Finally, click :guilabel:`Test Connection`. A confirmation message should appear. The Odoo database can now send safe, secure emails through Microsoft Outlook using OAuth authentication."
-msgstr "Ahora haga clic en :guilabel:`probar conexión`, debería aparecer un mensaje de confirmación. Ahora, la base de datos de Odoo puede enviar correos seguros a través de Microsoft Outlook con la ayuda de la autenticación OAuth."
+msgstr "Ahora haga clic en :guilabel:`Probar conexión`, debería aparecer un mensaje de confirmación. Ahora, la base de datos de Odoo puede enviar correos seguros a través de Microsoft Outlook con la ayuda de la autenticación OAuth."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:200
 msgid "Configuration with a single outgoing mail server"
@@ -3032,7 +3032,7 @@ msgstr "Configurar un solo servidor de salida es de las opciones más simples di
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:205
 msgid "A generic email address would be used to send emails for all users within the database. For example it could be structured with a `notifications` alias (`notifications@example.com`) or `contact` alias (`contact@example.com`). This address must be set as the :guilabel:`FROM Filtering` on the server. This address must also match the `{mail.default.from}@{mail.catchall.domain}` key combination in the system parameters."
-msgstr "Debe usar una dirección de correo electrónico para enviar correos a todos los usuarios dentro de la base de datos. Por ejemplo, se puede estructurar con un alias de `notificaciones` (`notificaciones@ejemplo.com`) o un alias de `contacto` alias (`contacot@ejemplo.com`). Esta dirección debe estar establecida como :guilabel:`Filtrado DESDE` en el servidor. También debe coincidir con la combinación clave `{mail.default.from}@{mail.catchall.domain}` en los parámetros del sistema.        "
+msgstr "Debe usar una dirección de correo electrónico para enviar correos a todos los usuarios dentro de la base de datos. Por ejemplo, se puede estructurar con un alias de `notificaciones` (`notificaciones@ejemplo.com`) o un alias de `contacto` alias (`contacot@ejemplo.com`). Esta dirección debe estar establecida como :guilabel:`Filtro DESDE` en el servidor. También debe coincidir con la combinación clave `{mail.default.from}@{mail.catchall.domain}` en los parámetros del sistema.        "
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:212
 #: ../../content/applications/general/email_communication/azure_oauth.rst:256
@@ -3184,7 +3184,7 @@ msgstr "El protocolo del Convenio de remitentes (SPF, por sus siglas en inglés)
 
 #: ../../content/applications/general/email_communication/email_domain.rst:32
 msgid "In Odoo, the **SPF test is performed on the bounce address** defined under the :guilabel:`Alias Domain` field found under the database's :guilabel:`General Settings`. If using a custom domain as :guilabel:`Alias Domain`, it is necessary to configure it to be SPF-compliant."
-msgstr "Odoo **realiza la verificación de SPF en la dirección de devolución** definida en el campo :guilabel:`Dominio del seudónimo` que se encuentra en los :guilabel:`ajustes generales` de la base de datos. Si utiliza un dominio personalizado como :guilabel:`dominio del seudónimo` deberá configurarlo para que cumpla con SPF."
+msgstr "Odoo **realiza la verificación de SPF en la dirección de devolución** definida en el campo :guilabel:`Dominio de alias` que se encuentra en las :guilabel:`Opciones generales` de la base de datos. Si utiliza un dominio personalizado como :guilabel:`Dominio de alias` deberá configurarlo para que cumpla con SPF."
 
 #: ../../content/applications/general/email_communication/email_domain.rst:36
 msgid "The SPF policy of a domain is set using a TXT record. The way to create or modify this record depends on the provider hosting the :abbr:`DNS (Domain Name System)` zone of the domain name."
@@ -3564,7 +3564,7 @@ msgstr "Usar direcciones de correo electrónico personales (por ejemplo, `mitche
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:253
 msgid "Incoming mail servers are created by going to :menuselection:`Settings --> Technical --> Emails: Incoming Mail Servers`, or, after enabling :guilabel:`Use Custom Email Servers` in the :guilabel:`Emails` section of the :menuselection:`Settings` app, by clicking :guilabel:`Incoming Email Servers`."
-msgstr "Los servidores de correo entrante se crean accediendo a :menuselection:`Ajustes --> Técnico --> Correos electrónicos: Servidores de correo entrante`, o bien, tras habilitar :guilabel:`Usar servidores de correo personalizados` en la sección :guilabel:`Correos electrónicos` de la aplicación :menuselection:`Ajustes`, haciendo clic en :guilabel:`Servidores de correo entrante`."
+msgstr "Los servidores de correo entrante se crean accediendo a :menuselection:`Ajustes --> Técnico --> Correos electrónicos: Servidores de correo entrante`, o bien, tras habilitar :guilabel:`Utilizar servidores de correo electrónico personalizados` en la sección :guilabel:`Correos electrónicos` de la aplicación :menuselection:`Ajustes`, haciendo clic en :guilabel:`Servidores de correo electrónico entrante`."
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:258
 msgid "The incoming mail server form contains the following fields:"
@@ -3588,11 +3588,11 @@ msgstr ":guilabel:`Crear un nuevo registro`: el modelo en el que se crean nuevos
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:266
 msgid ":guilabel:`Keep Attachments` and :guilabel:`Keep Original` (in the :guilabel:`Advanced` tab): whether attachments and a full copy of the original email are kept."
-msgstr ":guilabel:`Conservar adjuntos` y :guilabel:`Conservar original` (en la pestaña :guilabel:`Avanzado`): si se conservan los adjuntos y una copia completa del correo electrónico original."
+msgstr ":guilabel:`Guardar archivos adjuntos` y :guilabel:`Mantener el original` (en la pestaña :guilabel:`Avanzado`): si se conservan los adjuntos y una copia completa del correo electrónico original."
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:269
 msgid "Click :guilabel:`Test & Confirm` to validate the connection, and :guilabel:`Fetch Now` to retrieve the emails immediately."
-msgstr "Haga clic en :guilabel:`Probar y confirmar` para validar la conexión, y en :guilabel:`Recuperar ahora` para obtener los correos electrónicos de inmediato."
+msgstr "Haga clic en :guilabel:`Probar y confirmar` para validar la conexión, y en :guilabel:`Buscar ahora` para obtener los correos electrónicos de inmediato."
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:273
 msgid "We recommend using the IMAP protocol over the POP protocol, as IMAP fetches all unread emails, while POP fetches all the emails' history and then tags them as deleted in your mailbox."
@@ -3664,11 +3664,11 @@ msgstr "Para cambiar el comportamiento predeterminado, habilite el :ref:`develop
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:346
 msgid "For the first parameter, enter `mail.gateway.loop.minutes` as the :guilabel:`Key` and choose a number of minutes as the :guilabel:`Value` (`120` is the default behavior)."
-msgstr "Para el primer parámetro ingrese `mail.gateway.loop.minutes` como la :guilabel:`clave` y elija un número de minutos como el :guilabel:`valor` (`120` es el comportamiento predeterminado)."
+msgstr "Para el primer parámetro ingrese `mail.gateway.loop.minutes` como la :guilabel:`Clave` y elija un número de minutos como el :guilabel:`Valor` (`120` es el comportamiento predeterminado)."
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:348
 msgid "For the second parameter, enter `mail.gateway.loop.threshold` as the :guilabel:`Key` and choose a number of emails as the :guilabel:`Value` (`20` is the default behavior)."
-msgstr "Para el segundo parámetro ingrese `mail.gateway.loop.threshold` como la :guilabel:`clave` y elija un número de correos como el :guilabel:`valor` (`20` es el comportamiento predeterminado)."
+msgstr "Para el segundo parámetro ingrese `mail.gateway.loop.threshold` como la :guilabel:`Clave` y elija un número de correos como el :guilabel:`Valor` (`20` es el comportamiento predeterminado)."
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:352
 msgid "Allow alias domain system parameter"
@@ -3768,7 +3768,7 @@ msgstr "El primer paso es configurar los registros :ref:`SPF <email-domain-spf>`
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:75
 msgid "Next, the custom domain must be set as the alias domain of a company. Select the company, open the :guilabel:`Settings`, and add the custom domain under the :guilabel:`Alias Domain` field."
-msgstr "Luego deberá configurar el dominio personalizado como el dominio del seudónimo de una empresa. Seleccione la empresa, abra los :guilabel:`ajustes` y agregue el dominio personalizado en el campo :guilabel:`Dominio del seudónimo`."
+msgstr "Luego deberá configurar el dominio personalizado como el dominio del seudónimo de una empresa. Seleccione la empresa, abra los :guilabel:`Ajustes` y agregue el dominio personalizado en el campo :guilabel:`Dominio de alias`."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:78
 msgid "After adding the alias domain, click the :icon:`oi-arrow-right` (:guilabel:`internal link`) icon to assign more companies to the custom domain if needed. Enable the :ref:`developer-mode` mode to modify the default aliases if desired:"
@@ -3776,15 +3776,15 @@ msgstr "Después de agregar el dominio del seudónimo, haga clic en el icono :ic
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:82
 msgid ":guilabel:`Bounce Alias`: the mailbox used to catch delivery errors and populate the :ref:`red envelope <email-issues-outgoing-delivery-failure>` on the corresponding message."
-msgstr ":guilabel:`Seudónimo de devolución`: El buzón que se utiliza para recibir los errores de entrega y hacer que aparezca el :ref:`sobre rojo <email-issues-outgoing-delivery-failure>` en el mensaje correspondiente."
+msgstr ":guilabel:`Alias de rebote`: El buzón que se utiliza para recibir los errores de entrega y hacer que aparezca el :ref:`sobre rojo <email-issues-outgoing-delivery-failure>` en el mensaje correspondiente."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:84
 msgid ":guilabel:`Catchall Alias`: the default mailbox used to centralize all replies."
-msgstr ":guilabel:`Seudónimo de catchall`: El buzón predeterminado utilizado para centralizar todas las respuestas."
+msgstr ":guilabel:`Alias de catchall`: El buzón predeterminado utilizado para centralizar todas las respuestas."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:85
 msgid ":guilabel:`Default From Alias`: the default sender address."
-msgstr ":guilabel:`Seudónimo de origen predeterminado`: La dirección del remitente predeterminada. "
+msgstr ":guilabel:`Alias Desde por defecto`: La dirección del remitente predeterminada. "
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:88
 msgid "At the creation of the first alias domain, all companies will use it. If you create a new company, the alias domain automatically set is the one with the lowest priority (ad displayed on the alias domain list in :ref:`developer-mode`)."
@@ -3824,11 +3824,11 @@ msgstr "Un servidor de correo saliente externo debe emparejarse con un dominio c
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:119
 msgid "To add an external SMTP server in Odoo, open :guilabel:`Settings`, and enable the :guilabel:`Use Custom Email Servers` option found under the :guilabel:`Emails` section. Then, click :guilabel:`Save` at the top of the page to save the changes."
-msgstr "Para agregar un servidor SMTP externo en Odoo, abra :guilabel:`Ajustes` y habilite la opción :guilabel:`Usar servidores de correo personalizados` que se encuentra en la sección :guilabel:`Correos electrónicos`. Luego, haga clic en :guilabel:`Guardar` en la parte superior de la página para guardar los cambios."
+msgstr "Para agregar un servidor SMTP externo en Odoo, abra :guilabel:`Ajustes` y habilite la opción :guilabel:`Utilizar servidores de correo electrónico personalizados` que se encuentra en la sección :guilabel:`Correos electrónicos`. Luego, haga clic en :guilabel:`Guardar` en la parte superior de la página para guardar los cambios."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:123
 msgid "Returning to the :guilabel:`Emails` section, click :guilabel:`Outgoing Email Servers`, then `New` to create an outgoing mail server record. Most fields are the common parameters used to set up a connection to an SMTP server; use the values provided by your email provider."
-msgstr "De vuelta en la sección :guilabel:`Correos electrónicos`, haga clic en :guilabel:`Servidores de correo saliente` y luego en `Nuevo` para crear un registro de servidor de correo saliente. La mayoría de los campos son los parámetros comunes que se usan para configurar una conexión a un servidor SMTP; use los valores proporcionados por su proveedor de correo electrónico."
+msgstr "De vuelta en la sección :guilabel:`Correos electrónicos`, haga clic en :guilabel:`Servidores de correo electrónico saliente` y luego en `Nuevo` para crear un registro de servidor de correo saliente. La mayoría de los campos son los parámetros comunes que se usan para configurar una conexión a un servidor SMTP; use los valores proporcionados por su proveedor de correo electrónico."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:127
 msgid "The main fields are:"
@@ -3840,15 +3840,15 @@ msgstr ":guilabel:`Servidor SMTP` y :guilabel:`Puerto SMTP`: el nombre de host (
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:131
 msgid ":guilabel:`Connection Encryption`: :guilabel:`None`, :guilabel:`TLS (STARTTLS)`, or :guilabel:`SSL/TLS`, as required by the provider."
-msgstr ":guilabel:`Cifrado de conexión`: :guilabel:`Ninguno`, :guilabel:`TLS (STARTTLS)`, o :guilabel:`SSL/TLS`, según lo requiera el proveedor."
+msgstr ":guilabel:`Encriptación de la conexión`: :guilabel:`Ninguno`, :guilabel:`TLS (STARTTLS)`, o :guilabel:`SSL/TLS`, según lo requiera el proveedor."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:133
 msgid ":guilabel:`Authenticate with`: :guilabel:`Username` (with :guilabel:`Username` and :guilabel:`Password`), :guilabel:`SSL Certificate`, or :guilabel:`Command Line Interface` (uses the SMTP settings of the server configuration). Depending on the installed modules, OAuth options such as Gmail or Outlook are also available."
-msgstr ":guilabel:`Autenticar con`: :guilabel:`Usuario` (con :guilabel:`Usuario` y :guilabel:`Contraseña`), :guilabel:`Certificado SSL`, o :guilabel:`Interfaz de línea de comandos` (utiliza los ajustes SMTP de la configuración del servidor). Según los módulos instalados, también están disponibles opciones de OAuth como Gmail u Outlook."
+msgstr ":guilabel:`Autentificar con`: :guilabel:`Nombre de usuario` (con :guilabel:`Nombre de usuario` y :guilabel:`Contraseña`), :guilabel:`Certificado SSL`, o :guilabel:`Interfaz de línea de comandos` (utiliza los ajustes SMTP de la configuración del servidor). Según los módulos instalados, también están disponibles opciones de OAuth como Gmail u Outlook."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:137
 msgid ":guilabel:`FROM Filtering`: see :ref:`email-outbound-different-servers-personalized-from-filtering`."
-msgstr ":guilabel:`Filtrado FROM`: consulte :ref:`email-outbound-different-servers-personalized-from-filtering`."
+msgstr ":guilabel:`Filtro DESDE`: consulte :ref:`email-outbound-different-servers-personalized-from-filtering`."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:138
 msgid ":guilabel:`Priority`: the server with the lowest value is used first."
@@ -3916,11 +3916,11 @@ msgstr "Puedes usar servicios como Gmail, Amazon SES o Brevo para correos electr
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:192
 msgid "First, activate the :ref:`developer-mode` and go to :menuselection:`Settings --> Technical --> Email: Outgoing Mail Servers`. There, add two outgoing email server records, one for the transactional emails server and one for the mass mailings server. Enter a lower :guilabel:`Priority` value for the transactional server (e.g., `1`) over the mass mailings server (e.g., `2`) so transactional emails are given priority."
-msgstr "Primero, habilite el :ref:`developer-mode` y vaya a :menuselection:`Ajustes --> Técnico --> Correo electrónico: Servidores de correo saliente`. Una vez allí, agregue dos registros de servidores de correo saliente, uno para el servidor de correos transaccionales y otro para el servidor de envíos masivos. Ingrese un valor de :guilabel:`prioridad` más bajo para el servidor transaccional (por ejemplo, `1`) y luego establezca el del servidor de envíos masivos (por ejemplo, `2`) para que los correos transaccionales tengan prioridad."
+msgstr "Primero, habilite el :ref:`developer-mode` y vaya a :menuselection:`Ajustes --> Técnico --> Correo electrónico: Servidores de correo saliente`. Una vez allí, agregue dos registros de servidores de correo saliente, uno para el servidor de correos transaccionales y otro para el servidor de envíos masivos. Ingrese un valor de :guilabel:`Prioridad` más bajo para el servidor transaccional (por ejemplo, `1`) y luego establezca el del servidor de envíos masivos (por ejemplo, `2`) para que los correos transaccionales tengan prioridad."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:206
 msgid "Now, go to :menuselection:`Email Marketing --> Configuration --> Settings`, enable :guilabel:`Dedicated Server`, and select the appropriate email server. Odoo uses the server with the lowest priority value for transactional emails, and the server selected here for mass mailings."
-msgstr "Vaya a :menuselection:`Marketing por correo electrónico --> Configuración --> Ajustes`, habilite el :guilabel:`servidor dedicado` y seleccione el servidor correspondiente. Odoo utiliza el servidor con el valor de prioridad más bajo para los correos electrónicos transaccionales y el servidor que haya seleccionado aquí para los envíos masivos."
+msgstr "Vaya a :menuselection:`Marketing por correo electrónico --> Configuración --> Ajustes`, habilite el :guilabel:`Servidor dedicado` y seleccione el servidor correspondiente. Odoo utiliza el servidor con el valor de prioridad más bajo para los correos electrónicos transaccionales y el servidor que haya seleccionado aquí para los envíos masivos."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:220
 msgid "FROM filtering"
@@ -3932,7 +3932,7 @@ msgstr "Le **recomendamos ampliamente** que configure el filtro DE en los servid
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:226
 msgid "The :guilabel:`FROM Filtering` field allows for the use of a specific outgoing email server depending on the *From* email address or domain that Odoo is sending on behalf of. The **value must be a domain or a complete address** that matches the sender’s email address and is trusted on the outgoing mail server provider's side."
-msgstr "El campo :guilabel:`Filtro DE` le permite usar un servidor de correo saliente específico según la dirección de correo electrónico o dominio *De* para el que Odoo está enviando. El **valor debe ser un dominio o una dirección completa** que coincida con la dirección de correo del remitente y sea de confianza para el proveedor del servidor de correo saliente."
+msgstr "El campo :guilabel:`Filtro DESDE` le permite usar un servidor de correo saliente específico según la dirección de correo electrónico o dominio *De* para el que Odoo está enviando. El **valor debe ser un dominio o una dirección completa** que coincida con la dirección de correo del remitente y sea de confianza para el proveedor del servidor de correo saliente."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:231
 msgid "If FROM filtering is not used, emails will go out using the notification address."
@@ -3980,7 +3980,7 @@ msgstr "Utilizar un servidor de correo electrónico externo y el servidor predet
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:268
 msgid "If no outgoing mail server is set in the database, the default SMTP server of the server configuration is used. The same server can also be added as an outgoing mail server record, by selecting :guilabel:`Command Line Interface` in the :guilabel:`Authenticate with` field, e.g., to give it a priority and a FROM filter."
-msgstr "Si no se configura ningún servidor de correo saliente en la base de datos, se utiliza el servidor SMTP predeterminado de la configuración del servidor. Este mismo servidor también se puede añadir como un registro de servidor de correo saliente, seleccionando :guilabel:`Interfaz de línea de comandos` en el campo :guilabel:`Autenticar con`, p. ej., para asignarle una prioridad y un filtro FROM."
+msgstr "Si no se configura ningún servidor de correo saliente en la base de datos, se utiliza el servidor SMTP predeterminado de la configuración del servidor. Este mismo servidor también se puede añadir como un registro de servidor de correo saliente, seleccionando :guilabel:`Interfaz de línea de comandos` en el campo :guilabel:`Autentificar con`, p. ej., para asignarle una prioridad y un filtro FROM."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:282
 msgid "If an outgoing mail server is used simultaneously with the default server (CLI), the FROM filter of each server must contain the domain (or addresses) that server is allowed to send from. If there is no FROM filtering, the email will go out using the notification address."
@@ -4024,7 +4024,7 @@ msgstr "Tenga mucho cuidado al realizar modificaciones en el dominio del seudón
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:333
 msgid "The :guilabel:`Default From Alias` field can be filled with a local-part of the email address (by default `notifications`) or a full email address. Configure it to determine the `FROM` header of your emails. If a full email address is used, all outgoing emails will be overwritten with this address."
-msgstr "En el campo :guilabel:`Seudónimo de origen predeterminado` puede utilizar la parte local de la dirección de correo electrónico (que es `notifications` de forma predeterminada) o una dirección de correo electrónico completa. Configúrelo para determinar el encabezado `DE` de sus correos electrónicos. Todas las direcciones de correo salientes se sobrescribirán con esta dirección si utiliza una dirección de correo electrónico completa. "
+msgstr "En el campo :guilabel:`Alias Desde por defecto` puede utilizar la parte local de la dirección de correo electrónico (que es `notifications` de forma predeterminada) o una dirección de correo electrónico completa. Configúrelo para determinar el encabezado `DE` de sus correos electrónicos. Todas las direcciones de correo salientes se sobrescribirán con esta dirección si utiliza una dirección de correo electrónico completa. "
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:341
 msgid "Notification system"
@@ -4056,11 +4056,11 @@ msgstr "Usar una sola dirección de correo electrónico para todos los correos s
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:369
 msgid "To force the email address from which emails are sent, activate the :ref:`developer-mode`, and go to :menuselection:`Settings --> Technical --> Email: Alias Domains`. On the :guilabel:`Default From Alias`, use the local-part or a complete email address as the value."
-msgstr "Para forzar la dirección de correo electrónico desde la que se envían los correos, active el :ref:`developer-mode` y vaya a :menuselection:`Ajustes --> Técnico --> Correo electrónico: dominios de seudónimo`. En :guilabel:`Seudónimo remitente predeterminado`, use la parte local o una dirección de correo electrónico completa como valor."
+msgstr "Para forzar la dirección de correo electrónico desde la que se envían los correos, active el :ref:`developer-mode` y vaya a :menuselection:`Ajustes --> Técnico --> Correo electrónico: dominios de seudónimo`. En :guilabel:`Alias Desde por defecto`, use la parte local o una dirección de correo electrónico completa como valor."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:374
 msgid "If a **complete address** is used as the :guilabel:`Default From Alias` value, **all** outgoing emails will be overwritten by this address."
-msgstr "Si utiliza una **dirección completa** como valor para el :guilabel:`Seudónimo de origen predeterminado`, entonces **todos** los correos salientes se sobrescribirán con esta dirección."
+msgstr "Si utiliza una **dirección completa** como valor para el :guilabel:`Alias Desde por defecto`, entonces **todos** los correos salientes se sobrescribirán con esta dirección."
 
 #: ../../content/applications/general/email_communication/faq.rst:3
 msgid "Common emailing issues and solutions"
@@ -4128,11 +4128,11 @@ msgstr "Haga clic con el botón izquierdo en el sobre para mostrar la informaci�
 
 #: ../../content/applications/general/email_communication/faq.rst:78
 msgid "Click :guilabel:`See Error Details` to get extra information for the fail reason, **if** Odoo was able to process the original error or bounce email."
-msgstr "Haga clic en :guilabel:`Ver detalles del error` para obtener información adicional acerca del motivo de este error **en caso** de que Odoo haya podido procesar el correo original de error o devolución."
+msgstr "Haga clic en :guilabel:`Consultar detalles del error` para obtener información adicional acerca del motivo de este error **en caso** de que Odoo haya podido procesar el correo original de error o devolución."
 
 #: ../../content/applications/general/email_communication/faq.rst:81
 msgid "Click :guilabel:`Send & close` to retry sending the email to all **toggled-on** (:icon:`fa-toggle-on`) recipients under the :guilabel:`Try Again` column. All **toggled-off** (:icon:`fa-toggle-off`) recipients will be ignored."
-msgstr "Haga clic en :guilabel:`Enviar y cerrar` para intentar reenviar el correo electrónico a todos los destinatarios **activados** (:icon:`fa-toggle-on`) en la columna :guilabel:`Intentar de nuevo`. Todos los destinatarios **desactivados** (:icon:`fa-toggle-off`) serán ignorados."
+msgstr "Haga clic en :guilabel:`Enviar y cerrar` para intentar reenviar el correo electrónico a todos los destinatarios **activados** (:icon:`fa-toggle-on`) en la columna :guilabel:`Vuelva a intentarlo`. Todos los destinatarios **desactivados** (:icon:`fa-toggle-off`) serán ignorados."
 
 #: ../../content/applications/general/email_communication/faq.rst:85
 msgid "Click :guilabel:`Ignore all` to ignore all currently failing emails and turn the envelope icon from red to white."
@@ -4144,11 +4144,11 @@ msgstr "Los correos electrónicos no enviados también aparecen en la cola de co
 
 #: ../../content/applications/general/email_communication/faq.rst:98
 msgid "Failed emails display the :guilabel:`Delivery Failed` status. Click :guilabel:`Retry` to put a failed email in the email queue again. It will then appear with the :guilabel:`Outgoing` status. The email will be sent again the next time the scheduled action for the email queue runs."
-msgstr "Los correos electrónicos fallidos tienen el estado :guilabel:`Error en la entrega`. Haga clic en :guilabel:`Reintentar` para colocar uno de estos correos en la cola de envío, después aparecerá con el estado :guilabel:`Enviado`. El correo electrónico saldrá la próxima vez que se ejecute la acción programada para la cola de correos."
+msgstr "Los correos electrónicos fallidos tienen el estado :guilabel:`Entrega fallida`. Haga clic en :guilabel:`Volver a intentar` para colocar uno de estos correos en la cola de envío, después aparecerá con el estado :guilabel:`Saliente`. El correo electrónico saldrá la próxima vez que se ejecute la acción programada para la cola de correos."
 
 #: ../../content/applications/general/email_communication/faq.rst:102
 msgid "Optionally, queued emails can be sent immediately by clicking :guilabel:`Send Now`. Click :guilabel:`Cancel Email` to remove it from the email queue."
-msgstr "También puede enviar los correos electrónicos en la cola si hace clic en :guilabel:`Enviar ahora`. Para eliminarlo de la cola de correos, haga clic en :guilabel:`Cancelar correo`. "
+msgstr "También puede enviar los correos electrónicos en la cola si hace clic en :guilabel:`Enviar ahora`. Para eliminarlo de la cola de correos, haga clic en :guilabel:`Cancelar correo electrónico`. "
 
 #: ../../content/applications/general/email_communication/faq.rst:106
 msgid "Sent emails are periodically cleaned from the queue. This is controlled by the *Auto-Vacuum* scheduled action that cleans redundant data on your Odoo database."
@@ -4184,7 +4184,7 @@ msgstr ":ref:`Utilice un servidor de correo saliente dedicado para los envíos m
 
 #: ../../content/applications/general/email_communication/faq.rst:133
 msgid "Retry sending the email later. To do so, activate the :ref:`developer mode <developer-mode>`, go to :menuselection:`Settings --> Technical --> Email: Emails`, and click :guilabel:`Retry` next to the unsent email."
-msgstr "Vuelva a intentar el envío del correo más tarde. Para ello, active el :ref:`modo de desarrollador <developer-mode>`, vaya a :menuselection:`Ajustes --> Técnico --> Correo electrónico: Correos electrónicos` y haga clic en :guilabel:`Reintentar` junto al correo no enviado."
+msgstr "Vuelva a intentar el envío del correo más tarde. Para ello, active el :ref:`modo de desarrollador <developer-mode>`, vaya a :menuselection:`Ajustes --> Técnico --> Correo electrónico: Correos electrónicos` y haga clic en :guilabel:`Volver a intentar` junto al correo no enviado."
 
 #: ../../content/applications/general/email_communication/faq.rst:138
 msgid "Every email leaving your Odoo database counts towards the limit, whether triggered manually or automatically. By default, any internal message, notification, logged note, etc., counts as an email if it notifies someone via email. This can be mitigated by receiving :ref:`notifications in Odoo <discuss_app/notification_preferences>` instead of by email."
@@ -4260,7 +4260,7 @@ msgstr "Las campañas de correo electrónico se envían tan pronto como sea posi
 
 #: ../../content/applications/general/email_communication/faq.rst:236
 msgid "For the email marketing queue, the :guilabel:`Mail Marketing: Process queue` cron runs once a day, but will be **automatically triggered early** if a campaign is scheduled outside of this default frequency. If a mailing list contains a large number of recipients, triggering the cron manually multiple times is **not recommended**, as it will not accelerate the processing time and might create errors."
-msgstr "Para la cola de marketing por correo, el cron :guilabel:`Marketing por correo: procesar la cola` se ejecuta una vez al día, pero se **activará de forma automática antes** si una campaña está programada fuera de la frecuencia predeterminada. Si una lista de correos incluye un número elevado de destinatarios **no le recomendamos** activar el cron varias veces manualmente, ya que no acelerará el tiempo de procesamiento y podría ocasionar errores."
+msgstr "Para la cola de marketing por correo, el cron :guilabel:`Marketing por correo: fila del proceso` se ejecuta una vez al día, pero se **activará de forma automática antes** si una campaña está programada fuera de la frecuencia predeterminada. Si una lista de correos incluye un número elevado de destinatarios **no le recomendamos** activar el cron varias veces manualmente, ya que no acelerará el tiempo de procesamiento y podría ocasionar errores."
 
 #: ../../content/applications/general/email_communication/faq.rst:243
 msgid "To edit crons, enable the :ref:`developer mode <developer-mode>` and go to :menuselection:`Settings --> Technical --> Automation: Scheduled Actions`."
@@ -4422,7 +4422,7 @@ msgstr "Luego, haga clic en :guilabel:`Crear proyecto` en la parte derecha de la
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:33
 msgid "On the :menuselection:`New Project` screen, rename the :guilabel:`Project name` to `Odoo` and browse for the :guilabel:`Location`. Set the :guilabel:`Location` as the *Google Workspace organization*. If you are using a personal Gmail account, then leave the :guilabel:`Location` as :guilabel:`No Organization`."
-msgstr "En la pantalla de :menuselection:`Nuevo proyecto`, cambie el :guilabel:`nombre de proyecto` a `Odoo` y busque la :guilabel:`ubicación`. Establezca la :guilabel:`ubicación` como la *organización de Google Workspace*. Si utiliza una cuenta personal de Gmail, establezca la :guilabel:`ubicación` como :guilabel:`Sin organización`."
+msgstr "En la pantalla de :menuselection:`Nuevo proyecto`, cambie el :guilabel:`nombre de proyecto` a `Odoo` y busque la :guilabel:`Ubicación`. Establezca la :guilabel:`Ubicación` como la *organización de Google Workspace*. Si utiliza una cuenta personal de Gmail, establezca la :guilabel:`Ubicación` como :guilabel:`Sin organización`."
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:None
 #: ../../content/applications/general/integrations/google_translate.rst:None
@@ -4445,7 +4445,7 @@ msgstr "Si la página no redirige a las opciones de :menuselection:`Tipo de usua
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:50
 msgid "Under :guilabel:`User Type` options, select the appropriate :guilabel:`User Type`, and then click on :guilabel:`Create` again, which will finally navigate to the :menuselection:`Edit app registration` page."
-msgstr "En las opciones de :guilabel:`tipo de usuario`, seleccione el :guilabel:`tipo de usuario` correspondiente y vuelva a hacer clic en :guilabel:`Crear`, esto le llevará a la página para :guilabel:`editar el registro a la aplicación`."
+msgstr "En las opciones de :guilabel:`Tipo de usuario`, seleccione el :guilabel:`Tipo de usuario` correspondiente y vuelva a hacer clic en :guilabel:`Crear`, esto le llevará a la página para :guilabel:`editar el registro a la aplicación`."
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:55
 #: ../../content/applications/general/users/google.rst:69
@@ -4515,7 +4515,7 @@ msgstr "En la etiqueta :guilabel:`URIs de redirección autorizados`, haga clic e
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:101
 msgid "Next, click on :guilabel:`Create` to generate an OAuth :guilabel:`Client ID` and :guilabel:`Client Secret`. Finally, copy each generated value for later use when configuring in Odoo, and then navigate to the Odoo database."
-msgstr "A continuación, haga clic en :guilabel:`Crear` para generar un :guilabel:`ID de cliente` de OAuth y un :guilabel:`secreto de cliente`. Por último, copie cada valor generado para usar más tarde en la configuración de Odoo y luego vaya a la base de datos de Odoo."
+msgstr "A continuación, haga clic en :guilabel:`Crear` para generar un :guilabel:`ID de cliente` de OAuth y un :guilabel:`Secreto de cliente`. Por último, copie cada valor generado para usar más tarde en la configuración de Odoo y luego vaya a la base de datos de Odoo."
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:None
 msgid "Client ID and Client Secret for Google OAuth."
@@ -4531,11 +4531,11 @@ msgstr "Primero, abra Odoo y vaya al módulo :guilabel:`Aplicaciones`. Luego, el
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:119
 msgid "Next, navigate to :menuselection:`Settings --> General Settings`, and under the :guilabel:`Discuss` section, ensure that the checkbox for :guilabel:`Custom Email Servers` or :guilabel:`External Email Servers` is checked. This populates a new option for :guilabel:`Gmail Credentials` or :guilabel:`Use a Gmail Sever`. Then, copy and paste the respective values into the :guilabel:`Client ID` and :guilabel:`Client Secret` fields and :guilabel:`Save` the settings."
-msgstr "Después, vaya a :menuselection:`Ajustes --> Ajustes generales` y asegúrese de que la casilla de :guilabel:`servidores de correo electrónico personalizados` o :guilabel:`servidores de correo electrónico externos` en la sección :guilabel:`Conversaciones` esté seleccionada. Aparecerá una nueva opción para las :guilabel:`credenciales de Gmail` o para :guilabel:`usar un servidor de Gmail`. Luego, copie y pegue el :guilabel:`ID de cliente` y el :guilabel:`secreto de cliente` en sus respectivos campos y :guilabel:`guarde` los ajustes."
+msgstr "Después, vaya a :menuselection:`Ajustes --> Opciones generales` y asegúrese de que la casilla de :guilabel:`servidores de correo electrónico personalizados` o :guilabel:`servidores de correo electrónico externos` en la sección :guilabel:`Conversaciones` esté seleccionada. Aparecerá una nueva opción para las :guilabel:`credenciales de Gmail` o para :guilabel:`usar un servidor de Gmail`. Luego, copie y pegue el :guilabel:`ID de cliente` y el :guilabel:`Secreto de cliente` en sus respectivos campos y :guilabel:`guarde` los ajustes."
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:128
 msgid "To configure the external Gmail account, return to the top of the :guilabel:`Custom Email Servers` setting and then click the :guilabel:`Outgoing Email Servers` link."
-msgstr "Para configurar la cuenta externa de Gmail, regrese a la parte superior de los ajustes para los :guilabel:`servidores de correo electrónico personalizados` y haga clic en el enlace :guilabel:`Servidores de correo saliente` ."
+msgstr "Para configurar la cuenta externa de Gmail, regrese a la parte superior de los ajustes para los :guilabel:`servidores de correo electrónico personalizados` y haga clic en el enlace :guilabel:`Servidores de correo electrónico saliente` ."
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:138
 msgid "Then, click :guilabel:`New` to create a new email server, and fill in the :guilabel:`Name`, :guilabel:`Description`, and the email :guilabel:`Username` (if required)."
@@ -4543,7 +4543,7 @@ msgstr "A continuación, haga clic en :guilabel:`Nuevo` para crear un nuevo serv
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:141
 msgid "Next, click on :guilabel:`Gmail OAuth Authentication` or :guilabel:`Gmail` (under the :guilabel:`Authenticate with` or :guilabel:`Connection` section). Finally, click on :guilabel:`Connect your Gmail Account`."
-msgstr "Haga clic en :guilabel:`autenticación de Gmail con OAuth` o en :guilabel:`Gmail` (en la sección :guilabel:`autenticar con` o :guilabel:`conexión`). Por último, haga clic en :guilabel:`Conectar su cuenta de Gmail`."
+msgstr "Haga clic en :guilabel:`Autenticación OAuth de Gmail` o en :guilabel:`Gmail` (en la sección :guilabel:`Autentificar con` o :guilabel:`Conexión`). Por último, haga clic en :guilabel:`Conectar su cuenta de Gmail`."
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:145
 msgid "A new window labeled :guilabel:`Google` opens to complete the authorization process. Select the appropriate email address that is being configured in Odoo."
@@ -4551,11 +4551,11 @@ msgstr "Se abrirá una nueva ventana con el nombre :guilabel:`Google` para compl
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:148
 msgid "If the email address is a personal account, then an extra step pops up, so click :guilabel:`Continue` to allow the verification and connect the Gmail account to Odoo."
-msgstr "Si la dirección de correo electrónico es una cuenta personal, aparecerá un paso adicional. Haga clic en :guilabel:`continuar` para permitir la verificación y conectar la cuenta de Gmail con Odoo."
+msgstr "Si la dirección de correo electrónico es una cuenta personal, aparecerá un paso adicional. Haga clic en :guilabel:`Continuar` para permitir la verificación y conectar la cuenta de Gmail con Odoo."
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:151
 msgid "Then, allow Odoo to access the Google account by clicking on :guilabel:`Continue` or :guilabel:`Allow`. After that, the page navigates back to the newly configured outgoing email server in Odoo. The configuration automatically loads the token in Odoo, and a tag stating :guilabel:`Gmail Token Valid` appears in green."
-msgstr "Después, brinde a Odoo acceso a la cuenta de Google al hacer clic en :guilabel:`continuar` o :guilabel:`permitir`. Después de eso, la página lo redirecciona al servidor de correo electrónico recién configurado en Odoo. La configuración carga de forma automática el token en Odoo y aparecerá una etiqueta de color verde que dice :guilabel:`Token de Gmail válido`."
+msgstr "Después, brinde a Odoo acceso a la cuenta de Google al hacer clic en :guilabel:`Continuar` o :guilabel:`Permitir`. Después de eso, la página lo redirecciona al servidor de correo electrónico recién configurado en Odoo. La configuración carga de forma automática el token en Odoo y aparecerá una etiqueta de color verde que dice :guilabel:`Token de Gmail válido`."
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:163
 msgid "Finally, :guilabel:`Test the Connection`. A confirmation message should appear. The Odoo database can now send safe, secure emails through Google using OAuth authentication."
@@ -4571,7 +4571,7 @@ msgstr "Estados de publicación de producción y de prueba"
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:172
 msgid "Choosing :guilabel:`Production` as the :guilabel:`Publishing Status` (instead of :guilabel:`Testing`) will display the following warning message:"
-msgstr "Si elige :guilabel:`producción` como :guilabel:`estado de publicación` (en lugar de :guilabel:`prueba`) aparecerá el siguiente mensaje de advertencia:"
+msgstr "Si elige :guilabel:`Producción` como :guilabel:`estado de publicación` (en lugar de :guilabel:`Prueba`) aparecerá el siguiente mensaje de advertencia:"
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:None
 msgid "OAuth is Limited to 100 Sensitive Scope Logins."
@@ -4607,7 +4607,7 @@ msgstr "Si el módulo *Google Gmail* de Odoo no se ha actualizado a la versión 
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:208
 msgid "To correct this error, go to the :menuselection:`Apps` module and clear out the search terms. Then, search for `Gmail` or `Google` and upgrade the :guilabel:`Google Gmail` module. Finally, click on the three dots on the upper right of the module and select :guilabel:`Upgrade`."
-msgstr "Para corregir este error, vaya al módulo :menuselection:`Aplicaciones` y elimine los términos de búsqueda. Después, busque `Gmail` o `Google` y actualice el módulo :guilabel:`Google Gmail`. Por último, haga clic en los tres puntos en la parte superior derecha del módulo y seleccione :guilabel:`actualizar`."
+msgstr "Para corregir este error, vaya al módulo :menuselection:`Aplicaciones` y elimine los términos de búsqueda. Después, busque `Gmail` o `Google` y actualice el módulo :guilabel:`Google Gmail`. Por último, haga clic en los tres puntos en la parte superior derecha del módulo y seleccione :guilabel:`Actualizar`."
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:213
 msgid "Application Type"
@@ -4671,7 +4671,7 @@ msgstr "A continuación, haga clic en el botón de :guilabel:`Obtener sus creden
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:44
 msgid "Then, click on the eye icon to reveal the :guilabel:`API key`. Copy this key to a notepad, as this serves as the :guilabel:`Username` in the Odoo configuration. Next, click on the :guilabel:`Generate Secret Key` button to generate the :guilabel:`Secret Key`. Copy this key to a notepad, as this serves as the :guilabel:`Password` in the Odoo configuration."
-msgstr "Posteriormente, haga clic en el icono de ojo para revelar la :guilabel:`clave API`. Copie esta clave en un bloc de notas, ya que es el :guilabel:`nombre de usuario` en la configuración de Odoo. A continuación, haga clic en el botón de :guilabel:`Generar clave secreta` para generar la :guilabel:`clave secreta`. Copie esta clave en un bloc de notas, ya que es la :guilabel:`Contraseña` en la configuración de Odoo."
+msgstr "Posteriormente, haga clic en el icono de ojo para revelar la :guilabel:`clave API`. Copie esta clave en un bloc de notas, ya que es el :guilabel:`Nombre de usuario` en la configuración de Odoo. A continuación, haga clic en el botón de :guilabel:`Generar clave secreta` para generar la :guilabel:`Clave secreta`. Copie esta clave en un bloc de notas, ya que es la :guilabel:`Contraseña` en la configuración de Odoo."
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:50
 msgid "Add verified sender address(es)"
@@ -4767,7 +4767,7 @@ msgstr "Configuración en el DNS del dominio"
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:132
 msgid "After getting the TXT record information from the Mailjet account, add a TXT record to the domain's :abbr:`DNS (Domain Name System)`. This process varies depending on the :abbr:`DNS (Domain Name System)` provider. Consult the provider for specific configuration processes. The TXT record information consists of the :guilabel:`Host` and :guilabel:`Value`. Paste these into the corresponding fields in the TXT record."
-msgstr "Después de obtener la información de registro TXT de la cuenta de Mailjet, agregue un registro TXT al :abbr:`DNS (Sistema de nombres de dominio)` del dominio. Este proceso varía según el proveedor de :abbr:`DNS (Sistema de nombres de dominio)`. Consulte al proveedor para obtener detalles acerca de los procesos de configuración específicos. La información de registro TXT consiste en el :guilabel:`alojamiento` y el :guilabel:`valor`. Péguelos en los campos correspondientes del registro TXT."
+msgstr "Después de obtener la información de registro TXT de la cuenta de Mailjet, agregue un registro TXT al :abbr:`DNS (Sistema de nombres de dominio)` del dominio. Este proceso varía según el proveedor de :abbr:`DNS (Sistema de nombres de dominio)`. Consulte al proveedor para obtener detalles acerca de los procesos de configuración específicos. La información de registro TXT consiste en el :guilabel:`alojamiento` y el :guilabel:`Valor`. Péguelos en los campos correspondientes del registro TXT."
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:139
 msgid "Return to Mailjet account information"
@@ -4807,7 +4807,7 @@ msgstr "Configuración en Odoo"
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:170
 msgid "To complete the setup, navigate to the Odoo database and go to the :guilabel:`Settings`. With :ref:`developer-mode` turned on, go to the :menuselection:`Technical Menu --> Email --> Outgoing Mail Servers`. Then, create a new outgoing server configuration by clicking on the :guilabel:`Create` button."
-msgstr "Para completar la configuración, vaya a la base de datos de Odoo y luego a los :guilabel:`Ajustes`. Active el :ref:`modo de desarrollador <developer-mode>`, vaya a :menuselection:`Menú técnico --> Correo electrónico --> Servidores de correo saliente`. Posteriormente, cree una nueva configuración de servidor saliente al hacer clic en el botón de :guilabel:`Crear`."
+msgstr "Para completar la configuración, vaya a la base de datos de Odoo y luego a los :guilabel:`Ajustes`. Active el :ref:`modo de desarrollador <developer-mode>`, vaya a :menuselection:`Menú técnico --> Correo electrónico --> Servidores de correo de salida`. Posteriormente, cree una nueva configuración de servidor saliente al hacer clic en el botón de :guilabel:`Crear`."
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:175
 msgid "Next, input the `SMTP server` (in-v3.mailjet.com), `port number` (587 or 465), and `Security (SSL/TLS)` that was copied earlier from the Mailjet account. They can also be found `here <https://app.mailjet.com/account/setup>`_. It is recommended to use :abbr:`SSL (Secure Sockets Layer)`/:abbr:`TLS (Transport Layer Security)` even though Mailjet may not require it."
@@ -4815,7 +4815,7 @@ msgstr "Agregue el `servidor SMTP` (in-v3.mailjet.com), el `número de puerto` (
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:180
 msgid "For the :guilabel:`Username`, input the :guilabel:`API KEY`. For the :guilabel:`Password`, input the :guilabel:`SECRET KEY` that was copied from the Mailjet account to the notepad earlier. These settings can be found on :menuselection:`Mailjet -->  Account Settings --> SMTP and SEND API Settings`."
-msgstr "Para el :guilabel:`nombre de usuario`, introduzca la :guilabel:`CLAVE API`. Para la :guilabel:`Contraseña`, introduzca la :guilabel:`CLAVE SECRETA` que copió de la cuenta de Mailjet en un bloc de notas. Puede encontrar estos ajuestes en :menuselection:`Mailjet -->  Ajustes de cuenta --> Ajustes de API SMTP y ENVIAR`."
+msgstr "Para el :guilabel:`Nombre de usuario`, introduzca la :guilabel:`CLAVE API`. Para la :guilabel:`Contraseña`, introduzca la :guilabel:`CLAVE SECRETA` que copió de la cuenta de Mailjet en un bloc de notas. Puede encontrar estos ajuestes en :menuselection:`Mailjet -->  Ajustes de cuenta --> Ajustes de API SMTP y ENVIAR`."
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:185
 msgid "Then, if the Mailjet server is used for mass emailing, set the :guilabel:`Priority` value higher than that of any transactional email server(s). Finally, save the settings and :guilabel:`Test the Connection`."
@@ -6212,7 +6212,7 @@ msgstr ":doc:`../websites/ecommerce/order_handling`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:564
 msgid ":guilabel:`Company Checkout`"
-msgstr ":guilabel:`Compra para empresas`"
+msgstr ":guilabel:`Proceso de compra para empresas`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:565
 msgid "`website_sale_company`"
@@ -6370,7 +6370,7 @@ msgstr "`appointment_hr`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:632
 msgid ":guilabel:`Appointment` ‣ :guilabel:`Pass`"
-msgstr ":guilabel:`Cita` ‣ :guilabel:`Pase`"
+msgstr ":guilabel:`Cita` ‣ :guilabel:`Bono de citas`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:633
 msgid "`appointment_pass`"
@@ -6581,7 +6581,7 @@ msgstr "Abra la aplicación :guilabel:`Ajustes` y seleccione :guilabel:`Almacena
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:104
 msgid "Select :guilabel:`Google Cloud Storage` as the :guilabel:`Cloud Storage Provider for new attachments`."
-msgstr "Seleccione :guilabel:`Almacenamiento en la nube de Google` como :guilabel:`Proveedor de almacenamiento en la nube para nuevos archivos adjuntos`."
+msgstr "Seleccione :guilabel:`Almacenamiento en la nube de Google` como :guilabel:`El proveedor de almacenamiento en la nube para los nuevos archivos adjuntos`."
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:106
 msgid "Enter the :guilabel:`Google Bucket Name` as :ref:`previously set <cloud-storage/google/bucket>`."
@@ -6589,11 +6589,11 @@ msgstr "Ingrese el :guilabel:`Nombre del bucket de Google` que :ref:`configuró 
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:107
 msgid "Click :guilabel:`Upload your file` next to :guilabel:`Google Service Account Key` and select the :ref:`downloaded JSON file <cloud-storage/google/service>`."
-msgstr "Haga clic en :guilabel:`Suba su archivo` junto a :guilabel:`Clave de cuenta de servicio de Google` y seleccione el :ref:`archivo JSON descargado <cloud-storage/google/service>`."
+msgstr "Haga clic en :guilabel:`Suba su archivo` junto a :guilabel:`Clave de la cuenta de servicio de Google` y seleccione el :ref:`archivo JSON descargado <cloud-storage/google/service>`."
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:109
 msgid "Set a :guilabel:`Minimum File Size (bytes)` for attachments to be stored on Google Cloud."
-msgstr "Establezca un :guilabel:`Tamaño mínimo de archivo (bytes)` para que los archivos adjuntos se almacenen en Google Cloud."
+msgstr "Establezca un :guilabel:`Tamaño mínimo del archivo (bytes)` para que los archivos adjuntos se almacenen en Google Cloud."
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:121
 msgid "Microsoft Azure"
@@ -6759,7 +6759,7 @@ msgstr ":ref:`Instale <general/install>` el módulo :guilabel:`Cloud Storage Azu
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:291
 msgid "Select :guilabel:`Azure Cloud Storage` as the :guilabel:`Cloud Storage Provider for new attachments`."
-msgstr "Seleccione :guilabel:`Almacenamiento en la nube de Azure` como :guilabel:`Proveedor de almacenamiento en la nube para nuevos adjuntos`."
+msgstr "Seleccione :guilabel:`Almacenamiento en la nube de Azure` como :guilabel:`El proveedor de almacenamiento en la nube para los nuevos archivos adjuntos`."
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:293
 msgid "Enter:"
@@ -6767,15 +6767,15 @@ msgstr "Ingrese:"
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:295
 msgid "the :ref:`storage account name <cloud-storage/microsoft/storage>` in the :guilabel:`Azure Account Name` field;"
-msgstr "el :ref:`nombre de la cuenta de almacenamiento <cloud-storage/microsoft/storage>` en el campo :guilabel:`Nombre de cuenta de Azure`;"
+msgstr "el :ref:`nombre de la cuenta de almacenamiento <cloud-storage/microsoft/storage>` en el campo :guilabel:`Nombre de la cuenta de Azure`;"
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:297
 msgid "the :ref:`container name <cloud-storage/microsoft/container>` in the :guilabel:`Azure Container Name` field;"
-msgstr "el :ref:`nombre del contenedor <cloud-storage/microsoft/container>` en el campo :guilabel:`Nombre de contenedor de Azure`;"
+msgstr "el :ref:`nombre del contenedor <cloud-storage/microsoft/container>` en el campo :guilabel:`Nombre del contenedor de Azure`;"
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:299
 msgid "the :ref:`directory (tenant) ID <cloud-storage/microsoft/app>` in the :guilabel:`Azure Tenant ID` field;"
-msgstr "el :ref:`ID del directorio (inquilino) <cloud-storage/microsoft/app>` en el campo :guilabel:`ID de inquilino de Azure`;"
+msgstr "el :ref:`ID del directorio (inquilino) <cloud-storage/microsoft/app>` en el campo :guilabel:`ID del propietario de Azure`;"
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:301
 msgid "the :ref:`application (client) ID <cloud-storage/microsoft/app>` in the :guilabel:`Azure Client ID` field; and"
@@ -6787,7 +6787,7 @@ msgstr "el :ref:`valor del secreto de cliente <cloud-storage/microsoft/app>` en 
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:306
 msgid "Set a :guilabel:`Minimum File Size (bytes)` for attachments to be stored on Microsoft Azure."
-msgstr "Establezca un :guilabel:`Tamaño mínimo de archivo (bytes)` para que los archivos adjuntos se almacenen en Microsoft Azure."
+msgstr "Establezca un :guilabel:`Tamaño mínimo del archivo (bytes)` para que los archivos adjuntos se almacenen en Microsoft Azure."
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:311
 msgid "Attachment object storage (server-wide)"
@@ -6884,7 +6884,7 @@ msgstr "Para usar la función, abra la aplicación :guilabel:`Ajustes` y active 
 
 #: ../../content/applications/general/integrations/geolocation.rst:20
 msgid "Once the feature is enabled, open a contact, go to the :guilabel:`Partner Assignment` tab, and click :guilabel:`Compute based on address` to compute the contact's coordinates. The coordinates can be used by other apps and modules, e.g., to display contacts on a map."
-msgstr "Una vez habilitada la función, abra un contacto, vaya a la pestaña :guilabel:`Asignación de partner` y haga clic en :guilabel:`Calcular según la dirección` para calcular las coordenadas del contacto. Otras aplicaciones y módulos pueden usar estas coordenadas, por ejemplo, para mostrar los contactos en un mapa."
+msgstr "Una vez habilitada la función, abra un contacto, vaya a la pestaña :guilabel:`Asignación de socio` y haga clic en :guilabel:`Calcular según la dirección` para calcular las coordenadas del contacto. Otras aplicaciones y módulos pueden usar estas coordenadas, por ejemplo, para mostrar los contactos en un mapa."
 
 #: ../../content/applications/general/integrations/geolocation.rst:24
 msgid "**OpenStreetMap**"
@@ -6952,7 +6952,7 @@ msgstr "Si la *Consola de API de Google* tiene proyectos existentes haga clic en
 
 #: ../../content/applications/general/integrations/google_translate.rst:30
 msgid "On the :guilabel:`New Project` screen, rename the :guilabel:`Project name` to `Odoo Translate`, and browse for the :guilabel:`Location`. Set the :guilabel:`Location` as the *Google Workspace organization*. If a personal Gmail account is being used, leave the :guilabel:`Location` as :guilabel:`No Organization`."
-msgstr "En la pantalla de :guilabel:`Nuevo proyecto` cambie el :guilabel:`nombre de proyecto` a `Odoo Translate` y busque la :guilabel:`ubicación`. Establezca la :guilabel:`ubicación` como la *organización de Google Workspace*. Si utiliza una cuenta personal de Gmail, establezca la :guilabel:`ubicación` como :guilabel:`Sin organización`."
+msgstr "En la pantalla de :guilabel:`Nuevo proyecto` cambie el :guilabel:`nombre de proyecto` a `Odoo Translate` y busque la :guilabel:`Ubicación`. Establezca la :guilabel:`Ubicación` como la *organización de Google Workspace*. Si utiliza una cuenta personal de Gmail, establezca la :guilabel:`Ubicación` como :guilabel:`Sin organización`."
 
 #: ../../content/applications/general/integrations/google_translate.rst:42
 msgid "API library"
@@ -7024,7 +7024,7 @@ msgstr "**No** comparta la clave API de forma pública ni la muestre en el códi
 
 #: ../../content/applications/general/integrations/google_translate.rst:102
 msgid "To access the integration in Odoo, navigate to the :menuselection:`Settings app --> Discuss section`. Enter the API key into the field labeled :guilabel:`Message Translation`. Then, :guilabel:`Save` the settings, and *Google Translate* can be used in any chatter throughout the database."
-msgstr "Para acceder a la integración en Odoo, vaya a :menuselection:`Ajustes --> sección Conversaciones` y escriba la clave API en el campo :guilabel:`Traducción de mensajes`. :guilabel:`Guarde` los ajustes para poder utilizar el *Traductor de Google* en todas las conversaciones de la base de datos."
+msgstr "Para acceder a la integración en Odoo, vaya a :menuselection:`Ajustes --> sección Conversaciones` y escriba la clave API en el campo :guilabel:`Traducción del mensaje`. :guilabel:`Guarde` los ajustes para poder utilizar el *Traductor de Google* en todas las conversaciones de la base de datos."
 
 #: ../../content/applications/general/integrations/google_translate.rst:115
 msgid "Translate chatter"
@@ -7172,7 +7172,7 @@ msgstr "Configurar la base de datos de Odoo"
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:66
 msgid "The :guilabel:`Mail Plugin` feature must be enabled in the Odoo database in order to use the Gmail Plugin. To enable the feature, go to :menuselection:`Settings --> General Settings`. Under the :guilabel:`Integrations` section, activate :guilabel:`Mail Plugin`, and then click :guilabel:`Save`."
-msgstr "Debe habilitar la función de :guilabel:`Complemento de correo` en la base de datos de Odoo para usar el complemento de Gmail. Para habilitar la función, vaya a :menuselection:`Ajustes --> Ajustes generales`. En la sección de :guilabel:`Integraciones`, active la opción de :guilabel:`Complemento de correo` y luego haga clic en :guilabel:`Guardar`."
+msgstr "Debe habilitar la función de :guilabel:`Plugin de correo` en la base de datos de Odoo para usar el complemento de Gmail. Para habilitar la función, vaya a :menuselection:`Ajustes --> Opciones generales`. En la sección de :guilabel:`Integraciones`, active la opción de :guilabel:`Plugin de correo` y luego haga clic en :guilabel:`Guardar`."
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:78
 msgid "Configure the Gmail inbox"
@@ -7216,7 +7216,7 @@ msgstr "Habilitar el complemento de correo"
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:19
 msgid "First, enable the *Mail Plugin* feature in the database. Go to :menuselection:`Settings --> General Settings --> Integrations`, enable :guilabel:`Mail Plugin`, and :guilabel:`Save` the configuration."
-msgstr "Primero, active la función *Plugin de correo electrónico* en la base de datos. Vaya a :menuselection:`Ajustes --> Ajustes generales --> Integraciones`, active el :guilabel:`Plugin de correo electrónico` y :guilabel:`Guarde` la configuración."
+msgstr "Primero, active la función *Plugin de correo electrónico* en la base de datos. Vaya a :menuselection:`Ajustes --> Opciones generales --> Integraciones`, active el :guilabel:`Plugin de correo` y :guilabel:`Guarde` la configuración."
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:25
 msgid "Install the Outlook Plugin"
@@ -7380,15 +7380,15 @@ msgstr "Acceda a su `tablero de aplicaciones <https://unsplash.com/oauth/applica
 
 #: ../../content/applications/general/integrations/unsplash.rst:15
 msgid "In the pop-up window, enter your :guilabel:`Application Name`, starting with the prefix `Odoo:` (e.g., `Odoo: connection`), so Unsplash recognizes it as an Odoo instance. Then, add a :guilabel:`Description` and click :guilabel:`Create application`."
-msgstr "En la ventana emergente, ingrese su :guilabel:`nombre de aplicación`, comenzando con el prefijo `Odoo:` (por ejemplo, `Odoo: conexión`), para que Unsplash lo reconozca como una instancia de Odoo. Luego, agregue una :guilabel:`descripción` y haga clic en :guilabel:`crear aplicación`."
+msgstr "En la ventana emergente, ingrese su :guilabel:`nombre de aplicación`, comenzando con el prefijo `Odoo:` (por ejemplo, `Odoo: conexión`), para que Unsplash lo reconozca como una instancia de Odoo. Luego, agregue una :guilabel:`Descripción` y haga clic en :guilabel:`crear aplicación`."
 
 #: ../../content/applications/general/integrations/unsplash.rst:19
 msgid "On the application details page, scroll down to the :guilabel:`Keys` section and copy the :guilabel:`Access Key` and :guilabel:`Application ID`."
-msgstr "En la página de detalles de la aplicación, vaya hacia abajo hasta la sección :guilabel:`claves` y copie la :guilabel:`clave de acceso` y el :guilabel:`ID de la aplicación`."
+msgstr "En la página de detalles de la aplicación, vaya hacia abajo hasta la sección :guilabel:`Claves` y copie la :guilabel:`Clave de acceso` y el :guilabel:`ID de la aplicación`."
 
 #: ../../content/applications/general/integrations/unsplash.rst:22
 msgid "In Odoo, go to :menuselection:`General Settings` and enable the :guilabel:`Unsplash Image Library` feature. Then, enter the Unsplash :guilabel:`Access Key` and :guilabel:`Application ID`."
-msgstr "En Odoo, vaya a la :menuselection:`configuración general` y habilite la función :guilabel:`biblioteca de imágenes de Unsplash`. Luego, ingrese la :guilabel:`clave de acceso` y el :guilabel:`ID de aplicación` de Unsplash."
+msgstr "En Odoo, vaya a :menuselection:`Opciones generales` y habilite la función :guilabel:`Biblioteca de imágenes de Unsplash`. Luego, ingrese la :guilabel:`Clave de acceso` y el :guilabel:`ID de aplicación` de Unsplash."
 
 #: ../../content/applications/general/integrations/unsplash.rst:33
 msgid "New Unsplash applications are in *demo* mode, limited to 50 Unsplash requests per hour, until they are approved for production by Unsplash."
@@ -8065,7 +8065,7 @@ msgstr "Agregar usuarios individuales"
 
 #: ../../content/applications/general/users.rst:24
 msgid "To add new users, navigate to :menuselection:`Settings app --> Users section --> Manage Users`, and click on :guilabel:`New`."
-msgstr "Para agregar nuevos usuarios vaya a :menuselection:`Ajustes --> sección Usuarios --> Administrar usuarios` y haga clic en :guilabel:`Nuevo`."
+msgstr "Para agregar nuevos usuarios vaya a :menuselection:`Ajustes --> sección Usuarios --> Gestionar usuarios` y haga clic en :guilabel:`Nuevo`."
 
 #: ../../content/applications/general/users.rst:34
 msgid "Fill in the form with all the required information. Under the :doc:`Access Rights <users/access_rights>` tab, choose the group within each application the user can have access to."
@@ -8081,7 +8081,7 @@ msgstr "Tras completar todos los campos necesarios de la página, haga clic en :
 
 #: ../../content/applications/general/users.rst:60
 msgid "Users can also be invited quickly by entering their email addresses in the :guilabel:`Invite New Users` field of the :guilabel:`Users` section in the :menuselection:`Settings` app, then clicking :guilabel:`Invite`."
-msgstr "Los usuarios también se pueden invitar rápidamente introduciendo sus direcciones de correo electrónico en el campo :guilabel:`Invitar nuevos usuarios` de la sección :guilabel:`Usuarios` de la aplicación :menuselection:`Ajustes`, y luego haciendo clic en :guilabel:`Invitar`."
+msgstr "Los usuarios también se pueden invitar rápidamente introduciendo sus direcciones de correo electrónico en el campo :guilabel:`Invitar a usuarios nuevos` de la sección :guilabel:`Usuarios` de la aplicación :menuselection:`Ajustes`, y luego haciendo clic en :guilabel:`Invitar`."
 
 #: ../../content/applications/general/users.rst:65
 msgid "User type"
@@ -8149,7 +8149,7 @@ msgstr "Para cambiar esta función, vaya a :menuselection:`Ajustes --> Permisos`
 
 #: ../../content/applications/general/users.rst:145
 msgid "On the login page, click :guilabel:`Reset Password` to initiate the password reset process, and have a reset-token sent to the email on file."
-msgstr "En la página de inicio de sesión haga clic en :guilabel:`Restablecimiento de contraseña` para iniciar con el proceso de restablecimiento de contraseña y recibir un token de restablecimiento al correo electrónico que tiene registrado"
+msgstr "En la página de inicio de sesión haga clic en :guilabel:`Restablecer contraseña` para iniciar con el proceso de restablecimiento de contraseña y recibir un token de restablecimiento al correo electrónico que tiene registrado"
 
 #: ../../content/applications/general/users.rst:151
 msgid "Send reset instructions"
@@ -8157,11 +8157,11 @@ msgstr "Enviar instrucciones de restablecimiento"
 
 #: ../../content/applications/general/users.rst:153
 msgid "Go to :menuselection:`Settings app --> Users & Companies --> Users`, select the user from the list, and click on :guilabel:`Send Password Reset Instructions` on the user form. An email is automatically sent to them with password reset instructions."
-msgstr "Vaya a :menuselection:`Ajustes --> Usuarios y empresas --> Usuarios`, seleccione el usuario de la lista y haga clic en :guilabel:`Enviar instrucciones de restablecimiento de contraseña` en el formulario de usuario. Se le enviará automáticamente al usuario un correo electrónico con las instrucciones de restablecimiento."
+msgstr "Vaya a :menuselection:`Ajustes --> Usuarios y compañías --> Usuarios`, seleccione el usuario de la lista y haga clic en :guilabel:`Enviar instrucciones para restablecer la contraseña` en el formulario de usuario. Se le enviará automáticamente al usuario un correo electrónico con las instrucciones de restablecimiento."
 
 #: ../../content/applications/general/users.rst:158
 msgid "The :guilabel:`Send Password Reset Instructions` button **only** appears if the Odoo invitation email has already been confirmed by the user. Otherwise, a :guilabel:`Re-send Invitation Email` button appears."
-msgstr "El botón :guilabel:`Enviar instrucciones de restablecimiento de contraseña` solo aparece si el usuario ya confirmó el correo electrónico de invitación de Odoo. De lo contrario, aparecerá un botón para :guilabel:`Volver a enviar el correo electrónico de invitación`."
+msgstr "El botón :guilabel:`Enviar instrucciones para restablecer la contraseña` solo aparece si el usuario ya confirmó el correo electrónico de invitación de Odoo. De lo contrario, aparecerá un botón para :guilabel:`Volver a enviar el correo electrónico de invitación`."
 
 #: ../../content/applications/general/users.rst:162
 msgid "This email contains all the instructions needed to reset the password, along with a link redirecting the user to an Odoo login page."
@@ -8173,7 +8173,7 @@ msgstr "Cambiar la contraseña del usuario"
 
 #: ../../content/applications/general/users.rst:176
 msgid "Go to :menuselection:`Settings app --> Users & Companies --> Users`, and select a user to access its form. Click on the :icon:`fa-cog` :guilabel:`(Actions)` icon, and select :guilabel:`Change Password` from the resulting drop-down menu. Enter a new password in the :guilabel:`New Password` column of the :guilabel:`Change Password` pop-up window that appears, and confirm the change by clicking :guilabel:`Change Password`."
-msgstr "Vaya a :menuselection:`Aplicación Ajustes --> Usuarios y empresas --> Usuarios` y seleccione un usuario para acceder a su formulario. Haga clic en el icono :icon:`fa-cog` :guilabel:`(Acciones)` y seleccione :guilabel:`Cambiar contraseña` en el menú desplegable que aparece. Introduzca una nueva contraseña en la columna :guilabel:`Nueva contraseña` de la ventana emergente :guilabel:`Cambiar contraseña` que aparece y confirme el cambio haciendo clic en :guilabel:`Cambiar contraseña`."
+msgstr "Vaya a :menuselection:`Aplicación Ajustes --> Usuarios y compañías --> Usuarios` y seleccione un usuario para acceder a su formulario. Haga clic en el icono :icon:`fa-cog` :guilabel:`(Acciones)` y seleccione :guilabel:`Cambiar contraseña` en el menú desplegable que aparece. Introduzca una nueva contraseña en la columna :guilabel:`Nueva contraseña` de la ventana emergente :guilabel:`Cambiar contraseña` que aparece y confirme el cambio haciendo clic en :guilabel:`Cambiar contraseña`."
 
 #: ../../content/applications/general/users.rst:190
 msgid "This operation only modifies the password of the users in this database. Alternatively, the user can set the password themselves by using the :ref:`password reset email <users/reset-password-email>`."
@@ -8225,15 +8225,15 @@ msgstr "Multiempresa"
 
 #: ../../content/applications/general/users.rst:255
 msgid "The :guilabel:`Multi Companies` field on a user form allows an administrator to provide access to multiple companies for users. To configure a multi-company environment for a user, navigate to the desired user by going to: :menuselection:`Settings app --> Users section --> Manage users`. Then, select the user to open their user form, and configure with multi-company access."
-msgstr "El campo :guilabel:`Multiempresas` en el formulario de un usuario permite que el administrador le proporcione acceso a varias empresas a ese usuario. Para configurar un entorno multiempresa para un usuario, vaya al usuario deseado en :menuselection:`Ajustes --> Usuarios --> Administrar usuarios`. Después, seleccione al usuario para abrir su formulario y configurarlo con el acceso multiempresa."
+msgstr "El campo :guilabel:`Múltiples compañías` en el formulario de un usuario permite que el administrador le proporcione acceso a varias empresas a ese usuario. Para configurar un entorno multiempresa para un usuario, vaya al usuario deseado en :menuselection:`Ajustes --> Usuarios --> Administrar usuarios`. Después, seleccione al usuario para abrir su formulario y configurarlo con el acceso multiempresa."
 
 #: ../../content/applications/general/users.rst:260
 msgid "Under :guilabel:`Multi Companies` in the :guilabel:`Access Rights` tab, set the fields labeled :guilabel:`Allowed Companies` and :guilabel:`Default Company`."
-msgstr "En :guilabel:`Multiempresas` en la pestaña :guilabel:`Permisos de acceo` tab, configure los campos :guilabel:`Empresas permitidas` y :guilabel:`Empresa predeterminada`."
+msgstr "En :guilabel:`Múltiples compañías` en la pestaña :guilabel:`Permisos de acceso` tab, configure los campos :guilabel:`Compañías permitidas` y :guilabel:`Compañía por defecto`."
 
 #: ../../content/applications/general/users.rst:263
 msgid "The :guilabel:`Allowed Companies` field can contain multiple companies. These are the companies the user can access and edit, according to the set access rights. The :guilabel:`Default Company` is the company the user defaults to, upon logging in each time. This field can contain only **one** company."
-msgstr "El campo :guilabel:`Empresas permitidas` puede contener varias empresas, que serán las empresas a las que el usuario podrá acceder y editar, según los permisos de acceso configurados. La :guilabel:`Empresa predeterminada` es la empresa que verá el usuario primero siempre que abra sesión. Este campo solo puede contener *una* empresa."
+msgstr "El campo :guilabel:`Compañías permitidas` puede contener varias empresas, que serán las empresas a las que el usuario podrá acceder y editar, según los permisos de acceso configurados. La :guilabel:`Compañía por defecto` es la empresa que verá el usuario primero siempre que abra sesión. Este campo solo puede contener *una* empresa."
 
 #: ../../content/applications/general/users.rst:269
 msgid "If multi-company access is not configured correctly, it could lead to inconsistent multi-company behaviors. Because of this, only experienced Odoo users should make access rights changes to users for databases with a multi-company configuration. For technical explanations, refer to the developer documentation on `multi-company guidelines <https://www.odoo.com/documentation/18.0/developer/howtos/company.html>`_."
@@ -8321,7 +8321,7 @@ msgstr "Haga clic en la pestaña :guilabel:`Seguridad de la cuenta` y después p
 
 #: ../../content/applications/general/users/2fa.rst:57
 msgid "This generates a :guilabel:`Security Control` pop-up window that requires password confirmation to continue. Enter the appropriate password, then click :guilabel:`Confirm Password`. Next, a :guilabel:`Two-Factor Authentication Activation` pop-up window appears, with a |QR|."
-msgstr "Esta acción abre una ventana emergente de :guilabel:`control de seguridad` en la que deberá confirmar su contraseña para continuar. Escriba la contraseña apropiada y luego haga clic en :guilabel:`Confirmar contraseña`. Después aparecerá la ventana emergente de :guilabel:`activación de autenticación de dos factores` con un código QR."
+msgstr "Esta acción abre una ventana emergente de :guilabel:`Control de seguridad` en la que deberá confirmar su contraseña para continuar. Escriba la contraseña apropiada y luego haga clic en :guilabel:`Confirmar contraseña`. Después aparecerá la ventana emergente de :guilabel:`Activación de la autenticación de dos factores` con un código QR."
 
 #: ../../content/applications/general/users/2fa.rst:69
 msgid "Using the desired authenticator application, scan the |QR| when prompted."
@@ -8377,7 +8377,7 @@ msgstr "Haga clic en :guilabel:`Instalar` en la tarjeta de kanban del módulo :g
 
 #: ../../content/applications/general/users/2fa.rst:150
 msgid "After installation is complete, go to :guilabel:`Settings app: Permissions`. Tick the checkbox labeled, :guilabel:`Enforce two-factor authentication`. Then, use the radio buttons to choose whether to apply this setting to :guilabel:`Employees only`, or :guilabel:`All users`."
-msgstr "Después de completar la instalación vaya a :guilabel:`Ajustes: Permisos` y seleccione la casilla :guilabel:`Establecer la autenticación de dos factores`. Después, use los botones de opción para elegir si desea aplicar estos ajustes :guilabel:`solo a los empleados` o a :guilabel:`todos los usuarios`."
+msgstr "Después de completar la instalación vaya a :guilabel:`Ajustes: Permisos` y seleccione la casilla :guilabel:`Forzar la autenticación de dos factores`. Después, use los botones de opción para elegir si desea aplicar estos ajustes a :guilabel:`Solo empleados` o a :guilabel:`Todos los usuarios`."
 
 #: ../../content/applications/general/users/2fa.rst:155
 msgid "Selecting :guilabel:`All users` applies the setting to portal users, in addition to employees."
@@ -8537,7 +8537,7 @@ msgstr "Cuando :guilabel:`Ocultar todos los elementos del menú` está activado,
 
 #: ../../content/applications/general/users/access_management.rst:105
 msgid "The reverse view is available on the menu items: in :ref:`developer mode <developer-mode>`, go to :menuselection:`Settings --> Technical --> User Interface --> Menu Items`, open a menu item, and click the :guilabel:`Restricted Users` tab. A user displayed in red sees everything but this menu item; a user displayed in green sees nothing but the menu items explicitly allowed, including this one."
-msgstr "La vista inversa está disponible en los elementos de menú: en el :ref:`modo de desarrollador <developer-mode>`, vaya a :menuselection:`Ajustes --> Técnico --> Interfaz de usuario --> Elementos de menú`, abra un elemento de menú y haga clic en la pestaña :guilabel:`Usuarios restringidos`. Un usuario mostrado en rojo ve todo excepto este elemento de menú; un usuario mostrado en verde no ve nada excepto los elementos de menú explícitamente permitidos, incluido este."
+msgstr "La vista inversa está disponible en los elementos de menú: en el :ref:`modo de desarrollador <developer-mode>`, vaya a :menuselection:`Ajustes --> Técnico --> Interfaz de usuario --> Elementos del menú`, abra un elemento de menú y haga clic en la pestaña :guilabel:`Usuarios restringidos`. Un usuario mostrado en rojo ve todo excepto este elemento de menú; un usuario mostrado en verde no ve nada excepto los elementos de menú explícitamente permitidos, incluido este."
 
 #: ../../content/applications/general/users/access_management.rst:112
 msgid "Menu restrictions are ignored for users whose :guilabel:`Administration` access right is :guilabel:`Access Rights` or :guilabel:`Settings`."
@@ -8633,7 +8633,7 @@ msgstr "Cada vez que se guarda un diario, se reconstruyen las reglas de tipo :gu
 
 #: ../../content/applications/general/users/access_management.rst:202
 msgid "In addition, the :menuselection:`Accounting --> Reporting --> Management --> Invoice Analysis` report only includes the invoices of the journals that are either not limited, or limited to the current user."
-msgstr "Además, el informe :menuselection:`Contabilidad --> Informes --> Gestión --> Análisis de facturas` solo incluye las facturas de los diarios que no están limitados, o que están limitados al usuario actual."
+msgstr "Además, el informe :menuselection:`Contabilidad --> Informes --> Administración --> Análisis de facturas` solo incluye las facturas de los diarios que no están limitados, o que están limitados al usuario actual."
 
 #: ../../content/applications/general/users/access_management.rst:206
 msgid "To install the module, enable :guilabel:`Account` under :guilabel:`Access Management` in :menuselection:`Settings --> eYssen ERP`. In the same place, the :guilabel:`PoS` option installs the restriction of points of sale by user; see the :ref:`point of sale configuration <pos/configuration/access-rules>`."
@@ -8694,7 +8694,7 @@ msgstr "Para acceder a este función, vaya a  :menuselection:`Ajustes --> Gestio
 
 #: ../../content/applications/general/users/access_rights.rst:29
 msgid "Once at the setting, an already existing administrator **must** change the setting in the :guilabel:`Administration` field to :guilabel:`Access Rights`."
-msgstr "Una vez en este ajuste, un administrador existente **debe** cambiar el ajuste en el campo :guilabel:`Administración` a :guilabel:`Derechos de acceso`"
+msgstr "Una vez en este ajuste, un administrador existente **debe** cambiar el ajuste en el campo :guilabel:`Administración` a :guilabel:`Permisos de acceso`"
 
 #: ../../content/applications/general/users/access_rights.rst:32
 msgid "Once complete, click :guilabel:`Save` to save the changes, and implement the user as an administrator."
@@ -8714,7 +8714,7 @@ msgstr "En la página de perfil del usuario, en la pestaña :guilabel:`Permisos 
 
 #: ../../content/applications/general/users/access_rights.rst:55
 msgid "For each app, use the drop-down menu to select what level of permission this user should have. The options vary for each section, yet the most common are: :guilabel:`Blank/None`, :guilabel:`User: Own Documents`, :guilabel:`User: All Documents`, or :guilabel:`Administrator`."
-msgstr "Para cada aplicación, use el menú desplegable para seleccionar qué nivel de permisos debería de tener un usuario. Las opciones varían por cada sección, pero las más comunes son: :guilabel:`Vacío o ninguno`, :guilabel:`Usuario: solo mostrar documentos propios`, :guilabel:`Usuario: todos los documentos`, o :guilabel:`Administrador`."
+msgstr "Para cada aplicación, use el menú desplegable para seleccionar qué nivel de permisos debería de tener un usuario. Las opciones varían por cada sección, pero las más comunes son: :guilabel:`Vacío o ninguno`, :guilabel:`Usuario: solo mostrar documentos propios`, :guilabel:`Usuario: Mostrar todos los documentos`, o :guilabel:`Administrador`."
 
 #: ../../content/applications/general/users/access_rights.rst:59
 msgid "The :guilabel:`Administration` field in the :guilabel:`Access Rights` tab has the following options: :guilabel:`Settings` or :guilabel:`Access Rights`."
@@ -8734,7 +8734,7 @@ msgstr "*Grupos* son permisos específicos que se usan para gestionar los permis
 
 #: ../../content/applications/general/users/access_rights.rst:88
 msgid "To access groups, first activate Odoo's :ref:`developer mode <developer-mode>`, then go to :menuselection:`Settings app --> Users & Companies --> Groups`."
-msgstr "Para acceder a grupos, primero active el :ref:`modo de desarrollador <developer-mode>` de Odoo, después diríjase a :menuselection:`Ajustes --> Usuarios y empresas --> Grupos`."
+msgstr "Para acceder a grupos, primero active el :ref:`modo de desarrollador <developer-mode>` de Odoo, después diríjase a :menuselection:`Ajustes --> Usuarios y compañías --> Grupos`."
 
 #: ../../content/applications/general/users/access_rights.rst:98
 msgid "To create a new group from the :guilabel:`Groups` page, click :guilabel:`Create`. Then, from the blank group form, select an :guilabel:`Application`, and complete the group form (detailed below)."
@@ -8746,7 +8746,7 @@ msgstr "Para modificar grupos existentes, haga clic en un grupo existente de la 
 
 #: ../../content/applications/general/users/access_rights.rst:104
 msgid "Enter a :guilabel:`Name` for the group and tick the checkbox next to :guilabel:`Share Group`, if this group was created to set access rights for sharing data with some users."
-msgstr "Escriba un :guilabel:`nombre` para el grupo y seleccione la casilla junto a :guilabel:`Compartir grupo` en caso de que haya creado el grupo para configurar permisos de acceso para compartir datos con otros usuarios."
+msgstr "Escriba un :guilabel:`Nombre` para el grupo y seleccione la casilla junto a :guilabel:`Compartir grupo` en caso de que haya creado el grupo para configurar permisos de acceso para compartir datos con otros usuarios."
 
 #: ../../content/applications/general/users/access_rights.rst:108
 msgid "Always test the settings being changed to ensure they are being applied to the correct users."
@@ -8758,7 +8758,7 @@ msgstr "El formulario del grupo contiene varias pestañas para gestionar todos l
 
 #: ../../content/applications/general/users/access_rights.rst:122
 msgid ":guilabel:`Users` tab: lists the current users in the group. Users listed in black have administrative rights. Users without administrative access appear in blue. Click :guilabel:`Add a line` to add users to this group."
-msgstr "La pestaña :guilabel:`Usuarios`: enlista los usuarios que actualmente están en el grupo. Los usuarios que aparezcan en negro son aquellos que tienen permisos de administrador, mientras que los usuarios sin permisos de administrador aparecerán en azul. Haga clic en :guilabel:`Agregar una línea` para agregar usuarios a este grupo."
+msgstr "La pestaña :guilabel:`Usuarios`: enlista los usuarios que actualmente están en el grupo. Los usuarios que aparezcan en negro son aquellos que tienen permisos de administrador, mientras que los usuarios sin permisos de administrador aparecerán en azul. Haga clic en :guilabel:`Añadir una línea` para agregar usuarios a este grupo."
 
 #: ../../content/applications/general/users/access_rights.rst:125
 msgid ":guilabel:`Inherited` tab: Inherited means that users added to this group are automatically added to the groups listed on this tab. Click :guilabel:`Add a line` to add inherited groups."
@@ -8774,11 +8774,11 @@ msgstr "Pestaña :guilabel:`Menús`: define a qué modelos puede acceder el grup
 
 #: ../../content/applications/general/users/access_rights.rst:135
 msgid ":guilabel:`Views` tab: lists which views in Odoo the group has access to. Click :guilabel:`Add a line` to add a view to the group."
-msgstr "La pestaña :guilabel:`Vistas`: define a qué vistas en Odoo puede acceder el grupo. Haga clic en :guilabel:`Agregar una línea` para agregar una vista al grupo."
+msgstr "La pestaña :guilabel:`Vistas`: define a qué vistas en Odoo puede acceder el grupo. Haga clic en :guilabel:`Añadir una línea` para agregar una vista al grupo."
 
 #: ../../content/applications/general/users/access_rights.rst:137
 msgid ":guilabel:`Access Rights` tab: lists the first level of rights (models) that this group has. The :guilabel:`Name` column represents the name for the current group's access to the model selected in the :guilabel:`Model` column."
-msgstr "Pestaña :guilabel:`Derechos de acceso`: enumera el primer nivel de derechos (modelos) que tiene este grupo. La columna :guilabel:`Nombre` representa el nombre del acceso del grupo actual al modelo seleccionado en la columna :guilabel:`Modelo`."
+msgstr "Pestaña :guilabel:`Permisos de acceso`: enumera el primer nivel de derechos (modelos) que tiene este grupo. La columna :guilabel:`Nombre` representa el nombre del acceso del grupo actual al modelo seleccionado en la columna :guilabel:`Modelo`."
 
 #: ../../content/applications/general/users/access_rights.rst:141
 msgid "To link a new access right to a group, click :guilabel:`Add a line`. Select the appropriate model from the :guilabel:`Model` drop-down, then enter a name for the access right in the :guilabel:`Name` column. For each model, enable the following options as appropriate:"
@@ -8786,19 +8786,19 @@ msgstr "Para vincular un nuevo derecho de acceso a un grupo, haga clic en :guila
 
 #: ../../content/applications/general/users/access_rights.rst:145
 msgid ":guilabel:`Read`: Users can see the object's existing values."
-msgstr ":guilabel:`Lectura`: los usuarios pueden ver los valores existentes del objeto."
+msgstr ":guilabel:`Leer`: los usuarios pueden ver los valores existentes del objeto."
 
 #: ../../content/applications/general/users/access_rights.rst:146
 msgid ":guilabel:`Write`: Users can edit the object's existing values."
-msgstr ":guilabel:`Escritura`: los usuarios pueden editar los valores existentes del objeto."
+msgstr ":guilabel:`Escribir`: los usuarios pueden editar los valores existentes del objeto."
 
 #: ../../content/applications/general/users/access_rights.rst:147
 msgid ":guilabel:`Create`: Users can create new values for the object."
-msgstr ":guilabel:`Creación`: los usuarios pueden crear nuevos valores para el objeto."
+msgstr ":guilabel:`Crear`: los usuarios pueden crear nuevos valores para el objeto."
 
 #: ../../content/applications/general/users/access_rights.rst:148
 msgid ":guilabel:`Delete`: Users can delete values for the object."
-msgstr ":guilabel:`Eliminación`: los usuarios pueden eliminar valores del objeto."
+msgstr ":guilabel:`Eliminar`: los usuarios pueden eliminar valores del objeto."
 
 #: ../../content/applications/general/users/access_rights.rst:151
 msgid "While there are no conventions for naming access rights, it is advisable to choose a name that identifies its purpose."
@@ -8814,7 +8814,7 @@ msgstr "Para encontrar el nombre técnico del modelo desde la vista actual, prim
 
 #: ../../content/applications/general/users/access_rights.rst:169
 msgid ":guilabel:`Record Rules`: lists the second layer of editing and visibility rights. :guilabel:`Record Rules` overwrite, or refine, the group's access rights. Click :guilabel:`Add a line` to add a record rule to this group. For each rule, choose values for the following options:"
-msgstr ":guilabel:`Reglas de registro`: enlista la segunda capa de edición y permisos de visualización. Las :guilabel:`reglas de registro` sobreescriben, o hacen más precisos, los permisos de acceso del grupo. Haga clic en :guilabel:`Agregar una línea` para agregar una regla de registro a este grupo. Por cada regla, seleccione los valores para las siguientes opciones:"
+msgstr ":guilabel:`Reglas de registro`: enlista la segunda capa de edición y permisos de visualización. Las :guilabel:`Reglas de registro` sobreescriben, o hacen más precisos, los permisos de acceso del grupo. Haga clic en :guilabel:`Añadir una línea` para agregar una regla de registro a este grupo. Por cada regla, seleccione los valores para las siguientes opciones:"
 
 #: ../../content/applications/general/users/access_rights.rst:173
 msgid ":guilabel:`Apply for Read`."
@@ -8882,11 +8882,11 @@ msgstr "Para salir del *modo de superusuario* cierre a sesión de la cuenta haci
 
 #: ../../content/applications/general/users/access_rights.rst:220
 msgid "An alternative way to activate *Superuser mode* is to login as a superuser. To do that, navigate to the login screen, and enter the appropriate :guilabel:`Email` and :guilabel:`Password`."
-msgstr "Otra forma de activar el *modo superusuario* es iniciar sesión como un superusuario. Para hacerlo, vaya a la pantalla de inicio de sesión e ingrese el :guilabel:`correo electrónicol` y la :guilabel:`contraseña` adecuados."
+msgstr "Otra forma de activar el *modo superusuario* es iniciar sesión como un superusuario. Para hacerlo, vaya a la pantalla de inicio de sesión e ingrese el :guilabel:`Correo electrónico` y la :guilabel:`Contraseña` adecuados."
 
 #: ../../content/applications/general/users/access_rights.rst:223
 msgid "Instead of clicking :guilabel:`Login`, click :guilabel:`Log in as superuser`."
-msgstr "En lugar de hacer clic en :guilabel:`iniciar sesión`, haga clic en :guilabel:`iniciar sesión como superusuario`."
+msgstr "En lugar de hacer clic en :guilabel:`iniciar sesión`, haga clic en :guilabel:`Iniciar sesión como superusuario`."
 
 #: ../../content/applications/general/users/access_roles.rst:7
 msgid "Access roles"
@@ -9604,7 +9604,7 @@ msgstr "Cuando la condición lee un campo que el rol oculta, el campo es de solo
 
 #: ../../content/applications/general/users/access_roles/fields.rst:81
 msgid "Accountants may correct the customer of a draft invoice, but not of a posted one: add a line on `Journal Entry` (the model of the invoices), field :guilabel:`Partner`, mode :guilabel:`Read-only`, condition \"Status = Posted\". The line warns when the members can change :guilabel:`Status` themselves and so unlock the field in two saves; decide whether this is acceptable for the role."
-msgstr "Los contables pueden corregir el cliente de una factura en borrador, pero no el de una contabilizada: añada una línea en `Asiento contable` (el modelo de las facturas), campo :guilabel:`Empresa`, modo :guilabel:`Solo lectura`, condición \"Estado = Contabilizado\". La línea avisa cuando los miembros pueden cambiar ellos mismos el :guilabel:`Estado` y así desbloquear el campo en dos guardados; decida si esto es aceptable para el rol."
+msgstr "Los contables pueden corregir el cliente de una factura en borrador, pero no el de una contabilizada: añada una línea en `Asiento contable` (el modelo de las facturas), campo :guilabel:`Contacto`, modo :guilabel:`Solo lectura`, condición \"Estado = Contabilizado\". La línea avisa cuando los miembros pueden cambiar ellos mismos el :guilabel:`Estado` y así desbloquear el campo en dos guardados; decida si esto es aceptable para el rol."
 
 #: ../../content/applications/general/users/access_roles/fields.rst:90
 msgid "Narrow the choices of a field"
@@ -11105,15 +11105,15 @@ msgstr "Una vez más, vaya a :menuselection:`Ajustes --> Integraciones --> Auten
 
 #: ../../content/applications/general/users/azure.rst:123
 msgid "Paste the :guilabel:`Application (client) ID` from the previous section into the :guilabel:`Client ID` field. After completing this, paste the new :guilabel:`OAuth 2.0 authorization endpoint (v2)` value into the :guilabel:`Authorization URL` field."
-msgstr "Pegue el :guilabel:`ID de aplicación (cliente)` de la sección anterior en el campo :guilabel:`ID del cliente`. Después de completar esto, pegue el nuevo valor :guilabel:`Autenticación de endpoint OAuth 2.0 (v2)` en el campo :guilabel:`URL de autorización`.       "
+msgstr "Pegue el :guilabel:`ID de aplicación (cliente)` de la sección anterior en el campo :guilabel:`ID de cliente`. Después de completar esto, pegue el nuevo valor :guilabel:`Autenticación de endpoint OAuth 2.0 (v2)` en el campo :guilabel:`URL de autorización`.       "
 
 #: ../../content/applications/general/users/azure.rst:127
 msgid "For the :guilabel:`UserInfo URL` field, paste the following :abbr:`URL (Uniform Resource Locator)`: `https://graph.microsoft.com/oidc/userinfo`"
-msgstr "Para el campo :guilabel:`URL información del usuario`, pegue la siguiente URL: `https://graph.microsoft.com/oidc/userinfo` "
+msgstr "Para el campo :guilabel:`URL de UserInfo`, pegue la siguiente URL: `https://graph.microsoft.com/oidc/userinfo` "
 
 #: ../../content/applications/general/users/azure.rst:130
 msgid "In the :guilabel:`Scope` field, paste the following value: `openid profile email`. Next, the Windows logo can be used as the CSS class on the login screen by entering the following value: `fa fa-fw fa-windows`, in the :guilabel:`CSS class` field."
-msgstr "En el campo :guilabel:`Enfoque`, pegue el siguiente valor:`openid profile email`. Luego, el logo de Windows se puede usar como la clase CSS en la pantalla de inicio de sesión ingresando el siguiente valor:  `fa fa-fw fa-windows`, en el campo :guilabel:`Clase CSS`.     "
+msgstr "En el campo :guilabel:`Alcance`, pegue el siguiente valor:`openid profile email`. Luego, el logo de Windows se puede usar como la clase CSS en la pantalla de inicio de sesión ingresando el siguiente valor:  `fa fa-fw fa-windows`, en el campo :guilabel:`Clase CSS`.     "
 
 #: ../../content/applications/general/users/azure.rst:134
 msgid "Check the box next to the :guilabel:`Allowed` field to enable the OAuth provider. Finally, add `Microsoft Azure` to the :guilabel:`Login button label` field. This text will appear next to the Windows logo on the login page."
@@ -11289,11 +11289,11 @@ msgstr "Luego, inicie sesión en la base de datos después de que aparezca la pa
 
 #: ../../content/applications/general/users/facebook.rst:120
 msgid "After successfully logging in, navigate to :menuselection:`Settings app --> Users & Companies --> OAuth Providers`. Click :guilabel:`Facebook Graph`."
-msgstr "Luego de iniciar sesión vaya a :menuselection:`Ajustes --> Usuarios y empresas --> Proveedores de OAuth` y haga clic en el :guilabel:`Gráfico de Facebook`."
+msgstr "Luego de iniciar sesión vaya a :menuselection:`Ajustes --> Usuarios y compañías --> Proveedores OAuth` y haga clic en el :guilabel:`Gráfico de Facebook`."
 
 #: ../../content/applications/general/users/facebook.rst:123
 msgid "In the :guilabel:`Client ID` field, enter the :ref:`App ID <users/app-id>` from the previous section, then tick the :guilabel:`Allowed` checkbox."
-msgstr "Escriba el :ref:`ID de la aplicación <users/app-id>` de la sección anterior en el campo :guilabel:`ID del cliente` y luego seleccione la casilla :guilabel:`Permitido`."
+msgstr "Escriba el :ref:`ID de la aplicación <users/app-id>` de la sección anterior en el campo :guilabel:`ID de cliente` y luego seleccione la casilla :guilabel:`Permitido`."
 
 #: ../../content/applications/general/users/google.rst:3
 msgid "Google Sign-In Authentication"
@@ -11409,7 +11409,7 @@ msgstr "Es posible que Odoo le pida al usuario volver a iniciar sesión después
 
 #: ../../content/applications/general/users/google.rst:144
 msgid "Go back to :menuselection:`General Settings --> Integrations --> OAuth Authentication`, activate the selection and :guilabel:`Save`. Next, return to :menuselection:`General Settings --> Integrations --> Google Authentication` and activate the selection. Then fill out the :guilabel:`Client ID` with the key from the Google API Dashboard, and :guilabel:`Save`."
-msgstr "Regrese a :menuselection:`Ajustes generales --> Integraciones --> Autenticación OAuth`, active la selección y :guilabel:`Guarde`. Después, regrese a :menuselection:`Ajustes generales --> Integraciones --> Autenticación de Google` y active la selección. Ahora llene el :guilabel:`ID del cliente` con la llave que obtuvo desde el tablero API de Google. Después haga clie en :guilabel:`Guardar`."
+msgstr "Regrese a :menuselection:`Opciones generales --> Integraciones --> Autenticación OAuth`, active la selección y :guilabel:`Guarde`. Después, regrese a :menuselection:`Opciones generales --> Integraciones --> Autenticación de Google` y active la selección. Ahora llene el :guilabel:`ID del cliente` con la llave que obtuvo desde el tablero API de Google. Después haga clie en :guilabel:`Guardar`."
 
 #: ../../content/applications/general/users/google.rst:157
 msgid "Google OAuth2 configuration can also be accessed by clicking on :guilabel:`OAuth Providers` under the :guilabel:`OAuth Authentication` heading in :menuselection:`Integrations`."
@@ -11421,11 +11421,11 @@ msgstr "Inicie sesión en Odoo con Google"
 
 #: ../../content/applications/general/users/google.rst:165
 msgid "To link the Google account to the Odoo profile, click on :guilabel:`Log in with Google` when first logging into Odoo."
-msgstr "Para vincular su cuenta de Google con el perfil de Odoo, haga clic en :guilabel:`Iniciar sesión con Google` la primera vez que inicie sesión en Odoo."
+msgstr "Para vincular su cuenta de Google con el perfil de Odoo, haga clic en :guilabel:`Acceder con Google` la primera vez que inicie sesión en Odoo."
 
 #: ../../content/applications/general/users/google.rst:176
 msgid "Existing users must :ref:`reset their password <users/reset-password>` to access the :menuselection:`Reset Password` page, while new users can directly click on :guilabel:`Log in with Google`, instead of choosing a new password."
-msgstr "Los usuarios existentes deben :ref:`restablecer su contraseña <users/reset-password>` para ir a la página de :menuselection:`Restablcer contraseña`. Los usuarios nuevos puede hacer clic en :guilabel:`Acceder con Google` en lugar de elegir una nueva contraseña."
+msgstr "Los usuarios existentes deben :ref:`restablecer su contraseña <users/reset-password>` para ir a la página de :menuselection:`Restablecer contraseña`. Los usuarios nuevos puede hacer clic en :guilabel:`Acceder con Google` en lugar de elegir una nueva contraseña."
 
 #: ../../content/applications/general/users/google.rst:181
 msgid "`Google Cloud Platform Console Help - Setting up OAuth 2.0 <https://support.google.com/cloud/answer/6158849>`_"
@@ -11454,11 +11454,11 @@ msgstr "Haga clic en el icono de perfil situado en la esquina superior derecha, 
 
 #: ../../content/applications/general/users/language.rst:19
 msgid "or go to the **Settings** app, and click :guilabel:`Add Languages` in the :guilabel:`Languages` section."
-msgstr "También puede ir a la aplicación **Ajustes**, luego haga clic en :guilabel:`Agregar idiomas` en la sección :guilabel:`Idiomas`."
+msgstr "También puede ir a la aplicación **Ajustes**, luego haga clic en :guilabel:`Añadir idiomas` en la sección :guilabel:`Idiomas`."
 
 #: ../../content/applications/general/users/language.rst:22
 msgid "You can then select the languages you want from the dropdown menu and click :guilabel:`Add`."
-msgstr "Seleccione los idiomas correspondientes en el menú desplegable y haga clic en :guilabel:`Agregar`."
+msgstr "Seleccione los idiomas correspondientes en el menú desplegable y haga clic en :guilabel:`Añadir`."
 
 #: ../../content/applications/general/users/language.rst:25
 msgid ":doc:`Translations <../../websites/website/configuration/translate>`"
@@ -11466,7 +11466,7 @@ msgstr ":doc:`Traducciones <../../websites/website/configuration/translate>`"
 
 #: ../../content/applications/general/users/language.rst:32
 msgid "To select their preferred language, users can click the profile icon in the upper-right corner, go to :menuselection:`My profile`, and select a :guilabel:`Language` in the dropdown list."
-msgstr "Los usuarios pueden hacer clic en el icono de perfil situado en la esquina superior derecha para usar su idioma preferido. Después deben ir a :menuselection:`Mi perfil` y seleccionar el :guilabel:`idioma` en la lista desplegable."
+msgstr "Los usuarios pueden hacer clic en el icono de perfil situado en la esquina superior derecha para usar su idioma preferido. Después deben ir a :menuselection:`Mi perfil` y seleccionar el :guilabel:`Idioma` en la lista desplegable."
 
 #: ../../content/applications/general/users/language.rst:36
 msgid "Change another user's language"
@@ -11478,7 +11478,7 @@ msgstr "Para cambiar el idioma de la base de datos de otro usuario:"
 
 #: ../../content/applications/general/users/language.rst:40
 msgid "Go to the :guilabel:`Settings` app and click :guilabel:`Manage Users` in the :guilabel:`Users` section."
-msgstr "Vaya a la aplicación :guilabel:`Ajustes` y haga clic en :guilabel:`Administrar usuarios` en la sección :guilabel:`Usuarios`."
+msgstr "Vaya a la aplicación :guilabel:`Ajustes` y haga clic en :guilabel:`Gestionar usuarios` en la sección :guilabel:`Usuarios`."
 
 #: ../../content/applications/general/users/language.rst:43
 msgid "Click on the user whose language you want to change."
@@ -11502,7 +11502,7 @@ msgstr "Para configurar la autenticación :abbr:`LDAP (Lightweight Directory Acc
 
 #: ../../content/applications/general/users/ldap.rst:7
 msgid "Open the Settings app, scroll down to the :guilabel:`Integrations` section, and enable :guilabel:`LDAP Authentication`."
-msgstr "Abra la aplicación Ajustes y deslícese hasta la sección :guilabel:`Integraciones` para activar la opción :guilabel:`Autenticación LDAP`."
+msgstr "Abra la aplicación Ajustes y deslícese hasta la sección :guilabel:`Integraciones` para activar la opción :guilabel:`Autentificación LDAP`."
 
 #: ../../content/applications/general/users/ldap.rst:9
 msgid "Click :guilabel:`Save`, then go back to the :guilabel:`Integrations` section and click :guilabel:`LDAP Server`."
@@ -11522,11 +11522,11 @@ msgstr "Active la opción :guilabel:`Usar TLS` para solicitar una encriptación 
 
 #: ../../content/applications/general/users/ldap.rst:17
 msgid "In the :guilabel:`Login Information` section, enter the ID and password of the account used to query the server in the :guilabel:`LDAP binddn` and :guilabel:`LDAP password` fields, respectively. If the fields are left empty, the server will perform the query anonymously."
-msgstr "En la sección :guilabel:`Información de inicio de sesión`, introduzca el ID y la contraseña de la cuenta utilizada para consultar el servidor en los campos :guilabel:`DN de enlace LDAP` y :guilabel:`Contraseña LDAP`, respectivamente. Si los campos se dejan vacíos, el servidor realizará la consulta de forma anónima."
+msgstr "En la sección :guilabel:`Información de inicio de sesión`, introduzca el ID y la contraseña de la cuenta utilizada para consultar el servidor en los campos :guilabel:`binddn LDAP` y :guilabel:`Contraseña LDAP`, respectivamente. Si los campos se dejan vacíos, el servidor realizará la consulta de forma anónima."
 
 #: ../../content/applications/general/users/ldap.rst:20
 msgid "In the :guilabel:`Process Parameter` section, enter:"
-msgstr "En la sección :guilabel:`Parámetro de proceso`, introduzca:"
+msgstr "En la sección :guilabel:`Parámetros del proceso`, introduzca:"
 
 #: ../../content/applications/general/users/ldap.rst:22
 msgid "the LDAP server's name in the :guilabel:`LDAP base` field using LDAP format (e.g., ``dc=example,dc=com``);"
@@ -11534,7 +11534,7 @@ msgstr "el nombre del servidor LDAP en el campo :guilabel:`Base LDAP` con el for
 
 #: ../../content/applications/general/users/ldap.rst:24
 msgid "``uid=%s`` in the :guilabel:`LDAP filter` field."
-msgstr "``uid=%s`` en el campo :guilabel:`filtro LDAP`."
+msgstr "``uid=%s`` en el campo :guilabel:`Filtro LDAP`."
 
 #: ../../content/applications/general/users/ldap.rst:26
 msgid "In the :guilabel:`User Information` section:"
@@ -11546,7 +11546,7 @@ msgstr "Active la opción :guilabel:`Crear usuario` para crear un perfil de usua
 
 #: ../../content/applications/general/users/ldap.rst:30
 msgid "Select the :guilabel:`Template User` to be used to create the new user profiles. If no template is selected, the administrator's profile is used."
-msgstr "Seleccione el :guilabel:`Usuario plantilla` que se utilizará para crear los nuevos perfiles de usuario. Si no se selecciona ninguna plantilla, se utiliza el perfil del administrador."
+msgstr "Seleccione la :guilabel:`Plantilla de usuario` que se utilizará para crear los nuevos perfiles de usuario. Si no se selecciona ninguna plantilla, se utiliza el perfil del administrador."
 
 #: ../../content/applications/general/users/ldap.rst:42
 msgid "When using Microsoft Active Directory (AD) for LDAP authentication, if users experience login issues despite using valid credentials, create a new system parameter to disable referral chasing in the LDAP client:"
@@ -11626,7 +11626,7 @@ msgstr "Desde el panel principal de Odoo, seleccione la aplicación :guilabel:`C
 
 #: ../../content/applications/general/users/portal.rst:43
 msgid "Then select :guilabel:`Grant portal access`. A pop-up window appears, with an optional :guilabel:`Invitation Message` and the list of contacts, with the following columns:"
-msgstr "A continuación, seleccione :guilabel:`Conceder acceso al portal`. Aparece una ventana emergente con un :guilabel:`Mensaje de invitación` opcional y la lista de contactos, con las siguientes columnas:"
+msgstr "A continuación, seleccione :guilabel:`Otorgar acceso al portal`. Aparece una ventana emergente con un :guilabel:`Mensaje de invitación` opcional y la lista de contactos, con las siguientes columnas:"
 
 #: ../../content/applications/general/users/portal.rst:46
 msgid ":guilabel:`Contact`: the recorded name of the contact in the Odoo database."
@@ -11638,11 +11638,11 @@ msgstr ":guilabel:`Correo electrónico`: la dirección de correo electrónico de
 
 #: ../../content/applications/general/users/portal.rst:50
 msgid ":guilabel:`Latest Authentication`: the last time the contact logged into the portal."
-msgstr ":guilabel:`Última autenticación`: la última vez que el contacto inició sesión en el portal."
+msgstr ":guilabel:`Autenticación más reciente`: la última vez que el contacto inició sesión en el portal."
 
 #: ../../content/applications/general/users/portal.rst:52
 msgid "To grant portal access, make sure the contact's :guilabel:`Email` is valid, optionally add text to the :guilabel:`Invitation Message`, then click :guilabel:`Grant Access` on the contact's line. Click :guilabel:`Close` when finished."
-msgstr "Para conceder acceso al portal, asegúrese de que el :guilabel:`Correo electrónico` del contacto es válido, añada opcionalmente texto al :guilabel:`Mensaje de invitación`, y luego haga clic en :guilabel:`Conceder acceso` en la línea del contacto. Haga clic en :guilabel:`Cerrar` cuando termine."
+msgstr "Para conceder acceso al portal, asegúrese de que el :guilabel:`Correo electrónico` del contacto es válido, añada opcionalmente texto al :guilabel:`Mensaje de invitación`, y luego haga clic en :guilabel:`Otorgar acceso` en la línea del contacto. Haga clic en :guilabel:`Cerrar` cuando termine."
 
 #: ../../content/applications/general/users/portal.rst:64
 msgid "An email will be sent to the specified email address, indicating that the contact is now a portal user for that Odoo database."
@@ -11650,11 +11650,11 @@ msgstr "Se enviará un correo electrónico a la dirección especificada, la cual
 
 #: ../../content/applications/general/users/portal.rst:68
 msgid "To grant portal access to multiple users at once, navigate to a company contact, then click :menuselection:`Actions --> Grant portal access` to view a list of all of the company's related contacts, and click :guilabel:`Grant Access` for each contact that needs portal access. The same wizard can be opened for several contacts selected in the list view."
-msgstr "Para conceder acceso al portal a varios usuarios a la vez, vaya a un contacto de empresa, luego haga clic en :menuselection:`Acciones --> Conceder acceso al portal` para ver una lista de todos los contactos relacionados con la empresa, y haga clic en :guilabel:`Conceder acceso` para cada contacto que necesite acceso al portal. El mismo asistente se puede abrir para varios contactos seleccionados en la vista de lista."
+msgstr "Para conceder acceso al portal a varios usuarios a la vez, vaya a un contacto de empresa, luego haga clic en :menuselection:`Acciones --> Otorgar acceso al portal` para ver una lista de todos los contactos relacionados con la empresa, y haga clic en :guilabel:`Otorgar acceso` para cada contacto que necesite acceso al portal. El mismo asistente se puede abrir para varios contactos seleccionados en la vista de lista."
 
 #: ../../content/applications/general/users/portal.rst:74
 msgid "At any time, portal access can be revoked by navigating to the contact, clicking :menuselection:`Actions --> Grant portal access`, and then clicking :guilabel:`Revoke Access`. Click :guilabel:`Re-Invite` to send the invitation email again to an existing portal user."
-msgstr "En cualquier momento, el acceso al portal se puede revocar yendo al contacto, haciendo clic en :menuselection:`Acciones --> Conceder acceso al portal`, y luego haciendo clic en :guilabel:`Revocar acceso`. Haga clic en :guilabel:`Reinvitar` para volver a enviar el correo de invitación a un usuario del portal existente."
+msgstr "En cualquier momento, el acceso al portal se puede revocar yendo al contacto, haciendo clic en :menuselection:`Acciones --> Otorgar acceso al portal`, y luego haciendo clic en :guilabel:`Revocar el acceso`. Haga clic en :guilabel:`Volver a invitar` para volver a enviar el correo de invitación a un usuario del portal existente."
 
 #: ../../content/applications/general/users/portal.rst:81
 msgid "Customer account sign-up"
@@ -11686,7 +11686,7 @@ msgstr ":doc:`Consulte la documentación sobre la configuración de los permisos
 
 #: ../../content/applications/general/users/portal.rst:104
 msgid "First, navigate to :menuselection:`Settings app --> Users`. Then, under :guilabel:`Filters`, select :guilabel:`Portal Users`, or select :guilabel:`Add Custom Filter` and set the following configuration :guilabel:`Groups` > :guilabel:`contains` > `portal`. After making this selection, search for (and open) the portal user that needs to be edited."
-msgstr "Primero vaya a :menuselection:`Ajustes --> Usuarios`. Después, en :guilabel:`Filtros`, seleccione :guilabel:`Usuarios del portal`, o seleccione :guilabel:`Agregar filtro personalizado` y realice la siguiente configuración :guilabel:`Grupos` > :guilabel:`contiene` > `portal`. Después de hacer esta selección, busque (y abra) el usuario de portal que tiene que editar."
+msgstr "Primero vaya a :menuselection:`Ajustes --> Usuarios`. Después, en :guilabel:`Filtros`, seleccione :guilabel:`Usuarios del portal`, o seleccione :guilabel:`Añadir filtro personalizado` y realice la siguiente configuración :guilabel:`Grupos` > :guilabel:`contiene` > `portal`. Después de hacer esta selección, busque (y abra) el usuario de portal que tiene que editar."
 
 #: ../../content/applications/general/users/portal.rst:109
 msgid "Next, click into the :guilabel:`Email Address` field, and proceed to make any necessary changes to this field. The :guilabel:`Email Address` field is used to log into the Odoo portal."
@@ -11694,7 +11694,7 @@ msgstr "A continuación, haga clic en el campo :guilabel:`Dirección de correo e
 
 #: ../../content/applications/general/users/portal.rst:114
 msgid "Changing the :guilabel:`Email Address` (or login) only changes the *username* on the customer's portal login."
-msgstr "Cambiar la :guilabel:`dirección de correo` (o inicio de sesión) solo cambia el *nombre de usuario* de inicio de sesión en el portal del cliente."
+msgstr "Cambiar la :guilabel:`Dirección de correo electrónico` (o inicio de sesión) solo cambia el *nombre de usuario* de inicio de sesión en el portal del cliente."
 
 #: ../../content/applications/general/users/portal.rst:117
 msgid "In order to change the contact email, this change needs to take place on the contact template in the *Contacts* app. Alternatively, the customer can change their email directly from the portal, but the login **cannot** be changed. :ref:`See change customer info <portal/custinfo>`."
@@ -11736,7 +11736,7 @@ msgstr "Primero ingrese el nombre de usuario y la contraseña en la página de i
 
 #: ../../content/applications/general/users/portal.rst:151
 msgid "If the customer would like to change their password for portal access, click on the :guilabel:`Edit Security Settings` link, below the :guilabel:`Account Security` section. Then, make the necessary changes, by typing in the current :guilabel:`Password`, :guilabel:`New Password`, and verify the new password. Lastly, click on :guilabel:`Change Password` to complete the password change."
-msgstr "Para modificar la contraseña de su cuenta de Odoo.com, haga clic en el enlace :guilabel:`Editar los ajustes de seguridad` que se encuentra en la sección :menuselection:`Seguridad de la cuenta`. Haga los cambios necesarios, escriba su :guilabel:`contraseña` actual, la :guilabel:`nueva contraseña` y vuelva a escribirla en el campo de abajo para verificar la contraseña nueva. Por último, haga clic en :guilabel:`Cambiar la contraseña` para completar el cambio."
+msgstr "Para modificar la contraseña de su cuenta de Odoo.com, haga clic en el enlace :guilabel:`Editar los ajustes de seguridad` que se encuentra en la sección :menuselection:`Seguridad de la cuenta`. Haga los cambios necesarios, escriba su :guilabel:`Contraseña` actual, la :guilabel:`Nueva contraseña` y vuelva a escribirla en el campo de abajo para verificar la contraseña nueva. Por último, haga clic en :guilabel:`Cambiar contraseña` para completar el cambio."
 
 #: ../../content/applications/general/users/portal.rst:157
 msgid "If a customer would like to change the login, as documented above, contact the Odoo database point-of-contact. :ref:`See above documentation on changing the portal username <portal/login>`."
@@ -11752,7 +11752,7 @@ msgstr "Si desea activar la autenticación de dos factores (A2F) para acceder al
 
 #: ../../content/applications/general/users/portal.rst:169
 msgid "Click on :guilabel:`Enable two-factor authentication` to turn on :abbr:`2FA (two-factor authentication)`. Confirm the current portal password in the :guilabel:`Password` field. Then, click on :guilabel:`Confirm Password`. Next, activate :abbr:`2FA (two-factor authentication)` in a :abbr:`2FA (two-factor authentication)` app (Google Authenticator, Authy, etc.), by scanning the :guilabel:`QR code` or entering a :guilabel:`Verification Code`."
-msgstr "Haga clic en :guilabel:`Habilitar la autenticación de dos factores` para activar la :abbr:`A2F (Autenticación de dos factores)`. Confirme la contraseña actual del portal en el campo :guilabel:`Contraseña`, luego haga clic en :guilabel:`Confirmar contraseña` y después active la :abbr:`A2F (Autenticación de dos factores)` en una aplicación para :abbr:`A2F (Autenticación de dos factores)` como Google Authenticator, Authy o alguna otra. Allí deberá escanear el :guilabel:`código QR` o escribir el :guilabel:`código de verificación`."
+msgstr "Haga clic en :guilabel:`Habilitar la autenticación de dos factores` para activar la :abbr:`A2F (Autenticación de dos factores)`. Confirme la contraseña actual del portal en el campo :guilabel:`Contraseña`, luego haga clic en :guilabel:`Confirmar contraseña` y después active la :abbr:`A2F (Autenticación de dos factores)` en una aplicación para :abbr:`A2F (Autenticación de dos factores)` como Google Authenticator, Authy o alguna otra. Allí deberá escanear el :guilabel:`Código QR` o escribir el :guilabel:`Código de verificación`."
 
 #: ../../content/applications/general/users/portal.rst:175
 msgid "Finally, click :guilabel:`Enable two-factor authentication` to complete the setup."

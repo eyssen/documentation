@@ -3829,7 +3829,7 @@ msgstr ":guilabel:`Server SMTP` și :guilabel:`SMTP Port`: numele de gazdă (sau
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:131
 msgid ":guilabel:`Connection Encryption`: :guilabel:`None`, :guilabel:`TLS (STARTTLS)`, or :guilabel:`SSL/TLS`, as required by the provider."
-msgstr ":guilabel:`Criptare conexiune`: :guilabel:`Niciuna`, :guilabel:`TLS (STARTTLS)` sau :guilabel:`SSL/TLS`, în funcție de cerințele furnizorului."
+msgstr ":guilabel:`Criptarea conexiunii`: :guilabel:`Niciuna`, :guilabel:`TLS (STARTTLS)` sau :guilabel:`SSL/TLS`, în funcție de cerințele furnizorului."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:133
 msgid ":guilabel:`Authenticate with`: :guilabel:`Username` (with :guilabel:`Username` and :guilabel:`Password`), :guilabel:`SSL Certificate`, or :guilabel:`Command Line Interface` (uses the SMTP settings of the server configuration). Depending on the installed modules, OAuth options such as Gmail or Outlook are also available."
@@ -11825,7 +11825,7 @@ msgstr ":guilabel:`Elimină`: pentru un câmp de etichete, valorile din fișier 
 
 #: ../../content/applications/general/value_scheduler.rst:55
 msgid "Click :guilabel:`Process`. The file is read, one *scheduled change* is created per row, and the file is attached to the chatter of the import. If a row cannot be interpreted (e.g., an unknown tag name), the whole file is refused, and the message lists the rows to correct."
-msgstr "Faceți clic pe :guilabel:`Proces`. Fișierul este citit, se creează câte o *modificare programată* pentru fiecare rând, iar fișierul este atașat la chatter-ul importului. Dacă un rând nu poate fi interpretat (de ex. un nume de etichetă necunoscut), întregul fișier este refuzat, iar mesajul listează rândurile de corectat."
+msgstr "Faceți clic pe :guilabel:`Procesează`. Fișierul este citit, se creează câte o *modificare programată* pentru fiecare rând, iar fișierul este atașat la chatter-ul importului. Dacă un rând nu poate fi interpretat (de ex. un nume de etichetă necunoscut), întregul fișier este refuzat, iar mesajul listează rândurile de corectat."
 
 #: ../../content/applications/general/value_scheduler.rst:59
 msgid "In :guilabel:`Timed` mode, the import and its changes move to the :guilabel:`Scheduled` status. In :guilabel:`Instant` mode, the changes are executed right away, and the import moves to :guilabel:`Done`."
@@ -11845,7 +11845,7 @@ msgstr "**valoarea de căutare**, utilizată pentru a găsi înregistrarea (înr
 
 #: ../../content/applications/general/value_scheduler.rst:81
 msgid "the **new value**. How it is interpreted depends on the preset; for the *Pricelist Tag Update* preset, it is a comma-separated list of price list tag names (not case-sensitive)."
-msgstr "**valoarea nouă**. Modul în care este interpretată depinde de presetare; pentru presetarea *Pricelist Tag Update*, este o listă separată prin virgule de nume de etichete de liste de prețuri (nu se face distincție între majuscule și minuscule)."
+msgstr "**valoarea nouă**. Modul în care este interpretată depinde de presetare; pentru presetarea *Actualizare etichetă listă de prețuri*, este o listă separată prin virgule de nume de etichete de liste de prețuri (nu se face distincție între majuscule și minuscule)."
 
 #: ../../content/applications/general/value_scheduler.rst:91
 msgid "Do not use apostrophes (`'`) in the lookup values: such rows cannot be matched."
@@ -11857,7 +11857,7 @@ msgstr "Urmărirea și anularea unui import"
 
 #: ../../content/applications/general/value_scheduler.rst:98
 msgid "Scheduled changes are applied by the *Value Scheduler: Process Timed Changes* scheduled action, which runs every five minutes and processes the due changes in batches of 25, until none is left. A change is therefore applied within a few minutes after its :guilabel:`Scheduled Date`."
-msgstr "Modificările programate sunt aplicate de acțiunea programată *Value Scheduler: Process Timed Changes*, care rulează la fiecare cinci minute și procesează modificările scadente în loturi de 25, până când nu mai rămâne niciuna. O modificare este, așadar, aplicată în câteva minute după :guilabel:`Dată programată`."
+msgstr "Modificările programate sunt aplicate de acțiunea programată *Planificator de valori: Procesare modificări programate*, care rulează la fiecare cinci minute și procesează modificările scadente în loturi de 25, până când nu mai rămâne niciuna. O modificare este, așadar, aplicată în câteva minute după :guilabel:`Dată programată`."
 
 #: ../../content/applications/general/value_scheduler.rst:102
 msgid "On the import, the :guilabel:`Changes` smart button and the :guilabel:`Scheduled Changes` tab show the changes with their :guilabel:`Lookup` value, the :guilabel:`Modifier` (the value of the file), and, once executed, the :guilabel:`Old Value` and the :guilabel:`Result`. Click the :icon:`fa-search` icon of a line to open the matching records. The status of a change is one of the following:"
@@ -11909,7 +11909,7 @@ msgstr "Pot fi șterse doar importurile în stare de ciornă."
 
 #: ../../content/applications/general/value_scheduler.rst:131
 msgid "In :guilabel:`Instant` mode, a *Value Scheduler* note is posted in the chatter of each updated record, with the old value, the value of the file, and the resulting value. Changes applied by the scheduled action do not post such a note, and the usual field tracking is disabled in both modes: use the :guilabel:`Old Value` and :guilabel:`Result` columns of the import as the audit trail."
-msgstr "În modul :guilabel:`Instantaneu`, o notă *Value Scheduler* este postată în chatter-ul fiecărei înregistrări actualizate, cu valoarea anterioară, valoarea din fișier și valoarea rezultată. Modificările aplicate de acțiunea programată nu postează o astfel de notă, iar urmărirea obișnuită a câmpurilor este dezactivată în ambele moduri: utilizați coloanele :guilabel:`Valoare anterioară` și :guilabel:`Rezultat` ale importului ca pistă de audit."
+msgstr "În modul :guilabel:`Instantaneu`, o notă *Planificator de valori* este postată în chatter-ul fiecărei înregistrări actualizate, cu valoarea anterioară, valoarea din fișier și valoarea rezultată. Modificările aplicate de acțiunea programată nu postează o astfel de notă, iar urmărirea obișnuită a câmpurilor este dezactivată în ambele moduri: utilizați coloanele :guilabel:`Valoare anterioară` și :guilabel:`Rezultat` ale importului ca pistă de audit."
 
 #: ../../content/applications/general/value_scheduler.rst:140
 msgid "Presets"
@@ -11941,11 +11941,11 @@ msgstr "Faceți clic pe :guilabel:`Instalează` pentru a crea intrarea presetăr
 
 #: ../../content/applications/general/value_scheduler.rst:158
 msgid "The application is delivered with one preset, *Pricelist Tag Update*, which updates the :guilabel:`Pricelist Tags` of the products."
-msgstr "Aplicația este livrată cu o singură presetare, *Pricelist Tag Update*, care actualizează :guilabel:`Etichete listă de prețuri` ale produselor."
+msgstr "Aplicația este livrată cu o singură presetare, *Actualizare etichetă listă de prețuri*, care actualizează :guilabel:`Etichete listă de prețuri` ale produselor."
 
 #: ../../content/applications/general/value_scheduler.rst:162
 msgid "The *Pricelist Tag Update* preset is delivered with `master_article_number` as :guilabel:`Domain Lookup Field`. This field is not part of the standard product form: before installing the preset, replace it with the field that identifies your products in the file, e.g., `default_code` (internal reference) or `barcode`."
-msgstr "Presetarea *Pricelist Tag Update* este livrată cu `master_article_number` ca :guilabel:`Câmp de căutare domeniu`. Acest câmp nu face parte din formularul standard al produsului: înainte de a instala presetarea, înlocuiți-l cu câmpul care identifică produsele dumneavoastră în fișier, de ex. `default_code` (referință internă) sau `barcode`."
+msgstr "Presetarea *Actualizare etichetă listă de prețuri* este livrată cu `master_article_number` ca :guilabel:`Câmp de căutare domeniu`. Acest câmp nu face parte din formularul standard al produsului: înainte de a instala presetarea, înlocuiți-l cu câmpul care identifică produsele dumneavoastră în fișier, de ex. `default_code` (referință internă) sau `barcode`."
 
 #: ../../content/applications/general/value_scheduler.rst:166
 msgid "The code of a preset is executed on the server. Only trusted administrators should be granted the :guilabel:`Administrator` level."

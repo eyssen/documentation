@@ -1,0 +1,51 @@
+# Manufacturing: parts lists read from steel drawings, and the quotation made from them.
+base: cad_import
+app: mrp.menu_mrp_root
+modules: [contacts, sale_management, purchase, eyssen_accountant, mrp_cad_bom_import]
+
+steps:
+  - find: {key: s235, model: product.material, domain: [[id, "=", "@xml:eyssen_product_material.material_s235jr"]]}
+  - find: {key: hea, model: cad.steel.section, domain: [[name, "=ilike", "HEA%200"]]}
+  - record:
+      key: imp
+      model: cad.bom.import
+      values:
+        reference: {en: "Staircase steel structure", hu: "Lépcsőház acélszerkezet", es: "Estructura metálica de escalera", ro: "Structură metalică scară"}
+        partner_id: "@school"
+        default_material_id: "@s235"
+        bolt_grade: "8.8"
+        currency_id: {field: [company, currency_id]}
+        price_manufacturing: {en: 2.5, hu: 950, es: 2.4, ro: 12}
+        price_assembly: {en: 0.8, hu: 320, es: 0.8, ro: 4}
+        line_ids:
+          - &c {sequence: 1, mark: S1, item_kind: profile, section_family: HEA, section_designation: HEA 200, description: &post {en: Column, hu: Oszlop, es: Pilar, ro: Stâlp}, length: 3200, quantity: 4, material_id: "@s235", quantity_given: true, length_given: true, source: table}
+          - {<<: *c, sequence: 2, mark: S2, section_family: HEA, section_designation: HEA 160, length: 2800, quantity: 4}
+          - {<<: *c, sequence: 3, mark: G1, section_family: IPE, section_designation: IPE 200, description: &beam {en: Beam, hu: Gerenda, es: Viga, ro: Grindă}, length: 6000, quantity: 2}
+          - {<<: *c, sequence: 4, mark: G2, section_family: IPE, section_designation: IPE 160, description: *beam, length: 4500, quantity: 4}
+          - {<<: *c, sequence: 5, mark: GM1, section_family: UPN, section_designation: UPN 200, description: &stringer {en: "Stair stringer", hu: Lépcsőgerenda, es: Zanca, ro: "Vang de scară"}, length: 5400, quantity: 2, needs_review: true, quantity_given: false}
+          - {<<: *c, sequence: 6, mark: GM2, section_family: UPN, section_designation: UPN 200, description: *stringer, length: 4100, quantity: 2}
+          - {<<: *c, sequence: 7, mark: R1, section_family: L, section_designation: L 50x5, description: &brace {en: Bracing, hu: Merevítő, es: Arriostramiento, ro: Contravântuire}, length: 2500, quantity: 8}
+          - {<<: *c, sequence: 8, mark: R2, section_family: L, section_designation: L 50x5, description: *brace, length: 1900, quantity: 6}
+          - {<<: *c, sequence: 9, mark: P1, item_kind: purlin, section_family: Z, section_designation: Z200/2.0, description: {en: Purlin, hu: Szelemen, es: Correa, ro: Pană}, length: 6000, quantity: 10}
+          - &p {sequence: 10, mark: PM 1, item_kind: plate, section_family: PLATE, section_designation: PL 300x300x10, description: &plate {en: "Base plate", hu: Talplemez, es: "Placa base", ro: "Placă de bază"}, width: 300, length: 300, thickness: 10, quantity: 8, material_id: "@s235", quantity_given: true, source: table}
+          - {<<: *p, sequence: 11, mark: PM 2, section_family: PLATE, section_designation: PL 200x150x8, width: 200, length: 150, thickness: 8, quantity: 12, needs_review: true, quantity_given: false}
+          - {<<: *p, sequence: 12, mark: PM 3, section_family: PLATE, section_designation: PL 250x120x8, width: 250, length: 120, thickness: 8, quantity: 6, conflict_note: "PL 250x120x8 / PL 250x140x8"}
+          - {<<: *p, sequence: 13, mark: PM 4, section_family: PLATE, section_designation: PL 180x90x6, width: 180, length: 90, thickness: 6, quantity: 16}
+          - {<<: *p, sequence: 14, mark: PM 9, section_family: PLATE, section_designation: PL 400x400x20, width: 400, length: 400, thickness: 20, quantity: 2, exclude: true}
+  - write: {key: imp, sudo: true, values: {state: parsed, table_count: 4}, then: [action_refresh]}
+  - shot: {id: manufacturing-cad-import-form, record: imp, open: &cad mrp_cad_bom_import.action_cad_bom_import, mark: [.o_statusbar_status, "%weight_option1, %weight_purlins, %weight_option2"]}
+  - shot: {id: manufacturing-cad-import-lines, record: imp, open: *cad, tab: lines, mark: ["%line_ids tr.o_data_row:nth-child(5), %line_ids tr.o_data_row:nth-child(12)", "%line_ids th[data-name=quantity], %line_ids th[data-name=length]"]}
+  - record:
+      key: tw
+      model: cad.bom.table.wizard
+      values:
+        import_id: "@imp"
+        line_ids:
+          - &t {sequence: 1, key: g1, selected: true, file_name: &f1 {en: staircase.dwg, hu: lepcsohaz.dwg, es: escalera.dwg, ro: scara.dwg}, title: G1, kind: parts, row_count: 12, stated_total: 846.2, rows_weight: 846.2, assembly: G1, drawing_check: {en: "matches the drawing", hu: "egyezik a rajzzal", es: "coincide con el plano", ro: "corespunde desenului"}}
+          - {<<: *t, sequence: 2, key: g2, title: G2, row_count: 9, stated_total: 512.4, rows_weight: 512.4, assembly: G2}
+          - {<<: *t, sequence: 3, key: s1, title: S1, row_count: 6, stated_total: 402.8, rows_weight: 402.8, assembly: S1}
+          - {<<: *t, sequence: 4, key: k7, selected: false, title: K7, row_count: 5, stated_total: 96.5, rows_weight: 101.3, assembly: K7, drawing_check: {en: "4 of 5 rows are not on the drawing", hu: "5 sorból 4 nem szerepel a rajzon", es: "4 de 5 filas no están en el plano", ro: "4 din 5 rânduri nu apar pe desen"}, mismatch: true}
+          - {<<: *t, sequence: 5, key: sum, selected: false, title: {en: Assemblies, hu: Összeállítások, es: Conjuntos, ro: Ansambluri}, kind: summary, row_count: 4, stated_total: 1761.4, rows_weight: 1761.4, assembly: "", drawing_check: ""}
+  - shot: {id: manufacturing-cad-import-choose-tables, path: "/odoo/cad.bom.table.wizard/@tw", hide: ".o_breadcrumb, .o_cp_pager", mark: ["th[data-name=selected], td[name=selected]", "th[data-name=drawing_check], td[name=drawing_check]"], crop: .o_form_view}
+  - write: {key: imp, values: {}, then: [action_mark_reviewed]}
+  - shot: {id: manufacturing-cad-quote-wizard, record: imp, open: *cad, do: [{click: "first: button[name=action_open_quote_wizard]"}, {wait: ".modal %option"}, {click: "last: .modal %option input"}], mark: [".modal %option", ".modal %price_manufacturing, .modal %price_assembly"], crop: modal}

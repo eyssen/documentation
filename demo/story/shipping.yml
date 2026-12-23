@@ -1,0 +1,221 @@
+# Inventory: delivery methods, carriers, labels, packages, vehicles, printing on validation, cash on delivery,
+# invoicing from transfers and deliveries held until payment.
+base: shipping
+app: stock.menu_stock_root
+modules: [contacts, sale_management, sale_stock, purchase_stock, eyssen_accountant, stock_delivery, stock_picking_batch, stock_fleet, eyssen_delivery_custom,
+          eyssen_delivery_gls, eyssen_delivery_foxpost, eyssen_delivery_mpl, eyssen_delivery_cod, utanvetellenor, eyssen_stock_picking_invoice, sale_stock_payment_gate]
+
+steps:
+  - settings: {group_stock_multi_locations: true, group_stock_adv_location: true, group_stock_tracking_lot: true, group_stock_production_lot: true, group_stock_reception_report: true}
+  - write: {key: desk_template, values: {is_storable: true, weight: 38}}
+  - write: {key: chair_template, values: {is_storable: true, weight: 6.5}}
+  - write: {key: drawer_template, values: {is_storable: true, weight: 14}}
+  - write: {key: lamp_template, values: {is_storable: true, weight: 1.8}}
+  - write: {key: shelf_template, values: {is_storable: true, weight: 24}}
+  - write: {key: cablebox_template, values: {is_storable: true, weight: 0.4}}
+  - find: {key: wh, model: stock.warehouse, domain: []}
+  - find: {key: out, field: [wh, out_type_id]}
+  - find: {key: in, field: [wh, in_type_id]}
+  - find: {key: int, field: [wh, int_type_id]}
+  - find: {key: main, field: [wh, lot_stock_id]}
+  - stock: {at: -60, name: {en: "Opening stock", hu: Nyitókészlet, es: "Existencias iniciales", ro: "Stoc inițial"}, lines: [[desk, 40], [chair, 80], [drawer, 60], [shelf, 25], [lamp, 30], [cablebox, 100]]}
+
+  # --- Settings and delivery methods -----------------------------------------------------------------
+  - shot: &conf {id: setup-configuration-new-delivery-method-enable, open: stock.action_stock_config_settings, mark: "#delivery > .o_setting_left_pane, #delivery > .o_setting_right_pane"}
+  - shot: {<<: *conf, id: setup-configuration-invoicing-enable-delivery}
+  - shot: {<<: *conf, id: setup-configuration-multipack-packages-setting, mark: "#product_packs_tracking > .o_setting_left_pane, #product_packs_tracking > .o_setting_right_pane"}
+  - shot: {id: setup-configuration-install-module, open: base.open_module_tree, app: base.menu_management, view: kanban, domain: [[name, "=", delivery]], context: {}, mark: "first: .o_kanban_record"}
+  - record: {key: feep, model: product.product, values: {name: &van {en: "Furniture delivery", hu: Bútorszállítás, es: "Transporte de muebles", ro: "Transport mobilier"}, type: service, list_price: {round: 90}, invoice_policy: order, sale_ok: false, purchase_ok: false}}
+  - record: {key: truck, model: delivery.carrier, values: {name: *van, delivery_type: fixed, fixed_price: {round: 90}, product_id: "@feep"}}
+  - shot: {id: setup-configuration-new-delivery-method-sample, record: truck, open: &carriers delivery.action_delivery_carrier_form, mark: ["%delivery_type", "%fixed_price"], crop: form}
+  - shot: {id: setup-configuration-new-delivery-method-shipping, record: truck, open: *carriers, crop: form}
+  - record: {key: feeb, model: product.product, values: {name: &bulk {en: "Delivery by weight", hu: "Súly szerinti szállítás", es: "Transporte por peso", ro: "Transport după greutate"}, type: service, list_price: 0, sale_ok: false, purchase_ok: false}}
+  - record: {key: rules, model: delivery.carrier, values: {name: *bulk, delivery_type: base_on_rule, margin: 0.1, fixed_margin: {round: 5}, product_id: "@feeb"}}
+  - record: {key: pr1, model: delivery.price.rule, values: {carrier_id: "@rules", variable: weight, operator: "<=", max_value: 20, list_base_price: {round: 25}, sequence: 1}}
+  - record: {key: pr2, model: delivery.price.rule, values: {carrier_id: "@rules", variable: weight, operator: "<=", max_value: 60, list_base_price: {round: 60}, sequence: 2}}
+  - shot: {id: setup-configuration-new-delivery-method-pricing-rule, record: rules, open: *carriers, tab: pricing, do: [{click: "%price_rule_ids tr.o_data_row:nth-child(2) td[name=name], %price_rule_ids tr.o_data_row:nth-child(2) td:nth-child(2)"}, {wait: ".modal %variable"}], mark: [".modal %variable, .modal %operator, .modal %max_value", ".modal %list_base_price, .modal %list_price"], crop: modal}
+  - shot: {id: setup-configuration-new-delivery-method-cost-example, record: rules, open: *carriers, tab: pricing, mark: "%margin, %fixed_margin", crop: form}
+  - find: {key: outroute, field: [wh, delivery_route_id]}
+  - write: {key: outroute, values: {shipping_selectable: true}}
+  - shot: {id: setup-configuration-new-delivery-method-shipping-route, record: outroute, open: stock.action_routes_form, mark: "%shipping_selectable", crop: form}
+  - write: {key: truck, values: {route_ids: ["@outroute"]}}
+  - shot: {id: setup-configuration-new-delivery-method-set-routes, record: truck, open: *carriers, mark: "%route_ids", crop: form}
+  - write: {key: truck, values: {route_ids: {replace: []}}}
+
+  # --- Shipping on an order --------------------------------------------------------------------------
+  - order: {key: s1, partner: office_customer, at: -3, lines: [[desk, 2], [chair, 4]]}
+  - shot: {id: setup-configuration-invoicing-add-shipping, record: s1, app: &sales sale.sale_menu_root, mark: &ship "button[name=action_open_delivery_wizard]"}
+  - shot: {id: setup-configuration-labels-add-shipping-button, record: s1, app: *sales, mark: *ship, crop: form}
+  - shot: {id: setup-configuration-third-party-shipper-add-shipping, record: s1, app: *sales, mark: *ship, crop: form}
+  - shot: {id: setup-configuration-invoicing-add-a-shipping-method, record: s1, app: *sales, do: &pick [{click: "button[name=action_open_delivery_wizard]"}, {fill: [".modal %carrier_id input", *van]}, {click: ".o-autocomplete--dropdown-item:has-text('@truck.name')"}, {wait: ".modal %display_price"}], mark: ".modal %display_price", crop: modal}
+  - shot: {id: setup-configuration-labels-get-rate, record: s1, app: *sales, do: [{click: "button[name=action_open_delivery_wizard]"}, {click: ".modal %carrier_id input"}, {click: ".o-autocomplete--dropdown-item:has-text('GLS')"}, {wait: ".modal button[name=update_price]"}], mark: ".modal button[name=update_price]", crop: modal}
+  - ship: {order: s1, carrier: truck}
+  - write: {key: s1, values: {}, then: [action_confirm]}
+  - shot: {id: setup-configuration-delivery-product, record: s1, app: *sales, mark: &feeline ".o_field_widget[name=order_line] tr.o_data_row:has-text('@truck.name')"}
+  - shot: {id: setup-configuration-invoicing-delivery-product, record: s1, app: *sales, mark: *feeline, crop: form}
+  - find: {key: d1, field: [s1, picking_ids]}
+  - shot: {id: setup-configuration-delivery-order, record: d1, open: &out stock.action_picking_tree_outgoing, tab: extra, mark: "%carrier_id", crop: form}
+  - shot: {id: setup-configuration-labels-additional-info-tab, record: d1, open: *out, tab: extra, mark: "%carrier_id", crop: form}
+  - deliver: {record: d1, at: -1}
+  - shot: {id: setup-configuration-invoicing-create-invoice, record: s1, app: *sales, mark: "first: .o_statusbar_buttons button[id=create_invoice], .o_statusbar_buttons button:has-text('@name:sale.action_view_sale_advance_payment_inv')", crop: form}
+  - invoice: {key: i1, order: s1, at: -1}
+  - shot: {id: setup-configuration-invoicing-invoice-line, record: i1, open: &invoices account.action_move_out_invoice_type, app: &acc account.menu_finance, mark: &invfee "%invoice_line_ids tr.o_data_row:has-text('@truck.name')", crop: form}
+  - find: {key: i1fee, model: account.move.line, domain: [[move_id, "=", "@i1"], [product_id, "=", "@feep"]]}
+  - write: {key: i1fee, values: {price_unit: {round: 104}}}
+  - shot: {id: setup-configuration-invoicing-invoice-cost, record: i1, open: *invoices, app: *acc, mark: *invfee, crop: form}
+
+  # --- Carriers with a connection --------------------------------------------------------------------
+  - find: {key: gls, model: delivery.carrier, domain: [[id, "=", "@xml:eyssen_delivery_gls.gls_delivery"]]}
+  - find: {key: glsps, model: delivery.carrier, domain: [[id, "=", "@xml:eyssen_delivery_gls.gls_parcelshop"]]}
+  - find: {key: fox, model: delivery.carrier, domain: [[id, "=", "@xml:eyssen_delivery_foxpost.foxpost_parcelmachine"]]}
+  - find: {key: mpl, model: delivery.carrier, domain: [[id, "=", "@xml:eyssen_delivery_mpl.mpl_delivery"]]}
+  - find: {key: own, model: delivery.carrier, domain: [[id, "=", "@xml:eyssen_delivery_custom.custom"]]}
+  - write: {key: gls, values: &glsv {gls_user: shipping@eyssen.example, gls_pass: "example", gls_test_user: test@eyssen.example, gls_test_pass: "example", gls_client_number: "100000001", fixed_price: {round: 9}, company_id: "@company", margin: 0.05}}
+  - write: {key: glsps, values: {<<: *glsv, gls_create_ps_address: true}}
+  - shot: {id: setup-configuration-gls-configuration-tab, record: gls, open: *carriers, tab: gls_configuration, mark: ".nav-link[name=gls_configuration]"}
+  - shot: {id: setup-configuration-gls-delivery-type, record: glsps, open: *carriers, tab: gls_configuration, mark: "%gls_delivery_type, %gls_create_ps_address", crop: form}
+  - find: {key: land, field: [company, country_id]}
+  - write: {key: gls, values: {gls_flex_delivery_service: true, gls_service_24h: true, gls_24h_country_ids: ["@land"], gls_service_ins: true, gls_ins_amount: {round: 500}}}
+  - shot: {id: setup-configuration-gls-services, record: gls, open: *carriers, tab: gls_configuration, mark: ".o_inner_group:has(%gls_service_ins)", crop: form}
+  - shot: {id: setup-configuration-third-party-shipper-carrier-form, record: gls, open: *carriers, mark: ["%delivery_type", "%integration_level", "%product_id"]}
+  - shot: {id: setup-configuration-third-party-shipper-production, record: gls, open: *carriers, mark: "button[name=toggle_prod_environment]", crop: form}
+  - shot: {id: setup-configuration-third-party-shipper-no-debug, record: gls, open: *carriers, mark: "button[name=toggle_debug]", crop: form}
+  - shot: {id: setup-configuration-labels-integration-level, record: gls, open: *carriers, mark: "%integration_level"}
+  - write: {key: fox, values: {foxpost_user: example, foxpost_pass: example, foxpost_key: EXAMPLE-KEY}}
+  - shot: {id: setup-configuration-foxpost-configuration-tab, record: fox, open: *carriers, tab: foxpost_configuration, mark: ".nav-link[name=foxpost_configuration]"}
+  - write: {key: mpl, values: {mpl_customer_code: "0012345", mpl_agreement_number: "00987654", mpl_test_client_id: EXAMPLE-ID, mpl_test_client_secret: example}}
+  - shot: {id: setup-configuration-mpl-configuration-tab, record: mpl, open: *carriers, tab: mpl_configuration, mark: ".nav-link[name=mpl_configuration]"}
+  - shot: {id: setup-configuration-third-party-shipper-internal-link, record: wh, open: stock.action_warehouse_form, mark: "%partner_id", crop: form}
+  - shot: {id: setup-configuration-third-party-shipper-company, record: company, open: base.action_res_company_form, app: base.menu_administration, mark: [".o_address_format", "%phone"], crop: form}
+  - shot: {id: setup-configuration-third-party-shipper-product-weight, record: desk_template, open: &products stock.product_template_action_product, tab: inventory, mark: "%weight", crop: form}
+  - order: {key: s2, partner: library, at: -1, lines: [[lamp, 3], [cablebox, 6]]}
+  - ship: {order: s2, carrier: gls}
+  - write: {key: s2, values: {}, then: [action_confirm]}
+  - find: {key: d2, field: [s2, picking_ids]}
+  - done: {record: d2, at: -1, tracking: "00012345678"}
+  - shot: {id: setup-configuration-third-party-shipper-delivery-info, record: d2, open: *out, tab: extra, mark: "%carrier_id, %carrier_tracking_ref", crop: form}
+  - shot: {id: setup-configuration-cancel-cancel01, record: d2, open: *out, tab: extra, mark: "button[name=cancel_shipment]"}
+  - write: {key: d2, values: {carrier_tracking_ref: false}}
+  - shot: {id: setup-configuration-cancel-cancel02, record: d2, open: *out, tab: extra, mark: "button[name=send_to_shipper]", crop: form}
+  - shot: {id: setup-configuration-cancel-cancel03, record: d2, open: *out, tab: extra, mark: "button[name=send_to_shipper]", crop: form}
+  - shot: {id: setup-configuration-third-party-shipper-log, open: base.ir_logging_all_act, app: base.menu_administration, debug: true, do: [{click: ".o_menu_sections [data-menu-xmlid='base.menu_custom']"}, {wait: .o-dropdown--menu}, {hover: "[data-menu-xmlid='base.ir_logging_all_menu']"}], mark: "[data-menu-xmlid='base.ir_logging_all_menu']", crop: [.o_main_navbar, .o-dropdown--menu], pad: 0}
+  - record: {key: lg1, model: ir.logging, values: {name: delivery.carrier, type: server, level: DEBUG, dbname: eyssen, message: "GLS PrintLabels request", path: "ParcelService.svc/json/PrintLabels", func: GLS Home delivery, line: "1"}}
+  - record: {key: lg2, model: ir.logging, values: {name: delivery.carrier, type: server, level: DEBUG, dbname: eyssen, message: "GLS PrintLabels response 200", path: "ParcelService.svc/json/PrintLabels", func: GLS Home delivery, line: "1"}}
+  - shot: {id: setup-configuration-third-party-shipper-logging, open: base.ir_logging_all_act, app: base.menu_administration, debug: true, view: list, crop: list}
+  - order: {key: s3, partner: school, at: -1, lines: [[drawer, 2]]}
+  - ship: {order: s3, carrier: own}
+  - write: {key: s3, values: {}, then: [action_confirm]}
+  - find: {key: d3, field: [s3, picking_ids]}
+  - shot: {id: setup-configuration-custom-print-label-button, record: d3, open: *out, tab: extra, mark: "button[name=action_print_custom_label]"}
+  - write: {key: out, values: {print_label: true}}
+  - shot: {id: setup-configuration-labels-pick-print-label, record: out, open: &types stock.action_picking_type_list, mark: "%print_label", crop: form}
+
+  # --- Packages and backorders -----------------------------------------------------------------------
+  - order: {key: s4, partner: school, at: 0, lines: [[chair, 10], [desk, 4]], then: action_confirm}
+  - find: {key: d4, field: [s4, picking_ids]}
+  - shot: {id: setup-configuration-multipack-product-menu-icon, record: d4, open: *out, mark: "%move_ids_without_package button.fa-list", crop: form}
+  - find: {key: m4, model: stock.move, domain: [[picking_id, "=", "@d4"], [product_id, "=", "@chair"]]}
+  - find: {key: m5, model: stock.move, domain: [[picking_id, "=", "@d4"], [product_id, "=", "@desk"]]}
+  - write: {key: m4, values: {quantity: 6}}
+  - write: {key: m5, values: {quantity: 0}}
+  - shot: {id: setup-configuration-multipack-detailed-operations, record: d4, open: *out, do: [{click: "first: %move_ids_without_package button.fa-list"}, {wait: ".modal %move_line_ids tr.o_data_row"}], mark: ".modal %move_line_ids th[data-name=quantity], .modal %move_line_ids td[name=quantity]", crop: modal}
+  - shot: {id: setup-configuration-multipack-put-in-pack, record: d4, open: *out, mark: "button[name=action_put_in_pack]", crop: form}
+  - write: {key: d4, values: {}, then: [action_put_in_pack]}
+  - shot: {id: setup-configuration-multipack-packages-smart-button, record: d4, open: *out, mark: "button[name=action_see_packages]", crop: form}
+  - write: {key: m4, values: {picked: true}}
+  - shot: {id: setup-configuration-multipack-backorder-pop-up, record: d4, open: *out, do: [{click: "first: button[name=button_validate]"}, {wait: ".modal button[name=process]"}], mark: ".modal button[name=process]", crop: modal}
+  - deliver: {record: d4, at: 0, backorder: true}
+  - shot: {id: setup-configuration-multipack-backorder-chatter, record: d4, open: *out, mark: "first: .o-mail-Message:has(a[data-oe-model='stock.picking'])", crop: .o-mail-Chatter}
+  - shot: {id: setup-configuration-multipack-back-orders-button, open: &board stock.stock_picking_type_action, view: kanban, mark: ".o_kanban_record:has-text('@out.name') a[name=get_action_picking_tree_backorder]", crop: .o_action_manager}
+
+  # --- Printing on validation ------------------------------------------------------------------------
+  - write: {key: out, values: {auto_print_delivery_slip: true, auto_print_return_slip: true, auto_print_product_labels: true, auto_print_lot_labels: true, auto_print_packages: true}}
+  - shot: {id: setup-configuration-print-on-validation, record: out, open: *types, tab: hardware, mark: "first: [name=hardware] .o_inner_group, .tab-pane.active .o_inner_group"}
+  - write: {key: in, values: {auto_print_reception_report: true, auto_print_reception_report_labels: true}}
+  - shot: {id: setup-configuration-print-on-validation-reception-report, record: in, open: *types, tab: hardware, mark: "%auto_print_reception_report, %auto_print_reception_report_labels", crop: form}
+  - paper: {id: setup-configuration-print-on-validation-delivery-slip, report: stock.action_report_delivery, record: d1, pages: [1]}
+  - paper: {id: setup-configuration-print-on-validation-return-slip, report: stock.return_label_report, record: d1, pages: [1]}
+  - find: {key: pk, model: stock.quant.package, domain: []}
+  - paper: {id: setup-configuration-print-on-validation-package-content, report: stock.action_report_quant_package_barcode, record: pk, pages: [1]}
+  - paper: {id: setup-configuration-print-on-validation-package-barcode, report: stock.action_report_quant_package_barcode_small, record: pk, pages: [1]}
+  - find: {key: zpl, model: ir.actions.report, domain: [[id, "=", "@xml:stock.label_lot_template"]]}
+  - shot: {id: setup-configuration-zebra-qweb-views, record: zpl, open: base.ir_action_report, app: base.menu_administration, debug: true, mark: "button[name=associated_view]", crop: form}
+  - find: {key: zplview, model: ir.ui.view, domain: [[id, "=", "@xml:stock.label_lot_template_view"]]}
+  - shot: {id: setup-configuration-zebra-architecture, record: zplview, open: base.action_ui_view, app: base.menu_administration, debug: true, crop: form}
+
+  # --- Vehicles --------------------------------------------------------------------------------------
+  - record: {key: vc1, model: fleet.vehicle.model.category, values: {name: {en: Van, hu: Furgon, es: Furgoneta, ro: Dubă}, weight_capacity: 1200, volume_capacity: 12}}
+  - record: {key: vc2, model: fleet.vehicle.model.category, values: {name: {en: "Small truck", hu: Kisteherautó, es: "Camión pequeño", ro: "Camion mic"}, weight_capacity: 3500, volume_capacity: 24}}
+  - shot: {id: setup-configuration-dispatch-categories, open: fleet.fleet_vehicle_model_category_action, app: fleet.menu_root, view: list, mark: "th[data-name=weight_capacity], td[name=weight_capacity], th[data-name=volume_capacity], td[name=volume_capacity]"}
+  - shot: {id: setup-configuration-dispatch-settings, open: base_setup.action_general_configuration, app: base.menu_administration, mark: ".o_setting_box:has(%product_weight_in_lbs), .o_setting_box:has(%product_volume_volume_in_cubic_feet)"}
+  - record: {key: zip, model: delivery.zip.prefix, values: {name: {en: "787", hu: "67", es: "460", ro: "400"}}}
+  - record: {key: vanm, model: delivery.carrier, values: {name: &van1 {en: "Van 1 – city", hu: "1. furgon – város", es: "Furgoneta 1 – ciudad", ro: "Duba 1 – oraș"}, delivery_type: fixed, fixed_price: {round: 40}, product_id: "@feep", zip_prefix_ids: ["@zip"], country_ids: ["@land"]}}
+  - shot: {id: setup-configuration-dispatch-delivery-method, record: vanm, open: *carriers, tab: destination, mark: "%zip_prefix_ids", crop: form}
+  - record: {key: dock, model: stock.location, values: {name: {en: "Dock 1", hu: "1. rakodó", es: "Muelle 1", ro: "Rampa 1"}, location_id: "@main", usage: internal, is_a_dock: true}}
+  - shot: {id: setup-configuration-dispatch-dock-location, record: dock, open: stock.action_location_form, mark: "%is_a_dock", crop: form}
+  - order: {key: s5, partner: office_customer, at: 0, lines: [[desk, 6], [chair, 6]], then: action_confirm}
+  - order: {key: s6, partner: library, at: 0, lines: [[shelf, 8]], then: action_confirm}
+  - find: {key: d5, field: [s5, picking_ids]}
+  - find: {key: d6, field: [s6, picking_ids]}
+  - write: {key: d5, values: {carrier_id: "@vanm"}}
+  - write: {key: d6, values: {carrier_id: "@vanm"}}
+  - shot: {id: setup-configuration-dispatch-set-carrier, open: *out, view: list, domain: [[id, in, {raw: ["@d5", "@d6"]}]], do: [{click: ".o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=carrier_id])"}, {key: Escape}], mark: "th[data-name=carrier_id], td[name=carrier_id]", crop: list}
+  - shot: {id: setup-configuration-dispatch-add-to-wave, open: *out, view: list, domain: [[id, in, {raw: ["@d5", "@d6"]}]], do: [{click: "thead .o_list_record_selector input"}, {click: "last: .o_cp_action_menus .dropdown-toggle"}], mark: ".o-dropdown--menu .o_menu_item:has-text('@name:stock_picking_batch.stock_add_to_wave_action_stock_picking')", crop: .o_action_manager}
+  - shot: {id: setup-configuration-dispatch-prepare-batch, open: *board, view: kanban, do: [{hover: ".o_kanban_record:has-text('@out.name')"}, {click: ".o_kanban_record:has-text('@out.name') .o_dropdown_kanban button"}, {wait: ".o-dropdown--menu a[name=action_batch]"}], mark: ".o-dropdown--menu a[name=action_batch]", crop: .o_action_manager}
+  - record: {key: ba, model: stock.picking.batch, values: {picking_type_id: "@out", picking_ids: ["@d5", "@d6"], vehicle_category_id: "@vc1", dock_id: "@dock"}, then: [action_confirm]}
+  - shot: {id: setup-configuration-dispatch-batch-form, record: ba, open: stock_picking_batch.stock_picking_batch_action, mark: ["%vehicle_category_id", "%dock_id", "%used_weight_percentage, %used_volume_percentage"], crop: form}
+
+  # --- Cash on delivery ------------------------------------------------------------------------------
+  - find: {key: cod, model: payment.provider, domain: [[id, "=", "@xml:eyssen_delivery_gls.payment_provider_gls_cod"]]}
+  - write: {key: cod, values: {utanvetellenor_check: true, state: test}}
+  - shot: {id: cash-on-delivery-provider-check-toggle, record: cod, open: payment.action_payment_provider, app: *acc, tab: configuration, mark: "%utanvetellenor_check"}
+  - write: {key: d5, values: {cod_amount: {round: 480}}}
+  - shot: {id: cash-on-delivery-picking-cod-amount, record: d5, open: *out, tab: extra, mark: "%cod_amount", crop: form}
+  - record: {key: sg1, model: utanvetellenor.signal.queue, values: {picking_id: "@d1", partner_id: "@office_customer", order_id_ext: "@s1.name", outcome: "1", state: sent, attempts: 1, sent_at: "2026-03-09 09:12:00"}}
+  - record: {key: sg2, model: utanvetellenor.signal.queue, values: {picking_id: "@d2", partner_id: "@library", order_id_ext: "@s2.name", outcome: "1", state: pending}}
+  - record: {key: sg3, model: utanvetellenor.signal.queue, values: {picking_id: "@d3", partner_id: "@school", order_id_ext: "@s3.name", outcome: "-1", state: failed, attempts: 5}}
+  - shot: {id: cash-on-delivery-signal-queue-list, open: utanvetellenor.action_utanvetellenor_signal_queue, app: website.menu_website_configuration, view: list, mark: "button[name=action_retry]", crop: list}
+  - shot: {id: cash-on-delivery-settings, open: website.action_website_configuration, app: website.menu_website_configuration, mark: "#utanvetellenor_setting"}
+  - checker: {partner: private}
+  - shot: {id: cash-on-delivery-partner-chatter-log, record: private, open: contacts.action_contacts, app: contacts.menu_contacts, mark: "first: .o-mail-Message", crop: .o-mail-Chatter}
+
+  # --- Invoicing from transfers ----------------------------------------------------------------------
+  - order: {key: t1, partner: restaurant, at: -8, lines: [[chair, 12]], then: action_confirm}
+  - order: {key: t2, partner: restaurant, at: -5, lines: [[lamp, 6]], then: action_confirm}
+  - order: {key: t3, partner: restaurant, at: -3, lines: [[shelf, 2]], then: action_confirm}
+  - deliver: {order: t1, at: -7}
+  - deliver: {order: t2, at: -4}
+  - deliver: {order: t3, at: -2}
+  - shot: {id: invoicing-from-transfers-picking-list-status, open: *out, view: list, domain: [[state, "=", done]], mark: "th[data-name=invoice_status], td[name=invoice_status]"}
+  - shot: {id: invoicing-from-transfers-picking-form-button, record: t1_out, open: *out, mark: ["button[name=action_invoice_pickings]", "%invoice_status", "th[data-name=qty_invoiced], td[name=qty_invoiced]"], crop: form}
+  - shot: {id: invoicing-from-transfers-bulk-invoice-action, open: *out, view: list, domain: [[id, in, {raw: ["@t1_out", "@t2_out", "@t3_out"]}]], do: [{click: "thead .o_list_record_selector input"}, {click: "last: .o_cp_action_menus .dropdown-toggle"}], mark: ".o-dropdown--menu .o_menu_item:has-text('@name:eyssen_stock_picking_invoice.action_invoice_pickings')", crop: .o_action_manager}
+  - record: {key: draft, model: account.move, context: {default_move_type: out_invoice}, values: {move_type: out_invoice, partner_id: "@restaurant", invoice_date: "2026-03-10"}}
+  - shot: {id: invoicing-from-transfers-add-from-deliveries, record: draft, open: *invoices, app: *acc, mark: "button[name=action_load_lines_from_stock_pickings]", crop: form}
+  - shot: {id: invoicing-from-transfers-select-deliveries-wizard, record: draft, open: *invoices, app: *acc, do: [{click: "button[name=action_load_lines_from_stock_pickings]"}, {wait: ".modal button[name=action_load_lines]"}], mark: ".modal button[name=action_load_lines]", crop: modal}
+  - write: {key: t1_out, values: {}, then: [action_invoice_pickings]}
+  - find: {key: ti, model: account.move, domain: [[partner_id, "=", "@restaurant"], [id, "!=", "@draft"], [move_type, "=", out_invoice]], order: id desc}
+  - shot: {id: invoicing-from-transfers-invoice-lines-detail, record: ti, open: *invoices, app: *acc, mark: "th[data-name=delivery_note], td[name=delivery_note], th[data-name=fully_delivered_decorator], td[name=fully_delivered_decorator]", crop: form}
+  - shot: {id: invoicing-from-transfers-invoice-picking-smart-buttons, record: t1_out, open: *out, mark: "button[name=action_view_invoice]", crop: form}
+  - write: {key: t3_out, values: {no_billing: true, no_billing_note: {en: "Exhibition loan", hu: "Kiállítási kölcsön", es: "Préstamo para exposición", ro: "Împrumut pentru expoziție"}}}
+  - shot: {id: invoicing-from-transfers-no-need-to-invoice, record: t3_out, open: *out, tab: extra, mark: "%no_billing, %no_billing_note", crop: form}
+  - purchase: {key: po, partner: timber, at: -9, lines: [[shelf, 10, 144]], then: button_confirm}
+  - find: {key: pin, field: [po, picking_ids]}
+  - deliver: {record: pin, at: -4}
+  - write: {key: po, values: {}, then: [action_create_invoice]}
+  - find: {key: bill, field: [po, invoice_ids]}
+  - write: {key: bill, values: {invoice_date: "2026-03-09", ref: SZ-2026-0311}, then: [action_post]}
+  - shot: {id: invoicing-from-transfers-purchase-bill-link, record: bill, open: account.action_move_in_invoice_type, app: *acc, mark: ".oe_stat_button:has(.fa-truck)", crop: form}
+  - shot: {id: invoicing-from-transfers-delivery-note-on-invoice, open: account.action_account_config, app: *acc, mark: "#delivery_note_on_invoice"}
+  - write: {key: desk_template, values: {prevent_invoice_on_not_delivered: true}}
+  - shot: {id: invoicing-from-transfers-prevent-undelivered, record: desk_template, open: *products, tab: invoicing, mark: "%prevent_invoice_on_not_delivered", crop: form}
+
+  # --- Held until payment ----------------------------------------------------------------------------
+  - record: {key: advance, model: account.payment.term, values: {name: {en: "Payment in advance", hu: "Előre fizetés", es: "Pago por adelantado", ro: "Plată în avans"}, require_payment_before_delivery: true, line_ids: [{value: percent, value_amount: 100, nb_days: 0}]}}
+  - shot: {id: payment-gated-delivery-payment-term-toggle, record: advance, open: account.action_payment_term_form, app: *acc, mark: ["%require_payment_before_delivery", "%stock_reservation_before_payment"], crop: form}
+  - order: {key: h1, partner: private, at: 0, lines: [[desk, 1], [lamp, 1]]}
+  - write: {key: h1, values: {payment_term_id: "@advance"}, then: [action_confirm]}
+  - find: {key: hd, field: [h1, picking_ids]}
+  - shot: {id: payment-gated-delivery-order-banner, record: h1, app: *sales, mark: "first: .alert-warning"}
+  - shot: {id: payment-gated-delivery-picking-on-hold, record: hd, open: *out, mark: [".ribbon", "%payment_hold"], crop: form}
+  - write: {key: "@xml:base.user_admin", sudo: true, values: {groups_id: {raw: [[4, "@xml:sale_stock_payment_gate.group_deliver_without_payment"]]}}}
+  - shot: {id: payment-gated-delivery-release-button, record: hd, open: *out, do: [{click: "button[name=action_sspg_release_for_delivery]"}, {wait: .modal-content}], crop: .o_action_manager}

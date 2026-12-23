@@ -1,0 +1,58 @@
+# Printed label sheets of products, lots and reserved goods, the value filter of an attribute, a unit category with a
+# type, splitting an order and the deviation of work orders.
+base: label_sheets
+app: stock.menu_stock_root
+modules: [contacts, sale_management, sale_stock, sale_mrp, purchase_stock, mrp, eyssen_uom]
+
+steps:
+  - settings: {group_mrp_routings: true, group_mrp_reception_report: true, group_stock_production_lot: true, group_uom: true, group_product_variant: true}
+  # --- Labels --------------------------------------------------------------------------------------
+  - write: {key: desk, values: {barcode: "2000000000015"}}
+  - write: {key: chair, values: {barcode: "2000000000022"}}
+  - write: {key: lamp, values: {barcode: "2000000000039"}}
+  - write: {key: drawer, values: {barcode: "2000000000046"}}
+  - record: {key: l27, model: product.label.layout, values: {print_format: 2x7xprice, custom_quantity: 4, product_ids: ["@desk", "@chair", "@lamp"]}}
+  - paper: {id: setup-configuration-print-on-validation-two-seven, wizard: l27, pages: [1]}
+  - record: {key: l47, model: product.label.layout, values: {print_format: 4x7xprice, custom_quantity: 7, product_ids: ["@desk", "@chair", "@lamp", "@drawer"]}}
+  - paper: {id: setup-configuration-print-on-validation-four-seven, wizard: l47, pages: [1]}
+  - record: {key: l412, model: product.label.layout, values: {print_format: 4x12, custom_quantity: 12, product_ids: ["@desk", "@chair", "@lamp", "@drawer"]}}
+  - paper: {id: setup-configuration-print-on-validation-four-twelve, wizard: l412, pages: [1]}
+  - record: {key: board, model: product.product, values: {name: {en: "Oak board", hu: "Tölgyfa lap", es: "Tablero de roble", ro: "Placă de stejar"}, type: consu, is_storable: true, tracking: lot, list_price: {round: 60}, standard_price: {round: 35}}}
+  - record: {key: lot1, model: stock.lot, values: {name: LOT-2026-0115, product_id: "@board", company_id: "@company"}}
+  - paper: {id: setup-configuration-print-on-validation-four-twelve-lots, report: stock.action_report_lot_label, records: [lot1], pages: [1]}
+
+  # --- Attribute value filter and units --------------------------------------------------------------
+  - record: {key: mat, model: product.attribute, values: {name: {en: Material, hu: Anyag, es: Material, ro: Material}, create_variant: always, value_ids: [{name: {en: Leather, hu: Bőr, es: Cuero, ro: Piele}}, {name: {en: Fabric, hu: Szövet, es: Tela, ro: Textil}}]}}
+  - record: {key: size, model: product.attribute, values: {name: {en: Size, hu: Méret, es: Talla, ro: Mărime}, create_variant: always, value_ids: [{name: "42"}, {name: "44"}, {name: "46"}, {name: "48"}]}}
+  - find: {key: leather, model: product.attribute.value, domain: [[attribute_id, "=", "@mat"]], order: id}
+  - find: {key: s44, model: product.attribute.value, domain: [[attribute_id, "=", "@size"], [name, "=", "44"]]}
+  - find: {key: s46, model: product.attribute.value, domain: [[attribute_id, "=", "@size"], [name, "=", "46"]]}
+  - find: {key: s48, model: product.attribute.value, domain: [[attribute_id, "=", "@size"], [name, "=", "48"]]}
+  - record: {key: vf, model: product.attribute.value.filter, values: {attribute_id: "@size", attribute_value_ids: ["@s44", "@s46", "@s48"], filter_attribute_id: "@mat", filter_value_ids: ["@leather"]}}
+  - shot: {id: inventory-product-attributes-value-filter, record: vf, mark: "%filter_attribute_id, %filter_value_ids"}
+  - find: {key: kg, model: uom.uom, domain: [[id, "=", "@xml:uom.product_uom_kgm"]]}
+  - find: {key: litre, model: uom.uom, domain: [[id, "=", "@xml:uom.product_uom_litre"]]}
+  - find: {key: gram, model: uom.uom, domain: [[id, "=", "@xml:uom.product_uom_gram"]]}
+  - find: {key: cube, model: uom.uom, domain: [[id, "=", "@xml:uom.product_uom_cubic_meter"]]}
+  - record: {key: sg, model: uom.category, values: {name: {en: "Specific gravity", hu: Fajsúly, es: "Peso específico", ro: "Greutate specifică"}, type: specific_gravity, uom_ids: [{name: kg/l, uom_type: reference, ref_kgm: "@kg", ref_vol: "@litre"}, {name: kg/m³, uom_type: smaller, factor: 1000, ref_kgm: "@kg", ref_vol: "@cube"}]}}
+  - shot: {id: inventory-uom-category-type, record: sg, open: uom.product_uom_categ_form_action, mark: "%type, th[data-name=ref_kgm], th[data-name=ref_vol], td[name=ref_kgm], td[name=ref_vol]", crop: form}
+
+  # --- Allocation of a component, split, deviation ---------------------------------------------------
+  - record: {key: line1, model: mrp.workcenter, values: {name: {en: "Assembly line - day", hu: "Szerelősor - nappal", es: "Línea de montaje - día", ro: "Linie de asamblare - zi"}, code: ALD}}
+  - record: {key: line2, model: mrp.workcenter, values: {name: {en: "Assembly line - night", hu: "Szerelősor - éjszaka", es: "Línea de montaje - noche", ro: "Linie de asamblare - noapte"}, code: ALN}}
+  - record: {key: rail, model: product.product, values: {name: {en: "Steel frame", hu: Acélváz, es: "Estructura de acero", ro: "Cadru din oțel"}, type: consu, is_storable: true, standard_price: {round: 40}}}
+  - record: {key: tube, model: product.product, values: {name: {en: "Steel tube", hu: Acélcső, es: "Tubo de acero", ro: "Țeavă din oțel"}, type: consu, is_storable: true, standard_price: {round: 6}}}
+  - record: {key: bench, model: product.product, values: {name: {en: "Oak bench", hu: "Tölgyfa pad", es: "Banco de roble", ro: "Bancă de stejar"}, type: consu, is_storable: true, list_price: {round: 220}, standard_price: {round: 120}}}
+  - find: {key: rail_t, field: [rail, product_tmpl_id]}
+  - find: {key: bench_t, field: [bench, product_tmpl_id]}
+  - record: {key: b1, model: mrp.bom, values: {product_tmpl_id: "@rail_t", bom_line_ids: [{product_id: "@tube", product_qty: 4}]}}
+  - record: {key: b2, model: mrp.bom, values: {product_tmpl_id: "@bench_t", bom_line_ids: [{product_id: "@rail", product_qty: 1}], operation_ids: [{name: {en: Assembly, hu: Összeszerelés, es: Montaje, ro: Asamblare}, workcenter_id: "@line1", time_cycle_manual: 30}]}}
+  - stock: {lines: [[tube, 200]]}
+  - make: {key: m1, product: bench, qty: 4, at: 1}
+  - make: {key: m2, product: bench, qty: 2, at: 2}
+  - make: {key: mc, product: rail, qty: 6, at: 0}
+  - shot: {id: manufacturing-allocation-reception-report-component, record: mc, open: &mos mrp.mrp_production_action, app: &mrp mrp.menu_mrp_root, do: [{click: "button[name=action_view_reception_report]"}, {wait: .o_report_reception}], mark: "first: button[name=assign_link]", crop: .o_action_manager}
+  - make: {key: m6, product: bench, qty: 6, at: 3}
+  - shot: {id: manufacturing-split-production-window, record: m6, open: *mos, app: *mrp, do: [{click: ".o_cp_action_menus .dropdown-toggle"}, {click: ".o-dropdown--menu .o-dropdown-item:has-text('@name:mrp.action_production_order_split')"}, {fill: [".modal %counter input", "3"]}, {click: ".modal-header .modal-title"}, {wait: ".modal tr.o_data_row:nth-child(3)"}], mark: [".modal %counter", ".modal %production_detailed_vals_ids"], crop: modal}
+  - find: {key: moves, model: stock.move, domain: [[raw_material_production_id, in, {raw: ["@m1", "@m2"]}], [product_id, "=", "@rail"]], all: true}
+  - paper: {id: manufacturing-allocation-labels, report: stock.label_picking, records: [moves], pages: [1]}

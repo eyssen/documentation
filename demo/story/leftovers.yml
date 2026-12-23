@@ -1,0 +1,61 @@
+# Single pictures of several apps that need their own data.
+base: leftovers
+app: sale.sale_menu_root
+modules: [contacts, sale_management, mrp, sms, base_automation, phone_validation, mass_mailing_sms]
+
+steps:
+  # --- Product configurator with one attribute -------------------------------------------------------
+  - record: {key: att, model: product.attribute, values: {name: {en: Color, hu: Szín, es: Color, ro: Culoare}, display_type: color}}
+  - record: {key: red, model: product.attribute.value, values: {attribute_id: "@att", name: {en: Red, hu: Piros, es: Rojo, ro: Roșu}, html_color: "#b3261e"}}
+  - record: {key: blue, model: product.attribute.value, values: {attribute_id: "@att", name: {en: Blue, hu: Kék, es: Azul, ro: Albastru}, html_color: "#2f5f9e"}}
+  - record: {key: stool, model: product.template, values: {name: &stool {en: "Swivel stool", hu: Forgózsámoly, es: "Taburete giratorio", ro: "Taburet rotativ"}, type: consu, list_price: {round: 90}, attribute_line_ids: [{attribute_id: "@att", value_ids: ["@red", "@blue"]}]}}
+  - order: {key: so, partner: office_customer, at: 0, lines: [[desk, 2]]}
+  - shot:
+      id: manufacturing-product-variants-variant-popup
+      record: so
+      open: sale.action_quotations_with_onboarding
+      do:
+        - click: "%order_line .o_field_x2many_list_row_add a"
+        - type: ["%order_line .o_selected_row %product_template_id input", *stool]
+        - click: "first: .o-autocomplete--dropdown-item"
+        - wait: .modal-content
+      mark: ".modal [name=ptal]"
+      crop: modal
+
+  # --- Work centers compared -------------------------------------------------------------------------
+  - settings: {group_mrp_routings: true}
+  - record: {key: day, model: mrp.workcenter, values: {name: {en: "Day shift", hu: "Nappali műszak", es: "Turno de día", ro: "Schimbul de zi"}}}
+  - record: {key: night, model: mrp.workcenter, values: {name: {en: "Night shift", hu: "Éjszakai műszak", es: "Turno de noche", ro: "Schimbul de noapte"}}}
+  - record: {key: bom, model: mrp.bom, values: {product_tmpl_id: "@shelf_template", bom_line_ids: [{product_id: "@cablebox", product_qty: 1}], operation_ids: [{name: {en: Assembly, hu: Összeszerelés, es: Montaje, ro: Asamblare}, workcenter_id: "@day", time_cycle_manual: 60, sequence: 1}, {name: {en: Packing, hu: Csomagolás, es: Embalaje, ro: Ambalare}, workcenter_id: "@night", time_cycle_manual: 60, sequence: 2}]}}
+  - make: {key: mo, product: shelf, qty: 1, at: -2}
+  - find: {key: w1, model: mrp.workorder, domain: [[production_id, "=", "@mo"], [workcenter_id, "=", "@day"]]}
+  - find: {key: w2, model: mrp.workorder, domain: [[production_id, "=", "@mo"], [workcenter_id, "=", "@night"]]}
+  - record: {key: t1, model: mrp.workcenter.productivity, values: {workorder_id: "@w1", workcenter_id: "@day", loss_id: "@xml:mrp.block_reason7", date_start: "2026-03-09 08:00:00", date_end: "2026-03-09 09:04:00", user_id: "@xml:base.user_admin"}}
+  - record: {key: t2, model: mrp.workcenter.productivity, values: {workorder_id: "@w2", workcenter_id: "@night", loss_id: "@xml:mrp.block_reason7", date_start: "2026-03-09 20:00:00", date_end: "2026-03-09 20:51:00", user_id: "@xml:base.user_admin"}}
+  - shot: {id: manufacturing-work-centers-duration-deviation, open: mrp.mrp_workorder_todo, app: mrp.menu_mrp_root, view: graph, context: {graph_measure: duration_percent, graph_groupbys: [workcenter_id], graph_mode: bar}, crop: .o_action_manager}
+
+  # --- Text messages ---------------------------------------------------------------------------------
+  - record: {key: tpl, model: sms.template, values: {name: {en: "Order confirmed", hu: "Megerősített rendelés", es: "Pedido confirmado", ro: "Comandă confirmată"}, model_id: "@xml:sale.model_sale_order", body: {en: "Your order {{ object.name }} is confirmed.", hu: "A(z) {{ object.name }} rendelését visszaigazoltuk.", es: "Su pedido {{ object.name }} está confirmado.", ro: "Comanda dvs. {{ object.name }} este confirmată."}}}
+  - record: {key: rule, model: base.automation, values: {name: {en: "Text message about confirmed orders", hu: "SMS a megerősített rendelésekről", es: "SMS de pedidos confirmados", ro: "SMS pentru comenzi confirmate"}, model_id: "@xml:sale.model_sale_order", trigger: on_create_or_write, filter_domain: "[('state', '=', 'sale')]"}}
+  - record: {key: act, model: ir.actions.server, values: {name: {en: "Send SMS", hu: "SMS küldése", es: "Enviar SMS", ro: "Trimite SMS"}, model_id: "@xml:sale.model_sale_order", base_automation_id: "@rule", usage: base_automation, state: sms, sms_template_id: "@tpl", sms_method: sms}}
+  - shot: {id: sms-sms-analysis-automation-rule-sms, record: rule, open: base_automation.base_automation_act, app: base.menu_administration, debug: true, mark: "%action_server_ids", crop: form}
+  - shot:
+      id: sms-mailing-lists-blacklists-import-blacklist
+      path: "/odoo/action-phone_validation.phone_blacklist_action/import?active_model=phone.blacklist"
+      app: mass_mailing_sms.mass_mailing_sms_menu_root
+      ready: .o_import_action
+      do:
+        - upload: ["input[type=file]", {xlsx: [[{label: [phone.blacklist, number]}], [{en: "+15125550171", hu: "+36205550171", es: "+34600000171", ro: "+40740000171"}], [{en: "+15125550188", hu: "+36205550188", es: "+34600000188", ro: "+40740000188"}], [{en: "+15125550142", hu: "+36205550142", es: "+34600000142", ro: "+40740000142"}]]}]
+        - wait: ".o_import_data_content table"
+      mark: "first: .o_import_data_content tbody tr"
+      crop: .o_action_manager
+  - record: {key: news, model: mailing.list, values: {name: &news {en: Newsletter, hu: Hírlevél, es: Boletín, ro: Newsletter}, is_public: true}}
+  - record: {key: reader, model: mailing.contact, values: {name: {en: "Anna Collins", hu: "Kovács Anna", es: "Ana Collado", ro: "Ana Colceag"}, email: anna@reader.example, list_ids: ["@news"]}}
+  - shot: {id: email-marketing-mailing-lists-contact-form-mailing-list-add, record: reader, open: mass_mailing.action_view_mass_mailing_contacts, app: mass_mailing.mass_mailing_menu_root, mark: "%subscription_ids .o_field_x2many_list_row_add a", crop: form}
+
+  # --- E-mail templates ------------------------------------------------------------------------------
+  - language: {en: es_ES, hu: en_US, es: en_US, ro: en_US}
+  - find: {key: mail_tpl, model: mail.template, domain: [[id, "=", "@xml:sale.email_template_edi_sale"]]}
+  - shot: {id: general-email-template-language-button, record: mail_tpl, open: &tpls mail.action_email_template_tree_all, app: &adm base.menu_administration, debug: true, do: [{click: "%subject input"}], mark: "%subject span.o_field_translate", crop: form}
+  - shot: {id: general-email-template-translation-dialog, record: mail_tpl, open: *tpls, app: *adm, debug: true, do: [{click: "%subject input"}, {click: "%subject span.o_field_translate"}, {wait: .modal .row}], mark: "first: .modal .modal-body .row", crop: modal}
+  - shot: {id: general-email-template-dynamic-placeholder, record: mail_tpl, open: *tpls, app: *adm, debug: true, do: [{click: "%subject input"}, {key: End}, {type: ["%subject input", "#"]}, {wait: .o_model_field_selector_popover}], mark: .o_model_field_selector_popover, crop: .o_action_manager}

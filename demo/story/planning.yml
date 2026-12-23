@@ -1,0 +1,137 @@
+# Shift planning: workplaces, planner, rotation, hour quotas, working-time rules, the shift start board.
+base: planning
+app: planning.menu_planning_root
+modules: [contacts, hr, hr_skills, hr_attendance, hr_holidays, planning, planning_attendance, planning_holidays]
+
+steps:
+  - settings: {planning_actual_layer: true}
+  - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - write: {key: me_user, values: {groups_id: {raw: [[4, "@xml:planning.group_planning_manager"]]}}}
+  - record: {key: st, model: hr.skill.type, values: {name: {en: "Warehouse skills", hu: "Raktári készségek", es: "Competencias de almacén", ro: "Competențe depozit"}, color: 4, skill_ids: [{name: {en: "Forklift", hu: "Targonca", es: "Carretilla elevadora", ro: "Stivuitor"}}, {name: {en: "Loading", hu: "Rakodás", es: "Carga", ro: "Încărcare"}}], skill_level_ids: [{name: {en: "Beginner", hu: "Kezdő", es: "Principiante", ro: "Începător"}, level_progress: 30, default_level: true}, {name: {en: "Intermediate", hu: "Középhaladó", es: "Intermedio", ro: "Mediu"}, level_progress: 60}, {name: {en: "Expert", hu: "Szakértő", es: "Experto", ro: "Expert"}, level_progress: 100}]}}
+  - find: {key: fork, model: hr.skill, domain: [[skill_type_id, "=", "@st"]], order: id}
+  - find: {key: middle, model: hr.skill.level, domain: [[skill_type_id, "=", "@st"], [level_progress, "=", 60]]}
+  - record: {key: w, model: planning.workplace, values: {name: {en: "Warehouse", hu: "Raktár", es: "Almacén", ro: "Depozit"}, color: 4, leader_ids: ["@xml:base.user_admin"], skill_requirement_ids: [{skill_id: "@fork", skill_level_id: "@middle"}]}}
+  - record: {key: w1, model: planning.workplace, values: {name: {en: "Picking", hu: "Komissiózás", es: "Preparación", ro: "Pregătire"}, color: 10, parent_id: "@w"}}
+  - record: {key: w2, model: planning.workplace, values: {name: {en: "Loading dock", hu: "Rakodó", es: "Muelle de carga", ro: "Rampă de încărcare"}, color: 2, parent_id: "@w"}}
+  - record: {key: t1, model: planning.shift.type, values: {name: {en: "Morning", hu: "Délelőttös", es: "Mañana", ro: "Dimineață"}, sequence: 1, start_hour: 6, duration: 8, break_duration: 0.5, color: 4, is_night_shift: false}}
+  - record: {key: t2, model: planning.shift.type, values: {name: {en: "Afternoon", hu: "Délutános", es: "Tarde", ro: "După-amiază"}, sequence: 2, start_hour: 14, duration: 8, break_duration: 0.5, color: 2, is_night_shift: false}}
+  - record: {key: t3, model: planning.shift.type, values: {name: {en: "Night", hu: "Éjszakás", es: "Noche", ro: "Noapte"}, sequence: 3, start_hour: 22, duration: 8, break_duration: 0.5, color: 9, is_night_shift: true}}
+  - record: {key: t4, model: planning.shift.type, values: {name: {en: "Long day", hu: "Hosszú nappal", es: "Día largo", ro: "Zi lungă"}, sequence: 4, start_hour: 6, duration: 12, break_duration: 1, color: 10, is_night_shift: false}}
+  - record: {key: t5, model: planning.shift.type, values: {name: {en: "Long night", hu: "Hosszú éjszaka", es: "Noche larga", ro: "Noapte lungă"}, sequence: 5, start_hour: 18, duration: 12, break_duration: 1, color: 5, is_night_shift: true}}
+  - record: {key: e1, model: hr.employee, values: {name: {en: "Laura Bennett", hu: "Szabó Eszter", es: "Marta Serrano Gil", ro: "Ioana Stan"}, work_email: e1@eyssen.example, employee_skill_ids: [{skill_type_id: "@st", skill_id: "@fork", skill_level_id: "@middle"}]}}
+  - record: {key: e2, model: hr.employee, values: {name: {en: "Michael Torres", hu: "Kiss Péter", es: "Diego Molina Vega", ro: "Radu Marin"}, work_email: e2@eyssen.example, employee_skill_ids: [{skill_type_id: "@st", skill_id: "@fork", skill_level_id: "@middle"}]}}
+  - record: {key: e3, model: hr.employee, values: {name: {en: "Grace Miller", hu: "Varga Júlia", es: "Elena Castro León", ro: "Elena Munteanu"}, work_email: e3@eyssen.example, employee_skill_ids: [{skill_type_id: "@st", skill_id: "@fork", skill_level_id: "@middle"}]}}
+  - record: {key: e4, model: hr.employee, values: {name: {en: "Kevin Brooks", hu: "Balogh Tamás", es: "Pablo Ortega Sanz", ro: "Vlad Georgescu"}, work_email: e4@eyssen.example, employee_skill_ids: [{skill_type_id: "@st", skill_id: "@fork", skill_level_id: "@middle"}]}}
+  - record: {key: e5, model: hr.employee, values: {name: {en: "Olivia Reed", hu: "Farkas Dóra", es: "Nuria Campos Rey", ro: "Raluca Pavel"}, work_email: e5@eyssen.example, employee_skill_ids: [{skill_type_id: "@st", skill_id: "@fork", skill_level_id: "@middle"}]}}
+  - record: {key: e6, model: hr.employee, values: {name: {en: "Ethan Cole", hu: "Lakatos Ádám", es: "Óscar Prieto Mas", ro: "Sorin Matei"}, work_email: e6@eyssen.example, employee_skill_ids: [{skill_type_id: "@st", skill_id: "@fork", skill_level_id: "@middle"}]}}
+  - record: {key: e7, model: hr.employee, values: {name: {en: "Hannah Price", hu: "Papp Réka", es: "Alba Rubio Soler", ro: "Oana Lazăr"}, work_email: e7@eyssen.example, employee_skill_ids: [{skill_type_id: "@st", skill_id: "@fork", skill_level_id: "@middle"}]}}
+  - record: {key: e8, model: hr.employee, values: {name: {en: "Lucas Ward", hu: "Molnár Gergő", es: "Sergio Peña Rey", ro: "Dan Toma"}, work_email: e8@eyssen.example, employee_skill_ids: [{skill_type_id: "@st", skill_id: "@fork", skill_level_id: "@middle"}]}}
+  - record: {key: flex, model: resource.calendar, values: {name: {en: "Flexible 40 hours/week", hu: "Rugalmas, heti 40 óra", es: "Flexible, 40 horas semanales", ro: "Flexibil, 40 ore/săptămână"}, flexible_hours: true, hours_per_day: 8, quota_hours: 40}}
+  - write: {key: e1, values: {resource_calendar_id: "@flex"}}
+  - write: {key: e2, values: {resource_calendar_id: "@flex"}}
+  - shot: {id: services-planning-workplace-form, record: w, open: planning.planning_workplace_action, mark: ["%leader_ids", "%skill_requirement_ids"]}
+  - record: {key: s1, model: planning.assignment, values: {employee_id: "@e1", workplace_id: "@w1", shift_type_id: "@t1", start: {day: -1, hour: 6}, stop: {day: -1, hour: 14}, break_duration: 0.5}}
+  - record: {key: s2, model: planning.assignment, values: {employee_id: "@e1", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 0, hour: 6}, stop: {day: 0, hour: 14}, break_duration: 0.5}}
+  - record: {key: s3, model: planning.assignment, values: {employee_id: "@e1", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 1, hour: 6}, stop: {day: 1, hour: 14}, break_duration: 0.5}}
+  - record: {key: s4, model: planning.assignment, values: {employee_id: "@e1", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 2, hour: 6}, stop: {day: 2, hour: 14}, break_duration: 0.5}}
+  - record: {key: s5, model: planning.assignment, values: {employee_id: "@e1", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 3, hour: 6}, stop: {day: 3, hour: 14}, break_duration: 0.5}}
+  - record: {key: s6, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: -1, hour: 6}, stop: {day: -1, hour: 14}, break_duration: 0.5}}
+  - record: {key: s7, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 0, hour: 6}, stop: {day: 0, hour: 14}, break_duration: 0.5}}
+  - record: {key: s8, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 1, hour: 6}, stop: {day: 1, hour: 14}, break_duration: 0.5}}
+  - record: {key: s9, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 2, hour: 6}, stop: {day: 2, hour: 14}, break_duration: 0.5}}
+  - record: {key: s10, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 3, hour: 6}, stop: {day: 3, hour: 14}, break_duration: 0.5}}
+  - record: {key: s11, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 4, hour: 6}, stop: {day: 4, hour: 14}, break_duration: 0.5}}
+  - record: {key: s12, model: planning.assignment, values: {employee_id: "@e3", workplace_id: "@w1", shift_type_id: "@t2", start: {day: -1, hour: 14}, stop: {day: -1, hour: 22}, break_duration: 0.5}}
+  - record: {key: s13, model: planning.assignment, values: {employee_id: "@e3", workplace_id: "@w1", shift_type_id: "@t2", start: {day: 0, hour: 14}, stop: {day: 0, hour: 22}, break_duration: 0.5}}
+  - record: {key: s14, model: planning.assignment, values: {employee_id: "@e3", workplace_id: "@w1", shift_type_id: "@t2", start: {day: 1, hour: 14}, stop: {day: 1, hour: 22}, break_duration: 0.5}}
+  - record: {key: s15, model: planning.assignment, values: {employee_id: "@e3", workplace_id: "@w1", shift_type_id: "@t2", start: {day: 2, hour: 14}, stop: {day: 2, hour: 22}, break_duration: 0.5}}
+  - record: {key: s16, model: planning.assignment, values: {employee_id: "@e3", workplace_id: "@w1", shift_type_id: "@t2", start: {day: 3, hour: 14}, stop: {day: 3, hour: 22}, break_duration: 0.5}}
+  - record: {key: s17, model: planning.assignment, values: {employee_id: "@e4", workplace_id: "@w2", shift_type_id: "@t1", start: {day: -1, hour: 6}, stop: {day: -1, hour: 14}, break_duration: 0.5}}
+  - record: {key: s18, model: planning.assignment, values: {employee_id: "@e4", workplace_id: "@w2", shift_type_id: "@t1", start: {day: 0, hour: 6}, stop: {day: 0, hour: 14}, break_duration: 0.5}}
+  - record: {key: s19, model: planning.assignment, values: {employee_id: "@e4", workplace_id: "@w2", shift_type_id: "@t1", start: {day: 1, hour: 6}, stop: {day: 1, hour: 14}, break_duration: 0.5}}
+  - record: {key: s20, model: planning.assignment, values: {employee_id: "@e5", workplace_id: "@w2", shift_type_id: "@t2", start: {day: -1, hour: 14}, stop: {day: -1, hour: 22}, break_duration: 0.5}}
+  - record: {key: s21, model: planning.assignment, values: {employee_id: "@e5", workplace_id: "@w2", shift_type_id: "@t2", start: {day: 0, hour: 14}, stop: {day: 0, hour: 22}, break_duration: 0.5}}
+  - record: {key: s22, model: planning.assignment, values: {employee_id: "@e5", workplace_id: "@w2", shift_type_id: "@t2", start: {day: 2, hour: 14}, stop: {day: 2, hour: 22}, break_duration: 0.5}}
+  - record: {key: s23, model: planning.assignment, values: {employee_id: "@e5", workplace_id: "@w2", shift_type_id: "@t2", start: {day: 3, hour: 14}, stop: {day: 3, hour: 22}, break_duration: 0.5}}
+  - record: {key: s24, model: planning.assignment, values: {employee_id: "@e6", workplace_id: "@w1", shift_type_id: "@t1", start: {day: -1, hour: 6}, stop: {day: -1, hour: 14}, break_duration: 0.5}}
+  - record: {key: s25, model: planning.assignment, values: {employee_id: "@e6", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 0, hour: 6}, stop: {day: 0, hour: 14}, break_duration: 0.5}}
+  - record: {key: s26, model: planning.assignment, values: {employee_id: "@e6", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 1, hour: 6}, stop: {day: 1, hour: 14}, break_duration: 0.5}}
+  - record: {key: s27, model: planning.assignment, values: {employee_id: "@e6", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 2, hour: 6}, stop: {day: 2, hour: 14}, break_duration: 0.5}}
+  - record: {key: s28, model: planning.assignment, values: {employee_id: "@e7", workplace_id: "@w1", shift_type_id: "@t3", start: {day: -1, hour: 22}, stop: {day: 0, hour: 6}, break_duration: 0.5}}
+  - record: {key: s29, model: planning.assignment, values: {employee_id: "@e7", workplace_id: "@w1", shift_type_id: "@t3", start: {day: 0, hour: 22}, stop: {day: 1, hour: 6}, break_duration: 0.5}}
+  - record: {key: s30, model: planning.assignment, values: {employee_id: "@e7", workplace_id: "@w1", shift_type_id: "@t3", start: {day: 1, hour: 22}, stop: {day: 2, hour: 6}, break_duration: 0.5}}
+  - record: {key: s31, model: planning.assignment, values: {employee_id: "@e8", workplace_id: "@w2", shift_type_id: "@t1", start: {day: 0, hour: 6}, stop: {day: 0, hour: 14}, break_duration: 0.5}}
+  - record: {key: s32, model: planning.assignment, values: {employee_id: "@e8", workplace_id: "@w2", shift_type_id: "@t1", start: {day: 1, hour: 6}, stop: {day: 1, hour: 14}, break_duration: 0.5}}
+  - record: {key: s33, model: planning.assignment, values: {employee_id: "@e8", workplace_id: "@w2", shift_type_id: "@t1", start: {day: 2, hour: 6}, stop: {day: 2, hour: 14}, break_duration: 0.5}}
+  - record: {key: s34, model: planning.assignment, values: {employee_id: "@e8", workplace_id: "@w2", shift_type_id: "@t1", start: {day: 3, hour: 6}, stop: {day: 3, hour: 14}, break_duration: 0.5}}
+  - record: {key: s35, model: planning.assignment, values: {employee_id: "@e1", workplace_id: "@w1", shift_type_id: "@t1", start: {day: -8, hour: 6}, stop: {day: -8, hour: 14}, break_duration: 0.5}}
+  - record: {key: s36, model: planning.assignment, values: {employee_id: "@e1", workplace_id: "@w1", shift_type_id: "@t1", start: {day: -7, hour: 6}, stop: {day: -7, hour: 14}, break_duration: 0.5}}
+  - record: {key: s37, model: planning.assignment, values: {employee_id: "@e1", workplace_id: "@w1", shift_type_id: "@t1", start: {day: -6, hour: 6}, stop: {day: -6, hour: 14}, break_duration: 0.5}}
+  - record: {key: s38, model: planning.assignment, values: {employee_id: "@e1", workplace_id: "@w1", shift_type_id: "@t1", start: {day: -5, hour: 6}, stop: {day: -5, hour: 14}, break_duration: 0.5}}
+  - record: {key: s39, model: planning.assignment, values: {employee_id: "@e1", workplace_id: "@w1", shift_type_id: "@t1", start: {day: -4, hour: 6}, stop: {day: -4, hour: 14}, break_duration: 0.5}}
+  - record: {key: s40, model: planning.assignment, values: {employee_id: "@e1", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 6, hour: 6}, stop: {day: 6, hour: 14}, break_duration: 0.5}}
+  - record: {key: s41, model: planning.assignment, values: {employee_id: "@e1", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 7, hour: 6}, stop: {day: 7, hour: 14}, break_duration: 0.5}}
+  - record: {key: s42, model: planning.assignment, values: {employee_id: "@e1", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 8, hour: 6}, stop: {day: 8, hour: 14}, break_duration: 0.5}}
+  - record: {key: s43, model: planning.assignment, values: {employee_id: "@e1", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 9, hour: 6}, stop: {day: 9, hour: 14}, break_duration: 0.5}}
+  - record: {key: s44, model: planning.assignment, values: {employee_id: "@e1", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 13, hour: 6}, stop: {day: 13, hour: 14}, break_duration: 0.5}}
+  - record: {key: s45, model: planning.assignment, values: {employee_id: "@e1", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 14, hour: 6}, stop: {day: 14, hour: 14}, break_duration: 0.5}}
+  - record: {key: s46, model: planning.assignment, values: {employee_id: "@e1", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 15, hour: 6}, stop: {day: 15, hour: 14}, break_duration: 0.5}}
+  - record: {key: s47, model: planning.assignment, values: {employee_id: "@e1", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 16, hour: 6}, stop: {day: 16, hour: 14}, break_duration: 0.5}}
+  - record: {key: s48, model: planning.assignment, values: {employee_id: "@e1", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 17, hour: 6}, stop: {day: 17, hour: 14}, break_duration: 0.5}}
+  - record: {key: s49, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: -8, hour: 6}, stop: {day: -8, hour: 14}, break_duration: 0.5}}
+  - record: {key: s50, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: -7, hour: 6}, stop: {day: -7, hour: 14}, break_duration: 0.5}}
+  - record: {key: s51, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: -6, hour: 6}, stop: {day: -6, hour: 14}, break_duration: 0.5}}
+  - record: {key: s52, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: -5, hour: 6}, stop: {day: -5, hour: 14}, break_duration: 0.5}}
+  - record: {key: s53, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: -4, hour: 6}, stop: {day: -4, hour: 14}, break_duration: 0.5}}
+  - record: {key: s54, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 6, hour: 6}, stop: {day: 6, hour: 14}, break_duration: 0.5}}
+  - record: {key: s55, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 7, hour: 6}, stop: {day: 7, hour: 14}, break_duration: 0.5}}
+  - record: {key: s56, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 8, hour: 6}, stop: {day: 8, hour: 14}, break_duration: 0.5}}
+  - record: {key: s57, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 9, hour: 6}, stop: {day: 9, hour: 14}, break_duration: 0.5}}
+  - record: {key: s58, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 10, hour: 6}, stop: {day: 10, hour: 14}, break_duration: 0.5}}
+  - record: {key: s59, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 13, hour: 6}, stop: {day: 13, hour: 14}, break_duration: 0.5}}
+  - record: {key: s60, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 14, hour: 6}, stop: {day: 14, hour: 14}, break_duration: 0.5}}
+  - record: {key: s61, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 15, hour: 6}, stop: {day: 15, hour: 14}, break_duration: 0.5}}
+  - record: {key: s62, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 16, hour: 6}, stop: {day: 16, hour: 14}, break_duration: 0.5}}
+  - record: {key: s63, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 17, hour: 6}, stop: {day: 17, hour: 14}, break_duration: 0.5}}
+  - record: {key: s64, model: planning.assignment, values: {employee_id: "@e2", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 11, hour: 6}, stop: {day: 11, hour: 14}, break_duration: 0.5}}
+  - record: {key: s65, model: planning.assignment, values: { workplace_id: "@w2", shift_type_id: "@t1", start: {day: 0, hour: 6}, stop: {day: 0, hour: 14}, break_duration: 0.5}}
+  - record: {key: pub, model: planning.publish, values: {date_from: {day: -8}, date_to: {day: 25}, include_open: true, notify: false}}
+  - write: {key: pub, values: {}, then: [action_publish]}
+  - record: {key: ru1, model: planning.rule, values: {name: {en: "Rest between shifts", hu: "Pihenőidő két műszak között", es: "Descanso entre turnos", ro: "Repaus între ture"}, sequence: 1, rule_type: rest_between_shifts, strictness: blocking, limit: 11, week_count: 1}}
+  - record: {key: ru2, model: planning.rule, values: {name: {en: "Consecutive working days", hu: "Egymást követő munkanapok", es: "Días de trabajo seguidos", ro: "Zile de lucru consecutive"}, sequence: 2, rule_type: max_consecutive_days, strictness: warning, limit: 5, week_count: 1}}
+  - record: {key: ru3, model: planning.rule, values: {name: {en: "Average weekly working time", hu: "Átlagos heti munkaidő", es: "Jornada semanal media", ro: "Timp de lucru săptămânal mediu"}, sequence: 3, rule_type: max_weekly_hours, strictness: blocking, limit: 48, week_count: 16, period_start_date: "2026-01-05", legal_reference: "2003/88/EC, Art. 6"}}
+  - record: {key: ru4, model: planning.rule, values: {name: {en: "Daily working time", hu: "Napi munkaidő", es: "Jornada diaria", ro: "Timp de lucru zilnic"}, sequence: 4, rule_type: max_daily_hours, strictness: info, limit: 12, week_count: 1}}
+  - shot: {id: services-planning-rule-form, record: ru3, open: planning.planning_rule_action, mark: ["%limit", ".o_inner_group:has(%role_ids)"], crop: form}
+  - record: {key: s66, model: planning.assignment, values: {employee_id: "@e4", workplace_id: "@w2", shift_type_id: "@t1", start: {day: 3, hour: 6}, stop: {day: 3, hour: 14}, break_duration: 0.5}}
+  - record: {key: s67, model: planning.assignment, values: {employee_id: "@e3", workplace_id: "@w1", shift_type_id: "@t1", start: {day: 4, hour: 6}, stop: {day: 4, hour: 14}, break_duration: 0.5}}
+  - record: {key: s68, model: planning.assignment, values: {employee_id: "@e7", workplace_id: "@w1", shift_type_id: "@t2", start: {day: 2, hour: 14}, stop: {day: 2, hour: 22}, break_duration: 0.5}}
+  - record: {key: s69, model: planning.assignment, values: {employee_id: "@e8", workplace_id: "@w2", shift_type_id: "@t1", start: {day: 4, hour: 6}, stop: {day: 4, hour: 14}, break_duration: 0.5}}
+  - write: {key: s22, values: {start: {day: 2, hour: 15}, stop: {day: 2, hour: 23}}}
+  - call: {model: planning.rule.breach, method: _cron_reevaluate}
+  - shot: {id: services-planning-planner, open: &planner planning.action_planner, view: scheduler, ready: .o_scheduler_bar_label, mark: [.o_scheduler_toolbar, "first: .o_scheduler_bar_flag_danger, .o_scheduler_bar_flag_warning"]}
+  - record: {key: lt, model: hr.leave, values: {employee_id: "@e1", holiday_status_id: {search: [hr.leave.type, [[requires_allocation, "=", "no"]]]}, request_date_from: "2026-03-20", request_date_to: "2026-03-20"}, then: [action_validate]}
+  - shot: {id: services-planning-quota-chips, open: *planner, view: scheduler, ready: .o_scheduler_row_badges, domain: [[layer, "=", plan], [employee_id, in, {raw: ["@e1", "@e2"]}]], do: [{pause: 1000}, {hover: "first: .o_scheduler_row_badges > *"}, {pause: 1200}], mark: ["first: .o_scheduler_row_badges", .o_popover], crop: .o_action_manager}
+  - record: {key: rot, model: planning.rotation.pattern, values: {name: {en: "Two days, two nights, four off", hu: "Két nappal, két éjszaka, négy pihenő", es: "Dos días, dos noches, cuatro libres", ro: "Două zile, două nopți, patru libere"}, cycle_length: 8, anchor_date: "2026-03-09", public_holiday: generate, line_ids: [{day: 1, shift_type_id: "@t4"}, {day: 2, shift_type_id: "@t4"}, {day: 3, shift_type_id: "@t5"}, {day: 4, shift_type_id: "@t5"}]}}
+  - shot: {id: services-planning-rotation-pattern-form, record: rot, open: planning.planning_rotation_pattern_action, mark: "%line_ids", crop: form}
+  - shot:
+      id: services-planning-session-open
+      open: planning.planning_session_open_action
+      do: [{wait: ".modal %workplace_id"}, {click: "first: .modal %shift_type_id .badge, .modal %shift_type_id .btn"}]
+      mark: [".modal .o_planning_session_open_summary", ".modal button[name=action_confirm]"]
+      crop: modal
+  - record: {key: so, model: planning.session.open, values: {workplace_id: "@w", shift_type_id: "@t1"}}
+  - write: {key: so, values: {}, then: [action_confirm]}
+  - find: {key: ses, model: planning.shift.session, domain: [[workplace_id, "=", "@w"]]}
+  - find: {key: a1, model: planning.assignment, domain: [[layer, "=", actual], [employee_id, "=", "@e1"]]}
+  - call: {key: ses, method: action_mark, args: [["@a1"], present, {day: 0, hour: "5:55"}]}
+  - find: {key: a4, model: planning.assignment, domain: [[layer, "=", actual], [employee_id, "=", "@e4"]]}
+  - call: {key: ses, method: action_mark, args: [["@a4"], late, {day: 0, hour: "6:25"}]}
+  - find: {key: a6, model: planning.assignment, domain: [[layer, "=", actual], [employee_id, "=", "@e6"]]}
+  - call: {key: ses, method: action_mark, args: [["@a6"], absent]}
+  - shot: &board {id: services-planning-shift-board, open: planning.planning_shift_session_action, record: ses, do: [{click: "button[name=action_open_board]"}, {wait: .o_shift_board_columns}, {click: "first: .o_shift_board_column .o_shift_board_chip"}], ready: .o_form_view, mark: [.o_shift_board_counters, ".o_shift_board_buttons button:nth-child(1)"], crop: .o_action_manager}
+  - record: {key: at1, model: hr.attendance, values: {employee_id: "@e2", check_in: {day: 0, hour: "5:55"}}}
+  - record: {key: at2, model: hr.attendance, values: {employee_id: "@e8", check_in: {day: 0, hour: "6:2"}}}
+  - record: {key: at3, model: hr.attendance, values: {employee_id: "@e5", check_in: {day: 0, hour: "7:10"}}}
+  - shot: {<<: *board, id: services-planning-attendance-board, do: [{click: "button[name=action_open_board]"}, {wait: .o_shift_board_columns}], mark: ["first: .o_shift_board_chip", .o_shift_board_free]}
+  - call: {model: planning.rule.breach, method: _cron_reevaluate}
+  - shot: {id: services-planning-rule-breaches, open: planning.planning_rule_breach_action, view: list, do: [{click: "tbody tr.o_data_row:nth-child(1) .o_list_record_selector input"}, {click: "tbody tr.o_data_row:nth-child(2) .o_list_record_selector input"}], mark: ["th[data-name=layer], td[name=layer], th[data-name=strictness], td[name=strictness]", "button[name=action_open_override]"], crop: .o_action_manager}

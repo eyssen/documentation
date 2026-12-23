@@ -78,6 +78,7 @@ steps:
   - shot: {id: hr-fleet-accidents-cost-pivot, open: *costs, view: pivot, context: {pivot_measures: [cost], pivot_row_groupby: [vehicle_id], pivot_column_groupby: [cost_type]}, mark: ".o_pivot tbody td:last-of-type", crop: .o_pivot}
   - shot: {id: hr-fleet-cost-analysis-by-vehicle, open: *costs, view: pivot, context: {pivot_measures: [cost], pivot_row_groupby: [vehicle_id], pivot_column_groupby: ["date_start:year"]}, mark: ".o_pivot tbody th", crop: .o_pivot}
   - shot: {id: hr-fleet-cost-analysis-by-driver, open: *costs, view: pivot, context: {pivot_measures: [cost], pivot_row_groupby: [driver_id], pivot_column_groupby: [cost_type]}, mark: ".o_pivot tbody th", crop: .o_pivot}
+  - shot: {id: hr-fleet-cost-analysis-comparison, open: *costs, view: pivot, context: {search_default_filter_date_start: 1, pivot_measures: [cost], pivot_row_groupby: [vehicle_id], pivot_column_groupby: []}, do: [{click: ".o_searchview_dropdown_toggler"}, {click: "first: .o_comparison_menu .o-dropdown-item"}, {key: Escape}, {pause: 1200}], mark: ".o_pivot thead tr:last-child th:nth-child(3n), .o_pivot tbody td:nth-child(4n)", crop: .o_pivot}
 
   # --- Vignettes and parts ---------------------------------------------------------------------------
   - record: {key: vg1, model: fleet.vehicle.vignette, values: {vehicle_id: "@v1", expiration: "2027-01-31", name: {en: Toll pass (yearly), hu: Magyar éves országos, es: Francia (anual), ro: România (anual)}}}

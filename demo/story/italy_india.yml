@@ -23,6 +23,10 @@ steps:
   - write: {key: it2, sudo: true, values: {l10n_it_edi_state: rejected, l10n_it_edi_header: "00305 - 1.4.1.1.2 <IdCodice> non valido"}}
   - shot: {id: finance-fl-italy-edi-rejected, record: it2, open: *inv, debug: true, mark: ["%l10n_it_edi_header", "%l10n_it_edi_state"]}
 
+  - record: {key: veu, model: res.partner, values: {name: "Beispiel Holz GmbH", is_company: true, country_id: "@xml:base.de", street: "Musterweg 5", city: Hamburg, zip: "20095", vat: DE123456788}}
+  - find: {key: vj, model: account.tax, domain: [[company_id, "=", "@company"], [type_tax_use, "=", purchase], [invoice_repartition_line_ids.tag_ids.name, ilike, VJ]], order: id}
+  - record: {key: itb, model: account.move, values: {move_type: in_invoice, partner_id: "@veu", invoice_date: {day: 0}, ref: "RE-2210", invoice_line_ids: [{name: "Eichenbretter", quantity: 1, price_unit: 1500, tax_ids: ["@vj"]}]}, then: [action_post]}
+  - shot: {id: finance-fl-italy-edi-tax-integration-button, record: itb, open: account.action_move_in_invoice, mark: "button[name=action_l10n_it_edi_send]"}
   - shot: {id: finance-fl-italy-grids, path: /odoo/action-account_dynamic_reports.action_tax_report, ready: ".o_action_manager table"}
 
   # --- India ---------------------------------------------------------------------------------------

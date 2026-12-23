@@ -134,6 +134,9 @@ steps:
   - shot: {id: general-email-outbound-server-form, record: smtp1, open: &servers base.action_ir_mail_server_list, mark: "button[name=test_smtp_connection]"}
   - record: {key: smtp2, model: ir.mail_server, values: {name: {en: "Mass mailing", hu: "Tömeges levelezés", es: "Envíos masivos", ro: "Mailing în masă"}, sequence: 2, smtp_host: smtp.mailing.example.net, smtp_port: 587, smtp_encryption: starttls, active: false}}
   - shot: {id: general-email-outbound-two-servers, open: *servers, context: {active_test: false}, mark: "th[data-name=sequence], td[name=sequence]", crop: list}
+  - record: {key: smtp0, model: ir.mail_server, values: {name: {en: "Transactional e-mails", hu: "Tranzakciós levelek", es: "Correos transaccionales", ro: "E-mailuri tranzacționale"}, sequence: 1, smtp_host: localhost, smtp_port: 25, smtp_encryption: none, smtp_authentication: cli, from_filter: example.com, active: false}}
+  - write: {key: smtp2, values: {from_filter: mailing.example.net}}
+  - shot: {id: general-email-outbound-split-servers, open: *servers, context: {active_test: false}, domain: [[id, in, {raw: ["@smtp0", "@smtp2"]}]], crop: list}
   - record: {key: mailjet, model: ir.mail_server, values: {name: Mailjet, sequence: 5, smtp_host: in-v3.mailjet.com, smtp_port: 587, smtp_encryption: starttls, smtp_authentication: login, smtp_user: 0000000000000000example, from_filter: example.com, active: false}}
   - shot: {id: general-email-mailjet-odoo-server, record: mailjet, open: *servers, mark: "%smtp_host, %smtp_port, %smtp_encryption"}
   - shot: {id: general-email-outbound-cli-server, open: *servers, do: [{click: .o_list_button_add}, {click: "%smtp_authentication input[data-value=cli]"}], mark: "%smtp_authentication", crop: form}

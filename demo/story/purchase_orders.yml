@@ -194,6 +194,8 @@ steps:
   # --- Orders over EDI -----------------------------------------------------------------------------
   - shot: {id: purchase-edi-po-database-view, record: h5, mark: "%partner_id"}
   - shot: {id: purchase-edi-po-portal-view, record: h5, portal: true, mark: "#portal_connect_software_modal_btn, a[data-bs-target*=connect]", crop: "#wrapwrap"}
+  - record: {key: edi_so, model: sale.order, values: {partner_id: "@office_customer", client_order_ref: P00017, order_line: [{product_id: "@desk", product_uom_qty: 14}, {product_id: "@shelf", product_uom_qty: 9}]}}
+  - shot: {id: purchase-edi-so, record: edi_so, open: sale.action_quotations_with_onboarding, app: sale.sale_menu_root, mark: "%order_line"}
   - shot:
       id: purchase-edi-pop-up
       record: h5

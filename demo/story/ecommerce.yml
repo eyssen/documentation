@@ -131,6 +131,13 @@ steps:
   - shot: {id: ecommerce-checkout-order-again-button, path: "/my/orders/@so1", guest: &me private@customer.example, mark: .o_wsale_reorder_button}
   - shot: {id: ecommerce-customer-accounts-account-log, path: /, guest: *me, do: [{click: "last: header .o_no_autohide_item .dropdown-toggle, header .dropdown-toggle:has(.fa-user)"}], mark: "header .dropdown-menu.show", crop: ["header"], pad: 0}
   - shot: {id: ecommerce-order-handling-portal-request-rma, path: "/my/orders/@so1/request-rma", guest: *me, mark: "th:nth-child(4), td:nth-child(4)", crop: ["#wrap"]}
+  - find: {key: so1d, model: sale.order.line, domain: [[order_id, "=", "@so1"], [product_id, "=", "@lamp"]]}
+  - find: {key: so1c, model: sale.order.line, domain: [[order_id, "=", "@so1"], [product_id, "=", "@chair"]]}
+  - record: {key: rma1, sudo: true, model: customer.rma.order, at: -9, values: {partner_id: "@private", partner_shipping_id: "@private", line_ids: [{sale_order_line_id: "@so1d", qty: 1}]}}
+  - write: {key: rma1, sudo: true, values: {state: done, name: RMA/2026/00001}}
+  - record: {key: rma2, sudo: true, model: customer.rma.order, at: -1, values: {partner_id: "@private", partner_shipping_id: "@private", line_ids: [{sale_order_line_id: "@so1c", qty: 1}]}}
+  - write: {key: rma2, sudo: true, values: {name: RMA/2026/00002}}
+  - shot: {id: ecommerce-order-handling-portal-rma-list, path: /my/rma, guest: *me, mark: "th:nth-child(3), td:nth-child(3)"}
   - shot: {id: ecommerce-order-handling-handling-salesteam, open: *conf, mark: "%salesteam_id, %salesperson_id", crop: [".o_setting_box:has(%salesteam_id)"], pad: 14}
   - record: {key: webjournal, model: account.journal, values: {name: {en: "Webshop sales", hu: "Webáruházi értékesítés", es: "Ventas de la tienda web", ro: "Vânzări magazin online"}, code: WEB, type: sale}}
   - settings: {sale_journal_id: "@webjournal"}

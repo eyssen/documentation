@@ -1160,6 +1160,13 @@ class Story:
         if self.only and s['id'] not in self.only:
             return
         self.at(s.get('at', 0))
+        if 'group_message' in s:  # a message of a mailing list, with the links that every member gets below it
+            message = self.env['mail.group.message'].browse(self.ids[s['group_message']])
+            site = 'https://www.eyssen.example/groups'
+            footer = self.env['ir.qweb'].with_context(lang=self.conf['code'])._render('mail_group.mail_group_footer', {
+                'mailto': 'community@eyssen.example', 'group_url': f"{site}/{self.env['ir.http']._slug(message.mail_group_id)}",
+                'unsub_label': f'{site}?unsubscribe', 'unsub_url': f'{site}?unsubscribe'}, minimal_qcontext=True)
+            return self.show_letter(s, f'<h3>{message.subject}</h3>{message.body}{footer}')
         template = self.env.ref(s['template']).with_user(self.user).with_context(**s.get('context', {}))
         if template._name == 'ir.ui.view':
             body = self.env['mail.render.mixin'].with_context(lang=self.conf['code'])._render_template(
@@ -1176,6 +1183,10 @@ class Story:
                 {**record._notify_by_email_prepare_rendering_context(self.env['mail.message'].new({
                     'body': body, 'model': record._name, 'res_id': record.id}), {'lang': self.conf['code']}),
                  'email_notification_force_header': True})
+        self.show_letter(s, body)
+
+    def show_letter(self, s, body):
+        """Picture of the text of an e-mail, opened from a file."""
         self.start_browser()
         target = Path(self.tmp) / 'letter.html'
         body = str(body).replace('https://erp.eyssen.example', f'http://127.0.0.1:{self.port}')

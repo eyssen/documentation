@@ -13,6 +13,13 @@ steps:
   - shot: {id: finance-fl-australia-dgst-po-tax, record: po_au, open: purchase.purchase_rfq, app: purchase.menu_purchase_root, mark: "%order_line th[data-name=taxes_id], %order_line td[name=taxes_id]"}
   - record: {key: ve_au, model: res.partner, values: {name: "Harbour Timber Ltd", is_company: true, country_id: "@xml:base.au"}}
   - move: {key: bill_au, partner: ve_au, type: in_invoice, at: -6, raw: true, lines: [["Oak boards", 1, 1500]], values: {ref: "HT-1187"}, post: true, pay: true}
+  - record: {key: j_dgst, model: account.journal, values: {name: Deferred GST, code: DGST, type: general, company_id: "@company"}}
+  - find: {key: acc_dgst, model: account.account, domain: [[code, "=", "21340"]]}
+  - find: {key: t_dgst, model: account.tax, domain: [[company_id, "=", "@company"], [name, "=", "100% DGST"]], archived: true}
+  - write: {key: t_dgst, values: {active: true}}
+  - shot: {id: finance-fl-australia-dgst-balance-credit, path: "/odoo/action-account.action_move_journal_line/new", do: [{fill: ["%journal_id input", Deferred GST]}, {click: "first: .o-autocomplete--dropdown-item"}, {click: "%line_ids .o_field_x2many_list_row_add a"}, {fill: ["%line_ids tr.o_selected_row [name=account_id] input", "21340"]}, {click: "first: .o-autocomplete--dropdown-item"}, {fill: ["%line_ids tr.o_selected_row [name=credit] input", "2000"]}], mark: "%line_ids tr.o_selected_row"}
+  - record: {key: m_dgst, model: account.move, values: {move_type: entry, journal_id: "@j_dgst", date: {day: 0}, line_ids: [{account_id: "@acc_dgst", name: Deferred GST, credit: 2000, tax_ids: ["@t_dgst"]}]}}
+  - shot: {id: finance-fl-australia-dgst-tax-grids, record: m_dgst, open: account.action_move_journal_line, mark: "%line_ids th[data-name=tax_tag_ids], %line_ids td[name=tax_tag_ids]"}
   - find: {key: pay_au, model: account.payment, domain: [[partner_id, "=", "@ve_au"]], order: "id desc"}
   - paper: {id: finance-fl-australia-remittance, report: account.action_report_payment_receipt, record: pay_au, pages: [1]}
   - record: {key: pau, model: res.partner, values: {name: "Aussie Customer Pty Ltd", is_company: true, country_id: "@xml:base.au", vat: "51 824 753 556", city: Melbourne, zip: "3000"}}

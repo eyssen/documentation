@@ -23,6 +23,7 @@ steps:
 
   # --- Settings --------------------------------------------------------------------------------------
   - shot: &conf {id: picking-methods-batch-transfer-checkbox, open: stock.action_stock_config_settings, mark: &sbatch "#process_transfers > .o_setting_left_pane, #process_transfers > .o_setting_right_pane"}
+  - shot: {<<: *conf, id: inventory-package-enable-batch, mark: *sbatch}
   - shot: {<<: *conf, id: picking-methods-wave-transfers-setting}
   - shot: {<<: *conf, id: picking-methods-cluster-configs, mark: "#product_packs_tracking > .o_setting_left_pane, #product_packs_tracking > .o_setting_right_pane, #process_transfers > .o_setting_left_pane, #process_transfers > .o_setting_right_pane"}
   - shot: {<<: *conf, id: picking-methods-batch-locations-routes-checkbox, mark: &places "#track_product_location > .o_setting_left_pane, #track_product_location > .o_setting_right_pane, #use_own_routes > .o_setting_left_pane, #use_own_routes > .o_setting_right_pane"}

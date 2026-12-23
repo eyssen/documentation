@@ -55,6 +55,7 @@ steps:
   - shot: {id: email-marketing-email-marketing-settings, open: &config mass_mailing.action_mass_mailing_configuration, mark: ".o_setting_box:has(%group_mass_mailing_campaign)"}
   - shot: {id: email-marketing-email-marketing-blank-email-detail-form, path: /odoo/action-mass_mailing.mailing_mailing_action_mail/new, mark: "%subject, %mailing_model_id"}
   - shot: {id: email-marketing-email-marketing-mail-body-templates, path: /odoo/action-mass_mailing.mailing_mailing_action_mail/new, do: [{wait: "%body_arch iframe, %body_arch"}], mark: "%body_arch", crop: .o_action_manager}
+  - shot: {id: email-marketing-email-marketing-template-blank-slash, record: draft, open: *mails, do: [{wait: "%body_arch iframe"}, {pause: 1500}, {inside: ["%body_arch iframe", "p:has(a)"]}, {key: End}, {key: Enter}, {key: "/"}, {wait: ".oe-powerbox-wrapper"}], mark: ".oe-powerbox-wrapper", crop: .o_action_manager}
   - shot: {id: email-marketing-email-marketing-recipients-dropdown, record: draft, open: *mails, do: [{click: "%mailing_model_id input"}, {wait: .o-autocomplete--dropdown-menu}], mark: .o-autocomplete--dropdown-menu, crop: .o_action_manager}
   - shot: {id: email-marketing-email-marketing-settings-without-features, record: draft, open: *mails, tab: settings, mark: ".tab-pane.active", crop: form}
   - shot: {id: email-marketing-email-marketing-template-building-blocks, record: draft, open: *mails, do: [{wait: "%body_arch iframe"}], mark: "%body_arch iframe", crop: .o_action_manager}

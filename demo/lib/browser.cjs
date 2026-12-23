@@ -68,8 +68,10 @@ const boxes = (selectors) => page.evaluate((list) => list.map((name) => {
     // "first: .x" and "last: .x" take only one visible match instead of the union of all.
     const [, one, list_] = sel.match(/^(?:(first|last): )?(.*)$/s);
     const parts = (e) => e.matches(".o_field_widget") ? [e, ...e.querySelectorAll(".o_list_renderer")] : [e]; // the head of a list sticks out of its field
-    const [, css, text] = list_.match(/^(.*):has-text\('(.*)'\)$/s) || [, list_]; // text only at the very end
-    let found = [...(frame ? frame.contentDocument : document).querySelectorAll(css)].filter((e) => !text || e.textContent.includes(text)).flatMap(parts).map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height);
+    // "tr:has-text('Desk') button, .x": the texts are looked at one by one, the browser itself knows only the rest
+    const find = (css) => css.split(/:has-text\('(.*?)'\)/s).reduce((roots, part, i, all) => i % 2 ? roots.filter((e) => e.textContent.includes(part))
+        : i && !part.trim() ? roots : roots.flatMap((e) => [...e.querySelectorAll(i ? ":scope" + part : part)]), [frame ? frame.contentDocument : document]);
+    let found = (list_.includes(":has-text(") ? list_.split(/,\s*(?![^(]*\))/) : [list_]).flatMap(find).flatMap(parts).map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height);
     if (one) found = one === "first" ? found.slice(0, 1) : found.slice(-1);
     if (!found.length) throw new Error("nothing visible for " + name);
     if (frame) found = found.map((r) => ({ left: r.left + edge.left, top: Math.max(r.top, 0) + edge.top, right: Math.min(r.right + edge.left, edge.right), bottom: Math.min(r.bottom + edge.top, edge.bottom) }));

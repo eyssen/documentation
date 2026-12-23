@@ -40,6 +40,7 @@ import openpyxl  # noqa: E402
 import yaml  # noqa: E402
 import odoo  # noqa: E402
 from odoo import SUPERUSER_ID, Command, api, fields  # noqa: E402
+from odoo.tools import SQL  # noqa: E402
 import clock  # noqa: E402
 import drawings  # noqa: E402
 import mark  # noqa: E402
@@ -169,7 +170,9 @@ class Story:
         self.world = yaml.safe_load((HERE / 'world.yml').read_text('utf8'))
         self.story = yaml.safe_load((HERE / 'story' / f'{name}.yml').read_text('utf8'))
         self.lang, self.only, self.check, self.port = lang, only, check, port
-        self.conf = self.world['langs'][lang]
+        # `country: hu` is a page about one country: its company and partners in every language, only the screen is translated.
+        self.place = self.story.get('country', lang)
+        self.conf = {**self.world['langs'][self.place], 'code': self.world['langs'][lang]['code']}
         self.db = f'docdemo_{name}_{lang}'
         self.today = datetime.datetime.fromisoformat(self.world['story_date']).replace(hour=self.conf['hour'])
         self.today += datetime.timedelta(hours=self.story.get('later', 0))  # the pictures are taken at 10 in the morning, or later
@@ -214,6 +217,8 @@ class Story:
             return plain(val['raw'])
         if isinstance(val, dict) and set(val) == {'replace'}:  # lines instead of the ones that are there
             return [Command.clear(), *self.value(val['replace'])]
+        if isinstance(val, dict) and set(val) == {'ref'}:  # fields that name a record of any model
+            return f"{self.models[val['ref']]},{self.ids[val['ref']]}"
         if isinstance(val, dict) and set(val) == {'split'}:  # shares on several analytic accounts
             return {str(self.ids[key]): share for key, share in val['split']}
         if isinstance(val, dict) and set(val) == {'image'}:
@@ -223,8 +228,14 @@ class Story:
         if isinstance(val, dict) and set(val) == {'label'}:  # what a field is called in this language
             model, name = val['label']
             return self.env[model].with_context(lang=self.conf['code']).fields_get([name])[name]['string']
+        if val == {'own_address': True}:  # where this test server answers
+            return f'http://127.0.0.1:{self.port}'
         if isinstance(val, dict) and set(val) == {'xlsx'}:
             return self.sheet_file(val['xlsx'])
+        if isinstance(val, dict) and set(val) == {'csv', 'name'}:
+            target = os.path.join(self.tmp, val['name'])
+            Path(target).write_text(''.join(';'.join(str(self.value(cell)) for cell in row) + '\n' for row in val['csv']))
+            return target
         if isinstance(val, dict) and set(val) == {'search'}:
             model, domain = val['search']
             return self.env[model].search([tuple(self.value(v) for v in term) if isinstance(term, list) else term
@@ -261,13 +272,13 @@ class Story:
 
     # -- the world -----------------------------------------------------------------------------------
     def build_world(self):
-        env, conf, lang, world = self.env, self.conf, self.lang, self.world
+        env, conf, lang, place, world = self.env, self.conf, self.lang, self.place, self.world
         self.at(-60)
         country = env.ref('base.' + conf['country'])
         currency = env['res.currency'].with_context(active_test=False).search([('name', '=', conf['currency'])])
         currency.active = True
         company = env.ref('base.main_company')
-        vals = dict(world['company'][lang])
+        vals = dict(world['company'][place])
         state = vals.pop('state', None)
         company.write({**vals, 'country_id': country.id, 'state_id': env.ref(state).id if state else False,
                        'currency_id': currency.id, 'email': world['company_email'], 'phone': False,
@@ -277,13 +288,13 @@ class Story:
         env['account.chart.template'].try_loading(conf['chart'], company, install_demo=False)
         # The cash journal has a currency of its own, so without one the bank would not be proposed for payments.
         env['account.journal'].search([('type', '=', 'bank')]).write({'currency_id': currency.id})
-        if tax := dict(world['sales_tax'].get(lang, {})):
+        if tax := dict(world['sales_tax'].get(place, {})):
             group = tax.pop('group')
             company.account_sale_tax_id.write({**tax, 'invoice_label': tax['name']})
             company.account_sale_tax_id.tax_group_id.name = group
         env['product.pricelist'].with_context(active_test=False).search([]).write({'currency_id': currency.id})
         user = env.ref('base.user_admin')
-        user.write({'name': world['user'][lang], 'lang': conf['code'], 'tz': conf['tz'], 'password': PASSWORD,
+        user.write({'name': world['user'][place], 'lang': conf['code'], 'tz': conf['tz'], 'password': PASSWORD,
                     'email': 'sales@eyssen.example', 'signature': False, 'eyssen_color_scheme': 'light'})
         category = env['product.category'].search([], limit=1).with_company(company)
         for key, record in {  # what the chart of accounts brings along
@@ -328,12 +339,12 @@ class Story:
 
         def partner(key, spec, parent=None):
             record = env['res.partner'].create({
-                'name': spec['name'][lang], 'is_company': spec.get('company', False), 'lang': conf['code'],
+                'name': spec['name'][place], 'is_company': spec.get('company', False), 'lang': conf['code'],
                 'parent_id': parent.id if parent else False, 'type': spec.get('type', 'contact'),
                 'country_id': country.id, 'state_id': env.ref(conf['state']).id if 'state' in conf else False,
                 'email': spec.get('email', False),
                 'is_customer': not spec.get('supplier', False), 'is_supplier': spec.get('supplier', False),
-                **{f: spec[f][lang] for f in ('street', 'city', 'zip') if f in spec}})
+                **{f: spec[f][place] for f in ('street', 'city', 'zip') if f in spec}})
             self.keep(key, record)
             for child_key, child in spec.get('children', {}).items():
                 partner(child_key, child, record)
@@ -484,7 +495,7 @@ class Story:
             return [plain(v) for v in value] if isinstance(value, list) else self.value(value)
         context = {k: plain(v) for k, v in s.get('context', {}).items()}
         vals = {k: self.value(v) for k, v in s['values'].items()}
-        if s['model'] == 'res.users':
+        if s['model'] in ('res.users', 'res.partner'):
             vals.setdefault('lang', self.conf['code'])
         model = self.env[s['model']].sudo() if s.get('sudo') else self.env[s['model']].with_user(self.user)
         record = model.with_context(**context).create(vals)
@@ -493,9 +504,11 @@ class Story:
             getattr(record, method)()
 
     def step_created(self, s):
-        """The day on which a record was made, for reports by creation date."""
+        """The day on which a record was made, for reports by creation date, and with `by` the user who made it."""
         record = self.env[self.models[s['key']]].browse(self.ids[s['key']])
-        self.env.cr.execute(f'UPDATE {record._table} SET create_date = %s WHERE id = %s', (self.at(s['at']), record.id))
+        if 'by' in s:
+            self.env.cr.execute(SQL('UPDATE %s SET create_uid = %s WHERE id = %s', SQL.identifier(record._table), self.ids[s['by']], record.id))
+        self.env.cr.execute(SQL('UPDATE %s SET create_date = %s WHERE id = %s', SQL.identifier(record._table), self.at(s['at']), record.id))
         self.env.invalidate_all()
 
     def step_values_for(self, s):

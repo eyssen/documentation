@@ -1,0 +1,68 @@
+# Maintenance of equipment: teams, categories, equipment, requests, calendar.
+base: maintenance
+app: maintenance.menu_maintenance_title
+modules: [contacts, hr, maintenance, hr_maintenance]
+
+steps:
+  - find: {key: me_user, model: res.users, domain: [[id, "=", "@me.user_id"]]}
+  - write: {key: me_user, values: {tz: {en: America/Chicago, hu: Europe/Budapest, es: Europe/Madrid, ro: Europe/Bucharest}}}
+  - record: {key: u1, model: res.users, values: {login: laura, name: {en: Laura Bennett, hu: Szabó Eszter, es: Marta Serrano Gil, ro: Ioana Stan}}}
+  - record: {key: u2, model: res.users, values: {login: michael, name: {en: Michael Torres, hu: Kiss Péter, es: Diego Molina Vega, ro: Radu Marin}}}
+  - record: {key: u3, model: res.users, values: {login: grace, name: {en: Grace Miller, hu: Varga Júlia, es: Elena Castro León, ro: Elena Munteanu}}}
+  - record: {key: e1, model: hr.employee, values: {name: {en: Laura Bennett, hu: Szabó Eszter, es: Marta Serrano Gil, ro: Ioana Stan}, user_id: "@u1"}}
+  - record: {key: maker, model: res.partner, values: {is_company: true, name: {en: Harbor Machine Tools, hu: Révkapu Szerszámgépek, es: Máquinas Puerto, ro: Mașini-unelte Portul}}}
+
+  # --- Teams -----------------------------------------------------------------------------------------
+  - find: {key: team, model: maintenance.team, domain: [], order: id}
+  - write: {key: team, values: {name: {en: Internal Maintenance, hu: Belső karbantartás, es: Mantenimiento interno, ro: Întreținere internă}, member_ids: ["@me_user", "@u1", "@u2"], color: 4}}
+  - record: {key: team2, model: maintenance.team, values: {name: {en: Subcontracted Maintenance, hu: Alvállalkozói karbantartás, es: Mantenimiento subcontratado, ro: Întreținere externalizată}, member_ids: ["@u3"], color: 2}}
+  - shot: {id: maintenance-setup-teams-list, open: &teams maintenance.maintenance_team_action_settings}
+  - shot: {id: maintenance-setup-search-team-members, open: *teams, do: [{click: .o_list_button_add}, {click: "tr.o_selected_row %member_ids input"}, {click: .o_m2o_dropdown_option_search_more}, {wait: .modal-content}], crop: modal}
+
+  # --- Categories and equipment ----------------------------------------------------------------------
+  - record: {key: k1, model: maintenance.equipment.category, values: {name: {en: Vans, hu: Furgonok, es: Furgonetas, ro: Furgonete}, technician_user_id: "@me_user", alias_name: vans}}
+  - record: {key: k2, model: maintenance.equipment.category, values: {name: {en: Woodworking machines, hu: Famegmunkáló gépek, es: Máquinas para madera, ro: Mașini de prelucrat lemnul}, technician_user_id: "@u2"}}
+  - record: {key: q1, model: maintenance.equipment, values: {name: {en: Delivery van, hu: Szállító furgon, es: Furgoneta de reparto, ro: Furgonetă de livrare}, category_id: "@k1", equipment_assign_to: employee, employee_id: "@e1", maintenance_team_id: "@team", technician_user_id: "@me_user", location: {en: Warehouse yard, hu: Raktárudvar, es: Patio del almacén, ro: Curtea depozitului}, partner_id: "@maker", partner_ref: HMT-2210, model: T-350, serial_no: "VAN-000417", effective_date: "2024-05-06", cost: {round: 32000}, warranty_date: "2027-05-06", expected_mtbf: 180}}
+  - record: {key: q2, model: maintenance.equipment, values: {name: {en: Panel saw, hu: Lapszabász gép, es: Sierra de paneles, ro: Ferăstrău pentru panouri}, category_id: "@k2", equipment_assign_to: other, maintenance_team_id: "@team", technician_user_id: "@u2", location: {en: Workshop, hu: Műhely, es: Taller, ro: Atelier}, partner_id: "@maker", model: PS-3200, serial_no: "SAW-020931", effective_date: "2023-02-14", cost: {round: 14500}, warranty_date: "2026-02-14", expected_mtbf: 120}}
+  - record: {key: q3, model: maintenance.equipment, values: {name: {en: Edge banding machine, hu: Élzáró gép, es: Canteadora, ro: Mașină de aplicat cant}, category_id: "@k2", equipment_assign_to: other, maintenance_team_id: "@team2", technician_user_id: "@u3", serial_no: "EDG-008815", effective_date: "2023-09-04"}}
+  - find: {key: s_new, model: maintenance.stage, domain: [[id, "=", "@xml:maintenance.stage_0"]]}
+  - find: {key: s_run, model: maintenance.stage, domain: [[id, "=", "@xml:maintenance.stage_1"]]}
+  - find: {key: s_done, model: maintenance.stage, domain: [[id, "=", "@xml:maintenance.stage_3"]]}
+  - record: {key: h1, at: -160, model: maintenance.request, values: {name: {en: Blade motor stops, hu: Leáll a fűrészmotor, es: Se para el motor de la hoja, ro: Motorul lamei se oprește}, equipment_id: "@q2", maintenance_team_id: "@team", user_id: "@u2", request_date: "2025-10-01", maintenance_type: corrective, duration: 4}}
+  - write: {key: h1, at: -158, values: {stage_id: "@s_done"}}
+  - record: {key: h2, at: -60, model: maintenance.request, values: {name: {en: Guide rail is loose, hu: Meglazult a vezetősín, es: Carril guía suelto, ro: Șina de ghidare este slăbită}, equipment_id: "@q2", maintenance_team_id: "@team", user_id: "@u2", request_date: "2026-01-09", maintenance_type: corrective, duration: 2}}
+  - write: {key: h2, at: -57, values: {stage_id: "@s_done"}}
+  - record: {key: r1, model: maintenance.request, values: {name: {en: Brake inspection, hu: Fékellenőrzés, es: Revisión de frenos, ro: Verificarea frânelor}, equipment_id: "@q1", maintenance_team_id: "@team", user_id: "@me_user", maintenance_type: preventive, schedule_date: {day: 1, hour: "9:00"}, duration: 2, priority: "2", stage_id: "@s_new", instruction_type: text, instruction_text: {en: "Check the thickness of the brake pads and the level of the brake fluid.", hu: "Ellenőrizd a fékbetétek vastagságát és a fékfolyadék szintjét.", es: "Compruebe el grosor de las pastillas y el nivel del líquido de frenos.", ro: "Verificați grosimea plăcuțelor și nivelul lichidului de frână."}}}
+  - record: {key: r2, model: maintenance.request, values: {name: {en: Replace saw blade, hu: Fűrészlap cseréje, es: Cambiar la hoja de sierra, ro: Înlocuirea lamei}, equipment_id: "@q2", maintenance_team_id: "@team", user_id: "@u2", maintenance_type: preventive, schedule_date: {day: 2, hour: "13:00"}, duration: 1.5, stage_id: "@s_run"}}
+  - record: {key: r3, model: maintenance.request, values: {name: {en: Glue unit does not heat, hu: Nem melegszik a ragasztóegység, es: La unidad de cola no calienta, ro: Unitatea de lipire nu se încălzește}, equipment_id: "@q3", maintenance_team_id: "@team2", user_id: "@u3", maintenance_type: corrective, schedule_date: {day: 0, hour: "14:00"}, duration: 3, priority: "3", stage_id: "@s_run"}}
+  - record: {key: r4, model: maintenance.request, values: {name: {en: Oil change, hu: Olajcsere, es: Cambio de aceite, ro: Schimb de ulei}, equipment_id: "@q1", maintenance_team_id: "@team", user_id: "@me_user", maintenance_type: preventive, stage_id: "@s_new"}}
+
+  - shot: {id: maintenance-setup-dashboard, open: maintenance.maintenance_dashboard_action, view: kanban}
+  - shot: {id: maintenance-setup-category-form, record: k1, open: &cats maintenance.hr_equipment_category_action, crop: form}
+  - shot: {id: maintenance-setup-smart-buttons, record: k1, open: *cats, mark: .o-form-buttonbox, crop: form}
+  - shot: {id: maintenance-add-equipment-form, record: q1, open: &tools maintenance.hr_equipment_action, mark: "%equipment_assign_to, %employee_id"}
+  - shot: {id: maintenance-add-equipment-product-info, record: q1, open: *tools, tab: product_information, crop: form}
+  - shot: {id: maintenance-add-equipment-metrics, record: q1, open: *tools, tab: maintenance, mark: "%expected_mtbf", crop: form}
+  - shot: {id: maintenance-setup-new-equipment-left-side, record: q1, open: *tools, crop: "first: .o_form_sheet .o_inner_group"}
+  - shot: {id: maintenance-setup-new-equipment-right-side, record: q1, open: *tools, crop: ".o_form_sheet > .o_group > .o_inner_group:nth-child(2)"}
+  - shot: {id: maintenance-setup-product-information, record: q2, open: *tools, tab: product_information, crop: form}
+  - shot: {id: maintenance-setup-metrics, record: q2, open: *tools, tab: maintenance, mark: "%mtbf, %estimated_next_failure, %mttr", crop: form}
+  - shot: {id: maintenance-requests-request-form, record: r1, open: &requests maintenance.hr_equipment_request_action}
+
+  # --- Calendar --------------------------------------------------------------------------------------
+  - shot: {id: maintenance-calendar-view-type-icons, open: &cal maintenance.hr_equipment_request_action_cal, view: calendar, mark: .o_cp_switch_buttons}
+  - shot: {id: maintenance-calendar-new-event-popup, open: *cal, view: calendar, do: &slot [{click: ".fc-timegrid-slot-lane[data-time='11:00:00']"}, {wait: .modal-content}], crop: modal}
+  - shot: {id: maintenance-calendar-new-request-form, open: *cal, view: calendar, do: [*slot, {click: "first: .modal .btn-secondary"}], crop: ".o_form_sheet, .modal-content"}
+  - shot: {id: maintenance-calendar-filled-out-form, record: r1, open: *requests, crop: form}
+  - shot: {id: maintenance-calendar-instructions-tab, record: r1, open: *requests, do: [{click: "last: .o_notebook .nav-link"}], crop: form}
+  - shot: {id: maintenance-calendar-favorites-popover, open: *cal, view: calendar, do: [{click: .o_searchview_dropdown_toggler}], crop: .o_search_bar_menu}
+  - shot: {id: maintenance-calendar-period-dropdown, open: *cal, view: calendar, do: [{click: ".o_view_scale_selector button, .scale_button_selection"}], crop: .o-dropdown--menu}
+  - shot: {id: maintenance-setup-popover-technician, open: *cal, view: calendar, do: [{click: ".fc-event[data-event-id='@r1']"}, {wait: .o_cw_popover}], mark: ".o_cw_popover %user_id", crop: .o_cw_popover}
+  - shot: {id: maintenance-calendar-kanban-column, open: *cal, view: kanban, do: &gear [{hover: ".o_kanban_group:nth-child(2) .o_kanban_header"}, {click: ".o_kanban_group:nth-child(2) .o_kanban_config button"}], mark: .o-dropdown--menu, crop: .o_action_manager}
+  - shot: {id: maintenance-calendar-edit-stage-popup, open: *cal, view: kanban, do: [*gear, {click: ".o-dropdown--menu .o_column_edit"}, {wait: .modal-content}], crop: modal}
+  - shot: {id: maintenance-calendar-measures-menu, open: *cal, view: pivot, do: [{click: "first: .o_pivot_view button:has(.fa-caret-down)"}], crop: .o-dropdown--menu}
+  - shot: {id: maintenance-calendar-graph-view-icons, open: *cal, view: graph, mark: ".o_graph_view .o_graph_button, .o_graph_view .btn-group", crop: .o_action_manager}
+  - record: {key: act, model: mail.activity, values: {res_model_id: "@xml:maintenance.model_maintenance_request", res_id: "@r2", activity_type_id: "@xml:mail.mail_activity_data_todo", summary: {en: Order the new blade, hu: Új fűrészlap rendelése, es: Pedir la hoja nueva, ro: Comandați lama nouă}, date_deadline: {day: 1}, user_id: "@u2"}}
+  - shot: {id: maintenance-calendar-activity-view-type, open: *cal, view: activity, crop: .o_action_manager}
+  - shot: {id: maintenance-calendar-schedule-activity-popover, open: *cal, view: activity, do: [{click: ".o_record_selector"}, {wait: .modal-content}, {click: "first: .modal tr.o_data_row"}, {wait: ".modal %activity_type_id"}], crop: "last: .modal-content"}
+  - shot: {id: maintenance-calendar-odoo-activity-popup, open: *cal, view: activity, do: [{hover: "first: .o_activity_empty_cell"}, {click: "first: .o_activity_empty_cell"}, {wait: .modal-content}], crop: "last: .modal-content"}

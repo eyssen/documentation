@@ -19,7 +19,7 @@ if [[ $1 == base ]]; then
     typeset -A l10n=(en l10n_us,l10n_us_account hu l10n_hu es l10n_es ro l10n_ro)
     typeset -A code=(en en_US hu en_US,hu_HU es en_US,es_ES ro en_US,ro_RO)
     db=docdemo_base_${base}_$3
-    dropdb --if-exists $db; rm -rf $DEMO_DATA/filestore/$db; createdb $db
+    dropdb --if-exists --force $db; rm -rf $DEMO_DATA/filestore/$db; createdb $db
     exec nice -n 15 $py $OWL_SOURCE/odoo-bin -d $db -D $DEMO_DATA --db_host=$PGHOST --db_port=$PGPORT -r $PGUSER \
         --without-demo=all --load-language=$code[$3] -i $mods,$l10n[$3] \
         --no-http --max-cron-threads=0 --stop-after-init --log-level=error

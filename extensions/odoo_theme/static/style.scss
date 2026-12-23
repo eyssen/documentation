@@ -1621,6 +1621,8 @@ span.viewcode-link {
     }
 
     .card {
+        hyphens: auto; // long words of the translations do not fit a narrow card
+        hyphenate-limit-chars: 12 4 4;
         transition: all 200ms;
     }
 

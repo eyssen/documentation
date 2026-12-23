@@ -1,0 +1,195 @@
+# Accounting > Customer invoices and Vendor bills: payment terms, discounts, credit notes, numbers, assets.
+base: accounting
+app: account.menu_finance
+modules: [contacts, sale_management, purchase, eyssen_accountant, account_dynamic_reports, account_partner_balance,
+          account_payment_followup, account_payment_warning, account_comment_template,
+          account_tax_unece, account_xlsx_reports, currency_rate_live, base_vat, l10n_eu_oss, payment_custom, payment_demo]
+
+steps:
+  - settings: {group_cash_rounding: true, use_invoice_terms: false}
+
+  # --- Payment terms -------------------------------------------------------------------------------
+  - record:
+      key: advance
+      model: account.payment.term
+      values:
+        name: {en: 30% Advance End of Following Month, hu: "30% előleg, a többi a következő hónap végén", es: "30% por adelantado, el resto a fin del mes siguiente", ro: "30% avans, restul la sfârșitul lunii următoare"}
+        note: {en: "Payment terms: 30% Advance End of Following Month", hu: "Fizetési feltétel: 30% előleg, a többi a következő hónap végén", es: "Condiciones de pago: 30% por adelantado, el resto a fin del mes siguiente", ro: "Condiții de plată: 30% avans, restul la sfârșitul lunii următoare"}
+        display_on_invoice: true
+        example_amount: 1000
+        line_ids: [{value: percent, value_amount: 30, nb_days: 0, delay_type: days_after}, {value: percent, value_amount: 70, nb_days: 0, delay_type: days_after_end_of_next_month}]
+  - shot: {id: accounting-payment-terms-configuration, record: advance, mark: "%line_ids"}
+  - move: {key: pt1, partner: office_customer, at: -17, lines: [[desk, 1, 1000]], values: {invoice_payment_term_id: "@advance"}}
+  - find: {key: pt1l, model: account.move.line, domain: [[move_id, "=", "@pt1"], [display_type, "=", product]]}
+  - write: {key: pt1l, values: {tax_ids: []}}
+  - write: {key: pt1, values: {}, then: [action_post]}
+  - shot: {id: accounting-payment-terms-journal-entry, record: pt1, tab: aml_tab, do: [{click: "%line_ids .o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=date_maturity])"}, {key: Escape}], mark: "%line_ids tr.o_data_row:nth-child(2), %line_ids tr.o_data_row:nth-child(3)", crop: tab}
+
+  # --- Cash discount -------------------------------------------------------------------------------
+  - record:
+      key: early
+      model: account.payment.term
+      values:
+        name: 2/7 Net 30
+        note: {en: "Payment terms: 30 days, 2% early payment discount under 7 days", hu: "Fizetési feltétel: 30 nap, 7 napon belüli fizetésnél 2% kedvezmény", es: "Condiciones de pago: 30 días, 2% de descuento por pronto pago en 7 días", ro: "Condiții de plată: 30 de zile, 2% reducere la plata în 7 zile"}
+        display_on_invoice: true
+        early_discount: true
+        discount_percentage: 2
+        discount_days: 7
+        early_pay_discount_computation: mixed
+        line_ids: [{value: percent, value_amount: 100, nb_days: 30, delay_type: days_after}]
+  - shot: {id: accounting-cash-discounts-payment-terms, record: early, mark: "%early_discount, %discount_percentage, %discount_days, %early_pay_discount_computation"}
+  - move: {key: cd1, partner: restaurant, lines: [[lamp, 1, 100]], values: {invoice_payment_term_id: "@early"}, post: true}
+  - shot:
+      id: accounting-cash-discounts-invoice-journal-items
+      record: cd1
+      tab: aml_tab
+      do:
+        - click: "%line_ids .o_optional_columns_dropdown button"
+        - click: ".o-dropdown--menu .o-dropdown-item:has(input[name=discount_date])"
+        - click: ".o-dropdown--menu .o-dropdown-item:has(input[name=discount_amount_currency])"
+        - key: Escape
+      mark: "%line_ids th[data-name=discount_date], %line_ids th[data-name=discount_amount_currency], %line_ids td[name=discount_date], %line_ids td[name=discount_amount_currency]"
+      crop: tab
+  - paper: {id: accounting-cash-discounts-invoice-report, report: account.account_invoices, record: cd1, pages: [1]}
+  - shot: {id: accounting-cash-rounding-setting, open: &config account.action_account_config, setting: smallest_coinage_currency}
+
+  # --- Credit note ---------------------------------------------------------------------------------
+  - move: {key: cn1, partner: library, at: -6, lines: [[shelf, 1, 1000]], post: true}
+  - shot: {id: accounting-credit-notes-invoice-entry, record: cn1, tab: aml_tab, mark: "%line_ids th[data-name=debit], %line_ids th[data-name=credit], %line_ids td[name=debit], %line_ids td[name=credit]"}
+  - move: {key: cn2, type: out_refund, partner: library, at: -4, lines: [[shelf, 1, 1000]], values: {reversed_entry_id: "@cn1"}, post: true}
+  - shot: {id: accounting-credit-notes-credit-note-entry, record: cn2, open: account.action_move_out_refund_type, tab: aml_tab, mark: "%line_ids th[data-name=debit], %line_ids th[data-name=credit], %line_ids td[name=debit], %line_ids td[name=credit]", crop: tab}
+
+  # --- Deferred revenue ----------------------------------------------------------------------------
+  - record: {key: deferred, model: account.account, values: {code: {en: "252950", hu: "481950", es: "485950", ro: "472950"}, name: {en: Deferred revenue, hu: Bevételek passzív időbeli elhatárolása, es: Ingresos anticipados, ro: Venituri înregistrate în avans}, account_type: liability_current}}
+  - record: {key: licenses, model: account.account, values: {code: {en: "400950", hu: "911950", es: "705950", ro: "704950"}, name: {en: Software licenses, hu: Szoftverlicencek árbevétele, es: Licencias de software, ro: Licențe software}, account_type: income}}
+  - record:
+      key: recog
+      model: account.move
+      values: {move_type: entry, journal_id: "@general", date: {day: 0}, ref: {en: Revenue for March, hu: Márciusi árbevétel, es: Ingresos de marzo, ro: Venituri aferente lunii martie}, line_ids: [{account_id: "@deferred", debit: {round: 100}, credit: 0}, {account_id: "@licenses", debit: 0, credit: {round: 100}}]}
+  - shot: {id: accounting-deferred-revenues-recognition-entry, record: recog, open: &entries account.action_move_journal_line, mark: "%line_ids tr.o_data_row"}
+  - move: {key: dr1, partner: school, at: -9, lines: [[{en: "Software license, 12 months", hu: "Szoftverlicenc, 12 hónap", es: "Licencia de software, 12 meses", ro: "Licență software, 12 luni"}, 1, 1200]], values: {}}
+  - find: {key: dr1l, model: account.move.line, domain: [[move_id, "=", "@dr1"], [display_type, "=", product]]}
+  - write: {key: dr1l, values: {account_id: "@deferred"}}
+  - write: {key: dr1, values: {}, then: [action_post]}
+  - write: {key: recog, values: {}, then: [action_post]}
+  - shot: {id: accounting-deferred-revenues-report, path: /odoo/action-account_dynamic_reports.action_deferred_revenue, ready: ".o_action_manager .o_control_panel"}
+
+  # --- Numbers of invoices and bills ---------------------------------------------------------------
+  - move: {key: nr1, partner: private, at: -1, lines: [[lamp, 2]], post: true}
+  - write: {key: nr1, values: {}, then: [button_draft]}
+  # Odoo explains the new format in a window, but only the first time.
+  - shot:
+      id: accounting-invoice-sequence-periodicity
+      record: nr1
+      do: &renumber [{fill: ["%name input", {en: INV/2026/03/0001, hu: SZLA/2026/03/0001, es: FAC/2026/03/0001, ro: FACT/2026/03/0001}]}, {key: Tab}]
+      mark: ".modal .modal-body"
+  - shot: {id: accounting-invoice-sequence-reference, record: nr1, do: *renumber, mark: "%name"}
+  - write: {key: nr1, values: {}, then: [action_post]}
+  - shot:
+      id: accounting-invoice-sequence-resequence
+      open: account.action_move_out_invoice_type
+      domain: [[move_type, "=", out_invoice]]
+      debug: true
+      do: [{click: "thead .o_list_record_selector input"}, {click: "last: .o_cp_action_menus .dropdown-toggle"}, {click: ".o-dropdown--menu .o_menu_item:has-text('@name:account.action_account_resequence')"}]
+      mark: ".modal %first_name, .modal %preview_moves"
+      crop: modal
+  - record: {key: insurer, model: res.partner, values: {name: {en: Harbor Light Insurance, hu: Révfény Biztosító, es: Seguros Luz del Puerto, ro: Asigurări Lumina Portului}, is_company: true, is_supplier: true, country_id: {field: [office_customer, country_id]}, email: office@insurance.example}}
+  - move: {key: b1, type: in_invoice, partner: timber, at: -12, lines: [[desk, 10, 252]], values: {ref: PT-2026-118}, post: true}
+  - move: {key: b2, type: in_invoice, partner: metal, at: -7, lines: [[drawer, 6, 120]], values: {ref: "2026/0341"}, post: true}
+  - move: {key: b3, type: in_invoice, partner: installer, at: -2, lines: [[{en: Assembly work, hu: Összeszerelés, es: Montaje, ro: Montaj}, 1, 480]], values: {ref: "00087"}, post: true}
+  - write: {key: b3, values: {}, then: [button_draft]}
+  # Odoo explains the new format in a window, but only the first time.
+  - shot:
+      id: accounting-bill-sequence-periodicity
+      record: b3
+      open: &bills account.action_move_in_invoice_type
+      do: &rebill [{fill: ["%name input", BILL/2026/00003]}, {key: Tab}]
+      mark: ".modal .modal-body"
+  - shot: {id: accounting-bill-sequence-reference, record: b3, open: *bills, do: *rebill, mark: "%name"}
+  - write: {key: b3, values: {}, then: [action_post]}
+  - shot:
+      id: accounting-bill-sequence-resequence
+      open: *bills
+      debug: true
+      do: [{click: "thead .o_list_record_selector input"}, {click: "last: .o_cp_action_menus .dropdown-toggle"}, {click: ".o-dropdown--menu .o_menu_item:has-text('@name:account.action_account_resequence')"}]
+      mark: ".modal %first_name, .modal %preview_moves"
+      crop: modal
+
+  # --- A bill from a PDF file ----------------------------------------------------------------------
+  - move: {key: b4, type: in_invoice, partner: timber, lines: [[desk, 5, 252], [shelf, 4, 144]], values: {ref: PT-2026-131}}
+  - record:
+      key: b4pdf
+      model: ir.attachment
+      values:
+        name: PT-2026-131.pdf
+        res_model: account.move
+        res_id: "@b4"
+        mimetype: application/pdf
+        datas: {pdf: {title: {en: Invoice PT-2026-131, hu: PT-2026-131 számla, es: Factura PT-2026-131, ro: Factura PT-2026-131}, lines: [{en: Pinecrest Timber Supply LLC, hu: Fenyőhegyi Fatelep Kft., es: "Maderas Pinar Alto, S.L.", ro: Cherestea Brădetul S.R.L.}, {en: Oak desk 5 pcs, hu: Tölgyfa íróasztal 5 db, es: Escritorio de roble 5 uds., ro: Birou din stejar 5 buc.}, {en: Bookshelf 4 pcs, hu: Könyvespolc 4 db, es: Estantería 4 uds., ro: Bibliotecă 4 buc.}]}}
+  - write: {key: b4, values: {message_main_attachment_id: "@b4pdf"}}
+  - shot: {id: accounting-vendor-bills-form, record: b4, open: *bills, width: 1700, mark: ".o_attachment_preview"}
+
+  # --- Terms and conditions ------------------------------------------------------------------------
+  - settings: {use_invoice_terms: true, terms_type: plain, invoice_terms: &terms {en: "Payment by bank transfer. Goods remain our property until the full amount is paid.", hu: "Fizetés banki átutalással. Az áru a teljes összeg kifizetéséig a tulajdonunkban marad.", es: "Pago por transferencia bancaria. La mercancía sigue siendo nuestra hasta el pago completo.", ro: "Plata prin transfer bancar. Marfa rămâne proprietatea noastră până la plata integrală."}}
+  - shot: {id: accounting-terms-conditions-note, setting: use_invoice_terms, open: *config}
+  - settings: {use_invoice_terms: true, terms_type: html}
+  - write:
+      key: company
+      values:
+        invoice_terms_html:
+          en: "<h2>Terms &amp; Conditions</h2><h4>1. Orders</h4><p>An order is binding once we have confirmed it in writing.</p><h4>2. Delivery</h4><p>We deliver within 15 working days of the confirmation. Assembly is charged separately.</p><h4>3. Payment</h4><p>Invoices are due within 30 days. Goods remain our property until the full amount is paid.</p><h4>4. Warranty</h4><p>We give a two-year warranty on every piece of furniture.</p>"
+          hu: "<h2>Általános szerződési feltételek</h2><h4>1. Megrendelés</h4><p>A megrendelés az írásos visszaigazolásunkkal válik kötelezővé.</p><h4>2. Szállítás</h4><p>A visszaigazolástól számított 15 munkanapon belül szállítunk. Az összeszerelést külön számítjuk fel.</p><h4>3. Fizetés</h4><p>A számlák fizetési határideje 30 nap. Az áru a teljes összeg kifizetéséig a tulajdonunkban marad.</p><h4>4. Jótállás</h4><p>Minden bútorra két év jótállást vállalunk.</p>"
+          es: "<h2>Términos y condiciones</h2><h4>1. Pedidos</h4><p>El pedido es vinculante cuando lo confirmamos por escrito.</p><h4>2. Entrega</h4><p>Entregamos en 15 días laborables desde la confirmación. El montaje se cobra aparte.</p><h4>3. Pago</h4><p>Las facturas vencen a los 30 días. La mercancía sigue siendo nuestra hasta el pago completo.</p><h4>4. Garantía</h4><p>Ofrecemos dos años de garantía en todos los muebles.</p>"
+          ro: "<h2>Termeni și condiții</h2><h4>1. Comenzi</h4><p>Comanda devine obligatorie după confirmarea noastră în scris.</p><h4>2. Livrare</h4><p>Livrăm în 15 zile lucrătoare de la confirmare. Montajul se facturează separat.</p><h4>3. Plată</h4><p>Facturile sunt scadente la 30 de zile. Marfa rămâne proprietatea noastră până la plata integrală.</p><h4>4. Garanție</h4><p>Oferim doi ani de garanție pentru fiecare piesă de mobilier.</p>"
+  - shot: {id: accounting-terms-conditions-webpage, path: /terms, guest: true, crop: "#wrapwrap"}
+  - settings: {use_invoice_terms: false}
+
+  # --- Comment on documents ------------------------------------------------------------------------
+  - find: {key: movemodel, model: ir.model, domain: [[model, "=", account.move]]}
+  - record:
+      key: comment
+      model: base.comment.template
+      values: {name: {en: Reverse charge notice, hu: Fordított adózás, es: Inversión del sujeto pasivo, ro: Taxare inversă}, position: after_lines, models: account.move, text: {en: "<p>Reverse charge: the customer has to account for the tax.</p>", hu: "<p>Fordított adózás: az adót a vevő fizeti meg.</p>", es: "<p>Inversión del sujeto pasivo: el cliente declara el impuesto.</p>", ro: "<p>Taxare inversă: taxa este datorată de client.</p>"}}
+  - shot: {id: accounting-invoice-comment-template, record: comment, open: base_comment_template.action_base_comment_template, mark: "%position", crop: form}
+
+  # --- Assets and deferred expenses ----------------------------------------------------------------
+  - record: {key: acc_asset, model: account.account, values: {code: {en: "151900", hu: "143950", es: "217950", ro: "214950"}, name: {en: Office equipment, hu: Irodai gépek, es: Equipos informáticos, ro: Echipamente de birou}, account_type: asset_fixed}}
+  - record: {key: acc_depr, model: account.account, values: {code: {en: "151990", hu: "149950", es: "281750", ro: "281450"}, name: {en: Accumulated depreciation, hu: Irodai gépek értékcsökkenése, es: Amortización acumulada, ro: Amortizarea echipamentelor}, account_type: asset_fixed}}
+  - record: {key: acc_deprexp, model: account.account, values: {code: {en: "630900", hu: "571950", es: "681950", ro: "681150"}, name: {en: Depreciation expense, hu: Értékcsökkenési leírás, es: Amortización del inmovilizado, ro: Cheltuieli cu amortizarea}, account_type: expense_depreciation}}
+  - record:
+      key: computers
+      model: account.asset.category
+      values: {name: {en: Computers, hu: Számítógépek, es: Ordenadores, ro: Calculatoare}, type: purchase, journal_id: "@general", account_asset_id: "@acc_asset", account_depreciation_id: "@acc_depr", account_depreciation_expense_id: "@acc_deprexp", method_time: number, method_number: 36, method_period: 1, method: linear, open_asset: true}
+  - shot: {id: accounting-assets-category-form, record: computers, open: om_account_asset.action_account_asset_asset_list_normal_purchase, mark: ["%journal_id, %account_asset_id, %account_depreciation_id, %account_depreciation_expense_id", "%method_number, %method_period"]}
+  - record: {key: laptop, model: product.product, values: {name: Laptop, type: consu, standard_price: {round: 1200}, list_price: {round: 1500}, purchase_ok: true}}
+  - move: {key: as1, type: in_invoice, partner: metal, at: -1, lines: [[laptop, 3, 1200]], values: {ref: "2026/0398"}}
+  - find: {key: as1l, model: account.move.line, domain: [[move_id, "=", "@as1"], [display_type, "=", product]]}
+  - write: {key: as1l, values: {asset_category_id: "@computers", account_id: "@acc_asset"}}
+  - shot:
+      id: accounting-assets-bill-line
+      record: as1
+      open: *bills
+      mark: "%invoice_line_ids th[data-name=asset_category_id], %invoice_line_ids td[name=asset_category_id]"
+      crop: tab
+  - record: &asset
+      key: a1
+      model: account.asset.asset
+      values: &assetv {name: Laptop, category_id: "@computers", value: {round: 1200}, salvage_value: 0, date: {day: -68}, partner_id: "@metal", method: linear, method_time: number, method_number: 36, method_period: 1}
+      then: [validate]
+  - record: {<<: *asset, key: a2, values: {<<: *assetv, name: {en: Meeting room screen, hu: Tárgyalói kijelző, es: Pantalla de reuniones, ro: Ecran sală de ședințe}, value: {round: 2400}, date: {day: -250}}}
+  - record: {<<: *asset, key: a3, values: {<<: *assetv, name: {en: File server, hu: Fájlszerver, es: Servidor de archivos, ro: Server de fișiere}, value: {round: 3600}, date: {day: -400}}}
+  - shot: {id: accounting-assets-asset-form, record: a1, open: om_account_asset.action_account_asset_asset_form, crop: form}
+  - shot: {id: accounting-assets-analysis, open: om_account_asset.action_asset_asset_report, view: pivot, crop: [.o_control_panel, .o_pivot table], pad: 0}
+  - record: {key: acc_prep, model: account.account, values: {code: {en: "141900", hu: "392950", es: "480950", ro: "471950"}, name: {en: Prepaid insurance, hu: Előre fizetett biztosítás, es: Seguros anticipados, ro: Asigurări plătite în avans}, account_type: asset_prepayments}}
+  - record: {key: acc_ins, model: account.account, values: {code: {en: "611900", hu: "532950", es: "625950", ro: "613950"}, name: {en: Insurance, hu: Biztosítási díj, es: Primas de seguros, ro: Prime de asigurare}, account_type: expense}}
+  - record:
+      key: insurance
+      model: account.asset.category
+      values: {name: {en: Prepaid insurance, hu: Előre fizetett biztosítás, es: Seguro anticipado, ro: Asigurare plătită în avans}, type: purchase, journal_id: "@general", account_asset_id: "@acc_prep", account_depreciation_id: "@acc_prep", account_depreciation_expense_id: "@acc_ins", method_time: number, method_number: 12, method_period: 1, method: linear}
+  - shot: {id: accounting-deferred-expenses-category, record: insurance, open: om_account_asset.action_account_asset_asset_list_normal_purchase, mark: "%account_asset_id, %account_depreciation_id, %account_depreciation_expense_id"}
+  - move: {key: de1, type: in_invoice, partner: insurer, at: -9, lines: [[{en: "Building insurance, 12 months", hu: "Épületbiztosítás, 12 hónap", es: "Seguro del edificio, 12 meses", ro: "Asigurarea clădirii, 12 luni"}, 1, 1200]], values: {ref: "2026-5512"}}
+  - find: {key: de1l, model: account.move.line, domain: [[move_id, "=", "@de1"], [display_type, "=", product]]}
+  - write: {key: de1l, values: {account_id: "@acc_prep"}}
+  - write: {key: de1, values: {}, then: [action_post]}
+  - shot: {id: accounting-deferred-expenses-report, path: /odoo/action-account_dynamic_reports.action_deferred_expense, ready: ".o_action_manager .o_control_panel", crop: .o_action_manager}

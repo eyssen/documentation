@@ -1,0 +1,25 @@
+# Payment providers: the online payment form, the demo provider, wire transfer instructions and Redsys.
+base: payment_providers
+app: account.menu_finance
+modules: [contacts, sale_management, eyssen_accountant, account_payment, payment_custom, payment_demo, payment_redsys]
+
+steps:
+  - find: {key: demo_p, model: payment.provider, domain: [[code, "=", demo]]}
+  - find: {key: wire, model: payment.provider, domain: [[code, "=", custom], [custom_mode, "=", wire_transfer]]}
+  - find: {key: redsys, model: payment.provider, domain: [[code, "=", redsys]]}
+  - record: {key: iban, model: res.partner.bank, values: {partner_id: "@company.partner_id", acc_number: {en: "000123456789", hu: "11773016-11111018-00000000", es: "ES91 2100 0418 4502 0005 1332", ro: "RO49 AAAA 1B31 0075 9384 0000"}, allow_out_payment: true}}
+  - write: {key: bank, sudo: true, values: {bank_account_id: "@iban"}}
+  - write: {key: wire, sudo: true, values: {state: enabled, is_published: true}, then: [action_recompute_pending_msg]}
+  - write: {key: demo_p, sudo: true, values: {state: test, is_published: true, journal_id: "@bank"}}
+  - settings: {module_account_payment: true}
+  - shot: {id: finance-payment-providers-payment-providers-bank-journal, record: demo_p, open: &prov payment.action_payment_provider, debug: true, tab: configuration, mark: "%outstanding_account_id, %journal_id"}
+  - move: {key: inv, partner: private, at: -4, lines: [[desk, 1], [chair, 2]], post: true}
+  - shot: {id: finance-payment-providers-payment-providers-online-payment, record: inv, portal: true, do: &pay [{click: "first: a[data-bs-target='#pay_with']"}, {wait: "#pay_with.show"}], crop: ["#pay_with .modal-content"]}
+  - shot: {id: finance-payment-providers-demo-demo-payment-outcome, record: inv, portal: true, do: [*pay, {maybe: "li[name=o_payment_option]:has(input[data-provider-code=demo]) label"}, {wait: "#simulated_payment_state"}], mark: "#simulated_payment_state", crop: ["#pay_with .modal-content"]}
+  - find: {key: m_demo, model: payment.method, domain: [[code, "=", demo]]}
+  - find: {key: m_wire, model: payment.method, domain: [[code, "=", wire_transfer]]}
+  - record: {key: tx, model: payment.transaction, sudo: true, values: {provider_id: "@demo_p", payment_method_id: "@m_demo", reference: S00042-1, amount: "@inv.amount_total", currency_id: "@company.currency_id", partner_id: "@private", state: pending}}
+  - shot: {id: finance-payment-providers-demo-demo-view-form, record: tx, open: payment.action_payment_transaction, debug: true, mark: .o_statusbar_status}
+  - shot: {id: finance-payment-providers-redsys-redsys-credentials, record: redsys, open: *prov, tab: credentials, mark: "[name^=redsys]"}
+  - shot: {id: finance-payment-providers-wire-transfer-payment-instructions, record: wire, open: *prov, tab: messages, mark: "%pending_msg"}
+  - shot: {id: finance-payment-providers-wire-transfer-payment-instructions-portal, record: inv, portal: true, do: [*pay, {maybe: "li[name=o_payment_option]:has(input[data-provider-code=custom]) label"}, {click: "button[name=o_payment_submit_button]"}, {wait: "[name=o_payment_status_alert]"}], mark: "[name=o_payment_status_alert]", crop: ["[name=o_payment_status_alert]"], pad: 40}

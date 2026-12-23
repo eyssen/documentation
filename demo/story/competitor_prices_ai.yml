@@ -1,0 +1,51 @@
+# The AI helper of the competitor prices. The AI modules need the "vector" extension of PostgreSQL, which only
+# an administrator of the database server can enable.
+base: competitor_prices_ai
+extensions: [vector]
+app: product_competitor_price.menu_competitor_price_root
+modules: [contacts, sale_management, eyssen_accountant, product_competitor_price, ai_product_competitor_price]
+
+steps:
+  - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - record: {key: meet_template, model: product.template, values: {name: {en: "Meeting table", hu: "Tárgyalóasztal", es: "Mesa de reuniones", ro: "Masă de ședințe"}, list_price: {round: 690}, standard_price: {round: 380}, type: consu}}
+  - record: {key: stool_template, model: product.template, values: {name: {en: "Bar stool", hu: "Bárszék", es: "Taburete alto", ro: "Scaun de bar"}, list_price: {round: 145}, standard_price: {round: 80}, type: consu}}
+  - record: {key: board_template, model: product.template, values: {name: {en: "Whiteboard", hu: "Fehértábla", es: "Pizarra blanca", ro: "Tablă albă"}, list_price: {round: 120}, standard_price: {round: 66}, type: consu}}
+  - record: {key: coat_template, model: product.template, values: {name: {en: "Coat stand", hu: "Fogas", es: "Perchero", ro: "Cuier"}, list_price: {round: 85}, standard_price: {round: 47}, type: consu}}
+  - record: {key: sofa_template, model: product.template, values: {name: {en: "Two-seat sofa", hu: "Kétszemélyes kanapé", es: "Sofá de dos plazas", ro: "Canapea cu două locuri"}, list_price: {round: 780}, standard_price: {round: 429}, type: consu}}
+  - record: {key: panel_template, model: product.template, values: {name: {en: "Acoustic panel", hu: "Akusztikus panel", es: "Panel acústico", ro: "Panou acustic"}, list_price: {round: 96}, standard_price: {round: 53}, type: consu}}
+  - record: {key: w1, model: competitor.competitor, values: {name: {en: "Officenter", hu: "Irodacentrum", es: "Ofimarket Norte", ro: "Birocentru"}, website_url: "https://www.officenter.example", sequence: 1, currency_id: "@company.currency_id", country_id: "@company.country_id", prices_include_tax: false, fetch_enabled: false, is_key_competitor: true}}
+  - record: {key: w2, model: competitor.competitor, values: {name: {en: "Desk Depot West", hu: "Asztalbolt", es: "Mesas y Más", ro: "Lumea Birourilor"}, website_url: "https://www.desks.example", sequence: 2, currency_id: "@company.currency_id", country_id: "@company.country_id", prices_include_tax: false, fetch_enabled: false, is_key_competitor: false}}
+  - write: {key: w2, values: {terms_reviewed: true}}
+  - record: {key: w3, model: competitor.competitor, values: {name: {en: "Furnish Direct", hu: "Bútor Direkt", es: "Mueble Directo", ro: "Mobila Direct"}, website_url: "https://www.furnish.example", sequence: 3, currency_id: "@company.currency_id", country_id: "@company.country_id", prices_include_tax: false, fetch_enabled: false, is_key_competitor: false}}
+  - write: {key: w3, values: {terms_reviewed: true}}
+  - record: {key: w4, model: competitor.competitor, values: {name: {en: "Example Shop", hu: "Példabolt", es: "Tienda de ejemplo", ro: "Magazin exemplu"}, website_url: "https://shop.example", sequence: 9, currency_id: "@company.currency_id", country_id: "@company.country_id", platform: woocommerce, fetch_enabled: true, terms_reviewed: false}}
+
+  # --- The AI helper ---------------------------------------------------------------------------------
+  - write: {key: company, values: {competitor_ai_user_id: "@me_user"}}
+  - shot: {id: ai-competitor-prices-settings, open: &conf product_competitor_price.action_competitor_price_settings, mark: ".o_setting_box:has(%competitor_ai_model_id)"}
+  - shot:
+      id: ai-competitor-prices-discovery-wizard
+      open: &products sale.product_template_action
+      app: sale.sale_menu_root
+      view: list
+      context: {}
+      domain: [[list_price, ">", 1]]
+      do: [{click: "tbody tr.o_data_row:nth-child(1) .o_list_record_selector input"}, {click: "tbody tr.o_data_row:nth-child(2) .o_list_record_selector input"}, {click: "tbody tr.o_data_row:nth-child(3) .o_list_record_selector input"}, {click: "tbody tr.o_data_row:nth-child(4) .o_list_record_selector input"}, {click: "tbody tr.o_data_row:nth-child(5) .o_list_record_selector input"}, {click: "last: .o_cp_action_menus .dropdown-toggle"}, {click: ".o-dropdown--menu .o_menu_item:has-text('@name:ai_product_competitor_price.action_competitor_discovery_wizard')"}, {wait: ".modal %skip_existing"}]
+      mark: ".modal %skip_existing, .modal %run_now"
+      crop: modal
+  - record: {key: t0, model: competitor.discovery.task, sudo: true, values: {product_tmpl_id: "@desk_template", competitor_id: "@w1", state: confirmed, note: {en: "Same GTIN on the page.", hu: "A lapon ugyanaz a GTIN szerepel.", es: "El mismo GTIN en la página.", ro: "Același GTIN pe pagină."}, attempts: 1, done_at: {day: -1, hour: "14:10"}}}
+  - record: {key: t1, model: competitor.discovery.task, sudo: true, values: {product_tmpl_id: "@chair_template", competitor_id: "@w2", state: confirmed, note: {en: "Same GTIN on the page.", hu: "A lapon ugyanaz a GTIN szerepel.", es: "El mismo GTIN en la página.", ro: "Același GTIN pe pagină."}, attempts: 1, done_at: {day: -1, hour: "14:11"}}}
+  - record: {key: t2, model: competitor.discovery.task, sudo: true, values: {product_tmpl_id: "@lamp_template", competitor_id: "@w3", state: proposed, note: {en: "Same name and size, no GTIN on the page.", hu: "Azonos név és méret, a lapon nincs GTIN.", es: "Mismo nombre y tamaño, sin GTIN en la página.", ro: "Același nume și dimensiune, fără GTIN pe pagină."}, attempts: 1, done_at: {day: -1, hour: "14:12"}}}
+  - record: {key: t3, model: competitor.discovery.task, sudo: true, values: {product_tmpl_id: "@drawer_template", competitor_id: "@w1", state: confirmed, note: {en: "Same GTIN on the page.", hu: "A lapon ugyanaz a GTIN szerepel.", es: "El mismo GTIN en la página.", ro: "Același GTIN pe pagină."}, attempts: 1, done_at: {day: -1, hour: "14:13"}}}
+  - record: {key: t4, model: competitor.discovery.task, sudo: true, values: {product_tmpl_id: "@shelf_template", competitor_id: "@w2", state: not_found, note: {en: "No matching product on this website.", hu: "Ezen a webhelyen nincs egyező termék.", es: "No hay ningún producto igual en este sitio web.", ro: "Niciun produs potrivit pe acest site."}, attempts: 1, done_at: {day: -1, hour: "14:14"}}}
+  - record: {key: t5, model: competitor.discovery.task, sudo: true, values: {product_tmpl_id: "@cablebox_template", competitor_id: "@w3", state: proposed, note: {en: "Same name and size, no GTIN on the page.", hu: "Azonos név és méret, a lapon nincs GTIN.", es: "Mismo nombre y tamaño, sin GTIN en la página.", ro: "Același nume și dimensiune, fără GTIN pe pagină."}, attempts: 1, done_at: {day: -1, hour: "14:15"}}}
+  - record: {key: t6, model: competitor.discovery.task, sudo: true, values: {product_tmpl_id: "@meet_template", competitor_id: "@w1", state: confirmed, note: {en: "Same GTIN on the page.", hu: "A lapon ugyanaz a GTIN szerepel.", es: "El mismo GTIN en la página.", ro: "Același GTIN pe pagină."}, attempts: 1, done_at: {day: -1, hour: "14:16"}}}
+  - record: {key: t7, model: competitor.discovery.task, sudo: true, values: {product_tmpl_id: "@stool_template", competitor_id: "@w2", state: error, note: {en: "The website did not answer in time.", hu: "A webhely nem válaszolt időben.", es: "El sitio web no respondió a tiempo.", ro: "Site-ul nu a răspuns la timp."}, attempts: 1, done_at: {day: -1, hour: "14:17"}}}
+  - record: {key: t8, model: competitor.discovery.task, sudo: true, values: {product_tmpl_id: "@board_template", competitor_id: "@w3", state: confirmed, note: {en: "Same GTIN on the page.", hu: "A lapon ugyanaz a GTIN szerepel.", es: "El mismo GTIN en la página.", ro: "Același GTIN pe pagină."}, attempts: 1, done_at: {day: -1, hour: "14:18"}}}
+  - record: {key: t9, model: competitor.discovery.task, sudo: true, values: {product_tmpl_id: "@coat_template", competitor_id: "@w1", state: proposed, note: {en: "Same name and size, no GTIN on the page.", hu: "Azonos név és méret, a lapon nincs GTIN.", es: "Mismo nombre y tamaño, sin GTIN en la página.", ro: "Același nume și dimensiune, fără GTIN pe pagină."}, attempts: 1, done_at: {day: -1, hour: "14:19"}}}
+  - record: {key: t10, model: competitor.discovery.task, sudo: true, values: {product_tmpl_id: "@sofa_template", competitor_id: "@w2", state: not_found, note: {en: "No matching product on this website.", hu: "Ezen a webhelyen nincs egyező termék.", es: "No hay ningún producto igual en este sitio web.", ro: "Niciun produs potrivit pe acest site."}, attempts: 1, done_at: {day: -1, hour: "14:20"}}}
+  - record: {key: t11, model: competitor.discovery.task, sudo: true, values: {product_tmpl_id: "@panel_template", competitor_id: "@w3", state: confirmed, note: {en: "Same GTIN on the page.", hu: "A lapon ugyanaz a GTIN szerepel.", es: "El mismo GTIN en la página.", ro: "Același GTIN pe pagină."}, attempts: 1, done_at: {day: -1, hour: "14:21"}}}
+  - record: {key: t12, model: competitor.discovery.task, sudo: true, values: {product_tmpl_id: "@desk_template", competitor_id: "@w1", state: pending}}
+  - record: {key: t13, model: competitor.discovery.task, sudo: true, values: {product_tmpl_id: "@chair_template", competitor_id: "@w2", state: pending}}
+  - record: {key: t14, model: competitor.discovery.task, sudo: true, values: {product_tmpl_id: "@lamp_template", competitor_id: "@w3", state: pending}}
+  - shot: {id: ai-competitor-prices-product-finding, open: ai_product_competitor_price.action_competitor_discovery_task, view: list, context: {}, mark: "th[data-name=state], td[name=state]"}

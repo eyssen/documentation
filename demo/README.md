@@ -53,7 +53,7 @@ The other short forms (`lead`, `purchase`, `stock`, `deliver`, `invoice`, `move`
 program made itself, `delete` and `settings` do what they say.
 
 Story-wide keys: `base` (stories with the same base share a prepared database, so run them one after the
-other), `modules`, `app` (the menu shown at the top), `later: N` (the clock stands N hours later),
+other), `modules`, `extensions: [vector]` (the AI modules need it; `run.sh base` enables it in that database), `app` (the menu shown at the top), `later: N` (the clock stands N hours later),
 `country: hu` (a page about one country: that company, currency and chart of accounts in every language, only the
 language of the screens differs).
 

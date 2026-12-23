@@ -1,0 +1,74 @@
+# The AI phone host of a restaurant: the phone line, the settings of the restaurant and a finished call. Nothing is called.
+base: phone_host
+extensions: [vector]
+app: point_of_sale.menu_point_root
+modules: [contacts, eyssen_accountant, point_of_sale, pos_restaurant, pos_restaurant_appointment, ai_pos_restaurant_appointment]
+
+steps:
+  - record: {key: cj, model: account.journal, values: {name: {en: "Bistro till", hu: "Bisztró kassza", es: "Caja del bistró", ro: "Casa bistro"}, type: cash, code: CSH7}}
+  - record: {key: pm_cash, model: pos.payment.method, values: {name: {en: "Cash", hu: "Készpénz", es: "Efectivo", ro: "Numerar"}, journal_id: "@cj"}}
+  - record: {key: bistro, model: pos.config, values: {name: {en: "Bistro", hu: "Bisztró", es: "Bistró", ro: "Bistro"}, module_pos_restaurant: true, payment_method_ids: ["@pm_cash"]}}
+  - record: {key: floor, model: restaurant.floor, values: {name: {en: "Main Room", hu: "Nagyterem", es: "Sala principal", ro: "Sala mare"}, pos_config_ids: {replace: ["@bistro"]}, background_color: "rgb(249,250,251)"}}
+  - record: {key: t3, model: restaurant.table, values: {floor_id: "@floor", table_number: 3, seats: 4, shape: square, position_h: 480, position_v: 80, width: 130, height: 110, bookable: true, min_guests: 2, booking_sequence: 30}}
+  - record: {key: t4, model: restaurant.table, values: {floor_id: "@floor", table_number: 4, seats: 4, shape: square, position_h: 80, position_v: 280, width: 130, height: 110, bookable: true, min_guests: 2, booking_sequence: 40}}
+  - record: {key: t5, model: restaurant.table, values: {floor_id: "@floor", table_number: 5, seats: 6, shape: square, position_h: 290, position_v: 280, width: 170, height: 110, bookable: true, min_guests: 4, booking_sequence: 50}}
+  - language: {en: es_ES, hu: en_US, es: en_US, ro: en_US}
+  - find: {key: lang1, model: res.lang, domain: [[code, "=", {en: en_US, hu: hu_HU, es: es_ES, ro: ro_RO}]]}
+  - find: {key: lang2, model: res.lang, domain: [[code, "=", {en: es_ES, hu: en_US, es: en_US, ro: en_US}]]}
+  - record:
+      key: rest
+      model: appointment.type
+      values:
+        name: {en: "Bistro Main Room", hu: "Bisztró, nagyterem", es: "Bistró, sala principal", ro: "Bistro, sala mare"}
+        schedule_mode: table
+        tz: {en: America/Chicago, hu: Europe/Budapest, es: Europe/Madrid, ro: Europe/Bucharest}
+        location: {en: "12 Sample Street", hu: "Minta utca 12.", es: "Calle Muestra 12", ro: "Str. Model 12"}
+        pos_config_ids: ["@bistro"]
+        floor_ids: ["@floor"]
+        visibility: public
+        deposit_mode: none
+        slot_ids: [{weekday: "5", name: {en: "Dinner", hu: "Vacsora", es: "Cena", ro: "Cină"}, start_time: 18, end_time: 23, max_covers: 80}]
+        ai_phone_enabled: true
+        ai_phone_hours_mode: custom
+        ai_phone_handover_number: {en: "+1 512-555-0101", hu: "+36 20 000 0101", es: "+34 600 00 01 01", ro: "+40 700 000 101"}
+        ai_phone_max_party: 8
+        ai_phone_default_lang_id: "@lang1"
+        ai_phone_lang_ids: ["@lang2"]
+        ai_phone_record_transcript: true
+        ai_phone_greeting: {en: "Good evening, this is the virtual host of the Bistro. How can I help you?", hu: "Jó estét, a Bisztró virtuális munkatársa vagyok. Miben segíthetek?", es: "Buenas noches, soy el asistente virtual del Bistró. ¿En qué puedo ayudarle?", ro: "Bună seara, sunt gazda virtuală a Bistroului. Cu ce vă pot ajuta?"}
+        ai_phone_extra_info: {en: "Free parking behind the building. Dogs are welcome on the terrace.", hu: "Az épület mögött ingyenes a parkolás. A teraszra kutyával is lehet jönni.", es: "Aparcamiento gratuito detrás del edificio. Se admiten perros en la terraza.", ro: "Parcare gratuită în spatele clădirii. Câinii sunt bineveniți pe terasă."}
+        ai_phone_hour_ids: [{weekday: "0", start_time: 23, end_time: 12}, {weekday: "1", start_time: 23, end_time: 12}, {weekday: "2", start_time: 23, end_time: 12}, {weekday: "3", start_time: 23, end_time: 12}, {weekday: "4", start_time: 23, end_time: 12}, {weekday: "5", start_time: 23, end_time: 12}, {weekday: "6", start_time: 23, end_time: 12}]
+  - record: {key: line, model: ai.phone.provider, sudo: true, values: {name: {en: "Restaurant phone line", hu: "Éttermi telefonvonal", es: "Línea del restaurante", ro: "Linia telefonică a restaurantului"}, provider_type: twilio, account_sid: sample-account, auth_token: sample, webhook_token: sample-token, public_base_url: "https://www.eyssen.example", number_ids: [{name: &num {en: "+1 512-555-0100", hu: "+36 20 000 0100", es: "+34 600 00 01 00", ro: "+40 700 000 100"}, type_id: "@rest"}]}}
+  - shot: {id: productivity-ai-phone-host-provider, record: line, open: ai_pos_restaurant_appointment.action_ai_phone_providers, mark: "%voice_webhook_url, %status_webhook_url"}
+  - record: {key: guest, model: res.partner, values: {name: &gn {en: "Emma Carter", hu: "Kovács Anna", es: "Lucía Navarro", ro: "Ana Popescu"}, phone: &gp {en: "+1 512-555-0120", hu: "+36 20 000 0120", es: "+34 600 00 01 20", ro: "+40 700 000 120"}}}
+  - find: {key: number, model: ai.phone.number, domain: [[provider_id, "=", "@line"]]}
+  - record: {key: book, model: appointment.booking, values: {type_id: "@rest", partner_id: "@guest", visitor_name: *gn, visitor_phone: *gp, guest_count: 4, start_datetime: {day: 4, hour: "19:00"}, end_datetime: {day: 4, hour: "21:00"}, state: approved, source: phone, table_ids: ["@t3"]}}
+  - record:
+      key: talk
+      model: ai.phone.call
+      sudo: true
+      values:
+        provider_id: "@line"
+        number_id: "@number"
+        type_id: "@rest"
+        call_sid: sample-call
+        caller_number: *gp
+        called_number: *num
+        lang: {en: en_US, hu: hu_HU, es: es_ES, ro: ro_RO}
+        state: done
+        outcome: booked
+        start_date: {day: -1, hour: "23:14"}
+        end_date: {day: -1, hour: "23:16"}
+        duration: 104
+        turn_count: 3
+        ai_request_count: 4
+        ai_total_tokens: 6120
+        record_transcript: true
+        booking_ids: ["@book"]
+        transcript:
+          en: "Host: Good evening, this is the virtual host of the Bistro. How can I help you?\nCaller: I would like a table for four on Saturday at seven.\nHost: There is a free table on Saturday at 7 PM. What name may I use?\nCaller: Emma Carter.\nHost: Thank you, Emma. Shall I book it?\nCaller: Yes, please.\nHost: Your table for four is booked for Saturday at 7 PM."
+          hu: "Munkatárs: Jó estét, a Bisztró virtuális munkatársa vagyok. Miben segíthetek?\nHívó: Szombaton hétre szeretnék asztalt négy főre.\nMunkatárs: Szombaton 19 órára van szabad asztalunk. Milyen névre foglalhatom?\nHívó: Kovács Anna.\nMunkatárs: Köszönöm. Lefoglalhatom?\nHívó: Igen, kérem.\nMunkatárs: Lefoglaltam a négyfős asztalt szombaton 19 órára."
+          es: "Anfitrión: Buenas noches, soy el asistente virtual del Bistró. ¿En qué puedo ayudarle?\nCliente: Quisiera una mesa para cuatro el sábado a las siete.\nAnfitrión: El sábado a las 19:00 hay una mesa libre. ¿A qué nombre la reservo?\nCliente: Lucía Navarro.\nAnfitrión: Gracias, Lucía. ¿Confirmo la reserva?\nCliente: Sí, por favor.\nAnfitrión: Su mesa para cuatro está reservada para el sábado a las 19:00."
+          ro: "Gazdă: Bună seara, sunt gazda virtuală a Bistroului. Cu ce vă pot ajuta?\nApelant: Aș dori o masă pentru patru persoane sâmbătă la șapte.\nGazdă: Sâmbătă la ora 19 avem o masă liberă. Pe ce nume o rezerv?\nApelant: Ana Popescu.\nGazdă: Mulțumesc. Confirm rezervarea?\nApelant: Da, vă rog.\nGazdă: Masa pentru patru este rezervată sâmbătă la ora 19."
+  - shot: {id: productivity-ai-phone-host-restaurant-tab, record: rest, open: pos_restaurant_appointment.action_table_restaurants, tab: ai_phone, mark: ".o_inner_group:has(%ai_phone_enabled), .o_inner_group:has(%ai_phone_default_lang_id)"}
+  - shot: {id: productivity-ai-phone-host-call, height: 1250, record: talk, open: ai_pos_restaurant_appointment.action_ai_phone_calls, mark: ["first: .o_inner_group:has(%outcome)", "%transcript"]}

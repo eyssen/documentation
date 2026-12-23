@@ -110,15 +110,15 @@ msgstr ":guilabel:`Automatikus kijelentkezés` :icon:`fa-building-o`: aktiválja
 
 #: ../../content/applications/hr/attendances.rst:91
 msgid ":guilabel:`Tolerance`: this field appears only when the :guilabel:`Automatic Check-Out` :icon:`fa-building-o` feature is enabled. Enter the amount of time, in hours, that must elapse after an employee's working hours have ended, before they are automatically checked out."
-msgstr ":guilabel:`Tolerance`: ez a mező csak akkor jelenik meg, ha az :guilabel:`Automatic Check-Out` :icon:`fa-building-o` funkció engedélyezve van. Adja meg azt az időtartamot órákban, amelynek el kell telnie a munkavállaló munkaidejének lejárta után ahhoz, hogy a rendszer automatikusan kiléptesse."
+msgstr ":guilabel:`Tűréshatár`: ez a mező csak akkor jelenik meg, ha az :guilabel:`Automatikus kilépés` :icon:`fa-building-o` funkció engedélyezve van. Adja meg azt az időtartamot órákban, amelynek el kell telnie a munkavállaló munkaidejének lejárta után ahhoz, hogy a rendszer automatikusan kiléptesse."
 
 #: ../../content/applications/hr/attendances.rst:96
 msgid "With the :guilabel:`Automatic Check-Out` option enabled, and the :guilabel:`Tolerance` set to `2.00` hours, an employee checks in to work at 9:00 AM, and forgets to check-out at 5:00 PM. At 7:00 PM, they are automaticlaly checked out."
-msgstr "Ha az :guilabel:`Automatic Check-Out` opció engedélyezve van, és a :guilabel:`Tolerance` értéke `2.00` óra, akkor egy munkavállaló reggel 9:00-kor bejelentkezik, de este 5:00-kor elfelejt kijelentkezni. Este 7:00-kor a rendszer automatikusan kilépteti."
+msgstr "Ha az :guilabel:`Automatikus kilépés` opció engedélyezve van, és a :guilabel:`Tűréshatár` értéke `2.00` óra, akkor egy munkavállaló reggel 9:00-kor bejelentkezik, de este 5:00-kor elfelejt kijelentkezni. Este 7:00-kor a rendszer automatikusan kilépteti."
 
 #: ../../content/applications/hr/attendances.rst:100
 msgid ":guilabel:`Absence Management` :icon:`fa-building-o`: activate this feature to log any absences that are not associated with a time off request, such as vacation time or sick time, on the attendances report."
-msgstr ":guilabel:`Absence Management` :icon:`fa-building-o`: aktiválja ezt a funkciót az olyan távollétek rögzítéséhez, amelyek nem kapcsolódnak szabadságkérelemhez – például szabadsághoz vagy betegszabadsághoz –, a jelenléti jelentésben."
+msgstr ":guilabel:`Hiányzáskezelés` :icon:`fa-building-o`: aktiválja ezt a funkciót az olyan távollétek rögzítéséhez, amelyek nem kapcsolódnak szabadságkérelemhez – például szabadsághoz vagy betegszabadsághoz –, a jelenléti jelentésben."
 
 #: ../../content/applications/hr/attendances.rst:105
 msgid "Extra Hours"
@@ -130,15 +130,15 @@ msgstr "Ez a szakasz meghatározza, hogy a rendszer hogyan számítja ki a plusz
 
 #: ../../content/applications/hr/attendances.rst:110
 msgid ":guilabel:`Tolerance Time In Favor Of Company`: enter the amount of time, in minutes, that is **not** counted towards an employee's overtime. When an employee checks out, and the extra time logged is below the specified minutes, the extra time is **not** counted as overtime for the employee."
-msgstr ":guilabel:`Tolerance Time In Favor Of Company`: adja meg azt az időtartamot percben, amelyet a rendszer **nem** számít bele a munkavállaló túlórájába. Ha egy munkavállaló kijelentkezik, és a rögzített plusz idő az itt megadott percérték alatt marad, a plusz idő **nem** minősül túlórának."
+msgstr ":guilabel:`Tűrési idő a vállalat javára`: adja meg azt az időtartamot percben, amelyet a rendszer **nem** számít bele a munkavállaló túlórájába. Ha egy munkavállaló kijelentkezik, és a rögzített plusz idő az itt megadott percérték alatt marad, a plusz idő **nem** minősül túlórának."
 
 #: ../../content/applications/hr/attendances.rst:114
 msgid ":guilabel:`Tolerance Time In Favor Of Employee`: enter the amount of time, in minutes, that an employee is given, that does **not** adversely affect their attendance if they log less time than their working hours. When an employee checks out, and the total time logged for the day is less than their specified working hours and less than this specified grace period, they are **not** penalized for their reduced hours."
-msgstr ":guilabel:`Tolerance Time In Favor Of Employee`: adja meg azt az időtartamot percben, amelyet a munkavállaló kap, és amely **nem** befolyásolja hátrányosan a jelenlétét, ha kevesebb időt rögzít a munkaidejénél. Ha egy munkavállaló kijelentkezik, és a nap során rögzített összes idő kevesebb a megadott munkaidőnél, de az eltérés az itt megadott türelmi időn belül van, akkor a munkavállaló **nem** kap szankciót a rövidebb munkaidőért."
+msgstr ":guilabel:`Tűrésidő a munkavállaló javára`: adja meg azt az időtartamot percben, amelyet a munkavállaló kap, és amely **nem** befolyásolja hátrányosan a jelenlétét, ha kevesebb időt rögzít a munkaidejénél. Ha egy munkavállaló kijelentkezik, és a nap során rögzített összes idő kevesebb a megadott munkaidőnél, de az eltérés az itt megadott türelmi időn belül van, akkor a munkavállaló **nem** kap szankciót a rövidebb munkaidőért."
 
 #: ../../content/applications/hr/attendances.rst:121
 msgid "A company sets both of the :guilabel:`Tolerance` fields to `15` minutes, and the working hours for the entire company are set from 9:00 AM to 5:00 PM."
-msgstr "A vállalat mindkét :guilabel:`Tolerance` mezőt `15` percre állítja, és a teljes vállalat munkaideje reggel 9:00-tól délután 5:00-ig tart."
+msgstr "A vállalat mindkét :guilabel:`Tűréshatár` mezőt `15` percre állítja, és a teljes vállalat munkaideje reggel 9:00-tól délután 5:00-ig tart."
 
 #: ../../content/applications/hr/attendances.rst:124
 msgid "If an employee checks in at 9:00 AM, and checks out at 5:14 PM, the extra 14 minutes are **not** counted towards their overtime."
@@ -150,11 +150,11 @@ msgstr "Ha egy munkavállaló reggel 9:05-kor bejelentkezik, és délután 4:55-
 
 #: ../../content/applications/hr/attendances.rst:131
 msgid ":guilabel:`Extra Hours Validation` :icon:`fa-building-o`: tick either the radio button next to :guilabel:`Automatically Approved` to have all extra time automatically approved, or :guilabel:`Approved by Manager` if all extra time should be reviewed and approved by a manager."
-msgstr ":guilabel:`Extra Hours Validation` :icon:`fa-building-o`: jelölje be a :guilabel:`Automatically Approved` melletti választógombot, ha azt szeretné, hogy minden plusz idő automatikusan jóváhagyásra kerüljön, vagy a :guilabel:`Approved by Manager` opciót, ha a plusz időt a vezető bírálja el és hagyja jóvá."
+msgstr ":guilabel:`Túlóra érvényesítése` :icon:`fa-building-o`: jelölje be az :guilabel:`Automatikusan jóváhagyott` melletti választógombot, ha azt szeretné, hogy minden plusz idő automatikusan jóváhagyásra kerüljön, vagy a :guilabel:`Vezető által jóváhagyva` opciót, ha a plusz időt a vezető bírálja el és hagyja jóvá."
 
 #: ../../content/applications/hr/attendances.rst:135
 msgid ":guilabel:`Display Extra Hours`: activate this box to display the extra hours logged by an employee when they check out with a kiosk, or when a user checks out in the database."
-msgstr ":guilabel:`Display Extra Hours`: aktiválja ezt a jelölőnégyzetet, ha azt szeretné, hogy a munkavállaló által rögzített plusz órák megjelenjenek kioszknál való kijelentkezéskor, vagy amikor egy felhasználó az adatbázisban jelentkezik ki."
+msgstr ":guilabel:`Túlóra megjelenítése`: aktiválja ezt a jelölőnégyzetet, ha azt szeretné, hogy a munkavállaló által rögzített plusz órák megjelenjenek kioszknál való kijelentkezéskor, vagy amikor egy felhasználó az adatbázisban jelentkezik ki."
 
 #: ../../content/applications/hr/attendances.rst:139
 msgid "Approved extra hours can be :ref:`deducted from an approved time off request <time_off/deduct-extra-hours>`."
@@ -175,7 +175,7 @@ msgstr "Áttekintés"
 
 #: ../../content/applications/hr/attendances.rst:158
 msgid "When entering the **Attendances** application, the :guilabel:`Overview` dashboard is presented, containing all the user's check in and check out information. If the user has the required :ref:`access rights <attendances/access-rights>` or is an :ref:`approver <attendances/approvers>` for specific employees, those employeess' check-in and check-out information also appears on the :guilabel:`Overview` dashboard."
-msgstr "A **Attendances** alkalmazás megnyitásakor megjelenik az :guilabel:`Overview` irányítópult, amely tartalmazza a felhasználó összes be- és kijelentkezési adatát. Ha a felhasználó rendelkezik a szükséges :ref:`hozzáférési jogokkal <attendances/access-rights>`, vagy adott alkalmazottak :ref:`jóváhagyója <attendances/approvers>`, akkor ezeknek az alkalmazottaknak a be- és kijelentkezési adatai is megjelennek az :guilabel:`Overview` irányítópulton."
+msgstr "A **Attendances** alkalmazás megnyitásakor megjelenik az :guilabel:`Áttekintés` irányítópult, amely tartalmazza a felhasználó összes be- és kijelentkezési adatát. Ha a felhasználó rendelkezik a szükséges :ref:`hozzáférési jogokkal <attendances/access-rights>`, vagy adott alkalmazottak :ref:`jóváhagyója <attendances/approvers>`, akkor ezeknek az alkalmazottaknak a be- és kijelentkezési adatai is megjelennek az :guilabel:`Áttekintés` irányítópulton."
 
 #: ../../content/applications/hr/attendances.rst:164
 msgid "The **Attendance** dashboard allows switching between :icon:`fa-tasks` :guilabel:`(Gantt)` and :icon:`oi-view-list` :guilabel:`(List)` views, and selecting a period to analyze. The current period is automatically highlighted in yellow for real-time attendance records, while the :icon:`fa-crosshairs` :guilabel:`(Focus Today)` button instantly returns the dashboard to the present date."
@@ -363,19 +363,19 @@ msgstr ":guilabel:`Mód`: jelenlétrögzítési módszer. Lehet :ref:`Systray <a
 
 #: ../../content/applications/hr/attendances.rst:274
 msgid ":guilabel:`IP Address`: the device's IP address used to log in or out."
-msgstr ":guilabel:`IP Address`: az eszköz IP-címe, amelyet a be- vagy kijelentkezéshez használtak."
+msgstr ":guilabel:`IP cím`: az eszköz IP-címe, amelyet a be- vagy kijelentkezéshez használtak."
 
 #: ../../content/applications/hr/attendances.rst:275
 msgid ":guilabel:`Browser`: the web browser the employee used to log in or out."
-msgstr ":guilabel:`Browser`: a webböngésző, amelyet az alkalmazott a be- vagy kijelentkezéshez használt."
+msgstr ":guilabel:`Böngésző`: a webböngésző, amelyet az alkalmazott a be- vagy kijelentkezéshez használt."
 
 #: ../../content/applications/hr/attendances.rst:276
 msgid ":guilabel:`Localisation`: the city and country associated with the computer's IP address."
-msgstr ":guilabel:`Localisation`: a számítógép IP-címéhez tartozó város és ország."
+msgstr ":guilabel:`Helyszín`: a számítógép IP-címéhez tartozó város és ország."
 
 #: ../../content/applications/hr/attendances.rst:277
 msgid ":guilabel:`GPS Coordinates`: the specific coordinates when the user logged in or out. To view the specific coordinates on a map, click the :icon:`oi-arrow-right` :guilabel:`View on Maps` button beneath the :guilabel:`GPS Coordinates`. This opens a map in a new browser tab, with the specific location pointed out."
-msgstr ":guilabel:`GPS Coordinates`: a felhasználó bejelentkezésekor vagy kijelentkezésekor rögzített pontos koordináták. A konkrét koordináták térképen való megtekintéséhez kattintson a :guilabel:`GPS Coordinates` alatt található :icon:`oi-arrow-right` :guilabel:`View on Maps` gombra. Ez egy új böngészőlapon nyit meg egy térképet, amelyen a pontos helyszín meg van jelölve."
+msgstr ":guilabel:`GPS-koordináták`: a felhasználó bejelentkezésekor vagy kijelentkezésekor rögzített pontos koordináták. A konkrét koordináták térképen való megtekintéséhez kattintson a :guilabel:`GPS-koordináták` alatt található :icon:`oi-arrow-right` :guilabel:`Megtekintés a térképen` gombra. Ez egy új böngészőlapon nyit meg egy térképet, amelyen a pontos helyszín meg van jelölve."
 
 #: ../../content/applications/hr/attendances.rst:290
 msgid "Attendance errors"
@@ -391,15 +391,15 @@ msgstr "Hiba akkor keletkezik, ha egy alkalmazott bejelentkezett, de 24 órán b
 
 #: ../../content/applications/hr/attendances.rst:299
 msgid "To fix the error, the attendance entry must be modified or deleted. Click on the entry to reveal a pop-up containing the details for that particular entry. To modify the :guilabel:`Check In` and/or :guilabel:`Check Out` information, click on the :guilabel:`Check In` or :guilabel:`Check Out` field and a calendar selector appears. Click on the desired date, then use the time selector beneath the calendar to select the specific time for the entry. When the information is correct, click :guilabel:`Apply.`"
-msgstr "A hiba javításához a jelenléti bejegyzést módosítani vagy törölni kell. Kattintson a bejegyzésre, és megjelenik egy előugró ablak az adott bejegyzés részleteivel. A :guilabel:`Check In` és/vagy :guilabel:`Check Out` adatok módosításához kattintson a :guilabel:`Check In` vagy :guilabel:`Check Out` mezőre, és megjelenik egy naptárválasztó. Kattintson a kívánt dátumra, majd a naptár alatti időválasztóval adja meg a bejegyzés pontos idejét. Ha az adatok helyesek, kattintson az :guilabel:`Apply` gombra."
+msgstr "A hiba javításához a jelenléti bejegyzést módosítani vagy törölni kell. Kattintson a bejegyzésre, és megjelenik egy előugró ablak az adott bejegyzés részleteivel. A :guilabel:`Belépés` és/vagy :guilabel:`Kilépés` adatok módosításához kattintson a :guilabel:`Belépés` vagy :guilabel:`Kilépés` mezőre, és megjelenik egy naptárválasztó. Kattintson a kívánt dátumra, majd a naptár alatti időválasztóval adja meg a bejegyzés pontos idejét. Ha az adatok helyesek, kattintson az :guilabel:`Apply` gombra."
 
 #: ../../content/applications/hr/attendances.rst:306
 msgid "When all the information on the pop-up is correct, click :guilabel:`Save & Close`. When the entry no longer has an error, the entry appears in gray instead of red."
-msgstr "Ha az előugró ablakban szereplő összes adat helyes, kattintson a :guilabel:`Save & Close` gombra. Ha a bejegyzésben már nincs hiba, a bejegyzés piros helyett szürkén jelenik meg."
+msgstr "Ha az előugró ablakban szereplő összes adat helyes, kattintson a :guilabel:`Mentés és bezárás` gombra. Ha a bejegyzésben már nincs hiba, a bejegyzés piros helyett szürkén jelenik meg."
 
 #: ../../content/applications/hr/attendances.rst:309
 msgid "To delete an entry, click the red :guilabel:`Delete` button on the pop-up window instead of making modifications to the entry."
-msgstr "Egy bejegyzés törléséhez kattintson az előugró ablakban lévő piros :guilabel:`Delete` gombra a módosítások elvégzése helyett."
+msgstr "Egy bejegyzés törléséhez kattintson az előugró ablakban lévő piros :guilabel:`Törlés` gombra a módosítások elvégzése helyett."
 
 #: ../../content/applications/hr/attendances.rst:313
 msgid ":doc:`attendances/check_in_check_out`"
@@ -439,7 +439,7 @@ msgstr "Jelentés megtekintése"
 
 #: ../../content/applications/hr/attendances/attendance_reporting.rst:13
 msgid "To view the attendance report, click :guilabel:`Reporting` in the top menu. The default report displays attendance information for current employees over the past three months, in a default :icon:`oi-view-pivot` :guilabel:`Pivot table`. The rows are populated by employee, while the columns are populated by the various attendance records. All entries are grouped by month."
-msgstr "A jelenléti jelentés megtekintéséhez kattintson a felső menüben a :guilabel:`Reporting` lehetőségre. Az alapértelmezett jelentés az aktuális alkalmazottak elmúlt három hónapjának jelenléti adatait jeleníti meg, alapértelmezett :icon:`oi-view-pivot` :guilabel:`Kimutatástábla` formátumban. A sorokat az alkalmazottak, az oszlopokat a különböző jelenléti rekordok töltik ki. Minden bejegyzés hónap szerint van csoportosítva."
+msgstr "A jelenléti jelentés megtekintéséhez kattintson a felső menüben a :guilabel:`Kimutatás` lehetőségre. Az alapértelmezett jelentés az aktuális alkalmazottak elmúlt három hónapjának jelenléti adatait jeleníti meg, alapértelmezett :icon:`oi-view-pivot` :guilabel:`Kimutatástábla` formátumban. A sorokat az alkalmazottak, az oszlopokat a különböző jelenléti rekordok töltik ki. Minden bejegyzés hónap szerint van csoportosítva."
 
 #: ../../content/applications/hr/attendances/attendance_reporting.rst:18
 msgid "The columns presented are:"
@@ -931,7 +931,7 @@ msgstr "Minden jelenléti rekord, amely jóváhagyást igényel, jellemzően át
 
 #: ../../content/applications/hr/attendances/management.rst:17
 msgid "The :guilabel:`Management` dashboard only displays attendance records for current employees that need to be approved, in a default list view. This is due to the two default filters in the search bar, the :guilabel:`To Approve` and :guilabel:`Active Employees`."
-msgstr "A :guilabel:`Management` irányítópult csak a jelenlegi alkalmazottak jóváhagyásra váró jelenléti nyilvántartásait jeleníti meg, alapértelmezett listanézetben. Ez a keresősáv két alapértelmezett szűrőjének, a :guilabel:`To Approve` és a :guilabel:`Active Employees` miatt van így."
+msgstr "A :guilabel:`Vezetőség` irányítópult csak a jelenlegi alkalmazottak jóváhagyásra váró jelenléti nyilvántartásait jeleníti meg, alapértelmezett listanézetben. Ez a keresősáv két alapértelmezett szűrőjének, a :guilabel:`Jóváhagyandó` és az :guilabel:`Aktív alkalmazottak` miatt van így."
 
 #: ../../content/applications/hr/attendances/management.rst:21
 msgid "Each attendance record displays the following information:"
@@ -939,27 +939,27 @@ msgstr "Minden jelenléti nyilvántartás a következő információkat tartalma
 
 #: ../../content/applications/hr/attendances/management.rst:23
 msgid ":guilabel:`Employee`: the name of the employee"
-msgstr ":guilabel:`Employee`: az alkalmazott neve"
+msgstr ":guilabel:`Munkavállaló`: az alkalmazott neve"
 
 #: ../../content/applications/hr/attendances/management.rst:24
 msgid ":guilabel:`Check In`: the date and time the employee checked in"
-msgstr ":guilabel:`Check In`: az alkalmazott bejelentkezésének dátuma és ideje"
+msgstr ":guilabel:`Belépés`: az alkalmazott bejelentkezésének dátuma és ideje"
 
 #: ../../content/applications/hr/attendances/management.rst:25
 msgid ":guilabel:`Check Out`: the date and time the employee checked out"
-msgstr ":guilabel:`Check Out`: az alkalmazott kijelentkezésének dátuma és ideje"
+msgstr ":guilabel:`Kilépés`: az alkalmazott kijelentkezésének dátuma és ideje"
 
 #: ../../content/applications/hr/attendances/management.rst:26
 msgid ":guilabel:`Worked Time`: the number of worked hours the employee logged"
-msgstr ":guilabel:`Worked Time`: a ledolgozott órák száma, amelyet az alkalmazott rögzített"
+msgstr ":guilabel:`Ledolgozott idő`: a ledolgozott órák száma, amelyet az alkalmazott rögzített"
 
 #: ../../content/applications/hr/attendances/management.rst:27
 msgid ":guilabel:`Worked Extra Hours`: the amount of overtime worked"
-msgstr ":guilabel:`Worked Extra Hours`: a túlórában ledolgozott idő mennyisége"
+msgstr ":guilabel:`Ledolgozott túlórák`: a túlórában ledolgozott idő mennyisége"
 
 #: ../../content/applications/hr/attendances/management.rst:28
 msgid ":guilabel:`Extra Hours`: the total extra hours logged"
-msgstr ":guilabel:`Extra Hours`: a rögzített összes túlóra"
+msgstr ":guilabel:`Túlóra`: a rögzített összes túlóra"
 
 #: ../../content/applications/hr/attendances/management.rst:29
 msgid ":guilabel:`Overtime Status`: the status of the attendance record. All attendance records that appear on this dashboard have a status of :guilabel:`To Approve`."
@@ -1023,11 +1023,11 @@ msgstr "A lehetséges opciók:"
 
 #: ../../content/applications/hr/attendances/management.rst:101
 msgid ":guilabel:`Kiosk`: the employee physically checked in or out using a :doc:`kiosk <kiosks>` device. The employee was present at the kiosk to check-in."
-msgstr ":guilabel:`Kiosk`: az alkalmazott fizikailag be- vagy kijelentkezett egy :doc:`kiosk <kiosks>` eszközön. Az alkalmazott jelen volt a kiosknál a bejelentkezéshez."
+msgstr ":guilabel:`Kioszk`: az alkalmazott fizikailag be- vagy kijelentkezett egy :doc:`kiosk <kiosks>` eszközön. Az alkalmazott jelen volt a kiosknál a bejelentkezéshez."
 
 #: ../../content/applications/hr/attendances/management.rst:103
 msgid ":guilabel:`Systray`: the employee checked in or out :doc:`directly from the database <check_in_check_out>`. Depending on the :guilabel:`IP Address` displayed on the detailed attendance record, the employee's location at the time of check-in can be determined."
-msgstr ":guilabel:`Systray`: az alkalmazott be- vagy kijelentkezett :doc:`közvetlenül az adatbázisból <check_in_check_out>`. A részletes jelenléti rekordon megjelenő :guilabel:`IP-cím` alapján meghatározható az alkalmazott tartózkodási helye a bejelentkezés időpontjában."
+msgstr ":guilabel:`Rendszertálca`: az alkalmazott be- vagy kijelentkezett :doc:`közvetlenül az adatbázisból <check_in_check_out>`. A részletes jelenléti rekordon megjelenő :guilabel:`IP-cím` alapján meghatározható az alkalmazott tartózkodási helye a bejelentkezés időpontjában."
 
 #: ../../content/applications/hr/attendances/management.rst:106
 msgid ":guilabel:`Manual`: the record was created manually in the **Attendances** app. This is typically done by management, to add a missing record."
@@ -1191,7 +1191,7 @@ msgstr ":guilabel:`Készségkezelés`: engedélyezze ezt a lehetőséget a :ref:
 
 #: ../../content/applications/hr/employees.rst:86
 msgid ":guilabel:`Remote Work`: enable this option to allow for a detailed schedule to appear on the employee form, in the :ref:`Work Information <employees/work-info-tab>` tab. When enabled, the specific location can be set for each working day for the employee. The corresponding icon is displayed in the upper-right corner of the employee card, indicating their location by icon, and status by color."
-msgstr ":guilabel:`Remote Work`: engedélyezze ezt a lehetőséget, hogy részletes beosztás jelenjen meg az alkalmazott űrlapján, a :ref:`Munkahelyi információk <employees/work-info-tab>` lapon. Ha engedélyezve van, minden munkanapra beállítható az alkalmazott konkrét helyszíne. A megfelelő ikon megjelenik az alkalmazott kártyájának jobb felső sarkában, amely ikonnal jelzi a tartózkodási helyet, és színnel az állapotot."
+msgstr ":guilabel:`Távmunka`: engedélyezze ezt a lehetőséget, hogy részletes beosztás jelenjen meg az alkalmazott űrlapján, a :ref:`Munkahelyi információk <employees/work-info-tab>` lapon. Ha engedélyezve van, minden munkanapra beállítható az alkalmazott konkrét helyszíne. A megfelelő ikon megjelenik az alkalmazott kártyájának jobb felső sarkában, amely ikonnal jelzi a tartózkodási helyet, és színnel az állapotot."
 
 #: ../../content/applications/hr/employees.rst:93
 msgid "A green :icon:`fa-home` :guilabel:`(home)` icon indicates the employee is working from home that day. A :icon:`fa-building` :guilabel:`(building)` icon means the employee is scheduled to work at the office."
@@ -1339,7 +1339,7 @@ msgstr "Tanúsítványok megtekintése"
 
 #: ../../content/applications/hr/employees/certifications.rst:18
 msgid "To view a full list of all employee certifications, navigate to :menuselection:`Employees app --> Reporting --> Certifications`."
-msgstr "Az összes alkalmazotti tanúsítvány teljes listájának megtekintéséhez navigáljon ide: :menuselection:`Employees app --> Reporting --> Certifications`."
+msgstr "Az összes alkalmazotti tanúsítvány teljes listájának megtekintéséhez navigáljon ide: :menuselection:`Employees app --> Kimutatás --> Tanúsítványok`."
 
 #: ../../content/applications/hr/employees/certifications.rst:21
 msgid "All certifications appear in a list view, grouped by employee. Each certification entry displays the following:"
@@ -1351,19 +1351,19 @@ msgstr ":guilabel:`Alkalmazott`: az alkalmazott neve, valamint az avatar képe."
 
 #: ../../content/applications/hr/employees/certifications.rst:25
 msgid ":guilabel:`Name`: the title of the certification."
-msgstr ":guilabel:`Name`: a tanúsítvány neve."
+msgstr ":guilabel:`Név`: a tanúsítvány neve."
 
 #: ../../content/applications/hr/employees/certifications.rst:26
 msgid ":guilabel:`Validity Start`: when the employee received the certification."
-msgstr ":guilabel:`Validity Start`: amikor az alkalmazott megkapta a tanúsítványt."
+msgstr ":guilabel:`Érvényesség kezdete`: amikor az alkalmazott megkapta a tanúsítványt."
 
 #: ../../content/applications/hr/employees/certifications.rst:27
 msgid ":guilabel:`Validity End`: when the certification expires."
-msgstr ":guilabel:`Validity End`: amikor a tanúsítvány lejár."
+msgstr ":guilabel:`Érvényesség vége`: amikor a tanúsítvány lejár."
 
 #: ../../content/applications/hr/employees/certifications.rst:28
 msgid ":guilabel:`Certification`: the corresponding course in the **Surveys** app that was completed by the employee, if applicable."
-msgstr ":guilabel:`Certification`: a **Felmérések** alkalmazásban szereplő megfelelő kurzus, amelyet az alkalmazott elvégzett, ha alkalmazható."
+msgstr ":guilabel:`Bizonyítvány`: a **Felmérések** alkalmazásban szereplő megfelelő kurzus, amelyet az alkalmazott elvégzett, ha alkalmazható."
 
 #: ../../content/applications/hr/employees/certifications.rst:31
 msgid "The entries are also color-coded. Current certifications that are still valid appear in black, expired certifications appear in red, and certifications that are going to expire within the next 90 days appear in orange."
@@ -1403,15 +1403,15 @@ msgstr "Egy alkalmazott tanúsítványának naplózásához navigáljon a :menus
 
 #: ../../content/applications/hr/employees/certifications.rst:85
 msgid ":guilabel:`Title`: Enter a short description for the certification in this field."
-msgstr ":guilabel:`Title`: Adjon meg egy rövid leírást a tanúsítványhoz ebben a mezőben."
+msgstr ":guilabel:`Cím`: Adjon meg egy rövid leírást a tanúsítványhoz ebben a mezőben."
 
 #: ../../content/applications/hr/employees/certifications.rst:86
 msgid ":guilabel:`Employee`: Using the drop-down menu, select the employee who received the certification."
-msgstr ":guilabel:`Employee`: A legördülő menü segítségével válassza ki a tanúsítványt megszerző alkalmazottat."
+msgstr ":guilabel:`Munkavállaló`: A legördülő menü segítségével válassza ki a tanúsítványt megszerző alkalmazottat."
 
 #: ../../content/applications/hr/employees/certifications.rst:88
 msgid ":guilabel:`Type`: Using the drop-down menu, select the type of certification received. This field determines where on the employee's resume the certification appears. To create a new :guilabel:`Type`, enter the type in the field, then click :guilabel:`Create [type]`."
-msgstr ":guilabel:`Type`: A legördülő menü segítségével válassza ki a kapott tanúsítvány típusát. Ez a mező határozza meg, hogy az alkalmazott önéletrajzában hol jelenik meg a tanúsítvány. Új :guilabel:`Type` létrehozásához írja be a típust a mezőbe, majd kattintson a :guilabel:`Create [type]` lehetőségre."
+msgstr ":guilabel:`Típus`: A legördülő menü segítségével válassza ki a kapott tanúsítvány típusát. Ez a mező határozza meg, hogy az alkalmazott önéletrajzában hol jelenik meg a tanúsítvány. Új :guilabel:`Típus` létrehozásához írja be a típust a mezőbe, majd kattintson a :guilabel:`Create [type]` lehetőségre."
 
 #: ../../content/applications/hr/employees/certifications.rst:92
 msgid "The default options are:"
@@ -1419,59 +1419,59 @@ msgstr "Az alapértelmezett lehetőségek:"
 
 #: ../../content/applications/hr/employees/certifications.rst:94
 msgid ":guilabel:`Experience`: Select this option to have the certification appear in the *Experience* section of the *Resume* tab on the :doc:`employee form <new_employee>`. Experience entries are typically previous jobs or internships."
-msgstr ":guilabel:`Experience`: Válassza ezt a lehetőséget, ha azt szeretné, hogy a tanúsítvány a :doc:`alkalmazotti űrlap <new_employee>` *Önéletrajz* lapjának *Tapasztalat* szakaszában jelenjen meg. A tapasztalati bejegyzések jellemzően korábbi munkahelyek vagy szakmai gyakorlatok."
+msgstr ":guilabel:`Tapasztalat`: Válassza ezt a lehetőséget, ha azt szeretné, hogy a tanúsítvány a :doc:`alkalmazotti űrlap <new_employee>` *Önéletrajz* lapjának *Tapasztalat* szakaszában jelenjen meg. A tapasztalati bejegyzések jellemzően korábbi munkahelyek vagy szakmai gyakorlatok."
 
 #: ../../content/applications/hr/employees/certifications.rst:97
 msgid ":guilabel:`Education`: Select this option to have the certification appear in the *Education* section of the *Resume* tab on the :doc:`employee form <new_employee>`."
-msgstr ":guilabel:`Education`: Válassza ezt a lehetőséget, ha azt szeretné, hogy a tanúsítvány az *Önéletrajz* lap *Oktatás* szakaszában jelenjen meg a :doc:`munkavállalói űrlapon <new_employee>`."
+msgstr ":guilabel:`Tanulmányok`: Válassza ezt a lehetőséget, ha azt szeretné, hogy a tanúsítvány az *Önéletrajz* lap *Oktatás* szakaszában jelenjen meg a :doc:`munkavállalói űrlapon <new_employee>`."
 
 #: ../../content/applications/hr/employees/certifications.rst:99
 msgid ":guilabel:`Social Media`: Select this option to have the certification appear in the *Social Media* section of the *Resume* tab on the :doc:`employee form <new_employee>`. Social Media entries typically relate to certifications relating to digital marketing, social media management, and specific trainings from social media platforms."
-msgstr ":guilabel:`Social Media`: Válassza ezt a lehetőséget, ha azt szeretné, hogy a tanúsítvány az *Önéletrajz* lap *Közösségi média* szakaszában jelenjen meg a :doc:`munkavállalói űrlapon <new_employee>`. A közösségi média bejegyzések jellemzően digitális marketinghez, közösségimédia-kezeléshez, illetve közösségi média platformok által nyújtott specifikus képzésekhez kapcsolódó tanúsítványokra vonatkoznak."
+msgstr ":guilabel:`Közösségi média`: Válassza ezt a lehetőséget, ha azt szeretné, hogy a tanúsítvány az *Önéletrajz* lap *Közösségi média* szakaszában jelenjen meg a :doc:`munkavállalói űrlapon <new_employee>`. A közösségi média bejegyzések jellemzően digitális marketinghez, közösségimédia-kezeléshez, illetve közösségi média platformok által nyújtott specifikus képzésekhez kapcsolódó tanúsítványokra vonatkoznak."
 
 #: ../../content/applications/hr/employees/certifications.rst:103
 msgid ":guilabel:`Internal Certification`: Select this option to have the certification appear in the *Internal Certification* section of the *Resume* tab on the :doc:`employee form <new_employee>`. Internal certifications entries are tied to courses, training, or programs created by the company, that once completed, have a certification associated with it."
-msgstr ":guilabel:`Internal Certification`: Válassza ezt a lehetőséget, ha azt szeretné, hogy a tanúsítvány az *Önéletrajz* lap *Belső tanúsítvány* szakaszában jelenjen meg a :doc:`munkavállalói űrlapon <new_employee>`. A belső tanúsítvány bejegyzések a vállalat által létrehozott kurzusokhoz, képzésekhez vagy programokhoz kapcsolódnak, amelyek elvégzése után egy tanúsítvány kerül kiadásra."
+msgstr ":guilabel:`Belső bizonyítvány`: Válassza ezt a lehetőséget, ha azt szeretné, hogy a tanúsítvány az *Önéletrajz* lap *Belső tanúsítvány* szakaszában jelenjen meg a :doc:`munkavállalói űrlapon <new_employee>`. A belső tanúsítvány bejegyzések a vállalat által létrehozott kurzusokhoz, képzésekhez vagy programokhoz kapcsolódnak, amelyek elvégzése után egy tanúsítvány kerül kiadásra."
 
 #: ../../content/applications/hr/employees/certifications.rst:107
 msgid ":guilabel:`Completed Internal Training`: Select this option to have the certification appear in the *Completed Internal Training* section of the *Resume* tab on the :doc:`employee form <new_employee>`. Completed internal training entries are typically associated with trainings created by the company, for company-specific processes. These do not result in any certifications, but are logged on the employee profile to indicate completed training."
-msgstr ":guilabel:`Completed Internal Training`: Válassza ezt a lehetőséget, ha azt szeretné, hogy a tanúsítvány az *Önéletrajz* lap *Befejezett belső képzés* szakaszában jelenjen meg a :doc:`munkavállalói űrlapon <new_employee>`. A befejezett belső képzés bejegyzések jellemzően a vállalat által, vállalat-specifikus folyamatokhoz létrehozott képzésekhez kapcsolódnak. Ezek nem eredményeznek tanúsítványt, de rögzítésre kerülnek a munkavállalói profilon a befejezett képzés jelzéseként."
+msgstr ":guilabel:`Belső képzés teljesítve`: Válassza ezt a lehetőséget, ha azt szeretné, hogy a tanúsítvány az *Önéletrajz* lap *Befejezett belső képzés* szakaszában jelenjen meg a :doc:`munkavállalói űrlapon <new_employee>`. A befejezett belső képzés bejegyzések jellemzően a vállalat által, vállalat-specifikus folyamatokhoz létrehozott képzésekhez kapcsolódnak. Ezek nem eredményeznek tanúsítványt, de rögzítésre kerülnek a munkavállalói profilon a befejezett képzés jelzéseként."
 
 #: ../../content/applications/hr/employees/certifications.rst:113
 msgid ":guilabel:`Display Type`: Select the visibility of the certification in this field. The default options are:"
-msgstr ":guilabel:`Display Type`: Ebben a mezőben válassza ki a tanúsítvány láthatóságát. Az alapértelmezett lehetőségek:"
+msgstr ":guilabel:`Megjelenítés típus`: Ebben a mezőben válassza ki a tanúsítvány láthatóságát. Az alapértelmezett lehetőségek:"
 
 #: ../../content/applications/hr/employees/certifications.rst:116
 msgid ":guilabel:`Classic`: Select this option to have the certification appear in the *Resume* section of the employee form, and **not** appear on the *Employee Certifications* report."
-msgstr ":guilabel:`Classic`: Válassza ezt a lehetőséget, ha azt szeretné, hogy a tanúsítvány a munkavállalói űrlap *Önéletrajz* szakaszában jelenjen meg, és **ne** szerepeljen a *Munkavállalói tanúsítványok* jelentésben."
+msgstr ":guilabel:`Klasszikus`: Válassza ezt a lehetőséget, ha azt szeretné, hogy a tanúsítvány a munkavállalói űrlap *Önéletrajz* szakaszában jelenjen meg, és **ne** szerepeljen a *Munkavállalói tanúsítványok* jelentésben."
 
 #: ../../content/applications/hr/employees/certifications.rst:118
 msgid ":guilabel:`Certification`: select this option to have the certification appear in the *Resume* section of the employee form, **and** appear on the *Employee Certifications* report. Once this is selected, a :guilabel:`Certification` field appears beneath the :guilabel:`Display Type` field. Using the drop-down menu, select the corresponding **Surveys** app certification the employee took. This field **only** appears if the **Surveys** app is installed."
-msgstr ":guilabel:`Certification`: Válassza ezt a lehetőséget, ha azt szeretné, hogy a tanúsítvány a munkavállalói űrlap *Önéletrajz* szakaszában jelenjen meg, **és** szerepeljen a *Munkavállalói tanúsítványok* jelentésben. Ennek kiválasztása után egy :guilabel:`Certification` mező jelenik meg a :guilabel:`Display Type` mező alatt. A legördülő menü segítségével válassza ki a megfelelő **Surveys** alkalmazásbeli tanúsítványt, amelyet a munkavállaló teljesített. Ez a mező **csak akkor** jelenik meg, ha a **Surveys** alkalmazás telepítve van."
+msgstr ":guilabel:`Bizonyítvány`: Válassza ezt a lehetőséget, ha azt szeretné, hogy a tanúsítvány a munkavállalói űrlap *Önéletrajz* szakaszában jelenjen meg, **és** szerepeljen a *Munkavállalói tanúsítványok* jelentésben. Ennek kiválasztása után egy :guilabel:`Bizonyítvány` mező jelenik meg a :guilabel:`Megjelenítés típus` mező alatt. A legördülő menü segítségével válassza ki a megfelelő **Surveys** alkalmazásbeli tanúsítványt, amelyet a munkavállaló teljesített. Ez a mező **csak akkor** jelenik meg, ha a **Surveys** alkalmazás telepítve van."
 
 #: ../../content/applications/hr/employees/certifications.rst:123
 msgid ":guilabel:`Course`: Select this option to have the certification appear in the *Resume* section of the employee form, and **not** appear on the *Employee Certifications* report. Once this option is selected, a :guilabel:`Course` field appears beneath the :guilabel:`Display Type` field. Using the drop-down menu, select the corresponding **eLearning** course the employee took. This field **only** appears if the **eLearning** app is installed."
-msgstr ":guilabel:`Course`: Válassza ezt a lehetőséget, ha azt szeretné, hogy a tanúsítvány a munkavállalói űrlap *Önéletrajz* szakaszában jelenjen meg, és **ne** szerepeljen a *Munkavállalói tanúsítványok* jelentésben. Az opció kiválasztása után egy :guilabel:`Course` mező jelenik meg a :guilabel:`Display Type` mező alatt. A legördülő menü segítségével válassza ki a megfelelő **eLearning** kurzust, amelyet a munkavállaló elvégzett. Ez a mező **csak akkor** jelenik meg, ha az **eLearning** alkalmazás telepítve van."
+msgstr ":guilabel:`Kurzus`: Válassza ezt a lehetőséget, ha azt szeretné, hogy a tanúsítvány a munkavállalói űrlap *Önéletrajz* szakaszában jelenjen meg, és **ne** szerepeljen a *Munkavállalói tanúsítványok* jelentésben. Az opció kiválasztása után egy :guilabel:`Kurzus` mező jelenik meg a :guilabel:`Megjelenítés típus` mező alatt. A legördülő menü segítségével válassza ki a megfelelő **eLearning** kurzust, amelyet a munkavállaló elvégzett. Ez a mező **csak akkor** jelenik meg, ha az **eLearning** alkalmazás telepítve van."
 
 #: ../../content/applications/hr/employees/certifications.rst:129
 msgid ":guilabel:`Description`: Enter a description for the certification in this field."
-msgstr ":guilabel:`Description`: Írja be a tanúsítvány leírását ebbe a mezőbe."
+msgstr ":guilabel:`Leírás`: Írja be a tanúsítvány leírását ebbe a mezőbe."
 
 #: ../../content/applications/hr/employees/certifications.rst:130
 msgid ":guilabel:`Duration`: Click into the first field, and a calendar pop-over window appears. Click on the start and end dates for the certification validity period. When the correct dates are selected, click :icon:`fa-check` :guilabel:`Apply`, and both fields are populated."
-msgstr ":guilabel:`Duration`: Kattintson az első mezőbe, és megjelenik egy naptár előugró ablak. Kattintson a tanúsítvány érvényességi időszakának kezdő és záró dátumára. A megfelelő dátumok kiválasztása után kattintson az :icon:`fa-check` :guilabel:`Apply` gombra, és mindkét mező kitöltésre kerül."
+msgstr ":guilabel:`Időtartam`: Kattintson az első mezőbe, és megjelenik egy naptár előugró ablak. Kattintson a tanúsítvány érvényességi időszakának kezdő és záró dátumára. A megfelelő dátumok kiválasztása után kattintson az :icon:`fa-check` :guilabel:`Alkalmazás` gombra, és mindkét mező kitöltésre kerül."
 
 #: ../../content/applications/hr/employees/certifications.rst:143
 msgid "Once a certification is logged for an employee, a new certification of the *same type* (i.e. :guilabel:`Education` or  :guilabel:`Internal Certification`) can be added directly from the employee form, instead of the :guilabel:`Employee Certifications` dashboard."
-msgstr "Miután egy munkavállaló számára tanúsítvány kerül rögzítésre, egy *azonos típusú* új tanúsítvány (pl. :guilabel:`Education` vagy :guilabel:`Internal Certification`) közvetlenül a munkavállalói űrlapról is hozzáadható, a :guilabel:`Employee Certifications` irányítópult helyett."
+msgstr "Miután egy munkavállaló számára tanúsítvány kerül rögzítésre, egy *azonos típusú* új tanúsítvány (pl. :guilabel:`Tanulmányok` vagy :guilabel:`Belső bizonyítvány`) közvetlenül a munkavállalói űrlapról is hozzáadható, a :guilabel:`Munkavállalói tanúsítványok` irányítópult helyett."
 
 #: ../../content/applications/hr/employees/certifications.rst:147
 msgid "In the main **Employees** app dashboard, click on an employee profile to open their employee form. In the :guilabel:`RESUME` tab, click the :guilabel:`ADD` button at the end of the corresponding certification line."
-msgstr "A fő **Employees** alkalmazás irányítópultján kattintson egy munkavállalói profilra az űrlap megnyitásához. Az :guilabel:`RESUME` lapon kattintson az :guilabel:`ADD` gombra a megfelelő tanúsítványsor végén."
+msgstr "A fő **Employees** alkalmazás irányítópultján kattintson egy munkavállalói profilra az űrlap megnyitásához. Az :guilabel:`RESUME` lapon kattintson az :guilabel:`ÚJ` gombra a megfelelő tanúsítványsor végén."
 
 #: ../../content/applications/hr/employees/certifications.rst:151
 msgid "This :guilabel:`ADD` button **only** appears on employee profiles that already have a certification."
-msgstr "Ez az :guilabel:`ADD` gomb **csak** azokon a munkavállalói profilokon jelenik meg, amelyeknél már szerepel tanúsítvány."
+msgstr "Ez az :guilabel:`ÚJ` gomb **csak** azokon a munkavállalói profilokon jelenik meg, amelyeknél már szerepel tanúsítvány."
 
 #: ../../content/applications/hr/employees/contracts.rst:5
 msgid "A *contract* records the terms of an employee's position: when the employment starts and ends, the job position and department, the working schedule, and the gross wage. Every employee who is paid, or whose working time has to be tracked against a schedule, needs a running contract."
@@ -1621,27 +1621,27 @@ msgstr "Új részlegek létrehozása"
 
 #: ../../content/applications/hr/employees/departments.rst:12
 msgid "To make a new department, navigate to :menuselection:`Employees app --> Departments`, then click the :guilabel:`New` button in the top-left corner to reveal a blank department form. Fill out the following information on the department form:"
-msgstr "Új részleg létrehozásához navigáljon a :menuselection:`Employees app --> Departments` menüpontra, majd kattintson a bal felső sarokban lévő :guilabel:`New` gombra egy üres részlegűrlap megjelenítéséhez. Töltse ki az alábbi adatokat a részlegűrlapon:"
+msgstr "Új részleg létrehozásához navigáljon az :menuselection:`Employees app --> Részlegek` menüpontra, majd kattintson a bal felső sarokban lévő :guilabel:`Új` gombra egy üres részlegűrlap megjelenítéséhez. Töltse ki az alábbi adatokat a részlegűrlapon:"
 
 #: ../../content/applications/hr/employees/departments.rst:16
 msgid ":guilabel:`Department Name`: enter a name for the department."
-msgstr ":guilabel:`Department Name`: adja meg a részleg nevét."
+msgstr ":guilabel:`Részleg neve`: adja meg a részleg nevét."
 
 #: ../../content/applications/hr/employees/departments.rst:17
 msgid ":guilabel:`Manager`: using the drop-down menu, select the department manager."
-msgstr ":guilabel:`Manager`: a legördülő menü segítségével válassza ki a részlegvezető nevét."
+msgstr ":guilabel:`Menedzser`: a legördülő menü segítségével válassza ki a részlegvezető nevét."
 
 #: ../../content/applications/hr/employees/departments.rst:18
 msgid ":guilabel:`Parent Department`: if the new department is housed within another department (has a parent department), select the parent department using the drop-down menu."
-msgstr ":guilabel:`Parent Department`: ha az új részleg egy másik részlegen belül helyezkedik el (van fölérendelt részlege), válassza ki a fölérendelt részleget a legördülő menü segítségével."
+msgstr ":guilabel:`Főrészleg`: ha az új részleg egy másik részlegen belül helyezkedik el (van fölérendelt részlege), válassza ki a fölérendelt részleget a legördülő menü segítségével."
 
 #: ../../content/applications/hr/employees/departments.rst:20
 msgid ":guilabel:`Company`: using the drop-down menu, select the company the department is part of. This field only appears in a multi-company database."
-msgstr ":guilabel:`Company`: a legördülő menü segítségével válassza ki azt a vállalatot, amelyhez a részleg tartozik. Ez a mező csak többvállalatos adatbázisban jelenik meg."
+msgstr ":guilabel:`Vállalat`: a legördülő menü segítségével válassza ki azt a vállalatot, amelyhez a részleg tartozik. Ez a mező csak többvállalatos adatbázisban jelenik meg."
 
 #: ../../content/applications/hr/employees/departments.rst:22
 msgid ":guilabel:`Color`: select a color for the department. Click the colored box to display all the color options. Click on a color to select it."
-msgstr ":guilabel:`Color`: válasszon színt a részleghez. Kattintson a színes négyzetre az összes színlehetőség megjelenítéséhez. Kattintson egy színre a kiválasztásához."
+msgstr ":guilabel:`Szín`: válasszon színt a részleghez. Kattintson a színes négyzetre az összes színlehetőség megjelenítéséhez. Kattintson egy színre a kiválasztásához."
 
 #: ../../content/applications/hr/employees/departments.rst:24
 msgid ":guilabel:`Default Review Questionnaire`: using the drop-down menu, select the questionnaire proposed for the performance reviews of this department, unless the employee has one of their own. This field **only** appears if the **Performance** app is installed, and only to users with the :guilabel:`Officer` access level of the **Performance** category."
@@ -1653,7 +1653,7 @@ msgstr "Az űrlap kitöltése után kattintson a :icon:`fa-cloud-upload` :guilab
 
 #: ../../content/applications/hr/employees/departments.rst:42
 msgid "The form auto-saves while data is entered, however the :guilabel:`Department Organization` chart does **not** appear until the form is manually saved. If the form is not saved, the :guilabel:`Department Organization` chart is visible upon opening the department card from the :guilabel:`Departments` dashboard."
-msgstr "Az űrlap automatikusan menti az adatokat beírás közben, azonban a :guilabel:`Department Organization` diagram **nem** jelenik meg, amíg az űrlapot manuálisan nem mentik el. Ha az űrlap nincs elmentve, a :guilabel:`Department Organization` diagram a részleg kártyájának a :guilabel:`Departments` irányítópultról történő megnyitásakor lesz látható."
+msgstr "Az űrlap automatikusan menti az adatokat beírás közben, azonban a :guilabel:`Részleg szervezete` diagram **nem** jelenik meg, amíg az űrlapot manuálisan nem mentik el. Ha az űrlap nincs elmentve, a :guilabel:`Részleg szervezete` diagram a részleg kártyájának a :guilabel:`Részlegek` irányítópultról történő megnyitásakor lesz látható."
 
 #: ../../content/applications/hr/employees/departments.rst:48
 msgid ":doc:`../performance`"
@@ -1665,11 +1665,11 @@ msgstr "Részlegek irányítópult"
 
 #: ../../content/applications/hr/employees/departments.rst:53
 msgid "To view the currently configured departments, navigate to :menuselection:`Employees app --> Departments`. All departments appear in a Kanban view, and are listed in alphabetical order."
-msgstr "A jelenleg konfigurált részlegek megtekintéséhez navigáljon ide: :menuselection:`Employees app --> Departments`. Minden részleg Kanban nézetben jelenik meg, ábécé sorrendben felsorolva."
+msgstr "A jelenleg konfigurált részlegek megtekintéséhez navigáljon ide: :menuselection:`Employees app --> Részlegek`. Minden részleg Kanban nézetben jelenik meg, ábécé sorrendben felsorolva."
 
 #: ../../content/applications/hr/employees/departments.rst:56
 msgid "The default view for the :guilabel:`Departments` dashboard is a :ref:`Kanban view <employees/department-kanban>`. It is possible to view the departments in two other forms: a :ref:`list view <employees/department-list>` and a :ref:`hierarchy view <employees/department-hierarchy>`."
-msgstr "A :guilabel:`Departments` irányítópult alapértelmezett nézete egy :ref:`Kanban nézet <employees/department-kanban>`. A részlegek két másik formában is megtekinthetők: :ref:`lista nézetben <employees/department-list>` és :ref:`hierarchia nézetben <employees/department-hierarchy>`."
+msgstr "A :guilabel:`Részlegek` irányítópult alapértelmezett nézete egy :ref:`Kanban nézet <employees/department-kanban>`. A részlegek két másik formában is megtekinthetők: :ref:`lista nézetben <employees/department-list>` és :ref:`hierarchia nézetben <employees/department-hierarchy>`."
 
 #: ../../content/applications/hr/employees/departments.rst:72
 #: ../../content/applications/hr/fleet/accidents.rst:151
@@ -1679,23 +1679,23 @@ msgstr "Kanban nézet"
 
 #: ../../content/applications/hr/employees/departments.rst:74
 msgid "Each department has its own Kanban card on the main :guilabel:`Departments` dashboard. Each department card displays the following information, if available:"
-msgstr "Minden részlegnek saját Kanban kártyája van a főbb :guilabel:`Departments` irányítópulton. Minden részleg kártyáján a következő információk jelennek meg, ha elérhetők:"
+msgstr "Minden részlegnek saját Kanban kártyája van a főbb :guilabel:`Részlegek` irányítópulton. Minden részleg kártyáján a következő információk jelennek meg, ha elérhetők:"
 
 #: ../../content/applications/hr/employees/departments.rst:77
 msgid ":guilabel:`Name`: the name of the department."
-msgstr ":guilabel:`Name`: a részleg neve."
+msgstr ":guilabel:`Név`: a részleg neve."
 
 #: ../../content/applications/hr/employees/departments.rst:78
 msgid ":guilabel:`Manager`: the name and image of the department manager."
-msgstr ":guilabel:`Manager`: a részlegvezető neve és képe."
+msgstr ":guilabel:`Menedzser`: a részlegvezető neve és képe."
 
 #: ../../content/applications/hr/employees/departments.rst:79
 msgid ":guilabel:`Company`: the company the department is part of, including the location icon."
-msgstr ":guilabel:`Company`: az a vállalat, amelyhez a részleg tartozik, a helyszín ikonjával együtt."
+msgstr ":guilabel:`Vállalat`: az a vállalat, amelyhez a részleg tartozik, a helyszín ikonjával együtt."
 
 #: ../../content/applications/hr/employees/departments.rst:80
 msgid ":guilabel:`Employees`: the number of employees within the department."
-msgstr ":guilabel:`Employees`: a részlegen belüli munkavállalók száma."
+msgstr ":guilabel:`Munkavállalók`: a részlegen belüli munkavállalók száma."
 
 #: ../../content/applications/hr/employees/departments.rst:81
 msgid ":guilabel:`Time Off Requests`: the number of unapproved time off requests for employees in the department :ref:`awaiting approval <time_off/manage-time-off>` . This **only** appears if there are requests to approve."
@@ -2708,11 +2708,11 @@ msgstr ":guilabel:`Összefoglalás`: Adjon meg egy rövid leírást a lépéshez
 
 #: ../../content/applications/hr/employees/offboarding.rst:104
 msgid ":guilabel:`Assignment`: Using the drop-down menu, select the person assigned to perform the activity. The default options are: :guilabel:`Ask at launch`, :guilabel:`Default user`, :guilabel:`Coach`, :guilabel:`Manager`, and :guilabel:`Employee`. If the **Fleet** app is installed, a :guilabel:`Fleet Manager` option is available."
-msgstr ":guilabel:`Hozzárendelés`: A legördülő menü segítségével válassza ki a tevékenység elvégzésére kijelölt személyt. Az alapértelmezett lehetőségek: :guilabel:`Kérdezze meg indításkor`, :guilabel:`Alapértelmezett felhasználó`, :guilabel:`Coach`, :guilabel:`Vezető`, és :guilabel:`Alkalmazott`. Ha a **Flotta** alkalmazás telepítve van, egy :guilabel:`Flottatanácsadó` lehetőség is elérhető."
+msgstr ":guilabel:`Hozzárendelés`: A legördülő menü segítségével válassza ki a tevékenység elvégzésére kijelölt személyt. Az alapértelmezett lehetőségek: :guilabel:`Kérdezze meg indításkor`, :guilabel:`Alapértelmezett felhasználó`, :guilabel:`Tréner`, :guilabel:`Vezető`, és :guilabel:`Alkalmazott`. Ha a **Flotta** alkalmazás telepítve van, egy :guilabel:`Flottatanácsadó` lehetőség is elérhető."
 
 #: ../../content/applications/hr/employees/offboarding.rst:110
 msgid "The selection for the :guilabel:`Assignment` role is in relation to the employee. If :guilabel:`Coach` is selected, the employee's coach is assigned to the activity."
-msgstr "A :guilabel:`Hozzárendelés` szerepkör kiválasztása az alkalmazotthoz viszonyítva értendő. Ha a :guilabel:`Coach` van kiválasztva, az alkalmazott coachja kerül hozzárendelésre a tevékenységhez."
+msgstr "A :guilabel:`Hozzárendelés` szerepkör kiválasztása az alkalmazotthoz viszonyítva értendő. Ha a :guilabel:`Tréner` van kiválasztva, az alkalmazott coachja kerül hozzárendelésre a tevékenységhez."
 
 #: ../../content/applications/hr/employees/offboarding.rst:113
 msgid "If :guilabel:`Default user` is selected, an :guilabel:`Assigned to` field appears. Using the drop-down menu, select the user who will always be assigned this activity."
@@ -2841,7 +2841,7 @@ msgstr "Az onboarding terv megtekintése"
 
 #: ../../content/applications/hr/employees/onboarding.rst:15
 msgid "Before onboarding can begin, it is recommended to check the default onboarding plan that comes preconfigured with the **Employees** app. To view the current default plan, navigate to :menuselection:`Employees app --> Configuration --> Activity Plan`. Click :guilabel:`Onboarding` to view the detailed onboarding plan form."
-msgstr "Az onboarding megkezdése előtt ajánlott ellenőrizni az **Employees** alkalmazáshoz előre konfigurált alapértelmezett onboarding tervet. Az aktuális alapértelmezett terv megtekintéséhez navigáljon ide: :menuselection:`Employees app --> Configuration --> Activity Plan`. Kattintson az :guilabel:`Onboarding` elemre a részletes onboarding terv űrlapjának megtekintéséhez."
+msgstr "Az onboarding megkezdése előtt ajánlott ellenőrizni az **Employees** alkalmazáshoz előre konfigurált alapértelmezett onboarding tervet. Az aktuális alapértelmezett terv megtekintéséhez navigáljon ide: :menuselection:`Employees app --> Konfiguráció --> Tevékenység terv`. Kattintson a :guilabel:`Beléptetés` elemre a részletes onboarding terv űrlapjának megtekintéséhez."
 
 #: ../../content/applications/hr/employees/onboarding.rst:22
 msgid "The plan form displays the following information:"
@@ -2849,19 +2849,19 @@ msgstr "A terv űrlap a következő információkat jeleníti meg:"
 
 #: ../../content/applications/hr/employees/onboarding.rst:24
 msgid ":guilabel:`Plan Name`: the specific name for the onboarding plan."
-msgstr ":guilabel:`Plan Name`: az onboarding terv meghatározott neve."
+msgstr ":guilabel:`Terv neve`: az onboarding terv meghatározott neve."
 
 #: ../../content/applications/hr/employees/onboarding.rst:25
 msgid ":guilabel:`Model`: specifies where this plan can be used. In this case, in the **Employees** app."
-msgstr ":guilabel:`Model`: meghatározza, hogy ez a terv hol használható. Ebben az esetben az **Employees** alkalmazásban."
+msgstr ":guilabel:`Modell`: meghatározza, hogy ez a terv hol használható. Ebben az esetben az **Employees** alkalmazásban."
 
 #: ../../content/applications/hr/employees/onboarding.rst:26
 msgid ":guilabel:`Department`: if left blank (the default setting) this plan is available for all departments. Limit the use of the plan to a specific department by selecting the department using the drop-down menu."
-msgstr ":guilabel:`Department`: ha üresen marad (az alapértelmezett beállítás), a terv minden részleg számára elérhető. A terv használatát egy adott részlegre korlátozhatja a legördülő menüből kiválasztva."
+msgstr ":guilabel:`Részleg`: ha üresen marad (az alapértelmezett beállítás), a terv minden részleg számára elérhető. A terv használatát egy adott részlegre korlátozhatja a legördülő menüből kiválasztva."
 
 #: ../../content/applications/hr/employees/onboarding.rst:29
 msgid ":guilabel:`Activities To Create`: this tab lists all the onboarding steps. Each row displays:"
-msgstr ":guilabel:`Activities To Create`: ez a fül felsorolja az összes onboarding lépést. Minden sor a következőket jeleníti meg:"
+msgstr ":guilabel:`Létrehozandó tevékenységek`: ez a fül felsorolja az összes onboarding lépést. Minden sor a következőket jeleníti meg:"
 
 #: ../../content/applications/hr/employees/onboarding.rst:31
 msgid ":guilabel:`Activity Type`: the specific activity for the step. The default options are :guilabel:`Email`, :guilabel:`Call`, :guilabel:`Meeting`, :guilabel:`To-Do`, or :guilabel:`Upload Document`."
@@ -2869,51 +2869,51 @@ msgstr ":guilabel:`Tevékenység típusa`: a lépéshez tartozó konkrét tevék
 
 #: ../../content/applications/hr/employees/onboarding.rst:34
 msgid ":guilabel:`Summary`: a one line description of the step."
-msgstr ":guilabel:`Summary`: a lépés egysoros leírása."
+msgstr ":guilabel:`Összefoglaló`: a lépés egysoros leírása."
 
 #: ../../content/applications/hr/employees/onboarding.rst:35
 msgid ":guilabel:`Assignment`: chooses who completes the activity, relative to the new hire:"
-msgstr ":guilabel:`Assignment`: meghatározza, hogy ki hajtja végre a tevékenységet az új belépőhöz képest:"
+msgstr ":guilabel:`Hozzárendelés`: meghatározza, hogy ki hajtja végre a tevékenységet az új belépőhöz képest:"
 
 #: ../../content/applications/hr/employees/onboarding.rst:37
 msgid ":guilabel:`Ask at launch`: choose the user in the :guilabel:`Assigned To` field when :ref:`launching the onboarding plan <employees/launch-plan>`."
-msgstr ":guilabel:`Ask at launch`: válassza ki a felhasználót a :guilabel:`Assigned To` mezőben a :ref:`beilleszkedési terv indításakor <employees/launch-plan>`."
+msgstr ":guilabel:`Kérdezzen indításkor`: válassza ki a felhasználót a :guilabel:`Hozzárendelve` mezőben a :ref:`beilleszkedési terv indításakor <employees/launch-plan>`."
 
 #: ../../content/applications/hr/employees/onboarding.rst:39
 msgid ":guilabel:`Default user`: choose a user who always handles this activity. Defined in the :guilabel:`Assigned to` field."
-msgstr ":guilabel:`Default user`: válasszon egy felhasználót, aki mindig kezeli ezt a tevékenységet. Az :guilabel:`Assigned to` mezőben definiálható."
+msgstr ":guilabel:`Alapértelmezett felhasználó`: válasszon egy felhasználót, aki mindig kezeli ezt a tevékenységet. A :guilabel:`Hozzárendelve` mezőben definiálható."
 
 #: ../../content/applications/hr/employees/onboarding.rst:41
 msgid ":guilabel:`Manager`: assigns the employee's manager as defined on the employee record."
-msgstr ":guilabel:`Manager`: a munkavállalói rekordban meghatározott vezető kerül hozzárendelésre."
+msgstr ":guilabel:`Menedzser`: a munkavállalói rekordban meghatározott vezető kerül hozzárendelésre."
 
 #: ../../content/applications/hr/employees/onboarding.rst:42
 msgid ":guilabel:`Coach`:  assigns the employee's coach as defined on the employee record."
-msgstr ":guilabel:`Coach`: a munkavállalói rekordban meghatározott mentor kerül hozzárendelésre."
+msgstr ":guilabel:`Tréner`: a munkavállalói rekordban meghatározott mentor kerül hozzárendelésre."
 
 #: ../../content/applications/hr/employees/onboarding.rst:43
 msgid ":guilabel:`Employee`: the new hire completes the activity."
-msgstr ":guilabel:`Employee`: az újonnan felvett munkavállaló hajtja végre a tevékenységet."
+msgstr ":guilabel:`Munkavállaló`: az újonnan felvett munkavállaló hajtja végre a tevékenységet."
 
 #: ../../content/applications/hr/employees/onboarding.rst:44
 msgid ":guilabel:`Fleet Manager`: assigns the designated **Fleet** app manager. This option is only available if the **Fleet** app is installed."
-msgstr ":guilabel:`Fleet Manager`: a kijelölt **Fleet** alkalmazáskezelő kerül hozzárendelésre. Ez a lehetőség csak akkor érhető el, ha a **Fleet** alkalmazás telepítve van."
+msgstr ":guilabel:`Flottamenedzser`: a kijelölt **Fleet** alkalmazáskezelő kerül hozzárendelésre. Ez a lehetőség csak akkor érhető el, ha a **Fleet** alkalmazás telepítve van."
 
 #: ../../content/applications/hr/employees/onboarding.rst:47
 msgid ":guilabel:`Assigned to`: this field remains blank, unless :guilabel:`Default user` is selected for the :guilabel:`Assignment` field. If :guilabel:`Default user` is selected, this field is populated with the selected user."
-msgstr ":guilabel:`Assigned to`: ez a mező üresen marad, kivéve ha az :guilabel:`Assignment` mezőhöz :guilabel:`Default user` van kiválasztva. Ha :guilabel:`Default user` van kiválasztva, a mező automatikusan kitöltődik a kijelölt felhasználóval."
+msgstr ":guilabel:`Hozzárendelve`: ez a mező üresen marad, kivéve ha a :guilabel:`Hozzárendelés` mezőhöz :guilabel:`Alapértelmezett felhasználó` van kiválasztva. Ha :guilabel:`Alapértelmezett felhasználó` van kiválasztva, a mező automatikusan kitöltődik a kijelölt felhasználóval."
 
 #: ../../content/applications/hr/employees/onboarding.rst:50
 msgid ":guilabel:`Interval`: the time when the activity is active."
-msgstr ":guilabel:`Interval`: az az időszak, amikor a tevékenység aktív."
+msgstr ":guilabel:`Intervallum`: az az időszak, amikor a tevékenység aktív."
 
 #: ../../content/applications/hr/employees/onboarding.rst:51
 msgid ":guilabel:`Unit`: the set time interval, either :guilabel:`days`, :guilabel:`weeks`, or :guilabel:`months`."
-msgstr ":guilabel:`Unit`: a beállított időegység: :guilabel:`days`, :guilabel:`weeks` vagy :guilabel:`months`."
+msgstr ":guilabel:`Egység`: a beállított időegység: :guilabel:`nap`, :guilabel:`hét` vagy :guilabel:`hónap`."
 
 #: ../../content/applications/hr/employees/onboarding.rst:53
 msgid ":guilabel:`Trigger`: how scheduling is determined for the activity. Options are either :guilabel:`Before Plan Date` or :guilabel:`After Plan Date`."
-msgstr ":guilabel:`Trigger`: meghatározza a tevékenység ütemezésének módját. Lehetséges értékek: :guilabel:`Before Plan Date` vagy :guilabel:`After Plan Date`."
+msgstr ":guilabel:`Indítás`: meghatározza a tevékenység ütemezésének módját. Lehetséges értékek: :guilabel:`Terv dátuma előtt` vagy :guilabel:`A terv dátuma után`."
 
 #: ../../content/applications/hr/employees/onboarding.rst:57
 msgid "A laptop must be set up and registered to a new employee the day before they start work. The person who performs this step should always be the IT Manager, Abby Jones."
@@ -2921,7 +2921,7 @@ msgstr "A laptopot be kell állítani és regisztrálni kell az új munkavállal
 
 #: ../../content/applications/hr/employees/onboarding.rst:60
 msgid "To configure this activity with these parameters, the :guilabel:`Activity Type` is set to :guilabel:`To-Do`, with a summary of :guilabel:`Assign Laptop`. The :guilabel:`Assignment` field is set to :guilabel:`Default user`, and the :guilabel:`Assigned to` field is set to :guilabel:`Abby Jones`. The :guilabel:`Interval` is :guilabel:`1`, and the :guilabel:`Unit` is set to :guilabel:`days`. The :guilabel:`Trigger` is :guilabel:`Before Plan Date`."
-msgstr "A tevékenység ezen paraméterekkel való konfigurálásához az :guilabel:`Activity Type` értékét :guilabel:`To-Do`-ra kell állítani, :guilabel:`Assign Laptop` összefoglalóval. Az :guilabel:`Assignment` mező értéke :guilabel:`Default user`, az :guilabel:`Assigned to` mező értéke :guilabel:`Abby Jones`. Az :guilabel:`Interval` értéke :guilabel:`1`, a :guilabel:`Unit` értéke :guilabel:`days`. A :guilabel:`Trigger` értéke :guilabel:`Before Plan Date`."
+msgstr "A tevékenység ezen paraméterekkel való konfigurálásához a :guilabel:`Tevékenység típus` értékét :guilabel:`Teendő`-re kell állítani, :guilabel:`Assign Laptop` összefoglalóval. A :guilabel:`Hozzárendelés` mező értéke :guilabel:`Alapértelmezett felhasználó`, a :guilabel:`Hozzárendelve` mező értéke :guilabel:`Abby Jones`. Az :guilabel:`Intervallum` értéke :guilabel:`1`, az :guilabel:`Egység` értéke :guilabel:`nap`. Az :guilabel:`Indítás` értéke :guilabel:`Terv dátuma előtt`."
 
 #: ../../content/applications/hr/employees/onboarding.rst:75
 msgid "Onboarding plan steps"
@@ -2929,7 +2929,7 @@ msgstr "A beilleszkedési terv lépései"
 
 #: ../../content/applications/hr/employees/onboarding.rst:77
 msgid "The default :guilabel:`Onboarding` plan includes three default steps. All steps are :guilabel:`To-Do` activities, and are scheduled for the day the onboarding plan is launched (:guilabel:`0 days Before Plan Date`)."
-msgstr "Az alapértelmezett :guilabel:`Onboarding` terv három alapértelmezett lépést tartalmaz. Minden lépés :guilabel:`To-Do` tevékenység, és a beilleszkedési terv indításának napjára van ütemezve (:guilabel:`0 days Before Plan Date`)."
+msgstr "Az alapértelmezett :guilabel:`Beléptetés` terv három alapértelmezett lépést tartalmaz. Minden lépés :guilabel:`Teendő` tevékenység, és a beilleszkedési terv indításának napjára van ütemezve (:guilabel:`0 days Before Plan Date`)."
 
 #: ../../content/applications/hr/employees/onboarding.rst:81
 msgid ":guilabel:`Setup IT Materials`: the manager must gather and configure all IT materials."
@@ -2941,7 +2941,7 @@ msgstr ":guilabel:`Plan Training`: a vezető megtervezi az új munkavállaló k�
 
 #: ../../content/applications/hr/employees/onboarding.rst:83
 msgid ":guilabel:`Training`: the new employee must complete the training planned by the manager."
-msgstr ":guilabel:`Training`: az új munkavállaló elvégzi a vezető által megtervezett képzést."
+msgstr ":guilabel:`Képzés`: az új munkavállaló elvégzi a vezető által megtervezett képzést."
 
 #: ../../content/applications/hr/employees/onboarding.rst:96
 msgid "Modify onboarding plan"
@@ -2957,7 +2957,7 @@ msgstr "Ha az onboarding-terv általánosan alkalmazható, adjon hozzá lépése
 
 #: ../../content/applications/hr/employees/onboarding.rst:105
 msgid "To modify the default plan, first navigate to :menuselection:`Employees app --> Configuration --> Activity Plan`, then click on :guilabel:`Onboarding`."
-msgstr "Az alapértelmezett terv módosításához navigáljon a :menuselection:`Alkalmazottak alkalmazás --> Konfiguráció --> Tevékenységterv` menüpontba, majd kattintson az :guilabel:`Onboarding` elemre."
+msgstr "Az alapértelmezett terv módosításához navigáljon az :menuselection:`Alkalmazottak alkalmazás --> Konfiguráció --> Tevékenységterv` menüpontba, majd kattintson a :guilabel:`Beléptetés` elemre."
 
 #: ../../content/applications/hr/employees/onboarding.rst:108
 msgid "To modify a step, click on it. In the :guilabel:`Open: Activities` pop-up window, make any desired modifications to the step, then click :guilabel:`Save`."
@@ -3687,7 +3687,7 @@ msgstr ":guilabel:`Gyártó`: A legördülő menü segítségével válassza ki 
 
 #: ../../content/applications/hr/fleet/models.rst:69
 msgid ":guilabel:`Vehicle Type`: Using the drop-down menu, select one of two preconfigured vehicle types, either :guilabel:`Car` or :guilabel:`Bike`."
-msgstr ":guilabel:`Vehicle Type`: A legördülő menü segítségével válasszon a két előre konfigurált járműtípus közül: :guilabel:`Car` vagy :guilabel:`Bike`."
+msgstr ":guilabel:`Jármű típus`: A legördülő menü segítségével válasszon a két előre konfigurált járműtípus közül: :guilabel:`Gépjármű` vagy :guilabel:`Kerékpár`."
 
 #: ../../content/applications/hr/fleet/models.rst:73
 msgid "Additional vehicle types can **not** be added. **Fleet** keeps them fixed to preserve its **Payroll** integration, where vehicles may count as employee benefits."
@@ -3695,7 +3695,7 @@ msgstr "További járműtípusok **nem** adhatók hozzá. A **Fleet** modul ezek
 
 #: ../../content/applications/hr/fleet/models.rst:76
 msgid ":guilabel:`Category`: Using the drop-down menu, select a :ref:`category <fleet/categories>` for the vehicle or :ref:`create a new one <fleet/new-category>`."
-msgstr ":guilabel:`Category`: A legördülő menü segítségével válasszon :ref:`kategóriát <fleet/categories>` a járműhöz, vagy :ref:`hozzon létre újat <fleet/new-category>`."
+msgstr ":guilabel:`Kategória`: A legördülő menü segítségével válasszon :ref:`kategóriát <fleet/categories>` a járműhöz, vagy :ref:`hozzon létre újat <fleet/new-category>`."
 
 #: ../../content/applications/hr/fleet/models.rst:80
 msgid "Information tab"
@@ -3703,7 +3703,7 @@ msgstr "Információ fül"
 
 #: ../../content/applications/hr/fleet/models.rst:82
 msgid "In the :guilabel:`Information` tab, specify details about the car model, such as the car size, passenger capacity, cost settings (applicable to the Belgium localization only), and engine information."
-msgstr "Az :guilabel:`Information` fülön adja meg a járműmodellre vonatkozó adatokat, például a jármű méretét, az utasok számát, a költségbeállításokat (csak a belgiumi lokalizációra vonatkozik) és a motor adatait."
+msgstr "Az :guilabel:`Információ` fülön adja meg a járműmodellre vonatkozó adatokat, például a jármű méretét, az utasok számát, a költségbeállításokat (csak a belgiumi lokalizációra vonatkozik) és a motor adatait."
 
 #: ../../content/applications/hr/fleet/models.rst:87
 msgid "Model"
@@ -3711,19 +3711,19 @@ msgstr "Modell"
 
 #: ../../content/applications/hr/fleet/models.rst:89
 msgid ":guilabel:`Seats Number`: Enter how many passengers the vehicle can accommodate."
-msgstr ":guilabel:`Seats Number`: Adja meg, hogy a jármű hány utast tud befogadni."
+msgstr ":guilabel:`Ülések száma`: Adja meg, hogy a jármű hány utast tud befogadni."
 
 #: ../../content/applications/hr/fleet/models.rst:90
 msgid ":guilabel:`Doors Number`: Enter the number of doors the vehicle has."
-msgstr ":guilabel:`Doors Number`: Adja meg a jármű ajtóinak számát."
+msgstr ":guilabel:`Ajtók száma`: Adja meg a jármű ajtóinak számát."
 
 #: ../../content/applications/hr/fleet/models.rst:91
 msgid ":guilabel:`Model Year`: Enter the year the vehicle was manufactured."
-msgstr ":guilabel:`Model Year`: Adja meg a jármű gyártási évét."
+msgstr ":guilabel:`Modellév`: Adja meg a jármű gyártási évét."
 
 #: ../../content/applications/hr/fleet/models.rst:92
 msgid ":guilabel:`Trailer Hitch`: Tick this checkbox if the vehicle has a trailer hitch installed."
-msgstr ":guilabel:`Trailer Hitch`: Jelölje be ezt a jelölőnégyzetet, ha a járműre vonóhorog van felszerelve."
+msgstr ":guilabel:`Vonóhorog`: Jelölje be ezt a jelölőnégyzetet, ha a járműre vonóhorog van felszerelve."
 
 #: ../../content/applications/hr/fleet/models.rst:95
 msgid "Engine"
@@ -3731,43 +3731,43 @@ msgstr "Motor"
 
 #: ../../content/applications/hr/fleet/models.rst:97
 msgid ":guilabel:`Fuel Type`: Using the drop-down menu, select the type of fuel the vehicle uses. The default options are :guilabel:`Diesel`, :guilabel:`Gasoline`, :guilabel:`Full Hybrid` :guilabel:`Plug-in Hybrid Diesel`, :guilabel:`Plug-in Hybrid Gasoline`, :guilabel:`CNG`, :guilabel:`LPG`, :guilabel:`Hydrogen`, or :guilabel:`Electric`."
-msgstr ":guilabel:`Fuel Type`: A legördülő menü segítségével válassza ki a jármű által használt üzemanyag típusát. Az alapértelmezett lehetőségek: :guilabel:`Diesel`, :guilabel:`Gasoline`, :guilabel:`Full Hybrid`, :guilabel:`Plug-in Hybrid Diesel`, :guilabel:`Plug-in Hybrid Gasoline`, :guilabel:`CNG`, :guilabel:`LPG`, :guilabel:`Hydrogen` vagy :guilabel:`Electric`."
+msgstr ":guilabel:`Üzemanyag típus`: A legördülő menü segítségével válassza ki a jármű által használt üzemanyag típusát. Az alapértelmezett lehetőségek: :guilabel:`Gázolaj`, :guilabel:`Benzin`, :guilabel:`Teljes hibrid`, :guilabel:`Plug-in hibrid dízel`, :guilabel:`Plug-in hibrid benzin`, :guilabel:`CNG`, :guilabel:`LPG`, :guilabel:`Hidrogén` vagy :guilabel:`Elektromos`."
 
 #: ../../content/applications/hr/fleet/models.rst:101
 msgid ":guilabel:`Range`: Enter the distance the vehicle can travel on one tank of gas, or one battery charge, in kilometers."
-msgstr ":guilabel:`Range`: Adja meg a jármű által egy tankkal, illetve egy akkumulátortöltéssel megtehető távolságot kilométerben."
+msgstr ":guilabel:`Hatótáv`: Adja meg a jármű által egy tankkal, illetve egy akkumulátortöltéssel megtehető távolságot kilométerben."
 
 #: ../../content/applications/hr/fleet/models.rst:103
 msgid ":guilabel:`CO2 Emissions`: Enter the average carbon dioxide emissions the vehicle produces in grams per kilometer (g/km). This information is provided by the car manufacturer."
-msgstr ":guilabel:`CO2 Emissions`: Adja meg a jármű által átlagosan kibocsátott szén-dioxid mennyiségét grammban kilométerenként (g/km). Ezt az információt az autógyártó biztosítja."
+msgstr ":guilabel:`CO2 kibocsátás`: Adja meg a jármű által átlagosan kibocsátott szén-dioxid mennyiségét grammban kilométerenként (g/km). Ezt az információt az autógyártó biztosítja."
 
 #: ../../content/applications/hr/fleet/models.rst:105
 msgid ":guilabel:`CO2 Standard`: Enter the standard amount of carbon dioxide in grams per kilometer (g/km) for a similar-sized vehicle."
-msgstr ":guilabel:`CO2 Standard`: Adja meg egy hasonló méretű járműre vonatkozó szén-dioxid-kibocsátási normát grammban kilométerenként (g/km)."
+msgstr ":guilabel:`CO2-szabvány`: Adja meg egy hasonló méretű járműre vonatkozó szén-dioxid-kibocsátási normát grammban kilométerenként (g/km)."
 
 #: ../../content/applications/hr/fleet/models.rst:107
 msgid ":guilabel:`Transmission`: Using the drop-down menu, select the type of transmission, either :guilabel:`Manual` or :guilabel:`Automatic`."
-msgstr ":guilabel:`Transmission`: A legördülő menü segítségével válassza ki az átviteli típust: :guilabel:`Manual` (kézi) vagy :guilabel:`Automatic` (automata)."
+msgstr ":guilabel:`Sebességváltó`: A legördülő menü segítségével válassza ki az átviteli típust: :guilabel:`Manuális` (kézi) vagy :guilabel:`Automatikus` (automata)."
 
 #: ../../content/applications/hr/fleet/models.rst:109
 msgid ":guilabel:`Power Unit`: Using the drop-down menu, select how the vehicle's power is measured, either in kilowatts or horsepower."
-msgstr ":guilabel:`Power Unit`: A legördülő menü segítségével válassza ki, hogy a jármű teljesítményét kilowattban vagy lóerőben mérik."
+msgstr ":guilabel:`Teljesítményegység`: A legördülő menü segítségével válassza ki, hogy a jármű teljesítményét kilowattban vagy lóerőben mérik."
 
 #: ../../content/applications/hr/fleet/models.rst:111
 msgid ":guilabel:`Power`: If the vehicle is electric or hybrid, enter the power the vehicle uses in kilowatts (:guilabel:`kW`). This field only appears if :guilabel:`kW` is selected for the :guilabel:`Power` field."
-msgstr ":guilabel:`Power`: Ha a jármű elektromos vagy hibrid, adja meg a jármű által felhasznált teljesítményt kilowattban (:guilabel:`kW`). Ez a mező csak akkor jelenik meg, ha a :guilabel:`Power` mezőnél :guilabel:`kW` van kiválasztva."
+msgstr ":guilabel:`Max. tételszám`: Ha a jármű elektromos vagy hibrid, adja meg a jármű által felhasznált teljesítményt kilowattban (:guilabel:`kW`). Ez a mező csak akkor jelenik meg, ha a :guilabel:`Max. tételszám` mezőnél :guilabel:`kW` van kiválasztva."
 
 #: ../../content/applications/hr/fleet/models.rst:114
 msgid ":guilabel:`Horsepower`: Enter the vehicle's horsepower in this field. This field only appears if :guilabel:`Horsepower` is selected for the :guilabel:`Power` field."
-msgstr ":guilabel:`Horsepower`: Adja meg a jármű lóerejét ebben a mezőben. Ez a mező csak akkor jelenik meg, ha a :guilabel:`Power` mezőnél :guilabel:`Horsepower` (lóerő) van kiválasztva."
+msgstr ":guilabel:`Lóerő`: Adja meg a jármű lóerejét ebben a mezőben. Ez a mező csak akkor jelenik meg, ha a :guilabel:`Max. tételszám` mezőnél :guilabel:`Lóerő` (lóerő) van kiválasztva."
 
 #: ../../content/applications/hr/fleet/models.rst:116
 msgid ":guilabel:`Horsepower Taxation`: Enter the amount that is taxed, based on the size of the vehicle's engine. This is determined by local taxes and regulations, and varies depending on the location. It is recommended to check with the accounting department to ensure this value is correct. This field only appears if :guilabel:`Horsepower` is selected for the :guilabel:`Power` field."
-msgstr ":guilabel:`Horsepower Taxation`: Adja meg a jármű motorjának mérete alapján kivetett adó összegét. Ezt a helyi adók és jogszabályok határozzák meg, és helyszínenként eltérő lehet. Javasolt a könyvelési osztálynál ellenőrizni, hogy ez az érték helyes-e. Ez a mező csak akkor jelenik meg, ha a :guilabel:`Power` mezőnél :guilabel:`Horsepower` (lóerő) van kiválasztva."
+msgstr ":guilabel:`Lóerő teljesítmény adó`: Adja meg a jármű motorjának mérete alapján kivetett adó összegét. Ezt a helyi adók és jogszabályok határozzák meg, és helyszínenként eltérő lehet. Javasolt a könyvelési osztálynál ellenőrizni, hogy ez az érték helyes-e. Ez a mező csak akkor jelenik meg, ha a :guilabel:`Max. tételszám` mezőnél :guilabel:`Lóerő` (lóerő) van kiválasztva."
 
 #: ../../content/applications/hr/fleet/models.rst:121
 msgid ":guilabel:`Horsepower Taxation`: Enter the amount of taxes incurred according to the engine specifications. The number is dependent on the local tax laws, therefore it is recommended to check with the accounting department to ensure the correct taxation amount is entered. This field only appears if the :guilabel:`Power` field is set to :guilabel:`Horsepower`."
-msgstr ":guilabel:`Horsepower Taxation`: Adja meg a motorspecifikációk alapján fizetendő adó összegét. Az érték a helyi adótörvényektől függ, ezért javasolt a könyvelési osztálynál ellenőrizni, hogy a helyes adóösszeg kerüljön megadásra. Ez a mező csak akkor jelenik meg, ha a :guilabel:`Power` mező értéke :guilabel:`Horsepower` (lóerő)."
+msgstr ":guilabel:`Lóerő teljesítmény adó`: Adja meg a motorspecifikációk alapján fizetendő adó összegét. Az érték a helyi adótörvényektől függ, ezért javasolt a könyvelési osztálynál ellenőrizni, hogy a helyes adóösszeg kerüljön megadásra. Ez a mező csak akkor jelenik meg, ha a :guilabel:`Max. tételszám` mező értéke :guilabel:`Lóerő` (lóerő)."
 
 #: ../../content/applications/hr/fleet/models.rst:127
 msgid "Vendors tab"
@@ -3779,11 +3779,11 @@ msgstr "Ezen a lapon adhatja meg, hogy a jármű mely szállítóktól szerezhet
 
 #: ../../content/applications/hr/fleet/models.rst:133
 msgid "To add a vendor, click :guilabel:`Add` in the upper-left corner of the :guilabel:`Vendors` tab. This opens an :guilabel:`Add: Vendors` pop-up window, with a list of all the vendors currently in the database. Add a vendor by ticking the checkbox next to the vendor name, then click :guilabel:`Select`. No limitations exist on the number of vendors that can be added to this list."
-msgstr "Szállító hozzáadásához kattintson a :guilabel:`Vendors` (Szállítók) lap bal felső sarkában található :guilabel:`Add` (Hozzáadás) gombra. Ekkor megnyílik az :guilabel:`Add: Vendors` (Hozzáadás: Szállítók) felugró ablak, amely az adatbázisban jelenleg szereplő összes szállítót listázza. Szállító hozzáadásához jelölje be a szállító neve melletti jelölőnégyzetet, majd kattintson a :guilabel:`Select` (Kiválasztás) gombra. A listához adható szállítók száma nincs korlátozva."
+msgstr "Szállító hozzáadásához kattintson a :guilabel:`Beszállítók` lap bal felső sarkában található :guilabel:`Hozzáadás` gombra. Ekkor megnyílik az :guilabel:`Add: Vendors` (Hozzáadás: Szállítók) felugró ablak, amely az adatbázisban jelenleg szereplő összes szállítót listázza. Szállító hozzáadásához jelölje be a szállító neve melletti jelölőnégyzetet, majd kattintson a :guilabel:`Kiválasztás` gombra. A listához adható szállítók száma nincs korlátozva."
 
 #: ../../content/applications/hr/fleet/models.rst:138
 msgid "If a vendor is *not* already in the database, add a vendor by clicking :guilabel:`New` in the bottom-left of the :guilabel:`Add: Vendors` pop-up window. In the :guilabel:`Create Vendors` form that appears, enter the necessary information, then click :guilabel:`Save & Close` to add the vendor, or click :guilabel:`Save & New` to add the current vendor and create another new vendor."
-msgstr "Ha a szállító *még nem* szerepel az adatbázisban, adja hozzá az :guilabel:`Add: Vendors` (Hozzáadás: Szállítók) felugró ablak bal alsó sarkában található :guilabel:`New` (Új) gombra kattintva. A megjelenő :guilabel:`Create Vendors` (Szállító létrehozása) űrlapon adja meg a szükséges adatokat, majd kattintson a :guilabel:`Save & Close` (Mentés és bezárás) gombra a szállító hozzáadásához, vagy a :guilabel:`Save & New` (Mentés és új) gombra, ha az aktuális szállítót el kívánja menteni és egy újat kíván létrehozni."
+msgstr "Ha a szállító *még nem* szerepel az adatbázisban, adja hozzá az :guilabel:`Add: Vendors` (Hozzáadás: Szállítók) felugró ablak bal alsó sarkában található :guilabel:`Új` gombra kattintva. A megjelenő :guilabel:`Create Vendors` (Szállító létrehozása) űrlapon adja meg a szükséges adatokat, majd kattintson a :guilabel:`Mentés és bezárás` gombra a szállító hozzáadásához, vagy a :guilabel:`Mentés és új` gombra, ha az aktuális szállítót el kívánja menteni és egy újat kíván létrehozni."
 
 #: ../../content/applications/hr/fleet/models.rst:154
 msgid "Model category"
@@ -3799,7 +3799,7 @@ msgstr "Az Odoo **nem** tartalmaz előre beállított kategóriákat; minden kat
 
 #: ../../content/applications/hr/fleet/models.rst:161
 msgid "To view any categories currently set up in the database, navigate to :menuselection:`Fleet app --> Configuration --> Categories`. All categories are displayed in a list view."
-msgstr "Az adatbázisban jelenleg beállított kategóriák megtekintéséhez lépjen a :menuselection:`Fleet app --> Configuration --> Categories` menüpontba. Az összes kategória listanézetben jelenik meg."
+msgstr "Az adatbázisban jelenleg beállított kategóriák megtekintéséhez lépjen a :menuselection:`Fleet app --> Konfiguráció --> Kategóriák` menüpontba. Az összes kategória listanézetben jelenik meg."
 
 #: ../../content/applications/hr/fleet/models.rst:167
 msgid "Add a new model category"
@@ -3931,7 +3931,7 @@ msgstr ":guilabel:`Hozzárendelés dátuma`: A naptárválasztó segítségével
 
 #: ../../content/applications/hr/fleet/new_vehicle.rst:129
 msgid ":guilabel:`Company`: Select the company from the drop-down menu. This field only appears in a multi-company database."
-msgstr ":guilabel:`Company`: Válassza ki a vállalatot a legördülő menüből. Ez a mező csak többvállalatos adatbázisban jelenik meg."
+msgstr ":guilabel:`Vállalat`: Válassza ki a vállalatot a legördülő menüből. Ez a mező csak többvállalatos adatbázisban jelenik meg."
 
 #: ../../content/applications/hr/fleet/new_vehicle.rst:135
 msgid "Create a new driver"
@@ -4255,15 +4255,15 @@ msgstr ":guilabel:`Megjegyzések`: a szervizhez vagy javításhoz kapcsolódó, 
 
 #: ../../content/applications/hr/fleet/service.rst:138
 msgid ":guilabel:`Cost`: the total cost of the service, or repair."
-msgstr ":guilabel:`Cost`: a szolgáltatás vagy javítás teljes költsége."
+msgstr ":guilabel:`Költség`: a szolgáltatás vagy javítás teljes költsége."
 
 #: ../../content/applications/hr/fleet/service.rst:139
 msgid ":guilabel:`Stage`: the status of the service, or repair. Options are :guilabel:`New`, :guilabel:`Running`, :guilabel:`Done`, or :guilabel:`Cancelled`."
-msgstr ":guilabel:`Stage`: a szolgáltatás vagy javítás állapota. A lehetséges értékek: :guilabel:`New`, :guilabel:`Running`, :guilabel:`Done` vagy :guilabel:`Cancelled`."
+msgstr ":guilabel:`Szakasz`: a szolgáltatás vagy javítás állapota. A lehetséges értékek: :guilabel:`Új`, :guilabel:`Folyamatban`, :guilabel:`Kész` vagy :guilabel:`Visszavont`."
 
 #: ../../content/applications/hr/fleet/service.rst:142
 msgid "At the bottom of the :guilabel:`Cost` column, the total cost of all services and repairs are listed."
-msgstr "A :guilabel:`Cost` oszlop alján az összes szolgáltatás és javítás összesített költsége látható."
+msgstr "A :guilabel:`Költség` oszlop alján az összes szolgáltatás és javítás összesített költsége látható."
 
 #: ../../content/applications/hr/lunch.rst:5
 msgid "Lunch"
@@ -4315,7 +4315,7 @@ msgstr "Az első oszlop ábécé sorrendben listázza a különböző nyelveket,
 
 #: ../../content/applications/hr/lunch.rst:53
 msgid "Enter the text that should appear for each language, then click :guilabel:`Save`."
-msgstr "Adja meg az egyes nyelvekhez megjelenítendő szöveget, majd kattintson a :guilabel:`Save` gombra."
+msgstr "Adja meg az egyes nyelvekhez megjelenítendő szöveget, majd kattintson a :guilabel:`Mentés` gombra."
 
 #: ../../content/applications/hr/lunch.rst:66
 msgid "Locations"
@@ -4470,27 +4470,27 @@ msgstr ":guilabel:`Megjegyzések`: a szállítónak küldendő szükséges infor
 #: ../../content/applications/hr/lunch/management.rst:42
 #: ../../content/applications/hr/lunch/management.rst:183
 msgid ":guilabel:`User`: the user who ordered the product."
-msgstr ":guilabel:`User`: a terméket megrendelő felhasználó."
+msgstr ":guilabel:`Felhasználó`: a terméket megrendelő felhasználó."
 
 #: ../../content/applications/hr/lunch/management.rst:43
 #: ../../content/applications/hr/lunch/management.rst:184
 msgid ":guilabel:`Lunch Location`: where the product is set to be delivered."
-msgstr ":guilabel:`Lunch Location`: a termék szállítási helye."
+msgstr ":guilabel:`Ebédhelyszín`: a termék szállítási helye."
 
 #: ../../content/applications/hr/lunch/management.rst:44
 #: ../../content/applications/hr/lunch/management.rst:185
 msgid ":guilabel:`Price`: the total price for the product, including all extras."
-msgstr ":guilabel:`Price`: a termék teljes ára, beleértve az összes extrát."
+msgstr ":guilabel:`Ár`: a termék teljes ára, beleértve az összes extrát."
 
 #: ../../content/applications/hr/lunch/management.rst:45
 #: ../../content/applications/hr/lunch/management.rst:186
 msgid ":guilabel:`Status`: the current status of the product."
-msgstr ":guilabel:`Status`: a termék jelenlegi státusza."
+msgstr ":guilabel:`Státusz`: a termék jelenlegi státusza."
 
 #: ../../content/applications/hr/lunch/management.rst:46
 #: ../../content/applications/hr/lunch/management.rst:187
 msgid ":guilabel:`Company`: the company under which the order was placed. This only appears in a multi-company database."
-msgstr ":guilabel:`Company`: a rendelés leadásakor érvényes vállalat. Ez csak többvállalatos adatbázisban jelenik meg."
+msgstr ":guilabel:`Vállalat`: a rendelés leadásakor érvényes vállalat. Ez csak többvállalatos adatbázisban jelenik meg."
 
 #: ../../content/applications/hr/lunch/management.rst:60
 msgid "Cancel orders"
@@ -4510,7 +4510,7 @@ msgstr "A :guilabel:`Mai rendelések` irányítópulton minden törölhető term
 
 #: ../../content/applications/hr/lunch/management.rst:71
 msgid "Only products with a red :guilabel:`Status` tag of :guilabel:`Ordered` can be cancelled."
-msgstr "Csak azok a termékek törölhetők, amelyeknek :guilabel:`Status` mezőjében piros :guilabel:`Ordered` címke látható."
+msgstr "Csak azok a termékek törölhetők, amelyeknek :guilabel:`Státusz` mezőjében piros :guilabel:`Megrendelve` címke látható."
 
 #: ../../content/applications/hr/lunch/management.rst:84
 msgid "Send orders"
@@ -4526,11 +4526,11 @@ msgstr "Amikor a rendelések készen állnak az elküldésre, a rendelések kül
 
 #: ../../content/applications/hr/lunch/management.rst:91
 msgid "Once orders have been placed with the vendors, click the :guilabel:`Send Orders` button that appears next to each vendor's name and phone number."
-msgstr "Miután a rendeléseket leadták a szállítóknál, kattintson az egyes szállítók neve és telefonszáma mellett megjelenő :guilabel:`Send Orders` gombra."
+msgstr "Miután a rendeléseket leadták a szállítóknál, kattintson az egyes szállítók neve és telefonszáma mellett megjelenő :guilabel:`Rendelések küldése` gombra."
 
 #: ../../content/applications/hr/lunch/management.rst:94
 msgid "Once sent, the :guilabel:`Send Orders` button changes to a :guilabel:`Confirm Orders` button, and the :guilabel:`Status` column is updated from red :guilabel:`Ordered` tags to blue :guilabel:`Sent` tags, indicating the order has been sent to the vendor. Users who have placed orders in the **Lunch** app rely on the :guilabel:`Status` tags to track their orders."
-msgstr "Az elküldés után a :guilabel:`Send Orders` gomb :guilabel:`Confirm Orders` gombra változik, és a :guilabel:`Status` oszlopban a piros :guilabel:`Ordered` címkék kék :guilabel:`Sent` címkékre frissülnek, jelezve, hogy a rendelést elküldték a szállítónak. A **Lunch** alkalmazásban rendelést leadó felhasználók a :guilabel:`Status` címkék alapján követhetik nyomon rendeléseiket."
+msgstr "Az elküldés után a :guilabel:`Rendelések küldése` gomb :guilabel:`Rendelések megerősítése` gombra változik, és a :guilabel:`Státusz` oszlopban a piros :guilabel:`Megrendelve` címkék kék :guilabel:`Elküldött` címkékre frissülnek, jelezve, hogy a rendelést elküldték a szállítónak. A **Lunch** alkalmazásban rendelést leadó felhasználók a :guilabel:`Státusz` címkék alapján követhetik nyomon rendeléseiket."
 
 #: ../../content/applications/hr/lunch/management.rst:110
 msgid "Confirm orders"
@@ -4542,19 +4542,19 @@ msgstr "Miután a rendeléseket elküldték a szállítónak, a következő lép
 
 #: ../../content/applications/hr/lunch/management.rst:115
 msgid "On the :guilabel:`Today's Orders` dashboard, click the :guilabel:`Confirm Orders` button that appears next to the vendor's name and phone number."
-msgstr "A :guilabel:`Today's Orders` irányítópulton kattintson a szállító neve és telefonszáma mellett megjelenő :guilabel:`Confirm Orders` gombra."
+msgstr "A :guilabel:`Mai étel rendelések` irányítópulton kattintson a szállító neve és telefonszáma mellett megjelenő :guilabel:`Rendelések megerősítése` gombra."
 
 #: ../../content/applications/hr/lunch/management.rst:118
 msgid "Once confirmed, the :guilabel:`Confirm Orders` button disappears, and the :guilabel:`Status` column is updated from blue :guilabel:`Sent` tags to green :guilabel:`Received` tags, indicating the vendor has delivered the orders."
-msgstr "A megerősítés után a :guilabel:`Confirm Orders` gomb eltűnik, és a :guilabel:`Status` oszlop kék :guilabel:`Sent` jelölésről zöld :guilabel:`Received` jelölésre frissül, jelezve, hogy a szállító teljesítette a rendeléseket."
+msgstr "A megerősítés után a :guilabel:`Rendelések megerősítése` gomb eltűnik, és a :guilabel:`Státusz` oszlop kék :guilabel:`Elküldött` jelölésről zöld :guilabel:`Érkezett` jelölésre frissül, jelezve, hogy a szállító teljesítette a rendeléseket."
 
 #: ../../content/applications/hr/lunch/management.rst:122
 msgid "In addition, the :icon:`fa-times` :guilabel:`Cancel` button at the end of each product line changes to a :icon:`fa-envelope` :guilabel:`Send Notification` button."
-msgstr "Ezenkívül az egyes terméksorok végén található :icon:`fa-times` :guilabel:`Cancel` gomb :icon:`fa-envelope` :guilabel:`Send Notification` gombra változik."
+msgstr "Ezenkívül az egyes terméksorok végén található :icon:`fa-times` :guilabel:`Visszavonás` gomb :icon:`fa-envelope` :guilabel:`Értesítés küldése` gombra változik."
 
 #: ../../content/applications/hr/lunch/management.rst:125
 msgid "If needed, instead of confirming all of the individual products from a vendor, individual products can be confirmed one at a time. To confirm an individual product, click the :icon:`fa-check` :guilabel:`Confirm` button at the end of the individual product line. When confirming individual products with this method, the :guilabel:`Confirm Orders` button remains on the vendor line."
-msgstr "Szükség esetén, ahelyett hogy egy szállítótól érkező összes terméket egyszerre erősítené meg, az egyes termékek egyenként is megerősíthetők. Egy adott termék megerősítéséhez kattintson az adott terméksor végén található :icon:`fa-check` :guilabel:`Confirm` gombra. Ha ezzel a módszerrel erősíti meg az egyes termékeket, a :guilabel:`Confirm Orders` gomb a szállító sorában marad."
+msgstr "Szükség esetén, ahelyett hogy egy szállítótól érkező összes terméket egyszerre erősítené meg, az egyes termékek egyenként is megerősíthetők. Egy adott termék megerősítéséhez kattintson az adott terméksor végén található :icon:`fa-check` :guilabel:`Megerősítés` gombra. Ha ezzel a módszerrel erősíti meg az egyes termékeket, a :guilabel:`Rendelések megerősítése` gomb a szállító sorában marad."
 
 #: ../../content/applications/hr/lunch/management.rst:139
 msgid "A vendor receives an order for three pizzas, and an order of garlic knots. When the delivery is made to the company, the **Lunch** manager notices the garlic knots are missing."
@@ -4562,11 +4562,11 @@ msgstr "Egy szállító rendelést kap három pizzára és egy adag fokhagymás 
 
 #: ../../content/applications/hr/lunch/management.rst:142
 msgid "The manager first marks the three pizzas as received, by individually confirming the products with the :icon:`fa-check` :guilabel:`Confirm`  button at the end of each product line."
-msgstr "A kezelő először megerősíti a három pizzát megérkezettként, az egyes terméksorok végén található :icon:`fa-check` :guilabel:`Confirm` gombbal."
+msgstr "A kezelő először megerősíti a három pizzát megérkezettként, az egyes terméksorok végén található :icon:`fa-check` :guilabel:`Megerősítés` gombbal."
 
 #: ../../content/applications/hr/lunch/management.rst:145
 msgid "Later, when the vendor delivers the garlic knots, the manager can either click the :icon:`fa-check` :guilabel:`Confirm`  button at the end of the line for the garlic knots, or click the :guilabel:`Confirm Orders` button that appears next to the vendor's name and phone number."
-msgstr "Később, amikor a szállító kiszállítja a fokhagymás csomókat, a kezelő vagy a fokhagymás csomók sorának végén lévő :icon:`fa-check` :guilabel:`Confirm` gombra kattint, vagy a szállító neve és telefonszáma mellett megjelenő :guilabel:`Confirm Orders` gombra."
+msgstr "Később, amikor a szállító kiszállítja a fokhagymás csomókat, a kezelő vagy a fokhagymás csomók sorának végén lévő :icon:`fa-check` :guilabel:`Megerősítés` gombra kattint, vagy a szállító neve és telefonszáma mellett megjelenő :guilabel:`Rendelések megerősítése` gombra."
 
 #: ../../content/applications/hr/lunch/management.rst:153
 msgid "Notify employees"
@@ -4582,7 +4582,7 @@ msgstr "A rendelések küldésével és megerősítésével ellentétben az ért
 
 #: ../../content/applications/hr/lunch/management.rst:161
 msgid "To notify the user their product has arrived, click the :icon:`fa-envelope` :guilabel:`Send Notification` button at the end of each product line. An email is sent to the user informing them their products have been delivered."
-msgstr "A felhasználó termékének megérkezéséről való értesítéséhez kattintson az egyes terméksorok végén található :icon:`fa-envelope` :guilabel:`Send Notification` gombra. A rendszer e-mailt küld a felhasználónak, tájékoztatva őt arról, hogy termékei kiszállításra kerültek."
+msgstr "A felhasználó termékének megérkezéséről való értesítéséhez kattintson az egyes terméksorok végén található :icon:`fa-envelope` :guilabel:`Értesítés küldése` gombra. A rendszer e-mailt küld a felhasználónak, tájékoztatva őt arról, hogy termékei kiszállításra kerültek."
 
 #: ../../content/applications/hr/lunch/management.rst:168
 msgid "Control Vendors"
@@ -4594,7 +4594,7 @@ msgstr "Az összes szállítóhoz tartozó összes rendelés – régi és új e
 
 #: ../../content/applications/hr/lunch/management.rst:173
 msgid "All orders appear in a list view, grouped alphabetically by :guilabel:`Vendor`. The list loads with all vendors expanded to show all order lines for every vendor, by default."
-msgstr "Az összes rendelés listaként jelenik meg, szállítónként betűrendbe rendezve ( :guilabel:`Vendor` szerint). A lista alapértelmezés szerint minden szállítót kibontva jelenít meg, mutatva az összes rendelési sort."
+msgstr "Az összes rendelés listaként jelenik meg, szállítónként betűrendbe rendezve ( :guilabel:`Beszállító` szerint). A lista alapértelmezés szerint minden szállítót kibontva jelenít meg, mutatva az összes rendelési sort."
 
 #: ../../content/applications/hr/lunch/management.rst:190
 msgid "Orders can be :ref:`cancelled <lunch/cancel>`, :ref:`sent to the vendor <lunch/send-orders>`, :ref:`confirmed <lunch/confirm-orders>` upon arrival, and :ref:`employees can be notified <lunch/notify>` using the same method as on the :ref:`Today's Orders <lunch/todays-orders>` dashboard."
@@ -4602,7 +4602,7 @@ msgstr "A rendelések :ref:`lemondhatók <lunch/cancel>`, :ref:`elküldhetők a 
 
 #: ../../content/applications/hr/lunch/management.rst:204
 msgid "The difference between the :ref:`Today's Orders <lunch/todays-orders>` dashboard and the :ref:`Control Vendors <lunch/control_vendors>` dashboard is that the *Today's Orders* dashboard **only** displays orders for the current day, while the :guilabel:`Control Vendors` dashboard displays **all** orders made in the **Lunch** app."
-msgstr "A :ref:`Today's Orders <lunch/todays-orders>` és a :ref:`Control Vendors <lunch/control_vendors>` irányítópult közötti különbség az, hogy a *Today's Orders* irányítópult **kizárólag** az aktuális nap rendeléseit jeleníti meg, míg a :guilabel:`Control Vendors` irányítópult a **Lunch** alkalmazásban leadott **összes** rendelést megjeleníti."
+msgstr "A :ref:`Today's Orders <lunch/todays-orders>` és a :ref:`Control Vendors <lunch/control_vendors>` irányítópult közötti különbség az, hogy a *Today's Orders* irányítópult **kizárólag** az aktuális nap rendeléseit jeleníti meg, míg a :guilabel:`Beszállítók ellenőrzése` irányítópult a **Lunch** alkalmazásban leadott **összes** rendelést megjeleníti."
 
 #: ../../content/applications/hr/lunch/management.rst:210
 msgid ":doc:`../lunch`"
@@ -4691,11 +4691,11 @@ msgstr "Minden kiegészítő lehetőség kategória szerint van rendezve, névve
 
 #: ../../content/applications/hr/lunch/orders.rst:80
 msgid "Beneath the :guilabel:`Extras` field is the :guilabel:`Description` of the product, followed by a :guilabel:`Notes` field. The :guilabel:`Notes` field is used to enter any vital information, which is then sent to the vendor regarding the order, such as any special requests or food allergies."
-msgstr "A :guilabel:`Extras` mező alatt található a termék :guilabel:`Description` mezője, amelyet egy :guilabel:`Notes` mező követ. A :guilabel:`Notes` mezőbe bármilyen fontos információt be lehet írni, amelyet aztán elküldenek az eladónak a rendelésről, például különleges kéréseket vagy ételallergiákat."
+msgstr "Az :guilabel:`Extrák` mező alatt található a termék :guilabel:`Leírás` mezője, amelyet egy :guilabel:`Megjegyzések` mező követ. A :guilabel:`Megjegyzések` mezőbe bármilyen fontos információt be lehet írni, amelyet aztán elküldenek az eladónak a rendelésről, például különleges kéréseket vagy ételallergiákat."
 
 #: ../../content/applications/hr/lunch/orders.rst:84
 msgid "When all selections for the product have been made, click the :guilabel:`Add To Cart` button in the lower-left of the pop-up window. To cancel the order, click the :guilabel:`Discard` button."
-msgstr "Amikor a termék összes kiválasztása megtörtént, kattintson a :guilabel:`Add To Cart` gombra a felugró ablak bal alsó sarkában. A rendelés törléséhez kattintson a :guilabel:`Discard` gombra."
+msgstr "Amikor a termék összes kiválasztása megtörtént, kattintson a :guilabel:`Kosárba teszem` gombra a felugró ablak bal alsó sarkában. A rendelés törléséhez kattintson az :guilabel:`Elvetés` gombra."
 
 #: ../../content/applications/hr/lunch/orders.rst:98
 msgid "Depending on how the various :ref:`extras <lunch/configure-extras>` are configured for a vendor, it is possible to receive an error when attempting to add products to the cart."
@@ -4703,15 +4703,15 @@ msgstr "Attól függően, hogy az egyes :ref:`extrák <lunch/configure-extras>` 
 
 #: ../../content/applications/hr/lunch/orders.rst:101
 msgid "An error can occur when a configured product **requires** the user to select an option in the :guilabel:`Extras` field, but the user neglects to make one."
-msgstr "Hiba akkor fordulhat elő, ha egy konfigurált termék **megköveteli**, hogy a felhasználó válasszon egy opciót a :guilabel:`Extras` mezőben, de a felhasználó ezt elmulasztja megtenni."
+msgstr "Hiba akkor fordulhat elő, ha egy konfigurált termék **megköveteli**, hogy a felhasználó válasszon egy opciót az :guilabel:`Extrák` mezőben, de a felhasználó ezt elmulasztja megtenni."
 
 #: ../../content/applications/hr/lunch/orders.rst:104
 msgid "When this occurs, a :guilabel:`Validation Error` pop-up window appears. The error is briefly explained in the pop-up window. Click :guilabel:`Close` to close the window, and make any necessary changes to the :guilabel:`Configure Your Order` pop-up window."
-msgstr "Amikor ez bekövetkezik, megjelenik egy :guilabel:`Validation Error` felugró ablak. A hiba röviden meg van magyarázva a felugró ablakban. Kattintson a :guilabel:`Close` gombra az ablak bezárásához, és végezze el a szükséges módosításokat a :guilabel:`Configure Your Order` felugró ablakban."
+msgstr "Amikor ez bekövetkezik, megjelenik egy :guilabel:`Érvényesítési hiba` felugró ablak. A hiba röviden meg van magyarázva a felugró ablakban. Kattintson a :guilabel:`Bezárás` gombra az ablak bezárásához, és végezze el a szükséges módosításokat a :guilabel:`Rendelés beállítása` felugró ablakban."
 
 #: ../../content/applications/hr/lunch/orders.rst:109
 msgid "The vendor, The Pizza Palace, provides a free beverage with any purchase. Their products are configured so that a beverage selection is **required** in the :guilabel:`Extras` field *before* adding one of their products to the cart."
-msgstr "Az eladó, The Pizza Palace, ingyenes italt biztosít minden vásárlás mellé. Termékeik úgy vannak konfigurálva, hogy az italválasztás **kötelező** a :guilabel:`Extras` mezőben *mielőtt* bármelyik terméküket hozzáadná a kosárhoz."
+msgstr "Az eladó, The Pizza Palace, ingyenes italt biztosít minden vásárlás mellé. Termékeik úgy vannak konfigurálva, hogy az italválasztás **kötelező** az :guilabel:`Extrák` mezőben *mielőtt* bármelyik terméküket hozzáadná a kosárhoz."
 
 #: ../../content/applications/hr/lunch/orders.rst:113
 msgid "If a selection is **not** made, an error occurs. The message that appears is `You have to order one and only one Free Beverage with Purchase`."
@@ -4723,11 +4723,11 @@ msgstr "Az Ön rendelésének összegzése"
 
 #: ../../content/applications/hr/lunch/orders.rst:127
 msgid "When at least one item is added to an order, the items appear at the top of the dashboard in the :guilabel:`Your Order` summary. In addition to the products, users can view the account information, in addition to all the information related to orders placed during the current calendar day."
-msgstr "Amikor legalább egy tétel hozzáadásra kerül egy rendeléshez, a tételek megjelennek a műszerfal tetején az :guilabel:`Your Order` összegzésben. A termékek mellett a felhasználók megtekinthetik a fiók információit, valamint az összes információt a jelenlegi naptári nap során leadott rendelésekhez kapcsolódóan."
+msgstr "Amikor legalább egy tétel hozzáadásra kerül egy rendeléshez, a tételek megjelennek a műszerfal tetején a :guilabel:`Megrendelése` összegzésben. A termékek mellett a felhasználók megtekinthetik a fiók információit, valamint az összes információt a jelenlegi naptári nap során leadott rendelésekhez kapcsolódóan."
 
 #: ../../content/applications/hr/lunch/orders.rst:131
 msgid "As products are added to an order, they appear at the top center of the summary box. Each product is listed beneath the words :guilabel:`Your Order`, with the product name, quantity, and a status tag."
-msgstr "Ahogy a termékek hozzáadásra kerülnek egy rendeléshez, megjelennek az összegző doboz tetején középen. Minden termék az :guilabel:`Your Order` szavak alatt van felsorolva, a termék neve, mennyisége és egy állapotcímke mellett."
+msgstr "Ahogy a termékek hozzáadásra kerülnek egy rendeléshez, megjelennek az összegző doboz tetején középen. Minden termék a :guilabel:`Megrendelése` szavak alatt van felsorolva, a termék neve, mennyisége és egy állapotcímke mellett."
 
 #: ../../content/applications/hr/lunch/orders.rst:134
 msgid "The available tags that can be displayed for each item are:"
@@ -4735,19 +4735,19 @@ msgstr "A rendelkezésre álló címkék, amelyek megjeleníthetők minden téte
 
 #: ../../content/applications/hr/lunch/orders.rst:136
 msgid ":guilabel:`To Order`: the product has been added to the cart, but has not been purchased yet by the user."
-msgstr ":guilabel:`To Order`: a termék hozzá lett adva a kosárhoz, de a felhasználó még nem vásárolta meg."
+msgstr ":guilabel:`Rendelendő`: a termék hozzá lett adva a kosárhoz, de a felhasználó még nem vásárolta meg."
 
 #: ../../content/applications/hr/lunch/orders.rst:138
 msgid ":guilabel:`Ordered`: the product has been purchased by the user, and is waiting to be sent to the vendor by a **Lunch** app manager."
-msgstr ":guilabel:`Ordered`: a terméket a felhasználó megvásárolta, és vár arra, hogy egy **Lunch** alkalmazás menedzser elküldje a beszállítónak."
+msgstr ":guilabel:`Megrendelve`: a terméket a felhasználó megvásárolta, és vár arra, hogy egy **Lunch** alkalmazás menedzser elküldje a beszállítónak."
 
 #: ../../content/applications/hr/lunch/orders.rst:140
 msgid ":guilabel:`Sent`: the order for the product has been sent to the vendor by a **Lunch** app manager."
-msgstr ":guilabel:`Sent`: a termék rendelése elküldésre került a beszállítónak egy **Lunch** alkalmazás menedzser által."
+msgstr ":guilabel:`Elküldött`: a termék rendelése elküldésre került a beszállítónak egy **Lunch** alkalmazás menedzser által."
 
 #: ../../content/applications/hr/lunch/orders.rst:142
 msgid ":guilabel:`Received`: the product has been delivered by the vendor to the user's location, and has been verified as received by a **Lunch** app manager."
-msgstr ":guilabel:`Received`: a terméket a beszállító leszállította a felhasználó helyszínére, és egy **Lunch** alkalmazás menedzser által igazoltan átvételre került."
+msgstr ":guilabel:`Érkezett`: a terméket a beszállító leszállította a felhasználó helyszínére, és egy **Lunch** alkalmazás menedzser által igazoltan átvételre került."
 
 #: ../../content/applications/hr/lunch/orders.rst:145
 msgid "Product quantities can be adjusted by clicking the :icon:`fa-plus` :guilabel:`(plus)` or :icon:`fa-minus` :guilabel:`(minus)` icons to the left of the listed product. The product price adjusts in real-time to display the cost for the currently selected quantity of the product."
@@ -4851,7 +4851,7 @@ msgstr "Az Odoo **Lunch** alkalmazása *nem* tartalmaz előre konfigurált term�
 
 #: ../../content/applications/hr/lunch/products.rst:8
 msgid "To add and configure products for the **Lunch** app, navigate to :menuselection:`Lunch app --> Configuration --> Products`. Next, click the :guilabel:`New` button in the top-left corner, and a blank product form loads."
-msgstr "A **Lunch** alkalmazás termékeinek hozzáadásához és konfigurálásához navigáljon ide: :menuselection:`Lunch app --> Configuration --> Products`. Ezután kattintson a bal felső sarokban található :guilabel:`Új` gombra, és egy üres termékűrlap töltődik be."
+msgstr "A **Lunch** alkalmazás termékeinek hozzáadásához és konfigurálásához navigáljon ide: :menuselection:`Lunch app --> Konfiguráció --> Termékek`. Ezután kattintson a bal felső sarokban található :guilabel:`Új` gombra, és egy üres termékűrlap töltődik be."
 
 #: ../../content/applications/hr/lunch/products.rst:14
 msgid ":guilabel:`Product Name`: Enter the name for the product. This field is **required**."
@@ -4899,15 +4899,15 @@ msgstr "Kategóriák hozzáadásához vagy módosításához navigáljon ide: :m
 
 #: ../../content/applications/hr/lunch/products.rst:50
 msgid "In the **Lunch** app, there are four default categories: :guilabel:`Sandwich`, :guilabel:`Pizza`, :guilabel:`Burger`, and :guilabel:`Drinks`."
-msgstr "A **Lunch** alkalmazásban négy alapértelmezett kategória található: :guilabel:`Sandwich`, :guilabel:`Pizza`, :guilabel:`Burger`, és :guilabel:`Drinks`."
+msgstr "A **Lunch** alkalmazásban négy alapértelmezett kategória található: :guilabel:`Szendvics`, :guilabel:`Pizza`, :guilabel:`Burger`, és :guilabel:`Italok`."
 
 #: ../../content/applications/hr/lunch/products.rst:53
 msgid "To add a new category, click the :guilabel:`New` button in the top-left corner, and a blank category form loads."
-msgstr "Új kategória hozzáadásához kattintson a bal felső sarokban található :guilabel:`New` gombra, és egy üres kategória űrlap töltődik be."
+msgstr "Új kategória hozzáadásához kattintson a bal felső sarokban található :guilabel:`Új` gombra, és egy üres kategória űrlap töltődik be."
 
 #: ../../content/applications/hr/lunch/products.rst:56
 msgid "Enter a name in the :guilabel:`Product Category` field. If the category is company-specific and should only appear for a certain company, select the :guilabel:`Company` from the drop-down menu."
-msgstr "Adjon meg egy nevet a :guilabel:`Product Category` mezőben. Ha a kategória cégspecifikus, és csak egy bizonyos cég számára jelenjen meg, válassza ki a :guilabel:`Company`-t a legördülő menüből."
+msgstr "Adjon meg egy nevet a :guilabel:`Termék kategória` mezőben. Ha a kategória cégspecifikus, és csak egy bizonyos cég számára jelenjen meg, válassza ki a :guilabel:`Vállalat`-ot a legördülő menüből."
 
 #: ../../content/applications/hr/lunch/products.rst:59
 msgid "If desired, add a photo for the category. Hover over the image box in the top-right, and click the :icon:`fa-pencil` :guilabel:`(pencil)` icon that appears. This opens a file explorer pop-up window. Navigate to the image, then click :guilabel:`Open`."
@@ -4923,7 +4923,7 @@ msgstr "Az Odoo **Lunch** alkalmazásában a felhasználók közvetlenül a **Lu
 
 #: ../../content/applications/hr/lunch/user-accounts.rst:10
 msgid "To add funds and manage user accounts, the user must have :guilabel:`Administrator` access rights set for the **Lunch** application. This is verified by navigating to :menuselection:`Settings app -->` :icon:`oi-arrow-right` :guilabel:`Manage Users`. Then, click on a user to view their various settings and access rights."
-msgstr "A pénz hozzáadásához és a felhasználói fiókok kezeléséhez a felhasználónak :guilabel:`Administrator` hozzáférési jogokkal kell rendelkeznie a **Lunch** alkalmazásban. Ezt úgy ellenőrizheti, hogy navigál ide: :menuselection:`Settings app -->` :icon:`oi-arrow-right` :guilabel:`Manage Users`. Ezután kattintson egy felhasználóra, hogy megtekinthesse különböző beállításait és hozzáférési jogait."
+msgstr "A pénz hozzáadásához és a felhasználói fiókok kezeléséhez a felhasználónak :guilabel:`Adminisztrátor` hozzáférési jogokkal kell rendelkeznie a **Lunch** alkalmazásban. Ezt úgy ellenőrizheti, hogy navigál ide: :menuselection:`Settings app -->` :icon:`oi-arrow-right` :guilabel:`Felhasználók kezelése`. Ezután kattintson egy felhasználóra, hogy megtekinthesse különböző beállításait és hozzáférési jogait."
 
 #: ../../content/applications/hr/lunch/user-accounts.rst:15
 msgid "For more information, refer to the :doc:`Access rights <../../general/users/access_rights/>` documentation."
@@ -4959,11 +4959,11 @@ msgstr "Készpénzmozgások"
 
 #: ../../content/applications/hr/lunch/user-accounts.rst:41
 msgid "To add funds to user accounts, each cash move must be individually logged. To view all cash move records, or create a new cash move, navigate to :menuselection:`Lunch app --> Manager --> Cash Moves`. Doing so reveals the :guilabel:`Cash Moves` dashboard."
-msgstr "A felhasználói számlák feltöltéséhez minden egyes készpénzmozgást egyenként kell rögzíteni. Az összes készpénzmozgás megtekintéséhez vagy új készpénzmozgás létrehozásához navigáljon ide: :menuselection:`Lunch app --> Manager --> Cash Moves`. Ezzel megjelenik a :guilabel:`Cash Moves` irányítópult."
+msgstr "A felhasználói számlák feltöltéséhez minden egyes készpénzmozgást egyenként kell rögzíteni. Az összes készpénzmozgás megtekintéséhez vagy új készpénzmozgás létrehozásához navigáljon ide: :menuselection:`Lunch app --> Menedzser --> Pénzmozgások`. Ezzel megjelenik a :guilabel:`Pénzmozgások` irányítópult."
 
 #: ../../content/applications/hr/lunch/user-accounts.rst:45
 msgid "On the :guilabel:`Cash Moves` dashboard, all cash moves are presented in a default list view, displaying each record's :guilabel:`Date`, :guilabel:`User`, :guilabel:`Description`, and :guilabel:`Amount`. The total of all the cash moves is displayed at the bottom of the :guilabel:`Amount` column."
-msgstr "A :guilabel:`Cash Moves` irányítópulton az összes készpénzmozgás alapértelmezett listanézetben jelenik meg, amely megjeleníti az egyes rekordok :guilabel:`Dátum`, :guilabel:`Felhasználó`, :guilabel:`Leírás` és :guilabel:`Összeg` mezőit. Az összes készpénzmozgás összege az :guilabel:`Összeg` oszlop alján látható."
+msgstr "A :guilabel:`Pénzmozgások` irányítópulton az összes készpénzmozgás alapértelmezett listanézetben jelenik meg, amely megjeleníti az egyes rekordok :guilabel:`Dátum`, :guilabel:`Felhasználó`, :guilabel:`Leírás` és :guilabel:`Összeg` mezőit. Az összes készpénzmozgás összege az :guilabel:`Összeg` oszlop alján látható."
 
 #: ../../content/applications/hr/lunch/user-accounts.rst:59
 msgid "Add funds"
@@ -5043,7 +5043,7 @@ msgstr "A **Lunch** alkalmazásban nincsenek előre konfigurált szállítók, e
 
 #: ../../content/applications/hr/lunch/vendors.rst:17
 msgid "A placeholder :guilabel:`Lunch Supplier` card appears on the :guilabel:`Vendors` dashboard, by default. Click on this card, and configure the following fields on the vendor form:"
-msgstr "Alapértelmezés szerint egy helyőrző :guilabel:`Lunch Supplier` kártya jelenik meg a :guilabel:`Szállítók` irányítópulton. Kattintson erre a kártyára, és konfigurálja a következő mezőket a szállítói űrlapon:"
+msgstr "Alapértelmezés szerint egy helyőrző :guilabel:`Ételszállító` kártya jelenik meg a :guilabel:`Szállítók` irányítópulton. Kattintson erre a kártyára, és konfigurálja a következő mezőket a szállítói űrlapon:"
 
 #: ../../content/applications/hr/lunch/vendors.rst:20
 msgid ":ref:`Vendor information <lunch/vendor-info>`"
@@ -5123,7 +5123,7 @@ msgstr ":guilabel:`Kiszállítás`: A legördülő menü segítségével válass
 
 #: ../../content/applications/hr/lunch/vendors.rst:92
 msgid ":guilabel:`Location`: Select which locations are able to order from this vendor. Multiple locations can be selected. If this field is left blank, **all** locations can order from the vendor."
-msgstr ":guilabel:`Location`: Válassza ki, hogy mely telephelyek rendelhetnek ettől a szállítótól. Több telephely is kiválasztható. Ha ez a mező üresen marad, **minden** telephely rendelhet a szállítótól."
+msgstr ":guilabel:`Lokáció`: Válassza ki, hogy mely telephelyek rendelhetnek ettől a szállítótól. Több telephely is kiválasztható. Ha ez a mező üresen marad, **minden** telephely rendelhet a szállítótól."
 
 #: ../../content/applications/hr/lunch/vendors.rst:97
 msgid "An `HQ Office` location is created by default when creating a database, and is available to select from the list."
@@ -5131,11 +5131,11 @@ msgstr "Adatbázis létrehozásakor alapértelmezés szerint létrejön egy `HQ 
 
 #: ../../content/applications/hr/lunch/vendors.rst:100
 msgid ":guilabel:`Send Order By`: Click the radio button to select how orders are sent to the vendor. The available options are :guilabel:`Phone` or :guilabel:`Email`."
-msgstr ":guilabel:`Send Order By`: Kattintson a választógombra a megrendelések szállítóhoz való küldési módjának kiválasztásához. Az elérhető lehetőségek: :guilabel:`Phone` vagy :guilabel:`Email`."
+msgstr ":guilabel:`Rendelés küldési módja`: Kattintson a választógombra a megrendelések szállítóhoz való küldési módjának kiválasztásához. Az elérhető lehetőségek: :guilabel:`Telefon` vagy :guilabel:`Email`."
 
 #: ../../content/applications/hr/lunch/vendors.rst:102
 msgid ":guilabel:`Order Time`: This field **only** appears if :guilabel:`Email` is selected in the :guilabel:`Send Order By` field. Enter the time that an order must be emailed for it to be accepted. Enter the time in the following format: `HH:MM`. Then select either :guilabel:`AM` or :guilabel:`PM` from the drop-down menu, next to the time field."
-msgstr ":guilabel:`Order Time`: Ez a mező **csak** akkor jelenik meg, ha a :guilabel:`Send Order By` mezőben az :guilabel:`Email` lehetőség van kiválasztva. Adja meg azt az időpontot, ameddig a megrendelést el kell küldeni e-mailben a feldolgozáshoz. Az időpontot a következő formátumban adja meg: `HH:MM`. Ezután válassza ki a(z) :guilabel:`AM` vagy :guilabel:`PM` lehetőséget a legördülő menüből, az időpontmező mellett."
+msgstr ":guilabel:`Rendelés ideje`: Ez a mező **csak** akkor jelenik meg, ha a :guilabel:`Rendelés küldési módja` mezőben az :guilabel:`Email` lehetőség van kiválasztva. Adja meg azt az időpontot, ameddig a megrendelést el kell küldeni e-mailben a feldolgozáshoz. Az időpontot a következő formátumban adja meg: `HH:MM`. Ezután válassza ki a(z) :guilabel:`De` vagy :guilabel:`Du` lehetőséget a legördülő menüből, az időpontmező mellett."
 
 #: ../../content/applications/hr/lunch/vendors.rst:118
 msgid "Extras"
@@ -5171,15 +5171,15 @@ msgstr ":guilabel:`Extra (#) Quantity`: Válassza ki, hogyan lehessen kiválaszt
 
 #: ../../content/applications/hr/lunch/vendors.rst:144
 msgid ":guilabel:`None or More`: Select this option if the user is not required to make a selection."
-msgstr ":guilabel:`None or More`: Válassza ezt a lehetőséget, ha a felhasználótól nem kötelező választani."
+msgstr ":guilabel:`Nulla vagy több`: Válassza ezt a lehetőséget, ha a felhasználótól nem kötelező választani."
 
 #: ../../content/applications/hr/lunch/vendors.rst:145
 msgid ":guilabel:`One or More`: Select this option to **require** the user to make **at least one** selection."
-msgstr ":guilabel:`One or More`: Válassza ezt a lehetőséget, ha **kötelezővé** kívánja tenni, hogy a felhasználó **legalább egyet** válasszon."
+msgstr ":guilabel:`Egy vagy több`: Válassza ezt a lehetőséget, ha **kötelezővé** kívánja tenni, hogy a felhasználó **legalább egyet** válasszon."
 
 #: ../../content/applications/hr/lunch/vendors.rst:147
 msgid ":guilabel:`Only One`: Select this option to **require** the user to make **only one** selection."
-msgstr ":guilabel:`Only One`: Válassza ezt a lehetőséget, ha **kötelezővé** kívánja tenni, hogy a felhasználó **pontosan egyet** válasszon."
+msgstr ":guilabel:`Csak egy`: Válassza ezt a lehetőséget, ha **kötelezővé** kívánja tenni, hogy a felhasználó **pontosan egyet** válasszon."
 
 #: ../../content/applications/hr/lunch/vendors.rst:150
 msgid "Add extras"
@@ -5191,7 +5191,7 @@ msgstr "Miután a kiegészítő kategóriák feliratai és mennyiségi beállít
 
 #: ../../content/applications/hr/lunch/vendors.rst:155
 msgid "Click :guilabel:`Add a line` at the bottom of the list that appears on the right-hand side of the extra category. Enter the :guilabel:`Name` and :guilabel:`Price` for each item being added. The price can remain at `$0.00` if there is no cost. This is common for items like disposable silverware or condiments."
-msgstr "Kattintson a :guilabel:`Add a line` lehetőségre a kiegészítő kategória jobb oldalán megjelenő lista alján. Adja meg a hozzáadandó elemek :guilabel:`Name` és :guilabel:`Price` értékét. Az ár maradhat `$0.00`, ha nincs külön költség. Ez jellemző az eldobható evőeszközök vagy kondimentek esetén."
+msgstr "Kattintson az :guilabel:`Új sor` lehetőségre a kiegészítő kategória jobb oldalán megjelenő lista alján. Adja meg a hozzáadandó elemek :guilabel:`Név` és :guilabel:`Ár` értékét. Az ár maradhat `$0.00`, ha nincs külön költség. Ez jellemző az eldobható evőeszközök vagy kondimentek esetén."
 
 #: ../../content/applications/hr/lunch/vendors.rst:161
 msgid "For a pizzeria that only offers personal pizzas, see their extras configured as follows:"
@@ -5199,11 +5199,11 @@ msgstr "Egy csak személyes méretű pizzákat kínáló pizzéria esetén a kie
 
 #: ../../content/applications/hr/lunch/vendors.rst:163
 msgid "The first extra is configured for the various toppings they offer. The :guilabel:`Extra 1 Label` is set to `Toppings`, and the :guilabel:`Extra 1 Quantity` is set to :guilabel:`None or More`. The various toppings are then added, with their corresponding costs."
-msgstr "Az első extra a különféle feltétekhez van konfigurálva. Az :guilabel:`Extra 1 Label` értéke `Toppings`, az :guilabel:`Extra 1 Quantity` értéke :guilabel:`None or More`. Ezután a különféle feltétek hozzáadásra kerülnek a megfelelő áraikkal együtt."
+msgstr "Az első extra a különféle feltétekhez van konfigurálva. Az :guilabel:`Extra 1 felirat` értéke `Toppings`, az :guilabel:`Extra 1 mennyiség` értéke :guilabel:`Nulla vagy több`. Ezután a különféle feltétek hozzáadásra kerülnek a megfelelő áraikkal együtt."
 
 #: ../../content/applications/hr/lunch/vendors.rst:175
 msgid "The pizzeria also offers a free beverage with any purchase. To set this up, the :guilabel:`Extra 2 Label` is set to `Beverages`, and the :guilabel:`Extra 2 Quantity` is set to :guilabel:`Only One`. The various beverage choices are added, and the cost for each remains zero."
-msgstr "A pizzéria minden vásárláshoz ingyenes italt is kínál. Ennek beállításához az :guilabel:`Extra 2 Label` értékét `Beverages`-re, az :guilabel:`Extra 2 Quantity` értékét :guilabel:`Only One`-ra kell állítani. A különféle italválasztékot hozzáadják, és mindegyik ára nulla marad."
+msgstr "A pizzéria minden vásárláshoz ingyenes italt is kínál. Ennek beállításához az :guilabel:`Extra 2 felirat` értékét `Beverages`-re, az :guilabel:`Extra 2 mennyiség` értékét :guilabel:`Csak egy`-re kell állítani. A különféle italválasztékot hozzáadják, és mindegyik ára nulla marad."
 
 #: ../../content/applications/hr/performance.rst:6
 msgid "Performance"
@@ -8855,7 +8855,7 @@ msgstr "A jelölttel való kommunikációhoz az Odoo számos előre konfigurált
 
 #: ../../content/applications/hr/recruitment.rst:283
 msgid ":guilabel:`Recruitment: Application Acknowledgement`: this template is used to let the applicant know that their application was received. This email is automatically sent out once the applicant is in the :guilabel:`New` stage."
-msgstr ":guilabel:`Recruitment: Application Acknowledgement`: ezzel a sablonnal értesíti a jelentkezőt arról, hogy a jelentkezését megkapták. A rendszer ezt az e-mailt automatikusan elküldi, amint a jelentkező az :guilabel:`Új` szakaszba kerül."
+msgstr ":guilabel:`Toborzás: jelentkezés visszaigazolása`: ezzel a sablonnal értesíti a jelentkezőt arról, hogy a jelentkezését megkapták. A rendszer ezt az e-mailt automatikusan elküldi, amint a jelentkező az :guilabel:`Új` szakaszba kerül."
 
 #: ../../content/applications/hr/recruitment.rst:286
 msgid ":guilabel:`Recruitment: Interest`: this template is used to let the applicant know that their application caught the recruiter's attention, and they have been shortlisted for either a phone call or an interview."
@@ -8971,19 +8971,19 @@ msgstr ":guilabel:`Jelölt`: Válassza ki a jelöltet a legördülő menüből. 
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:35
 msgid ":guilabel:`Job Position`: The current job position populates this field. If needed, the job position can be changed by selecting a different position from the drop-down menu. If a different job position is selected, after the card is created, the card appears on the :guilabel:`Applications` page for that newly-selected job position."
-msgstr ":guilabel:`Job Position`: Az aktuális munkakör tölti ki ezt a mezőt. Szükség esetén a munkakör megváltoztatható egy másik pozíció kiválasztásával a legördülő menüből. Ha más munkakört választ, a kártya létrehozása után az az újonnan kiválasztott munkakör :guilabel:`Applications` oldalán jelenik meg."
+msgstr ":guilabel:`Munkakör`: Az aktuális munkakör tölti ki ezt a mezőt. Szükség esetén a munkakör megváltoztatható egy másik pozíció kiválasztásával a legördülő menüből. Ha más munkakört választ, a kártya létrehozása után az az újonnan kiválasztott munkakör :guilabel:`Jelentkezések` oldalán jelenik meg."
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:40
 msgid "After the information is entered, click :guilabel:`Add`. The applicant appears in the list, and a new blank applicant card appears."
-msgstr "Az adatok megadása után kattintson az :guilabel:`Add` gombra. A jelölt megjelenik a listában, és egy új üres jelöltkártya jelenik meg."
+msgstr "Az adatok megadása után kattintson a :guilabel:`Hozzáadás` gombra. A jelölt megjelenik a listában, és egy új üres jelöltkártya jelenik meg."
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:43
 msgid "If preferred, after entering the :guilabel:`Candidate` in the Kanban card that appears, click :guilabel:`Edit`, and a detailed applicant form loads. Refer to the :ref:`New applicant form <recruitment/applicant-details>` section for details about filling out the form."
-msgstr "Ha kívánja, a Kanban-kártyán megjelenő :guilabel:`Candidate` mező kitöltése után kattintson az :guilabel:`Edit` gombra, és betöltődik egy részletes jelölt-adatlap. Az űrlap kitöltésével kapcsolatban tekintse meg az :ref:`New applicant form <recruitment/applicant-details>` részt."
+msgstr "Ha kívánja, a Kanban-kártyán megjelenő :guilabel:`Jelölt` mező kitöltése után kattintson a :guilabel:`Szerkesztés` gombra, és betöltődik egy részletes jelölt-adatlap. Az űrlap kitöltésével kapcsolatban tekintse meg az :ref:`New applicant form <recruitment/applicant-details>` részt."
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:47
 msgid "When doing a quick add, clicking away from an empty card, or clicking the :icon:`fa-trash-o` (:guilabel:`trash`) icon, discards the applicant."
-msgstr "Gyors hozzáadáskor, ha üres kártyán kívülre kattint, vagy a :icon:`fa-trash-o` (:guilabel:`trash`) ikonra kattint, a jelölt törlésre kerül."
+msgstr "Gyors hozzáadáskor, ha üres kártyán kívülre kattint, vagy a :icon:`fa-trash-o` (:guilabel:`szemét`) ikonra kattint, a jelölt törlésre kerül."
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:61
 msgid "New applicant form"
@@ -8991,11 +8991,11 @@ msgstr "Új jelölt-adatlap"
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:63
 msgid "On the :guilabel:`Applications` page, click the :guilabel:`New` button in the top-left corner, and a blank application form loads."
-msgstr "Az :guilabel:`Applications` oldalon kattintson a bal felső sarokban lévő :guilabel:`New` gombra, és betöltődik egy üres pályázati adatlap."
+msgstr "A :guilabel:`Jelentkezések` oldalon kattintson a bal felső sarokban lévő :guilabel:`Új` gombra, és betöltődik egy üres pályázati adatlap."
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:66
 msgid "On the new application form, the :guilabel:`Job Position` and :guilabel:`Recruiter` fields are populated according to the job position configurations, by default. Additionally, the :guilabel:`Department` and :guilabel:`Company` fields in the :guilabel:`Details` tab may also be populated, if those details are configured on the job position."
-msgstr "Az új pályázati adatlapon a :guilabel:`Job Position` és a :guilabel:`Recruiter` mezők alapértelmezés szerint a munkakör konfigurációja alapján töltődnek ki. Emellett a :guilabel:`Details` lapon a :guilabel:`Department` és a :guilabel:`Company` mezők is kitölthetők, ha ezek az adatok a munkakörön be vannak állítva."
+msgstr "Az új pályázati adatlapon a :guilabel:`Munkakör` és a :guilabel:`Toborzó` mezők alapértelmezés szerint a munkakör konfigurációja alapján töltődnek ki. Emellett a :guilabel:`Részletek` lapon a :guilabel:`Részleg` és a :guilabel:`Vállalat` mezők is kitölthetők, ha ezek az adatok a munkakörön be vannak állítva."
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:71
 msgid "Complete the fields in the following sections on the new applicant form."
@@ -9011,11 +9011,11 @@ msgstr "Jelölt szekció"
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:81
 msgid ":guilabel:`Evaluation`: Represents a rating for the applicant: one star (:icon:`fa-star` :icon:`fa-star-o` :icon:`fa-star-o`) is :guilabel:`Good`, two stars (:icon:`fa-star` :icon:`fa-star` :icon:`fa-star-o`) is :guilabel:`Very Good`, and three stars (:icon:`fa-star` :icon:`fa-star` :icon:`fa-star`)is :guilabel:`Excellent.`"
-msgstr ":guilabel:`Evaluation`: A jelölt értékelését jelöli: egy csillag (:icon:`fa-star` :icon:`fa-star-o` :icon:`fa-star-o`) = :guilabel:`Good`, két csillag (:icon:`fa-star` :icon:`fa-star` :icon:`fa-star-o`) = :guilabel:`Very Good`, három csillag (:icon:`fa-star` :icon:`fa-star` :icon:`fa-star`) = :guilabel:`Excellent.`"
+msgstr ":guilabel:`Értékelés`: A jelölt értékelését jelöli: egy csillag (:icon:`fa-star` :icon:`fa-star-o` :icon:`fa-star-o`) = :guilabel:`Jó`, két csillag (:icon:`fa-star` :icon:`fa-star` :icon:`fa-star-o`) = :guilabel:`Nagyon jó`, három csillag (:icon:`fa-star` :icon:`fa-star` :icon:`fa-star`) = :guilabel:`Excellent.`"
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:85
 msgid ":guilabel:`Candidate`: Enter the applicant's name. This field is displayed as the card title in the Kanban view of the :guilabel:`Applications` page. This is the **only** required field on the form."
-msgstr ":guilabel:`Candidate`: Adja meg a jelölt nevét. Ez a mező az :guilabel:`Applications` oldal Kanban-nézetében a kártya címeként jelenik meg. Ez az adatlap **egyetlen** kötelező mezője."
+msgstr ":guilabel:`Jelölt`: Adja meg a jelölt nevét. Ez a mező a :guilabel:`Jelentkezések` oldal Kanban-nézetében a kártya címeként jelenik meg. Ez az adatlap **egyetlen** kötelező mezője."
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:88
 msgid ":guilabel:`Email`: Enter the applicant's email address."
@@ -9023,27 +9023,27 @@ msgstr ":guilabel:`Email`: Adja meg a jelölt e-mail-címét."
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:89
 msgid ":guilabel:`Phone`: Enter the applicant's phone number."
-msgstr ":guilabel:`Phone`: Adja meg a jelölt telefonszámát."
+msgstr ":guilabel:`Telefon`: Adja meg a jelölt telefonszámát."
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:90
 msgid ":guilabel:`LinkedIn Profile`: Enter the web address for the applicant's personal profile on LinkedIn."
-msgstr ":guilabel:`LinkedIn Profile`: Adja meg a jelölt LinkedIn személyes profiljának webcímét."
+msgstr ":guilabel:`LinkedIn profil`: Adja meg a jelölt LinkedIn személyes profiljának webcímét."
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:92
 msgid ":guilabel:`Job Position`: Select the job position the applicant is applying for. This field is populated by default, but can be changed if necessary."
-msgstr ":guilabel:`Job Position`: Válassza ki azt a munkakört, amelyre a jelölt pályázik. Ez a mező alapértelmezés szerint ki van töltve, de szükség esetén megváltoztatható."
+msgstr ":guilabel:`Munkakör`: Válassza ki azt a munkakört, amelyre a jelölt pályázik. Ez a mező alapértelmezés szerint ki van töltve, de szükség esetén megváltoztatható."
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:94
 msgid ":guilabel:`Recruiter`: Select the user responsible for the entire recruitment process for the job position."
-msgstr ":guilabel:`Recruiter`: Válassza ki azt a felhasználót, aki az adott munkakörre vonatkozó teljes toborzási folyamatért felelős."
+msgstr ":guilabel:`Toborzó`: Válassza ki azt a felhasználót, aki az adott munkakörre vonatkozó teljes toborzási folyamatért felelős."
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:96
 msgid ":guilabel:`Interviewers`: Using the drop-down menu, select the people to conduct the interviews. The selected people **must** have either *recruiter* or *officer* rights configured for the **Recruitment** application to appear in the drop-down list. Refer to the :doc:`Access rights <../../general/users/access_rights>` documentation for more information."
-msgstr ":guilabel:`Interviewers`: A legördülő menü segítségével válassza ki az interjút lefolytató személyeket. A kiválasztott személyeknek *recruiter* vagy *officer* jogosultsággal kell rendelkezniük a **Recruitment** alkalmazásban ahhoz, hogy megjelenjenek a legördülő listában. További információkért tekintse meg az :doc:`Access rights <../../general/users/access_rights>` dokumentációt."
+msgstr ":guilabel:`Interjúztatók`: A legördülő menü segítségével válassza ki az interjút lefolytató személyeket. A kiválasztott személyeknek *recruiter* vagy *officer* jogosultsággal kell rendelkezniük a **Recruitment** alkalmazásban ahhoz, hogy megjelenjenek a legördülő listában. További információkért tekintse meg az :doc:`Access rights <../../general/users/access_rights>` dokumentációt."
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:100
 msgid ":guilabel:`Tags`: Select as many tags as desired from the drop-down menu. To add a tag that does not exist, type in the tag name, then click :guilabel:`Create \"new tag\"` from the resulting drop-down menu."
-msgstr ":guilabel:`Tags`: Válasszon ki annyi címkét a legördülő menüből, amennyit szeretne. Nem létező címke hozzáadásához írja be a címke nevét, majd kattintson a megjelenő legördülő menüben a :guilabel:`Create \"new tag\"` lehetőségre."
+msgstr ":guilabel:`Címkék`: Válasszon ki annyi címkét a legördülő menüből, amennyit szeretne. Nem létező címke hozzáadásához írja be a címke nevét, majd kattintson a megjelenő legördülő menüben a :guilabel:`Create \"new tag\"` lehetőségre."
 
 #: ../../content/applications/hr/recruitment/add-new-applicants.rst:113
 msgid "Notes tab"
@@ -9247,35 +9247,35 @@ msgstr ":guilabel:`Munkaidő-beosztás`: Válassza ki az állásajánlathoz tart
 
 #: ../../content/applications/hr/recruitment/new_job.rst:103
 msgid ":guilabel:`Expected Skills`: Select all the desired skills for the job position, using the drop-down menu. The skills presented are :ref:`configured in the Employees app <employees/skills>`."
-msgstr ":guilabel:`Expected Skills`: A legördülő menü segítségével válassza ki az álláshoz szükséges összes kívánt készséget. A megjelenített készségek :ref:`az Alkalmazottak alkalmazásban konfigurálhatók <employees/skills>`."
+msgstr ":guilabel:`Elvárt kompetenciák`: A legördülő menü segítségével válassza ki az álláshoz szükséges összes kívánt készséget. A megjelenített készségek :ref:`az Alkalmazottak alkalmazásban konfigurálhatók <employees/skills>`."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:106
 msgid ":guilabel:`Company`: Select the company the job is for. This field only appears if using a multi-company database."
-msgstr ":guilabel:`Company`: Válassza ki a vállalatot, amelyre az állás vonatkozik. Ez a mező csak több vállalatot tartalmazó adatbázis esetén jelenik meg."
+msgstr ":guilabel:`Vállalat`: Válassza ki a vállalatot, amelyre az állás vonatkozik. Ez a mező csak több vállalatot tartalmazó adatbázis esetén jelenik meg."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:108
 msgid ":guilabel:`Mission Dates`: Using the calendar selector, set the start date for the job position. If the job is temporary and has a specific end date, set the end date in the second field."
-msgstr ":guilabel:`Mission Dates`: A naptárválasztó segítségével adja meg az álláspozíció kezdési dátumát. Ha az állás ideiglenes és meghatározott befejezési dátuma van, adja meg a záró dátumot a második mezőben."
+msgstr ":guilabel:`Megbízás dátumai`: A naptárválasztó segítségével adja meg az álláspozíció kezdési dátumát. Ha az állás ideiglenes és meghatározott befejezési dátuma van, adja meg a záró dátumot a második mezőben."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:110
 msgid ":guilabel:`Target`: Enter the number of employees to be hired for this position."
-msgstr ":guilabel:`Target`: Adja meg az erre a pozícióra felvenni kívánt alkalmazottak számát."
+msgstr ":guilabel:`Cél`: Adja meg az erre a pozícióra felvenni kívánt alkalmazottak számát."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:111
 msgid ":guilabel:`Website`: Select the website the job is published on."
-msgstr ":guilabel:`Website`: Válassza ki azt a webhelyet, amelyen az álláshirdetés megjelenik."
+msgstr ":guilabel:`Weboldal`: Válassza ki azt a webhelyet, amelyen az álláshirdetés megjelenik."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:112
 msgid ":guilabel:`Recruiter`: Select the person responsible for recruiting this role."
-msgstr ":guilabel:`Recruiter`: Válassza ki az erre a szerepkörre való toborzásért felelős személyt."
+msgstr ":guilabel:`Toborzó`: Válassza ki az erre a szerepkörre való toborzásért felelős személyt."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:113
 msgid ":guilabel:`Interviewers`: Select who should perform the interviews. Multiple people can be selected."
-msgstr ":guilabel:`Interviewers`: Válassza ki, kik végezzék az interjúkat. Több személy is kiválasztható."
+msgstr ":guilabel:`Interjúztatók`: Válassza ki, kik végezzék az interjúkat. Több személy is kiválasztható."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:115
 msgid ":guilabel:`Interview Form`: select an :ref:`Interview form <recruitment/interview>` that applicants fill out prior to their interview."
-msgstr ":guilabel:`Interview Form`: Válasszon egy :ref:`interjúrlapot <recruitment/interview>`, amelyet a jelöltek az interjú előtt töltenek ki."
+msgstr ":guilabel:`Interjú űrlap`: Válasszon egy :ref:`interjúrlapot <recruitment/interview>`, amelyet a jelöltek az interjú előtt töltenek ki."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:127
 msgid "Job summary tab"
@@ -9283,7 +9283,7 @@ msgstr "Munkakör összefoglalása lap"
 
 #: ../../content/applications/hr/recruitment/new_job.rst:129
 msgid "Enter the job description in the :guilabel:`Job Summary` tab. This description is visible on the website."
-msgstr "Írja be az állás leírását a :guilabel:`Job Summary` lapon. Ez a leírás a webhelyen látható."
+msgstr "Írja be az állás leírását a :guilabel:`Munkaköri leírás` lapon. Ez a leírás a webhelyen látható."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:141
 msgid "Application info tab"
@@ -9291,7 +9291,7 @@ msgstr "Pályázati adatok lap"
 
 #: ../../content/applications/hr/recruitment/new_job.rst:143
 msgid "The :guilabel:`Process Details` section of the :guilabel:`Application Info` tab contains information that is displayed online for the job position. This informs the applicants of the timeline and steps for the recruitment process, so they know when to expect a reply."
-msgstr "Az :guilabel:`Application Info` lap :guilabel:`Process Details` szakasza olyan információkat tartalmaz, amelyek az álláspozícióhoz online megjelennek. Ez tájékoztatja a pályázókat a toborzási folyamat ütemtervéről és lépéseiről, hogy tudják, mikor számíthatnak visszajelzésre."
+msgstr "A :guilabel:`Jelentkezés adatai` lap :guilabel:`Folyamat részletei` szakasza olyan információkat tartalmaz, amelyek az álláspozícióhoz online megjelennek. Ez tájékoztatja a pályázókat a toborzási folyamat ütemtervéről és lépéseiről, hogy tudják, mikor számíthatnak visszajelzésre."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:147
 msgid "The following fields are populated by default, but can be modified to suit the recruitment timeline of the business:"
@@ -9299,19 +9299,19 @@ msgstr "Az alábbi mezők alapértelmezés szerint ki vannak töltve, de módos�
 
 #: ../../content/applications/hr/recruitment/new_job.rst:150
 msgid ":guilabel:`Time to Answer`: Enter the number of days before the applicant is contacted. :guilabel:`2 open days` populates this field by default."
-msgstr ":guilabel:`Time to Answer`: Adja meg, hány nappal később veszik fel a kapcsolatot a jelölttel. Alapértelmezés szerint :guilabel:`2 open days` értékkel töltődik ki ez a mező."
+msgstr ":guilabel:`Time to Answer`: Adja meg, hány nappal később veszik fel a kapcsolatot a jelölttel. Alapértelmezés szerint :guilabel:`2 nyitott nap` értékkel töltődik ki ez a mező."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:152
 msgid ":guilabel:`Process`: Enter the various stages the candidate goes through during the recruitment process. By default, two process steps are visible: :guilabel:`1 Phone Call` and :guilabel:`1 Onsite Interview`."
-msgstr ":guilabel:`Process`: Adja meg azokat a különböző szakaszokat, amelyeken a jelölt végigmegy a toborzási folyamat során. Alapértelmezés szerint két folyamatlépés látható: :guilabel:`1 Phone Call` és :guilabel:`1 Onsite Interview`."
+msgstr ":guilabel:`Folyamat`: Adja meg azokat a különböző szakaszokat, amelyeken a jelölt végigmegy a toborzási folyamat során. Alapértelmezés szerint két folyamatlépés látható: :guilabel:`1 telefonhívás` és :guilabel:`1 helyszíni interjú`."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:155
 msgid ":guilabel:`Days to get an Offer`: Enter the number of days before the applicant should expect an offer after the recruitment process has ended. The default is :guilabel:`4 Days after Interview`."
-msgstr ":guilabel:`Days to get an Offer`: Adja meg, hány nappal a toborzási folyamat lezárása után számíthat a jelölt ajánlatra. Az alapértelmezett érték: :guilabel:`4 Days after Interview`."
+msgstr ":guilabel:`Days to get an Offer`: Adja meg, hány nappal a toborzási folyamat lezárása után számíthat a jelölt ajánlatra. Az alapértelmezett érték: :guilabel:`4 nap az interjú után`."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:167
 msgid "The :guilabel:`Process Details` section is a text field. All answers are typed in rather than selected from a drop-down menu. The text is displayed on the website exactly as it appears in this tab."
-msgstr "A :guilabel:`Process Details` szakasz egy szöveges mező. Az összes választ beírják, nem egy legördülő menüből választják ki. A szöveg pontosan úgy jelenik meg a weboldalon, ahogy ezen a fülön látható."
+msgstr "A :guilabel:`Folyamat részletei` szakasz egy szöveges mező. Az összes választ beírják, nem egy legördülő menüből választják ki. A szöveg pontosan úgy jelenik meg a weboldalon, ahogy ezen a fülön látható."
 
 #: ../../content/applications/hr/recruitment/new_job.rst:174
 msgid "Create interview form"
@@ -9479,7 +9479,7 @@ msgstr ":guilabel:`E-mail`: az a cím, ahonnan a jelentkezések érkeznek. Az er
 
 #: ../../content/applications/hr/recruitment/post_job.rst:69
 msgid ":guilabel:`Regex`: the rule that extracts the applicant's name from the subject or the body of the email."
-msgstr ":guilabel:`Regex`: az a szabály, amely a jelentkező nevét kinyeri az e-mail tárgyából vagy törzséből."
+msgstr ":guilabel:`Reguláris kifejezés`: az a szabály, amely a jelentkező nevét kinyeri az e-mail tárgyából vagy törzséből."
 
 #: ../../content/applications/hr/recruitment/recruitment-flow.rst:3
 msgid "Recruitment flow"
@@ -9959,15 +9959,15 @@ msgstr "Telefonos, virtuális vagy személyes interjú ütemezéséhez kattintso
 
 #: ../../content/applications/hr/recruitment/schedule_interviews.rst:26
 msgid "The :guilabel:`Meetings` smart button displays :icon:`fa-calendar` :guilabel:`No Meeting` if no meetings are currently scheduled. For applicants who are new to the :guilabel:`First Interview` stage, this is the default."
-msgstr "A :guilabel:`Meetings` okos gomb :icon:`fa-calendar` :guilabel:`No Meeting` feliratot jelenít meg, ha jelenleg nincs ütemezett megbeszélés. Az első interjú (:guilabel:`First Interview`) szakaszba újonnan kerülő jelölteknél ez az alapértelmezett állapot."
+msgstr "A :guilabel:`Találkozók` okos gomb :icon:`fa-calendar` :guilabel:`Nincs találkozó` feliratot jelenít meg, ha jelenleg nincs ütemezett megbeszélés. Az első interjú (:guilabel:`Első interjú`) szakaszba újonnan kerülő jelölteknél ez az alapértelmezett állapot."
 
 #: ../../content/applications/hr/recruitment/schedule_interviews.rst:30
 msgid "If there is one meeting already scheduled, the smart button displays :guilabel:`1 Meeting`, with the date of the upcoming meeting beneath it. If more than one meeting is scheduled, the button displays :guilabel:`Next Meeting`, with the date of the first upcoming meeting beneath it."
-msgstr "Ha már egy megbeszélés van ütemezve, az okos gomb :guilabel:`1 Meeting` feliratot jelenít meg, alatta a közelgő megbeszélés dátumával. Ha egynél több megbeszélés van ütemezve, a gomb :guilabel:`Next Meeting` feliratot jelenít meg, alatta a legközelebbi megbeszélés dátumával."
+msgstr "Ha már egy megbeszélés van ütemezve, az okos gomb :guilabel:`1 találkozó` feliratot jelenít meg, alatta a közelgő megbeszélés dátumával. Ha egynél több megbeszélés van ütemezve, a gomb :guilabel:`Következő találkozó` feliratot jelenít meg, alatta a legközelebbi megbeszélés dátumával."
 
 #: ../../content/applications/hr/recruitment/schedule_interviews.rst:34
 msgid "Clicking the :guilabel:`Meetings` smart button loads a calendar, showing the scheduled meetings and events for the currently signed-in user, as well as the employees who are listed under the :guilabel:`Attendees` section, located to the right of the calendar."
-msgstr "A :guilabel:`Meetings` okos gombra kattintva egy naptár töltődik be, amely az aktuálisan bejelentkezett felhasználó, valamint a naptár jobb oldalán található :guilabel:`Attendees` szakaszban szereplő alkalmazottak ütemezett megbeszéléseit és eseményeit mutatja."
+msgstr "A :guilabel:`Találkozók` okos gombra kattintva egy naptár töltődik be, amely az aktuálisan bejelentkezett felhasználó, valamint a naptár jobb oldalán található :guilabel:`Résztvevők` szakaszban szereplő alkalmazottak ütemezett megbeszéléseit és eseményeit mutatja."
 
 #: ../../content/applications/hr/recruitment/schedule_interviews.rst:38
 msgid "To change the currently loaded meetings and events being displayed, uncheck an attendee whose calendar events are to be hidden. Only the checked attendees are visible on the calendar."
@@ -9991,43 +9991,43 @@ msgstr "Új esemény felugró ablak"
 
 #: ../../content/applications/hr/recruitment/schedule_interviews.rst:63
 msgid "Clicking a grid, corresponding with the time and date, opens the :guilabel:`New Event` pop-up window to schedule a meeting."
-msgstr "Egy rácsra kattintva – amely az időpontot és dátumot jelöli – megnyílik a :guilabel:`New Event` felugró ablak a megbeszélés ütemezéséhez."
+msgstr "Egy rácsra kattintva – amely az időpontot és dátumot jelöli – megnyílik az :guilabel:`Új esemény` felugró ablak a megbeszélés ütemezéséhez."
 
 #: ../../content/applications/hr/recruitment/schedule_interviews.rst:66
 msgid "Enter the information on the form. The only required fields to enter are a title for the meeting, along with the :guilabel:`Start` (and end date/time) fields."
-msgstr "Töltse ki az űrlap mezőit. Az egyetlen kötelező mezők a megbeszélés neve, valamint a :guilabel:`Start` (és a befejezés dátuma/időpontja) mezők."
+msgstr "Töltse ki az űrlap mezőit. Az egyetlen kötelező mezők a megbeszélés neve, valamint a :guilabel:`Kezdete` (és a befejezés dátuma/időpontja) mezők."
 
 #: ../../content/applications/hr/recruitment/schedule_interviews.rst:69
 msgid "Once the card details are entered, click :guilabel:`Save & Close` to save the changes and create the interview."
-msgstr "A kártya adatainak megadása után kattintson a :guilabel:`Save & Close` gombra a módosítások mentéséhez és az interjú létrehozásához."
+msgstr "A kártya adatainak megadása után kattintson a :guilabel:`Mentés és bezárás` gombra a módosítások mentéséhez és az interjú létrehozásához."
 
 #: ../../content/applications/hr/recruitment/schedule_interviews.rst:72
 msgid "After entering in a required name for the meeting, the fields available to modify on the :guilabel:`New Event` card are as follows:"
-msgstr "A megbeszélés kötelező nevének megadása után a :guilabel:`New Event` kártyán az alábbi mezők módosíthatók:"
+msgstr "A megbeszélés kötelező nevének megadása után az :guilabel:`Új esemény` kártyán az alábbi mezők módosíthatók:"
 
 #: ../../content/applications/hr/recruitment/schedule_interviews.rst:75
 msgid ":guilabel:`Meeting Title`: Enter the subject for the meeting. This should clearly indicate the purpose of the meeting. The default subject is the :guilabel:`Candidate` name entered on the applicant's card."
-msgstr ":guilabel:`Meeting Title`: Adja meg a megbeszélés tárgyát. Ennek egyértelműen jeleznie kell a megbeszélés célját. Az alapértelmezett tárgy a pályázó kártyáján megadott :guilabel:`Candidate` neve."
+msgstr ":guilabel:`Meeting Title`: Adja meg a megbeszélés tárgyát. Ennek egyértelműen jeleznie kell a megbeszélés célját. Az alapértelmezett tárgy a pályázó kártyáján megadott :guilabel:`Jelölt` neve."
 
 #: ../../content/applications/hr/recruitment/schedule_interviews.rst:78
 msgid ":guilabel:`Start`: Configure the start and end date and times for the meeting. Clicking either of these fields opens a calendar pop-up window. Click on the desired date to select it, and then enter the time in the corresponding field. Click :icon:`fa-check` :guilabel:`Apply` to close the window."
-msgstr ":guilabel:`Start`: Állítsa be a megbeszélés kezdési és befejezési dátumát, valamint időpontját. Bármelyik mezőre kattintva egy naptár felugró ablak nyílik meg. Kattintson a kívánt dátumra a kiválasztáshoz, majd adja meg az időpontot a megfelelő mezőben. Kattintson a :icon:`fa-check` :guilabel:`Apply` gombra az ablak bezárásához."
+msgstr ":guilabel:`Kezdete`: Állítsa be a megbeszélés kezdési és befejezési dátumát, valamint időpontját. Bármelyik mezőre kattintva egy naptár felugró ablak nyílik meg. Kattintson a kívánt dátumra a kiválasztáshoz, majd adja meg az időpontot a megfelelő mezőben. Kattintson az :icon:`fa-check` :guilabel:`Alkalmazás` gombra az ablak bezárásához."
 
 #: ../../content/applications/hr/recruitment/schedule_interviews.rst:82
 msgid ":guilabel:`All Day`: Tick the box to schedule an all-day interview. If this box is ticked, the :guilabel:`Start` field changes to :guilabel:`Start Date`."
-msgstr ":guilabel:`All Day`: Jelölje be a négyzetet az egész napos interjú ütemezéséhez. Ha ez a négyzet be van jelölve, a :guilabel:`Start` mező :guilabel:`Start Date` mezővé változik."
+msgstr ":guilabel:`Egész nap`: Jelölje be a négyzetet az egész napos interjú ütemezéséhez. Ha ez a négyzet be van jelölve, a :guilabel:`Kezdete` mező :guilabel:`Kezdődátum` mezővé változik."
 
 #: ../../content/applications/hr/recruitment/schedule_interviews.rst:84
 msgid ":guilabel:`Attendees`: Select the people who should attend the meeting. The default attendees are the prospective candidate, and the assigned recruiter for the job position. Add as many other people as desired."
-msgstr ":guilabel:`Attendees`: Válassza ki a megbeszélésen részt vevő személyeket. Az alapértelmezett résztvevők a potenciális jelölt és az álláshoz rendelt toborzó. Tetszőleges számú további személyt adhat hozzá."
+msgstr ":guilabel:`Résztvevők`: Válassza ki a megbeszélésen részt vevő személyeket. Az alapértelmezett résztvevők a potenciális jelölt és az álláshoz rendelt toborzó. Tetszőleges számú további személyt adhat hozzá."
 
 #: ../../content/applications/hr/recruitment/schedule_interviews.rst:87
 msgid ":guilabel:`Videocall URL`: If the meeting is virtual, or if there is a virtual option available, click :icon:`fa-plus` :guilabel:`Odoo meeting`, and a URL is automatically created for the meeting, which populates the field."
-msgstr ":guilabel:`Videocall URL`: Ha a megbeszélés virtuális, vagy ha virtuális lehetőség is rendelkezésre áll, kattintson a :icon:`fa-plus` :guilabel:`Odoo meeting` lehetőségre, és a rendszer automatikusan létrehoz egy URL-t a megbeszéléshez, amely megjelenik a mezőben."
+msgstr ":guilabel:`Videóhívás URL`: Ha a megbeszélés virtuális, vagy ha virtuális lehetőség is rendelkezésre áll, kattintson az :icon:`fa-plus` :guilabel:`Odoo meeting` lehetőségre, és a rendszer automatikusan létrehoz egy URL-t a megbeszéléshez, amely megjelenik a mezőben."
 
 #: ../../content/applications/hr/recruitment/schedule_interviews.rst:90
 msgid ":guilabel:`Description`: Enter a brief description in this field. There is an option to enter formatted text, such as numbered lists, headings, tables, links, photos, and more. Use the powerbox feature, by typing a `/` to reveal a list of options."
-msgstr ":guilabel:`Description`: Adjon meg egy rövid leírást ebben a mezőben. Lehetőség van formázott szöveg megadására is, például számozott listák, fejlécek, táblázatok, hivatkozások, képek és egyebek formájában. Használja a powerbox funkciót: írjon be egy `/` karaktert az elérhető lehetőségek listájának megjelenítéséhez."
+msgstr ":guilabel:`Leírás`: Adjon meg egy rövid leírást ebben a mezőben. Lehetőség van formázott szöveg megadására is, például számozott listák, fejlécek, táblázatok, hivatkozások, képek és egyebek formájában. Használja a powerbox funkciót: írjon be egy `/` karaktert az elérhető lehetőségek listájának megjelenítéséhez."
 
 #: ../../content/applications/hr/recruitment/schedule_interviews.rst:94
 msgid "Scroll through the options and click on the desired item. The item appears in the field, and can be modified. Each command presents a different pop-up window. Follow the instructions for each command to complete the entry."
@@ -11174,27 +11174,27 @@ msgstr "Ez a szakasz határozza meg a szabadságtípusra vonatkozó összes egy�
 
 #: ../../content/applications/hr/time_off.rst:137
 msgid ":guilabel:`Notified Time Off Officer`: Select the user who is notified and responsible for approving requests and allocations for this specific type of time off."
-msgstr ":guilabel:`Notified Time Off Officer`: Válassza ki azt a felhasználót, aki értesítést kap, és felelős az adott szabadságtípusra vonatkozó kérelmek és allokációk jóváhagyásáért."
+msgstr ":guilabel:`Értesített szabadságfelelős`: Válassza ki azt a felhasználót, aki értesítést kap, és felelős az adott szabadságtípusra vonatkozó kérelmek és allokációk jóváhagyásáért."
 
 #: ../../content/applications/hr/time_off.rst:139
 msgid ":guilabel:`Take Time Off in`: Select the format the time off is requested in from the drop-down menu. The options are:"
-msgstr ":guilabel:`Take Time Off in`: Válassza ki a legördülő menüből a szabadság igénylésének formátumát. A lehetőségek:"
+msgstr ":guilabel:`Szabadság kivétele`: Válassza ki a legördülő menüből a szabadság igénylésének formátumát. A lehetőségek:"
 
 #: ../../content/applications/hr/time_off.rst:142
 msgid ":guilabel:`Day`: if time off can only be requested in full day increments (8 hours)."
-msgstr ":guilabel:`Day`: ha a szabadságot csak teljes napos egységekben (8 óra) lehet igényelni."
+msgstr ":guilabel:`Nap`: ha a szabadságot csak teljes napos egységekben (8 óra) lehet igényelni."
 
 #: ../../content/applications/hr/time_off.rst:143
 msgid ":guilabel:`Half Day`: if time off can only be requested in half day increments (4 hours)."
-msgstr ":guilabel:`Half Day`: ha a szabadságot csak fél napos egységekben (4 óra) lehet igényelni."
+msgstr ":guilabel:`Fél nap`: ha a szabadságot csak fél napos egységekben (4 óra) lehet igényelni."
 
 #: ../../content/applications/hr/time_off.rst:144
 msgid ":guilabel:`Hours`: if the time off can be taken in hourly increments."
-msgstr ":guilabel:`Hours`: ha a szabadságot óránkénti egységekben lehet igénybe venni."
+msgstr ":guilabel:`óra`: ha a szabadságot óránkénti egységekben lehet igénybe venni."
 
 #: ../../content/applications/hr/time_off.rst:148
 msgid ":guilabel:`Deduct Extra Hours`: Enable this option if the time off request should factor in any extra time accrued by the employee."
-msgstr ":guilabel:`Deduct Extra Hours`: Engedélyezze ezt a beállítást, ha a szabadságkérelemben figyelembe kell venni az alkalmazott által felhalmozott túlórákat."
+msgstr ":guilabel:`Túlóra levonása`: Engedélyezze ezt a beállítást, ha a szabadságkérelemben figyelembe kell venni az alkalmazott által felhalmozott túlórákat."
 
 #: ../../content/applications/hr/time_off.rst:152
 msgid "If an employee works two extra hours for the week, and requests five hours of time off, the request would be for three hours, since the two extra worked hours are used first, and deducted from the request."
@@ -11202,7 +11202,7 @@ msgstr "Ha egy alkalmazott a héten két extra órát dolgozik, és öt óra sza
 
 #: ../../content/applications/hr/time_off.rst:156
 msgid ":guilabel:`Public Holiday Included`: Enable this option if public holidays should be included in time off requests."
-msgstr ":guilabel:`Public Holiday Included`: Engedélyezze ezt a beállítást, ha a szabadságkérelmekbe be kell számítani az ünnepnapokat."
+msgstr ":guilabel:`Munkaszüneti nap beszámítva`: Engedélyezze ezt a beállítást, ha a szabadságkérelmekbe be kell számítani az ünnepnapokat."
 
 #: ../../content/applications/hr/time_off.rst:160
 msgid "An employee in the United States requests time off for the week of July 4th, for a total of five days. Since the 4th of July is a holiday in the United States, the time off request is automatically modified to use four vacation days and one public holiday, instead of five vacation days. That is because the holiday is included, and the user does not need to use their own vacation time for a public holiday."
@@ -11214,15 +11214,15 @@ msgstr "Ez a beállítás csökkenti a felhasználók plusz munkáját, lehetőv
 
 #: ../../content/applications/hr/time_off.rst:170
 msgid ":guilabel:`Allow To Attach Supporting Document`: Enable this option to allow the employee to attach documents to the time off request. This is useful in situations where documentation is required, such as long-term medical leave."
-msgstr ":guilabel:`Allow To Attach Supporting Document`: Engedélyezze ezt a beállítást, hogy az alkalmazott dokumentumokat csatolhasson a szabadságkérelemhez. Ez hasznos olyan esetekben, amikor dokumentáció szükséges, például hosszú távú betegszabadságnál."
+msgstr ":guilabel:`Alátámasztó dokumentum csatolásának engedélyezése`: Engedélyezze ezt a beállítást, hogy az alkalmazott dokumentumokat csatolhasson a szabadságkérelemhez. Ez hasznos olyan esetekben, amikor dokumentáció szükséges, például hosszú távú betegszabadságnál."
 
 #: ../../content/applications/hr/time_off.rst:173
 msgid ":guilabel:`Kind of Time Off`: From the drop-down menu, select the type of time off, either :guilabel:`Worked Time` or :guilabel:`Absence`. :guilabel:`Worked Time` indicates the time off taken counts toward worked time for any type of accrual the employee is working towards, whereas :guilabel:`Absence` does not count toward any type of accrual."
-msgstr ":guilabel:`Kind of Time Off`: A legördülő menüből válassza ki a szabadság típusát: :guilabel:`Worked Time` vagy :guilabel:`Absence`. A :guilabel:`Worked Time` azt jelzi, hogy az igénybe vett szabadság beleszámít a ledolgozott időbe bármely olyan elhatárolásnál, amelyre az alkalmazott törekszik, míg az :guilabel:`Absence` nem számít bele semmilyen elhatárolásba."
+msgstr ":guilabel:`Szabadság jellege`: A legördülő menüből válassza ki a szabadság típusát: :guilabel:`Ledolgozott idő` vagy :guilabel:`Távolléten`. A :guilabel:`Ledolgozott idő` azt jelzi, hogy az igénybe vett szabadság beleszámít a ledolgozott időbe bármely olyan elhatárolásnál, amelyre az alkalmazott törekszik, míg a :guilabel:`Távolléten` nem számít bele semmilyen elhatárolásba."
 
 #: ../../content/applications/hr/time_off.rst:177
 msgid ":guilabel:`Company`: If multiple companies are created in the database, and this time off type only applies to one company, select the company from the drop-down menu. If this field is left blank, the time off type applies to all companies in the database. This field **only** appears in a multi-company database."
-msgstr ":guilabel:`Company`: Ha az adatbázisban több vállalat is létrehozásra kerül, és ez a szabadságtípus csak egy vállalatra vonatkozik, válassza ki a vállalatot a legördülő menüből. Ha ez a mező üresen marad, a szabadságtípus az adatbázis összes vállalatára érvényes. Ez a mező **csak** többvállalatos adatbázisban jelenik meg."
+msgstr ":guilabel:`Vállalat`: Ha az adatbázisban több vállalat is létrehozásra kerül, és ez a szabadságtípus csak egy vállalatra vonatkozik, válassza ki a vállalatot a legördülő menüből. Ha ez a mező üresen marad, a szabadságtípus az adatbázis összes vállalatára érvényes. Ez a mező **csak** többvállalatos adatbázisban jelenik meg."
 
 #: ../../content/applications/hr/time_off.rst:183
 msgid "Negative cap section"
@@ -11238,7 +11238,7 @@ msgstr "Sárának jelenleg három napnyi `Vacation` típusú szabadsága van. Ol
 
 #: ../../content/applications/hr/time_off.rst:195
 msgid "The `Vacation` time off type has the :guilabel:`Allow Negative Cap` option enabled, and the :guilabel:`Maximum Excess Amount` is set to five."
-msgstr "A `Vacation` szabadságtípusnál engedélyezve van az :guilabel:`Allow Negative Cap` beállítás, és az :guilabel:`Maximum Excess Amount` értéke öt."
+msgstr "A `Vacation` szabadságtípusnál engedélyezve van a :guilabel:`Negatív plafon engedélyezése` beállítás, és a :guilabel:`Maximális túllépés` értéke öt."
 
 #: ../../content/applications/hr/time_off.rst:198
 msgid "These settings allow Sara to submit a request for five days of the `Vacation` time off type. If approved, her `Vacation` time off balance will be negative two (-2) days."
@@ -11410,31 +11410,31 @@ msgstr "A felhalmozható maximális időmennyiség meghatározásához adjon meg
 
 #: ../../content/applications/hr/time_off.rst:354
 msgid ":guilabel:`Start Accruing`: Enter the number and value of the time period that must pass before the employee starts to accumulate time off."
-msgstr ":guilabel:`Start Accruing`: Adja meg azt az időszakot (számát és értékét), amelynek el kell telnie ahhoz, hogy az alkalmazott elkezdhesse felhalmozni a szabadidőt."
+msgstr ":guilabel:`Elhatárolás kezdete`: Adja meg azt az időszakot (számát és értékét), amelynek el kell telnie ahhoz, hogy az alkalmazott elkezdhesse felhalmozni a szabadidőt."
 
 #: ../../content/applications/hr/time_off.rst:357
 msgid "Use the first field to enter a numerical value, then set the second field to the desired time increment (either :guilabel:`Days`, :guilabel:`Months`, or :guilabel:`Years`)."
-msgstr "Az első mezőbe írjon be egy számértéket, majd a második mezőben válassza ki a kívánt időegységet (:guilabel:`Days`, :guilabel:`Months` vagy :guilabel:`Years`)."
+msgstr "Az első mezőbe írjon be egy számértéket, majd a második mezőben válassza ki a kívánt időegységet (:guilabel:`nap`, :guilabel:`Hónap` vagy :guilabel:`Év`)."
 
 #: ../../content/applications/hr/time_off.rst:359
 msgid ":guilabel:`Carry over`: select how any unused time off is handled. The options are either:"
-msgstr ":guilabel:`Carry over`: válassza ki, hogyan kezelje a rendszer a fel nem használt szabadidőt. A lehetőségek a következők:"
+msgstr ":guilabel:`Áthozatal`: válassza ki, hogyan kezelje a rendszer a fel nem használt szabadidőt. A lehetőségek a következők:"
 
 #: ../../content/applications/hr/time_off.rst:361
 msgid ":guilabel:`None. Accrued time reset to 0`: Any unused time off is lost."
-msgstr ":guilabel:`None. Accrued time reset to 0`: A fel nem használt szabadidő elvész."
+msgstr ":guilabel:`Nincs. A felhalmozott idő 0-ra áll vissza`: A fel nem használt szabadidő elvész."
 
 #: ../../content/applications/hr/time_off.rst:362
 msgid ":guilabel:`All accrued time carried over`: All unused time off is rolled over to the next calendar year."
-msgstr ":guilabel:`All accrued time carried over`: Az összes fel nem használt szabadidő átkerül a következő naptári évre."
+msgstr ":guilabel:`Minden felhalmozott idő átvitele`: Az összes fel nem használt szabadidő átkerül a következő naptári évre."
 
 #: ../../content/applications/hr/time_off.rst:364
 msgid ":guilabel:`Carry over with a maximum`: Unused time off is rolled over to the next calendar year, but there is a cap. An :guilabel:`Up to` field appears if this is selected."
-msgstr ":guilabel:`Carry over with a maximum`: A fel nem használt szabadidő átkerül a következő naptári évre, de van egy felső korlát. Ha ezt választja, megjelenik az :guilabel:`Up to` mező."
+msgstr ":guilabel:`Áthozatal maximummal`: A fel nem használt szabadidő átkerül a következő naptári évre, de van egy felső korlát. Ha ezt választja, megjelenik a :guilabel:`Legfeljebb` mező."
 
 #: ../../content/applications/hr/time_off.rst:367
 msgid "Enter the maximum number of :guilabel:`Hours` or :guilabel:`Days` that can roll over to the following year. The presented time increment is determined by how the :ref:`Employee Accrue <time_off/accrue>` section is configured."
-msgstr "Adja meg a következő évre átvihető :guilabel:`Hours` vagy :guilabel:`Days` maximális számát. A megjelenített időegységet az :ref:`Employee Accrue <time_off/accrue>` szakasz beállítása határozza meg."
+msgstr "Adja meg a következő évre átvihető :guilabel:`óra` vagy :guilabel:`nap` maximális számát. A megjelenített időegységet az :ref:`Employee Accrue <time_off/accrue>` szakasz beállítása határozza meg."
 
 #: ../../content/applications/hr/time_off.rst:371
 msgid "Any time off beyond this parameter is lost."
@@ -11442,11 +11442,11 @@ msgstr "Az ezen a határon túli szabadidő elvész."
 
 #: ../../content/applications/hr/time_off.rst:374
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrued time reset to 0`, that rule *overrides* the :guilabel:`Carry-Over Time` set on the accrual plan."
-msgstr "Ha a :guilabel:`Carry over` mező értéke :guilabel:`None. Accrued time reset to 0`, akkor ez a szabály *felülírja* az felhalmozási tervben beállított :guilabel:`Carry-Over Time` értéket."
+msgstr "Ha az :guilabel:`Áthozatal` mező értéke :guilabel:`Nincs. A felhalmozott idő 0-ra áll vissza`, akkor ez a szabály *felülírja* az felhalmozási tervben beállított :guilabel:`Átvitel időpontja` értéket."
 
 #: ../../content/applications/hr/time_off.rst:377
 msgid "If a company creates an accrual plan, granting employees time off :guilabel:`At the start of the accrual period` (i.e., the beginning of the year), and sets the :guilabel:`Carry-Over Time` on the *accrual plan* to :guilabel:`At the start of the year`, it allows unused vacation time to rollover to the following year."
-msgstr "Ha egy vállalat felhalmozási tervet hoz létre, amelyben az alkalmazottak szabadidőt kapnak :guilabel:`At the start of the accrual period` (azaz az év elején), és a *felhalmozási terv* :guilabel:`Carry-Over Time` mezőjét :guilabel:`At the start of the year` értékre állítja, akkor a fel nem használt szabadidő átvihetővé válik a következő évre."
+msgstr "Ha egy vállalat felhalmozási tervet hoz létre, amelyben az alkalmazottak szabadidőt kapnak :guilabel:`A növekményes időszak elején` (azaz az év elején), és a *felhalmozási terv* :guilabel:`Átvitel időpontja` mezőjét :guilabel:`Az év elején` értékre állítja, akkor a fel nem használt szabadidő átvihetővé válik a következő évre."
 
 #: ../../content/applications/hr/time_off.rst:382
 msgid "Then, the company adds rules to the accrual plan, allocating five days of vacation, annually, on the first of the year (one week of vacation allocated on January 1st)."
@@ -11454,7 +11454,7 @@ msgstr "Ezután a vállalat szabályokat ad a felhalmozási tervhez, amelyek év
 
 #: ../../content/applications/hr/time_off.rst:385
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrual time reset to 0` on the :guilabel:`Create Milestone` pop-up for, any unused vacation time *does not* carry over, even though on the :guilabel:`Accrual Plan` form, the :guilabel:`Carry-Over Time` is set to :guilabel:`At the start of the year`."
-msgstr "Ha a :guilabel:`Create Milestone` felugró ablakban a :guilabel:`Carry over` mező értéke :guilabel:`None. Accrual time reset to 0`, akkor a fel nem használt szabadidő *nem* kerül át a következő évre, még akkor sem, ha az :guilabel:`Accrual Plan` űrlapon a :guilabel:`Carry-Over Time` értéke :guilabel:`At the start of the year`."
+msgstr "Ha a :guilabel:`Create Milestone` felugró ablakban az :guilabel:`Áthozatal` mező értéke :guilabel:`None. Accrual time reset to 0`, akkor a fel nem használt szabadidő *nem* kerül át a következő évre, még akkor sem, ha a :guilabel:`Növekményes terv` űrlapon az :guilabel:`Átvitel időpontja` értéke :guilabel:`Az év elején`."
 
 #: ../../content/applications/hr/time_off.rst:390
 msgid "The carry over set on the *rule* takes precedence over the carry over set on the *accrual plan form*."
@@ -11462,27 +11462,27 @@ msgstr "A *szabályban* beállított átvitel elsőbbséget élvez a *felhalmoz�
 
 #: ../../content/applications/hr/time_off.rst:393
 msgid ":guilabel:`Milestone cap`: Tick this checkbox to set a limit on the total amount of time that can be accrued every calendar year. Enter the total maximum number of :guilabel:`Hours` or :guilabel:`Days` the employee can accrue during a year. The presented time increment is determined by how the :ref:`Employee Accrue <time_off/accrue>`  section is configured."
-msgstr ":guilabel:`Milestone cap`: Jelölje be ezt a jelölőnégyzetet, hogy korlátot állítson be a naptári évente felhalmozható összes szabadidőre. Adja meg az alkalmazott által egy évben felhalmozható maximális :guilabel:`Hours` vagy :guilabel:`Days` számát. A megjelenített időegységet az :ref:`Employee Accrue <time_off/accrue>` szakasz beállítása határozza meg."
+msgstr ":guilabel:`Mérföldkő-korlát`: Jelölje be ezt a jelölőnégyzetet, hogy korlátot állítson be a naptári évente felhalmozható összes szabadidőre. Adja meg az alkalmazott által egy évben felhalmozható maximális :guilabel:`óra` vagy :guilabel:`nap` számát. A megjelenített időegységet az :ref:`Employee Accrue <time_off/accrue>` szakasz beállítása határozza meg."
 
 #: ../../content/applications/hr/time_off.rst:398
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrued time reset to 0`, the :guilabel:`Milestone cap` field does not appear."
-msgstr "Ha a :guilabel:`Carry over` mező értéke :guilabel:`None. Accrued time reset to 0`, a :guilabel:`Milestone cap` mező nem jelenik meg."
+msgstr "Ha az :guilabel:`Áthozatal` mező értéke :guilabel:`Nincs. A felhalmozott idő 0-ra áll vissza`, a :guilabel:`Mérföldkő-korlát` mező nem jelenik meg."
 
 #: ../../content/applications/hr/time_off.rst:400
 msgid ":guilabel:`Carry Over Validity`: Tick this checkbox to set a time-limit on how long the employee has to use any rolled over time off. First, set the second field to the desired time-period using the drop-down menu, either :guilabel:`Days` or :guilabel:`Months`."
-msgstr ":guilabel:`Carry Over Validity`: Jelölje be ezt a jelölőnégyzetet, hogy időkorlátot állítson be arra vonatkozóan, hogy az alkalmazottnak mennyi ideje van felhasználni az átvitt szabadidőt. Először a legördülő menüben válassza ki a kívánt időszakot a második mezőben: :guilabel:`Days` vagy :guilabel:`Months`."
+msgstr ":guilabel:`Átvitel érvényessége`: Jelölje be ezt a jelölőnégyzetet, hogy időkorlátot állítson be arra vonatkozóan, hogy az alkalmazottnak mennyi ideje van felhasználni az átvitt szabadidőt. Először a legördülő menüben válassza ki a kívánt időszakot a második mezőben: :guilabel:`nap` vagy :guilabel:`Hónap`."
 
 #: ../../content/applications/hr/time_off.rst:404
 msgid "Next, enter the maximum number of :guilabel:`Days` or :guilabel:`Months` the employee has to use their rolled over time off. After that time period passes, any unused rolled over time will expire."
-msgstr "Ezután adja meg a maximális :guilabel:`Days` vagy :guilabel:`Months` számát, amely alatt az alkalmazottnak fel kell használnia az átvitt szabadidőt. Az időszak lejárta után a fel nem használt átvitt szabadidő érvényét veszti."
+msgstr "Ezután adja meg a maximális :guilabel:`nap` vagy :guilabel:`Hónap` számát, amely alatt az alkalmazottnak fel kell használnia az átvitt szabadidőt. Az időszak lejárta után a fel nem használt átvitt szabadidő érvényét veszti."
 
 #: ../../content/applications/hr/time_off.rst:408
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrued time reset to 0`, the :guilabel:`Carry Over Validity` field does not appear."
-msgstr "Ha a :guilabel:`Carry over` mező értéke :guilabel:`None. Accrued time reset to 0`, a :guilabel:`Carry Over Validity` mező nem jelenik meg."
+msgstr "Ha az :guilabel:`Áthozatal` mező értéke :guilabel:`Nincs. A felhalmozott idő 0-ra áll vissza`, az :guilabel:`Átvitel érvényessége` mező nem jelenik meg."
 
 #: ../../content/applications/hr/time_off.rst:411
 msgid "Once the form is completed, click :guilabel:`Save & Close` to save the :guilabel:`Create Milestone` form, and close the modal, or click :guilabel:`Save & New` to save the form and create another milestone. Add as many milestones as desired."
-msgstr "Az űrlap kitöltése után kattintson a :guilabel:`Save & Close` gombra a :guilabel:`Create Milestone` űrlap mentéséhez és az ablak bezárásához, vagy kattintson a :guilabel:`Save & New` gombra az űrlap mentéséhez és egy újabb mérföldkő létrehozásához. Annyi mérföldkövet adjon hozzá, amennyit csak kíván."
+msgstr "Az űrlap kitöltése után kattintson a :guilabel:`Mentés és bezárás` gombra a :guilabel:`Create Milestone` űrlap mentéséhez és az ablak bezárásához, vagy kattintson a :guilabel:`Mentés és új` gombra az űrlap mentéséhez és egy újabb mérföldkő létrehozásához. Annyi mérföldkövet adjon hozzá, amennyit csak kíván."
 
 #: ../../content/applications/hr/time_off.rst:416
 msgid "This milestone form is configured so the employee earns five days a year. They start to earn this time yearly, on January 1st."
@@ -12307,11 +12307,11 @@ msgstr "Adja meg a következő információkat az :guilabel:`Új szabadság` ké
 
 #: ../../content/applications/hr/time_off/request_time_off.rst:43
 msgid ":guilabel:`Time Off Type`: Using the drop-down menu, select the type of time off being requested."
-msgstr ":guilabel:`Time Off Type`: A legördülő menü segítségével válassza ki a kért szabadság típusát."
+msgstr ":guilabel:`Szabadság típus`: A legördülő menü segítségével válassza ki a kért szabadság típusát."
 
 #: ../../content/applications/hr/time_off/request_time_off.rst:44
 msgid ":guilabel:`Dates`: Enter the dates that the time off falls under. There are two fields to populate: the start and end dates. Click on either date field and a popover calendar appears."
-msgstr ":guilabel:`Dates`: Adja meg a szabadság időpontjait. Két mezőt kell kitölteni: a kezdő és a záró dátumot. Kattintson bármelyik dátummezőre, és megjelenik egy előugró naptár."
+msgstr ":guilabel:`Dátumok`: Adja meg a szabadság időpontjait. Két mezőt kell kitölteni: a kezdő és a záró dátumot. Kattintson bármelyik dátummezőre, és megjelenik egy előugró naptár."
 
 #: ../../content/applications/hr/time_off/request_time_off.rst:47
 msgid "Click on the start date, then click on the end date. The selected start and end dates are circled, and the dates between them are highlighted (if applicable)."
@@ -12323,35 +12323,35 @@ msgstr "Ha csak egyetlen napra kér szabadságot, kattintson a kezdő dátumra, 
 
 #: ../../content/applications/hr/time_off/request_time_off.rst:53
 msgid "When the correct dates are selected, click the :guilabel:`Apply` button."
-msgstr "Miután kiválasztotta a megfelelő dátumokat, kattintson az :guilabel:`Apply` gombra."
+msgstr "Miután kiválasztotta a megfelelő dátumokat, kattintson az :guilabel:`Alkalmazás` gombra."
 
 #: ../../content/applications/hr/time_off/request_time_off.rst:55
 msgid "The selected dates now populate the two portions of the :guilabel:`Dates` field."
-msgstr "A kiválasztott dátumok most megjelennek a :guilabel:`Dates` mező mindkét részében."
+msgstr "A kiválasztott dátumok most megjelennek a :guilabel:`Dátumok` mező mindkét részében."
 
 #: ../../content/applications/hr/time_off/request_time_off.rst:57
 msgid "If the selected :guilabel:`Time Off Type` is configured to have the time off taken in hours, the following two fields also appear:"
-msgstr "Ha a kiválasztott :guilabel:`Time Off Type` úgy van konfigurálva, hogy a szabadságot órában kell megadni, a következő két mező is megjelenik:"
+msgstr "Ha a kiválasztott :guilabel:`Szabadság típus` úgy van konfigurálva, hogy a szabadságot órában kell megadni, a következő két mező is megjelenik:"
 
 #: ../../content/applications/hr/time_off/request_time_off.rst:60
 msgid ":guilabel:`Half Day`: If the time off request is for a half day, tick this checkbox. When this is selected, the second date field disappears, and is replaced with a drop-down menu. From that drop-down menu, select either :guilabel:`Morning` or :guilabel:`Afternoon` to indicate which half of the day is being requested off."
-msgstr ":guilabel:`Half Day`: Ha a szabadságigény félnapos, jelölje be ezt a jelölőnégyzetet. Ennek kiválasztásakor a második dátummező eltűnik, és egy legördülő menü váltja fel. Ebből a legördülő menüből válassza a :guilabel:`Morning` vagy az :guilabel:`Afternoon` lehetőséget, jelezve, hogy a nap melyik felére kér szabadságot."
+msgstr ":guilabel:`Fél nap`: Ha a szabadságigény félnapos, jelölje be ezt a jelölőnégyzetet. Ennek kiválasztásakor a második dátummező eltűnik, és egy legördülő menü váltja fel. Ebből a legördülő menüből válassza a :guilabel:`Reggel` vagy a :guilabel:`Délután` lehetőséget, jelezve, hogy a nap melyik felére kér szabadságot."
 
 #: ../../content/applications/hr/time_off/request_time_off.rst:64
 msgid ":guilabel:`Custom Hours`: If the time off requested is not a whole or half day, tick this checkbox. If selected, a :guilabel:`From` and :guilabel:`To` field appears beneath this option. Using the drop-down menu, select the start and end time for the time off request."
-msgstr ":guilabel:`Custom Hours`: Ha a kért szabadság nem egész vagy fél nap, jelölje be ezt a jelölőnégyzetet. Kijelölés esetén egy :guilabel:`From` és egy :guilabel:`To` mező jelenik meg e lehetőség alatt. A legördülő menü segítségével válassza ki a szabadságigény kezdő és záró időpontját."
+msgstr ":guilabel:`Egyéni órák`: Ha a kért szabadság nem egész vagy fél nap, jelölje be ezt a jelölőnégyzetet. Kijelölés esetén egy :guilabel:`Forrás` és egy :guilabel:`Cél` mező jelenik meg e lehetőség alatt. A legördülő menü segítségével válassza ki a szabadságigény kezdő és záró időpontját."
 
 #: ../../content/applications/hr/time_off/request_time_off.rst:68
 msgid ":guilabel:`Requested (Days/Hours)`: This field updates automatically once the :guilabel:`Date` section is completed. If the :guilabel:`Date` section is modified, this section automatically updates to reflect the total time off requested. This field is in either hours or days, depending on how the selected :ref:`Time Off Type <time_off/time-off-types>` is configured."
-msgstr ":guilabel:`Requested (Days/Hours)`: Ez a mező automatikusan frissül, amint a :guilabel:`Date` szakasz kitöltésre kerül. Ha a :guilabel:`Date` szakasz módosul, ez a szakasz automatikusan frissül, hogy tükrözze a kért szabadság teljes időtartamát. Ez a mező órában vagy napban jelenik meg, attól függően, hogyan van konfigurálva a kiválasztott :ref:`Time Off Type <time_off/time-off-types>`."
+msgstr ":guilabel:`Kérelmezett (nap/óra)`: Ez a mező automatikusan frissül, amint a :guilabel:`Dátum` szakasz kitöltésre kerül. Ha a :guilabel:`Dátum` szakasz módosul, ez a szakasz automatikusan frissül, hogy tükrözze a kért szabadság teljes időtartamát. Ez a mező órában vagy napban jelenik meg, attól függően, hogyan van konfigurálva a kiválasztott :ref:`Time Off Type <time_off/time-off-types>`."
 
 #: ../../content/applications/hr/time_off/request_time_off.rst:72
 msgid ":guilabel:`Description`: Enter a description for the time off request. This should include any details that managers and approvers may need to approve the request."
-msgstr ":guilabel:`Description`: Adjon meg egy leírást a szabadságigényhez. Ennek tartalmaznia kell minden olyan részletet, amelyre a vezetőknek és jóváhagyóknak szükségük lehet a kérelem jóváhagyásához."
+msgstr ":guilabel:`Leírás`: Adjon meg egy leírást a szabadságigényhez. Ennek tartalmaznia kell minden olyan részletet, amelyre a vezetőknek és jóváhagyóknak szükségük lehet a kérelem jóváhagyásához."
 
 #: ../../content/applications/hr/time_off/request_time_off.rst:74
 msgid ":guilabel:`Supporting Document`: This field **only** appears if the :ref:`Time Off Type <time_off/time-off-types>` selected allows for the attachment of documents. Click the :icon:`fa-paperclip` :guilabel:`Attach File` button, and a file explorer window appears."
-msgstr ":guilabel:`Supporting Document`: Ez a mező **csak** akkor jelenik meg, ha a kiválasztott :ref:`Time Off Type <time_off/time-off-types>` lehetővé teszi dokumentumok csatolását. Kattintson az :icon:`fa-paperclip` :guilabel:`Attach File` gombra, és megjelenik egy fájlböngésző ablak."
+msgstr ":guilabel:`Alátámasztó dokumentum`: Ez a mező **csak** akkor jelenik meg, ha a kiválasztott :ref:`Time Off Type <time_off/time-off-types>` lehetővé teszi dokumentumok csatolását. Kattintson a :icon:`fa-paperclip` :guilabel:`Fájl csatolása` gombra, és megjelenik egy fájlböngésző ablak."
 
 #: ../../content/applications/hr/time_off/request_time_off.rst:78
 msgid "Navigate to the desired files that should be attached, select them, then click The :guilabel:`Open` button. The files then appear on the time off request form. Multiple documents can be attached, if necessary."

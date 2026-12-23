@@ -68,7 +68,7 @@ msgstr "Ha a telepítendő alkalmazás vagy modul nem szerepel a listában, fris
 
 #: ../../content/applications/general/apps_modules.rst:56
 msgid "With :ref:`developer mode <developer-mode>` activated, :menuselection:`Settings --> Apps --> Import Module` allows installing a *data module* from a `.zip` file (views, data, and static files only, without Python code). Tick :guilabel:`Load demo data` if needed, then click :guilabel:`Install`."
-msgstr "Bekapcsolt :ref:`fejlesztői módban <developer-mode>` a :menuselection:`Beállítások --> Alkalmazások --> Import Module` lehetővé teszi egy *adatmodul* telepítését `.zip` fájlból (csak nézetek, adatok és statikus fájlok, Python kód nélkül). Szükség esetén jelölje be a :guilabel:`Demó adatok betöltése` jelölőnégyzetet, majd kattintson az :guilabel:`Telepítés` gombra."
+msgstr "Bekapcsolt :ref:`fejlesztői módban <developer-mode>` a :menuselection:`Beállítások --> Alkalmazások --> Modul Importálás` lehetővé teszi egy *adatmodul* telepítését `.zip` fájlból (csak nézetek, adatok és statikus fájlok, Python kód nélkül). Szükség esetén jelölje be a :guilabel:`Demó adatok betöltése` jelölőnégyzetet, majd kattintson a :guilabel:`Telepítés` gombra."
 
 #: ../../content/applications/general/apps_modules.rst:63
 msgid "Upgrade apps and modules"
@@ -108,11 +108,11 @@ msgstr "A :guilabel:`Mindent mutat` jelölőnégyzet az ablak megnyitásakor be 
 
 #: ../../content/applications/general/apps_modules.rst:95
 msgid "The :guilabel:`Documents to Delete` section lists the database records to be deleted."
-msgstr "A :guilabel:`Documents to Delete` szakasz felsorolja a törlendő adatbázis-rekordokat."
+msgstr "A :guilabel:`Törlendő dokumentumok` szakasz felsorolja a törlendő adatbázis-rekordokat."
 
 #: ../../content/applications/general/apps_modules.rst:97
 msgid "To proceed with uninstalling the app, its dependencies, and all related database records, click :guilabel:`Uninstall`."
-msgstr "Az alkalmazás, függőségei és az összes kapcsolódó adatbázis-rekord eltávolításának folytatásához kattintson az :guilabel:`Uninstall` gombra."
+msgstr "Az alkalmazás, függőségei és az összes kapcsolódó adatbázis-rekord eltávolításának folytatásához kattintson az :guilabel:`Eltávolítás` gombra."
 
 #: ../../content/applications/general/apps_modules.rst:109
 msgid "The **Restaurant** app requires the **Point of Sale** app to function, so uninstalling the **Point of Sale** app will also uninstall the **Restaurant** app, and any related records."
@@ -153,7 +153,7 @@ msgstr ":guilabel:`Név`: a szabály neve;"
 
 #: ../../content/applications/general/audit_log.rst:30
 msgid ":guilabel:`Model`: the model to audit (e.g., *Contact* or *Product*);"
-msgstr ":guilabel:`Model`: az auditálandó modell (pl. *Kapcsolat* vagy *Termék*);"
+msgstr ":guilabel:`Modell`: az auditálandó modell (pl. *Kapcsolat* vagy *Termék*);"
 
 #: ../../content/applications/general/audit_log.rst:31
 msgid ":guilabel:`Type`:"
@@ -213,7 +213,7 @@ msgstr "Az Audit menüből"
 
 #: ../../content/applications/general/audit_log.rst:83
 msgid ":menuselection:`Settings --> Technical --> Audit --> Logs` lists all the logged operations with their date, :guilabel:`User`, :guilabel:`Model`, :guilabel:`Resource Name`, :guilabel:`Resource ID`, and method (*create*, *read*, *write*, or *unlink*). Open a log to see the :guilabel:`Fields updated` list, with the technical name and the description of each field, and its old and new value. The list can be grouped by user, model, record, date, user session, or HTTP request."
-msgstr "A :menuselection:`Beállítások --> Technikai --> Audit --> Logs` menüpont az összes naplózott műveletet felsorolja a dátummal, a felhasználóval (:guilabel:`Felhasználó`), a modellel (:guilabel:`Model`), a rekord nevével (:guilabel:`Resource Name`) és azonosítójával (:guilabel:`Resource ID`), valamint a metódussal (*create*, *read*, *write* vagy *unlink*). Nyisson meg egy naplót a :guilabel:`Fields updated` lista megtekintéséhez, amely minden mezőnél tartalmazza a technikai nevet, a leírást, valamint a régi és az új értéket. A lista csoportosítható felhasználó, modell, rekord, dátum, felhasználói munkamenet vagy HTTP-kérés szerint."
+msgstr "A :menuselection:`Beállítások --> Technikai --> Audit --> Logs` menüpont az összes naplózott műveletet felsorolja a dátummal, a felhasználóval (:guilabel:`Felhasználó`), a modellel (:guilabel:`Modell`), a rekord nevével (:guilabel:`Resource Name`) és azonosítójával (:guilabel:`Resource ID`), valamint a metódussal (*create*, *read*, *write* vagy *unlink*). Nyisson meg egy naplót a :guilabel:`Fields updated` lista megtekintéséhez, amely minden mezőnél tartalmazza a technikai nevet, a leírást, valamint a régi és az új értéket. A lista csoportosítható felhasználó, modell, rekord, dátum, felhasználói munkamenet vagy HTTP-kérés szerint."
 
 #: ../../content/applications/general/audit_log.rst:89
 msgid ":menuselection:`Settings --> Technical --> Audit --> Log Lines` lists the field changes of all the logs in a single list, grouped by model. It is the most convenient view to follow the successive values of one field."
@@ -485,7 +485,7 @@ msgstr "Az ütemező gyakoriságának megtekintéséhez vagy kézi módosítás�
 
 #: ../../content/applications/general/automation_rules.rst:215
 msgid "Enter `Automation` in the search bar, then, in the list of results, click :guilabel:`Automation Rules: check and execute`. If desired, update the value of the :guilabel:`Execute Every` field. Click :guilabel:`Run Manually` at any time to manually trigger this scheduled action."
-msgstr "Írja be a keresősávba az `Automation` kifejezést, majd a találati listában kattintson az :guilabel:`Automation Rules: check and execute` elemre. Szükség esetén módosítsa a :guilabel:`Futtatás minden` mező értékét. A :guilabel:`Futtatás manuálisan` gombbal bármikor kézzel is elindíthatja ezt az ütemezett műveletet."
+msgstr "Írja be a keresősávba az `Automation` kifejezést, majd a találati listában kattintson az :guilabel:`Automatizálási szabályok: ellenőrzés és végrehajtás` elemre. Szükség esetén módosítsa a :guilabel:`Futtatás minden` mező értékét. A :guilabel:`Futtatás manuálisan` gombbal bármikor kézzel is elindíthatja ezt az ütemezett műveletet."
 
 #: ../../content/applications/general/automation_rules.rst:219
 msgid ":guilabel:`Extra Conditions`: Click :guilabel:`Add condition`, then specify the conditions to be met for the automation rule to run. Click :guilabel:`New Rule` to add another condition."
@@ -1115,15 +1115,15 @@ msgstr "Az alkalmazássáv egy állandóan látható gyorselérési sáv, amely 
 
 #: ../../content/applications/general/backend_interface.rst:55
 msgid "Each user chooses where the apps bar is displayed: click the profile avatar in the top-right corner, select :guilabel:`Preferences`, and set the :guilabel:`Appsbar Position` field to one of the following values:"
-msgstr "Minden felhasználó maga választja meg, hol jelenjen meg az alkalmazássáv: kattintson a jobb felső sarokban a profilképre, válassza a :guilabel:`Preferenciák` lehetőséget, és állítsa az :guilabel:`Appsbar Position` mezőt az alábbi értékek egyikére:"
+msgstr "Minden felhasználó maga választja meg, hol jelenjen meg az alkalmazássáv: kattintson a jobb felső sarokban a profilképre, válassza a :guilabel:`Preferenciák` lehetőséget, és állítsa az :guilabel:`Alkalmazássáv helye` mezőt az alábbi értékek egyikére:"
 
 #: ../../content/applications/general/backend_interface.rst:59
 msgid ":guilabel:`Bottom Dock` (default): a floating dock centered at the bottom of the screen. Hover over an icon to enlarge it and display the name of the application. The dock hides itself while the home menu is open;"
-msgstr ":guilabel:`Bottom Dock` (alapértelmezett): a képernyő alján középre igazított, lebegő dokk. Vigye az egérmutatót egy ikon fölé annak nagyításához és az alkalmazás nevének megjelenítéséhez. A dokk elrejtőzik, amíg a kezdőmenü nyitva van;"
+msgstr ":guilabel:`Alsó dokk` (alapértelmezett): a képernyő alján középre igazított, lebegő dokk. Vigye az egérmutatót egy ikon fölé annak nagyításához és az alkalmazás nevének megjelenítéséhez. A dokk elrejtőzik, amíg a kezdőmenü nyitva van;"
 
 #: ../../content/applications/general/backend_interface.rst:62
 msgid ":guilabel:`Left Small`: a narrow vertical bar on the left, with icons only;"
-msgstr ":guilabel:`Left Small`: keskeny függőleges sáv a bal oldalon, csak ikonokkal;"
+msgstr ":guilabel:`Bal, kicsi`: keskeny függőleges sáv a bal oldalon, csak ikonokkal;"
 
 #: ../../content/applications/general/backend_interface.rst:63
 msgid ":guilabel:`Left Large`: a wide vertical bar on the left, with the icon and the name of each application, and the company's apps bar image at the bottom;"
@@ -1135,7 +1135,7 @@ msgstr ":guilabel:`Jobb, kicsi` és :guilabel:`Jobb, nagy`: ugyanez a két sáv 
 
 #: ../../content/applications/general/backend_interface.rst:67
 msgid ":guilabel:`Invisible`: no apps bar."
-msgstr ":guilabel:`Invisible`: nincs alkalmazássáv."
+msgstr ":guilabel:`Rejtett`: nincs alkalmazássáv."
 
 #: ../../content/applications/general/backend_interface.rst:69
 msgid "Reload the page to apply the change."
@@ -1163,11 +1163,11 @@ msgstr "A téma vállalathoz igazításához lépjen a :menuselection:`Beállít
 
 #: ../../content/applications/general/backend_interface.rst:99
 msgid ":guilabel:`Backend Theme Appearance`: upload the :guilabel:`Appsbar Image`, displayed at the bottom of the apps bar in the :guilabel:`Left Large` and :guilabel:`Right Large` positions. The setting is company-specific; when the theme is installed, the image and the :guilabel:`Favicon` of each company are initialized with the eYssen default images."
-msgstr ":guilabel:`Backend Theme Appearance`: töltse fel az :guilabel:`Alkalmazássáv képe` képet, amely a :guilabel:`Bal, nagy` és a :guilabel:`Jobb, nagy` elhelyezésű alkalmazássáv alján jelenik meg. A beállítás vállalatonként érvényes; a téma telepítésekor minden vállalat képe és :guilabel:`Favicon` ikonja az eYssen alapértelmezett képeivel kerül inicializálásra."
+msgstr ":guilabel:`Háttérfelület témájának megjelenése`: töltse fel az :guilabel:`Alkalmazássáv képe` fájlt, amely a :guilabel:`Bal, nagy` és a :guilabel:`Jobb, nagy` elhelyezésű alkalmazássáv alján jelenik meg. A beállítás vállalatonként érvényes; a téma telepítésekor minden vállalat képe és :guilabel:`Favicon` ikonja az eYssen alapértelmezett képeivel kerül inicializálásra."
 
 #: ../../content/applications/general/backend_interface.rst:103
 msgid ":guilabel:`Backend ThemeColors`: pick the :guilabel:`Brand`, :guilabel:`Primary`, :guilabel:`Success`, :guilabel:`Info`, :guilabel:`Warning`, and :guilabel:`Danger` colors. The brand color replaces the standard Odoo brand color (e.g., in the navigation bar), the primary color is used for the main buttons and the links, and the four others for the corresponding badges, alerts, and buttons. By default, the brand color is a dark ink color (`#111827`) and the primary color is a deep blue (`#093f7d`); databases that were using the former red primary color switched to the blue one, unless the color had been customized."
-msgstr ":guilabel:`Backend ThemeColors`: válassza ki a :guilabel:`Márka`, :guilabel:`Elsődleges`, :guilabel:`Siker`, :guilabel:`Információ`, :guilabel:`Figyelmeztetés` és :guilabel:`Veszély` színt. A márkaszín az Odoo szokásos márkaszínét váltja fel (pl. a navigációs sávban), az elsődleges színt a fő gombok és a hivatkozások használják, a másik négyet a megfelelő címkék, figyelmeztetések és gombok. Alapértelmezés szerint a márkaszín sötét tintaszín (`#111827`), az elsődleges szín mélykék (`#093f7d`); azokon az adatbázisokon, amelyek korábban a piros elsődleges színt használták, a kékre váltott a szín, kivéve ha a színt testre szabták."
+msgstr ":guilabel:`Háttérfelület témájának színei`: válassza ki a :guilabel:`Márka`, :guilabel:`Elsődleges`, :guilabel:`Siker`, :guilabel:`Információ`, :guilabel:`Figyelmeztetés` és :guilabel:`Veszély` színt. A márkaszín az Odoo szokásos márkaszínét váltja fel (pl. a navigációs sávban), az elsődleges színt a fő gombok és a hivatkozások használják, a másik négyet a megfelelő címkék, figyelmeztetések és gombok. Alapértelmezés szerint a márkaszín sötét tintaszín (`#111827`), az elsődleges szín mélykék (`#093f7d`); azokon az adatbázisokon, amelyek korábban a piros elsődleges színt használták, a kékre váltott a szín, kivéve ha a színt testre szabták."
 
 #: ../../content/applications/general/backend_interface.rst:111
 msgid "Click :guilabel:`Save`. The style sheets of the back end are regenerated with the new colors, and the page reloads."
@@ -1335,7 +1335,7 @@ msgstr "Vállalat"
 
 #: ../../content/applications/general/companies.rst:30
 msgid "To create a company, open the Settings app, navigate to the :guilabel:`Companies` section, and click :icon:`oi-arrow-right` :guilabel:`Manage Companies`. In the :guilabel:`Companies` list view, click :guilabel:`New` and configure the following fields:"
-msgstr "Vállalat létrehozásához nyissa meg a Beállítások alkalmazást, lépjen a :guilabel:`Companies` szakaszhoz, majd kattintson az :icon:`oi-arrow-right` :guilabel:`Manage Companies` lehetőségre. A :guilabel:`Companies` listaképen kattintson az :guilabel:`New` gombra, és töltse ki az alábbi mezőket:"
+msgstr "Vállalat létrehozásához nyissa meg a Beállítások alkalmazást, lépjen a :guilabel:`Vállalatok` szakaszhoz, majd kattintson a :icon:`oi-arrow-right` :guilabel:`Vállalatok kezelése` lehetőségre. A :guilabel:`Vállalatok` listaképen kattintson az :guilabel:`Új` gombra, és töltse ki az alábbi mezőket:"
 
 #: ../../content/applications/general/companies.rst:34
 msgid ":guilabel:`Company Name`"
@@ -1347,7 +1347,7 @@ msgstr ":guilabel:`Cím`"
 
 #: ../../content/applications/general/companies.rst:36
 msgid ":guilabel:`Tax ID`: tax identification number."
-msgstr ":guilabel:`Tax ID`: adóazonosító szám."
+msgstr ":guilabel:`Adószám`: adóazonosító szám."
 
 #: ../../content/applications/general/companies.rst:37
 msgid ":guilabel:`Company ID`: company's registry number, if different from :guilabel:`Tax ID`"
@@ -1422,11 +1422,11 @@ msgstr "A következő beállítások érhetők el:"
 
 #: ../../content/applications/general/companies.rst:80
 msgid ":guilabel:`Layout`: :guilabel:`Light`, :guilabel:`Boxed`, :guilabel:`Bold`, :guilabel:`Striped`, :guilabel:`Bubble`, :guilabel:`Wave`, or :guilabel:`Folder`."
-msgstr ":guilabel:`Elrendezés`: :guilabel:`Light`, :guilabel:`Boxed`, :guilabel:`Bold`, :guilabel:`Striped`, :guilabel:`Bubble`, :guilabel:`Wave` vagy :guilabel:`Folder`."
+msgstr ":guilabel:`Elrendezés`: :guilabel:`Light`, :guilabel:`Boxed`, :guilabel:`Félkövér`, :guilabel:`Striped`, :guilabel:`Bubble`, :guilabel:`Wave` vagy :guilabel:`Folder`."
 
 #: ../../content/applications/general/companies.rst:82
 msgid ":guilabel:`Background`: :guilabel:`Blank`, :guilabel:`Demo logo`, or :guilabel:`Custom`, to upload a custom background image."
-msgstr ":guilabel:`Háttér`: :guilabel:`Üres`, :guilabel:`Demo logo` vagy :guilabel:`Egyéni` (egyéni háttérkép feltöltéséhez)."
+msgstr ":guilabel:`Háttér`: :guilabel:`Üres`, :guilabel:`Demó logó` vagy :guilabel:`Egyéni` (egyéni háttérkép feltöltéséhez)."
 
 #: ../../content/applications/general/companies.rst:84
 msgid ":guilabel:`Text`: the font used in the documents: Lato, Roboto, Open Sans, Montserrat, Oswald, Raleway, Tajawal (which supports Arabic and Latin scripts), or Fira Mono."
@@ -1607,7 +1607,7 @@ msgstr "További :abbr:`KPI-k (kulcs teljesítménymutatók)` hozzáadása (egye
 
 #: ../../content/applications/general/companies/digest_emails.rst:28
 msgid "By default, the :guilabel:`Digest Email` feature is enabled. :guilabel:`Your Odoo Periodic Digest` serves as the primary template, which includes all :abbr:`KPI (key performance indicator)` measurements across the Odoo database, and is sent daily to administrators."
-msgstr "Alapértelmezés szerint az :guilabel:`Összefoglaló e-mail` funkció engedélyezve van. A :guilabel:`Your Odoo Periodic Digest` az elsődleges sablon, amely az Odoo adatbázis összes :abbr:`KPI (key performance indicator)` mérőszámát tartalmazza, és naponta kerül kiküldésre a rendszergazdáknak."
+msgstr "Alapértelmezés szerint az :guilabel:`Összefoglaló e-mail` funkció engedélyezve van. Az :guilabel:`Odoo időszaki összefoglaló` az elsődleges sablon, amely az Odoo adatbázis összes :abbr:`KPI (key performance indicator)` mérőszámát tartalmazza, és naponta kerül kiküldésre a rendszergazdáknak."
 
 #: ../../content/applications/general/companies/digest_emails.rst:33
 msgid "When creating duplicates of databases that have sending capabilities (not testing-mode), the digest emails continue to send from the duplicate database, unless deactivated."
@@ -1623,7 +1623,7 @@ msgstr "Az alapértelmezett összefoglaló e-mail testreszabása"
 
 #: ../../content/applications/general/companies/digest_emails.rst:45
 msgid "To customize the default digest email (*Your Odoo Periodic Digest*), go to :menuselection:`Settings app --> Statistics section --> Digest Email field`. Then, select :guilabel:`Your Odoo Periodic Digest`, and click on the :guilabel:`↗️ (External link)` icon, next to the drop-down menu selection."
-msgstr "Az alapértelmezett összefoglaló e-mail (*Your Odoo Periodic Digest*) testreszabásához lépjen a :menuselection:`Beállítások alkalmazás --> Statisztikák szakasz --> Összefoglaló e-mail mező` menüpontra. Ezután válassza ki a :guilabel:`Your Odoo Periodic Digest` lehetőséget, és kattintson a legördülő menü melletti :guilabel:`↗️ (Külső hivatkozás)` ikonra."
+msgstr "Az alapértelmezett összefoglaló e-mail (*Your Odoo Periodic Digest*) testreszabásához lépjen a :menuselection:`Beállítások alkalmazás --> Statisztikák szakasz --> Összefoglaló e-mail mező` menüpontra. Ezután válassza ki az :guilabel:`Odoo időszaki összefoglaló` lehetőséget, és kattintson a legördülő menü melletti :guilabel:`↗️ (Külső hivatkozás)` ikonra."
 
 #: ../../content/applications/general/companies/digest_emails.rst:49
 msgid "A pop-up window appears, and presents a variety of editable settings, which include:"
@@ -1647,12 +1647,12 @@ msgstr ":guilabel:`Következő küldés dátuma`: az a dátum, amikor az összef
 #: ../../content/applications/general/companies/digest_emails.rst:55
 #: ../../content/applications/general/companies/digest_emails.rst:196
 msgid ":guilabel:`KPIs` tab: check/uncheck each calculated :abbr:`KPI (key performance indicator)` that appears in digest emails. A ticked box indicates an active :abbr:`KPI (key performance indicator)` in the digest email. See the section on :ref:`digest-emails/kpis`."
-msgstr ":guilabel:`KPIs` lap: jelölje be/ki azokat a kiszámított :abbr:`KPI (key performance indicator)` értékeket, amelyek megjelennek az összefoglaló e-mailekben. A bejelölt jelölőnégyzet aktív :abbr:`KPI (key performance indicator)`-t jelöl az összefoglaló e-mailben. Lásd a :ref:`digest-emails/kpis` szakaszt."
+msgstr ":guilabel:`KPIs - teljesítménymutatók` lap: jelölje be/ki azokat a kiszámított :abbr:`KPI (key performance indicator)` értékeket, amelyek megjelennek az összefoglaló e-mailekben. A bejelölt jelölőnégyzet aktív :abbr:`KPI (key performance indicator)`-t jelöl az összefoglaló e-mailben. Lásd a :ref:`digest-emails/kpis` szakaszt."
 
 #: ../../content/applications/general/companies/digest_emails.rst:58
 #: ../../content/applications/general/companies/digest_emails.rst:199
 msgid ":guilabel:`Recipients` tab: add/remove users who receive the digest emails. See the section on :ref:`digest-emails/recipients`."
-msgstr ":guilabel:`Recipients` lap: felhasználók hozzáadása/eltávolítása, akik megkapják az összefoglaló e-maileket. Lásd a :ref:`digest-emails/recipients` szakaszt."
+msgstr ":guilabel:`Címzettek` lap: felhasználók hozzáadása/eltávolítása, akik megkapják az összefoglaló e-maileket. Lásd a :ref:`digest-emails/recipients` szakaszt."
 
 #: ../../content/applications/general/companies/digest_emails.rst:62
 msgid "Additional :abbr:`KPIs (key performance indicators)` can be added with a custom module. See this section on :ref:`digest-emails/custom-kpi`."
@@ -1664,7 +1664,7 @@ msgstr "Összefoglaló e-mail kikapcsolása"
 
 #: ../../content/applications/general/companies/digest_emails.rst:78
 msgid "To manually deactivate an individual digest email, first navigate to :menuselection:`Settings app --> Statistics section`, and click :guilabel:`Configure Digest Emails`. Then, select the desired digest email from the list that should be deactivated."
-msgstr "Egy adott összefoglaló e-mail manuális kikapcsolásához először lépjen a :menuselection:`Beállítások alkalmazás --> Statisztikák szakasz` menüpontra, majd kattintson az :guilabel:`Configure Digest Emails` elemre. Ezután válassza ki a listából a kikapcsolni kívánt összefoglaló e-mailt."
+msgstr "Egy adott összefoglaló e-mail manuális kikapcsolásához először lépjen a :menuselection:`Beállítások alkalmazás --> Statisztikák szakasz` menüpontra, majd kattintson a :guilabel:`Kivonat e-mailek beállítása` elemre. Ezután válassza ki a listából a kikapcsolni kívánt összefoglaló e-mailt."
 
 #: ../../content/applications/general/companies/digest_emails.rst:82
 msgid "Next, click :guilabel:`Deactivate` to deactivate the digest email for everyone. A deactivated digest can be reactivated with the :guilabel:`Activate` button. Both buttons are located at the top of the form, next to the :guilabel:`Send Now` button, which sends the digest immediately."
@@ -1680,7 +1680,7 @@ msgstr "Összefoglaló e-mail manuális küldése"
 
 #: ../../content/applications/general/companies/digest_emails.rst:93
 msgid "To manually send a digest email, first navigate to :menuselection:`Settings app --> Statistics section`, and click :guilabel:`Configure Digest Emails`. Then, select the desired digest email, and click :guilabel:`SEND NOW`. This button is located in the top menu, just above the :guilabel:`Digest Name`."
-msgstr "Összefoglaló e-mail manuális elküldéséhez először lépjen a :menuselection:`Beállítások alkalmazás --> Statisztikák szakasz` menüpontra, majd kattintson az :guilabel:`Configure Digest Emails` elemre. Ezt követően válassza ki a kívánt összefoglaló e-mailt, és kattintson a :guilabel:`SEND NOW` gombra. Ez a gomb a felső menüben található, közvetlenül a :guilabel:`Digest Name` felett."
+msgstr "Összefoglaló e-mail manuális elküldéséhez először lépjen a :menuselection:`Beállítások alkalmazás --> Statisztikák szakasz` menüpontra, majd kattintson a :guilabel:`Kivonat e-mailek beállítása` elemre. Ezt követően válassza ki a kívánt összefoglaló e-mailt, és kattintson a :guilabel:`SEND NOW` gombra. Ez a gomb a felső menüben található, közvetlenül a :guilabel:`Digest Name` felett."
 
 #: ../../content/applications/general/companies/digest_emails.rst:101
 msgid "KPIs"
@@ -1688,23 +1688,23 @@ msgstr "KPI-ok"
 
 #: ../../content/applications/general/companies/digest_emails.rst:103
 msgid "Pre-configured :abbr:`KPIs (key performance indicators)` can be added to the digest email from the :guilabel:`KPIs` tab of the digest email template form."
-msgstr "Az előre konfigurált :abbr:`KPIs (key performance indicators)` értékek az összefoglaló e-mail sablonűrlap :guilabel:`KPIs` lapján adhatók hozzá az összefoglaló e-mailhez."
+msgstr "Az előre konfigurált :abbr:`KPIs (key performance indicators)` értékek az összefoglaló e-mail sablonűrlap :guilabel:`KPIs - teljesítménymutatók` lapján adhatók hozzá az összefoglaló e-mailhez."
 
 #: ../../content/applications/general/companies/digest_emails.rst:106
 msgid "First, navigate to :menuselection:`Settings app --> Statistics section`, and click :guilabel:`Configure Digest Emails`."
-msgstr "Először lépjen a :menuselection:`Beállítások alkalmazás --> Statisztikák szakasz` menüpontra, majd kattintson az :guilabel:`Configure Digest Emails` elemre."
+msgstr "Először lépjen a :menuselection:`Beállítások alkalmazás --> Statisztikák szakasz` menüpontra, majd kattintson a :guilabel:`Kivonat e-mailek beállítása` elemre."
 
 #: ../../content/applications/general/companies/digest_emails.rst:109
 msgid "Then, select the desired digest email, and open the :guilabel:`KPIs` tab."
-msgstr "Ezután válassza ki a kívánt összefoglaló e-mailt, és nyissa meg a :guilabel:`KPIs` lapot."
+msgstr "Ezután válassza ki a kívánt összefoglaló e-mailt, és nyissa meg a :guilabel:`KPIs - teljesítménymutatók` lapot."
 
 #: ../../content/applications/general/companies/digest_emails.rst:111
 msgid "To add a :abbr:`KPI (key performance indicator)` to the digest email, tick the checkbox next to the desired :abbr:`KPI (key performance indicator)`. After all :abbr:`KPIs (key performance indicators)` are added (or deselected), click :guilabel:`Save`."
-msgstr "Egy :abbr:`KPI (key performance indicator)` összefoglaló e-mailhez való hozzáadásához jelölje be a kívánt :abbr:`KPI (key performance indicator)` melletti jelölőnégyzetet. Miután az összes :abbr:`KPIs (key performance indicators)` hozzáadásra kerül (vagy eltávolításra), kattintson a :guilabel:`Save` gombra."
+msgstr "Egy :abbr:`KPI (key performance indicator)` összefoglaló e-mailhez való hozzáadásához jelölje be a kívánt :abbr:`KPI (key performance indicator)` melletti jelölőnégyzetet. Miután az összes :abbr:`KPIs (key performance indicators)` hozzáadásra kerül (vagy eltávolításra), kattintson a :guilabel:`Mentés` gombra."
 
 #: ../../content/applications/general/companies/digest_emails.rst:115
 msgid "The following :abbr:`KPIs (key performance indicators)` are available in the :guilabel:`KPIs` tab on a digest email template form out-of-box in Odoo:"
-msgstr "Az alábbi :abbr:`KPIs (key performance indicators)` értékek érhetők el az Odoo alapértelmezett összefoglaló e-mail sablonűrlapjának :guilabel:`KPIs` lapján:"
+msgstr "Az alábbi :abbr:`KPIs (key performance indicators)` értékek érhetők el az Odoo alapértelmezett összefoglaló e-mail sablonűrlapjának :guilabel:`KPIs - teljesítménymutatók` lapján:"
 
 #: ../../content/applications/general/companies/digest_emails.rst:127
 msgid ":guilabel:`General`"
@@ -2216,7 +2216,7 @@ msgstr "Alapértelmezett válasz az email sablonokon"
 
 #: ../../content/applications/general/companies/email_template.rst:203
 msgid "Under the :guilabel:`Email Configuration` tab on an email template, there is a :guilabel:`Reply To` field. In this field, add email addresses to which replies are redirected when sending emails en masse using this template."
-msgstr "Az email sablon :guilabel:`Email Configuration` fülén található egy :guilabel:`Reply To` mező. Ebben a mezőben adja meg azokat az email címeket, amelyekre a válaszok átirányításra kerülnek, amikor tömegesen küld emailt ezzel a sablonnal."
+msgstr "Az email sablon :guilabel:`E-mail beállítás` fülén található egy :guilabel:`Ide megválaszolva` mező. Ebben a mezőben adja meg azokat az email címeket, amelyekre a válaszok átirányításra kerülnek, amikor tömegesen küld emailt ezzel a sablonnal."
 
 #: ../../content/applications/general/companies/email_template.rst:208
 msgid "Add multiple email addresses by adding a comma `,` between the addresses or dynamic placeholders."
@@ -2224,15 +2224,15 @@ msgstr "Több email címet is hozzáadhat, ha vesszővel `,` választja el őket
 
 #: ../../content/applications/general/companies/email_template.rst:219
 msgid "The :guilabel:`Reply To` field is **only** used for mass mailing (sending emails in bulk). Bulk emails can be sent in almost every Odoo application that has a list view option."
-msgstr "A :guilabel:`Reply To` mező **csak** tömeges levelezéshez (tömeges email küldéshez) használatos. Tömeges emailek szinte minden Odoo alkalmazásban küldhetők, amely rendelkezik lista nézet opcióval."
+msgstr "Az :guilabel:`Ide megválaszolva` mező **csak** tömeges levelezéshez (tömeges email küldéshez) használatos. Tömeges emailek szinte minden Odoo alkalmazásban küldhetők, amely rendelkezik lista nézet opcióval."
 
 #: ../../content/applications/general/companies/email_template.rst:222
 msgid "To send mass mails, while in :guilabel:`list` view, check the boxes next to the desired records where the emails are to be sent, click the :guilabel:`Action` button (represented by a :guilabel:`⚙️ (gear)` icon), and select the desired email option from the :guilabel:`Action` drop-down menu. Email options can vary by the particular list view and application."
-msgstr "Tömeges levelek küldéséhez, miközben :guilabel:`list` nézetben van, jelölje be a kívánt rekordok melletti négyzeteket, amelyekre az emaileket küldeni szeretné, kattintson a :guilabel:`Action` gombra (amit egy :guilabel:`⚙️ (gear)` ikon jelképez), és válassza ki a kívánt email opciót a :guilabel:`Action` legördülő menüből. Az email opciók változhatnak az adott lista nézet és alkalmazás szerint."
+msgstr "Tömeges levelek küldéséhez, miközben :guilabel:`lista` nézetben van, jelölje be a kívánt rekordok melletti négyzeteket, amelyekre az emaileket küldeni szeretné, kattintson az :guilabel:`Akció` gombra (amit egy :guilabel:`⚙️ (gear)` ikon jelképez), és válassza ki a kívánt email opciót az :guilabel:`Akció` legördülő menüből. Az email opciók változhatnak az adott lista nézet és alkalmazás szerint."
 
 #: ../../content/applications/general/companies/email_template.rst:227
 msgid "If it is possible to send an email, a mail composer pop-up window appears, with values that can be defined and customized. This option will be available on the :guilabel:`Action` button on pages where emails can be sent in bulk---for example, on the :guilabel:`Customers` page of the CRM app. This action occurs throughout the Odoo database."
-msgstr "Ha lehetséges email küldése, egy email szerkesztő felugró ablak jelenik meg, amelyben meghatározhatók és testre szabhatók az értékek. Ez az opció elérhető lesz a :guilabel:`Action` gombon azokon az oldalakon, ahol tömegesen küldhetők emailek---például a CRM alkalmazás :guilabel:`Customers` oldalán. Ez a művelet az egész Odoo adatbázisban előfordul."
+msgstr "Ha lehetséges email küldése, egy email szerkesztő felugró ablak jelenik meg, amelyben meghatározhatók és testre szabhatók az értékek. Ez az opció elérhető lesz az :guilabel:`Akció` gombon azokon az oldalakon, ahol tömegesen küldhetők emailek---például a CRM alkalmazás :guilabel:`Vevők` oldalán. Ez a művelet az egész Odoo adatbázisban előfordul."
 
 #: ../../content/applications/general/companies/email_template.rst:241
 msgid "Cc and Bcc on email templates"
@@ -2272,7 +2272,7 @@ msgstr "A `web.base.url` kulcs csak egyetlen értéket vehet fel, ami azt jelent
 
 #: ../../content/applications/general/companies/email_template.rst:273
 msgid "If the :guilabel:`Value` of the :guilabel:`web.base.url` system parameter is equal to `https://www.mycompany.com` and there are two separate companies in Odoo with different website URLs: `https://www.mycompany2.com` and `https://www.mycompany1.com`, the links created by Odoo to share a document, or send a transactional email, come from the domain: `https://www.mycompany.com`, regardless of which company sends the document or email."
-msgstr "Ha a :guilabel:`Value` a :guilabel:`web.base.url` rendszerparaméternek `https://www.mycompany.com` és az Odoo-ban két különálló vállalat van különböző weboldal URL-ekkel: `https://www.mycompany2.com` és `https://www.mycompany1.com`, az Odoo által létrehozott linkek a dokumentum megosztására vagy tranzakciós e-mail küldésére a következő domainről származnak: `https://www.mycompany.com`, függetlenül attól, hogy melyik vállalat küldi a dokumentumot vagy e-mailt."
+msgstr "Ha az :guilabel:`Érték` a :guilabel:`web.base.url` rendszerparaméternek `https://www.mycompany.com` és az Odoo-ban két különálló vállalat van különböző weboldal URL-ekkel: `https://www.mycompany2.com` és `https://www.mycompany1.com`, az Odoo által létrehozott linkek a dokumentum megosztására vagy tranzakciós e-mail küldésére a következő domainről származnak: `https://www.mycompany.com`, függetlenül attól, hogy melyik vállalat küldi a dokumentumot vagy e-mailt."
 
 #: ../../content/applications/general/companies/email_template.rst:279
 msgid "This is not always the case, as some Odoo applications (*eCommerce*, for example) have a link established in the database with the *Website* application. In that case, if a specific domain is defined for the website, the URL generated in the email template uses the domain defined on the corresponding website of the company."
@@ -2480,7 +2480,7 @@ msgstr "Tipikus eset az olyan adatbázis, amelyben a nyitókészletet hibás egy
 
 #: ../../content/applications/general/data_audit.rst:22
 msgid "To install the module, go to :menuselection:`Settings --> eYssen ERP`, and, in the :guilabel:`General Modules` section, enable :guilabel:`Data Audit`. The *Inventory*, *Purchase*, and *Accounting* (automated inventory valuation) apps are required. The :ref:`correction <data-audit/fix>` step additionally relies on the valuation change history of the *Hungarian Accounting* module (`eyssen_l10n_hu_accountant`), which must be installed."
-msgstr "A modul telepítéséhez lépjen a :menuselection:`Beállítások --> eYssen ERP` menüpontra, és a :guilabel:`General Modules` szakaszban kapcsolja be a :guilabel:`Adat Audit` beállítást. Szükséges hozzá a *Készlet*, a *Beszerzés* és a *Könyvelés* (automatikus készletértékelés) alkalmazás. A :ref:`javítási <data-audit/fix>` lépés emellett a *Hungarian Accounting* modul (`eyssen_l10n_hu_accountant`) értékelésmódosítási előzményeire is támaszkodik, ezért annak is telepítve kell lennie."
+msgstr "A modul telepítéséhez lépjen a :menuselection:`Beállítások --> eYssen ERP` menüpontra, és az :guilabel:`Általános modulok` szakaszban kapcsolja be az :guilabel:`Adat Audit` beállítást. Szükséges hozzá a *Készlet*, a *Beszerzés* és a *Könyvelés* (automatikus készletértékelés) alkalmazás. A :ref:`javítási <data-audit/fix>` lépés emellett a *Hungarian Accounting* modul (`eyssen_l10n_hu_accountant`) értékelésmódosítási előzményeire is támaszkodik, ezért annak is telepítve kell lennie."
 
 #: ../../content/applications/general/data_audit.rst:27
 msgid "The tool is reserved for users with the :guilabel:`Administration: Settings` access right. Its menu, :menuselection:`Settings --> Technical --> Data Audit --> Stock Valuation Audit`, is displayed in :ref:`developer mode <developer-mode>`."
@@ -2950,7 +2950,7 @@ msgstr "Microsoft Outlook hitelesítő adatok megadása"
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:141
 msgid "First, open the Odoo database and navigate to the :guilabel:`Apps` module. Then, remove the :guilabel:`Apps` filter from the search bar and type in `Outlook`. After that, install the module called :guilabel:`Microsoft Outlook`."
-msgstr "Először nyissa meg az Odoo adatbázist, és lépjen az :guilabel:`Apps` modulba. Ezután távolítsa el az :guilabel:`Apps` szűrőt a keresősávból, és írja be, hogy `Outlook`. Ezt követően telepítse a :guilabel:`Microsoft Outlook` nevű modult."
+msgstr "Először nyissa meg az Odoo adatbázist, és lépjen az :guilabel:`Alkalmazások` modulba. Ezután távolítsa el az :guilabel:`Alkalmazások` szűrőt a keresősávból, és írja be, hogy `Outlook`. Ezt követően telepítse a :guilabel:`Microsoft Outlook` nevű modult."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:145
 msgid "Next, navigate to :menuselection:`Settings --> General Settings`, and under the :guilabel:`Discuss` section, ensure that the checkbox for :guilabel:`Custom Email Servers` is checked. This populates a new option for :guilabel:`Outlook Credentials`."
@@ -2958,11 +2958,11 @@ msgstr "Ezután lépjen a :menuselection:`Beállítások --> Általános beáll�
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:149
 msgid ":guilabel:`Save` the progress."
-msgstr "Mentse :guilabel:`Save` a haladást."
+msgstr "Mentse a haladást a :guilabel:`Mentés` gombbal."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:151
 msgid "Then, copy and paste the :guilabel:`Client ID` (Application ID) and :guilabel:`Client Secret (Client Secret Value)` into the respective fields and :guilabel:`Save` the settings."
-msgstr "Ezután másolja be a :guilabel:`Client ID` (Application ID) és a :guilabel:`Client Secret (Client Secret Value)` értékét a megfelelő mezőkbe, majd kattintson a :guilabel:`Save` gombra."
+msgstr "Ezután másolja be a :guilabel:`Client ID` (Application ID) és a :guilabel:`Client Secret (Client Secret Value)` értékét a megfelelő mezőkbe, majd kattintson a :guilabel:`Mentés` gombra."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:162
 #: ../../content/applications/general/email_communication/google_oauth.rst:126
@@ -2971,11 +2971,11 @@ msgstr "Kimenő e-mail szerver beállítása"
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:164
 msgid "On the :guilabel:`General Settings` page, under the :guilabel:`Custom Email Servers` setting, click the :guilabel:`Outgoing Email Servers` link to configure the Microsoft account."
-msgstr "Az :guilabel:`Általános beállítások` oldalon, az :guilabel:`Egyéni e-mail szerverek` beállítás alatt kattintson a :guilabel:`Outgoing Email Servers` hivatkozásra a Microsoft-fiók beállításához."
+msgstr "Az :guilabel:`Általános beállítások` oldalon, az :guilabel:`Egyéni e-mail szerverek` beállítás alatt kattintson a :guilabel:`Kimenő levél szerver` hivatkozásra a Microsoft-fiók beállításához."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:167
 msgid "Then, create a new email server and check the box for :guilabel:`Outlook`. Next, fill in the :guilabel:`Name` (it can be anything) and the Microsoft Outlook email :guilabel:`Username`."
-msgstr "Ezután hozzon létre egy új e-mail szervert, és jelölje be az :guilabel:`Outlook` jelölőnégyzetet. Töltse ki a :guilabel:`Name` mezőt (bármilyen nevet megadhat), valamint a Microsoft Outlook e-mail :guilabel:`Username` mezőjét."
+msgstr "Ezután hozzon létre egy új e-mail szervert, és jelölje be az :guilabel:`Outlook` jelölőnégyzetet. Töltse ki a :guilabel:`Név` mezőt (bármilyen nevet megadhat), valamint a Microsoft Outlook e-mail :guilabel:`Felhasználónév` mezőjét."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:170
 msgid "If the :guilabel:`From Filter` field is empty, enter either a :ref:`domain or email address <email-outbound-unique-address>`."
@@ -2995,11 +2995,11 @@ msgstr "Az újonnan létrehozott alkalmazás és az Odoo közötti hozzáférés
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:182
 msgid "Then, allow Odoo to access the Microsoft account by clicking on :guilabel:`Yes`. After this, the page will navigate back to the newly configured :guilabel:`Outgoing Mail Server` in Odoo. The configuration automatically loads the :guilabel:`token` in Odoo, and a tag stating :guilabel:`Outlook Token Valid` appears in green."
-msgstr "Ezután engedélyezze az Odoo számára a Microsoft-fiókhoz való hozzáférést a :guilabel:`Yes` gombra kattintva. Ezt követően az oldal visszanavigál az Odoo-ban újonnan konfigurált :guilabel:`Outgoing Mail Server` oldalra. A konfiguráció automatikusan betölti a :guilabel:`token` értékét az Odoo-ban, és megjelenik egy zöld :guilabel:`Outlook Token Valid` címke."
+msgstr "Ezután engedélyezze az Odoo számára a Microsoft-fiókhoz való hozzáférést a :guilabel:`Yes` gombra kattintva. Ezt követően az oldal visszanavigál az Odoo-ban újonnan konfigurált :guilabel:`Kimenő levelező szerver` oldalra. A konfiguráció automatikusan betölti a :guilabel:`token` értékét az Odoo-ban, és megjelenik egy zöld :guilabel:`Outlook Token Valid` címke."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:194
 msgid "Finally, click :guilabel:`Test Connection`. A confirmation message should appear. The Odoo database can now send safe, secure emails through Microsoft Outlook using OAuth authentication."
-msgstr "Végül kattintson a :guilabel:`Test Connection` gombra. Egy megerősítő üzenetnek kell megjelennie. Az Odoo-adatbázis mostantól biztonságos e-maileket küldhet a Microsoft Outlookon keresztül OAuth-hitelesítéssel."
+msgstr "Végül kattintson a :guilabel:`Teszt kapcsolat` gombra. Egy megerősítő üzenetnek kell megjelennie. Az Odoo-adatbázis mostantól biztonságos e-maileket küldhet a Microsoft Outlookon keresztül OAuth-hitelesítéssel."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:200
 msgid "Configuration with a single outgoing mail server"
@@ -3011,7 +3011,7 @@ msgstr "Egyetlen kimenő szerver konfigurálása a legegyszerűbb elérhető kon
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:205
 msgid "A generic email address would be used to send emails for all users within the database. For example it could be structured with a `notifications` alias (`notifications@example.com`) or `contact` alias (`contact@example.com`). This address must be set as the :guilabel:`FROM Filtering` on the server. This address must also match the `{mail.default.from}@{mail.catchall.domain}` key combination in the system parameters."
-msgstr "Az adatbázison belüli összes felhasználó e-mailjeit egy általános e-mail-cím küldi. Ez például lehet `notifications` alias (`notifications@example.com`) vagy `contact` alias (`contact@example.com`) formátumú. Ezt a címet kell beállítani a szerveren :guilabel:`FROM Filtering` értékként. Ennek a címnek meg kell egyeznie a rendszerparaméterekben szereplő `{mail.default.from}@{mail.catchall.domain}` kulcskombinációval is."
+msgstr "Az adatbázison belüli összes felhasználó e-mailjeit egy általános e-mail-cím küldi. Ez például lehet `notifications` alias (`notifications@example.com`) vagy `contact` alias (`contact@example.com`) formátumú. Ezt a címet kell beállítani a szerveren :guilabel:`FROM szűrés` értékként. Ennek a címnek meg kell egyeznie a rendszerparaméterekben szereplő `{mail.default.from}@{mail.catchall.domain}` kulcskombinációval is."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:212
 #: ../../content/applications/general/email_communication/azure_oauth.rst:256
@@ -3021,7 +3021,7 @@ msgstr "További információért tekintse meg a :ref:`From Filtering dokumentá
 #: ../../content/applications/general/email_communication/azure_oauth.rst:216
 #: ../../content/applications/general/email_communication/azure_oauth.rst:264
 msgid "The :guilabel:`System Parameters` can be accessed by activating :ref:`developer-mode` in the :menuselection:`Settings --> Technical --> Parameters --> System Parameters` menu."
-msgstr "A :guilabel:`System Parameters` a :menuselection:`Beállítások --> Műszaki --> Paraméterek --> Rendszerparaméterek` menüben érhető el, miután aktiválta a :ref:`developer-mode` módot."
+msgstr "A :guilabel:`Rendszer paraméterek` a :menuselection:`Beállítások --> Műszaki --> Paraméterek --> Rendszerparaméterek` menüben érhető el, miután aktiválta a :ref:`developer-mode` módot."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:219
 msgid "When using this configuration, every email that is sent from the database will use the address of the configured `notification` mailbox. However it should be noted that the name of the sender will appear but their email address will change:"
@@ -3037,7 +3037,7 @@ msgstr "Kimenő levelezőszerver **felhasználóneve** (bejelentkezési név) = 
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:233
 msgid "Outgoing mail server :guilabel:`FROM Filtering` = `notifications@example.com`"
-msgstr "Kimenő levelezőszerver :guilabel:`FROM Filtering` = `notifications@example.com`"
+msgstr "Kimenő levelezőszerver :guilabel:`FROM szűrés` = `notifications@example.com`"
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:234
 #: ../../content/applications/general/email_communication/azure_oauth.rst:289
@@ -3055,7 +3055,7 @@ msgstr "Felhasználóspecifikus (több felhasználós) konfiguráció"
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:240
 msgid "In addition to a generic email server, individual email servers can be set up for users in a database. These email addresses must be set as the :guilabel:`FROM Filtering` on each individual server for this configuration to work."
-msgstr "Az általános e-mail-szerveren kívül az adatbázis felhasználói számára egyéni e-mail-szerverek is beállíthatók. Ehhez a konfigurációhoz ezeket az e-mail-címeket kell beállítani :guilabel:`FROM Filtering` értékként az egyes szervereken."
+msgstr "Az általános e-mail-szerveren kívül az adatbázis felhasználói számára egyéni e-mail-szerverek is beállíthatók. Ehhez a konfigurációhoz ezeket az e-mail-címeket kell beállítani :guilabel:`FROM szűrés` értékként az egyes szervereken."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:244
 msgid "This configuration is the more difficult of the two Microsoft Azure configurations, in that it requires all users configured with email servers to have access rights to settings in order to establish a connection to the email server."
@@ -3163,7 +3163,7 @@ msgstr "A Sender Policy Framework (SPF) protokoll lehetővé teszi egy doménné
 
 #: ../../content/applications/general/email_communication/email_domain.rst:32
 msgid "In Odoo, the **SPF test is performed on the bounce address** defined under the :guilabel:`Alias Domain` field found under the database's :guilabel:`General Settings`. If using a custom domain as :guilabel:`Alias Domain`, it is necessary to configure it to be SPF-compliant."
-msgstr "Az Odoo-ban az **SPF-ellenőrzés a visszapattanó (bounce) címen történik**, amelyet az adatbázis :guilabel:`Általános beállítások` menüpontjában található :guilabel:`Alias Domain` mező határoz meg. Ha egyéni domén van beállítva :guilabel:`Alias Domain`-ként, szükséges azt SPF-kompatibilissé konfigurálni."
+msgstr "Az Odoo-ban az **SPF-ellenőrzés a visszapattanó (bounce) címen történik**, amelyet az adatbázis :guilabel:`Általános beállítások` menüpontjában található :guilabel:`Tartomány álnév` mező határoz meg. Ha egyéni domén van beállítva :guilabel:`Tartomány álnév`-ként, szükséges azt SPF-kompatibilissé konfigurálni."
 
 #: ../../content/applications/general/email_communication/email_domain.rst:36
 msgid "The SPF policy of a domain is set using a TXT record. The way to create or modify this record depends on the provider hosting the :abbr:`DNS (Domain Name System)` zone of the domain name."
@@ -3899,7 +3899,7 @@ msgstr "Először aktiválja a :ref:`developer-mode` módot, majd lépjen a :men
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:206
 msgid "Now, go to :menuselection:`Email Marketing --> Configuration --> Settings`, enable :guilabel:`Dedicated Server`, and select the appropriate email server. Odoo uses the server with the lowest priority value for transactional emails, and the server selected here for mass mailings."
-msgstr "Most lépjen a :menuselection:`Email Marketing --> Konfiguráció --> Beállítások` menüpontra, engedélyezze a :guilabel:`Dedikált szerver` lehetőséget, és válassza ki a megfelelő e-mail szervert. Az Odoo a legalacsonyabb prioritású szervert használja tranzakciós e-mailekhez, az itt kiválasztott szervert pedig tömeges levelezésekhez."
+msgstr "Most lépjen az :menuselection:`E-mail marketing --> Konfiguráció --> Beállítások` menüpontra, engedélyezze a :guilabel:`Dedikált szerver` lehetőséget, és válassza ki a megfelelő e-mail szervert. Az Odoo a legalacsonyabb prioritású szervert használja tranzakciós e-mailekhez, az itt kiválasztott szervert pedig tömeges levelezésekhez."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:220
 msgid "FROM filtering"
@@ -4227,7 +4227,7 @@ msgstr "A cron egy olyan művelet, amelyet az Odoo a háttérben futtat egy adot
 
 #: ../../content/applications/general/email_communication/faq.rst:218
 msgid "By default, for the normal email queue, the :guilabel:`Mail: Email Queue Manager` cron runs every 60 minutes. An interval of 15 minutes is recommended to ensure proper operation. If the interval is too short, not all emails may be processed, which may cause the cron to timeout."
-msgstr "Alapértelmezés szerint a normál e-mail sorhoz tartozó :guilabel:`Mail: Email Queue Manager` cron 60 percenként fut. A megfelelő működéshez 15 perces időköz ajánlott. Túl rövid időköz esetén nem minden e-mail kerül feldolgozásra, és a cron időtúllépéssel leállhat."
+msgstr "Alapértelmezés szerint a normál e-mail sorhoz tartozó :guilabel:`Mail: e-mail várólista-kezelő` cron 60 percenként fut. A megfelelő működéshez 15 perces időköz ajánlott. Túl rövid időköz esetén nem minden e-mail kerül feldolgozásra, és a cron időtúllépéssel leállhat."
 
 #: ../../content/applications/general/email_communication/faq.rst:222
 msgid "Emails that are considered urgent (from one person to another, such as sales orders, invoices, purchase orders, etc.) are sent immediately. They do not show up under :menuselection:`Settings --> Technical --> Email: Emails`, unless their delivery fails."
@@ -4239,7 +4239,7 @@ msgstr "Az e-mail kampányokat a rendszer a lehető leghamarabb elküldi (a :gui
 
 #: ../../content/applications/general/email_communication/faq.rst:236
 msgid "For the email marketing queue, the :guilabel:`Mail Marketing: Process queue` cron runs once a day, but will be **automatically triggered early** if a campaign is scheduled outside of this default frequency. If a mailing list contains a large number of recipients, triggering the cron manually multiple times is **not recommended**, as it will not accelerate the processing time and might create errors."
-msgstr "Az e-mail marketing várólistához a :guilabel:`Mail Marketing: Process queue` cron naponta egyszer fut, de **automatikusan korábban aktiválódik**, ha egy kampány az alapértelmezett gyakoriságon kívül van ütemezve. Ha egy levelezési lista nagyszámú címzettet tartalmaz, a cron manuális többszöri aktiválása **nem ajánlott**, mivel nem gyorsítja fel a feldolgozási időt, és hibákat okozhat."
+msgstr "Az e-mail marketing várólistához a :guilabel:`Levélmarketing: várólista feldolgozása` cron naponta egyszer fut, de **automatikusan korábban aktiválódik**, ha egy kampány az alapértelmezett gyakoriságon kívül van ütemezve. Ha egy levelezési lista nagyszámú címzettet tartalmaz, a cron manuális többszöri aktiválása **nem ajánlott**, mivel nem gyorsítja fel a feldolgozási időt, és hibákat okozhat."
 
 #: ../../content/applications/general/email_communication/faq.rst:243
 msgid "To edit crons, enable the :ref:`developer mode <developer-mode>` and go to :menuselection:`Settings --> Technical --> Automation: Scheduled Actions`."
@@ -4826,7 +4826,7 @@ msgstr "Egy modul eltávolítása törli a modul által hozzáadott mezőkben é
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:20
 msgid "Some options have sub-options, displayed under the main option (e.g., :guilabel:`Account` and :guilabel:`PoS` under :guilabel:`Access Management`). They install a bridge between the feature and another application, and require that application to be installed."
-msgstr "Egyes beállításoknak albeállításai is vannak, amelyek a fő beállítás alatt jelennek meg (pl. az :guilabel:`Főkönyvi számla` és a :guilabel:`PoS` az :guilabel:`Access Management` alatt). Ezek hidat telepítenek a funkció és egy másik alkalmazás közé, és az adott alkalmazás telepítését is megkövetelik."
+msgstr "Egyes beállításoknak albeállításai is vannak, amelyek a fő beállítás alatt jelennek meg (pl. a :guilabel:`Főkönyvi számla` és az :guilabel:`Értékesítési pont` a :guilabel:`Hozzáférés-kezelés` alatt). Ezek hidat telepítenek a funkció és egy másik alkalmazás közé, és az adott alkalmazás telepítését is megkövetelik."
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:24
 msgid "Country-specific parts of some features are installed automatically, without an option on this page, when the corresponding fiscal localization is installed. For example, with the Hungarian localization, the Hungarian rules of :doc:`invoicing from delivery notes <../finance/accounting/customer_invoices/invoice_from_delivery_notes>`, the Hungarian tax number check of :doc:`POS invoices <../sales/point_of_sale/receipts_invoices>` and the Hungarian tax number field of the :doc:`eCommerce checkout <../websites/ecommerce/checkout>` are added automatically."
@@ -4928,7 +4928,7 @@ msgstr "Dokumentáció"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:68
 msgid ":guilabel:`eYssen ERP Backend Theme`"
-msgstr ":guilabel:`eYssen ERP Backend Theme`"
+msgstr ":guilabel:`eYssen ERP háttértéma`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:69
 msgid "`eyssen_backend_theme`"
@@ -4940,7 +4940,7 @@ msgstr ":doc:`backend_interface`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:71
 msgid ":guilabel:`eYssen Cloud Token Login`"
-msgstr ":guilabel:`eYssen Cloud Token Login`"
+msgstr ":guilabel:`eYssen Cloud token bejelentkezés`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:72
 msgid "`eyssen_cloud_token_login`"
@@ -4952,7 +4952,7 @@ msgstr ":ref:`Lásd lent <eyssen-erp-settings/token-login>`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:74
 msgid ":guilabel:`Document Management`"
-msgstr ":guilabel:`Document Management`"
+msgstr ":guilabel:`Dokumentumkezelés`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:75
 msgid "`eyssen_document_management`"
@@ -4964,7 +4964,7 @@ msgstr ":doc:`../productivity/documents`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:77
 msgid ":guilabel:`Access Management`"
-msgstr ":guilabel:`Access Management`"
+msgstr ":guilabel:`Hozzáférés-kezelés`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:78
 msgid "`eyssen_access_management`"
@@ -4972,7 +4972,7 @@ msgstr "`eyssen_access_management`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:80
 msgid ":guilabel:`Access Management` ‣ :guilabel:`Account`"
-msgstr ":guilabel:`Access Management` ‣ :guilabel:`Főkönyvi számla`"
+msgstr ":guilabel:`Hozzáférés-kezelés` ‣ :guilabel:`Főkönyvi számla`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:81
 msgid "`eyssen_access_management_account`"
@@ -4980,7 +4980,7 @@ msgstr "`eyssen_access_management_account`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:83
 msgid ":guilabel:`Access Management` ‣ :guilabel:`PoS`"
-msgstr ":guilabel:`Access Management` ‣ :guilabel:`PoS`"
+msgstr ":guilabel:`Hozzáférés-kezelés` ‣ :guilabel:`Értékesítési pont`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:84
 msgid "`eyssen_access_management_pos`"
@@ -4995,7 +4995,7 @@ msgstr ":doc:`../sales/point_of_sale/configuration`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:86
 msgid ":guilabel:`Dashboard`"
-msgstr ":guilabel:`Dashboard`"
+msgstr ":guilabel:`Kezelőpult`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:87
 msgid "`dashboard`"
@@ -5007,7 +5007,7 @@ msgstr ":doc:`../productivity/dashboards/custom_dashboards`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:89
 msgid ":guilabel:`eYssen Electronic Signature`"
-msgstr ":guilabel:`eYssen Electronic Signature`"
+msgstr ":guilabel:`eYssen elektronikus aláírás`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:90
 msgid "`eyssen_esign`"
@@ -5019,7 +5019,7 @@ msgstr ":doc:`../productivity/sign`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:92
 msgid ":guilabel:`Mail Follower Notification`"
-msgstr ":guilabel:`Mail Follower Notification`"
+msgstr ":guilabel:`Követői értesítés e-mailben`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:93
 msgid "`eyssen_mail_follower_notification`"
@@ -5027,7 +5027,7 @@ msgstr "`eyssen_mail_follower_notification`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:95
 msgid ":guilabel:`Mail Follower Notification` ‣ :guilabel:`Invoicing`"
-msgstr ":guilabel:`Mail Follower Notification` ‣ :guilabel:`Számlázás`"
+msgstr ":guilabel:`Követői értesítés e-mailben` ‣ :guilabel:`Számlázás`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:96
 msgid "`eyssen_mail_follower_notification_account`"
@@ -5035,7 +5035,7 @@ msgstr "`eyssen_mail_follower_notification_account`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:98
 msgid ":guilabel:`Chatter: Log Archive/Restore (no duplicate with tracking)`"
-msgstr ":guilabel:`Chatter: Log Archive/Restore (no duplicate with tracking)`"
+msgstr ":guilabel:`Chatter: Archiválás/visszaállítás naplózása (nincs kettőzés a követéssel)`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:99
 msgid "`eyssen_chatter_log_all_state_chnage`"
@@ -5063,7 +5063,7 @@ msgstr "Költségterv és tény szerinti költségkontroll analitikus számlánk
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:117
 msgid ":guilabel:`Analytic Cost Control`"
-msgstr ":guilabel:`Analytic Cost Control`"
+msgstr ":guilabel:`Analitikus költségellenőrzés`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:118
 msgid "`account_analytic_cost_control`"
@@ -5083,7 +5083,7 @@ msgstr "A termékek, árlisták, attribútumok és vonalkódok bővítményei."
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:133
 msgid ":guilabel:`Product Management`"
-msgstr ":guilabel:`Product Management`"
+msgstr ":guilabel:`Termékkezelés`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:134
 msgid "`eyssen_product`"
@@ -5102,7 +5102,7 @@ msgstr ":doc:`../inventory_and_mrp/inventory/product_management/product_data`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:136
 msgid ":guilabel:`Product Stages`"
-msgstr ":guilabel:`Product Stages`"
+msgstr ":guilabel:`Termékállapotok`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:137
 msgid "`eyssen_product_stage`"
@@ -5110,7 +5110,7 @@ msgstr "`eyssen_product_stage`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:139
 msgid ":guilabel:`Show Pricelist Price on Product`"
-msgstr ":guilabel:`Show Pricelist Price on Product`"
+msgstr ":guilabel:`Árlistaár megjelenítése a terméken`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:140
 msgid "`eyssen_product_show_pricelist_price`"
@@ -5128,7 +5128,7 @@ msgstr ":doc:`../inventory_and_mrp/inventory/product_management/pricing_extensio
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:142
 msgid ":guilabel:`Price List Validation by Tags`"
-msgstr ":guilabel:`Price List Validation by Tags`"
+msgstr ":guilabel:`Árlista érvényesítése címkékkel`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:143
 msgid "`eyssen_product_pricelist_tag`"
@@ -5136,7 +5136,7 @@ msgstr "`eyssen_product_pricelist_tag`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:145
 msgid ":guilabel:`Price List Validation by Tags` ‣ :guilabel:`Price List Validation by Tags - WS Ribbon`"
-msgstr ":guilabel:`Price List Validation by Tags` ‣ :guilabel:`Price List Validation by Tags - WS Ribbon`"
+msgstr ":guilabel:`Árlista érvényesítése címkékkel` ‣ :guilabel:`Árlista érvényesítése címkékkel – webes szalag`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:146
 msgid "`eyssen_product_pricelist_tag_ribbon`"
@@ -5144,7 +5144,7 @@ msgstr "`eyssen_product_pricelist_tag_ribbon`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:148
 msgid ":guilabel:`Price List Rule Sequence`"
-msgstr ":guilabel:`Price List Rule Sequence`"
+msgstr ":guilabel:`Árlistaszabály sorrend`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:149
 msgid "`eyssen_product_pricelist_sequence`"
@@ -5152,7 +5152,7 @@ msgstr "`eyssen_product_pricelist_sequence`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:151
 msgid ":guilabel:`Product Reference Functions`"
-msgstr ":guilabel:`Product Reference Functions`"
+msgstr ":guilabel:`Termékhivatkozás-függvények`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:152
 msgid "`eyssen_product_default_code`"
@@ -5160,7 +5160,7 @@ msgstr "`eyssen_product_default_code`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:154
 msgid ":guilabel:`Barcode Generator`"
-msgstr ":guilabel:`Barcode Generator`"
+msgstr ":guilabel:`Vonalkód generátor`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:155
 msgid "`eyssen_product_barcode`"
@@ -5173,7 +5173,7 @@ msgstr ":doc:`../inventory_and_mrp/inventory/product_management/labels`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:157
 msgid ":guilabel:`Barcode App Base`"
-msgstr ":guilabel:`Barcode App Base`"
+msgstr ":guilabel:`Vonalkód alkalmazás alap`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:158
 msgid "`eyssen_barcode_app`"
@@ -5185,7 +5185,7 @@ msgstr ":doc:`../inventory_and_mrp/barcode/operations/product_lookup`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:160
 msgid ":guilabel:`Bulk Update`"
-msgstr ":guilabel:`Bulk Update`"
+msgstr ":guilabel:`Tömeges módosítás`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:161
 msgid "`eyssen_product_bulk_update`"
@@ -5200,7 +5200,7 @@ msgstr ":doc:`../inventory_and_mrp/inventory/product_management/bulk_editing`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:163
 msgid ":guilabel:`Bulk Update` ‣ :guilabel:`Bulk Update - Website Sale`"
-msgstr ":guilabel:`Bulk Update` ‣ :guilabel:`Bulk Update - Website Sale`"
+msgstr ":guilabel:`Tömeges módosítás` ‣ :guilabel:`Tömeges módosítás – Webáruház`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:164
 msgid "`eyssen_product_bulk_update_ws`"
@@ -5208,7 +5208,7 @@ msgstr "`eyssen_product_bulk_update_ws`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:166
 msgid ":guilabel:`Advnaced UoM`"
-msgstr ":guilabel:`Advnaced UoM`"
+msgstr ":guilabel:`Fejlett mértékegységek`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:167
 msgid "`eyssen_uom`"
@@ -5220,7 +5220,7 @@ msgstr ":doc:`../inventory_and_mrp/inventory/product_management/configure/uom`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:169
 msgid ":guilabel:`Dimensions`"
-msgstr ":guilabel:`Dimensions`"
+msgstr ":guilabel:`Dimenziók`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:170
 msgid "`eyssen_product_dimension`"
@@ -5228,7 +5228,7 @@ msgstr "`eyssen_product_dimension`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:172
 msgid ":guilabel:`Pricelist Import`"
-msgstr ":guilabel:`Pricelist Import`"
+msgstr ":guilabel:`Árlista import`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:173
 msgid "`eyssen_pricelist_import`"
@@ -5236,7 +5236,7 @@ msgstr "`eyssen_pricelist_import`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:175
 msgid ":guilabel:`Pricelist Price Pair`"
-msgstr ":guilabel:`Pricelist Price Pair`"
+msgstr ":guilabel:`Árlista árpár`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:176
 msgid "`eyssen_pricelist_price_pair`"
@@ -5244,7 +5244,7 @@ msgstr "`eyssen_pricelist_price_pair`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:178
 msgid ":guilabel:`Custom Product Label`"
-msgstr ":guilabel:`Custom Product Label`"
+msgstr ":guilabel:`Egyéni termékcímke`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:179
 msgid "`eyssen_product_custom_label`"
@@ -5252,7 +5252,7 @@ msgstr "`eyssen_product_custom_label`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:181
 msgid ":guilabel:`Product Material`"
-msgstr ":guilabel:`Product Material`"
+msgstr ":guilabel:`Termékanyag`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:182
 msgid "`eyssen_product_material`"
@@ -5260,7 +5260,7 @@ msgstr "`eyssen_product_material`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:184
 msgid ":guilabel:`Season Management`"
-msgstr ":guilabel:`Season Management`"
+msgstr ":guilabel:`Szezonkezelés`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:185
 msgid "`eyssen_product_season`"
@@ -5268,7 +5268,7 @@ msgstr "`eyssen_product_season`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:187
 msgid ":guilabel:`Product Image In List View`"
-msgstr ":guilabel:`Product Image In List View`"
+msgstr ":guilabel:`Termékkép a listanézetben`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:188
 msgid "`eyssen_product_list_view_image`"
@@ -5301,7 +5301,7 @@ msgstr ":doc:`../sales/sales/order_extensions`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:206
 msgid ":guilabel:`Sale Multiple Warehouse`"
-msgstr ":guilabel:`Sale Multiple Warehouse`"
+msgstr ":guilabel:`Értékesítés több raktárból`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:207
 msgid "`eyssen_sale_multiple_warehouse`"
@@ -5309,7 +5309,7 @@ msgstr "`eyssen_sale_multiple_warehouse`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:209
 msgid ":guilabel:`Versioning`"
-msgstr ":guilabel:`Versioning`"
+msgstr ":guilabel:`Verziózás`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:210
 msgid "`eyssen_sale_version`"
@@ -5317,7 +5317,7 @@ msgstr "`eyssen_sale_version`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:212
 msgid ":guilabel:`Sale Quantity Limitation`"
-msgstr ":guilabel:`Sale Quantity Limitation`"
+msgstr ":guilabel:`Értékesítési mennyiség korlátozása`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:213
 msgid "`eyssen_sale_quantity_limit`"
@@ -5325,7 +5325,7 @@ msgstr "`eyssen_sale_quantity_limit`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:215
 msgid ":guilabel:`Sale Quantity Limitation` ‣ :guilabel:`Sale Quantity Limitation - Website Sale`"
-msgstr ":guilabel:`Sale Quantity Limitation` ‣ :guilabel:`Sale Quantity Limitation - Website Sale`"
+msgstr ":guilabel:`Értékesítési mennyiség korlátozása` ‣ :guilabel:`Értékesítési mennyiség korlátozása – Webáruház`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:216
 msgid "`eyssen_sale_quantity_limit_ws`"
@@ -5333,7 +5333,7 @@ msgstr "`eyssen_sale_quantity_limit_ws`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:218
 msgid ":guilabel:`Add Bulk Products for Sale`"
-msgstr ":guilabel:`Add Bulk Products for Sale`"
+msgstr ":guilabel:`Tömeges termékhozzáadás értékesítéshez`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:219
 msgid "`eyssen_product_bulk_add_sale`"
@@ -5341,7 +5341,7 @@ msgstr "`eyssen_product_bulk_add_sale`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:221
 msgid ":guilabel:`Add Products to Sale Order with Barcode Scanner`"
-msgstr ":guilabel:`Add Products to Sale Order with Barcode Scanner`"
+msgstr ":guilabel:`Termékek hozzáadása a vevői rendeléshez vonalkódolvasóval`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:222
 msgid "`eyssen_barcode_sale`"
@@ -5354,7 +5354,7 @@ msgstr ":doc:`../inventory_and_mrp/barcode/operations/scan_on_orders`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:224
 msgid ":guilabel:`Add item from previous sale`"
-msgstr ":guilabel:`Add item from previous sale`"
+msgstr ":guilabel:`Tétel hozzáadása korábbi értékesítésből`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:225
 msgid "`eyssen_add_item_from_previous_sale`"
@@ -5375,7 +5375,7 @@ msgstr ":doc:`../inventory_and_mrp/inventory/shipping_receiving/delivery_status_
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:230
 msgid ":guilabel:`Delivery Status` ‣ :guilabel:`Website Portal`"
-msgstr ":guilabel:`Szállítási státusz` ‣ :guilabel:`Website Portal`"
+msgstr ":guilabel:`Szállítási státusz` ‣ :guilabel:`Weboldal portál`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:231
 msgid "`sale_delivery_status_ws`"
@@ -5383,7 +5383,7 @@ msgstr "`sale_delivery_status_ws`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:233
 msgid ":guilabel:`Sale Out of Stock Ordering (Preorder, Backorder)`"
-msgstr ":guilabel:`Sale Out of Stock Ordering (Preorder, Backorder)`"
+msgstr ":guilabel:`Készlethiányos értékesítés (előrendelés, utánrendelés)`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:234
 msgid "`eyssen_sale_out_of_stock`"
@@ -5403,7 +5403,7 @@ msgstr "A CRM alkalmazás bővítményei."
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:249
 msgid ":guilabel:`Multi Currency`"
-msgstr ":guilabel:`Multi Currency`"
+msgstr ":guilabel:`Több pénznem`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:250
 msgid "`eyssen_crm_multi_currency`"
@@ -5443,7 +5443,7 @@ msgstr "A Beszerzés alkalmazás bővítményei."
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:281
 msgid ":guilabel:`Supplier Product Management`"
-msgstr ":guilabel:`Supplier Product Management`"
+msgstr ":guilabel:`Beszállítói termék-kezelés`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:282
 msgid "`eyssen_supplier_product_management`"
@@ -5467,7 +5467,7 @@ msgstr ":doc:`../inventory_and_mrp/inventory/product_management/product_attribut
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:287
 msgid ":guilabel:`Add Bulk Products for Purchase`"
-msgstr ":guilabel:`Add Bulk Products for Purchase`"
+msgstr ":guilabel:`Tömeges termékhozzáadás beszerzéshez`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:288
 msgid "`eyssen_product_bulk_add_purchase`"
@@ -5475,7 +5475,7 @@ msgstr "`eyssen_product_bulk_add_purchase`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:290
 msgid ":guilabel:`Add Products to Purchase with Barcode Scanner`"
-msgstr ":guilabel:`Add Products to Purchase with Barcode Scanner`"
+msgstr ":guilabel:`Termékek hozzáadása a beszerzéshez vonalkódolvasóval`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:291
 msgid "`eyssen_barcode_purchase`"
@@ -5483,7 +5483,7 @@ msgstr "`eyssen_barcode_purchase`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:293
 msgid ":guilabel:`Add item from previous purchase`"
-msgstr ":guilabel:`Add item from previous purchase`"
+msgstr ":guilabel:`Tétel hozzáadása korábbi beszerzésből`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:294
 msgid "`eyssen_add_item_from_previous_purchase`"
@@ -5503,7 +5503,7 @@ msgstr "A Készlet alkalmazás bővítményei, beleértve a szállítási csatla
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:309
 msgid ":guilabel:`Warehouse More Features`"
-msgstr ":guilabel:`Warehouse More Features`"
+msgstr ":guilabel:`Raktár további funkciók`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:310
 msgid "`eyssen_stock`"
@@ -5518,7 +5518,7 @@ msgstr ":doc:`../inventory_and_mrp/inventory/warehouses_storage/stock_control`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:312
 msgid ":guilabel:`Deliveryslip More Features`"
-msgstr ":guilabel:`Deliveryslip More Features`"
+msgstr ":guilabel:`Szállítólevél további funkciók`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:313
 msgid "`eyssen_stock_deliveryslip`"
@@ -5533,7 +5533,7 @@ msgstr ":doc:`../inventory_and_mrp/inventory/shipping_receiving/delivery_slips`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:315
 msgid ":guilabel:`Deliveryslip SO Info`"
-msgstr ":guilabel:`Deliveryslip SO Info`"
+msgstr ":guilabel:`Szállítólevél – vevői rendelés adatai`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:316
 msgid "`eyssen_stock_deliveryslip_so_info`"
@@ -5541,7 +5541,7 @@ msgstr "`eyssen_stock_deliveryslip_so_info`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:318
 msgid ":guilabel:`Priced Delivery Note`"
-msgstr ":guilabel:`Priced Delivery Note`"
+msgstr ":guilabel:`Árazott szállítólevél`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:319
 msgid "`eyssen_stock_priced_delivery_note`"
@@ -5549,7 +5549,7 @@ msgstr "`eyssen_stock_priced_delivery_note`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:321
 msgid ":guilabel:`Invoiceing from Picking`"
-msgstr ":guilabel:`Invoiceing from Picking`"
+msgstr ":guilabel:`Számlázás szállításból`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:322
 msgid "`eyssen_stock_picking_invoice`"
@@ -5561,7 +5561,7 @@ msgstr ":doc:`../finance/accounting/customer_invoices/invoice_from_delivery_note
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:324
 msgid ":guilabel:`Disallow Negative Stock`"
-msgstr ":guilabel:`Disallow Negative Stock`"
+msgstr ":guilabel:`Negatív készlet tiltása`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:325
 msgid "`eyssen_stock_disallow_negative_stock`"
@@ -5569,7 +5569,7 @@ msgstr "`eyssen_stock_disallow_negative_stock`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:327
 msgid ":guilabel:`Advanced Stock`"
-msgstr ":guilabel:`Advanced Stock`"
+msgstr ":guilabel:`Fejlett készletkezelés`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:328
 msgid "`eyssen_stock_advanced_stock`"
@@ -5577,7 +5577,7 @@ msgstr "`eyssen_stock_advanced_stock`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:330
 msgid ":guilabel:`Size & Load Management`"
-msgstr ":guilabel:`Size & Load Management`"
+msgstr ":guilabel:`Méret- és terheléskezelés`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:331
 msgid "`eyssen_stock_load`"
@@ -5585,7 +5585,7 @@ msgstr "`eyssen_stock_load`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:333
 msgid ":guilabel:`Location Searchpanel`"
-msgstr ":guilabel:`Location Searchpanel`"
+msgstr ":guilabel:`Készlethely keresőpanel`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:334
 msgid "`eyssen_stock_location_searchpanel`"
@@ -5598,7 +5598,7 @@ msgstr ":doc:`../inventory_and_mrp/inventory/warehouses_storage/locations_and_pi
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:336
 msgid ":guilabel:`Disable Remaining quantities not yet delivered section on Delivery Slip`"
-msgstr ":guilabel:`Disable Remaining quantities not yet delivered section on Delivery Slip`"
+msgstr ":guilabel:`A szállítólevél „Még nem szállított fennmaradó mennyiségek” szakaszának letiltása`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:337
 msgid "`eyssen_stock_disable_remaining_quantities_on_ds`"
@@ -5606,7 +5606,7 @@ msgstr "`eyssen_stock_disable_remaining_quantities_on_ds`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:339
 msgid ":guilabel:`Add Bulk Products for Stock`"
-msgstr ":guilabel:`Add Bulk Products for Stock`"
+msgstr ":guilabel:`Tömeges termékhozzáadás készlethez`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:340
 msgid "`eyssen_product_bulk_add_stock`"
@@ -5620,7 +5620,7 @@ msgstr ":doc:`../inventory_and_mrp/inventory/product_management/stock_helpers`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:342
 msgid ":guilabel:`Add Products to Stock with Barcode Scanner`"
-msgstr ":guilabel:`Add Products to Stock with Barcode Scanner`"
+msgstr ":guilabel:`Termékek hozzáadása a készlethez vonalkódolvasóval`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:343
 msgid "`eyssen_barcode_stock`"
@@ -5628,7 +5628,7 @@ msgstr "`eyssen_barcode_stock`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:345
 msgid ":guilabel:`Delivery Payment`"
-msgstr ":guilabel:`Delivery Payment`"
+msgstr ":guilabel:`Fizetés szállításkor`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:346
 msgid "`eyssen_delivery_payment`"
@@ -5640,7 +5640,7 @@ msgstr ":doc:`../inventory_and_mrp/inventory/shipping_receiving/delivery_payment
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:348
 msgid ":guilabel:`Delivery Payment` ‣ :guilabel:`GLS Shipping Provider`"
-msgstr ":guilabel:`Delivery Payment` ‣ :guilabel:`GLS Shipping Provider`"
+msgstr ":guilabel:`Fizetés szállításkor` ‣ :guilabel:`GLS szállítási szolgáltató`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:349
 msgid "`eyssen_delivery_gls`"
@@ -5652,7 +5652,7 @@ msgstr ":doc:`../inventory_and_mrp/inventory/shipping_receiving/setup_configurat
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:351
 msgid ":guilabel:`Delivery Payment` ‣ :guilabel:`Foxpost Shipping Provider`"
-msgstr ":guilabel:`Delivery Payment` ‣ :guilabel:`Foxpost Shipping Provider`"
+msgstr ":guilabel:`Fizetés szállításkor` ‣ :guilabel:`Foxpost szállítási szolgáltató`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:352
 msgid "`eyssen_delivery_foxpost`"
@@ -5664,7 +5664,7 @@ msgstr ":doc:`../inventory_and_mrp/inventory/shipping_receiving/setup_configurat
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:354
 msgid ":guilabel:`Delivery Payment` ‣ :guilabel:`MPL (Magyar Posta) Shipping Provider`"
-msgstr ":guilabel:`Delivery Payment` ‣ :guilabel:`MPL (Magyar Posta) Shipping Provider`"
+msgstr ":guilabel:`Fizetés szállításkor` ‣ :guilabel:`MPL (Magyar Posta) szállítási szolgáltató`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:355
 msgid "`eyssen_delivery_mpl`"
@@ -5676,7 +5676,7 @@ msgstr ":doc:`../inventory_and_mrp/inventory/shipping_receiving/setup_configurat
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:357
 msgid ":guilabel:`Multiple Warehouse`"
-msgstr ":guilabel:`Multiple Warehouse`"
+msgstr ":guilabel:`Több raktár`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:358
 msgid "`eyssen_stock_multi_warehouse`"
@@ -5688,7 +5688,7 @@ msgstr ":doc:`../inventory_and_mrp/inventory/warehouses_storage/multi_warehouse`
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:360
 msgid ":guilabel:`Add item from previous picking`"
-msgstr ":guilabel:`Add item from previous picking`"
+msgstr ":guilabel:`Tétel hozzáadása korábbi szállításról`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:361
 msgid "`eyssen_add_item_from_previous_stock`"
@@ -5696,7 +5696,7 @@ msgstr "`eyssen_add_item_from_previous_stock`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:363
 msgid ":guilabel:`Stock Removal Priority`"
-msgstr ":guilabel:`Stock Removal Priority`"
+msgstr ":guilabel:`Készletkivételi prioritás`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:364
 msgid "`eyssen_stock_removal_priority`"
@@ -5726,7 +5726,7 @@ msgstr ":doc:`../finance/fiscal_localizations/hungary`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:382
 msgid ":guilabel:`Hungarian Pro-Forma Invoicing`"
-msgstr ":guilabel:`Hungarian Pro-Forma Invoicing`"
+msgstr ":guilabel:`Magyar díjbekérő (proforma) számlázás`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:383
 msgid "`eyssen_l10n_hu_proforma`"
@@ -5738,7 +5738,7 @@ msgstr ":doc:`../finance/fiscal_localizations/hungary/proforma`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:385
 msgid ":guilabel:`Hungarian KVTD`"
-msgstr ":guilabel:`Hungarian KVTD`"
+msgstr ":guilabel:`Magyar KVTD`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:386
 msgid "`l10n_hu_kvtd`"
@@ -5750,7 +5750,7 @@ msgstr ":doc:`../finance/fiscal_localizations/hungary/kvtd`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:388
 msgid ":guilabel:`Hungarian EPR`"
-msgstr ":guilabel:`Hungarian EPR`"
+msgstr ":guilabel:`Magyar EPR`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:389
 msgid "`l10n_hu_epr`"
@@ -5762,7 +5762,7 @@ msgstr ":doc:`../finance/fiscal_localizations/hungary/epr`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:391
 msgid ":guilabel:`Copying Invoice rows values`"
-msgstr ":guilabel:`Copying Invoice rows values`"
+msgstr ":guilabel:`Számlasorok értékeinek másolása`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:392
 msgid "`eyssen_copy_invoice_row_value`"
@@ -5785,7 +5785,7 @@ msgstr "`eyssen_product_bulk_add_invoice`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:397
 msgid ":guilabel:`Add Products to Invoice with Barcode Scanner`"
-msgstr ":guilabel:`Add Products to Invoice with Barcode Scanner`"
+msgstr ":guilabel:`Termékek hozzáadása a számlához vonalkódolvasóval`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:398
 msgid "`eyssen_barcode_invoice`"
@@ -5793,7 +5793,7 @@ msgstr "`eyssen_barcode_invoice`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:400
 msgid ":guilabel:`Add item from previous invoice`"
-msgstr ":guilabel:`Add item from previous invoice`"
+msgstr ":guilabel:`Tétel hozzáadása korábbi számláról`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:401
 msgid "`eyssen_add_item_from_previous_invoice`"
@@ -5809,7 +5809,7 @@ msgstr "Teljes körű könyvelés, magyar könyvelés és adóbevallások, bankk
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:416
 msgid ":guilabel:`Full Accounting`"
-msgstr ":guilabel:`Full Accounting`"
+msgstr ":guilabel:`Teljes könyvelés`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:417
 msgid "`eyssen_accountant`"
@@ -5821,7 +5821,7 @@ msgstr ":doc:`../finance/accounting/bank/reconciliation`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:419
 msgid ":guilabel:`Stock Accounting`"
-msgstr ":guilabel:`Stock Accounting`"
+msgstr ":guilabel:`Készletkönyvelés`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:420
 msgid "`eyssen_stock_accountant`"
@@ -5833,7 +5833,7 @@ msgstr ":doc:`../inventory_and_mrp/inventory/warehouses_storage/reporting/aging`
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:422
 msgid ":guilabel:`Hungarian Accounting`"
-msgstr ":guilabel:`Hungarian Accounting`"
+msgstr ":guilabel:`Magyar könyvelés`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:423
 msgid "`eyssen_l10n_hu_accountant`"
@@ -5848,7 +5848,7 @@ msgstr ":doc:`../finance/fiscal_localizations/hungary/vat_return`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:425
 msgid ":guilabel:`Hungarian Accounting` ‣ :guilabel:`ABEV 2024`"
-msgstr ":guilabel:`Hungarian Accounting` ‣ :guilabel:`ABEV 2024`"
+msgstr ":guilabel:`Magyar könyvelés` ‣ :guilabel:`ÁBEV 2024`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:426
 msgid "`eyssen_l10n_hu_abev_24`"
@@ -5856,7 +5856,7 @@ msgstr "`eyssen_l10n_hu_abev_24`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:428
 msgid ":guilabel:`Hungarian Accounting` ‣ :guilabel:`ABEV 2025`"
-msgstr ":guilabel:`Hungarian Accounting` ‣ :guilabel:`ABEV 2025`"
+msgstr ":guilabel:`Magyar könyvelés` ‣ :guilabel:`ÁBEV 2025`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:429
 msgid "`eyssen_l10n_hu_abev_25`"
@@ -5864,7 +5864,7 @@ msgstr "`eyssen_l10n_hu_abev_25`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:431
 msgid ":guilabel:`Hungarian Accounting` ‣ :guilabel:`ABEV 2026`"
-msgstr ":guilabel:`Hungarian Accounting` ‣ :guilabel:`ABEV 2026`"
+msgstr ":guilabel:`Magyar könyvelés` ‣ :guilabel:`ÁBEV 2026`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:432
 msgid "`eyssen_l10n_hu_abev_26`"
@@ -5872,7 +5872,7 @@ msgstr "`eyssen_l10n_hu_abev_26`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:434
 msgid ":guilabel:`Cash Register`"
-msgstr ":guilabel:`Cash Register`"
+msgstr ":guilabel:`Pénztár`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:435
 msgid "`eyssen_cashregister`"
@@ -5884,7 +5884,7 @@ msgstr ":doc:`../finance/accounting/bank/cash_register`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:437
 msgid ":guilabel:`Currency Rate Live`"
-msgstr ":guilabel:`Currency Rate Live`"
+msgstr ":guilabel:`Élő árfolyam`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:438
 msgid "`eyssen_currency_rate_live_community`"
@@ -5896,7 +5896,7 @@ msgstr ":doc:`../finance/accounting/get_started/multi_currency`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:440
 msgid ":guilabel:`Currency Rate Live` ‣ :guilabel:`MNB (Magyar Nemzeti Bank)`"
-msgstr ":guilabel:`Currency Rate Live` ‣ :guilabel:`MNB (Magyar Nemzeti Bank)`"
+msgstr ":guilabel:`Élő árfolyam` ‣ :guilabel:`MNB (Magyar Nemzeti Bank)`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:441
 msgid "`eyssen_currency_rate_live_mnb_community`"
@@ -5904,7 +5904,7 @@ msgstr "`eyssen_currency_rate_live_mnb_community`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:443
 msgid ":guilabel:`CIB Bank Statement Import`"
-msgstr ":guilabel:`CIB Bank Statement Import`"
+msgstr ":guilabel:`CIB bankszámlakivonat-import`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:444
 msgid "`eyssen_account_bank_statement_import_cib`"
@@ -5920,7 +5920,7 @@ msgstr ":doc:`../finance/accounting/bank/statement_import`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:446
 msgid ":guilabel:`CIB Bank Statement Import` ‣ :guilabel:`K&H Bank Statement Import`"
-msgstr ":guilabel:`CIB Bank Statement Import` ‣ :guilabel:`K&H bankkivonat importálás`"
+msgstr ":guilabel:`CIB bankszámlakivonat-import` ‣ :guilabel:`K&H bankkivonat importálás`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:447
 msgid "`eyssen_account_bank_statement_import_kh`"
@@ -5928,7 +5928,7 @@ msgstr "`eyssen_account_bank_statement_import_kh`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:449
 msgid ":guilabel:`CIB Bank Statement Import` ‣ :guilabel:`OTP Bank Statement Import`"
-msgstr ":guilabel:`CIB Bank Statement Import` ‣ :guilabel:`OTP bankkivonat importálás`"
+msgstr ":guilabel:`CIB bankszámlakivonat-import` ‣ :guilabel:`OTP bankkivonat importálás`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:450
 msgid "`eyssen_account_bank_statement_import_otp`"
@@ -5936,7 +5936,7 @@ msgstr "`eyssen_account_bank_statement_import_otp`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:452
 msgid ":guilabel:`CIB Bank Statement Import` ‣ :guilabel:`Raiffeisen Bank Statement Import`"
-msgstr ":guilabel:`CIB Bank Statement Import` ‣ :guilabel:`Raiffeisen bankkivonat importálás`"
+msgstr ":guilabel:`CIB bankszámlakivonat-import` ‣ :guilabel:`Raiffeisen bankkivonat importálás`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:453
 msgid "`eyssen_account_bank_statement_import_raiffeisen`"
@@ -5944,7 +5944,7 @@ msgstr "`eyssen_account_bank_statement_import_raiffeisen`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:455
 msgid ":guilabel:`CIB Bank Statement Import` ‣ :guilabel:`Wise Bank Statement Import`"
-msgstr ":guilabel:`CIB Bank Statement Import` ‣ :guilabel:`Wise bankkivonat importálás`"
+msgstr ":guilabel:`CIB bankszámlakivonat-import` ‣ :guilabel:`Wise bankkivonat importálás`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:456
 msgid "`eyssen_account_bank_statement_import_wise`"
@@ -5964,7 +5964,7 @@ msgstr ":doc:`../finance/accounting/reporting/intrastat`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:461
 msgid ":guilabel:`Cashbook`"
-msgstr ":guilabel:`Cashbook`"
+msgstr ":guilabel:`Pénztárkönyv`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:462
 msgid "`eyssen_l10n_hu_cashbook`"
@@ -5996,7 +5996,7 @@ msgstr "A Projekt alkalmazás bővítményei."
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:480
 msgid ":guilabel:`Project Template`"
-msgstr ":guilabel:`Project Template`"
+msgstr ":guilabel:`Projekt sablon`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:481
 msgid "`eyssen_project_template`"
@@ -6008,7 +6008,7 @@ msgstr ":doc:`../services/project/templates`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:483
 msgid ":guilabel:`Project Category`"
-msgstr ":guilabel:`Project Category`"
+msgstr ":guilabel:`Projektkategória`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:484
 msgid "`eyssen_project_category`"
@@ -6020,7 +6020,7 @@ msgstr ":doc:`../services/project/categories`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:486
 msgid ":guilabel:`Project SLA`"
-msgstr ":guilabel:`Project SLA`"
+msgstr ":guilabel:`Projekt SLA`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:487
 msgid "`eyssen_project_sla`"
@@ -6032,7 +6032,7 @@ msgstr ":doc:`../services/project/sla`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:489
 msgid ":guilabel:`Project Product`"
-msgstr ":guilabel:`Project Product`"
+msgstr ":guilabel:`Projekt termék`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:490
 msgid "`eyssen_project_product`"
@@ -6044,7 +6044,7 @@ msgstr ":doc:`../services/field_service/product_management`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:492
 msgid ":guilabel:`Project Worksheet`"
-msgstr ":guilabel:`Project Worksheet`"
+msgstr ":guilabel:`Projekt munkalap`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:493
 msgid "`eyssen_project_worksheet`"
@@ -6056,7 +6056,7 @@ msgstr ":doc:`../services/field_service/worksheets`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:495
 msgid ":guilabel:`Project Field Service`"
-msgstr ":guilabel:`Project Field Service`"
+msgstr ":guilabel:`Projekt kiszállásos szolgáltatás`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:496
 msgid "`eyssen_project_fsm`"
@@ -6068,7 +6068,7 @@ msgstr ":doc:`../services/field_service/configuration`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:498
 msgid ":guilabel:`Task Priority`"
-msgstr ":guilabel:`Task Priority`"
+msgstr ":guilabel:`Feladat prioritása`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:499
 msgid "`eyssen_project_task_priority`"
@@ -6080,7 +6080,7 @@ msgstr ":doc:`../services/project/tasks/task_stages_statuses`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:501
 msgid ":guilabel:`Invoice from Timesheet`"
-msgstr ":guilabel:`Invoice from Timesheet`"
+msgstr ":guilabel:`Számla munkaidő-nyilvántartásból`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:502
 msgid "`eyssen_invoice_from_timesheet`"
@@ -6100,7 +6100,7 @@ msgstr "A Gyártás alkalmazás bővítményei."
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:517
 msgid ":guilabel:`BoM on Product`"
-msgstr ":guilabel:`BoM on Product`"
+msgstr ":guilabel:`Darabjegyzék a terméken`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:518
 msgid "`eyssen_mrp_bom_on_product`"
@@ -6116,7 +6116,7 @@ msgstr "A Flotta alkalmazás bővítményei."
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:533
 msgid ":guilabel:`Fleet More Features`"
-msgstr ":guilabel:`Fleet More Features`"
+msgstr ":guilabel:`Flotta további funkciók`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:534
 msgid "`fleet_extra`"
@@ -6130,7 +6130,7 @@ msgstr ":doc:`../hr/fleet/extensions`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:536
 msgid ":guilabel:`Stock Management`"
-msgstr ":guilabel:`Stock Management`"
+msgstr ":guilabel:`Készletkezelés`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:537
 msgid "`fleet_stock`"
@@ -6138,7 +6138,7 @@ msgstr "`fleet_stock`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:539
 msgid ":guilabel:`Parts Management`"
-msgstr ":guilabel:`Parts Management`"
+msgstr ":guilabel:`Alkatrészkezelés`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:540
 msgid "`fleet_parts`"
@@ -6154,7 +6154,7 @@ msgstr "Az e-kereskedelem alkalmazás bővítményei."
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:555
 msgid ":guilabel:`Order Sign`"
-msgstr ":guilabel:`Order Sign`"
+msgstr ":guilabel:`Rendelés aláírása`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:556
 msgid "`website_sale_order_sign`"
@@ -6167,7 +6167,7 @@ msgstr ":doc:`../websites/ecommerce/checkout`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:558
 msgid ":guilabel:`Payment Management`"
-msgstr ":guilabel:`Payment Management`"
+msgstr ":guilabel:`Fizetéskezelés`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:559
 msgid "`eyssen_website_sale_payment`"
@@ -6179,7 +6179,7 @@ msgstr ":doc:`../websites/ecommerce/payments`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:561
 msgid ":guilabel:`Disable Auto Confirmation`"
-msgstr ":guilabel:`Disable Auto Confirmation`"
+msgstr ":guilabel:`Automatikus megerősítés letiltása`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:562
 msgid "`eyssen_website_sale_disable_auto_confirm`"
@@ -6191,7 +6191,7 @@ msgstr ":doc:`../websites/ecommerce/order_handling`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:564
 msgid ":guilabel:`Company Checkout`"
-msgstr ":guilabel:`Company Checkout`"
+msgstr ":guilabel:`Cég a pénztárnál`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:565
 msgid "`website_sale_company`"
@@ -6199,7 +6199,7 @@ msgstr "`website_sale_company`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:567
 msgid ":guilabel:`Argep Feed`"
-msgstr ":guilabel:`Argep Feed`"
+msgstr ":guilabel:`Árgép feed`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:568
 msgid "`website_sale_feed_argep`"
@@ -6212,7 +6212,7 @@ msgstr ":doc:`../websites/ecommerce/products`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:570
 msgid ":guilabel:`Arukereso Feed`"
-msgstr ":guilabel:`Arukereso Feed`"
+msgstr ":guilabel:`Árukereső feed`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:571
 msgid "`website_sale_feed_arukereso`"
@@ -6228,7 +6228,7 @@ msgstr "Az Értékesítési pont alkalmazás bővítményei."
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:586
 msgid ":guilabel:`Performance Optimization`"
-msgstr ":guilabel:`Performance Optimization`"
+msgstr ":guilabel:`Teljesítményoptimalizálás`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:587
 msgid "`eyssen_pos_performance`"
@@ -6236,7 +6236,7 @@ msgstr "`eyssen_pos_performance`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:589
 msgid ":guilabel:`Logo & Screen Saver`"
-msgstr ":guilabel:`Logo & Screen Saver`"
+msgstr ":guilabel:`Logó és képernyővédő`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:590
 msgid "`eyssen_pos_logo`"
@@ -6244,7 +6244,7 @@ msgstr "`eyssen_pos_logo`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:592
 msgid ":guilabel:`Product Restriction`"
-msgstr ":guilabel:`Product Restriction`"
+msgstr ":guilabel:`Termékkorlátozás`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:593
 msgid "`eyssen_pos_product_restriction`"
@@ -6252,7 +6252,7 @@ msgstr "`eyssen_pos_product_restriction`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:595
 msgid ":guilabel:`Grouping`"
-msgstr ":guilabel:`Grouping`"
+msgstr ":guilabel:`Csoportosítás`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:596
 msgid "`eyssen_pos_group`"
@@ -6276,7 +6276,7 @@ msgstr ":doc:`../sales/point_of_sale/receipts_invoices`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:601
 msgid ":guilabel:`PoS Hungarian`"
-msgstr ":guilabel:`PoS Hungarian`"
+msgstr ":guilabel:`Magyar értékesítési pont`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:602
 msgid "`eyssen_l10n_hu_pos`"
@@ -6292,7 +6292,7 @@ msgstr "Az eYssen időpontfoglaló alkalmazás és annak hídjai."
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:617
 msgid ":guilabel:`Appointment`"
-msgstr ":guilabel:`Appointment`"
+msgstr ":guilabel:`Időpont`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:618
 msgid "`appointment`"
@@ -6309,7 +6309,7 @@ msgstr ":doc:`../productivity/appointments`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:620
 msgid ":guilabel:`Appointment` ‣ :guilabel:`CRM`"
-msgstr ":guilabel:`Appointment` ‣ :guilabel:`CRM`"
+msgstr ":guilabel:`Időpont` ‣ :guilabel:`CRM`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:621
 msgid "`appointment_crm`"
@@ -6321,7 +6321,7 @@ msgstr ":doc:`../productivity/appointments/create-opps`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:623
 msgid ":guilabel:`Appointment` ‣ :guilabel:`eLearning`"
-msgstr ":guilabel:`Appointment` ‣ :guilabel:`eLearning`"
+msgstr ":guilabel:`Időpont` ‣ :guilabel:`eTanulás`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:624
 msgid "`appointment_elearning`"
@@ -6329,7 +6329,7 @@ msgstr "`appointment_elearning`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:626
 msgid ":guilabel:`Appointment` ‣ :guilabel:`HelpDesk`"
-msgstr ":guilabel:`Appointment` ‣ :guilabel:`HelpDesk`"
+msgstr ":guilabel:`Időpont` ‣ :guilabel:`Ügyfélszolgálat`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:627
 msgid "`appointment_helpdesk`"
@@ -6341,7 +6341,7 @@ msgstr "—"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:629
 msgid ":guilabel:`Appointment` ‣ :guilabel:`HR`"
-msgstr ":guilabel:`Appointment` ‣ :guilabel:`HR`"
+msgstr ":guilabel:`Időpont` ‣ :guilabel:`HR`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:630
 msgid "`appointment_hr`"
@@ -6349,7 +6349,7 @@ msgstr "`appointment_hr`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:632
 msgid ":guilabel:`Appointment` ‣ :guilabel:`Pass`"
-msgstr ":guilabel:`Appointment` ‣ :guilabel:`Pass`"
+msgstr ":guilabel:`Időpont` ‣ :guilabel:`Megfelelt`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:633
 msgid "`appointment_pass`"
@@ -6357,7 +6357,7 @@ msgstr "`appointment_pass`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:635
 msgid ":guilabel:`Appointment` ‣ :guilabel:`Payment`"
-msgstr ":guilabel:`Appointment` ‣ :guilabel:`Fizetés`"
+msgstr ":guilabel:`Időpont` ‣ :guilabel:`Fizetés`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:636
 msgid "`appointment_payment`"
@@ -6365,7 +6365,7 @@ msgstr "`appointment_payment`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:638
 msgid ":guilabel:`Appointment` ‣ :guilabel:`Reports`"
-msgstr ":guilabel:`Appointment` ‣ :guilabel:`Reports`"
+msgstr ":guilabel:`Időpont` ‣ :guilabel:`Bejelentések`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:639
 msgid "`appointment_reports`"
@@ -6373,7 +6373,7 @@ msgstr "`appointment_reports`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:641
 msgid ":guilabel:`Appointment` ‣ :guilabel:`Website`"
-msgstr ":guilabel:`Appointment` ‣ :guilabel:`Website`"
+msgstr ":guilabel:`Időpont` ‣ :guilabel:`Weboldal`"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:642
 msgid "`appointment_website`"
@@ -6389,7 +6389,7 @@ msgstr "A Vision Software-összekötőt, amelyet korábban a :guilabel:`Beszáll
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:652
 msgid "Some options that used to be on the :guilabel:`eYssen ERP` page are no longer displayed, because the feature they installed became part of the standard applications, or because the module is no longer part of eYssen ERP: :guilabel:`Partner Extension` (the customer and supplier flags and the company profile are now standard fields of the contacts), :guilabel:`Product Catalog` (the catalog list is part of *Sales*), :guilabel:`Attribute Management` with :guilabel:`Attribute Management - Website Sale`, :guilabel:`Product Multi Website` (the website selection of a product is standard in the *eCommerce*), :guilabel:`Vision Software API` and :guilabel:`Calculate Warehouse Stock`. The features of the first five options stay available without ticking anything; the last two are gone. The :guilabel:`Attribute Collection` option is now found next to :guilabel:`Variants` in the settings of *Sales*, *Purchase*, *Inventory* and *eCommerce*."
-msgstr "Néhány opció, amely korábban az :guilabel:`eYssen ERP` oldalon szerepelt, már nem jelenik meg, mert az általuk telepített funkció a szabványos alkalmazások részévé vált, vagy mert a modul már nem része az eYssen ERP-nek: :guilabel:`Partner Extension` (a vevő és szállító jelölők, valamint a cégprofil ma már a kapcsolatok szabványos mezői), :guilabel:`Termék katalógus` (a katalóguslista az *Értékesítés* része), :guilabel:`Attribute Management` az :guilabel:`Attribute Management - Website Sale` opcióval, :guilabel:`Product Multi Website` (a termék weboldal-kiválasztása az *e-kereskedelemben* alapfunkció), :guilabel:`Vision Software API` és :guilabel:`Calculate Warehouse Stock`. Az első öt opció funkciói bejelölés nélkül is elérhetők; az utolsó kettő megszűnt. Az :guilabel:`Attribute Collection` opció ma az *Értékesítés*, *Beszerzés*, *Készlet* és *e-kereskedelem* beállításaiban a :guilabel:`Variants` mellett található."
+msgstr "Néhány opció, amely korábban az :guilabel:`eYssen ERP` oldalon szerepelt, már nem jelenik meg, mert az általuk telepített funkció a szabványos alkalmazások részévé vált, vagy mert a modul már nem része az eYssen ERP-nek: :guilabel:`Partner Extension` (a vevő és szállító jelölők, valamint a cégprofil ma már a kapcsolatok szabványos mezői), :guilabel:`Termék katalógus` (a katalóguslista az *Értékesítés* része), :guilabel:`Attribute Management` az :guilabel:`Attribute Management - Website Sale` opcióval, :guilabel:`Product Multi Website` (a termék weboldal-kiválasztása az *e-kereskedelemben* alapfunkció), :guilabel:`Vision Software API` és :guilabel:`Calculate Warehouse Stock`. Az első öt opció funkciói bejelölés nélkül is elérhetők; az utolsó kettő megszűnt. Az :guilabel:`Attribútumgyűjtemény` opció ma az *Értékesítés*, *Beszerzés*, *Készlet* és *e-kereskedelem* beállításaiban a :guilabel:`Változatok` mellett található."
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:667
 msgid "eYssen Cloud token login"
@@ -6397,7 +6397,7 @@ msgstr "eYssen Cloud tokenes bejelentkezés"
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:669
 msgid "The :guilabel:`eYssen Cloud Token Login` option of the :guilabel:`General Modules` section installs the `eyssen_cloud_token_login` module. It lets the operator of the hosting platform open a session in the database **as any user, without knowing the user's password**, for testing, development, and support purposes."
-msgstr "A :guilabel:`General Modules` szakasz :guilabel:`eYssen Cloud Token Login` beállítása az `eyssen_cloud_token_login` modult telepíti. Ez lehetővé teszi, hogy a tárhelyplatform üzemeltetője tesztelési, fejlesztési és támogatási célból **bármely felhasználó nevében, a felhasználó jelszavának ismerete nélkül** munkamenetet nyisson az adatbázisban."
+msgstr "Az :guilabel:`Általános modulok` szakasz :guilabel:`eYssen Cloud token bejelentkezés` beállítása az `eyssen_cloud_token_login` modult telepíti. Ez lehetővé teszi, hogy a tárhelyplatform üzemeltetője tesztelési, fejlesztési és támogatási célból **bármely felhasználó nevében, a felhasználó jelszavának ismerete nélkül** munkamenetet nyisson az adatbázisban."
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:674
 msgid "The module requires the *Website* application, and has no menu and no setting in the database. The hosting platform registers a one-time token for the chosen user, and immediately opens the dedicated login address of the database with that token. A token can only be used once, and only during the 10 seconds following its creation."
@@ -6738,7 +6738,7 @@ msgstr ":ref:`Telepítse <general/install>` a :guilabel:`Cloud Storage Azure` mo
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:291
 msgid "Select :guilabel:`Azure Cloud Storage` as the :guilabel:`Cloud Storage Provider for new attachments`."
-msgstr "Válassza az :guilabel:`Azure Cloud Storage` lehetőséget a :guilabel:`Cloud Storage Provider for new attachments` mezőben."
+msgstr "Válassza az :guilabel:`Azure felhőtárhely` lehetőséget a :guilabel:`Felhőtárhely-szolgáltató az új mellékletekhez` mezőben."
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:293
 msgid "Enter:"
@@ -6746,27 +6746,27 @@ msgstr "Adja meg:"
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:295
 msgid "the :ref:`storage account name <cloud-storage/microsoft/storage>` in the :guilabel:`Azure Account Name` field;"
-msgstr "a :ref:`tárfiók nevét <cloud-storage/microsoft/storage>` az :guilabel:`Azure Account Name` mezőben;"
+msgstr "a :ref:`tárfiók nevét <cloud-storage/microsoft/storage>` az :guilabel:`Azure-fiók neve` mezőben;"
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:297
 msgid "the :ref:`container name <cloud-storage/microsoft/container>` in the :guilabel:`Azure Container Name` field;"
-msgstr "a :ref:`tároló nevét <cloud-storage/microsoft/container>` az :guilabel:`Azure Container Name` mezőben;"
+msgstr "a :ref:`tároló nevét <cloud-storage/microsoft/container>` az :guilabel:`Azure-tároló neve` mezőben;"
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:299
 msgid "the :ref:`directory (tenant) ID <cloud-storage/microsoft/app>` in the :guilabel:`Azure Tenant ID` field;"
-msgstr "a :ref:`könyvtár (bérlő) azonosítóját <cloud-storage/microsoft/app>` az :guilabel:`Azure Tenant ID` mezőben;"
+msgstr "a :ref:`könyvtár (bérlő) azonosítóját <cloud-storage/microsoft/app>` az :guilabel:`Azure bérlőazonosító` mezőben;"
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:301
 msgid "the :ref:`application (client) ID <cloud-storage/microsoft/app>` in the :guilabel:`Azure Client ID` field; and"
-msgstr "az :ref:`alkalmazás (ügyfél) azonosítóját <cloud-storage/microsoft/app>` az :guilabel:`Azure Client ID` mezőben; és"
+msgstr "az :ref:`alkalmazás (ügyfél) azonosítóját <cloud-storage/microsoft/app>` az :guilabel:`Azure ügyfél azonosító` mezőben; és"
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:303
 msgid "the :ref:`client secret's value <cloud-storage/microsoft/app>` in the :guilabel:`Azure Client Secret` field."
-msgstr "az :ref:`ügyféltitkos értékét <cloud-storage/microsoft/app>` az :guilabel:`Azure Client Secret` mezőben."
+msgstr "az :ref:`ügyféltitkos értékét <cloud-storage/microsoft/app>` az :guilabel:`Azure ügyféltitok` mezőben."
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:306
 msgid "Set a :guilabel:`Minimum File Size (bytes)` for attachments to be stored on Microsoft Azure."
-msgstr "Állítson be egy :guilabel:`Minimum File Size (bytes)` értéket, amely felett a mellékleteket a Microsoft Azure tárolja."
+msgstr "Állítson be egy :guilabel:`Minimális fájlméret (bájt)` értéket, amely felett a mellékleteket a Microsoft Azure tárolja."
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:311
 msgid "Attachment object storage (server-wide)"
@@ -7151,7 +7151,7 @@ msgstr "Az Odoo adatbázis konfigurálása"
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:66
 msgid "The :guilabel:`Mail Plugin` feature must be enabled in the Odoo database in order to use the Gmail Plugin. To enable the feature, go to :menuselection:`Settings --> General Settings`. Under the :guilabel:`Integrations` section, activate :guilabel:`Mail Plugin`, and then click :guilabel:`Save`."
-msgstr "Az :guilabel:`Mail Plugin` funkciót engedélyezni kell az Odoo adatbázisban a Gmail Plugin használatához. A funkció engedélyezéséhez lépjen a :menuselection:`Beállítások --> Általános beállítások` menüpontra. Az :guilabel:`Integrációk` szakasz alatt aktiválja a :guilabel:`Mail Plugin` funkciót, majd kattintson a :guilabel:`Mentés` gombra."
+msgstr "A :guilabel:`Levelezési bővítmény` funkciót engedélyezni kell az Odoo adatbázisban a Gmail Plugin használatához. A funkció engedélyezéséhez lépjen a :menuselection:`Beállítások --> Általános beállítások` menüpontra. Az :guilabel:`Integrációk` szakasz alatt aktiválja a :guilabel:`Levelezési bővítmény` funkciót, majd kattintson a :guilabel:`Mentés` gombra."
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:78
 msgid "Configure the Gmail inbox"
@@ -7195,7 +7195,7 @@ msgstr "Mail Plugin engedélyezése"
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:19
 msgid "First, enable the *Mail Plugin* feature in the database. Go to :menuselection:`Settings --> General Settings --> Integrations`, enable :guilabel:`Mail Plugin`, and :guilabel:`Save` the configuration."
-msgstr "Először engedélyezze a *Mail Plugin* funkciót az adatbázisban. Lépjen a :menuselection:`Beállítások --> Általános beállítások --> Integrációk` menüpontra, engedélyezze a :guilabel:`Mail Plugin` opciót, majd :guilabel:`Mentse` a konfigurációt."
+msgstr "Először engedélyezze a *Mail Plugin* funkciót az adatbázisban. Lépjen a :menuselection:`Beállítások --> Általános beállítások --> Integrációk` menüpontra, engedélyezze a :guilabel:`Levelezési bővítmény` opciót, majd :guilabel:`Mentse` a konfigurációt."
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:25
 msgid "Install the Outlook Plugin"
@@ -7611,7 +7611,7 @@ msgstr "Lépjen a :menuselection:`PrintNode --> Konfiguráció --> Nyomtatószab
 
 #: ../../content/applications/general/printnode.rst:101
 msgid "Invoices always go to the printer of the accounting office, whoever prints them: a rule with the report :guilabel:`Invoices` and no user. A warehouse manager prints their delivery slips on a dedicated printer: a rule with their name and the report :guilabel:`Delivery Slip`."
-msgstr "A számlák mindig a könyvelés nyomtatójára kerülnek, bárki nyomtatja őket: ehhez egy szabály kell a :guilabel:`Számlák` jelentéssel és felhasználó nélkül. Egy raktárvezető a szállítólevelét saját nyomtatón nyomtatja: ehhez egy szabály kell a nevével és a :guilabel:`Delivery Slip` jelentéssel."
+msgstr "A számlák mindig a könyvelés nyomtatójára kerülnek, bárki nyomtatja őket: ehhez egy szabály kell a :guilabel:`Számlák` jelentéssel és felhasználó nélkül. Egy raktárvezető a szállítólevelét saját nyomtatón nyomtatja: ehhez egy szabály kell a nevével és a :guilabel:`Szállítólevél` jelentéssel."
 
 #: ../../content/applications/general/printnode.rst:108
 msgid "Workstations"
@@ -8396,7 +8396,7 @@ msgstr "Emellett minden felhasználó :ref:`bejelentkezéseiről naplót <access
 
 #: ../../content/applications/general/users/access_management.rst:18
 msgid "To install the module, go to :menuselection:`Settings --> eYssen ERP`, and, in the :guilabel:`General Modules` section, enable :guilabel:`Access Management`. See :doc:`../eyssen_erp_settings`."
-msgstr "A modul telepítéséhez lépjen a :menuselection:`Beállítások --> eYssen ERP` menüpontra, és a :guilabel:`General Modules` szakaszban kapcsolja be az :guilabel:`Access Management` beállítást. Lásd: :doc:`../eyssen_erp_settings`."
+msgstr "A modul telepítéséhez lépjen a :menuselection:`Beállítások --> eYssen ERP` menüpontra, és az :guilabel:`Általános modulok` szakaszban kapcsolja be a :guilabel:`Hozzáférés-kezelés` beállítást. Lásd: :doc:`../eyssen_erp_settings`."
 
 #: ../../content/applications/general/users/access_management.rst:21
 msgid "All the features described on this page are only available to users whose :guilabel:`Administration` access right is set to :guilabel:`Access Rights` or :guilabel:`Settings`."
@@ -8408,11 +8408,11 @@ msgstr "A szabályok két helyről kezelhetők:"
 
 #: ../../content/applications/general/users/access_management.rst:27
 msgid "on the user: go to :menuselection:`Settings --> Users & Companies --> Users`, open a user, and click the :guilabel:`Access Management` tab, which contains the :guilabel:`IP Subnets`, :guilabel:`Restricted Menus`, and :guilabel:`Model Domain Rules` sub-tabs;"
-msgstr "a felhasználón: lépjen a :menuselection:`Beállítások --> Felhasználók és vállalatok --> Felhasználók` menüpontra, nyisson meg egy felhasználót, és kattintson az :guilabel:`Access Management` fülre, amely az :guilabel:`IP Subnets`, a :guilabel:`Restricted Menus` és a :guilabel:`Model Domain Rules` alfüleket tartalmazza;"
+msgstr "a felhasználón: lépjen a :menuselection:`Beállítások --> Felhasználók és vállalatok --> Felhasználók` menüpontra, nyisson meg egy felhasználót, és kattintson a :guilabel:`Hozzáférés-kezelés` fülre, amely az :guilabel:`IP alhálózatok`, a :guilabel:`Korlátozott menük` és a :guilabel:`Modell domain szabályok` alfüleket tartalmazza;"
 
 #: ../../content/applications/general/users/access_management.rst:30
 msgid "for all users at once: from the :menuselection:`Settings --> Access Management` menu."
-msgstr "az összes felhasználóra egyszerre: a :menuselection:`Beállítások --> Access Management` menüből."
+msgstr "az összes felhasználóra egyszerre: a :menuselection:`Beállítások --> Hozzáférés-kezelés` menüből."
 
 #: ../../content/applications/general/users/access_management.rst:43
 msgid "IP subnets"
@@ -8424,35 +8424,35 @@ msgstr "Az IP-alhálózati szabály korlátozza azokat a hálózati címeket, am
 
 #: ../../content/applications/general/users/access_management.rst:48
 msgid "To create a rule, go to :menuselection:`Settings --> Access Management --> IP Subnets`, click :guilabel:`New`, and fill in the following fields:"
-msgstr "Szabály létrehozásához lépjen a :menuselection:`Beállítások --> Access Management --> IP Subnets` menüpontra, kattintson az :guilabel:`Új` gombra, és töltse ki a következő mezőket:"
+msgstr "Szabály létrehozásához lépjen a :menuselection:`Beállítások --> Hozzáférés-kezelés --> IP alhálózatok` menüpontra, kattintson az :guilabel:`Új` gombra, és töltse ki a következő mezőket:"
 
 #: ../../content/applications/general/users/access_management.rst:51
 msgid ":guilabel:`Rule`: :guilabel:`Allow` or :guilabel:`Deny`;"
-msgstr ":guilabel:`Rule`: :guilabel:`Allow` (engedélyezés) vagy :guilabel:`Deny` (tiltás);"
+msgstr ":guilabel:`Szabály`: :guilabel:`Engedélyezés` (engedélyezés) vagy :guilabel:`Tiltás` (tiltás);"
 
 #: ../../content/applications/general/users/access_management.rst:52
 msgid ":guilabel:`Type`: :guilabel:`IPv4` or :guilabel:`IPv6`;"
-msgstr ":guilabel:`Type`: :guilabel:`IPv4` vagy :guilabel:`IPv6`;"
+msgstr ":guilabel:`Típus`: :guilabel:`IPv4` vagy :guilabel:`IPv6`;"
 
 #: ../../content/applications/general/users/access_management.rst:53
 msgid ":guilabel:`IP Subnet`: the subnet in CIDR notation, e.g., `192.0.2.0/24`. To target a single address, enter the address alone (`192.0.2.78`) or with a `/32` suffix. An invalid subnet is refused when the rule is saved;"
-msgstr ":guilabel:`IP Subnet`: az alhálózat CIDR-jelöléssel, pl. `192.0.2.0/24`. Egyetlen cím megadásához írja be magát a címet (`192.0.2.78`) vagy a címet `/32` utótaggal. Az érvénytelen alhálózatot a rendszer a szabály mentésekor elutasítja;"
+msgstr ":guilabel:`IP alhálózat`: az alhálózat CIDR-jelöléssel, pl. `192.0.2.0/24`. Egyetlen cím megadásához írja be magát a címet (`192.0.2.78`) vagy a címet `/32` utótaggal. Az érvénytelen alhálózatot a rendszer a szabály mentésekor elutasítja;"
 
 #: ../../content/applications/general/users/access_management.rst:56
 msgid ":guilabel:`Users`: the users the rule applies to;"
-msgstr ":guilabel:`Users`: azok a felhasználók, akikre a szabály vonatkozik;"
+msgstr ":guilabel:`Felhasználók`: azok a felhasználók, akikre a szabály vonatkozik;"
 
 #: ../../content/applications/general/users/access_management.rst:57
 msgid ":guilabel:`Company`: optionally, the company the rule belongs to;"
-msgstr ":guilabel:`Company`: opcionálisan az a vállalat, amelyhez a szabály tartozik;"
+msgstr ":guilabel:`Vállalat`: opcionálisan az a vállalat, amelyhez a szabály tartozik;"
 
 #: ../../content/applications/general/users/access_management.rst:58
 msgid ":guilabel:`Description`: a free text, e.g., the name of the office."
-msgstr ":guilabel:`Description`: szabad szöveg, pl. az iroda neve."
+msgstr ":guilabel:`Leírás`: szabad szöveg, pl. az iroda neve."
 
 #: ../../content/applications/general/users/access_management.rst:60
 msgid "The same rule can be assigned to several users. In the lists, :guilabel:`Allow` rules are displayed in green and :guilabel:`Deny` rules in red."
-msgstr "Ugyanaz a szabály több felhasználóhoz is hozzárendelhető. A listákban az :guilabel:`Allow` szabályok zölddel, a :guilabel:`Deny` szabályok pirossal jelennek meg."
+msgstr "Ugyanaz a szabály több felhasználóhoz is hozzárendelhető. A listákban az :guilabel:`Engedélyezés` szabályok zölddel, a :guilabel:`Tiltás` szabályok pirossal jelennek meg."
 
 #: ../../content/applications/general/users/access_management.rst:63
 msgid "When a user logs in, the rules assigned to them are evaluated as follows:"
@@ -8464,15 +8464,15 @@ msgstr "Ha a felhasználónak nincs szabálya, bárhonnan bejelentkezhet."
 
 #: ../../content/applications/general/users/access_management.rst:66
 msgid "If the user has at least one :guilabel:`Allow` rule, they can only log in from an address that belongs to one of the allowed subnets."
-msgstr "Ha a felhasználónak legalább egy :guilabel:`Allow` szabálya van, csak olyan címről jelentkezhet be, amely az engedélyezett alhálózatok valamelyikébe tartozik."
+msgstr "Ha a felhasználónak legalább egy :guilabel:`Engedélyezés` szabálya van, csak olyan címről jelentkezhet be, amely az engedélyezett alhálózatok valamelyikébe tartozik."
 
 #: ../../content/applications/general/users/access_management.rst:68
 msgid "If the user only has :guilabel:`Deny` rules, they can log in from anywhere, except from the denied subnets."
-msgstr "Ha a felhasználónak csak :guilabel:`Deny` szabályai vannak, a tiltott alhálózatok kivételével bárhonnan bejelentkezhet."
+msgstr "Ha a felhasználónak csak :guilabel:`Tiltás` szabályai vannak, a tiltott alhálózatok kivételével bárhonnan bejelentkezhet."
 
 #: ../../content/applications/general/users/access_management.rst:70
 msgid "A :guilabel:`Deny` rule always wins: use it to exclude a smaller subnet, or a single address, from an allowed subnet."
-msgstr "A :guilabel:`Deny` szabály mindig erősebb: használja egy kisebb alhálózat vagy egyetlen cím kizárására egy engedélyezett alhálózatból."
+msgstr "A :guilabel:`Tiltás` szabály mindig erősebb: használja egy kisebb alhálózat vagy egyetlen cím kizárására egy engedélyezett alhálózatból."
 
 #: ../../content/applications/general/users/access_management.rst:73
 msgid "A user who tries to log in from a forbidden address gets the message *Access from this IP address is not allowed*, and the attempt is recorded in the :ref:`login log <access-management/logins>`."
@@ -8496,7 +8496,7 @@ msgstr "A menüpontok felhasználónként elrejthetők, külön felhasználói c
 
 #: ../../content/applications/general/users/access_management.rst:90
 msgid "Open the :guilabel:`Restricted Menus` sub-tab of the user's :guilabel:`Access Management` tab and choose how the list works with the :guilabel:`Hide all menu items` toggle:"
-msgstr "Nyissa meg a felhasználó :guilabel:`Access Management` fülének :guilabel:`Restricted Menus` alfülét, és a :guilabel:`Hide all menu items` kapcsolóval válassza ki, hogyan működjön a lista:"
+msgstr "Nyissa meg a felhasználó :guilabel:`Hozzáférés-kezelés` fülének :guilabel:`Korlátozott menük` alfülét, és a :guilabel:`Minden menüpont elrejtése` kapcsolóval válassza ki, hogyan működjön a lista:"
 
 #: ../../content/applications/general/users/access_management.rst:93
 msgid "**disabled** (default): all the menu items the user has access to are displayed, *except* the ones added to the list;"
@@ -8512,11 +8512,11 @@ msgstr "Ezután kattintson az :guilabel:`Új sor` lehetőségre, és válassza k
 
 #: ../../content/applications/general/users/access_management.rst:102
 msgid "When :guilabel:`Hide all menu items` is enabled, remember to add the parent menus as well: a sub-menu whose application is hidden cannot be reached."
-msgstr "Ha a :guilabel:`Hide all menu items` be van kapcsolva, ne felejtse el a szülőmenüket is hozzáadni: az az almenü, amelynek az alkalmazása rejtve van, nem érhető el."
+msgstr "Ha a :guilabel:`Minden menüpont elrejtése` be van kapcsolva, ne felejtse el a szülőmenüket is hozzáadni: az az almenü, amelynek az alkalmazása rejtve van, nem érhető el."
 
 #: ../../content/applications/general/users/access_management.rst:105
 msgid "The reverse view is available on the menu items: in :ref:`developer mode <developer-mode>`, go to :menuselection:`Settings --> Technical --> User Interface --> Menu Items`, open a menu item, and click the :guilabel:`Restricted Users` tab. A user displayed in red sees everything but this menu item; a user displayed in green sees nothing but the menu items explicitly allowed, including this one."
-msgstr "A fordított nézet a menüpontokon érhető el: :ref:`fejlesztői módban <developer-mode>` lépjen a :menuselection:`Beállítások --> Technikai --> Felhasználói felület --> Menüelemek` menüpontra, nyisson meg egy menüelemet, és kattintson a :guilabel:`Restricted Users` fülre. A pirossal megjelenített felhasználó mindent lát, kivéve ezt a menüpontot; a zölddel megjelenített felhasználó csak a kifejezetten engedélyezett menüpontokat látja, köztük ezt is."
+msgstr "A fordított nézet a menüpontokon érhető el: :ref:`fejlesztői módban <developer-mode>` lépjen a :menuselection:`Beállítások --> Technikai --> Felhasználói felület --> Menüelemek` menüpontra, nyisson meg egy menüelemet, és kattintson a :guilabel:`Korlátozott felhasználók` fülre. A pirossal megjelenített felhasználó mindent lát, kivéve ezt a menüpontot; a zölddel megjelenített felhasználó csak a kifejezetten engedélyezett menüpontokat látja, köztük ezt is."
 
 #: ../../content/applications/general/users/access_management.rst:112
 msgid "Menu restrictions are ignored for users whose :guilabel:`Administration` access right is :guilabel:`Access Rights` or :guilabel:`Settings`."
@@ -8540,7 +8540,7 @@ msgstr "A modell-domainszabály rekordok egy körét egy vagy több felhasznál�
 
 #: ../../content/applications/general/users/access_management.rst:135
 msgid "To create a rule, activate the :ref:`developer mode <developer-mode>` (the filter editor is only displayed in developer mode), go to :menuselection:`Settings --> Access Management --> Model Domain Rules`, click :guilabel:`New`, and fill in:"
-msgstr "Szabály létrehozásához aktiválja a :ref:`fejlesztői módot <developer-mode>` (a szűrőszerkesztő csak fejlesztői módban jelenik meg), lépjen a :menuselection:`Beállítások --> Access Management --> Model Domain Rules` menüpontra, kattintson az :guilabel:`Új` gombra, és töltse ki a következőket:"
+msgstr "Szabály létrehozásához aktiválja a :ref:`fejlesztői módot <developer-mode>` (a szűrőszerkesztő csak fejlesztői módban jelenik meg), lépjen a :menuselection:`Beállítások --> Hozzáférés-kezelés --> Modell domain szabályok` menüpontra, kattintson az :guilabel:`Új` gombra, és töltse ki a következőket:"
 
 #: ../../content/applications/general/users/access_management.rst:139
 msgid "the name of the rule;"
@@ -8548,19 +8548,19 @@ msgstr "a szabály neve;"
 
 #: ../../content/applications/general/users/access_management.rst:140
 msgid ":guilabel:`Users`: the users for whom the records are reserved;"
-msgstr ":guilabel:`Users`: azok a felhasználók, akik számára a rekordok fenn vannak tartva;"
+msgstr ":guilabel:`Felhasználók`: azok a felhasználók, akik számára a rekordok fenn vannak tartva;"
 
 #: ../../content/applications/general/users/access_management.rst:141
 msgid ":guilabel:`Company`: optionally, the company in which the rule applies. A rule without a company applies in every company;"
-msgstr ":guilabel:`Company`: opcionálisan az a vállalat, amelyben a szabály érvényes. A vállalat nélküli szabály minden vállalatban érvényes;"
+msgstr ":guilabel:`Vállalat`: opcionálisan az a vállalat, amelyben a szabály érvényes. A vállalat nélküli szabály minden vállalatban érvényes;"
 
 #: ../../content/applications/general/users/access_management.rst:143
 msgid ":guilabel:`Lines`: click :guilabel:`Add a line`, select a :guilabel:`Model` (e.g., *Sales Order*), and define the :guilabel:`Filter Domain` with the domain editor. A rule can contain lines for several models."
-msgstr ":guilabel:`Lines`: kattintson az :guilabel:`Új sor` lehetőségre, válasszon egy modellt a :guilabel:`Model` mezőben (pl. *Értékesítési rendelés*), és a domainszerkesztővel adja meg a :guilabel:`Filter Domain` szűrőt. Egy szabály több modellre is tartalmazhat sorokat."
+msgstr ":guilabel:`Sorok`: kattintson az :guilabel:`Új sor` lehetőségre, válasszon egy modellt a :guilabel:`Modell` mezőben (pl. *Értékesítési rendelés*), és a domainszerkesztővel adja meg a :guilabel:`Tartomány szűrés` szűrőt. Egy szabály több modellre is tartalmazhat sorokat."
 
 #: ../../content/applications/general/users/access_management.rst:147
 msgid "Finally, the rule can also be assigned from the :guilabel:`Model Domain Rules` sub-tab of a user's :guilabel:`Access Management` tab."
-msgstr "Végül a szabály a felhasználó :guilabel:`Access Management` fülének :guilabel:`Model Domain Rules` alfüléről is hozzárendelhető."
+msgstr "Végül a szabály a felhasználó :guilabel:`Hozzáférés-kezelés` fülének :guilabel:`Modell domain szabályok` alfüléről is hozzárendelhető."
 
 #: ../../content/applications/general/users/access_management.rst:150
 msgid "For each model, the records displayed to a user are determined as follows:"
@@ -8604,11 +8604,11 @@ msgstr "Az *Access Management - Account* modullal (`eyssen_access_management_acc
 
 #: ../../content/applications/general/users/access_management.rst:191
 msgid "Go to :menuselection:`Accounting --> Configuration --> Journals`, open a journal, click the :guilabel:`Advanced Settings` tab, and select the users in the :guilabel:`Limited Users` field of the :guilabel:`Access Rules` section. The field is not available on journals of the :guilabel:`Miscellaneous` type."
-msgstr "Lépjen a :menuselection:`Könyvelés --> Konfiguráció --> Naplók` menüpontra, nyisson meg egy naplót, kattintson a :guilabel:`Haladó beállítások` fülre, és az :guilabel:`Access Rules` szakasz :guilabel:`Limited Users` mezőjében válassza ki a felhasználókat. A mező az :guilabel:`Egyéb` típusú naplókon nem érhető el."
+msgstr "Lépjen a :menuselection:`Könyvelés --> Konfiguráció --> Naplók` menüpontra, nyisson meg egy naplót, kattintson a :guilabel:`Haladó beállítások` fülre, és a :guilabel:`Hozzáférési szabályok` szakasz :guilabel:`Korlátozott felhasználók` mezőjében válassza ki a felhasználókat. A mező az :guilabel:`Egyéb` típusú naplókon nem érhető el."
 
 #: ../../content/applications/general/users/access_management.rst:196
 msgid "Each time a journal is saved, the rules of the :guilabel:`Automatic` type are rebuilt: one rule named *Access Management Rule for Journals* is created per group of users, with lines on the journals, the journal entries (and therefore the invoices and bills), and the journal items. As a result, the limited journals and their entries are only listed for the selected users. Automatic rules are read-only."
-msgstr "Egy napló minden mentésekor újraépülnek az :guilabel:`Automatic` típusú szabályok: felhasználócsoportonként létrejön egy *Access Management Rule for Journals* nevű szabály, amelynek sorai a naplókra, a könyvelési tételekre (és így a vevői és szállítói számlákra), valamint a könyvelési tételsorokra vonatkoznak. Ennek eredményeként a korlátozott naplók és tételeik csak a kiválasztott felhasználók listáiban jelennek meg. Az automatikus szabályok csak olvashatók."
+msgstr "Egy napló minden mentésekor újraépülnek az :guilabel:`Automatikus` típusú szabályok: felhasználócsoportonként létrejön egy *Access Management Rule for Journals* nevű szabály, amelynek sorai a naplókra, a könyvelési tételekre (és így a vevői és szállítói számlákra), valamint a könyvelési tételsorokra vonatkoznak. Ennek eredményeként a korlátozott naplók és tételeik csak a kiválasztott felhasználók listáiban jelennek meg. Az automatikus szabályok csak olvashatók."
 
 #: ../../content/applications/general/users/access_management.rst:202
 msgid "In addition, the :menuselection:`Accounting --> Reporting --> Management --> Invoice Analysis` report only includes the invoices of the journals that are either not limited, or limited to the current user."
@@ -8616,7 +8616,7 @@ msgstr "Ezen felül a :menuselection:`Könyvelés --> Kimutatás --> Kezelés --
 
 #: ../../content/applications/general/users/access_management.rst:206
 msgid "To install the module, enable :guilabel:`Account` under :guilabel:`Access Management` in :menuselection:`Settings --> eYssen ERP`. In the same place, the :guilabel:`PoS` option installs the restriction of points of sale by user; see the :ref:`point of sale configuration <pos/configuration/access-rules>`."
-msgstr "A modul telepítéséhez a :menuselection:`Beállítások --> eYssen ERP` menüpontban, az :guilabel:`Access Management` alatt kapcsolja be az :guilabel:`Account` beállítást. Ugyanitt a :guilabel:`PoS` beállítás az értékesítési pontok felhasználónkénti korlátozását telepíti; lásd az :ref:`értékesítési pont konfigurációját <pos/configuration/access-rules>`."
+msgstr "A modul telepítéséhez a :menuselection:`Beállítások --> eYssen ERP` menüpontban, a :guilabel:`Hozzáférés-kezelés` alatt kapcsolja be a :guilabel:`Főkönyvi számla` beállítást. Ugyanitt az :guilabel:`Értékesítési pont` beállítás az értékesítési pontok felhasználónkénti korlátozását telepíti; lásd az :ref:`értékesítési pont konfigurációját <pos/configuration/access-rules>`."
 
 #: ../../content/applications/general/users/access_management.rst:222
 msgid "User logins"
@@ -8624,15 +8624,15 @@ msgstr "Felhasználói bejelentkezések"
 
 #: ../../content/applications/general/users/access_management.rst:224
 msgid "Every login attempt made on the login page with an existing user name is recorded with the :guilabel:`User`, the :guilabel:`IP Address`, the browser (:guilabel:`User Agent`), and, for a failed attempt, the :guilabel:`Reason`: *Wrong login/password* or *Access from this IP address is not allowed*. Successful logins are displayed in green and failed attempts in red."
-msgstr "A bejelentkezési oldalon létező felhasználónévvel tett minden bejelentkezési kísérlet rögzítésre kerül a felhasználóval (:guilabel:`User`), az IP-címmel (:guilabel:`IP Address`), a böngészővel (:guilabel:`User Agent`), sikertelen kísérlet esetén pedig az okkal (:guilabel:`Reason`) együtt: *Wrong login/password* vagy *Access from this IP address is not allowed*. A sikeres bejelentkezések zölddel, a sikertelen kísérletek pirossal jelennek meg."
+msgstr "A bejelentkezési oldalon létező felhasználónévvel tett minden bejelentkezési kísérlet rögzítésre kerül a felhasználóval (:guilabel:`Felhasználó`), az IP-címmel (:guilabel:`IP cím`), a böngészővel (:guilabel:`Felhasználói ügynök`), sikertelen kísérlet esetén pedig az okkal (:guilabel:`Ok`) együtt: *Wrong login/password* vagy *Access from this IP address is not allowed*. A sikeres bejelentkezések zölddel, a sikertelen kísérletek pirossal jelennek meg."
 
 #: ../../content/applications/general/users/access_management.rst:229
 msgid "To see the logins of one user, open the user and click the :guilabel:`Logins` smart button."
-msgstr "Egy felhasználó bejelentkezéseinek megtekintéséhez nyissa meg a felhasználót, és kattintson a :guilabel:`Logins` intelligens gombra."
+msgstr "Egy felhasználó bejelentkezéseinek megtekintéséhez nyissa meg a felhasználót, és kattintson a :guilabel:`Bejelentkezések` intelligens gombra."
 
 #: ../../content/applications/general/users/access_management.rst:230
 msgid "To see all logins, go to :menuselection:`Settings --> Access Management --> User Logins`. Use the :guilabel:`Success` and :guilabel:`Unsuccess` filters, the :guilabel:`Date` filter, and group the list by :guilabel:`User`, :guilabel:`IP Address`, :guilabel:`Reason`, or :guilabel:`Date`, e.g., to spot repeated failed attempts from one address."
-msgstr "Az összes bejelentkezés megtekintéséhez lépjen a :menuselection:`Beállítások --> Access Management --> User Logins` menüpontra. Használja a :guilabel:`Success` és az :guilabel:`Unsuccess` szűrőt, a :guilabel:`Date` szűrőt, és csoportosítsa a listát a :guilabel:`User`, az :guilabel:`IP Address`, a :guilabel:`Reason` vagy a :guilabel:`Date` szerint, például az egy címről érkező ismételt sikertelen kísérletek kiszűréséhez."
+msgstr "Az összes bejelentkezés megtekintéséhez lépjen a :menuselection:`Beállítások --> Hozzáférés-kezelés --> Felhasználói bejelentkezések` menüpontra. Használja a :guilabel:`Siker` és a :guilabel:`Sikertelen` szűrőt, a :guilabel:`Dátum` szűrőt, és csoportosítsa a listát a :guilabel:`Felhasználó`, az :guilabel:`IP cím`, az :guilabel:`Ok` vagy a :guilabel:`Dátum` szerint, például az egy címről érkező ismételt sikertelen kísérletek kiszűréséhez."
 
 #: ../../content/applications/general/users/access_management.rst:235
 msgid "The log is read-only. Attempts made with a user name that does not exist are not recorded in this list."
@@ -8793,7 +8793,7 @@ msgstr "A modell technikai nevének megkereséséhez az aktuális nézetből el�
 
 #: ../../content/applications/general/users/access_rights.rst:169
 msgid ":guilabel:`Record Rules`: lists the second layer of editing and visibility rights. :guilabel:`Record Rules` overwrite, or refine, the group's access rights. Click :guilabel:`Add a line` to add a record rule to this group. For each rule, choose values for the following options:"
-msgstr ":guilabel:`Record Rules`: felsorolja a szerkesztési és láthatósági jogok második rétegét. A :guilabel:`Record Rules` felülírja, vagy pontosítja a csoport hozzáférési jogait. Kattintson az :guilabel:`Add a line` gombra, hogy rekordszabályt adjon a csoporthoz. Minden szabálynál adja meg a következő beállítások értékeit:"
+msgstr ":guilabel:`Rekord szabályok`: felsorolja a szerkesztési és láthatósági jogok második rétegét. A :guilabel:`Rekord szabályok` felülírja, vagy pontosítja a csoport hozzáférési jogait. Kattintson az :guilabel:`Új sor` gombra, hogy rekordszabályt adjon a csoporthoz. Minden szabálynál adja meg a következő beállítások értékeit:"
 
 #: ../../content/applications/general/users/access_rights.rst:173
 msgid ":guilabel:`Apply for Read`."
@@ -8837,7 +8837,7 @@ msgstr "A *Szuperfelhasználói mód* lehetővé teszi a felhasználó számára
 
 #: ../../content/applications/general/users/access_rights.rst:199
 msgid "Finally, towards the bottom of the menu, click :guilabel:`Become Superuser`."
-msgstr "Végül a menü alján kattintson a :guilabel:`Become Superuser` lehetőségre."
+msgstr "Végül a menü alján kattintson a :guilabel:`Szuperfelhasználóvá válás` lehetőségre."
 
 #: ../../content/applications/general/users/access_rights.rst:202
 msgid "Only users with *Settings* access for the *Administration* section of the *Access Rights* (in their user profile) are allowed to log in to *Superuser mode*."
@@ -8857,15 +8857,15 @@ msgstr "Ebben az esetben forduljon a rendszergazdához vagy a tárhelyszolgálta
 
 #: ../../content/applications/general/users/access_rights.rst:216
 msgid "To leave *Superuser mode*, log out of the account, by navigating to the upper-right corner, and clicking on the :guilabel:`OdooBot` username. Then, select the :guilabel:`Log out` option."
-msgstr "A *Szuperfelhasználói módból* való kilépéshez jelentkezzen ki a fiókból: navigáljon a jobb felső sarokba, és kattintson az :guilabel:`OdooBot` felhasználónévre. Ezután válassza a :guilabel:`Log out` lehetőséget."
+msgstr "A *Szuperfelhasználói módból* való kilépéshez jelentkezzen ki a fiókból: navigáljon a jobb felső sarokba, és kattintson az :guilabel:`OdooBot` felhasználónévre. Ezután válassza a :guilabel:`Kijelentkezés` lehetőséget."
 
 #: ../../content/applications/general/users/access_rights.rst:220
 msgid "An alternative way to activate *Superuser mode* is to login as a superuser. To do that, navigate to the login screen, and enter the appropriate :guilabel:`Email` and :guilabel:`Password`."
-msgstr "A *Szuperfelhasználói mód* aktiválásának alternatív módja, hogy szuperfelhasználóként jelentkezik be. Ehhez navigáljon a bejelentkezési képernyőre, és adja meg a megfelelő :guilabel:`Email` és :guilabel:`Password` adatokat."
+msgstr "A *Szuperfelhasználói mód* aktiválásának alternatív módja, hogy szuperfelhasználóként jelentkezik be. Ehhez navigáljon a bejelentkezési képernyőre, és adja meg a megfelelő :guilabel:`Email` és :guilabel:`Jelszó` adatokat."
 
 #: ../../content/applications/general/users/access_rights.rst:223
 msgid "Instead of clicking :guilabel:`Login`, click :guilabel:`Log in as superuser`."
-msgstr "A :guilabel:`Login` gombra kattintás helyett kattintson a :guilabel:`Log in as superuser` lehetőségre."
+msgstr "A :guilabel:`Bejelentkezés` gombra kattintás helyett kattintson a :guilabel:`Bejelentkezés szuperfelhasználóként` lehetőségre."
 
 #: ../../content/applications/general/users/access_roles.rst:7
 msgid "Access roles"
@@ -11392,7 +11392,7 @@ msgstr "Lépjen vissza az :menuselection:`Általános beállítások --> Integr�
 
 #: ../../content/applications/general/users/google.rst:157
 msgid "Google OAuth2 configuration can also be accessed by clicking on :guilabel:`OAuth Providers` under the :guilabel:`OAuth Authentication` heading in :menuselection:`Integrations`."
-msgstr "A Google OAuth2 konfiguráció elérhető az :guilabel:`OAuth Providers` elemre kattintva is, amely az :menuselection:`Integrációk` menü :guilabel:`OAuth Authentication` szakasza alatt található."
+msgstr "A Google OAuth2 konfiguráció elérhető az :guilabel:`OAuth szolgáltatók` elemre kattintva is, amely az :menuselection:`Integrációk` menü :guilabel:`OAuth hitelesítés` szakasza alatt található."
 
 #: ../../content/applications/general/users/google.rst:163
 msgid "Log in to Odoo with Google"
@@ -11493,7 +11493,7 @@ msgstr "Az :guilabel:`LDAP-kiszolgáló beállítása` listában kattintson az :
 
 #: ../../content/applications/general/users/ldap.rst:13
 msgid "In the :guilabel:`Server Information` section, enter the server's IP address and port in the :guilabel:`LDAP Server address` and :guilabel:`LDAP Server port` fields, respectively."
-msgstr "A :guilabel:`Szerver információk` szakaszban adja meg a szerver IP-címét és portját az :guilabel:`LDAP Server address`, illetve az :guilabel:`LDAP Server port` mezőben."
+msgstr "A :guilabel:`Szerver információk` szakaszban adja meg a szerver IP-címét és portját a :guilabel:`LDAP szerver címe`, illetve a :guilabel:`LDAP szerver portja` mezőben."
 
 #: ../../content/applications/general/users/ldap.rst:15
 msgid "Enable :guilabel:`Use TLS` to request secure TLS/SSL encryption when connecting to the LDAP server, providing the server has StartTLS enabled."
@@ -11501,11 +11501,11 @@ msgstr "Engedélyezze a :guilabel:`TLS használata` opciót a biztonságos TLS/S
 
 #: ../../content/applications/general/users/ldap.rst:17
 msgid "In the :guilabel:`Login Information` section, enter the ID and password of the account used to query the server in the :guilabel:`LDAP binddn` and :guilabel:`LDAP password` fields, respectively. If the fields are left empty, the server will perform the query anonymously."
-msgstr "A :guilabel:`Bejelentkezési információk` szakaszban adja meg a szerver lekérdezéséhez használt fiók azonosítóját és jelszavát az :guilabel:`LDAP binddn`, illetve az :guilabel:`LDAP password` mezőben. Ha a mezők üresen maradnak, a szerver névtelenül hajtja végre a lekérdezést."
+msgstr "A :guilabel:`Bejelentkezési információk` szakaszban adja meg a szerver lekérdezéséhez használt fiók azonosítóját és jelszavát az :guilabel:`LDAP binddn`, illetve a :guilabel:`LDAP jelszó` mezőben. Ha a mezők üresen maradnak, a szerver névtelenül hajtja végre a lekérdezést."
 
 #: ../../content/applications/general/users/ldap.rst:20
 msgid "In the :guilabel:`Process Parameter` section, enter:"
-msgstr "A :guilabel:`Process Parameter` szakaszban adja meg:"
+msgstr "A :guilabel:`Feldolgozási paraméter` szakaszban adja meg:"
 
 #: ../../content/applications/general/users/ldap.rst:22
 msgid "the LDAP server's name in the :guilabel:`LDAP base` field using LDAP format (e.g., ``dc=example,dc=com``);"
@@ -11517,7 +11517,7 @@ msgstr "``uid=%s`` az :guilabel:`LDAP-szűrő` mezőben."
 
 #: ../../content/applications/general/users/ldap.rst:26
 msgid "In the :guilabel:`User Information` section:"
-msgstr "A :guilabel:`User Information` szakaszban:"
+msgstr "A :guilabel:`Felhasználói információk` szakaszban:"
 
 #: ../../content/applications/general/users/ldap.rst:28
 msgid "Enable :guilabel:`Create user` to create a user profile in Odoo the first time someone logs in using LDAP;"
@@ -11525,7 +11525,7 @@ msgstr "Engedélyezze a :guilabel:`Felhasználó létrehozása` opciót, hogy az
 
 #: ../../content/applications/general/users/ldap.rst:30
 msgid "Select the :guilabel:`Template User` to be used to create the new user profiles. If no template is selected, the administrator's profile is used."
-msgstr "Válassza ki az új felhasználói profilok létrehozásához használandó :guilabel:`Template User` rekordot. Ha nincs sablon kiválasztva, az adminisztrátor profilja kerül felhasználásra."
+msgstr "Válassza ki az új felhasználói profilok létrehozásához használandó :guilabel:`Sablon felhasználó` rekordot. Ha nincs sablon kiválasztva, az adminisztrátor profilja kerül felhasználásra."
 
 #: ../../content/applications/general/users/ldap.rst:42
 msgid "When using Microsoft Active Directory (AD) for LDAP authentication, if users experience login issues despite using valid credentials, create a new system parameter to disable referral chasing in the LDAP client:"
@@ -11673,7 +11673,7 @@ msgstr "Ezután kattintson az :guilabel:`E-mail cím` mezőbe, és végezze el a
 
 #: ../../content/applications/general/users/portal.rst:114
 msgid "Changing the :guilabel:`Email Address` (or login) only changes the *username* on the customer's portal login."
-msgstr "Az :guilabel:`Email Address` (vagy bejelentkezési név) módosítása csak az ügyfél portálbejelentkezésének *felhasználónevét* változtatja meg."
+msgstr "Az :guilabel:`E-mail cím` (vagy bejelentkezési név) módosítása csak az ügyfél portálbejelentkezésének *felhasználónevét* változtatja meg."
 
 #: ../../content/applications/general/users/portal.rst:117
 msgid "In order to change the contact email, this change needs to take place on the contact template in the *Contacts* app. Alternatively, the customer can change their email directly from the portal, but the login **cannot** be changed. :ref:`See change customer info <portal/custinfo>`."
@@ -11763,15 +11763,15 @@ msgstr "Az alkalmazáshoz szükséges a *Price List Validation by Tags* modul (`
 
 #: ../../content/applications/general/value_scheduler.rst:22
 msgid "In the :doc:`access rights <users/access_rights>` of a user, the :guilabel:`Value Scheduler` category has two levels:"
-msgstr "A felhasználó :doc:`hozzáférési jogai <users/access_rights>` között a :guilabel:`Value Scheduler` kategóriának két szintje van:"
+msgstr "A felhasználó :doc:`hozzáférési jogai <users/access_rights>` között az :guilabel:`Értékütemező` kategóriának két szintje van:"
 
 #: ../../content/applications/general/value_scheduler.rst:25
 msgid ":guilabel:`Scheduler`: can open the application, and create, process, schedule, and cancel imports with the existing presets;"
-msgstr ":guilabel:`Scheduler`: megnyithatja az alkalmazást, és a meglévő előbeállításokkal importokat hozhat létre, dolgozhat fel, ütemezhet és vonhat vissza;"
+msgstr ":guilabel:`Ütemező`: megnyithatja az alkalmazást, és a meglévő előbeállításokkal importokat hozhat létre, dolgozhat fel, ütemezhet és vonhat vissza;"
 
 #: ../../content/applications/general/value_scheduler.rst:27
 msgid ":guilabel:`Administrator`: in addition, has access to the :guilabel:`Developer` menu: the :guilabel:`Preset Editor` and the list of :guilabel:`All Scheduled Changes`."
-msgstr ":guilabel:`Administrator`: ezen felül hozzáfér a :guilabel:`Developer` menühöz: a :guilabel:`Preset Editor` szerkesztőhöz és az :guilabel:`All Scheduled Changes` listához."
+msgstr ":guilabel:`Adminisztrátor`: ezen felül hozzáfér a :guilabel:`Fejlesztő` menühöz: az :guilabel:`Előbeállítás-szerkesztő` szerkesztőhöz és a :guilabel:`Minden ütemezett módosítás` listához."
 
 #: ../../content/applications/general/value_scheduler.rst:33
 msgid "Import a file"
@@ -11779,47 +11779,47 @@ msgstr "Fájl importálása"
 
 #: ../../content/applications/general/value_scheduler.rst:35
 msgid "Open the :guilabel:`Value Scheduler` app, and, in the :guilabel:`Operations` menu, click the operation to perform (e.g., :guilabel:`Pricelist Tag Update`). The list of the previous imports of that operation is displayed."
-msgstr "Nyissa meg a :guilabel:`Value Scheduler` alkalmazást, és az :guilabel:`Operations` menüben kattintson az elvégzendő műveletre (pl. :guilabel:`Pricelist Tag Update`). Megjelenik a művelet korábbi importjainak listája."
+msgstr "Nyissa meg az :guilabel:`Értékütemező` alkalmazást, és a :guilabel:`Műveletek` menüben kattintson az elvégzendő műveletre (pl. :guilabel:`Árlistacímke frissítése`). Megjelenik a művelet korábbi importjainak listája."
 
 #: ../../content/applications/general/value_scheduler.rst:38
 msgid "Click :guilabel:`New`, and upload the file in the :guilabel:`File` field."
-msgstr "Kattintson az :guilabel:`Új` gombra, és töltse fel a fájlt a :guilabel:`File` mezőbe."
+msgstr "Kattintson az :guilabel:`Új` gombra, és töltse fel a fájlt a :guilabel:`Fájl` mezőbe."
 
 #: ../../content/applications/general/value_scheduler.rst:39
 msgid "Select the :guilabel:`Run Mode`:"
-msgstr "Válassza ki a :guilabel:`Run Mode` (futtatási mód) értékét:"
+msgstr "Válassza ki a :guilabel:`Futtatási mód` (futtatási mód) értékét:"
 
 #: ../../content/applications/general/value_scheduler.rst:41
 msgid ":guilabel:`Timed`: the changes are applied at the :guilabel:`Scheduled Date`, which becomes mandatory;"
-msgstr ":guilabel:`Timed`: a módosítások a :guilabel:`Scheduled Date` időpontjában kerülnek alkalmazásra, amely ekkor kötelezővé válik;"
+msgstr ":guilabel:`Időzített`: a módosítások az :guilabel:`Ütemezett dátum` időpontjában kerülnek alkalmazásra, amely ekkor kötelezővé válik;"
 
 #: ../../content/applications/general/value_scheduler.rst:43
 msgid ":guilabel:`Instant`: the changes are applied as soon as the file is processed. This mode is limited to 25 changes per import."
-msgstr ":guilabel:`Instant`: a módosítások a fájl feldolgozásakor azonnal alkalmazásra kerülnek. Ez a mód importonként legfeljebb 25 módosításra korlátozódik."
+msgstr ":guilabel:`Azonnali`: a módosítások a fájl feldolgozásakor azonnal alkalmazásra kerülnek. Ez a mód importonként legfeljebb 25 módosításra korlátozódik."
 
 #: ../../content/applications/general/value_scheduler.rst:46
 msgid "Select the :guilabel:`Write Mode`:"
-msgstr "Válassza ki a :guilabel:`Write Mode` (írási mód) értékét:"
+msgstr "Válassza ki az :guilabel:`Írási mód` (írási mód) értékét:"
 
 #: ../../content/applications/general/value_scheduler.rst:48
 msgid ":guilabel:`Overwrite`: the value of the file replaces the current value of the field. For a tags field, an empty second column empties the field;"
-msgstr ":guilabel:`Overwrite`: a fájlban lévő érték felváltja a mező aktuális értékét. Címkemező esetén az üres második oszlop kiüríti a mezőt;"
+msgstr ":guilabel:`Felülírás`: a fájlban lévő érték felváltja a mező aktuális értékét. Címkemező esetén az üres második oszlop kiüríti a mezőt;"
 
 #: ../../content/applications/general/value_scheduler.rst:50
 msgid ":guilabel:`Extend`: for a tags field, the values of the file are added to the existing ones;"
-msgstr ":guilabel:`Extend`: címkemező esetén a fájl értékei hozzáadódnak a meglévőkhöz;"
+msgstr ":guilabel:`Bővítés`: címkemező esetén a fájl értékei hozzáadódnak a meglévőkhöz;"
 
 #: ../../content/applications/general/value_scheduler.rst:51
 msgid ":guilabel:`Remove`: for a tags field, the values of the file are removed from the existing ones. Tick :guilabel:`Clear All` to empty the field instead, whatever the second column contains. For any other field, the field is emptied."
-msgstr ":guilabel:`Remove`: címkemező esetén a fájl értékei eltávolításra kerülnek a meglévők közül. Jelölje be a :guilabel:`Clear All` lehetőséget, ha ehelyett a mezőt ki szeretné üríteni, függetlenül a második oszlop tartalmától. Minden más mező esetén a mező kiürül."
+msgstr ":guilabel:`Eltávolítás`: címkemező esetén a fájl értékei eltávolításra kerülnek a meglévők közül. Jelölje be az :guilabel:`Összes törlése` lehetőséget, ha ehelyett a mezőt ki szeretné üríteni, függetlenül a második oszlop tartalmától. Minden más mező esetén a mező kiürül."
 
 #: ../../content/applications/general/value_scheduler.rst:55
 msgid "Click :guilabel:`Process`. The file is read, one *scheduled change* is created per row, and the file is attached to the chatter of the import. If a row cannot be interpreted (e.g., an unknown tag name), the whole file is refused, and the message lists the rows to correct."
-msgstr "Kattintson a :guilabel:`Process` gombra. A rendszer beolvassa a fájlt, soronként létrehoz egy *ütemezett módosítást*, és a fájlt csatolja az import üzenetfalához. Ha egy sor nem értelmezhető (pl. ismeretlen címkenév), a rendszer a teljes fájlt elutasítja, és az üzenet felsorolja a javítandó sorokat."
+msgstr "Kattintson a :guilabel:`Folyamat` gombra. A rendszer beolvassa a fájlt, soronként létrehoz egy *ütemezett módosítást*, és a fájlt csatolja az import üzenetfalához. Ha egy sor nem értelmezhető (pl. ismeretlen címkenév), a rendszer a teljes fájlt elutasítja, és az üzenet felsorolja a javítandó sorokat."
 
 #: ../../content/applications/general/value_scheduler.rst:59
 msgid "In :guilabel:`Timed` mode, the import and its changes move to the :guilabel:`Scheduled` status. In :guilabel:`Instant` mode, the changes are executed right away, and the import moves to :guilabel:`Done`."
-msgstr ":guilabel:`Timed` módban az import és módosításai :guilabel:`Scheduled` állapotba kerülnek. :guilabel:`Instant` módban a módosítások azonnal végrehajtódnak, és az import :guilabel:`Done` állapotba kerül."
+msgstr ":guilabel:`Időzített` módban az import és módosításai :guilabel:`Ütemezett` állapotba kerülnek. :guilabel:`Azonnali` módban a módosítások azonnal végrehajtódnak, és az import :guilabel:`Kész` állapotba kerül."
 
 #: ../../content/applications/general/value_scheduler.rst:72
 msgid "File format"
@@ -11847,35 +11847,35 @@ msgstr "Import nyomon követése és visszavonása"
 
 #: ../../content/applications/general/value_scheduler.rst:98
 msgid "Scheduled changes are applied by the *Value Scheduler: Process Timed Changes* scheduled action, which runs every five minutes and processes the due changes in batches of 25, until none is left. A change is therefore applied within a few minutes after its :guilabel:`Scheduled Date`."
-msgstr "Az ütemezett módosításokat a *Value Scheduler: Process Timed Changes* ütemezett művelet hajtja végre, amely ötpercenként fut, és az esedékes módosításokat 25-ös kötegekben dolgozza fel, amíg el nem fogynak. Egy módosítás ezért a :guilabel:`Scheduled Date` időpontját követő néhány percen belül kerül alkalmazásra."
+msgstr "Az ütemezett módosításokat a *Value Scheduler: Process Timed Changes* ütemezett művelet hajtja végre, amely ötpercenként fut, és az esedékes módosításokat 25-ös kötegekben dolgozza fel, amíg el nem fogynak. Egy módosítás ezért az :guilabel:`Ütemezett dátum` időpontját követő néhány percen belül kerül alkalmazásra."
 
 #: ../../content/applications/general/value_scheduler.rst:102
 msgid "On the import, the :guilabel:`Changes` smart button and the :guilabel:`Scheduled Changes` tab show the changes with their :guilabel:`Lookup` value, the :guilabel:`Modifier` (the value of the file), and, once executed, the :guilabel:`Old Value` and the :guilabel:`Result`. Click the :icon:`fa-search` icon of a line to open the matching records. The status of a change is one of the following:"
-msgstr "Az importon a :guilabel:`Changes` intelligens gomb és a :guilabel:`Scheduled Changes` fül mutatja a módosításokat a keresési értékkel (:guilabel:`Lookup`), a fájlban szereplő értékkel (:guilabel:`Modifier`), valamint – végrehajtás után – a régi értékkel (:guilabel:`Old Value`) és az eredménnyel (:guilabel:`Result`). Kattintson egy sor :icon:`fa-search` ikonjára az egyező rekordok megnyitásához. Egy módosítás állapota a következők egyike lehet:"
+msgstr "Az importon a :guilabel:`Változások` intelligens gomb és az :guilabel:`Ütemezett módosítások` fül mutatja a módosításokat a keresési értékkel (:guilabel:`Keresés`), a fájlban szereplő értékkel (:guilabel:`Módosító`), valamint – végrehajtás után – a régi értékkel (:guilabel:`Régi érték`) és az eredménnyel (:guilabel:`Eredmény`). Kattintson egy sor :icon:`fa-search` ikonjára az egyező rekordok megnyitásához. Egy módosítás állapota a következők egyike lehet:"
 
 #: ../../content/applications/general/value_scheduler.rst:108
 msgid ":guilabel:`Draft`: created, not queued yet;"
-msgstr ":guilabel:`Draft`: létrehozva, még nincs sorba állítva;"
+msgstr ":guilabel:`Piszkozat`: létrehozva, még nincs sorba állítva;"
 
 #: ../../content/applications/general/value_scheduler.rst:109
 msgid ":guilabel:`Scheduled`: waiting for its date;"
-msgstr ":guilabel:`Scheduled`: az időpontjára vár;"
+msgstr ":guilabel:`Ütemezett`: az időpontjára vár;"
 
 #: ../../content/applications/general/value_scheduler.rst:110
 msgid ":guilabel:`Done`: the value was changed;"
-msgstr ":guilabel:`Done`: az érték módosult;"
+msgstr ":guilabel:`Kész`: az érték módosult;"
 
 #: ../../content/applications/general/value_scheduler.rst:111
 msgid ":guilabel:`Unchanged`: the records already had the requested value;"
-msgstr ":guilabel:`Unchanged`: a rekordok már a kért értékkel rendelkeztek;"
+msgstr ":guilabel:`Változatlan`: a rekordok már a kért értékkel rendelkeztek;"
 
 #: ../../content/applications/general/value_scheduler.rst:112
 msgid ":guilabel:`Failed`: the change could not be applied; the reason is given in the :guilabel:`Notes` tab of the change (e.g., no record found for the lookup value)."
-msgstr ":guilabel:`Failed`: a módosítást nem sikerült alkalmazni; az ok a módosítás :guilabel:`Notes` fülén olvasható (pl. a keresési értékre nem található rekord)."
+msgstr ":guilabel:`Sikertelen`: a módosítást nem sikerült alkalmazni; az ok a módosítás :guilabel:`Megjegyzések` fülén olvasható (pl. a keresési értékre nem található rekord)."
 
 #: ../../content/applications/general/value_scheduler.rst:115
 msgid "An import is :guilabel:`Done` when all its changes have been processed without failure, and :guilabel:`Failed` if at least one of them failed."
-msgstr "Egy import akkor :guilabel:`Done`, ha minden módosítása hiba nélkül feldolgozásra került, és :guilabel:`Failed`, ha legalább egy közülük sikertelen volt."
+msgstr "Egy import akkor :guilabel:`Kész`, ha minden módosítása hiba nélkül feldolgozásra került, és :guilabel:`Sikertelen`, ha legalább egy közülük sikertelen volt."
 
 #: ../../content/applications/general/value_scheduler.rst:118
 msgid "The following buttons are available on the import:"
@@ -11883,11 +11883,11 @@ msgstr "Az importon a következő gombok érhetők el:"
 
 #: ../../content/applications/general/value_scheduler.rst:120
 msgid ":guilabel:`Cancel`: on a :guilabel:`Scheduled` import of which no change has been executed yet, moves the import to :guilabel:`Cancelled`; its changes go back to :guilabel:`Draft` and are not applied;"
-msgstr ":guilabel:`Cancel`: olyan :guilabel:`Scheduled` állapotú importon, amelynek még egyetlen módosítása sem lett végrehajtva, az importot :guilabel:`Cancelled` állapotba helyezi; módosításai visszakerülnek :guilabel:`Draft` állapotba, és nem kerülnek alkalmazásra;"
+msgstr ":guilabel:`Visszavonás`: olyan :guilabel:`Ütemezett` állapotú importon, amelynek még egyetlen módosítása sem lett végrehajtva, az importot :guilabel:`Visszavont` állapotba helyezi; módosításai visszakerülnek :guilabel:`Piszkozat` állapotba, és nem kerülnek alkalmazásra;"
 
 #: ../../content/applications/general/value_scheduler.rst:123
 msgid ":guilabel:`Reset to Draft`: brings the import back to :guilabel:`Draft`, together with its scheduled and failed changes, e.g., to modify the scheduled date;"
-msgstr ":guilabel:`Visszaállítás piszkozatba`: az importot az ütemezett és a sikertelen módosításaival együtt visszaállítja :guilabel:`Draft` állapotba, például az ütemezett időpont módosításához;"
+msgstr ":guilabel:`Visszaállítás piszkozatba`: az importot az ütemezett és a sikertelen módosításaival együtt visszaállítja :guilabel:`Piszkozat` állapotba, például az ütemezett időpont módosításához;"
 
 #: ../../content/applications/general/value_scheduler.rst:125
 msgid ":guilabel:`Schedule`: on a draft import that already has changes, queues them again without reading the file a second time."
@@ -11899,7 +11899,7 @@ msgstr "Csak a piszkozat állapotú importok törölhetők."
 
 #: ../../content/applications/general/value_scheduler.rst:131
 msgid "In :guilabel:`Instant` mode, a *Value Scheduler* note is posted in the chatter of each updated record, with the old value, the value of the file, and the resulting value. Changes applied by the scheduled action do not post such a note, and the usual field tracking is disabled in both modes: use the :guilabel:`Old Value` and :guilabel:`Result` columns of the import as the audit trail."
-msgstr ":guilabel:`Instant` módban minden frissített rekord üzenetfalára egy *Value Scheduler* megjegyzés kerül a régi értékkel, a fájlban szereplő értékkel és az eredményül kapott értékkel. Az ütemezett művelet által alkalmazott módosítások nem hoznak létre ilyen megjegyzést, a szokásos mezőkövetés pedig mindkét módban ki van kapcsolva: ellenőrzési nyomvonalként az import :guilabel:`Old Value` és :guilabel:`Result` oszlopait használja."
+msgstr ":guilabel:`Azonnali` módban minden frissített rekord üzenetfalára egy *Value Scheduler* megjegyzés kerül a régi értékkel, a fájlban szereplő értékkel és az eredményül kapott értékkel. Az ütemezett művelet által alkalmazott módosítások nem hoznak létre ilyen megjegyzést, a szokásos mezőkövetés pedig mindkét módban ki van kapcsolva: ellenőrzési nyomvonalként az import :guilabel:`Régi érték` és :guilabel:`Eredmény` oszlopait használja."
 
 #: ../../content/applications/general/value_scheduler.rst:140
 msgid "Presets"
@@ -11907,43 +11907,43 @@ msgstr "Előbeállítások"
 
 #: ../../content/applications/general/value_scheduler.rst:142
 msgid "Presets are managed by the administrators of the application in :menuselection:`Value Scheduler --> Developer --> Preset Editor`. A preset is defined by:"
-msgstr "Az előbeállításokat az alkalmazás adminisztrátorai kezelik a :menuselection:`Value Scheduler --> Developer --> Preset Editor` menüpontban. Egy előbeállítást a következők határoznak meg:"
+msgstr "Az előbeállításokat az alkalmazás adminisztrátorai kezelik az :menuselection:`Értékütemező --> Fejlesztő --> Előbeállítás-szerkesztő` menüpontban. Egy előbeállítást a következők határoznak meg:"
 
 #: ../../content/applications/general/value_scheduler.rst:145
 msgid ":guilabel:`Name` and :guilabel:`Menu Name`, the label of its entry in the :guilabel:`Operations` menu;"
-msgstr ":guilabel:`Name` és :guilabel:`Menu Name`: az utóbbi az előbeállítás menüpontjának felirata az :guilabel:`Operations` menüben;"
+msgstr ":guilabel:`Név` és :guilabel:`Menü neve`: az utóbbi az előbeállítás menüpontjának felirata a :guilabel:`Műveletek` menüben;"
 
 #: ../../content/applications/general/value_scheduler.rst:147
 msgid ":guilabel:`Target Model` and :guilabel:`Target Field`: the model and the field to update;"
-msgstr ":guilabel:`Target Model` és :guilabel:`Target Field`: a frissítendő modell és mező;"
+msgstr ":guilabel:`Célmodell` és :guilabel:`Célmező`: a frissítendő modell és mező;"
 
 #: ../../content/applications/general/value_scheduler.rst:148
 msgid ":guilabel:`Domain Lookup Field`: the technical name of the field of the target model that is compared with the first column of the file;"
-msgstr ":guilabel:`Domain Lookup Field`: a célmodell azon mezőjének technikai neve, amely a fájl első oszlopával kerül összehasonlításra;"
+msgstr ":guilabel:`Domain keresőmező`: a célmodell azon mezőjének technikai neve, amely a fájl első oszlopával kerül összehasonlításra;"
 
 #: ../../content/applications/general/value_scheduler.rst:150
 msgid ":guilabel:`Code`: optionally, Python code that converts the rows of the file into changes, e.g., to turn tag names into records and to report unknown names. Without code, the second column is written as is, which suits text and number fields."
-msgstr ":guilabel:`Code`: opcionálisan Python-kód, amely a fájl sorait módosításokká alakítja, például a címkeneveket rekordokká alakítja, és jelzi az ismeretlen neveket. Kód nélkül a második oszlop változatlan formában kerül beírásra, ami szöveges és számmezőkhöz megfelelő."
+msgstr ":guilabel:`Kód`: opcionálisan Python-kód, amely a fájl sorait módosításokká alakítja, például a címkeneveket rekordokká alakítja, és jelzi az ismeretlen neveket. Kód nélkül a második oszlop változatlan formában kerül beírásra, ami szöveges és számmezőkhöz megfelelő."
 
 #: ../../content/applications/general/value_scheduler.rst:154
 msgid "Click :guilabel:`Install` to create the entry of the preset in the :guilabel:`Operations` menu, and :guilabel:`Uninstall` to remove it. The :guilabel:`Imports` smart button lists the imports made with the preset."
-msgstr "Kattintson az :guilabel:`Install` gombra az előbeállítás menüpontjának létrehozásához az :guilabel:`Operations` menüben, illetve az :guilabel:`Uninstall` gombra annak eltávolításához. Az :guilabel:`Imports` intelligens gomb felsorolja az előbeállítással készült importokat."
+msgstr "Kattintson a :guilabel:`Telepítés` gombra az előbeállítás menüpontjának létrehozásához a :guilabel:`Műveletek` menüben, illetve az :guilabel:`Eltávolítás` gombra annak eltávolításához. Az :guilabel:`Import` intelligens gomb felsorolja az előbeállítással készült importokat."
 
 #: ../../content/applications/general/value_scheduler.rst:158
 msgid "The application is delivered with one preset, *Pricelist Tag Update*, which updates the :guilabel:`Pricelist Tags` of the products."
-msgstr "Az alkalmazás egy előbeállítással érkezik: a *Pricelist Tag Update* a termékek :guilabel:`Pricelist Tags` mezőjét frissíti."
+msgstr "Az alkalmazás egy előbeállítással érkezik: a *Pricelist Tag Update* a termékek :guilabel:`Árlista-címkék` mezőjét frissíti."
 
 #: ../../content/applications/general/value_scheduler.rst:162
 msgid "The *Pricelist Tag Update* preset is delivered with `master_article_number` as :guilabel:`Domain Lookup Field`. This field is not part of the standard product form: before installing the preset, replace it with the field that identifies your products in the file, e.g., `default_code` (internal reference) or `barcode`."
-msgstr "A *Pricelist Tag Update* előbeállítás `master_article_number` értékkel érkezik a :guilabel:`Domain Lookup Field` mezőben. Ez a mező nem része a szabványos termékűrlapnak: az előbeállítás telepítése előtt cserélje le arra a mezőre, amely a fájlban azonosítja a termékeit, pl. `default_code` (belső hivatkozás) vagy `barcode` (vonalkód)."
+msgstr "A *Pricelist Tag Update* előbeállítás `master_article_number` értékkel érkezik a :guilabel:`Domain keresőmező` mezőben. Ez a mező nem része a szabványos termékűrlapnak: az előbeállítás telepítése előtt cserélje le arra a mezőre, amely a fájlban azonosítja a termékeit, pl. `default_code` (belső hivatkozás) vagy `barcode` (vonalkód)."
 
 #: ../../content/applications/general/value_scheduler.rst:166
 msgid "The code of a preset is executed on the server. Only trusted administrators should be granted the :guilabel:`Administrator` level."
-msgstr "Az előbeállítás kódja a kiszolgálón fut. Az :guilabel:`Administrator` szintet csak megbízható adminisztrátorok kaphatják meg."
+msgstr "Az előbeállítás kódja a kiszolgálón fut. Az :guilabel:`Adminisztrátor` szintet csak megbízható adminisztrátorok kaphatják meg."
 
 #: ../../content/applications/general/value_scheduler.rst:169
 msgid ":menuselection:`Value Scheduler --> Developer --> All Scheduled Changes` lists the changes of all imports, with filters by status and grouping by import, model, and scheduled date."
-msgstr "A :menuselection:`Value Scheduler --> Developer --> All Scheduled Changes` menüpont az összes import módosításait felsorolja, állapot szerinti szűrőkkel, valamint import, modell és ütemezett dátum szerinti csoportosítással."
+msgstr "Az :menuselection:`Értékütemező --> Fejlesztő --> Minden ütemezett módosítás` menüpont az összes import módosításait felsorolja, állapot szerinti szűrőkkel, valamint import, modell és ütemezett dátum szerinti csoportosítással."
 
 #: ../../content/applications/general/value_scheduler.rst:182
 msgid ":doc:`../essentials/export_import_data`"

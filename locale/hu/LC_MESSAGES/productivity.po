@@ -60,7 +60,7 @@ msgstr ":guilabel:`Menedzser`: minden tevékenységet lát, és beállítja az a
 
 #: ../../content/applications/productivity/activities.rst:23
 msgid "Every internal user gets the :guilabel:`User` level automatically, so everybody has their own board and history. :guilabel:`Supervisor` and :guilabel:`Manager` are granted by hand."
-msgstr "Minden belső felhasználó automatikusan megkapja a :guilabel:`Felhasználó` szintet, így mindenkinek saját táblája és előzményei vannak. A :guilabel:`Supervisor` és a :guilabel:`Menedzser` szintet kézzel kell megadni."
+msgstr "Minden belső felhasználó automatikusan megkapja a :guilabel:`Felhasználó` szintet, így mindenkinek saját táblája és előzményei vannak. A :guilabel:`Felügyelő` és a :guilabel:`Menedzser` szintet kézzel kell megadni."
 
 #: ../../content/applications/productivity/activities.rst:27
 msgid "The activity board"
@@ -1180,7 +1180,7 @@ msgstr "Írási mód / felügyelet"
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:191
 msgid "Keep the task :guilabel:`Write Mode` on **confirm** for public-facing bots so every create waits for a supervisor. For high-volume ticket spam, either:"
-msgstr "Nyilvános botoknál a feladat :guilabel:`Write Mode` beállítása maradjon **confirm**, hogy minden létrehozás a felügyelőre várjon. Nagy volumenű ticket-spam esetén két lehetőség van:"
+msgstr "Nyilvános botoknál a feladat :guilabel:`Írási mód` beállítása maradjon **confirm**, hogy minden létrehozás a felügyelőre várjon. Nagy volumenű ticket-spam esetén két lehetőség van:"
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:194
 msgid "leave *confirm* and batch-approve, **or**"
@@ -1348,7 +1348,7 @@ msgstr ":guilabel:`Határidő (másodperc)` jóval a worker költségvetése ala
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:300
 msgid ":guilabel:`Write Mode` **Apply immediately** (*auto*) is acceptable **only because** the skill never posts and the agent never pays — risk stays at “wrong draft lines”, not “posted garbage”. Use *confirm* if you want every line change to wait for the supervisor;"
-msgstr ":guilabel:`Write Mode` **Azonnali alkalmazás** (*auto*) **csak azért** elfogadható, mert a skill soha nem könyvel le és az ügynök soha nem fizet — a kockázat „rossz piszkozat-tételek”, nem „lekönyvelt szemét”. Használjon *confirm* értéket, ha azt szeretné, hogy minden tételváltozás a felügyelőre várjon;"
+msgstr ":guilabel:`Írási mód` **Azonnali alkalmazás** (*auto*) **csak azért** elfogadható, mert a skill soha nem könyvel le és az ügynök soha nem fizet — a kockázat „rossz piszkozat-tételek”, nem „lekönyvelt szemét”. Használjon *confirm* értéket, ha azt szeretné, hogy minden tételváltozás a felügyelőre várjon;"
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:304
 msgid "standing :guilabel:`Instruction` (scout): search candidate integer ids only — do not read PDFs — call ``queue_work_items`` (``account.move``, batches of 200), report queued/skipped counts, stop, never post;"
@@ -1480,7 +1480,7 @@ msgstr "Az eszköz beolvasása meghiúsult egy letiltott modellen."
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:381
 msgid "Create on an allowed model respects write mode: chat global mode, or the **task** :guilabel:`Write Mode` for agent runs (default proposal)."
-msgstr "Engedélyezett modellen a létrehozás tiszteletben tartja az írási módot: a chat globális módját, ügynök-futtatásoknál pedig a **feladat** :guilabel:`Write Mode` beállítását (alap: javaslat)."
+msgstr "Engedélyezett modellen a létrehozás tiszteletben tartja az írási módot: a chat globális módját, ügynök-futtatásoknál pedig a **feladat** :guilabel:`Írási mód` beállítását (alap: javaslat)."
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:383
 msgid "The supervisor can apply the proposals of a standing task; nobody else can. Proposals from a message can be applied by the person who asked only."
@@ -3140,7 +3140,7 @@ msgstr ":guilabel:`AI írási mód`"
 
 #: ../../content/applications/productivity/ai/configuration.rst:68
 msgid "**Interactive chat only** — auto / confirm / hybrid. Agent runs use each task's own :guilabel:`Write Mode` instead (default confirm). See :doc:`using_the_assistant` and :ref:`ai/agents/task-write-mode`."
-msgstr "**Csak interaktív chat** — auto / confirm / hybrid. Az ügynök-futtatások ehelyett minden feladat saját :guilabel:`Write Mode` beállítását használják (alap: confirm). Lásd :doc:`using_the_assistant` és :ref:`ai/agents/task-write-mode`."
+msgstr "**Csak interaktív chat** — auto / confirm / hybrid. Az ügynök-futtatások ehelyett minden feladat saját :guilabel:`Írási mód` beállítását használják (alap: confirm). Lásd :doc:`using_the_assistant` és :ref:`ai/agents/task-write-mode`."
 
 #: ../../content/applications/productivity/ai/configuration.rst:75
 msgid ":guilabel:`Users may switch a conversation to apply changes directly`"
@@ -3819,7 +3819,7 @@ msgstr "A :doc:`developer mode <../../general/developer_mode>` aktiválása, ha 
 
 #: ../../content/applications/productivity/ai/getting_started.rst:10
 msgid "Go to :menuselection:`Apps`, remove the *Apps* filter if needed, search for **AI**."
-msgstr "Lépjen a :menuselection:`Apps` oldalra, távolítsa el az *Alkalmazások* szűrőt, ha szükséges, keressen rá az **AI** kifejezésre."
+msgstr "Lépjen az :menuselection:`Alkalmazások` oldalra, távolítsa el az *Alkalmazások* szűrőt, ha szükséges, keressen rá az **AI** kifejezésre."
 
 #: ../../content/applications/productivity/ai/getting_started.rst:12
 msgid "Install **AI** (module technical name ``ai``)."
@@ -5375,7 +5375,7 @@ msgstr ":guilabel:`Telefonszámok`: minden Twilio-szám nemzetközi formátumban
 
 #: ../../content/applications/productivity/ai/phone_host.rst:55
 msgid ":guilabel:`Voices` (optional): for each :guilabel:`Language`, the text-to-speech :guilabel:`Voice` of Twilio (for example a Polly or Google voice, e.g. `Google.es-ES-Standard-A`) and the :guilabel:`Speech Language Code` used for speech recognition (e.g. `es-ES`). A language without a line uses the default voice of Twilio and a code derived from the language (`es_ES` becomes `es-ES`)."
-msgstr ":guilabel:`Hangok` (nem kötelező): minden :guilabel:`Nyelv` esetén a Twilio szövegfelolvasó :guilabel:`Voice` hangja (például egy Polly vagy Google hang, pl. `Google.es-ES-Standard-A`) és a beszédfelismeréshez használt :guilabel:`Beszédnyelv kódja` (pl. `es-ES`). Az a nyelv, amelyhez nincs sor, a Twilio alapértelmezett hangját és a nyelvből származtatott kódot használja (az `es_ES`-ből `es-ES` lesz)."
+msgstr ":guilabel:`Hangok` (nem kötelező): minden :guilabel:`Nyelv` esetén a Twilio szövegfelolvasó :guilabel:`Hang` hangja (például egy Polly vagy Google hang, pl. `Google.es-ES-Standard-A`) és a beszédfelismeréshez használt :guilabel:`Beszédnyelv kódja` (pl. `es-ES`). Az a nyelv, amelyhez nincs sor, a Twilio alapértelmezett hangját és a nyelvből származtatott kódot használja (az `es_ES`-ből `es-ES` lesz)."
 
 #: ../../content/applications/productivity/ai/phone_host.rst:60
 msgid ":guilabel:`Conversation`:"
@@ -5927,7 +5927,7 @@ msgstr "**Read any business data** az eljáró felhasználó (vagy ügynökfelha
 
 #: ../../content/applications/productivity/ai/security.rst:15
 msgid "**Create, change or delete records** once Write / Delete capabilities and access-policy rules allow it — including through unattended agent runs (after supervisor approval of a proposal, or immediately if that task's :guilabel:`Write Mode` is *hybrid* / *auto*), or instantly in chat write mode *Apply automatically*."
-msgstr "**Rekordok létrehozása, módosítása vagy törlése**, ha az Írás / Törlés képességek és a hozzáférési szabályok engedik — beleértve a felügyelet nélküli ügynök-futtatásokat is (javaslat felügyelői jóváhagyása után, vagy azonnal, ha a feladat :guilabel:`Write Mode` értéke *hybrid* / *auto*), illetve azonnal a chat *Automatikus alkalmazás* írási módjában."
+msgstr "**Rekordok létrehozása, módosítása vagy törlése**, ha az Írás / Törlés képességek és a hozzáférési szabályok engedik — beleértve a felügyelet nélküli ügynök-futtatásokat is (javaslat felügyelői jóváhagyása után, vagy azonnal, ha a feladat :guilabel:`Írási mód` értéke *hybrid* / *auto*), illetve azonnal a chat *Automatikus alkalmazás* írási módjában."
 
 #: ../../content/applications/productivity/ai/security.rst:20
 msgid "**Call business actions** (lifecycle methods) if the Action capability and allow-list permit them."
@@ -6203,7 +6203,7 @@ msgstr "A **hibrid** vagy **confirm** írási mód előnyben részesítése a cs
 
 #: ../../content/applications/productivity/ai/security.rst:257
 msgid "Leave agent task :guilabel:`Write Mode` on **confirm** unless the task is explicitly draft-safe (e.g. AP fill that never posts); document the opt-in."
-msgstr "Az ügynök-feladat :guilabel:`Write Mode` beállítása maradjon **confirm**, hacsak a feladat kifejezetten piszkozat-biztos (pl. olyan AP-kitöltés, amely soha nem könyvel le); dokumentálja a kivételt."
+msgstr "Az ügynök-feladat :guilabel:`Írási mód` beállítása maradjon **confirm**, hacsak a feladat kifejezetten piszkozat-biztos (pl. olyan AP-kitöltés, amely soha nem könyvel le); dokumentálja a kivételt."
 
 #: ../../content/applications/productivity/ai/security.rst:259
 msgid "One **supervisor** human per agent; supervisors in AI: User."
@@ -6412,7 +6412,7 @@ msgstr "A dokumentumok beolvasását a :doc:`vendor_bills` oldalon leírt dedik�
 
 #: ../../content/applications/productivity/ai/skills_and_memory.rst:101
 msgid "Pair with Recipe D in :doc:`agent_recipes` (chat helper or scheduled agent). On a scheduled agent the standing task **scouts** (search ids, ``queue_work_items``) and each child runs this playbook for **one** bill — see :ref:`ai/agents/work-items`. For unattended runs, task :guilabel:`Write Mode` *auto* is only appropriate because this skill keeps bills draft; if you customise the skill to post, switch the task back to *confirm*."
-msgstr "Párosítsa a D recepttel a :doc:`agent_recipes` oldalon (chat segéd vagy ütemezett ügynök). Ütemezett ügynöknél a standing feladat **felderít** (azonosítók keresése, ``queue_work_items``), és minden child ezt a playbookot **egy** számlára futtatja — lásd :ref:`ai/agents/work-items`. Felügyelet nélküli futtatásoknál a feladat :guilabel:`Write Mode` *auto* értéke csak azért megfelelő, mert ez a skill piszkozatban tartja a számlákat; ha a skillt lekönyvelésre szabja testre, állítsa vissza a feladatot *confirm* értékre."
+msgstr "Párosítsa a D recepttel a :doc:`agent_recipes` oldalon (chat segéd vagy ütemezett ügynök). Ütemezett ügynöknél a standing feladat **felderít** (azonosítók keresése, ``queue_work_items``), és minden child ezt a playbookot **egy** számlára futtatja — lásd :ref:`ai/agents/work-items`. Felügyelet nélküli futtatásoknál a feladat :guilabel:`Írási mód` *auto* értéke csak azért megfelelő, mert ez a skill piszkozatban tartja a számlákat; ha a skillt lekönyvelésre szabja testre, állítsa vissza a feladatot *confirm* értékre."
 
 #: ../../content/applications/productivity/ai/skills_and_memory.rst:110
 msgid "Writing a good skill"
@@ -6906,7 +6906,7 @@ msgstr "Globális :guilabel:`AI írási mód` a Beállításokban"
 
 #: ../../content/applications/productivity/ai/using_the_assistant.rst:105
 msgid "The **task's** :guilabel:`Write Mode` (default *confirm*; see :ref:`ai/agents/task-write-mode`)"
-msgstr "A **feladat** :guilabel:`Write Mode` beállítása (alap: *confirm*; lásd :ref:`ai/agents/task-write-mode`)"
+msgstr "A **feladat** :guilabel:`Írási mód` beállítása (alap: *confirm*; lásd :ref:`ai/agents/task-write-mode`)"
 
 #: ../../content/applications/productivity/ai/using_the_assistant.rst:110
 msgid "Approver"
@@ -9317,7 +9317,7 @@ msgstr "Az export szűkíthető, ha a letöltés címéhez paramétereket ad, pl
 
 #: ../../content/applications/productivity/appointments.rst:218
 msgid "To install the module, enable :guilabel:`Reports` under :guilabel:`Appointment` in :menuselection:`Settings --> eYssen ERP`. The menu and the downloads are reserved for the users with the :guilabel:`Manager` access level of the Appointments app."
-msgstr "A modul telepítéséhez a :menuselection:`Beállítások --> eYssen ERP` menüpontban, az :guilabel:`Appointment` alatt kapcsolja be a :guilabel:`Reports` beállítást. A menüt és a letöltéseket csak az Időpontfoglalás alkalmazás :guilabel:`Menedzser` hozzáférési szintjével rendelkező felhasználók használhatják."
+msgstr "A modul telepítéséhez a :menuselection:`Beállítások --> eYssen ERP` menüpontban, az :guilabel:`Időpont` alatt kapcsolja be a :guilabel:`Bejelentések` beállítást. A menüt és a letöltéseket csak az Időpontfoglalás alkalmazás :guilabel:`Menedzser` hozzáférési szintjével rendelkező felhasználók használhatják."
 
 #: ../../content/applications/productivity/appointments.rst:225
 msgid "Provider unavailability"
@@ -9405,7 +9405,7 @@ msgstr "Amikor egy ilyen típusú foglalást jóváhagynak, az Odoo létrehozza 
 
 #: ../../content/applications/productivity/appointments/create-opps.rst:34
 msgid "Leads are created on approval, so bookings that stay :guilabel:`Requested`, or that are rejected, do not generate a lead. A website booking does not create a lead on its own: only the :guilabel:`Create CRM Lead` setting of the appointment type does, and a lead already stored on a booking stays linked to it."
-msgstr "A foglalások akkor jönnek létre jóváhagyáskor, így a :guilabel:`Kérelmezett` állapotban maradó vagy elutasított foglalások nem hoznak létre érdeklődőt. Egy webhelyes foglalás magától nem hoz létre érdeklődőt: csak a foglalástípus :guilabel:`Create CRM Lead` beállítása teszi, és a foglaláshoz már eltárolt érdeklődő továbbra is kapcsolva marad hozzá."
+msgstr "A foglalások akkor jönnek létre jóváhagyáskor, így a :guilabel:`Kérelmezett` állapotban maradó vagy elutasított foglalások nem hoznak létre érdeklődőt. Egy webhelyes foglalás magától nem hoz létre érdeklődőt: csak a foglalástípus :guilabel:`CRM lead létrehozása` beállítása teszi, és a foglaláshoz már eltárolt érdeklődő továbbra is kapcsolva marad hozzá."
 
 #: ../../content/applications/productivity/appointments/guest_messages.rst:3
 msgid "Guest messages by SMS and WhatsApp"
@@ -9421,7 +9421,7 @@ msgstr "A csatornákat időponttípusonként kell beállítani, így minden típ
 
 #: ../../content/applications/productivity/appointments/guest_messages.rst:16
 msgid "SMS and WhatsApp are two separate, optional features of the Appointments app; an administrator installs the one(s) needed from :menuselection:`Apps`. The emails are sent as before: the text messages are sent in addition to them."
-msgstr "Az SMS és a WhatsApp az Időpontok alkalmazás két különálló, opcionális funkciója; a szükségeset a rendszergazda telepíti az :menuselection:`Apps` menüből. Az e-mailek ugyanúgy mennek ki, mint eddig: a szöveges üzenetek ezek mellett érkeznek."
+msgstr "Az SMS és a WhatsApp az Időpontok alkalmazás két különálló, opcionális funkciója; a szükségeset a rendszergazda telepíti az :menuselection:`Alkalmazások` menüből. Az e-mailek ugyanúgy mennek ki, mint eddig: a szöveges üzenetek ezek mellett érkeznek."
 
 #: ../../content/applications/productivity/appointments/guest_messages.rst:19
 msgid "SMS uses the SMS provider configured in the database (for example :doc:`Twilio </applications/marketing/sms_marketing/twilio>`)."
@@ -10059,11 +10059,11 @@ msgstr "Miután a *Client ID* és a *Client Secret* megtalálható, nyissa meg a
 
 #: ../../content/applications/productivity/calendar/google.rst:128
 msgid "Next, copy and paste the *Client ID* and the *Client Secret* from the Google Calendar API credentials page into their respective fields below the :guilabel:`Google Calendar` checkbox. Then, click :guilabel:`Save`."
-msgstr "Ezután másolja és illessze be a *Client ID*-t és a *Client Secret*-et a Google Calendar API hitelesítő adatok oldaláról a megfelelő mezőkbe a :guilabel:`Google Naptár` jelölőnégyzet alatt. Ezután kattintson a :guilabel:`Save` gombra."
+msgstr "Ezután másolja és illessze be a *Client ID*-t és a *Client Secret*-et a Google Calendar API hitelesítő adatok oldaláról a megfelelő mezőkbe a :guilabel:`Google Naptár` jelölőnégyzet alatt. Ezután kattintson a :guilabel:`Mentés` gombra."
 
 #: ../../content/applications/productivity/calendar/google.rst:133
 msgid "Tick the :guilabel:`Pause Synchronization` checkbox to temporarily pause events from being updated. This allows for testing and troubleshooting without removing credentials or uninstalling the synchronization. To resume the sync, clear the checkbox and save."
-msgstr "Jelölje be a :guilabel:`Pause Synchronization` jelölőnégyzetet, hogy ideiglenesen szüneteltesse az események frissítését. Ez lehetővé teszi a tesztelést és a hibakeresést anélkül, hogy eltávolítaná a hitelesítő adatokat vagy eltávolítaná a szinkronizálást. A szinkronizálás folytatásához törölje a jelölőnégyzetet, és mentse el."
+msgstr "Jelölje be a :guilabel:`Szinkronizálás szüneteltetése` jelölőnégyzetet, hogy ideiglenesen szüneteltesse az események frissítését. Ez lehetővé teszi a tesztelést és a hibakeresést anélkül, hogy eltávolítaná a hitelesítő adatokat vagy eltávolítaná a szinkronizálást. A szinkronizálás folytatásához törölje a jelölőnégyzetet, és mentse el."
 
 #: ../../content/applications/productivity/calendar/google.rst:138
 msgid "Sync calendar in Odoo"
@@ -10247,7 +10247,7 @@ msgstr "Győződjön meg arról, hogy a domain (amelyet az URI-ban használ: `ht
 
 #: ../../content/applications/productivity/calendar/google.rst:279
 msgid "Access the `web.base.url` by activating :ref:`developer mode <developer-mode>`, and navigating to :menuselection:`Settings app --> Technical header menu --> Parameters section --> System Parameters`."
-msgstr "A `web.base.url` eléréséhez aktiválja a :ref:`developer mode <developer-mode>` módot, és navigáljon a következőhöz: :menuselection:`Settings app --> Technical header menu --> Parameters section --> System Parameters`."
+msgstr "A `web.base.url` eléréséhez aktiválja a :ref:`developer mode <developer-mode>` módot, és navigáljon a következőhöz: :menuselection:`Settings app --> Technical header menu --> Parameters section --> Rendszer paraméterek`."
 
 #: ../../content/applications/productivity/calendar/outlook.rst:3
 msgid "Outlook Calendar synchronization"
@@ -10599,7 +10599,7 @@ msgstr "**A mögöttes nézetek megnyitása**: ha azt a nézetet szeretné megny
 
 #: ../../content/applications/productivity/dashboards.rst:103
 msgid "To return to a dashboard after drilling down to underlying records or views, click the :guilabel:`Dashboards` breadcrumb at the upper left of the page."
-msgstr "A műszerfalra való visszatéréshez, miután az alapul szolgáló rekordokra vagy nézetekre fúrt le, kattintson az oldal bal felső részén található :guilabel:`Dashboards` kenyérmorzsára."
+msgstr "A műszerfalra való visszatéréshez, miután az alapul szolgáló rekordokra vagy nézetekre fúrt le, kattintson az oldal bal felső részén található :guilabel:`Vezérlőpultok` kenyérmorzsára."
 
 #: ../../content/applications/productivity/dashboards.rst:112
 msgid "Only a user with the appropriate :ref:`access rights <access-rights/groups>` can configure dashboards and dashboard sections."
@@ -10695,7 +10695,7 @@ msgstr "A felhasználók jogainak kezelése az irányítópult megtekintéséhez
 
 #: ../../content/applications/productivity/dashboards.rst:203
 msgid "In the Dashboards app, go to :menuselection:`Configuration --> Dashboards`."
-msgstr "A Dashboards alkalmazásban menjen a :menuselection:`Configuration --> Dashboards`."
+msgstr "A Dashboards alkalmazásban menjen a :menuselection:`Konfiguráció --> Vezérlőpultok`."
 
 #: ../../content/applications/productivity/dashboards.rst:204
 msgid "From the list of dashboard sections, open the relevant section."
@@ -10703,7 +10703,7 @@ msgstr "A dashboard szakaszok listájából nyissa meg a releváns szakaszt."
 
 #: ../../content/applications/productivity/dashboards.rst:205
 msgid "On the line of the relevant dashboard, in the :guilabel:`Group` column:"
-msgstr "A releváns dashboard sorában, a :guilabel:`Group` oszlopban:"
+msgstr "A releváns dashboard sorában, a :guilabel:`Csoport` oszlopban:"
 
 #: ../../content/applications/productivity/dashboards.rst:207
 msgid "add a user group by clicking the field until a dropdown with user groups appears, then selecting the appropriate user group. In the dropdown, click :guilabel:`Search More` to access the full list of user groups;"
@@ -10731,11 +10731,11 @@ msgstr "A *Dashboard* (``dashboard``) modul egy második, teljesen testre szabha
 
 #: ../../content/applications/productivity/dashboards/custom_dashboards.rst:14
 msgid "This documentation describes the *Dashboard* (``dashboard``) module. The standard, pre-configured dashboards described in :doc:`../dashboards` are provided by a different application, which also uses the name :guilabel:`Dashboards`."
-msgstr "Ez a leírás a *Dashboard* (``dashboard``) modult ismerteti. A :doc:`../dashboards` oldalon bemutatott szabványos, előre elkészített műszerfalakat egy másik alkalmazás biztosítja, amely szintén a :guilabel:`Dashboards` nevet viseli."
+msgstr "Ez a leírás a *Dashboard* (``dashboard``) modult ismerteti. A :doc:`../dashboards` oldalon bemutatott szabványos, előre elkészített műszerfalakat egy másik alkalmazás biztosítja, amely szintén a :guilabel:`Vezérlőpultok` nevet viseli."
 
 #: ../../content/applications/productivity/dashboards/custom_dashboards.rst:21
 msgid "The module defines three access levels in the :guilabel:`Dashboard` category of a user's :ref:`access rights <access-rights/users>`:"
-msgstr "A modul három hozzáférési szintet határoz meg a felhasználó :ref:`hozzáférési jogosultságainak <access-rights/users>` :guilabel:`Dashboard` kategóriájában:"
+msgstr "A modul három hozzáférési szintet határoz meg a felhasználó :ref:`hozzáférési jogosultságainak <access-rights/users>` :guilabel:`Irányítópult` kategóriájában:"
 
 #: ../../content/applications/productivity/dashboards/custom_dashboards.rst:24
 msgid ":guilabel:`User`: can open the dashboards they have been granted access to."
@@ -10844,7 +10844,7 @@ msgstr "Állítsa a :guilabel:`Diagram típusa` mezőt a következők egyikére:
 
 #: ../../content/applications/productivity/dashboards/custom_dashboards.rst:117
 msgid "Depending on the chart type, further options appear: :guilabel:`Orientation` and :guilabel:`Stacking` for bars, :guilabel:`Smooth`, :guilabel:`Show Dots` and :guilabel:`Step` for lines, :guilabel:`Doughnut Style`, :guilabel:`Top N (0=all)`, :guilabel:`Group Others` and :guilabel:`Label Format` for pies, or :guilabel:`Min` and :guilabel:`Max` for gauges. :guilabel:`Show Legend` and :guilabel:`Show Labels` control the chart decorations, and :guilabel:`Theme` switches between the :guilabel:`Default`, :guilabel:`Dark`, and :guilabel:`Vintage` color themes."
-msgstr "A diagram típusától függően további beállítások jelennek meg: oszlopdiagramnál :guilabel:`Tájolás` és :guilabel:`Halmozás`, vonaldiagramnál :guilabel:`Simítás`, :guilabel:`Pontok megjelenítése` és :guilabel:`Lépcsős`, kördiagramnál :guilabel:`Fánk stílus`, :guilabel:`Első N (0=mind)`, :guilabel:`Többi összevonása` és :guilabel:`Feliratformátum`, mérőóránál pedig :guilabel:`Min` és :guilabel:`Max`. A :guilabel:`Jelmagyarázat megjelenítése` és a :guilabel:`Feliratok megjelenítése` a diagram kiegészítőit szabályozza, a :guilabel:`Téma` pedig az :guilabel:`Alapértelmezett`, a :guilabel:`Sötét` és a :guilabel:`Vintage` színtéma között vált."
+msgstr "A diagram típusától függően további beállítások jelennek meg: oszlopdiagramnál :guilabel:`Tájolás` és :guilabel:`Halmozás`, vonaldiagramnál :guilabel:`Simítás`, :guilabel:`Pontok megjelenítése` és :guilabel:`Lépcsős`, kördiagramnál :guilabel:`Fánk stílus`, :guilabel:`Első N (0=mind)`, :guilabel:`Többi összevonása` és :guilabel:`Feliratformátum`, mérőóránál pedig :guilabel:`Min.` és :guilabel:`Max.`. A :guilabel:`Jelmagyarázat megjelenítése` és a :guilabel:`Feliratok megjelenítése` a diagram kiegészítőit szabályozza, a :guilabel:`Téma` pedig az :guilabel:`Alapértelmezett`, a :guilabel:`Sötét` és a :guilabel:`Vintage` színtéma között vált."
 
 #: ../../content/applications/productivity/dashboards/custom_dashboards.rst:126
 msgid "Hierarchical chart types (treemap, sunburst, dual sunburst, sankey, hierarchical stacked bar, bubble) display two levels of data and therefore require a :guilabel:`Sub / Secondary Group By` field."
@@ -11056,7 +11056,7 @@ msgstr "A szabály űrlapján először válassza ki a :guilabel:`Modell`-t, ame
 
 #: ../../content/applications/productivity/data_cleaning.rst:63
 msgid "Optionally, configure a :guilabel:`Filter` to specify the records eligible for this rule. The number of eligible records is shown in the :icon:`oi-arrow-right` :guilabel:`# record(s)` link."
-msgstr "Opcionálisan konfiguráljon egy :guilabel:`Filter`-t, hogy meghatározza a szabályra jogosult rekordokat. A jogosult rekordok száma megjelenik a :icon:`oi-arrow-right` :guilabel:`# record(s)` linken."
+msgstr "Opcionálisan konfiguráljon egy :guilabel:`Szűrő`-t, hogy meghatározza a szabályra jogosult rekordokat. A jogosult rekordok száma megjelenik a :icon:`oi-arrow-right` :guilabel:`# record(s)` linken."
 
 #: ../../content/applications/productivity/data_cleaning.rst:66
 msgid "Next, configure the field and time range the rule uses to detect the records to recycle:"
@@ -11072,11 +11072,11 @@ msgstr ":guilabel:`Eltérés`: adja meg az időtartam hosszát, amelynek egész 
 
 #: ../../content/applications/productivity/data_cleaning.rst:70
 msgid ":guilabel:`Delta Unit`: select the unit of time (:guilabel:`Days`, :guilabel:`Weeks`, :guilabel:`Months`, or :guilabel:`Years`)."
-msgstr ":guilabel:`Delta Unit`: válassza ki az idő egységét (:guilabel:`Days`, :guilabel:`Weeks`, :guilabel:`Months`, vagy :guilabel:`Years`)."
+msgstr ":guilabel:`Delta egység`: válassza ki az idő egységét (:guilabel:`nap`, :guilabel:`hét`, :guilabel:`Hónap`, vagy :guilabel:`Év`)."
 
 #: ../../content/applications/productivity/data_cleaning.rst:73
 msgid "Then, select a :guilabel:`Recycle Mode`:"
-msgstr "Ezután válasszon egy :guilabel:`Recycle Mode`-t:"
+msgstr "Ezután válasszon egy :guilabel:`Újrahasznosítási mód`-ot:"
 
 #: ../../content/applications/productivity/data_cleaning.rst:75
 msgid ":guilabel:`Manual`: each detected record must be validated manually on the :ref:`Recycle Records dashboard <data_cleaning/recycle>`. This mode enables the :guilabel:`Notify Users` field, where the administrators to inform can be selected, together with the notification frequency (:guilabel:`Notify` every *n* :guilabel:`Days`, :guilabel:`Weeks`, or :guilabel:`Months`)."
@@ -11169,7 +11169,7 @@ msgstr "Az Odoo **Discuss** egy belső kommunikációs alkalmazás, amely lehet�
 
 #: ../../content/applications/productivity/discuss.rst:12
 msgid "Upon opening the :menuselection:`Discuss app`, the :guilabel:`Discuss` dashboard appears."
-msgstr "A :menuselection:`Discuss app` megnyitásakor megjelenik a :guilabel:`Discuss` irányítópult."
+msgstr "A :menuselection:`Discuss app` megnyitásakor megjelenik a :guilabel:`Kommunikáció` irányítópult."
 
 #: ../../content/applications/productivity/discuss.rst:15
 msgid "When the :doc:`Mailbox <discuss/mailbox>` app is installed, *Discuss* is no longer listed in the app switcher: open it with :menuselection:`Mailbox --> Discuss`."
@@ -11185,7 +11185,7 @@ msgstr "A :menuselection:`Discuss app` megnyitásakor megjelenik a *Discuss* ir�
 
 #: ../../content/applications/productivity/discuss.rst:23
 msgid "On the :guilabel:`Discuss` dashboard, unread messages are visible in the :icon:`fa-inbox` :guilabel:`Inbox`. :icon:`fa-star-o` :guilabel:`Starred` is where starred messages are stored. :icon:`fa-history` :guilabel:`History` shows chatter updates for records in the Odoo database the user has been assigned to, or tagged on."
-msgstr "A :guilabel:`Discuss` irányítópulton a nem olvasott üzenetek láthatók a :icon:`fa-inbox` :guilabel:`Beérkezett üzenetek` részben. A :icon:`fa-star-o` :guilabel:`Csillagozott` az a hely, ahol a csillagozott üzenetek tárolódnak. A :icon:`fa-history` :guilabel:`Előzmények` megmutatja a csevegési frissítéseket az Odoo adatbázisban lévő rekordokhoz, amelyekhez a felhasználó hozzá lett rendelve vagy meg lett jelölve."
+msgstr "A :guilabel:`Kommunikáció` irányítópulton a nem olvasott üzenetek láthatók a :icon:`fa-inbox` :guilabel:`Beérkezett üzenetek` részben. A :icon:`fa-star-o` :guilabel:`Csillagozott` az a hely, ahol a csillagozott üzenetek tárolódnak. Az :icon:`fa-history` :guilabel:`Előzmények` megmutatja a csevegési frissítéseket az Odoo adatbázisban lévő rekordokhoz, amelyekhez a felhasználó hozzá lett rendelve vagy meg lett jelölve."
 
 #: ../../content/applications/productivity/discuss.rst:29
 msgid "Direct messages"
@@ -11193,7 +11193,7 @@ msgstr "Közvetlen üzenetek"
 
 #: ../../content/applications/productivity/discuss.rst:31
 msgid "*Direct messages* allow the user to communicate privately with one or multiple team members. To start a new direct message, click the :icon:`fa-plus` icon, next to :guilabel:`Direct Messages` on the :guilabel:`Discuss` dashboard, and enter the name of the desired person in the :guilabel:`Start a conversation` search bar that appears."
-msgstr "A *közvetlen üzenetek* lehetővé teszik a felhasználó számára, hogy privát módon kommunikáljon egy vagy több csapattaggal. Új közvetlen üzenet indításához kattintson a :icon:`fa-plus` ikonra a :guilabel:`Közvetlen üzenetek` mellett a :guilabel:`Discuss` irányítópulton, és írja be a kívánt személy nevét a megjelenő :guilabel:`Beszélgetés indítása` keresősávba."
+msgstr "A *közvetlen üzenetek* lehetővé teszik a felhasználó számára, hogy privát módon kommunikáljon egy vagy több csapattaggal. Új közvetlen üzenet indításához kattintson a :icon:`fa-plus` ikonra a :guilabel:`Közvetlen üzenetek` mellett a :guilabel:`Kommunikáció` irányítópulton, és írja be a kívánt személy nevét a megjelenő :guilabel:`Beszélgetés indítása` keresősávba."
 
 #: ../../content/applications/productivity/discuss.rst:37
 msgid "Multiple names can be selected in the :guilabel:`Start a conversation` search bar. Once all of the names have been entered, press :kbd:`Enter`."
@@ -11425,7 +11425,7 @@ msgstr "Alapértelmezés szerint az :guilabel:`Értesítés` mező :guilabel:`E-
 
 #: ../../content/applications/productivity/discuss.rst:187
 msgid "By choosing :guilabel:`Handle in Odoo`, the above notifications are shown in the **Discuss** app's *Inbox*."
-msgstr "Az :guilabel:`Handle in Odoo` kiválasztásával a fenti értesítések megjelennek a **Discuss** alkalmazás *Bejövő üzenetek* mappájában."
+msgstr "Az :guilabel:`Odoo-n keresztül` kiválasztásával a fenti értesítések megjelennek a **Discuss** alkalmazás *Bejövő üzenetek* mappájában."
 
 #: ../../content/applications/productivity/discuss.rst:191
 msgid "Chat from different applications"
@@ -11478,7 +11478,7 @@ msgstr "Előre definiált válaszok létrehozása"
 
 #: ../../content/applications/productivity/discuss/canned_responses.rst:31
 msgid "Canned responses are managed through the **Discuss** application. To create a new canned response, or manage the list of existing responses, navigate to :menuselection:`Discuss app --> Configuration --> Canned Responses`."
-msgstr "Az előre definiált válaszokat a **Discuss** alkalmazáson keresztül lehet kezelni. Új előre definiált válasz létrehozásához vagy a meglévő válaszok listájának kezeléséhez navigáljon ide: :menuselection:`Discuss app --> Configuration --> Canned Responses`."
+msgstr "Az előre definiált válaszokat a **Discuss** alkalmazáson keresztül lehet kezelni. Új előre definiált válasz létrehozásához vagy a meglévő válaszok listájának kezeléséhez navigáljon ide: :menuselection:`Discuss app --> Konfiguráció --> Bedobozolt válaszok`."
 
 #: ../../content/applications/productivity/discuss/canned_responses.rst:35
 msgid "Then, to create a new canned response, click :guilabel:`New` at the top-left of the list. Doing so reveals a new blank line in the list."
@@ -12104,7 +12104,7 @@ msgstr "Amikor egy rekordot archiválnak vagy visszaállítanak, a szabványos �
 
 #: ../../content/applications/productivity/discuss/chatter.rst:586
 msgid "To install the module, go to :menuselection:`Settings --> eYssen ERP`, and, in the :guilabel:`General Modules` section, enable :guilabel:`Chatter: Log Archive/Restore (no duplicate with tracking)`."
-msgstr "A modul telepítéséhez lépjen a :menuselection:`Beállítások --> eYssen ERP` menüpontra, és a :guilabel:`General Modules` szakaszban kapcsolja be a :guilabel:`Chatter: Log Archive/Restore (no duplicate with tracking)` beállítást."
+msgstr "A modul telepítéséhez lépjen a :menuselection:`Beállítások --> eYssen ERP` menüpontra, és az :guilabel:`Általános modulok` szakaszban kapcsolja be a :guilabel:`Chatter: Log Archive/Restore (no duplicate with tracking)` beállítást."
 
 #: ../../content/applications/productivity/discuss/chatter.rst:592
 msgid ":doc:`Discuss Channels <../discuss/team_communication/>`"
@@ -12341,7 +12341,7 @@ msgstr "Új csatorna létrehozása"
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:13
 msgid "To create a new channel, navigate to the :menuselection:`Discuss` app, and then click on the :icon:`fa-plus` :guilabel:`(plus)` icon next to the :guilabel:`Channels` heading in the left-side menu."
-msgstr "Új csatorna létrehozásához navigáljon a :menuselection:`Discuss` alkalmazásba, majd kattintson a :icon:`fa-plus` :guilabel:`(plusz)` ikonra a :guilabel:`Csatornák` fejléc melletti bal oldali menüben."
+msgstr "Új csatorna létrehozásához navigáljon a :menuselection:`Kommunikáció` alkalmazásba, majd kattintson a :icon:`fa-plus` :guilabel:`(plusz)` ikonra a :guilabel:`Csatornák` fejléc melletti bal oldali menüben."
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:25
 msgid "The channel's :guilabel:`Group Name`, :guilabel:`Description`, and :guilabel:`Privacy` settings can be modified by clicking on the channel's settings, represented by a :icon:`fa-cog` :guilabel:`(gear)` icon in the left sidebar menu, next to the channel's name."
@@ -12369,7 +12369,7 @@ msgstr "Azok a felhasználók, akiket automatikusan hozzáadnak követőként, s
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:53
 msgid "The option to :guilabel:`Auto Subscribe Groups` automatically adds users of that particular user group as followers. In other words, while :guilabel:`Authorized Groups` limits which users can access the channel, :guilabel:`Auto Subscribe Groups` automatically adds users as members as long as they are part of a specific user group. The same is true for :guilabel:`Auto Subscribe Departments`."
-msgstr "A :guilabel:`Auto Subscribe Groups` opció automatikusan hozzáadja az adott felhasználói csoport tagjait követőként. Más szóval, míg a :guilabel:`Authorized Groups` korlátozza, hogy mely felhasználók férhetnek hozzá a csatornához, a :guilabel:`Auto Subscribe Groups` automatikusan hozzáadja a felhasználókat tagként, amennyiben egy adott felhasználói csoporthoz tartoznak. Ugyanez igaz a :guilabel:`Auto Subscribe Departments` esetében is."
+msgstr "Az :guilabel:`Automatikus feliratkozási csoportok` opció automatikusan hozzáadja az adott felhasználói csoport tagjait követőként. Más szóval, míg az :guilabel:`Engedélyezett csoportok` korlátozza, hogy mely felhasználók férhetnek hozzá a csatornához, az :guilabel:`Automatikus feliratkozási csoportok` automatikusan hozzáadja a felhasználókat tagként, amennyiben egy adott felhasználói csoporthoz tartoznak. Ugyanez igaz a :guilabel:`Részlegek automatikus feliratkoztatása` esetében is."
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:59
 msgid "Invite members to a channel"
@@ -12377,11 +12377,11 @@ msgstr "Tagok meghívása egy csatornára"
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:61
 msgid "To invite members to a channel, click on the :guilabel:`Members` tab. Click :guilabel:`Add a line`, then select either a :guilabel:`Partner` or :guilabel:`Guest` from the drop-down menu."
-msgstr "Tagok meghívásához egy csatornára kattintson a :guilabel:`Members` fülre. Kattintson a :guilabel:`Add a line` gombra, majd válasszon ki egy :guilabel:`Partner` vagy :guilabel:`Guest` lehetőséget a legördülő menüből."
+msgstr "Tagok meghívásához egy csatornára kattintson a :guilabel:`Tagok` fülre. Kattintson az :guilabel:`Új sor` gombra, majd válasszon ki egy :guilabel:`Partner` vagy :guilabel:`Vendég` lehetőséget a legördülő menüből."
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:64
 msgid "Inviting members can also be done from the **Discuss** app's main dashboard, by selecting the channel, clicking the :icon:`fa-user-plus` :guilabel:`(add user)` icon in the top-right corner of the dashboard, and finally clicking :guilabel:`Invite to Channel` once all the users have been added."
-msgstr "Tagok meghívása a **Discuss** alkalmazás fő irányítópultjáról is elvégezhető, a csatorna kiválasztásával, a jobb felső sarokban található :icon:`fa-user-plus` :guilabel:`(add user)` ikonra kattintva, majd végül a :guilabel:`Invite to Channel` gombra kattintva, miután az összes felhasználó hozzá lett adva."
+msgstr "Tagok meghívása a **Discuss** alkalmazás fő irányítópultjáról is elvégezhető, a csatorna kiválasztásával, a jobb felső sarokban található :icon:`fa-user-plus` :guilabel:`(add user)` ikonra kattintva, majd végül a :guilabel:`Meghívás a csatornára` gombra kattintva, miután az összes felhasználó hozzá lett adva."
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:77
 msgid "Quick search bar"
@@ -12389,7 +12389,7 @@ msgstr "Gyorskereső sáv"
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:79
 msgid "Once at least 20 channels, direct messages, or live chat conversations are pinned in the sidebar, a :guilabel:`Quick search…` bar is displayed. This feature is a convenient way to filter conversations and find relevant communications."
-msgstr "Amint legalább 20 csatorna, közvetlen üzenet vagy élő chat beszélgetés van rögzítve az oldalsávban, megjelenik egy :guilabel:`Quick search…` sáv. Ez a funkció kényelmes módja a beszélgetések szűrésének és a releváns kommunikációk megtalálásának."
+msgstr "Amint legalább 20 csatorna, közvetlen üzenet vagy élő chat beszélgetés van rögzítve az oldalsávban, megjelenik egy :guilabel:`Gyors keresés…` sáv. Ez a funkció kényelmes módja a beszélgetések szűrésének és a releváns kommunikációk megtalálásának."
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:91
 msgid "Finding channels"
@@ -12430,7 +12430,7 @@ msgstr "Az alkalmazást a *Document Management* (``eyssen_document_management``)
 
 #: ../../content/applications/productivity/documents.rst:17
 msgid "The module adds a :guilabel:`Document Management` category to the :ref:`access rights <access-rights/users>` of a user:"
-msgstr "A modul :guilabel:`Document Management` kategóriával egészíti ki a felhasználó :ref:`hozzáférési jogosultságait <access-rights/users>`:"
+msgstr "A modul :guilabel:`Dokumentumkezelés` kategóriával egészíti ki a felhasználó :ref:`hozzáférési jogosultságait <access-rights/users>`:"
 
 #: ../../content/applications/productivity/documents.rst:20
 msgid ":guilabel:`User`: can open the Documents app, and work with the files they have access to."
@@ -12522,7 +12522,7 @@ msgstr "Dokumentum megosztása"
 
 #: ../../content/applications/productivity/documents.rst:101
 msgid "Open a document and, in the :guilabel:`Share` section of the form, click :guilabel:`Share File`. Odoo generates a share :guilabel:`URL` that can be copied with the :icon:`fa-clipboard` :guilabel:`(copy)` icon and sent to anyone: the link gives access to the file without logging in. Click :guilabel:`Unshare File` to invalidate the link."
-msgstr "Nyisson meg egy dokumentumot, és az űrlap :guilabel:`Megosztás` szakaszában kattintson a :guilabel:`Fájl megosztása` gombra. Az Odoo létrehoz egy megosztási :guilabel:`URL`-t, amely a :icon:`fa-clipboard` :guilabel:`(másolás)` ikonnal másolható, és bárkinek elküldhető: a hivatkozással bejelentkezés nélkül elérhető a fájl. A :guilabel:`Megosztás visszavonása` gombbal érvénytelenítheti a hivatkozást."
+msgstr "Nyisson meg egy dokumentumot, és az űrlap :guilabel:`Megosztás` szakaszában kattintson a :guilabel:`Fájl megosztása` gombra. Az Odoo létrehoz egy megosztási :guilabel:`Webcím`-et, amely a :icon:`fa-clipboard` :guilabel:`(másolás)` ikonnal másolható, és bárkinek elküldhető: a hivatkozással bejelentkezés nélkül elérhető a fájl. A :guilabel:`Megosztás visszavonása` gombbal érvénytelenítheti a hivatkozást."
 
 #: ../../content/applications/productivity/documents.rst:106
 msgid "Both actions are logged in the document's chatter, with the user and the date."
@@ -13872,7 +13872,7 @@ msgstr "Az *E-Sign* alkalmazás külön funkció: kézi aláírások gyűjtése 
 
 #: ../../content/applications/productivity/sign.rst:872
 msgid "To enable it for a report, activate the :ref:`developer mode <developer-mode>`, go to :menuselection:`Settings --> Technical --> Reports`, open the report (e.g., the customer invoice), and enable :guilabel:`E-sign report`. From then on, every PDF generated from that report is signed before it is downloaded, printed, or sent."
-msgstr "Egy jelentéshez való engedélyezéséhez kapcsolja be a :ref:`fejlesztői módot <developer-mode>`, lépjen a :menuselection:`Beállítások --> Technikai --> Jelentések` menüpontra, nyissa meg a jelentést (például a vevői számlát), és kapcsolja be az :guilabel:`E-sign report` beállítást. Ettől kezdve az adott jelentésből előálló minden PDF aláírásra kerül, mielőtt letöltik, kinyomtatják vagy elküldik."
+msgstr "Egy jelentéshez való engedélyezéséhez kapcsolja be a :ref:`fejlesztői módot <developer-mode>`, lépjen a :menuselection:`Beállítások --> Technikai --> Jelentések` menüpontra, nyissa meg a jelentést (például a vevői számlát), és kapcsolja be az :guilabel:`E-aláírás riport` beállítást. Ettől kezdve az adott jelentésből előálló minden PDF aláírásra kerül, mielőtt letöltik, kinyomtatják vagy elküldik."
 
 #: ../../content/applications/productivity/sign.rst:878
 msgid "The signature is applied by the eYssen signing service. Each PDF is sent to it, together with the name and the VAT numbers of your company, so the database must be able to reach it. Each signed report is recorded in the technical logs."

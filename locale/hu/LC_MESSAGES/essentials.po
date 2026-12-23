@@ -566,7 +566,7 @@ msgstr "A háttérfeladatokat a *Job Queue* modul (`queue_job`) hajtja végre; e
 
 #: ../../content/applications/essentials/background_jobs.rst:130
 msgid "Users who belong to the :guilabel:`Job Queue Manager` group have access to the :menuselection:`Job Queue --> Queue --> Jobs` menu, which lists all the jobs of the database with their state, their execution time, and, for a failed job, the error. From a job, the :guilabel:`Requeue Job`, :guilabel:`Set to 'Done'`, and :guilabel:`Cancel job` buttons allow to run a failed job again, or to discard it."
-msgstr "A :guilabel:`Job Queue Manager` csoportba tartozó felhasználók hozzáférnek a :menuselection:`Job Queue --> Queue --> Jobs` menühöz, amely az adatbázis összes feladatát felsorolja az állapotukkal, a végrehajtási idejükkel és – sikertelen feladat esetén – a hibával együtt. Egy feladaton a :guilabel:`Requeue Job`, a :guilabel:`Set to 'Done'` és a :guilabel:`Cancel job` gombbal lehet a sikertelen feladatot újra futtatni, illetve elvetni."
+msgstr "A :guilabel:`Feladatsor-kezelő` csoportba tartozó felhasználók hozzáférnek a :menuselection:`Feladatsor --> Sor --> Állások` menühöz, amely az adatbázis összes feladatát felsorolja az állapotukkal, a végrehajtási idejükkel és – sikertelen feladat esetén – a hibával együtt. Egy feladaton a :guilabel:`Feladat újra sorba állítása`, az :guilabel:`Állítás „Kész” állapotba` és a :guilabel:`Feladat megszakítása` gombbal lehet a sikertelen feladatot újra futtatni, illetve elvetni."
 
 #: ../../content/applications/essentials/background_jobs.rst:137
 msgid "The jobs are only executed if the job runner is enabled in the configuration of the server. If the print or export jobs stay in the :guilabel:`Queued` status, contact your system administrator or your hosting provider."
@@ -658,15 +658,15 @@ msgstr ":guilabel:`Email`: adja meg az e-mail címet a domainnel együtt."
 
 #: ../../content/applications/essentials/contacts.rst:57
 msgid ":guilabel:`Website`: enter the full website address, starting with `http` or `https`."
-msgstr ":guilabel:`Website`: adja meg a teljes webcímet, `http` vagy `https` előtaggal kezdve."
+msgstr ":guilabel:`Weboldal`: adja meg a teljes webcímet, `http` vagy `https` előtaggal kezdve."
 
 #: ../../content/applications/essentials/contacts.rst:58
 msgid ":guilabel:`Title`: select :guilabel:`Doctor`, :guilabel:`Madam`, :guilabel:`Miss`, :guilabel:`Mister`, :guilabel:`Professor`, or create a new one directly from this field."
-msgstr ":guilabel:`Title`: válassza a :guilabel:`Doktor`, :guilabel:`Asszony`, :guilabel:`Kisasszony`, :guilabel:`Úr`, :guilabel:`Professzor` lehetőséget, vagy hozzon létre újat közvetlenül ebből a mezőből."
+msgstr ":guilabel:`Cím`: válassza a :guilabel:`Doktor`, :guilabel:`Asszony`, :guilabel:`Kisasszony`, :guilabel:`Úr`, :guilabel:`Professzor` lehetőséget, vagy hozzon létre újat közvetlenül ebből a mezőből."
 
 #: ../../content/applications/essentials/contacts.rst:60
 msgid ":guilabel:`Tags`: enter preconfigured tags by typing them in the field, or clicking the drop-down menu, and selecting one. To create a new one, type the new tag in the field, and click :guilabel:`Create` from the resulting drop-down menu."
-msgstr ":guilabel:`Tags`: adja meg az előre konfigurált címkéket a mezőbe gépelve, vagy kattintson a legördülő menüre és válasszon egyet. Új létrehozásához írja be az új címkét a mezőbe, majd kattintson a megjelenő legördülő menü :guilabel:`Create` elemére."
+msgstr ":guilabel:`Címkék`: adja meg az előre konfigurált címkéket a mezőbe gépelve, vagy kattintson a legördülő menüre és válasszon egyet. Új létrehozásához írja be az új címkét a mezőbe, majd kattintson a megjelenő legördülő menü :guilabel:`Létrehozás` elemére."
 
 #: ../../content/applications/essentials/contacts.rst:67
 msgid "Customer and supplier"
@@ -698,15 +698,15 @@ msgstr "Kapcsolatok és címek lap"
 
 #: ../../content/applications/essentials/contacts.rst:88
 msgid "At the bottom of the contact form are several tabs. On the :guilabel:`Contacts & Addresses` tab, contacts can be added that are associated with a :guilabel:`Company` and related addresses. For example, a specific contact person for the company can be listed here."
-msgstr "A kapcsolati űrlap alján több lap található. A :guilabel:`Contacts & Addresses` lapon olyan kapcsolatok adhatók hozzá, amelyek egy :guilabel:`Company` rekordhoz és kapcsolódó címekhez tartoznak. Például itt tüntethető fel a cég egy adott kapcsolattartója."
+msgstr "A kapcsolati űrlap alján több lap található. A :guilabel:`Kapcsolatok és címek` lapon olyan kapcsolatok adhatók hozzá, amelyek egy :guilabel:`Vállalat` rekordhoz és kapcsolódó címekhez tartoznak. Például itt tüntethető fel a cég egy adott kapcsolattartója."
 
 #: ../../content/applications/essentials/contacts.rst:92
 msgid "Multiple addresses can be added on both :guilabel:`Individual` and :guilabel:`Company` contacts. To do so, click :guilabel:`Add` in the :guilabel:`Contacts & Addresses` tab. Doing so reveals a :guilabel:`Create Contact` pop-up form, in which additional addresses can be configured."
-msgstr "Több cím is felvehető mind az :guilabel:`Individual`, mind a :guilabel:`Company` kapcsolatoknál. Ehhez kattintson az :guilabel:`Add` gombra a :guilabel:`Contacts & Addresses` lapon. Ekkor megjelenik egy :guilabel:`Create Contact` felugró ablak, amelyben további címek konfigurálhatók."
+msgstr "Több cím is felvehető mind az :guilabel:`Egyéni`, mind a :guilabel:`Vállalat` kapcsolatoknál. Ehhez kattintson a :guilabel:`Hozzáadás` gombra a :guilabel:`Kapcsolatok és címek` lapon. Ekkor megjelenik egy :guilabel:`Create Contact` felugró ablak, amelyben további címek konfigurálhatók."
 
 #: ../../content/applications/essentials/contacts.rst:105
 msgid "On the :guilabel:`Create Contact` pop-up form, start by clicking the default :guilabel:`Other Address` field at the top to reveal a drop-down menu of address-related options."
-msgstr "A :guilabel:`Create Contact` felugró ablakban először kattintson az oldal tetején lévő alapértelmezett :guilabel:`Other Address` mezőre a címmel kapcsolatos lehetőségek legördülő menüjének megjelenítéséhez."
+msgstr "A :guilabel:`Create Contact` felugró ablakban először kattintson az oldal tetején lévő alapértelmezett :guilabel:`Egyéb cím` mezőre a címmel kapcsolatos lehetőségek legördülő menüjének megjelenítéséhez."
 
 #: ../../content/applications/essentials/contacts.rst:108
 msgid "Select any of the following options:"
@@ -714,19 +714,19 @@ msgstr "Válasszon az alábbi lehetőségek közül:"
 
 #: ../../content/applications/essentials/contacts.rst:110
 msgid ":guilabel:`Contact`: adds another contact to the existing contact form."
-msgstr ":guilabel:`Contact`: egy másik kapcsolatot ad a meglévő kapcsolati űrlaphoz."
+msgstr ":guilabel:`Kapcsolat`: egy másik kapcsolatot ad a meglévő kapcsolati űrlaphoz."
 
 #: ../../content/applications/essentials/contacts.rst:111
 msgid ":guilabel:`Invoice Address`: adds a specific invoice address to the existing contact form."
-msgstr ":guilabel:`Invoice Address`: egy adott számlázási címet ad a meglévő kapcsolati űrlaphoz."
+msgstr ":guilabel:`Számlázási cím`: egy adott számlázási címet ad a meglévő kapcsolati űrlaphoz."
 
 #: ../../content/applications/essentials/contacts.rst:112
 msgid ":guilabel:`Delivery Address`: adds a specific delivery address to the existing contact form."
-msgstr ":guilabel:`Delivery Address`: egy adott szállítási címet ad a meglévő kapcsolati űrlaphoz."
+msgstr ":guilabel:`Szállítási cím`: egy adott szállítási címet ad a meglévő kapcsolati űrlaphoz."
 
 #: ../../content/applications/essentials/contacts.rst:113
 msgid ":guilabel:`Other Address`: adds an alternate address to the existing contact form."
-msgstr ":guilabel:`Other Address`: egy alternatív címet ad a meglévő kapcsolati űrlaphoz."
+msgstr ":guilabel:`Egyéb cím`: egy alternatív címet ad a meglévő kapcsolati űrlaphoz."
 
 #: ../../content/applications/essentials/contacts.rst:124
 msgid "Once an option is selected, enter the corresponding contact information that should be used for the specified address type."
@@ -734,11 +734,11 @@ msgstr "Miután kiválasztotta a kívánt lehetőséget, adja meg a megadott cí
 
 #: ../../content/applications/essentials/contacts.rst:127
 msgid "Add the :guilabel:`Contact Name`, :guilabel:`Address`, :guilabel:`Email`, along with the :guilabel:`Phone` and/or :guilabel:`Mobile` numbers below."
-msgstr "Adja meg az alábbi mezőket: :guilabel:`Contact Name`, :guilabel:`Address`, :guilabel:`Email`, valamint :guilabel:`Phone` és/vagy :guilabel:`Mobile` telefonszám."
+msgstr "Adja meg az alábbi mezőket: :guilabel:`Kapcsolat neve`, :guilabel:`Cím`, :guilabel:`Email`, valamint :guilabel:`Telefon` és/vagy :guilabel:`Mobil` telefonszám."
 
 #: ../../content/applications/essentials/contacts.rst:130
 msgid "Set the :guilabel:`Job Position`, which appears if the :guilabel:`Contact` address type has been selected. This is similar to the :guilabel:`Individual` contact."
-msgstr "Állítsa be a :guilabel:`Job Position` mezőt, amely akkor jelenik meg, ha a :guilabel:`Contact` címtípus lett kiválasztva. Ez hasonló az :guilabel:`Individual` kapcsolattípushoz."
+msgstr "Állítsa be a :guilabel:`Munkakör` mezőt, amely akkor jelenik meg, ha a :guilabel:`Kapcsolat` címtípus lett kiválasztva. Ez hasonló az :guilabel:`Egyéni` kapcsolattípushoz."
 
 #: ../../content/applications/essentials/contacts.rst:133
 msgid "To add a note, click on the text field next to :guilabel:`Notes`, and write anything that is applicable to the customer or contact."
@@ -830,7 +830,7 @@ msgstr "Partner Assignment fül"
 
 #: ../../content/applications/essentials/contacts.rst:214
 msgid "Next is the :guilabel:`Partner Assignment` tab, which by default, includes a :guilabel:`Geolocation` section, and other partner options, including :guilabel:`Partner Activation` and :guilabel:`Partner Review` configurations. These are **only** present when the *Resellers* module is installed."
-msgstr "A következő a :guilabel:`Partner Assignment` fül, amely alapértelmezés szerint tartalmaz egy :guilabel:`Geolocation` részt, valamint egyéb partnerbeállításokat, köztük a :guilabel:`Partner Activation` és a :guilabel:`Partner Review` konfigurációkat. Ezek **csak** akkor jelennek meg, ha a *Viszonteladók* modul telepítve van."
+msgstr "A következő a :guilabel:`Partner-hozzárendelés` fül, amely alapértelmezés szerint tartalmaz egy :guilabel:`Földrajzi elhelyezkedés` részt, valamint egyéb partnerbeállításokat, köztük a :guilabel:`Partner aktiválás` és a :guilabel:`Partner felülvizsgálata` konfigurációkat. Ezek **csak** akkor jelennek meg, ha a *Viszonteladók* modul telepítve van."
 
 #: ../../content/applications/essentials/contacts.rst:219
 msgid "Follow the :doc:`Resellers documentation <../sales/crm/track_leads/resellers>` for more information on publishing partners on the website."
@@ -842,7 +842,7 @@ msgstr "Tagság fül"
 
 #: ../../content/applications/essentials/contacts.rst:225
 msgid "Finally, there is the :guilabel:`Membership` tab on contact forms, which can help users manage any memberships that are being offered to this specific contact. It should be noted that this tab **only** appears when the *Members* application is installed."
-msgstr "Végül a kapcsolatlapok :guilabel:`Membership` fülén a felhasználók kezelhetik az adott kapcsolatnak kínált tagságokat. Megjegyzendő, hogy ez a fül **csak** akkor jelenik meg, ha a *Tagok* alkalmazás telepítve van."
+msgstr "Végül a kapcsolatlapok :guilabel:`Tagság` fülén a felhasználók kezelhetik az adott kapcsolatnak kínált tagságokat. Megjegyzendő, hogy ez a fül **csak** akkor jelenik meg, ha a *Tagok* alkalmazás telepítve van."
 
 #: ../../content/applications/essentials/contacts.rst:230
 msgid "Activate membership"
@@ -850,11 +850,11 @@ msgstr "Tagság aktiválása"
 
 #: ../../content/applications/essentials/contacts.rst:232
 msgid "To activate a contact's membership, click :guilabel:`Buy Membership` in the :guilabel:`Membership` tab of a contact form. On the pop-up window that appears, select a :guilabel:`Membership` from the drop-down menu. Then, configure a :guilabel:`Member Price`. Click :guilabel:`Invoice Membership` when both fields are filled in."
-msgstr "Egy kapcsolat tagságának aktiválásához kattintson a :guilabel:`Buy Membership` gombra a kapcsolatlap :guilabel:`Membership` fülén. A megjelenő felugró ablakban válasszon :guilabel:`Membership` elemet a legördülő menüből, majd adjon meg egy :guilabel:`Member Price` értéket. Ha mindkét mező ki van töltve, kattintson az :guilabel:`Invoice Membership` gombra."
+msgstr "Egy kapcsolat tagságának aktiválásához kattintson a :guilabel:`Tagság vásárlása` gombra a kapcsolatlap :guilabel:`Tagság` fülén. A megjelenő felugró ablakban válasszon :guilabel:`Tagság` elemet a legördülő menüből, majd adjon meg egy :guilabel:`Tagdíj` értéket. Ha mindkét mező ki van töltve, kattintson a :guilabel:`Tagság számlázás` gombra."
 
 #: ../../content/applications/essentials/contacts.rst:237
 msgid "Alternatively, to offer a free membership, tick the :guilabel:`Free Member` checkbox, in the :guilabel:`Membership` tab of a contact form."
-msgstr "Ingyenes tagság felajánlásához jelölje be a :guilabel:`Free Member` jelölőnégyzetet a kapcsolatlap :guilabel:`Membership` fülén."
+msgstr "Ingyenes tagság felajánlásához jelölje be az :guilabel:`Ingyenes tag` jelölőnégyzetet a kapcsolatlap :guilabel:`Tagság` fülén."
 
 #: ../../content/applications/essentials/contacts.rst:241
 msgid "Follow the :doc:`Members documentation <../sales/members>` for more information on publishing members on the website."
@@ -874,7 +874,7 @@ msgstr "Az Odoo itt megjeleníti az ehhez a kapcsolathoz tartozó, más alkalmaz
 
 #: ../../content/applications/essentials/contacts.rst:254
 msgid "For example, there is an :guilabel:`Opportunities` smart button, where all the opportunities related to this customer from the *CRM* app are accessible."
-msgstr "Például van egy :guilabel:`Opportunities` intelligens gomb, ahol a *CRM* alkalmazásból elérhetők az adott ügyféllel kapcsolatos összes lehetőség."
+msgstr "Például van egy :guilabel:`Lehetőségek` intelligens gomb, ahol a *CRM* alkalmazásból elérhetők az adott ügyféllel kapcsolatos összes lehetőség."
 
 #: ../../content/applications/essentials/contacts.rst:258
 msgid "If the corresponding applications are installed, their related smart buttons appear automatically on a contact form."
@@ -890,7 +890,7 @@ msgstr "A szállítások és a hűségkártyák *szintén* ilyen intelligens gom
 
 #: ../../content/applications/essentials/contacts.rst:270
 msgid "If the contact is a partner, the user can visit their partner page on the Odoo-built website by clicking the :guilabel:`Go to Website` smart button."
-msgstr "Ha a kapcsolat partner, a felhasználó az Odoo által épített weboldalon meglátogathatja a partner oldalát a :guilabel:`Go to Website` intelligens gombra kattintva."
+msgstr "Ha a kapcsolat partner, a felhasználó az Odoo által épített weboldalon meglátogathatja a partner oldalát az :guilabel:`Ugrás a honlapra` intelligens gombra kattintva."
 
 #: ../../content/applications/essentials/contacts.rst:274
 msgid "Archive contacts"
@@ -898,19 +898,19 @@ msgstr "Kapcsolatok archiválása"
 
 #: ../../content/applications/essentials/contacts.rst:276
 msgid "If a user decides they no longer want to have this contact active, the record can be archived. To do that, go to the :icon:`fa-cog` :guilabel:`Action` menu at the top of the contact form, and click :guilabel:`Archive`."
-msgstr "Ha a felhasználó úgy dönt, hogy a kapcsolatot már nem szeretné aktívan kezelni, a rekord archiválható. Ehhez lépjen a kapcsolatlap tetején található :icon:`fa-cog` :guilabel:`Action` menübe, majd kattintson az :guilabel:`Archive` lehetőségre."
+msgstr "Ha a felhasználó úgy dönt, hogy a kapcsolatot már nem szeretné aktívan kezelni, a rekord archiválható. Ehhez lépjen a kapcsolatlap tetején található :icon:`fa-cog` :guilabel:`Akció` menübe, majd kattintson az :guilabel:`Archiválás` lehetőségre."
 
 #: ../../content/applications/essentials/contacts.rst:280
 msgid "Then, click :guilabel:`OK` from the resulting :guilabel:`Confirmation` pop-up window."
-msgstr "Ezután kattintson az :guilabel:`OK` gombra a megjelenő :guilabel:`Confirmation` felugró ablakban."
+msgstr "Ezután kattintson az :guilabel:`OK` gombra a megjelenő :guilabel:`Megerősítés` felugró ablakban."
 
 #: ../../content/applications/essentials/contacts.rst:282
 msgid "With this contact successfully archived, as indicated by a banner at the top, they do not show up in the main contacts page, but they can still be searched for with the :guilabel:`Archived` filter."
-msgstr "Ha a kapcsolat sikeresen archiválva lett – ahogy azt az oldal tetején megjelenő banner jelzi –, nem jelenik meg a fő kapcsolatok oldalon, de az :guilabel:`Archived` szűrővel továbbra is megkereshető."
+msgstr "Ha a kapcsolat sikeresen archiválva lett – ahogy azt az oldal tetején megjelenő banner jelzi –, nem jelenik meg a fő kapcsolatok oldalon, de az :guilabel:`Archivált` szűrővel továbbra is megkereshető."
 
 #: ../../content/applications/essentials/contacts.rst:286
 msgid "A contact can be *unarchived*, if the user decides to work with them again. To do that, just click the :icon:`fa-cog` :guilabel:`Action` menu again at the top of the archived contact form, and click :guilabel:`Unarchive`. Upon doing so, the :guilabel:`Archived` banner is removed, and the contact is restored."
-msgstr "Egy kapcsolat *archiválásból visszaállítható*, ha a felhasználó úgy dönt, hogy ismét dolgozik vele. Ehhez kattintson újra az archivált kapcsolat űrlapjának tetején lévő :icon:`fa-cog` :guilabel:`Action` menüre, majd kattintson az :guilabel:`Unarchive` lehetőségre. Ezt követően az :guilabel:`Archived` banner eltűnik, és a kapcsolat visszaállításra kerül."
+msgstr "Egy kapcsolat *archiválásból visszaállítható*, ha a felhasználó úgy dönt, hogy ismét dolgozik vele. Ehhez kattintson újra az archivált kapcsolat űrlapjának tetején lévő :icon:`fa-cog` :guilabel:`Akció` menüre, majd kattintson a :guilabel:`Visszatöltés` lehetőségre. Ezt követően az :guilabel:`Archivált` banner eltűnik, és a kapcsolat visszaállításra kerül."
 
 #: ../../content/applications/essentials/contacts.rst:292
 msgid "Map view"
@@ -942,11 +942,11 @@ msgstr "Az összevonás visszafordíthatatlan művelet. **Ne** vonja össze a ka
 
 #: ../../content/applications/essentials/contacts/merge.rst:18
 msgid "Navigate to the :menuselection:`Contacts app`, and select the :icon:`oi-view-list` :guilabel:`(list)` icon. Select two or more duplicate contacts from the list, and tick the checkbox (on the far-left) for the contacts that should be merged. Then, click the :icon:`fa-cog` :guilabel:`Actions` icon, and select :guilabel:`Merge` from the resulting drop-down menu."
-msgstr "Lépjen a :menuselection:`Contacts app` menüpontra, és válassza az :icon:`oi-view-list` :guilabel:`(lista)` ikont. Válasszon ki kettő vagy több ismétlődő kapcsolatot a listából, és jelölje be a jelölőnégyzetet (a bal szélen) az összevonandó kapcsolatoknál. Ezután kattintson az :icon:`fa-cog` :guilabel:`Actions` ikonra, és a megjelenő legördülő menüből válassza az :guilabel:`Merge` lehetőséget."
+msgstr "Lépjen a :menuselection:`Contacts app` menüpontra, és válassza a :icon:`oi-view-list` :guilabel:`(lista)` ikont. Válasszon ki kettő vagy több ismétlődő kapcsolatot a listából, és jelölje be a jelölőnégyzetet (a bal szélen) az összevonandó kapcsolatoknál. Ezután kattintson az :icon:`fa-cog` :guilabel:`Akciók` ikonra, és a megjelenő legördülő menüből válassza az :guilabel:`Egyesítés` lehetőséget."
 
 #: ../../content/applications/essentials/contacts/merge.rst:31
 msgid "This opens the :guilabel:`Merge` pop-up window. From here, review the details of the contacts before confirming they should be merged. If any contacts in the list should **not** be merged, click the :icon:`fa-times` :guilabel:`(delete)` icon at the far right of the contact."
-msgstr "Ekkor megnyílik az :guilabel:`Merge` felugró ablak. Itt tekintse át a kapcsolatok adatait, mielőtt megerősíti az összevonást. Ha a listában szereplő valamely kapcsolatot **nem** kívánja összevonni, kattintson a kapcsolat jobb szélén található :icon:`fa-times` :guilabel:`(törlés)` ikonra."
+msgstr "Ekkor megnyílik az :guilabel:`Egyesítés` felugró ablak. Itt tekintse át a kapcsolatok adatait, mielőtt megerősíti az összevonást. Ha a listában szereplő valamely kapcsolatot **nem** kívánja összevonni, kattintson a kapcsolat jobb szélén található :icon:`fa-times` :guilabel:`(törlés)` ikonra."
 
 #: ../../content/applications/essentials/contacts/merge.rst:36
 msgid "Click the individual contact to open the record for that contact, and view additional information."
@@ -954,11 +954,11 @@ msgstr "Kattintson az egyes kapcsolatokra a kapcsolat rekordjának megnyitásáh
 
 #: ../../content/applications/essentials/contacts/merge.rst:48
 msgid "Click the :guilabel:`Destination Contact` field, and select an option from the drop-down list. This field defaults to the contact record that was created first in the system."
-msgstr "Kattintson a :guilabel:`Destination Contact` mezőre, és válasszon ki egy lehetőséget a legördülő listából. Ez a mező alapértelmezés szerint a rendszerben elsőként létrehozott kapcsolatrekordra van beállítva."
+msgstr "Kattintson a :guilabel:`Kapcsolati célszemély` mezőre, és válasszon ki egy lehetőséget a legördülő listából. Ez a mező alapértelmezés szerint a rendszerben elsőként létrehozott kapcsolatrekordra van beállítva."
 
 #: ../../content/applications/essentials/contacts/merge.rst:51
 msgid "After confirming the information on the pop-up window, click :guilabel:`Merge Contacts`."
-msgstr "Miután megerősítette a felugró ablakban szereplő információkat, kattintson a :guilabel:`Merge Contacts` gombra."
+msgstr "Miután megerősítette a felugró ablakban szereplő információkat, kattintson a :guilabel:`Fésüljön össze kapcsolatokat` gombra."
 
 #: ../../content/applications/essentials/contacts/merge.rst:54
 msgid "Deduplicate contacts"
@@ -966,11 +966,11 @@ msgstr "Duplikált kapcsolatok keresése"
 
 #: ../../content/applications/essentials/contacts/merge.rst:56
 msgid "After the merge is finished, a pop-up window appears confirming it is complete. This pop-up window also contains a :guilabel:`Deduplicate the other Contacts` button. This feature searches for duplicated records, based on selected criteria, and merges them automatically, or after manual approval."
-msgstr "Az összevonás befejezése után egy felugró ablak jelenik meg, amely megerősíti a művelet sikerességét. Ez a felugró ablak egy :guilabel:`Deduplicate the other Contacts` gombot is tartalmaz. Ez a funkció kiválasztott feltételek alapján megkeresi az ismétlődő rekordokat, és automatikusan, illetve manuális jóváhagyás után összevonja őket."
+msgstr "Az összevonás befejezése után egy felugró ablak jelenik meg, amely megerősíti a művelet sikerességét. Ez a felugró ablak egy :guilabel:`Másik kapcsolatok duplázása` gombot is tartalmaz. Ez a funkció kiválasztott feltételek alapján megkeresi az ismétlődő rekordokat, és automatikusan, illetve manuális jóváhagyás után összevonja őket."
 
 #: ../../content/applications/essentials/contacts/merge.rst:61
 msgid "Click the :guilabel:`Deduplicate the other Contacts` button to open the :guilabel:`Deduplicate Contacts` pop-up window."
-msgstr "Kattintson a :guilabel:`Deduplicate the other Contacts` gombra az :guilabel:`Deduplicate Contacts` felugró ablak megnyitásához."
+msgstr "Kattintson a :guilabel:`Másik kapcsolatok duplázása` gombra a :guilabel:`Kapcsolatok duplázása` felugró ablak megnyitásához."
 
 #: ../../content/applications/essentials/contacts/merge.rst:64
 msgid "Select one or more fields to be used in the search for duplicated records. Duplicated contacts can be searched, based on the following criteria:"
@@ -1278,7 +1278,7 @@ msgstr "Az Odoo teljes mértékben támogatja a negatív előjelként zárójelb
 
 #: ../../content/applications/essentials/export_import_data.rst:276
 msgid "When importing a :abbr:`CSV (Comma-separated Values)` file, the :guilabel:`Formatting` menu appears on the left-hand column. Under these options, the :guilabel:`Thousands Separator` can be changed."
-msgstr "Egy :abbr:`CSV (Comma-separated Values)` fájl importálásakor a :guilabel:`Formatting` menü megjelenik a bal oldali oszlopban. Ezen beállítások alatt az :guilabel:`Thousands Separator` módosítható."
+msgstr "Egy :abbr:`CSV (Comma-separated Values)` fájl importálásakor a :guilabel:`Formázás` menü megjelenik a bal oldali oszlopban. Ezen beállítások alatt az :guilabel:`Ezres elválasztó` módosítható."
 
 #: ../../content/applications/essentials/export_import_data.rst:280
 msgid "Examples of supported numbers (using 'thirty-two thousand' as the figure):"
@@ -1334,7 +1334,7 @@ msgstr "Az importálási előnézeti táblázat nem jelenik meg megfelelően"
 
 #: ../../content/applications/essentials/export_import_data.rst:303
 msgid "By default, the import preview is set on commas as field separators, and quotation marks as text delimiters. If the :abbr:`CSV (Comma-separated Values)` file does not have these settings, modify the :guilabel:`Formatting` options (displayed under the :guilabel:`Import` :abbr:`CSV (Comma-separated Values)` file bar after selecting the :abbr:`CSV (Comma-separated Values)` file)."
-msgstr "Alapértelmezés szerint az importálási előnézet vesszőt használ mezőelválasztóként, és idézőjeleket szövegelhatárolóként. Ha a :abbr:`CSV (Comma-separated Values)` fájl nem ezekkel a beállításokkal rendelkezik, módosítsa a :guilabel:`Formatting` beállításokat (amelyek az :guilabel:`Import` :abbr:`CSV (Comma-separated Values)` fájlsáv alatt jelennek meg a :abbr:`CSV (Comma-separated Values)` fájl kiválasztása után)."
+msgstr "Alapértelmezés szerint az importálási előnézet vesszőt használ mezőelválasztóként, és idézőjeleket szövegelhatárolóként. Ha a :abbr:`CSV (Comma-separated Values)` fájl nem ezekkel a beállításokkal rendelkezik, módosítsa a :guilabel:`Formázás` beállításokat (amelyek az :guilabel:`Importálás` :abbr:`CSV (Comma-separated Values)` fájlsáv alatt jelennek meg a :abbr:`CSV (Comma-separated Values)` fájl kiválasztása után)."
 
 #: ../../content/applications/essentials/export_import_data.rst:309
 msgid "If the :abbr:`CSV (Comma-separated Values)` file has a tabulation as a separator, Odoo does **not** detect the separations. The file format options need to be modified in the spreadsheet application. See the following :ref:`Change CSV file format <export_import_data/change-csv>` section."
@@ -1518,15 +1518,15 @@ msgstr "Válassza ki a megfelelő képfájlokat. A kiválasztott fájlok száma 
 
 #: ../../content/applications/essentials/export_import_data.rst:446
 msgid "Click :guilabel:`Test` to verify that all data is valid."
-msgstr "Kattintson a :guilabel:`Test` gombra az összes adat érvényességének ellenőrzéséhez."
+msgstr "Kattintson a :guilabel:`Tesztelés` gombra az összes adat érvényességének ellenőrzéséhez."
 
 #: ../../content/applications/essentials/export_import_data.rst:447
 msgid "Click :guilabel:`Import`. During the import process, Odoo performs a file check to automatically link the uploaded images to the imported data file. If there is no match, the data file is imported without any image."
-msgstr "Kattintson a :guilabel:`Import` gombra. Az importálás során az Odoo fájlellenőrzést végez, hogy automatikusan összekapcsolja a feltöltött képeket az importált adatfájllal. Ha nincs egyezés, az adatfájl képek nélkül kerül importálásra."
+msgstr "Kattintson az :guilabel:`Importálás` gombra. Az importálás során az Odoo fájlellenőrzést végez, hogy automatikusan összekapcsolja a feltöltött képeket az importált adatfájllal. Ha nincs egyezés, az adatfájl képek nélkül kerül importálásra."
 
 #: ../../content/applications/essentials/export_import_data.rst:453
 msgid "The :guilabel:`Files to import` section is enabled if the product template has an :guilabel:`Image` column with all fields populated."
-msgstr "A :guilabel:`Files to import` szakasz akkor aktív, ha a terméksablon tartalmaz egy :guilabel:`Image` oszlopot, amelynek minden mezője ki van töltve."
+msgstr "Az :guilabel:`Importálandó fájlok` szakasz akkor aktív, ha a terméksablon tartalmaz egy :guilabel:`Kép` oszlopot, amelynek minden mezője ki van töltve."
 
 #: ../../content/applications/essentials/export_import_data.rst:455
 msgid "The image file names in the data file must correspond to the uploaded image files."
@@ -1542,7 +1542,7 @@ msgstr "Rekordok többszöri importálása"
 
 #: ../../content/applications/essentials/export_import_data.rst:464
 msgid "If an imported file contains one of the columns: :guilabel:`External ID` or :guilabel:`Database ID`, records that have already been imported are modified, instead of being created. This is extremely useful as it allows users to import the same :abbr:`CSV (Comma-separated Values)` file several times, while having made some changes in between two imports."
-msgstr "Ha az importált fájl tartalmazza valamelyik oszlopot: :guilabel:`External ID` vagy :guilabel:`Database ID`, akkor a már korábban importált rekordok módosításra kerülnek az újak létrehozása helyett. Ez rendkívül hasznos, mivel lehetővé teszi, hogy a felhasználók ugyanazt a :abbr:`CSV (Comma-separated Values)` fájlt többször importálják, miközben a két importálás között módosításokat hajtottak végre."
+msgstr "Ha az importált fájl tartalmazza valamelyik oszlopot: :guilabel:`Külső azonosító` vagy :guilabel:`Adatbázis azonosító`, akkor a már korábban importált rekordok módosításra kerülnek az újak létrehozása helyett. Ez rendkívül hasznos, mivel lehetővé teszi, hogy a felhasználók ugyanazt a :abbr:`CSV (Comma-separated Values)` fájlt többször importálják, miközben a két importálás között módosításokat hajtottak végre."
 
 #: ../../content/applications/essentials/export_import_data.rst:469
 msgid "Odoo takes care of creating or modifying each record, depending if it is new or not."

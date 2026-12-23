@@ -1730,7 +1730,7 @@ msgstr "A **Helyszíni szolgáltatás** azt a munkát fedi le, amelyet a szerel�
 
 #: ../../content/applications/services/field_service.rst:13
 msgid "In this database, Field Service is not a separate application. It is a working mode of the :doc:`Project <project>` app, enabled per project through :ref:`project categories <project/categories>`. A project whose category has the :guilabel:`Field Service` flag gains an intervention :guilabel:`Location`, and the categories that add :guilabel:`Worksheet` and :guilabel:`Product` turn its tasks into full intervention sheets that can be printed, signed by the customer, and turned into a quotation."
-msgstr "Ebben az adatbázisban a Helyszíni szolgáltatás nem külön alkalmazás, hanem a :doc:`Projekt <project>` alkalmazás egyik munkamódja, amelyet projektenként a :ref:`projektkategóriák <project/categories>` kapcsolnak be. Az a projekt, amelynek a kategóriáján be van állítva a :guilabel:`Field Service` jelölő, kap egy kiszállási :guilabel:`Location` mezőt, a :guilabel:`Worksheet` és a :guilabel:`Product` opciót adó kategóriák pedig teljes értékű munkalappá alakítják a feladatait, amely nyomtatható, az ügyféllel aláíratható és árajánlattá alakítható."
+msgstr "Ebben az adatbázisban a Helyszíni szolgáltatás nem külön alkalmazás, hanem a :doc:`Projekt <project>` alkalmazás egyik munkamódja, amelyet projektenként a :ref:`projektkategóriák <project/categories>` kapcsolnak be. Az a projekt, amelynek a kategóriáján be van állítva a :guilabel:`Kiszállásos szolgáltatás` jelölő, kap egy kiszállási :guilabel:`Lokáció` mezőt, a :guilabel:`Munkalap` és a :guilabel:`Termék` opciót adó kategóriák pedig teljes értékű munkalappá alakítják a feladatait, amely nyomtatható, az ügyféllel aláíratható és árajánlattá alakítható."
 
 #: ../../content/applications/services/field_service.rst:21
 msgid "The features described in this section require the *Project Field Service* (`eyssen_project_fsm`), *Project Worksheet* (`eyssen_project_worksheet`) and *Project Product* (`eyssen_project_product`) modules, which all build on *Project Category* (`eyssen_project_category`)."
@@ -1757,7 +1757,7 @@ msgstr "A helyszíni szolgáltatás bekapcsolása egy kategórián"
 
 #: ../../content/applications/services/field_service/configuration.rst:14
 msgid "Go to :menuselection:`Project --> Configuration --> Project Category`, open a category (or create one), and tick the options you need:"
-msgstr "Lépjen a :menuselection:`Projekt --> Konfiguráció --> Project Category` menüpontra, nyisson meg egy kategóriát (vagy hozzon létre egyet), és jelölje be a szükséges opciókat:"
+msgstr "Lépjen a :menuselection:`Projekt --> Konfiguráció --> Projektkategória` menüpontra, nyisson meg egy kategóriát (vagy hozzon létre egyet), és jelölje be a szükséges opciókat:"
 
 #: ../../content/applications/services/field_service/configuration.rst:21
 #: ../../content/applications/services/project/categories.rst:26
@@ -1771,29 +1771,29 @@ msgstr "Hatása a kategóriát használó összes projekt feladataira"
 #: ../../content/applications/services/field_service/configuration.rst:23
 #: ../../content/applications/services/project/categories.rst:29
 msgid ":guilabel:`Field Service`"
-msgstr ":guilabel:`Field Service`"
+msgstr ":guilabel:`Kiszállásos szolgáltatás`"
 
 #: ../../content/applications/services/field_service/configuration.rst:24
 msgid "Adds the mandatory :guilabel:`Location` field on the task, so the technician knows where the intervention takes place."
-msgstr "Felveszi a feladatra a kötelező :guilabel:`Location` mezőt, hogy a szerelő tudja, hol zajlik a kiszállás."
+msgstr "Felveszi a feladatra a kötelező :guilabel:`Lokáció` mezőt, hogy a szerelő tudja, hol zajlik a kiszállás."
 
 #: ../../content/applications/services/field_service/configuration.rst:26
 #: ../../content/applications/services/project/categories.rst:32
 msgid ":guilabel:`Worksheet`"
-msgstr ":guilabel:`Worksheet`"
+msgstr ":guilabel:`Munkalap`"
 
 #: ../../content/applications/services/field_service/configuration.rst:27
 msgid "Adds the :guilabel:`Sign Report` and :guilabel:`Print` buttons and the :guilabel:`Quotations/Orders` smart button to the task."
-msgstr "Felveszi a feladatra a :guilabel:`Sign Report` és a :guilabel:`Print` gombot, valamint a :guilabel:`Quotations/Orders` okosgombot."
+msgstr "Felveszi a feladatra a :guilabel:`Riport aláírása` és a :guilabel:`Nyomtatás` gombot, valamint az :guilabel:`Árajánlatok/Rendelések` okosgombot."
 
 #: ../../content/applications/services/field_service/configuration.rst:29
 #: ../../content/applications/services/project/categories.rst:35
 msgid ":guilabel:`Product`"
-msgstr ":guilabel:`Product`"
+msgstr ":guilabel:`Termék`"
 
 #: ../../content/applications/services/field_service/configuration.rst:30
 msgid "Adds the :guilabel:`Products` tab, where the materials used during the intervention are recorded."
-msgstr "Felveszi a :guilabel:`Products` fület, ahol a kiszállás során felhasznált anyagokat rögzítik."
+msgstr "Felveszi a :guilabel:`Termékek` fület, ahol a kiszállás során felhasznált anyagokat rögzítik."
 
 #: ../../content/applications/services/field_service/configuration.rst:32
 #: ../../content/applications/services/project/categories.rst:38
@@ -1814,11 +1814,11 @@ msgstr "A kategória hozzárendelése a projekthez"
 
 #: ../../content/applications/services/field_service/configuration.rst:53
 msgid "Open a project, and in the :guilabel:`Categories` field add the field service category. A project can carry several categories; the field service behavior is activated as soon as **one** of them has the corresponding option."
-msgstr "Nyisson meg egy projektet, és a :guilabel:`Categories` mezőben vegye fel a helyszíni szolgáltatási kategóriát. Egy projekthez több kategória is tartozhat; a helyszíni szolgáltatás viselkedése akkor lép életbe, ha **legalább az egyiken** be van állítva a megfelelő opció."
+msgstr "Nyisson meg egy projektet, és a :guilabel:`Kategóriák` mezőben vegye fel a helyszíni szolgáltatási kategóriát. Egy projekthez több kategória is tartozhat; a helyszíni szolgáltatás viselkedése akkor lép életbe, ha **legalább az egyiken** be van állítva a megfelelő opció."
 
 #: ../../content/applications/services/field_service/configuration.rst:57
 msgid "The categories are also shown on the project cards in Kanban view and in the project list, and the search panel offers a :guilabel:`Category` filter and grouping."
-msgstr "A kategóriák a projektkártyákon Kanban nézetben és a projektlistában is megjelennek, a keresőpanel pedig :guilabel:`Category` szűrőt és csoportosítást kínál."
+msgstr "A kategóriák a projektkártyákon Kanban nézetben és a projektlistában is megjelennek, a keresőpanel pedig :guilabel:`Kategória` szűrőt és csoportosítást kínál."
 
 #: ../../content/applications/services/field_service/configuration.rst:61
 msgid "To create intervention projects that are always configured the same way, add the category to a :ref:`project template <project/templates>`. Projects created from that template receive the category, the stages, the tags, and the starting tasks automatically."
@@ -1856,11 +1856,11 @@ msgstr "Kattintson az :guilabel:`Új` gombra, vagy használja a :menuselection:`
 
 #: ../../content/applications/services/field_service/creating_tasks.rst:14
 msgid "Fill in the task title, the :guilabel:`Customer`, and the :guilabel:`Location`."
-msgstr "Töltse ki a feladat címét, az :guilabel:`Customer` és a :guilabel:`Location` mezőt."
+msgstr "Töltse ki a feladat címét, az :guilabel:`Ügyfél` és a :guilabel:`Lokáció` mezőt."
 
 #: ../../content/applications/services/field_service/creating_tasks.rst:15
 msgid "Add the planned date, the assignees, and the :guilabel:`Allocated Hours`, then save."
-msgstr "Adja meg a tervezett dátumot, a felelősöket és az :guilabel:`Allocated Hours` értékét, majd mentsen."
+msgstr "Adja meg a tervezett dátumot, a felelősöket és a :guilabel:`Kiosztott órák` értékét, majd mentsen."
 
 #: ../../content/applications/services/field_service/creating_tasks.rst:20
 msgid "Intervention location"
@@ -1868,15 +1868,15 @@ msgstr "A kiszállás helyszíne"
 
 #: ../../content/applications/services/field_service/creating_tasks.rst:22
 msgid "The :guilabel:`Location` field holds the address where the work is performed. It is **required** on tasks of a field service project."
-msgstr "A :guilabel:`Location` mező azt a címet tartalmazza, ahol a munkát végzik. Helyszíni szolgáltatási projekt feladatain a kitöltése **kötelező**."
+msgstr "A :guilabel:`Lokáció` mező azt a címet tartalmazza, ahol a munkát végzik. Helyszíni szolgáltatási projekt feladatain a kitöltése **kötelező**."
 
 #: ../../content/applications/services/field_service/creating_tasks.rst:25
 msgid "The selectable values are the customer chosen in the :guilabel:`Customer` field and that customer's child contacts. This makes it possible to keep the invoicing partner in :guilabel:`Customer` and still point the technician at the right site, shop, or building of that customer."
-msgstr "A választható értékek az :guilabel:`Customer` mezőben megadott ügyfél és annak alárendelt kapcsolatai. Így a számlázási partner maradhat az :guilabel:`Customer` mezőben, a szerelőt pedig az ügyfél megfelelő telephelyére, üzletébe vagy épületébe lehet irányítani."
+msgstr "A választható értékek az :guilabel:`Ügyfél` mezőben megadott ügyfél és annak alárendelt kapcsolatai. Így a számlázási partner maradhat az :guilabel:`Ügyfél` mezőben, a szerelőt pedig az ügyfél megfelelő telephelyére, üzletébe vagy épületébe lehet irányítani."
 
 #: ../../content/applications/services/field_service/creating_tasks.rst:30
 msgid "Create the sites of a customer as child contacts of type :guilabel:`Address` on the customer form. They then become available in the :guilabel:`Location` field of every intervention for that customer."
-msgstr "Az ügyfél telephelyeit :guilabel:`Cím` típusú alárendelt kapcsolatként hozza létre az ügyfél űrlapján. Ezek ezután minden, az adott ügyfélhez tartozó kiszállás :guilabel:`Location` mezőjében kiválaszthatóvá válnak."
+msgstr "Az ügyfél telephelyeit :guilabel:`Cím` típusú alárendelt kapcsolatként hozza létre az ügyfél űrlapján. Ezek ezután minden, az adott ügyfélhez tartozó kiszállás :guilabel:`Lokáció` mezőjében kiválaszthatóvá válnak."
 
 #: ../../content/applications/services/field_service/creating_tasks.rst:43
 msgid "Task creation from a sales order"
@@ -1884,7 +1884,7 @@ msgstr "Feladat létrehozása értékesítési rendelésből"
 
 #: ../../content/applications/services/field_service/creating_tasks.rst:45
 msgid "When a quotation containing a :ref:`service product <sales/invoicing/configured-service-product>` configured to create a task is confirmed, the task is created in the project set on the product. Point that product at your field service project to have interventions created directly by the sales team. Click the :guilabel:`Tasks` smart button on the sales order to open them."
-msgstr "Amikor visszaigazol egy olyan árajánlatot, amely feladat létrehozására beállított :ref:`szolgáltatástermékt <sales/invoicing/configured-service-product>` tartalmaz, a feladat a terméken beállított projektben jön létre. Állítsa be ezen a terméken a helyszíni szolgáltatási projektet, így az értékesítés közvetlenül hozhat létre kiszállásokat. A vevői megrendelésen a :guilabel:`Tasks` okosgombbal nyithatja meg őket."
+msgstr "Amikor visszaigazol egy olyan árajánlatot, amely feladat létrehozására beállított :ref:`szolgáltatástermékt <sales/invoicing/configured-service-product>` tartalmaz, a feladat a terméken beállított projektben jön létre. Állítsa be ezen a terméken a helyszíni szolgáltatási projektet, így az értékesítés közvetlenül hozhat létre kiszállásokat. A vevői megrendelésen a :guilabel:`Feladatok` okosgombbal nyithatja meg őket."
 
 #: ../../content/applications/services/field_service/creating_tasks.rst:51
 msgid ":doc:`../project/tasks/task_creation`"
@@ -1901,11 +1901,11 @@ msgstr "Termékmenedzsment"
 
 #: ../../content/applications/services/field_service/product_management.rst:5
 msgid "Technicians usually consume materials during an intervention. The :guilabel:`Products` tab of the task records what was used, at which price, and at which cost, so that the intervention can be billed and its profitability measured."
-msgstr "A szerelők a kiszállás során rendszerint anyagokat használnak fel. A feladat :guilabel:`Products` füle rögzíti, hogy mit használtak fel, milyen áron és milyen költséggel, így a kiszállás kiszámlázható és a jövedelmezősége mérhető."
+msgstr "A szerelők a kiszállás során rendszerint anyagokat használnak fel. A feladat :guilabel:`Termékek` füle rögzíti, hogy mit használtak fel, milyen áron és milyen költséggel, így a kiszállás kiszámlázható és a jövedelmezősége mérhető."
 
 #: ../../content/applications/services/field_service/product_management.rst:12
 msgid "The tab is displayed on the tasks of every project whose :ref:`category <field_service/category>` has the :guilabel:`Product` option enabled."
-msgstr "A fül minden olyan projekt feladatain megjelenik, amelynek a :ref:`kategóriáján <field_service/category>` be van kapcsolva a :guilabel:`Product` opció."
+msgstr "A fül minden olyan projekt feladatain megjelenik, amelynek a :ref:`kategóriáján <field_service/category>` be van kapcsolva a :guilabel:`Termék` opció."
 
 #: ../../content/applications/services/field_service/product_management.rst:18
 msgid "Recording the products used"
@@ -1913,31 +1913,31 @@ msgstr "A felhasznált termékek rögzítése"
 
 #: ../../content/applications/services/field_service/product_management.rst:20
 msgid "Open the task and go to the :guilabel:`Products` tab. Each line holds:"
-msgstr "Nyissa meg a feladatot, és lépjen a :guilabel:`Products` fülre. Minden sor a következőket tartalmazza:"
+msgstr "Nyissa meg a feladatot, és lépjen a :guilabel:`Termékek` fülre. Minden sor a következőket tartalmazza:"
 
 #: ../../content/applications/services/field_service/product_management.rst:22
 msgid ":guilabel:`Product` – the product or material used."
-msgstr ":guilabel:`Product` – a felhasznált termék vagy anyag."
+msgstr ":guilabel:`Termék` – a felhasznált termék vagy anyag."
 
 #: ../../content/applications/services/field_service/product_management.rst:23
 msgid ":guilabel:`Quantity` and :guilabel:`UoM` – the unit of measure defaults to the product's own unit."
-msgstr ":guilabel:`Quantity` és :guilabel:`UoM` – a mértékegység alapértelmezés szerint a termék saját mértékegysége."
+msgstr ":guilabel:`Mennyiség` és :guilabel:`M.e.` – a mértékegység alapértelmezés szerint a termék saját mértékegysége."
 
 #: ../../content/applications/services/field_service/product_management.rst:24
 msgid ":guilabel:`Unit Price` and :guilabel:`Subtotal` – computed from the :guilabel:`Pricelist` of the task (see below)."
-msgstr ":guilabel:`Unit Price` és :guilabel:`Subtotal` – a feladat :guilabel:`Pricelist` mezője alapján számítva (lásd alább)."
+msgstr ":guilabel:`Egységár` és :guilabel:`Részösszeg` – a feladat :guilabel:`Árlista` mezője alapján számítva (lásd alább)."
 
 #: ../../content/applications/services/field_service/product_management.rst:26
 msgid ":guilabel:`Unit Cost` and :guilabel:`Subtotal Cost` – the product's cost, converted into the task's currency. These two columns are only visible to users with purchase access rights."
-msgstr ":guilabel:`Unit Cost` és :guilabel:`Subtotal Cost` – a termék bekerülési költsége, a feladat pénznemére átszámítva. Ez a két oszlop csak a beszerzési jogosultsággal rendelkező felhasználók számára látható."
+msgstr ":guilabel:`Egységár` és :guilabel:`Részösszeg költség` – a termék bekerülési költsége, a feladat pénznemére átszámítva. Ez a két oszlop csak a beszerzési jogosultsággal rendelkező felhasználók számára látható."
 
 #: ../../content/applications/services/field_service/product_management.rst:29
 msgid "The :guilabel:`Quantity`, :guilabel:`Subtotal`, and :guilabel:`Subtotal Cost` columns are totaled at the bottom of the list, giving the material value and the material cost of the intervention at a glance."
-msgstr "A lista alján a :guilabel:`Quantity`, a :guilabel:`Subtotal` és a :guilabel:`Subtotal Cost` oszlop összegzése látható, így a kiszállás anyagértéke és anyagköltsége egy pillantással leolvasható."
+msgstr "A lista alján a :guilabel:`Mennyiség`, a :guilabel:`Részösszeg` és a :guilabel:`Részösszeg költség` oszlop összegzése látható, így a kiszállás anyagértéke és anyagköltsége egy pillantással leolvasható."
 
 #: ../../content/applications/services/field_service/product_management.rst:34
 msgid "The tab becomes read-only once the task is set to :guilabel:`Done` or :guilabel:`Canceled`, so a closed intervention can no longer be modified."
-msgstr "A fül csak olvashatóvá válik, amint a feladat :guilabel:`Done` vagy :guilabel:`Canceled` állapotba kerül, így a lezárt kiszállás már nem módosítható."
+msgstr "A fül csak olvashatóvá válik, amint a feladat :guilabel:`Kész` vagy :guilabel:`Visszavonva` állapotba kerül, így a lezárt kiszállás már nem módosítható."
 
 #: ../../content/applications/services/field_service/product_management.rst:48
 msgid "Pricelist and currency"
@@ -1945,7 +1945,7 @@ msgstr "Árlista és pénznem"
 
 #: ../../content/applications/services/field_service/product_management.rst:50
 msgid "Field service tasks carry a :guilabel:`Pricelist` field. When a :guilabel:`Customer` is set, the pricelist of that customer is proposed automatically; it can be changed manually as long as the task is not done or canceled. The prices in the :guilabel:`Products` tab, and the currency in which they are expressed, follow this pricelist."
-msgstr "A helyszíni szolgáltatási feladatokon van egy :guilabel:`Pricelist` mező. Ha be van állítva :guilabel:`Customer`, a rendszer automatikusan az adott ügyfél árlistáját ajánlja fel; ez kézzel módosítható mindaddig, amíg a feladat nincs kész vagy törölt állapotban. A :guilabel:`Products` fülön szereplő árak és a pénznemük is ezt az árlistát követik."
+msgstr "A helyszíni szolgáltatási feladatokon van egy :guilabel:`Árlista` mező. Ha be van állítva :guilabel:`Ügyfél`, a rendszer automatikusan az adott ügyfél árlistáját ajánlja fel; ez kézzel módosítható mindaddig, amíg a feladat nincs kész vagy törölt állapotban. A :guilabel:`Termékek` fülön szereplő árak és a pénznemük is ezt az árlistát követik."
 
 #: ../../content/applications/services/field_service/product_management.rst:56
 msgid ":doc:`../../sales/sales/products_prices/prices/pricing`"
@@ -1961,7 +1961,7 @@ msgstr "A **munkalap** a kiszállás jelentése: mi történt, mennyi ideig tart
 
 #: ../../content/applications/services/field_service/worksheets.rst:12
 msgid "Worksheets are available on the tasks of every project whose :ref:`category <field_service/category>` has the :guilabel:`Worksheet` option enabled. To have the time spent appear on the worksheet, the project must also allow :doc:`timesheets <../timesheets>`."
-msgstr "Munkalap minden olyan projekt feladatain érhető el, amelynek a :ref:`kategóriáján <field_service/category>` be van kapcsolva a :guilabel:`Worksheet` opció. Ahhoz, hogy a ráfordított idő is megjelenjen a munkalapon, a projekten engedélyezni kell a :doc:`munkaidő-nyilvántartást <../timesheets>` is."
+msgstr "Munkalap minden olyan projekt feladatain érhető el, amelynek a :ref:`kategóriáján <field_service/category>` be van kapcsolva a :guilabel:`Munkalap` opció. Ahhoz, hogy a ráfordított idő is megjelenjen a munkalapon, a projekten engedélyezni kell a :doc:`munkaidő-nyilvántartást <../timesheets>` is."
 
 #: ../../content/applications/services/field_service/worksheets.rst:19
 msgid "What the worksheet contains"
@@ -1973,23 +1973,23 @@ msgstr "A munkalap magából a feladatból készül, így nincs külön kitölte
 
 #: ../../content/applications/services/field_service/worksheets.rst:24
 msgid "the customer and, in the header, the task :guilabel:`Name`, the :guilabel:`Deadline`, and the :guilabel:`Allocated Hours`;"
-msgstr "az ügyfél, a fejlécben pedig a feladat :guilabel:`Name`, :guilabel:`Deadline` és :guilabel:`Allocated Hours` értéke;"
+msgstr "az ügyfél, a fejlécben pedig a feladat :guilabel:`Név`, :guilabel:`Határidő` és :guilabel:`Kiosztott órák` értéke;"
 
 #: ../../content/applications/services/field_service/worksheets.rst:26
 msgid "the :guilabel:`Description` of the task;"
-msgstr "a feladat :guilabel:`Description` mezője;"
+msgstr "a feladat :guilabel:`Leírás` mezője;"
 
 #: ../../content/applications/services/field_service/worksheets.rst:27
 msgid "a :guilabel:`Services` table listing every timesheet entry (date, employee, description, time spent), followed by the total time spent;"
-msgstr "egy :guilabel:`Services` táblázat, amely felsorolja az összes munkaidő-bejegyzést (dátum, alkalmazott, leírás, ráfordított idő), majd a ráfordított idő összesenjét;"
+msgstr "egy :guilabel:`Szolgáltatások` táblázat, amely felsorolja az összes munkaidő-bejegyzést (dátum, alkalmazott, leírás, ráfordított idő), majd a ráfordított idő összesenjét;"
 
 #: ../../content/applications/services/field_service/worksheets.rst:29
 msgid "a :guilabel:`Products` table listing the materials recorded in the :ref:`Products tab <field_service/products-tab>` with their quantities."
-msgstr "egy :guilabel:`Products` táblázat, amely a :ref:`Products fülön <field_service/products-tab>` rögzített anyagokat sorolja fel a mennyiségükkel együtt."
+msgstr "egy :guilabel:`Termékek` táblázat, amely a :ref:`Products fülön <field_service/products-tab>` rögzített anyagokat sorolja fel a mennyiségükkel együtt."
 
 #: ../../content/applications/services/field_service/worksheets.rst:32
 msgid "Sections that have no data are left out: a task without timesheet entries produces a worksheet without the :guilabel:`Services` table."
-msgstr "Az adat nélküli szakaszok kimaradnak: a munkaidő-bejegyzés nélküli feladatból :guilabel:`Services` táblázat nélküli munkalap készül."
+msgstr "Az adat nélküli szakaszok kimaradnak: a munkaidő-bejegyzés nélküli feladatból :guilabel:`Szolgáltatások` táblázat nélküli munkalap készül."
 
 #: ../../content/applications/services/field_service/worksheets.rst:46
 msgid "Printing and signing the worksheet"
@@ -2001,15 +2001,15 @@ msgstr "A feladat fejlécében két gomb érhető el:"
 
 #: ../../content/applications/services/field_service/worksheets.rst:50
 msgid ":guilabel:`Print` generates the **Worksheet** PDF. The report is rendered in the customer's language. It is also available from the :icon:`fa-cog` :guilabel:`Actions` menu of the task list, so several worksheets can be printed at once."
-msgstr "A :guilabel:`Print` gomb elkészíti a **Worksheet** PDF-et. A jelentés az ügyfél nyelvén készül el. A feladatlista :icon:`fa-cog` :guilabel:`Műveletek` menüjéből is elérhető, így egyszerre több munkalap is nyomtatható."
+msgstr "A :guilabel:`Nyomtatás` gomb elkészíti a **Worksheet** PDF-et. A jelentés az ügyfél nyelvén készül el. A feladatlista :icon:`fa-cog` :guilabel:`Műveletek` menüjéből is elérhető, így egyszerre több munkalap is nyomtatható."
 
 #: ../../content/applications/services/field_service/worksheets.rst:53
 msgid ":guilabel:`Sign Report` opens the task in the customer portal, where the customer can review the intervention and sign it off on the technician's device."
-msgstr "A :guilabel:`Sign Report` gomb megnyitja a feladatot az ügyfélportálon, ahol az ügyfél átnézheti a kiszállást, és a szerelő eszközén alá is írhatja."
+msgstr "A :guilabel:`Riport aláírása` gomb megnyitja a feladatot az ügyfélportálon, ahol az ügyfél átnézheti a kiszállást, és a szerelő eszközén alá is írhatja."
 
 #: ../../content/applications/services/field_service/worksheets.rst:56
 msgid "Customers who open the task in their portal see a :guilabel:`View Timesheet` button that downloads the same worksheet as a PDF."
-msgstr "Azok az ügyfelek, akik a portálon nyitják meg a feladatot, egy :guilabel:`View Timesheet` gombot látnak, amellyel PDF-ként tölthetik le ugyanezt a munkalapot."
+msgstr "Azok az ügyfelek, akik a portálon nyitják meg a feladatot, egy :guilabel:`Időkimutatás megtekintése` gombot látnak, amellyel PDF-ként tölthetik le ugyanezt a munkalapot."
 
 #: ../../content/applications/services/field_service/worksheets.rst:70
 msgid "Creating a quotation from the intervention"
@@ -2017,7 +2017,7 @@ msgstr "Árajánlat készítése a kiszállásból"
 
 #: ../../content/applications/services/field_service/worksheets.rst:72
 msgid "Click :guilabel:`Create Quotation` in the header of the task to turn the recorded work into a quotation. The button is available to users with sales rights on tasks that have the :guilabel:`Products` tab."
-msgstr "A rögzített munkát a feladat fejlécében lévő :guilabel:`Create Quotation` gombbal alakíthatja árajánlattá. A gomb az értékesítési jogosultsággal rendelkező felhasználók számára érhető el azokon a feladatokon, amelyeken van :guilabel:`Products` fül."
+msgstr "A rögzített munkát a feladat fejlécében lévő :guilabel:`Árajánlat létrehozása` gombbal alakíthatja árajánlattá. A gomb az értékesítési jogosultsággal rendelkező felhasználók számára érhető el azokon a feladatokon, amelyeken van :guilabel:`Termékek` fül."
 
 #: ../../content/applications/services/field_service/worksheets.rst:76
 msgid "The quotation is created for the task's customer, with the task's :ref:`pricelist <field_service/pricelist>`, and the task name as source document. Its lines are built as follows:"
@@ -2025,19 +2025,19 @@ msgstr "Az árajánlat a feladat ügyfelére, a feladat :ref:`árlistájával <f
 
 #: ../../content/applications/services/field_service/worksheets.rst:79
 msgid "a :guilabel:`Services` section containing the timesheet entries of the task, each with the time spent expressed in hours;"
-msgstr "egy :guilabel:`Services` szakasz, amely a feladat munkaidő-bejegyzéseit tartalmazza, mindegyiket a ráfordított idővel, órában kifejezve;"
+msgstr "egy :guilabel:`Szolgáltatások` szakasz, amely a feladat munkaidő-bejegyzéseit tartalmazza, mindegyiket a ráfordított idővel, órában kifejezve;"
 
 #: ../../content/applications/services/field_service/worksheets.rst:81
 msgid "if the task has no timesheet entries but has :guilabel:`Allocated Hours`, a single :guilabel:`Service Fee` line of that many hours instead;"
-msgstr "ha a feladatnak nincs munkaidő-bejegyzése, de van :guilabel:`Allocated Hours` értéke, akkor helyettük egyetlen, ennyi órányi :guilabel:`Service Fee` sor;"
+msgstr "ha a feladatnak nincs munkaidő-bejegyzése, de van :guilabel:`Kiosztott órák` értéke, akkor helyettük egyetlen, ennyi órányi :guilabel:`Szolgáltatási díj` sor;"
 
 #: ../../content/applications/services/field_service/worksheets.rst:83
 msgid "a :guilabel:`Products` section containing the lines of the :guilabel:`Products` tab."
-msgstr "egy :guilabel:`Products` szakasz, amely a :guilabel:`Products` fül sorait tartalmazza."
+msgstr "egy :guilabel:`Termékek` szakasz, amely a :guilabel:`Termékek` fül sorait tartalmazza."
 
 #: ../../content/applications/services/field_service/worksheets.rst:85
 msgid "The quotation opens directly for review. The number of quotations and orders linked to the task is shown on the :guilabel:`Quotations/Orders` smart button, which opens them."
-msgstr "Az árajánlat azonnal megnyílik ellenőrzésre. A feladathoz kapcsolódó árajánlatok és megrendelések számát a :guilabel:`Quotations/Orders` okosgomb mutatja, amellyel meg is nyithatja őket."
+msgstr "Az árajánlat azonnal megnyílik ellenőrzésre. A feladathoz kapcsolódó árajánlatok és megrendelések számát az :guilabel:`Árajánlatok/Rendelések` okosgomb mutatja, amellyel meg is nyithatja őket."
 
 #: ../../content/applications/services/field_service/worksheets.rst:89
 msgid "The service lines are created with a quantity and a unit of measure but **without a product**. Pick the service product on each line before confirming the quotation, so that the correct price and income account are applied."
@@ -3974,7 +3974,7 @@ msgstr "Kategória létrehozása"
 
 #: ../../content/applications/services/project/categories.rst:18
 msgid "Go to :menuselection:`Project --> Configuration --> Project Category` and click :guilabel:`New`. Fill in the :guilabel:`Project Category` name, pick a :guilabel:`Color`, and set the options you want the category to enable:"
-msgstr "Lépjen a :menuselection:`Projekt --> Konfiguráció --> Project Category` menüpontra, és kattintson az :guilabel:`Új` gombra. Töltse ki a :guilabel:`Project Category` nevet, válasszon :guilabel:`Szín` értéket, és állítsa be azokat az opciókat, amelyeket a kategóriával be szeretne kapcsolni:"
+msgstr "Lépjen a :menuselection:`Projekt --> Konfiguráció --> Projektkategória` menüpontra, és kattintson az :guilabel:`Új` gombra. Töltse ki a :guilabel:`Projektkategória` nevet, válasszon :guilabel:`Szín` értéket, és állítsa be azokat az opciókat, amelyeket a kategóriával be szeretne kapcsolni:"
 
 #: ../../content/applications/services/project/categories.rst:27
 msgid "What it adds to the projects and tasks"
@@ -3986,7 +3986,7 @@ msgstr "Modul"
 
 #: ../../content/applications/services/project/categories.rst:30
 msgid "The intervention :guilabel:`Location` on the task."
-msgstr "A kiszállási :guilabel:`Location` mező a feladaton."
+msgstr "A kiszállási :guilabel:`Lokáció` mező a feladaton."
 
 #: ../../content/applications/services/project/categories.rst:31
 msgid "`eyssen_project_fsm`"
@@ -3994,7 +3994,7 @@ msgstr "`eyssen_project_fsm`"
 
 #: ../../content/applications/services/project/categories.rst:33
 msgid "The :guilabel:`Sign Report` and :guilabel:`Print` buttons, and the quotation creation."
-msgstr "A :guilabel:`Sign Report` és a :guilabel:`Print` gomb, valamint az árajánlat létrehozása."
+msgstr "A :guilabel:`Riport aláírása` és a :guilabel:`Nyomtatás` gomb, valamint az árajánlat létrehozása."
 
 #: ../../content/applications/services/project/categories.rst:34
 msgid "`eyssen_project_worksheet`"
@@ -4002,7 +4002,7 @@ msgstr "`eyssen_project_worksheet`"
 
 #: ../../content/applications/services/project/categories.rst:36
 msgid "The :guilabel:`Products` tab on the task."
-msgstr "A :guilabel:`Products` fül a feladaton."
+msgstr "A :guilabel:`Termékek` fül a feladaton."
 
 #: ../../content/applications/services/project/categories.rst:37
 msgid "`eyssen_project_product`"
@@ -4026,7 +4026,7 @@ msgstr "Kategóriák használata a projekteken"
 
 #: ../../content/applications/services/project/categories.rst:56
 msgid "Open a project and add one or more categories in the :guilabel:`Categories` field of the project settings. The categories are then displayed:"
-msgstr "Nyisson meg egy projektet, és a projektbeállítások :guilabel:`Categories` mezőjében vegyen fel egy vagy több kategóriát. A kategóriák ezután a következő helyeken jelennek meg:"
+msgstr "Nyisson meg egy projektet, és a projektbeállítások :guilabel:`Kategóriák` mezőjében vegyen fel egy vagy több kategóriát. A kategóriák ezután a következő helyeken jelennek meg:"
 
 #: ../../content/applications/services/project/categories.rst:59
 msgid "on the project cards in Kanban view and as a column in the project list;"
@@ -4034,7 +4034,7 @@ msgstr "a projektkártyákon Kanban nézetben és külön oszlopként a projektl
 
 #: ../../content/applications/services/project/categories.rst:60
 msgid "in the search panel of the project list, where :guilabel:`Category` is available both as a filter field and as a grouping;"
-msgstr "a projektlista keresőpaneljén, ahol a :guilabel:`Category` szűrőmezőként és csoportosításként is elérhető;"
+msgstr "a projektlista keresőpaneljén, ahol a :guilabel:`Kategória` szűrőmezőként és csoportosításként is elérhető;"
 
 #: ../../content/applications/services/project/categories.rst:62
 msgid "on every task of the project, as a read-only field."
@@ -4054,7 +4054,7 @@ msgstr "Árlista a feladatokon"
 
 #: ../../content/applications/services/project/categories.rst:76
 msgid "Installing *Project Category* also adds a :guilabel:`Pricelist` field, with its :guilabel:`Currency`, to project tasks. When a :guilabel:`Customer` is selected, the customer's pricelist is filled in automatically; it can be changed manually afterwards. Tasks that are :guilabel:`Done` or :guilabel:`Canceled` keep the pricelist they had."
-msgstr "A *Project Category* telepítése a projektfeladatokat egy :guilabel:`Pricelist` mezővel és a hozzá tartozó :guilabel:`Currency` mezővel is kiegészíti. Ha kiválaszt egy :guilabel:`Ügyfél` értéket, a rendszer automatikusan kitölti az ügyfél árlistáját; ez utólag kézzel módosítható. A :guilabel:`Done` vagy :guilabel:`Canceled` állapotú feladatok megtartják a korábbi árlistájukat."
+msgstr "A *Project Category* telepítése a projektfeladatokat egy :guilabel:`Árlista` mezővel és a hozzá tartozó :guilabel:`Pénznem` mezővel is kiegészíti. Ha kiválaszt egy :guilabel:`Ügyfél` értéket, a rendszer automatikusan kitölti az ügyfél árlistáját; ez utólag kézzel módosítható. A :guilabel:`Kész` vagy :guilabel:`Visszavonva` állapotú feladatok megtartják a korábbi árlistájukat."
 
 #: ../../content/applications/services/project/categories.rst:81
 msgid "The pricelist determines the prices of the :ref:`products used on the task <field_service/products-tab>` and the currency of the quotation created from it."
@@ -4091,7 +4091,7 @@ msgstr "Tervezett dátumok"
 
 #: ../../content/applications/services/project/gantt_planning.rst:16
 msgid "The Gantt bar of a task is drawn between its :guilabel:`Start Date` and its :guilabel:`Planned End`; both fields are on the task form, next to the :guilabel:`Deadline`. The deadline itself is kept separate and is drawn on the chart as a marker, so that the plan and the commitment stay distinguishable."
-msgstr "A feladat Gantt-sávja a :guilabel:`Kezdő dátum` és a :guilabel:`Tervezett vég` mező között húzódik; mindkét mező a feladat űrlapján található, a :guilabel:`Deadline` mellett. Maga a határidő ettől külön marad, és jelölőként jelenik meg a diagramon, így a terv és a vállalás továbbra is megkülönböztethető."
+msgstr "A feladat Gantt-sávja a :guilabel:`Kezdő dátum` és a :guilabel:`Tervezett vég` mező között húzódik; mindkét mező a feladat űrlapján található, a :guilabel:`Határidő` mellett. Maga a határidő ettől külön marad, és jelölőként jelenik meg a diagramon, így a terv és a vállalás továbbra is megkülönböztethető."
 
 #: ../../content/applications/services/project/gantt_planning.rst:21
 msgid "Two more fields control how the task appears:"
@@ -4127,7 +4127,7 @@ msgstr "Munka a Gantt nézetben"
 
 #: ../../content/applications/services/project/gantt_planning.rst:41
 msgid "Open :menuselection:`Project --> Tasks` (or the tasks of a project) and switch to the :icon:`fa-tasks` :guilabel:`Gantt` view. The view opens on the :guilabel:`Month` scale, grouped by assignee, and offers the :guilabel:`Day`, :guilabel:`Week`, :guilabel:`Month`, and :guilabel:`Year` scales."
-msgstr "Nyissa meg a :menuselection:`Projekt --> Feladatok` menüpontot (vagy egy projekt feladatait), és váltson az :icon:`fa-tasks` :guilabel:`Gantt` nézetre. A nézet a :guilabel:`Month` léptékkel, felelős szerinti csoportosítással nyílik meg, és a :guilabel:`Day`, :guilabel:`Week`, :guilabel:`Month` és :guilabel:`Year` léptéket kínálja."
+msgstr "Nyissa meg a :menuselection:`Projekt --> Feladatok` menüpontot (vagy egy projekt feladatait), és váltson a :icon:`fa-tasks` :guilabel:`Gantt` nézetre. A nézet a :guilabel:`Hónap` léptékkel, felelős szerinti csoportosítással nyílik meg, és a :guilabel:`Nap`, :guilabel:`Hét`, :guilabel:`Hónap` és :guilabel:`Év` léptéket kínálja."
 
 #: ../../content/applications/services/project/gantt_planning.rst:46
 msgid "In this view you can:"
@@ -4143,7 +4143,7 @@ msgstr "egy üres cellába rajzolt sávval beütemezhet egy ütemezetlen feladat
 
 #: ../../content/applications/services/project/gantt_planning.rst:51
 msgid "open the :guilabel:`Unscheduled` panel to plan the tasks that have no dates yet;"
-msgstr "az :guilabel:`Unscheduled` panelen beütemezheti a még dátum nélküli feladatokat;"
+msgstr "a :guilabel:`Nincs ütemezve` panelen beütemezheti a még dátum nélküli feladatokat;"
 
 #: ../../content/applications/services/project/gantt_planning.rst:52
 msgid "shift the successors of a task automatically when you move it;"
@@ -4151,7 +4151,7 @@ msgstr "áthelyezéskor automatikusan eltolhatja a feladat rákövetkezőit;"
 
 #: ../../content/applications/services/project/gantt_planning.rst:53
 msgid "display the columns :guilabel:`Assignees`, :guilabel:`Stage`, :guilabel:`Allocated Hours`, and :guilabel:`Deadline` next to the chart;"
-msgstr "megjelenítheti a diagram mellett az :guilabel:`Assignees`, :guilabel:`Stage`, :guilabel:`Allocated Hours` és :guilabel:`Deadline` oszlopot;"
+msgstr "megjelenítheti a diagram mellett a :guilabel:`Hozzárendelések`, :guilabel:`Szakasz`, :guilabel:`Kiosztott órák` és :guilabel:`Határidő` oszlopot;"
 
 #: ../../content/applications/services/project/gantt_planning.rst:55
 msgid "show the **critical path**, the **baseline**, and the **workload** of the assignees."
@@ -4408,43 +4408,43 @@ msgstr "Az alkalmazás választható funkcióit a :menuselection:`Projekt --> Ko
 
 #: ../../content/applications/services/project/project_management.rst:179
 msgid ":guilabel:`Tasks Management`"
-msgstr ":guilabel:`Tasks Management`"
+msgstr ":guilabel:`Feladatok kezelése`"
 
 #: ../../content/applications/services/project/project_management.rst:173
 msgid ":guilabel:`Recurring Tasks` – auto-generate the tasks of regular activities. See :doc:`tasks/recurring_tasks`."
-msgstr ":guilabel:`Recurring Tasks` – a rendszeres tevékenységek feladatainak automatikus létrehozása. Lásd: :doc:`tasks/recurring_tasks`."
+msgstr ":guilabel:`Ismétlődő feladatok` – a rendszeres tevékenységek feladatainak automatikus létrehozása. Lásd: :doc:`tasks/recurring_tasks`."
 
 #: ../../content/applications/services/project/project_management.rst:175
 msgid ":guilabel:`Task Dependencies` – determine the order in which tasks must be performed. See :doc:`tasks/task_dependencies`."
-msgstr ":guilabel:`Task Dependencies` – annak meghatározása, hogy a feladatokat milyen sorrendben kell elvégezni. Lásd: :doc:`tasks/task_dependencies`."
+msgstr ":guilabel:`Feladatfüggőségek` – annak meghatározása, hogy a feladatokat milyen sorrendben kell elvégezni. Lásd: :doc:`tasks/task_dependencies`."
 
 #: ../../content/applications/services/project/project_management.rst:177
 msgid ":guilabel:`Project Stages` – track the progress of the projects themselves, not only of their tasks."
-msgstr ":guilabel:`Project Stages` – nemcsak a feladatok, hanem maguknak a projekteknek az előrehaladását is követi."
+msgstr ":guilabel:`Projekt szakaszok` – nemcsak a feladatok, hanem maguknak a projekteknek az előrehaladását is követi."
 
 #: ../../content/applications/services/project/project_management.rst:179
 msgid ":guilabel:`Milestones` – track the major progress points that must be reached."
-msgstr ":guilabel:`Milestones` – a teljesítendő fontosabb előrehaladási pontok követése."
+msgstr ":guilabel:`Mérföldkövek` – a teljesítendő fontosabb előrehaladási pontok követése."
 
 #: ../../content/applications/services/project/project_management.rst:182
 msgid ":guilabel:`Time Management`"
-msgstr ":guilabel:`Time Management`"
+msgstr ":guilabel:`Idő menedzsment`"
 
 #: ../../content/applications/services/project/project_management.rst:182
 msgid ":guilabel:`Timesheets` – log the time spent on projects and tasks. See :doc:`../timesheets`."
-msgstr ":guilabel:`Timesheets` – a projektekre és feladatokra fordított idő rögzítése. Lásd: :doc:`../timesheets`."
+msgstr ":guilabel:`Időkimutatások` – a projektekre és feladatokra fordított idő rögzítése. Lásd: :doc:`../timesheets`."
 
 #: ../../content/applications/services/project/project_management.rst:185
 msgid ":guilabel:`Analytics`"
-msgstr ":guilabel:`Analytics`"
+msgstr ":guilabel:`Analitika`"
 
 #: ../../content/applications/services/project/project_management.rst:185
 msgid ":guilabel:`Customer Ratings` – ask customers to rate the work done on their tasks."
-msgstr ":guilabel:`Customer Ratings` – az ügyfelek értékelést adhatnak a feladataikon végzett munkára."
+msgstr ":guilabel:`Ügyfél általi értékelések` – az ügyfelek értékelést adhatnak a feladataikon végzett munkára."
 
 #: ../../content/applications/services/project/project_management.rst:195
 msgid "The :guilabel:`Configuration` menu also holds the lists that these features rely on: :guilabel:`Project Stages`, :guilabel:`Task Stages`, :guilabel:`Tags`, :guilabel:`Activity Types`, and :guilabel:`Activity Plans`."
-msgstr "A :guilabel:`Konfiguráció` menü tartalmazza azokat a listákat is, amelyekre ezek a funkciók épülnek: :guilabel:`Project Stages`, :guilabel:`Task Stages`, :guilabel:`Tags`, :guilabel:`Activity Types` és :guilabel:`Activity Plans`."
+msgstr "A :guilabel:`Konfiguráció` menü tartalmazza azokat a listákat is, amelyekre ezek a funkciók épülnek: :guilabel:`Projekt szakaszok`, :guilabel:`Feladat szakaszok`, :guilabel:`Címkék`, :guilabel:`Tevékenység típusok` és :guilabel:`Tevékenység tervek`."
 
 #: ../../content/applications/services/project/project_management.rst:202
 msgid "Customer ratings"
@@ -4452,7 +4452,7 @@ msgstr "Ügyfélértékelések"
 
 #: ../../content/applications/services/project/project_management.rst:204
 msgid "Once :guilabel:`Customer Ratings` are enabled, open a project, go to the :guilabel:`Settings` tab, and tick :guilabel:`Customer Ratings`. Then choose when the rating request is sent:"
-msgstr "Miután bekapcsolta a :guilabel:`Customer Ratings` funkciót, nyisson meg egy projektet, lépjen a :guilabel:`Beállítások` fülre, és jelölje be a :guilabel:`Customer Ratings` opciót. Ezután válassza ki, mikor menjen ki az értékelési kérés:"
+msgstr "Miután bekapcsolta az :guilabel:`Ügyfél általi értékelések` funkciót, nyisson meg egy projektet, lépjen a :guilabel:`Beállítások` fülre, és jelölje be az :guilabel:`Ügyfél általi értékelések` opciót. Ezután válassza ki, mikor menjen ki az értékelési kérés:"
 
 #: ../../content/applications/services/project/project_management.rst:207
 msgid ":guilabel:`Rating when reaching a stage` – the request is sent as soon as the task reaches a stage on which a rating email template is defined;"
@@ -4460,11 +4460,11 @@ msgstr ":guilabel:`Rating when reaching a stage` – a kérés akkor megy ki, am
 
 #: ../../content/applications/services/project/project_management.rst:209
 msgid ":guilabel:`Periodical rating` – requests are sent at the chosen :guilabel:`Frequency` for as long as the task stays in such a stage."
-msgstr ":guilabel:`Periodical rating` – a kérések a megadott :guilabel:`Frequency` gyakorisággal mennek ki mindaddig, amíg a feladat ilyen fázisban marad."
+msgstr ":guilabel:`Periodical rating` – a kérések a megadott :guilabel:`Gyakoriság` szerint mennek ki mindaddig, amíg a feladat ilyen fázisban marad."
 
 #: ../../content/applications/services/project/project_management.rst:212
 msgid "The rating email template is set on the task stage. The ratings received are shown on the task, on the project card, and in :menuselection:`Project --> Reporting --> Customer Ratings`."
-msgstr "Az értékelési e-mail sablon a feladatfázison állítható be. A beérkezett értékelések a feladaton, a projektkártyán, valamint a :menuselection:`Projekt --> Jelentések --> Customer Ratings` menüpontban láthatók."
+msgstr "Az értékelési e-mail sablon a feladatfázison állítható be. A beérkezett értékelések a feladaton, a projektkártyán, valamint a :menuselection:`Projekt --> Jelentések --> Ügyfél általi értékelések` menüpontban láthatók."
 
 #: ../../content/applications/services/project/project_management.rst:218
 #: ../../content/applications/services/timesheets.rst:48
@@ -4477,15 +4477,15 @@ msgstr "A :menuselection:`Projekt --> Jelentések` menü a következőket kíná
 
 #: ../../content/applications/services/project/project_management.rst:222
 msgid ":guilabel:`Tasks Analysis` – the tasks of all your projects in list, pivot, and graph views, to compare volumes, allocated hours, and lead times across projects, assignees, stages, and customers;"
-msgstr ":guilabel:`Tasks Analysis` – az összes projekt feladatai lista, pivot és grafikon nézetben, hogy projektek, felelősök, fázisok és ügyfelek között összehasonlíthassa a darabszámokat, a kiosztott órákat és az átfutási időket;"
+msgstr ":guilabel:`Feladatok elemzése` – az összes projekt feladatai lista, pivot és grafikon nézetben, hogy projektek, felelősök, fázisok és ügyfelek között összehasonlíthassa a darabszámokat, a kiosztott órákat és az átfutási időket;"
 
 #: ../../content/applications/services/project/project_management.rst:225
 msgid ":guilabel:`Customer Ratings` – the ratings received, when the feature is enabled;"
-msgstr ":guilabel:`Customer Ratings` – a beérkezett értékelések, ha a funkció be van kapcsolva;"
+msgstr ":guilabel:`Ügyfél általi értékelések` – a beérkezett értékelések, ha a funkció be van kapcsolva;"
 
 #: ../../content/applications/services/project/project_management.rst:226
 msgid ":guilabel:`SLA Analysis` – see :doc:`sla`."
-msgstr ":guilabel:`SLA Analysis` – lásd: :doc:`sla`."
+msgstr ":guilabel:`SLA elemzés` – lásd: :doc:`sla`."
 
 #: ../../content/applications/services/project/project_management/project_dashboard.rst:3
 msgid "Project dashboard"
@@ -4541,7 +4541,7 @@ msgstr "**További mezők**, mint például :guilabel:`Értékesítési rendelé
 
 #: ../../content/applications/services/project/project_management/project_dashboard.rst:52
 msgid "Use the project dashboard smart buttons to update the project records easily, for example click :guilabel:`Timesheets` to review the time logged on the project."
-msgstr "A projekt irányítópultjának okosgombjaival könnyen frissítheti a projekt rekordjait: kattintson például a :guilabel:`Timesheets` gombra a projektre fordított idő áttekintéséhez."
+msgstr "A projekt irányítópultjának okosgombjaival könnyen frissítheti a projekt rekordjait: kattintson például az :guilabel:`Időkimutatások` gombra a projektre fordított idő áttekintéséhez."
 
 #: ../../content/applications/services/project/project_management/project_dashboard.rst:58
 msgid "Milestones"
@@ -4877,7 +4877,7 @@ msgstr ":guilabel:`Prioritás emelése` – a feladatot a :guilabel:`Új priorit
 
 #: ../../content/applications/services/project/sla.rst:134
 msgid "Rules run in the order of the list handle, and each rule fires **at most once** per task and policy. A rule can be deactivated with its :guilabel:`Active` toggle without deleting its history."
-msgstr "A szabályok a listafogantyú szerinti sorrendben futnak, és minden szabály feladatonként és szabályzatonként **legfeljebb egyszer** lép működésbe. Egy szabály az :guilabel:`Active` kapcsolójával kikapcsolható anélkül, hogy az előzményei törlődnének."
+msgstr "A szabályok a listafogantyú szerinti sorrendben futnak, és minden szabály feladatonként és szabályzatonként **legfeljebb egyszer** lép működésbe. Egy szabály az :guilabel:`Aktív` kapcsolójával kikapcsolható anélkül, hogy az előzményei törlődnének."
 
 #: ../../content/applications/services/project/sla.rst:140
 msgid "Team members and automatic assignment"
@@ -4901,7 +4901,7 @@ msgstr ":guilabel:`Hozzárendelési módszer` – a :guilabel:`Véletlenszerűen
 
 #: ../../content/applications/services/project/sla.rst:150
 msgid "The project settings also display the live SLA counters of the project — :guilabel:`In Time`, :guilabel:`Urgent`, :guilabel:`Success`, :guilabel:`Failed`, and the success :guilabel:`Rate`."
-msgstr "A projektbeállítások a projekt élő SLA-számlálóit is megjelenítik: :guilabel:`Időben`, :guilabel:`Sürgős`, :guilabel:`Sikeres`, :guilabel:`Sikertelen`, valamint a sikerességi :guilabel:`Rate`."
+msgstr "A projektbeállítások a projekt élő SLA-számlálóit is megjelenítik: :guilabel:`Időben`, :guilabel:`Sürgős`, :guilabel:`Sikeres`, :guilabel:`Sikertelen`, valamint a sikerességi :guilabel:`Arány`."
 
 #: ../../content/applications/services/project/sla.rst:156
 msgid "SLA analysis"
@@ -5158,7 +5158,7 @@ msgstr "Új feladatokat is létrehozhat, ha átvált a lista vagy Gantt nézetre
 
 #: ../../content/applications/services/project/tasks/task_creation.rst:49
 msgid "The following fields can also be edited directly from the Kanban view without opening the individual task: :guilabel:`Priority`, :guilabel:`Allocated hours`, :guilabel:`Assignees`, and **task status**. You can also **color code** or :guilabel:`Set a Cover image` to your task by clicking the :icon:`fa-ellipsis-v` (**vertical ellipsis**)."
-msgstr "A következő mezők Kanban nézetből, az egyes feladatok megnyitása nélkül is szerkeszthetők: :guilabel:`Priority`, :guilabel:`Allocated hours`, :guilabel:`Assignees` és a **feladat állapota**. Az :icon:`fa-ellipsis-v` (**három pont**) ikonra kattintva **színkódot** is rendelhet a feladathoz, illetve :guilabel:`Set a Cover image` borítóképet állíthat be."
+msgstr "A következő mezők Kanban nézetből, az egyes feladatok megnyitása nélkül is szerkeszthetők: :guilabel:`Prioritás`, :guilabel:`Allocated hours`, :guilabel:`Hozzárendelések` és a **feladat állapota**. Az :icon:`fa-ellipsis-v` (**három pont**) ikonra kattintva **színkódot** is rendelhet a feladathoz, illetve :guilabel:`Set a Cover image` borítóképet állíthat be."
 
 #: ../../content/applications/services/project/tasks/task_creation.rst:53
 msgid "You can use the following keyboard shortcuts in the task title to configure new tasks (modify the values in the examples below according to your needs):"
@@ -5178,7 +5178,7 @@ msgstr "**@user**: a feladat hozzárendelése egy felhasználóhoz."
 
 #: ../../content/applications/services/project/tasks/task_creation.rst:59
 msgid "**!**: to raise the :ref:`priority <project/tasks/priorities>` of the task one level above the lowest one, i.e. to :guilabel:`Medium`."
-msgstr "**!**: a feladat :ref:`prioritásának <project/tasks/priorities>` megemelése a legalacsonyabb fölé eggyel, azaz :guilabel:`Medium` szintre."
+msgstr "**!**: a feladat :ref:`prioritásának <project/tasks/priorities>` megemelése a legalacsonyabb fölé eggyel, azaz :guilabel:`Médium` szintre."
 
 #: ../../content/applications/services/project/tasks/task_creation.rst:62
 msgid "Along with using the correct format, follow this order: the task's name, followed by the allocated time, the tags, the assignee, and then the priority."
@@ -5186,7 +5186,7 @@ msgstr "A helyes formátum használata mellett kövesse ezt a sorrendet: a felad
 
 #: ../../content/applications/services/project/tasks/task_creation.rst:65
 msgid "For example, if you want to create a task named \"Prepare workshop\", allocate 5h hours to it, add the \"School\" tag, assign it to Audrey and set its priority to :guilabel:`Medium`, enter the following task title: Prepare workshop 5h #school @Audrey !"
-msgstr "Ha például egy „Prepare workshop” nevű feladatot szeretne létrehozni, 5 órát kiosztani rá, felvenni a „School” címkét, Audrey-hoz rendelni és :guilabel:`Medium` prioritásra állítani, adja meg a következő feladatcímet: Prepare workshop 5h #school @Audrey !"
+msgstr "Ha például egy „Prepare workshop” nevű feladatot szeretne létrehozni, 5 órát kiosztani rá, felvenni a „School” címkét, Audrey-hoz rendelni és :guilabel:`Médium` prioritásra állítani, adja meg a következő feladatcímet: Prepare workshop 5h #school @Audrey !"
 
 #: ../../content/applications/services/project/tasks/task_creation.rst:80
 msgid "Creating tasks from an email alias"
@@ -5202,7 +5202,7 @@ msgstr "A konfiguráláshoz nyissa meg a Projekt alkalmazást, majd kattintson a
 
 #: ../../content/applications/services/project/tasks/task_creation.rst:89
 msgid "Fill in the :guilabel:`Create tasks by sending an email to` field as follows:"
-msgstr "Töltse ki a :guilabel:`Create tasks by sending an email to` mezőt az alábbiak szerint:"
+msgstr "Töltse ki a :guilabel:`Feladatok létrehozása e-mail küldésével ide` mezőt az alábbiak szerint:"
 
 #: ../../content/applications/services/project/tasks/task_creation.rst:91
 msgid "**Section of the alias before the @ symbol**: type the name of the email alias, e.g. `contact`, `help`, `jobs`."
@@ -5226,15 +5226,15 @@ msgstr "Amikor egy e-mailt küldenek az aliasra, az e-mail automatikusan projekt
 
 #: ../../content/applications/services/project/tasks/task_creation.rst:110
 msgid "The email sender is displayed in the :guilabel:`Customer` field."
-msgstr "Az e-mail küldője megjelenik a :guilabel:`Customer` mezőben."
+msgstr "Az e-mail küldője megjelenik az :guilabel:`Ügyfél` mezőben."
 
 #: ../../content/applications/services/project/tasks/task_creation.rst:111
 msgid "The email subject is displayed in the :guilabel:`Task Title` field."
-msgstr "Az e-mail tárgya megjelenik a :guilabel:`Task Title` mezőben."
+msgstr "Az e-mail tárgya megjelenik a :guilabel:`Feladat neve` mezőben."
 
 #: ../../content/applications/services/project/tasks/task_creation.rst:112
 msgid "The email body is displayed in the :guilabel:`Description` field."
-msgstr "Az e-mail törzse megjelenik a :guilabel:`Description` mezőben."
+msgstr "Az e-mail törzse megjelenik a :guilabel:`Leírás` mezőben."
 
 #: ../../content/applications/services/project/tasks/task_creation.rst:113
 msgid "The whole content of the email is additionally displayed in the **chatter**."
@@ -5354,11 +5354,11 @@ msgstr "Az Odoo Project nem biztosít alapértelmezett szakaszokat, hanem lehet�
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:22
 msgid "To create a stage, type its name into the :guilabel:`Stage...` field, then click :guilabel:`Add`."
-msgstr "Új szakasz létrehozásához írja be a nevét a :guilabel:`Stage...` mezőbe, majd kattintson a :guilabel:`Add` gombra."
+msgstr "Új szakasz létrehozásához írja be a nevét a :guilabel:`Stage...` mezőbe, majd kattintson a :guilabel:`Hozzáadás` gombra."
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:25
 msgid "Click :guilabel:`See examples` to find ideas for stage names applicable to your line of business."
-msgstr "Kattintson a :guilabel:`See examples` gombra, hogy ötleteket találjon az Ön üzleti területére alkalmazható szakasznevekre."
+msgstr "Kattintson a :guilabel:`Példák megtekintése` gombra, hogy ötleteket találjon az Ön üzleti területére alkalmazható szakasznevekre."
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:28
 msgid "Editing task stages"
@@ -5366,11 +5366,11 @@ msgstr "Feladat szakaszok szerkesztése"
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:30
 msgid "To edit the task stage, click the :icon:`fa-cog` (:guilabel:`cog`) icon next to its name. From there, click one of the following:"
-msgstr "A feladat szakasz szerkesztéséhez kattintson a :icon:`fa-cog` (:guilabel:`cog`) ikonra a neve mellett. Innen kattintson az alábbiak egyikére:"
+msgstr "A feladat szakasz szerkesztéséhez kattintson a :icon:`fa-cog` (:guilabel:`fogaskerék`) ikonra a neve mellett. Innen kattintson az alábbiak egyikére:"
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:33
 msgid ":guilabel:`Fold`: to hide the task stage and all of the tasks in this stage from the Kanban view."
-msgstr ":guilabel:`Fold`: hogy elrejtse a feladat szakaszt és az ebben a szakaszban lévő összes feladatot a Kanban nézetből."
+msgstr ":guilabel:`Behajtás`: hogy elrejtse a feladat szakaszt és az ebben a szakaszban lévő összes feladatot a Kanban nézetből."
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:34
 msgid ":guilabel:`Edit`:"
@@ -5378,7 +5378,7 @@ msgstr ":guilabel:`Szerkesztés`:"
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:36
 msgid ":guilabel:`Name`: to change the name of the stage."
-msgstr ":guilabel:`Name`: a szakasz nevének megváltoztatásához."
+msgstr ":guilabel:`Név`: a szakasz nevének megváltoztatásához."
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:37
 msgid ":guilabel:`SMS/Email Template`: to automatically send an email or SMS notification to the customer when a task reaches this stage."
@@ -5386,19 +5386,19 @@ msgstr ":guilabel:`SMS/Email Template`: hogy automatikusan küldjön e-mailt vag
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:39
 msgid ":guilabel:`Folded in Kanban`: to hide the task stage and all of the tasks in this stage from the Kanban view."
-msgstr ":guilabel:`Folded in Kanban`: hogy elrejtse a feladat szakaszt és az ebben a szakaszban lévő összes feladatot a Kanban nézetből."
+msgstr ":guilabel:`Kanban nézetben behajtott`: hogy elrejtse a feladat szakaszt és az ebben a szakaszban lévő összes feladatot a Kanban nézetből."
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:41
 msgid ":guilabel:`Projects`: to share this task stage between several projects."
-msgstr ":guilabel:`Projects`: hogy megossza ezt a feladat szakaszt több projekt között."
+msgstr ":guilabel:`Projektek`: hogy megossza ezt a feladat szakaszt több projekt között."
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:42
 msgid ":guilabel:`Automations`: to create custom rules that trigger automatic actions when a task reaches this stage (e.g., creating activities, adding followers, or sending webhook notifications). See :doc:`/applications/general/automation_rules`."
-msgstr ":guilabel:`Automations`: egyedi szabályok létrehozása, amelyek automatikus műveleteket indítanak, amikor a feladat ebbe a fázisba ér (például tevékenységek létrehozása, követők hozzáadása vagy webhook-értesítések küldése). Lásd: :doc:`/applications/general/automation_rules`."
+msgstr ":guilabel:`Automatizálások`: egyedi szabályok létrehozása, amelyek automatikus műveleteket indítanak, amikor a feladat ebbe a fázisba ér (például tevékenységek létrehozása, követők hozzáadása vagy webhook-értesítések küldése). Lásd: :doc:`/applications/general/automation_rules`."
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:46
 msgid ":guilabel:`Delete`: to delete this stage."
-msgstr ":guilabel:`Delete`: ennek a szakasznak a törlésére."
+msgstr ":guilabel:`Törlés`: ennek a szakasznak a törlésére."
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:47
 msgid ":guilabel:`Archive/Unarchive all`: to archive or unarchive all of the tasks in this stage."
@@ -5414,23 +5414,23 @@ msgstr "A feladatállapotokat a feladatok állapotának nyomon követésére has
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:58
 msgid ":guilabel:`In Progress`: this is the default state of all tasks, meaning that work required for the task to move to the next Kanban stage is ongoing."
-msgstr ":guilabel:`In Progress`: ez az alapértelmezett állapota minden feladatnak, ami azt jelenti, hogy a feladat következő Kanban szakaszba való áthelyezéséhez szükséges munka folyamatban van."
+msgstr ":guilabel:`Folyamatban`: ez az alapértelmezett állapota minden feladatnak, ami azt jelenti, hogy a feladat következő Kanban szakaszba való áthelyezéséhez szükséges munka folyamatban van."
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:60
 msgid ":guilabel:`Changes Requested`: to highlight that changes, either requested by the customer or internally, are needed before the task is moved to the next Kanban stage."
-msgstr ":guilabel:`Changes Requested`: annak kiemelésére, hogy változtatásokra van szükség, akár az ügyfél kérésére, akár belsőleg, mielőtt a feladatot a következő Kanban szakaszba helyeznék."
+msgstr ":guilabel:`Módosítandó`: annak kiemelésére, hogy változtatásokra van szükség, akár az ügyfél kérésére, akár belsőleg, mielőtt a feladatot a következő Kanban szakaszba helyeznék."
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:62
 msgid ":guilabel:`Approved`: to highlight that the task is ready to be moved to the next stage."
-msgstr ":guilabel:`Approved`: annak kiemelésére, hogy a feladat készen áll a következő szakaszba való áthelyezésre."
+msgstr ":guilabel:`Jóváhagyott`: annak kiemelésére, hogy a feladat készen áll a következő szakaszba való áthelyezésre."
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:63
 msgid ":guilabel:`Canceled`: to cancel the task."
-msgstr ":guilabel:`Canceled`: a feladat törlésére."
+msgstr ":guilabel:`Visszavonva`: a feladat törlésére."
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:64
 msgid ":guilabel:`Done`: to close the task once it's been completed."
-msgstr ":guilabel:`Done`: a feladat lezárására, miután az befejeződött."
+msgstr ":guilabel:`Kész`: a feladat lezárására, miután az befejeződött."
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:68
 msgid "The :guilabel:`Changes Requested` and :guilabel:`Approved` task statuses are cleared as soon as the task is moved to another Kanban stage. The task status reverts to the default :guilabel:`In Progress` status so that :guilabel:`Changes Requested` or :guilabel:`Approved` status can be applied again once the necessary work has been completed in this Kanban stage."
@@ -5446,27 +5446,27 @@ msgstr "Feladatprioritások"
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:81
 msgid "Tasks are prioritized on a four-level scale instead of the single star of standard Odoo. Set the :guilabel:`Priority` on the task form, in the task list, or on the Kanban card:"
-msgstr "A feladatok a szokásos Odoo egyetlen csillaga helyett négyfokozatú skálán rangsorolhatók. A :guilabel:`Priority` értéket a feladat űrlapján, a feladatlistában vagy a Kanban-kártyán állíthatja be:"
+msgstr "A feladatok a szokásos Odoo egyetlen csillaga helyett négyfokozatú skálán rangsorolhatók. A :guilabel:`Prioritás` értéket a feladat űrlapján, a feladatlistában vagy a Kanban-kártyán állíthatja be:"
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:84
 msgid ":guilabel:`Low`"
-msgstr ":guilabel:`Low`"
+msgstr ":guilabel:`Alacsony`"
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:85
 msgid ":guilabel:`Medium`"
-msgstr ":guilabel:`Medium`"
+msgstr ":guilabel:`Médium`"
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:86
 msgid ":guilabel:`High`"
-msgstr ":guilabel:`High`"
+msgstr ":guilabel:`Magas`"
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:87
 msgid ":guilabel:`Very High`"
-msgstr ":guilabel:`Very High`"
+msgstr ":guilabel:`Nagyon magas`"
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:89
 msgid "The search panel of the task list offers a filter for each level, and :guilabel:`Priority` is available as a grouping, so the work can be sorted by urgency across projects."
-msgstr "A feladatlista keresőpanelje minden szinthez külön szűrőt kínál, a :guilabel:`Priority` pedig csoportosításként is elérhető, így a munka a projekteken átívelően is sürgősség szerint rendezhető."
+msgstr "A feladatlista keresőpanelje minden szinthez külön szűrőt kínál, a :guilabel:`Prioritás` pedig csoportosításként is elérhető, így a munka a projekteken átívelően is sürgősség szerint rendezhető."
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:93
 msgid "This scale is provided by the *Project Task Priority* (`eyssen_project_task_priority`) module. Priorities are also used by the :doc:`SLA policies <../sla>`, which can be restricted to tasks of at least a given priority and can raise the priority of a task when an SLA is breached."
@@ -5490,43 +5490,43 @@ msgstr "Sablon létrehozása"
 
 #: ../../content/applications/services/project/templates.rst:17
 msgid "Go to :menuselection:`Project --> Configuration --> Project Templates` and click :guilabel:`New`. Give the template a unique :guilabel:`Name`, then fill in:"
-msgstr "Lépjen a :menuselection:`Projekt --> Konfiguráció --> Project Templates` menüpontra, és kattintson az :guilabel:`Új` gombra. Adjon a sablonnak egyedi :guilabel:`Name` nevet, majd töltse ki a következőket:"
+msgstr "Lépjen a :menuselection:`Projekt --> Konfiguráció --> Projektsablonok` menüpontra, és kattintson az :guilabel:`Új` gombra. Adjon a sablonnak egyedi :guilabel:`Név` nevet, majd töltse ki a következőket:"
 
 #: ../../content/applications/services/project/templates.rst:24
 msgid ":guilabel:`Stages`"
-msgstr ":guilabel:`Stages`"
+msgstr ":guilabel:`Szakaszok`"
 
 #: ../../content/applications/services/project/templates.rst:21
 msgid ":guilabel:`Add Existing Stages` – pick task stages that already exist in the database."
-msgstr ":guilabel:`Add Existing Stages` – válassza ki azokat a feladatfázisokat, amelyek már léteznek az adatbázisban."
+msgstr ":guilabel:`Meglévő szakaszok hozzáadása` – válassza ki azokat a feladatfázisokat, amelyek már léteznek az adatbázisban."
 
 #: ../../content/applications/services/project/templates.rst:22
 msgid ":guilabel:`Create New Stages` – type the stage names to be created, separated by commas, for example `New, In Progress, Paused|, Testing, Closed|`. A name that ends with a `|` character creates a **folded** stage in the Kanban view."
-msgstr ":guilabel:`Create New Stages` – gépelje be a létrehozandó fázisok nevét vesszővel elválasztva, például `New, In Progress, Paused|, Testing, Closed|`. A `|` karakterrel végződő név **összecsukott** fázist hoz létre a Kanban nézetben."
+msgstr ":guilabel:`Új szakaszok létrehozása` – gépelje be a létrehozandó fázisok nevét vesszővel elválasztva, például `New, In Progress, Paused|, Testing, Closed|`. A `|` karakterrel végződő név **összecsukott** fázist hoz létre a Kanban nézetben."
 
 #: ../../content/applications/services/project/templates.rst:32
 msgid ":guilabel:`More`"
-msgstr ":guilabel:`More`"
+msgstr ":guilabel:`Továbbiak`"
 
 #: ../../content/applications/services/project/templates.rst:27
 msgid ":guilabel:`Timesheets` and :guilabel:`Billable` – the corresponding project settings."
-msgstr ":guilabel:`Timesheets` és :guilabel:`Billable` – a megfelelő projektbeállítások."
+msgstr ":guilabel:`Munkaidő-nyilvántartások` és :guilabel:`Számlázható` – a megfelelő projektbeállítások."
 
 #: ../../content/applications/services/project/templates.rst:28
 msgid ":guilabel:`Tags` – project tags to apply."
-msgstr ":guilabel:`Tags` – az alkalmazandó projektcímkék."
+msgstr ":guilabel:`Címkék` – az alkalmazandó projektcímkék."
 
 #: ../../content/applications/services/project/templates.rst:29
 msgid ":guilabel:`Tasks` – the tasks to create in the new project, **one per line**."
-msgstr ":guilabel:`Tasks` – az új projektben létrehozandó feladatok, **soronként egy**."
+msgstr ":guilabel:`Feladatok` – az új projektben létrehozandó feladatok, **soronként egy**."
 
 #: ../../content/applications/services/project/templates.rst:30
 msgid ":guilabel:`Add Existing Categories` – the :doc:`project categories <categories>` to apply, and with them the optional features of the project."
-msgstr ":guilabel:`Add Existing Categories` – az alkalmazandó :doc:`projektkategóriák <categories>`, és velük együtt a projekt választható funkciói."
+msgstr ":guilabel:`Meglévő kategóriák hozzáadása` – az alkalmazandó :doc:`projektkategóriák <categories>`, és velük együtt a projekt választható funkciói."
 
 #: ../../content/applications/services/project/templates.rst:32
 msgid ":guilabel:`Company` – in a multi-company database, the company the template belongs to."
-msgstr ":guilabel:`Company` – többvállalatos adatbázisban az a vállalat, amelyhez a sablon tartozik."
+msgstr ":guilabel:`Vállalat` – többvállalatos adatbázisban az a vállalat, amelyhez a sablon tartozik."
 
 #: ../../content/applications/services/project/templates.rst:34
 msgid "The :guilabel:`sequence` handle in the template list controls the order in which the templates are offered."
@@ -5538,7 +5538,7 @@ msgstr "Projekt létrehozása sablonból"
 
 #: ../../content/applications/services/project/templates.rst:48
 msgid "Create the project as usual and select the :guilabel:`Template` on the project form. When the project is saved, Odoo applies the template:"
-msgstr "Hozza létre a projektet a szokásos módon, és válassza ki a :guilabel:`Template` mezőt a projekt űrlapján. A projekt mentésekor az Odoo alkalmazza a sablont:"
+msgstr "Hozza létre a projektet a szokásos módon, és válassza ki a :guilabel:`Sablon` mezőt a projekt űrlapján. A projekt mentésekor az Odoo alkalmazza a sablont:"
 
 #: ../../content/applications/services/project/templates.rst:51
 msgid "the existing stages and the newly created stages are added to the project, in the order given;"
@@ -5554,7 +5554,7 @@ msgstr "a sablonban felsorolt feladatok a megjelenésük sorrendjében létrejö
 
 #: ../../content/applications/services/project/templates.rst:54
 msgid "the :guilabel:`Timesheets` and :guilabel:`Billable` settings are applied."
-msgstr "a :guilabel:`Timesheets` és a :guilabel:`Billable` beállítás érvényre jut."
+msgstr "a :guilabel:`Munkaidő-nyilvántartások` és a :guilabel:`Számlázható` beállítás érvényre jut."
 
 #: ../../content/applications/services/project/templates.rst:57
 msgid "The template is applied **when the project is created**. Changing the template on an existing project, or editing a template afterwards, does not modify projects that already exist."
@@ -5570,7 +5570,7 @@ msgstr "A **munkaidő-nyilvántartás** azt az időt rögzíti, amelyet az alkal
 
 #: ../../content/applications/services/timesheets.rst:17
 msgid "Time is logged on the tasks of the projects where it is allowed. Open a project's settings and enable :guilabel:`Timesheets` to log time on its tasks."
-msgstr "Az időt azoknak a projekteknek a feladataira lehet rögzíteni, ahol ez engedélyezett. Nyissa meg a projekt beállításait, és kapcsolja be a :guilabel:`Timesheets` opciót, hogy időt lehessen rögzíteni a feladataira."
+msgstr "Az időt azoknak a projekteknek a feladataira lehet rögzíteni, ahol ez engedélyezett. Nyissa meg a projekt beállításait, és kapcsolja be az :guilabel:`Időkimutatások` opciót, hogy időt lehessen rögzíteni a feladataira."
 
 #: ../../content/applications/services/timesheets.rst:20
 msgid "The database-wide options are under :menuselection:`Timesheets --> Configuration --> Settings`:"
@@ -5578,15 +5578,15 @@ msgstr "Az adatbázisszintű beállítások a :menuselection:`Munkaidő-nyilván
 
 #: ../../content/applications/services/timesheets.rst:22
 msgid ":guilabel:`Project Time Unit` – the unit in which time is stored and reported, usually :guilabel:`Hours` or :guilabel:`Days`."
-msgstr ":guilabel:`Project Time Unit` – az az egység, amelyben az időt tárolja és jelenti a rendszer, általában :guilabel:`Hours` vagy :guilabel:`Days`."
+msgstr ":guilabel:`Projekt idő egység` – az az egység, amelyben az időt tárolja és jelenti a rendszer, általában :guilabel:`óra` vagy :guilabel:`nap`."
 
 #: ../../content/applications/services/timesheets.rst:24
 msgid ":guilabel:`Encoding Method` – whether users enter their time in :guilabel:`Hours` or in :guilabel:`Days`. This only affects how the time is typed and displayed, not how it is stored."
-msgstr ":guilabel:`Encoding Method` – a felhasználók :guilabel:`Hours` vagy :guilabel:`Days` egységben viszik-e fel az idejüket. Ez csak a bevitelt és a megjelenítést befolyásolja, a tárolás módját nem."
+msgstr ":guilabel:`Rögzítési módszer` – a felhasználók :guilabel:`óra` vagy :guilabel:`nap` egységben viszik-e fel az idejüket. Ez csak a bevitelt és a megjelenítést befolyásolja, a tárolás módját nem."
 
 #: ../../content/applications/services/timesheets.rst:26
 msgid ":guilabel:`Time Off` – see :doc:`timesheets/time_off`."
-msgstr ":guilabel:`Time Off` – lásd: :doc:`timesheets/time_off`."
+msgstr ":guilabel:`Szabadság` – lásd: :doc:`timesheets/time_off`."
 
 #: ../../content/applications/services/timesheets.rst:37
 msgid "Recording and reviewing time"
@@ -5602,11 +5602,11 @@ msgstr "A :menuselection:`Munkaidő-nyilvántartások --> Munkaidő-nyilvántart
 
 #: ../../content/applications/services/timesheets.rst:44
 msgid "Time can also be logged directly from the :guilabel:`Timesheets` tab of a task, which compares the hours spent with the :guilabel:`Allocated Hours` of that task."
-msgstr "Időt közvetlenül a feladat :guilabel:`Timesheets` füléről is rögzíthet, amely a ráfordított órákat az adott feladat :guilabel:`Allocated Hours` értékéhez hasonlítja."
+msgstr "Időt közvetlenül a feladat :guilabel:`Időkimutatások` füléről is rögzíthet, amely a ráfordított órákat az adott feladat :guilabel:`Kiosztott órák` értékéhez hasonlítja."
 
 #: ../../content/applications/services/timesheets.rst:50
 msgid ":menuselection:`Timesheets --> Reporting` analyzes the logged time :guilabel:`By Employee`, :guilabel:`By Project`, and :guilabel:`By Task`, in list, pivot, and graph views."
-msgstr "A :menuselection:`Munkaidő-nyilvántartások --> Jelentések` menüpont a rögzített időt :guilabel:`By Employee`, :guilabel:`By Project` és :guilabel:`By Task` bontásban elemzi, lista, pivot és grafikon nézetben."
+msgstr "A :menuselection:`Munkaidő-nyilvántartások --> Jelentések` menüpont a rögzített időt :guilabel:`Munkavállalók szerint`, :guilabel:`Projektek szerint` és :guilabel:`Feladatok szerint` bontásban elemzi, lista, pivot és grafikon nézetben."
 
 #: ../../content/applications/services/timesheets/logging_time.rst:3
 msgid "Logging time"
@@ -5626,7 +5626,7 @@ msgstr "A munkaidő-listák :icon:`fa-calendar` :guilabel:`Naptár` nézetet is 
 
 #: ../../content/applications/services/timesheets/logging_time.rst:19
 msgid "Use the :guilabel:`Month`, :guilabel:`Week`, and :guilabel:`Day` scales to see a whole month at a glance or a single day in detail, and the side panel to filter by :guilabel:`Employee`, :guilabel:`Project`, :guilabel:`Task`, or :guilabel:`User`. The total of the displayed time is shown with the entries, and an entry with an impossible duration — more than 24 hours, or a negative one — is highlighted, which makes mistyped entries easy to spot."
-msgstr "A :guilabel:`Hónap`, a :guilabel:`Week` és a :guilabel:`Day` léptékkel egy teljes hónapot vagy egyetlen napot tekinthet át részletesen, az oldalsó panelen pedig :guilabel:`Employee`, :guilabel:`Project`, :guilabel:`Task` vagy :guilabel:`Felhasználó` szerint szűrhet. A megjelenített idő összesenje a bejegyzésekkel együtt látható, a lehetetlen időtartamú – 24 óránál hosszabb vagy negatív – bejegyzést pedig kiemeli a rendszer, így az elgépelt bejegyzések könnyen észrevehetők."
+msgstr "A :guilabel:`Hónap`, a :guilabel:`Hét` és a :guilabel:`Nap` léptékkel egy teljes hónapot vagy egyetlen napot tekinthet át részletesen, az oldalsó panelen pedig :guilabel:`Munkavállaló`, :guilabel:`Projekt`, :guilabel:`Feladat` vagy :guilabel:`Felhasználó` szerint szűrhet. A megjelenített idő összesenje a bejegyzésekkel együtt látható, a lehetetlen időtartamú – 24 óránál hosszabb vagy negatív – bejegyzést pedig kiemeli a rendszer, így az elgépelt bejegyzések könnyen észrevehetők."
 
 #: ../../content/applications/services/timesheets/logging_time.rst:25
 msgid "The timesheet analysis report can be displayed in the same way, so the recorded costs and hours can be reviewed per employee on a calendar."
@@ -5702,7 +5702,7 @@ msgstr ":guilabel:`Termék` – az a szolgáltatástermék, amely a munka áraz�
 
 #: ../../content/applications/services/timesheets/services.rst:23
 msgid ":guilabel:`Billing Rate (%)` – the percentage of the logged hours charged against the customer's credit. Use it to weight the work by seniority: for instance 70% for junior work, 100% for standard work, 150% for senior work."
-msgstr ":guilabel:`Billing Rate (%)` – a rögzített óráknak az a százaléka, amely az ügyfél keretét terheli. Ezzel súlyozhatja a munkát tapasztalati szint szerint: például 70% a junior, 100% a szokásos és 150% a szenior munkára."
+msgstr ":guilabel:`Számlázási ráta (%)` – a rögzített óráknak az a százaléka, amely az ügyfél keretét terheli. Ezzel súlyozhatja a munkát tapasztalati szint szerint: például 70% a junior, 100% a szokásos és 150% a szenior munkára."
 
 #: ../../content/applications/services/timesheets/services.rst:38
 msgid "Billing a project from timesheet services"
@@ -5726,11 +5726,11 @@ msgstr "A :guilabel:`Szolgáltatás` megadása **kötelező** minden munkaidőso
 
 #: ../../content/applications/services/timesheets/services.rst:66
 msgid ":guilabel:`Billing Rate (%)` – copied from the service;"
-msgstr ":guilabel:`Billing Rate (%)` – a szolgáltatásról másolva;"
+msgstr ":guilabel:`Számlázási ráta (%)` – a szolgáltatásról másolva;"
 
 #: ../../content/applications/services/timesheets/services.rst:67
 msgid ":guilabel:`Billed Hours` – the logged hours multiplied by the billing rate;"
-msgstr ":guilabel:`Billed Hours` – a rögzített órák szorozva a számlázási aránnyal;"
+msgstr ":guilabel:`Számlázott órák` – a rögzített órák szorozva a számlázási aránnyal;"
 
 #: ../../content/applications/services/timesheets/services.rst:68
 msgid ":guilabel:`Service Unit Price` – the price of the service product for the project's customer on the date of the line, taken from that customer's pricelist (or the product's sales price when the customer has none);"
@@ -5750,7 +5750,7 @@ msgstr "Az ár lekérdezése **a sor mentésekor** történik. A soron szereplő
 
 #: ../../content/applications/services/timesheets/services.rst:80
 msgid "Tasks show the resulting :guilabel:`Billed Time Spent` next to the hours actually spent, so the difference between the time worked and the time charged stays visible."
-msgstr "A feladatokon a ténylegesen ráfordított órák mellett a belőlük adódó :guilabel:`Billed Time Spent` érték is megjelenik, így a ledolgozott és a felszámított idő közötti különbség látható marad."
+msgstr "A feladatokon a ténylegesen ráfordított órák mellett a belőlük adódó :guilabel:`Számlázott munkaidő` érték is megjelenik, így a ledolgozott és a felszámított idő közötti különbség látható marad."
 
 #: ../../content/applications/services/timesheets/services.rst:85
 msgid ":doc:`/applications/sales/sales/invoicing/time_materials`"
@@ -5770,7 +5770,7 @@ msgstr "Aktiválja a :ref:`developer mode <developer-mode>` módot, menjen a *Ti
 
 #: ../../content/applications/services/timesheets/time_off.rst:20
 msgid "Go to :menuselection:`Time Off --> Configuration --> Time Off Types`. Select or create the needed type, and decide if you would like the requests to be validated or not."
-msgstr "Menjen ide: :menuselection:`Time Off --> Configuration --> Time Off Types`. Válassza ki vagy hozza létre a szükséges típust, és döntse el, hogy szeretné-e, hogy a kérelmek érvényesítve legyenek vagy sem."
+msgstr "Menjen ide: :menuselection:`Szabadság --> Konfiguráció --> Szabadság típusok`. Válassza ki vagy hozza létre a szükséges típust, és döntse el, hogy szeretné-e, hogy a kérelmek érvényesítve legyenek vagy sem."
 
 #: ../../content/applications/services/timesheets/time_off.rst:33
 msgid "Now, once the employee has requested his time off and the request has been validated (or not, depending on the setting chosen), the time is automatically allocated on *Timesheets*, under the respective project and task."

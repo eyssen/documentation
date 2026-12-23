@@ -1,0 +1,44 @@
+# Sales > Products and prices > Returns: before and after invoicing.
+base: sales_invoicing
+modules: [contacts, sale_management, sale_stock, sale_project, sale_timesheet, sale_expense, sale_purchase, purchase,
+          eyssen_accountant]
+
+steps:
+  - sequence: {code: sale.order, next: 51}
+  - settings: {use_invoice_terms: false, product_weight_in_lbs: {en: "1", hu: "0", es: "0", ro: "0"}}
+  - write: {key: chair_template, values: {invoice_policy: delivery}}
+  - order: {key: ret, partner: school, at: -6, lines: [[chair, 5]], then: action_confirm}
+  - deliver: {order: ret, at: -4}
+  - shot: {id: sales-returns-delivery-smart-button, record: ret, mark: "button[name=action_view_delivery]", crop: form}
+  - shot: {id: sales-returns-delivery-return-button, record: ret_out, open: stock.action_picking_tree_outgoing, mark: &return "button[name='@xml:stock.act_stock_return_picking']", crop: form}
+  - shot:
+      id: sales-returns-reverse-transfer-popup
+      record: ret_out
+      open: stock.action_picking_tree_outgoing
+      do: [{click: *return}, {click: ".modal tr.o_data_row td[name=quantity]"}, {fill: [".modal td[name=quantity] input", "1"]}]
+      mark: ".modal th[data-name=quantity], .modal td[name=quantity]"
+      crop: modal
+  - ui:
+      record: ret_out
+      open: stock.action_picking_tree_outgoing
+      do: [{click: *return}, {click: ".modal tr.o_data_row td[name=quantity]"}, {fill: [".modal td[name=quantity] input", "1"]}, {click: ".modal button[name=action_create_returns]"}, {wait: "button[name=button_validate]"}]
+  - find: {key: back, field: [ret, picking_ids]}
+  - shot: {id: sales-returns-return-operation, record: back, open: stock.action_picking_tree_incoming, mark: "button[name=button_validate]", crop: form}
+  - write: {key: back, values: {}, then: [button_validate], at: -2}
+  - shot: {id: sales-returns-updated-delivered-qty, record: ret, mark: "%order_line th[data-name=qty_delivered], %order_line td[name=qty_delivered]", crop: tab}
+
+  - order: {key: paid, partner: library, at: -5, lines: [[desk, 2], [lamp, 2]], then: action_confirm}
+  - deliver: {order: paid, at: -4}
+  - invoice: {key: paid1, order: paid, at: -3, pay: true}
+  - shot: {id: sales-returns-invoice-in-payment, record: paid1, mark: "first: .ribbon span", crop: form}
+  - shot: {id: sales-returns-credit-note-button, record: paid1, mark: "button[name=action_reverse]", crop: header}
+  - shot:
+      id: sales-returns-credit-note-popup
+      record: paid1
+      do:
+        en: &why [{click: "button[name=action_reverse]"}, {fill: [".modal %reason input, .modal %reason textarea", {en: Returned goods, hu: Visszaküldött áru, es: Mercancía devuelta, ro: Marfă returnată}]}]
+        hu: *why
+        es: [{click: "button[name=action_reverse]"}, {wait: ".modal %l10n_es_edi_facturae_reason_code"}]  # a list of legal reasons in Spain
+        ro: *why
+      mark: ".modal %reason, .modal %l10n_es_edi_facturae_reason_code"
+      crop: modal

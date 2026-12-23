@@ -276,7 +276,16 @@ class Story:
         env['ir.config_parameter'].set_param('web.base.url', 'https://erp.eyssen.example')
         env['ir.config_parameter'].set_param('web.base.url.freeze', 'True')
         if 'website' in env:
-            env['website'].search([]).write({'name': vals['name'], 'logo': company.logo})
+            # Only one language, so that the pages of the site can be edited in it.
+            language = env['res.lang'].search([('code', '=', conf['code'])])
+            env['website'].search([]).write({'name': vals['name'], 'logo': company.logo, 'default_lang_id': language.id,
+                                             'language_ids': [Command.set(language.ids)]})
+            address = f"{vals['street']}, {vals['city']}"
+            for old, new in {'3575 Fake Buena Vista Avenue': address, 'info@yourcompany.example.com': world['company_email'],
+                             'info@yourcompany.com': world['company_email'], '+1 555-555-5556': conf['phone'],
+                             'tel:+1 (650) 555-0111': 'tel:' + conf['phone'], '+1 (650) 555-0111': conf['phone']}.items():
+                env.cr.execute("UPDATE ir_ui_view SET arch_db = replace(arch_db::text, %s, %s)::jsonb WHERE arch_db::text LIKE %s",
+                               (old, new, f'%{old}%'))
         self.user = user
 
         def partner(key, spec, parent=None):
@@ -549,6 +558,8 @@ class Story:
     def short_forms(self, s):
         """setting: x, tab: x, mark: x, crop: <name>, filter: <domain>, and %field for the widget of a field."""
         s = dict(s)
+        if isinstance(s.get('do'), dict):  # other clicks per language
+            s['do'] = s['do'][self.lang]
         if domain := s.pop('filter', None):  # the custom filter window; the rules are typed into its code editor
             domain = re.sub(r'@[\w:.]+', lambda m: str(self.value(m[0])), domain)
             s = {'debug': True, 'crop': 'modal', 'hide': '.o_domain_selector_debug_container, .o_debug_manager', **s, 'do': [

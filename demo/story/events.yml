@@ -1,0 +1,202 @@
+# Events: tickets, booths, tracks, templates, registrations, on the website too.
+base: events
+app: event.event_main_menu
+modules: [contacts, sale_management, website_event, website_event_sale, website_event_booth_sale_exhibitor, website_event_track_live, website_event_track_quiz]
+
+steps:
+  - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - find: {key: site, model: website, domain: []}
+  - write: {key: site, values: {name: "@company.name"}}
+  - find: {key: p_event, model: product.product, domain: [[id, "=", "@xml:event_product.product_product_event"]]}
+  - find: {key: p_booth, model: product.product, domain: [[id, "=", "@xml:event_booth_sale.product_product_event_booth"]]}
+  - find: {key: booth_std, model: event.booth.category, domain: [[id, "=", "@xml:event_booth.event_booth_category_standard"]]}
+  - find: {key: booth_pre, model: event.booth.category, domain: [[id, "=", "@xml:event_booth.event_booth_category_premium"]]}
+  - write: {key: booth_std, values: {image_1920: {image: desk}}}
+  - write: {key: booth_pre, values: {image_1920: {image: shelf}}}
+  - write: {key: booth_std, values: {price: {round: 500}}}
+  - write: {key: booth_pre, values: {price: {round: 1000}, use_sponsor: true, sponsor_type_id: "@xml:website_event_exhibitor.event_sponsor_type3", exhibitor_type: exhibitor}}
+  - record: {key: venue, model: res.partner, values: {is_company: true, name: {en: "Riverside Hall", hu: "Folyóparti Csarnok", es: "Sala Ribera", ro: "Sala Malul Râului"}, city: "@company.city", country_id: "@company.country_id", street: {en: "12 Harbor Street", hu: "Kikötő utca 12.", es: "Calle del Puerto, 12", ro: "Strada Portului 12"}}}
+  - record: {key: exhibitor, model: res.partner, values: {is_company: true, name: {en: "Oakline Fittings", hu: "Tölgyvonal Vasalatok", es: "Herrajes Robledal", ro: "Feronerie Stejar"}, email: info@fittings.example, phone: {en: "+1 512 555 0171", hu: "+36 1 555 0171", es: "+34 910 555 171", ro: "+40 21 555 0171"}}}
+  - record: {key: speaker, model: res.partner, values: {name: {en: "Olivia Harris", hu: "Tóth Eszter", es: "Carmen Iglesias", ro: "Andreea Pop"}, email: speaker@customer.example, phone: {en: "+1 512 555 0172", hu: "+36 30 555 0172", es: "+34 600 555 172", ro: "+40 721 555 172"}}}
+
+  # --- Templates and settings ------------------------------------------------------------------------
+  - record:
+      key: tpl
+      model: event.type
+      values:
+        name: {en: Exhibition, hu: Kiállítás, es: Exposición, ro: Expoziție}
+        website_menu: true
+        website_track: true
+        booth_menu: true
+        event_type_booth_ids: [{name: A1, booth_category_id: "@booth_pre"}, {name: A2, booth_category_id: "@booth_std"}]
+        event_type_ticket_ids: [{name: {en: Standard, hu: Normál, es: Estándar, ro: Standard}, product_id: "@p_event", price: {round: 100}}]
+  - record: {key: tpl2, model: event.type, values: {name: {en: Training, hu: Oktatás, es: Formación, ro: Instruire}, website_menu: true}}
+  - shot: {id: events-event-templates-event-templates-page, open: &tpls event.action_event_type}
+  - shot: {id: events-event-templates-event-template-form, record: tpl, open: *tpls, mark: "%website_menu, %website_track, %booth_menu", crop: form}
+  - shot: {id: events-event-templates-create-booths-popup, record: tpl, open: *tpls, tab: page_booths, do: &addbooth [{click: "%event_type_booth_ids .o_field_x2many_list_row_add a"}, {wait: .modal-content}, {fill: [".modal %name input", A3]}], mark: ".modal %booth_category_id", crop: modal}
+  - shot: {id: events-event-templates-create-booth-category-popup, record: tpl, open: *tpls, tab: page_booths, do: [*addbooth, {fill: [".modal %booth_category_id input", {en: Corner, hu: Sarokstand, es: Esquina, ro: Colț}]}, {click: ".o_m2o_dropdown_option_create_edit"}, {wait: ".modal %product_id"}], mark: "last: .modal %product_id, .modal %price", crop: "last: .modal-content"}
+  - shot: {id: events-event-booths-booth-management-setting, open: &conf event.action_event_configuration, mark: ".o_setting_box:has(%module_event_booth)"}
+  - shot: {id: events-event-tracks-track-settings, open: *conf, mark: "#manage_tracks"}
+  - shot: {id: events-sell-tickets-events-settings-tickets, open: *conf, mark: ".o_setting_box:has(%module_event_sale), .o_setting_box:has(%module_website_event_sale)"}
+
+  # --- Booth categories ------------------------------------------------------------------------------
+  - shot: {id: events-event-booths-booth-category-page, open: &bcat event_booth.event_booth_category_action, crop: .o_action_manager}
+  - shot: {id: events-event-booths-booth-category-form, record: booth_pre, open: *bcat, mark: "%product_id, %price", crop: form}
+  - shot: {id: events-event-booths-create-sponsor-level-popup, record: booth_pre, open: *bcat, do: [{fill: ["%sponsor_type_id input", {en: Platinum, hu: Platina, es: Platino, ro: Platină}]}, {click: ".o_m2o_dropdown_option_create_edit"}, {wait: .modal-content}], mark: ".modal %display_ribbon_style", crop: modal}
+
+  # --- An event --------------------------------------------------------------------------------------
+  - shot: {id: events-create-events-blank-event-template, open: &events event.action_event_view, view: form, mark: "%name, %date_begin"}
+  - record: {key: tagcat, model: event.track.tag.category, values: {name: {en: Level, hu: Szint, es: Nivel, ro: Nivel}}}
+  - record: {key: tag1, model: event.track.tag, values: {name: {en: Beginner, hu: Kezdő, es: Principiante, ro: Începător}, category_id: "@tagcat", color: 4}}
+  - record: {key: tag2, model: event.track.tag, values: {name: {en: Advanced, hu: Haladó, es: Avanzado, ro: Avansat}, category_id: "@tagcat", color: 2}}
+  - record: {key: loc1, model: event.track.location, values: {name: {en: "Main hall", hu: Nagyterem, es: "Sala principal", ro: "Sala mare"}}}
+  - record: {key: loc2, model: event.track.location, values: {name: {en: "Workshop room", hu: Műhelyterem, es: "Sala de talleres", ro: "Sala de ateliere"}}}
+  - record:
+      key: fair
+      model: event.event
+      values:
+        name: {en: "Furniture Day", hu: Bútornap, es: "Día del mueble", ro: "Ziua mobilierului"}
+        event_type_id: "@tpl"
+        date_begin: {day: 28, hour: "9:00"}
+        date_end: {day: 28, hour: "17:00"}
+        date_tz: {en: America/Chicago, hu: Europe/Budapest, es: Europe/Madrid, ro: Europe/Bucharest}
+        user_id: "@me_user"
+        organizer_id: "@company.partner_id"
+        address_id: "@venue"
+        seats_limited: true
+        seats_max: 120
+        is_published: true
+        website_menu: true
+        website_track: true
+        website_track_proposal: true
+        booth_menu: true
+        note: {en: "<p>Doors open at 8:30.</p>", hu: "<p>Kapunyitás 8:30-kor.</p>", es: "<p>Apertura de puertas a las 8:30.</p>", ro: "<p>Porțile se deschid la 8:30.</p>"}
+        ticket_instructions: {en: "<p>Bring your ticket on your phone or printed.</p>", hu: "<p>Hozza magával a jegyét a telefonján vagy kinyomtatva.</p>", es: "<p>Traiga su entrada en el móvil o impresa.</p>", ro: "<p>Aduceți biletul pe telefon sau tipărit.</p>"}
+        event_ticket_ids: {replace: [{name: {en: Standard, hu: Normál, es: Estándar, ro: Standard}, product_id: "@p_event", price: {round: 100}, seats_max: 100, seats_limited: true}, {name: VIP, product_id: "@p_event", price: {round: 250}, seats_max: 20, seats_limited: true}]}
+  - find: {key: tk1, model: event.event.ticket, domain: [[event_id, "=", "@fair"], [seats_max, "=", 100]]}
+  - find: {key: tk2, model: event.event.ticket, domain: [[event_id, "=", "@fair"], [seats_max, "=", 20]]}
+  - record:
+      key: course
+      model: event.event
+      values:
+        name: {en: "Woodcare course", hu: "Faápolási tanfolyam", es: "Curso de cuidado de la madera", ro: "Curs de îngrijire a lemnului"}
+        event_type_id: "@tpl2"
+        date_begin: {day: 50, hour: "10:00"}
+        date_end: {day: 50, hour: "14:00"}
+        date_tz: {en: America/Chicago, hu: Europe/Budapest, es: Europe/Madrid, ro: Europe/Bucharest}
+        user_id: "@me_user"
+        is_published: true
+        event_ticket_ids: {replace: [{name: {en: Standard, hu: Normál, es: Estándar, ro: Standard}, product_id: "@p_event", price: {round: 40}, seats_max: 15, seats_limited: true}, {name: {en: Student, hu: Diák, es: Estudiante, ro: Student}, product_id: "@p_event", price: {round: 20}, seats_max: 5, seats_limited: true}]}
+  - find: {key: tk3, model: event.event.ticket, domain: [[event_id, "=", "@course"], [seats_max, "=", 15]]}
+  - find: {key: tk4, model: event.event.ticket, domain: [[event_id, "=", "@course"], [seats_max, "=", 5]]}
+  - shot: {id: events-create-events-tickets-tab, record: fair, open: *events, tab: tickets, mark: "%event_ticket_ids", crop: form}
+  - shot: {id: events-create-events-communication-tab, record: fair, open: *events, tab: event_communication, mark: "%event_mail_ids", crop: form}
+  - shot: {id: events-create-events-questions-tab, record: fair, open: *events, tab: questions, mark: "%question_ids", crop: form}
+  - shot:
+      id: events-create-events-create-question-popup
+      record: fair
+      open: *events
+      tab: questions
+      do: [{click: "%question_ids .o_field_x2many_list_row_add a"}, {wait: .modal-content}, {fill: [".modal %title input, .modal %title textarea", {en: "Which workshop do you attend?", hu: "Melyik műhelymunkán vesz részt?", es: "¿A qué taller asistirá?", ro: "La ce atelier participați?"}]}]
+      mark: ".modal %question_type"
+      crop: modal
+  - shot: {id: events-create-events-notes-tab, record: fair, open: *events, tab: event_notes, mark: "%ticket_instructions", crop: form}
+  - shot: {id: events-sell-tickets-events-tickets-registration-product, record: fair, open: *events, tab: tickets, mark: "%event_ticket_ids th[data-name=product_id], %event_ticket_ids td[name=product_id]", crop: form}
+
+  # --- Orders and attendees --------------------------------------------------------------------------
+  - record: {key: so1, at: -24, model: sale.order, values: {partner_id: "@restaurant", order_line: [{product_id: "@p_event", event_id: "@fair", event_ticket_id: "@tk1", product_uom_qty: 3}, {product_id: "@p_event", event_id: "@fair", event_ticket_id: "@tk2", product_uom_qty: 1}]}, then: [action_confirm]}
+  - record: {key: so2, at: -11, model: sale.order, values: {partner_id: "@library", order_line: [{product_id: "@p_event", event_id: "@fair", event_ticket_id: "@tk1", product_uom_qty: 2}]}, then: [action_confirm]}
+  - record: {key: so3, at: -6, model: sale.order, values: {partner_id: "@library", order_line: [{product_id: "@p_event", event_id: "@course", event_ticket_id: "@tk3", product_uom_qty: 4}, {product_id: "@p_event", event_id: "@course", event_ticket_id: "@tk4", product_uom_qty: 2}]}, then: [action_confirm]}
+  - record: {key: r1, at: -5, model: event.registration, values: {event_id: "@fair", event_ticket_id: "@tk1", name: {en: "Daniel Reed", hu: "Molnár Dávid", es: "Javier Santos", ro: "Mihai Dobre"}, email: visitor1@customer.example}}
+  - record: {key: r2, at: -4, model: event.registration, values: {event_id: "@fair", event_ticket_id: "@tk2", name: {en: "Sophia Clark", hu: "Balogh Réka", es: "Laura Prieto", ro: "Diana Ilie"}, email: visitor2@customer.example}}
+  - shot: {id: events-sell-tickets-events-sales-smartbutton, record: fair, open: *events, mark: "button[name=action_view_linked_orders]", crop: form}
+  - record: {key: so4, model: sale.order, values: {partner_id: "@library"}}
+  - shot:
+      id: events-sell-tickets-configure-event-popup
+      record: so4
+      app: sale.sale_menu_root
+      do:
+        - {click: "first: %order_line .o_field_x2many_list_row_add a"}
+        - {fill: ["%order_line tr.o_selected_row [name=product_template_id] input, %order_line tr.o_selected_row [name=product_id] input", "@p_event.name"]}
+        - {click: "first: .o-autocomplete--dropdown-item"}
+        - {wait: ".modal %event_id"}
+      mark: ".modal %event_id, .modal %event_ticket_id"
+      crop: modal
+  - shot: {id: events-registration-desk-registration-desk-page, open: &desk event.event_barcode_action_main_view, ready: .o_event_barcode_main}
+  - shot: {id: events-registration-desk-barcode-scanner-window, open: *desk, ready: .o_event_barcode_main, mark: ".o_barcode_mobile_container, .o_barcode_mobile, .o_mobile_barcode", crop: .o_event_barcode_main}
+  - shot: {id: events-registration-desk-attendees-page, open: *desk, ready: .o_event_barcode_main, do: [{click: .o_event_select_attendee}, {click: "first: .o_facet_remove"}, {pause: 800}, {click: "button.o_switch_view.o_list"}, {wait: "button[name=action_set_done]"}], mark: "first: button[name=action_set_done]"}
+  - shot: {id: events-revenues-report-default-view, open: &rev event_sale.event_sale_report_action, view: graph, mark: .o_searchview_facet}
+  - shot: {id: events-revenues-report-event-ticket-analysis, open: *rev, view: graph, context: {group_by: [event_id, event_ticket_id], graph_measure: sale_price, graph_mode: bar}, mark: "first: .o_graph_view button:has(.fa-caret-down)", crop: .o_action_manager}
+  - shot: {id: events-revenues-report-event-type-analysis, open: *rev, view: pivot, context: {pivot_row_groupby: [event_type_id], pivot_column_groupby: ["event_registration_create_date:month"], pivot_measures: [sale_price]}, mark: ".o_pivot thead", crop: .o_action_manager}
+
+  # --- Booths ----------------------------------------------------------------------------------------
+  - find: {key: a1, model: event.booth, domain: [[event_id, "=", "@fair"], [name, "=", A1]]}
+  - record: {key: a3, model: event.booth, values: {event_id: "@fair", name: A3, booth_category_id: "@booth_std"}}
+  - record: {key: a4, model: event.booth, values: {event_id: "@fair", name: A4, booth_category_id: "@booth_pre"}}
+  - write: {key: a1, values: {partner_id: "@exhibitor", state: unavailable}}
+  - shot: {id: events-event-booths-booth-form, record: a1, open: event_booth.event_booth_action, mark: "%booth_category_id, %partner_id", crop: form}
+  - shot: {id: events-event-booths-get-a-booth-page, path: "/event/@fair/booth", guest: true, mark: "form.o_wbooth_registration_form"}
+
+  # --- Tracks ----------------------------------------------------------------------------------------
+  - record:
+      key: t1
+      model: event.track
+      values:
+        name: {en: "Repairing solid wood", hu: "Tömörfa javítása", es: "Reparar madera maciza", ro: "Repararea lemnului masiv"}
+        event_id: "@fair"
+        stage_id: "@xml:website_event_track.event_track_stage3"
+        date: {day: 28, hour: "10:00"}
+        duration: 0.75
+        location_id: "@loc1"
+        tag_ids: ["@tag1"]
+        partner_id: "@speaker"
+        partner_biography: {en: "<p>Runs a restoration workshop.</p>", hu: "<p>Restaurátorműhelyt vezet.</p>", es: "<p>Dirige un taller de restauración.</p>", ro: "<p>Conduce un atelier de restaurare.</p>"}
+        description: {en: "<p>How to fill cracks and renew the surface.</p>", hu: "<p>Repedések kitöltése és a felület felújítása.</p>", es: "<p>Cómo rellenar grietas y renovar la superficie.</p>", ro: "<p>Cum se umplu crăpăturile și se reînnoiește suprafața.</p>"}
+        website_cta: true
+        website_cta_title: {en: "Join the workshop", hu: "Jelentkezés a műhelymunkára", es: "Apuntarse al taller", ro: "Înscrieți-vă la atelier"}
+        website_cta_url: /event
+        website_cta_delay: 5
+        is_published: true
+  - record: {key: t2, model: event.track, values: {name: {en: "Planning a small office", hu: "Kis iroda tervezése", es: "Diseñar una oficina pequeña", ro: "Proiectarea unui birou mic"}, event_id: "@fair", stage_id: "@xml:website_event_track.event_track_stage3", date: {day: 28, hour: "11:00"}, duration: 1, location_id: "@loc1", tag_ids: ["@tag1"], partner_name: {en: "Daniel Reed", hu: "Molnár Dávid", es: "Javier Santos", ro: "Mihai Dobre"}, is_published: true}}
+  - record: {key: t3, model: event.track, values: {name: {en: "Edge banding in practice", hu: "Élzárás a gyakorlatban", es: "Canteado en la práctica", ro: "Aplicarea cantului în practică"}, event_id: "@fair", stage_id: "@xml:website_event_track.event_track_stage3", date: {day: 28, hour: "10:30"}, duration: 1.5, location_id: "@loc2", tag_ids: ["@tag2"], partner_name: {en: "Henry Walsh", hu: "Fekete Gergő", es: "Hugo Ramos", ro: "Victor Neagu"}, is_published: true}}
+  - record: {key: t4, model: event.track, values: {name: {en: "Choosing the right oil", hu: "A megfelelő olaj kiválasztása", es: "Elegir el aceite adecuado", ro: "Alegerea uleiului potrivit"}, event_id: "@fair", stage_id: "@xml:website_event_track.event_track_stage3", date: {day: 28, hour: "13:00"}, duration: 1, location_id: "@loc2", tag_ids: ["@tag1"], partner_name: {en: "Sophia Clark", hu: "Balogh Réka", es: "Laura Prieto", ro: "Diana Ilie"}, is_published: true}}
+  - record: {key: t5, model: event.track, values: {name: {en: "Furniture from recycled boards", hu: "Bútor újrahasznosított lapokból", es: "Muebles de tableros reciclados", ro: "Mobilier din plăci reciclate"}, event_id: "@fair", stage_id: "@xml:website_event_track.event_track_stage0", partner_name: {en: "Olivia Harris", hu: "Tóth Eszter", es: "Carmen Iglesias", ro: "Andreea Pop"}}}
+  - record: {key: t6, model: event.track, values: {name: {en: "Lighting for desks", hu: "Íróasztalok megvilágítása", es: "Iluminación de escritorios", ro: "Iluminarea birourilor"}, event_id: "@fair", stage_id: "@xml:website_event_track.event_track_stage1", partner_name: {en: "Daniel Reed", hu: "Molnár Dávid", es: "Javier Santos", ro: "Mihai Dobre"}}}
+  - shot: {id: events-event-tracks-event-tracks-page, open: &tracks website_event_track.action_event_track, view: kanban, context: {search_default_group_by_stage: 1}, crop: .o_action_manager}
+  - shot: {id: events-event-tracks-event-track-form, record: t1, open: *tracks, mark: "%date, %location_id, %duration", crop: form}
+  - shot: {id: events-event-tracks-speaker-tab, record: t1, open: *tracks, tab: speaker, mark: "%partner_id", crop: form}
+  - shot: {id: events-event-tracks-interactivity-tab, record: t1, open: *tracks, tab: interactivity, mark: "%website_cta, %website_cta_title, %website_cta_url, %website_cta_delay", crop: form}
+  - record:
+      key: quiz
+      model: event.quiz
+      values:
+        name: {en: "Solid wood quiz", hu: "Tömörfa kvíz", es: "Cuestionario sobre madera maciza", ro: "Test despre lemnul masiv"}
+        event_track_id: "@t1"
+        repeatable: true
+        question_ids:
+          - {name: {en: "What fills a thin crack best?", hu: "Mi tölti ki legjobban a vékony repedést?", es: "¿Qué rellena mejor una grieta fina?", ro: "Ce umple cel mai bine o crăpătură subțire?"}, answer_ids: [{text_value: {en: "Hard wax", hu: "Kemény viasz", es: "Cera dura", ro: "Ceară tare"}, is_correct: true, awarded_points: 10}, {text_value: {en: Water, hu: Víz, es: Agua, ro: Apă}, awarded_points: 0}, {text_value: {en: Paper, hu: Papír, es: Papel, ro: Hârtie}, awarded_points: 0}]}
+          - {name: {en: "In which direction do you sand?", hu: "Milyen irányban csiszolunk?", es: "¿En qué dirección se lija?", ro: "În ce direcție șlefuiți?"}, answer_ids: [{text_value: {en: "Along the grain", hu: Szálirányban, es: "En el sentido de la veta", ro: "De-a lungul fibrei"}, is_correct: true, awarded_points: 10}, {text_value: {en: "Across the grain", hu: "Szálirányra merőlegesen", es: "Perpendicular a la veta", ro: "Perpendicular pe fibră"}, awarded_points: 0}]}
+  - shot: {id: events-event-tracks-add-quiz, record: quiz, open: &quizzes website_event_track_quiz.event_quiz_action, mark: "%question_ids", crop: form}
+  - shot: {id: events-event-tracks-create-questions, record: quiz, open: *quizzes, do: [{click: "%question_ids tr.o_data_row:nth-child(1) td[name=name]"}, {wait: .modal-content}], mark: ".modal %answer_ids td[name=is_correct]", crop: modal}
+  - shot: {id: events-track-manage-talks-create-tags-popup, record: tag1, open: website_event_track.action_event_track_tag, mark: "%category_id"}
+
+  # --- The website of the event ----------------------------------------------------------------------
+  - shot: {id: events-event-tracks-published-toggle, path: "/odoo/action-website.website_preview?path=/event/@fair/track/@t1", ready: "iframe.o_iframe", do: [{wait: "in: #wrap"}], mark: ".o_menu_systray .o_website_publish_container, .o_menu_systray .o_switch, .o_menu_systray .form-switch"}
+  - shot: {id: events-track-manage-talks-track-submenu-options, path: "/event/@fair/track", guest: true, mark: "#o_wevent_submenu_desktop"}
+  - shot: {id: events-track-manage-talks-talks-page, path: "/event/@fair/track", guest: true, mark: ".o_wesession_topbar_filters, .o_wevent_index_topbar_filters"}
+  - shot: {id: events-track-manage-talks-talk-proposals-page, path: "/event/@fair/track_proposal", guest: true, mark: "form.o_website_event_track_proposal_form", crop: "#wrap"}
+  - shot: {id: events-track-manage-talks-event-agenda-page, path: "/event/@fair/agenda", guest: true, mark: ".o_we_online_agenda", crop: "#wrap"}
+  - shot: {id: events-sell-tickets-tickets-popup, path: "/event/@fair/register", guest: true, do: &tickets [{click: "first: button[data-bs-target='#modal_ticket_registration']"}, {wait: "#modal_ticket_registration.show"}], mark: "#modal_ticket_registration select", crop: "#modal_ticket_registration .modal-content"}
+  - shot: {id: events-sell-tickets-attendees-popup, path: "/event/@fair/register", guest: true, do: [*tickets, {select: ["first: #modal_ticket_registration select", "1"]}, {click: "#modal_ticket_registration .a-submit"}, {wait: "#modal_attendees_registration .modal-body"}], mark: "#modal_attendees_registration .modal-body .row", crop: "#modal_attendees_registration .modal-content"}
+
+  # --- The landing page of the app -------------------------------------------------------------------
+  - record: {key: draft_ev, model: event.event, values: {name: {en: "Autumn Open Workshop", hu: "Őszi nyílt műhely", es: "Taller abierto de otoño", ro: "Atelier deschis de toamnă"}, date_begin: {day: 190, hour: "10:00"}, date_end: {day: 190, hour: "16:00"}, user_id: "@me_user", stage_id: "@xml:event.event_stage_new"}}
+  - shot: {id: events-events-kanban-dashboard, open: *events, view: kanban, context: {}, crop: .o_action_manager}
+  - shot: {id: events-events-blank-kanban-card, open: *events, view: kanban, context: {}, do: [{click: "first: .o_kanban_group .o_kanban_quick_add"}, {wait: .o_kanban_quick_create}], mark: .o_kanban_quick_create, crop: .o_action_manager}
+  - shot: {id: events-events-settings-events-section, open: *conf, highlight: [".o_settings_container:has(#manage_tracks)"], crop: [".o_settings_container:has(#manage_tracks)"], pad: 14}
+  - shot: {id: events-events-settings-registration-section, open: *conf, highlight: [".o_settings_container:has(#sell_tickets)"], crop: [".o_settings_container:has(#sell_tickets)"], pad: 14}
+  - shot: {id: events-events-settings-attendance-section, open: *conf, highlight: [".o_settings_container:has(#event)"], crop: [".o_settings_container:has(#event)"], pad: 14}
+  - find: {key: ended, model: event.stage, domain: [[id, "=", "@xml:event.event_stage_done"]]}
+  - shot: {id: events-events-event-stages, record: ended, open: event.event_stage_action, mark: "%pipe_end", crop: .o_action_manager}
+  - record: {key: fmt, model: event.tag.category, values: {name: {en: "Format", hu: "Forma", es: "Formato", ro: "Format"}, tag_ids: [{name: {en: "Online", hu: "Online", es: "En línea", ro: "Online"}, color: 4}, {name: {en: "On site", hu: "Helyszíni", es: "Presencial", ro: "La fața locului"}, color: 10}, {name: {en: "Internal", hu: "Belső", es: "Interno", ro: "Intern"}, color: 0}]}}
+  - shot: {id: events-events-event-tag-categories, record: fmt, open: event.event_tag_category_action_tree, mark: "%tag_ids table", crop: form}

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 11:04+0100\n"
+"POT-Creation-Date: 2026-12-22 23:44+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Hungarian <hu@li.org>\n"
@@ -478,7 +478,7 @@ msgid "If you are running a B2B and B2C business, we *strongly* recommend to cre
 msgstr "Ha B2B és B2C vállalkozást üzemeltet, *erősen* javasoljuk, hogy hozzon létre két :doc:`különálló weboldalt <../website/configuration/multi_website>`, és rendeljen egy :ref:`nulla árú árlistát <ecommerce/b2b_b2c/prices>` a B2B weboldalhoz, és egy normál árlistát a B2C weboldalhoz. Ha inkább egyetlen weboldalt szeretne használni, konfigurálja azt :ref:`országcsoportok <ecommerce/prices/country-groups>` használatával, és rendeljen :ref:`árlistákat <ecommerce/prices/pricelists>` az ügyfelekhez, valamint deaktiválja a :ref:`Választható <ecommerce/prices/selectable-pricelists>` opciót."
 
 #: ../../content/applications/websites/ecommerce/b2b_b2c.rst:106
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:383
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:386
 msgid "Additional features"
 msgstr "További funkciók"
 
@@ -748,86 +748,86 @@ msgid "Payment"
 msgstr "Fizetés"
 
 #: ../../content/applications/websites/ecommerce/checkout.rst:240
-msgid "At the :guilabel:`Payment` step, customers :guilabel:`Choose a payment method`, enter their payment details, and click :guilabel:`Pay now`."
-msgstr "A :guilabel:`Fizetés` lépésnél az ügyfelek :guilabel:`Válasszanak fizetési módot`, adják meg fizetési adataikat, majd kattintsanak a :guilabel:`Fizetés most` gombra."
+msgid "At the :guilabel:`Payment` step, customers :guilabel:`Choose a payment method`, enter their payment details, and click :guilabel:`Confirm Order`. The button has the same label for every payment method, including payment on delivery, in the store, or by wire transfer."
+msgstr "A :guilabel:`Fizetés` lépésnél a vevők a :guilabel:`Válasszon fizetési módot` részben választanak, megadják fizetési adataikat, majd a :guilabel:`Rendelés megerősítése` gombra kattintanak. A gomb felirata minden fizetési módnál ugyanaz, az átvételkori, az üzletben történő és a banki átutalással történő fizetésnél is."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:243
+#: ../../content/applications/websites/ecommerce/checkout.rst:244
 msgid "You can require customers to agree to your :doc:`terms and conditions <../../finance/accounting/customer_invoices/terms_conditions>` before payment. To :ref:`enable <ecommerce/checkout/customize_steps>` this option, go to the website editor and toggle the :guilabel:`Accept Terms & Conditions` feature."
 msgstr "Kötelezheti az ügyfeleket, hogy fizetés előtt fogadják el az Ön :doc:`feltételeit <../../finance/accounting/customer_invoices/terms_conditions>`. Ehhez :ref:`engedélyezze <ecommerce/checkout/customize_steps>` ezt az opciót a weboldal szerkesztőben, és kapcsolja be a :guilabel:`Felhasználási feltételek elfogadása` funkciót."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:249
+#: ../../content/applications/websites/ecommerce/checkout.rst:250
 msgid "Enable the :ref:`developer mode <developer-mode>` and click the :icon:`fa-bug` (:guilabel:`bug`) icon to display an :ref:`availability <payment_providers/availability>` report for payment providers and payment methods, which helps diagnose potential availability issues on the payment form."
 msgstr "Engedélyezze a :ref:`fejlesztői módot <developer-mode>`, és kattintson a :icon:`fa-bug` (:guilabel:`bug`) ikonra, hogy megjelenítse a :ref:`elérhetőségi <payment_providers/availability>` jelentést a fizetési szolgáltatók és fizetési módok számára, amely segít az esetleges elérhetőségi problémák diagnosztizálásában a fizetési űrlapon."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:257
+#: ../../content/applications/websites/ecommerce/checkout.rst:258
 msgid "Private person or company"
 msgstr "Magánszemély vagy cég"
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:259
+#: ../../content/applications/websites/ecommerce/checkout.rst:260
 msgid "The *Website Sale Partner Type* module (`website_sale_partner_type`) adds a :guilabel:`Private Person` / :guilabel:`Company` choice at the top of the address step for visitors who are not logged in. The choice sets the contact's :guilabel:`Company Type`, and the address form adapts to it: the company name and tax ID fields are only required for companies."
 msgstr "A *Website Sale Partner Type* modul (`website_sale_partner_type`) egy :guilabel:`Magánszemély` / :guilabel:`Cég` választást tesz a címlépés tetejére a be nem jelentkezett látogatók számára. A választás állítja be a kapcsolat :guilabel:`Company Type` mezőjét, a címűrlap pedig ehhez igazodik: a cégnév és az adószám mezői csak cégek esetén kötelezők."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:264
-msgid "A Hungarian tax number rule is available for the checkout when the Hungarian localization is installed together with the add-on for the Hungarian tax number of the webshop. The add-on is installed automatically when the eCommerce and the Hungarian localization are installed. On an older database where both were installed earlier, the add-on may be missing: install the *Hungary - Webshop Partner Tax Number* app from the :guilabel:`Apps` menu. The rule applies when the website belongs to a Hungarian company, the customer selects :guilabel:`Hungary` as the :guilabel:`Country`, and fills in a company name on the billing address. The international :guilabel:`VAT` field is then replaced by the :guilabel:`Tax Number` field, which is required:"
-msgstr "A pénztári folyamatban elérhető egy magyar adószámra vonatkozó szabály, ha a magyar lokalizáció telepítve van a webáruház magyar adószámát kezelő kiegészítővel együtt. A kiegészítő automatikusan települ, ha az e-kereskedelem és a magyar lokalizáció is telepítve van. Egy régebbi adatbázisban, ahol mindkettő korábban lett telepítve, a kiegészítő hiányozhat: telepítse a *Hungary - Webshop Partner Tax Number* alkalmazást az :guilabel:`Alkalmazások` menüből. A szabály akkor érvényesül, ha a weboldal magyar vállalathoz tartozik, a vásárló :guilabel:`Magyarország` országot választja az :guilabel:`Ország` mezőben, és a számlázási címen megad egy cégnevet. A nemzetközi :guilabel:`Adószám` (VAT) mezőt ilyenkor az :guilabel:`Adószám` mező váltja fel, amely kötelező:"
+#: ../../content/applications/websites/ecommerce/checkout.rst:265
+msgid "A Hungarian tax number rule is available for the checkout when the Hungarian localization is installed together with the add-on for the Hungarian tax number of the webshop. The add-on is installed automatically when the eCommerce and the Hungarian localization are installed. On an older database where both were installed earlier, the add-on may be missing: install the *Hungary - Webshop Partner Tax Number* app from the :guilabel:`Apps` menu. The rule applies when the website belongs to a Hungarian company, the customer selects :guilabel:`Hungary` as the :guilabel:`Country`, and fills in a company name on the billing address. The international VAT number field is then replaced by a field for the domestic tax number, which is required. On the website of a Hungarian company, both fields have the label :guilabel:`Company tax number (for company purchases)`, so that private customers do not enter a personal tax ID."
+msgstr "A pénztári folyamatban elérhető egy magyar adószámra vonatkozó szabály, ha a magyar lokalizáció telepítve van a webáruház magyar adószámát kezelő kiegészítővel együtt. A kiegészítő automatikusan települ, ha az e-kereskedelem és a magyar lokalizáció is telepítve van. Egy régebbi adatbázisban, ahol mindkettő korábban lett telepítve, a kiegészítő hiányozhat: telepítse a *Hungary - Webshop Partner Tax Number* alkalmazást az :guilabel:`Alkalmazások` menüből. A szabály akkor érvényesül, ha a weboldal magyar vállalathoz tartozik, a vásárló a :guilabel:`Ország` mezőben a :guilabel:`Hungary` értéket választja, és a számlázási címen megad egy cégnevet. A nemzetközi adószám (VAT) mezőt ilyenkor a belföldi adószám mezője váltja fel, amely kötelező. Magyar vállalat weboldalán mindkét mező felirata :guilabel:`Cég adószáma (Céges vásárlásnál)`, hogy a magánszemélyek ne adjanak meg személyes adóazonosítót."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:273
+#: ../../content/applications/websites/ecommerce/checkout.rst:275
 msgid "The domestic tax number is checked (eight digits with a valid check digit, the VAT code 1 to 5 and the two-digit county code) and saved in the format `12345678-1-23`. A leading `HU` is accepted and dropped. If the number is not valid, the customer is asked to enter a Hungarian tax number, for example `12345678-1-23`. A Hungarian EU VAT number (`HU` followed by eight digits) does not count as a domestic tax number."
 msgstr "A belföldi adószámot a rendszer ellenőrzi (nyolc számjegy érvényes ellenőrző számjeggyel, az 1–5 közötti áfakód és a kétjegyű megyekód), és `12345678-1-23` formátumban menti. Az elöl álló `HU` előtag elfogadott, és elhagyásra kerül. Ha a szám érvénytelen, a rendszer arra kéri a vásárlót, hogy adjon meg magyar adószámot, például `12345678-1-23`. A magyar közösségi adószám (`HU` és nyolc számjegy) nem számít belföldi adószámnak."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:278
+#: ../../content/applications/websites/ecommerce/checkout.rst:280
 msgid "The number is stored in the Hungarian tax number of the contact and never mixed with the EU VAT number, which stays untouched. When the company contact is created for the order, both numbers are copied to it."
 msgstr "A szám a kapcsolat magyar adószámaként tárolódik, és soha nem keveredik az uniós adószámmal, amely érintetlen marad. Amikor a rendelés számára létrejön a céges kapcsolat, mindkét szám átmásolásra kerül rá."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:281
-msgid "In any other case (another country, no company name, or a delivery address that is not also used for billing) the standard :guilabel:`VAT` field is shown."
-msgstr "Minden más esetben (más ország, cégnév nélkül, vagy olyan szállítási cím, amelyet nem használnak számlázásra is) a szokásos :guilabel:`Adószám` (VAT) mező jelenik meg."
-
 #: ../../content/applications/websites/ecommerce/checkout.rst:283
+msgid "In any other case (another country, no company name, or a delivery address that is not also used for billing) the international VAT number field is shown."
+msgstr "Minden más esetben (más ország, cégnév nélkül, vagy olyan szállítási cím, amelyet nem használnak számlázásra is) a nemzetközi adószám (VAT) mező jelenik meg."
+
+#: ../../content/applications/websites/ecommerce/checkout.rst:285
 msgid "Once documents have been issued for a customer, the tax number can no longer be changed in the checkout; the customer is asked to contact you."
 msgstr "Ha egy vevő számára már kiállítottak bizonylatot, az adószám a pénztárban többé nem módosítható; a rendszer arra kéri a vásárlót, hogy vegye fel Önnel a kapcsolatot."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:286
-msgid "A logged-in customer who adds or edits an extra billing address can enter a tax number on that address too; with a company name, the address is kept as its own company and the number stays on that billing address, while the order customer remains the logged-in contact."
-msgstr "A bejelentkezett vásárló további számlázási cím felvételekor vagy szerkesztésekor azon a címen is megadhat adószámot; cégnév esetén a cím önálló cégként marad meg, és az adószám ezen a számlázási címen tárolódik, miközben a rendelés vevője a bejelentkezett kapcsolat marad."
+#: ../../content/applications/websites/ecommerce/checkout.rst:288
+msgid "A logged-in customer who adds or edits an extra billing address can enter a tax number on that address too. When the address belongs to a Hungarian company, it is linked to the company contact with that tax number: an existing company is reused, otherwise the company is created. The billing address of a foreign company is kept as its own company. The order customer remains the logged-in contact."
+msgstr "A bejelentkezett vevő, aki további számlázási címet ad hozzá vagy szerkeszt, ezen a címen is megadhat adószámot. Ha a cím magyar vállalathoz tartozik, az adott adószámú vállalati partnerhez kerül kapcsolásra: a meglévő vállalat kerül felhasználásra, egyébként a vállalat létrejön. Egy külföldi vállalat számlázási címe saját vállalatként marad meg. A rendelés vevője továbbra is a bejelentkezett partner."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:298
+#: ../../content/applications/websites/ecommerce/checkout.rst:302
 msgid "When the visitor fills in a company name, the *Website Sale Company* module (`website_sale_company`) automatically creates the company contact and links the ordering person to it as a child contact, so that the order is placed on behalf of the company. It is installed automatically with the eCommerce; on an older database where the eCommerce was installed earlier, the module may be missing: install the *Website Sale Company* app from the :guilabel:`Apps` menu."
 msgstr "Ha a látogató cégnevet ad meg, a *Website Sale Company* modul (`website_sale_company`) automatikusan létrehozza a cég kapcsolatot, és a rendelő személyt alárendelt kapcsolatként hozzákapcsolja, így a rendelés a cég nevében jön létre. A modul automatikusan települ az e-kereskedelemmel együtt; egy régebbi adatbázisban, ahol az e-kereskedelem korábban lett telepítve, a modul hiányozhat: telepítse a *Website Sale Company* alkalmazást az :guilabel:`Alkalmazások` menüből."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:307
+#: ../../content/applications/websites/ecommerce/checkout.rst:311
 msgid "Signing the order"
 msgstr "A rendelés aláírása"
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:309
+#: ../../content/applications/websites/ecommerce/checkout.rst:313
 msgid "The *Website Sale Order Sign* module (`website_sale_order_sign`) requires customers to accept and sign the order before they can pay. At the :guilabel:`Payment` step, an :guilabel:`Accept & Sign` button is displayed instead of the payment button; clicking it opens a dialog with the order summary and the signature field. Once the order is signed, the payment button appears and the signature and signing date are stored on the sales order."
 msgstr "A *Website Sale Order Sign* modul (`website_sale_order_sign`) megköveteli, hogy a vásárló fizetés előtt elfogadja és aláírja a rendelést. A :guilabel:`Fizetés` lépésben a fizetés gomb helyett egy :guilabel:`Accept & Sign` gomb jelenik meg; erre kattintva megnyílik egy ablak a rendelés összesítésével és az aláírásmezővel. A rendelés aláírása után megjelenik a fizetés gomb, az aláírás és az aláírás dátuma pedig rákerül a vevői megrendelésre."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:326
+#: ../../content/applications/websites/ecommerce/checkout.rst:330
 msgid "Order confirmation"
 msgstr "Rendelés megerősítése"
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:328
+#: ../../content/applications/websites/ecommerce/checkout.rst:332
 msgid "The final step of the checkout process is the :guilabel:`Order confirmation`, which provides a summary of the customer's purchase details."
 msgstr "A fizetési folyamat utolsó lépése a :guilabel:`Rendelés megerősítése`, amely összefoglalót nyújt a vásárló vásárlási adatairól."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:334
+#: ../../content/applications/websites/ecommerce/checkout.rst:338
 msgid "Árukereső Trusted Shop"
 msgstr "Árukereső Megbízható Bolt"
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:336
+#: ../../content/applications/websites/ecommerce/checkout.rst:340
 msgid "The *Árukereső Trusted Shop* module (`website_sale_arukereso_trusted`) sends confirmed webshop orders to the Árukereső Trusted Shop program from the order confirmation page."
 msgstr "Az *Árukereső Megbízható Bolt* modul (`website_sale_arukereso_trusted`) a rendelés visszaigazoló oldaláról küldi a visszaigazolt webshopos rendeléseket az Árukereső Megbízható Bolt programnak."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:339
+#: ../../content/applications/websites/ecommerce/checkout.rst:343
 msgid "To configure it, go to :menuselection:`Website --> Configuration --> Settings`, scroll to the :guilabel:`Árukereső` section, and enter the :guilabel:`WebAPI Key` under :guilabel:`Trusted Shop`. Leave the key empty to disable the integration."
 msgstr "A beállításhoz lépjen a :menuselection:`Weboldal --> Konfiguráció --> Beállítások` menüpontra, görgessen az :guilabel:`Árukereső` szakaszhoz, és adja meg a :guilabel:`WebAPI kulcs` értékét a :guilabel:`Megbízható Bolt` alatt. Üres kulcsnál az integráció ki van kapcsolva."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:343
+#: ../../content/applications/websites/ecommerce/checkout.rst:347
 msgid "When the key is set and the customer has finished checkout (payment transaction pending, authorized, or done, or the sales order confirmed; cancelled or failed checkouts are skipped), the confirmation page injects an HTML snippet that sends the customer email and the purchased product names to Árukereső. If a product has an internal reference (:guilabel:`Internal Reference`), it is sent as the product Id as well."
 msgstr "Ha a kulcs meg van adva, és a vásárló befejezte a pénztárfolyamatot (függőben lévő, engedélyezett vagy kész fizetési tranzakció, illetve megerősített értékesítési rendelés; a megszakított vagy sikertelen pénztárfolyamatok kimaradnak), a visszaigazoló oldal egy HTML-részletet szúr be, amely elküldi a vásárló e-mail címét és a megvett termékek nevét az Árukeresőnek. Ha a terméknek van belső hivatkozása (:guilabel:`Belső hivatkozás`), az is elküldésre kerül termékazonosítóként (Id)."
 
-#: ../../content/applications/websites/ecommerce/checkout.rst:358
+#: ../../content/applications/websites/ecommerce/checkout.rst:362
 msgid ":doc:`Order handling documentation <order_handling>`"
 msgstr ":doc:`Rendeléskezelési dokumentáció <order_handling>`"
 
@@ -1977,7 +1977,7 @@ msgid "Group"
 msgstr "Csoport"
 
 #: ../../content/applications/websites/ecommerce/product_feeds.rst:213
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:104
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:109
 msgid "Fields"
 msgstr "Mezők"
 
@@ -2870,154 +2870,158 @@ msgid ":guilabel:`Show variants as separate products on website`: every variant 
 msgstr ":guilabel:`Variánsok megjelenítése külön termékként a weboldalon`: minden variáns önálló kártyaként jelenik meg a webshopban, az adott variáns képével és árával (a tulajdonságérték felárát is beleértve). A kártya a termékoldalt az adott variáns kiválasztásával nyitja meg, a :guilabel:`Kosárba teszem` gomb pedig ezt a variánst teszi a kosárba."
 
 #: ../../content/applications/websites/ecommerce/products/catalog.rst:252
+msgid ":guilabel:`Filter shop by variant stock`: a selected value only finds the products that have a variant with that value in stock. Requires the *Website Sale Advanced Stock* app; see :ref:`inventory/warehouses_storage/shop-filter-variant-stock`."
+msgstr ":guilabel:`Webshop szűrő készletes variánsra`: a kiválasztott érték csak azokat a termékeket találja meg, amelyeknek az adott értékkel rendelkező variánsa készleten van. A *Website Sale Advanced Stock* alkalmazás szükséges hozzá; lásd: :ref:`inventory/warehouses_storage/shop-filter-variant-stock`."
+
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:255
 msgid ":guilabel:`Show One Value Variant on Webshop` and :guilabel:`Product Page Visibility`: display a value of an attribute with a single value on the product page, or hide the attribute on the product page (the default value is then used)."
 msgstr ":guilabel:`Egyértékű variáns megjelenítése a webshopban` és :guilabel:`Terméklap láthatóság`: egyetlen értékkel rendelkező tulajdonság értékének megjelenítése a termékoldalon, illetve a tulajdonság elrejtése a termékoldalon (ilyenkor az alapértelmezett érték kerül felhasználásra)."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:256
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:259
 msgid "See :doc:`the attribute documentation </applications/inventory_and_mrp/inventory/product_management/product_attributes>` for all the options."
 msgstr "Az összes beállításról lásd :doc:`a tulajdonságok dokumentációját </applications/inventory_and_mrp/inventory/product_management/product_attributes>`."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:263
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:266
 msgid "Product listing area"
 msgstr "Terméklista terület"
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:265
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:268
 msgid "You can customize the layout of the entire shop page, as well as that of :ref:`individual category pages <ecommerce/catalog/customize-layout>`."
 msgstr "Testreszabhatja az egész bolt oldalának elrendezését, valamint az :ref:`egyes kategóriaoldalak <ecommerce/catalog/customize-layout>` elrendezését is."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:269
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:272
 msgid "It is also possible to customize individual :ref:`product pages <ecommerce/products/product-form>`."
 msgstr "Lehetőség van az egyes :ref:`termékoldalak <ecommerce/products/product-form>` testreszabására is."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:273
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:276
 msgid "In the website editor, choose the :ref:`layout <ecommerce/catalog/sort-by-and-display-option>`, and set the default layout to either :guilabel:`Grid` or :guilabel:`List` view."
 msgstr "A weboldal szerkesztőben válassza ki az :ref:`elrendezést <ecommerce/catalog/sort-by-and-display-option>`, és állítsa be az alapértelmezett elrendezést :guilabel:`Rács` vagy :guilabel:`Lista` nézetre."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:276
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:279
 msgid "Use the following options to further adjust the layout:"
 msgstr "Használja a következő lehetőségeket az elrendezés további beállításához:"
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:278
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:281
 msgid ":guilabel:`Size`: Set the number of products displayed per page and line."
 msgstr ":guilabel:`Méret`: Állítsa be a termékek oldalankénti és soronkénti megjelenítésének számát."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:279
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:282
 msgid ":guilabel:`Gap`: Define the gap between the products."
 msgstr ":guilabel:`Gap`: Határozza meg a termékek közötti hézagot."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:280
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:283
 msgid ":guilabel:`Style`: Select :guilabel:`Default`, :guilabel:`Cards`, :guilabel:`Thumbnails`, or :guilabel:`Grid`."
 msgstr ":guilabel:`Stílus`: Válassza ki a :guilabel:`Alapértelmezett`, :guilabel:`Kártyák`, :guilabel:`Miniatűrök` vagy :guilabel:`Rács` lehetőséget."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:282
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:285
 msgid ":guilabel:`Image Size`: Choose the aspect ratio for the product images: :guilabel:`Landscape (4/3)`, :guilabel:`Default (1/1)`, :guilabel:`Portrait (4/5)`, or :guilabel:`Vertical (2/3)`. You can also adjust the display by changing the :guilabel:`Fill` options to fit your design preferences best."
 msgstr ":guilabel:`Kép mérete`: Válassza ki a termékképek képarányát: :guilabel:`Fekvő (4/3)`, :guilabel:`Alapértelmezett (1/1)`, :guilabel:`Álló (4/5)`, vagy :guilabel:`Függőleges (2/3)`. A megjelenítést a :guilabel:`Kitöltés` opciók módosításával is beállíthatja, hogy a legjobban illeszkedjen a tervezési preferenciáihoz."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:287
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:290
 msgid "Toggle the :guilabel:`Prod. Desc.` switch to display the product description below the product's name."
 msgstr "Kapcsolja be a :guilabel:`Termékleírás` kapcsolót, hogy megjelenítse a termékleírást a termék neve alatt."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:291
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:294
 msgid "You can choose the size of the grid, but be aware that displaying too many products may affect performance and page loading speed."
 msgstr "Kiválaszthatja a rács méretét, de vegye figyelembe, hogy túl sok termék megjelenítése befolyásolhatja a teljesítményt és az oldal betöltési sebességét."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:294
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:297
 msgid "In addition, you can manually change a product’s position on the shop page. To do so, go to the main shop page, click the product, and open the website editor. In the :guilabel:`Product` section, you can reorder the products by using the arrows. The `<<` `>>` buttons allow to move the product to the extreme left or right, and `<` `>` allow to move it one row to the left or right."
 msgstr "Ezenkívül manuálisan is megváltoztathatja egy termék pozícióját a bolt oldalán. Ehhez menjen a fő bolt oldalra, kattintson a termékre, és nyissa meg a weboldal szerkesztőt. A :guilabel:`Termék` szakaszban a nyilak segítségével átrendezheti a termékeket. A `<<` `>>` gombok lehetővé teszik a termék szélső balra vagy jobbra mozgatását, míg a `<` `>` gombok egy sorral balra vagy jobbra mozgatják."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:300
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:303
 msgid "It is also possible to change the products' positions on the shop page by going to :menuselection:`Website --> eCommerce --> Products`, switching to the list view, and dragging and dropping the products within the list."
 msgstr "A termékek pozícióját a bolt oldalán úgy is megváltoztathatja, hogy a :menuselection:`Weboldal --> E-kereskedelem --> Termékek` menüpontra megy, átvált listanézetre, és a termékeket a listán belül húzással és ejtéssel rendezi át."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:305
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:308
 msgid "Product highlight"
 msgstr "Termék kiemelés"
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:307
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:310
 msgid "You can highlight products to make them more visible on the shop page. To do so, go to the website editor and click the product to highlight. In the :guilabel:`Product` section, you can choose the size of the product image by clicking the grid, and you can also add a :guilabel:`Ribbon`. This displays a banner across the product's image, such as :guilabel:`Sale`, :guilabel:`Sold out`, :guilabel:`Out of stock` or :guilabel:`New!`."
 msgstr "Kiemelheti a termékeket, hogy jobban láthatóvá váljanak a bolt oldalán. Ehhez menjen a weboldal szerkesztőbe, és kattintson a kiemelni kívánt termékre. A :guilabel:`Termék` szakaszban kiválaszthatja a termékkép méretét a rácsra kattintva, és hozzáadhat egy :guilabel:`Szalagot` is. Ez egy bannert jelenít meg a termékkép felett, például :guilabel:`Értékesítés`, :guilabel:`Elfogyott`, :guilabel:`Nincs készleten` vagy :guilabel:`Új!`."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:321
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:324
 msgid "To create a new ribbon, click the green :icon:`fa-plus` (:guilabel:`Create`) icon next to the :guilabel:`Ribbon` field. Then add a :guilabel:`Ribbon name`, define its :guilabel:`Position`, and choose a :guilabel:`Background` and a :guilabel:`Text` label. To edit the ribbon, click the :icon:`fa-pencil-square-o` (:guilabel:`Edit`) icon next to the :guilabel:`Ribbon` label."
 msgstr "Új szalag létrehozásához kattintson a zöld :icon:`fa-plus` (:guilabel:`Létrehozás`) ikonra a :guilabel:`Szalag` mező mellett. Ezután adjon meg egy :guilabel:`Szalag nevet`, határozza meg annak :guilabel:`Elhelyezkedés`, és válasszon egy :guilabel:`Háttér` és egy :guilabel:`Szöveg` címkét. A szalag szerkesztéséhez kattintson a :icon:`fa-pencil-square-o` (:guilabel:`Szerkesztés`) ikonra a :guilabel:`Szalag` címke mellett."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:334
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:337
 msgid "The ribbon is now available for all the eCommerce products."
 msgstr "A szalag mostantól elérhető az összes eCommerce termékhez."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:337
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:340
 msgid "There are other ways to create a new ribbon:"
 msgstr "Más módok is vannak új szalag létrehozására:"
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:339
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:342
 msgid "Go to :menuselection:`Website --> eCommerce --> Product Ribbons` and click :guilabel:`New`."
 msgstr "Menjen a :menuselection:`Weboldal --> E-kereskedelem --> Termékszalagok` menüpontra, és kattintson a :guilabel:`Új` gombra."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:340
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:343
 msgid "Activate the :doc:`developer mode <../../../general/developer_mode>`, access the product form, and under the :guilabel:`Sales` tab, change or create the ribbon in the :guilabel:`Ribbon` field."
 msgstr "Aktiválja a :doc:`fejlesztői módot <../../../general/developer_mode>`, lépjen be a termék űrlapra, és a :guilabel:`Értékesítés` fül alatt módosítsa vagy hozza létre a szalagot a :guilabel:`Szalag` mezőben."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:344
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:347
 msgid "It is also possible to add ribbons for specific :ref:`product variants <ecommerce/products/product-variants>`. To do so, go to :menuselection:`Website --> eCommerce --> Products` and select a product. Click the :guilabel:`Variants` smart button, choose a variant, and add a ribbon in the :guilabel:`Variant Ribbon` field of the :guilabel:`Sales` section."
 msgstr "Lehetőség van szalagok hozzáadására specifikus :ref:`termékváltozatokhoz <ecommerce/products/product-variants>` is. Ehhez menjen a :menuselection:`Weboldal --> E-kereskedelem --> Termékek` menüpontra, válasszon ki egy terméket. Kattintson a :guilabel:`Változatok` okos gombra, válasszon egy változatot, és adjon hozzá egy szalagot a :guilabel:`Változat szalagja` mezőben az :guilabel:`Értékesítés` szekcióban."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:353
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:356
 msgid "Shop and category page design"
 msgstr "Bolt és kategória oldal tervezése"
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:355
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:358
 msgid "Use :doc:`building blocks <../../website/web_design/building_blocks>` to add content on the shop and/or category page."
 msgstr "Használja a :doc:`építőelemeket <../../website/web_design/building_blocks>` tartalom hozzáadásához a bolt és/vagy kategória oldalon."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:358
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:361
 msgid "You can customize the top and/or bottom section of the catalog, either for the entire shop page or for a specific category. In the latter case, the block appears *only* when filtering by that category. To do so, move the block to the far top or bottom section to display it on the general shop page or to the area below the category's name at the top or beneath the product list to display it only when filtering by that specific category."
 msgstr "Testreszabhatja a katalógus felső és/vagy alsó részét, akár az egész boltoldalra, akár egy adott kategóriára vonatkozóan. Az utóbbi esetben a blokk *csak* akkor jelenik meg, ha az adott kategória szerint szűr. Ehhez helyezze a blokkot a legfelső vagy legalsó részre, hogy megjelenjen az általános boltoldalon, vagy a kategória neve alatti területre a tetején, vagy a terméklista alá, hogy csak az adott kategória szerinti szűréskor jelenjen meg."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:373
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:376
 msgid "Adding content to an eCommerce category page helps improve the :doc:`SEO <../../website/structure/seo>` strategy. Using keywords linked to the products or the eCommerce categories can also increase organic traffic. Additionally, each category has its own specific URL that can be pointed to and is indexed by search engines."
 msgstr "Tartalom hozzáadása egy eCommerce kategóriaoldalhoz segít javítani a :doc:`SEO <../../website/structure/seo>` stratégiát. A termékekhez vagy az eCommerce kategóriákhoz kapcsolódó kulcsszavak használata szintén növelheti az organikus forgalmat. Ezenkívül minden kategóriának saját specifikus URL-je van, amelyre hivatkozni lehet, és amelyet a keresőmotorok indexelnek."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:377
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:380
 msgid "eCommerce categories can also be added as :ref:`mega menu items <website/header_footer/mega-menus>` for quick access."
 msgstr "Az eCommerce kategóriák :ref:`mega menü elemekként <website/header_footer/mega-menus>` is hozzáadhatók a gyors elérés érdekében."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:385
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:388
 msgid "You can access and enable additional feature buttons such as a :guilabel:`Add to cart` or :guilabel:`Wishlist` button or a :guilabel:`Comparison list`. To do so, open the website editor, click the desired feature buttons. All three buttons appear when hovering the mouse over a product's image."
 msgstr "Hozzáférhet és engedélyezhet további funkciógombokat, mint például a :guilabel:`Kosárba rakás` vagy :guilabel:`Kívánságlista` gomb vagy a :guilabel:`Összehasonlító lista`. Ehhez nyissa meg a weboldal szerkesztőt, kattintson a kívánt funkciógombokra. Mindhárom gomb megjelenik, amikor az egérrel a termék képére mutat."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:390
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:393
 msgid ":icon:`fa-shopping-cart` (:guilabel:`Add to cart`): adds a button to :doc:`add the product to the cart <../checkout>`;"
 msgstr ":icon:`fa-shopping-cart` (:guilabel:`Kosárba rakás`): hozzáad egy gombot a :doc:`termék kosárba helyezéséhez <../checkout>`;"
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:392
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:395
 msgid ":icon:`fa-exchange` (:guilabel:`Compare`): adds a button to compare products based on their price, variant, etc.;"
 msgstr ":icon:`fa-exchange` (:guilabel:`Összehasonlítás`): hozzáad egy gombot a termékek ár, változat stb. alapján történő összehasonlításához;"
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:394
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:397
 msgid ":icon:`fa-heart-o` (:guilabel:`Wishlist`): adds a button to :ref:`wishlist <ecommerce/products/wishlists>` the product."
 msgstr ":icon:`fa-heart-o` (:guilabel:`Kívánságlista`): hozzáad egy gombot a termék :ref:`kívánságlistára <ecommerce/products/wishlists>` helyezéséhez."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:400
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:403
 msgid "Smart search"
 msgstr "Intelligens keresés"
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:402
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:405
 msgid "The *Smart Search (Theme Prime)* module (`eyssen_website_search_tp`) replaces the standard shop search with a fuzzy search based on PostgreSQL trigram matching, so that visitors also find products when they make a typo, use a different word order, or type only part of a product name. Special characters in the search term (e.g., `BUS+`) are taken into account for the ranking, and the \"did you mean\" suggestion is only offered when the search itself returns nothing."
 msgstr "A *Smart Search (Theme Prime)* modul (`eyssen_website_search_tp`) a szokásos webshop-keresést PostgreSQL trigram-illesztésen alapuló, hibatűrő keresésre cseréli, így a látogatók akkor is megtalálják a termékeket, ha elgépelik, más szórendben írják, vagy csak a terméknév egy részét adják meg. A keresőkifejezésben lévő speciális karakterek (például `BUS+`) beleszámítanak a rangsorolásba, a „gondolt erre” javaslat pedig csak akkor jelenik meg, ha maga a keresés nem ad találatot."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:408
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:411
 msgid "Enable it in the theme's product search configuration, with the :guilabel:`Smart search` option; the :guilabel:`Search in description` option extends the search to the product descriptions."
 msgstr "A téma termékkeresési beállításai között kapcsolható be, a :guilabel:`Smart search` opcióval; a :guilabel:`Search in description` opció a termékleírásokra is kiterjeszti a keresést."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:411
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:414
 msgid "What visitors searched for is recorded in the theme's search report. The module adds the searched term itself to that report's search bar as the default search field and as a :guilabel:`Search Term` group-by, so the most frequent searches — and those returning no result — can be reviewed directly."
 msgstr "Azt, hogy a látogatók mire kerestek, a téma keresési kimutatása rögzíti. A modul magát a keresőkifejezést is felveszi a kimutatás keresősávjába alapértelmezett keresőmezőként és :guilabel:`Keresőszó` csoportosításként, így a leggyakoribb – és az eredménytelen – keresések közvetlenül áttekinthetők."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:424
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:427
 msgid "This module requires the **Theme Prime** theme and its search widget; it has no effect on other themes. The trigram search needs the PostgreSQL `pg_trgm` extension to be available in the database — ask your hosting provider or system administrator if the option has no effect."
 msgstr "Ehhez a modulhoz a **Theme Prime** téma és annak keresőeleme szükséges; más témákon nincs hatása. A trigram-kereséshez a PostgreSQL `pg_trgm` kiterjesztésének elérhetőnek kell lennie az adatbázisban – ha a beállításnak nincs hatása, kérdezze meg a szolgáltatóját vagy a rendszergazdáját."
 
-#: ../../content/applications/websites/ecommerce/products/catalog.rst:429
+#: ../../content/applications/websites/ecommerce/products/catalog.rst:432
 msgid ":doc:`Products <../products>`"
 msgstr ":doc:`Termékek <../products>`"
 
@@ -8907,46 +8911,62 @@ msgid "Insert your :guilabel:`Google Places API key` in the :guilabel:`API Key` 
 msgstr "Helyezze be a :guilabel:`Google Places API key` kulcsát az :guilabel:`API Key` mezőbe. Ha még nincs ilyen kulcsa, hozzon létre egyet a `Google Cloud Console <https://console.cloud.google.com/getting-started>`_ oldalon, és kövesse az alábbi lépéseket."
 
 #: ../../content/applications/websites/website/configuration/address_autocomplete.rst:41
+msgid "Google offers two versions of this service: the :guilabel:`Places API (New)` and the older :guilabel:`Places API`, which is deprecated. If the settings show the message :guilabel:`This API is deprecated.`, the website uses the older one. To change:"
+msgstr "A Google ennek a szolgáltatásnak két verzióját kínálja: a :guilabel:`Places API (New)` és a régebbi, elavult :guilabel:`Places API` verziót. Ha a beállításokban a :guilabel:`This API is deprecated.` üzenet jelenik meg, a weboldal a régebbit használja. A váltáshoz:"
+
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:45
+msgid "Enable the :guilabel:`Places API (New)` in your Google project, as described below."
+msgstr "Engedélyezze a :guilabel:`Places API (New)` szolgáltatást a Google-projektjében az alábbiak szerint."
+
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:46
+msgid "In the settings, click :guilabel:`Switch to the new one`. This **cannot be undone** and applies to the selected website only."
+msgstr "A beállításokban kattintson a :guilabel:`Switch to the new one` gombra. Ez **nem vonható vissza**, és csak a kiválasztott weboldalra vonatkozik."
+
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:48
+msgid "Replace the :guilabel:`API Key` if your current key does not allow the new API."
+msgstr "Cserélje le az :guilabel:`API kulcs` értékét, ha a jelenlegi kulcsa nem engedélyezi az új API-t."
+
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:53
 msgid "Step 1: Enable the Google Places API"
 msgstr "1. lépés: A Google Places API engedélyezése"
 
-#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:43
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:55
 msgid "**Create a New Project:** To enable the **Google Places API**, you first need to create a project. To do so, click :guilabel:`Select a project` in the top left corner, :guilabel:`New Project`, and follow the prompts to set up your project."
 msgstr "**Új projekt létrehozása:** A **Google Places API** engedélyezéséhez először létre kell hoznia egy projektet. Ehhez kattintson a bal felső sarokban a :guilabel:`Select a project`, majd a :guilabel:`New Project` gombra, és kövesse az utasításokat a projekt beállításához."
 
-#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:48
-msgid "**Enable the Google Places API:** Go to the :guilabel:`Enabled APIs & Services` and click :guilabel:`+ ENABLE APIS AND SERVICES.` Search for :guilabel:`\"Places API\"` and select it. Click on the :guilabel:`\"Enable\"` button."
-msgstr "**A Google Places API engedélyezése:** Lépjen az :guilabel:`Engedélyezett API-k és szolgáltatások` részhez, és kattintson a :guilabel:`+ API-K ÉS SZOLGÁLTATÁSOK ENGEDÉLYEZÉSE.` gombra. Keressen rá a :guilabel:`\"Places API\"` elemre, és válassza ki. Kattintson az :guilabel:`\"Engedélyezés\"` gombra."
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:60
+msgid "**Enable the Google Places API:** Go to the :guilabel:`Enabled APIs & Services` and click :guilabel:`+ ENABLE APIS AND SERVICES.` Search for :guilabel:`Places API (New)` and select it. Click the :guilabel:`Enable` button. Google also requires billing to be enabled on the project."
+msgstr "**A Google Places API engedélyezése:** Lépjen az :guilabel:`Enabled APIs & Services` részhez, és kattintson a :guilabel:`+ ENABLE APIS AND SERVICES.` gombra. Keressen rá a :guilabel:`Places API (New)` elemre, és válassza ki. Kattintson az :guilabel:`Engedélyezés` gombra. A Google azt is megköveteli, hogy a számlázás engedélyezve legyen a projektben."
 
-#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:53
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:66
 msgid "Google's pricing depends on the number of requests and their complexity."
 msgstr "A Google árazása a kérések számától és azok összetettségétől függ."
 
-#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:56
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:69
 msgid "Step 2: Create API Credentials"
 msgstr "2. lépés: API hitelesítő adatok létrehozása"
 
-#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:58
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:71
 msgid "Go to `APIs & Services --> Credentials <https://console.cloud.google.com/apis/credentials>`_."
 msgstr "Látogasson el az `APIs & Services --> Credentials <https://console.cloud.google.com/apis/credentials>`_ oldalra."
 
-#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:60
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:73
 msgid "**Create credentials:** To create your credentials, go to :guilabel:`Credentials`, click :guilabel:`Create Credentials`, and select :guilabel:`API key`."
 msgstr "**Hitelesítő adatok létrehozása:** A hitelesítő adatok létrehozásához menjen a :guilabel:`Credentials` menüpontra, kattintson a :guilabel:`Create Credentials` gombra, és válassza az :guilabel:`API key` lehetőséget."
 
-#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:64
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:77
 msgid "Restrict the API Key (Optional)"
 msgstr "API kulcs korlátozása (Opcionális)"
 
-#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:66
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:79
 msgid "For security purposes, you can restrict the usage of your API key. You can go to the :guilabel:`API restrictions` section to specify which APIs your key can access. For the Google Places API, you can restrict it to only allow requests from specific websites or apps."
 msgstr "Biztonsági okokból korlátozhatja az API kulcs használatát. A :guilabel:`API korlátozások` szekcióban megadhatja, hogy mely API-khoz férhet hozzá a kulcsa. A Google Places API esetében korlátozhatja, hogy csak meghatározott webhelyekről vagy alkalmazásokból érkező kéréseket engedélyezzen."
 
-#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:71
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:84
 msgid "Save Your API Key: copy your API key and securely store it."
 msgstr "Mentse el az API kulcsát: másolja le az API kulcsát és tárolja biztonságosan."
 
-#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:72
+#: ../../content/applications/websites/website/configuration/address_autocomplete.rst:85
 msgid "Do not share it publicly or expose it in client-side code."
 msgstr "Ne ossza meg nyilvánosan, és ne tegye ki kliens oldali kódban."
 
@@ -12354,7 +12374,7 @@ msgid "Button"
 msgstr "Gomb"
 
 #: ../../content/applications/websites/website/tracking/connections.rst:80
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:76
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:81
 msgid "Action"
 msgstr "Művelet"
 
@@ -13658,8 +13678,8 @@ msgid "Web design"
 msgstr "Webdesign"
 
 #: ../../content/applications/websites/website/web_design.rst:9
-msgid "Design your website using :doc:`building blocks <../website/web_design/building_blocks>`, customize its :doc:`theme <../website/web_design/themes>` with various options, structure and present content with :doc:`elements <../website/web_design/elements>`, and display or hide building blocks using :doc:`visibility settings <../website/web_design/visibility>`."
-msgstr "Tervezze meg weboldalát :doc:`építőelemek <../website/web_design/building_blocks>` használatával, testreszabhatja annak :doc:`témáját <../website/web_design/themes>` különböző lehetőségekkel, strukturálja és mutassa be a tartalmat :doc:`elemek <../website/web_design/elements>` segítségével, és jelenítse meg vagy rejtse el az építőelemeket a :doc:`láthatósági beállítások <../website/web_design/visibility>` használatával."
+msgid "Design your website using :doc:`building blocks <../website/web_design/building_blocks>` and the ready-made designs of the :doc:`eYssen Catalog <../website/web_design/catalog>`, customize its :doc:`theme <../website/web_design/themes>` with various options, structure and present content with :doc:`elements <../website/web_design/elements>`, and display or hide building blocks using :doc:`visibility settings <../website/web_design/visibility>`."
+msgstr "Tervezze meg weboldalát :doc:`építőelemek <../website/web_design/building_blocks>` és az :doc:`eYssen katalógus <../website/web_design/catalog>` kész mintái segítségével, szabja testre a :doc:`témáját <../website/web_design/themes>` különböző lehetőségekkel, strukturálja és mutassa be a tartalmat :doc:`elemek <../website/web_design/elements>` segítségével, és jelenítse meg vagy rejtse el az építőelemeket a :doc:`láthatósági beállítások <../website/web_design/visibility>` használatával."
 
 #: ../../content/applications/websites/website/web_design/building_blocks.rst:5
 msgid "Building blocks"
@@ -13694,268 +13714,972 @@ msgid "Access to certain blocks requires the installation of their respective ap
 msgstr "Bizonyos blokkok eléréséhez szükséges a megfelelő alkalmazás vagy modul telepítése (pl. eCommerce a :guilabel:`Termékek` blokkhoz)."
 
 #: ../../content/applications/websites/website/web_design/building_blocks.rst:45
+msgid "With the **eYssen Catalog** app installed, the :guilabel:`Insert a block` popup has an :guilabel:`eYssen Catalog` tab with more blocks, popups and complete landing pages. See :doc:`catalog`."
+msgstr "Ha az **eYssen Catalog** alkalmazás telepítve van, a :guilabel:`Blokk beszúrása` felugró ablakban van egy :guilabel:`eYssen katalógus` fül további blokkokkal, felugró ablakokkal és teljes landing page-ekkel. Lásd: :doc:`catalog`."
+
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:50
 msgid "Add all your social media accounts in one place with the inner content :guilabel:`Social Media` block. Toggle the switch on or off next to the desired platform and copy/paste your account URL."
 msgstr "Adja hozzá az összes közösségi média fiókját egy helyen a belső tartalom :guilabel:`Közösségi média` blokkal. Kapcsolja be vagy ki a kívánt platform melletti kapcsolót, és másolja/beilleszti a fiók URL-jét."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:59
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:64
 msgid "Form"
 msgstr "Űrlap"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:61
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:66
 msgid "The :guilabel:`Form` block is used to collect information from website visitors and create records in your database, if applicable. To add a form to a website page, drag and drop the :guilabel:`Contact & Forms` category, then select the :guilabel:`Form block`."
 msgstr "A :guilabel:`Űrlap` blokkot arra használják, hogy információt gyűjtsenek a weboldal látogatóitól, és ha alkalmazható, rekordokat hozzanak létre az adatbázisban. Űrlap hozzáadásához egy weboldal oldalához húzza és ejtse a :guilabel:`Kapcsolat és űrlapok` kategóriát, majd válassza ki a :guilabel:`Űrlap blokkot`."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:78
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:83
 msgid "By default, when the form is submitted, an email containing the information entered by the visitor is automatically sent. Depending on the apps installed on your database, additional actions that can automatically create records may become available. To choose a different action, click :guilabel:`Edit`, click the form, navigate to the :guilabel:`Customize` tab, and select the desired :guilabel:`Action`:"
 msgstr "Alapértelmezés szerint, amikor az űrlapot beküldik, a látogató által megadott információkat tartalmazó e-mail automatikusan elküldésre kerül. Az adatbázisban telepített alkalmazásoktól függően további műveletek is elérhetővé válhatnak, amelyek automatikusan létrehozhatnak rekordokat. Másik művelet kiválasztásához kattintson a :guilabel:`Szerkesztés` gombra, kattintson az űrlapra, navigáljon a :guilabel:`Testreszabás` fülre, és válassza ki a kívánt :guilabel:`Akció`-et:"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:84
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:89
 msgid ":guilabel:`Apply for a Job` (:doc:`Recruitment </applications/hr/recruitment>`)"
 msgstr ":guilabel:`Jelentkezés állásra` (:doc:`Toborzás </applications/hr/recruitment>`)"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:85
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:90
 msgid ":guilabel:`Create a Customer` (:doc:`eCommerce <../../ecommerce>`)"
 msgstr ":guilabel:`Ügyfél létrehozása` (:doc:`eCommerce <../../ecommerce>`)"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:86
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:91
 msgid ":guilabel:`Create an Opportunity` (:doc:`CRM </applications/sales/crm>`)"
 msgstr ":guilabel:`Lehetőség létrehozása` (:doc:`CRM </applications/sales/crm>`)"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:87
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:92
 msgid ":guilabel:`Subscribe to Newsletter` (:doc:`Email Marketing </applications/marketing/email_marketing>`)"
 msgstr ":guilabel:`Feliratkozás hírlevélre` (:doc:`Email Marketing </applications/marketing/email_marketing>`)"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:88
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:93
 msgid ":guilabel:`Create a Task` (:doc:`Project </applications/services/project>`)"
 msgstr ":guilabel:`Feladat létrehozása` (:doc:`Projekt </applications/services/project>`)"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:98
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:103
 msgid "By default, submitting the form redirects visitors to a *Thank you* page. Use the :guilabel:`URL` field to send them to a different page. Alternatively, you can choose not to redirect and keep them on the form's page by selecting :guilabel:`Nothing` or :guilabel:`Show Message` in the :guilabel:`On Success` field."
 msgstr "Alapértelmezés szerint az űrlap beküldése a látogatókat egy *Köszönjük* oldalra irányítja. Használja a :guilabel:`Webcím` mezőt, hogy másik oldalra küldje őket. Alternatív megoldásként választhatja, hogy nem irányítja át őket, és az űrlap oldalán tartja őket a :guilabel:`Semmi` vagy a :guilabel:`Üzenet megjelenítése` kiválasztásával a :guilabel:`Siker esetén` mezőben."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:106
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:111
 msgid "To add a new field to the form, navigate to the :guilabel:`Customize tab` and click the :guilabel:`+ Field` button next to the :guilabel:`Form` or :guilabel:`Field` section. To modify the new (or any other) field on the form, select the field, then use the options available in the :guilabel:`Field` section of the :guilabel:`Customize` tab. For example, you can:"
 msgstr "Új mező hozzáadásához a űrlaphoz navigáljon a :guilabel:`Testreszabás fül`-re, és kattintson a :guilabel:`+ Mező` gombra a :guilabel:`Űrlap` vagy :guilabel:`Mező` szakasz mellett. Az új (vagy bármely más) mező módosításához az űrlapon válassza ki a mezőt, majd használja a :guilabel:`Mező` szakaszban elérhető lehetőségeket a :guilabel:`Testreszabás` fülön. Például, megteheti:"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:111
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:116
 msgid "Change the field :guilabel:`Type`."
 msgstr "Módosíthatja a mező :guilabel:`Típusát`."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:114
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:119
 msgid "It is also possible to select an :guilabel:`Existing Field` from the database and use the data it contains. The fields available depend on the selected action. Property fields added to the database can also be used."
 msgstr "Lehetőség van arra is, hogy kiválasszon egy :guilabel:`Meglévő mezőt` az adatbázisból, és használja a benne lévő adatokat. Az elérhető mezők a kiválasztott művelettől függenek. Az adatbázishoz hozzáadott tulajdonság mezők is használhatók."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:128
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:133
 msgid "Some fields are visually similar, but the data entered must follow a specific format."
 msgstr "Néhány mező vizuálisan hasonló, de a bevitt adatoknak meg kell felelniük egy adott formátumnak."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:130
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:135
 msgid "Edit the field's :guilabel:`Label` and adapt its :guilabel:`Position`."
 msgstr "Szerkessze a mező :guilabel:`Felirat`, és igazítsa annak :guilabel:`Elhelyezkedés`."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:131
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:136
 msgid "Enable a field :guilabel:`Description`. Click the default description on the form to modify it."
 msgstr "Engedélyezze a mező :guilabel:`Leírását`. Kattintson az alapértelmezett leírásra az űrlapon annak módosításához."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:132
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:137
 msgid "Add a :guilabel:`Placeholder` or :guilabel:`Default value`."
 msgstr "Adjon hozzá egy :guilabel:`Helykitöltő` vagy :guilabel:`Alapértelmezett értéket`."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:133
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:138
 msgid "Specify if the field is :guilabel:`Required`."
 msgstr "Adja meg, hogy a mező :guilabel:`Kötelező`-e."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:134
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:139
 msgid "Edit the field's :doc:`visibility <visibility>` settings."
 msgstr "Szerkessze a mező :doc:`láthatósági <visibility>` beállításait."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:135
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:140
 msgid "Add an :ref:`animation <website/elements/animations>`."
 msgstr "Adjon hozzá egy :ref:`animációt <website/elements/animations>`."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:137
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:142
 msgid "Once you have made the desired changes, click :guilabel:`Save`."
 msgstr "Miután elvégezte a kívánt módosításokat, kattintson a :guilabel:`Mentés` gombra."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:140
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:145
 msgid "Add an Odoo contact form on a non-Odoo website"
 msgstr "Adjon hozzá egy Odoo kapcsolatfelvételi űrlapot egy nem Odoo weboldalon"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:142
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:147
 msgid "You can display an Odoo contact form on another website using an iframe. To do so, follow these steps:"
 msgstr "Megjeleníthet egy Odoo kapcsolatfelvételi űrlapot egy másik weboldalon egy iframe használatával. Ehhez kövesse az alábbi lépéseket:"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:145
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:150
 msgid "**Prepare the Odoo form:** Create a contact form on a page in Odoo Website and remove the :ref:`header design <website/header_footer/header-design>` and the :ref:`footer design <website/header_footer/footer-design>`. Make sure only the contact form remains on the page."
 msgstr "**Készítse elő az Odoo űrlapot:** Hozzon létre egy kapcsolatfelvételi űrlapot az Odoo Weboldal egyik oldalán, és távolítsa el a :ref:`fejléc dizájnt <website/header_footer/header-design>` és a :ref:`lábléc dizájnt <website/header_footer/footer-design>`. Győződjön meg róla, hogy csak a kapcsolatfelvételi űrlap marad az oldalon."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:148
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:153
 msgid "**Generate an embeddable code:** Copy the URL of the Odoo form page and paste it into an iframe generator, such as `La Digitale.dev <https://ladigitale.dev/digitools/generateur-iframe>`_ or `iFrame Generator <https://www.iframe-generator.com/>`_ . Adjust the width and height for proper display."
 msgstr "**Hozzon létre beágyazható kódot:** Másolja az Odoo űrlap oldalának URL-jét, és illessze be egy iframe generátorba, például a `La Digitale.dev <https://ladigitale.dev/digitools/generateur-iframe>`_ vagy az `iFrame Generator <https://www.iframe-generator.com/>`_ használatával. Állítsa be a szélességet és a magasságot a megfelelő megjelenítés érdekében."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:152
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:157
 msgid "**Add the embedded code to the non-Odoo website:** Open the relevant page’s HTML (in the code editor or CMS) and insert the embedded code where the form should be displayed."
 msgstr "**Adja hozzá a beágyazott kódot a nem Odoo weboldalhoz:** Nyissa meg a releváns oldal HTML-jét (a kódszerkesztőben vagy CMS-ben), és illessze be a beágyazott kódot oda, ahol az űrlapot meg kell jeleníteni."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:156
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:161
 msgid "Example of an embedded code:"
 msgstr "Beágyazott kód példája:"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:176
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:181
 msgid "Embed code"
 msgstr "Beágyazási kód"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:178
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:183
 msgid "Embedding code allows you to integrate content from third-party services into a page, such as videos from YouTube, maps from Google Maps, social media posts from Instagram, etc."
 msgstr "A beágyazási kód lehetővé teszi, hogy harmadik féltől származó szolgáltatások tartalmát integrálja egy oldalba, például YouTube videókat, Google Maps térképeket, Instagram közösségi média bejegyzéseket stb."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:181
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:186
 msgid "After adding the block to a page, click the block, then go to the :guilabel:`Customize` tab and click :guilabel:`Edit`. Replace the placeholder code with your custom embed code."
 msgstr "Miután hozzáadta a blokkot egy oldalhoz, kattintson a blokkra, majd lépjen a :guilabel:`Testreszabás` fülre, és kattintson a :guilabel:`Szerkesztés` gombra. Cserélje le a helyőrző kódot a saját egyedi beágyazási kódjára."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:193
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:198
 msgid "With the *Website Code Editor — Insert Media* module (`website_code_editor_media`) installed, a :guilabel:`Media` button is available in the code editor of the :guilabel:`Embed Code` block — and in the website's HTML/CSS/JS resource editor. It opens the usual media dialog and inserts the URL of the selected image or document at the cursor, so that an image from the media library can be referenced in hand-written code without looking up its address."
 msgstr "Ha a *Website Code Editor — Insert Media* modul (`website_code_editor_media`) telepítve van, egy :guilabel:`Média` gomb jelenik meg az :guilabel:`Beépülő kód` blokk kódszerkesztőjében – és a weboldal HTML/CSS/JS erőforrás-szerkesztőjében is. Ez a szokásos médiaablakot nyitja meg, és a kiválasztott kép vagy dokumentum URL-jét szúrja be a kurzorhoz, így a médiatárból származó kép a címének kikeresése nélkül hivatkozható kézzel írt kódban."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:208
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:213
 msgid "Do not copy/paste code you do not understand, as it could put your data at risk."
 msgstr "Ne másoljon/beillesztjen olyan kódot, amelyet nem ért, mivel ez veszélyeztetheti az adatait."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:213
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:218
 msgid "Move, switch, or delete a building block"
 msgstr "Mozgassa, cserélje vagy törölje az építőelemet"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:215
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:220
 msgid "Pull the turquoise borders on the block to reduce or increase the space at the top or bottom of it."
 msgstr "Húzza a türkiz határokat a blokkon, hogy csökkentse vagy növelje a helyet a tetején vagy az alján."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:217
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:222
 msgid "Change the block order by clicking :icon:`fa-chevron-up` (:guilabel:`chevron up`) or :icon:`fa-chevron-down` (:guilabel:`chevron down`) and move the block on the page by clicking :icon:`fa-arrows` (:guilabel:`arrows`). When you have multiple :ref:`columns <website/building_blocks/cols>`, move a column to the left or right by clicking :icon:`fa-chevron-left` (:guilabel:`chevron left`) or :icon:`fa-chevron-right` (:guilabel:`chevron right`)."
 msgstr "Változtassa meg a blokkok sorrendjét a :icon:`fa-chevron-up` (:guilabel:`chevron fel`) vagy :icon:`fa-chevron-down` (:guilabel:`chevron le`) kattintásával, és mozgassa a blokkot az oldalon a :icon:`fa-arrows` (:guilabel:`nyilak`) kattintásával. Ha több :ref:`oszlop <website/building_blocks/cols>` van, mozgasson egy oszlopot balra vagy jobbra a :icon:`fa-chevron-left` (:guilabel:`chevron balra`) vagy :icon:`fa-chevron-right` (:guilabel:`chevron jobbra`) kattintásával."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:224
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:229
 msgid "To delete a block, click :icon:`fa-trash` (:guilabel:`trash`)."
 msgstr "Egy blokk törléséhez kattintson a :icon:`fa-trash` (:guilabel:`kuka`) ikonra."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:235
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:240
 msgid "Quickly change the block category by clicking :icon:`fa-exchange` (:guilabel:`exchange`)."
 msgstr "Gyorsan változtassa meg a blokk kategóriáját a :icon:`fa-exchange` (:guilabel:`csere`) kattintásával."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:240
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:245
 msgid "Edit a building block"
 msgstr "Szerkessze az építőelemet"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:242
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:247
 msgid "To edit the content of a building block, click on it and go to the :guilabel:`Customize` tab. Available customization options vary depending on the type of block selected."
 msgstr "Egy építőelem tartalmának szerkesztéséhez kattintson rá, majd lépjen a :guilabel:`Testreszabás` fülre. Az elérhető testreszabási lehetőségek az elem típusától függően változnak."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:246
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:251
 msgid ":doc:`Web design elements <elements>`"
 msgstr ":doc:`Webdesign elemek <elements>`"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:247
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:252
 msgid ":doc:`Visibility <visibility>`"
 msgstr ":doc:`Láthatóság <visibility>`"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:250
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:253
+msgid ":ref:`Edit a block of the eYssen Catalog <website/catalog/edit>`"
+msgstr ":ref:`Az eYssen katalógus egy blokkjának szerkesztése <website/catalog/edit>`"
+
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:256
 msgid "Background"
 msgstr "Háttér"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:252
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:258
 msgid "To modify the background of a building block, select the block, go to the :guilabel:`Customize` tab, and click the color dot or another :guilabel:`Background` option. You can change the color and/or add an image, video, and/or shape. Once you've selected a shape, new fields appear to allow you to customize the shape."
 msgstr "Egy építőelem hátterének módosításához válassza ki az elemet, lépjen a :guilabel:`Testreszabás` fülre, és kattintson a színpontra vagy egy másik :guilabel:`Háttér` opcióra. Megváltoztathatja a színt és/vagy hozzáadhat képet, videót és/vagy formát. Miután kiválasztott egy formát, új mezők jelennek meg, amelyek lehetővé teszik a forma testreszabását."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:258
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:264
 msgid "Position an element (image, text, etc.) behind or in front of another one by using the :guilabel:`Send to back` or :guilabel:`Bring to front` icons."
 msgstr "Helyezzen el egy elemet (kép, szöveg stb.) egy másik mögé vagy elé a :guilabel:`Hátraküldés` vagy :guilabel:`Előrehozás` ikonok használatával."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:269
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:275
 msgid "To resize a block, click and drag the dots around its edges to adjust it as needed."
 msgstr "Egy blokk átméretezéséhez kattintson és húzza a pontokat a szélei körül, hogy szükség szerint állítsa be."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:280
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:286
 msgid ":doc:`General theme <themes>`"
 msgstr ":doc:`Általános téma <themes>`"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:283
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:289
 msgid "Layout: grid and columns"
 msgstr "Elrendezés: rács és oszlopok"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:285
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:291
 msgid "For most building blocks, you can choose between two layout styles: :ref:`grid <website/building_blocks/grid>` or :ref:`columns (cols) <website/building_blocks/cols>`. To change the default layout style, click the block, go to the :guilabel:`Customize` tab, and set the :guilabel:`Layout` field to :guilabel:`Grid` or :guilabel:`Cols`."
 msgstr "A legtöbb építőelem esetében két elrendezési stílus közül választhat: :ref:`rács <website/building_blocks/grid>` vagy :ref:`oszlopok (cols) <website/building_blocks/cols>`. Az alapértelmezett elrendezési stílus megváltoztatásához kattintson a blokkra, menjen a :guilabel:`Testreszabás` fülre, és állítsa be az :guilabel:`Elrendezés` mezőt :guilabel:`Rács` vagy :guilabel:`Oszlopok` értékre."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:293
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:299
 msgid "Grid"
 msgstr "Rács"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:295
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:301
 msgid "The :guilabel:`Grid` layout allows you to reposition and resize elements, such as images or text, by dragging and dropping them. When :guilabel:`Grid` is selected, additional options are available to :guilabel:`Add Elements` by clicking :guilabel:`Image`, :guilabel:`Text`, or :guilabel:`Button`."
 msgstr "A :guilabel:`Rács` elrendezés lehetővé teszi az elemek, például képek vagy szövegek áthelyezését és átméretezését húzással és ejtéssel. Ha a :guilabel:`Rács` van kiválasztva, további lehetőségek állnak rendelkezésre az elemek hozzáadására a :guilabel:`Kép`, :guilabel:`Szöveg` vagy :guilabel:`Gomb` gombokra kattintva."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:310
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:316
 msgid "Cols"
 msgstr "Oszlopok"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:312
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:318
 msgid "Choosing the :guilabel:`Cols` layout allows you to determine the number of elements per line within the block. To do so, select the block to modify, click the dropdown next to the :guilabel:`Cols` field, and adjust the number. You can then modify a specific column's settings using the options in the :guilabel:`Column` section of the :guilabel:`Customize` tab."
 msgstr "Az :guilabel:`Oszlopok` elrendezés kiválasztása lehetővé teszi, hogy meghatározza az elemek számát soronként a blokkon belül. Ehhez válassza ki a módosítandó blokkot, kattintson az :guilabel:`Oszlopok` mező melletti legördülő menüre, és állítsa be a számot. Ezután módosíthatja egy adott oszlop beállításait a :guilabel:`Testreszabás` fül :guilabel:`Oszlop` szakaszában található lehetőségek segítségével."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:318
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:324
 msgid "By default, :doc:`on mobile devices <visibility>`, only one element (column) is visible per line to ensure that content remains easily readable and accessible on smaller screens. To adjust the value, click the :icon:`fa-mobile` (:guilabel:`mobile icon`) at the top of the website editor and adapt the number of columns. Shapes are hidden by default on mobiles."
 msgstr "Alapértelmezés szerint :doc:`mobil eszközökön <visibility>` csak egy elem (oszlop) látható soronként, hogy a tartalom könnyen olvasható és hozzáférhető maradjon kisebb képernyőkön. Az érték módosításához kattintson a :icon:`fa-mobile` (:guilabel:`mobil ikon`) ikonra a weboldal szerkesztő tetején, és állítsa be az oszlopok számát. Az alakzatok alapértelmezés szerint rejtve vannak mobilokon."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:326
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:332
 msgid "Duplicate a building block"
 msgstr "Építőelem másolása"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:328
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:334
 msgid "To duplicate a building block, click the :icon:`fa-clone` (:guilabel:`duplicate`) icon at the top of the :guilabel:`Customize` tab. Once duplicated, the new block appears on the page beneath the original one."
 msgstr "Egy építőelem másolásához kattintson a :icon:`fa-clone` (:guilabel:`másolat`) ikonra a :guilabel:`Testreszabás` fül tetején. A másolás után az új blokk az eredeti alatt jelenik meg az oldalon."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:335
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:341
 msgid "Save a custom building block"
 msgstr "Egyéni építőelem mentése"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:337
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:343
 msgid "You can save a customized building block to reuse it elsewhere. To do so, select it, navigate to the :guilabel:`Customize` tab, and click the :icon:`fa-floppy-o` (:guilabel:`floppy disk`) icon. Click the :guilabel:`Save and reload` button in the popup to confirm saving your custom block."
 msgstr "Menthet egy testreszabott építőelemet, hogy máshol újra felhasználhassa. Ehhez válassza ki, navigáljon a :guilabel:`Testreszabás` fülre, és kattintson a :icon:`fa-floppy-o` (:guilabel:`floppy disk`) ikonra. Kattintson a :guilabel:`Mentés és újratöltés` gombra a felugró ablakban az egyéni blokk mentésének megerősítéséhez."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:341
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:347
 msgid "To add a saved building block to the page, navigate to the :guilabel:`Blocks` tab and drag and drop the :guilabel:`Custom` block from the :guilabel:`Categories` section. In the popup that opens, click the desired block in the :guilabel:`Custom` category."
 msgstr "Egy mentett építőelem oldalhoz való hozzáadásához navigáljon a :guilabel:`Blokkok` fülre, és húzza át a :guilabel:`Egyéni` blokkot a :guilabel:`Kategóriák` szekcióból. A megnyíló felugró ablakban kattintson a kívánt blokkra az :guilabel:`Egyéni` kategóriában."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:346
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:352
 msgid "In the :guilabel:`Insert a block` popup, click :icon:`fa-pencil` (:guilabel:`edit`) to rename the custom block or :icon:`fa-trash` (:guilabel:`delete`) to delete it."
 msgstr "Az :guilabel:`Blokk beszúrása` felugró ablakban kattintson a :icon:`fa-pencil` (:guilabel:`szerkesztés`) gombra az egyéni blokk átnevezéséhez vagy a :icon:`fa-trash` (:guilabel:`törlés`) gombra annak törléséhez."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:352
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:358
 msgid "Create an anchor link"
 msgstr "Horgony link létrehozása"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:354
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:360
 msgid "Anchor links are hyperlinks that direct users to a **specific section** of a page. To create an anchor link for a block, follow these steps:"
 msgstr "A horgony linkek olyan hiperhivatkozások, amelyek a felhasználókat egy oldal **konkrét szakaszához** irányítják. Horgony link létrehozásához egy blokkhoz kövesse az alábbi lépéseket:"
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:357
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:363
 msgid "Click :guilabel:`Edit` and select the block you want to link to."
 msgstr "Kattintson a :guilabel:`Szerkesztés` gombra, és válassza ki a blokkot, amelyhez linket szeretne létrehozni."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:358
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:364
 msgid "Click :icon:`fa-link` (:guilabel:`link`) at the top of the :guilabel:`Customize` tab."
 msgstr "Kattintson a :icon:`fa-link` (:guilabel:`hivatkozás`) ikonra a :guilabel:`Testreszabás` fül tetején."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:359
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:365
 msgid "To edit the default anchor name, click :guilabel:`Edit` in the green popup message that opens."
 msgstr "Az alapértelmezett horgony név szerkesztéséhez kattintson a :guilabel:`Szerkesztés` gombra a megnyíló zöld felugró üzenetben."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:360
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:366
 msgid "Replace the anchor name and click :guilabel:`Save & copy`."
 msgstr "Cserélje le a horgony nevet, és kattintson a :guilabel:`Mentés és másolás` gombra."
 
-#: ../../content/applications/websites/website/web_design/building_blocks.rst:362
+#: ../../content/applications/websites/website/web_design/building_blocks.rst:368
 msgid "Once the anchor is saved, you can :ref:`link to it <website/elements/links>` from anywhere on your website."
 msgstr "Miután a horgony el van mentve, bárhonnan :ref:`hivatkozhat rá <website/elements/links>` a weboldalán."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:7
+msgid "eYssen Catalog"
+msgstr "eYssen katalógus"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:9
+msgid "The **eYssen Catalog** adds ready-made blocks, popups and complete landing pages to the website editor. You choose a design, adapt it if needed, and insert it into your page. What you insert is an ordinary part of your page: you edit it like any other :doc:`building block <building_blocks>`."
+msgstr "Az **eYssen Catalog** kész blokkokat, felugró ablakokat és teljes landing page-eket ad a weboldal-szerkesztőhöz. Kiválaszt egy mintát, szükség esetén átalakítja, és beszúrja az oldalába. A beszúrt elem az oldal szokásos része: ugyanúgy szerkeszti, mint bármely más :doc:`építőelemet <building_blocks>`."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:13
+msgid "To use it, :ref:`install <general/install>` the **eYssen Catalog** app. To prepare blocks and pictures with AI as well, install the **eYssen Catalog AI** app (see :doc:`catalog/ai_drafts`)."
+msgstr "A használatához :ref:`telepítse <general/install>` az **eYssen Catalog** alkalmazást. Ha blokkokat és képeket AI segítségével is szeretne készíteni, telepítse az **eYssen Catalog AI** alkalmazást (lásd: :doc:`catalog/ai_drafts`)."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:16
+msgid "Using the catalog requires the :guilabel:`Editor and Designer` access right for Website. Browsing, inserting and editing blocks is free."
+msgstr "A katalógus használatához a Weboldal :guilabel:`Szerkesztő és tervező` hozzáférési joga szükséges. A blokkok böngészése, beszúrása és szerkesztése ingyenes."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:22
+msgid "Connect your database"
+msgstr "Az adatbázis összekapcsolása"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:24
+msgid "The database is connected once, for all its website editors."
+msgstr "Az adatbázist egyszer kell összekapcsolni, és ez minden weboldal-szerkesztőjére érvényes."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:26
+msgid "Open a page of your website, click :guilabel:`Edit`, and click a category in the :guilabel:`Blocks` tab, or drag it onto the page. The :guilabel:`Insert a block` popup opens."
+msgstr "Nyissa meg a weboldala egyik oldalát, kattintson a :guilabel:`Szerkesztés` gombra, majd kattintson egy kategóriára a :guilabel:`Blokkok` fülön, vagy húzza az oldalra. Megnyílik a :guilabel:`Blokk beszúrása` felugró ablak."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:28
+msgid "Click the :guilabel:`eYssen Catalog` tab, next to :guilabel:`Built-in`."
+msgstr "Kattintson a :guilabel:`Beépített` melletti :guilabel:`eYssen katalógus` fülre."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:29
+msgid "Enter your :guilabel:`Email address` and click :guilabel:`Send verification code`."
+msgstr "Adja meg az :guilabel:`E-mail-cím` mezőben a címét, és kattintson a :guilabel:`Megerősítő kód küldése` gombra."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:30
+msgid "Enter the six-digit :guilabel:`Verification code` you received by email. It is valid for 10 minutes. If it does not arrive, click :guilabel:`Resend code`, or :guilabel:`Change email` to correct the address."
+msgstr "Adja meg az e-mailben kapott hatjegyű kódot a :guilabel:`Megerősítő kód` mezőben. A kód 10 percig érvényes. Ha nem érkezik meg, kattintson a :guilabel:`Kód újraküldése` gombra, vagy a cím javításához a :guilabel:`Másik e-mail-cím` gombra."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:33
+msgid "If the optional fields are shown, you can fill in the contact name, the company and a label for the database. Tick :guilabel:`Email me about new versions of saved items` to be notified. If a new catalog account is created, :guilabel:`Weekly digest for a new account` groups these notifications in a weekly email."
+msgstr "Ha megjelennek az opcionális mezők, kitöltheti a kapcsolattartó nevét, a vállalatot és az adatbázis megnevezését. Ha értesítést szeretne kapni, jelölje be a :guilabel:`Kérek e-mailt a mentett elemek új kiadásairól` lehetőséget. Ha új katalógusfiók jön létre, az :guilabel:`Új fióknál heti összesítőt kérek` beállítás ezeket az értesítéseket egy heti e-mailbe gyűjti."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:37
+msgid "Click :guilabel:`Connect this Odoo database`."
+msgstr "Kattintson az :guilabel:`Odoo-adatbázis összekapcsolása` gombra."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:39
+msgid "The database is then linked to a free catalog account under your email address. If you already have an account, it is used."
+msgstr "Az adatbázis ezután az Ön e-mail-címéhez tartozó ingyenes katalógusfiókhoz kapcsolódik. Ha már van fiókja, azt használja a rendszer."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:43
+msgid "The connection belongs to this database and its web address. If the address changes, or in a neutralized copy of the database, the catalog asks you to connect again."
+msgstr "A kapcsolat ehhez az adatbázishoz és annak webcíméhez tartozik. Ha a cím megváltozik, vagy az adatbázis egy semlegesített másolatában a katalógus újbóli összekapcsolást kér."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:56
+msgid "What is sent to eyssen.com"
+msgstr "Mit küld a rendszer az eyssen.com oldalnak"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:58
+msgid "To connect: your email address, the code, your language, an identifier of the database, and the optional details you filled in."
+msgstr "Az összekapcsoláshoz: az e-mail-címét, a kódot, a nyelvét, az adatbázis azonosítóját és az Ön által kitöltött opcionális adatokat."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:60
+msgid "When you open the catalog: the identifier of the connection, the language of the page and your own language."
+msgstr "A katalógus megnyitásakor: a kapcsolat azonosítóját, az oldal nyelvét és az Ön saját nyelvét."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:62
+msgid "After you save a page with catalog items: which item was saved, its version, language and type (block or landing page), when it was first saved, how many copies are in use, and the Odoo version. This is how available updates are identified."
+msgstr "Miután ment egy katalóguselemeket tartalmazó oldalt: melyik elemet mentették el, annak verzióját, nyelvét és típusát (blokk vagy landing page), az első mentés időpontját, a használatban lévő példányok számát és az Odoo verzióját. Így azonosíthatók az elérhető frissítések."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:66
+msgid "The content of your pages and your edits are not sent. Visitors of your website do not connect to the catalog."
+msgstr "Az oldalai tartalma és a módosításai nem kerülnek elküldésre. A weboldala látogatói nem csatlakoznak a katalógushoz."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:69
+msgid "The name of the editor is not sent by default. To include it, an administrator goes to :menuselection:`Website --> Configuration --> Settings` and enables :guilabel:`Share catalog editor names and IDs` in the :guilabel:`eYssen Catalog` section. The setting applies to the whole database."
+msgstr "A szerkesztő neve alapértelmezetten nem kerül elküldésre. Ha szeretné, hogy elküldjék, egy rendszergazda lépjen a :menuselection:`Weboldal --> Konfiguráció --> Beállítások` menübe, és az :guilabel:`eYssen katalógus` szakaszban engedélyezze a :guilabel:`A katalógus szerkesztői nevének és azonosítójának megosztása` lehetőséget. A beállítás az egész adatbázisra vonatkozik."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:74
+msgid "Find a block"
+msgstr "Blokk keresése"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:76
+msgid "In the :guilabel:`eYssen Catalog` tab, narrow down the list on the left:"
+msgstr "Az :guilabel:`eYssen katalógus` fülön szűkítse a listát a bal oldalon:"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:78
+msgid "by type: :guilabel:`All blocks`, :guilabel:`Landing pages`, :guilabel:`Calls to action`, :guilabel:`Cards`, :guilabel:`Text and image`, :guilabel:`Image and text`, :guilabel:`Cover images`, :guilabel:`Quote block`, :guilabel:`Flexible grid`, :guilabel:`Buttons`, :guilabel:`Popups`. Only the types that can be inserted where you are working are listed;"
+msgstr "típus szerint: :guilabel:`Összes blokk`, :guilabel:`Landing page-ek`, :guilabel:`Felhívások`, :guilabel:`Kártyák`, :guilabel:`Szöveg és kép`, :guilabel:`Kép és szöveg`, :guilabel:`Borítóképek`, :guilabel:`Idézet`, :guilabel:`Rugalmas elrendezés`, :guilabel:`Gombok`, :guilabel:`Felugró ablakok`. Csak azok a típusok szerepelnek a listában, amelyek beszúrhatók oda, ahol éppen dolgozik;"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:82
+msgid "by theme, under :guilabel:`Categories`."
+msgstr "téma szerint, a :guilabel:`Kategóriák` alatt."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:84
+msgid "Then use :guilabel:`Search by name or tags…`:"
+msgstr "Ezután használja a :guilabel:`Keresés név vagy címkék alapján…` mezőt:"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:86
+msgid "The search looks at the names of the items, their tags and the synonyms of the tags. It does not look at the text inside the blocks. Capitals, accents and hyphens make no difference."
+msgstr "A keresés az elemek nevében, címkéiben és a címkék szinonimáiban keres. A blokkokon belüli szövegben nem keres. A nagybetűk, az ékezetek és a kötőjelek nem számítanak."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:88
+msgid "With several words, an item must match all of them."
+msgstr "Több szó esetén egy elemnek mindegyikre illeszkednie kell."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:89
+msgid "Up to six matching tags are suggested, each with the number of items. Click a suggestion, or a tag on a card, to add it to the search. Each tag narrows the list further. Click a selected tag to remove it."
+msgstr "Legfeljebb hat illeszkedő címke jelenik meg javaslatként, mindegyik az elemek számával. Kattintson egy javaslatra vagy egy kártyán lévő címkére, hogy hozzáadja a kereséshez. Minden címke tovább szűkíti a listát. A kiválasztott címke eltávolításához kattintson rá."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:92
+msgid ":guilabel:`Clear search` removes the text and the tags, and keeps the type or category."
+msgstr "A :guilabel:`Keresés törlése` eltávolítja a szöveget és a címkéket, a típust vagy a kategóriát pedig megtartja."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:94
+msgid "If nothing is left, :guilabel:`No compatible blocks match your selection.` is shown."
+msgstr "Ha semmi sem marad, a :guilabel:`A megadott feltételekkel nincs ide beszúrható blokk.` üzenet jelenik meg."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:96
+msgid "Click the preview of an item to enlarge it, then switch between :icon:`fa-desktop` (:guilabel:`Desktop`) and :icon:`fa-mobile` (:guilabel:`Mobile`). :guilabel:`Back to blocks` returns to the list, with your search. Under :guilabel:`More`, you find the other tags, the version of the item and the versions you already use."
+msgstr "Kattintson egy elem előnézetére a nagyításához, majd váltson az :icon:`fa-desktop` (:guilabel:`Asztali gép`) és az :icon:`fa-mobile` (:guilabel:`Mobil`) között. A :guilabel:`Vissza a blokkokhoz` visszavisz a listához, a keresésével együtt. A :guilabel:`Továbbiak` alatt találja a további címkéket, az elem verzióját és a már használt verziókat."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:102
+msgid "In the :guilabel:`Built-in` tab, :guilabel:`Enlarge previews` shows the built-in templates one below the other in a larger size. :guilabel:`Compact previews` returns to the usual view."
+msgstr "A :guilabel:`Beépített` fülön az :guilabel:`Előnézetek nagyítása` a beépített sablonokat egymás alatt, nagyobb méretben jeleníti meg. A :guilabel:`Kisebb előnézetek` visszaállítja a szokásos nézetet."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:113
+msgid "Insert a block"
+msgstr "Blokk beszúrása"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:115
+msgid "Click :guilabel:`Insert` to add the item as it is, or :guilabel:`Customize` to adapt it first. The photos used are copied to your own media library. If a photo cannot be copied, nothing is inserted."
+msgstr "Kattintson a :guilabel:`Beszúrás` gombra, ha az elemet változtatás nélkül szeretné hozzáadni, vagy a :guilabel:`Testreszabás` gombra, ha előbb át szeretné alakítani. A felhasznált fotók átmásolódnak a saját médiatárába. Ha egy fotó nem másolható, semmi sem kerül beszúrásra."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:121
+msgid "Customize before inserting"
+msgstr "Testreszabás beszúrás előtt"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:123
+msgid ":guilabel:`Customize` opens the block with a preview on the left and its settings on the right. Which settings are shown depends on the block. The preview follows every change."
+msgstr "A :guilabel:`Testreszabás` megnyitja a blokkot, bal oldalon az előnézettel, jobb oldalon a beállításaival. Hogy mely beállítások jelennek meg, az a blokktól függ. Az előnézet minden módosítást követ."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:126
+msgid "**Text**: change the :guilabel:`Title`, :guilabel:`Description` and :guilabel:`Button text`. Leave the button text empty for a block without a button. A block of the type :guilabel:`Buttons` always needs a label. Some designs also have a :guilabel:`Section label`, the short line above the title."
+msgstr "**Szöveg**: módosítsa a :guilabel:`Cím`, a :guilabel:`Leírás` és a :guilabel:`Gomb felirata` mezőt. Ha gomb nélküli blokkot szeretne, hagyja üresen a gomb feliratát. A :guilabel:`Gombok` típusú blokkhoz mindig szükséges felirat. Egyes mintáknak :guilabel:`Szakaszfelirat` mezője is van, ez a cím fölötti rövid sor."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:130
+msgid "**Style**:"
+msgstr "**Stílus**:"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:132
+msgid ":guilabel:`Composition` arranges the text and the photos: :guilabel:`Classic`, :guilabel:`Editorial`, :guilabel:`Cinematic`, :guilabel:`Modular` or :guilabel:`Organic`. Only some designs offer it."
+msgstr "Az :guilabel:`Elrendezés` a szöveget és a fotókat rendezi el: :guilabel:`Klasszikus`, :guilabel:`Magazin`, :guilabel:`Filmszerű`, :guilabel:`Mozaik` vagy :guilabel:`Organikus`. Csak egyes minták kínálják."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:135
+msgid ":guilabel:`Block palette` sets the colors, independently of the composition: :guilabel:`Website theme`, :guilabel:`Rose`, :guilabel:`Mint`, :guilabel:`Sand` or :guilabel:`Midnight`."
+msgstr "A :guilabel:`Blokk színvilága` az elrendezéstől függetlenül állítja be a színeket: :guilabel:`Weboldal témája`, :guilabel:`Rózsaszín`, :guilabel:`Menta`, :guilabel:`Homok` vagy :guilabel:`Éjkék`."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:137
+msgid ":guilabel:`Content alignment` is :guilabel:`Default`, :guilabel:`Start`, :guilabel:`Center` or :guilabel:`End`."
+msgstr "A :guilabel:`Tartalom igazítása` lehet :guilabel:`Alapértelmezett`, :guilabel:`Balra`, :guilabel:`Középre` vagy :guilabel:`Jobbra`."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:139
+msgid ":guilabel:`Vertical spacing` is :guilabel:`Default`, :guilabel:`Compact` or :guilabel:`Spacious`."
+msgstr "A :guilabel:`Függőleges térköz` lehet :guilabel:`Alapértelmezett`, :guilabel:`Kompakt` vagy :guilabel:`Szellős`."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:141
+msgid ":guilabel:`Insert` adds the customized block. :guilabel:`Reset` goes back to the original. :guilabel:`Back` returns to the list and keeps your changes: open the same item again to go on. The changes are lost when you close the popup or insert another item, and Odoo asks for confirmation first."
+msgstr "A :guilabel:`Beszúrás` hozzáadja a testreszabott blokkot. A :guilabel:`Visszaállítás` visszatér az eredetihez. A :guilabel:`Vissza` visszavisz a listához, és megtartja a módosításokat: a folytatáshoz nyissa meg újra ugyanazt az elemet. A módosítások elvesznek, ha bezárja a felugró ablakot vagy másik elemet szúr be, és az Odoo előtte megerősítést kér."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:147
+msgid "Cards"
+msgstr "Kártyák"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:149
+msgid "A card block has 1 to 6 cards. :guilabel:`Add card` adds one. The buttons of each card move it up or down, or remove it. Also choose:"
+msgstr "Egy kártyablokk 1–6 kártyát tartalmaz. A :guilabel:`Kártya hozzáadása` egyet hozzáad. Az egyes kártyák gombjaival a kártya feljebb vagy lejjebb mozgatható, illetve eltávolítható. Válassza ki még:"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:152
+msgid ":guilabel:`Desktop columns`, from 1 to 6, and :guilabel:`Max. mobile columns`, 1 or 2;"
+msgstr "az :guilabel:`Asztali oszlopok` számát 1 és 6 között, valamint a :guilabel:`Mobilos oszlopok (max.)` számát: 1 vagy 2;"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:153
+msgid ":guilabel:`Pictures`: :guilabel:`Original photos` (or :guilabel:`Image placeholders` if the item has none), :guilabel:`Cat illustrations`, :guilabel:`Dog illustrations` or :guilabel:`Text only`."
+msgstr ":guilabel:`Képek`: :guilabel:`Eredeti fotók` (vagy :guilabel:`Üres képhelyek`, ha az elemnek nincs ilyen), :guilabel:`Macskaillusztrációk`, :guilabel:`Kutyaillusztrációk` vagy :guilabel:`Csak szöveg`."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:159
+msgid "Flexible grid"
+msgstr "Rugalmas elrendezés"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:161
+msgid "A :guilabel:`Flexible grid` combines 1 to 6 different elements in one block. For each element, set:"
+msgstr "A :guilabel:`Rugalmas elrendezés` 1–6 különböző elemet egyesít egy blokkban. Minden elemhez adja meg:"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:163
+msgid ":guilabel:`Content`: :guilabel:`Text`, :guilabel:`Photo`, :guilabel:`Quotation` or :guilabel:`Highlight`;"
+msgstr ":guilabel:`Tartalom`: :guilabel:`Szöveg`, :guilabel:`Fénykép`, :guilabel:`Idézet` vagy :guilabel:`Kiemelés`;"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:165
+msgid ":guilabel:`Width`: how many twelfths of the row the element takes;"
+msgstr ":guilabel:`Szélesség`: a sor hány tizenketted részét foglalja el az elem;"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:166
+msgid "a title, a text, and optionally a button with its own link."
+msgstr "cím, szöveg, és opcionálisan egy gomb saját hivatkozással."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:168
+msgid "Elements that do not fit in a row continue in the next one. On mobile, they are shown below each other."
+msgstr "A sorban el nem férő elemek a következő sorban folytatódnak. Mobilon egymás alatt jelennek meg."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:172
+msgid "A photo of `8 / 12` next to a highlighted offer of `4 / 12` fills the first row. A quotation of `12 / 12` takes the whole second row."
+msgstr "Egy `8 / 12` szélességű fotó és mellette egy `4 / 12` szélességű kiemelt ajánlat kitölti az első sort. Egy `12 / 12` szélességű idézet a teljes második sort elfoglalja."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:176
+msgid "Photos"
+msgstr "Fotók"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:178
+msgid "You replace the photos after insertion, in the website editor. A message above :guilabel:`Insert` tells you when:"
+msgstr "A fotókat a beszúrás után, a weboldal-szerkesztőben cserélheti le. A :guilabel:`Beszúrás` feletti üzenet jelzi, ha:"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:181
+msgid "a photo is missing and a placeholder is shown;"
+msgstr "egy fotó hiányzik, és helyette üres képhely látható;"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:182
+msgid "the same photo is used more than once;"
+msgstr "ugyanaz a fotó többször szerepel;"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:183
+msgid "the :guilabel:`Classic` composition shows only the first of several photos. The other compositions show up to three."
+msgstr "a :guilabel:`Klasszikus` elrendezés több fotó közül csak az elsőt mutatja. A többi elrendezés legfeljebb hármat mutat."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:189
+msgid "Buttons and links"
+msgstr "Gombok és hivatkozások"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:191
+msgid "In the :guilabel:`Customize block` settings, :guilabel:`Link` accepts:"
+msgstr "A :guilabel:`Blokk testreszabása` beállításaiban a :guilabel:`Hivatkozás` a következőket fogadja el:"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:193
+msgid "a path on your website, such as `/shop`. If the path is not in the page list, a warning is shown. Check it for typing errors. Custom addresses are allowed;"
+msgstr "egy útvonalat a weboldalán, például `/shop`. Ha az útvonal nem szerepel az oldallistában, figyelmeztetés jelenik meg. Ellenőrizze, nincs-e benne elírás. Egyedi címek is megengedettek;"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:195
+msgid "`#` followed by the ID of a section on the same page, such as `#contact`. The section must exist (see :ref:`website/building_blocks/anchor`)."
+msgstr "`#` jel, majd ugyanazon az oldalon lévő szakasz azonosítója, például `#contact`. A szakasznak léteznie kell (lásd: :ref:`website/building_blocks/anchor`)."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:198
+msgid ":guilabel:`Insert` stays disabled while a link is not valid. To link to another website, insert the block first and change the link in the website editor."
+msgstr "A :guilabel:`Beszúrás` mindaddig inaktív marad, amíg egy hivatkozás érvénytelen. Ha másik weboldalra szeretne hivatkozni, először szúrja be a blokkot, majd módosítsa a hivatkozást a weboldal-szerkesztőben."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:201
+msgid "By default, the buttons lead to `/contactus`, the contact form. The text of the button is then filled in as the subject. To fix the subject, add it to the link, for example `/contactus?subject=Quotation`. It then no longer follows the text of the button."
+msgstr "Alapértelmezetten a gombok a `/contactus` oldalra, a kapcsolatfelvételi űrlapra vezetnek. Ekkor a gomb szövege kerül tárgyként kitöltésre. A tárgy rögzítéséhez adja hozzá a hivatkozáshoz, például: `/contactus?subject=Quotation`. Ezután a tárgy már nem követi a gomb szövegét."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:206
+msgid "A link to the contact form does not book or register the visitor. Before you publish the page, point the buttons to your own booking, quotation or shop page where needed."
+msgstr "A kapcsolatfelvételi űrlapra mutató hivatkozás nem foglal időpontot, és nem regisztrálja a látogatót. Az oldal közzététele előtt szükség esetén irányítsa a gombokat a saját foglalási, árajánlatkérő vagy webshop oldalára."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:209
+msgid "The links of catalog blocks are checked again when you save the page. The page is not saved while a button has no label or no destination, or while a link leads to a section that is not on the page."
+msgstr "A katalógusblokkok hivatkozásait a rendszer az oldal mentésekor újra ellenőrzi. Az oldal nem menthető, amíg egy gombnak nincs felirata vagy célja, vagy amíg egy hivatkozás az oldalon nem létező szakaszra vezet."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:215
+msgid "Edit after inserting"
+msgstr "Szerkesztés beszúrás után"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:217
+msgid "Click a text to rewrite it, or an image to replace it. Click the block to change its options in the :guilabel:`Customize` tab:"
+msgstr "Kattintson egy szövegre az átírásához, vagy egy képre a cseréjéhez. Kattintson a blokkra, hogy a :guilabel:`Testreszabás` fülön módosítsa a beállításait:"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:220
+msgid ":guilabel:`Block palette`, :guilabel:`Content alignment` and :guilabel:`Vertical spacing`, with the same choices as before insertion. If you pick a :guilabel:`Background` color, it replaces the palette. If you pick a palette, it replaces the background color and keeps a background image;"
+msgstr ":guilabel:`Blokk színvilága`, :guilabel:`Tartalom igazítása` és :guilabel:`Függőleges térköz`, ugyanazokkal a választási lehetőségekkel, mint a beszúrás előtt. Ha :guilabel:`Háttér` színt választ, az felülírja a színvilágot. Ha színvilágot választ, az felülírja a háttérszínt, a háttérképet pedig megtartja;"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:223
+msgid "for cards, :guilabel:`Desktop columns` and :guilabel:`Max. mobile columns`. You cannot choose more columns than there are cards. These options replace the usual :guilabel:`Layout` choice between grid and columns."
+msgstr "kártyák esetén :guilabel:`Asztali oszlopok` és :guilabel:`Mobilos oszlopok (max.)`. Nem választhat több oszlopot, mint ahány kártya van. Ezek a beállítások a szokásos :guilabel:`Elrendezés` választást (rács vagy oszlopok) váltják fel."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:227
+msgid "Popups have further options (see :ref:`website/catalog/popups/edit`)."
+msgstr "A felugró ablakoknak további beállításaik vannak (lásd: :ref:`website/catalog/popups/edit`)."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:232
+msgid "Saved items and updates"
+msgstr "Mentett elemek és frissítések"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:234
+msgid "Inserted blocks do not change when the catalog changes. When a newer version of an item you use is published, its card shows :guilabel:`Update available`. Under :guilabel:`More`, compare the version of the item with the versions after :guilabel:`In use`, and read the notes on the new version if there are any. :guilabel:`Insert` adds a new copy with the new version. It does not replace the block on your page: move your changes over, then delete the old block."
+msgstr "A beszúrt blokkok nem változnak meg, amikor a katalógus változik. Ha egy használt elemnek újabb verziója jelenik meg, a kártyáján a :guilabel:`Frissítés érhető el` felirat látható. A :guilabel:`Továbbiak` alatt hasonlítsa össze az elem verzióját a :guilabel:`In use` utáni verziókkal, és olvassa el az új verzió megjegyzéseit, ha vannak. A :guilabel:`Beszúrás` egy új példányt ad hozzá az új verzióval. Nem cseréli le az oldalán lévő blokkot: vigye át a módosításait, majd törölje a régi blokkot."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:240
+msgid "Administrators see all saved items in :menuselection:`Website --> Saved catalog items`, with the :guilabel:`Editor` who saved them, the :guilabel:`Revision`, the :guilabel:`Content Language` and the number of :guilabel:`Copies` in use. :guilabel:`Pending` means that the last change has not been reported to eyssen.com yet. If a report fails, it is tried again after the time in :guilabel:`Retry At`. The list is read-only."
+msgstr "A rendszergazdák a :menuselection:`Weboldal --> Mentett katalóguselemek` menüben látják az összes mentett elemet, az azokat mentő :guilabel:`Szerkesztő`, a :guilabel:`Kiadásszám`, a :guilabel:`Tartalom nyelve` és a :guilabel:`Használt példányok` számával. A :guilabel:`Függőben` azt jelenti, hogy a legutóbbi változást még nem jelentették az eyssen.com oldalnak. Ha egy jelentés sikertelen, a rendszer a :guilabel:`Újrapróbálás időpontja` mezőben megadott idő után újra próbálkozik. A lista csak olvasható."
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:247
+msgid "Languages"
+msgstr "Nyelvek"
+
+#: ../../content/applications/websites/website/web_design/catalog.rst:249
+msgid "The catalog is requested in the language of the page you are editing, which can differ from the language of your own user. The card shows the language of the text you get. Inserted texts are :doc:`translated <../configuration/translate>` like the rest of the page."
+msgstr "A katalógus a szerkesztett oldal nyelvén kerül lekérésre, amely eltérhet a saját felhasználójának nyelvétől. A kártya a kapott szöveg nyelvét mutatja. A beszúrt szövegek az oldal többi részéhez hasonlóan :doc:`lefordíthatók <../configuration/translate>`."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:5
+msgid "AI drafts and pictures"
+msgstr "AI-piszkozatok és képek"
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:7
+msgid "With the **eYssen Catalog AI** app, you describe a block in your own words and AI prepares a draft. You check it in the preview, change it by hand if needed, and insert it. Nothing is added to the page before you click :guilabel:`Insert`."
+msgstr "Az **eYssen Catalog AI** alkalmazással saját szavaival leír egy blokkot, és az AI elkészíti a piszkozatot. Az előnézetben ellenőrzi, szükség esetén kézzel módosítja, majd beszúrja. Semmi sem kerül az oldalra, amíg a :guilabel:`Beszúrás` gombra nem kattint."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:12
+msgid "Requirements"
+msgstr "Követelmények"
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:14
+msgid ":ref:`Install <general/install>` the **eYssen Catalog AI** app and set a main AI model (see :doc:`/applications/productivity/ai/models_and_providers`). Pictures also need an :guilabel:`Image Model`."
+msgstr ":ref:`Telepítse <general/install>` az **eYssen Catalog AI** alkalmazást, és állítson be egy fő AI-modellt (lásd: :doc:`/applications/productivity/ai/models_and_providers`). A képekhez :guilabel:`Képmodell` is szükséges."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:18
+msgid "The buttons are shown to users who have all of the following:"
+msgstr "A gombok azoknak a felhasználóknak jelennek meg, akik az alábbiak mindegyikével rendelkeznek:"
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:20
+msgid "access to the AI (:guilabel:`AI: User`, which internal users have by default);"
+msgstr "hozzáférés az AI-hoz (:guilabel:`AI: Felhasználó`, amellyel a belső felhasználók alapértelmezetten rendelkeznek);"
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:21
+msgid "the :guilabel:`Editor and Designer` access right for Website;"
+msgstr "a Weboldal :guilabel:`Szerkesztő és tervező` hozzáférési joga;"
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:22
+msgid "the :guilabel:`Ask (Q&A)` capability;"
+msgstr "a :guilabel:`Kérdezés (Q&A)` képesség;"
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:23
+msgid "the :guilabel:`Edit existing website content` capability, which is off by default, or the :guilabel:`Customize UI & schema` capability."
+msgstr "a :guilabel:`Meglévő webtartalom szerkesztése` képesség, amely alapértelmezetten ki van kapcsolva, vagy a :guilabel:`Felület és séma testreszabása` képesség."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:26
+msgid "See :doc:`/applications/productivity/ai/feature_access` for the capabilities. The catalog is free, but your AI provider may charge for each request."
+msgstr "A képességekről lásd: :doc:`/applications/productivity/ai/feature_access`. A katalógus ingyenes, de az AI-szolgáltatója minden kérésért díjat számíthat fel."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:30
+msgid "Create a new block"
+msgstr "Új blokk létrehozása"
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:32
+msgid "You do not need to connect the database to the catalog for this."
+msgstr "Ehhez nem kell összekapcsolnia az adatbázist a katalógussal."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:34
+msgid "Open the :guilabel:`Insert a block` popup and click :guilabel:`New block with AI`."
+msgstr "Nyissa meg a :guilabel:`Blokk beszúrása` felugró ablakot, és kattintson az :guilabel:`Új blokk AI-val` gombra."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:35
+msgid "Choose a layout, or keep :guilabel:`Automatic layout` to let AI select one."
+msgstr "Válasszon elrendezést, vagy hagyja meg az :guilabel:`Automatikus elrendezés` lehetőséget, hogy az AI válasszon."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:36
+msgid "Describe the block: subject, tone, number of cards, colors, button. To set the link of the button, write a path of your website in the request, such as `/shop`."
+msgstr "Írja le a blokkot: téma, hangnem, a kártyák száma, színek, gomb. A gomb hivatkozásának beállításához írja be a kérésbe a weboldala egyik útvonalát, például `/shop`."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:38
+msgid "Click :guilabel:`Generate preview`."
+msgstr "Kattintson az :guilabel:`Előnézet készítése` gombra."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:39
+msgid "Check the result, adjust it (see :ref:`website/catalog/customize`), and click :guilabel:`Insert`."
+msgstr "Ellenőrizze az eredményt, szükség esetén módosítsa (lásd: :ref:`website/catalog/customize`), majd kattintson a :guilabel:`Beszúrás` gombra."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:41
+msgid "If you go back to the list, the draft is kept until you close the popup: click :guilabel:`Resume AI block` to continue."
+msgstr "Ha visszalép a listához, a piszkozat a felugró ablak bezárásáig megmarad: a folytatáshoz kattintson az :guilabel:`AI-blokk folytatása` gombra."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:45
+msgid "Adapt an existing design"
+msgstr "Meglévő minta átalakítása"
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:47
+msgid "Click :guilabel:`Adapt with AI` on an item of the catalog, on one of the supported templates in the :guilabel:`Built-in` tab, or in the :guilabel:`Customize block` settings. Under :guilabel:`What should AI change?`, write what you want, for example `Rewrite the cards for a cycling tour, keep the colors`, and click :guilabel:`Generate preview`."
+msgstr "Kattintson az :guilabel:`Átalakítás AI-val` gombra a katalógus egy elemén, a :guilabel:`Beépített` fülön valamelyik támogatott sablonon, vagy a :guilabel:`Blokk testreszabása` beállításaiban. A :guilabel:`Mit változtasson az AI?` alatt írja le, mit szeretne, például: `Rewrite the cards for a cycling tour, keep the colors`, majd kattintson az :guilabel:`Előnézet készítése` gombra."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:52
+msgid "You can repeat this with further requests. :guilabel:`Undo AI` takes back the last one. For a popup, the settings and texts you changed by hand since then are kept."
+msgstr "Ezt további kérésekkel megismételheti. Az :guilabel:`AI-javaslat visszavonása` az utolsót vonja vissza. Felugró ablaknál az azóta kézzel módosított beállítások és szövegek megmaradnak."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:55
+msgid "Landing pages cannot be adapted as a whole. Insert the page, then edit the blocks with :doc:`AI in the website editor </applications/productivity/ai/website/editor>`."
+msgstr "A landing page-ek egészben nem alakíthatók át. Szúrja be az oldalt, majd szerkessze a blokkokat a :doc:`weboldal-szerkesztőbeli AI </applications/productivity/ai/website/editor>` segítségével."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:66
+msgid "Check the draft"
+msgstr "A piszkozat ellenőrzése"
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:68
+msgid "**Links**: the destination of each button is listed above :guilabel:`Insert`. AI never chooses an address. Your path is used if the request contains one path and the draft has one button. If the request contains no path, the link stays as it was; in a new block, it leads to the contact form. In other cases, for example with several paths or a full web address, :guilabel:`Check the button links manually. Only local paths are supported.` is shown."
+msgstr "**Hivatkozások**: az egyes gombok célja a :guilabel:`Beszúrás` felett szerepel. Az AI soha nem választ címet. Az Ön útvonala akkor kerül felhasználásra, ha a kérés egy útvonalat tartalmaz, és a piszkozatban egy gomb van. Ha a kérés nem tartalmaz útvonalat, a hivatkozás változatlan marad; új blokkban a kapcsolatfelvételi űrlapra vezet. Más esetekben, például több útvonal vagy teljes webcím esetén, a :guilabel:`Ellenőrizd a gombok célját. Itt csak belső útvonal adható meg.` üzenet jelenik meg."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:73
+msgid "**Missing button**: some layouts cannot show a button. If you asked for one, choose :guilabel:`Use a call to action` to change the layout, if offered, or :guilabel:`Keep without button`."
+msgstr "**Hiányzó gomb**: egyes elrendezések nem tudnak gombot megjeleníteni. Ha gombot kért, válassza a :guilabel:`Váltás felhívásra` lehetőséget az elrendezés módosításához, ha felkínálja, vagy a :guilabel:`Megtartás gomb nélkül` lehetőséget."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:75
+msgid "**Coupon codes and campaigns**: AI can suggest the format and the display rule of a popup. You enter the coupon code and the UTM campaign yourself."
+msgstr "**Kuponkódok és kampányok**: az AI javaslatot tehet egy felugró ablak formátumára és megjelenítési szabályára. A kuponkódot és az UTM-kampányt Ön adja meg."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:77
+msgid "**Photos**: if AI has changed the subject of a catalog block, check whether the original photos still fit."
+msgstr "**Fotók**: ha az AI megváltoztatta egy katalógusblokk témáját, ellenőrizze, hogy az eredeti fotók még illenek-e hozzá."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:79
+msgid "**Text**: check facts, prices and dates before you publish the page."
+msgstr "**Szöveg**: az oldal közzététele előtt ellenőrizze a tényeket, az árakat és a dátumokat."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:84
+msgid "Create a picture"
+msgstr "Kép létrehozása"
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:86
+msgid "If an image model is set, :guilabel:`AI image` is available for :guilabel:`Text and image`, :guilabel:`Image and text` and :guilabel:`Cover images` blocks, for cards with pictures, and for the photos of a flexible grid."
+msgstr "Ha be van állítva képmodell, az :guilabel:`AI-kép` elérhető a :guilabel:`Szöveg és kép`, a :guilabel:`Kép és szöveg` és a :guilabel:`Borítóképek` blokkoknál, a képes kártyáknál, valamint a rugalmas elrendezés fotóinál."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:90
+msgid "Open :guilabel:`AI image` in the settings of the block, card or photo, or click :guilabel:`Create image with AI` on the picture in the preview, if shown. A description is prepared from the text of the block. Change it under :guilabel:`Describe the picture`, or write your own."
+msgstr "Nyissa meg az :guilabel:`AI-kép` lehetőséget a blokk, a kártya vagy a fotó beállításaiban, vagy kattintson az előnézetben a képen a :guilabel:`Kép készítése AI-val` gombra, ha megjelenik. A leírás a blokk szövegéből készül. Módosítsa a :guilabel:`Milyen legyen a kép?` mezőben, vagy írjon sajátot."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:93
+msgid "Choose the :guilabel:`Aspect ratio`. :guilabel:`Automatic (fit the block)` suits the place of the picture in the design."
+msgstr "Válassza ki a :guilabel:`Képarány` értékét. Az :guilabel:`Automatikus (a blokkhoz igazítva)` illik a kép mintában elfoglalt helyéhez."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:95
+msgid "Click :guilabel:`Generate image`."
+msgstr "Kattintson a :guilabel:`Kép készítése` gombra."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:96
+msgid "Fill in the :guilabel:`Alternative text`, which describes the picture to visitors who cannot see it."
+msgstr "Töltse ki a :guilabel:`Helyettesítő szöveg` mezőt, amely a képet azoknak a látogatóknak írja le, akik nem látják."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:99
+msgid ":guilabel:`Restore original image` puts the previous picture back in the block."
+msgstr "Az :guilabel:`Eredeti kép visszaállítása` visszateszi a blokkba az előző képet."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:102
+msgid "Each generated picture may cost money. It is saved in the public media library at once, and it stays there if you restore the original image or do not insert the block. Do not put confidential information in the description."
+msgstr "Minden generált kép pénzbe kerülhet. Azonnal a nyilvános médiatárba kerül, és ott is marad, ha visszaállítja az eredeti képet, vagy nem szúrja be a blokkot. Ne írjon bizalmas információt a leírásba."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:107
+msgid "What is sent to the AI provider"
+msgstr "Mit kap meg az AI-szolgáltató"
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:109
+msgid "your request and your language;"
+msgstr "a kérését és a nyelvét;"
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:110
+msgid "when you adapt a block, its texts and settings. For a popup, also what its button opens: the contact form, the shop or a section of the page;"
+msgstr "blokk átalakításakor annak szövegeit és beállításait. Felugró ablaknál azt is, mit nyit meg a gombja: a kapcsolatfelvételi űrlapot, a webshopot vagy az oldal egy szakaszát;"
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:112
+msgid "when you open :guilabel:`AI image`, the title and the text of the block or card, to prepare the description. When you click :guilabel:`Generate image`, the description."
+msgstr "az :guilabel:`AI-kép` megnyitásakor a blokk vagy a kártya címét és szövegét, hogy a leírás elkészülhessen. Amikor a :guilabel:`Kép készítése` gombra kattint, a leírást."
+
+#: ../../content/applications/websites/website/web_design/catalog/ai_drafts.rst:115
+msgid "The link addresses, coupon code, UTM campaign and photos stored in the block are not sent. Anything you write in the request itself is."
+msgstr "A blokkban tárolt hivatkozáscímek, kuponkód, UTM-kampány és fotók nem kerülnek elküldésre. Minden, amit magába a kérésbe ír, elküldésre kerül."
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:5
+msgid "Landing pages"
+msgstr "Landing page-ek"
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:7
+msgid "A landing page of the :doc:`eYssen Catalog <../catalog>` is a set of 2 to 12 matching blocks that you insert in one step."
+msgstr "Az :doc:`eYssen katalógus <../catalog>` egy landing page-e 2–12 egymáshoz illő blokk készlete, amelyet egy lépésben szúr be."
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:11
+msgid "Insert a landing page"
+msgstr "Landing page beszúrása"
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:13
+msgid "To use a separate address, first :ref:`create an empty page <website/pages/page_creation>`. The catalog adds the blocks to the page you are editing; it does not create a page."
+msgstr "Ha külön címet szeretne használni, először :ref:`hozzon létre egy üres oldalt <website/pages/page_creation>`. A katalógus a blokkokat a szerkesztett oldalhoz adja hozzá; oldalt nem hoz létre."
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:15
+msgid "Click :guilabel:`Edit`, open the :guilabel:`Insert a block` popup, and go to :menuselection:`eYssen Catalog --> Landing pages`."
+msgstr "Kattintson a :guilabel:`Szerkesztés` gombra, nyissa meg a :guilabel:`Blokk beszúrása` felugró ablakot, és lépjen az :menuselection:`eYssen katalógus --> Landing page-ek` részhez."
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:17
+msgid "Click a preview to see the whole page, on desktop and on mobile. Under :guilabel:`More`, the blocks are listed in their order. The search also finds a landing page by the tags of its blocks."
+msgstr "Kattintson egy előnézetre a teljes oldal megtekintéséhez, asztali gépen és mobilon. A :guilabel:`Továbbiak` alatt a blokkok sorrendben szerepelnek. A keresés a blokkjai címkéi alapján is megtalálja a landing page-et."
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:19
+msgid "Click the insert button, which shows the number of blocks (e.g., :guilabel:`Insert 8 blocks`)."
+msgstr "Kattintson a beszúrás gombra, amely a blokkok számát mutatja (pl. :guilabel:`Insert 8 blocks`)."
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:21
+msgid "A landing page cannot be customized before insertion. Afterwards, edit, move, duplicate or delete each block separately. One undo removes the whole landing page again."
+msgstr "A landing page beszúrás előtt nem szabható testre. Utána minden blokkot külön szerkeszthet, áthelyezhet, másolhat vagy törölhet. Egyetlen visszavonás az egész landing page-et ismét eltávolítja."
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:24
+msgid "If the page has no main title yet, the title of the opening block becomes the main title (H1) of the page."
+msgstr "Ha az oldalnak még nincs főcíme, a nyitóblokk címe lesz az oldal főcíme (H1)."
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:28
+msgid "Only landing pages whose blocks can all be inserted at the chosen place are listed. Popups are not part of landing pages; insert them separately (see :doc:`popups`)."
+msgstr "Csak azok a landing page-ek szerepelnek a listában, amelyek minden blokkja beszúrható a kiválasztott helyre. A felugró ablakok nem részei a landing page-eknek; ezeket külön szúrja be (lásd: :doc:`popups`)."
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:39
+msgid "Links between the sections"
+msgstr "Hivatkozások a szakaszok között"
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:41
+msgid "In many landing pages, the button of the opening block leads to the second section. Longer pages can have a small menu in the opening block, with links to further sections. The links work within the inserted landing page, also if you insert the same one twice."
+msgstr "Sok landing page-en a nyitóblokk gombja a második szakaszra vezet. A hosszabb oldalakon a nyitóblokkban egy kis menü lehet, a további szakaszokra mutató hivatkozásokkal. A hivatkozások a beszúrt landing page-en belül működnek, akkor is, ha ugyanazt kétszer szúrja be."
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:45
+msgid "When you change the short label above the title of a section, a link with the same text changes too. A link text that you wrote yourself is kept."
+msgstr "Ha módosítja egy szakasz címe feletti rövid feliratot, az azonos szövegű hivatkozás is módosul. Az Ön által írt hivatkozásszöveg megmarad."
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:47
+msgid "When you delete a section that the opening block links to, :guilabel:`Remove the linked section?` lists the links that are deleted with it. Confirm with :guilabel:`Remove section and links`."
+msgstr "Ha olyan szakaszt töröl, amelyre a nyitóblokk hivatkozik, a :guilabel:`Törlöd a hivatkozott szakaszt?` ablak felsorolja a vele együtt törlődő hivatkozásokat. Erősítse meg a :guilabel:`Szakasz és hivatkozások törlése` gombbal."
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:49
+msgid "When you duplicate the opening block, the copied links still lead to the original sections."
+msgstr "Ha a nyitóblokkot megkettőzi, a másolt hivatkozások továbbra is az eredeti szakaszokra vezetnek."
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:51
+msgid "The other buttons lead to the contact form by default. Adapt them before you publish the page (see :ref:`website/catalog/links`)."
+msgstr "A többi gomb alapértelmezetten a kapcsolatfelvételi űrlapra vezet. Az oldal közzététele előtt módosítsa őket (lásd: :ref:`website/catalog/links`)."
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:55
+msgid "When you select a section, its options are titled :guilabel:`Section`, followed by the name of the section. This helps to find your way on a long page."
+msgstr "Amikor kiválaszt egy szakaszt, a beállításainak címe :guilabel:`Szakasz`, amelyet a szakasz neve követ. Ez segít eligazodni egy hosszú oldalon."
+
+#: ../../content/applications/websites/website/web_design/catalog/landing_pages.rst:58
+msgid "If :guilabel:`The page was not fully saved. Check your changes and try again.` appears, your changes are still in the editor. Correct what is needed and click :guilabel:`Save` again."
+msgstr "Ha az :guilabel:`Az oldal mentése nem fejeződött be. Ellenőrizd a módosításokat, majd próbáld újra.` üzenet jelenik meg, a módosításai még a szerkesztőben vannak. Javítsa, ami szükséges, majd kattintson ismét a :guilabel:`Mentés` gombra."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:5
+msgid "Popups"
+msgstr "Felugró ablakok"
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:7
+msgid "The :doc:`eYssen Catalog <../catalog>` offers popups for announcements and offers. You decide what they look like, when they appear and for whom."
+msgstr "Az :doc:`eYssen katalógus <../catalog>` felugró ablakokat kínál közleményekhez és ajánlatokhoz. Ön dönti el, hogyan nézzenek ki, mikor jelenjenek meg, és kinek."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:10
+msgid "To add one, open the :guilabel:`Insert a block` popup, go to :menuselection:`eYssen Catalog --> Popups`, and click :guilabel:`Customize` on a card."
+msgstr "Hozzáadásukhoz nyissa meg a :guilabel:`Blokk beszúrása` felugró ablakot, lépjen az :menuselection:`eYssen katalógus --> Felugró ablakok` részhez, és kattintson egy kártyán a :guilabel:`Testreszabás` gombra."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:14
+msgid "Format and position"
+msgstr "Formátum és elhelyezés"
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:16
+msgid ":guilabel:`Popup format`:"
+msgstr ":guilabel:`Felugró ablak formátuma`:"
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:18
+msgid ":guilabel:`Popup`: a window over the page. Its :guilabel:`Position` is :guilabel:`Top`, :guilabel:`Middle` or :guilabel:`Bottom`."
+msgstr ":guilabel:`Felugró ablak`: ablak az oldal fölött. Az :guilabel:`Elhelyezés` lehet :guilabel:`Felül`, :guilabel:`Középen` vagy :guilabel:`Alul`."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:20
+msgid ":guilabel:`Notification bar`: a bar over the full width, at the :guilabel:`Top` or the :guilabel:`Bottom`."
+msgstr ":guilabel:`Értesítősáv`: a teljes szélességet elfoglaló sáv, :guilabel:`Felül` vagy :guilabel:`Alul`."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:22
+msgid ":guilabel:`Slide-in`: a small window that slides in from the side, at the :guilabel:`Top` or the :guilabel:`Bottom`."
+msgstr ":guilabel:`Becsúszó ajánlat`: kis ablak, amely oldalról csúszik be, :guilabel:`Felül` vagy :guilabel:`Alul`."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:25
+msgid "For the bar and the slide-in, the preview shows an outline of a page behind the offer. It is not inserted."
+msgstr "A sávnál és a becsúszó ajánlatnál az előnézet egy oldal körvonalát mutatja az ajánlat mögött. Ez nem kerül beszúrásra."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:31
+msgid "When the popup appears"
+msgstr "Mikor jelenik meg a felugró ablak"
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:33
+msgid "Choose a :guilabel:`Display rule`:"
+msgstr "Válasszon :guilabel:`Megjelenítés feltétele` értéket:"
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:35
+msgid ":guilabel:`Delay`: after the :guilabel:`Wait time (s)`, counted from the opening of the page."
+msgstr ":guilabel:`Késleltetés`: a :guilabel:`Várakozási idő (s)` elteltével, az oldal megnyitásától számítva."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:36
+msgid ":guilabel:`On scroll`: when the visitor has scrolled down to the :guilabel:`Scroll depth` (:guilabel:`25%`, :guilabel:`50%`, :guilabel:`75%` or :guilabel:`100%` of the scrollable distance)."
+msgstr ":guilabel:`Görgetéskor`: amikor a látogató legörgetett a :guilabel:`Görgetés mélysége` értékig (a görgethető távolság :guilabel:`25%`, :guilabel:`50%`, :guilabel:`75%` vagy :guilabel:`100%` értéke)."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:39
+msgid ":guilabel:`Time and scroll`: when the wait time is over and the visitor is at the scroll depth or below it."
+msgstr ":guilabel:`Idő és görgetés`: amikor a várakozási idő letelt, és a látogató a görgetési mélységnél vagy alatta jár."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:41
+msgid ":guilabel:`Inactivity`: when the visitor does nothing for the wait time. Moving the pointer, touching, typing and scrolling restart the timer. It does not run while another browser tab is in front."
+msgstr ":guilabel:`Inaktivitás`: amikor a látogató a várakozási idő alatt nem csinál semmit. A mutató mozgatása, az érintés, a gépelés és a görgetés újraindítja az időzítőt. Nem fut, amíg egy másik böngészőfül van előtérben."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:44
+msgid ":guilabel:`Exit intent`: when the pointer leaves the page through the top edge. On touchscreens, after 5 seconds of inactivity."
+msgstr ":guilabel:`Kilépési szándék`: amikor a mutató a felső szélen elhagyja az oldalt. Érintőképernyőn 5 másodperc inaktivitás után."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:47
+msgid "The wait time is a whole number from 1 to 600 seconds."
+msgstr "A várakozási idő 1 és 600 másodperc közötti egész szám."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:50
+msgid "On a page that is too short to scroll, a popup with :guilabel:`On scroll` or :guilabel:`Time and scroll` never appears."
+msgstr "A görgetéshez túl rövid oldalon a :guilabel:`Görgetéskor` vagy :guilabel:`Idő és görgetés` feltételű felugró ablak soha nem jelenik meg."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:53
+msgid ":guilabel:`Hide after closing (days)` sets how long the popup stays away after the visitor closes it or clicks its main button: 0, 1, 7 or 30 days. With 0 days, it can appear again when the page is reloaded."
+msgstr "Az :guilabel:`Elrejtés bezárás után (nap)` állítja be, mennyi ideig marad rejtve a felugró ablak, miután a látogató bezárja, vagy a fő gombjára kattint: 0, 1, 7 vagy 30 nap. 0 nap esetén az oldal újratöltésekor ismét megjelenhet."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:56
+msgid "Automatic popups do not overlap. If another popup is open when the display rule is met, the new one is not shown, and it does not wait for its turn. The cookies bar does not count. When you use several popups on a page, give them display rules or campaigns that do not coincide."
+msgstr "Az automatikus felugró ablakok nem fedik át egymást. Ha a megjelenítési feltétel teljesülésekor egy másik felugró ablak nyitva van, az új nem jelenik meg, és nem is vár a sorára. A süti sáv nem számít. Ha egy oldalon több felugró ablakot használ, adjon nekik olyan megjelenítési feltételt vagy kampányt, amelyek nem esnek egybe."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:61
+msgid "Show the popup for one campaign"
+msgstr "A felugró ablak megjelenítése egy kampányhoz"
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:63
+msgid "Fill in :guilabel:`UTM campaign` to show the popup only to visitors who arrive through a certain campaign link. Leave it empty for all visitors."
+msgstr "Töltse ki az :guilabel:`UTM-kampány` mezőt, hogy a felugró ablak csak azoknak a látogatóknak jelenjen meg, akik egy adott kampánylinken keresztül érkeznek. Ha minden látogatónak meg szeretné jeleníteni, hagyja üresen."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:67
+msgid "With `spring`, the popup appears on a page opened with `?utm_campaign=spring` in its address. It does not appear with `Spring`, because capitals matter."
+msgstr "A `spring` érték esetén a felugró ablak azon az oldalon jelenik meg, amelynek a címében `?utm_campaign=spring` szerepel. A `Spring` esetén nem jelenik meg, mert a kis- és nagybetűk számítanak."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:70
+msgid "Only the address of the current page counts. When the visitor goes on to a page without the parameter, the popup does not appear there. To create campaign links, see :doc:`../../reporting/link_tracker`."
+msgstr "Csak az aktuális oldal címe számít. Ha a látogató egy paraméter nélküli oldalra lép tovább, a felugró ablak ott nem jelenik meg. Kampánylinkek létrehozásához lásd: :doc:`../../reporting/link_tracker`."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:75
+msgid "Show a coupon code"
+msgstr "Kuponkód megjelenítése"
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:77
+msgid "Enter the code in :guilabel:`Existing coupon code`. The popup shows it with a :guilabel:`Copy code` button."
+msgstr "Adja meg a kódot a :guilabel:`Meglévő kuponkód` mezőben. A felugró ablak a kódot egy :guilabel:`Kód másolása` gombbal jeleníti meg."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:81
+msgid "The popup only displays the code. Neither the popup nor the button applies a discount. Create the discount separately, see :doc:`/applications/sales/sales/products_prices/loyalty_discount`."
+msgstr "A felugró ablak csak megjeleníti a kódot. Sem a felugró ablak, sem a gomb nem alkalmaz kedvezményt. A kedvezményt külön hozza létre, lásd: :doc:`/applications/sales/sales/products_prices/loyalty_discount`."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:94
+msgid "Change an inserted popup"
+msgstr "Beszúrt felugró ablak módosítása"
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:96
+msgid "In the website editor, click the content of the popup and use its options in the :guilabel:`Customize` tab:"
+msgstr "A weboldal-szerkesztőben kattintson a felugró ablak tartalmára, és használja a beállításait a :guilabel:`Testreszabás` fülön:"
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:99
+msgid ":guilabel:`Display rule`, :guilabel:`Wait time`, :guilabel:`Scroll depth`, :guilabel:`Hide after closing (days)` and :guilabel:`UTM campaign` work as described above. Here, any whole number of days is accepted."
+msgstr "A :guilabel:`Megjelenítés feltétele`, a :guilabel:`Várakozási idő`, a :guilabel:`Görgetés mélysége`, az :guilabel:`Elrejtés bezárás után (nap)` és az :guilabel:`UTM-kampány` a fent leírtak szerint működik. Itt bármilyen egész napszám elfogadott."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:102
+msgid "The display rule :guilabel:`Link click` opens the popup from a link. Copy the anchor of the popup and paste it into the link."
+msgstr "A :guilabel:`Linkre kattintás` megjelenítési feltétel egy hivatkozásról nyitja meg a felugró ablakot. Másolja ki a felugró ablak horgonyát, és illessze be a hivatkozásba."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:104
+msgid ":guilabel:`Position` and :guilabel:`Size`. A notification bar has no size."
+msgstr ":guilabel:`Elhelyezés` és :guilabel:`Méret`. Az értesítősávnak nincs mérete."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:105
+msgid ":guilabel:`Show on`: :guilabel:`This page` or :guilabel:`All pages`."
+msgstr ":guilabel:`Megjelenítés itt`: :guilabel:`Ez az oldal` vagy :guilabel:`Összes oldal`."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:106
+msgid ":guilabel:`Dim page` darkens the page behind the popup. It is off for the bar and the slide-in."
+msgstr "Az :guilabel:`Oldal sötétítése` elsötétíti az oldalt a felugró ablak mögött. A sávnál és a becsúszó ajánlatnál ki van kapcsolva."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:107
+msgid ":guilabel:`Text background` colors the part with the text, and :guilabel:`Banner background` the area around it. The latter is shown only where that area is visible."
+msgstr "A :guilabel:`Szövegháttér` a szöveges részt színezi, a :guilabel:`Banner háttere` pedig a körülötte lévő területet. Utóbbi csak ott látható, ahol ez a terület megjelenik."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:110
+msgid "To change the coupon code, edit it directly in the popup. To remove it, delete the whole code; the :guilabel:`Copy code` button disappears when you save."
+msgstr "A kuponkód módosításához szerkessze közvetlenül a felugró ablakban. Az eltávolításához törölje a teljes kódot; a :guilabel:`Kód másolása` gomb mentéskor eltűnik."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:114
+msgid "The display rules and the campaign filter are available for the built-in popups too."
+msgstr "A megjelenítési feltételek és a kampányszűrő a beépített felugró ablakoknál is elérhetők."
+
+#: ../../content/applications/websites/website/web_design/catalog/popups.rst:116
+msgid "When you :ref:`duplicate a page <website/pages/duplicate-page>`, its popups are independent of the originals: a visitor who closed the popup on one page still sees it on the other."
+msgstr "Ha :ref:`megkettőz egy oldalt <website/pages/duplicate-page>`, a felugró ablakai függetlenek az eredetiektől: az a látogató, aki az egyik oldalon bezárta a felugró ablakot, a másikon továbbra is látja."
 
 #: ../../content/applications/websites/website/web_design/elements.rst:3
 msgid "Elements"
@@ -14567,6 +15291,24 @@ msgstr "Láthatatlan elemek"
 #: ../../content/applications/websites/website/web_design/visibility.rst:108
 msgid "Blocks and elements with custom visibility settings are listed at the bottom of the website editor sidebar. You can preview how the page would look like by clicking the :icon:`fa-eye` (:guilabel:`visible`) button to hide a block or element, or the :icon:`fa-eye-slash` (:guilabel:`hidden`) to show it in the website editor."
 msgstr "Az egyedi láthatósági beállításokkal rendelkező blokkok és elemek a weboldal szerkesztő oldalsávjának alján vannak felsorolva. Megtekintheti, hogyan nézne ki az oldal, ha rákattint a :icon:`fa-eye` (:guilabel:`látható`) gombra egy blokk vagy elem elrejtéséhez, vagy a :icon:`fa-eye-slash` (:guilabel:`rejtett`) gombra annak megjelenítéséhez a weboldal szerkesztőben."
+
+#~ msgid "At the :guilabel:`Payment` step, customers :guilabel:`Choose a payment method`, enter their payment details, and click :guilabel:`Pay now`."
+#~ msgstr "A :guilabel:`Fizetés` lépésnél az ügyfelek :guilabel:`Válasszanak fizetési módot`, adják meg fizetési adataikat, majd kattintsanak a :guilabel:`Fizetés most` gombra."
+
+#~ msgid "A Hungarian tax number rule is available for the checkout when the Hungarian localization is installed together with the add-on for the Hungarian tax number of the webshop. The add-on is installed automatically when the eCommerce and the Hungarian localization are installed. On an older database where both were installed earlier, the add-on may be missing: install the *Hungary - Webshop Partner Tax Number* app from the :guilabel:`Apps` menu. The rule applies when the website belongs to a Hungarian company, the customer selects :guilabel:`Hungary` as the :guilabel:`Country`, and fills in a company name on the billing address. The international :guilabel:`VAT` field is then replaced by the :guilabel:`Tax Number` field, which is required:"
+#~ msgstr "A pénztári folyamatban elérhető egy magyar adószámra vonatkozó szabály, ha a magyar lokalizáció telepítve van a webáruház magyar adószámát kezelő kiegészítővel együtt. A kiegészítő automatikusan települ, ha az e-kereskedelem és a magyar lokalizáció is telepítve van. Egy régebbi adatbázisban, ahol mindkettő korábban lett telepítve, a kiegészítő hiányozhat: telepítse a *Hungary - Webshop Partner Tax Number* alkalmazást az :guilabel:`Alkalmazások` menüből. A szabály akkor érvényesül, ha a weboldal magyar vállalathoz tartozik, a vásárló :guilabel:`Magyarország` országot választja az :guilabel:`Ország` mezőben, és a számlázási címen megad egy cégnevet. A nemzetközi :guilabel:`Adószám` (VAT) mezőt ilyenkor az :guilabel:`Adószám` mező váltja fel, amely kötelező:"
+
+#~ msgid "In any other case (another country, no company name, or a delivery address that is not also used for billing) the standard :guilabel:`VAT` field is shown."
+#~ msgstr "Minden más esetben (más ország, cégnév nélkül, vagy olyan szállítási cím, amelyet nem használnak számlázásra is) a szokásos :guilabel:`Adószám` (VAT) mező jelenik meg."
+
+#~ msgid "A logged-in customer who adds or edits an extra billing address can enter a tax number on that address too; with a company name, the address is kept as its own company and the number stays on that billing address, while the order customer remains the logged-in contact."
+#~ msgstr "A bejelentkezett vásárló további számlázási cím felvételekor vagy szerkesztésekor azon a címen is megadhat adószámot; cégnév esetén a cím önálló cégként marad meg, és az adószám ezen a számlázási címen tárolódik, miközben a rendelés vevője a bejelentkezett kapcsolat marad."
+
+#~ msgid "**Enable the Google Places API:** Go to the :guilabel:`Enabled APIs & Services` and click :guilabel:`+ ENABLE APIS AND SERVICES.` Search for :guilabel:`\"Places API\"` and select it. Click on the :guilabel:`\"Enable\"` button."
+#~ msgstr "**A Google Places API engedélyezése:** Lépjen az :guilabel:`Engedélyezett API-k és szolgáltatások` részhez, és kattintson a :guilabel:`+ API-K ÉS SZOLGÁLTATÁSOK ENGEDÉLYEZÉSE.` gombra. Keressen rá a :guilabel:`\"Places API\"` elemre, és válassza ki. Kattintson az :guilabel:`\"Engedélyezés\"` gombra."
+
+#~ msgid "Design your website using :doc:`building blocks <../website/web_design/building_blocks>`, customize its :doc:`theme <../website/web_design/themes>` with various options, structure and present content with :doc:`elements <../website/web_design/elements>`, and display or hide building blocks using :doc:`visibility settings <../website/web_design/visibility>`."
+#~ msgstr "Tervezze meg weboldalát :doc:`építőelemek <../website/web_design/building_blocks>` használatával, testreszabhatja annak :doc:`témáját <../website/web_design/themes>` különböző lehetőségekkel, strukturálja és mutassa be a tartalmat :doc:`elemek <../website/web_design/elements>` segítségével, és jelenítse meg vagy rejtse el az építőelemeket a :doc:`láthatósági beállítások <../website/web_design/visibility>` használatával."
 
 #~ msgid "When the product is in stock, a location selector is displayed on the :doc:`product <products>` and :doc:`checkout <checkout>` pages. Customers cannot select a pickup location if the product is out of stock at that location. The :ref:`Continue selling <ecommerce/products/stock-management>` option for out-of-stock products is not supported."
 #~ msgstr "Amikor a termék raktáron van, egy helyszínválasztó jelenik meg a :doc:`termék <products>` és a :doc:`pénztár <checkout>` oldalakon. Az ügyfelek nem választhatnak átvételi helyet, ha a termék nincs raktáron azon a helyszínen. A :ref:`Továbbértékesítés <ecommerce/products/stock-management>` opció a készlethiányos termékek esetében nem támogatott."

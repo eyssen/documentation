@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:25+0100\n"
+"POT-Creation-Date: 2026-12-22 22:52+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Hungarian <hu@li.org>\n"
@@ -168,7 +168,7 @@ msgid "When the **Planning** application is installed and its :guilabel:`Keep pl
 msgstr "Ha a **Tervezés** alkalmazás telepítve van, és a :guilabel:`Terv és tény külön kezelése` beállítása be van kapcsolva, a be- és kijelentkezések a nyitott műszaknyitások műszakkezdő tábláját is kitöltik: a bejelentkezés jelen lévőnek vagy késettnek jelöli a munkavállalót a műszakján, a kijelentkezés pedig rögzíti, mikor távozott. Lásd: :doc:`/applications/services/planning/attendance`."
 
 #: ../../content/applications/hr/attendances.rst:156
-#: ../../content/applications/hr/time_off.rst:559
+#: ../../content/applications/hr/time_off.rst:561
 msgid "Overview"
 msgstr "Áttekintés"
 
@@ -973,95 +973,99 @@ msgstr "Jóváhagyások és elutasítások"
 msgid "Attendance records can be approved and refused directly from the :ref:`Management dashboard <attendances/dashboard>`. At the far-right of each record, :icon:`fa-check` :guilabel:`Approve` and :icon:`fa-times` :guilabel:`Refuse` buttons appear. Click the corresponding button to either approve or refuse the logged attendance record."
 msgstr "A jelenléti rekordok közvetlenül a :ref:`Kezelési irányítópultról <attendances/dashboard>` hagyhatók jóvá és utasíthatók el. Minden rekord jobb szélén :icon:`fa-check` :guilabel:`Jóváhagyás` és :icon:`fa-times` :guilabel:`Elutasítás` gombok jelennek meg. Kattintson a megfelelő gombra a rögzített jelenléti rekord jóváhagyásához vagy elutasításához."
 
-#: ../../content/applications/hr/attendances/management.rst:51
+#: ../../content/applications/hr/attendances/management.rst:50
+msgid "These buttons are only displayed to users who manage attendances. Other users can see the approval status of the extra hours, but cannot change it."
+msgstr "Ezek a gombok csak a jelenléteket kezelő felhasználóknak jelennek meg. A többi felhasználó láthatja a túlórák jóváhagyási állapotát, de nem módosíthatja."
+
+#: ../../content/applications/hr/attendances/management.rst:54
 msgid "When approving or refusing attendance records from the :guilabel:`Management` dashboard, it is **not** possible to view the details of the attendance record."
 msgstr "Ha a jelenléti rekordokat a :guilabel:`Kezelés` irányítópultról hagyja jóvá vagy utasítja el, **nem** lehetséges a jelenléti rekord részleteinek megtekintése."
 
-#: ../../content/applications/hr/attendances/management.rst:55
+#: ../../content/applications/hr/attendances/management.rst:58
 msgid "Partial approvals"
 msgstr "Részleges jóváhagyások"
 
-#: ../../content/applications/hr/attendances/management.rst:57
+#: ../../content/applications/hr/attendances/management.rst:60
 msgid "It is possible to approve a portion of the logged :guilabel:`Extra Hours` and not the full amount. To approve only a portion of overtime, click into an attendance record to view the details."
 msgstr "Lehetőség van a rögzített :guilabel:`Túlórák` egy részének jóváhagyására, nem a teljes összegnek. Csak a túlórák egy részének jóváhagyásához kattintson egy jelenléti rekordra a részletek megtekintéséhez."
 
-#: ../../content/applications/hr/attendances/management.rst:60
+#: ../../content/applications/hr/attendances/management.rst:63
 msgid "Click into the :guilabel:`Extra Hours` field and enter the amount of hours being approved. After editing the :guilabel:`Extra Hours field`, the :guilabel:`Worked Extra Hours` field becomes visible to display the difference between the :guilabel:`Worked Time` and :guilabel:`Extra Hours` fields."
 msgstr "Kattintson a :guilabel:`Túlórák` mezőre, és adja meg a jóváhagyott órák számát. A :guilabel:`Túlórák mező` szerkesztése után megjelenik a :guilabel:`Ledolgozott túlórák` mező, amely a :guilabel:`Ledolgozott idő` és a :guilabel:`Túlórák` mezők közötti különbséget mutatja."
 
-#: ../../content/applications/hr/attendances/management.rst:65
+#: ../../content/applications/hr/attendances/management.rst:68
 msgid "The :guilabel:`Worked Time` field is the total hours the employee logged (the :guilabel:`Worked Time` and :guilabel:`Extra Hours` combined). For example, if an employee is scheduled to work eight hours, and worked five extra hours, the :guilabel:`Worked Time` is thirteen hours, and the :guilabel:`Extra Hours` is five hours. The :guilabel:`worked Time` field **cannot** be modified."
 msgstr "A :guilabel:`Ledolgozott idő` mező az alkalmazott által rögzített összes óra (a :guilabel:`Ledolgozott idő` és a :guilabel:`Túlórák` összege). Például, ha egy alkalmazott nyolc órára van beosztva, és öt extra órát dolgozott, a :guilabel:`Ledolgozott idő` tizenhárom óra, a :guilabel:`Túlórák` pedig öt óra. A :guilabel:`Ledolgozott idő` mező **nem** módosítható."
 
-#: ../../content/applications/hr/attendances/management.rst:70
+#: ../../content/applications/hr/attendances/management.rst:73
 msgid "Click :icon:`fa-check` :guilabel:`Approve` to approve the updated :guilabel:`Extra Hours`. Once partially approved, the :guilabel:`Worked Extra Hours` field disappears, along with the :icon:`fa-check` :guilabel:`Approve` button. The difference in hours appears in the :guilabel:`Extra Hours` field."
 msgstr "Kattintson a :icon:`fa-check` :guilabel:`Jóváhagyás` gombra a frissített :guilabel:`Túlórák` jóváhagyásához. A részleges jóváhagyás után a :guilabel:`Ledolgozott túlórák` mező eltűnik a :icon:`fa-check` :guilabel:`Jóváhagyás` gombbal együtt. Az órák közötti különbség a :guilabel:`Túlórák` mezőben jelenik meg."
 
-#: ../../content/applications/hr/attendances/management.rst:75
+#: ../../content/applications/hr/attendances/management.rst:78
 msgid "Once overtime hours are partially approved, the status changes to :guilabel:`Approved`."
 msgstr "Miután a túlórákat részlegesen jóváhagyták, az állapot :guilabel:`Jóváhagyott`-ra változik."
 
-#: ../../content/applications/hr/attendances/management.rst:86
+#: ../../content/applications/hr/attendances/management.rst:89
 msgid "Once partial overtime is approved, it is still possible to deny overtime by clicking :icon:`fa-times` :guilabel:`Refuse`. The record can be modified as many times as needed."
 msgstr "A részleges túlóra jóváhagyása után a túlóra megtagadása még mindig lehetséges a :icon:`fa-times` :guilabel:`Elutasítás` gombra kattintva. A rekord szükség szerint tetszőleges számú alkalommal módosítható."
 
-#: ../../content/applications/hr/attendances/management.rst:90
+#: ../../content/applications/hr/attendances/management.rst:93
 msgid "Occasionally, verifying an employee's location when checking-in may be needed. The method the employee checked-in to work is found on the individual record, in the :guilabel:`Mode` field."
 msgstr "Esetenként szükség lehet az alkalmazott tartózkodási helyének ellenőrzésére bejelentkezéskor. Az alkalmazott munkára való bejelentkezési módja az egyedi rekordon, a :guilabel:`Mód` mezőben található."
 
-#: ../../content/applications/hr/attendances/management.rst:93
+#: ../../content/applications/hr/attendances/management.rst:96
 msgid "The :guilabel:`Mode` field is not modifiable, as it only log the method the attendance record was created."
 msgstr "A :guilabel:`Mód` mező nem módosítható, mivel csak a jelenléti rekord létrehozási módszerét rögzíti."
 
-#: ../../content/applications/hr/attendances/management.rst:96
+#: ../../content/applications/hr/attendances/management.rst:99
 msgid "The possible options are:"
 msgstr "A lehetséges opciók:"
 
-#: ../../content/applications/hr/attendances/management.rst:98
+#: ../../content/applications/hr/attendances/management.rst:101
 msgid ":guilabel:`Kiosk`: the employee physically checked in or out using a :doc:`kiosk <kiosks>` device. The employee was present at the kiosk to check-in."
 msgstr ":guilabel:`Kiosk`: az alkalmazott fizikailag be- vagy kijelentkezett egy :doc:`kiosk <kiosks>` eszközön. Az alkalmazott jelen volt a kiosknál a bejelentkezéshez."
 
-#: ../../content/applications/hr/attendances/management.rst:100
+#: ../../content/applications/hr/attendances/management.rst:103
 msgid ":guilabel:`Systray`: the employee checked in or out :doc:`directly from the database <check_in_check_out>`. Depending on the :guilabel:`IP Address` displayed on the detailed attendance record, the employee's location at the time of check-in can be determined."
 msgstr ":guilabel:`Systray`: az alkalmazott be- vagy kijelentkezett :doc:`közvetlenül az adatbázisból <check_in_check_out>`. A részletes jelenléti rekordon megjelenő :guilabel:`IP-cím` alapján meghatározható az alkalmazott tartózkodási helye a bejelentkezés időpontjában."
 
-#: ../../content/applications/hr/attendances/management.rst:103
+#: ../../content/applications/hr/attendances/management.rst:106
 msgid ":guilabel:`Manual`: the record was created manually in the **Attendances** app. This is typically done by management, to add a missing record."
 msgstr ":guilabel:`Kézi`: a rekordot manuálisan hozták létre az **Attendances** alkalmazásban. Ezt általában a vezetőség végzi egy hiányzó rekord pótlása céljából."
 
-#: ../../content/applications/hr/attendances/management.rst:107
+#: ../../content/applications/hr/attendances/management.rst:110
 msgid "Create attendance records"
 msgstr "Jelenléti rekordok létrehozása"
 
-#: ../../content/applications/hr/attendances/management.rst:109
+#: ../../content/applications/hr/attendances/management.rst:112
 msgid "When necessary, users with the required :ref:`access rights <employees/work-info-tab>` are able to create attendance records manually in the **Attendances** app. Some situations requiring this is when employees forget to check in and out for shifts, as employees cannot retroactively create attendance records."
 msgstr "Szükség esetén a megfelelő :ref:`hozzáférési jogokkal <employees/work-info-tab>` rendelkező felhasználók manuálisan is létrehozhatnak jelenléti rekordokat a **Jelenlétek** alkalmazásban. Erre akkor lehet szükség, ha az alkalmazottak elfelejtik be- vagy kijelentkezni a műszakból, mivel az alkalmazottak nem hozhatnak létre visszamenőleges jelenléti rekordokat."
 
-#: ../../content/applications/hr/attendances/management.rst:114
+#: ../../content/applications/hr/attendances/management.rst:117
 msgid "To add a missing attendance record, navigate to :menuselection:`Attendances app --> Overview`. Click the :guilabel:`New` button in the upper-left corner. In the :guilabel:`Create` pop-up window, enter the following information on the form:"
 msgstr "Hiányzó jelenléti rekord hozzáadásához navigáljon a :menuselection:`Jelenlétek alkalmazás --> Áttekintés` menüpontba. Kattintson az :guilabel:`Új` gombra a bal felső sarokban. A :guilabel:`Létrehozás` felugró ablakban adja meg a következő adatokat:"
 
-#: ../../content/applications/hr/attendances/management.rst:118
+#: ../../content/applications/hr/attendances/management.rst:121
 msgid ":guilabel:`Employee`: select the employee the record is being created for. The signed-in user populates this field, by default."
 msgstr ":guilabel:`Alkalmazott`: válassza ki azt az alkalmazottat, akihez a rekord készül. Alapértelmezés szerint ez a mező a bejelentkezett felhasználóval töltődik ki."
 
-#: ../../content/applications/hr/attendances/management.rst:120
+#: ../../content/applications/hr/attendances/management.rst:123
 msgid ":guilabel:`Check In`: using the calendar modal, select the check in date and time, then click :icon:`fa-check` :guilabel:`Apply`. By default, the current date is selected, and the time is set to `00:00:00`."
 msgstr ":guilabel:`Bejelentkezés`: a naptár segítségével válassza ki a bejelentkezés dátumát és időpontját, majd kattintson az :icon:`fa-check` :guilabel:`Alkalmaz` gombra. Alapértelmezés szerint az aktuális dátum van kiválasztva, az idő `00:00:00`-ra van állítva."
 
-#: ../../content/applications/hr/attendances/management.rst:123
+#: ../../content/applications/hr/attendances/management.rst:126
 msgid ":guilabel:`Check Out`: using the calendar modal, select the check out date and time, then click :icon:`fa-check` :guilabel:`Apply`. By default, the following date is selected, and the time is set to `00:00:00`."
 msgstr ":guilabel:`Kijelentkezés`: a naptár segítségével válassza ki a kijelentkezés dátumát és időpontját, majd kattintson az :icon:`fa-check` :guilabel:`Alkalmaz` gombra. Alapértelmezés szerint a következő dátum van kiválasztva, az idő `00:00:00`-ra van állítva."
 
-#: ../../content/applications/hr/attendances/management.rst:126
+#: ../../content/applications/hr/attendances/management.rst:129
 msgid ":guilabel:`Worked Time`: this field is automatically populated with the difference from the selected :guilabel:`Check In` and :guilabel:`Check Out` times. This field **cannot** be modified."
 msgstr ":guilabel:`Ledolgozott idő`: ez a mező automatikusan kitöltődik a kiválasztott :guilabel:`Bejelentkezés` és :guilabel:`Kijelentkezés` időpontok különbségével. Ez a mező **nem** módosítható."
 
-#: ../../content/applications/hr/attendances/management.rst:128
+#: ../../content/applications/hr/attendances/management.rst:131
 msgid ":guilabel:`Extra Hours`: enter the number of overtime hours, if any, to be approved."
 msgstr ":guilabel:`Túlórák`: adja meg a jóváhagyandó túlórák számát, ha van ilyen."
 
-#: ../../content/applications/hr/attendances/management.rst:131
+#: ../../content/applications/hr/attendances/management.rst:134
 msgid "Once :guilabel:`Extra Hours` are added, they are automatically approved by the system. However, it is possible to manually refuse them, as explained in the :ref:`Approvals and Refusals <attendances/approve-refuse>` section."
 msgstr "Amint a :guilabel:`Túlórákat` hozzáadják, a rendszer automatikusan jóváhagyja azokat. Azonban lehetőség van manuálisan visszautasítani őket, ahogyan azt a :ref:`Jóváhagyások és visszautasítások <attendances/approve-refuse>` szakasz ismerteti."
 
@@ -2535,8 +2539,8 @@ msgid ":guilabel:`PIN Code`: enter the employee's pin number in this field. This
 msgstr ":guilabel:`PIN kód`: adja meg az alkalmazott PIN-számát ebben a mezőben. Ez a kód az **Attendances** alkalmazás kioszkjain való be- és kijelentkezéshez, valamint a :abbr:`POS (Point Of Sale)` rendszerben való belépéshez használatos."
 
 #: ../../content/applications/hr/employees/new_employee.rst:665
-msgid ":guilabel:`Badge ID`: click :guilabel:`Generate` at the end of the :guilabel:`Badge ID` line to create a badge number. Once generated, the badge number populates the :guilabel:`Badge ID` field, and :guilabel:`Generate` changes to :guilabel:`Print Badge`. Click :guilabel:`Print Badge` to create a PDF file of the employee's badge. The badge can be printed and used to log into a :abbr:`POS (point of sale)` system or :ref:`check-in <attendances/kiosk-mode-entry>` on an **Attendances** app kiosk."
-msgstr ":guilabel:`Névkártya azonosító`: kattintson a :guilabel:`Generálás` gombra a :guilabel:`Névkártya azonosító` sor végén a jelvényszám létrehozásához. A generálás után a jelvényszám kitölti a :guilabel:`Névkártya azonosító` mezőt, és a :guilabel:`Generálás` :guilabel:`Névkártya  nyomtatás` lehetőségre változik. A :guilabel:`Névkártya  nyomtatás` gombra kattintva PDF-fájlt hozhat létre az alkalmazott jelvényéről. A jelvény kinyomtatható és felhasználható :abbr:`POS (point of sale)` rendszerbe való belépéshez, vagy az **Attendances** alkalmazás kioszkján való :ref:`bejelentkezéshez <attendances/kiosk-mode-entry>`."
+msgid ":guilabel:`Badge ID`: click :guilabel:`Generate` at the end of the :guilabel:`Badge ID` line to create a badge number, or enter one manually (up to 18 letters, digits, or symbols, without spaces or accented characters). Once generated, the badge number populates the :guilabel:`Badge ID` field, and :guilabel:`Generate` changes to :guilabel:`Print Badge`. Click :guilabel:`Print Badge` to create a PDF file of the employee's badge. The badge can be printed and used to log into a :abbr:`POS (point of sale)` system or :ref:`check-in <attendances/kiosk-mode-entry>` on an **Attendances** app kiosk."
+msgstr ":guilabel:`Névkártya azonosító`: kattintson a :guilabel:`Generálás` gombra a :guilabel:`Névkártya azonosító` sor végén a jelvényszám létrehozásához, vagy adjon meg egyet kézzel (legfeljebb 18 betű, számjegy vagy szimbólum, szóközök és ékezetes karakterek nélkül). A generálás után a jelvényszám kitölti a :guilabel:`Névkártya azonosító` mezőt, és a :guilabel:`Generálás` :guilabel:`Névkártya  nyomtatás` lehetőségre változik. A :guilabel:`Névkártya  nyomtatás` gombra kattintva PDF-fájlt hozhat létre az alkalmazott jelvényéről. A jelvény kinyomtatható és felhasználható :abbr:`POS (point of sale)` rendszerbe való belépéshez, vagy az **Attendances** alkalmazás kioszkján való :ref:`bejelentkezéshez <attendances/kiosk-mode-entry>`."
 
 #: ../../content/applications/hr/employees/offboarding.rst:3
 msgid "Offboarding"
@@ -2622,7 +2626,7 @@ msgstr "Új offboarding terv létrehozásához először lépjen a :menuselectio
 #: ../../content/applications/hr/employees/offboarding.rst:86
 #: ../../content/applications/hr/fleet/accidents.rst:48
 #: ../../content/applications/hr/lunch/products.rst:12
-#: ../../content/applications/hr/time_off.rst:263
+#: ../../content/applications/hr/time_off.rst:265
 msgid "Enter the following information on the form:"
 msgstr "Töltse ki az alábbi információkat az űrlapon:"
 
@@ -2715,7 +2719,7 @@ msgid "The employee form loads, displaying all their information. Click the :ico
 msgstr "Megjelenik az alkalmazott űrlapja, amely tartalmazza az összes adatát. Kattintson a :icon:`fa-gear` :guilabel:`(fogaskerék)` ikonra a bal felső sarokban, és megjelenik egy legördülő menü. Kattintson az :icon:`oi-archive` :guilabel:`Archiválás` lehetőségre, és megjelenik az :guilabel:`Alkalmazott kiléptetése` felugró ablak."
 
 #: ../../content/applications/hr/employees/offboarding.rst:183
-#: ../../content/applications/hr/time_off.rst:324
+#: ../../content/applications/hr/time_off.rst:326
 msgid "Fill out the following fields on the form:"
 msgstr "Töltse ki az alábbi mezőket az űrlapon:"
 
@@ -11152,471 +11156,471 @@ msgid "Negative cap section"
 msgstr "Negatív korlát szakasz"
 
 #: ../../content/applications/hr/time_off.rst:185
-msgid "Enable the :guilabel:`Allow Negative Cap` option if employees are able to request more time off than they currently have, allowing a negative balance. If enabled, an :guilabel:`Maximum Excess Amount` field appears. In this field, enter the maximum amount of negative time allowed, in days."
-msgstr "Engedélyezze az :guilabel:`Allow Negative Cap` beállítást, ha az alkalmazottak több szabadságot is igényelhetnek, mint amennyivel jelenleg rendelkeznek, lehetővé téve a negatív egyenleget. Ha engedélyezve van, megjelenik egy :guilabel:`Maximum Excess Amount` mező. Ebben a mezőben adja meg az engedélyezett maximális negatív szabadság mennyiségét napokban."
+msgid "Enable the :guilabel:`Allow Negative Cap` option if employees are able to request more time off than they currently have, allowing a negative balance. If enabled, an :guilabel:`Maximum Excess Amount` field appears. In this field, enter the maximum amount of negative time allowed, in the unit of the time off type: hours if the time off is taken in hours, days otherwise. The value must be at least `1`."
+msgstr "Engedélyezze a :guilabel:`Negatív plafon engedélyezése` beállítást, ha az alkalmazottak több szabadságot is igényelhetnek, mint amennyivel jelenleg rendelkeznek, lehetővé téve a negatív egyenleget. Ha engedélyezve van, megjelenik egy :guilabel:`Maximális túllépés` mező. Ebben a mezőben adja meg az engedélyezett maximális negatív mennyiséget a szabadságtípus mértékegységében: órában, ha a szabadság órában vehető ki, egyébként napban. Az értéknek legalább `1`-nek kell lennie."
 
-#: ../../content/applications/hr/time_off.rst:190
+#: ../../content/applications/hr/time_off.rst:192
 msgid "Sara currently has three days of the time off type `Vacation`. She is planning a trip that requires five days of time off."
 msgstr "Sárának jelenleg három napnyi `Vacation` típusú szabadsága van. Olyan utazást tervez, amelyhez öt nap szabadság szükséges."
 
-#: ../../content/applications/hr/time_off.rst:193
+#: ../../content/applications/hr/time_off.rst:195
 msgid "The `Vacation` time off type has the :guilabel:`Allow Negative Cap` option enabled, and the :guilabel:`Maximum Excess Amount` is set to five."
 msgstr "A `Vacation` szabadságtípusnál engedélyezve van az :guilabel:`Allow Negative Cap` beállítás, és az :guilabel:`Maximum Excess Amount` értéke öt."
 
-#: ../../content/applications/hr/time_off.rst:196
+#: ../../content/applications/hr/time_off.rst:198
 msgid "These settings allow Sara to submit a request for five days of the `Vacation` time off type. If approved, her `Vacation` time off balance will be negative two (-2) days."
 msgstr "Ezek a beállítások lehetővé teszik, hogy Sára öt napos kérelmet nyújtson be a `Vacation` szabadságtípusra. Jóváhagyás esetén a `Vacation` szabadságegyenlege mínusz kettő (-2) nap lesz."
 
-#: ../../content/applications/hr/time_off.rst:207
+#: ../../content/applications/hr/time_off.rst:209
 msgid "Salary section"
 msgstr "Bérezési szakasz"
 
-#: ../../content/applications/hr/time_off.rst:209
+#: ../../content/applications/hr/time_off.rst:211
 msgid "If the **Salary** application is installed, two fields decide how absences of this type reach the :doc:`salary sheet <salary/salary_sheets>`:"
 msgstr "Ha a **Bérek** alkalmazás telepítve van, két mező dönti el, hogyan kerülnek az ilyen típusú távollétek a :doc:`bérlapra <salary/salary_sheets>`:"
 
-#: ../../content/applications/hr/time_off.rst:212
+#: ../../content/applications/hr/time_off.rst:214
 msgid ":guilabel:`Suspends the Engagement`: a validated time off of this type suspends the employment relationship while it lasts."
 msgstr ":guilabel:`Szünetelteti a jogviszonyt`: az ilyen típusú jóváhagyott szabadság a tartama alatt szünetelteti a munkaviszonyt."
 
-#: ../../content/applications/hr/time_off.rst:214
+#: ../../content/applications/hr/time_off.rst:216
 msgid ":guilabel:`Salary Component`: the day component the absence is counted under. Its day type decides which day bucket of the salary sheet — worked, paid leave, sick or unpaid — the days are added to."
 msgstr ":guilabel:`Bérelem`: az a napalapú bérelem, amely alatt a távollétet számolják. Az elem naptípusa dönti el, melyik napgyűjtőhöz – ledolgozott, fizetett szabadság, betegség vagy fizetés nélküli – adódnak hozzá a napok."
 
-#: ../../content/applications/hr/time_off.rst:218
+#: ../../content/applications/hr/time_off.rst:220
 msgid "Timesheets section"
 msgstr "Munkaidő-nyilvántartás szakasz"
 
-#: ../../content/applications/hr/time_off.rst:221
+#: ../../content/applications/hr/time_off.rst:223
 msgid "The :guilabel:`Timesheets` section only appears if the user is in developer mode. Refer to the :ref:`developer-mode` document for details on how to access the developer mode."
 msgstr "A :guilabel:`Munkaidő-nyilvántartás` szakasz csak akkor jelenik meg, ha a felhasználó fejlesztői módban van. A fejlesztői mód elérésének részleteiért tekintse meg a :ref:`developer-mode` dokumentumot."
 
-#: ../../content/applications/hr/time_off.rst:224
+#: ../../content/applications/hr/time_off.rst:226
 msgid "When an employee takes time off, and is also using timesheets, Odoo creates entries in the **Timesheets** app for the time off. This section defines how they are entered."
 msgstr "Ha egy alkalmazott szabadságot vesz ki, és munkaidő-nyilvántartást is használ, az Odoo bejegyzéseket hoz létre a **Munkaidő-nyilvántartás** alkalmazásban a szabadság idejére. Ez a szakasz meghatározza, hogyan kerülnek rögzítésre."
 
-#: ../../content/applications/hr/time_off.rst:227
+#: ../../content/applications/hr/time_off.rst:229
 msgid ":guilabel:`Project`: Select the project the time off type entries appear in."
 msgstr ":guilabel:`Projekt`: Válassza ki azt a projektet, amelyben a szabadság típus bejegyzései megjelennek."
 
-#: ../../content/applications/hr/time_off.rst:228
+#: ../../content/applications/hr/time_off.rst:230
 msgid ":guilabel:`Task`: Select the task that appears in the timesheet for this time off type. The default options are: :guilabel:`Time Off`, :guilabel:`Meeting`, or :guilabel:`Training`."
 msgstr ":guilabel:`Feladat`: Válassza ki azt a feladatot, amely megjelenik a munkaidő-nyilvántartásban ehhez a szabadság típushoz. Az alapértelmezett lehetőségek: :guilabel:`Szabadság`, :guilabel:`Megbeszélés` vagy :guilabel:`Képzés`."
 
-#: ../../content/applications/hr/time_off.rst:232
+#: ../../content/applications/hr/time_off.rst:234
 msgid "Display option section"
 msgstr "Megjelenítési beállítások szakasz"
 
-#: ../../content/applications/hr/time_off.rst:234
+#: ../../content/applications/hr/time_off.rst:236
 msgid ":guilabel:`Color`: Select a color to be used in the **Time Off** app dashboard."
 msgstr ":guilabel:`Szín`: Válasszon egy színt, amelyet a **Szabadság** alkalmazás irányítópultján kíván használni."
 
-#: ../../content/applications/hr/time_off.rst:235
+#: ../../content/applications/hr/time_off.rst:237
 msgid ":guilabel:`Cover Image`: Select an icon to be used in the **Time Off** app dashboard."
 msgstr ":guilabel:`Borítókép`: Válasszon egy ikont, amelyet a **Szabadság** alkalmazás irányítópultján kíván használni."
 
-#: ../../content/applications/hr/time_off.rst:247
+#: ../../content/applications/hr/time_off.rst:249
 msgid "Accrual plans"
 msgstr "Felhalmozási tervek"
 
-#: ../../content/applications/hr/time_off.rst:249
+#: ../../content/applications/hr/time_off.rst:251
 msgid "Some time off is earned through an accrual plan, meaning that for every specified amount of time an employee works (hour, day, week, etc), they earn or *accrue* a specified amount of time off."
 msgstr "Egyes szabadságokat felhalmozási terv alapján lehet megszerezni, ami azt jelenti, hogy minden meghatározott munkaidő (óra, nap, hét stb.) után az alkalmazott meghatározott mennyiségű szabadságot keres vagy *halmoz fel*."
 
-#: ../../content/applications/hr/time_off.rst:253
+#: ../../content/applications/hr/time_off.rst:255
 msgid "If an employee accrues a vacation day for every week they work, they would earn 0.2 vacation days for each hour they work. At the end of a forty hour work week, they would earn one whole vacation day (8 hours)."
 msgstr "Ha egy alkalmazott minden munkával töltött hétre egy szabadságnapot halmoz fel, akkor minden ledolgozott óráért 0.2 szabadságnapot keres. Egy negyven órás munkahét végén egy teljes szabadságnapot (8 óra) érdemel ki."
 
-#: ../../content/applications/hr/time_off.rst:258
+#: ../../content/applications/hr/time_off.rst:260
 msgid "Create accrual plan"
 msgstr "Felhalmozási terv létrehozása"
 
-#: ../../content/applications/hr/time_off.rst:260
+#: ../../content/applications/hr/time_off.rst:262
 msgid "To create a new accrual plan, navigate to :menuselection:`Time Off app --> Configuration --> Accrual Plans`. Then, click the :guilabel:`New` button, which reveals a blank accrual plan form."
 msgstr "Új felhalmozási terv létrehozásához lépjen a :menuselection:`Szabadság alkalmazás --> Konfiguráció --> Felhalmozási tervek` menüpontra. Ezután kattintson az :guilabel:`Új` gombra, amely megjelenít egy üres felhalmozási terv űrlapot."
 
-#: ../../content/applications/hr/time_off.rst:265
+#: ../../content/applications/hr/time_off.rst:267
 msgid ":guilabel:`Name`: Enter the accrual plan name."
 msgstr ":guilabel:`Név`: Adja meg a felhalmozási terv nevét."
 
-#: ../../content/applications/hr/time_off.rst:266
+#: ../../content/applications/hr/time_off.rst:268
 msgid ":guilabel:`Accrued Gain Time`: Select when the employee begins to accrue time off, either :guilabel:`At the start of the accrual period` or :guilabel:`At the end of the accrual period`."
 msgstr ":guilabel:`Felhalmozási idő`: Válassza ki, mikor kezdi el az alkalmazott a szabadság felhalmozását: :guilabel:`A felhalmozási időszak elején` vagy :guilabel:`A felhalmozási időszak végén`."
 
-#: ../../content/applications/hr/time_off.rst:268
+#: ../../content/applications/hr/time_off.rst:270
 msgid ":guilabel:`Carry-Over Time`: Select when the employee received previously earned time. The options are:"
 msgstr ":guilabel:`Átviteli idő`: Válassza ki, mikor kapja meg az alkalmazott a korábban megszerzett időt. A lehetőségek:"
 
-#: ../../content/applications/hr/time_off.rst:271
+#: ../../content/applications/hr/time_off.rst:273
 msgid ":guilabel:`At the start of the year`: Select this if the accrual rolls over on January 1 of the upcoming year."
 msgstr ":guilabel:`Az év elején`: Válassza ezt, ha a felhalmozás a következő év január 1-jén kerül átvitelre."
 
-#: ../../content/applications/hr/time_off.rst:273
+#: ../../content/applications/hr/time_off.rst:275
 msgid ":guilabel:`At the allocation date`: Select this if the accrual rolls over as soon as time is allocated to the employee."
 msgstr ":guilabel:`A kiosztás dátumán`: Válassza ezt, ha a felhalmozás azonnal átvitelre kerül, amint időt osztanak ki az alkalmazottnak."
 
-#: ../../content/applications/hr/time_off.rst:275
+#: ../../content/applications/hr/time_off.rst:277
 msgid ":guilabel:`Other`: Select this option if neither of the other two options are applicable. When selected, a :guilabel:`Carry-Over Date` field appears. Select the date using the two drop-down menus, one for the day and one for the month."
 msgstr ":guilabel:`Egyéb`: Válassza ezt a lehetőséget, ha a másik két lehetőség egyike sem alkalmazható. Ha kiválasztja, megjelenik egy :guilabel:`Átvitel dátuma` mező. Válassza ki a dátumot a két legördülő menü segítségével, az egyik a naphoz, a másik a hónaphoz."
 
-#: ../../content/applications/hr/time_off.rst:279
+#: ../../content/applications/hr/time_off.rst:281
 msgid ":guilabel:`Based on worked time`: Enable this option if time off accrual is determined by the employee's worked hours. Days **not** considered as worked time do **not** contribute to the accrual plan in Odoo."
 msgstr ":guilabel:`Ledolgozott idő alapján`: Engedélyezze ezt a lehetőséget, ha a szabadság-felhalmozást a munkavállaló ledolgozott munkaórái határozzák meg. A ledolgozott munkaidőnek **nem** minősülő napok **nem** járulnak hozzá a felhalmozási tervhez az Odoo-ban."
 
-#: ../../content/applications/hr/time_off.rst:284
+#: ../../content/applications/hr/time_off.rst:286
 msgid "An employee is granted time off from an accrual plan configured to accrue one day of vacation for every five days worked. The accrual plan is based on the employee's worked time (the :guilabel:`Based on worked time` checkbox is ticked), which means they **only** earn vacation time for the five weekdays they work, *not* the entire seven day week period."
 msgstr "A munkavállalónak olyan felhalmozási tervből jár szabadság, amelyet úgy konfiguráltak, hogy minden öt ledolgozott munkanapért egy nap szabadságot halmoz fel. A felhalmozási terv a munkavállaló ledolgozott idején alapul (a :guilabel:`Ledolgozott idő alapján` jelölőnégyzet be van jelölve), ami azt jelenti, hogy **csak** az öt hétköznapért keres szabadságidőt, *nem* a teljes hét napos heti időszakra."
 
-#: ../../content/applications/hr/time_off.rst:289
+#: ../../content/applications/hr/time_off.rst:291
 msgid "The employee works standard 40-hour weeks. According to the accrual plan, they should earn four vacation days per month."
 msgstr "A munkavállaló szabványos heti 40 órát dolgozik. A felhalmozási terv szerint havonta négy szabadságnapot kellene felhalmoznia."
 
-#: ../../content/applications/hr/time_off.rst:292
+#: ../../content/applications/hr/time_off.rst:294
 msgid "The employee takes five days off using a :ref:`time off type <time_off/time-off-types>` with the :guilabel:`Kind of Time Off` set as an :guilabel:`Absence`. Because the plan grants vacation only for worked time, those five days do not count toward accrual."
 msgstr "A munkavállaló öt napot vesz ki egy olyan :ref:`szabadságtípus <time_off/time-off-types>` felhasználásával, amelynél a :guilabel:`Szabadság típusa` :guilabel:`Távollét`-ként van beállítva. Mivel a terv csak a ledolgozott időre biztosít szabadságot, ez az öt nap nem számít bele a felhalmozásba."
 
-#: ../../content/applications/hr/time_off.rst:296
+#: ../../content/applications/hr/time_off.rst:298
 msgid "As a result, the employee accrues only three vacation days that month instead of four."
 msgstr "Ennek eredményeként a munkavállaló abban a hónapban négy helyett csak három szabadságnapot halmoz fel."
 
-#: ../../content/applications/hr/time_off.rst:298
+#: ../../content/applications/hr/time_off.rst:300
 msgid ":guilabel:`Milestone Transition`: This field is **only** visible after a minimum of two :ref:`rules <time_off/rules>` have been configured on the accrual plan. This selection determines when employees move up to a new milestone. If they qualify to change milestones in the middle of a pay period, decide whether the employee changes milestones :guilabel:`Immediately` or :guilabel:`After this accrual's period` (after the current pay period)."
 msgstr ":guilabel:`Mérföldkő-átmenet`: Ez a mező **csak** akkor látható, ha a felhalmozási tervben legalább két :ref:`szabály <time_off/rules>` van konfigurálva. Ez a beállítás határozza meg, hogy a munkavállalók mikor lépnek egy új mérföldkőre. Ha a munkavállalók egy fizetési időszak közepén teljesítik az átlépés feltételeit, döntse el, hogy :guilabel:`Azonnal` vagy :guilabel:`A felhalmozási időszak lejárta után` (az aktuális fizetési időszak végén) lépnek-e új mérföldkőre."
 
-#: ../../content/applications/hr/time_off.rst:303
+#: ../../content/applications/hr/time_off.rst:305
 msgid ":guilabel:`Company`: This field **only** appears in a multi-company database. Using the drop-down menu, select the company the accrual plan applies to. If left blank, the accrual plan is available for all companies."
 msgstr ":guilabel:`Vállalat`: Ez a mező **csak** többvállalatos adatbázisban jelenik meg. A legördülő menü segítségével válassza ki azt a vállalatot, amelyre a felhalmozási terv vonatkozik. Ha üresen hagyja, a felhalmozási terv az összes vállalat számára elérhető."
 
-#: ../../content/applications/hr/time_off.rst:317
+#: ../../content/applications/hr/time_off.rst:319
 msgid "Rules"
 msgstr "Szabályok"
 
-#: ../../content/applications/hr/time_off.rst:319
+#: ../../content/applications/hr/time_off.rst:321
 msgid "Rules must be created in order for employees to accrue time off from the accrual plan."
 msgstr "A munkavállalók csak akkor halmozhatnak fel szabadságot a felhalmozási tervből, ha szabályok vannak létrehozva."
 
-#: ../../content/applications/hr/time_off.rst:321
+#: ../../content/applications/hr/time_off.rst:323
 msgid "To create a new rule, click the :guilabel:`New Milestone` button in the gray :guilabel:`Rules` section, and a :guilabel:`Create Milestone` modal form appears."
 msgstr "Új szabály létrehozásához kattintson az :guilabel:`Új mérföldkő` gombra a szürke :guilabel:`Szabályok` szakaszban, és megjelenik egy :guilabel:`Mérföldkő létrehozása` modális űrlap."
 
-#: ../../content/applications/hr/time_off.rst:328
+#: ../../content/applications/hr/time_off.rst:330
 msgid ":guilabel:`Employee accrue`: Select the parameters for earned time off in this section."
 msgstr ":guilabel:`Munkavállaló felhalmozása`: Ebben a szakaszban adja meg a felhalmozott szabadság paramétereit."
 
-#: ../../content/applications/hr/time_off.rst:330
+#: ../../content/applications/hr/time_off.rst:332
 msgid "First, select either :guilabel:`Days` or :guilabel:`Hours` for the increment of accrued time using the drop-down menu."
 msgstr "Először válassza ki a felhalmozott idő növekményéhez a :guilabel:`Nap` vagy :guilabel:`Óra` lehetőséget a legördülő menü segítségével."
 
-#: ../../content/applications/hr/time_off.rst:333
+#: ../../content/applications/hr/time_off.rst:335
 msgid "Next, enter the numerical amount of the selected parameter that is accrued. The numerical format is `X.XXXX`, so that partial days or hours can also be configured."
 msgstr "Ezután adja meg a felhalmozandó kiválasztott paraméter számértékét. A numerikus formátum `X.XXXX`, így részleges napok vagy órák is konfigurálhatók."
 
-#: ../../content/applications/hr/time_off.rst:336
+#: ../../content/applications/hr/time_off.rst:338
 msgid "Last, select how often the time is accrued using the drop-down menu. The default options are :guilabel:`Hourly`, :guilabel:`Daily`, :guilabel:`Weekly`, :guilabel:`Twice a month`, :guilabel:`Monthly`, :guilabel:`Twice a year`, and :guilabel:`Yearly`."
 msgstr "Végül válassza ki a legördülő menü segítségével, hogy milyen gyakran halmozódik fel az idő. Az alapértelmezett lehetőségek: :guilabel:`Óránként`, :guilabel:`Naponta`, :guilabel:`Hetente`, :guilabel:`Havonta kétszer`, :guilabel:`Havonta`, :guilabel:`Évente kétszer` és :guilabel:`Évente`."
 
-#: ../../content/applications/hr/time_off.rst:340
+#: ../../content/applications/hr/time_off.rst:342
 msgid "Depending on which option is selected, additional fields may appear. For example, if :guilabel:`Twice a month` is selected, two additional fields appear, to specify the two days of each month the milestone occurs."
 msgstr "A kiválasztott lehetőségtől függően további mezők jelenhetnek meg. Például ha a :guilabel:`Havonta kétszer` lehetőséget választja, két további mező jelenik meg, amelyekben meg kell adni a mérföldkő bekövetkezésének két napját az egyes hónapokon belül."
 
-#: ../../content/applications/hr/time_off.rst:343
+#: ../../content/applications/hr/time_off.rst:345
 msgid ":guilabel:`Cap accrued time`: If there is a maximum amount of time the employee can accrue with this plan, enable this option."
 msgstr ":guilabel:`Felhalmozható idő maximuma`: Ha van egy maximális időmennyiség, amelyet a munkavállaló ezzel a tervvel felhalmozhat, engedélyezze ezt a lehetőséget."
 
-#: ../../content/applications/hr/time_off.rst:346
+#: ../../content/applications/hr/time_off.rst:348
 msgid "When enabled, two additional fields appear to the right of the checkbox. The second field is populated with either :guilabel:`Days` or :guilabel:`Hours`, matching the selection made in the :ref:`Employee Accrue <time_off/accrue>` section."
 msgstr "Az engedélyezés után a jelölőnégyzettől jobbra két további mező jelenik meg. A második mező automatikusan kitöltődik :guilabel:`Nap` vagy :guilabel:`Óra` értékkel, az :ref:`Munkavállaló felhalmozása <time_off/accrue>` szakaszban elvégzett kiválasztásnak megfelelően."
 
-#: ../../content/applications/hr/time_off.rst:350
+#: ../../content/applications/hr/time_off.rst:352
 msgid "Enter a numerical value in the first field to specify the maximum amount of time that can be accrued, in the specified increments."
 msgstr "A felhalmozható maximális időmennyiség meghatározásához adjon meg egy számértéket az első mezőben, a megadott növekményekben kifejezve."
 
-#: ../../content/applications/hr/time_off.rst:352
+#: ../../content/applications/hr/time_off.rst:354
 msgid ":guilabel:`Start Accruing`: Enter the number and value of the time period that must pass before the employee starts to accumulate time off."
 msgstr ":guilabel:`Start Accruing`: Adja meg azt az időszakot (számát és értékét), amelynek el kell telnie ahhoz, hogy az alkalmazott elkezdhesse felhalmozni a szabadidőt."
 
-#: ../../content/applications/hr/time_off.rst:355
+#: ../../content/applications/hr/time_off.rst:357
 msgid "Use the first field to enter a numerical value, then set the second field to the desired time increment (either :guilabel:`Days`, :guilabel:`Months`, or :guilabel:`Years`)."
 msgstr "Az első mezőbe írjon be egy számértéket, majd a második mezőben válassza ki a kívánt időegységet (:guilabel:`Days`, :guilabel:`Months` vagy :guilabel:`Years`)."
 
-#: ../../content/applications/hr/time_off.rst:357
+#: ../../content/applications/hr/time_off.rst:359
 msgid ":guilabel:`Carry over`: select how any unused time off is handled. The options are either:"
 msgstr ":guilabel:`Carry over`: válassza ki, hogyan kezelje a rendszer a fel nem használt szabadidőt. A lehetőségek a következők:"
 
-#: ../../content/applications/hr/time_off.rst:359
+#: ../../content/applications/hr/time_off.rst:361
 msgid ":guilabel:`None. Accrued time reset to 0`: Any unused time off is lost."
 msgstr ":guilabel:`None. Accrued time reset to 0`: A fel nem használt szabadidő elvész."
 
-#: ../../content/applications/hr/time_off.rst:360
+#: ../../content/applications/hr/time_off.rst:362
 msgid ":guilabel:`All accrued time carried over`: All unused time off is rolled over to the next calendar year."
 msgstr ":guilabel:`All accrued time carried over`: Az összes fel nem használt szabadidő átkerül a következő naptári évre."
 
-#: ../../content/applications/hr/time_off.rst:362
+#: ../../content/applications/hr/time_off.rst:364
 msgid ":guilabel:`Carry over with a maximum`: Unused time off is rolled over to the next calendar year, but there is a cap. An :guilabel:`Up to` field appears if this is selected."
 msgstr ":guilabel:`Carry over with a maximum`: A fel nem használt szabadidő átkerül a következő naptári évre, de van egy felső korlát. Ha ezt választja, megjelenik az :guilabel:`Up to` mező."
 
-#: ../../content/applications/hr/time_off.rst:365
+#: ../../content/applications/hr/time_off.rst:367
 msgid "Enter the maximum number of :guilabel:`Hours` or :guilabel:`Days` that can roll over to the following year. The presented time increment is determined by how the :ref:`Employee Accrue <time_off/accrue>` section is configured."
 msgstr "Adja meg a következő évre átvihető :guilabel:`Hours` vagy :guilabel:`Days` maximális számát. A megjelenített időegységet az :ref:`Employee Accrue <time_off/accrue>` szakasz beállítása határozza meg."
 
-#: ../../content/applications/hr/time_off.rst:369
+#: ../../content/applications/hr/time_off.rst:371
 msgid "Any time off beyond this parameter is lost."
 msgstr "Az ezen a határon túli szabadidő elvész."
 
-#: ../../content/applications/hr/time_off.rst:372
+#: ../../content/applications/hr/time_off.rst:374
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrued time reset to 0`, that rule *overrides* the :guilabel:`Carry-Over Time` set on the accrual plan."
 msgstr "Ha a :guilabel:`Carry over` mező értéke :guilabel:`None. Accrued time reset to 0`, akkor ez a szabály *felülírja* az felhalmozási tervben beállított :guilabel:`Carry-Over Time` értéket."
 
-#: ../../content/applications/hr/time_off.rst:375
+#: ../../content/applications/hr/time_off.rst:377
 msgid "If a company creates an accrual plan, granting employees time off :guilabel:`At the start of the accrual period` (i.e., the beginning of the year), and sets the :guilabel:`Carry-Over Time` on the *accrual plan* to :guilabel:`At the start of the year`, it allows unused vacation time to rollover to the following year."
 msgstr "Ha egy vállalat felhalmozási tervet hoz létre, amelyben az alkalmazottak szabadidőt kapnak :guilabel:`At the start of the accrual period` (azaz az év elején), és a *felhalmozási terv* :guilabel:`Carry-Over Time` mezőjét :guilabel:`At the start of the year` értékre állítja, akkor a fel nem használt szabadidő átvihetővé válik a következő évre."
 
-#: ../../content/applications/hr/time_off.rst:380
+#: ../../content/applications/hr/time_off.rst:382
 msgid "Then, the company adds rules to the accrual plan, allocating five days of vacation, annually, on the first of the year (one week of vacation allocated on January 1st)."
 msgstr "Ezután a vállalat szabályokat ad a felhalmozási tervhez, amelyek évente öt nap szabadságot osztanak ki, az év első napján (egy hét szabadság kerül kiosztásra január 1-jén)."
 
-#: ../../content/applications/hr/time_off.rst:383
+#: ../../content/applications/hr/time_off.rst:385
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrual time reset to 0` on the :guilabel:`Create Milestone` pop-up for, any unused vacation time *does not* carry over, even though on the :guilabel:`Accrual Plan` form, the :guilabel:`Carry-Over Time` is set to :guilabel:`At the start of the year`."
 msgstr "Ha a :guilabel:`Create Milestone` felugró ablakban a :guilabel:`Carry over` mező értéke :guilabel:`None. Accrual time reset to 0`, akkor a fel nem használt szabadidő *nem* kerül át a következő évre, még akkor sem, ha az :guilabel:`Accrual Plan` űrlapon a :guilabel:`Carry-Over Time` értéke :guilabel:`At the start of the year`."
 
-#: ../../content/applications/hr/time_off.rst:388
+#: ../../content/applications/hr/time_off.rst:390
 msgid "The carry over set on the *rule* takes precedence over the carry over set on the *accrual plan form*."
 msgstr "A *szabályban* beállított átvitel elsőbbséget élvez a *felhalmozási terv űrlapján* beállított átvitellel szemben."
 
-#: ../../content/applications/hr/time_off.rst:391
+#: ../../content/applications/hr/time_off.rst:393
 msgid ":guilabel:`Milestone cap`: Tick this checkbox to set a limit on the total amount of time that can be accrued every calendar year. Enter the total maximum number of :guilabel:`Hours` or :guilabel:`Days` the employee can accrue during a year. The presented time increment is determined by how the :ref:`Employee Accrue <time_off/accrue>`  section is configured."
 msgstr ":guilabel:`Milestone cap`: Jelölje be ezt a jelölőnégyzetet, hogy korlátot állítson be a naptári évente felhalmozható összes szabadidőre. Adja meg az alkalmazott által egy évben felhalmozható maximális :guilabel:`Hours` vagy :guilabel:`Days` számát. A megjelenített időegységet az :ref:`Employee Accrue <time_off/accrue>` szakasz beállítása határozza meg."
 
-#: ../../content/applications/hr/time_off.rst:396
+#: ../../content/applications/hr/time_off.rst:398
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrued time reset to 0`, the :guilabel:`Milestone cap` field does not appear."
 msgstr "Ha a :guilabel:`Carry over` mező értéke :guilabel:`None. Accrued time reset to 0`, a :guilabel:`Milestone cap` mező nem jelenik meg."
 
-#: ../../content/applications/hr/time_off.rst:398
+#: ../../content/applications/hr/time_off.rst:400
 msgid ":guilabel:`Carry Over Validity`: Tick this checkbox to set a time-limit on how long the employee has to use any rolled over time off. First, set the second field to the desired time-period using the drop-down menu, either :guilabel:`Days` or :guilabel:`Months`."
 msgstr ":guilabel:`Carry Over Validity`: Jelölje be ezt a jelölőnégyzetet, hogy időkorlátot állítson be arra vonatkozóan, hogy az alkalmazottnak mennyi ideje van felhasználni az átvitt szabadidőt. Először a legördülő menüben válassza ki a kívánt időszakot a második mezőben: :guilabel:`Days` vagy :guilabel:`Months`."
 
-#: ../../content/applications/hr/time_off.rst:402
+#: ../../content/applications/hr/time_off.rst:404
 msgid "Next, enter the maximum number of :guilabel:`Days` or :guilabel:`Months` the employee has to use their rolled over time off. After that time period passes, any unused rolled over time will expire."
 msgstr "Ezután adja meg a maximális :guilabel:`Days` vagy :guilabel:`Months` számát, amely alatt az alkalmazottnak fel kell használnia az átvitt szabadidőt. Az időszak lejárta után a fel nem használt átvitt szabadidő érvényét veszti."
 
-#: ../../content/applications/hr/time_off.rst:406
+#: ../../content/applications/hr/time_off.rst:408
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrued time reset to 0`, the :guilabel:`Carry Over Validity` field does not appear."
 msgstr "Ha a :guilabel:`Carry over` mező értéke :guilabel:`None. Accrued time reset to 0`, a :guilabel:`Carry Over Validity` mező nem jelenik meg."
 
-#: ../../content/applications/hr/time_off.rst:409
+#: ../../content/applications/hr/time_off.rst:411
 msgid "Once the form is completed, click :guilabel:`Save & Close` to save the :guilabel:`Create Milestone` form, and close the modal, or click :guilabel:`Save & New` to save the form and create another milestone. Add as many milestones as desired."
 msgstr "Az űrlap kitöltése után kattintson a :guilabel:`Save & Close` gombra a :guilabel:`Create Milestone` űrlap mentéséhez és az ablak bezárásához, vagy kattintson a :guilabel:`Save & New` gombra az űrlap mentéséhez és egy újabb mérföldkő létrehozásához. Annyi mérföldkövet adjon hozzá, amennyit csak kíván."
 
-#: ../../content/applications/hr/time_off.rst:414
+#: ../../content/applications/hr/time_off.rst:416
 msgid "This milestone form is configured so the employee earns five days a year. They start to earn this time yearly, on January 1st."
 msgstr "Ez a mérföldkő-űrlap úgy van beállítva, hogy az alkalmazott évente öt napot gyűjtsön. Ezt az időt évente, január 1-jétől kezdi el felhalmozni."
 
-#: ../../content/applications/hr/time_off.rst:417
+#: ../../content/applications/hr/time_off.rst:419
 msgid "The employee can never accrue more than 120 days of time off with this accrual plan. Anytime they have 120 days banked, they will stop accruing more time off."
 msgstr "A munkavállaló soha nem halmozhat fel több mint 120 nap szabadságot ezzel a felhalmozási tervvel. Amikor 120 napot halmoz fel, a felhalmozás leáll."
 
-#: ../../content/applications/hr/time_off.rst:420
+#: ../../content/applications/hr/time_off.rst:422
 msgid "Additionally, they can roll over up to 100 days of time off to the next year, and they have three months to use that rollover time."
 msgstr "Emellett legfeljebb 100 nap szabadságot vihet át a következő évre, és három hónapja van az átvitt időkeret felhasználására."
 
-#: ../../content/applications/hr/time_off.rst:423
+#: ../../content/applications/hr/time_off.rst:425
 msgid "Note that due to the :guilabel:`Capped accrued time` of 120 days, the employee cannot carry over any time off that exceeds 120 days in total."
 msgstr "Megjegyzés: a 120 napos :guilabel:`Felhalmozott idő korlátja` miatt a munkavállaló nem vihet át olyan szabadságot, amely összesen meghaladja a 120 napot."
 
-#: ../../content/applications/hr/time_off.rst:436
+#: ../../content/applications/hr/time_off.rst:438
 msgid "Public holidays"
 msgstr "Munkaszüneti napok"
 
-#: ../../content/applications/hr/time_off.rst:438
+#: ../../content/applications/hr/time_off.rst:440
 msgid "Since holidays vary from country to country, or even city to city, there are no public holidays preconfigured in Odoo. To observe public or national holidays, and provide extra days off as holidays to employees, configure the observed public holidays in Odoo."
 msgstr "Mivel az ünnepnapok országonként, sőt városonként is eltérőek lehetnek, az Odoo-ban nincsenek előre konfigurált munkaszüneti napok. A törvényes vagy nemzeti ünnepnapok figyelembevételéhez, illetve a munkavállalóknak biztosított extra szabadnapok megadásához konfigurálja a megfigyelt munkaszüneti napokat az Odoo-ban."
 
-#: ../../content/applications/hr/time_off.rst:442
+#: ../../content/applications/hr/time_off.rst:444
 msgid "It is important to configure public holidays in Odoo, so employees are aware of the days they have off, and do not request time off on days that are already set as a public holiday (non-working days)."
 msgstr "Fontos, hogy a munkaszüneti napokat az Odoo-ban konfigurálja, hogy a munkavállalók tisztában legyenek a szabad napjaikkal, és ne kérjenek szabadságot olyan napokra, amelyek már munkaszüneti napként (nem munkanapként) vannak beállítva."
 
-#: ../../content/applications/hr/time_off.rst:446
+#: ../../content/applications/hr/time_off.rst:448
 msgid "Additionally, all public holidays configured in the **Time Off** app are also reflected in any app that uses working schedules, such as **Calendar**, **Planning**, **Manufacturing**, and more."
 msgstr "Emellett a **Szabadság** alkalmazásban konfigurált összes munkaszüneti nap tükröződik minden olyan alkalmazásban is, amely munkaidő-beosztást használ, például a **Naptár**, a **Tervezés**, a **Gyártás** és más alkalmazásokban."
 
-#: ../../content/applications/hr/time_off.rst:449
+#: ../../content/applications/hr/time_off.rst:451
 msgid "Due to Odoo's integration with other apps that use working schedules, it is considered best practice to ensure *all* public holidays are configured."
 msgstr "Mivel az Odoo integrálódik más, munkaidő-beosztást használó alkalmazásokkal, bevált gyakorlatnak számít, hogy *minden* munkaszüneti nap konfigurálva legyen."
 
-#: ../../content/applications/hr/time_off.rst:453
+#: ../../content/applications/hr/time_off.rst:455
 msgid "For an employee on a **Planning** rotation pattern, the shifts of the pattern replace the working schedule while they are on it: a day of time off covers the shifts that start on that day, the rest days of the pattern are greyed in the calendar, and the pattern decides whether a public holiday is a working day. See :doc:`/applications/services/planning/time_off`."
 msgstr "A **Tervezés** alkalmazás rotációs mintáján lévő munkavállalónál a minta műszakjai helyettesítik a munkarendet, amíg a mintán van: a szabadságnap lefedi az adott napon kezdődő műszakokat, a minta pihenőnapjai szürkén jelennek meg a naptárban, és a minta dönti el, hogy egy ünnepnap munkanap-e. Lásd: :doc:`/applications/services/planning/time_off`."
 
-#: ../../content/applications/hr/time_off.rst:459
+#: ../../content/applications/hr/time_off.rst:461
 msgid "Create public holidays"
 msgstr "Munkaszüneti napok létrehozása"
 
-#: ../../content/applications/hr/time_off.rst:461
+#: ../../content/applications/hr/time_off.rst:463
 msgid "To create a public holiday, navigate to :menuselection:`Time Off app --> Configuration --> Public Holidays`. All currently configured public holidays appear in a default list view."
 msgstr "Munkaszüneti nap létrehozásához navigáljon a :menuselection:`Szabadság alkalmazás --> Konfiguráció --> Munkaszüneti napok` menüponthoz. Az összes jelenleg konfigurált munkaszüneti nap egy alapértelmezett listanézetben jelenik meg."
 
-#: ../../content/applications/hr/time_off.rst:464
+#: ../../content/applications/hr/time_off.rst:466
 msgid "Click the :guilabel:`New` button, and a new line appears at the bottom of the list."
 msgstr "Kattintson az :guilabel:`Új` gombra, és egy új sor jelenik meg a lista alján."
 
-#: ../../content/applications/hr/time_off.rst:466
-#: ../../content/applications/hr/time_off.rst:529
+#: ../../content/applications/hr/time_off.rst:468
+#: ../../content/applications/hr/time_off.rst:531
 msgid "Enter the following information on that new line:"
 msgstr "Adja meg a következő adatokat az új sorban:"
 
-#: ../../content/applications/hr/time_off.rst:468
+#: ../../content/applications/hr/time_off.rst:470
 msgid ":guilabel:`Name`: Enter the name of the holiday."
 msgstr ":guilabel:`Név`: Adja meg az ünnepnap nevét."
 
-#: ../../content/applications/hr/time_off.rst:469
+#: ../../content/applications/hr/time_off.rst:471
 msgid ":guilabel:`Company`: If in a multi-company database, the current company populates this field by default. It is **not** possible to edit this field."
 msgstr ":guilabel:`Vállalat`: Többvállalatos adatbázis esetén ez a mező alapértelmezés szerint az aktuális vállalattal van kitöltve. Ez a mező **nem** szerkeszthető."
 
-#: ../../content/applications/hr/time_off.rst:473
+#: ../../content/applications/hr/time_off.rst:475
 msgid "The :guilabel:`Company` field is hidden, by default. To view this field, click the :icon:`oi-settings-adjust` :guilabel:`(settings adjusts)` icon in the top-right corner of the list, to the far-right of the column titles, and activate the :guilabel:`Company` selection from the drop-down menu that appears."
 msgstr "A :guilabel:`Vállalat` mező alapértelmezés szerint rejtett. A mező megtekintéséhez kattintson a lista jobb felső sarkában, az oszlopcímektől jobbra található :icon:`oi-settings-adjust` :guilabel:`(beállítások módosítása)` ikonra, és aktiválja a :guilabel:`Vállalat` lehetőséget a megjelenő legördülő menüből."
 
-#: ../../content/applications/hr/time_off.rst:478
+#: ../../content/applications/hr/time_off.rst:480
 msgid ":guilabel:`Start Date`: Using the date and time picker, select the date and time the holiday starts, then click :icon:`fa-check` :guilabel:`Apply`. By default, this field is configured for the current date. The start time is set according to the start time for the company (according to the :doc:`working schedules <employees/working_schedules>`). If the user's computer is set to a different time zone, the start time is adjusted accordingly, compared to the company's time zone."
 msgstr ":guilabel:`Kezdő dátum`: a dátum- és időválasztóval válassza ki az ünnepnap kezdetének dátumát és időpontját, majd kattintson az :icon:`fa-check` :guilabel:`Alkalmaz` gombra. Alapértelmezés szerint ez a mező az aktuális dátumra van beállítva. A kezdési időpontot a rendszer a vállalat kezdési időpontja szerint állítja be (a :doc:`munkarendek <employees/working_schedules>` alapján). Ha a felhasználó számítógépe más időzónára van állítva, a kezdési időpont ehhez igazodik a vállalat időzónájához képest."
 
-#: ../../content/applications/hr/time_off.rst:483
+#: ../../content/applications/hr/time_off.rst:485
 msgid ":guilabel:`End Date`: Using the date and time picker, select the date and time the holiday ends, then click :icon:`fa-check` :guilabel:`Apply`. By default, this field is configured for the current date, and the time is set to the end time for the company (according to the :doc:`working schedules <employees/working_schedules>`). If the user's computer is set to a different time zone, the start time is adjusted accordingly, compared to the company's time zone."
 msgstr ":guilabel:`Záró dátum`: a dátum- és időválasztóval válassza ki az ünnepnap végének dátumát és időpontját, majd kattintson az :icon:`fa-check` :guilabel:`Alkalmaz` gombra. Alapértelmezés szerint ez a mező az aktuális dátumra van beállítva, az időpont pedig a vállalat befejezési időpontja (a :doc:`munkarendek <employees/working_schedules>` alapján). Ha a felhasználó számítógépe más időzónára van állítva, a kezdési időpont ehhez igazodik a vállalat időzónájához képest."
 
-#: ../../content/applications/hr/time_off.rst:490
+#: ../../content/applications/hr/time_off.rst:492
 msgid "A company located in San Francisco operates from 9:00 AM - 6:00 PM, with an eight hour work day and one hour lunch break."
 msgstr "Egy San Franciscóban működő vállalat 9:00-tól 18:00-ig dolgozik, napi nyolc óra munkaidővel és egy óra ebédszünettel."
 
-#: ../../content/applications/hr/time_off.rst:493
+#: ../../content/applications/hr/time_off.rst:495
 msgid "For a user in New York, with a computer time zone set to Eastern Standard Time, a created public holiday displays a start time of 12:00 PM - 9:00 PM, accounting for the three hour time zone difference."
 msgstr "Egy New York-i felhasználó számára, akinek a számítógépe Eastern Standard Time időzónára van beállítva, a létrehozott munkaszüneti nap kezdési időpontja 12:00 PM - 9:00 PM-ként jelenik meg, figyelembe véve a háromórás időzóna-különbséget."
 
-#: ../../content/applications/hr/time_off.rst:497
+#: ../../content/applications/hr/time_off.rst:499
 msgid "Similarly, a user located in Los Angeles, with a computer time zone set to Pacific Standard Time, sees a public holiday time as 9:00 AM - 6:00 PM."
 msgstr "Hasonlóképpen, egy Los Angelesben tartózkodó felhasználó, akinek számítógépén a Pacific Standard Time időzóna van beállítva, a munkaszüneti nap időpontját reggel 9:00 - este 6:00 óraként látja."
 
-#: ../../content/applications/hr/time_off.rst:500
+#: ../../content/applications/hr/time_off.rst:502
 msgid ":guilabel:`Working Hours`: If the holiday should only apply to employees who have a specific set of working hours, select the working hours from the drop-down menu. If left blank, the holiday applies to all employees."
 msgstr ":guilabel:`Munkaidő`: Ha a munkaszüneti nap csak azokra a munkavállalókra vonatkozzon, akikre egy meghatározott munkaidő vonatkozik, válassza ki a munkaidőt a legördülő menüből. Ha üresen hagyja, a munkaszüneti nap az összes munkavállalóra vonatkozik."
 
-#: ../../content/applications/hr/time_off.rst:512
+#: ../../content/applications/hr/time_off.rst:514
 msgid "Mandatory days"
 msgstr "Kötelező munkanapok"
 
-#: ../../content/applications/hr/time_off.rst:514
+#: ../../content/applications/hr/time_off.rst:516
 msgid "Some companies have special days where specific departments, or the entire staff, is required to be present, and time off is not allowed on those specific days."
 msgstr "Egyes vállalatoknál vannak olyan különleges napok, amikor meghatározott részlegeknek vagy a teljes személyzetnek jelen kell lennie, és ezeken a napokon nem engedélyezett a szabadság kivétele."
 
-#: ../../content/applications/hr/time_off.rst:517
+#: ../../content/applications/hr/time_off.rst:519
 msgid "These types of days are called *mandatory days* in Odoo. These can be configured to be company-wide, or department specific. When configured, employees in the specified department or company are unable to submit time off requests for these mandatory days."
 msgstr "Az ilyen típusú napokat Odoo-ban *kötelező munkanapoknak* nevezik. Ezek konfigurálhatók vállalati szinten vagy részleg-specifikusan. Konfiguráció után az adott részleg vagy vállalat munkavállalói nem tudnak szabadságigényt beküldeni ezekre a kötelező munkanapokra."
 
-#: ../../content/applications/hr/time_off.rst:522
+#: ../../content/applications/hr/time_off.rst:524
 msgid "Create mandatory days"
 msgstr "Kötelező munkanapok létrehozása"
 
-#: ../../content/applications/hr/time_off.rst:524
+#: ../../content/applications/hr/time_off.rst:526
 msgid "No mandatory days are configured in Odoo by default. To create a mandatory day, navigate to :menuselection:`Time Off app --> Configuration --> Mandatory Days`."
 msgstr "Az Odoo alapértelmezés szerint nem tartalmaz kötelező munkanapokat. Kötelező munkanap létrehozásához navigáljon a :menuselection:`Szabadság alkalmazás --> Konfiguráció --> Kötelező munkanapok` menüponthoz."
 
-#: ../../content/applications/hr/time_off.rst:527
+#: ../../content/applications/hr/time_off.rst:529
 msgid "Click the :guilabel:`New` button in the top-left corner, and a blank line appears in the list."
 msgstr "Kattintson a bal felső sarokban lévő :guilabel:`Új` gombra, és egy üres sor jelenik meg a listában."
 
-#: ../../content/applications/hr/time_off.rst:531
+#: ../../content/applications/hr/time_off.rst:533
 msgid ":guilabel:`Name`: Enter the name of the mandatory day."
 msgstr ":guilabel:`Név`: Adja meg a kötelező munkanap nevét."
 
-#: ../../content/applications/hr/time_off.rst:532
+#: ../../content/applications/hr/time_off.rst:534
 msgid ":guilabel:`Company`: If in a multi-company database, this field is visible, and the current company populates this field, by default. Using the drop-down menu, select the company the mandatory day is for."
 msgstr ":guilabel:`Vállalat`: Többvállalatos adatbázis esetén ez a mező látható, és alapértelmezés szerint az aktuális vállalat töltődik be ide. A legördülő menü segítségével válassza ki azt a vállalatot, amelyre a kötelező munkanap vonatkozik."
 
-#: ../../content/applications/hr/time_off.rst:535
+#: ../../content/applications/hr/time_off.rst:537
 msgid ":guilabel:`Departments`: This column is hidden by default. First, click the :icon:`oi-settings-adjust` :guilabel:`(additional options)` icon in the top-right corner, next to :guilabel:`Color`, and then tick the checkbox next to :guilabel:`Departments` to reveal that column."
 msgstr ":guilabel:`Részlegek`: Ez az oszlop alapértelmezés szerint rejtett. Először kattintson a jobb felső sarokban lévő :icon:`oi-settings-adjust` :guilabel:`(további beállítások)` ikonra, a :guilabel:`Szín` mellett, majd jelölje be a :guilabel:`Részlegek` melletti jelölőnégyzetet az oszlop megjelenítéséhez."
 
-#: ../../content/applications/hr/time_off.rst:540
+#: ../../content/applications/hr/time_off.rst:542
 msgid "Next, select the desired departments from the drop-down menu. Multiple departments can be selected, and there is no limit to the amount of departments that can be added."
 msgstr "Ezután válassza ki a kívánt részlegeket a legördülő menüből. Több részleg is kiválasztható, és nincs korlát a hozzáadható részlegek számára."
 
-#: ../../content/applications/hr/time_off.rst:543
+#: ../../content/applications/hr/time_off.rst:545
 msgid "If this field is left blank, the mandatory day applies to the entire company."
 msgstr "Ha ez a mező üresen marad, a kötelező munkanap az egész vállalatra vonatkozik."
 
-#: ../../content/applications/hr/time_off.rst:544
+#: ../../content/applications/hr/time_off.rst:546
 msgid ":guilabel:`Start Date`: Using the calendar picker, select the date the mandatory day starts."
 msgstr ":guilabel:`Kezdő dátum`: A naptárválasztó segítségével adja meg a kötelező munkanap kezdetének dátumát."
 
-#: ../../content/applications/hr/time_off.rst:545
+#: ../../content/applications/hr/time_off.rst:547
 msgid ":guilabel:`End Date`: Using the calendar picker, select the date the mandatory day ends. If creating a single mandatory day, the end date should be the same as the start date."
 msgstr ":guilabel:`Befejező dátum`: A naptárválasztó segítségével adja meg a kötelező munkanap végének dátumát. Egynapos kötelező munkanap esetén a befejező dátumnak meg kell egyeznie a kezdő dátummal."
 
-#: ../../content/applications/hr/time_off.rst:547
+#: ../../content/applications/hr/time_off.rst:549
 msgid ":guilabel:`Color`: If desired, select a color from the available presented options. If no color is desired, select the `No color` option, represented by a white box with. The selected color appears on the main **Time Off** app dashboard, in both the calendar and in the legend."
 msgstr ":guilabel:`Szín`: Ha kívánja, válasszon egy színt a rendelkezésre álló lehetőségek közül. Ha nem szeretne színt, válassza a `Nincs szín` lehetőséget, amelyet egy fehér négyzet jelöl. A kiválasztott szín megjelenik a **Szabadság** alkalmazás fő irányítópultján, mind a naptárban, mind a jelmagyarázatban."
 
-#: ../../content/applications/hr/time_off.rst:561
+#: ../../content/applications/hr/time_off.rst:563
 msgid "To view a color-coded schedule of the user's time off, and/or of the team managed by them, navigate to :menuselection:`Time Off app --> Overview`. This presents a calendar with the default filter of `My Team`, in a quarterly (three month) view."
 msgstr "A felhasználó szabadságának, és/vagy az általa kezelt csapat szabadságának színkódos ütemtervének megtekintéséhez navigáljon a :menuselection:`Szabadság alkalmazás --> Áttekintés` menüponthoz. Ez egy naptárt jelenít meg az alapértelmezett `Csapatom` szűrővel, negyedéves (háromhónapos) nézetben."
 
-#: ../../content/applications/hr/time_off.rst:565
+#: ../../content/applications/hr/time_off.rst:567
 msgid "To change the time period displayed, click on the :icon:`fa-calendar` :guilabel:`(time period)` button to reveal a drop-down menu. Then, select either :guilabel:`Today`, :guilabel:`This week`, :guilabel:`This month`, :guilabel:`This year`, or a custom time period, to present the calendar in that corresponding view."
 msgstr "Az időszak megváltoztatásához kattintson a :icon:`fa-calendar` :guilabel:`(időszak)` gombra a legördülő menü megjelenítéséhez. Ezután válassza a :guilabel:`Ma`, :guilabel:`Ez a hét`, :guilabel:`Ez a hónap`, :guilabel:`Ez az év` lehetőséget, vagy adjon meg egyéni időszakot, hogy a naptár a megfelelő nézetben jelenjen meg."
 
-#: ../../content/applications/hr/time_off.rst:570
+#: ../../content/applications/hr/time_off.rst:572
 msgid "To navigate forward or backward in time, in the selected increment (:guilabel:`Month`, :guilabel:`Week`, etc.), click the :icon:`oi-arrow-left` :guilabel:`(left arrow)` or :icon:`oi-arrow-right` :guilabel:`(right arrow)` buttons to move either forward or backward in that specified amount of time. For example, if :guilabel:`Month` is selected, the arrows adjust the view by one month."
 msgstr "Az idő előre vagy visszafelé való léptetéséhez a kiválasztott egységben (:guilabel:`Hónap`, :guilabel:`Hét` stb.) kattintson a :icon:`oi-arrow-left` :guilabel:`(balra nyíl)` vagy :icon:`oi-arrow-right` :guilabel:`(jobbra nyíl)` gombra a megadott időegységnyi előre- vagy visszalépéshez. Például ha :guilabel:`Hónap` van kiválasztva, a nyilak egy hónappal módosítják a nézetet."
 
-#: ../../content/applications/hr/time_off.rst:576
+#: ../../content/applications/hr/time_off.rst:578
 msgid "To return to a view containing the current day, click the :icon:`fa-crosshairs` :guilabel:`(Focus Today)` button at any time."
 msgstr "Az aktuális napot tartalmazó nézetre való visszatéréshez kattintson bármikor a :icon:`fa-crosshairs` :guilabel:`(Ugrás a mai napra)` gombra."
 
-#: ../../content/applications/hr/time_off.rst:579
+#: ../../content/applications/hr/time_off.rst:581
 msgid "Team members are listed alphabetically on individual lines, and their requested time off, regardless of the status (*validated* or *to approve*), is visible on the calendar."
 msgstr "A csapattagok ábécé sorrendben jelennek meg külön sorokban, és a kért szabadságaik — státusztól függetlenül (*jóváhagyva* vagy *jóváhagyásra vár*) — láthatók a naptárban."
 
-#: ../../content/applications/hr/time_off.rst:582
+#: ../../content/applications/hr/time_off.rst:584
 msgid "Each employee is color-coded. The employee's color is selected at random, and does *not* correspond to the type of time off they requested."
 msgstr "Minden dolgozóhoz egy szín tartozik. A dolgozó színe véletlenszerűen kerül kiválasztásra, és *nem* függ a kért szabadság típusától."
 
-#: ../../content/applications/hr/time_off.rst:585
+#: ../../content/applications/hr/time_off.rst:587
 msgid "The status of the time off is represented by the color detail of the request, either appearing solid (*validated*) or striped (*to approve*)."
 msgstr "A szabadság állapotát a kérelem színének megjelenése jelzi: teli szín (*jóváhagyva*) vagy csíkos (*jóváhagyásra vár*)."
 
-#: ../../content/applications/hr/time_off.rst:588
+#: ../../content/applications/hr/time_off.rst:590
 msgid "The number of days or hours requested is written on the request (if there is enough space)."
 msgstr "A kért napok vagy órák száma a kérelmen is fel van tüntetve (ha elegendő hely áll rendelkezésre)."
 
-#: ../../content/applications/hr/time_off.rst:590
+#: ../../content/applications/hr/time_off.rst:592
 msgid "At the bottom of the calendar, in the :guilabel:`Total` line, a bar graph shows how many people are projected to be out on any given day. The number on each individual bar represents the number of employees out for those highlighted days."
 msgstr "A naptár alján, a :guilabel:`Összesen` sorban egy oszlopdiagram mutatja, hogy az egyes napokon várhatóan hány fő lesz távol. Az egyes oszlopokon lévő szám a kiemelt napokon hiányzó dolgozók számát jelzi."
 
-#: ../../content/applications/hr/time_off.rst:594
+#: ../../content/applications/hr/time_off.rst:596
 msgid "Click on a time off entry to view the details for the specific time off entry. The total number of hours or days are listed, along with the start and end time of the time off. To view the details of the time off request in a modal, click the :guilabel:`View` button."
 msgstr "Egy szabadsági bejegyzésre kattintva megtekinthetők az adott szabadság részletei. Megjelenik a kért órák vagy napok teljes száma, valamint a szabadság kezdő és záró időpontja. A szabadsági kérelem részleteinek modális ablakban való megtekintéséhez kattintson a :guilabel:`Megtekintés` gombra."
 
-#: ../../content/applications/hr/time_off.rst:606
+#: ../../content/applications/hr/time_off.rst:608
 msgid ":doc:`time_off/allocations`"
 msgstr ":doc:`time_off/allocations`"
 
-#: ../../content/applications/hr/time_off.rst:607
+#: ../../content/applications/hr/time_off.rst:609
 msgid ":doc:`time_off/request_time_off`"
 msgstr ":doc:`time_off/request_time_off`"
 
-#: ../../content/applications/hr/time_off.rst:608
+#: ../../content/applications/hr/time_off.rst:610
 msgid ":doc:`time_off/my_time`"
 msgstr ":doc:`time_off/my_time`"
 
-#: ../../content/applications/hr/time_off.rst:609
+#: ../../content/applications/hr/time_off.rst:611
 msgid ":doc:`time_off/management`"
 msgstr ":doc:`time_off/management`"
 
-#: ../../content/applications/hr/time_off.rst:610
+#: ../../content/applications/hr/time_off.rst:612
 msgid ":doc:`time_off/reporting`"
 msgstr ":doc:`time_off/reporting`"
 
-#: ../../content/applications/hr/time_off.rst:611
+#: ../../content/applications/hr/time_off.rst:613
 msgid ":doc:`/applications/services/planning/time_off`"
 msgstr ":doc:`/applications/services/planning/time_off`"
 
@@ -12279,6 +12283,12 @@ msgstr ":guilabel:`Supporting Document`: Ez a mező **csak** akkor jelenik meg, 
 #: ../../content/applications/hr/time_off/request_time_off.rst:78
 msgid "Navigate to the desired files that should be attached, select them, then click The :guilabel:`Open` button. The files then appear on the time off request form. Multiple documents can be attached, if necessary."
 msgstr "Navigáljon a csatolni kívánt fájlokhoz, jelölje ki azokat, majd kattintson az :guilabel:`Open` gombra. A fájlok ezután megjelennek a szabadságigény-űrlapon. Szükség esetén több dokumentum is csatolható."
+
+#~ msgid ":guilabel:`Badge ID`: click :guilabel:`Generate` at the end of the :guilabel:`Badge ID` line to create a badge number. Once generated, the badge number populates the :guilabel:`Badge ID` field, and :guilabel:`Generate` changes to :guilabel:`Print Badge`. Click :guilabel:`Print Badge` to create a PDF file of the employee's badge. The badge can be printed and used to log into a :abbr:`POS (point of sale)` system or :ref:`check-in <attendances/kiosk-mode-entry>` on an **Attendances** app kiosk."
+#~ msgstr ":guilabel:`Névkártya azonosító`: kattintson a :guilabel:`Generálás` gombra a :guilabel:`Névkártya azonosító` sor végén a jelvényszám létrehozásához. A generálás után a jelvényszám kitölti a :guilabel:`Névkártya azonosító` mezőt, és a :guilabel:`Generálás` :guilabel:`Névkártya  nyomtatás` lehetőségre változik. A :guilabel:`Névkártya  nyomtatás` gombra kattintva PDF-fájlt hozhat létre az alkalmazott jelvényéről. A jelvény kinyomtatható és felhasználható :abbr:`POS (point of sale)` rendszerbe való belépéshez, vagy az **Attendances** alkalmazás kioszkján való :ref:`bejelentkezéshez <attendances/kiosk-mode-entry>`."
+
+#~ msgid "Enable the :guilabel:`Allow Negative Cap` option if employees are able to request more time off than they currently have, allowing a negative balance. If enabled, an :guilabel:`Maximum Excess Amount` field appears. In this field, enter the maximum amount of negative time allowed, in days."
+#~ msgstr "Engedélyezze az :guilabel:`Allow Negative Cap` beállítást, ha az alkalmazottak több szabadságot is igényelhetnek, mint amennyivel jelenleg rendelkeznek, lehetővé téve a negatív egyenleget. Ha engedélyezve van, megjelenik egy :guilabel:`Maximum Excess Amount` mező. Ebben a mezőben adja meg az engedélyezett maximális negatív szabadság mennyiségét napokban."
 
 #~ msgid ":guilabel:`Flexible Hours`: tick this checkbox when employees may work their hours freely rather than at fixed times. The :guilabel:`Working Hours` tab then disappears, the :guilabel:`Company Full Time` field is relabeled :guilabel:`Hours per Week`, and :guilabel:`Average Hour per Day` becomes editable."
 #~ msgstr ":guilabel:`Rugalmas munkaidő`: jelölje be ezt a jelölőnégyzetet, ha a munkavállalók szabadon oszthatják be az óráikat kötött időpontok helyett. Ekkor a :guilabel:`Munkaidő` fül eltűnik, a :guilabel:`Vállalati teljes munkaidő` mező neve :guilabel:`Heti óraszám` lesz, az :guilabel:`Átlagos napi óraszám` pedig szerkeszthetővé válik."

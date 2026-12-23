@@ -1,0 +1,151 @@
+# Fiscal localizations > Hungary: fixed assets, VAT returns, audit exports, financial statements and year-end closing.
+# Pages about Hungary: its company in every language.
+base: hungary_reports
+country: hu
+app: account.menu_finance
+modules: [contacts, sale_management, purchase, eyssen_accountant, account_dynamic_reports, om_account_asset, eyssen_l10n_hu, eyssen_l10n_hu_accountant,
+          eyssen_l10n_hu_asset, eyssen_l10n_hu_abev_26, l10n_hu_evat, l10n_hu_financial_statements, l10n_hu_infoteka, l10n_hu_mkvk, l10n_hu_oss, l10n_hu_year_closing]
+
+steps:
+  - write: {key: library, values: {zip: "9021", street: Minta tér 3.}}
+  - write: {key: school, values: {zip: "7621", street: Példa utca 8.}}
+  - write: {key: company, values: {vat_hu: 12345676-2-06, vat: HU12345676, company_registry: 06-09-000000}}
+  - write: {key: bank, values: {bank_acc_number: "11111111-22222222-33333333"}}
+  - find: {key: own_bank, field: [bank, bank_account_id]}
+  - write: {key: own_bank, values: {allow_out_payment: true}}
+  - write: {key: office_customer, values: {vat_hu: 11223346-2-09}}
+  - write: {key: library, values: {vat_hu: 15223348-2-08}}
+  - write: {key: school, values: {vat_hu: 15337788-2-02}}
+  - write: {key: timber, values: {vat_hu: 13445566-2-08}}
+  - find: {key: a143, model: account.account, domain: [[code, "=like", "143%"]]}
+  - find: {key: a149, model: account.account, domain: [[code, "=like", "149%"]]}
+  - find: {key: a161, model: account.account, domain: [[code, "=like", "161%"]]}
+  - find: {key: a571, model: account.account, domain: [[code, "=like", "571%"]]}
+  - find: {key: a861, model: account.account, domain: [[code, "=like", "861%"]]}
+  - find: {key: a961, model: account.account, domain: [[code, "=like", "961%"]]}
+  - find: {key: a911, model: account.account, domain: [[code, "=like", "911%"]]}
+  - find: {key: a913, model: account.account, domain: [[code, "=like", "9%"], [account_type, "=", income], [id, "!=", "@a911"]], order: code}
+  - find: {key: a511, model: account.account, domain: [[code, "=like", "511%"]]}
+  - find: {key: a521, model: account.account, domain: [[code, "=like", "52%"]]}
+  - find: {key: a541, model: account.account, domain: [[code, "=like", "54%"]]}
+
+  # --- Last year's and this year's turnover --------------------------------------------------------
+  - move: {key: y1, partner: office_customer, at: -200, raw: true, lines: [[desk, 20, 149900]]}
+  - write: {key: y1, at: -200, values: {delivery_date: {day: -200}}, then: [action_post]}
+  - move: {key: y2, partner: school, at: -110, raw: true, lines: [[chair, 60, 44900]]}
+  - write: {key: y2, at: -110, values: {delivery_date: {day: -110}}, then: [action_post]}
+  - move: {key: yb1, type: in_invoice, partner: timber, at: -190, raw: true, lines: [[{en: "Oak boards", hu: "Tölgy fűrészáru", es: "Tablones de roble", ro: "Scânduri de stejar"}, 1, 1450000]], values: {ref: F-2025/118}}
+  - find: {key: yb1l, model: account.move.line, domain: [[move_id, "=", "@yb1"], [display_type, "=", product]]}
+  - write: {key: yb1l, values: {account_id: "@a511"}}
+  - write: {key: yb1, at: -190, values: {delivery_date: {day: -190}}, then: [action_post]}
+  - record:
+      key: wages
+      model: account.move
+      values:
+        date: "2025-12-15"
+        ref: {en: "Wages 2025", hu: "Bérek 2025", es: "Salarios 2025", ro: "Salarii 2025"}
+        line_ids:
+          - {account_id: "@a541", debit: 1200000, name: {en: Wages, hu: Bérek, es: Salarios, ro: Salarii}}
+          - {account_id: "@a521", debit: 240000, name: {en: Services, hu: Szolgáltatások, es: Servicios, ro: Servicii}}
+          - {account_id: {search: [account.account, [[code, "=like", "384%"]]]}, credit: 1440000, name: {en: Bank, hu: Bank, es: Banco, ro: Bancă}}
+      then: [action_post]
+  - move: {key: f1, partner: office_customer, at: -34, raw: true, lines: [[desk, 4, 149900], [lamp, 10, 18900]]}
+  - write: {key: f1, at: -34, values: {delivery_date: {day: -34}}, then: [action_post]}
+  - move: {key: f2, partner: library, at: -26, raw: true, lines: [[shelf, 6, 80600]]}
+  - write: {key: f2, at: -26, values: {delivery_date: {day: -26}}, then: [action_post]}
+  - move: {key: f3, partner: school, at: -18, raw: true, lines: [[chair, 24, 44900]]}
+  - write: {key: f3, at: -18, values: {delivery_date: {day: -18}}, then: [action_post]}
+  - move: {key: f4, partner: office_customer, at: -15, raw: true, lines: [[{en: Consulting, hu: Tanácsadás, es: Consultoría, ro: Consultanță}, 1, 100000]]}
+  - find: {key: f4l, model: account.move.line, domain: [[move_id, "=", "@f4"], [display_type, "=", product]]}
+  - write: {key: f4l, values: {account_id: "@a911", tax_ids: ["@sale_tax"]}}
+  - write: {key: f4, at: -15, values: {delivery_date: {day: -15}}, then: [action_post]}
+  - move: {key: b1, type: in_invoice, partner: timber, at: -30, raw: true, lines: [[{en: "Oak boards", hu: "Tölgy fűrészáru", es: "Tablones de roble", ro: "Scânduri de stejar"}, 1, 420000]], values: {ref: F-2026/021}}
+  - write: {key: b1, at: -30, values: {delivery_date: {day: -30}}, then: [action_post]}
+
+  # --- Accounting tools ----------------------------------------------------------------------------
+  - shot: {id: finance-fl-hungary-change-posted-account, open: account.action_account_moves_all, view: list, domain: [[id, "=", "@f4l"]], do: [{maybe: "first: .o_group_header .o_group_name"}, {click: "first: button[name=action_change_account]"}, {wait: ".modal %new_account_id"}, {fill: [".modal %new_account_id input", "@a913.code"]}, {click: "first: .o-autocomplete--dropdown-item"}], mark: ".modal %new_account_id", crop: modal}
+
+  # --- Fixed assets --------------------------------------------------------------------------------
+  - record:
+      key: cat
+      model: account.asset.category
+      values:
+        name: {en: "Office equipment", hu: "Irodai berendezések", es: "Equipos de oficina", ro: "Echipamente de birou"}
+        journal_id: "@general"
+        account_asset_id: "@a143"
+        account_depreciation_id: "@a149"
+        account_depreciation_expense_id: "@a571"
+        account_asset_acquisition_id: "@a161"
+        account_disposal_expense_id: "@a861"
+        account_disposal_income_id: "@a961"
+        method: linear
+        method_number: 5
+        method_period: 12
+        progress_factor_szt: 0.2
+        progress_factor_tao: 0.2
+  - shot: {id: finance-fl-hungary-asset-category, height: 1250, record: cat, open: om_account_asset.action_account_asset_asset_list_normal_purchase, mark: ["%progress_factor_szt, %progress_factor_tao", "%account_asset_acquisition_id, %account_disposal_expense_id, %account_disposal_income_id"]}
+  - record:
+      key: cnc
+      model: account.asset.asset
+      values:
+        name: {en: "CNC machine", hu: "CNC gép", es: "Máquina CNC", ro: "Mașină CNC"}
+        category_id: "@cat"
+        value: 10000000
+        date: "2026-01-01"
+        activation_date: "2026-01-01"
+        method: perf_prop
+        method_number: 5
+        method_period: 12
+        performance_lifetime: 20000
+        performance_uom_id: "@xml:uom.product_uom_hour"
+      then: [compute_depreciation_board]
+  - find: {key: cnc_l, model: account.asset.depreciation.line, domain: [[asset_id, "=", "@cnc"]], order: "sequence, id"}
+  - write: {key: cnc_l, values: {performance_qty: 3000}}
+  - shot: {id: finance-fl-hungary-asset-performance, record: cnc, open: &assets om_account_asset.action_account_asset_asset_form, mark: "th[data-name=performance_qty], td[name=performance_qty]"}
+  - record:
+      key: laptop
+      model: account.asset.asset
+      values: {name: Laptop - LT-0012, category_id: "@cat", value: 420000, date: "2025-01-01", activation_date: "2025-01-01", method: linear, method_number: 3, method_period: 12, method_progress_factor: 0.33, first_depreciation_manual_date: "2025-12-31"}
+      then: [compute_depreciation_board, validate]
+  - shot: {id: finance-fl-hungary-asset-dispose, record: laptop, open: *assets, do: [{click: "first: .o_statusbar_buttons button.btn-primary"}, {wait: ".modal %disposal_type"}, {select: [".modal %disposal_type select", '"sale"']}, {fill: [".modal %reason textarea, .modal %reason input", {en: "Sold to employee", hu: "Dolgozónak eladva", es: "Vendido a un empleado", ro: "Vândut unui angajat"}]}], mark: ".modal %disposal_type, .modal .alert-info", crop: modal}
+
+  # --- VAT return ----------------------------------------------------------------------------------
+  - record: {key: abev, model: abev.2665, values: {idoszak_kezdete: "2026-02-01", idoszak_vege: "2026-02-28", user_phone: "+36 62 000 000"}, then: [action_refresh]}
+  - shot: {id: finance-fl-hungary-abev-2665-form, record: abev, open: eyssen_l10n_hu_abev_26.abev_2665_action, tab: 01-01, mark: "button[name=action_refresh], button[name=action_export_xml]"}
+  - write: {key: company, sudo: true, values: {evat_enable: true, evat_software_id: EYSSENODOO18EVAT01}}
+  - record: {key: evat, model: evat.declaration, values: {period_start: "2026-02-01", period_end: "2026-02-28", frequency: monthly, declaration_method: base}, then: [action_generate]}
+  - shot: {id: finance-fl-hungary-evat-declaration, record: evat, open: l10n_hu_evat.evat_declaration_action, mark: ["button[name=action_upload]", .o_statusbar_status]}
+
+  # --- Exports -------------------------------------------------------------------------------------
+  - record: {key: mkvk, model: mkvk.export, values: {date_from: "2026-01-01", date_to: "2026-02-28"}, then: [action_generate]}
+  - shot: {id: finance-fl-hungary-mkvk-export, record: mkvk, open: l10n_hu_mkvk.mkvk_export_action, mark: "button[name=action_download_xml], button[name=action_download_zip]"}
+  - shot: {id: finance-fl-hungary-infoteka-export, path: /odoo/action-l10n_hu_infoteka.action_infoteka_export_wizard, ready: ".modal .o_form_view", do: [{fill: [".modal %date_from input", {date_text: "2026-02-01"}]}, {key: Tab}, {fill: [".modal %date_to input", {date_text: "2026-02-28"}]}, {key: Tab}, {click: ".modal button[name=action_export]"}, {wait: ".modal button[name=action_download]"}], mark: ".modal %warning_text", crop: modal}
+  - move: {key: rf, partner: library, type: out_refund, at: -3, raw: true, lines: [[shelf, 1, 80600]], values: {ref: "?", reversed_entry_id: "@f2"}}
+  - write: {key: rf, at: -3, values: {delivery_date: {day: -3}}, then: [action_post]}
+  - move: {key: dr, partner: school, at: -2, raw: true, lines: [[lamp, 2, 18900]]}
+  - write: {key: dr, at: -2, values: {delivery_date: {day: -2}, name: KI/2026/00099}}
+  - shot: {id: finance-fl-hungary-nav-audit-export-warnings, path: /odoo/action-eyssen_l10n_hu.action_nav_export_wizard, ready: ".modal .o_form_view", do: [{fill: [".modal %date_from input", {date_text: "2026-01-01"}]}, {key: Tab}, {fill: [".modal %date_to input", {date_text: "2026-03-10"}]}, {key: Tab}, {click: ".modal button[name=action_export]"}, {wait: ".modal button[name=action_download]"}], mark: [".modal %warning_text", ".modal button[name=action_download]"], crop: modal}
+
+  # --- Sales in the EU -----------------------------------------------------------------------------
+  - write: {key: company, sudo: true, values: {oss_registered: true}}
+  - call: {model: res.company, method: _map_all_eu_companies_taxes}
+  - record: {key: rate, model: res.currency.rate, values: {name: "2026-01-01", currency_id: "@xml:base.EUR", company_id: "@company", inverse_company_rate: 380}}
+  - record: {key: ossj, model: account.journal, values: {name: {en: "OSS invoices", hu: "OSS számlák", es: "Facturas OSS", ro: "Facturi OSS"}, code: OSS, type: sale, nav_no: true, is_oss: true}}
+  - record: {key: c_de, model: res.partner, values: {name: Jonas Beispiel, street: Musterstraße 5, zip: "80331", city: München, country_id: "@xml:base.de"}}
+  - record: {key: c_at, model: res.partner, values: {name: Lena Muster, street: Mustergasse 8, zip: "1010", city: Wien, country_id: "@xml:base.at"}}
+  - record: {key: c_sk, model: res.partner, values: {name: Peter Vzor, street: Vzorová 3, zip: "81101", city: Bratislava, country_id: "@xml:base.sk"}}
+  - move: {key: o1, partner: c_de, at: -20, raw: true, lines: [[lamp, 6, 18900]], values: {journal_id: "@ossj"}}
+  - write: {key: o1, at: -20, values: {delivery_date: {day: -20}}, then: [action_post]}
+  - move: {key: o2, partner: c_at, at: -14, raw: true, lines: [[chair, 4, 44900]], values: {journal_id: "@ossj"}}
+  - write: {key: o2, at: -14, values: {delivery_date: {day: -14}}, then: [action_post]}
+  - move: {key: o3, partner: c_sk, at: -9, raw: true, lines: [[shelf, 1, 80600]], values: {journal_id: "@ossj"}}
+  - write: {key: o3, at: -9, values: {delivery_date: {day: -9}}, then: [action_post]}
+  - shot: {id: finance-fl-hungary-oss-report, path: /odoo/action-l10n_hu_oss.action_oss_report_wizard, ready: ".modal .o_form_view", do: [{fill: [".modal %year input", "2026"]}, {select: [".modal %quarter select", '"1"']}, {click: ".modal button[name=action_compute]"}, {wait: ".modal %line_ids tr.o_data_row"}], mark: ".modal %line_ids table", crop: modal}
+
+  # --- Financial statements and closing ------------------------------------------------------------
+  - shot: {id: finance-fl-hungary-fs-balance-sheet, path: /odoo/action-l10n_hu_financial_statements.action_hu_bs, ready: ".o_action_manager table tbody tr"}
+  - shot: {id: finance-fl-hungary-fs-obr-export, path: /odoo/action-l10n_hu_financial_statements.action_l10n_hu_fs_obr_export, ready: ".modal %variant", mark: ".modal %variant", crop: modal}
+  - record: {key: jc, model: account.journal, values: {name: {en: "Year-end closing", hu: Évzárás, es: "Cierre del ejercicio", ro: "Închiderea exercițiului"}, code: ZAR, type: general}}
+  - record: {key: fy, model: account.fiscal.year, values: {name: "2025", date_from: "2025-01-01", date_to: "2025-12-31"}}
+  - record: {key: yc, model: hu.year.closing, values: {fiscal_year_id: "@fy", journal_id: "@jc"}, then: [action_detect_accounts]}
+  - shot: {id: finance-fl-hungary-year-closing-form, record: yc, open: l10n_hu_year_closing.action_hu_year_closing, mark: "%fiscal_year_id, %date_from, %date_to, %opening_date, %journal_id, %closing_account_id, %profit_account_id, %formal_opening, %closing_counter_account_id, %opening_counter_account_id, %opening_diff_account_id"}

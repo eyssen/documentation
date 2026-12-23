@@ -1,0 +1,138 @@
+# Fiscal localizations > Hungary: tax numbers, invoices, pro-forma invoices, EPR, product charge and the settings of the
+# reporting modules. Pages about Hungary: its company in every language.
+base: hungary
+country: hu
+app: account.menu_finance
+modules: [contacts, sale_management, stock, purchase, eyssen_accountant, eyssen_l10n_hu, eyssen_l10n_hu_proforma, eyssen_l10n_hu_cashbook,
+          l10n_hu_epr, l10n_hu_kvtd, l10n_hu_evat, l10n_hu_opf]
+
+steps:
+  - write: {key: library, values: {zip: "9021", street: Minta tér 3.}}
+  - write: {key: bank, values: {bank_acc_number: "11111111-22222222-33333333"}}
+  - find: {key: own_bank, field: [bank, bank_account_id]}
+  - write: {key: own_bank, values: {allow_out_payment: true}}
+  - write: {key: "@xml:base.user_admin", sudo: true, values: {groups_id: {raw: [[4, "@xml:l10n_hu_opf.group_opf_user"]]}}}
+  - write: {key: company, values: {vat_hu: 12345676-2-06, vat: HU12345676}}
+  - write: {key: office_customer, values: {vat_hu: 11223346-2-09, aggregate_invoice_aggreement: true}}
+  - write: {key: library, values: {vat_hu: 15223348-2-08}}
+
+  # --- Company, contact, tax group -----------------------------------------------------------------
+  - write: {key: company, sudo: true, values: {nav_enable: true, nav_ignore_validity: true, nav_send_disable: true, nav_mode: test, nav_taxpayer_name: full, nav_user: minta01, nav_pass: minta, nav_sign_key: minta, nav_exchange_key: minta, nav_test_user: minta01, nav_test_pass: minta, nav_test_sign_key: minta, nav_test_exchange_key: minta}}
+  - shot: {id: finance-fl-hungary-company-form, record: company, open: base.action_res_company_form, app: base.menu_administration, mark: "%vat_hu, %vat_group_hu, %vat"}
+  - shot: {id: finance-fl-hungary-contact-vat, record: office_customer, open: contacts.action_contacts, app: contacts.menu_contacts, mark: "%vat_hu, button[name=action_check_vat_hu_validity]"}
+  - find: {key: tg27, model: account.tax.group, domain: [[tax_ids.amount, "=", 27]]}
+  - shot: {id: finance-fl-hungary-tax-group, record: tg27, open: account.action_tax_group, mark: "%amount, %is_reverse, %bi_directional, %nav_vatexcemption, %nav_vatoutofscope, %nav_vatamountmismatch, %nav_marginscheme, %invoice_legal_notes"}
+  - shot: {id: finance-fl-hungary-nav-settings, open: &config account.action_account_config, ready: "#nav_settings", highlight: ["#nav_settings", "#nav_user_settings"], crop: ["#nav_settings", "#nav_user_settings", "#nav_export", "#nav_annul", "#nav_import"], pad: 14}
+  - shot: {id: finance-fl-hungary-nav-import-wizard, path: /odoo/action-eyssen_l10n_hu.l10n_hu_import_inbound_action, ready: ".modal %from_date", mark: ".modal %from_date, .modal %to_date", crop: modal}
+  - write: {key: company, sudo: true, values: {nav_enable: false}}
+
+  # --- Invoices ------------------------------------------------------------------------------------
+  - move: {key: inv, partner: office_customer, raw: true, lines: [[{en: Consulting, hu: Tanácsadás, es: Consultoría, ro: Consultanță}, 1, 100000]]}
+  - shot: {id: finance-fl-hungary-invoice-form, record: inv, mark: ["%delivery_date", "%continous_invoice, %aggregate_invoice, %intermediary_services"]}
+  - move: {key: chairs, partner: office_customer, at: -8, raw: true, lines: [[chair, 10, 25000]]}
+  - write: {key: chairs, at: -8, values: {delivery_date: {day: -8}}, then: [action_post]}
+  - write: {key: chairs, values: {}, then: [action_create_corrective_invoice]}
+  - find: {key: corr, model: account.move, domain: [[corrected_invoice_id, "=", "@chairs"]]}
+  - find: {key: corr_l, model: account.move.line, domain: [[move_id, "=", "@corr"], [display_type, "=", product]]}
+  - write: {key: corr_l, values: {quantity: -5}}
+  - shot: {id: finance-fl-hungary-corrective-invoice, record: corr, mark: "%invoice_line_ids tr.o_data_row:has(td[name=product_id]) td[name=quantity]"}
+  - write: {key: chairs, sudo: true, values: {nav_send_date: {day: -8, hour: "10:12"}, nav_send_result: OK, nav_check_result: DONE, nav_transaction_id: 4XK2M7Q9TEST0001}}
+  - write: {key: company, sudo: true, values: {nav_enable: true}}
+  - shot: {id: finance-fl-hungary-nav-tab, record: chairs, tab: nav_info, mark: "%nav_check_result"}
+  - write: {key: company, sudo: true, values: {nav_enable: false}}
+  - record: {key: fp_sk, model: account.fiscal.position, values: {name: {en: "Slovakia (SK VAT)", hu: "Szlovákia (SK áfa)", es: "Eslovaquia (IVA SK)", ro: "Slovacia (TVA SK)"}, country_id: "@xml:base.sk", foreign_vat: SK2021234567}}
+  - record: {key: jsk, model: account.journal, values: {name: {en: "Customer Invoices SK", hu: "Vevői számlák SK", es: "Facturas de cliente SK", ro: "Facturi clienți SK"}, code: KISK, type: sale, foreign_vat_journal: true, foreign_vat_fiscal_position_ids: ["@fp_sk"]}}
+  - shot: {id: finance-fl-hungary-foreign-vat-journal, record: jsk, mark: "%foreign_vat_journal, %foreign_vat_fiscal_position_ids"}
+
+  # --- Pro-forma invoices --------------------------------------------------------------------------
+  - record: {key: adv, model: account.payment.term, values: {name: {en: "Advance payment", hu: "Előre utalás", es: "Pago por adelantado", ro: "Plată în avans"}, enable_proforma: true, line_ids: {replace: [{value: percent, value_amount: 100, nb_days: 0}]}}}
+  - order: {key: so, partner: office_customer, lines: [[desk, 2]], then: action_confirm, values: {payment_term_id: "@adv"}}
+  - shot: {id: finance-fl-hungary-proforma-wizard, record: so, app: sale.sale_menu_root, do: [{click: "button[name=action_create_proforma]"}, {wait: ".modal %value"}, {fill: [".modal %value input", "50"]}, {fill: [".modal %date_due input", "2"]}], mark: ".modal %type, .modal %value", crop: modal}
+  - record: {key: pfw, model: account.proforma.wizard, values: {sale_id: "@so", type: percent, value: 50, date_due: 2, list_order_lines: true}, then: [action_create]}
+  - find: {key: pf, model: account.proforma, domain: [[sale_id, "=", "@so"]]}
+  - write: {key: company, sudo: true, values: {cashbook_key: minta}}
+  - write: {key: pf, values: {partner_bank_id: "@own_bank", cashbook_no: true}, then: [action_post]}
+  - shot: {id: finance-fl-hungary-proforma-form, record: pf, open: &pf eyssen_l10n_hu_proforma.account_proforma_action, mark: "first: button[name=action_register_payment]"}
+  - shot: {id: finance-fl-hungary-proforma-payment, record: pf, open: *pf, do: [{click: "button[name=action_register_payment]"}, {wait: ".modal %fulfillment_date"}], mark: [".modal %line_ids td[name=amount]", ".modal %fulfillment_date"], crop: modal}
+
+  # --- Extended producer responsibility ------------------------------------------------------------
+  - record: {key: epr_contact, model: res.partner, values: {name: Kovács Anna, parent_id: {field: [company, partner_id]}, function: ügyvezető, phone: "+36 62 000 010", email: anna@eyssen.example}}
+  - write: {key: company, values: {l10n_hu_epr_active: true, l10n_hu_epr_kuj: "123456789", l10n_hu_epr_contact_id: "@epr_contact", l10n_hu_epr_contact_position: ügyvezető, l10n_hu_epr_print_clause: true}}
+  - shot: {id: finance-fl-hungary-epr-settings, open: *config, ready: "%l10n_hu_epr_kuj", highlight: [".o_setting_box:has(%l10n_hu_epr_kuj)"], crop: [".o_setting_box:has(%l10n_hu_epr_active)", ".o_setting_box:has(%l10n_hu_epr_kuj)", ".o_setting_box:has(%l10n_hu_epr_print_clause)"], pad: 14}
+  - record:
+      key: water
+      model: product.template
+      values:
+        name: {en: "Mineral water 0.5 l × 12", hu: "Ásványvíz 0,5 l × 12", es: "Agua mineral 0,5 l × 12", ro: "Apă minerală 0,5 l × 12"}
+        type: consu
+        list_price: 1800
+        l10n_hu_epr_component_ids:
+          - {name: {en: Bottle, hu: Palack, es: Botella, ro: Sticlă}, kf_code_id: "@xml:l10n_hu_epr.kf_110110", weight: 0.24, origin: import, role: packaging}
+          - {name: {en: "Carton box", hu: Kartondoboz, es: "Caja de cartón", ro: "Cutie de carton"}, kf_code_id: "@xml:l10n_hu_epr.kf_112020", weight: 0.3, origin: domestic, role: packaging}
+  - shot: {id: finance-fl-hungary-epr-product, record: water, open: &prod stock.product_template_action_product, app: stock.menu_stock_root, tab: l10n_hu_epr, mark: "%l10n_hu_epr_component_ids table"}
+  - find: {key: water_p, model: product.product, domain: [[product_tmpl_id, "=", "@water"]]}
+  - record: {key: decl, model: l10n.hu.epr.declaration, values: {name: NYIL-2026/01, partner_id: "@office_customer", declaration_type: "22", date_from: "2026-01-01", date_to: "2026-12-31", kf_code_ids: ["@xml:l10n_hu_epr.kf_110110", "@xml:l10n_hu_epr.kf_112020"]}}
+  - move: {key: ew1, partner: library, at: -20, raw: true, lines: [[water_p, 20, 1800]]}
+  - write: {key: ew1, at: -20, values: {delivery_date: {day: -20}}, then: [action_post]}
+  - move: {key: ew2, partner: office_customer, at: -6, raw: true, lines: [[water_p, 10, 1800]]}
+  - write: {key: ew2, at: -6, values: {delivery_date: {day: -6}}, then: [action_post]}
+  - record: {key: epr, model: l10n.hu.epr.report, values: {year: 2026, quarter: "1"}, then: [action_compute, action_done]}
+  - shot: {id: finance-fl-hungary-epr-report, record: epr, open: l10n_hu_epr.l10n_hu_epr_report_action, mark: ["button[name=action_export_xml]", "%summary_ids table"]}
+
+  # --- Product charge ------------------------------------------------------------------------------
+  - write: {key: company, values: {l10n_hu_kvtd_method: placing, l10n_hu_kvtd_start_date: "2025-01-01", l10n_hu_kvtd_show_details: true}}
+  - shot: {id: finance-fl-hungary-kvtd-settings, open: *config, ready: "%l10n_hu_kvtd_method", highlight: [".o_setting_box:has(%l10n_hu_kvtd_method)"], crop: [".o_setting_box:has(%l10n_hu_kvtd_method)", ".o_setting_box:has(%l10n_hu_kvtd_oil_producer)", ".o_setting_box:has(%l10n_hu_kvtd_lump_sum)", ".o_setting_box:has(%l10n_hu_kvtd_show_details)"], pad: 14}
+  - record:
+      key: oil
+      model: product.template
+      values:
+        name: {en: "Motor oil 5W-30 4 l", hu: "Motorolaj 5W-30 4 l", es: "Aceite de motor 5W-30 4 l", ro: "Ulei de motor 5W-30 4 l"}
+        type: consu
+        list_price: 14900
+        l10n_hu_kvtd_line_ids: [{group_id: "@xml:l10n_hu_kvtd.kvtd_group_602", weight: 3.6, origin: import, role: standalone}]
+  - shot: {id: finance-fl-hungary-kvtd-product, record: oil, open: *prod, app: stock.menu_stock_root, tab: l10n_hu_kvtd, mark: "%l10n_hu_kvtd_line_ids table"}
+  - find: {key: oil_p, model: product.product, domain: [[product_tmpl_id, "=", "@oil"]]}
+  - find: {key: g351, model: l10n.hu.kvtd.group, domain: [[code, "=like", "351%"]]}
+  - record:
+      key: second
+      model: product.template
+      values:
+        name: {en: "Plastic bag", hu: "Műanyag zacskó", es: "Bolsa de plástico", ro: "Pungă de plastic"}
+        type: consu
+        list_price: 60
+        l10n_hu_kvtd_line_ids: [{group_id: "@g351", weight: 0.02, origin: domestic, role: standalone}]
+  - find: {key: second_p, model: product.product, domain: [[product_tmpl_id, "=", "@second"]]}
+  - move: {key: kw1, partner: library, at: -12, raw: true, lines: [[oil_p, 3, 14900], [second_p, 120, 60]]}
+  - write: {key: kw1, at: -12, values: {delivery_date: {day: -12}}, then: [action_post]}
+  - record: {key: kvtd, model: l10n.hu.kvtd.report, values: {period_type: quarter, year: 2026, quarter: "1"}, then: [action_compute]}
+  - shot: {id: finance-fl-hungary-kvtd-return, record: kvtd, open: l10n_hu_kvtd.l10n_hu_kvtd_report_action, mark: "%summary_ids table"}
+
+  # --- Settings of the other reports ---------------------------------------------------------------
+  - write: {key: company, sudo: true, values: {cashbook_enable: true, cashbook_mode: test, cashbook_send_disable: true, cashbook_key: minta}}
+  - shot: {id: finance-fl-hungary-cashbook-settings, open: *config, ready: "#cashbook_settings", highlight: ["#cashbook_settings", "#cashbook_user_settings"], crop: ["#cashbook_settings", "#cashbook_user_settings"], pad: 14}
+  - write: {key: company, sudo: true, values: {cashbook_enable: false}}
+  - write: {key: company, sudo: true, values: {evat_enable: true, evat_software_id: EYSSENODOO18EVAT01}}
+  - shot: {id: finance-fl-hungary-evat-settings, open: *config, ready: "#evat_settings", highlight: ["#evat_settings"], crop: ["#evat_settings"], pad: 14}
+
+  # --- Cash registers ------------------------------------------------------------------------------
+  - record: {key: jcr, model: account.journal, values: {name: {en: "Cash Registers", hu: Pénztárgépek, es: "Cajas registradoras", ro: "Case de marcat"}, code: PTG, type: general}}
+  - record: {key: jcri, model: account.journal, values: {name: {en: "Cash Register Invoices", hu: "Pénztárgépes számlák", es: "Facturas de caja registradora", ro: "Facturi casă de marcat"}, code: PTSZ, type: sale}}
+  - write: {key: company, sudo: true, values: {l10n_hu_opf_enable: true, l10n_hu_opf_software_id: EYSSENODOO18OPF001, l10n_hu_opf_auto_register: true, l10n_hu_opf_journal_id: "@jcr", l10n_hu_opf_invoice_journal_id: "@jcri"}}
+  - record: {key: mode, model: l10n_hu.opf.mode, values: {date_from: "2026-03-01", mode: daily}}
+  - shot: {id: finance-fl-hungary-opf-settings, open: *config, ready: "#l10n_hu_opf_settings", highlight: ["#l10n_hu_opf_settings, #l10n_hu_opf_user_settings, #l10n_hu_opf_accounting_settings"], crop: ["#l10n_hu_opf_settings", "#l10n_hu_opf_user_settings", "#l10n_hu_opf_accounting_settings"], pad: 14}
+  - shot:
+      id: finance-fl-hungary-opf-import-wizard
+      path: /odoo/action-l10n_hu_opf.opf_import_wizard_action
+      ready: ".modal .o_form_view"
+      do:
+        - upload: [".modal input[type=file]", {till_log: [41, 42]}]
+        - pause: 1500
+        - click: ".modal button[name=action_import]"
+        - wait: ".modal %result"
+      mark: ".modal %result"
+      crop: modal
+  - find: {key: reg, model: l10n_hu.opf.register, domain: [[name, "=", A12345678]]}
+  - write: {key: reg, sudo: true, values: {description: {en: "Shop 1", hu: "1. bolt", es: "Tienda 1", ro: "Magazin 1"}, min_available_file_no: 38, max_available_file_no: 45, last_communication_date: {day: 0, hour: "8:40"}, last_file_date: {day: 0, hour: "8:40"}, mode_ids: [{date_from: "2026-03-01", mode: daily}]}}
+  - shot: {id: finance-fl-hungary-opf-register-form, record: reg, open: l10n_hu_opf.opf_register_action, tab: posting, mark: ["button[name=action_sync], button[name=action_query_status], button[name=action_import_files]", "%sync, %last_communication_date, %last_file_date, %min_available_file_no, %last_file_no"]}
+  - find: {key: day42, model: l10n_hu.opf.day, domain: [[fiscal_day_no, "=", 42]]}
+  - shot: {id: finance-fl-hungary-opf-day-form, record: day42, open: l10n_hu_opf.opf_day_action, mark: [".alert-danger", "%difference"]}

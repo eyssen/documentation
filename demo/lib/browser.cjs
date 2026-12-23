@@ -49,7 +49,7 @@ async function act(step) {
     else if (verb === "hover") await first(arg).hover();
     else if (verb === "fill") await first(arg[0]).fill(String(arg[1]));
     else if (verb === "type") await first(arg[0]).pressSequentially(String(arg[1]), { delay: 40 });
-    else if (verb === "select") await first(arg[0]).selectOption(arg[1]);
+    else if (verb === "select") await first(arg[0]).selectOption(typeof arg[1] === "number" ? String(arg[1]) : arg[1]);
     else if (verb === "upload") await page.locator(arg[0]).first().setInputFiles(arg[1]);
     else if (verb === "inside") await page.frameLocator(arg[0]).locator(arg[1]).first().click(arg[2] || {}); // a page in a page
     else if (verb === "go") await page.goto(conf.url + arg);
@@ -108,7 +108,7 @@ async function shot(s) {
             const request = indexedDB.deleteDatabase(name); request.onsuccess = request.onerror = request.onblocked = done; }); });
     }
     await page.goto(s.path.startsWith("file:") ? s.path : conf.url + s.path);
-    await page.waitForSelector(s.ready || ".o_action_manager .o_view_controller, .o_action_manager .o_form_view, #wrapwrap",
+    await page.waitForSelector(s.ready || ".o_action_manager .o_view_controller, .o_action_manager .o_form_view, #wrapwrap, .modal .o_form_view",
         { timeout: s.ready ? 60000 : 20000 }); // the website editor takes long to start
     await settle(page);
     for (const step of s.do || []) await act(step);

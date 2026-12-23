@@ -1,0 +1,20 @@
+# Spreadsheets of the community module: form, editor, adding data from a view.
+base: spreadsheets
+app: &sheets spreadsheet_oca.spreadsheet_spreadsheet_menu
+modules: [contacts, sale_management, spreadsheet_oca]
+
+steps:
+  - record: {key: u1, model: res.users, values: {login: laura, name: {en: "Laura Bennett", hu: "Szabó Eszter", es: "Marta Serrano Gil", ro: "Ioana Stan"}, email: laura@eyssen.example}}
+  - order: {key: o1, partner: office_customer, at: -65, lines: [[desk, 6], [chair, 12]], then: action_confirm}
+  - order: {key: o2, partner: restaurant, at: -48, lines: [[chair, 40]], then: action_confirm}
+  - order: {key: o3, partner: school, at: -33, lines: [[desk, 20], [lamp, 20]], then: action_confirm}
+  - order: {key: o4, partner: library, at: -21, lines: [[shelf, 14]], then: action_confirm}
+  - order: {key: o5, partner: office_customer, at: -9, lines: [[drawer, 10], [lamp, 8]], then: action_confirm}
+  - order: {key: q1, partner: restaurant, at: -1, lines: [[desk, 4], [chair, 24], [lamp, 15]]}
+  - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - record: {key: tag, model: spreadsheet.spreadsheet.tag, values: {name: {en: "Sales", hu: "Értékesítés", es: "Ventas", ro: "Vânzări"}, color: 4}}
+  - record: {key: kpi, model: spreadsheet.spreadsheet, values: {name: {en: "Sales KPI", hu: "Értékesítési mutatók", es: "Indicadores de ventas", ro: "Indicatori de vânzări"}, spreadsheet_tag_ids: ["@tag"], contributor_group_ids: ["@xml:sales_team.group_sale_manager"], reader_ids: ["@u1"]}}
+  - shot: {id: productivity-spreadsheets-form, record: kpi, open: &books spreadsheet_oca.spreadsheet_spreadsheet_act_window, mark: [".o_inner_group:has(%contributor_ids)", ".o_inner_group:has(%reader_ids)"]}
+  - shot: {id: productivity-spreadsheets-add-to-spreadsheet, open: sale.action_orders, app: sale.sale_menu_root, view: pivot, ready: ".o_pivot table", mark: ".o_pivot_buttons .fa-table", crop: .o_action_manager}
+  - ui: {open: sale.action_orders, app: sale.sale_menu_root, view: list, do: [{click: .o_list_export_spreadsheet}, {wait: ".modal %mode_id"}, {click: ".modal %mode_id span:nth-of-type(2), .modal %mode_id .o_selection_badge:nth-child(2)"}, {click: ".modal %spreadsheet_id input"}, {click: ".o-autocomplete--dropdown-item"}, {click: ".modal button[name=insert_pivot]"}, {wait: ".o-spreadsheet"}, {pause: 3000}]}
+  - shot: {id: productivity-spreadsheets-editor, record: kpi, open: *books, do: [{click: "button[name=open_spreadsheet]"}, {wait: .o-spreadsheet}, {pause: 3000}, {click: "first: .o-topbar-menu"}, {wait: .o-menu}], mark: .o-menu}

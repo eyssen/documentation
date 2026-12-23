@@ -1,0 +1,143 @@
+# A feedback survey and a certification, with their answers and results.
+base: surveys
+app: survey.menu_surveys
+modules: [contacts, survey]
+
+steps:
+  - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - record: {key: c1, model: res.partner, values: {name: {en: "Olivia Harris", hu: "Tóth Eszter", es: "Carmen Iglesias", ro: "Andreea Pop"}, email: visitor1@customer.example}}
+  - record: {key: c2, model: res.partner, values: {name: {en: "Daniel Reed", hu: "Molnár Dávid", es: "Javier Santos", ro: "Mihai Dobre"}, email: visitor2@customer.example}}
+  - record: {key: c3, model: res.partner, values: {name: {en: "Sophia Clark", hu: "Balogh Réka", es: "Laura Prieto", ro: "Diana Ilie"}, email: visitor3@customer.example}}
+  - record: {key: c4, model: res.partner, values: {name: {en: "Henry Walsh", hu: "Fekete Gergő", es: "Hugo Ramos", ro: "Victor Neagu"}, email: visitor4@customer.example}}
+
+  # --- The feedback survey ---------------------------------------------------------------------------
+  - record:
+      key: feedback
+      model: survey.survey
+      values:
+        title: {en: "Product feedback", hu: "Termékvélemények", es: "Opinión sobre los productos", ro: "Păreri despre produse"}
+        survey_type: custom
+        user_id: "@me_user"
+        questions_layout: one_page
+        description: {en: "Tell us how you like your new furniture.", hu: "Mondja el, hogy tetszik az új bútora.", es: "Cuéntenos qué le parecen sus muebles nuevos.", ro: "Spuneți-ne cum vă place mobilierul nou."}
+        description_done: {en: "Thank you for your feedback!", hu: "Köszönjük a véleményét!", es: "¡Gracias por su opinión!", ro: "Vă mulțumim pentru părere!"}
+        question_and_page_ids:
+          - {sequence: 1, question_type: simple_choice, title: {en: "Did your order arrive on time?", hu: "Időben megérkezett a rendelése?", es: "¿Llegó su pedido a tiempo?", ro: "A sosit comanda la timp?"}, constr_mandatory: true, suggested_answer_ids: [{sequence: 1, value: {en: "Yes", hu: "Igen", es: "Sí", ro: "Da"}}, {sequence: 2, value: {en: "No", hu: "Nem", es: "No", ro: "Nu"}}]}
+          - {sequence: 2, question_type: simple_choice, title: {en: "Where do you use the furniture?", hu: "Hol használja a bútort?", es: "¿Dónde usa los muebles?", ro: "Unde folosiți mobilierul?"}, suggested_answer_ids: [{sequence: 1, value: {en: "Home", hu: "Otthon", es: "En casa", ro: "Acasă"}}, {sequence: 2, value: {en: "Office", hu: "Irodában", es: "En la oficina", ro: "La birou"}}, {sequence: 3, value: {en: "Public building", hu: "Középületben", es: "En un edificio público", ro: "Într-o clădire publică"}}]}
+          - {sequence: 3, question_type: multiple_choice, title: {en: "Which products did you buy?", hu: "Mely termékeket vásárolta?", es: "¿Qué productos compró?", ro: "Ce produse ați cumpărat?"}, suggested_answer_ids: [{sequence: 1, value: {en: "Desk", hu: "Íróasztal", es: "Escritorio", ro: "Birou"}}, {sequence: 2, value: {en: "Chair", hu: "Szék", es: "Silla", ro: "Scaun"}}, {sequence: 3, value: {en: "Lamp", hu: "Lámpa", es: "Lámpara", ro: "Lampă"}}, {sequence: 4, value: {en: "Shelf", hu: "Polc", es: "Estantería", ro: "Raft"}}]}
+          - {sequence: 4, question_type: matrix, title: {en: "How satisfied are you?", hu: "Mennyire elégedett?", es: "¿Qué grado de satisfacción tiene?", ro: "Cât de mulțumit sunteți?"}, matrix_subtype: simple, suggested_answer_ids: [{sequence: 1, value: {en: "Very", hu: "Nagyon", es: "Mucho", ro: "Foarte"}}, {sequence: 2, value: {en: "Fairly", hu: "Többnyire", es: "Bastante", ro: "Destul de"}}, {sequence: 3, value: {en: "Slightly", hu: "Kicsit", es: "Poco", ro: "Puțin"}}, {sequence: 4, value: {en: "Not at all", hu: "Egyáltalán nem", es: "Nada", ro: "Deloc"}}], matrix_row_ids: [{sequence: 1, value: {en: "Quality", hu: "Minőség", es: "Calidad", ro: "Calitate"}}, {sequence: 2, value: {en: "Assembly", hu: "Összeszerelés", es: "Montaje", ro: "Asamblare"}}, {sequence: 3, value: {en: "Price", hu: "Ár", es: "Precio", ro: "Preț"}}]}
+          - {sequence: 5, question_type: numerical_box, title: {en: "How would you rate us from 1 to 10?", hu: "Hogyan értékel minket 1-től 10-ig?", es: "¿Cómo nos valora del 1 al 10?", ro: "Ce notă ne dați de la 1 la 10?"}, validation_required: true, validation_min_float_value: 1, validation_max_float_value: 10, validation_error_msg: {en: "Enter a number from 1 to 10.", hu: "1 és 10 közötti számot adjon meg.", es: "Introduzca un número del 1 al 10.", ro: "Introduceți un număr de la 1 la 10."}}
+          - {sequence: 6, question_type: char_box, title: {en: "How did you hear about us?", hu: "Honnan hallott rólunk?", es: "¿Cómo nos conoció?", ro: "Cum ați aflat despre noi?"}, question_placeholder: {en: "e.g. from a friend", hu: "pl. egy ismerőstől", es: "p. ej., por un amigo", ro: "de ex. de la un prieten"}}
+          - {sequence: 7, question_type: text_box, title: {en: "What should we do better?", hu: "Miben fejlődhetünk?", es: "¿Qué deberíamos mejorar?", ro: "Ce ar trebui să îmbunătățim?"}, question_placeholder: {en: "Write your ideas here", hu: "Ide írja az ötleteit", es: "Escriba aquí sus ideas", ro: "Scrieți ideile aici"}}
+  - find: {key: q1, model: survey.question, domain: [[survey_id, "=", "@feedback"], [sequence, "=", 1]]}
+  - find: {key: q7, model: survey.question, domain: [[survey_id, "=", "@feedback"], [sequence, "=", 7]]}
+  - find: {key: none_1, model: survey.question.answer, domain: [[question_id, "=", "@q1"], [sequence, "=", 2]]}
+  - write: {key: q7, values: {triggering_answer_ids: ["@none_1"]}}
+
+  # --- The certification -----------------------------------------------------------------------------
+  - record:
+      key: cert
+      model: survey.survey
+      values:
+        title: {en: "Workshop safety", hu: "Műhelybiztonság", es: "Seguridad en el taller", ro: "Siguranța în atelier"}
+        survey_type: custom
+        user_id: "@me_user"
+        questions_layout: page_per_question
+        scoring_type: scoring_with_answers
+        scoring_success_min: 70
+        certification: true
+        users_login_required: true
+        is_time_limited: true
+        time_limit: 15
+        is_attempts_limited: true
+        attempts_limit: 2
+        question_and_page_ids:
+          - {sequence: 1, question_type: simple_choice, title: {en: "What do you wear at the panel saw?", hu: "Mit viselsz a lapszabász gépnél?", es: "¿Qué se pone para usar la sierra?", ro: "Ce purtați la ferăstrăul pentru panouri?"}, constr_mandatory: true, is_time_limited: true, time_limit: 30, suggested_answer_ids: [{sequence: 1, value: {en: "Safety glasses", hu: "Védőszemüveget", es: "Gafas de protección", ro: "Ochelari de protecție"}, is_correct: true, answer_score: 10}, {sequence: 2, value: {en: "Loose gloves", hu: "Bő kesztyűt", es: "Guantes sueltos", ro: "Mănuși largi"}, is_correct: false, answer_score: 0}, {sequence: 3, value: {en: "A scarf", hu: "Sálat", es: "Una bufanda", ro: "O eșarfă"}, is_correct: false, answer_score: 0}]}
+          - {sequence: 2, question_type: simple_choice, title: {en: "When do you change the blade?", hu: "Mikor cserélsz fűrészlapot?", es: "¿Cuándo se cambia la hoja?", ro: "Când schimbați lama?"}, constr_mandatory: true, suggested_answer_ids: [{sequence: 1, value: {en: "With the power off", hu: "Áramtalanítás után", es: "Con la máquina desconectada", ro: "Cu alimentarea oprită"}, is_correct: true, answer_score: 10}, {sequence: 2, value: {en: "While it runs", hu: "Működés közben", es: "En marcha", ro: "În timpul funcționării"}, is_correct: false, answer_score: 0}]}
+          - {sequence: 3, question_type: simple_choice, title: {en: "Whom do you tell about a damaged guard?", hu: "Kinek szólsz a sérült védőburkolatról?", es: "¿A quién avisa de una protección dañada?", ro: "Pe cine anunțați despre o protecție deteriorată?"}, constr_mandatory: true, suggested_answer_ids: [{sequence: 1, value: {en: "The shift leader", hu: "A műszakvezetőnek", es: "Al jefe de turno", ro: "Pe șeful de tură"}, is_correct: true, answer_score: 10}, {sequence: 2, value: {en: "Nobody", hu: "Senkinek", es: "A nadie", ro: "Pe nimeni"}, is_correct: false, answer_score: 0}]}
+
+  # --- Answers ---------------------------------------------------------------------------------------
+  - respond: {survey: feedback, at: -22, minutes: 2, partner: c1, key: a1, answers: [1, 1, [1, 3], {1: 3, 2: 2, 3: 3}, {number: 7}, {en: "From a friend", hu: "Egy ismerőstől", es: "Por un amigo", ro: "De la un prieten"}, null]}
+  - respond: {survey: feedback, at: -21, minutes: 6, partner: c2, key: a2, answers: [1, 1, [4], {1: 2, 2: 1, 3: 1}, {number: 9}, {en: "Online search", hu: "Internetes keresés", es: "Búsqueda en internet", ro: "Căutare online"}, null]}
+  - respond: {survey: feedback, at: -20, minutes: 4, partner: c3, key: a3, answers: [1, 1, [1, 3], {1: 1, 2: 1, 3: 2}, {number: 10}, {en: "Trade fair", hu: "Kiállításon", es: "En una feria", ro: "La un târg"}, null]}
+  - respond: {survey: feedback, at: -19, minutes: 4, partner: c4, key: a4, answers: [1, 1, [1, 2], {1: 1, 2: 1, 3: 2}, {number: 9}, {en: "From a friend", hu: "Egy ismerőstől", es: "Por un amigo", ro: "De la un prieten"}, null]}
+  - respond: {survey: feedback, at: -18, minutes: 2, email: visitor5@customer.example, key: a5, answers: [2, 2, [1, 2, 3], {1: 2, 2: 1, 3: 1}, {number: 6}, {en: "Online search", hu: "Internetes keresés", es: "Búsqueda en internet", ro: "Căutare online"}, {en: "Send a message before delivery.", hu: "Küldjenek üzenetet kiszállítás előtt.", es: "Avisen antes de la entrega.", ro: "Trimiteți un mesaj înainte de livrare."}]}
+  - respond: {survey: feedback, at: -17, minutes: 5, email: visitor6@customer.example, key: a6, answers: [1, 2, [3, 4], {1: 1, 2: 2, 3: 3}, {number: 8}, null, null]}
+  - respond: {survey: feedback, at: -16, minutes: 4, email: visitor7@customer.example, key: a7, answers: [1, 1, [1, 2, 4], {1: 1, 2: 1, 3: 1}, {number: 9}, {en: "From a friend", hu: "Egy ismerőstől", es: "Por un amigo", ro: "De la un prieten"}, null]}
+  - respond: {survey: feedback, at: -15, minutes: 5, email: visitor8@customer.example, key: a8, answers: [1, 3, [1, 3, 4], {1: 1, 2: 2, 3: 2}, {number: 10}, {en: "Online search", hu: "Internetes keresés", es: "Búsqueda en internet", ro: "Căutare online"}, null]}
+  - respond: {survey: feedback, at: -14, minutes: 6, email: visitor9@customer.example, key: a9, answers: [1, 2, [2, 4], {1: 2, 2: 3, 3: 4}, {number: 10}, {en: "Trade fair", hu: "Kiállításon", es: "En una feria", ro: "La un târg"}, null]}
+  - respond: {survey: feedback, at: -13, minutes: 6, email: visitor10@customer.example, key: a10, answers: [1, 2, [1, 3], {1: 1, 2: 3, 3: 2}, {number: 9}, {en: "From a friend", hu: "Egy ismerőstől", es: "Por un amigo", ro: "De la un prieten"}, null]}
+  - respond: {survey: feedback, at: -12, minutes: 4, email: visitor11@customer.example, key: a11, answers: [2, 1, [1, 2], {1: 1, 2: 1, 3: 3}, {number: 5}, {en: "Online search", hu: "Internetes keresés", es: "Búsqueda en internet", ro: "Căutare online"}, {en: "Send a message before delivery.", hu: "Küldjenek üzenetet kiszállítás előtt.", es: "Avisen antes de la entrega.", ro: "Trimiteți un mesaj înainte de livrare."}]}
+  - respond: {survey: feedback, at: -11, minutes: 4, email: visitor12@customer.example, key: a12, answers: [1, 1, [3], {1: 3, 2: 3, 3: 2}, {number: 8}, {en: "Trade fair", hu: "Kiállításon", es: "En una feria", ro: "La un târg"}, null]}
+  - respond: {survey: feedback, at: -10, minutes: 3, email: visitor13@customer.example, key: a13, answers: [1, 2, [2, 3], {1: 2, 2: 2, 3: 1}, {number: 9}, null, null]}
+  - respond: {survey: feedback, at: -9, minutes: 2, email: visitor14@customer.example, key: a14, answers: [1, 2, [1, 2, 3], {1: 2, 2: 2, 3: 2}, {number: 9}, {en: "Online search", hu: "Internetes keresés", es: "Búsqueda en internet", ro: "Căutare online"}, null]}
+  - respond: {survey: feedback, at: -8, minutes: 2, email: visitor15@customer.example, key: a15, answers: [1, 2, [1, 2], {1: 1, 2: 1, 3: 2}, {number: 9}, {en: "Trade fair", hu: "Kiállításon", es: "En una feria", ro: "La un târg"}, null]}
+  - respond: {survey: feedback, at: -7, minutes: 3, email: visitor16@customer.example, key: a16, answers: [1, 1, [1, 2, 4], {1: 1, 2: 1, 3: 1}, {number: 10}, {en: "From a friend", hu: "Egy ismerőstől", es: "Por un amigo", ro: "De la un prieten"}, null]}
+  - respond: {survey: feedback, at: -6, minutes: 2, email: visitor17@customer.example, key: a17, answers: [2, 2, [1, 3], {1: 2, 2: 2, 3: 2}, {number: 5}, {en: "Online search", hu: "Internetes keresés", es: "Búsqueda en internet", ro: "Căutare online"}, {en: "Send a message before delivery.", hu: "Küldjenek üzenetet kiszállítás előtt.", es: "Avisen antes de la entrega.", ro: "Trimiteți un mesaj înainte de livrare."}]}
+  - respond: {survey: feedback, at: -5, minutes: 5, email: visitor18@customer.example, key: a18, answers: [1, 1, [3, 4], {1: 1, 2: 2, 3: 2}, {number: 9}, {en: "Trade fair", hu: "Kiállításon", es: "En una feria", ro: "La un târg"}, null], open: true}
+  - respond: {survey: feedback, at: -4, minutes: 3, email: visitor19@customer.example, key: a19, answers: [1, 1, [1, 2, 4], {1: 2, 2: 1, 3: 3}, {number: 9}, {en: "From a friend", hu: "Egy ismerőstől", es: "Por un amigo", ro: "De la un prieten"}, null]}
+  - respond: {survey: feedback, at: -3, minutes: 3, email: visitor20@customer.example, key: a20, answers: [1, 2, [1], {1: 1, 2: 1, 3: 2}, {number: 8}, null, null]}
+  - respond: {survey: cert, at: -9, minutes: 7, partner: c1, key: b1, answers: [1, 1, 1]}
+  - respond: {survey: cert, at: -8, minutes: 6, partner: c2, key: b2, answers: [1, 2, 1]}
+  - respond: {survey: cert, at: -7, minutes: 5, partner: c3, key: b3, answers: [1, 1, 1]}
+  - respond: {survey: cert, at: -6, minutes: 6, partner: c4, key: b4, answers: [2, 1, 2]}
+
+  # --- Creating a survey -----------------------------------------------------------------------------
+  - shot: {id: surveys-create-blank-survey-form, open: &surveys survey.action_survey_form, view: form, mark: ["%title", ".o_notebook_headers"]}
+  - shot: {id: surveys-create-mandatory-answer-dropdown, record: feedback, open: *surveys, do: &columns [{click: "%question_and_page_ids .o_optional_columns_dropdown button"}], mark: ".o-dropdown--menu .o-dropdown-item:has(input[name=constr_mandatory])", crop: [.o_form_sheet, .o-dropdown--menu]}
+  - shot: {id: surveys-questions-slider-dropdown-mandatory-answer, record: feedback, open: *surveys, do: *columns, mark: ".o-dropdown--menu .o-dropdown-item:has(input[name=constr_mandatory])"}
+  - shot: {id: surveys-create-questions-section-options-tab, record: feedback, open: *surveys, tab: options, crop: ".o_inner_group:has(%questions_layout)", pad: 14}
+  - shot: {id: surveys-create-time-scoring-section-options-tab, record: cert, open: *surveys, tab: options, crop: ".o_inner_group:has(%scoring_type)", pad: 14}
+  - shot: {id: surveys-create-participants-section-options-tab, record: cert, open: *surveys, tab: options, crop: ".o_inner_group:has(%access_mode)", pad: 14}
+  - shot: {id: surveys-create-live-session-section-options-tab, record: feedback, open: *surveys, tab: options, crop: ".o_inner_group:has(%session_code)", pad: 14}
+  - shot: {id: surveys-create-survey-form-buttons, record: feedback, open: *surveys, mark: .o_statusbar_buttons, crop: form}
+  - shot: {id: surveys-create-share-survey-popup, record: feedback, open: *surveys, do: &share [{click: "button[name=action_send_survey]"}, {wait: .modal-content}], mark: ".modal %survey_start_url", crop: modal}
+  - shot: {id: surveys-create-share-survey-popup-email-toggle, record: feedback, open: *surveys, do: [*share, {click: ".modal %send_email input"}, {wait: ".modal %partner_ids"}], mark: ".modal %send_email, .modal %partner_ids", crop: modal}
+  - shot: {id: surveys-scoring-required-score-login, record: cert, open: *surveys, tab: options, mark: "%scoring_success_min, %certification, %users_login_required"}
+
+  # --- Questions -------------------------------------------------------------------------------------
+  - shot: {id: surveys-questions-create-sections-questions-popup, record: feedback, open: *surveys, do: [{click: "%question_and_page_ids tr.o_data_row:nth-child(6) td[name=title]"}, {wait: .modal-content}], mark: ".modal %question_type", crop: modal}
+  - shot: {id: surveys-questions-multiple-choice-answer-options, record: cert, open: *surveys, do: [{click: "%question_and_page_ids tr.o_data_row:nth-child(1) td[name=title]"}, {wait: .modal-content}], mark: ".modal %suggested_answer_ids", crop: modal}
+  - shot: {id: surveys-questions-matrix-answer-tab, record: feedback, open: *surveys, do: [{click: "%question_and_page_ids tr.o_data_row:nth-child(4) td[name=title]"}, {wait: .modal-content}], mark: ".modal %suggested_answer_ids, .modal %matrix_row_ids", crop: modal}
+  - shot: {id: surveys-questions-single-line-answer-tab, record: feedback, open: *surveys, do: [{click: "%question_and_page_ids tr.o_data_row:nth-child(6) td[name=title]"}, {wait: .modal-content}, {click: ".modal a.nav-link[name=options]"}], mark: ".modal %question_placeholder", crop: modal}
+  - shot: {id: surveys-questions-multiple-choice-options-tab, record: feedback, open: *surveys, do: [{click: "%question_and_page_ids tr.o_data_row:nth-child(3) td[name=title]"}, {wait: .modal-content}, {click: ".modal a.nav-link[name=options]"}], mark: ".modal %comments_allowed", crop: modal}
+  - shot: {id: surveys-questions-multiple-lines-placeholder, record: feedback, open: *surveys, do: [{click: "%question_and_page_ids tr.o_data_row:nth-child(7) td[name=title]"}, {wait: .modal-content}, {click: ".modal a.nav-link[name=options]"}], mark: ".modal %question_placeholder", crop: modal}
+  - shot: {id: surveys-questions-single-line-validate-entry, record: feedback, open: *surveys, do: [{click: "%question_and_page_ids tr.o_data_row:nth-child(5) td[name=title]"}, {wait: .modal-content}, {click: ".modal a.nav-link[name=options]"}], mark: ".modal %validation_required, .modal %validation_min_float_value, .modal %validation_max_float_value, .modal %validation_error_msg", crop: modal}
+  - shot: {id: surveys-questions-constraints-section, record: feedback, open: *surveys, do: [{click: "%question_and_page_ids tr.o_data_row:nth-child(1) td[name=title]"}, {wait: .modal-content}, {click: ".modal a.nav-link[name=options]"}], mark: ".modal .o_inner_group:has(%constr_mandatory)", crop: modal}
+  - shot: {id: surveys-questions-conditional-display-section, record: feedback, open: *surveys, do: [{click: "%question_and_page_ids tr.o_data_row:nth-child(7) td[name=title]"}, {wait: .modal-content}, {click: ".modal a.nav-link[name=options]"}], mark: ".modal %triggering_answer_ids", crop: modal}
+  - shot: {id: surveys-questions-live-sessions-section, record: feedback, open: *surveys, do: [{click: "%question_and_page_ids tr.o_data_row:nth-child(1) td[name=title]"}, {wait: .modal-content}, {click: ".modal a.nav-link[name=options]"}, {click: ".modal %is_time_limited input"}], mark: ".modal .o_inner_group:has(%is_time_limited)", crop: modal}
+  - shot: {id: surveys-live-session-question-time-limit-option, record: feedback, open: *surveys, do: [{click: "%question_and_page_ids tr.o_data_row:nth-child(1) td[name=title]"}, {wait: .modal-content}, {click: ".modal a.nav-link[name=options]"}, {click: ".modal %is_time_limited input"}], mark: ".modal %is_time_limited, .modal %time_limit", crop: modal}
+
+  # --- Results ---------------------------------------------------------------------------------------
+  - shot: {id: surveys-analysis-see-results-button, open: *surveys, view: kanban, mark: "first: button[name=action_result_survey]"}
+  - shot: {id: surveys-analysis-results-page, path: &fr "/survey/results/@feedback", mark: .o_survey_statistics_header}
+  - shot: {id: surveys-analysis-all-surveys-dropdown, path: "/survey/results/@feedback", do: [{click: ".o_survey_results_topbar_dropdown_filters > li:nth-child(1) > a"}], mark: ".o_survey_results_topbar .dropdown-menu.show", crop: .o_survey_statistics_header}
+  - shot: {id: surveys-analysis-passed-failed-dropdown, path: "/survey/results/@cert", do: [{click: ".o_survey_results_topbar_dropdown_filters > li:nth-child(2) > a"}], mark: ".o_survey_results_topbar .dropdown-menu.show", crop: .o_survey_statistics_header}
+  - shot: {id: surveys-analysis-results-overview, path: "/survey/results/@cert", mark: "div:has(> hr) > .row.mt-2", crop: [.o_survey_statistics_header, "div:has(> hr) > .row.mt-2"]}
+  - shot: {id: surveys-analysis-responded-skipped-indicators, path: "/survey/results/@feedback", mark: ":nth-child(6 of div:has(> .o_survey_results_question_wrapper)) .badge.border", crop: ":nth-child(6 of div:has(> .o_survey_results_question_wrapper))"}
+  - shot: {id: surveys-analysis-correct-indicator, path: "/survey/results/@cert", mark: ":nth-child(1 of div:has(> .o_survey_results_question_wrapper)) .badge.border:has(.text-success)", crop: ":nth-child(1 of div:has(> .o_survey_results_question_wrapper))"}
+  - shot: {id: surveys-analysis-pie-graph-results, path: "/survey/results/@feedback", crop: ":nth-child(2 of div:has(> .o_survey_results_question_wrapper))"}
+  - shot: {id: surveys-analysis-bar-graph-results, path: "/survey/results/@feedback", crop: ":nth-child(3 of div:has(> .o_survey_results_question_wrapper))"}
+  - shot: {id: surveys-analysis-data-tab, path: "/survey/results/@feedback", do: [{click: ":nth-child(2 of div:has(> .o_survey_results_question_wrapper)) ul[role=tablist] li:nth-child(2) a"}], mark: ":nth-child(2 of div:has(> .o_survey_results_question_wrapper)) ul[role=tablist] li:nth-child(2) a", crop: ":nth-child(2 of div:has(> .o_survey_results_question_wrapper))"}
+  - shot: {id: surveys-analysis-most-common-tab, path: "/survey/results/@feedback", mark: ":nth-child(5 of div:has(> .o_survey_results_question_wrapper)) ul[role=tablist] li:nth-child(1) a", crop: ":nth-child(5 of div:has(> .o_survey_results_question_wrapper))"}
+  - shot: {id: surveys-analysis-all-data-tab, path: "/survey/results/@feedback", do: [{click: ":nth-child(5 of div:has(> .o_survey_results_question_wrapper)) ul[role=tablist] li:nth-child(2) a"}], mark: ":nth-child(5 of div:has(> .o_survey_results_question_wrapper)) ul[role=tablist] li:nth-child(2) a", crop: ":nth-child(5 of div:has(> .o_survey_results_question_wrapper))"}
+  - shot: {id: surveys-analysis-max-min-avg-indicator, path: "/survey/results/@feedback", mark: ":nth-child(5 of div:has(> .o_survey_results_question_wrapper)) .o_survey_results_question_pill", crop: ":nth-child(5 of div:has(> .o_survey_results_question_wrapper))"}
+  - shot: {id: surveys-analysis-filter-icon, path: "/survey/results/@feedback", do: [{click: ":nth-child(2 of div:has(> .o_survey_results_question_wrapper)) ul[role=tablist] li:nth-child(2) a"}, {hover: ":nth-child(2 of div:has(> .o_survey_results_question_wrapper)) .tab-pane.active tbody tr:nth-child(2)"}], mark: ":nth-child(2 of div:has(> .o_survey_results_question_wrapper)) .tab-pane.active tbody tr:nth-child(2) .filter-add-answer", crop: ":nth-child(2 of div:has(> .o_survey_results_question_wrapper))"}
+  - shot: {id: surveys-analysis-applied-filter, path: "/survey/results/@feedback", do: [{click: ":nth-child(2 of div:has(> .o_survey_results_question_wrapper)) ul[role=tablist] li:nth-child(2) a"}, {hover: ":nth-child(2 of div:has(> .o_survey_results_question_wrapper)) .tab-pane.active tbody tr:nth-child(2)"}, {click: ":nth-child(2 of div:has(> .o_survey_results_question_wrapper)) .tab-pane.active tbody tr:nth-child(2) .filter-add-answer"}, {wait: ".o_survey_results_topbar_answer_filters li"}], mark: ".o_survey_results_topbar_answer_filters li", crop: .o_survey_statistics_header}
+  - shot: {id: surveys-analysis-participations-smart-button, record: feedback, open: *surveys, mark: "button[name=action_survey_user_input_completed]", crop: form}
+  - shot: {id: surveys-analysis-participations-page-singular-survey, record: feedback, open: *surveys, do: [{click: "button[name=action_survey_user_input_completed]"}, {wait: ".o_list_view, .o_kanban_view"}]}
+  - shot: {id: surveys-analysis-individual-participant-page, record: b1, open: &entries survey.action_survey_user_input, mark: "%state, .o_inner_group:has(%scoring_percentage)", crop: form}
+  - shot: {id: surveys-analysis-participations-page-all-surveys, open: *entries, view: list, do: [{click: "tr.o_group_header:nth-child(1)"}]}
+  - shot: {id: surveys-analysis-participations-page-kanban-view, open: *entries, view: kanban, crop: .o_action_manager}
+  - shot: {id: surveys-analysis-detailed-answers, open: survey.survey_user_input_line_action, context: {search_default_group_by_survey: 1}, do: [{click: "tr.o_group_header:nth-child(1)"}], crop: .o_action_manager}
+
+  # --- The landing page of the app -------------------------------------------------------------------
+  - record: {key: live, model: survey.survey, values: {title: {en: "Showroom quiz", hu: "Bemutatótermi kvíz", es: "Cuestionario de la exposición", ro: "Chestionar showroom"}, survey_type: live_session, user_id: "@me_user", question_and_page_ids: [{sequence: 1, question_type: simple_choice, title: {en: "Which wood is the hardest?", hu: "Melyik fa a legkeményebb?", es: "¿Qué madera es la más dura?", ro: "Care lemn este cel mai dur?"}, suggested_answer_ids: [{sequence: 1, value: {en: "Oak", hu: "Tölgy", es: "Roble", ro: "Stejar"}}, {sequence: 2, value: {en: "Pine", hu: "Fenyő", es: "Pino", ro: "Pin"}}]}]}}
+  - shot: {id: surveys-surveys-surveys-dashboard, open: *surveys, view: kanban, context: {}}
+  - shot: {id: surveys-surveys-three-dot-dropdown, open: *surveys, view: kanban, context: {}, do: [{hover: ".o_kanban_record:has-text('@feedback.title')"}, {click: ".o_kanban_record:has-text('@feedback.title') .o_dropdown_kanban button"}, {wait: .o-dropdown--menu}], mark: .o-dropdown--menu, crop: .o_action_manager}
+  - activity: {record: feedback, type: mail.mail_activity_data_todo, due: 3, summary: {en: "Check the answers", hu: "Válaszok áttekintése", es: "Revisar las respuestas", ro: "Verificarea răspunsurilor"}}
+  - activity: {record: cert, type: mail.mail_activity_data_call, due: 6, summary: {en: "Talk to the workshop", hu: "Egyeztetés a műhellyel", es: "Hablar con el taller", ro: "Discuție cu atelierul"}}
+  - shot: {id: surveys-surveys-schedule-activities-dropdown, open: *surveys, view: kanban, context: {}, do: [{click: ".o_kanban_record:has-text('@live.title') .o-mail-ActivityButton"}, {wait: .o-mail-ActivityListPopover}], mark: .o-mail-ActivityListPopover, crop: .o_action_manager}
+  - shot: {id: surveys-surveys-list-view, open: *surveys, view: list, context: {}, crop: .o_action_manager}
+  - shot: {id: surveys-surveys-activities-view, open: *surveys, view: activity, context: {}, crop: .o_action_manager}
+  - shot: {id: surveys-surveys-share-survey-popup-email-toggle, record: feedback, open: *surveys, do: [{click: "first: button[name=action_send_survey]"}, {wait: ".modal %send_email"}, {click: ".modal %send_email input"}, {wait: ".modal %partner_ids"}, {fill: [".modal %partner_ids input", "@c1.name"]}, {click: "first: .o-autocomplete--dropdown-item"}, {fill: [".modal %partner_ids input", "@c2.name"]}, {click: "first: .o-autocomplete--dropdown-item"}], mark: ".modal %send_email", crop: modal}

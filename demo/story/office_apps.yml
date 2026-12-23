@@ -1,0 +1,145 @@
+# Knowledge, documents, dashboards, activities, appointments, data cleaning, WhatsApp links and the calculator.
+base: office_apps
+app: &sales sale.sale_menu_root
+modules: [contacts, crm, project, sale_management, account, website, board, knowledge, knowledge_importer, eyssen_document_management, dashboard, spreadsheet_dashboard_sale, appointment, appointment_crm, appointment_sms, activity, data_recycle, whatsapp_mail_messaging, odoo_calculator_tool]
+
+steps:
+  - find: {key: admin_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - write: {key: admin_user, sudo: true, values: {groups_id: {raw: [[4, "@xml:activity.group_activity_manager"], [4, "@xml:appointment.group_appointment_manager"]]}}}
+  - record: {key: u1, model: res.users, values: {login: laura, name: {en: "Laura Bennett", hu: "Szabó Eszter", es: "Marta Serrano Gil", ro: "Ioana Stan"}, email: laura@eyssen.example}}
+  - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - find: {key: admin, field: [me_user, partner_id]}
+  - order: {key: o1, partner: office_customer, at: -65, lines: [[desk, 6], [chair, 12]], then: action_confirm}
+  - order: {key: o2, partner: restaurant, at: -48, lines: [[chair, 40]], then: action_confirm}
+  - order: {key: o3, partner: school, at: -33, lines: [[desk, 20], [lamp, 20]], then: action_confirm}
+  - order: {key: o4, partner: library, at: -21, lines: [[shelf, 14]], then: action_confirm}
+  - order: {key: o5, partner: office_customer, at: -9, lines: [[drawer, 10], [lamp, 8]], then: action_confirm}
+  - order: {key: o6, partner: private, at: -3, lines: [[desk, 1], [chair, 1]], then: action_confirm}
+  - order: {key: q1, partner: restaurant, at: -1, lines: [[lamp, 15]]}
+  - order: {key: q2, partner: school, at: 0, lines: [[shelf, 6], [desk, 4]]}
+
+  # --- Knowledge --------------------------------------------------------------------------------------
+  - record: {key: book, model: knowledge.space, values: {name: {en: Handbook, hu: Kézikönyv, es: Manual, ro: Manual}}}
+  - record: {key: k1, model: knowledge.page, values: {space_id: "@book", icon: "👋", name: {en: Onboarding, hu: Beilleszkedés, es: Incorporación, ro: Integrare}, body: {en: "<p>Everything a new colleague needs in the first weeks.</p>", hu: "<p>Minden, amire egy új kollégának az első hetekben szüksége van.</p>", es: "<p>Todo lo que necesita un nuevo compañero en las primeras semanas.</p>", ro: "<p>Tot ce îi trebuie unui coleg nou în primele săptămâni.</p>"}}}
+  - record:
+      key: k2
+      model: knowledge.page
+      values:
+        space_id: "@book"
+        parent_id: "@k1"
+        icon: "📅"
+        name: {en: "First week", hu: "Első hét", es: "Primera semana", ro: "Prima săptămână"}
+        body:
+          en: "<h2>Before you start</h2><ul class='o_checklist'><li class='o_checked'>Collect your laptop and entry card</li><li>Read the safety rules of the workshop</li><li>Meet your mentor</li></ul><h2>Who to ask</h2><table class='table table-bordered'><tbody><tr><td><strong>Topic</strong></td><td><strong>Colleague</strong></td></tr><tr><td>Orders</td><td>Sales</td></tr><tr><td>Tools</td><td>Workshop</td></tr></tbody></table>"
+          hu: "<h2>Kezdés előtt</h2><ul class='o_checklist'><li class='o_checked'>Laptop és belépőkártya átvétele</li><li>A műhely biztonsági szabályainak elolvasása</li><li>Találkozás a mentorral</li></ul><h2>Kihez fordulj</h2><table class='table table-bordered'><tbody><tr><td><strong>Téma</strong></td><td><strong>Kolléga</strong></td></tr><tr><td>Rendelések</td><td>Értékesítés</td></tr><tr><td>Szerszámok</td><td>Műhely</td></tr></tbody></table>"
+          es: "<h2>Antes de empezar</h2><ul class='o_checklist'><li class='o_checked'>Recoger el portátil y la tarjeta de acceso</li><li>Leer las normas de seguridad del taller</li><li>Conocer a su mentor</li></ul><h2>A quién preguntar</h2><table class='table table-bordered'><tbody><tr><td><strong>Tema</strong></td><td><strong>Compañero</strong></td></tr><tr><td>Pedidos</td><td>Ventas</td></tr><tr><td>Herramientas</td><td>Taller</td></tr></tbody></table>"
+          ro: "<h2>Înainte de a începe</h2><ul class='o_checklist'><li class='o_checked'>Preluarea laptopului și a cardului de acces</li><li>Citirea regulilor de siguranță din atelier</li><li>Întâlnirea cu mentorul</li></ul><h2>Pe cine întrebați</h2><table class='table table-bordered'><tbody><tr><td><strong>Subiect</strong></td><td><strong>Coleg</strong></td></tr><tr><td>Comenzi</td><td>Vânzări</td></tr><tr><td>Unelte</td><td>Atelier</td></tr></tbody></table>"
+  - record: {key: k3, model: knowledge.page, values: {space_id: "@book", icon: "⚙️", name: {en: Processes, hu: Folyamatok, es: Procesos, ro: Procese}, body: "<p></p>"}}
+  - record: {key: k4, model: knowledge.page, values: {space_id: "@book", icon: "🔒", name: {en: "Salary policy", hu: "Bérezési szabályzat", es: "Política salarial", ro: "Politica salarială"}, base_access: none, access_ids: [{group_id: "@xml:sales_team.group_sale_manager", permission: read}, {partner_id: "@admin", permission: write}], body: "<p></p>"}}
+  - shot: {id: productivity-knowledge-editor, record: k2, open: &kn knowledge.knowledge_page_action_form, app: &know knowledge.knowledge_menu_root, ready: .o_knowledge_editor}
+  - shot: {id: productivity-knowledge-toolbar, record: k2, open: *kn, app: *know, ready: .o_saker_toolbar, mark: .o_saker_toolbar, crop: .o_knowledge_main}
+  - shot: {id: productivity-knowledge-access, record: k4, open: *kn, app: *know, ready: .o_knowledge_topbar, do: [{click: ".o_knowledge_topbar button:has(.fa-cog), .o_knowledge_topbar button:has(.fa-gear)"}, {wait: "#settings_permission"}], mark: ["#settings_permission", ".modal .mb-3:has(> h6)"], crop: modal}
+  - record: {key: imp, model: knowledge.import.wizard, values: {state: connection, remote_url: "https://old.example.com", remote_db: mycompany, remote_login: admin@example.com, skip_welcome_articles: true}}
+  - shot: {id: productivity-knowledge-import, record: imp, app: *know, crop: [.o_form_renderer]}
+
+  # --- Documents --------------------------------------------------------------------------------------
+  - record: {key: f1, model: ir.attachment.folder, values: {name: {en: Contracts, hu: Szerződések, es: Contratos, ro: Contracte}, sequence: 1}}
+  - record: {key: f2, model: ir.attachment.folder, values: {name: {en: Brochures, hu: Prospektusok, es: Folletos, ro: Broșuri}, sequence: 2}}
+  - record: {key: f3, model: ir.attachment.folder, values: {name: {en: "Project files", hu: Projektfájlok, es: "Archivos de proyectos", ro: "Fișiere de proiect"}, sequence: 3, auto_model_id: "@xml:project.model_project_task"}}
+  - record: {key: tc, model: ir.attachment.tag.category, values: {name: {en: Status, hu: Állapot, es: Estado, ro: Stare}, folder_id: "@f1", tag_ids: [{name: {en: Signed, hu: Aláírt, es: Firmado, ro: Semnat}, color: 10}, {name: {en: Draft, hu: Tervezet, es: Borrador, ro: Ciornă}, color: 3}]}}
+  - find: {key: tag1, model: ir.attachment.tag, domain: [[category_id, "=", "@tc"], [color, "=", 10]]}
+  - find: {key: tag2, model: ir.attachment.tag, domain: [[category_id, "=", "@tc"], [color, "=", 3]]}
+  - record: {key: doc1, model: ir.attachment, values: {name: {en: "Supply contract 2026.pdf", hu: "Szállítási szerződés 2026.pdf", es: "Contrato de suministro 2026.pdf", ro: "Contract de furnizare 2026.pdf"}, folder_id: "@f1", tag_ids: ["@tag1"], res_model: res.partner, res_id: "@office_customer", datas: {pdf: {title: {en: "Supply contract", hu: "Szállítási szerződés", es: "Contrato de suministro", ro: "Contract de furnizare"}, lines: ["2026"]}}}}
+  - record: {key: doc2, model: ir.attachment, values: {name: {en: "Warehouse lease.pdf", hu: Raktárbérlet.pdf, es: "Alquiler del almacén.pdf", ro: "Închiriere depozit.pdf"}, folder_id: "@f1", tag_ids: ["@tag2"], datas: {pdf: {title: {en: "Warehouse lease", hu: Raktárbérlet, es: "Alquiler del almacén", ro: "Închiriere depozit"}, lines: ["2026"]}}}}
+  - record: {key: doc3, model: ir.attachment, values: {name: {en: "Spring catalog.pdf", hu: "Tavaszi katalógus.pdf", es: "Catálogo de primavera.pdf", ro: "Catalog de primăvară.pdf"}, folder_id: "@f2", datas: {pdf: {title: {en: "Spring catalog", hu: "Tavaszi katalógus", es: "Catálogo de primavera", ro: "Catalog de primăvară"}, lines: ["2026"]}}}}
+  - record: {key: doc4, model: ir.attachment, values: {name: {en: "Maintenance contract.pdf", hu: "Karbantartási szerződés.pdf", es: "Contrato de mantenimiento.pdf", ro: "Contract de mentenanță.pdf"}, folder_id: "@f1", tag_ids: ["@tag1"], datas: {pdf: {title: {en: "Maintenance contract", hu: "Karbantartási szerződés", es: "Contrato de mantenimiento", ro: "Contract de mentenanță"}, lines: ["2026"]}}}}
+  - shot: {id: productivity-documents-overview, open: &docs base.action_attachment, app: &doc eyssen_document_management.documents_management, view: kanban, domain: [["folder_id", "!=", false]]}
+  - shot: {id: productivity-documents-folder-form, record: f3, open: eyssen_document_management.action_ir_attachment_folder, app: *doc, mark: ".o_group [name=auto], .o_inner_group:has(%auto_model_id)", crop: form}
+  - write: {key: doc1, then: [action_share_file]}
+  - shot: {id: productivity-documents-share, record: doc1, open: *docs, app: *doc, mark: ".o_inner_group:has(%share_url)", crop: form}
+  - record: {key: prj, model: project.project, values: {name: {en: "Office furnishing", hu: Irodaberendezés, es: "Equipamiento de oficina", ro: "Amenajare birou"}}}
+  - record: {key: task, model: project.task, values: {name: {en: "Website redesign", hu: "Weboldal megújítása", es: "Rediseño del sitio web", ro: "Refacerea site-ului"}, project_id: "@prj"}}
+  - record: {key: op, model: ir.attachment.operation, values: {name: {en: "Attach to task", hu: "Csatolás feladathoz", es: "Adjuntar a tarea", ro: "Atașare la sarcină"}, folder_ids: ["@f1"], operation: record_link, operation_model_id: "@xml:project.model_project_task"}}
+  - shot: {id: productivity-documents-operation, record: doc1, open: *docs, app: *doc, do: [{click: "button[name=action_operation_wizard]"}, {wait: ".modal %operation_id"}, {click: ".modal %operation_id input"}], crop: modal}
+
+  # --- Dashboards -------------------------------------------------------------------------------------
+  - record: {key: board, model: dashboard.board, values: {name: {en: "Sales overview", hu: "Értékesítési áttekintés", es: "Resumen de ventas", ro: "Privire de ansamblu vânzări"}, group_ids: ["@xml:sales_team.group_sale_salesman"]}}
+  - record: {key: wd1, model: dashboard.widget, values: {color_primary: "#ffffff", dashboard_id: "@board", name: {en: Revenue, hu: Bevétel, es: Ingresos, ro: Venituri}, widget_type: kpi, data_source: orm, model_id: "@xml:sale.model_sale_order", sequence: 1, domain_filter: "[('state', '=', 'sale')]", measure_ids: [{field_id: &tot "@xml:sale.field_sale_order__amount_untaxed", aggregation: sum, label: &lt {en: Total, hu: Összesen, es: Total, ro: Total}}]}}
+  - record: {key: wd2, model: dashboard.widget, values: {color_primary: "#ffffff", dashboard_id: "@board", name: {en: "Monthly sales", hu: "Havi eladás", es: "Ventas mensuales", ro: "Vânzări lunare"}, widget_type: chart, data_source: orm, model_id: "@xml:sale.model_sale_order", sequence: 2, group_by_field_id: "@xml:sale.field_sale_order__date_order", domain_filter: "[('state', '=', 'sale')]", measure_ids: [{field_id: *tot, aggregation: sum, label: *lt}]}}
+  - record: {key: wd3, model: dashboard.widget, values: {color_primary: "#ffffff", dashboard_id: "@board", name: {en: "Top customers", hu: "Legnagyobb vevők", es: "Mejores clientes", ro: "Clienți principali"}, widget_type: chart, data_source: orm, model_id: "@xml:sale.model_sale_order", sequence: 3, group_by_field_id: "@xml:sale.field_sale_order__partner_id", domain_filter: "[('state', '=', 'sale')]", measure_ids: [{field_id: *tot, aggregation: sum, label: *lt}]}}
+  - record: {key: wd4, model: dashboard.widget, values: {color_primary: "#ffffff", dashboard_id: "@board", name: {en: "New quotation", hu: "Új ajánlat", es: "Nuevo presupuesto", ro: "Ofertă nouă"}, widget_type: shortcut, sequence: 4}}
+  - write: {key: board, values: {grid_layout: {raw: {"1": {x: 0, y: 0, w: 4, h: 2}, "2": {x: 4, y: 0, w: 8, h: 4}, "3": {x: 0, y: 4, w: 12, h: 4}, "4": {x: 0, y: 2, w: 4, h: 2}}}}}
+  - shot: {id: productivity-custom-dashboards-board-form, record: board, open: dashboard.action_dashboard_board, app: &dash dashboard.menu_dashboard_app, mark: [".o_inner_group:has(%auto_refresh)", ".o_inner_group:has(%group_ids)"]}
+  - shot: {id: productivity-custom-dashboards-layout, record: board, open: dashboard.action_dashboard_board, app: *dash, do: [{click: "button[name=action_view_dashboard]"}, {wait: .grid-stack-item}, {pause: 2500}]}
+  - shot: {id: productivity-custom-dashboards-chart-widget, record: wd2, open: dashboard.action_dashboard_widget, app: *dash, mark: [".o_inner_group:has(%group_by_field_id)", "%measure_ids"], crop: form}
+  - shot: {id: productivity-custom-dashboards-samples, open: dashboard.action_dashboard_settings, app: *dash, crop: .o_action_manager}
+  - shot: {id: productivity-dashboards-sales, open: spreadsheet_dashboard.ir_actions_dashboard_action, app: spreadsheet_dashboard.spreadsheet_dashboard_menu_root, ready: ".o-spreadsheet, .o_spreadsheet_dashboard_action"}
+  - find: {key: sect, model: spreadsheet.dashboard.group, domain: [[id, "=", "@xml:spreadsheet_dashboard.spreadsheet_dashboard_group_sales"]]}
+  - shot: {id: productivity-dashboards-configuration, record: sect, open: spreadsheet_dashboard.spreadsheet_dashboard_action_configuration_dashboards, app: spreadsheet_dashboard.spreadsheet_dashboard_menu_root, mark: "th[data-name=group_ids], td[name=group_ids], th[data-name=is_published], td[name=is_published]", crop: form}
+  - shot: {id: productivity-my-dashboard-add-view, open: sale.action_quotations_with_onboarding, app: *sales, view: list, do: [{click: ".o_cp_action_menus .dropdown-toggle"}, {click: ".o-dropdown--menu .o_add_to_board button"}, {wait: "last: .o-dropdown--menu input.o_input"}], mark: "last: .o-dropdown--menu"}
+
+  # --- Activities -------------------------------------------------------------------------------------
+  - lead: {key: deal, at: -12, name: {en: "New office, 12 desks", hu: "Új iroda, 12 asztal", es: "Oficina nueva, 12 escritorios", ro: "Birou nou, 12 birouri"}, partner: office_customer, revenue: 6200}
+  - activity: {key: a1, record: deal, type: mail.mail_activity_data_call, due: -2, summary: {en: "Ask about the floor plan", hu: "Alaprajz bekérése", es: "Pedir el plano", ro: "Solicitarea planului"}}
+  - activity: {key: a2, record: q1, type: mail.mail_activity_data_email, due: 0, summary: {en: "Send the lamp brochure", hu: "Lámpaprospektus elküldése", es: "Enviar el folleto de lámparas", ro: "Trimiterea broșurii cu lămpi"}}
+  - activity: {key: a3, record: o5, type: mail.mail_activity_data_todo, due: 1, summary: {en: "Confirm the delivery date", hu: "Szállítási nap egyeztetése", es: "Confirmar la fecha de entrega", ro: "Confirmarea datei de livrare"}}
+  - activity: {key: a4, record: q2, type: mail.mail_activity_data_meeting, due: 5, summary: {en: "Visit the school", hu: "Látogatás az iskolában", es: "Visita al colegio", ro: "Vizită la școală"}}
+  - record: {key: at, model: sh.activity.tags, values: {name: {en: Important, hu: Fontos, es: Importante, ro: Important}, color: 1}}
+  - write: {key: a2, values: {sh_activity_tags: ["@at"], supervisor_id: "@u1"}}
+  - shot: {id: productivity-activities-board, open: activity.action_activity_my, app: activity.menu_activity_root}
+  - shot: {id: productivity-activities-settings, open: &gen base_setup.action_general_configuration, app: &adm base.menu_administration, do: [{click: ".settings_tab .tab[data-key=activity]"}, {wait: "#activity_due_notify_block, #activity_due_notification_setting"}], mark: "#activity_due_notify_block, .o_settings_container:has(#activity_due_notification_setting)", crop: .o_action_manager}
+
+  # --- Appointments -----------------------------------------------------------------------------------
+  - record:
+      key: consult
+      model: appointment.type
+      values:
+        name: {en: Consultation, hu: Konzultáció, es: Consulta, ro: Consultație}
+        description: {en: "<p>Half an hour in our showroom to talk about your plans.</p>", hu: "<p>Fél óra a bemutatóteremben az elképzeléseiről.</p>", es: "<p>Media hora en nuestra exposición para hablar de sus planes.</p>", ro: "<p>O jumătate de oră în showroom pentru a discuta planurile dvs.</p>"}
+        location: {en: Showroom, hu: Bemutatóterem, es: "Sala de exposición", ro: Showroom}
+        allowed_user_ids: ["@xml:base.user_admin", "@u1"]
+        require_approval: true
+        min_duration_minutes: 30
+        max_duration_minutes: 60
+        duration_step_minutes: 30
+        default_duration_minutes: 30
+        buffer_after_minutes: 10
+        max_days_ahead: 30
+        min_notice_hours: 24
+        cancel_notice_hours: 12
+        max_future_bookings_per_person: 2
+        waitlist_enabled: true
+        slot_ids: [{weekday: "0", start_time: 9, end_time: 17}, {weekday: "1", start_time: 9, end_time: 17}, {weekday: "2", start_time: 9, end_time: 17}, {weekday: "3", start_time: 9, end_time: 17}, {weekday: "4", start_time: 9, end_time: 17}]
+        create_lead: true
+        lead_title_template: {en: "New appointment: {customer}", hu: "Új időpont: {customer}", es: "Nueva cita: {customer}", ro: "Programare nouă: {customer}"}
+        sms_enabled: true
+        sms_tmpl_request_id: "@xml:appointment_sms.sms_tmpl_request"
+        sms_tmpl_confirmed_id: "@xml:appointment_sms.sms_tmpl_confirmed"
+        sms_tmpl_rejected_id: "@xml:appointment_sms.sms_tmpl_rejected"
+        sms_tmpl_cancelled_id: "@xml:appointment_sms.sms_tmpl_cancelled"
+        sms_tmpl_reminder_id: "@xml:appointment_sms.sms_tmpl_reminder"
+        sms_tmpl_waitlist_offer_id: "@xml:appointment_sms.sms_tmpl_waitlist_offer"
+  - shot: {id: productivity-appointments-type-availability, record: consult, open: &types appointment.action_appointment_types, app: &appt appointment.menu_appointment_root, mark: [".o_inner_group:has(%min_duration_minutes)", ".o_inner_group:has(%max_days_ahead)"]}
+  - shot: {id: productivity-appointments-create-lead, record: consult, open: *types, app: *appt, do: [{click: ".o_notebook .nav-link:has-text('CRM')"}, {wait: "%create_lead"}], mark: "%create_lead, %lead_title_template", crop: form}
+  - shot: {id: productivity-appointments-guest-messages-sms-tab, record: consult, open: *types, app: *appt, tab: sms, mark: ["%sms_enabled", ".o_inner_group:has(%sms_tmpl_request_id)"], crop: form}
+  - record: {key: bk, model: appointment.booking, values: {type_id: "@consult", partner_id: "@office_customer", approval_policy: all_required, user_ids: ["@xml:base.user_admin", "@u1"], start_datetime: {day: 2, hour: "10:00"}, end_datetime: {day: 2, hour: "10:30"}}}
+  - shot: {id: productivity-appointments-booking-form, record: bk, open: appointment.action_appointment_bookings, app: *appt, mark: .o_statusbar_buttons}
+
+  # --- Data cleaning, WhatsApp, calculator -----------------------------------------------------------
+  - record: {key: lost, model: crm.lost.reason, values: {name: {en: "Too expensive", hu: "Túl drága", es: "Demasiado caro", ro: "Prea scump"}}}
+  - lead: {key: l1, name: {en: "Meeting room chairs", hu: Tárgyalószékek, es: "Sillas para sala de reuniones", ro: "Scaune pentru sala de ședințe"}, partner: school, revenue: 2400, at: -420, lost: -400}
+  - lead: {key: l2, name: {en: "Reading corner", hu: Olvasósarok, es: "Rincón de lectura", ro: "Colț de lectură"}, partner: library, revenue: 1800, at: -440, lost: -410}
+  - lead: {key: l3, name: {en: "Terrace furniture", hu: Teraszbútor, es: "Muebles de terraza", ro: "Mobilier de terasă"}, partner: restaurant, revenue: 5200, at: -460, lost: -430}
+  - record: {key: rec, model: data_recycle.model, values: {name: {en: "Old lost leads", hu: "Régi elvesztett érdeklődések", es: "Leads perdidos antiguos", ro: "Lead-uri vechi pierdute"}, res_model_id: "@xml:crm.model_crm_lead", recycle_mode: manual, recycle_action: unlink, include_archived: true, domain: "[('active', '=', False), ('probability', '=', 0)]", time_field_id: "@xml:crm.field_crm_lead__create_date", time_field_delta: 1, time_field_delta_unit: years}}
+  - write: {key: rec, then: [_recycle_records]}
+  - shot: {id: productivity-data-cleaning-recycle-records, open: data_recycle.action_data_recycle_record, app: &clean data_recycle.menu_data_cleaning_root}
+  - shot: {id: productivity-data-cleaning-recycle-rule, record: rec, open: data_recycle.action_data_recycle_config, app: *clean, mark: "%recycle_mode, %recycle_action", crop: form}
+  - write: {key: company, values: {whatsapp_message: {en: "Hello, please find your document below.", hu: "Üdvözlöm! Az alábbiakban találja a dokumentumot.", es: "Hola: aquí tiene su documento.", ro: "Bună ziua, găsiți documentul mai jos."}}}
+  - shot: {id: productivity-whatsapp-settings, open: *gen, app: *adm, setting: "%whatsapp_message", ready: "%whatsapp_message"}
+  - record: {key: sm1, model: selection.message, values: {name: {en: "Request a quote", hu: Ajánlatkérés, es: "Solicitar presupuesto", ro: "Cerere de ofertă"}, message: {en: "Hello, I would like a quote for office furniture.", hu: "Üdvözlöm! Irodabútorra kérek ajánlatot.", es: "Hola, me gustaría un presupuesto de muebles de oficina.", ro: "Bună ziua, aș dori o ofertă pentru mobilier de birou."}}}
+  - record: {key: sm2, model: selection.message, values: {name: {en: "Opening hours", hu: Nyitvatartás, es: Horario, ro: Program}, message: {en: "Hello, when is the showroom open?", hu: "Üdvözlöm! Mikor van nyitva a bemutatóterem?", es: "Hola, ¿cuándo abre la exposición?", ro: "Bună ziua, când este deschis showroomul?"}}}
+  - shot: {id: productivity-whatsapp-message-templates, open: whatsapp_mail_messaging.selection_message_action, app: website.menu_website_configuration, view: list}
+  - write: {key: restaurant, values: {mobile: {en: "+1 512-555-0177", hu: "+36 20 000 0177", es: "+34 600 00 01 77", ro: "+40 700 000 177"}}}
+  - shot: {id: productivity-whatsapp-compose, record: q1, app: *sales, do: [{click: "button[name=action_send_whatsapp]"}, {wait: .modal-content}], crop: modal}
+  - shot: {id: productivity-whatsapp-systray, record: q1, app: *sales, mark: ".o_menu_systray .fa-whatsapp, .o_menu_systray .fa-envelope", crop: [.o_menu_systray]}
+  - shot: {id: productivity-utilities-calculator, open: sale.action_orders, app: *sales, do: [{click: .calc_dropdown-toggle}, {click: ".calculator-app .buttons button:has-text('4')"}, {click: ".calculator-app .buttons button:has-text('8')"}], mark: .calc_dropdown-toggle}

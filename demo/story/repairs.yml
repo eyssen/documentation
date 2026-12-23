@@ -1,0 +1,45 @@
+# A returned product is repaired and goes back to the customer.
+base: repairs
+app: repair.menu_repair_order
+modules: [contacts, sale_management, sale_stock, repair]
+
+steps:
+  - write: {key: lamp_template, values: {is_storable: true}}
+  - write: {key: desk_template, values: {is_storable: true}}
+  - record: {key: motor, model: product.product, values: {name: {en: "Desk motor", hu: Asztalmotor, es: "Motor de escritorio", ro: "Motor de birou"}, is_storable: true, list_price: {round: 90}, standard_price: {round: 55}}}
+  - record: {key: cable, model: product.product, values: {name: {en: "Power cable", hu: Tápkábel, es: "Cable de alimentación", ro: "Cablu de alimentare"}, is_storable: true, list_price: {round: 12}, standard_price: {round: 5}}}
+  - record: {key: panel, model: product.product, values: {name: {en: "Control panel", hu: Vezérlőpanel, es: "Panel de control", ro: "Panou de comandă"}, is_storable: true, list_price: {round: 35}, standard_price: {round: 18}}}
+  - stock: {at: -40, name: {en: "Opening stock", hu: Nyitókészlet, es: "Existencias iniciales", ro: "Stoc inițial"}, lines: [[desk, 10], [motor, 12], [cable, 40], [panel, 8]]}
+  - order: {key: so, partner: library, at: -20, lines: [[desk, 3]], then: action_confirm}
+  - deliver: {order: so, at: -18}
+  - find: {key: out, field: [so, picking_ids]}
+  - shot: {id: repairs-reverse-transfer-return, record: out, open: &moves stock.stock_picking_action_picking_type, app: stock.menu_stock_root, do: &back [{click: "button[name='@xml:stock.act_stock_return_picking']"}, {wait: .modal-content}, {click: "last: .modal tr.o_data_row td[name=quantity]"}, {fill: ["last: .modal %quantity input", "1"]}, {click: ".modal-header .modal-title"}, {pause: 400}], crop: modal}
+  - record: {key: ret, at: -4, model: stock.return.picking, context: {active_id: "@out", active_ids: ["@out"], active_model: stock.picking}, values: {picking_id: "@out"}}
+  - find: {key: line, field: [ret, product_return_moves]}
+  - write: {key: line, values: {quantity: 1}}
+  - write: {key: ret, values: {}, then: [action_create_returns]}
+  - find: {key: back_in, model: stock.picking, domain: [[return_id, "=", "@out"]]}
+  - deliver: {record: back_in, at: -3}
+  - shot: {id: repairs-quantity-delivered, record: so, app: sale.sale_menu_root, mark: "th[data-name=qty_delivered], td[name=qty_delivered]", crop: form}
+
+  # --- The repair ------------------------------------------------------------------------------------
+  - shot: {id: repairs-left-hand-form, open: &orders repair.action_repair_order_tree, do: [{click: .o_list_button_add}, {wait: "%partner_id"}], mark: "%partner_id, %product_id, %product_qty, %picking_id, %under_warranty"}
+  - record: {key: rep, at: -2, model: repair.order, values: {partner_id: "@library", product_id: "@desk", product_qty: 1, picking_id: "@back_in", under_warranty: false, user_id: "@xml:base.user_admin", schedule_date: {day: 0, hour: "13:00"}, internal_notes: {en: "The desk does not move upwards.", hu: "Az asztal nem mozdul felfelé.", es: "El escritorio no sube.", ro: "Biroul nu se ridică."}, move_ids: [{repair_line_type: add, product_id: "@motor", product_uom_qty: 1}, {repair_line_type: add, product_id: "@cable", product_uom_qty: 2}, {repair_line_type: recycle, product_id: "@panel", product_uom_qty: 1}]}}
+  - shot: {id: repairs-completed-repair-form, record: rep, open: *orders, mark: "%schedule_date, %user_id", crop: form}
+  - shot: {id: repairs-type-column, record: rep, open: *orders, tab: parts, do: [{click: "%move_ids tr.o_data_row:nth-child(3) td[name=repair_line_type]"}], mark: "%move_ids td[name=repair_line_type]", crop: form}
+  - shot: {id: repairs-additional-options, record: rep, open: *orders, tab: parts, do: [{click: "%move_ids .o_optional_columns_dropdown button"}], mark: .o-dropdown--menu, crop: [.o_form_sheet, .o-dropdown--menu]}
+  - write: {key: rep, values: {}, then: [action_validate, action_repair_start]}
+  - find: {key: mv1, model: stock.move, domain: [[repair_id, "=", "@rep"], [product_id, "=", "@motor"]]}
+  - find: {key: mv2, model: stock.move, domain: [[repair_id, "=", "@rep"], [product_id, "=", "@cable"]]}
+  - find: {key: mv3, model: stock.move, domain: [[repair_id, "=", "@rep"], [product_id, "=", "@panel"]]}
+  - write: {key: mv1, values: {quantity: 1, picked: true}}
+  - write: {key: mv2, values: {quantity: 1, picked: true}}
+  - write: {key: mv3, values: {quantity: 1, picked: true}}
+  - shot: {id: repairs-uncomplete-moves, record: rep, open: *orders, do: [{click: "button[name=action_repair_end]"}, {wait: .modal-content}], crop: modal}
+  - write: {key: mv2, values: {quantity: 2, picked: true}}
+  - write: {key: rep, values: {}, then: [action_repair_end]}
+  - shot: {id: repairs-product-moves, record: rep, open: *orders, do: [{click: "button[name='@xml:repair.action_repair_move_lines']"}, {wait: .o_list_view}], crop: list}
+  - write: {key: rep, values: {}, then: [action_create_sale_order]}
+  - find: {key: so2, field: [rep, sale_order_id]}
+  - shot: {id: repairs-new-quotation, record: so2, app: sale.sale_menu_root, crop: form}
+  - shot: {id: repairs-reverse-transfer-customer, record: back_in, open: *moves, app: stock.menu_stock_root, do: *back, crop: modal}

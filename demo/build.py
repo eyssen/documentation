@@ -1154,6 +1154,7 @@ class Story:
                    for i in (self.ids[key] if isinstance(self.ids[key], list) else [self.ids[key]])]
         if s.get('wizard'):  # a sheet of product labels, as the wizard of the labels prints it
             report, data = self.env[self.models[s['wizard']]].browse(self.ids[s['wizard']])._prepare_report_data()
+            data = json.loads(json.dumps(data))  # as the browser sends it: the ids of products become texts
         content, _type = self.env['ir.actions.report'].with_user(self.user)._render_qweb_pdf(report, records, data=data)
         source = Path(self.tmp) / f'{sid}.pdf'
         source.write_bytes(content)

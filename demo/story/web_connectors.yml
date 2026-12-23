@@ -1,0 +1,56 @@
+# Connections of the webshop and advertising: Shopify, Unas and Google Ad Manager. Nothing contacts the services.
+base: web_connectors
+app: &shop shopify.menu_shopify_root
+modules: [contacts, eyssen_accountant, sale_management, shopify, unas, google_ad_manager]
+
+steps:
+  - write: {key: company, sudo: true, values: {shopify_enable: true, shopify_shop_url: myshop.myshopify.com, shopify_client_id: sample-client, shopify_client_secret: sample, shopify_webhook_secret: sample, shopify_last_product_sync_date: {day: 0, hour: "6:00"}, shopify_last_static_sync_date: {day: 0, hour: "5:30"}, shopify_last_order_sync_date: {day: 0, hour: "9:45"}}}
+  - shot: {id: ecommerce-connectors-shopify-company-settings, record: company, open: base.action_res_company_form, app: base.menu_administration, tab: shopify, mark: "%shopify_enable, %shopify_shop_url"}
+  - record: {key: pmeth, model: shopify.payment.method, sudo: true, values: {name: {en: "Card payment", hu: Bankkártya, es: Tarjeta, ro: "Card bancar"}, shopify_id: "7101", company_id: "@company"}}
+  - record: {key: smeth, model: shopify.shipping.method, sudo: true, values: {name: {en: "Standard delivery", hu: "Házhoz szállítás", es: "Envío estándar", ro: "Livrare standard"}, shopify_id: "7201", company_id: "@company"}}
+  - order: {key: so1, partner: private, at: -5, lines: [[chair, 2]], then: action_confirm}
+  - record: {key: sh1, model: shopify.order, sudo: true, values: {shopify_order_name: "#1041", shopify_id: "550101", state: imported, sale_order_id: "@so1", company_id: "@company", created_at: {day: -5, hour: "10:11"}, customer_email: "@private.email", total_price: "@so1.amount_total", currency_id: "@company.currency_id", shopify_payment_method_id: "@pmeth", shopify_shipping_method_id: "@smeth"}}
+  - order: {key: so2, partner: restaurant, at: -4, lines: [[lamp, 4]], then: action_confirm}
+  - record: {key: sh2, model: shopify.order, sudo: true, values: {shopify_order_name: "#1042", shopify_id: "550102", state: imported, sale_order_id: "@so2", company_id: "@company", created_at: {day: -4, hour: "11:12"}, customer_email: "@restaurant.email", total_price: "@so2.amount_total", currency_id: "@company.currency_id", shopify_payment_method_id: "@pmeth", shopify_shipping_method_id: "@smeth"}}
+  - order: {key: so3, partner: school, at: -3, lines: [[shelf, 1]], then: action_confirm}
+  - record: {key: sh3, model: shopify.order, sudo: true, values: {shopify_order_name: "#1043", shopify_id: "550103", state: imported, sale_order_id: "@so3", company_id: "@company", created_at: {day: -3, hour: "12:13"}, customer_email: "@school.email", total_price: "@so3.amount_total", currency_id: "@company.currency_id", shopify_payment_method_id: "@pmeth", shopify_shipping_method_id: "@smeth"}}
+  - order: {key: so4, partner: library, at: -2, lines: [[drawer, 2]], then: action_confirm}
+  - record: {key: sh4, model: shopify.order, sudo: true, values: {shopify_order_name: "#1044", shopify_id: "550104", state: imported, sale_order_id: "@so4", company_id: "@company", created_at: {day: -2, hour: "13:14"}, customer_email: "@library.email", total_price: "@so4.amount_total", currency_id: "@company.currency_id", shopify_payment_method_id: "@pmeth", shopify_shipping_method_id: "@smeth"}}
+  - order: {key: so5, partner: office_customer, at: -1, lines: [[desk, 1]], then: action_confirm}
+  - record: {key: sh5, model: shopify.order, sudo: true, values: {shopify_order_name: "#1045", shopify_id: "550105", state: imported, sale_order_id: "@so5", company_id: "@company", created_at: {day: -1, hour: "14:15"}, customer_email: "@office_customer.email", total_price: "@so5.amount_total", currency_id: "@company.currency_id", shopify_payment_method_id: "@pmeth", shopify_shipping_method_id: "@smeth"}}
+  - shot: {id: ecommerce-connectors-shopify-orders, open: shopify.action_shopify_order, view: list, mark: "th[data-name=sale_order_id], td[name=sale_order_id]", width: 1600}
+  - shot: {id: ecommerce-connectors-shopify-configuration-menu, open: shopify.action_shopify_order, do: [{click: "button[data-menu-xmlid='shopify.menu_shopify_config'], .o_menu_sections button:last-of-type"}, {wait: .o-dropdown--menu}], mark: .o-dropdown--menu}
+
+  # --- Unas ----------------------------------------------------------------------------------------
+  - settings: {unas_enable: true, unas_api_key: sample-key}
+  - shot: {id: ecommerce-connectors-unas-settings, open: base_setup.action_general_configuration, app: base.menu_administration, do: [{click: ".settings_tab .tab[data-key=unas_connector]"}, {wait: "%unas_enable"}], mark: ".o_setting_box:has(%unas_enable), .o_setting_box:has(%unas_api_key)"}
+  - record: {key: q1, model: unas.queue, sudo: true, at: -1, values: {name: "@desk.name", type: product, state: done, unas_id: "88037", company_id: "@company"}}
+  - record: {key: q2, model: unas.queue, sudo: true, at: -1, values: {name: "@chair.name", type: product, state: done, unas_id: "88074", company_id: "@company"}}
+  - record: {key: q3, model: unas.queue, sudo: true, at: -1, values: {name: "@lamp.name", type: product, state: done, unas_id: "88111", company_id: "@company"}}
+  - record: {key: q4, model: unas.queue, sudo: true, at: -1, values: {name: "@shelf.name", type: product, state: error, unas_id: "88148", company_id: "@company", error_message: "Missing price"}}
+  - record: {key: q5, model: unas.queue, sudo: true, at: -1, values: {name: "@private.name", type: partner, state: done, unas_id: "88185", company_id: "@company"}}
+  - record: {key: q6, model: unas.queue, sudo: true, at: -1, values: {name: "@library.name", type: partner, state: done, unas_id: "88222", company_id: "@company"}}
+  - record: {key: q7, model: unas.queue, sudo: true, at: -1, values: {name: "@so1.name", type: order, state: done, unas_id: "88259", company_id: "@company"}}
+  - record: {key: q8, model: unas.queue, sudo: true, at: -1, values: {name: "@so2.name", type: order, state: done, unas_id: "88296", company_id: "@company"}}
+  - record: {key: q9, model: unas.queue, sudo: true, at: -1, values: {name: "@so3.name", type: order, state: draft, unas_id: "88333", company_id: "@company"}}
+  - record: {key: q10, model: unas.queue, sudo: true, at: -1, values: {name: "@drawer.name", type: product, state: draft, unas_id: "88370", company_id: "@company"}}
+  - shot: {id: ecommerce-connectors-unas-queue, open: unas.action_unas_queue, app: unas.menu_unas_root, view: list, mark: "th[data-name=state], td[name=state]"}
+
+  # --- Google Ad Manager ---------------------------------------------------------------------------
+  - record: {key: gam, model: gam.connection, sudo: true, values: {name: Google Ad Manager, company_id: "@company", network_code: "123456789", application_name: eYssen, sa_json: sample, sync_enabled: true, sync_interval_minutes: 60, state: connected, network_display_name: {en: "Sample Magazine", hu: "Minta Magazin", es: "Revista de Muestra", ro: "Revista Model"}, currency_code: {en: USD, hu: HUF, es: EUR, ro: RON}, timezone: {en: America/Chicago, hu: Europe/Budapest, es: Europe/Madrid, ro: Europe/Bucharest}, root_ad_unit_gam_id: "21700001", last_pull_watermark: {day: 0, hour: "9:00"}}}
+  - shot: {id: marketing-google-ad-manager-connection, record: gam, open: google_ad_manager.action_gam_connection, app: &gam google_ad_manager.menu_gam_root, mark: ["%network_code", "button[name=action_test_connection]"]}
+  - record: {key: r0, model: gam.sync.run, sudo: true, values: {connection_id: "@gam", started: {day: 0, hour: "0:00"}, finished: {day: 0, hour: "0:01"}, status: done, pull_count: 14, push_count: 0, error_count: 0, skipped_count: 0}}
+  - record: {key: r1, model: gam.sync.run, sudo: true, values: {connection_id: "@gam", started: {day: 0, hour: "1:00"}, finished: {day: 0, hour: "1:02"}, status: done, pull_count: 21, push_count: 1, error_count: 0, skipped_count: 3}}
+  - record: {key: r2, model: gam.sync.run, sudo: true, values: {connection_id: "@gam", started: {day: 0, hour: "2:00"}, finished: {day: 0, hour: "2:03"}, status: done, pull_count: 28, push_count: 2, error_count: 0, skipped_count: 1}}
+  - record: {key: r3, model: gam.sync.run, sudo: true, values: {connection_id: "@gam", started: {day: 0, hour: "3:00"}, finished: {day: 0, hour: "3:01"}, status: done, pull_count: 35, push_count: 3, error_count: 0, skipped_count: 4}}
+  - record: {key: r4, model: gam.sync.run, sudo: true, values: {connection_id: "@gam", started: {day: 0, hour: "4:00"}, finished: {day: 0, hour: "4:02"}, status: partial, pull_count: 19, push_count: 0, error_count: 2, skipped_count: 2}}
+  - record: {key: r5, model: gam.sync.run, sudo: true, values: {connection_id: "@gam", started: {day: 0, hour: "5:00"}, finished: {day: 0, hour: "5:03"}, status: done, pull_count: 26, push_count: 1, error_count: 0, skipped_count: 0}}
+  - record: {key: r6, model: gam.sync.run, sudo: true, values: {connection_id: "@gam", started: {day: 0, hour: "6:00"}, finished: {day: 0, hour: "6:01"}, status: done, pull_count: 33, push_count: 2, error_count: 0, skipped_count: 3}}
+  - record: {key: r7, model: gam.sync.run, sudo: true, values: {connection_id: "@gam", started: {day: 0, hour: "7:00"}, finished: {day: 0, hour: "7:02"}, status: done, pull_count: 17, push_count: 3, error_count: 0, skipped_count: 1}}
+  - record: {key: r8, model: gam.sync.run, sudo: true, values: {connection_id: "@gam", started: {day: 0, hour: "8:00"}, finished: {day: 0, hour: "8:03"}, status: done, pull_count: 24, push_count: 0, error_count: 0, skipped_count: 4}}
+  - record: {key: r9, model: gam.sync.run, sudo: true, values: {connection_id: "@gam", started: {day: 0, hour: "9:00"}, finished: {day: 0, hour: "9:01"}, status: done, pull_count: 31, push_count: 1, error_count: 0, skipped_count: 2}}
+  - shot: {id: marketing-google-ad-manager-sync-runs, open: google_ad_manager.action_gam_sync_run, app: *gam, view: list, mark: "th[data-name=status], td[name=status], th[data-name=pull_count], td[name=pull_count], th[data-name=push_count], td[name=push_count], th[data-name=skipped_count], td[name=skipped_count], th[data-name=error_count], td[name=error_count]"}
+  - record: {key: adv, model: gam.company, sudo: true, values: {connection_id: "@gam", display_name: "@office_customer.name", company_type: ADVERTISER, partner_id: "@office_customer"}}
+  - record: {key: gord, model: gam.order, sudo: true, values: {connection_id: "@gam", display_name: {en: "Spring campaign", hu: "Tavaszi kampány", es: "Campaña de primavera", ro: "Campanie de primăvară"}, advertiser_id: "@adv", status: APPROVED, start_time: "2026-03-01 08:00:00", end_time: "2026-04-30 20:00:00", currency_code: {en: USD, hu: HUF, es: EUR, ro: RON}}}
+  - record: {key: li, model: gam.line.item, sudo: true, values: {display_name: {en: "Front page banner", hu: "Címlapi hirdetés", es: "Banner de portada", ro: "Banner pe prima pagină"}, order_id: "@gord", line_item_type: STANDARD, status: DELIVERING, cost_type: CPM, currency_code: {en: USD, hu: HUF, es: EUR, ro: RON}, rate: {amount: {USD: 4.5, HUF: 1800, EUR: 4.5, RON: 22}}, start_time: "2026-03-01 08:00:00", target_end_time: "2026-04-30 20:00:00", environment_type: BROWSER}}
+  - shot: {id: marketing-google-ad-manager-line-item, record: li, open: google_ad_manager.action_gam_line_item, app: *gam, mark: "%cost_type, %rate"}

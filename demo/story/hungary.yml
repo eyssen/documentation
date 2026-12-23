@@ -47,7 +47,7 @@ steps:
   # --- Pro-forma invoices --------------------------------------------------------------------------
   - record: {key: adv, model: account.payment.term, values: {name: {en: "Advance payment", hu: "Előre utalás", es: "Pago por adelantado", ro: "Plată în avans"}, enable_proforma: true, line_ids: {replace: [{value: percent, value_amount: 100, nb_days: 0}]}}}
   - order: {key: so, partner: office_customer, lines: [[desk, 2]], then: action_confirm, values: {payment_term_id: "@adv"}}
-  - shot: {id: finance-fl-hungary-proforma-wizard, record: so, app: sale.sale_menu_root, do: [{click: "button[name=action_create_proforma]"}, {wait: ".modal %value"}, {fill: [".modal %value input", "50"]}, {fill: [".modal %date_due input", "2"]}], mark: ".modal %type, .modal %value", crop: modal}
+  - shot: {id: finance-fl-hungary-proforma-wizard, record: so, app: sale.sale_menu_root, do: [{click: "button[name=action_create_proforma]"}, {wait: ".modal %value"}, {select: [".modal %type select", '"percent"']}, {fill: [".modal %value input", "50"]}, {fill: [".modal %date_due input", "2"]}], mark: ".modal %type, .modal %value", crop: modal}
   - record: {key: pfw, model: account.proforma.wizard, values: {sale_id: "@so", type: percent, value: 50, date_due: 2, list_order_lines: true}, then: [action_create]}
   - find: {key: pf, model: account.proforma, domain: [[sale_id, "=", "@so"]]}
   - write: {key: company, sudo: true, values: {cashbook_key: minta}}

@@ -1,0 +1,82 @@
+# Spain: setup of the company, the fiscal profile, Veri*Factu settings, and the declarations of the AEAT.
+# Pages about Spain: the Spanish company in every language.
+base: spain
+country: es
+app: account.menu_finance
+modules: [contacts, sale_management, eyssen_accountant, om_account_asset, l10n_es, l10n_es_edi_verifactu, l10n_es_edi_facturae,
+          l10n_es_aeat_mod303, l10n_es_aeat_mod123, l10n_es_aeat_mod193, l10n_es_aeat_mod202, l10n_es_asset]
+
+steps:
+  - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - write: {key: me_user, sudo: true, values: {groups_id: {raw: [[4, "@xml:l10n_es_aeat.group_account_aeat"]]}}}
+  - write: {key: company, sudo: true, values: {vat: ESB12345674}}
+
+  # --- Setup -----------------------------------------------------------------------------------------
+  - write: {key: company, sudo: true, values: {l10n_es_setup_step: profile}}
+  - shot: {id: finance-fl-spain-setup-wizard, open: &conf account.action_account_config, setting: "%l10n_es_fiscal_profile", do: [{click: "button[name=action_l10n_es_open_setup_wizard]"}, {wait: ".modal %fiscal_profile"}], mark: [".modal %step", ".modal button[name=action_next]"], crop: modal}
+  - shot: {id: finance-fl-spain-fiscal-profile-settings, open: *conf, do: [{select: ["%l10n_es_fiscal_profile select", '"pyme"']}, {wait: "%l10n_es_fiscal_profile_missing"}], setting: "%l10n_es_fiscal_profile", mark: ["%l10n_es_fiscal_profile", "%l10n_es_fiscal_profile_missing"]}
+  - write: {key: company, sudo: true, values: {l10n_es_edi_verifactu_required: true, l10n_es_edi_verifactu_test_environment: true}}
+  - shot: {id: finance-fl-spain-verifactu-settings, open: *conf, setting: "%l10n_es_edi_verifactu_required", mark: "div:has(> %l10n_es_edi_verifactu_producer_summary) + .o_row button", hide: "div:has(> %l10n_es_edi_verifactu_producer_summary)"}
+  - write: {key: company, sudo: true, values: {l10n_es_edi_verifactu_required: false}}
+  - record:
+      key: town
+      model: res.partner
+      values:
+        name: Ayuntamiento de Ejemplo
+        is_company: true
+        is_customer: true
+        street: Plaza Mayor 1
+        zip: "46100"
+        city: Burjassot
+        country_id: "@xml:base.es"
+        state_id: "@xml:base.state_es_v"
+        child_ids:
+          - {type: facturae_ac, name: Intervención, l10n_es_edi_facturae_ac_center_code: L01460781, l10n_es_edi_facturae_ac_role_type_ids: ["@xml:l10n_es_edi_facturae.ac_role_type_01"], street: Plaza Mayor 1, zip: "46100", city: Burjassot, country_id: "@xml:base.es"}
+          - {type: facturae_ac, name: Urbanismo, l10n_es_edi_facturae_ac_center_code: L01460782, l10n_es_edi_facturae_ac_role_type_ids: ["@xml:l10n_es_edi_facturae.ac_role_type_02"], street: Plaza Mayor 1, zip: "46100", city: Burjassot, country_id: "@xml:base.es"}
+          - {type: facturae_ac, name: Tesorería, l10n_es_edi_facturae_ac_center_code: L01460783, l10n_es_edi_facturae_ac_role_type_ids: ["@xml:l10n_es_edi_facturae.ac_role_type_03"], street: Plaza Mayor 1, zip: "46100", city: Burjassot, country_id: "@xml:base.es"}
+  - shot: {id: finance-fl-spain-administrative-center, record: town, open: contacts.action_contacts, app: contacts.menu_contacts, tab: contact_addresses, mark: "%child_ids .o_kanban_renderer, %child_ids"}
+
+  # --- The entries of a year -------------------------------------------------------------------------
+  - write: {key: office_customer, values: {vat: ESB87654323}}
+  - write: {key: school, values: {vat: ESA45678919}}
+  - write: {key: library, values: {vat: ESB98765431}}
+  - write: {key: timber, values: {vat: ESB46112231}}
+  - write: {key: metal, values: {vat: ESA09988775}}
+  - move: {key: s1, partner: office_customer, at: -250, lines: [[desk, 24]], post: true}
+  - move: {key: s2, partner: school, at: -200, lines: [[chair, 80], [desk, 10]], post: true}
+  - move: {key: s3, partner: library, at: -100, lines: [[shelf, 30], [lamp, 24]], post: true}
+  - move: {key: s4, partner: office_customer, at: -90, lines: [[desk, 18]], post: true}
+  - move: {key: p1, partner: timber, type: in_invoice, at: -230, lines: [["Madera de roble", 1, 3900]], values: {ref: F-2025-118}, post: true}
+  - move: {key: p2, partner: metal, type: in_invoice, at: -98, lines: [["Patas de mesa", 60, 32]], values: {ref: F-2025-402}, post: true}
+  - move: {key: p3, partner: timber, type: in_invoice, at: -86, lines: [["Tableros de roble", 1, 2450]], values: {ref: F-2025-431}, post: true}
+
+  # --- Declarations ----------------------------------------------------------------------------------
+  - shot: {id: finance-fl-spain-aeat-settings, open: *conf, setting: "%l10n_es_aeat_journal_id", mark: "%l10n_es_aeat_journal_id"}
+  - record: {key: m303, model: l10n.es.aeat.mod303.report, values: {name: 303-2025-4T, year: 2025, period_type: 4T, date_start: "2025-10-01", date_end: "2025-12-31", statement_type: N, company_vat: B12345674, contact_name: "@me_user.name", contact_phone: "960000000"}}
+  - write: {key: m303, values: {}, then: [button_calculate]}
+  - shot: {id: finance-fl-spain-aeat-303, record: m303, open: l10n_es_aeat_mod303.action_l10n_es_aeat_mod303_report, height: 1700, do: [{click: "last: .o_notebook_headers .nav-link"}], mark: ["button[name=button_recalculate], button[name=button_confirm]", "last: .o_notebook_headers .nav-link"]}
+  - record: {key: owner1, model: res.partner, values: {name: Carmen Iglesias, vat: ES12345678Z, street: Calle Muestra 5, zip: "46003", city: Valencia, state_id: "@xml:base.state_es_v", country_id: "@xml:base.es"}}
+  - record: {key: owner2, model: res.partner, values: {name: "Inversiones Ejemplo, S.L.", is_company: true, vat: ESB46112231, street: Calle Modelo 9, zip: "28001", city: Madrid, state_id: "@xml:base.state_es_m", country_id: "@xml:base.es"}}
+  - record: {key: owner3, model: res.partner, values: {name: Javier Santos, vat: ES87654321X, street: Calle Muestra 7, zip: "46003", city: Valencia, state_id: "@xml:base.state_es_v", country_id: "@xml:base.es"}}
+  - record: {key: m193, model: l10n.es.aeat.mod193.report, values: {name: 193-2025, year: 2025, period_type: 0A, date_start: "2025-01-01", date_end: "2025-12-31", statement_type: N, company_vat: B12345674, declarant_nature: S, contact_name: "@me_user.name", contact_phone: "960000000"}}
+  - write: {key: m193, values: {}, then: [button_calculate]}
+  - write:
+      key: m193
+      values:
+        registro_manual: true
+        partner_record_ids:
+          - {partner_id: "@owner1", perception_key: A, nature: "02", amount: 12000, base: 12000, withholding_rate: 19, withholding: 2280}
+          - {partner_id: "@owner2", perception_key: B, nature: "03", amount: 3500, base: 3500, withholding_rate: 19, withholding: 665}
+          - {partner_id: "@owner3", perception_key: A, nature: "02", amount: 4000, base: 4000, withholding_rate: 19, withholding: 760}
+  - shot: {id: finance-fl-spain-aeat-193, record: m193, open: l10n_es_aeat_mod193.action_l10n_es_aeat_mod193_report, height: 1300, mark: ["%casilla_03", "%mod123_withholding"]}
+  - record: {key: m202, model: l10n.es.aeat.mod202.report, values: {name: 202-2025-2P, year: 2025, period_type: 2P, date_start: "2025-01-01", date_end: "2025-09-30", statement_type: N, company_vat: B12345674, method: B, cnae: "3101", tax_rate: 25, contact_name: "@me_user.name", contact_phone: "960000000"}}
+  - write: {key: m202, values: {}, then: [button_calculate]}
+  - shot: {id: finance-fl-spain-aeat-202, record: m202, open: l10n_es_aeat_mod202.action_l10n_es_aeat_mod202_report, height: 2500, mark: ["%casilla_17", "%casilla_34"]}
+
+  # --- Assets and the cash accounting regime ---------------------------------------------------------
+  - record: {key: cat, model: account.asset.category, values: {name: Equipos para procesos de información, journal_id: "@general", account_asset_id: {search: [account.account, [[code, "=like", "217%"]]]}, account_depreciation_id: {search: [account.account, [[code, "=like", "2817%"]]]}, account_depreciation_expense_id: {search: [account.account, [[code, "=like", "681%"]]]}, method_number: 4, method_period: 12, l10n_es_method: percentage, l10n_es_annual_percentage: 25, l10n_es_move_to_period_end: true}}
+  - shot: {id: finance-fl-spain-asset-category, record: cat, open: om_account_asset.action_account_asset_asset_list_normal_purchase, mark: "%l10n_es_method, %l10n_es_annual_percentage, %l10n_es_move_to_period_end"}
+  - write: {key: company, sudo: true, values: {l10n_es_vat_regime: recc}}
+  - shot: {id: finance-fl-spain-cash-accounting-settings, open: *conf, setting: "%l10n_es_vat_regime", mark: "%l10n_es_vat_regime"}
+  - move: {key: recc, partner: library, at: 0, lines: [[desk, 4]], post: true}
+  - shot: {id: finance-fl-spain-cash-accounting-invoice, record: recc, open: account.action_move_out_invoice_type, mark: ["first: .o_form_sheet .badge.float-end", "%invoice_line_ids td[name=tax_ids]"]}

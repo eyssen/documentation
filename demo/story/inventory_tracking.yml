@@ -1,0 +1,163 @@
+# Inventory: lots and serial numbers.
+base: inventory
+app: stock.menu_stock_root
+modules: [contacts, sale_management, sale_stock, purchase_stock, delivery, eyssen_product_custom_label, eyssen_product_barcode, eyssen_uom]
+
+steps:
+  - settings: {group_stock_production_lot: true, group_stock_multi_locations: true, group_lot_on_delivery_slip: true}
+  - shot: &setting {id: inventory-lots-enable-setting, open: stock.action_stock_config_settings, mark: "#full_traceability > .o_setting_left_pane, #full_traceability > .o_setting_right_pane"}
+  - shot: {<<: *setting, id: inventory-serial-numbers-enable-setting}
+
+  # --- Lots ----------------------------------------------------------------------------------------
+  - record: {key: oil, model: product.product, values: {name: {en: Furniture oil 1 l, hu: "Bútorolaj, 1 l", es: Aceite para muebles 1 l, ro: Ulei pentru mobilă 1 l}, type: consu, is_storable: true, tracking: lot, list_price: {amount: {USD: 24, HUF: 8900, EUR: 22, RON: 110}}, standard_price: {round: 11}, image_1920: {image: cablebox}}}
+  - find: {key: oil_template, field: [oil, product_tmpl_id]}
+  - record: {key: wax, model: product.product, values: {name: {en: Furniture wax 500 g, hu: "Bútorviasz, 500 g", es: Cera para muebles 500 g, ro: Ceară pentru mobilă 500 g}, type: consu, is_storable: true, tracking: lot, list_price: {amount: {USD: 18, HUF: 6500, EUR: 16, RON: 80}}, standard_price: {round: 8}, image_1920: {image: cablebox}}}
+  - shot: {id: inventory-lots-track-by-lots, record: oil_template, open: &products stock.product_template_action_product, mark: "%is_storable, %tracking", crop: form}
+  - purchase: {key: po1, partner: metal, at: -6, lines: [[oil, 10, 11]], then: button_confirm}
+  - find: {key: in1, field: [po1, picking_ids]}
+  - find: {key: mv1, field: [in1, move_ids]}
+  - shot:
+      id: inventory-lots-validate-error
+      record: in1
+      open: &receipts stock.action_picking_tree_incoming
+      do: [{click: "button[name=button_validate]"}, {wait: ".modal .modal-body"}]
+      mark: ".modal .modal-body"
+      crop: modal
+  - shot: {id: inventory-lots-list-icon, record: in1, open: *receipts, mark: "%move_ids_without_package button.fa-list", crop: form}
+  - shot:
+      id: inventory-lots-import-lots
+      record: in1
+      open: *receipts
+      do: [{click: "%move_ids_without_package button.fa-list"}, {click: ".modal .o_widget_import_lots button"}, {fill: ["#next_serial_0", "LOT0001\nLOT0002\nLOT0003\nLOT0004\nLOT0005"]}]
+      mark: "last: .modal [name=next_serial]"
+      crop: "last: .modal-content"
+  - write: {key: mv1, values: {move_line_ids: {replace: [{product_id: "@oil", lot_name: LOT0001, quantity: 6, picking_id: "@in1"}, {product_id: "@oil", lot_name: LOT0002, quantity: 4, picking_id: "@in1"}]}}}
+  - shot:
+      id: inventory-lots-assign-manually
+      record: in1
+      open: *receipts
+      do: &details [{click: "%move_ids_without_package button.fa-list"}, {wait: ".modal %move_line_ids tr.o_data_row"}]
+      mark: ".modal %move_line_ids th[data-name=lot_name], .modal %move_line_ids td[name=lot_name], .modal %move_line_ids th[data-name=lot_id], .modal %move_line_ids td[name=lot_id]"
+      crop: modal
+  - deliver: {record: in1, at: -5}
+  - find: {key: lot1, model: stock.lot, domain: [[name, "=", LOT0001]]}
+  - find: {key: lot2, model: stock.lot, domain: [[name, "=", LOT0002]]}
+  - write: {key: lot1, values: {ref: B-2291, note: {en: Light oil from the February delivery, hu: Világos olaj a februári szállításból, es: Aceite claro de la entrega de febrero, ro: Ulei deschis din livrarea din februarie}}}
+  - record: {key: lotw1, model: stock.lot, values: {name: LOT0010, product_id: "@wax"}}
+  - record: {key: lotw2, model: stock.lot, values: {name: LOT0011, product_id: "@wax"}}
+  - stock: {at: -4, name: {en: Opening stock, hu: Nyitókészlet, es: Existencias iniciales, ro: Stoc inițial}, lines: [[wax, 12, null, lotw1], [wax, 20, null, lotw2]]}
+  - shot:
+      id: inventory-lots-print-labels
+      record: in1
+      open: *receipts
+      do: [{click: ".o_cp_action_menus .dropdown-toggle"}, {click: ".o-dropdown--menu .o_menu_item:has(.fa-print), .o-dropdown--menu .dropdown-toggle:has(.fa-print)"}, {click: "last: .o-dropdown--menu .o_menu_item"}, {click: ".modal %label_type input[data-value=lots]"}, {click: ".modal footer button.btn-primary"}, {wait: ".modal %label_quantity"}]
+      mark: ".modal %label_quantity, .modal %print_format"
+      crop: modal
+  - shot: {id: inventory-lots-dashboard, open: &lots stock.action_production_lot_form, do: [{click: "first: tr.o_group_header"}]}
+  - shot: {id: inventory-lots-lot-form, record: lot1, open: *lots, mark: ["%ref", "%note"], crop: form}
+  - write: {key: oil, values: {lot_properties_definition: {raw: [{name: aa11bb22cc33dd44, type: char, string: {en: Wood type, hu: Fafajta, es: Tipo de madera, ro: Tip de lemn}, default: ""}]}}}
+  - write: {key: lot1, values: {lot_properties: {raw: {aa11bb22cc33dd44: {en: Oak, hu: Tölgy, es: Roble, ro: Stejar}}}}}
+  - shot: {id: inventory-lots-add-property, record: lot1, open: *lots, mark: "%lot_properties .o_property_field, %lot_properties", crop: form}
+  - shot: {id: inventory-lots-group-by-number, open: *lots, context: {group_by: [name]}, mark: "tr.o_group_header", crop: list}
+  - shot:
+      id: inventory-lots-reserve-number
+      open: *lots
+      do: [{click: .o_list_button_add}, {fill: ["%name input", "000001"]}, {click: "%product_id input"}, {click: "first: .o-autocomplete--dropdown-item"}]
+      mark: ["%name", "%product_id"]
+      crop: form
+  - find: {key: intype, model: stock.picking.type, domain: [[code, "=", incoming]]}
+  - shot: {id: inventory-lots-operation-type, record: intype, open: &types stock.action_picking_type_list, mark: "%use_create_lots, %use_existing_lots", crop: form}
+  - order: {key: so1, partner: library, at: -1, lines: [[oil, 10]], then: action_confirm}
+  - find: {key: out1, field: [so1, picking_ids]}
+  - shot:
+      id: inventory-lots-pick-from
+      record: out1
+      open: &deliveries stock.action_picking_tree_outgoing
+      do: *details
+      mark: ".modal %move_line_ids th[data-name=quant_id], .modal %move_line_ids td[name=quant_id]"
+      crop: modal
+  - deliver: {record: out1, at: 0}
+  - paper: {id: inventory-lots-delivery-slip, report: stock.action_report_delivery, record: out1, pages: [1]}
+  - shot:
+      id: inventory-lots-traceability-report
+      record: lot1
+      open: *lots
+      do: [{click: "button[name='@xml:stock.action_stock_report']"}, {wait: ".o_stock_reports_page, .o_stock_reports_table"}]
+      crop: .o_action_manager
+      pad: 0
+
+  # --- Serial numbers ------------------------------------------------------------------------------
+  - record: {key: motor, model: product.product, values: {name: {en: Height-adjustable desk, hu: Állítható magasságú asztal, es: Escritorio de altura regulable, ro: Birou cu înălțime reglabilă}, type: consu, is_storable: true, tracking: serial, list_price: {amount: {USD: 690, HUF: 249900, EUR: 629, RON: 3150}}, standard_price: {round: 410}, image_1920: {image: desk}}}
+  - find: {key: motor_template, field: [motor, product_tmpl_id]}
+  - shot: {id: inventory-serial-numbers-create-new, record: intype, open: *types, mark: "%use_create_lots", crop: form}
+  - shot: {id: inventory-serial-numbers-product-form, record: motor_template, open: *products, mark: "%is_storable, %tracking", crop: form}
+  - record: {key: sn1, model: stock.lot, values: {name: SN0001, ref: AS-1180, product_id: "@motor"}}
+  - stock: {at: -4, name: {en: Opening stock, hu: Nyitókészlet, es: Existencias iniciales, ro: Stoc inițial}, lines: [[motor, 1, null, sn1]]}
+  - shot: {id: inventory-serial-numbers-new-number, record: sn1, open: *lots, mark: ["%name", "%ref"], crop: form}
+  - purchase: {key: po2, partner: metal, at: -3, lines: [[motor, 3, 410]], then: button_confirm}
+  - find: {key: in2, field: [po2, picking_ids]}
+  - find: {key: mv2, field: [in2, move_ids]}
+  - shot:
+      id: inventory-serial-numbers-generate-button
+      record: in2
+      open: *receipts
+      do: [{click: "%move_ids_without_package button.fa-list"}, {wait: ".modal .o_widget_generate_serials button"}]
+      mark: ".modal .o_widget_generate_serials button"
+      crop: modal
+  - shot:
+      id: inventory-serial-numbers-import-popup
+      record: in2
+      open: *receipts
+      do: [{click: "%move_ids_without_package button.fa-list"}, {click: ".modal .o_widget_import_lots button"}, {fill: ["#next_serial_0", "124\n125"]}]
+      mark: "last: .modal [name=next_serial]"
+      crop: "last: .modal-content"
+  - write: {key: mv2, values: {move_line_ids: {replace: [{product_id: "@motor", lot_name: "123", quantity: 1, picking_id: "@in2"}]}}}
+  - shot:
+      id: inventory-serial-numbers-add-line
+      record: in2
+      open: *receipts
+      do: *details
+      mark: "last: .modal %move_line_ids td[name=lot_name], .modal %move_line_ids td[name=lot_id]"
+      crop: modal
+  - shot:
+      id: inventory-serial-numbers-import-example
+      record: in2
+      open: *receipts
+      do: [{click: "%move_ids_without_package button.fa-list"}, {click: ".modal .o_widget_import_lots button"}, {fill: ["#next_serial_0", "124\n125"]}]
+      mark: "last: .modal .d-flex:has(> .o_cell > [for=keep_lines_0]), .modal .form-check:has(#keep_lines_0)"
+      crop: "last: .modal-content"
+  - write: {key: mv2, values: {move_line_ids: [{product_id: "@motor", lot_name: "124", quantity: 1, picking_id: "@in2"}, {product_id: "@motor", lot_name: "125", quantity: 1, picking_id: "@in2"}]}}
+  - shot:
+      id: inventory-serial-numbers-moves-page
+      record: in2
+      open: *receipts
+      do: [{click: "button[name=action_detailed_operations]"}, {wait: .o_list_view}]
+      mark: "th[data-name=lot_name], td[name=lot_name], th[data-name=lot_id], td[name=lot_id]"
+      crop: list
+  - purchase: {key: po3, partner: metal, at: -2, lines: [[motor, 3, 410]], then: button_confirm}
+  - find: {key: in3, field: [po3, picking_ids]}
+  - find: {key: mv3, field: [in3, move_ids]}
+  - write: {key: mv3, values: {move_line_ids: {replace: [{product_id: "@motor", lot_name: "201", quantity: 1, picking_id: "@in3"}, {product_id: "@motor", lot_name: "202", quantity: 1, picking_id: "@in3"}, {product_id: "@motor", lot_name: "203", quantity: 1, picking_id: "@in3"}, {product_id: "@motor", lot_name: "204", quantity: 1, picking_id: "@in3"}, {product_id: "@motor", lot_name: "205", quantity: 1, picking_id: "@in3"}]}}}
+  - shot: {id: inventory-serial-numbers-generate-quantity, record: in3, open: *receipts, mark: "%move_ids_without_package td[name=product_uom_qty], %move_ids_without_package td[name=quantity]", crop: form}
+  - purchase: {key: po4, partner: metal, at: -1, lines: [[motor, 1, 410]], then: button_confirm}
+  - find: {key: in4, field: [po4, picking_ids]}
+  - shot:
+      id: inventory-serial-numbers-field-on-receipt
+      record: in4
+      open: *receipts
+      do: &column [{click: "%move_ids_without_package .o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=lot_ids])"}, {key: Escape}, {click: "%move_ids_without_package tr.o_data_row td[name=lot_ids]"}, {fill: ["%move_ids_without_package td[name=lot_ids] input", SN0002]}]
+      mark: "%move_ids_without_package td[name=lot_ids]"
+      crop: form
+  - deliver: {record: in2, at: -1}
+  - order: {key: so2, partner: school, at: -1, lines: [[motor, 1]], then: action_confirm}
+  - find: {key: out2, field: [so2, picking_ids]}
+  - shot:
+      id: inventory-serial-numbers-show-field
+      record: out2
+      open: *deliveries
+      do: [{click: "%move_ids_without_package .o_optional_columns_dropdown button"}]
+      mark: ".o-dropdown--menu .o-dropdown-item:has(input[name=lot_ids])"
+      crop: form
+  - deliver: {record: out2, at: 0}
+  - paper: {id: inventory-serial-numbers-delivery-slip, report: stock.action_report_delivery, record: out2, pages: [1]}
+  - shot: {id: inventory-serial-numbers-dashboard, open: *lots, context: {group_by: [name]}, domain: [[product_id, "=", "@motor"]], mark: "tr.o_group_header", crop: list}

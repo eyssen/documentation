@@ -23,6 +23,8 @@ async function start() {
     context.setDefaultTimeout(12000);
     // Remembered choices, such as optional columns, must not carry over to the next picture.
     await context.addInitScript(() => { try { localStorage.clear(); } catch { /* about:blank */ } });
+    // Style sheets import web fonts. A failed import counts as a failed style sheet, and the website editor does not start.
+    await context.route(/^https:\/\/fonts\./, (route) => route.fulfill({ contentType: "text/css", body: "" }));
     context.on("weberror", (e) => trouble.push(e.error().stack || String(e.error())));
     context.on("console", (m) => m.type() === "error" && trouble.push(m.text()));
     page = await context.newPage();
@@ -57,7 +59,8 @@ const boxes = (selectors) => page.evaluate((list) => list.map((sel) => {
     // "first: .x" and "last: .x" take only one visible match instead of the union of all.
     const [, one, list_] = sel.match(/^(?:(first|last): )?(.*)$/s);
     const parts = (e) => e.matches(".o_field_widget") ? [e, ...e.querySelectorAll(".o_list_renderer")] : [e]; // the head of a list sticks out of its field
-    let found = [...document.querySelectorAll(list_)].flatMap(parts).map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height);
+    const [, css, text] = list_.match(/^(.*):has-text\('(.*)'\)$/s) || [, list_]; // text only at the very end
+    let found = [...document.querySelectorAll(css)].filter((e) => !text || e.textContent.includes(text)).flatMap(parts).map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height);
     if (one) found = one === "first" ? found.slice(0, 1) : found.slice(-1);
     if (!found.length) throw new Error("nothing visible for " + sel);
     const x = Math.min(...found.map((r) => r.left)), y = Math.min(...found.map((r) => r.top));

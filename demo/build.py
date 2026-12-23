@@ -29,6 +29,9 @@ DOCS = HERE.parent
 OWL = os.environ['OWL_SOURCE']
 sys.path[:0] = [OWL, str(HERE / 'lib')]
 
+# Several stories run at the same time: queries of one process only, or the shared memory of the computer runs out.
+os.environ.setdefault('PGOPTIONS', '-c max_parallel_workers_per_gather=0 -c max_parallel_maintenance_workers=0')
+
 import markupsafe  # noqa: E402
 import openpyxl  # noqa: E402
 import yaml  # noqa: E402
@@ -287,6 +290,7 @@ class Story:
         if 'hr.employee' in env:
             employee = user.employee_id or env['hr.employee'].create({'user_id': user.id, 'name': user.name})
             employee.name = user.name
+            self.keep('me', employee)
         # The colour of an avatar depends on the creation date, which comes from the base database.
         env.flush_all()
         env.cr.execute("UPDATE res_users SET create_date = %s WHERE id = %s", (self.today, user.id))
@@ -499,6 +503,7 @@ class Story:
             record = self.env.ref(s['key'][5:])
         else:
             record = self.env[self.models[s['key']]].with_user(self.user).browse(self.ids[s['key']])
+        record = record.sudo(s.get('sudo', False))  # for records only the program itself may change
         record.write({k: self.value(v) for k, v in s.get('values', {}).items()})
         for method in s.get('then', []):
             getattr(record, method)()
@@ -701,6 +706,9 @@ class Story:
             else:
                 s['crop'] = [s['crop']]
 
+        def flat(steps):  # a list of steps can hold another one, by its YAML anchor
+            return [one for step in steps for one in (flat(step) if isinstance(step, list) else [step])]
+
         def fields(value):
             if isinstance(value, str):
                 value = re.sub(r'@name:([\w.]+)', lambda m: self.env.ref(m[1]).display_name, value)  # entries of the Actions menu
@@ -713,7 +721,7 @@ class Story:
             if name in s:
                 s[name] = fields(s[name])
         s['do'] = [{verb: [fields(arg[0]), *arg[1:]] if isinstance(arg, list) else fields(arg)}
-                   for step in s.get('do', []) for verb, arg in step.items()]
+                   for step in flat(s.get('do', [])) for verb, arg in step.items()]
         if app := s.pop('app', self.story.get('app')):
             s['app'] = self.env.ref(app).id
         return s

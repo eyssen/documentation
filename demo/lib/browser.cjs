@@ -5,7 +5,7 @@ const { chromium } = require(process.env.DEMO_PLAYWRIGHT);
 const conf = JSON.parse(process.argv[2]); // {url, locale, tz, login, password, now}
 const settle = async (page) => {
     await page.waitForFunction(
-        () => !document.querySelector(".o_loading_indicator, .o_blockUI") && [...document.images].every((i) => i.complete),
+        () => !document.querySelector(".o_loading_indicator, .o_blockUI") && [...document.images].every((i) => i.complete || i.loading === "lazy"),
         undefined, { timeout: 15000 });
     await page.waitForTimeout(600);
 };
@@ -40,6 +40,7 @@ async function act(step) {
     else if (verb === "fill") await first(arg[0]).fill(String(arg[1]));
     else if (verb === "type") await first(arg[0]).pressSequentially(String(arg[1]), { delay: 40 });
     else if (verb === "upload") await page.locator(arg[0]).first().setInputFiles(arg[1]);
+    else if (verb === "inside") await page.frameLocator(arg[0]).locator(arg[1]).first().click(); // a page in a page
     else if (verb === "key") await page.keyboard.press(arg);
     else if (verb === "wait") await first(arg).waitFor();
     else throw new Error("unknown action " + verb);
@@ -75,11 +76,16 @@ async function shot(s) {
     await page.waitForSelector(s.ready || ".o_action_manager .o_view_controller, .o_action_manager .o_form_view, #wrapwrap");
     await settle(page);
     for (const step of s.do || []) await act(step);
-    // Everything in the crop has to fit into the window, inner scroll areas included.
-    if (s.crop) await page.locator(s.crop[0]).first().evaluate((e) => {
+    // Everything in the crop (or the mark, in a full window) has to fit into the window, inner scroll areas included.
+    const target = (s.crop || (s.full && s.highlight) || [])[0];
+    if (target) await page.locator(target.replace(/^(first|last): /, ""))[target.startsWith("last: ") ? "last" : "first"]().evaluate((e) => {
         const box = e.getBoundingClientRect();
-        if (box.top < 0 || box.bottom > innerHeight - 100) e.scrollIntoView({ block: "center" });
+        if (box.top < 0 || box.bottom > innerHeight - 180) e.scrollIntoView({ block: "center" });
     }, undefined, { timeout: 4000 });
+    // The theme styles a list in a form like a text field as soon as a line holds a text box (a section, a
+    // long description), and that cuts off the heading of the list. To be removed when the theme is corrected.
+    await page.addStyleTag({ content: ".o_field_widget:has(.o_list_renderer) { overflow: visible !important; background: none !important; }" });
+    if (s.hide) await page.addStyleTag({ content: `${s.hide} { display: none !important; }` });
     if (s.full || !s.crop) { // the whole window, menu included
         await page.mouse.move(0, 0);
         await page.waitForTimeout(200);
@@ -88,6 +94,8 @@ async function shot(s) {
         const { width, height } = page.viewportSize();
         return { marks: marks.map((m) => ({ x: m.x, y: m.y, r: Math.min(m.r, width - 6), b: Math.min(m.b, height - 6) })) };
     }
+    // The bar with the apps floats over the page and would lie across a cut-out.
+    await page.addStyleTag({ content: ".eyssen_appsbar_panel { visibility: hidden !important; }" });
     let area = await boxes(s.crop);
     const bottom = Math.max(...area.map((a) => a.b)), top = Math.min(...area.map((a) => a.y));
     if (bottom > 1000 || top < 0) {

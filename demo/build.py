@@ -27,6 +27,7 @@ DOCS = HERE.parent
 OWL = os.environ['OWL_SOURCE']
 sys.path[:0] = [OWL, str(HERE / 'lib')]
 
+import markupsafe  # noqa: E402
 import openpyxl  # noqa: E402
 import yaml  # noqa: E402
 import odoo  # noqa: E402
@@ -46,6 +47,17 @@ CROPS = {  # names for the usual cut-outs
     'buttons': [8, '.o-form-buttonbox'],
     'tab': [8, '.o_notebook'],
     'header': [0, '.o_control_panel', '.o_form_statusbar', '.oe_title, .o_form_sheet .o_group'],
+}
+ACTIONS = {  # the menu in which a record opens when the step names no other
+    'sale.order': 'sale.action_quotations_with_onboarding',
+    'account.move': 'account.action_move_out_invoice_type',
+    'purchase.order': 'purchase.purchase_form_action',
+    'product.template': 'sale.product_template_action',
+    'crm.lead': 'crm.crm_lead_action_pipeline',
+    'crm.team': 'sales_team.crm_team_action_config',
+    'hr.expense': 'hr_expense.hr_expense_actions_my_all',
+    'hr.expense.sheet': 'hr_expense.action_hr_expense_sheet_my_all',
+    'project.task': 'project.action_view_all_task',
 }
 PASSWORD = 'demo'  # local throw-away databases only
 
@@ -159,8 +171,12 @@ class Story:
             spec = val['pdf']
             return paper.make_pdf(self.value(spec['title']), [self.value(line) for line in spec.get('lines', [])],
                                   [(self.value(label), name) for label, name in spec.get('fields', [])])
+        if isinstance(val, dict) and set(val) == {'analytic'}:  # everything on one analytic account
+            return {str(self.value(val['analytic'])): 100}
         if isinstance(val, dict) and set(val) == {'image'}:
             return drawings.product_image(val['image'])
+        if isinstance(val, dict) and set(val) == {'logo'}:
+            return drawings.wordmark(self.value(val['logo']))
         if isinstance(val, dict) and set(val) == {'label'}:  # what a field is called in this language
             model, name = val['label']
             return self.env[model].with_context(lang=self.conf['code']).fields_get([name])[name]['string']
@@ -214,6 +230,8 @@ class Story:
                        'logo': base64.b64encode((Path(OWL) / world['company_logo']).read_bytes()),
                        'iap_enrich_auto_done': True})  # no lookup of the company at an online service
         env['account.chart.template'].try_loading(conf['chart'], company, install_demo=False)
+        # The cash journal has a currency of its own, so without one the bank would not be proposed for payments.
+        env['account.journal'].search([('type', '=', 'bank')]).write({'currency_id': currency.id})
         if tax := dict(world['sales_tax'].get(lang, {})):
             group = tax.pop('group')
             company.account_sale_tax_id.write({**tax, 'invoice_label': tax['name']})
@@ -224,14 +242,24 @@ class Story:
                     'email': 'sales@eyssen.example', 'signature': False, 'eyssen_color_scheme': 'light'})
         if 'stock.warehouse' in env:
             env['stock.warehouse'].search([]).write({'name': vals['name']})
+        if 'hr.employee' in env:
+            employee = user.employee_id or env['hr.employee'].create({'user_id': user.id, 'name': user.name})
+            employee.name = user.name
         # The colour of an avatar depends on the creation date, which comes from the base database.
         env.flush_all()
         env.cr.execute("UPDATE res_users SET create_date = %s WHERE id = %s", (self.today, user.id))
         env.cr.execute("UPDATE res_partner SET create_date = %s WHERE id = %s", (self.today, user.partner_id.id))
+        if 'hr.employee' in env:
+            env.cr.execute("UPDATE hr_employee SET create_date = %s WHERE id = %s", (self.today, employee.id))
         env.invalidate_all()
         env['ir.cron'].search([]).write({'active': False})
         env['ir.mail_server'].search([]).write({'active': False})
         env['ir.config_parameter'].set_param('iap.endpoint', 'http://127.0.0.1:9')
+        # Shown in links and texts instead of the address of the local server.
+        env['ir.config_parameter'].set_param('web.base.url', 'https://erp.eyssen.example')
+        env['ir.config_parameter'].set_param('web.base.url.freeze', 'True')
+        if 'website' in env:
+            env['website'].search([]).write({'name': vals['name'], 'logo': company.logo})
         self.user = user
 
         def partner(key, spec, parent=None):
@@ -240,6 +268,7 @@ class Story:
                 'parent_id': parent.id if parent else False, 'type': spec.get('type', 'contact'),
                 'country_id': country.id, 'state_id': env.ref(conf['state']).id if 'state' in conf else False,
                 'email': spec.get('email', False),
+                'is_customer': not spec.get('supplier', False), 'is_supplier': spec.get('supplier', False),
                 **{f: spec[f][lang] for f in ('street', 'city', 'zip') if f in spec}})
             self.keep(key, record)
             for child_key, child in spec.get('children', {}).items():
@@ -280,7 +309,10 @@ class Story:
 
     def step_record(self, s):
         self.at(s.get('at'))
-        record = self.env[s['model']].with_user(self.user).create({k: self.value(v) for k, v in s['values'].items()})
+        def plain(value):
+            return [plain(v) for v in value] if isinstance(value, list) else self.value(value)
+        context = {k: plain(v) for k, v in s.get('context', {}).items()}
+        record = self.env[s['model']].with_user(self.user).with_context(**context).create({k: self.value(v) for k, v in s['values'].items()})
         self.keep(s['key'], record)
         for method in s.get('then', []):
             getattr(record, method)()
@@ -292,6 +324,86 @@ class Story:
                 self.keep(f'{key}_{number}', self.env['product.attribute.value'].create({
                     'attribute_id': self.ids[key], 'name': self.value(name), 'color': number,
                     'html_color': s['colors'][number - 1] if 'colors' in s else False}))
+
+    def step_find(self, s):
+        """Name a record that Odoo made itself: the newest one behind a field, or the first one of a search."""
+        self.env.invalidate_all()
+        if 'field' in s:
+            key, name = s['field']
+            records = self.env[self.models[key]].browse(self.ids[key]).mapped(name)
+            self.keep(s['key'], records.sorted('id')[-1])
+        else:
+            self.keep(s['key'], self.env[s['model']].browse(self.value({'search': [s['model'], s['domain']]})))
+
+    def step_lead(self, s):
+        """A lead or an opportunity. `revenue` is in USD, `won` and `lost` are the day on which it was closed."""
+        self.at(s['at'])
+        rate = {'USD': 1, 'HUF': 350, 'EUR': 0.9, 'RON': 4.5}[self.conf['currency']]
+        partner = self.env['res.partner'].browse(self.ids[s['partner']]) if s.get('partner') else self.env['res.partner']
+        values = {'name': self.value(s['name']), 'type': s.get('type', 'opportunity'), 'partner_id': partner.id,
+                  'user_id': self.user.id, 'expected_revenue': round(s.get('revenue', 0) * rate / 100) * 100,
+                  **({'stage_id': self.env.ref(f"crm.stage_lead{s['stage']}").id} if s.get('stage') else {}),
+                  **{k: self.value(v) for k, v in s.get('values', {}).items()}}
+        lead = self.env['crm.lead'].with_user(self.user).with_context(mail_create_nosubscribe=True).create(values)
+        if s.get('key'):
+            self.keep(s['key'], lead)
+        if 'won' in s:
+            self.at(s['won'])
+            lead.action_set_won()
+        if 'lost' in s:
+            self.at(s['lost'])
+            lead.action_set_lost(lost_reason_id=self.env.ref(f"crm.lost_reason_{s.get('reason', 1)}").id)
+
+    def step_activity(self, s):
+        self.at(s.get('at'))
+        record = self.env[self.models[s['record']]].with_user(self.user).browse(self.ids[s['record']])
+        due = (self.today + datetime.timedelta(days=s['due'])).date()
+        self.keep(s.get('key', 'activity'), record.activity_schedule(
+            s['type'], due, summary=self.value(s.get('summary', '')), user_id=self.user.id))
+
+    def step_message(self, s):
+        """A message in the chatter: a text, or a note made from a template."""
+        self.at(s.get('at'))
+        record = self.env[self.models[s['record']]].browse(self.ids[s['record']])
+        author = self.ids[s['author']] if s.get('author') else self.user.partner_id.id
+        if s.get('template'):
+            record.message_post_with_source(s['template'], render_values={k: v if isinstance(v, list) else self.value(v) for k, v in s["values"].items()},
+                                            subtype_xmlid='mail.mt_note')
+        else:
+            record.with_context(mail_notify_force_send=False).message_post(
+                body=markupsafe.Markup(self.value(s['text'])), author_id=author, email_from=s.get('email'),
+                message_type=s.get('kind', 'comment'), subtype_xmlid='mail.mt_comment', notify_author=False)
+
+    def step_deliver(self, s):
+        """Send out everything that is left on an order."""
+        self.at(s.get('at'))
+        self.env.invalidate_all()
+        order = self.env['sale.order'].with_user(self.user).browse(self.ids[s['order']])
+        order.picking_ids.filtered(lambda p: p.state not in ('done', 'cancel')).with_context(skip_backorder=True).button_validate()
+        self.keep(s['order'] + '_out', order.picking_ids.sorted('id')[-1])
+
+    def step_invoice(self, s):
+        """Invoice an order: all of it, or a down payment of `percent`. `post` and `pay` go further."""
+        moment = self.at(s.get('at'))
+        self.env.invalidate_all()
+        order = self.env['sale.order'].with_user(self.user).browse(self.ids[s['order']])
+        before = order.invoice_ids
+        method = {'advance_payment_method': 'percentage', 'amount': s['percent']} if 'percent' in s else {}
+        self.env['sale.advance.payment.inv'].with_user(self.user).with_context(
+            active_model='sale.order', active_ids=order.ids, active_id=order.id).create(method).create_invoices()
+        invoice = order.invoice_ids - before
+        invoice.invoice_date = moment.date()
+        self.keep(s['key'], invoice)
+        if s.get('post') or s.get('pay'):
+            invoice.action_post()
+        if s.get('pay'):
+            self.step_pay({'key': s['key']})
+
+    def step_pay(self, s):
+        self.at(s.get('at'))
+        invoice = self.env['account.move'].with_user(self.user).browse(self.ids[s['key']])
+        self.env['account.payment.register'].with_user(self.user).with_context(
+            active_model='account.move', active_ids=invoice.ids).create({}).action_create_payments()
 
     def step_write(self, s):
         self.at(s.get('at'))
@@ -331,11 +443,13 @@ class Story:
             return self.env[self.models[s['record']]].browse(self.ids[s['record']]).website_url
         if s.get('portal'):
             return self.env[self.models[s['record']]].browse(self.ids[s['record']]).get_portal_url()
-        action = s.get('open') or {'sale.order': 'sale.action_quotations_with_onboarding'}.get(self.models[s['record']])
+        action = s['open'] if 'open' in s else ACTIONS.get(self.models[s['record']])
         path = f'/odoo/action-{action}' if action else f"/odoo/m-{self.models[s['record']]}"
         if s.get('record'):
             path += f"/{self.ids[s['record']]}"
-        return path + ('?debug=1' if s.get('debug') else '')
+        query = [f"view_type={s['view']}"] if s.get('view') else []
+        query += ['debug=1'] if s.get('debug') else []
+        return path + ('?' + '&'.join(query) if query else '')
 
     def step_ui(self, s):
         self.env.cr.commit()
@@ -348,8 +462,13 @@ class Story:
         self.env.invalidate_all()
 
     def short_forms(self, s):
-        """setting: x, tab: x, mark: x, crop: <name>, and %field for the widget of a field."""
+        """setting: x, tab: x, mark: x, crop: <name>, filter: <domain>, and %field for the widget of a field."""
         s = dict(s)
+        if domain := s.pop('filter', None):  # the custom filter window; the rules are typed into its code editor
+            domain = re.sub(r'@[\w:.]+', lambda m: str(self.value(m[0])), domain)
+            s = {'debug': True, 'crop': 'modal', 'hide': '.o_domain_selector_debug_container, .o_debug_manager', **s, 'do': [
+                {'click': '.o_searchview_dropdown_toggler'}, {'click': '.o_add_custom_filter'},
+                {'fill': ['.modal .o_domain_selector_debug_container textarea', domain]}, {'key': 'Tab'}, *s.get('do', [])]}
         if box := s.pop('setting', None):
             box = f'.o_setting_box:has({box})' if box[0] in '%.' else f'#{box}'
             box = f'{box} > .o_setting_left_pane, {box} > .o_setting_right_pane'
@@ -368,6 +487,7 @@ class Story:
 
         def fields(value):
             if isinstance(value, str):
+                value = re.sub(r'@xml:([\w.]+)', lambda m: str(self.env.ref(m[1]).id), value)  # buttons of actions
                 return re.sub(r'%([a-z]\w*)', r'.o_field_widget[name=\1]', value)
             if isinstance(value, list):
                 return [fields(v) for v in value]
@@ -391,6 +511,11 @@ class Story:
         self.at(0)
         s = self.short_forms(s)
         path = self.path(s)  # may write the access token of a portal page
+        action = context = None
+        if 'context' in s:  # other default filters and groupings, for this picture only
+            action = self.env.ref(s['open'])
+            context = action.context
+            action.context = repr(self.value(s.pop('context')))
         self.env.cr.commit()
         self.start_browser()
         self.browser('clock', {'now': self.today.isoformat() + 'Z'})
@@ -398,6 +523,8 @@ class Story:
         try:
             answer = self.browser('shot', {'full': sid in self.first, **s, 'path': path, 'do': self.ui_steps(s), 'out': raw})
         except RuntimeError as e:
+            if action:
+                action.context = context
             if os.path.exists(raw + '.failed.png'):  # what the page looked like, to find the reason
                 (Path(os.environ['DEMO_DATA']) / 'failed').mkdir(exist_ok=True)
                 shutil.move(raw + '.failed.png', Path(os.environ['DEMO_DATA']) / 'failed' / f'{sid}.{self.lang}.png')
@@ -405,6 +532,8 @@ class Story:
             return
         self.env.cr.commit()
         self.env.invalidate_all()  # the page may have saved something
+        if action:
+            action.context = context
         self.result[sid] = store(raw, {'marks': answer['marks'], 'numbered': s.get('numbered', False)}, sid, self.lang, self.check)
 
     def step_sheet(self, s):

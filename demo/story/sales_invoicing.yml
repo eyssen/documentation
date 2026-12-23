@@ -1,0 +1,266 @@
+# Sales > Invoicing: down payments, invoicing policy, pro-forma, milestones, expenses, time and materials.
+base: sales_invoicing
+modules: [contacts, sale_management, sale_stock, sale_project, sale_timesheet, sale_expense, sale_purchase, purchase,
+          eyssen_accountant]
+
+steps:
+  - sequence: {code: sale.order, next: 42}
+  - settings: {group_analytic_accounting: true, group_proforma_sales: true, group_project_milestone: true,
+               module_hr_timesheet: true, use_invoice_terms: false,
+               product_weight_in_lbs: {en: "1", hu: "0", es: "0", ro: "0"}}
+
+  # --- Down payments: S00042 -----------------------------------------------------------------------
+  - order: {key: dp, partner: office_customer, at: -8, lines: [[desk, 5]], then: action_confirm}
+  - shot:
+      id: sales-down-payment-create-invoices-popup
+      record: dp
+      do: &half [{click: &create ".o_statusbar_buttons button[name='@xml:sale.action_view_sale_advance_payment_inv']"}, {click: ".modal %advance_payment_method input[data-value=percentage]"}, {fill: [".modal %amount input", "50"]}]
+      mark: ".modal %advance_payment_method"
+  - shot: {id: sales-down-payment-product-form, record: desk_template, mark: ["%invoice_policy", "%list_price", "%standard_price"], crop: form}
+  - shot: {id: sales-down-payment-confirmed-order, record: dp, mark: *create, crop: form}
+  - shot:
+      id: sales-down-payment-100-percent
+      record: dp
+      do: [{click: *create}, {click: ".modal %advance_payment_method input[data-value=percentage]"}, {fill: [".modal %amount input", "100"]}]
+      mark: ".modal #payment_method_details"
+      crop: modal
+  - invoice: {key: dp1, order: dp, percent: 50, at: -7}
+  - shot: {id: sales-down-payment-draft-invoice, record: dp1, mark: "last: %invoice_line_ids tr.o_data_row", crop: form}
+  - shot:
+      id: sales-down-payment-income-account-search
+      record: dp1
+      do:
+        - click: "last: %invoice_line_ids tr.o_data_row td[name=account_id]"
+        - click: "%invoice_line_ids tr.o_selected_row td[name=account_id] input"
+        - fill: ["%invoice_line_ids tr.o_selected_row td[name=account_id] input", ""]
+        - key: ArrowDown
+        - key: Enter
+        - wait: ".modal .o_list_table"
+      mark: ".modal .o_create_button"
+      crop: modal
+  - write: {key: dp1, values: {}, then: [action_post], at: -7}
+  - shot: &payment
+      id: sales-down-payment-register-payment-popup
+      record: dp1
+      do: [{click: "button[name=action_register_payment]"}, {wait: ".modal button[name=action_create_payments]"}]
+      mark: ".modal button[name=action_create_payments]"
+      crop: modal
+  - pay: {key: dp1, at: -6}
+  - shot: &ribbon {id: sales-down-payment-paid-banner, record: dp1, mark: "first: .ribbon span", crop: form}
+  - shot: {id: sales-down-payment-order-lines-section, record: dp, mark: "%order_line tr.o_is_line_section, %order_line tr.o_is_line_section ~ tr.o_data_row", crop: tab}
+  - shot: {id: sales-down-payment-deduct-popup, record: dp, do: [{click: *create}], mark: ".modal .o_inner_group:has(%amount_invoiced)", crop: modal}
+  - invoice: {key: dp2, order: dp, at: -1, post: true}
+  - shot: {<<: *payment, id: sales-down-payment-second-register-payment, record: dp2, mark: ".modal %amount"}
+  - pay: {key: dp2}
+  - shot: {<<: *ribbon, id: sales-down-payment-final-invoice-paid, record: dp2, mark: ["%invoice_line_ids tr.o_is_line_section ~ tr.o_data_row", "first: .ribbon span"]}
+
+  # --- Invoicing policy: S00043 --------------------------------------------------------------------
+  - shot: {id: sales-invoicing-policy-setting, setting: "%default_invoice_policy", open: sale.action_sale_config_settings}
+  - write: {key: chair_template, values: {invoice_policy: delivery}}
+  - shot: {id: sales-invoicing-policy-product-field, record: chair_template, mark: "%invoice_policy", crop: form}
+  - order: {key: pol, partner: school, at: -4, lines: [[chair, 10]], then: action_confirm}
+  - shot:
+      id: sales-invoicing-policy-nothing-to-invoice
+      record: pol
+      do: [{click: *create}, {click: ".modal %advance_payment_method input[data-value=delivered]"}, {click: ".modal button[name=create_invoices]"}, {wait: ".modal.o_error_dialog, .o_dialog .modal-body[role=alert], .o_error_dialog"}]
+      mark: "last: .modal .modal-body"
+      crop: "last: .modal .modal-content"
+  - find: {key: pol_out, field: [pol, picking_ids]}
+  - write: {key: pol_out, values: {}, then: [button_validate], at: -2}
+  - shot: {id: sales-invoicing-policy-delivered-invoiced-columns, record: pol, mark: "%order_line th[data-name=qty_delivered], %order_line th[data-name=qty_invoiced], %order_line td[name=qty_delivered], %order_line td[name=qty_invoiced]", crop: tab}
+
+  # --- Pro-forma: S00044 ---------------------------------------------------------------------------
+  - order: {key: pro, partner: library, at: -1, lines: [[desk, 2], [shelf, 4]]}
+  - shot: {id: sales-proforma-setting, setting: "%group_proforma_sales", open: sale.action_sale_config_settings}
+  - shot: {id: sales-proforma-send-button, record: pro, mark: "#send_proforma_primary", crop: [.o_control_panel, .o_form_statusbar, .oe_title], pad: 0}
+  - shot:
+      id: sales-proforma-email-popup
+      record: pro
+      do: [{click: "#send_proforma_primary"}, {wait: ".modal .o_attachment, .modal .o-mail-AttachmentCard, .modal %attachment_ids"}]
+      mark: ".modal %attachment_ids li"
+      crop: modal
+  - paper: {id: sales-proforma-pdf, report: sale.action_report_pro_forma_invoice, record: pro, pages: [1]}
+
+  # --- Milestones: S00045 --------------------------------------------------------------------------
+  - record: {key: mproj, model: project.project, values: {name: {en: Office renovation, hu: Irodafelújítás, es: Reforma de oficina, ro: Renovare birou}, allow_billable: true, allow_milestones: true, partner_id: "@office_customer"}}
+  - record: {key: stage1, model: project.task.type, values: {name: {en: To do, hu: Teendő, es: Por hacer, ro: De făcut}, sequence: 1, project_ids: ["@mproj"]}}
+  - record: {key: stage2, model: project.task.type, values: {name: {en: In progress, hu: Folyamatban, es: En curso, ro: În lucru}, sequence: 2, project_ids: ["@mproj"]}}
+  - record: {key: stage3, model: project.task.type, values: {name: {en: Done, hu: Kész, es: Hecho, ro: Finalizat}, sequence: 3, project_ids: ["@mproj"]}}
+  - record: {key: mtpl, model: project.project, values: {name: {en: Standard project, hu: Általános projekt, es: Proyecto estándar, ro: Proiect standard}, allow_billable: true, allow_milestones: true}}
+  - record: &service
+      key: design
+      model: product.product
+      values:
+        name: {en: Design phase, hu: Tervezési szakasz, es: Fase de diseño, ro: Faza de proiectare}
+        type: service
+        list_price: {amount: {USD: 1800, HUF: 640000, EUR: 1600, RON: 8000}}
+        service_policy: delivered_milestones
+        service_tracking: task_global_project
+        project_id: "@mproj"
+  - record:
+      <<: *service
+      key: build
+      values:
+        name: {en: Installation phase, hu: Kivitelezési szakasz, es: Fase de instalación, ro: Faza de montaj}
+        type: service
+        list_price: {amount: {USD: 3200, HUF: 1150000, EUR: 2900, RON: 14500}}
+        service_policy: delivered_milestones
+        service_tracking: task_global_project
+        project_id: "@mproj"
+  - find: {key: design_template, field: [design, product_tmpl_id]}
+  - shot: {id: sales-milestone-product-type, record: design_template, mark: "%type"}
+  - shot: {id: sales-milestone-invoicing-policy, record: design_template, mark: "%service_policy", crop: tab}
+  - shot: {id: sales-milestone-create-on-order-task, record: design_template, mark: ["%service_tracking", "%project_id"], crop: tab}
+  - shot: {id: sales-milestone-product-summary, record: design_template, crop: form}
+  - write: {key: design_template, values: {service_tracking: task_in_project, project_id: false, project_template_id: "@mtpl"}}
+  - shot: {id: sales-milestone-create-on-order-project, record: design_template, mark: ["%service_tracking", "%project_template_id"], crop: tab}
+  - write: {key: design_template, values: {service_tracking: task_global_project, project_template_id: false, project_id: "@mproj"}}
+  - order: {key: ms, partner: office_customer, at: -6, lines: [[design, 1], [build, 1]], then: action_confirm}
+  - record: {key: m1, model: project.milestone, values: {name: {en: Design phase, hu: Tervezési szakasz, es: Fase de diseño, ro: Faza de proiectare}, project_id: "@mproj", sale_line_id: "@ms_design", deadline: {day: 10}}}
+  - record: {key: m2, model: project.milestone, values: {name: {en: Handover, hu: Átadás, es: Entrega, ro: Predare}, project_id: "@mproj", sale_line_id: "@ms_build", deadline: {day: 45}}}
+  - find: {key: mt1, model: project.task, domain: [[sale_line_id, "=", "@ms_design"]]}
+  - write: {key: mt1, values: {milestone_id: "@m1"}}
+  - find: {key: mt2, model: project.task, domain: [[sale_line_id, "=", "@ms_build"]]}
+  - write: {key: mt2, values: {milestone_id: "@m2"}}
+  - shot: &milestones
+      id: sales-milestone-add-milestones
+      record: ms
+      do: [{click: "button[name=action_view_milestone]"}, {wait: "td[name=deadline]"}]
+      mark: .o_list_button_add
+      crop: list
+  - shot:
+      id: sales-milestone-tasks-page
+      record: ms
+      do: [{click: "button[name=action_view_task]"}, {wait: ".o_kanban_view, .o_list_view"}]
+      crop: [.o_control_panel, ".o_kanban_group"]
+      pad: 0
+  - shot: {id: sales-milestone-task-milestone-field, record: mt1, mark: "%milestone_id", crop: form}
+  - write: {key: m1, values: {is_reached: true}}
+  - shot: {<<: *milestones, id: sales-milestone-mark-reached, mark: "first: td[name=is_reached]"}
+  - shot: {id: sales-milestone-delivered-line, record: ms, mark: "%order_line th[data-name=qty_delivered], %order_line td[name=qty_delivered]", crop: tab}
+  - shot: {id: sales-milestone-create-invoices-popup, record: ms, do: [{click: *create}], mark: ".modal button[name=create_invoices]", crop: modal}
+  - invoice: {key: ms1, order: ms, at: -1}
+  - shot: {id: sales-milestone-invoice-draft, record: ms1, mark: "%invoice_line_ids tr.o_data_row", crop: form}
+  - write: {key: ms1, values: {}, then: [action_post], at: -1}
+  - shot: {<<: *payment, id: sales-milestone-register-payment-popup, record: ms1}
+  - pay: {key: ms1}
+  - shot: {<<: *ribbon, id: sales-milestone-invoice-in-payment, record: ms1}
+  - shot: {id: sales-milestone-invoiced-column, record: ms, mark: "%order_line th[data-name=qty_invoiced], %order_line td[name=qty_invoiced]", crop: tab}
+  - shot: {id: sales-milestone-invoices-smart-button, record: ms, mark: "button[name=action_view_invoice]", crop: buttons}
+
+  # --- Reinvoiced expenses: S00046 -----------------------------------------------------------------
+  - record:
+      key: assembly
+      model: product.product
+      values: {name: {en: On-site assembly, hu: Helyszíni összeszerelés, es: Montaje a domicilio, ro: Montaj la fața locului}, type: service, list_price: {amount: {USD: 65, HUF: 14500, EUR: 45, RON: 220}}, service_policy: delivered_manual}
+  - write: {key: "@xml:hr_expense.expense_product_meal", values: {expense_policy: cost}}
+  - write: {key: "@xml:hr_expense.expense_product_travel_accommodation", values: {expense_policy: cost}}
+  - order: {key: ex, partner: restaurant, at: -5, lines: [[assembly, 8]], then: action_confirm}
+  - shot: {id: sales-expense-confirmed-order, record: ex}
+  - shot: {id: sales-expense-blank-form, open: hr_expense.hr_expense_actions_my_all, do: [{click: .o_list_button_add}], crop: form}
+  - shot:
+      id: sales-expense-category-search
+      open: hr_expense.hr_expense_actions_my_all
+      do: [{click: .o_list_button_add}, {click: "%product_id input"}, {wait: .o-autocomplete--dropdown-menu}]
+      mark: ".o-autocomplete--dropdown-item:nth-child(3)"
+      crop: ["%product_id", .o-autocomplete--dropdown-menu, ".o_inner_group:has(%product_id)"]
+  - record: &expense
+      key: ex1
+      model: hr.expense
+      at: -3
+      values:
+        name: {en: Client dinner, hu: Ügyfélvacsora, es: Cena con el cliente, ro: Cină cu clientul}
+        product_id: "@xml:hr_expense.expense_product_meal"
+        date: {day: -3}
+        total_amount_currency: {amount: {USD: 86, HUF: 28500, EUR: 74, RON: 390}}
+        payment_mode: own_account
+        sale_order_id: "@ex"
+  - shot: {id: sales-expense-filled-form, record: ex1, mark: "%sale_order_id", crop: form}
+  - write: {key: ex1, values: {}, then: [action_submit_expenses]}
+  - find: {key: ex1s, field: [ex1, sheet_id]}
+  - shot: {id: sales-expense-report-summary, record: ex1s, mark: "button[name=action_submit_sheet]", crop: form}
+  - write: {key: ex1s, values: {}, then: [action_submit_sheet]}
+  - shot: {id: sales-expense-report-approve, record: ex1s, open: hr_expense.action_hr_expense_sheet_all, mark: "button[name=action_approve_expense_sheets]", crop: header}
+  - write: {key: ex1s, values: {}, then: [action_approve_expense_sheets]}
+  - shot: {id: sales-expense-report-post, record: ex1s, open: hr_expense.action_hr_expense_sheet_all, mark: "button[name=action_sheet_move_post]", crop: header}
+  - write: {key: ex1s, values: {}, then: [action_sheet_move_post]}
+  - shot: {id: sales-expense-categories-list, open: hr_expense.hr_expense_product, mark: "th[data-name=expense_policy], td[name=expense_policy]", crop: list}
+  - shot: {id: sales-expense-reinvoice-field, path: "/odoo/action-hr_expense.hr_expense_product/@xml:hr_expense.expense_product_meal", mark: "%expense_policy", crop: form}
+  - shot: {id: sales-expense-order-line-added, record: ex, mark: &lastline "last: %order_line tr.o_data_row", crop: tab}
+  - shot: {id: sales-expense-create-invoices-popup, record: ex, do: [{click: *create}], mark: ".modal button[name=create_invoices]", crop: modal}
+  - invoice: {key: ex_inv, order: ex}
+  - shot: {id: sales-expense-invoice-draft, record: ex_inv, mark: "%invoice_line_ids tr.o_data_row", crop: form}
+  - write: {key: ex_inv, values: {}, then: [action_post]}
+  - shot: {id: sales-expense-invoice-posted, record: ex_inv, mark: "button[name=action_register_payment]", crop: header}
+  - shot: {<<: *payment, id: sales-expense-register-payment-popup, record: ex_inv}
+  - pay: {key: ex_inv}
+  - shot: {<<: *ribbon, id: sales-expense-invoice-in-payment, record: ex_inv}
+
+  # --- Time and materials: S00047 ------------------------------------------------------------------
+  - shot: {id: sales-time-materials-analytic-setting, setting: "%group_analytic_accounting", open: account.action_account_config}
+  - shot: {id: sales-time-materials-timesheets-setting, setting: log_time_tasks_setting, open: project.project_config_settings_action}
+  - record:
+      key: consulting
+      model: product.product
+      values: {name: {en: Interior design consulting, hu: Belsőépítészeti tanácsadás, es: Asesoría de interiorismo, ro: Consultanță de design interior}, type: service, list_price: {amount: {USD: 95, HUF: 24000, EUR: 70, RON: 350}}, uom_id: "@xml:uom.product_uom_hour", uom_po_id: "@xml:uom.product_uom_hour", service_policy: delivered_timesheet, service_tracking: task_in_project}
+  - find: {key: consulting_template, field: [consulting, product_tmpl_id]}
+  - shot: {id: sales-time-materials-service-product, record: consulting_template, mark: ["%service_policy", "%service_tracking"], crop: form}
+  - order: {key: tm, partner: library, at: -10, lines: [[consulting, 8]], then: action_confirm}
+  - find: {key: tmproj, field: [tm, project_ids]}
+  - find: {key: tmtask, field: [tm, tasks_ids]}
+  - find: {key: tmacc, field: [tmproj, account_id]}
+  - shot: {id: sales-time-materials-project-task-buttons, record: tm, mark: ["button[name=action_view_project_ids]", "button[name=action_view_task]"], crop: buttons}
+  - record: {key: t1, model: account.analytic.line, values: {date: {day: -6}, project_id: "@tmproj", task_id: "@tmtask", unit_amount: 3, name: {en: Site survey, hu: Helyszíni felmérés, es: Visita y medición, ro: Vizită și măsurători}}}
+  - record: {key: t2, model: account.analytic.line, values: {date: {day: -4}, project_id: "@tmproj", task_id: "@tmtask", unit_amount: 2, name: {en: Floor plan, hu: Alaprajz, es: Plano de planta, ro: Plan de amenajare}}}
+  - shot: {id: sales-time-materials-task-timesheets-tab, record: tmtask, tab: page_timesheets, mark: ".oe_subtotal_footer", crop: tab}
+  - invoice: {key: tm1, order: tm, at: -3}
+  - shot: {id: sales-time-materials-invoice-draft-time, record: tm1, mark: ["%invoice_line_ids td[name=quantity]", "%invoice_line_ids td[name=analytic_distribution]"], crop: form}
+  - write: {key: tm1, values: {}, then: [action_post], at: -3}
+  - record:
+      <<: *expense
+      key: ex2
+      values:
+        name: {en: Train ticket, hu: Vonatjegy, es: Billete de tren, ro: Bilet de tren}
+        product_id: "@xml:hr_expense.expense_product_travel_accommodation"
+        date: {day: -3}
+        total_amount_currency: {amount: {USD: 60, HUF: 9800, EUR: 48, RON: 140}}
+        payment_mode: own_account
+        sale_order_id: "@tm"
+        analytic_distribution: {analytic: "@tmacc"}
+  - shot: {id: sales-time-materials-expense-form, record: ex2, mark: ["%sale_order_id", "%analytic_distribution"], crop: form}
+  - write: {key: ex2, values: {}, then: [action_submit_expenses]}
+  - find: {key: ex2s, field: [ex2, sheet_id]}
+  - shot: {id: sales-time-materials-expense-report, record: ex2s, crop: form}
+  - write: {key: ex2s, values: {}, then: [action_submit_sheet, action_approve_expense_sheets, action_sheet_move_post]}
+  - shot: {id: sales-time-materials-expense-order-line, record: tm, mark: *lastline, crop: tab}
+  - invoice: {key: tm2, order: tm, at: -2}
+  - shot: {id: sales-time-materials-expense-invoice, record: tm2, mark: "%invoice_line_ids tr.o_data_row", crop: form}
+  - write: {key: tm2, values: {}, then: [action_post], at: -2}
+  - record:
+      key: subcontract
+      model: product.product
+      values: {name: {en: Subcontracted installation, hu: Alvállalkozói szerelés, es: Montaje subcontratado, ro: Montaj prin subcontractor}, type: service, list_price: {amount: {USD: 450, HUF: 120000, EUR: 380, RON: 1700}}, standard_price: {amount: {USD: 380, HUF: 98000, EUR: 310, RON: 1400}}, service_policy: delivered_manual, can_be_expensed: true, expense_policy: cost, purchase_method: purchase}
+  - find: {key: subcontract_template, field: [subcontract, product_tmpl_id]}
+  - shot: {id: sales-time-materials-purchase-product, record: subcontract_template, mark: ["%can_be_expensed", "%service_policy"], crop: form}
+  - sequence: {code: purchase.order, next: 12}
+  - record: {key: po, model: purchase.order, at: -1, values: {partner_id: "@installer", order_line: [{product_id: "@subcontract", product_qty: 1, price_unit: {amount: {USD: 380, HUF: 98000, EUR: 310, RON: 1400}}, analytic_distribution: {analytic: "@tmacc"}}]}}
+  - shot:
+      id: sales-time-materials-po-analytic-column
+      record: po
+      do: [{click: "%order_line .o_optional_columns_dropdown button"}]
+      mark: ".o-dropdown--menu .o-dropdown-item:has(input[name=analytic_distribution])"
+      crop: [.o_notebook, .o-dropdown--menu]
+  - shot:
+      id: sales-time-materials-po-analytic-value
+      record: po
+      do: [{click: "%order_line .o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=analytic_distribution])"}, {key: Escape}, {click: "%order_line tr.o_data_row td[name=analytic_distribution]"}, {wait: .analytic_distribution_popup}]
+      mark: .analytic_distribution_popup
+      crop: [.o_notebook, .analytic_distribution_popup]
+  - write: {key: po, values: {}, then: [button_confirm, action_create_invoice], at: -1}
+  - find: {key: bill, field: [po, invoice_ids]}
+  - write: {key: bill, values: {invoice_date: {day: -1}}}
+  - shot: {id: sales-time-materials-vendor-bill, record: bill, open: account.action_move_in_invoice_type, mark: "%invoice_line_ids th[data-name=analytic_distribution], %invoice_line_ids td[name=analytic_distribution]", crop: form}
+  - write: {key: bill, values: {}, then: [action_post]}
+  - shot: {id: sales-time-materials-purchase-order-line, record: tm, mark: *lastline, crop: tab}
+  - invoice: {key: tm3, order: tm}
+  - shot: {id: sales-time-materials-purchase-invoice, record: tm3, mark: "%invoice_line_ids tr.o_data_row", crop: form}

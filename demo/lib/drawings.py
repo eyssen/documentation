@@ -2,7 +2,7 @@
 import base64
 import io
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 WOOD, DARK, STEEL, BLUE, LIGHT = '#c8925a', '#8a5e34', '#5c6670', '#2f5f9e', '#e9edf2'
 # shape name -> list of (kind, box or points in a 100 x 100 grid, colour)
@@ -47,4 +47,18 @@ def product_image(shape):
             pen.polygon(points, fill=color)
     data = io.BytesIO()
     image.resize((size, size), Image.LANCZOS).save(data, 'PNG')
+    return base64.b64encode(data.getvalue())
+
+
+def wordmark(text, color=BLUE):
+    """A plain brand logo: a coloured tile with the initial and the name next to it."""
+    font = ImageFont.truetype('/System/Library/Fonts/Supplemental/Arial Bold.ttf', 120)
+    width = int(font.getlength(text))
+    image = Image.new('RGB', (width + 260, 220), 'white')
+    pen = ImageDraw.Draw(image)
+    pen.rounded_rectangle((20, 20, 200, 200), 36, fill=color)
+    pen.text((110, 110), text[0], font=font, fill='white', anchor='mm')
+    pen.text((230, 110), text, font=font, fill=STEEL, anchor='lm')
+    data = io.BytesIO()
+    image.save(data, 'PNG')
     return base64.b64encode(data.getvalue())

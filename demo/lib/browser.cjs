@@ -125,6 +125,10 @@ async function shot(s) {
     await page.addStyleTag({ content: ".o_field_widget:has(.o_list_renderer) { overflow: visible !important; background: none !important; }" });
     // In developer mode the user menu shows the name of the test database.
     await page.addStyleTag({ content: ".o_user_menu mark { display: none !important; }" });
+    // Links that the browser builds itself hold the address of the test server.
+    await page.evaluate(() => document.querySelectorAll("input").forEach((e) => {
+        if (e.value.startsWith(location.origin)) e.value = e.value.replace(location.origin, "https://erp.eyssen.example");
+    }));
     if (s.hide) await page.addStyleTag({ content: `${s.hide} { display: none !important; }` });
     if (s.full || !s.crop) { // the whole window, menu included
         await page.mouse.move(0, 0);

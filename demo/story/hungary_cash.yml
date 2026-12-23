@@ -1,0 +1,58 @@
+# Cash register: the cash journal with separate voucher numbers, cash-book pages and the closing count. Hungarian company
+# in every language, because the pages describe the Hungarian cash book.
+base: hungary_cash
+country: hu
+app: account.menu_finance
+modules: [contacts, sale_management, eyssen_accountant, eyssen_l10n_hu, eyssen_cashregister, eyssen_account_bank_statement_import_otp]
+
+steps:
+  - write: {key: company, sudo: true, values: {vat_hu: 12345676-2-06, vat: HU12345676, nav_enable: false}}
+  - record: {key: seq, model: ir.sequence, sudo: true, values: {name: "STAT", prefix: "STAT/%(range_year)s/", padding: 5, use_date_range: true, implementation: no_gap, company_id: "@company"}}
+  - record: {key: range, model: ir.sequence.date_range, sudo: true, values: {sequence_id: "@seq", date_from: "2026-01-01", date_to: "2026-12-31", number_next: 13}}
+  - write: {key: cash, sudo: true, values: {code: PENZ, currency_id: "@xml:base.HUF", cash_separate_sequence: true, cashreg_controller_required: true, statement_sequence_id: "@seq"}}
+  - shot: {id: accounting-cash-register-journal-config, record: cash, open: account.action_account_journal_form, mark: "%cash_separate_sequence, %cashreg_controller_required, %statement_sequence_id"}
+  - record: {key: l1, model: account.bank.statement.line, at: -9, values: {journal_id: "@cash", date: {day: -9}, amount: 150000, payment_ref: {en: "Cash withdrawn from the bank", hu: "Készpénzfelvétel bankból", es: "Retirada de efectivo del banco", ro: "Retragere numerar de la bancă"}}}
+  - record: {key: l2, model: account.bank.statement.line, at: -9, values: {journal_id: "@cash", date: {day: -9}, amount: -8400, payment_ref: {en: Postage, hu: Postaköltség, es: "Gastos de correo", ro: "Taxe poștale"}}}
+  - record: {key: page1, model: account.bank.statement, at: -9, values: {name: "PENZ 2026-03-01", journal_id: "@cash", date: {day: -9}, balance_start: 0, balance_end_real: 141600, line_ids: {raw: [[6, 0, ["@l1", "@l2"]]]}}}
+  - record: {key: l3, model: account.bank.statement.line, at: -1, values: {journal_id: "@cash", date: {day: -1}, amount: 45900, partner_id: "@private", payment_ref: {en: "Conference chair", hu: Tárgyalószék, es: "Silla de reuniones", ro: "Scaun de conferință"}}}
+  - record: {key: page2, model: account.bank.statement, at: -1, values: {name: "PENZ 2026-03-09", journal_id: "@cash", date: {day: -1}, balance_start: 141600, balance_end_real: 187500, line_ids: {raw: [[6, 0, ["@l3"]]]}}}
+  - write: {key: page1, values: {}, then: [action_confirm_cashbook]}
+  - shot: {id: accounting-cash-register-dashboard-card, open: &dash account.open_account_journal_dashboard_kanban, mark: "#close_cashregister, #new_cash_in, #new_cash_out"}
+  - shot: {id: accounting-cash-register-actions, open: *dash, mark: "#new_cash_in, #new_cash_out", crop: [".o_kanban_record:has(#new_cash_in)"], pad: 14}
+  - shot:
+      id: accounting-cash-register-cashbook-list
+      open: account.action_bank_statement_tree
+      view: list
+      context: {}
+      domain: [[journal_id, "=", "@cash"]]
+      do: [{click: "last: tr.o_data_row .o_list_record_selector input"}, {click: "last: .o_cp_action_menus .dropdown-toggle"}, {wait: ".o-dropdown--menu"}]
+      mark: .o-dropdown--menu
+  - move: {key: paper_bill, partner: timber, type: in_invoice, at: -5, raw: true, lines: [[{en: "Printer paper", hu: "Nyomtatópapír, 5 csomag", es: "Papel para impresora", ro: "Hârtie pentru imprimantă"}, 5, 2500]], values: {ref: PA-0312, delivery_date: {day: -5}}, post: true}
+  - shot:
+      id: accounting-cash-register-voucher
+      open: *dash
+      do:
+        - {click: "#new_cash_out"}
+        - {wait: "%payment_ref"}
+        - {fill: ["%payment_ref input", {en: "Printer paper", hu: Nyomtatópapír, es: "Papel para impresora", ro: "Hârtie pentru imprimantă"}]}
+        - {fill: ["%amount input", "12500"]}
+        - {click: "last: button.o_form_button_save, .modal-footer .btn-primary"}
+        - {wait: "button[name=action_print_cash_voucher]"}
+      mark: ["button[name=action_print_cash_voucher]", "last: .o_content *:has-text('PENZ/2026/')"]
+  - shot:
+      id: accounting-cash-register-closure
+      open: *dash
+      do:
+        - {click: "#close_cashregister"}
+        - {wait: ".modal %cashregister_lines_ids tr.o_data_row"}
+        - {click: ".modal tr.o_data_row:nth-child(1) td[name=number]"}
+        - {fill: [".modal tr.o_data_row:nth-child(1) td[name=number] input", "8"]}
+        - {click: ".modal tr.o_data_row:nth-child(2) td[name=number]"}
+        - {fill: [".modal tr.o_data_row:nth-child(2) td[name=number] input", "1"]}
+        - {click: ".modal tr.o_data_row:nth-child(4) td[name=number]"}
+        - {fill: [".modal tr.o_data_row:nth-child(4) td[name=number] input", "2"]}
+        - {key: Tab}
+        - {pause: 800}
+      mark: ".modal %discrepancy_msg"
+      crop: modal
+  - shot: {id: accounting-bank-statement-import-wizard, path: /odoo/action-eyssen_account_bank_statement_import_otp.account_bank_import_otp_action, ready: ".modal-content", mark: ".modal .o_field_boolean", crop: modal}

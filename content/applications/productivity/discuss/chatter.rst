@@ -6,7 +6,7 @@ Chatter
 .. |paperclip| replace:: :icon:`fa-paperclip` :guilabel:`(paperclip)` icon
 .. |ve| replace:: :icon:`fa-ellipsis-v` :guilabel:`(vertical ellipsis)`
 
-The *Chatter* feature is integrated throughout Odoo to streamline communication, maintain
+The *Chatter* feature is integrated throughout eYssen to streamline communication, maintain
 traceability, and provide accountability among team members. Chatter windows, known as *composers*,
 are located on almost every record within the database, and allow users to communicate with both
 internal users and external contacts.
@@ -121,7 +121,7 @@ note`.
 
 Enter the note in the chatter composer. To tag an internal user, type `@`, and begin typing the name
 of the person to tag. Then, select a name from the drop-down menu. Depending on their notification
-settings, the user is notified by email, or through Odoo.
+settings, the user is notified by email, or through eYssen.
 
 .. important::
    Outside contacts can also be tagged in an internal log note. The contact then receives an email
@@ -292,7 +292,7 @@ message's location in the thread.
 Schedule activities
 ===================
 
-*Activities* are follow-up tasks tied to a record in an Odoo database. Activities can be scheduled
+*Activities* are follow-up tasks tied to a record in an eYssen database. Activities can be scheduled
 on any database page that contains a chatter thread, Kanban view, list view, or activities view of
 an application.
 
@@ -422,7 +422,7 @@ messages of the chatter.
 Google Translate
 ----------------
 
-*Google Translate* can be used to translate user-generated text in the Odoo chatter.
+*Google Translate* can be used to translate user-generated text in the eYssen chatter.
 
 To enable *Google Translate* on a database, an *API key* must first :doc:`be created
 <../../general/integrations/google_translate>` through the `Google API Console

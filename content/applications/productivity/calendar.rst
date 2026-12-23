@@ -4,10 +4,10 @@
 Calendar
 ========
 
-Odoo **Calendar** is a scheduling app that allows users to integrate a company's business flow into
-a single management platform. By integrating with the other apps in Odoo's ecosystem, **Calendar**
-allows users to schedule and organize meetings, schedule events, plan performance reviews,
-coordinate projects, and more – all from the same platform.
+eYssen **Calendar** is a scheduling app that allows users to integrate a company's business flow
+into a single management platform. By integrating with the other apps in eYssen's ecosystem,
+**Calendar** allows users to schedule and organize meetings, schedule events, plan performance
+reviews, coordinate projects, and more – all from the same platform.
 
 Upon opening the :menuselection:`Calendar app`, users have an overview of their current meetings.
 The selected view option appears as a :guilabel:`Day`, :guilabel:`Week`, :guilabel:`Month`, or
@@ -29,7 +29,7 @@ disable :guilabel:`Show weekends`.
 Sync third-party calendars
 --------------------------
 
-Users can sync Odoo with existing :doc:`Outlook <calendar/outlook>` and/or
+Users can sync eYssen with existing :doc:`Outlook <calendar/outlook>` and/or
 :doc:`Google <calendar/google>` calendars, by heading to
 :menuselection:`Calendar app --> Configuration --> Settings`. From here, enter
 :guilabel:`Client ID` and :guilabel:`Client Secret`. There is also an option to pause
@@ -40,13 +40,13 @@ Once the desired configurations are complete, be sure to click :guilabel:`Save` 
 Events created in synced calendars automatically appear across the integrated platforms.
 
 .. seealso::
-   - :doc:`Synchronize Outlook calendar with Odoo <calendar/outlook>`
-   - :doc:`Synchronize Google calendar with Odoo <calendar/google>`
+   - :doc:`Synchronize Outlook calendar with eYssen <calendar/outlook>`
+   - :doc:`Synchronize Google calendar with eYssen <calendar/google>`
 
 Create activities from chatter
 ------------------------------
 
-Instantly create new meetings anywhere in Odoo through an individual record's chatter, like
+Instantly create new meetings anywhere in eYssen through an individual record's chatter, like
 in a **CRM** opportunity card or task in the **Projects** app.
 
 From the chatter, click on the :guilabel:`Activities` button. In the :guilabel:`Schedule Activity`
@@ -60,7 +60,7 @@ to the **Calendar** app. Select one of these activities to link to the **Calenda
 Next` to keep the :guilabel:`Schedule Activity` window open to create another.
 
 .. seealso::
-   :doc:`Schedule activities in Odoo <../essentials/activities>`
+   :doc:`Schedule activities in eYssen <../essentials/activities>`
 
 Plan an event
 -------------
@@ -133,7 +133,7 @@ configurations for the event:
   :ref:`Share Availabilities <calendar/share-availabilities>` button from the main **Calendar**
   dashboard.
 - :guilabel:`Privacy`: Toggle between visibility options to control who can view the event.
-- :guilabel:`Organizer`: This is defaulted to the current Odoo user. Select a new one from
+- :guilabel:`Organizer`: This is defaulted to the current eYssen user. Select a new one from
   existing users, or create and edit a new user.
 - :guilabel:`Description`: Add additional information or details about the meeting.
 - :guilabel:`Reminders`: Select notification options to send to attendees. Choose a default

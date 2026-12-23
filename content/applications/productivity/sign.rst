@@ -776,7 +776,7 @@ the list can be detected. Single entries cannot be edited or deleted. If a Sign 
 whole request, its audit trail is deleted with it, so keep every request that you may need as
 evidence.
 
-To check a signed request, click :guilabel:`Verify Document`. Odoo checks:
+To check a signed request, click :guilabel:`Verify Document`. eYssen checks:
 
 #. the **hash chain** of the audit trail;
 #. the **signed PDF**, whose SHA-256 checksum must match the one stored when the document was
@@ -866,7 +866,7 @@ Digitally signed PDF reports
 ============================
 
 The *E-Sign* app is a separate feature: instead of collecting handwritten
-signatures, it applies a **digital signature** to the PDF files Odoo generates, so that the
+signatures, it applies a **digital signature** to the PDF files eYssen generates, so that the
 recipient can verify that the document was issued by the company and has not been altered.
 
 To enable it for a report, activate the :ref:`developer mode <developer-mode>`, go to

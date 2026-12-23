@@ -2,9 +2,9 @@
 Access policy
 =============
 
-The AI **access policy** decides what the access gate may do *in addition to*
-normal Odoo ACLs. It can only **narrow** rights: if the user cannot read a
-record in Odoo, AI cannot either — even if a rule says Allow.
+The AI **access policy** decides what the access gate may do *in addition to* the normal ACLs. It
+can only **narrow** rights: if the user cannot read a record in eYssen, AI cannot either — even if a
+rule says Allow.
 
 Menus:
 
@@ -107,13 +107,13 @@ administrators.
 Cross-model write protection
 ============================
 
-Some Odoo fields do not only store a value: writing them also writes into a
+Some eYssen fields do not only store a value: writing them also writes into a
 **different** model. ``crm.lead.email_from``, for example, updates the linked
 partner's email address. Left unguarded, an assistant allowed to "edit leads"
 could change contact data outside the models you opened, and the audit log would
 only name the lead.
 
-Odoo has two kinds of such field, and only one of them can be opened.
+eYssen has two kinds of such field, and only one of them can be opened.
 
 A **related** field re-routes the write to the other model by definition. The
 gate refuses it outright, on create and on write, and no access rule of any shape
@@ -126,7 +126,7 @@ explicitly allows writing that exact field**. A model-level Allow is deliberatel
 *not* enough: granting write on ``crm.lead`` must not silently open
 ``res.partner`` as well.
 
-The surface is wider than it looks. Core Odoo carries inverses on everyday
+The surface is wider than it looks. The core carries inverses on everyday
 fields — a vendor bill's partner, journal, currency and payment term, an invoice
 line's product and account, a lead's email — so expect to meet this rail on the
 first real write you enable.
@@ -158,7 +158,7 @@ Opening one of these fields
    When the refusal happens inside a one2many or many2many payload — an invoice
    line inside :guilabel:`Invoice lines`, for example — the assistant reports only
    the **parent** field, ``invoice_line_ids``, because that is the field it tried
-   to write. The nested model and field that were actually refused go to the Odoo
+   to write. The nested model and field that were actually refused go to the eYssen
    **server** log at INFO level; search it for ``AI x2many write refused``. They do
    not appear under :menuselection:`AI --> Monitoring --> Logs`, and a refusal for
    a missing field opt-in records no violation either — it is a configuration
@@ -253,7 +253,7 @@ Allow support agent to create helpdesk tickets only
 4. Field-level: allow write on the few fields set at create time (name,
    description, partner email, team) if your policy requires write-allow to set
    values on create.
-5. Ensure the agent **user** has matching Odoo ACLs to create those tickets —
+5. Ensure the agent **user** has matching eYssen ACLs to create those tickets —
    policy alone cannot grant create if the user group cannot.
 
 Calendar free/busy without event details
@@ -275,11 +275,11 @@ event subjects and attendees to the LLM.
 See :doc:`agent_recipes` for end-to-end agent recipes that combine policy,
 capabilities and channels.
 
-Relation to Odoo record rules
-=============================
+Relation to eYssen record rules
+===============================
 
 AI policy does **not** replace record rules. Multi-company, follower-only
-documents, and portal isolation remain enforced by Odoo when the gate runs as
+documents, and portal isolation remain enforced by eYssen when the gate runs as
 the user. When designing "create but not read", verify both layers: a create
 that returns a read snapshot may still fail or strip if read is denied — the
 assistant should treat tool errors as authoritative.

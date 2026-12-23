@@ -9,7 +9,7 @@ When you open it on a record, the assistant sees that record and offers quick
 prompts that fit it.
 
 Everything the assistant reads or changes goes through the same access gate as
-your own Odoo rights: it can never see or do more than you can, and an
+your own eYssen rights: it can never see or do more than you can, and an
 administrator can narrow it further (see :doc:`feature_access`).
 
 Quick prompts

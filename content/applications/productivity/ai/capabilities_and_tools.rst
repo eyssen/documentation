@@ -14,7 +14,7 @@ Capability record fields
 - :guilabel:`Name` — UI label.
 - :guilabel:`Is enabled` — global off switch.
 - :guilabel:`Restricted to groups` — empty = all AI users (who pass other
-  checks); otherwise only those Odoo groups.
+  checks); otherwise only those eYssen groups.
 - Optional company scoping.
 
 .. important::
@@ -123,7 +123,7 @@ if Write is globally enabled for humans.
 
 For messages to an agent (Discuss, @mention, activity, assignment), the effective
 capability classes are those that the agent, its account **and** the person who asks
-all have. The data is read and changed with the Odoo rights and AI policy of the
+all have. The data is read and changed with the eYssen rights and AI policy of the
 **person who asks**. Standing and scheduled tasks use the rights and policy of the
 agent's **own account**. See :doc:`agents`.
 
@@ -131,7 +131,7 @@ Enabling write safely (pilot pattern)
 =====================================
 
 1. Keep global Write disabled.
-2. Create an Odoo group e.g. *AI Writers*.
+2. Create an eYssen group e.g. *AI Writers*.
 3. Enable Write capability with :guilabel:`Restricted to groups` = AI Writers.
 4. Add model-level ``perm_create`` / ``perm_write`` **allow** rules only for the
    models in the pilot (:doc:`access_policy`).

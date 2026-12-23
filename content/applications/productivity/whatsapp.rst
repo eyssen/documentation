@@ -2,10 +2,10 @@
 WhatsApp
 ========
 
-The **Odoo WhatsApp Connector** (``whatsapp_mail_messaging``) lets users send quotations, invoices,
-and portal links to customers through **WhatsApp Web** or the WhatsApp mobile app. Odoo does not
-connect to the WhatsApp Business API: it prepares the message text and opens WhatsApp with the
-recipient and the message already filled in, so the message is sent from the user's own WhatsApp
+The **eYssen WhatsApp Connector** (``whatsapp_mail_messaging``) lets users send quotations,
+invoices, and portal links to customers through **WhatsApp Web** or the WhatsApp mobile app. eYssen
+does not connect to the WhatsApp Business API: it prepares the message text and opens WhatsApp with
+the recipient and the message already filled in, so the message is sent from the user's own WhatsApp
 account.
 
 .. note::
@@ -21,7 +21,7 @@ Message template
 To define the text proposed by default when sending a quotation or an invoice, go to
 :menuselection:`Settings --> General Settings`, scroll to the :guilabel:`Whatsapp` section, and fill
 in the :guilabel:`Message Template` field. The template is stored per company; if it is left empty,
-Odoo composes a default message containing the customer name, the document number, and the total
+eYssen composes a default message containing the customer name, the document number, and the total
 amount.
 
 .. screenshot:: productivity-whatsapp-settings
@@ -65,7 +65,8 @@ Click :guilabel:`Send Message` to open WhatsApp with the message prepared. The t
 in the recipient's chatter.
 
 Several documents can be sent at once: select them in the list view and click :guilabel:`Send by
-Whatsapp`. All selected documents must belong to the same customer; otherwise, Odoo raises an error.
+Whatsapp`. All selected documents must belong to the same customer; otherwise, eYssen raises an
+error.
 
 .. screenshot:: productivity-whatsapp-compose
    :menu: Sales ‣ Orders ‣ Quotations

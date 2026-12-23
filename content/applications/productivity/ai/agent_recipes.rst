@@ -2,14 +2,14 @@
 Agent recipes
 =============
 
-This page shows **how to combine** Odoo groups, AI capabilities, access
+This page shows **how to combine** eYssen groups, AI capabilities, access
 policies and channel rules for common roles. Adjust model names to the apps you
 actually install (Helpdesk vs Project, Appointment vs Calendar, …).
 
 .. danger::
    Every recipe assumes you read :doc:`security` first. Copying a recipe without
-   matching Odoo ACLs on the agent user will either fail closed or — if you
-   over-grant Odoo groups — fail **open**.
+   matching eYssen ACLs on the agent user will either fail closed or — if you
+   over-grant eYssen groups — fail **open**.
 
 Recipe checklist (all agents)
 =============================
@@ -18,7 +18,7 @@ Recipe checklist (all agents)
    asks**; standing and scheduled tasks run with the agent's **dedicated account**.
    Create that account with :guilabel:`Create dedicated account` on the agent
    (**no API keys**).
-2. Give that account **only** the Odoo groups required by its standing tasks.
+2. Give that account **only** the eYssen groups required by its standing tasks.
 3. Create an AI access group containing that user, and the people who write to the
    agent if they need limits too; add **deny** rules for everything sensitive
    outside the mission.
@@ -47,8 +47,8 @@ Recipe A — Project task analyst (internal)
 list blockers, propose next steps, optionally draft a reply. No mass data
 export, no deletes.
 
-Odoo user groups (example)
---------------------------
+eYssen user groups (example)
+----------------------------
 
 - Project: User (or own documents only if sufficient)
 - AI: User (so the agent identity can hold AI runtime membership if required by
@@ -98,7 +98,7 @@ Recipe B — Frontend / website customer-care chat (maximum caution)
 
 **Goal:** A public or portal-facing assistant that:
 
-- answers from **productised Odoo knowledge** and public help content;
+- answers from **productised eYssen knowledge** and public help content;
 - does **not** browse arbitrary customer records;
 - may **create** a support ticket (no reading existing tickets);
 - may **book a meeting** into a free slot without exposing other events'
@@ -110,8 +110,8 @@ Recipe B — Frontend / website customer-care chat (maximum caution)
    policy + capabilities. If the channel is not yet connected in your version,
    implement the policy first and attach the channel when available.
 
-Odoo user groups
-----------------
+eYssen user groups
+------------------
 
 Create user ``ai_care_bot``:
 
@@ -192,7 +192,7 @@ Write mode / supervision
   every create waits for a supervisor. For high-volume ticket spam, either:
 
   - leave *confirm* and batch-approve, **or**
-  - use a trusted bridge that creates tickets via normal Odoo code paths, and
+  - use a trusted bridge that creates tickets via the normal code paths, and
     keep the LLM **ask-only**.
 
 Do **not** set this bot's task to *auto* only to absorb volume — that is how
@@ -330,7 +330,7 @@ Recipe E — Read-only company knowledge + efficiency auditor
 managers**, never auto-change production documents.
 
 - Capabilities: ``ask``, ``read`` only
-- Linked user with broad **read** Odoo groups if needed for cross-user ledgers
+- Linked user with broad **read** eYssen groups if needed for cross-user ledgers
   **or** dedicated reporting groups
 - Write denied everywhere in AI policy
 - Output: create project tasks in the AI Ops project **Inbox** only if create

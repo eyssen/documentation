@@ -2,10 +2,10 @@
 Configure ICE servers with Twilio
 =================================
 
-Odoo Discuss uses WebRTC API and peer-to-peer connections for voice and video calls. If one of the
+eYssen Discuss uses WebRTC API and peer-to-peer connections for voice and video calls. If one of the
 call attendees is behind a symmetric NAT, you need to configure an ICE server to establish a
 connection to the call attendee. To set up an ICE server, first, create a Twilio account for video
-calls, and then, connect that Twilio account to Odoo.
+calls, and then, connect that Twilio account to eYssen.
 
 Create a Twilio account
 =======================
@@ -39,16 +39,16 @@ Locate the Twilio Account SID and Auth Token
 To locate the Account SID and Auth Token, go to the Twilio account dashboard. Then, click
 :guilabel:`Develop` on the sidebar. In the :guilabel:`Account Info` section, locate the
 :guilabel:`Account SID` and the :guilabel:`Auth Token`. Both of these are needed to connect Twilio
-to Odoo.
+to eYssen.
 
 .. image:: ice_servers/twilio-acct-info.png
    :align: center
    :alt: The Twilio Account SID and Auth Token can be found uner the Account Info section.
 
-Connect Twilio to Odoo
-======================
+Connect Twilio to eYssen
+========================
 
-Open the Odoo database and go to :menuselection:`Settings --> General Settings --> Discuss`. Check
+Open the eYssen database and go to :menuselection:`Settings --> General Settings --> Discuss`. Check
 the box next to :guilabel:`Use Twilio ICE servers` and enter the Twilio account's
 :guilabel:`Account SID` and :guilabel:`Auth Token`. Finally, click :guilabel:`Save` to apply these
 changes.
@@ -65,7 +65,7 @@ Define a list of custom ICE servers
 ===================================
 
 This step is not required for the Twilio configuration. However, if Twilio is not configured or is
-not working at any given moment, Odoo will fall back on the custom ICE servers list. The user must
+not working at any given moment, eYssen will fall back on the custom ICE servers list. The user must
 define the list of custom ICE servers.
 
 In :menuselection:`Settings --> General Settings --> Discuss`, click the :guilabel:`ICE Servers`
@@ -78,7 +78,7 @@ button under :guilabel:`Custom ICE server list`.
    :module: mail
    :notes: English UI, light theme, 1440px width.
 
-Odoo will redirect to the :guilabel:`ICE servers` page. Here you can define your own list of ICE
+eYssen will redirect to the :guilabel:`ICE servers` page. Here you can define your own list of ICE
 servers.
 
 .. screenshot:: productivity-ice-servers-list
@@ -89,5 +89,5 @@ servers.
    :notes: English UI, light theme, 1440px width.
 
 .. note::
-   For on-premise instances of Odoo, the package `python3-gevent` is necessary for the Discuss
+   For on-premise instances of eYssen, the package `python3-gevent` is necessary for the Discuss
    module to run calls/video calls on Ubuntu (Linux) servers.

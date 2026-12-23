@@ -16,7 +16,7 @@ Typical turn flow:
    snapshot, history).
 3. The model may call tools (search, read, skills, memory, …).
 4. Each tool call is authorized by the **access gate** (ban → capability → AI
-   policy → Odoo ACL → sanitise → audit).
+   policy → eYssen ACL → sanitise → audit).
 5. The assistant replies in the conversation language when possible.
 
 Chatting from a business form may attach a **record snapshot** (L4) so the model

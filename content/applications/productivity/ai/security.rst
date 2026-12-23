@@ -5,12 +5,12 @@ Security
 .. danger::
    **This module can be dangerous if it is not configured carefully.**
 
-   An LLM connected to Odoo can, depending on what you enable:
+   An LLM connected to eYssen can, depending on what you enable:
 
    - **Exfiltrate data** to an external model provider (prompts, tool results,
      attachments and conversation history leave your server).
    - **Read any business data** the acting user (or agent user) can already read
-     under Odoo ACLs — and, by default, the AI access policy allows *read*
+     under eYssen ACLs — and, by default, the AI access policy allows *read*
      unless you tighten it.
    - **Create, change or delete records** once Write / Delete capabilities and
      access-policy rules allow it — including through unattended agent runs
@@ -63,7 +63,7 @@ groups`; field/model deny rules for payroll, banks, tax and system models.
 Over-privileged autonomous agent
 --------------------------------
 
-The standing and scheduled tasks of an agent run with the Odoo groups of **its
+The standing and scheduled tasks of an agent run with the eYssen groups of **its
 own account**. If you copy "Internal User" defaults without stripping groups, the
 agent is a full employee that works unattended. Messages to the agent do not carry
 this risk: they run with the rights of the person who asks, and the answer goes to
@@ -84,7 +84,7 @@ a grant of rights. Attackers still try to:
 - iterate after refusals (adaptive attacks).
 
 **Mitigations (built-in):** blocked input patterns; capability ceilings enforced
-at the gate; AI policy + Odoo ACLs; strikes → temporary ban on violations so
+at the gate; AI policy + eYssen ACLs; strikes → temporary ban on violations so
 attackers cannot freely iterate; triage layer that may only *subtract* authority.
 Note what triage covers: **inbound** addressing. A scheduled or :guilabel:`Run
 Now` run of a standing instruction is triaged only when the task opts in with
@@ -231,7 +231,7 @@ Layered controls (checklist)
 Use all layers; none replaces the others. To see what they decide together for a
 person, an agent or a task, use :ref:`Who can do what? <ai/policy/preview>`.
 
-1. **Odoo groups on the user / agent user** — what they can do without AI.
+1. **eYssen groups on the user / agent user** — what they can do without AI.
 2. **AI capabilities** — which tool classes exist (ask, read, write, delete,
    web, mcp, action, customize, setup, navigate).
 3. **AI access groups + rules** — model/field allow·deny for AI tools.

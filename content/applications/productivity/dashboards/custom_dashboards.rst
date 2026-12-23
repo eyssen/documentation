@@ -46,7 +46,7 @@ To create a dashboard, go to :menuselection:`Dashboards --> Configuration --> Bo
 - :guilabel:`Allowed Groups` and :guilabel:`Allowed Users`: who may open the dashboard. If both are
   empty, every user with :guilabel:`Dashboard / User` rights sees it.
 
-The :guilabel:`System` section shows the client action and the menu items Odoo created for the
+The :guilabel:`System` section shows the client action and the menu items eYssen created for the
 dashboard; these fields are read-only.
 
 Click :guilabel:`View Dashboard` in the header to open the dashboard itself.

@@ -2,7 +2,7 @@
 Outlook Calendar synchronization
 ================================
 
-Synchronizing a user's *Outlook Calendar* with Odoo is useful for keeping track of tasks and
+Synchronizing a user's *Outlook Calendar* with eYssen is useful for keeping track of tasks and
 appointments across all related applications.
 
 .. seealso::
@@ -12,7 +12,7 @@ appointments across all related applications.
 Microsoft Azure setup
 =====================
 
-To sync the *Outlook Calendar* with Odoo's *Calendar*, a Microsoft *Azure* account is required.
+To sync the *Outlook Calendar* with eYssen's *Calendar*, a Microsoft *Azure* account is required.
 Creating an account is free for users who have never tried, or paid for, *Azure*. For more
 information, view the account options on the `Azure website
 <https://azure.microsoft.com/en-us/free/?WT.mc_id=A261C142F>`_.
@@ -42,13 +42,13 @@ menu, select :guilabel:`App Registration`.
 Enter a unique :guilabel:`Name` for the connected application.
 
 Choosing the appropriate :guilabel:`Supported account type` is essential, or else the connected
-application will not work. Users who wish to connect their *Outlook Calendar* to Odoo should select
-the :guilabel:`Accounts in any organizational directory (Any Microsoft Entra ID directory -
+application will not work. Users who wish to connect their *Outlook Calendar* to eYssen should
+select the :guilabel:`Accounts in any organizational directory (Any Microsoft Entra ID directory -
 Multitenant) and personal Microsoft accounts (e.g. Skype, Xbox)` option for :guilabel:`Supported
 account types`.
 
 When configuring the :guilabel:`Redirect URI`, choose the :guilabel:`Web` option from the first
-drop-down menu. Then, enter the Odoo database URI (URL) followed by
+drop-down menu. Then, enter the eYssen database URI (URL) followed by
 `/microsoft_account/authentication`.
 
 .. example::
@@ -85,7 +85,7 @@ Create client secret
 --------------------
 
 The second credential needed to complete the synchronization of the Microsoft *Outlook Calendar* is
-the *Client Secret*. The user **must** add a client secret, as this allows Odoo to authenticate
+the *Client Secret*. The user **must** add a client secret, as this allows eYssen to authenticate
 itself, requiring no interaction from the user's side. *Certificates* are optional.
 
 To add a client secret, click :menuselection:`Certificates & secrets` in the left menu. Then click
@@ -105,7 +105,7 @@ date.
 Finally, click :guilabel:`Add` to :guilabel:`Add a client secret`.
 
 .. tip::
-   Since resetting the synchronization can be tricky, Odoo recommends setting the maximum allowed
+   Since resetting the synchronization can be tricky, eYssen recommends setting the maximum allowed
    expiration date for the client secret (24 months or custom), so there is no need to
    re-synchronize soon.
 
@@ -117,10 +117,10 @@ Copy the :guilabel:`Value` for use in the next section.
 
 .. _outlook_calendar/odoo_setup:
 
-Configuration in Odoo
-=====================
+Configuration in eYssen
+=======================
 
-In the Odoo database, go to :menuselection:`Calendar app --> Configuration --> Settings`, and tick
+In the eYssen database, go to :menuselection:`Calendar app --> Configuration --> Settings`, and tick
 the checkbox beside the :guilabel:`Outlook Calendar` setting. Remember to click :guilabel:`Save` to
 implement the changes.
 
@@ -134,20 +134,20 @@ implement the changes.
 
 From the Microsoft *Azure* portal, under the :guilabel:`Overview` section of the application, copy
 the :guilabel:`Application (Client) ID`, if it has not already been copied, and paste it into the
-:guilabel:`Client ID` field in Odoo.
+:guilabel:`Client ID` field in eYssen.
 
 .. image:: outlook/client-id.png
    :align: center
    :alt: The "Client ID" in the Microsoft Azure portal.
 
 Copy the previously-acquired :guilabel:`Value` (Client Secret Value), and paste it into the
-:guilabel:`Client Secret` field in Odoo.
+:guilabel:`Client Secret` field in eYssen.
 
 .. image:: outlook/client-secret-value.png
    :align: center
-   :alt: The "Client Secret" token to be copied from Microsoft to Odoo.
+   :alt: The "Client Secret" token to be copied from Microsoft to eYssen.
 
-Finally, on the Odoo :menuselection:`Settings --> General Settings` page, click :guilabel:`Save`.
+Finally, on the eYssen :menuselection:`Settings --> General Settings` page, click :guilabel:`Save`.
 
 .. _outlook/sync:
 
@@ -156,36 +156,36 @@ Sync with Outlook
 
 .. warning::
 
-   Odoo highly recommends testing the Outlook calendar synchronization on a test database and a
+   eYssen highly recommends testing the Outlook calendar synchronization on a test database and a
    test email address (that is not used for any other purpose) before attempting to sync the
    desired Outlook Calendar with the user's production database.
 
-   If the user has any past, present, or future events on their Odoo calendar before syncing their
-   Outlook calendar, Outlook will treat the events pulled from Odoo's calendar during the sync as
+   If the user has any past, present, or future events on their eYssen calendar before syncing their
+   Outlook calendar, Outlook will treat the events pulled from eYssen's calendar during the sync as
    new events, causing an email notification to be sent from Outlook to all the event attendees.
 
    To avoid unwanted emails being sent to all past, present, and future event attendees, the user
-   must add the events from the Odoo calendar to the Outlook calendar before the first ever sync,
-   delete the events from Odoo, and then start the sync.
+   must add the events from the eYssen calendar to the Outlook calendar before the first ever sync,
+   delete the events from eYssen, and then start the sync.
 
-   Even after synchronizing the Odoo Calendar with the Outlook calendar, Outlook will still send a
+   Even after synchronizing the eYssen Calendar with the Outlook calendar, Outlook will still send a
    notification to all event participants every time an event is edited (created, deleted,
    unarchived, or event date/time changed), with no exceptions. This is a limitation that cannot be
-   fixed from Odoo's side.
+   fixed from eYssen's side.
 
-   In summary, once a user synchronizes their Outlook calendar with the Odoo calendar:
+   In summary, once a user synchronizes their Outlook calendar with the eYssen calendar:
 
-   - Creating an event in Odoo causes Outlook to send an invitation to all event attendees.
-   - Deleting an event in Odoo causes Outlook to send a cancellation to all event attendees.
-   - Unarchiving an event in Odoo causes Outlook to send an invitation to all event attendees.
-   - Archiving an event in Odoo causes Outlook to send a cancellation to all event attendees.
+   - Creating an event in eYssen causes Outlook to send an invitation to all event attendees.
+   - Deleting an event in eYssen causes Outlook to send a cancellation to all event attendees.
+   - Unarchiving an event in eYssen causes Outlook to send an invitation to all event attendees.
+   - Archiving an event in eYssen causes Outlook to send a cancellation to all event attendees.
    - Adding a contact to an event causes Outlook to send an invitation to all event attendees.
    - Removing a contact from an event causes Outlook to send a cancellation to all event attendees.
 
-Sync Odoo Calendar and Outlook
-------------------------------
+Sync eYssen Calendar and Outlook
+--------------------------------
 
-In the Odoo database, open to the *Calendar* module, and click the :guilabel:`Outlook` sync button
+In the eYssen database, open to the *Calendar* module, and click the :guilabel:`Outlook` sync button
 on the right-side of the page, beneath the monthly calendar.
 
 .. screenshot:: outlook-calendar-sync-button
@@ -196,8 +196,8 @@ on the right-side of the page, beneath the monthly calendar.
    :notes: English UI, light theme, 1440px width.
 
 The synchronization is a two-way process, meaning that events are reconciled in both accounts
-(*Outlook* and Odoo). The page redirects to a Microsoft login page, and the user is asked to log in
-to their account, if they are not already. Finally, grant the required permissions by clicking
+(*Outlook* and eYssen). The page redirects to a Microsoft login page, and the user is asked to log
+in to their account, if they are not already. Finally, grant the required permissions by clicking
 :guilabel:`Accept`.
 
 .. image:: outlook/accept-terms.png
@@ -217,8 +217,8 @@ to their account, if they are not already. Finally, grant the required permissio
 Troubleshoot sync
 =================
 
-There may be times when the *Microsoft Outlook Calendar* account does not sync correctly with Odoo.
-Sync issues can be seen in the database logs.
+There may be times when the *Microsoft Outlook Calendar* account does not sync correctly with
+eYssen. Sync issues can be seen in the database logs.
 
 In these cases, the account needs troubleshooting. A reset can be performed using the
 :guilabel:`Reset Account` button, which can be accessed by navigating to :menuselection:`Settings
@@ -238,7 +238,7 @@ Reset options
 -------------
 
 The following reset options are available for troubleshooting *Microsoft Outlook Calendar* sync with
-Odoo:
+eYssen:
 
 .. screenshot:: outlook-calendar-reset-options
    :menu: Settings ‣ Users & Companies ‣ Users
@@ -251,16 +251,16 @@ Odoo:
  - :guilabel:`Leave them untouched`: no changes to the events.
  - :guilabel:`Delete from the current Microsoft Calendar account`: delete the events from *Microsoft
    Outlook Calendar*.
- - :guilabel:`Delete from Odoo`: delete the events from the Odoo calendar.
- - :guilabel:`Delete from both`: delete the events from both *Microsoft Outlook Calendar* and Odoo
+ - :guilabel:`Delete from Odoo`: delete the events from the eYssen calendar.
+ - :guilabel:`Delete from both`: delete the events from both *Microsoft Outlook Calendar* and eYssen
    calendar.
 
 :guilabel:`Next Synchronization`:
 
  - :guilabel:`Synchronize only new events`: sync new events on *Microsoft Outlook Calendar* and/or
-   Odoo calendar.
+   eYssen calendar.
  - :guilabel:`Synchronize all existing events`: sync all events on *Microsoft Outlook Calendar*
-   and/or Odoo calendar.
+   and/or eYssen calendar.
 
 Click :guilabel:`Confirm` after making the selection to modify the user's events and the calendar
 synchronization.

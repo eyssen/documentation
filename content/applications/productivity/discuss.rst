@@ -5,7 +5,7 @@
 Discuss
 =======
 
-Odoo **Discuss** is an internal communication app that allows users to connect through messages,
+eYssen **Discuss** is an internal communication app that allows users to connect through messages,
 notes, file sharing, and video calls. **Discuss** enables communication through a persistent chat
 window that works across applications, or through the dedicated *Discuss* dashboard.
 
@@ -22,7 +22,7 @@ Upon opening the :menuselection:`Discuss app`, the *Discuss* dashboard appears.
 
 On the :guilabel:`Discuss` dashboard, unread messages are visible in the :icon:`fa-inbox`
 :guilabel:`Inbox`. :icon:`fa-star-o` :guilabel:`Starred` is where starred messages are stored.
-:icon:`fa-history` :guilabel:`History` shows chatter updates for records in the Odoo database the
+:icon:`fa-history` :guilabel:`History` shows chatter updates for records in the eYssen database the
 user has been assigned to, or tagged on.
 
 Direct messages
@@ -180,9 +180,9 @@ app --> Manage Users`, select a user, then click the :guilabel:`Preferences` tab
    :notes: English UI, light theme, 1440px width.
 
 By default, the :guilabel:`Notification` field is set as :guilabel:`Handle by Emails`. With this
-setting enabled, a notification email is sent by Odoo every time a message is sent from the chatter
-of a record, a note is sent with an `@` mention (from the chatter of a record), or a notification is
-sent for a record the user follows.
+setting enabled, a notification email is sent by eYssen every time a message is sent from the
+chatter of a record, a note is sent with an `@` mention (from the chatter of a record), or a
+notification is sent for a record the user follows.
 
 By choosing :guilabel:`Handle in Odoo`, the above notifications are shown in the **Discuss** app's
 *Inbox*.
@@ -190,7 +190,7 @@ By choosing :guilabel:`Handle in Odoo`, the above notifications are shown in the
 Chat from different applications
 ================================
 
-The **Discuss** application enables communication across all of Odoo's applications. To view chats
+The **Discuss** application enables communication across all of eYssen's applications. To view chats
 and channels, or start a new message, select the speech bubbles that are consistently present in the
 upper-right corner of the database header.
 

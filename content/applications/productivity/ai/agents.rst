@@ -3,7 +3,7 @@ Agents
 ======
 
 An **agent** (``ai.agent``) describes *how* an AI colleague behaves. It is
-**not** the same thing as the Odoo user account it may run as.
+**not** the same thing as the eYssen user account it may run as.
 
 Whose rights apply depends on how the work starts:
 
@@ -61,7 +61,7 @@ Create the dedicated account
 ----------------------------
 
 On an agent without a user, a Settings administrator can click :guilabel:`Create
-dedicated account`. After you confirm, Odoo creates an internal user with the
+dedicated account`. After you confirm, eYssen creates an internal user with the
 :guilabel:`AI: User` right in the current company only, links it to the agent and
 opens it. No invitation is sent and the account has no password. If the agent has no
 supervisor, you become its supervisor.
@@ -137,7 +137,7 @@ Rule fields:
   :guilabel:`Requester account`, including those labelled :guilabel:`Requester account
   (legacy rule)`.
 
-Requests run with the Odoo permissions of the person who asks. The capabilities of the
+Requests run with the eYssen permissions of the person who asks. The capabilities of the
 agent, of its account and of the person can only narrow what the agent may do; nobody
 gets more through an agent than they could see or change themselves.
 

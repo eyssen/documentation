@@ -54,7 +54,7 @@ The model must answer with a value that is valid for the field: selection keys,
 related records among the offered choices and dates are checked before anything
 is written, and an answer of "nothing" leaves the field empty. The record is
 shown to the model without the fields the assistant may never read. Every write
-is made as the :guilabel:`Acts as` user, so Odoo access rights and record rules
+is made as the :guilabel:`Acts as` user, so eYssen access rights and record rules
 apply, and it appears in the AI change log under :menuselection:`AI -->
 Monitoring --> Mutation Logs`. Problems are kept in the rule (:guilabel:`Last
 run` and the last error).

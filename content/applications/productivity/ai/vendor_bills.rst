@@ -3,7 +3,7 @@ Reading vendor bills with AI
 ============================
 
 The AI reads a supplier invoice (a PDF, a scan, a photo or an e-invoice file) and
-fills a draft vendor bill with it. Odoo, not the AI, then checks the result and
+fills a draft vendor bill with it. eYssen, not the AI, then checks the result and
 decides what happens to the bill. Nothing is posted unless you ask for it, and a
 bill with a problem is left in review for a person.
 
@@ -26,10 +26,10 @@ The model reads the document once, into a fixed structure: the supplier, the buy
 the number, the dates, the currency, the lines, the VAT summary, the discounts and
 the totals. With *eYssen AI Gate* (see :ref:`ai/providers/gate`), the Gate reads the
 original document itself, including a scan. A document that carries an e-invoice
-(UBL or CII) is booked by Odoo's own import, without any AI call. You can also ask the
+(UBL or CII) is booked by the built-in import, without any AI call. You can also ask the
 assistant in the chat to read the invoices you attach to the conversation.
 
-Odoo checks the reading itself: the totals against the lines and the taxes, the VAT
+eYssen checks the reading itself: the totals against the lines and the taxes, the VAT
 identification numbers, the IBAN (the international checksum) and whether it is a
 known bank account of the supplier. It also detects:
 
@@ -58,7 +58,7 @@ Review a bill
 A bill that failed a check is left as a draft, with a note in its chatter, and, when a
 *Vendor Bill Reviewer* is set, an activity for that person. Click :guilabel:`Review` in
 the header of the bill. The dialog lists what to check: each failed check, a supplier
-Odoo does not know (offered as a new contact, prefilled from the document), a bank
+eYssen does not know (offered as a new contact, prefilled from the document), a bank
 account to add, and the differences from the bill of an authoritative source. For every
 item that proposes a change:
 
@@ -110,10 +110,10 @@ application: the capability and the access policy apply (see :doc:`access_policy
 every change is recorded in the change log (see :doc:`monitoring`), and the AI never
 deletes an emptied draft bill: it keeps it as a duplicate, for a person to delete.
 
-Invoices that are already in Odoo
-=================================
+Invoices that are already in eYssen
+===================================
 
-When the invoice is already in Odoo from an *authoritative* source (a Peppol invoice,
+When the invoice is already in eYssen from an *authoritative* source (a Peppol invoice,
 or, in Hungary, an invoice downloaded from the NAV), the document is **attached to that
 bill**, its lines are never changed, and its header (total, number, date, supplier VAT
 number, currency) is compared with the reading: a difference sends the bill to review.
@@ -134,7 +134,7 @@ Hungarian invoices and the NAV
 
 On a database with the NAV connection enabled, an invoice imported from the NAV is
 authoritative. A Hungarian invoice (Hungarian seller tax number, your company as the
-buyer) whose NAV copy is not in Odoo yet is not booked: it gets the state
+buyer) whose NAV copy is not in eYssen yet is not booked: it gets the state
 :guilabel:`Waiting for NAV`, and is checked again after every NAV import, from the kept
 reading and without a new AI call. The filter :guilabel:`AI: Waiting for NAV` lists
 those bills. After :guilabel:`Days to Wait for NAV` (default 2, set next to the other

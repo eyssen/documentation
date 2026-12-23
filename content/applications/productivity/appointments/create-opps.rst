@@ -26,7 +26,7 @@ for the customer name, e.g. `New appointment: {customer}`.
 Use the leads
 =============
 
-When a booking of that type is approved, Odoo creates the lead with the customer's contact details
+When a booking of that type is approved, eYssen creates the lead with the customer's contact details
 and the answers given while booking, and links it to the booking in the :guilabel:`Related Lead`
 field. Opening the field brings the salesperson directly to the pipeline record.
 

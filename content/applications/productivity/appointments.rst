@@ -69,8 +69,8 @@ The :guilabel:`Availability` tab defines when the type can be booked:
   customer may cancel, the :guilabel:`Max Future Bookings Per Person`, and the
   :guilabel:`Capacity Per Slot` when several people may book the same slot.
 
-Odoo computes the free slots from the working hours, the existing bookings, the providers' calendar
-events, and their :ref:`leaves <appointments/leaves>`.
+eYssen computes the free slots from the working hours, the existing bookings, the providers'
+calendar events, and their :ref:`leaves <appointments/leaves>`.
 
 .. screenshot:: productivity-appointments-type-availability
    :menu: Appointments ‣ Configuration ‣ Appointment Types
@@ -130,9 +130,9 @@ Waitlist
 --------
 
 Enable :guilabel:`Waitlist` in the corresponding tab to let customers queue for a fully booked slot.
-When a slot frees up, Odoo offers it to the first customers in the queue (:guilabel:`Waitlist Notify
-Batch`), who then have :guilabel:`Waitlist Hold Minutes` to confirm before the offer expires and the
-next customers are notified.
+When a slot frees up, eYssen offers it to the first customers in the queue (:guilabel:`Waitlist
+Notify Batch`), who then have :guilabel:`Waitlist Hold Minutes` to confirm before the offer expires
+and the next customers are notified.
 
 Visibility and restrictions
 ---------------------------

@@ -146,9 +146,9 @@ Depending on these settings, a page is listed in one of three sidebar sections:
 Import articles from another database
 =====================================
 
-The *Knowledge Importer* (``knowledge_importer``) module copies articles from another Odoo database
-into the Knowledge app. Go to :menuselection:`Knowledge --> Configuration --> Import` and follow the
-steps:
+The *Knowledge Importer* (``knowledge_importer``) module copies articles from another eYssen
+database into the Knowledge app. Go to :menuselection:`Knowledge --> Configuration --> Import` and
+follow the steps:
 
 #. :guilabel:`Select Source`: choose the import source.
 #. :guilabel:`Connection Settings`: enter the :guilabel:`Odoo URL`, the :guilabel:`Database`, the

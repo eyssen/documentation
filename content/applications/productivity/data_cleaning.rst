@@ -84,7 +84,7 @@ records in the rule.
 
 .. note::
    The :guilabel:`Archive` action is only available for models that have an :guilabel:`Active`
-   field; otherwise, Odoo raises an error when the rule is saved.
+   field; otherwise, eYssen raises an error when the rule is saved.
 
 With the rule's configuration complete, either close the rule form, or :ref:`run the rule manually
 <data-cleaning/run-recycle-rule>` to instantly capture records to recycle.

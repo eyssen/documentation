@@ -65,7 +65,7 @@ You see the history of a task when all of these are true:
 
 - you are an internal user in the :guilabel:`AI: User` group;
 - you are listed as a reader or a contributor of the space. This also applies to administrators;
-- you may read the project and the task in Odoo;
+- you may read the project and the task in eYssen;
 - the project and the task are active, and you work in the company of the task.
 
 The user accounts of agents never have access.
@@ -130,7 +130,7 @@ To let an app add reports, an administrator also has to prepare the space:
 #. Add the app in :guilabel:`Approved checkpoint clients`. If the list is empty, no app can add
    reports. Only AI administrators see this field.
 
-The person who connects the app must be a contributor of the space. Apps that connect with an Odoo
+The person who connects the app must be a contributor of the space. Apps that connect with an eYssen
 API key never get these permissions. :guilabel:`Connected AI apps` in your preferences shows which
 connections have them, and :guilabel:`Disconnect` ends them (see :doc:`mcp_server`).
 

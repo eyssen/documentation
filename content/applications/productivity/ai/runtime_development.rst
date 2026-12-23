@@ -3,7 +3,7 @@ Customizing and developing with AI
 ==================================
 
 An administrator can ask the assistant, in the chat, to make the changes that
-could otherwise be made from the Odoo interface: a new field, a changed view, a
+could otherwise be made from the eYssen interface: a new field, a changed view, a
 new menu, and, with the right capability, an automation, a scheduled action or a
 piece of Python code. Changes that carry code are never applied by the AI itself.
 The AI only *proposes* them, and a person applies them from a card in the AI panel.
@@ -19,7 +19,7 @@ see :doc:`capabilities_and_tools`), the assistant can:
   other extensions; sending the same change twice has no effect, and the assistant
   can also replace its previous extension when you ask for it;
 - change the form, list and other views of the models that it created itself. The
-  default view Odoo generates for such a model is stored when the first change is
+  default view eYssen generates for such a model is stored when the first change is
   applied;
 - create a **menu**: a menu entry that opens a list of records, under a parent
   menu given by its visible path (for example :menuselection:`Sales --> Orders`).
@@ -41,7 +41,7 @@ Runtime development with change proposals
 =========================================
 
 The :guilabel:`Runtime development (code)` capability is off by default and open
-to the :guilabel:`Settings` group only, because every field that holds code in Odoo
+to the :guilabel:`Settings` group only, because every field that holds code in eYssen
 is reserved to it. When it is enabled, the assistant can propose:
 
 - a **server action** (with code),

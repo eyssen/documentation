@@ -18,7 +18,7 @@ on a value or data point to view the underlying record(s).
 Add views
 =========
 
-Most Odoo views can be added to My Dashboard, including:
+Most eYssen views can be added to My Dashboard, including:
 
 - multiple record views like list and kanban
 - timeline views like calendar and :ref:`gantt <dashboards/my-dashboard/gantt>`

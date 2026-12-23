@@ -12,7 +12,7 @@ Add a title to your to-do, then click :guilabel:`Add` to save it or :guilabel:`E
 options.
 
 If you choose to :guilabel:`Edit` a to-do, you have the option to add :guilabel:`Tags`,
-:guilabel:`Assignees`, or more information using the Odoo Editor.
+:guilabel:`Assignees`, or more information using the eYssen Editor.
 
 .. note::
    - Adding :guilabel:`Assignees` shares the to-do with the users selected.
@@ -20,7 +20,7 @@ If you choose to :guilabel:`Edit` a to-do, you have the option to add :guilabel:
      and widgets.
 
 .. tip::
-   You can create a new to-do on the fly from anywhere in Odoo by opening the **command palette
+   You can create a new to-do on the fly from anywhere in eYssen by opening the **command palette
    tool** with the keyboard shortcut ´ctrl+k´ and clicking :guilabel:`Add a To-Do`, or with
    the keyboard shortcut :kbd:`Alt + Shift + T`.
 

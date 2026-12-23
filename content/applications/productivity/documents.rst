@@ -32,7 +32,8 @@ The search panel and the search view help narrow the list down:
 - group the documents by :guilabel:`Folder`, :guilabel:`Model`, :guilabel:`Partner`,
   :guilabel:`Tag`, or :guilabel:`Type`;
 - use the :guilabel:`Hide JS/CSS`, :guilabel:`Hide View Model`, and :guilabel:`Hide Without Model`
-  filters to leave out the technical attachments that Odoo stores together with the business files.
+  filters to leave out the technical attachments that eYssen stores together with the business
+  files.
 
 Each document has a chatter, so notes and activities can be logged on a file itself.
 
@@ -47,9 +48,9 @@ Download several documents
 --------------------------
 
 To download several documents at once, select them in the list view, click the :icon:`fa-cog`
-:guilabel:`Actions` button, and select :guilabel:`Download Files`. Odoo proposes a file name for the
-archive (`files_<date>.zip`); confirm with :guilabel:`Download Files` to get all selected documents
-in a single ZIP file.
+:guilabel:`Actions` button, and select :guilabel:`Download Files`. eYssen proposes a file name for
+the archive (`files_<date>.zip`); confirm with :guilabel:`Download Files` to get all selected
+documents in a single ZIP file.
 
 .. note::
    The file name must end with `.zip`.
@@ -99,7 +100,7 @@ Share a document
 ================
 
 Open a document and, in the :guilabel:`Share` section of the form, click :guilabel:`Share File`.
-Odoo generates a share :guilabel:`URL` that can be copied with the :icon:`fa-clipboard`
+eYssen generates a share :guilabel:`URL` that can be copied with the :icon:`fa-clipboard`
 :guilabel:`(copy)` icon and sent to anyone: the link gives access to the file without logging in.
 Click :guilabel:`Unshare File` to invalidate the link.
 
@@ -145,7 +146,7 @@ Documents of a contact
 ======================
 
 A :guilabel:`Documents` smart button on the contact form opens the documents linked to that contact.
-Odoo determines the contact of a document from the record the document is attached to.
+eYssen determines the contact of a document from the record the document is attached to.
 
 .. seealso::
    :doc:`spreadsheets/documents` — open Excel and CSV files as workbooks, and keep workbooks in

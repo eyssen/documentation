@@ -45,15 +45,15 @@ The options of a product (size, colour…) become product attributes. An attribu
 same name that already exists in the database is reused; missing ones are created.
 
 - When the variants have their own price, reference, barcode or picture, or when the shop sells only
-  some combinations, Odoo variants are created (the combinations that are not sold are archived).
+  some combinations, eYssen variants are created (the combinations that are not sold are archived).
   Otherwise the options are kept as attributes that do not create variants, and the product stays
   one product.
 - The lowest variant price becomes the product price; the differences become extra prices per value
   when they add up for every variant. When they do not, every variant keeps the product price and
   the review and the log list the variants to price by hand.
 - References, valid barcodes that are not used yet and pictures per variant are set.
-- A product with more than 100 variants (or more than Odoo's own variant limit, when that is lower)
-  is imported without variants, and the review says so.
+- A product with more than 100 variants (or more than eYssen's own variant limit, when that is
+  lower) is imported without variants, and the review says so.
 
 Prices in another currency
 --------------------------
@@ -63,12 +63,12 @@ from the currency of the website's company, the import asks what to do (field :g
 another currency`):
 
 - :guilabel:`Convert with Odoo's exchange rate`: the prices are converted with the current rate of
-  Odoo (its date is shown) and rounded. This is the default when Odoo has a rate.
+  eYssen (its date is shown) and rounded. This is the default when eYssen has a rate.
 - :guilabel:`Keep the source prices in a pricelist in their currency`: a pricelist of the website in
   the source currency gets the source prices as fixed prices. The currency is activated if needed.
   The pricelist can be chosen on the website; it is not made the default anywhere else.
 - :guilabel:`Same numbers, not converted`: the numbers are kept as they are. This is the default
-  when Odoo has no rate; check the prices afterwards.
+  when eYssen has no rate; check the prices afterwards.
 
 The :guilabel:`Products` tab shows the decision with the rate, and you can change it until you
 import.

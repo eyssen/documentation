@@ -2,11 +2,11 @@
 Import a website
 ================
 
-The module **AI Website Import** (``ai_website_import``) copies an existing website into Odoo from
+The module **AI Website Import** (``ai_website_import``) copies an existing website into eYssen from
 its address. It reads the pages of the site, rebuilds each page from your website's own building
 blocks and shows everything for review before anything is created. It does not copy the HTML of the
 other site: texts, pictures, links, lists, cards, questions and forms are taken over and put into
-Odoo blocks, so the result can be edited in the website editor like any other page.
+eYssen blocks, so the result can be edited in the website editor like any other page.
 
 You describe what you want in your own words, for example "Copy it exactly" or "Copy it and change
 the colours to blue". What the instructions leave open and matters is asked as a question with

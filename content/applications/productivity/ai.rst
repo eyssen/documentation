@@ -5,20 +5,20 @@
 AI
 ==
 
-The **AI** application is eYssen's security-first LLM assistant for Odoo. It
+The **AI** application is the security-first LLM assistant of eYssen. It
 connects your database to language-model providers (OpenAI, Anthropic, xAI,
 Google Gemini, OpenRouter and compatible APIs), lets users chat with a grounded
-assistant about *this* Odoo instance, and can run **agents** that answer your
+assistant about *this* instance, and can run **agents** that answer your
 colleagues on Discuss, chatter, activities and project tasks, or work through
 standing tasks on their own.
 
 Every data operation the model requests goes through a single access gate: the assistant never
 receives more privilege than the user (or, for a standing task, the agent's own account) already
-holds in Odoo, and an admin can narrow that further with AI access policies, capabilities, channel
+holds in eYssen, and an admin can narrow that further with AI access policies, capabilities, channel
 rules and write confirmation.
 
 .. danger::
-   **Misconfigured AI is dangerous.** An AI agent with broad Odoo groups, open
+   **Misconfigured AI is dangerous.** An AI agent with broad eYssen groups, open
    write capabilities can read, change or delete
    business data, send content to an external LLM provider, and act unattended.
    Read :doc:`ai/security` **before** enabling write capabilities, linking agent
@@ -44,7 +44,7 @@ What you can do
   approval with a systray nudge on the **business record**, and
   supervisor-requested cancellation (see :doc:`ai/agents`).
 - **Access policy framework** — per-group / per-model / per-field allow·deny on
-  top of Odoo ACLs (never grants beyond the acting user's own rights).
+  top of eYssen ACLs (never grants beyond the acting user's own rights).
 - **Skills** — reusable instruction packs (factory + custom) activated always or
   on demand.
 - **Memory** — durable user/agent/company memories with graph and search tools.
@@ -87,7 +87,7 @@ What you can do
   rules that read their prices, with every match confirmed by a person (see
   :doc:`ai/competitor_prices`).
 - **Vendor bills** — read supplier invoices into draft vendor bills, checked by
-  Odoo, with a review dialog and a link to Peppol and NAV invoices (see
+  eYssen, with a review dialog and a link to Peppol and NAV invoices (see
   :doc:`ai/vendor_bills`).
 - **Customization and runtime development** — the assistant creates fields, views,
   menus and app icons, and proposes automations, scheduled actions and code that a
@@ -157,9 +157,9 @@ Key design principles
 
 1. **Run as the person who asks** — also when the request goes to an agent. Only
    standing and scheduled tasks run as the agent's own account. No ``sudo`` on
-   business data: Odoo ACLs and record rules always apply.
+   business data: eYssen ACLs and record rules always apply.
 2. **AI policy narrows, with one named exception** — ``ai.access.rule`` can never
-   grant a right the underlying user does not already hold in Odoo. Within that
+   grant a right the underlying user does not already hold in eYssen. Within that
    ceiling, a rule naming a specific **field** is the one place a rule *opens*
    something the gate otherwise refuses: a field that also writes into another
    model. A model-level Allow deliberately never lifts that — see
@@ -196,7 +196,7 @@ Key design principles
 See also
 ========
 
-- :doc:`../general/users/access_rights` — Odoo groups and record rules (the floor
+- :doc:`../general/users/access_rights` — eYssen groups and record rules (the floor
   under every AI action)
 - :doc:`../general/developer_mode` — needed for the Technical menus where the AI
   system parameters and scheduled actions live

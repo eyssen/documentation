@@ -26,9 +26,9 @@ The three layers
    limited to groups. The website builder adds :guilabel:`Edit existing website content`
    and :guilabel:`Website code`, which are off as well.
 3. Access rules. Under :menuselection:`AI --> Configuration --> Security -->
-   Access Rules`, per-model and per-field allow and deny rules sit on top of
-   Odoo's own rights. By default reading is allowed and creating, writing and
-   deleting are denied. See :doc:`access_policy`.
+   Access Rules`, per-model and per-field allow and deny rules sit on top of the normal rights. By
+   default reading is allowed and creating, writing and deleting are denied. See
+   :doc:`access_policy`.
 
 To check the result for a person, an agent or a task, a Settings administrator can open
 :menuselection:`AI --> Configuration --> Security --> Who can do what?` (see

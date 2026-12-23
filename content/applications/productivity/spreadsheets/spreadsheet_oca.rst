@@ -130,5 +130,5 @@ A window asks what to do:
 
 Click :guilabel:`OK`: the spreadsheet opens with the data inserted. The data are live: the editor
 shows when each list or pivot was last updated, :guilabel:`Refresh all data` reloads all of them,
-and a list or a pivot can be deleted from the side panel. A chart can be linked to an Odoo menu with
-the :guilabel:`Link to Odoo menu` option, so that a click on it opens the matching screen.
+and a list or a pivot can be deleted from the side panel. A chart can be linked to an eYssen menu
+with the :guilabel:`Link to Odoo menu` option, so that a click on it opens the matching screen.

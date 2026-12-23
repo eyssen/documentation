@@ -93,7 +93,7 @@ Review violations to:
      names the model and the fields it was not allowed to write;
    - the :guilabel:`Steps` tab of the run, for an agent: the tool call is
      recorded with :guilabel:`Gate Verdict` *denied* and the refusal message;
-   - the Odoo server log, for a refusal inside a one2many or many2many payload:
+   - the eYssen server log, for a refusal inside a one2many or many2many payload:
      the nested model and field are recorded there and nowhere in the interface,
      so ask whoever operates your server to look them up — they name the
      field-level rule that would open it.

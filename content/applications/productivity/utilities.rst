@@ -13,7 +13,7 @@ number and operator buttons, and drag the calculator by its body to move it out 
 open while working in another screen.
 
 .. note::
-   Requires the *Odoo Calculator* (``odoo_calculator_tool``) module.
+   Requires the *eYssen Calculator* (``odoo_calculator_tool``) module.
 
 .. screenshot:: productivity-utilities-calculator
    :menu: (any backend view)

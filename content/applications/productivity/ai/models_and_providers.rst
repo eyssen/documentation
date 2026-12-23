@@ -99,8 +99,8 @@ Three provider types, :guilabel:`Claude Code (local subscription)`,
 :guilabel:`Grok CLI (local subscription)` and :guilabel:`ChatGPT via Codex CLI
 (local subscription)`, use the Claude Code, the Grok or the Codex
 command-line program that is installed and signed in on the computer that runs
-Odoo, so that the AI features run on the subscription of a person instead of a
-paid API key. Odoo only uses the program to produce the answers: the tools, the
+eYssen, so that the AI features run on the subscription of a person instead of a
+paid API key. eYssen only uses the program to produce the answers: the tools, the
 access gate and the audit log are still those of the AI application, and the
 program's own tools are switched off.
 
@@ -109,7 +109,7 @@ program's own tools are switched off.
    person: do not share it with other users, follow the terms of use of Anthropic,
    xAI or OpenAI, and expect the usage limits of your own subscription. The form shows a
    notice, and the provider cannot be used until :guilabel:`Personal use accepted`
-   is ticked (the form records who accepted it and when). Odoo never asks for or
+   is ticked (the form records who accepted it and when). eYssen never asks for or
    stores your login.
 
 Specific fields of these providers:
@@ -117,7 +117,7 @@ Specific fields of these providers:
 - :guilabel:`CLI Path`: the full path of the program, for the Settings users. Leave
   it empty to search the usual folders.
 - :guilabel:`Sign-in command` (Grok and ChatGPT): run it once in a terminal, as the
-  operating system user that runs Odoo. Odoo uses its own profile, so your personal
+  operating system user that runs eYssen. eYssen uses its own profile, so your personal
   Grok or Codex setup is untouched. For Claude, sign in from a
   terminal with ``claude`` and then ``/login``.
 - :guilabel:`Check CLI`: reports the version of the program and whether it is signed in.
@@ -135,7 +135,7 @@ ChatGPT via Codex CLI
 
 This provider uses your ChatGPT plan. No API key is needed.
 
-#. Install the Codex command-line program on the computer that runs Odoo.
+#. Install the Codex command-line program on the computer that runs eYssen.
 #. Create a provider with the type :guilabel:`ChatGPT via Codex CLI (local
    subscription)`, tick :guilabel:`Personal use accepted` and save.
 #. Run the :guilabel:`Sign-in command` shown on the form in a terminal and choose
@@ -144,13 +144,13 @@ This provider uses your ChatGPT plan. No API key is needed.
    ``codex-default`` is the default model of the program.
 
 Only the person who accepted the terms can use the provider, and only in their own
-signed-in Odoo session. Other users, scheduled agents, visitors and background jobs
+signed-in eYssen session. Other users, scheduled agents, visitors and background jobs
 are refused. The provider does not analyse uploaded pictures.
 
 It can also generate pictures, for the same person only: choose a model of the
 provider in :guilabel:`Image Model`, or leave that field empty when the
 :guilabel:`AI Model` is already one of them. The installed version of the program must
-support image generation, and the profile that Odoo uses must not have a
+support image generation, and the profile that eYssen uses must not have a
 configuration file (``config.toml``) of its own. If a picture cannot be made, you get
 an error; no other provider is used instead.
 
@@ -164,7 +164,7 @@ On a server (for example a container), the administrator can sign in once with a
 long-lived Claude Code token kept in a file, restrict the provider to a single
 owner, who then uses it in their own signed-in web session (other users, scheduled
 actions and background jobs are refused), and limit how many calls run at once.
-These are settings of the Odoo configuration file of the server, and the provider
+These are settings of the eYssen configuration file of the server, and the provider
 can be switched off for the whole server there as well.
 
 Kinds of models

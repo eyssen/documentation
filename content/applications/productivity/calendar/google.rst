@@ -2,8 +2,8 @@
 Google Calendar synchronization
 ===============================
 
-Synchronize Google Calendar with Odoo to see and manage meetings from both platforms (updates go in
-both directions). This integration helps organize schedules, so a meeting is never missed.
+Synchronize Google Calendar with eYssen to see and manage meetings from both platforms (updates go
+in both directions). This integration helps organize schedules, so a meeting is never missed.
 
 .. seealso::
    - :doc:`/applications/general/users/google`
@@ -91,8 +91,8 @@ and click the :guilabel:`Save` button.
 Create credentials
 ------------------
 
-The *Client ID* and the *Client Secret* are both needed to connect Google Calendar to Odoo. This is
-the last step in the Google console. Begin by clicking :guilabel:`Clients` in the left menu.
+The *Client ID* and the *Client Secret* are both needed to connect Google Calendar to eYssen. This
+is the last step in the Google console. Begin by clicking :guilabel:`Clients` in the left menu.
 Then, click :guilabel:`Create Credentials`, and select :guilabel:`OAuth client ID`, Google will open
 a guide to create credentials.
 
@@ -100,9 +100,9 @@ Under :menuselection:`Create OAuth Client ID`, select :guilabel:`Website applica
 :guilabel:`Application Type` field, and type `My Odoo Database` for the :guilabel:`Name`.
 
 - Under the :guilabel:`Authorized JavaScript Origins` section, click :guilabel:`+ Add URI` and type
-  the company's Odoo full :abbr:`URL (Uniform Resource Locator)` address.
+  the company's eYssen full :abbr:`URL (Uniform Resource Locator)` address.
 - Under the :guilabel:`Authorized redirect URIs` section, click :guilabel:`+ Add URI` and type the
-  company's Odoo :abbr:`URL (Uniform Resource Locator)` address followed by
+  company's eYssen :abbr:`URL (Uniform Resource Locator)` address followed by
   `/google_account/authentication`. Finally, click :guilabel:`Create`.
 
 .. image:: google/uri.png
@@ -110,10 +110,10 @@ Under :menuselection:`Create OAuth Client ID`, select :guilabel:`Website applica
 
 A :guilabel:`Client ID` and :guilabel:`Client Secret` will appear, save these somewhere safe.
 
-Setup in Odoo
-=============
+Setup in eYssen
+===============
 
-Once the *Client ID* and the *Client Secret* are located, open the Odoo database and go to
+Once the *Client ID* and the *Client Secret* are located, open the eYssen database and go to
 :menuselection:`Settings --> Calendar` to find the :guilabel:`Google Calendar` feature. Tick the
 checkbox labeled :guilabel:`Google Calendar`.
 
@@ -134,11 +134,11 @@ click :guilabel:`Save`.
    updated. This allows for testing and troubleshooting without removing credentials or uninstalling
    the synchronization. To resume the sync, clear the checkbox and save.
 
-Sync calendar in Odoo
-=====================
+Sync calendar in eYssen
+=======================
 
-Finally, open the :menuselection:`Calendar` app in Odoo and click on the :guilabel:`Google` sync
-button to sync Google Calendar with Odoo.
+Finally, open the :menuselection:`Calendar` app in eYssen and click on the :guilabel:`Google` sync
+button to sync Google Calendar with eYssen.
 
 .. screenshot:: google-calendar-sync-button
    :menu: Calendar
@@ -148,25 +148,25 @@ button to sync Google Calendar with Odoo.
    :notes: English UI, light theme, 1440px width.
 
 .. note::
-   When syncing Google Calendar with Odoo for the first time, the page will redirect to the Google
+   When syncing Google Calendar with eYssen for the first time, the page will redirect to the Google
    Account. From there, select the :guilabel:`Email Account` that should have access, then select
    :guilabel:`Continue` (should the app be unverified), and finally select :guilabel:`Continue` (to
    give permission for the transfer of data).
 
 .. image:: google/trust-odoo.png
-   :alt: Give Odoo permission to access Google Calendar.
+   :alt: Give eYssen permission to access Google Calendar.
 
-Now, Odoo Calendar is successfully synced with Google Calendar!
+Now, eYssen Calendar is successfully synced with Google Calendar!
 
 .. warning::
-   Odoo highly recommends testing the Google calendar synchronization on a test database and a test
-   email address (that is not used for any other purpose) before attempting to sync the desired
+   eYssen highly recommends testing the Google calendar synchronization on a test database and a
+   test email address (that is not used for any other purpose) before attempting to sync the desired
    Google Calendar with the user's production database.
 
-   Once a user synchronizes their Google calendar with the Odoo calendar:
+   Once a user synchronizes their Google calendar with the eYssen calendar:
 
-   - Creating an event in Odoo causes Google to send an invitation to all event attendees.
-   - Deleting an event in Odoo causes Google to send a cancellation to all event attendees.
+   - Creating an event in eYssen causes Google to send an invitation to all event attendees.
+   - Deleting an event in eYssen causes Google to send a cancellation to all event attendees.
    - Adding a contact to an event causes Google to send an invitation to all event attendees.
    - Removing a contact from an event causes Google to send a cancellation to all event attendees.
 
@@ -176,8 +176,8 @@ Now, Odoo Calendar is successfully synced with Google Calendar!
 Troubleshoot sync
 =================
 
-There may be times when the *Google Calendar* account does not sync correctly with Odoo. Sync issues
-can be seen in the database logs.
+There may be times when the *Google Calendar* account does not sync correctly with eYssen. Sync
+issues can be seen in the database logs.
 
 In these cases, the account needs troubleshooting. A reset can be performed using the
 :guilabel:`Reset Account` button, which can be accessed by navigating to :menuselection:`Settings
@@ -196,7 +196,7 @@ Next, click :guilabel:`Reset Account` under the correct calendar.
 Reset options
 -------------
 
-The following reset options are available for troubleshooting Google calendar sync with Odoo:
+The following reset options are available for troubleshooting Google calendar sync with eYssen:
 
 .. screenshot:: google-calendar-reset-options
    :menu: Settings ‣ Users & Companies ‣ Users
@@ -209,14 +209,14 @@ The following reset options are available for troubleshooting Google calendar sy
  - :guilabel:`Leave them untouched`: no changes to the events.
  - :guilabel:`Delete from the current Google Calendar account`: delete the events from *Google
    Calendar*.
- - :guilabel:`Delete from Odoo`: delete the events from the Odoo calendar.
- - :guilabel:`Delete from both`: delete the events from both *Google Calendar* and Odoo calendar.
+ - :guilabel:`Delete from Odoo`: delete the events from the eYssen calendar.
+ - :guilabel:`Delete from both`: delete the events from both *Google Calendar* and eYssen calendar.
 
 :guilabel:`Next Synchronization`:
 
- - :guilabel:`Synchronize only new events`: sync new events on *Google Calendar* and/or Odoo
+ - :guilabel:`Synchronize only new events`: sync new events on *Google Calendar* and/or eYssen
    calendar.
- - :guilabel:`Synchronize all existing events`: sync all events on *Google Calendar* and/or Odoo
+ - :guilabel:`Synchronize all existing events`: sync all events on *Google Calendar* and/or eYssen
    calendar.
 
 Click :guilabel:`Confirm` after making the selection to modify the user's events and the calendar
@@ -227,7 +227,7 @@ Google OAuth FAQ
 
 At times there can be configuration errors that occur, and troubleshooting is needed to resolve the
 issue. Below are the most common errors that may occur when configuring the *Google Calendar* for
-use with Odoo.
+use with eYssen.
 
 Production vs. testing publishing status
 ----------------------------------------
@@ -252,7 +252,7 @@ access_denied` populates.
    :alt: 403 Access Denied Error.
 
 To correct this error, return to the :guilabel:`OAuth consent screen`, under :guilabel:`APIs &
-Services`, and add test users to the app. Add the email to be configured in Odoo.
+Services`, and add test users to the app. Add the email to be configured in eYssen.
 
 Application Type
 ----------------
@@ -269,7 +269,7 @@ To correct this error, delete the existing credentials, and create new credentia
 
 Then, under :guilabel:`Authorized redirect URIs`, click :guilabel:`ADD URI`, and type:
 `https://yourdbname.odoo.com/google_account/authentication` in the field, being sure to replace
-*yourdbname* in the URL with the **real** Odoo database name.
+*yourdbname* in the URL with the **real** eYssen database name.
 
 .. tip::
    Ensure that the domain (used in the URI:

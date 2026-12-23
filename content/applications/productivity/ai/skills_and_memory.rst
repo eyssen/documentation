@@ -66,7 +66,7 @@ applicable.
 Vendor bill from documents (``vendor_bill_from_documents``)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Full AP playbook for Odoo 18: chat PDFs or draft supplier invoices
+Full AP playbook: chat PDFs or draft supplier invoices
 (``in_invoice``) that have attachments but empty lines. It is **not** an AR /
 customer-invoice skill.
 

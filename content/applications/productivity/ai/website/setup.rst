@@ -12,8 +12,8 @@ Requirements
   the Blog and eCommerce apps are installed automatically with them.
 - A chat model (see :doc:`../models_and_providers`). Generated pictures also need an image model,
   and stock photos need an Unsplash key in the website settings.
-- For the visual check and the page comparison of the import: Chromium or Google Chrome on the Odoo
-  server (see :ref:`ai/website/visual-check`).
+- For the visual check and the page comparison of the import: Chromium or Google Chrome on the
+  eYssen server (see :ref:`ai/website/visual-check`).
 
 Who can use what
 ================
@@ -77,7 +77,7 @@ System Parameters` (developer mode):
      - Path or command name of the browser for the visual check. Empty: the server looks for
        Chromium or Chrome itself. ``disabled`` switches the visual check off.
    * - ``ai_website.screenshot_base_url``
-     - The address at which the server's browser reaches Odoo, for example an internal address in
+     - The address at which the server's browser reaches eYssen, for example an internal address in
        Kubernetes. Empty: ``web.base.url``.
    * - ``ai_website.ca_bundle``
      - Path of a file of certificate authorities used to check HTTPS certificates when pictures and
@@ -109,7 +109,7 @@ sent to the model. The import uses the same browser to compare the source and th
   reach that address; pictures, fonts and style sheets of other sites are downloaded by the server's
   safe download and handed to it, and everything else (other documents, scripts of other sites,
   connections) is blocked.
-- Run Odoo as an ordinary user, not as root: as root, Chromium cannot use its own sandbox, and a
+- Run eYssen as an ordinary user, not as root: as root, Chromium cannot use its own sandbox, and a
   warning is written to the log.
 
 If no browser is found, the AI simply does not offer the visual check.

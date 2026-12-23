@@ -109,7 +109,7 @@ WhatsApp
 ========
 
 WhatsApp only allows a business to start a conversation with a **message template** approved by
-Meta. On the appointment type, you choose an approved template for each event and tell Odoo which
+Meta. On the appointment type, you choose an approved template for each event and tell eYssen which
 booking value goes into each variable of the template.
 
 Prepare the templates

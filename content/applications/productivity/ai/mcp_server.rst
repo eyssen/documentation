@@ -2,16 +2,16 @@
 MCP server
 ==========
 
-With the MCP server enabled, your Odoo database can be connected to external AI
+With the MCP server enabled, your eYssen database can be connected to external AI
 apps that speak the Model Context Protocol, such as Claude, ChatGPT or an
 AI-enabled code editor. The app can then search and read the data its user can
-see in Odoo and, with confirmation, propose changes, from inside the app the
+see in eYssen and, with confirmation, propose changes, from inside the app the
 person already uses.
 
 .. note::
    This is the opposite direction of :menuselection:`AI --> Configuration -->
-   Providers --> MCP Servers`, where Odoo calls tools of other servers (see
-   :doc:`configuration`). Here Odoo is the server.
+   Providers --> MCP Servers`, where eYssen calls tools of other servers (see
+   :doc:`configuration`). Here eYssen is the server.
 
 Enable the server
 =================
@@ -20,11 +20,11 @@ Enable the server
    Portal when the customer portal is installed). This does not turn the server on.
 2. Open :menuselection:`AI --> Configuration --> Settings`, find the block
    :guilabel:`MCP server` and turn it on. The setting is off by default.
-3. Copy the address from :guilabel:`MCP server URL`. It is your Odoo address
+3. Copy the address from :guilabel:`MCP server URL`. It is your eYssen address
    followed by ``/mcp``, and it is what you paste into the AI app.
 
 .. important::
-   AI apps call the server without a login cookie, so Odoo must select this
+   AI apps call the server without a login cookie, so eYssen must select this
    database from the host name alone. If the server serves several databases,
    set its ``dbfilter`` option so that this host name selects only this database
    (for example ``^%d$`` with one database per subdomain), or serve a single
@@ -35,7 +35,7 @@ Connect an AI app
 =================
 
 1. In the AI app, add a custom connector or MCP server and paste the server URL.
-2. The app opens an Odoo sign-in page. Sign in with your own account. Only
+2. The app opens an eYssen sign-in page. Sign in with your own account. Only
    internal users in the :guilabel:`AI: User` group can connect, and the group
    is checked again on every request.
 3. A consent page says which app wants to connect, what it will be able to do
@@ -45,7 +45,7 @@ Connect an AI app
 
 Behind the scenes the connection uses OAuth 2.1 with PKCE. Access tokens are
 short-lived and refresh tokens rotate on every use; only hashes are stored.
-Scripted clients can alternatively use an Odoo API key as the bearer token, if
+Scripted clients can alternatively use an eYssen API key as the bearer token, if
 :guilabel:`Accept Odoo API keys` is on.
 
 Connected apps and disconnecting
@@ -80,7 +80,7 @@ Not exposed, whatever the capabilities: saving or forgetting memories, creating
 or running automations, changing views, fields or models, generating images and
 the website builder tools. A token with only read access sees only the read
 tools. Every tool call runs as the user, through the same access rules, policy
-checks and audit as the assistant in Odoo.
+checks and audit as the assistant in eYssen.
 
 With **AI Memory for MCP** installed, an app can also read the shared work history
 of project tasks and add short reports to it. These are separate permissions that
@@ -175,8 +175,8 @@ apps` (off by default), portal users can connect AI apps too, from the page "My
 AI apps" of the portal. They get only the search, read and group tools,
 read-only, and only for models that have an explicit read allow rule in an AI
 access group they belong to. A shipped, empty group :guilabel:`Portal users
-(MCP)` is mapped to all portal users for that purpose. Odoo's own portal rights
-still apply underneath.
+(MCP)` is mapped to all portal users for that purpose. The normal portal rights still apply
+underneath.
 
 Limits
 ======

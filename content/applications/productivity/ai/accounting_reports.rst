@@ -96,7 +96,7 @@ running state for more than 30 minutes is marked as failed with the message
 .. important::
    The time a background job may run comes from the server option
    ``limit_time_real_cron`` when it is set to a positive value, otherwise from
-   ``limit_time_real``, and otherwise from Odoo's default. If audits fail with a
+   ``limit_time_real``, and otherwise from eYssen's default. If audits fail with a
    timeout, raise ``limit_time_real_cron`` in the server configuration file (for
    example to 900 seconds) and restart the server. The value 0 is not treated as
    "no limit".

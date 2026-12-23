@@ -196,15 +196,15 @@ msgid "AI"
 msgstr ""
 
 #: ../../content/applications/productivity/ai.rst:8
-msgid "The **AI** application is eYssen's security-first LLM assistant for Odoo. It connects your database to language-model providers (OpenAI, Anthropic, xAI, Google Gemini, OpenRouter and compatible APIs), lets users chat with a grounded assistant about *this* Odoo instance, and can run **agents** that answer your colleagues on Discuss, chatter, activities and project tasks, or work through standing tasks on their own."
+msgid "The **AI** application is the security-first LLM assistant of eYssen. It connects your database to language-model providers (OpenAI, Anthropic, xAI, Google Gemini, OpenRouter and compatible APIs), lets users chat with a grounded assistant about *this* instance, and can run **agents** that answer your colleagues on Discuss, chatter, activities and project tasks, or work through standing tasks on their own."
 msgstr ""
 
 #: ../../content/applications/productivity/ai.rst:15
-msgid "Every data operation the model requests goes through a single access gate: the assistant never receives more privilege than the user (or, for a standing task, the agent's own account) already holds in Odoo, and an admin can narrow that further with AI access policies, capabilities, channel rules and write confirmation."
+msgid "Every data operation the model requests goes through a single access gate: the assistant never receives more privilege than the user (or, for a standing task, the agent's own account) already holds in eYssen, and an admin can narrow that further with AI access policies, capabilities, channel rules and write confirmation."
 msgstr ""
 
 #: ../../content/applications/productivity/ai.rst:21
-msgid "**Misconfigured AI is dangerous.** An AI agent with broad Odoo groups, open write capabilities can read, change or delete business data, send content to an external LLM provider, and act unattended. Read :doc:`ai/security` **before** enabling write capabilities, linking agent users, or exposing AI to untrusted requesters. Default install is read-oriented and write-denied; every privilege you add is a deliberate decision."
+msgid "**Misconfigured AI is dangerous.** An AI agent with broad eYssen groups, open write capabilities can read, change or delete business data, send content to an external LLM provider, and act unattended. Read :doc:`ai/security` **before** enabling write capabilities, linking agent users, or exposing AI to untrusted requesters. Default install is read-oriented and write-denied; every privilege you add is a deliberate decision."
 msgstr ""
 
 #: ../../content/applications/productivity/ai.rst:29
@@ -229,7 +229,7 @@ msgid "**Autonomous agents** — optional linked ``res.users`` identities with a
 msgstr ""
 
 #: ../../content/applications/productivity/ai.rst:46
-msgid "**Access policy framework** — per-group / per-model / per-field allow·deny on top of Odoo ACLs (never grants beyond the acting user's own rights)."
+msgid "**Access policy framework** — per-group / per-model / per-field allow·deny on top of eYssen ACLs (never grants beyond the acting user's own rights)."
 msgstr ""
 
 #: ../../content/applications/productivity/ai.rst:48
@@ -289,7 +289,7 @@ msgid "**Competitor prices** — find your products on competitor websites, buil
 msgstr ""
 
 #: ../../content/applications/productivity/ai.rst:89
-msgid "**Vendor bills** — read supplier invoices into draft vendor bills, checked by Odoo, with a review dialog and a link to Peppol and NAV invoices (see :doc:`ai/vendor_bills`)."
+msgid "**Vendor bills** — read supplier invoices into draft vendor bills, checked by eYssen, with a review dialog and a link to Peppol and NAV invoices (see :doc:`ai/vendor_bills`)."
 msgstr ""
 
 #: ../../content/applications/productivity/ai.rst:92
@@ -358,11 +358,11 @@ msgid "Key design principles"
 msgstr ""
 
 #: ../../content/applications/productivity/ai.rst:158
-msgid "**Run as the person who asks** — also when the request goes to an agent. Only standing and scheduled tasks run as the agent's own account. No ``sudo`` on business data: Odoo ACLs and record rules always apply."
+msgid "**Run as the person who asks** — also when the request goes to an agent. Only standing and scheduled tasks run as the agent's own account. No ``sudo`` on business data: eYssen ACLs and record rules always apply."
 msgstr ""
 
 #: ../../content/applications/productivity/ai.rst:161
-msgid "**AI policy narrows, with one named exception** — ``ai.access.rule`` can never grant a right the underlying user does not already hold in Odoo. Within that ceiling, a rule naming a specific **field** is the one place a rule *opens* something the gate otherwise refuses: a field that also writes into another model. A model-level Allow deliberately never lifts that — see :ref:`ai/policy/cross-model`."
+msgid "**AI policy narrows, with one named exception** — ``ai.access.rule`` can never grant a right the underlying user does not already hold in eYssen. Within that ceiling, a rule naming a specific **field** is the one place a rule *opens* something the gate otherwise refuses: a field that also writes into another model. A model-level Allow deliberately never lifts that — see :ref:`ai/policy/cross-model`."
 msgstr ""
 
 #: ../../content/applications/productivity/ai.rst:167
@@ -398,7 +398,7 @@ msgid "See also"
 msgstr ""
 
 #: ../../content/applications/productivity/ai.rst:199
-msgid ":doc:`../general/users/access_rights` — Odoo groups and record rules (the floor under every AI action)"
+msgid ":doc:`../general/users/access_rights` — eYssen groups and record rules (the floor under every AI action)"
 msgstr ""
 
 #: ../../content/applications/productivity/ai.rst:201
@@ -418,7 +418,7 @@ msgid "Access policy"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/access_policy.rst:5
-msgid "The AI **access policy** decides what the access gate may do *in addition to* normal Odoo ACLs. It can only **narrow** rights: if the user cannot read a record in Odoo, AI cannot either — even if a rule says Allow."
+msgid "The AI **access policy** decides what the access gate may do *in addition to* the normal ACLs. It can only **narrow** rights: if the user cannot read a record in eYssen, AI cannot either — even if a rule says Allow."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/access_policy.rst:9
@@ -586,11 +586,11 @@ msgid "Cross-model write protection"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/access_policy.rst:110
-msgid "Some Odoo fields do not only store a value: writing them also writes into a **different** model. ``crm.lead.email_from``, for example, updates the linked partner's email address. Left unguarded, an assistant allowed to \"edit leads\" could change contact data outside the models you opened, and the audit log would only name the lead."
+msgid "Some eYssen fields do not only store a value: writing them also writes into a **different** model. ``crm.lead.email_from``, for example, updates the linked partner's email address. Left unguarded, an assistant allowed to \"edit leads\" could change contact data outside the models you opened, and the audit log would only name the lead."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/access_policy.rst:116
-msgid "Odoo has two kinds of such field, and only one of them can be opened."
+msgid "eYssen has two kinds of such field, and only one of them can be opened."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/access_policy.rst:118
@@ -602,7 +602,7 @@ msgid "A field carrying an **inverse** runs arbitrary code that may touch anythi
 msgstr ""
 
 #: ../../content/applications/productivity/ai/access_policy.rst:129
-msgid "The surface is wider than it looks. Core Odoo carries inverses on everyday fields — a vendor bill's partner, journal, currency and payment term, an invoice line's product and account, a lead's email — so expect to meet this rail on the first real write you enable."
+msgid "The surface is wider than it looks. The core carries inverses on everyday fields — a vendor bill's partner, journal, currency and payment term, an invoice line's product and account, a lead's email — so expect to meet this rail on the first real write you enable."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/access_policy.rst:134
@@ -634,7 +634,7 @@ msgid "The rule lifts the inverse rail and nothing else. A field that is not sto
 msgstr ""
 
 #: ../../content/applications/productivity/ai/access_policy.rst:158
-msgid "When the refusal happens inside a one2many or many2many payload — an invoice line inside :guilabel:`Invoice lines`, for example — the assistant reports only the **parent** field, ``invoice_line_ids``, because that is the field it tried to write. The nested model and field that were actually refused go to the Odoo **server** log at INFO level; search it for ``AI x2many write refused``. They do not appear under :menuselection:`AI --> Monitoring --> Logs`, and a refusal for a missing field opt-in records no violation either — it is a configuration boundary, not abuse."
+msgid "When the refusal happens inside a one2many or many2many payload — an invoice line inside :guilabel:`Invoice lines`, for example — the assistant reports only the **parent** field, ``invoice_line_ids``, because that is the field it tried to write. The nested model and field that were actually refused go to the eYssen **server** log at INFO level; search it for ``AI x2many write refused``. They do not appear under :menuselection:`AI --> Monitoring --> Logs`, and a refusal for a missing field opt-in records no violation either — it is a configuration boundary, not abuse."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/access_policy.rst:168
@@ -745,7 +745,7 @@ msgid "Field-level: allow write on the few fields set at create time (name, desc
 msgstr ""
 
 #: ../../content/applications/productivity/ai/access_policy.rst:256
-msgid "Ensure the agent **user** has matching Odoo ACLs to create those tickets — policy alone cannot grant create if the user group cannot."
+msgid "Ensure the agent **user** has matching eYssen ACLs to create those tickets — policy alone cannot grant create if the user group cannot."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/access_policy.rst:260
@@ -782,11 +782,11 @@ msgid "See :doc:`agent_recipes` for end-to-end agent recipes that combine policy
 msgstr ""
 
 #: ../../content/applications/productivity/ai/access_policy.rst:279
-msgid "Relation to Odoo record rules"
+msgid "Relation to eYssen record rules"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/access_policy.rst:281
-msgid "AI policy does **not** replace record rules. Multi-company, follower-only documents, and portal isolation remain enforced by Odoo when the gate runs as the user. When designing \"create but not read\", verify both layers: a create that returns a read snapshot may still fail or strip if read is denied — the assistant should treat tool errors as authoritative."
+msgid "AI policy does **not** replace record rules. Multi-company, follower-only documents, and portal isolation remain enforced by eYssen when the gate runs as the user. When designing \"create but not read\", verify both layers: a create that returns a read snapshot may still fail or strip if read is denied — the assistant should treat tool errors as authoritative."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/accounting_reports.rst:3
@@ -890,7 +890,7 @@ msgid "An audit makes several model calls and easily takes longer than an ordina
 msgstr ""
 
 #: ../../content/applications/productivity/ai/accounting_reports.rst:97
-msgid "The time a background job may run comes from the server option ``limit_time_real_cron`` when it is set to a positive value, otherwise from ``limit_time_real``, and otherwise from Odoo's default. If audits fail with a timeout, raise ``limit_time_real_cron`` in the server configuration file (for example to 900 seconds) and restart the server. The value 0 is not treated as \"no limit\"."
+msgid "The time a background job may run comes from the server option ``limit_time_real_cron`` when it is set to a positive value, otherwise from ``limit_time_real``, and otherwise from eYssen's default. If audits fail with a timeout, raise ``limit_time_real_cron`` in the server configuration file (for example to 900 seconds) and restart the server. The value 0 is not treated as \"no limit\"."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/accounting_reports.rst:104
@@ -902,11 +902,11 @@ msgid "Agent recipes"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:5
-msgid "This page shows **how to combine** Odoo groups, AI capabilities, access policies and channel rules for common roles. Adjust model names to the apps you actually install (Helpdesk vs Project, Appointment vs Calendar, …)."
+msgid "This page shows **how to combine** eYssen groups, AI capabilities, access policies and channel rules for common roles. Adjust model names to the apps you actually install (Helpdesk vs Project, Appointment vs Calendar, …)."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:10
-msgid "Every recipe assumes you read :doc:`security` first. Copying a recipe without matching Odoo ACLs on the agent user will either fail closed or — if you over-grant Odoo groups — fail **open**."
+msgid "Every recipe assumes you read :doc:`security` first. Copying a recipe without matching eYssen ACLs on the agent user will either fail closed or — if you over-grant eYssen groups — fail **open**."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:15
@@ -918,7 +918,7 @@ msgid "Decide who the agent works for. Messages run with the rights of the **per
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:21
-msgid "Give that account **only** the Odoo groups required by its standing tasks."
+msgid "Give that account **only** the eYssen groups required by its standing tasks."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:22
@@ -958,7 +958,7 @@ msgid "**Goal:** When assigned a project task or @mentioned, summarise the threa
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:51
-msgid "Odoo user groups (example)"
+msgid "eYssen user groups (example)"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:53
@@ -1042,7 +1042,7 @@ msgid "**Goal:** A public or portal-facing assistant that:"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:101
-msgid "answers from **productised Odoo knowledge** and public help content;"
+msgid "answers from **productised eYssen knowledge** and public help content;"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:102
@@ -1062,7 +1062,7 @@ msgid "Shipping may wire this through **AI chat panel**, website livechat bridge
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:114
-msgid "Odoo user groups"
+msgid "eYssen user groups"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:116
@@ -1190,7 +1190,7 @@ msgid "leave *confirm* and batch-approve, **or**"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:195
-msgid "use a trusted bridge that creates tickets via normal Odoo code paths, and keep the LLM **ask-only**."
+msgid "use a trusted bridge that creates tickets via the normal code paths, and keep the LLM **ask-only**."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:198
@@ -1386,7 +1386,7 @@ msgid "Capabilities: ``ask``, ``read`` only"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:333
-msgid "Linked user with broad **read** Odoo groups if needed for cross-user ledgers **or** dedicated reporting groups"
+msgid "Linked user with broad **read** eYssen groups if needed for cross-user ledgers **or** dedicated reporting groups"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:335
@@ -1502,7 +1502,7 @@ msgid "Agents"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agents.rst:5
-msgid "An **agent** (``ai.agent``) describes *how* an AI colleague behaves. It is **not** the same thing as the Odoo user account it may run as."
+msgid "An **agent** (``ai.agent``) describes *how* an AI colleague behaves. It is **not** the same thing as the eYssen user account it may run as."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agents.rst:8
@@ -1623,7 +1623,7 @@ msgid "Create the dedicated account"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agents.rst:63
-msgid "On an agent without a user, a Settings administrator can click :guilabel:`Create dedicated account`. After you confirm, Odoo creates an internal user with the :guilabel:`AI: User` right in the current company only, links it to the agent and opens it. No invitation is sent and the account has no password. If the agent has no supervisor, you become its supervisor."
+msgid "On an agent without a user, a Settings administrator can click :guilabel:`Create dedicated account`. After you confirm, eYssen creates an internal user with the :guilabel:`AI: User` right in the current company only, links it to the agent and opens it. No invitation is sent and the account has no password. If the agent has no supervisor, you become its supervisor."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agents.rst:69
@@ -1792,7 +1792,7 @@ msgid ":guilabel:`Scope Mode` — shown for information only: every rule works a
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agents.rst:140
-msgid "Requests run with the Odoo permissions of the person who asks. The capabilities of the agent, of its account and of the person can only narrow what the agent may do; nobody gets more through an agent than they could see or change themselves."
+msgid "Requests run with the eYssen permissions of the person who asks. The capabilities of the agent, of its account and of the person can only narrow what the agent may do; nobody gets more through an agent than they could see or change themselves."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/agents.rst:147
@@ -2495,7 +2495,7 @@ msgid ":guilabel:`Is enabled` — global off switch."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/capabilities_and_tools.rst:16
-msgid ":guilabel:`Restricted to groups` — empty = all AI users (who pass other checks); otherwise only those Odoo groups."
+msgid ":guilabel:`Restricted to groups` — empty = all AI users (who pass other checks); otherwise only those eYssen groups."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/capabilities_and_tools.rst:18
@@ -2747,7 +2747,7 @@ msgid "On ``ai.agent``, :guilabel:`Capabilities` further **intersects** what tha
 msgstr ""
 
 #: ../../content/applications/productivity/ai/capabilities_and_tools.rst:124
-msgid "For messages to an agent (Discuss, @mention, activity, assignment), the effective capability classes are those that the agent, its account **and** the person who asks all have. The data is read and changed with the Odoo rights and AI policy of the **person who asks**. Standing and scheduled tasks use the rights and policy of the agent's **own account**. See :doc:`agents`."
+msgid "For messages to an agent (Discuss, @mention, activity, assignment), the effective capability classes are those that the agent, its account **and** the person who asks all have. The data is read and changed with the eYssen rights and AI policy of the **person who asks**. Standing and scheduled tasks use the rights and policy of the agent's **own account**. See :doc:`agents`."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/capabilities_and_tools.rst:131
@@ -2759,7 +2759,7 @@ msgid "Keep global Write disabled."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/capabilities_and_tools.rst:134
-msgid "Create an Odoo group e.g. *AI Writers*."
+msgid "Create an eYssen group e.g. *AI Writers*."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/capabilities_and_tools.rst:135
@@ -3641,7 +3641,7 @@ msgid "Capabilities. Master switches under :menuselection:`AI --> Configuration 
 msgstr ""
 
 #: ../../content/applications/productivity/ai/feature_access.rst:28
-msgid "Access rules. Under :menuselection:`AI --> Configuration --> Security --> Access Rules`, per-model and per-field allow and deny rules sit on top of Odoo's own rights. By default reading is allowed and creating, writing and deleting are denied. See :doc:`access_policy`."
+msgid "Access rules. Under :menuselection:`AI --> Configuration --> Security --> Access Rules`, per-model and per-field allow and deny rules sit on top of the normal rights. By default reading is allowed and creating, writing and deleting are denied. See :doc:`access_policy`."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/feature_access.rst:33
@@ -3773,7 +3773,7 @@ msgid "Numbers and checkboxes have no \"empty\" state, so they are only filled f
 msgstr ""
 
 #: ../../content/applications/productivity/ai/fields_and_automation.rst:53
-msgid "The model must answer with a value that is valid for the field: selection keys, related records among the offered choices and dates are checked before anything is written, and an answer of \"nothing\" leaves the field empty. The record is shown to the model without the fields the assistant may never read. Every write is made as the :guilabel:`Acts as` user, so Odoo access rights and record rules apply, and it appears in the AI change log under :menuselection:`AI --> Monitoring --> Mutation Logs`. Problems are kept in the rule (:guilabel:`Last run` and the last error)."
+msgid "The model must answer with a value that is valid for the field: selection keys, related records among the offered choices and dates are checked before anything is written, and an answer of \"nothing\" leaves the field empty. The record is shown to the model without the fields the assistant may never read. Every write is made as the :guilabel:`Acts as` user, so eYssen access rights and record rules apply, and it appears in the AI change log under :menuselection:`AI --> Monitoring --> Mutation Logs`. Problems are kept in the rule (:guilabel:`Last run` and the last error)."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/fields_and_automation.rst:63
@@ -4185,11 +4185,11 @@ msgid "AI Knowledge Sources (RAG) is installed automatically with the AI app."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/knowledge_sources.rst:15
-msgid "The PostgreSQL server that Odoo connects to must provide the pgvector extension (``vector``) before you install the AI app. The installation enables it in the database; if the extension is not available on that server, the installation of the AI app stops with a clear message. Install pgvector on the database server itself, not on the Odoo server, and make sure the database user is allowed to create the extension."
+msgid "The PostgreSQL server that eYssen connects to must provide the pgvector extension (``vector``) before you install the AI app. The installation enables it in the database; if the extension is not available on that server, the installation of the AI app stops with a clear message. Install pgvector on the database server itself, not on the eYssen server, and make sure the database user is allowed to create the extension."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/knowledge_sources.rst:21
-msgid "With Docker, the extension has to be in the image of the database container (for example an image built for PostgreSQL with pgvector), not in the Odoo container. If you use a managed PostgreSQL service, enable pgvector there."
+msgid "With Docker, the extension has to be in the image of the database container (for example an image built for PostgreSQL with pgvector), not in the eYssen container. If you use a managed PostgreSQL service, enable pgvector there."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/knowledge_sources.rst:24
@@ -4237,7 +4237,7 @@ msgid ":guilabel:`Allowed groups` and the company restrict who may read the sour
 msgstr ""
 
 #: ../../content/applications/productivity/ai/knowledge_sources.rst:63
-msgid "Whatever the source says, a person only gets excerpts from records and attachments they could open in Odoo themselves, and only for models the AI access rules allow. A private or archived record is never cited."
+msgid "Whatever the source says, a person only gets excerpts from records and attachments they could open in eYssen themselves, and only for models the AI access rules allow. A private or archived record is never cited."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/knowledge_sources.rst:68
@@ -4485,11 +4485,11 @@ msgid "MCP server"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/mcp_server.rst:5
-msgid "With the MCP server enabled, your Odoo database can be connected to external AI apps that speak the Model Context Protocol, such as Claude, ChatGPT or an AI-enabled code editor. The app can then search and read the data its user can see in Odoo and, with confirmation, propose changes, from inside the app the person already uses."
+msgid "With the MCP server enabled, your eYssen database can be connected to external AI apps that speak the Model Context Protocol, such as Claude, ChatGPT or an AI-enabled code editor. The app can then search and read the data its user can see in eYssen and, with confirmation, propose changes, from inside the app the person already uses."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/mcp_server.rst:12
-msgid "This is the opposite direction of :menuselection:`AI --> Configuration --> Providers --> MCP Servers`, where Odoo calls tools of other servers (see :doc:`configuration`). Here Odoo is the server."
+msgid "This is the opposite direction of :menuselection:`AI --> Configuration --> Providers --> MCP Servers`, where eYssen calls tools of other servers (see :doc:`configuration`). Here eYssen is the server."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/mcp_server.rst:17
@@ -4505,11 +4505,11 @@ msgid "Open :menuselection:`AI --> Configuration --> Settings`, find the block :
 msgstr ""
 
 #: ../../content/applications/productivity/ai/mcp_server.rst:23
-msgid "Copy the address from :guilabel:`MCP server URL`. It is your Odoo address followed by ``/mcp``, and it is what you paste into the AI app."
+msgid "Copy the address from :guilabel:`MCP server URL`. It is your eYssen address followed by ``/mcp``, and it is what you paste into the AI app."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/mcp_server.rst:27
-msgid "AI apps call the server without a login cookie, so Odoo must select this database from the host name alone. If the server serves several databases, set its ``dbfilter`` option so that this host name selects only this database (for example ``^%d$`` with one database per subdomain), or serve a single database. If that is not the case, the settings page shows a warning and the apps get \"404 Not Found\"."
+msgid "AI apps call the server without a login cookie, so eYssen must select this database from the host name alone. If the server serves several databases, set its ``dbfilter`` option so that this host name selects only this database (for example ``^%d$`` with one database per subdomain), or serve a single database. If that is not the case, the settings page shows a warning and the apps get \"404 Not Found\"."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/mcp_server.rst:35
@@ -4521,7 +4521,7 @@ msgid "In the AI app, add a custom connector or MCP server and paste the server 
 msgstr ""
 
 #: ../../content/applications/productivity/ai/mcp_server.rst:38
-msgid "The app opens an Odoo sign-in page. Sign in with your own account. Only internal users in the :guilabel:`AI: User` group can connect, and the group is checked again on every request."
+msgid "The app opens an eYssen sign-in page. Sign in with your own account. Only internal users in the :guilabel:`AI: User` group can connect, and the group is checked again on every request."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/mcp_server.rst:41
@@ -4529,7 +4529,7 @@ msgid "A consent page says which app wants to connect, what it will be able to d
 msgstr ""
 
 #: ../../content/applications/productivity/ai/mcp_server.rst:46
-msgid "Behind the scenes the connection uses OAuth 2.1 with PKCE. Access tokens are short-lived and refresh tokens rotate on every use; only hashes are stored. Scripted clients can alternatively use an Odoo API key as the bearer token, if :guilabel:`Accept Odoo API keys` is on."
+msgid "Behind the scenes the connection uses OAuth 2.1 with PKCE. Access tokens are short-lived and refresh tokens rotate on every use; only hashes are stored. Scripted clients can alternatively use an eYssen API key as the bearer token, if :guilabel:`Accept Odoo API keys` is on."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/mcp_server.rst:52
@@ -4561,7 +4561,7 @@ msgid "Changing (only if the Write, Delete or Business actions capability is on)
 msgstr ""
 
 #: ../../content/applications/productivity/ai/mcp_server.rst:79
-msgid "Not exposed, whatever the capabilities: saving or forgetting memories, creating or running automations, changing views, fields or models, generating images and the website builder tools. A token with only read access sees only the read tools. Every tool call runs as the user, through the same access rules, policy checks and audit as the assistant in Odoo."
+msgid "Not exposed, whatever the capabilities: saving or forgetting memories, creating or running automations, changing views, fields or models, generating images and the website builder tools. A token with only read access sees only the read tools. Every tool call runs as the user, through the same access rules, policy checks and audit as the assistant in eYssen."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/mcp_server.rst:85
@@ -4661,7 +4661,7 @@ msgid "Portal users"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/mcp_server.rst:173
-msgid "With the portal module and the setting :guilabel:`Portal users may connect AI apps` (off by default), portal users can connect AI apps too, from the page \"My AI apps\" of the portal. They get only the search, read and group tools, read-only, and only for models that have an explicit read allow rule in an AI access group they belong to. A shipped, empty group :guilabel:`Portal users (MCP)` is mapped to all portal users for that purpose. Odoo's own portal rights still apply underneath."
+msgid "With the portal module and the setting :guilabel:`Portal users may connect AI apps` (off by default), portal users can connect AI apps too, from the page \"My AI apps\" of the portal. They get only the search, read and group tools, read-only, and only for models that have an explicit read allow rule in an AI access group they belong to. A shipped, empty group :guilabel:`Portal users (MCP)` is mapped to all portal users for that purpose. The normal portal rights still apply underneath."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/mcp_server.rst:184
@@ -4757,11 +4757,11 @@ msgid "Claude Code, Grok CLI and ChatGPT on a personal subscription"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/models_and_providers.rst:98
-msgid "Three provider types, :guilabel:`Claude Code (local subscription)`, :guilabel:`Grok CLI (local subscription)` and :guilabel:`ChatGPT via Codex CLI (local subscription)`, use the Claude Code, the Grok or the Codex command-line program that is installed and signed in on the computer that runs Odoo, so that the AI features run on the subscription of a person instead of a paid API key. Odoo only uses the program to produce the answers: the tools, the access gate and the audit log are still those of the AI application, and the program's own tools are switched off."
+msgid "Three provider types, :guilabel:`Claude Code (local subscription)`, :guilabel:`Grok CLI (local subscription)` and :guilabel:`ChatGPT via Codex CLI (local subscription)`, use the Claude Code, the Grok or the Codex command-line program that is installed and signed in on the computer that runs eYssen, so that the AI features run on the subscription of a person instead of a paid API key. eYssen only uses the program to produce the answers: the tools, the access gate and the audit log are still those of the AI application, and the program's own tools are switched off."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/models_and_providers.rst:108
-msgid "These providers are **for personal use only**. A subscription belongs to one person: do not share it with other users, follow the terms of use of Anthropic, xAI or OpenAI, and expect the usage limits of your own subscription. The form shows a notice, and the provider cannot be used until :guilabel:`Personal use accepted` is ticked (the form records who accepted it and when). Odoo never asks for or stores your login."
+msgid "These providers are **for personal use only**. A subscription belongs to one person: do not share it with other users, follow the terms of use of Anthropic, xAI or OpenAI, and expect the usage limits of your own subscription. The form shows a notice, and the provider cannot be used until :guilabel:`Personal use accepted` is ticked (the form records who accepted it and when). eYssen never asks for or stores your login."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/models_and_providers.rst:115
@@ -4773,7 +4773,7 @@ msgid ":guilabel:`CLI Path`: the full path of the program, for the Settings user
 msgstr ""
 
 #: ../../content/applications/productivity/ai/models_and_providers.rst:119
-msgid ":guilabel:`Sign-in command` (Grok and ChatGPT): run it once in a terminal, as the operating system user that runs Odoo. Odoo uses its own profile, so your personal Grok or Codex setup is untouched. For Claude, sign in from a terminal with ``claude`` and then ``/login``."
+msgid ":guilabel:`Sign-in command` (Grok and ChatGPT): run it once in a terminal, as the operating system user that runs eYssen. eYssen uses its own profile, so your personal Grok or Codex setup is untouched. For Claude, sign in from a terminal with ``claude`` and then ``/login``."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/models_and_providers.rst:123
@@ -4797,7 +4797,7 @@ msgid "This provider uses your ChatGPT plan. No API key is needed."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/models_and_providers.rst:138
-msgid "Install the Codex command-line program on the computer that runs Odoo."
+msgid "Install the Codex command-line program on the computer that runs eYssen."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/models_and_providers.rst:139
@@ -4813,11 +4813,11 @@ msgid "Click :guilabel:`Check CLI`, then :guilabel:`Refresh Models`. The model `
 msgstr ""
 
 #: ../../content/applications/productivity/ai/models_and_providers.rst:146
-msgid "Only the person who accepted the terms can use the provider, and only in their own signed-in Odoo session. Other users, scheduled agents, visitors and background jobs are refused. The provider does not analyse uploaded pictures."
+msgid "Only the person who accepted the terms can use the provider, and only in their own signed-in eYssen session. Other users, scheduled agents, visitors and background jobs are refused. The provider does not analyse uploaded pictures."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/models_and_providers.rst:150
-msgid "It can also generate pictures, for the same person only: choose a model of the provider in :guilabel:`Image Model`, or leave that field empty when the :guilabel:`AI Model` is already one of them. The installed version of the program must support image generation, and the profile that Odoo uses must not have a configuration file (``config.toml``) of its own. If a picture cannot be made, you get an error; no other provider is used instead."
+msgid "It can also generate pictures, for the same person only: choose a model of the provider in :guilabel:`Image Model`, or leave that field empty when the :guilabel:`AI Model` is already one of them. The installed version of the program must support image generation, and the profile that eYssen uses must not have a configuration file (``config.toml``) of its own. If a picture cannot be made, you get an error; no other provider is used instead."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/models_and_providers.rst:158
@@ -4829,7 +4829,7 @@ msgid ":guilabel:`Think longer` in the AI panel raises the reasoning effort; oth
 msgstr ""
 
 #: ../../content/applications/productivity/ai/models_and_providers.rst:163
-msgid "On a server (for example a container), the administrator can sign in once with a long-lived Claude Code token kept in a file, restrict the provider to a single owner, who then uses it in their own signed-in web session (other users, scheduled actions and background jobs are refused), and limit how many calls run at once. These are settings of the Odoo configuration file of the server, and the provider can be switched off for the whole server there as well."
+msgid "On a server (for example a container), the administrator can sign in once with a long-lived Claude Code token kept in a file, restrict the provider to a single owner, who then uses it in their own signed-in web session (other users, scheduled actions and background jobs are refused), and limit how many calls run at once. These are settings of the eYssen configuration file of the server, and the provider can be switched off for the whole server there as well."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/models_and_providers.rst:171
@@ -5013,7 +5013,7 @@ msgid "the :guilabel:`Steps` tab of the run, for an agent: the tool call is reco
 msgstr ""
 
 #: ../../content/applications/productivity/ai/monitoring.rst:96
-msgid "the Odoo server log, for a refusal inside a one2many or many2many payload: the nested model and field are recorded there and nowhere in the interface, so ask whoever operates your server to look them up — they name the field-level rule that would open it."
+msgid "the eYssen server log, for a refusal inside a one2many or many2many payload: the nested model and field are recorded there and nowhere in the interface, so ask whoever operates your server to look them up — they name the field-level rule that would open it."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/monitoring.rst:101
@@ -5177,7 +5177,7 @@ msgid "The AI panel is the everyday way to talk to the assistant. It opens from 
 msgstr ""
 
 #: ../../content/applications/productivity/ai/panel.rst:11
-msgid "Everything the assistant reads or changes goes through the same access gate as your own Odoo rights: it can never see or do more than you can, and an administrator can narrow it further (see :doc:`feature_access`)."
+msgid "Everything the assistant reads or changes goes through the same access gate as your own eYssen rights: it can never see or do more than you can, and an administrator can narrow it further (see :doc:`feature_access`)."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/panel.rst:18
@@ -5725,7 +5725,7 @@ msgid "Customizing and developing with AI"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/runtime_development.rst:5
-msgid "An administrator can ask the assistant, in the chat, to make the changes that could otherwise be made from the Odoo interface: a new field, a changed view, a new menu, and, with the right capability, an automation, a scheduled action or a piece of Python code. Changes that carry code are never applied by the AI itself. The AI only *proposes* them, and a person applies them from a card in the AI panel."
+msgid "An administrator can ask the assistant, in the chat, to make the changes that could otherwise be made from the eYssen interface: a new field, a changed view, a new menu, and, with the right capability, an automation, a scheduled action or a piece of Python code. Changes that carry code are never applied by the AI itself. The AI only *proposes* them, and a person applies them from a card in the AI panel."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/runtime_development.rst:12
@@ -5741,7 +5741,7 @@ msgid "read the combined view of a model (the view with all its extensions) befo
 msgstr ""
 
 #: ../../content/applications/productivity/ai/runtime_development.rst:21
-msgid "change the form, list and other views of the models that it created itself. The default view Odoo generates for such a model is stored when the first change is applied;"
+msgid "change the form, list and other views of the models that it created itself. The default view eYssen generates for such a model is stored when the first change is applied;"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/runtime_development.rst:24
@@ -5761,7 +5761,7 @@ msgid "Runtime development with change proposals"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/runtime_development.rst:43
-msgid "The :guilabel:`Runtime development (code)` capability is off by default and open to the :guilabel:`Settings` group only, because every field that holds code in Odoo is reserved to it. When it is enabled, the assistant can propose:"
+msgid "The :guilabel:`Runtime development (code)` capability is off by default and open to the :guilabel:`Settings` group only, because every field that holds code in eYssen is reserved to it. When it is enabled, the assistant can propose:"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/runtime_development.rst:47
@@ -5917,7 +5917,7 @@ msgid "**This module can be dangerous if it is not configured carefully.**"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/security.rst:8
-msgid "An LLM connected to Odoo can, depending on what you enable:"
+msgid "An LLM connected to eYssen can, depending on what you enable:"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/security.rst:10
@@ -5925,7 +5925,7 @@ msgid "**Exfiltrate data** to an external model provider (prompts, tool results,
 msgstr ""
 
 #: ../../content/applications/productivity/ai/security.rst:12
-msgid "**Read any business data** the acting user (or agent user) can already read under Odoo ACLs — and, by default, the AI access policy allows *read* unless you tighten it."
+msgid "**Read any business data** the acting user (or agent user) can already read under eYssen ACLs — and, by default, the AI access policy allows *read* unless you tighten it."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/security.rst:15
@@ -6001,7 +6001,7 @@ msgid "Over-privileged autonomous agent"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/security.rst:66
-msgid "The standing and scheduled tasks of an agent run with the Odoo groups of **its own account**. If you copy \"Internal User\" defaults without stripping groups, the agent is a full employee that works unattended. Messages to the agent do not carry this risk: they run with the rights of the person who asks, and the answer goes to that person only."
+msgid "The standing and scheduled tasks of an agent run with the eYssen groups of **its own account**. If you copy \"Internal User\" defaults without stripping groups, the agent is a full employee that works unattended. Messages to the agent do not carry this risk: they run with the rights of the person who asks, and the answer goes to that person only."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/security.rst:72
@@ -6029,7 +6029,7 @@ msgid "iterate after refusals (adaptive attacks)."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/security.rst:86
-msgid "**Mitigations (built-in):** blocked input patterns; capability ceilings enforced at the gate; AI policy + Odoo ACLs; strikes → temporary ban on violations so attackers cannot freely iterate; triage layer that may only *subtract* authority. Note what triage covers: **inbound** addressing. A scheduled or :guilabel:`Run Now` run of a standing instruction is triaged only when the task opts in with :guilabel:`Triage On Dispatch` (see :ref:`ai/agents/dispatch-triage`). None of these make injection \"solved\" — they reduce impact. Design agents so the worst successful injection still cannot read or write more than the agent was meant to."
+msgid "**Mitigations (built-in):** blocked input patterns; capability ceilings enforced at the gate; AI policy + eYssen ACLs; strikes → temporary ban on violations so attackers cannot freely iterate; triage layer that may only *subtract* authority. Note what triage covers: **inbound** addressing. A scheduled or :guilabel:`Run Now` run of a standing instruction is triaged only when the task opts in with :guilabel:`Triage On Dispatch` (see :ref:`ai/agents/dispatch-triage`). None of these make injection \"solved\" — they reduce impact. Design agents so the worst successful injection still cannot read or write more than the agent was meant to."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/security.rst:96
@@ -6157,7 +6157,7 @@ msgid "Use all layers; none replaces the others. To see what they decide togethe
 msgstr ""
 
 #: ../../content/applications/productivity/ai/security.rst:234
-msgid "**Odoo groups on the user / agent user** — what they can do without AI."
+msgid "**eYssen groups on the user / agent user** — what they can do without AI."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/security.rst:235
@@ -6370,7 +6370,7 @@ msgid "Vendor bill from documents (``vendor_bill_from_documents``)"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/skills_and_memory.rst:69
-msgid "Full AP playbook for Odoo 18: chat PDFs or draft supplier invoices (``in_invoice``) that have attachments but empty lines. It is **not** an AR / customer-invoice skill."
+msgid "Full AP playbook: chat PDFs or draft supplier invoices (``in_invoice``) that have attachments but empty lines. It is **not** an AR / customer-invoice skill."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/skills_and_memory.rst:73
@@ -6643,7 +6643,7 @@ msgid "you are listed as a reader or a contributor of the space. This also appli
 msgstr ""
 
 #: ../../content/applications/productivity/ai/task_memory.rst:68
-msgid "you may read the project and the task in Odoo;"
+msgid "you may read the project and the task in eYssen;"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/task_memory.rst:69
@@ -6735,7 +6735,7 @@ msgid "Add the app in :guilabel:`Approved checkpoint clients`. If the list is em
 msgstr ""
 
 #: ../../content/applications/productivity/ai/task_memory.rst:133
-msgid "The person who connects the app must be a contributor of the space. Apps that connect with an Odoo API key never get these permissions. :guilabel:`Connected AI apps` in your preferences shows which connections have them, and :guilabel:`Disconnect` ends them (see :doc:`mcp_server`)."
+msgid "The person who connects the app must be a contributor of the space. Apps that connect with an eYssen API key never get these permissions. :guilabel:`Connected AI apps` in your preferences shows which connections have them, and :guilabel:`Disconnect` ends them (see :doc:`mcp_server`)."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/task_memory.rst:137
@@ -6788,7 +6788,7 @@ msgid "The model may call tools (search, read, skills, memory, …)."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/using_the_assistant.rst:18
-msgid "Each tool call is authorized by the **access gate** (ban → capability → AI policy → Odoo ACL → sanitise → audit)."
+msgid "Each tool call is authorized by the **access gate** (ban → capability → AI policy → eYssen ACL → sanitise → audit)."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/using_the_assistant.rst:20
@@ -7044,7 +7044,7 @@ msgid "Reading vendor bills with AI"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/vendor_bills.rst:5
-msgid "The AI reads a supplier invoice (a PDF, a scan, a photo or an e-invoice file) and fills a draft vendor bill with it. Odoo, not the AI, then checks the result and decides what happens to the bill. Nothing is posted unless you ask for it, and a bill with a problem is left in review for a person."
+msgid "The AI reads a supplier invoice (a PDF, a scan, a photo or an e-invoice file) and fills a draft vendor bill with it. eYssen, not the AI, then checks the result and decides what happens to the bill. Nothing is posted unless you ask for it, and a bill with a problem is left in review for a person."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/vendor_bills.rst:11
@@ -7068,11 +7068,11 @@ msgid "in the list of vendor bills, select several draft bills and choose :menus
 msgstr ""
 
 #: ../../content/applications/productivity/ai/vendor_bills.rst:25
-msgid "The model reads the document once, into a fixed structure: the supplier, the buyer, the number, the dates, the currency, the lines, the VAT summary, the discounts and the totals. With *eYssen AI Gate* (see :ref:`ai/providers/gate`), the Gate reads the original document itself, including a scan. A document that carries an e-invoice (UBL or CII) is booked by Odoo's own import, without any AI call. You can also ask the assistant in the chat to read the invoices you attach to the conversation."
+msgid "The model reads the document once, into a fixed structure: the supplier, the buyer, the number, the dates, the currency, the lines, the VAT summary, the discounts and the totals. With *eYssen AI Gate* (see :ref:`ai/providers/gate`), the Gate reads the original document itself, including a scan. A document that carries an e-invoice (UBL or CII) is booked by the built-in import, without any AI call. You can also ask the assistant in the chat to read the invoices you attach to the conversation."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/vendor_bills.rst:32
-msgid "Odoo checks the reading itself: the totals against the lines and the taxes, the VAT identification numbers, the IBAN (the international checksum) and whether it is a known bank account of the supplier. It also detects:"
+msgid "eYssen checks the reading itself: the totals against the lines and the taxes, the VAT identification numbers, the IBAN (the international checksum) and whether it is a known bank account of the supplier. It also detects:"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/vendor_bills.rst:36
@@ -7108,7 +7108,7 @@ msgid "Review a bill"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/vendor_bills.rst:58
-msgid "A bill that failed a check is left as a draft, with a note in its chatter, and, when a *Vendor Bill Reviewer* is set, an activity for that person. Click :guilabel:`Review` in the header of the bill. The dialog lists what to check: each failed check, a supplier Odoo does not know (offered as a new contact, prefilled from the document), a bank account to add, and the differences from the bill of an authoritative source. For every item that proposes a change:"
+msgid "A bill that failed a check is left as a draft, with a note in its chatter, and, when a *Vendor Bill Reviewer* is set, an activity for that person. Click :guilabel:`Review` in the header of the bill. The dialog lists what to check: each failed check, a supplier eYssen does not know (offered as a new contact, prefilled from the document), a bank account to add, and the differences from the bill of an authoritative source. For every item that proposes a change:"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/vendor_bills.rst:65
@@ -7172,11 +7172,11 @@ msgid "The invoices are read by the AI with the same rules as everything else in
 msgstr ""
 
 #: ../../content/applications/productivity/ai/vendor_bills.rst:114
-msgid "Invoices that are already in Odoo"
+msgid "Invoices that are already in eYssen"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/vendor_bills.rst:116
-msgid "When the invoice is already in Odoo from an *authoritative* source (a Peppol invoice, or, in Hungary, an invoice downloaded from the NAV), the document is **attached to that bill**, its lines are never changed, and its header (total, number, date, supplier VAT number, currency) is compared with the reading: a difference sends the bill to review. On such a bill, the AI may change only the account and the analytic distribution of the lines."
+msgid "When the invoice is already in eYssen from an *authoritative* source (a Peppol invoice, or, in Hungary, an invoice downloaded from the NAV), the document is **attached to that bill**, its lines are never changed, and its header (total, number, date, supplier VAT number, currency) is compared with the reading: a difference sends the bill to review. On such a bill, the AI may change only the account and the analytic distribution of the lines."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/vendor_bills.rst:123
@@ -7188,7 +7188,7 @@ msgid "Hungarian invoices and the NAV"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/vendor_bills.rst:135
-msgid "On a database with the NAV connection enabled, an invoice imported from the NAV is authoritative. A Hungarian invoice (Hungarian seller tax number, your company as the buyer) whose NAV copy is not in Odoo yet is not booked: it gets the state :guilabel:`Waiting for NAV`, and is checked again after every NAV import, from the kept reading and without a new AI call. The filter :guilabel:`AI: Waiting for NAV` lists those bills. After :guilabel:`Days to Wait for NAV` (default 2, set next to the other settings above; ``0`` books the reading at once) the bill goes to review: reporting the invoice to the NAV is the duty of the issuer. The waiting needs the NAV import to be running and a user that reads the bills by e-mail. The assistant also has a skill on Hungarian vendor bills and the NAV."
+msgid "On a database with the NAV connection enabled, an invoice imported from the NAV is authoritative. A Hungarian invoice (Hungarian seller tax number, your company as the buyer) whose NAV copy is not in eYssen yet is not booked: it gets the state :guilabel:`Waiting for NAV`, and is checked again after every NAV import, from the kept reading and without a new AI call. The filter :guilabel:`AI: Waiting for NAV` lists those bills. After :guilabel:`Days to Wait for NAV` (default 2, set next to the other settings above; ``0`` books the reading at once) the bill goes to review: reporting the invoice to the NAV is the duty of the issuer. The waiting needs the NAV import to be running and a user that reads the bills by e-mail. The assistant also has a skill on Hungarian vendor bills and the NAV."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/voice.rst:3
@@ -8157,7 +8157,7 @@ msgid "Import a website"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/import.rst:5
-msgid "The module **AI Website Import** (``ai_website_import``) copies an existing website into Odoo from its address. It reads the pages of the site, rebuilds each page from your website's own building blocks and shows everything for review before anything is created. It does not copy the HTML of the other site: texts, pictures, links, lists, cards, questions and forms are taken over and put into Odoo blocks, so the result can be edited in the website editor like any other page."
+msgid "The module **AI Website Import** (``ai_website_import``) copies an existing website into eYssen from its address. It reads the pages of the site, rebuilds each page from your website's own building blocks and shows everything for review before anything is created. It does not copy the HTML of the other site: texts, pictures, links, lists, cards, questions and forms are taken over and put into eYssen blocks, so the result can be edited in the website editor like any other page."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/import.rst:11
@@ -8590,7 +8590,7 @@ msgid "The options of a product (size, colour…) become product attributes. An 
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/import_shop.rst:47
-msgid "When the variants have their own price, reference, barcode or picture, or when the shop sells only some combinations, Odoo variants are created (the combinations that are not sold are archived). Otherwise the options are kept as attributes that do not create variants, and the product stays one product."
+msgid "When the variants have their own price, reference, barcode or picture, or when the shop sells only some combinations, eYssen variants are created (the combinations that are not sold are archived). Otherwise the options are kept as attributes that do not create variants, and the product stays one product."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/import_shop.rst:51
@@ -8602,7 +8602,7 @@ msgid "References, valid barcodes that are not used yet and pictures per variant
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/import_shop.rst:55
-msgid "A product with more than 100 variants (or more than Odoo's own variant limit, when that is lower) is imported without variants, and the review says so."
+msgid "A product with more than 100 variants (or more than eYssen's own variant limit, when that is lower) is imported without variants, and the review says so."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/import_shop.rst:59
@@ -8614,7 +8614,7 @@ msgid "The import finds the currency of the source prices in the shop data or in
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/import_shop.rst:65
-msgid ":guilabel:`Convert with Odoo's exchange rate`: the prices are converted with the current rate of Odoo (its date is shown) and rounded. This is the default when Odoo has a rate."
+msgid ":guilabel:`Convert with Odoo's exchange rate`: the prices are converted with the current rate of eYssen (its date is shown) and rounded. This is the default when eYssen has a rate."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/import_shop.rst:67
@@ -8622,7 +8622,7 @@ msgid ":guilabel:`Keep the source prices in a pricelist in their currency`: a pr
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/import_shop.rst:70
-msgid ":guilabel:`Same numbers, not converted`: the numbers are kept as they are. This is the default when Odoo has no rate; check the prices afterwards."
+msgid ":guilabel:`Same numbers, not converted`: the numbers are kept as they are. This is the default when eYssen has no rate; check the prices afterwards."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/import_shop.rst:73
@@ -8766,7 +8766,7 @@ msgid "A chat model (see :doc:`../models_and_providers`). Generated pictures als
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/setup.rst:15
-msgid "For the visual check and the page comparison of the import: Chromium or Google Chrome on the Odoo server (see :ref:`ai/website/visual-check`)."
+msgid "For the visual check and the page comparison of the import: Chromium or Google Chrome on the eYssen server (see :ref:`ai/website/visual-check`)."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/setup.rst:25
@@ -8875,7 +8875,7 @@ msgid "``ai_website.screenshot_base_url``"
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/setup.rst:80
-msgid "The address at which the server's browser reaches Odoo, for example an internal address in Kubernetes. Empty: ``web.base.url``."
+msgid "The address at which the server's browser reaches eYssen, for example an internal address in Kubernetes. Empty: ``web.base.url``."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/setup.rst:82
@@ -8931,7 +8931,7 @@ msgid "The browser opens the page on the server's own address, never on the webs
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/setup.rst:112
-msgid "Run Odoo as an ordinary user, not as root: as root, Chromium cannot use its own sandbox, and a warning is written to the log."
+msgid "Run eYssen as an ordinary user, not as root: as root, Chromium cannot use its own sandbox, and a warning is written to the log."
 msgstr ""
 
 #: ../../content/applications/productivity/ai/website/setup.rst:115
@@ -9171,7 +9171,7 @@ msgid ":guilabel:`Limits`: how far ahead bookings are possible (:guilabel:`Max D
 msgstr ""
 
 #: ../../content/applications/productivity/appointments.rst:72
-msgid "Odoo computes the free slots from the working hours, the existing bookings, the providers' calendar events, and their :ref:`leaves <appointments/leaves>`."
+msgid "eYssen computes the free slots from the working hours, the existing bookings, the providers' calendar events, and their :ref:`leaves <appointments/leaves>`."
 msgstr ""
 
 #: ../../content/applications/productivity/appointments.rst:84
@@ -9219,7 +9219,7 @@ msgid "Waitlist"
 msgstr ""
 
 #: ../../content/applications/productivity/appointments.rst:132
-msgid "Enable :guilabel:`Waitlist` in the corresponding tab to let customers queue for a fully booked slot. When a slot frees up, Odoo offers it to the first customers in the queue (:guilabel:`Waitlist Notify Batch`), who then have :guilabel:`Waitlist Hold Minutes` to confirm before the offer expires and the next customers are notified."
+msgid "Enable :guilabel:`Waitlist` in the corresponding tab to let customers queue for a fully booked slot. When a slot frees up, eYssen offers it to the first customers in the queue (:guilabel:`Waitlist Notify Batch`), who then have :guilabel:`Waitlist Hold Minutes` to confirm before the offer expires and the next customers are notified."
 msgstr ""
 
 #: ../../content/applications/productivity/appointments.rst:138
@@ -9403,7 +9403,7 @@ msgid "Use the leads"
 msgstr ""
 
 #: ../../content/applications/productivity/appointments/create-opps.rst:29
-msgid "When a booking of that type is approved, Odoo creates the lead with the customer's contact details and the answers given while booking, and links it to the booking in the :guilabel:`Related Lead` field. Opening the field brings the salesperson directly to the pipeline record."
+msgid "When a booking of that type is approved, eYssen creates the lead with the customer's contact details and the answers given while booking, and links it to the booking in the :guilabel:`Related Lead` field. Opening the field brings the salesperson directly to the pipeline record."
 msgstr ""
 
 #: ../../content/applications/productivity/appointments/create-opps.rst:34
@@ -9557,7 +9557,7 @@ msgid "WhatsApp"
 msgstr ""
 
 #: ../../content/applications/productivity/appointments/guest_messages.rst:111
-msgid "WhatsApp only allows a business to start a conversation with a **message template** approved by Meta. On the appointment type, you choose an approved template for each event and tell Odoo which booking value goes into each variable of the template."
+msgid "WhatsApp only allows a business to start a conversation with a **message template** approved by Meta. On the appointment type, you choose an approved template for each event and tell eYssen which booking value goes into each variable of the template."
 msgstr ""
 
 #: ../../content/applications/productivity/appointments/guest_messages.rst:116
@@ -9733,7 +9733,7 @@ msgid "bookings taken by the :doc:`AI phone host <../ai/phone_host>` that wait f
 msgstr ""
 
 #: ../../content/applications/productivity/calendar.rst:7
-msgid "Odoo **Calendar** is a scheduling app that allows users to integrate a company's business flow into a single management platform. By integrating with the other apps in Odoo's ecosystem, **Calendar** allows users to schedule and organize meetings, schedule events, plan performance reviews, coordinate projects, and more – all from the same platform."
+msgid "eYssen **Calendar** is a scheduling app that allows users to integrate a company's business flow into a single management platform. By integrating with the other apps in eYssen's ecosystem, **Calendar** allows users to schedule and organize meetings, schedule events, plan performance reviews, coordinate projects, and more – all from the same platform."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar.rst:12
@@ -9749,7 +9749,7 @@ msgid "Sync third-party calendars"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar.rst:32
-msgid "Users can sync Odoo with existing :doc:`Outlook <calendar/outlook>` and/or :doc:`Google <calendar/google>` calendars, by heading to :menuselection:`Calendar app --> Configuration --> Settings`. From here, enter :guilabel:`Client ID` and :guilabel:`Client Secret`. There is also an option to pause synchronization by ticking the checkbox, or automating synchronization by keeping it blank."
+msgid "Users can sync eYssen with existing :doc:`Outlook <calendar/outlook>` and/or :doc:`Google <calendar/google>` calendars, by heading to :menuselection:`Calendar app --> Configuration --> Settings`. From here, enter :guilabel:`Client ID` and :guilabel:`Client Secret`. There is also an option to pause synchronization by ticking the checkbox, or automating synchronization by keeping it blank."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar.rst:38
@@ -9761,11 +9761,11 @@ msgid "Events created in synced calendars automatically appear across the integr
 msgstr ""
 
 #: ../../content/applications/productivity/calendar.rst:43
-msgid ":doc:`Synchronize Outlook calendar with Odoo <calendar/outlook>`"
+msgid ":doc:`Synchronize Outlook calendar with eYssen <calendar/outlook>`"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar.rst:44
-msgid ":doc:`Synchronize Google calendar with Odoo <calendar/google>`"
+msgid ":doc:`Synchronize Google calendar with eYssen <calendar/google>`"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar.rst:47
@@ -9773,7 +9773,7 @@ msgid "Create activities from chatter"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar.rst:49
-msgid "Instantly create new meetings anywhere in Odoo through an individual record's chatter, like in a **CRM** opportunity card or task in the **Projects** app."
+msgid "Instantly create new meetings anywhere in eYssen through an individual record's chatter, like in a **CRM** opportunity card or task in the **Projects** app."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar.rst:52
@@ -9785,7 +9785,7 @@ msgid "Activities that involve other schedules, like :guilabel:`Meeting` or :gui
 msgstr ""
 
 #: ../../content/applications/productivity/calendar.rst:63
-msgid ":doc:`Schedule activities in Odoo <../essentials/activities>`"
+msgid ":doc:`Schedule activities in eYssen <../essentials/activities>`"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar.rst:66
@@ -9865,7 +9865,7 @@ msgid ":guilabel:`Privacy`: Toggle between visibility options to control who can
 msgstr ""
 
 #: ../../content/applications/productivity/calendar.rst:136
-msgid ":guilabel:`Organizer`: This is defaulted to the current Odoo user. Select a new one from existing users, or create and edit a new user."
+msgid ":guilabel:`Organizer`: This is defaulted to the current eYssen user. Select a new one from existing users, or create and edit a new user."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar.rst:138
@@ -9913,7 +9913,7 @@ msgid "Google Calendar synchronization"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:5
-msgid "Synchronize Google Calendar with Odoo to see and manage meetings from both platforms (updates go in both directions). This integration helps organize schedules, so a meeting is never missed."
+msgid "Synchronize Google Calendar with eYssen to see and manage meetings from both platforms (updates go in both directions). This integration helps organize schedules, so a meeting is never missed."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:9
@@ -10029,7 +10029,7 @@ msgid "Create credentials"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:94
-msgid "The *Client ID* and the *Client Secret* are both needed to connect Google Calendar to Odoo. This is the last step in the Google console. Begin by clicking :guilabel:`Clients` in the left menu. Then, click :guilabel:`Create Credentials`, and select :guilabel:`OAuth client ID`, Google will open a guide to create credentials."
+msgid "The *Client ID* and the *Client Secret* are both needed to connect Google Calendar to eYssen. This is the last step in the Google console. Begin by clicking :guilabel:`Clients` in the left menu. Then, click :guilabel:`Create Credentials`, and select :guilabel:`OAuth client ID`, Google will open a guide to create credentials."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:99
@@ -10037,11 +10037,11 @@ msgid "Under :menuselection:`Create OAuth Client ID`, select :guilabel:`Website 
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:102
-msgid "Under the :guilabel:`Authorized JavaScript Origins` section, click :guilabel:`+ Add URI` and type the company's Odoo full :abbr:`URL (Uniform Resource Locator)` address."
+msgid "Under the :guilabel:`Authorized JavaScript Origins` section, click :guilabel:`+ Add URI` and type the company's eYssen full :abbr:`URL (Uniform Resource Locator)` address."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:104
-msgid "Under the :guilabel:`Authorized redirect URIs` section, click :guilabel:`+ Add URI` and type the company's Odoo :abbr:`URL (Uniform Resource Locator)` address followed by `/google_account/authentication`. Finally, click :guilabel:`Create`."
+msgid "Under the :guilabel:`Authorized redirect URIs` section, click :guilabel:`+ Add URI` and type the company's eYssen :abbr:`URL (Uniform Resource Locator)` address followed by `/google_account/authentication`. Finally, click :guilabel:`Create`."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:None
@@ -10053,11 +10053,11 @@ msgid "A :guilabel:`Client ID` and :guilabel:`Client Secret` will appear, save t
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:114
-msgid "Setup in Odoo"
+msgid "Setup in eYssen"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:116
-msgid "Once the *Client ID* and the *Client Secret* are located, open the Odoo database and go to :menuselection:`Settings --> Calendar` to find the :guilabel:`Google Calendar` feature. Tick the checkbox labeled :guilabel:`Google Calendar`."
+msgid "Once the *Client ID* and the *Client Secret* are located, open the eYssen database and go to :menuselection:`Settings --> Calendar` to find the :guilabel:`Google Calendar` feature. Tick the checkbox labeled :guilabel:`Google Calendar`."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:128
@@ -10069,39 +10069,39 @@ msgid "Tick the :guilabel:`Pause Synchronization` checkbox to temporarily pause 
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:138
-msgid "Sync calendar in Odoo"
+msgid "Sync calendar in eYssen"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:140
-msgid "Finally, open the :menuselection:`Calendar` app in Odoo and click on the :guilabel:`Google` sync button to sync Google Calendar with Odoo."
+msgid "Finally, open the :menuselection:`Calendar` app in eYssen and click on the :guilabel:`Google` sync button to sync Google Calendar with eYssen."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:151
-msgid "When syncing Google Calendar with Odoo for the first time, the page will redirect to the Google Account. From there, select the :guilabel:`Email Account` that should have access, then select :guilabel:`Continue` (should the app be unverified), and finally select :guilabel:`Continue` (to give permission for the transfer of data)."
+msgid "When syncing Google Calendar with eYssen for the first time, the page will redirect to the Google Account. From there, select the :guilabel:`Email Account` that should have access, then select :guilabel:`Continue` (should the app be unverified), and finally select :guilabel:`Continue` (to give permission for the transfer of data)."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:None
-msgid "Give Odoo permission to access Google Calendar."
+msgid "Give eYssen permission to access Google Calendar."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:159
-msgid "Now, Odoo Calendar is successfully synced with Google Calendar!"
+msgid "Now, eYssen Calendar is successfully synced with Google Calendar!"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:162
-msgid "Odoo highly recommends testing the Google calendar synchronization on a test database and a test email address (that is not used for any other purpose) before attempting to sync the desired Google Calendar with the user's production database."
+msgid "eYssen highly recommends testing the Google calendar synchronization on a test database and a test email address (that is not used for any other purpose) before attempting to sync the desired Google Calendar with the user's production database."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:166
-msgid "Once a user synchronizes their Google calendar with the Odoo calendar:"
+msgid "Once a user synchronizes their Google calendar with the eYssen calendar:"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:168
-msgid "Creating an event in Odoo causes Google to send an invitation to all event attendees."
+msgid "Creating an event in eYssen causes Google to send an invitation to all event attendees."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:169
-msgid "Deleting an event in Odoo causes Google to send a cancellation to all event attendees."
+msgid "Deleting an event in eYssen causes Google to send a cancellation to all event attendees."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:170
@@ -10122,7 +10122,7 @@ msgid "Troubleshoot sync"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:179
-msgid "There may be times when the *Google Calendar* account does not sync correctly with Odoo. Sync issues can be seen in the database logs."
+msgid "There may be times when the *Google Calendar* account does not sync correctly with eYssen. Sync issues can be seen in the database logs."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:182
@@ -10140,7 +10140,7 @@ msgid "Reset options"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:199
-msgid "The following reset options are available for troubleshooting Google calendar sync with Odoo:"
+msgid "The following reset options are available for troubleshooting Google calendar sync with eYssen:"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:207
@@ -10159,11 +10159,11 @@ msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:212
 #: ../../content/applications/productivity/calendar/outlook.rst:254
-msgid ":guilabel:`Delete from Odoo`: delete the events from the Odoo calendar."
+msgid ":guilabel:`Delete from Odoo`: delete the events from the eYssen calendar."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:213
-msgid ":guilabel:`Delete from both`: delete the events from both *Google Calendar* and Odoo calendar."
+msgid ":guilabel:`Delete from both`: delete the events from both *Google Calendar* and eYssen calendar."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:215
@@ -10172,11 +10172,11 @@ msgid ":guilabel:`Next Synchronization`:"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:217
-msgid ":guilabel:`Synchronize only new events`: sync new events on *Google Calendar* and/or Odoo calendar."
+msgid ":guilabel:`Synchronize only new events`: sync new events on *Google Calendar* and/or eYssen calendar."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:219
-msgid ":guilabel:`Synchronize all existing events`: sync all events on *Google Calendar* and/or Odoo calendar."
+msgid ":guilabel:`Synchronize all existing events`: sync all events on *Google Calendar* and/or eYssen calendar."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:222
@@ -10189,7 +10189,7 @@ msgid "Google OAuth FAQ"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:228
-msgid "At times there can be configuration errors that occur, and troubleshooting is needed to resolve the issue. Below are the most common errors that may occur when configuring the *Google Calendar* for use with Odoo."
+msgid "At times there can be configuration errors that occur, and troubleshooting is needed to resolve the issue. Below are the most common errors that may occur when configuring the *Google Calendar* for use with eYssen."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:233
@@ -10221,7 +10221,7 @@ msgid "403 Access Denied Error."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:254
-msgid "To correct this error, return to the :guilabel:`OAuth consent screen`, under :guilabel:`APIs & Services`, and add test users to the app. Add the email to be configured in Odoo."
+msgid "To correct this error, return to the :guilabel:`OAuth consent screen`, under :guilabel:`APIs & Services`, and add test users to the app. Add the email to be configured in eYssen."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:258
@@ -10241,7 +10241,7 @@ msgid "To correct this error, delete the existing credentials, and create new cr
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:270
-msgid "Then, under :guilabel:`Authorized redirect URIs`, click :guilabel:`ADD URI`, and type: `https://yourdbname.odoo.com/google_account/authentication` in the field, being sure to replace *yourdbname* in the URL with the **real** Odoo database name."
+msgid "Then, under :guilabel:`Authorized redirect URIs`, click :guilabel:`ADD URI`, and type: `https://yourdbname.odoo.com/google_account/authentication` in the field, being sure to replace *yourdbname* in the URL with the **real** eYssen database name."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/google.rst:275
@@ -10257,7 +10257,7 @@ msgid "Outlook Calendar synchronization"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:5
-msgid "Synchronizing a user's *Outlook Calendar* with Odoo is useful for keeping track of tasks and appointments across all related applications."
+msgid "Synchronizing a user's *Outlook Calendar* with eYssen is useful for keeping track of tasks and appointments across all related applications."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:9
@@ -10273,7 +10273,7 @@ msgid "Microsoft Azure setup"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:15
-msgid "To sync the *Outlook Calendar* with Odoo's *Calendar*, a Microsoft *Azure* account is required. Creating an account is free for users who have never tried, or paid for, *Azure*. For more information, view the account options on the `Azure website <https://azure.microsoft.com/en-us/free/?WT.mc_id=A261C142F>`_."
+msgid "To sync the *Outlook Calendar* with eYssen's *Calendar*, a Microsoft *Azure* account is required. Creating an account is free for users who have never tried, or paid for, *Azure*. For more information, view the account options on the `Azure website <https://azure.microsoft.com/en-us/free/?WT.mc_id=A261C142F>`_."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:20
@@ -10305,11 +10305,11 @@ msgid "Enter a unique :guilabel:`Name` for the connected application."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:44
-msgid "Choosing the appropriate :guilabel:`Supported account type` is essential, or else the connected application will not work. Users who wish to connect their *Outlook Calendar* to Odoo should select the :guilabel:`Accounts in any organizational directory (Any Microsoft Entra ID directory - Multitenant) and personal Microsoft accounts (e.g. Skype, Xbox)` option for :guilabel:`Supported account types`."
+msgid "Choosing the appropriate :guilabel:`Supported account type` is essential, or else the connected application will not work. Users who wish to connect their *Outlook Calendar* to eYssen should select the :guilabel:`Accounts in any organizational directory (Any Microsoft Entra ID directory - Multitenant) and personal Microsoft accounts (e.g. Skype, Xbox)` option for :guilabel:`Supported account types`."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:50
-msgid "When configuring the :guilabel:`Redirect URI`, choose the :guilabel:`Web` option from the first drop-down menu. Then, enter the Odoo database URI (URL) followed by `/microsoft_account/authentication`."
+msgid "When configuring the :guilabel:`Redirect URI`, choose the :guilabel:`Web` option from the first drop-down menu. Then, enter the eYssen database URI (URL) followed by `/microsoft_account/authentication`."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:55
@@ -10346,7 +10346,7 @@ msgid "Create client secret"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:87
-msgid "The second credential needed to complete the synchronization of the Microsoft *Outlook Calendar* is the *Client Secret*. The user **must** add a client secret, as this allows Odoo to authenticate itself, requiring no interaction from the user's side. *Certificates* are optional."
+msgid "The second credential needed to complete the synchronization of the Microsoft *Outlook Calendar* is the *Client Secret*. The user **must** add a client secret, as this allows eYssen to authenticate itself, requiring no interaction from the user's side. *Certificates* are optional."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:91
@@ -10367,7 +10367,7 @@ msgid "Finally, click :guilabel:`Add` to :guilabel:`Add a client secret`."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:108
-msgid "Since resetting the synchronization can be tricky, Odoo recommends setting the maximum allowed expiration date for the client secret (24 months or custom), so there is no need to re-synchronize soon."
+msgid "Since resetting the synchronization can be tricky, eYssen recommends setting the maximum allowed expiration date for the client secret (24 months or custom), so there is no need to re-synchronize soon."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:112
@@ -10379,15 +10379,15 @@ msgid "Client secret values cannot be viewed, except immediately after creation.
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:121
-msgid "Configuration in Odoo"
+msgid "Configuration in eYssen"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:123
-msgid "In the Odoo database, go to :menuselection:`Calendar app --> Configuration --> Settings`, and tick the checkbox beside the :guilabel:`Outlook Calendar` setting. Remember to click :guilabel:`Save` to implement the changes."
+msgid "In the eYssen database, go to :menuselection:`Calendar app --> Configuration --> Settings`, and tick the checkbox beside the :guilabel:`Outlook Calendar` setting. Remember to click :guilabel:`Save` to implement the changes."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:135
-msgid "From the Microsoft *Azure* portal, under the :guilabel:`Overview` section of the application, copy the :guilabel:`Application (Client) ID`, if it has not already been copied, and paste it into the :guilabel:`Client ID` field in Odoo."
+msgid "From the Microsoft *Azure* portal, under the :guilabel:`Overview` section of the application, copy the :guilabel:`Application (Client) ID`, if it has not already been copied, and paste it into the :guilabel:`Client ID` field in eYssen."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:None
@@ -10395,15 +10395,15 @@ msgid "The \"Client ID\" in the Microsoft Azure portal."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:143
-msgid "Copy the previously-acquired :guilabel:`Value` (Client Secret Value), and paste it into the :guilabel:`Client Secret` field in Odoo."
+msgid "Copy the previously-acquired :guilabel:`Value` (Client Secret Value), and paste it into the :guilabel:`Client Secret` field in eYssen."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:None
-msgid "The \"Client Secret\" token to be copied from Microsoft to Odoo."
+msgid "The \"Client Secret\" token to be copied from Microsoft to eYssen."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:150
-msgid "Finally, on the Odoo :menuselection:`Settings --> General Settings` page, click :guilabel:`Save`."
+msgid "Finally, on the eYssen :menuselection:`Settings --> General Settings` page, click :guilabel:`Save`."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:155
@@ -10411,39 +10411,39 @@ msgid "Sync with Outlook"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:159
-msgid "Odoo highly recommends testing the Outlook calendar synchronization on a test database and a test email address (that is not used for any other purpose) before attempting to sync the desired Outlook Calendar with the user's production database."
+msgid "eYssen highly recommends testing the Outlook calendar synchronization on a test database and a test email address (that is not used for any other purpose) before attempting to sync the desired Outlook Calendar with the user's production database."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:163
-msgid "If the user has any past, present, or future events on their Odoo calendar before syncing their Outlook calendar, Outlook will treat the events pulled from Odoo's calendar during the sync as new events, causing an email notification to be sent from Outlook to all the event attendees."
+msgid "If the user has any past, present, or future events on their eYssen calendar before syncing their Outlook calendar, Outlook will treat the events pulled from eYssen's calendar during the sync as new events, causing an email notification to be sent from Outlook to all the event attendees."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:167
-msgid "To avoid unwanted emails being sent to all past, present, and future event attendees, the user must add the events from the Odoo calendar to the Outlook calendar before the first ever sync, delete the events from Odoo, and then start the sync."
+msgid "To avoid unwanted emails being sent to all past, present, and future event attendees, the user must add the events from the eYssen calendar to the Outlook calendar before the first ever sync, delete the events from eYssen, and then start the sync."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:171
-msgid "Even after synchronizing the Odoo Calendar with the Outlook calendar, Outlook will still send a notification to all event participants every time an event is edited (created, deleted, unarchived, or event date/time changed), with no exceptions. This is a limitation that cannot be fixed from Odoo's side."
+msgid "Even after synchronizing the eYssen Calendar with the Outlook calendar, Outlook will still send a notification to all event participants every time an event is edited (created, deleted, unarchived, or event date/time changed), with no exceptions. This is a limitation that cannot be fixed from eYssen's side."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:176
-msgid "In summary, once a user synchronizes their Outlook calendar with the Odoo calendar:"
+msgid "In summary, once a user synchronizes their Outlook calendar with the eYssen calendar:"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:178
-msgid "Creating an event in Odoo causes Outlook to send an invitation to all event attendees."
+msgid "Creating an event in eYssen causes Outlook to send an invitation to all event attendees."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:179
-msgid "Deleting an event in Odoo causes Outlook to send a cancellation to all event attendees."
+msgid "Deleting an event in eYssen causes Outlook to send a cancellation to all event attendees."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:180
-msgid "Unarchiving an event in Odoo causes Outlook to send an invitation to all event attendees."
+msgid "Unarchiving an event in eYssen causes Outlook to send an invitation to all event attendees."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:181
-msgid "Archiving an event in Odoo causes Outlook to send a cancellation to all event attendees."
+msgid "Archiving an event in eYssen causes Outlook to send a cancellation to all event attendees."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:182
@@ -10455,15 +10455,15 @@ msgid "Removing a contact from an event causes Outlook to send a cancellation to
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:186
-msgid "Sync Odoo Calendar and Outlook"
+msgid "Sync eYssen Calendar and Outlook"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:188
-msgid "In the Odoo database, open to the *Calendar* module, and click the :guilabel:`Outlook` sync button on the right-side of the page, beneath the monthly calendar."
+msgid "In the eYssen database, open to the *Calendar* module, and click the :guilabel:`Outlook` sync button on the right-side of the page, beneath the monthly calendar."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:198
-msgid "The synchronization is a two-way process, meaning that events are reconciled in both accounts (*Outlook* and Odoo). The page redirects to a Microsoft login page, and the user is asked to log in to their account, if they are not already. Finally, grant the required permissions by clicking :guilabel:`Accept`."
+msgid "The synchronization is a two-way process, meaning that events are reconciled in both accounts (*Outlook* and eYssen). The page redirects to a Microsoft login page, and the user is asked to log in to their account, if they are not already. Finally, grant the required permissions by clicking :guilabel:`Accept`."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:None
@@ -10483,7 +10483,7 @@ msgid ":doc:`google`"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:220
-msgid "There may be times when the *Microsoft Outlook Calendar* account does not sync correctly with Odoo. Sync issues can be seen in the database logs."
+msgid "There may be times when the *Microsoft Outlook Calendar* account does not sync correctly with eYssen. Sync issues can be seen in the database logs."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:223
@@ -10491,7 +10491,7 @@ msgid "In these cases, the account needs troubleshooting. A reset can be perform
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:240
-msgid "The following reset options are available for troubleshooting *Microsoft Outlook Calendar* sync with Odoo:"
+msgid "The following reset options are available for troubleshooting *Microsoft Outlook Calendar* sync with eYssen:"
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:252
@@ -10499,15 +10499,15 @@ msgid ":guilabel:`Delete from the current Microsoft Calendar account`: delete th
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:255
-msgid ":guilabel:`Delete from both`: delete the events from both *Microsoft Outlook Calendar* and Odoo calendar."
+msgid ":guilabel:`Delete from both`: delete the events from both *Microsoft Outlook Calendar* and eYssen calendar."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:260
-msgid ":guilabel:`Synchronize only new events`: sync new events on *Microsoft Outlook Calendar* and/or Odoo calendar."
+msgid ":guilabel:`Synchronize only new events`: sync new events on *Microsoft Outlook Calendar* and/or eYssen calendar."
 msgstr ""
 
 #: ../../content/applications/productivity/calendar/outlook.rst:262
-msgid ":guilabel:`Synchronize all existing events`: sync all events on *Microsoft Outlook Calendar* and/or Odoo calendar."
+msgid ":guilabel:`Synchronize all existing events`: sync all events on *Microsoft Outlook Calendar* and/or eYssen calendar."
 msgstr ""
 
 #: ../../content/applications/productivity/dashboards.rst:5
@@ -10783,7 +10783,7 @@ msgid ":guilabel:`Allowed Groups` and :guilabel:`Allowed Users`: who may open th
 msgstr ""
 
 #: ../../content/applications/productivity/dashboards/custom_dashboards.rst:49
-msgid "The :guilabel:`System` section shows the client action and the menu items Odoo created for the dashboard; these fields are read-only."
+msgid "The :guilabel:`System` section shows the client action and the menu items eYssen created for the dashboard; these fields are read-only."
 msgstr ""
 
 #: ../../content/applications/productivity/dashboards/custom_dashboards.rst:52
@@ -10912,7 +10912,7 @@ msgid "Add views"
 msgstr ""
 
 #: ../../content/applications/productivity/dashboards/my_dashboard.rst:21
-msgid "Most Odoo views can be added to My Dashboard, including:"
+msgid "Most eYssen views can be added to My Dashboard, including:"
 msgstr ""
 
 #: ../../content/applications/productivity/dashboards/my_dashboard.rst:23
@@ -11092,7 +11092,7 @@ msgid "Lastly, select a :guilabel:`Recycle Action` to either :guilabel:`Archive`
 msgstr ""
 
 #: ../../content/applications/productivity/data_cleaning.rst:86
-msgid "The :guilabel:`Archive` action is only available for models that have an :guilabel:`Active` field; otherwise, Odoo raises an error when the rule is saved."
+msgid "The :guilabel:`Archive` action is only available for models that have an :guilabel:`Active` field; otherwise, eYssen raises an error when the rule is saved."
 msgstr ""
 
 #: ../../content/applications/productivity/data_cleaning.rst:89
@@ -11165,7 +11165,7 @@ msgid "Discuss"
 msgstr ""
 
 #: ../../content/applications/productivity/discuss.rst:8
-msgid "Odoo **Discuss** is an internal communication app that allows users to connect through messages, notes, file sharing, and video calls. **Discuss** enables communication through a persistent chat window that works across applications, or through the dedicated *Discuss* dashboard."
+msgid "eYssen **Discuss** is an internal communication app that allows users to connect through messages, notes, file sharing, and video calls. **Discuss** enables communication through a persistent chat window that works across applications, or through the dedicated *Discuss* dashboard."
 msgstr ""
 
 #: ../../content/applications/productivity/discuss.rst:12
@@ -11185,7 +11185,7 @@ msgid "Upon opening the :menuselection:`Discuss app`, the *Discuss* dashboard ap
 msgstr ""
 
 #: ../../content/applications/productivity/discuss.rst:23
-msgid "On the :guilabel:`Discuss` dashboard, unread messages are visible in the :icon:`fa-inbox` :guilabel:`Inbox`. :icon:`fa-star-o` :guilabel:`Starred` is where starred messages are stored. :icon:`fa-history` :guilabel:`History` shows chatter updates for records in the Odoo database the user has been assigned to, or tagged on."
+msgid "On the :guilabel:`Discuss` dashboard, unread messages are visible in the :icon:`fa-inbox` :guilabel:`Inbox`. :icon:`fa-star-o` :guilabel:`Starred` is where starred messages are stored. :icon:`fa-history` :guilabel:`History` shows chatter updates for records in the eYssen database the user has been assigned to, or tagged on."
 msgstr ""
 
 #: ../../content/applications/productivity/discuss.rst:29
@@ -11421,7 +11421,7 @@ msgid "Access user-specific preferences for the **Discuss** app by navigating to
 msgstr ""
 
 #: ../../content/applications/productivity/discuss.rst:182
-msgid "By default, the :guilabel:`Notification` field is set as :guilabel:`Handle by Emails`. With this setting enabled, a notification email is sent by Odoo every time a message is sent from the chatter of a record, a note is sent with an `@` mention (from the chatter of a record), or a notification is sent for a record the user follows."
+msgid "By default, the :guilabel:`Notification` field is set as :guilabel:`Handle by Emails`. With this setting enabled, a notification email is sent by eYssen every time a message is sent from the chatter of a record, a note is sent with an `@` mention (from the chatter of a record), or a notification is sent for a record the user follows."
 msgstr ""
 
 #: ../../content/applications/productivity/discuss.rst:187
@@ -11433,7 +11433,7 @@ msgid "Chat from different applications"
 msgstr ""
 
 #: ../../content/applications/productivity/discuss.rst:193
-msgid "The **Discuss** application enables communication across all of Odoo's applications. To view chats and channels, or start a new message, select the speech bubbles that are consistently present in the upper-right corner of the database header."
+msgid "The **Discuss** application enables communication across all of eYssen's applications. To view chats and channels, or start a new message, select the speech bubbles that are consistently present in the upper-right corner of the database header."
 msgstr ""
 
 #: ../../content/applications/productivity/discuss.rst:205
@@ -11591,7 +11591,7 @@ msgid "Chatter"
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/chatter.rst:9
-msgid "The *Chatter* feature is integrated throughout Odoo to streamline communication, maintain traceability, and provide accountability among team members. Chatter windows, known as *composers*, are located on almost every record within the database, and allow users to communicate with both internal users and external contacts."
+msgid "The *Chatter* feature is integrated throughout eYssen to streamline communication, maintain traceability, and provide accountability among team members. Chatter windows, known as *composers*, are located on almost every record within the database, and allow users to communicate with both internal users and external contacts."
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/chatter.rst:14
@@ -11691,7 +11691,7 @@ msgid "To log an internal note, first navigate to a record. For example, to open
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/chatter.rst:122
-msgid "Enter the note in the chatter composer. To tag an internal user, type `@`, and begin typing the name of the person to tag. Then, select a name from the drop-down menu. Depending on their notification settings, the user is notified by email, or through Odoo."
+msgid "Enter the note in the chatter composer. To tag an internal user, type `@`, and begin typing the name of the person to tag. Then, select a name from the drop-down menu. Depending on their notification settings, the user is notified by email, or through eYssen."
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/chatter.rst:127
@@ -11823,7 +11823,7 @@ msgid "Schedule activities"
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/chatter.rst:295
-msgid "*Activities* are follow-up tasks tied to a record in an Odoo database. Activities can be scheduled on any database page that contains a chatter thread, Kanban view, list view, or activities view of an application."
+msgid "*Activities* are follow-up tasks tied to a record in an eYssen database. Activities can be scheduled on any database page that contains a chatter thread, Kanban view, list view, or activities view of an application."
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/chatter.rst:299
@@ -11948,7 +11948,7 @@ msgid "Google Translate"
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/chatter.rst:425
-msgid "*Google Translate* can be used to translate user-generated text in the Odoo chatter."
+msgid "*Google Translate* can be used to translate user-generated text in the eYssen chatter."
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/chatter.rst:427
@@ -12120,7 +12120,7 @@ msgid "Configure ICE servers with Twilio"
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/ice_servers.rst:5
-msgid "Odoo Discuss uses WebRTC API and peer-to-peer connections for voice and video calls. If one of the call attendees is behind a symmetric NAT, you need to configure an ICE server to establish a connection to the call attendee. To set up an ICE server, first, create a Twilio account for video calls, and then, connect that Twilio account to Odoo."
+msgid "eYssen Discuss uses WebRTC API and peer-to-peer connections for voice and video calls. If one of the call attendees is behind a symmetric NAT, you need to configure an ICE server to establish a connection to the call attendee. To set up an ICE server, first, create a Twilio account for video calls, and then, connect that Twilio account to eYssen."
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/ice_servers.rst:11
@@ -12168,7 +12168,7 @@ msgid "Locate the Twilio Account SID and Auth Token"
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/ice_servers.rst:39
-msgid "To locate the Account SID and Auth Token, go to the Twilio account dashboard. Then, click :guilabel:`Develop` on the sidebar. In the :guilabel:`Account Info` section, locate the :guilabel:`Account SID` and the :guilabel:`Auth Token`. Both of these are needed to connect Twilio to Odoo."
+msgid "To locate the Account SID and Auth Token, go to the Twilio account dashboard. Then, click :guilabel:`Develop` on the sidebar. In the :guilabel:`Account Info` section, locate the :guilabel:`Account SID` and the :guilabel:`Auth Token`. Both of these are needed to connect Twilio to eYssen."
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/ice_servers.rst:None
@@ -12176,11 +12176,11 @@ msgid "The Twilio Account SID and Auth Token can be found uner the Account Info 
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/ice_servers.rst:49
-msgid "Connect Twilio to Odoo"
+msgid "Connect Twilio to eYssen"
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/ice_servers.rst:51
-msgid "Open the Odoo database and go to :menuselection:`Settings --> General Settings --> Discuss`. Check the box next to :guilabel:`Use Twilio ICE servers` and enter the Twilio account's :guilabel:`Account SID` and :guilabel:`Auth Token`. Finally, click :guilabel:`Save` to apply these changes."
+msgid "Open the eYssen database and go to :menuselection:`Settings --> General Settings --> Discuss`. Check the box next to :guilabel:`Use Twilio ICE servers` and enter the Twilio account's :guilabel:`Account SID` and :guilabel:`Auth Token`. Finally, click :guilabel:`Save` to apply these changes."
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/ice_servers.rst:65
@@ -12188,7 +12188,7 @@ msgid "Define a list of custom ICE servers"
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/ice_servers.rst:67
-msgid "This step is not required for the Twilio configuration. However, if Twilio is not configured or is not working at any given moment, Odoo will fall back on the custom ICE servers list. The user must define the list of custom ICE servers."
+msgid "This step is not required for the Twilio configuration. However, if Twilio is not configured or is not working at any given moment, eYssen will fall back on the custom ICE servers list. The user must define the list of custom ICE servers."
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/ice_servers.rst:71
@@ -12196,11 +12196,11 @@ msgid "In :menuselection:`Settings --> General Settings --> Discuss`, click the 
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/ice_servers.rst:81
-msgid "Odoo will redirect to the :guilabel:`ICE servers` page. Here you can define your own list of ICE servers."
+msgid "eYssen will redirect to the :guilabel:`ICE servers` page. Here you can define your own list of ICE servers."
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/ice_servers.rst:92
-msgid "For on-premise instances of Odoo, the package `python3-gevent` is necessary for the Discuss module to run calls/video calls on Ubuntu (Linux) servers."
+msgid "For on-premise instances of eYssen, the package `python3-gevent` is necessary for the Discuss module to run calls/video calls on Ubuntu (Linux) servers."
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/mailbox.rst:3
@@ -12333,7 +12333,7 @@ msgid "Use channels for team communication"
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:5
-msgid "Use channels in the Odoo **Discuss** app to organize discussions between individual teams, departments, projects, or any other group that requires regular communication. With channels, employees can communicate inside dedicated spaces within the Odoo database around specific topics, updates, and latest developments having to do with the organization."
+msgid "Use channels in the eYssen **Discuss** app to organize discussions between individual teams, departments, projects, or any other group that requires regular communication. With channels, employees can communicate inside dedicated spaces within the eYssen database around specific topics, updates, and latest developments having to do with the organization."
 msgstr ""
 
 #: ../../content/applications/productivity/discuss/team_communication.rst:11
@@ -12458,7 +12458,7 @@ msgid "group the documents by :guilabel:`Folder`, :guilabel:`Model`, :guilabel:`
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:34
-msgid "use the :guilabel:`Hide JS/CSS`, :guilabel:`Hide View Model`, and :guilabel:`Hide Without Model` filters to leave out the technical attachments that Odoo stores together with the business files."
+msgid "use the :guilabel:`Hide JS/CSS`, :guilabel:`Hide View Model`, and :guilabel:`Hide Without Model` filters to leave out the technical attachments that eYssen stores together with the business files."
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:37
@@ -12470,7 +12470,7 @@ msgid "Download several documents"
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:49
-msgid "To download several documents at once, select them in the list view, click the :icon:`fa-cog` :guilabel:`Actions` button, and select :guilabel:`Download Files`. Odoo proposes a file name for the archive (`files_<date>.zip`); confirm with :guilabel:`Download Files` to get all selected documents in a single ZIP file."
+msgid "To download several documents at once, select them in the list view, click the :icon:`fa-cog` :guilabel:`Actions` button, and select :guilabel:`Download Files`. eYssen proposes a file name for the archive (`files_<date>.zip`); confirm with :guilabel:`Download Files` to get all selected documents in a single ZIP file."
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:55
@@ -12522,7 +12522,7 @@ msgid "Share a document"
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:101
-msgid "Open a document and, in the :guilabel:`Share` section of the form, click :guilabel:`Share File`. Odoo generates a share :guilabel:`URL` that can be copied with the :icon:`fa-clipboard` :guilabel:`(copy)` icon and sent to anyone: the link gives access to the file without logging in. Click :guilabel:`Unshare File` to invalidate the link."
+msgid "Open a document and, in the :guilabel:`Share` section of the form, click :guilabel:`Share File`. eYssen generates a share :guilabel:`URL` that can be copied with the :icon:`fa-clipboard` :guilabel:`(copy)` icon and sent to anyone: the link gives access to the file without logging in. Click :guilabel:`Unshare File` to invalidate the link."
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:106
@@ -12566,7 +12566,7 @@ msgid "Documents of a contact"
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:147
-msgid "A :guilabel:`Documents` smart button on the contact form opens the documents linked to that contact. Odoo determines the contact of a document from the record the document is attached to."
+msgid "A :guilabel:`Documents` smart button on the contact form opens the documents linked to that contact. eYssen determines the contact of a document from the record the document is attached to."
 msgstr ""
 
 #: ../../content/applications/productivity/documents.rst:151
@@ -12759,7 +12759,7 @@ msgid "Import articles from another database"
 msgstr ""
 
 #: ../../content/applications/productivity/knowledge.rst:149
-msgid "The *Knowledge Importer* (``knowledge_importer``) module copies articles from another Odoo database into the Knowledge app. Go to :menuselection:`Knowledge --> Configuration --> Import` and follow the steps:"
+msgid "The *Knowledge Importer* (``knowledge_importer``) module copies articles from another eYssen database into the Knowledge app. Go to :menuselection:`Knowledge --> Configuration --> Import` and follow the steps:"
 msgstr ""
 
 #: ../../content/applications/productivity/knowledge.rst:153
@@ -13780,7 +13780,7 @@ msgid "Each entry has a date and time and, depending on the step, the user, the 
 msgstr ""
 
 #: ../../content/applications/productivity/sign.rst:779
-msgid "To check a signed request, click :guilabel:`Verify Document`. Odoo checks:"
+msgid "To check a signed request, click :guilabel:`Verify Document`. eYssen checks:"
 msgstr ""
 
 #: ../../content/applications/productivity/sign.rst:781
@@ -13868,7 +13868,7 @@ msgid "Digitally signed PDF reports"
 msgstr ""
 
 #: ../../content/applications/productivity/sign.rst:868
-msgid "The *E-Sign* app is a separate feature: instead of collecting handwritten signatures, it applies a **digital signature** to the PDF files Odoo generates, so that the recipient can verify that the document was issued by the company and has not been altered."
+msgid "The *E-Sign* app is a separate feature: instead of collecting handwritten signatures, it applies a **digital signature** to the PDF files eYssen generates, so that the recipient can verify that the document was issued by the company and has not been altered."
 msgstr ""
 
 #: ../../content/applications/productivity/sign.rst:872
@@ -15152,7 +15152,7 @@ msgid "For a pivot, makes the table follow the filters of the spreadsheet, with 
 msgstr ""
 
 #: ../../content/applications/productivity/spreadsheets/spreadsheet_oca.rst:131
-msgid "Click :guilabel:`OK`: the spreadsheet opens with the data inserted. The data are live: the editor shows when each list or pivot was last updated, :guilabel:`Refresh all data` reloads all of them, and a list or a pivot can be deleted from the side panel. A chart can be linked to an Odoo menu with the :guilabel:`Link to Odoo menu` option, so that a click on it opens the matching screen."
+msgid "Click :guilabel:`OK`: the spreadsheet opens with the data inserted. The data are live: the editor shows when each list or pivot was last updated, :guilabel:`Refresh all data` reloads all of them, and a list or a pivot can be deleted from the side panel. A chart can be linked to an eYssen menu with the :guilabel:`Link to Odoo menu` option, so that a click on it opens the matching screen."
 msgstr ""
 
 #: ../../content/applications/productivity/spreadsheets/workbooks.rst:3
@@ -15556,7 +15556,7 @@ msgid "To create a to-do, click :guilabel:`New` or the plus button (:guilabel:`�
 msgstr ""
 
 #: ../../content/applications/productivity/to_do.rst:14
-msgid "If you choose to :guilabel:`Edit` a to-do, you have the option to add :guilabel:`Tags`, :guilabel:`Assignees`, or more information using the Odoo Editor."
+msgid "If you choose to :guilabel:`Edit` a to-do, you have the option to add :guilabel:`Tags`, :guilabel:`Assignees`, or more information using the eYssen Editor."
 msgstr ""
 
 #: ../../content/applications/productivity/to_do.rst:18
@@ -15568,7 +15568,7 @@ msgid "Type `/` in the editor box to structure and format your content. You can 
 msgstr ""
 
 #: ../../content/applications/productivity/to_do.rst:23
-msgid "You can create a new to-do on the fly from anywhere in Odoo by opening the **command palette tool** with the keyboard shortcut ´ctrl+k´ and clicking :guilabel:`Add a To-Do`, or with the keyboard shortcut :kbd:`Alt + Shift + T`."
+msgid "You can create a new to-do on the fly from anywhere in eYssen by opening the **command palette tool** with the keyboard shortcut ´ctrl+k´ and clicking :guilabel:`Add a To-Do`, or with the keyboard shortcut :kbd:`Alt + Shift + T`."
 msgstr ""
 
 #: ../../content/applications/productivity/to_do.rst:35
@@ -15664,7 +15664,7 @@ msgid "A calculator is available from the systray, at the top right of any backe
 msgstr ""
 
 #: ../../content/applications/productivity/utilities.rst:16
-msgid "Requires the *Odoo Calculator* (``odoo_calculator_tool``) module."
+msgid "Requires the *eYssen Calculator* (``odoo_calculator_tool``) module."
 msgstr ""
 
 #: ../../content/applications/productivity/utilities.rst:26
@@ -15680,7 +15680,7 @@ msgid "The Gantt view has to be declared on a model; it is not automatically ava
 msgstr ""
 
 #: ../../content/applications/productivity/whatsapp.rst:5
-msgid "The **Odoo WhatsApp Connector** (``whatsapp_mail_messaging``) lets users send quotations, invoices, and portal links to customers through **WhatsApp Web** or the WhatsApp mobile app. Odoo does not connect to the WhatsApp Business API: it prepares the message text and opens WhatsApp with the recipient and the message already filled in, so the message is sent from the user's own WhatsApp account."
+msgid "The **eYssen WhatsApp Connector** (``whatsapp_mail_messaging``) lets users send quotations, invoices, and portal links to customers through **WhatsApp Web** or the WhatsApp mobile app. eYssen does not connect to the WhatsApp Business API: it prepares the message text and opens WhatsApp with the recipient and the message already filled in, so the message is sent from the user's own WhatsApp account."
 msgstr ""
 
 #: ../../content/applications/productivity/whatsapp.rst:12
@@ -15692,7 +15692,7 @@ msgid "Message template"
 msgstr ""
 
 #: ../../content/applications/productivity/whatsapp.rst:21
-msgid "To define the text proposed by default when sending a quotation or an invoice, go to :menuselection:`Settings --> General Settings`, scroll to the :guilabel:`Whatsapp` section, and fill in the :guilabel:`Message Template` field. The template is stored per company; if it is left empty, Odoo composes a default message containing the customer name, the document number, and the total amount."
+msgid "To define the text proposed by default when sending a quotation or an invoice, go to :menuselection:`Settings --> General Settings`, scroll to the :guilabel:`Whatsapp` section, and fill in the :guilabel:`Message Template` field. The template is stored per company; if it is left empty, eYssen composes a default message containing the customer name, the document number, and the total amount."
 msgstr ""
 
 #: ../../content/applications/productivity/whatsapp.rst:36
@@ -15732,7 +15732,7 @@ msgid "Click :guilabel:`Send Message` to open WhatsApp with the message prepared
 msgstr ""
 
 #: ../../content/applications/productivity/whatsapp.rst:67
-msgid "Several documents can be sent at once: select them in the list view and click :guilabel:`Send by Whatsapp`. All selected documents must belong to the same customer; otherwise, Odoo raises an error."
+msgid "Several documents can be sent at once: select them in the list view and click :guilabel:`Send by Whatsapp`. All selected documents must belong to the same customer; otherwise, eYssen raises an error."
 msgstr ""
 
 #: ../../content/applications/productivity/whatsapp.rst:79

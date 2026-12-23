@@ -2,9 +2,9 @@
 Use channels for team communication
 ===================================
 
-Use channels in the Odoo **Discuss** app to organize discussions between individual teams,
+Use channels in the eYssen **Discuss** app to organize discussions between individual teams,
 departments, projects, or any other group that requires regular communication. With channels,
-employees can communicate inside dedicated spaces within the Odoo database around specific topics,
+employees can communicate inside dedicated spaces within the eYssen database around specific topics,
 updates, and latest developments having to do with the organization.
 
 Create a new channel

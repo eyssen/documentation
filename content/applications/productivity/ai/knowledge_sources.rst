@@ -12,14 +12,14 @@ Requirements
 ============
 
 - AI Knowledge Sources (RAG) is installed automatically with the AI app.
-- The PostgreSQL server that Odoo connects to must provide the pgvector
+- The PostgreSQL server that eYssen connects to must provide the pgvector
   extension (``vector``) before you install the AI app. The installation enables
   it in the database; if the extension is not available on that server, the
   installation of the AI app stops with a clear message. Install pgvector on the database
-  server itself, not on the Odoo server, and make sure the database user is
+  server itself, not on the eYssen server, and make sure the database user is
   allowed to create the extension.
 - With Docker, the extension has to be in the image of the database container
-  (for example an image built for PostgreSQL with pgvector), not in the Odoo
+  (for example an image built for PostgreSQL with pgvector), not in the eYssen
   container. If you use a managed PostgreSQL service, enable pgvector there.
 - An embedding model from a provider that offers one (OpenAI, Google Gemini or
   OpenRouter). Choose it under :menuselection:`AI --> Configuration -->
@@ -61,7 +61,7 @@ Who can use a source
 - :guilabel:`Allowed groups` and the company restrict who may read the source.
   Folders restrict everything inside them as well.
 - Whatever the source says, a person only gets excerpts from records and
-  attachments they could open in Odoo themselves, and only for models the AI
+  attachments they could open in eYssen themselves, and only for models the AI
   access rules allow. A private or archived record is never cited.
 
 Indexing

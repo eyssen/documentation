@@ -25,7 +25,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:25+0100\n"
+"POT-Creation-Date: 2026-12-22 22:52+0100\n"
 "PO-Revision-Date: 2025-11-19 20:10+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-18-doc/hr/es/>\n"
@@ -186,7 +186,7 @@ msgid "When the **Planning** application is installed and its :guilabel:`Keep pl
 msgstr "Cuando la aplicación **Planning** está instalada y su ajuste :guilabel:`Mantener separados el plan y lo real` está activado, las entradas y las salidas también rellenan el tablero de inicio de turno de las sesiones de turno abiertas: una entrada marca al empleado como presente o tarde en su turno, y la salida registra cuándo se fue. Consulte :doc:`/applications/services/planning/attendance`."
 
 #: ../../content/applications/hr/attendances.rst:156
-#: ../../content/applications/hr/time_off.rst:559
+#: ../../content/applications/hr/time_off.rst:561
 msgid "Overview"
 msgstr "Vista general"
 
@@ -991,95 +991,99 @@ msgstr "Aprobaciones y rechazos"
 msgid "Attendance records can be approved and refused directly from the :ref:`Management dashboard <attendances/dashboard>`. At the far-right of each record, :icon:`fa-check` :guilabel:`Approve` and :icon:`fa-times` :guilabel:`Refuse` buttons appear. Click the corresponding button to either approve or refuse the logged attendance record."
 msgstr "Los registros de asistencia se pueden aprobar y rechazar directamente desde el :ref:`tablero de gestión <attendances/dashboard>`. En el extremo derecho de cada registro, aparecen los botones :icon:`fa-check` :guilabel:`Aprobar` y :icon:`fa-times` :guilabel:`Rechazar`. Haga clic en el botón correspondiente para aprobar o rechazar el registro de asistencia."
 
-#: ../../content/applications/hr/attendances/management.rst:51
+#: ../../content/applications/hr/attendances/management.rst:50
+msgid "These buttons are only displayed to users who manage attendances. Other users can see the approval status of the extra hours, but cannot change it."
+msgstr "Estos botones solo se muestran a los usuarios que gestionan las asistencias. Los demás usuarios pueden ver el estado de aprobación de las horas extra, pero no pueden cambiarlo."
+
+#: ../../content/applications/hr/attendances/management.rst:54
 msgid "When approving or refusing attendance records from the :guilabel:`Management` dashboard, it is **not** possible to view the details of the attendance record."
 msgstr "Al aprobar o rechazar registros de asistencia desde el tablero de :guilabel:`Gestión`, **no** es posible ver los detalles del registro de asistencia."
 
-#: ../../content/applications/hr/attendances/management.rst:55
+#: ../../content/applications/hr/attendances/management.rst:58
 msgid "Partial approvals"
 msgstr "Aprobaciones parciales"
 
-#: ../../content/applications/hr/attendances/management.rst:57
+#: ../../content/applications/hr/attendances/management.rst:60
 msgid "It is possible to approve a portion of the logged :guilabel:`Extra Hours` and not the full amount. To approve only a portion of overtime, click into an attendance record to view the details."
 msgstr "Es posible aprobar una parte de las :guilabel:`Horas extra` registradas y no la cantidad total. Para aprobar solo una parte de las horas extra, haga clic en un registro de asistencia para ver los detalles."
 
-#: ../../content/applications/hr/attendances/management.rst:60
+#: ../../content/applications/hr/attendances/management.rst:63
 msgid "Click into the :guilabel:`Extra Hours` field and enter the amount of hours being approved. After editing the :guilabel:`Extra Hours field`, the :guilabel:`Worked Extra Hours` field becomes visible to display the difference between the :guilabel:`Worked Time` and :guilabel:`Extra Hours` fields."
 msgstr "Haga clic en el campo :guilabel:`Horas extra` e introduzca la cantidad de horas que se van a aprobar. Después de editar el campo :guilabel:`Horas extra`, el campo :guilabel:`Horas extra trabajadas` se vuelve visible para mostrar la diferencia entre los campos :guilabel:`Tiempo trabajado` y :guilabel:`Horas extra`."
 
-#: ../../content/applications/hr/attendances/management.rst:65
+#: ../../content/applications/hr/attendances/management.rst:68
 msgid "The :guilabel:`Worked Time` field is the total hours the employee logged (the :guilabel:`Worked Time` and :guilabel:`Extra Hours` combined). For example, if an employee is scheduled to work eight hours, and worked five extra hours, the :guilabel:`Worked Time` is thirteen hours, and the :guilabel:`Extra Hours` is five hours. The :guilabel:`worked Time` field **cannot** be modified."
 msgstr "El campo :guilabel:`Tiempo trabajado` es el total de horas que registró el empleado (la combinación de :guilabel:`Tiempo trabajado` y :guilabel:`Horas extra`). Por ejemplo, si un empleado tiene programado trabajar ocho horas y trabajó cinco horas extra, el :guilabel:`Tiempo trabajado` es de trece horas, y las :guilabel:`Horas extra` son cinco horas. El campo :guilabel:`Tiempo trabajado` **no se puede** modificar."
 
-#: ../../content/applications/hr/attendances/management.rst:70
+#: ../../content/applications/hr/attendances/management.rst:73
 msgid "Click :icon:`fa-check` :guilabel:`Approve` to approve the updated :guilabel:`Extra Hours`. Once partially approved, the :guilabel:`Worked Extra Hours` field disappears, along with the :icon:`fa-check` :guilabel:`Approve` button. The difference in hours appears in the :guilabel:`Extra Hours` field."
 msgstr "Haga clic en :icon:`fa-check` :guilabel:`Aprobar` para aprobar las :guilabel:`Horas extra` actualizadas. Una vez aprobadas parcialmente, el campo :guilabel:`Horas extra trabajadas` desaparece, junto con el botón :icon:`fa-check` :guilabel:`Aprobar`. La diferencia de horas aparece en el campo :guilabel:`Horas extra`."
 
-#: ../../content/applications/hr/attendances/management.rst:75
+#: ../../content/applications/hr/attendances/management.rst:78
 msgid "Once overtime hours are partially approved, the status changes to :guilabel:`Approved`."
 msgstr "Una vez que las horas extra se aprueban parcialmente, el estado cambia a :guilabel:`Aprobado`."
 
-#: ../../content/applications/hr/attendances/management.rst:86
+#: ../../content/applications/hr/attendances/management.rst:89
 msgid "Once partial overtime is approved, it is still possible to deny overtime by clicking :icon:`fa-times` :guilabel:`Refuse`. The record can be modified as many times as needed."
 msgstr "Una vez que se aprueban parcialmente las horas extra, aún es posible denegarlas haciendo clic en :icon:`fa-times` :guilabel:`Rechazar`. El registro se puede modificar tantas veces como sea necesario."
 
-#: ../../content/applications/hr/attendances/management.rst:90
+#: ../../content/applications/hr/attendances/management.rst:93
 msgid "Occasionally, verifying an employee's location when checking-in may be needed. The method the employee checked-in to work is found on the individual record, in the :guilabel:`Mode` field."
 msgstr "En ocasiones, puede ser necesario verificar la ubicación de un empleado al registrar su entrada. El método que el empleado utilizó para registrar su entrada al trabajo se encuentra en el registro individual, en el campo :guilabel:`Modo`."
 
-#: ../../content/applications/hr/attendances/management.rst:93
+#: ../../content/applications/hr/attendances/management.rst:96
 msgid "The :guilabel:`Mode` field is not modifiable, as it only log the method the attendance record was created."
 msgstr "El campo :guilabel:`Modo` no se puede modificar, ya que solo registra el método con el que se creó el registro de asistencia."
 
-#: ../../content/applications/hr/attendances/management.rst:96
+#: ../../content/applications/hr/attendances/management.rst:99
 msgid "The possible options are:"
 msgstr "Las opciones posibles son:"
 
-#: ../../content/applications/hr/attendances/management.rst:98
+#: ../../content/applications/hr/attendances/management.rst:101
 msgid ":guilabel:`Kiosk`: the employee physically checked in or out using a :doc:`kiosk <kiosks>` device. The employee was present at the kiosk to check-in."
 msgstr ":guilabel:`Quiosco`: el empleado registró físicamente su entrada o salida mediante un dispositivo :doc:`quiosco <kiosks>`. El empleado estaba presente en el quiosco para registrar su entrada."
 
-#: ../../content/applications/hr/attendances/management.rst:100
+#: ../../content/applications/hr/attendances/management.rst:103
 msgid ":guilabel:`Systray`: the employee checked in or out :doc:`directly from the database <check_in_check_out>`. Depending on the :guilabel:`IP Address` displayed on the detailed attendance record, the employee's location at the time of check-in can be determined."
 msgstr ":guilabel:`Bandeja del sistema`: el empleado registró su entrada o salida :doc:`directamente desde la base de datos <check_in_check_out>`. Según la :guilabel:`Dirección IP` que se muestra en el registro de asistencia detallado, se puede determinar la ubicación del empleado en el momento de la entrada."
 
-#: ../../content/applications/hr/attendances/management.rst:103
+#: ../../content/applications/hr/attendances/management.rst:106
 msgid ":guilabel:`Manual`: the record was created manually in the **Attendances** app. This is typically done by management, to add a missing record."
 msgstr ":guilabel:`Manual`: el registro se creó manualmente en la aplicación **Asistencias**. Esto normalmente lo hacen los gerentes, para añadir un registro que falta."
 
-#: ../../content/applications/hr/attendances/management.rst:107
+#: ../../content/applications/hr/attendances/management.rst:110
 msgid "Create attendance records"
 msgstr "Crear registros de asistencia"
 
-#: ../../content/applications/hr/attendances/management.rst:109
+#: ../../content/applications/hr/attendances/management.rst:112
 msgid "When necessary, users with the required :ref:`access rights <employees/work-info-tab>` are able to create attendance records manually in the **Attendances** app. Some situations requiring this is when employees forget to check in and out for shifts, as employees cannot retroactively create attendance records."
 msgstr "Cuando sea necesario, los usuarios con los :ref:`derechos de acceso <employees/work-info-tab>` necesarios pueden crear registros de asistencia manualmente en la aplicación **Asistencias**. Algunas situaciones que lo requieren son cuando los empleados olvidan registrar su entrada y salida de los turnos, ya que los empleados no pueden crear registros de asistencia de forma retroactiva."
 
-#: ../../content/applications/hr/attendances/management.rst:114
+#: ../../content/applications/hr/attendances/management.rst:117
 msgid "To add a missing attendance record, navigate to :menuselection:`Attendances app --> Overview`. Click the :guilabel:`New` button in the upper-left corner. In the :guilabel:`Create` pop-up window, enter the following information on the form:"
 msgstr "Para añadir un registro de asistencia que falta, vaya a :menuselection:`Asistencias --> Resumen`. Haga clic en el botón :guilabel:`Nuevo` en la esquina superior izquierda. En la ventana emergente :guilabel:`Crear`, introduzca la siguiente información en el formulario:"
 
-#: ../../content/applications/hr/attendances/management.rst:118
+#: ../../content/applications/hr/attendances/management.rst:121
 msgid ":guilabel:`Employee`: select the employee the record is being created for. The signed-in user populates this field, by default."
 msgstr ":guilabel:`Empleado`: seleccione el empleado para el que se está creando el registro. El usuario que ha iniciado sesión completa este campo de forma predeterminada."
 
-#: ../../content/applications/hr/attendances/management.rst:120
+#: ../../content/applications/hr/attendances/management.rst:123
 msgid ":guilabel:`Check In`: using the calendar modal, select the check in date and time, then click :icon:`fa-check` :guilabel:`Apply`. By default, the current date is selected, and the time is set to `00:00:00`."
 msgstr ":guilabel:`Entrada`: mediante la ventana modal del calendario, seleccione la fecha y hora de entrada, luego haga clic en :icon:`fa-check` :guilabel:`Aplicar`. De forma predeterminada, se selecciona la fecha actual, y la hora se establece en `00:00:00`."
 
-#: ../../content/applications/hr/attendances/management.rst:123
+#: ../../content/applications/hr/attendances/management.rst:126
 msgid ":guilabel:`Check Out`: using the calendar modal, select the check out date and time, then click :icon:`fa-check` :guilabel:`Apply`. By default, the following date is selected, and the time is set to `00:00:00`."
 msgstr ":guilabel:`Salida`: mediante la ventana emergente del calendario, seleccione la fecha y hora de salida y, después, haga clic en :icon:`fa-check` :guilabel:`Aplicar`. De forma predeterminada, se selecciona el día siguiente y la hora se establece en `00:00:00`."
 
-#: ../../content/applications/hr/attendances/management.rst:126
+#: ../../content/applications/hr/attendances/management.rst:129
 msgid ":guilabel:`Worked Time`: this field is automatically populated with the difference from the selected :guilabel:`Check In` and :guilabel:`Check Out` times. This field **cannot** be modified."
 msgstr ":guilabel:`Tiempo trabajado`: este campo se completa de forma automática con la diferencia entre las horas seleccionadas de :guilabel:`Entrada` y :guilabel:`Salida`. Este campo **no se puede** modificar."
 
-#: ../../content/applications/hr/attendances/management.rst:128
+#: ../../content/applications/hr/attendances/management.rst:131
 msgid ":guilabel:`Extra Hours`: enter the number of overtime hours, if any, to be approved."
 msgstr ":guilabel:`Horas extra`: ingrese la cantidad de horas adicionales, en caso de que haya, que se deben aprobar."
 
-#: ../../content/applications/hr/attendances/management.rst:131
+#: ../../content/applications/hr/attendances/management.rst:134
 msgid "Once :guilabel:`Extra Hours` are added, they are automatically approved by the system. However, it is possible to manually refuse them, as explained in the :ref:`Approvals and Refusals <attendances/approve-refuse>` section."
 msgstr "Una vez que se agregan las :guilabel:`Horas extra`, el sistema las aprueba en automático. Sin embargo, es posible rechazarlas de forma manual, como se explica en la sección :ref:`Aprobaciones y rechazos <attendances/approve-refuse>`."
 
@@ -2553,8 +2557,8 @@ msgid ":guilabel:`PIN Code`: enter the employee's pin number in this field. This
 msgstr ":guilabel:`Código PIN`: introduzca en este campo el número de PIN del empleado. Este código se usa para iniciar y cerrar sesión en los quioscos de la aplicación **Asistencias** y en un sistema :abbr:`POS (Punto de venta)`."
 
 #: ../../content/applications/hr/employees/new_employee.rst:665
-msgid ":guilabel:`Badge ID`: click :guilabel:`Generate` at the end of the :guilabel:`Badge ID` line to create a badge number. Once generated, the badge number populates the :guilabel:`Badge ID` field, and :guilabel:`Generate` changes to :guilabel:`Print Badge`. Click :guilabel:`Print Badge` to create a PDF file of the employee's badge. The badge can be printed and used to log into a :abbr:`POS (point of sale)` system or :ref:`check-in <attendances/kiosk-mode-entry>` on an **Attendances** app kiosk."
-msgstr ":guilabel:`ID de credencial`: haga clic en :guilabel:`Generar` al final de la línea :guilabel:`ID de credencial` para crear un número de credencial. Una vez generado, el número de credencial completará el campo :guilabel:`ID de credencial`, y :guilabel:`Generar` cambiará a :guilabel:`Imprimir credencial`. Haga clic en :guilabel:`Imprimir credencial` para crear un archivo PDF de la credencial del empleado. La credencial se puede imprimir y usar para iniciar sesión en un sistema :abbr:`POS (punto de venta)` o para :ref:`registrar la entrada <attendances/kiosk-mode-entry>` en un quiosco de la aplicación **Asistencias**."
+msgid ":guilabel:`Badge ID`: click :guilabel:`Generate` at the end of the :guilabel:`Badge ID` line to create a badge number, or enter one manually (up to 18 letters, digits, or symbols, without spaces or accented characters). Once generated, the badge number populates the :guilabel:`Badge ID` field, and :guilabel:`Generate` changes to :guilabel:`Print Badge`. Click :guilabel:`Print Badge` to create a PDF file of the employee's badge. The badge can be printed and used to log into a :abbr:`POS (point of sale)` system or :ref:`check-in <attendances/kiosk-mode-entry>` on an **Attendances** app kiosk."
+msgstr ":guilabel:`ID de credencial`: haga clic en :guilabel:`Generar` al final de la línea :guilabel:`ID de credencial` para crear un número de credencial, o introduzca uno manualmente (hasta 18 letras, dígitos o símbolos, sin espacios ni caracteres acentuados). Una vez generado, el número de credencial completará el campo :guilabel:`ID de credencial`, y :guilabel:`Generar` cambiará a :guilabel:`Imprimir credencial`. Haga clic en :guilabel:`Imprimir credencial` para crear un archivo PDF de la credencial del empleado. La credencial se puede imprimir y usar para iniciar sesión en un sistema :abbr:`POS (punto de venta)` o para :ref:`registrar la entrada <attendances/kiosk-mode-entry>` en un quiosco de la aplicación **Asistencias**."
 
 #: ../../content/applications/hr/employees/offboarding.rst:3
 msgid "Offboarding"
@@ -2640,7 +2644,7 @@ msgstr "Para crear un nuevo plan de salida, primero vaya a :menuselection:`Emple
 #: ../../content/applications/hr/employees/offboarding.rst:86
 #: ../../content/applications/hr/fleet/accidents.rst:48
 #: ../../content/applications/hr/lunch/products.rst:12
-#: ../../content/applications/hr/time_off.rst:263
+#: ../../content/applications/hr/time_off.rst:265
 msgid "Enter the following information on the form:"
 msgstr "Proporcione la siguiente información en el formulario:"
 
@@ -2733,7 +2737,7 @@ msgid "The employee form loads, displaying all their information. Click the :ico
 msgstr "Se abrirá el formulario del empleado con toda su información. Haga clic en el icono :icon:`fa-gear` :guilabel:`(engranaje)` en la esquina superior izquierda y aparecerá un menú desplegable. Haga clic en :icon:`oi-archive` :guilabel:`Archivar` y aparecerá la ventana emergente :guilabel:`Finalización del empleado`."
 
 #: ../../content/applications/hr/employees/offboarding.rst:183
-#: ../../content/applications/hr/time_off.rst:324
+#: ../../content/applications/hr/time_off.rst:326
 msgid "Fill out the following fields on the form:"
 msgstr "Complete los siguientes campos del formulario:"
 
@@ -11170,471 +11174,471 @@ msgid "Negative cap section"
 msgstr "Sección de límite negativo"
 
 #: ../../content/applications/hr/time_off.rst:185
-msgid "Enable the :guilabel:`Allow Negative Cap` option if employees are able to request more time off than they currently have, allowing a negative balance. If enabled, an :guilabel:`Maximum Excess Amount` field appears. In this field, enter the maximum amount of negative time allowed, in days."
-msgstr "Habilite la opción :guilabel:`Permitir límite negativo` si los empleados pueden solicitar más tiempo libre del que tienen actualmente, lo que permite un saldo negativo. Si la habilita, aparecerá un campo :guilabel:`Cantidad máxima de exceso`. En este campo, introduzca la cantidad máxima de tiempo negativo permitido, en días."
+msgid "Enable the :guilabel:`Allow Negative Cap` option if employees are able to request more time off than they currently have, allowing a negative balance. If enabled, an :guilabel:`Maximum Excess Amount` field appears. In this field, enter the maximum amount of negative time allowed, in the unit of the time off type: hours if the time off is taken in hours, days otherwise. The value must be at least `1`."
+msgstr "Habilite la opción :guilabel:`Permitir límite negativo` si los empleados pueden solicitar más tiempo libre del que tienen actualmente, lo que permite un saldo negativo. Si la habilita, aparecerá un campo :guilabel:`Cantidad máxima de exceso`. En este campo, introduzca la cantidad máxima de tiempo negativo permitido, en la unidad del tipo de tiempo libre: horas si el tiempo libre se toma en horas, días en caso contrario. El valor debe ser como mínimo `1`."
 
-#: ../../content/applications/hr/time_off.rst:190
+#: ../../content/applications/hr/time_off.rst:192
 msgid "Sara currently has three days of the time off type `Vacation`. She is planning a trip that requires five days of time off."
 msgstr "Sara por ahora tiene tres días de tiempo personal tipo `Vacaciones`, pero está planeando un viaje que requiere cinco días de tiempo personal."
 
-#: ../../content/applications/hr/time_off.rst:193
+#: ../../content/applications/hr/time_off.rst:195
 msgid "The `Vacation` time off type has the :guilabel:`Allow Negative Cap` option enabled, and the :guilabel:`Maximum Excess Amount` is set to five."
 msgstr "El tipo de tiempo libre `Vacaciones` tiene habilitada la opción :guilabel:`Permitir límite negativo` y la :guilabel:`Cantidad máxima de exceso` está establecida en cinco."
 
-#: ../../content/applications/hr/time_off.rst:196
+#: ../../content/applications/hr/time_off.rst:198
 msgid "These settings allow Sara to submit a request for five days of the `Vacation` time off type. If approved, her `Vacation` time off balance will be negative two (-2) days."
 msgstr "Estos ajustes permiten que Sara envíe una solicitud de cinco días para el tipo de tiempo personal `Vacaciones`. Si se aprueba, el balance de su tiempo personal sera menos dos días (-2)."
 
-#: ../../content/applications/hr/time_off.rst:207
+#: ../../content/applications/hr/time_off.rst:209
 msgid "Salary section"
 msgstr "Sección de salario"
 
-#: ../../content/applications/hr/time_off.rst:209
+#: ../../content/applications/hr/time_off.rst:211
 msgid "If the **Salary** application is installed, two fields decide how absences of this type reach the :doc:`salary sheet <salary/salary_sheets>`:"
 msgstr "Si la aplicación **Salario** está instalada, dos campos deciden cómo las ausencias de este tipo llegan a la :doc:`hoja de salario <salary/salary_sheets>`:"
 
-#: ../../content/applications/hr/time_off.rst:212
+#: ../../content/applications/hr/time_off.rst:214
 msgid ":guilabel:`Suspends the Engagement`: a validated time off of this type suspends the employment relationship while it lasts."
 msgstr ":guilabel:`Suspende el Vínculo`: un tiempo personal validado de este tipo suspende la relación laboral mientras dura."
 
-#: ../../content/applications/hr/time_off.rst:214
+#: ../../content/applications/hr/time_off.rst:216
 msgid ":guilabel:`Salary Component`: the day component the absence is counted under. Its day type decides which day bucket of the salary sheet — worked, paid leave, sick or unpaid — the days are added to."
 msgstr ":guilabel:`Componente Salarial`: el componente de días bajo el cual se cuenta la ausencia. Su tipo de día decide a qué categoría de la hoja de salario — trabajado, permiso pagado, baja o no remunerado — se añaden los días."
 
-#: ../../content/applications/hr/time_off.rst:218
+#: ../../content/applications/hr/time_off.rst:220
 msgid "Timesheets section"
 msgstr "Sección de Hojas de horas"
 
-#: ../../content/applications/hr/time_off.rst:221
+#: ../../content/applications/hr/time_off.rst:223
 msgid "The :guilabel:`Timesheets` section only appears if the user is in developer mode. Refer to the :ref:`developer-mode` document for details on how to access the developer mode."
 msgstr "La sección :guilabel:`Hojas de horas` solo aparece si el usuario se encuentra en modo de desarrollador. Consulte el documento :ref:`developer-mode` para obtener más información sobre cómo acceder a este."
 
-#: ../../content/applications/hr/time_off.rst:224
+#: ../../content/applications/hr/time_off.rst:226
 msgid "When an employee takes time off, and is also using timesheets, Odoo creates entries in the **Timesheets** app for the time off. This section defines how they are entered."
 msgstr "Cuando un empleado toma tiempo personal y también usa las hojas de horas, Odoo crea entradas en la aplicación **Hoja de horas** para ese tiempo. Esta sección define cómo registrarlas."
 
-#: ../../content/applications/hr/time_off.rst:227
+#: ../../content/applications/hr/time_off.rst:229
 msgid ":guilabel:`Project`: Select the project the time off type entries appear in."
 msgstr ":guilabel:`Proyecto`: Seleccione el proyecto en el que aparecen las entradas del tipo de tiempo personal."
 
-#: ../../content/applications/hr/time_off.rst:228
+#: ../../content/applications/hr/time_off.rst:230
 msgid ":guilabel:`Task`: Select the task that appears in the timesheet for this time off type. The default options are: :guilabel:`Time Off`, :guilabel:`Meeting`, or :guilabel:`Training`."
 msgstr ":guilabel:`Tarea`: Seleccione la tarea que aparece en la hoja de horas para este tipo de tiempo personal. Las opciones predeterminadas son :guilabel:`Tiempo personal`, :guilabel:`Reunión` y :guilabel:`Capacitación`."
 
-#: ../../content/applications/hr/time_off.rst:232
+#: ../../content/applications/hr/time_off.rst:234
 msgid "Display option section"
 msgstr "Sección de opciones de visualización"
 
-#: ../../content/applications/hr/time_off.rst:234
+#: ../../content/applications/hr/time_off.rst:236
 msgid ":guilabel:`Color`: Select a color to be used in the **Time Off** app dashboard."
 msgstr ":guilabel:`Color`: Seleccione el color a utilizar en el tablero de la aplicación **Tiempo personal**."
 
-#: ../../content/applications/hr/time_off.rst:235
+#: ../../content/applications/hr/time_off.rst:237
 msgid ":guilabel:`Cover Image`: Select an icon to be used in the **Time Off** app dashboard."
 msgstr ":guilabel:`Imagen de portada`: Seleccione el icono a utilizar en el tablero de la aplicación **Tiempo personal**."
 
-#: ../../content/applications/hr/time_off.rst:247
+#: ../../content/applications/hr/time_off.rst:249
 msgid "Accrual plans"
 msgstr "Planes de acumulación"
 
-#: ../../content/applications/hr/time_off.rst:249
+#: ../../content/applications/hr/time_off.rst:251
 msgid "Some time off is earned through an accrual plan, meaning that for every specified amount of time an employee works (hour, day, week, etc), they earn or *accrue* a specified amount of time off."
 msgstr "Es posible obtener tiempo personal a través de los planes de acumulación. Es decir, por cada cantidad de tiempo especificada que los empleados trabajan (hora, día, semana, etc), ganan o *acumulan* una cantidad específica de tiempo personal."
 
-#: ../../content/applications/hr/time_off.rst:253
+#: ../../content/applications/hr/time_off.rst:255
 msgid "If an employee accrues a vacation day for every week they work, they would earn 0.2 vacation days for each hour they work. At the end of a forty hour work week, they would earn one whole vacation day (8 hours)."
 msgstr "Si un empleado acumula un día de vacaciones por cada semana trabajada, acumularía 0.2 días de vacaciones por cada hora que trabaja. Al final de una semana laboral de cuarenta horas, obtendrían un día completo de vacaciones (8 horas)."
 
-#: ../../content/applications/hr/time_off.rst:258
+#: ../../content/applications/hr/time_off.rst:260
 msgid "Create accrual plan"
 msgstr "Crear planes de acumulación"
 
-#: ../../content/applications/hr/time_off.rst:260
+#: ../../content/applications/hr/time_off.rst:262
 msgid "To create a new accrual plan, navigate to :menuselection:`Time Off app --> Configuration --> Accrual Plans`. Then, click the :guilabel:`New` button, which reveals a blank accrual plan form."
 msgstr "Vaya a :menuselection:`Tiempo personal --> Configuración --> Planes de acumulación` para crear uno nuevo. Una vez allí, haga clic en el botón :guilabel:`Nuevo` para abrir un formulario de plan de acumulación vacío."
 
-#: ../../content/applications/hr/time_off.rst:265
+#: ../../content/applications/hr/time_off.rst:267
 msgid ":guilabel:`Name`: Enter the accrual plan name."
 msgstr ":guilabel:`Nombre`: Escriba el nombre del plan de acumulación."
 
-#: ../../content/applications/hr/time_off.rst:266
+#: ../../content/applications/hr/time_off.rst:268
 msgid ":guilabel:`Accrued Gain Time`: Select when the employee begins to accrue time off, either :guilabel:`At the start of the accrual period` or :guilabel:`At the end of the accrual period`."
 msgstr ":guilabel:`Tiempo de ganancia acumulado`: Seleccione cuándo comenzará a acumular tiempo personal el empleado, puede ser :guilabel:`al inicio del periodo acumulado` o :guilabel:`al final del periodo acumulado`."
 
-#: ../../content/applications/hr/time_off.rst:268
+#: ../../content/applications/hr/time_off.rst:270
 msgid ":guilabel:`Carry-Over Time`: Select when the employee received previously earned time. The options are:"
 msgstr ":guilabel:`Tiempo de traspaso`: Seleccione esta opción cuando el empleado reciba tiempo que haya acumulado con anterioridad. Las opciones son:"
 
-#: ../../content/applications/hr/time_off.rst:271
+#: ../../content/applications/hr/time_off.rst:273
 msgid ":guilabel:`At the start of the year`: Select this if the accrual rolls over on January 1 of the upcoming year."
 msgstr ":guilabel:`Al inicio del año`: Seleccione esta opción si el tiempo acumulado se transferirá el 1 de enero del siguiente año."
 
-#: ../../content/applications/hr/time_off.rst:273
+#: ../../content/applications/hr/time_off.rst:275
 msgid ":guilabel:`At the allocation date`: Select this if the accrual rolls over as soon as time is allocated to the employee."
 msgstr ":guilabel:`En la fecha de asignación`: Seleccione esta opción si el tiempo acumulado se transferirá en cuanto se lo asigne al empleado."
 
-#: ../../content/applications/hr/time_off.rst:275
+#: ../../content/applications/hr/time_off.rst:277
 msgid ":guilabel:`Other`: Select this option if neither of the other two options are applicable. When selected, a :guilabel:`Carry-Over Date` field appears. Select the date using the two drop-down menus, one for the day and one for the month."
 msgstr ":guilabel:`Otro`: Seleccione esta opción si ninguna de las anteriores aplica. Al seleccionarla aparecerá el campo :guilabel:`Fecha de traspaso`, allí elija una fecha con los dos menús desplegables, uno es para el día y el otro para el mes."
 
-#: ../../content/applications/hr/time_off.rst:279
+#: ../../content/applications/hr/time_off.rst:281
 msgid ":guilabel:`Based on worked time`: Enable this option if time off accrual is determined by the employee's worked hours. Days **not** considered as worked time do **not** contribute to the accrual plan in Odoo."
 msgstr ":guilabel:`Según el tiempo trabajado`: Active esta opción si la acumulación del tiempo personal se determina con las horas trabajadas. Los días que **no** se consideren como tiempo trabajado **no** cuentan para el plan de acumulación en Odoo."
 
-#: ../../content/applications/hr/time_off.rst:284
+#: ../../content/applications/hr/time_off.rst:286
 msgid "An employee is granted time off from an accrual plan configured to accrue one day of vacation for every five days worked. The accrual plan is based on the employee's worked time (the :guilabel:`Based on worked time` checkbox is ticked), which means they **only** earn vacation time for the five weekdays they work, *not* the entire seven day week period."
 msgstr "A un empleado se le concede tiempo libre de un plan de acumulación configurado para acumular un día de vacaciones por cada cinco días trabajados. El plan de acumulación se basa en el tiempo trabajado por el empleado (la casilla :guilabel:`Basado en el tiempo trabajado` está marcada), lo que significa que **solo** gana tiempo de vacaciones por los cinco días laborables que trabaja, *no* por el período completo de siete días de la semana."
 
-#: ../../content/applications/hr/time_off.rst:289
+#: ../../content/applications/hr/time_off.rst:291
 msgid "The employee works standard 40-hour weeks. According to the accrual plan, they should earn four vacation days per month."
 msgstr "El empleado trabaja semanas estándar de 40 horas. Según el plan de acumulación, debería ganar cuatro días de vacaciones al mes."
 
-#: ../../content/applications/hr/time_off.rst:292
+#: ../../content/applications/hr/time_off.rst:294
 msgid "The employee takes five days off using a :ref:`time off type <time_off/time-off-types>` with the :guilabel:`Kind of Time Off` set as an :guilabel:`Absence`. Because the plan grants vacation only for worked time, those five days do not count toward accrual."
 msgstr "El empleado se toma cinco días libres mediante un :ref:`tipo de tiempo libre <time_off/time-off-types>` con el campo :guilabel:`Tipo de tiempo libre` establecido como :guilabel:`Ausencia`. Dado que el plan concede vacaciones únicamente por el tiempo trabajado, esos cinco días no cuentan para la acumulación."
 
-#: ../../content/applications/hr/time_off.rst:296
+#: ../../content/applications/hr/time_off.rst:298
 msgid "As a result, the employee accrues only three vacation days that month instead of four."
 msgstr "Como resultado, el empleado acumula solo tres días de vacaciones ese mes, en lugar de cuatro."
 
-#: ../../content/applications/hr/time_off.rst:298
+#: ../../content/applications/hr/time_off.rst:300
 msgid ":guilabel:`Milestone Transition`: This field is **only** visible after a minimum of two :ref:`rules <time_off/rules>` have been configured on the accrual plan. This selection determines when employees move up to a new milestone. If they qualify to change milestones in the middle of a pay period, decide whether the employee changes milestones :guilabel:`Immediately` or :guilabel:`After this accrual's period` (after the current pay period)."
 msgstr ":guilabel:`Transición del objetivo`: Este campo **solo es visible** después de que hayan configurado al menos dos :ref:`reglas <time_off/rules>` en el plan de acumulación. Esta selección determina cuándo los empleados pasan a un nuevo objetivo. Si califican para cambiar de objetivo a la mitad de un periodo de pago, decida si el empleado cambiará :guilabel:`de inmediato` o :guilabel:`después de este periodo de acumulación` (es decir, luego del periodo de pago actual)."
 
-#: ../../content/applications/hr/time_off.rst:303
+#: ../../content/applications/hr/time_off.rst:305
 msgid ":guilabel:`Company`: This field **only** appears in a multi-company database. Using the drop-down menu, select the company the accrual plan applies to. If left blank, the accrual plan is available for all companies."
 msgstr ":guilabel:`Empresa`: este campo **solo** aparece en una base de datos multiempresa. Mediante el menú desplegable, seleccione la empresa a la que se aplica el plan de acumulación. Si lo deja en blanco, el plan de acumulación estará disponible para todas las empresas."
 
-#: ../../content/applications/hr/time_off.rst:317
+#: ../../content/applications/hr/time_off.rst:319
 msgid "Rules"
 msgstr "Reglas"
 
-#: ../../content/applications/hr/time_off.rst:319
+#: ../../content/applications/hr/time_off.rst:321
 msgid "Rules must be created in order for employees to accrue time off from the accrual plan."
 msgstr "Las reglas se deben crear para que los empleados puedan acumular tiempo con el plan de acumulación."
 
-#: ../../content/applications/hr/time_off.rst:321
+#: ../../content/applications/hr/time_off.rst:323
 msgid "To create a new rule, click the :guilabel:`New Milestone` button in the gray :guilabel:`Rules` section, and a :guilabel:`Create Milestone` modal form appears."
 msgstr "Para crear una regla haga clic en el botón :guilabel:`Nuevo objetivo` que se encuentra junto a la sección :guilabel:`Reglas`, aparecerá el formulario emergente :guilabel:`Crear objetivo`."
 
-#: ../../content/applications/hr/time_off.rst:328
+#: ../../content/applications/hr/time_off.rst:330
 msgid ":guilabel:`Employee accrue`: Select the parameters for earned time off in this section."
 msgstr ":guilabel:`Acumulación del empleado`: Seleccione los parámetros para el tiempo personal acumulado en esta sección."
 
-#: ../../content/applications/hr/time_off.rst:330
+#: ../../content/applications/hr/time_off.rst:332
 msgid "First, select either :guilabel:`Days` or :guilabel:`Hours` for the increment of accrued time using the drop-down menu."
 msgstr "Primero seleccione ya sea los :guilabel:`días` o las :guilabel:`horas` para la incrementación del plan de acumulación usando el menú desplegable."
 
-#: ../../content/applications/hr/time_off.rst:333
+#: ../../content/applications/hr/time_off.rst:335
 msgid "Next, enter the numerical amount of the selected parameter that is accrued. The numerical format is `X.XXXX`, so that partial days or hours can also be configured."
 msgstr "Después, ingrese la cantidad numérica del parámetro seleccionado que se acumula. El formato numérico es `X.XXXX`, así que también es posible configurar horas o días parciales."
 
-#: ../../content/applications/hr/time_off.rst:336
+#: ../../content/applications/hr/time_off.rst:338
 msgid "Last, select how often the time is accrued using the drop-down menu. The default options are :guilabel:`Hourly`, :guilabel:`Daily`, :guilabel:`Weekly`, :guilabel:`Twice a month`, :guilabel:`Monthly`, :guilabel:`Twice a year`, and :guilabel:`Yearly`."
 msgstr "Finalmente, seleccione la frecuencia con la que el tiempo se acumulará con el menú desplegable. Las opciones son :guilabel:`Por horas`, :guilabel:`Diario`, :guilabel:`Semanal`, :guilabel:`Dos veces al mes`, :guilabel:`Mensual`, :guilabel:`Dos veces al año` o :guilabel:`Anual`."
 
-#: ../../content/applications/hr/time_off.rst:340
+#: ../../content/applications/hr/time_off.rst:342
 msgid "Depending on which option is selected, additional fields may appear. For example, if :guilabel:`Twice a month` is selected, two additional fields appear, to specify the two days of each month the milestone occurs."
 msgstr "Es posible que aparezcan otros campos dependiendo de la opción que elija. Por ejemplo, si selecciona :guilabel:`Dos veces al mes` aparecerán otros dos campos para especificar los días de cada mes en los que llega a los objetivos. "
 
-#: ../../content/applications/hr/time_off.rst:343
+#: ../../content/applications/hr/time_off.rst:345
 msgid ":guilabel:`Cap accrued time`: If there is a maximum amount of time the employee can accrue with this plan, enable this option."
 msgstr ":guilabel:`Limitar el tiempo acumulado`: si existe una cantidad máxima de tiempo que el empleado puede acumular con este plan, habilite esta opción."
 
-#: ../../content/applications/hr/time_off.rst:346
+#: ../../content/applications/hr/time_off.rst:348
 msgid "When enabled, two additional fields appear to the right of the checkbox. The second field is populated with either :guilabel:`Days` or :guilabel:`Hours`, matching the selection made in the :ref:`Employee Accrue <time_off/accrue>` section."
 msgstr "Al habilitarla, aparecen dos campos adicionales a la derecha de la casilla. El segundo campo se completa con :guilabel:`Días` u :guilabel:`Horas`, según la selección realizada en la sección :ref:`Acumulación del empleado <time_off/accrue>`."
 
-#: ../../content/applications/hr/time_off.rst:350
+#: ../../content/applications/hr/time_off.rst:352
 msgid "Enter a numerical value in the first field to specify the maximum amount of time that can be accrued, in the specified increments."
 msgstr "Introduzca un valor numérico en el primer campo para especificar la cantidad máxima de tiempo que se puede acumular, en los incrementos especificados."
 
-#: ../../content/applications/hr/time_off.rst:352
+#: ../../content/applications/hr/time_off.rst:354
 msgid ":guilabel:`Start Accruing`: Enter the number and value of the time period that must pass before the employee starts to accumulate time off."
 msgstr ":guilabel:`Empezar a acumular`: introduzca el número y el valor del período de tiempo que debe transcurrir antes de que el empleado empiece a acumular tiempo libre."
 
-#: ../../content/applications/hr/time_off.rst:355
+#: ../../content/applications/hr/time_off.rst:357
 msgid "Use the first field to enter a numerical value, then set the second field to the desired time increment (either :guilabel:`Days`, :guilabel:`Months`, or :guilabel:`Years`)."
 msgstr "Utilice el primer campo para introducir un valor numérico y, después, establezca el segundo campo con el incremento de tiempo deseado (:guilabel:`Días`, :guilabel:`Meses` o :guilabel:`Años`)."
 
-#: ../../content/applications/hr/time_off.rst:357
+#: ../../content/applications/hr/time_off.rst:359
 msgid ":guilabel:`Carry over`: select how any unused time off is handled. The options are either:"
 msgstr ":guilabel:`Traspasar`: seleccione cuánto del tiempo que no se usó se traspasará. Las opciones son:"
 
-#: ../../content/applications/hr/time_off.rst:359
+#: ../../content/applications/hr/time_off.rst:361
 msgid ":guilabel:`None. Accrued time reset to 0`: Any unused time off is lost."
 msgstr ":guilabel:`Ninguno. El tiempo acumulado se restablece a 0`: se pierde cualquier tiempo libre no utilizado."
 
-#: ../../content/applications/hr/time_off.rst:360
+#: ../../content/applications/hr/time_off.rst:362
 msgid ":guilabel:`All accrued time carried over`: All unused time off is rolled over to the next calendar year."
 msgstr ":guilabel:`Todo el tiempo acumulado se traspasa`: Todo el tiempo sin usar se traspasará al siguiente año natural."
 
-#: ../../content/applications/hr/time_off.rst:362
+#: ../../content/applications/hr/time_off.rst:364
 msgid ":guilabel:`Carry over with a maximum`: Unused time off is rolled over to the next calendar year, but there is a cap. An :guilabel:`Up to` field appears if this is selected."
 msgstr ":guilabel:`Trasladar con un máximo`: el tiempo libre no utilizado se traslada al siguiente año natural, pero existe un límite. Si selecciona esta opción, aparecerá un campo :guilabel:`Hasta`."
 
-#: ../../content/applications/hr/time_off.rst:365
+#: ../../content/applications/hr/time_off.rst:367
 msgid "Enter the maximum number of :guilabel:`Hours` or :guilabel:`Days` that can roll over to the following year. The presented time increment is determined by how the :ref:`Employee Accrue <time_off/accrue>` section is configured."
 msgstr "Introduzca el número máximo de :guilabel:`Horas` o :guilabel:`Días` que se pueden trasladar al año siguiente. El incremento de tiempo que se muestra depende de cómo esté configurada la sección :ref:`Acumulación del empleado <time_off/accrue>`."
 
-#: ../../content/applications/hr/time_off.rst:369
+#: ../../content/applications/hr/time_off.rst:371
 msgid "Any time off beyond this parameter is lost."
 msgstr "Se pierde cualquier tiempo libre que supere este parámetro."
 
-#: ../../content/applications/hr/time_off.rst:372
+#: ../../content/applications/hr/time_off.rst:374
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrued time reset to 0`, that rule *overrides* the :guilabel:`Carry-Over Time` set on the accrual plan."
 msgstr "Si el campo :guilabel:`Traspasar` está configurado con :guilabel:`Ninguno, el tiempo acumulado se restablece a 0`, esa regla *anula* el :guilabel:`tiempo traspasado` establecido en el plan de acumulación."
 
-#: ../../content/applications/hr/time_off.rst:375
+#: ../../content/applications/hr/time_off.rst:377
 msgid "If a company creates an accrual plan, granting employees time off :guilabel:`At the start of the accrual period` (i.e., the beginning of the year), and sets the :guilabel:`Carry-Over Time` on the *accrual plan* to :guilabel:`At the start of the year`, it allows unused vacation time to rollover to the following year."
 msgstr "Si una empresa crea un plan de acumulación para proporcionales tiempo personal a los empleados :guilabel:`al inicio del periodo acumulado` (es decir, cuando comienza el año) y establece el :guilabel:`tiempo traspasado` del *plan de acumulación* en :guilabel:`Al inicio del año`, el tiempo de vacaciones que no fue utilizado podrá pasar al siguiente año. "
 
-#: ../../content/applications/hr/time_off.rst:380
+#: ../../content/applications/hr/time_off.rst:382
 msgid "Then, the company adds rules to the accrual plan, allocating five days of vacation, annually, on the first of the year (one week of vacation allocated on January 1st)."
 msgstr "Después, la empresa agrega reglas al plan de acumulación. Asignan cinco días de vacaciones al año el primer día del año (es decir, una semana de vacaciones asignada el 1 de enero)."
 
-#: ../../content/applications/hr/time_off.rst:383
+#: ../../content/applications/hr/time_off.rst:385
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrual time reset to 0` on the :guilabel:`Create Milestone` pop-up for, any unused vacation time *does not* carry over, even though on the :guilabel:`Accrual Plan` form, the :guilabel:`Carry-Over Time` is set to :guilabel:`At the start of the year`."
 msgstr "Si el campo :guilabel:`Traspasar` de la ventana emergente :guilabel:`Crear objetivo` está configurado con la opción :guilabel:`Ninguno, el tiempo acumulado se restablece a 0`, todo el tiempo de vacaciones que no haya sido utilizado *no* se transfiere, incluso si en el formulario del :guilabel:`plan de acumulación` el :guilabel:`tiempo traspasado` está configurado como :guilabel:`Al inicio del año`."
 
-#: ../../content/applications/hr/time_off.rst:388
+#: ../../content/applications/hr/time_off.rst:390
 msgid "The carry over set on the *rule* takes precedence over the carry over set on the *accrual plan form*."
 msgstr "El traspaso establecido en la *regla* tiene prioridad sobre el que está establecido en el *formulario del plan de acumulación*."
 
-#: ../../content/applications/hr/time_off.rst:391
+#: ../../content/applications/hr/time_off.rst:393
 msgid ":guilabel:`Milestone cap`: Tick this checkbox to set a limit on the total amount of time that can be accrued every calendar year. Enter the total maximum number of :guilabel:`Hours` or :guilabel:`Days` the employee can accrue during a year. The presented time increment is determined by how the :ref:`Employee Accrue <time_off/accrue>`  section is configured."
 msgstr ":guilabel:`Límite de hitos`: marque esta casilla para establecer un límite en la cantidad total de tiempo que se puede acumular cada año natural. Introduzca el número máximo total de :guilabel:`Horas` o :guilabel:`Días` que el empleado puede acumular durante un año. El incremento de tiempo que se muestra depende de cómo esté configurada la sección :ref:`Acumulación del empleado <time_off/accrue>`."
 
-#: ../../content/applications/hr/time_off.rst:396
+#: ../../content/applications/hr/time_off.rst:398
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrued time reset to 0`, the :guilabel:`Milestone cap` field does not appear."
 msgstr "Si el campo :guilabel:`Trasladar` está establecido en :guilabel:`Ninguno. El tiempo acumulado se restablece a 0`, el campo :guilabel:`Límite de hitos` no aparece."
 
-#: ../../content/applications/hr/time_off.rst:398
+#: ../../content/applications/hr/time_off.rst:400
 msgid ":guilabel:`Carry Over Validity`: Tick this checkbox to set a time-limit on how long the employee has to use any rolled over time off. First, set the second field to the desired time-period using the drop-down menu, either :guilabel:`Days` or :guilabel:`Months`."
 msgstr ":guilabel:`Validez del traslado`: marque esta casilla para establecer un límite de tiempo sobre cuánto tiempo tiene el empleado para utilizar el tiempo libre trasladado. Primero, establezca el segundo campo con el período de tiempo deseado mediante el menú desplegable, ya sea :guilabel:`Días` o :guilabel:`Meses`."
 
-#: ../../content/applications/hr/time_off.rst:402
+#: ../../content/applications/hr/time_off.rst:404
 msgid "Next, enter the maximum number of :guilabel:`Days` or :guilabel:`Months` the employee has to use their rolled over time off. After that time period passes, any unused rolled over time will expire."
 msgstr "A continuación, introduzca el número máximo de :guilabel:`Días` o :guilabel:`Meses` que tiene el empleado para utilizar su tiempo libre trasladado. Una vez transcurrido ese período, cualquier tiempo trasladado no utilizado caducará."
 
-#: ../../content/applications/hr/time_off.rst:406
+#: ../../content/applications/hr/time_off.rst:408
 msgid "If the :guilabel:`Carry over` field is set to :guilabel:`None. Accrued time reset to 0`, the :guilabel:`Carry Over Validity` field does not appear."
 msgstr "Si el campo :guilabel:`Trasladar` está establecido en :guilabel:`Ninguno. El tiempo acumulado se restablece a 0`, el campo :guilabel:`Validez del traslado` no aparece."
 
-#: ../../content/applications/hr/time_off.rst:409
+#: ../../content/applications/hr/time_off.rst:411
 msgid "Once the form is completed, click :guilabel:`Save & Close` to save the :guilabel:`Create Milestone` form, and close the modal, or click :guilabel:`Save & New` to save the form and create another milestone. Add as many milestones as desired."
 msgstr "Una vez que haya completado el formulario, haga clic en :guilabel:`Guardar y cerrar` para guardar el formulario :guilabel:`Crear objetivo` y cerrar la ventana emergente o haga clic en :guilabel:`Guardar y crear nuevo` para guardar el formulario y crear otro objetivo. Agregue tantos objetivos como desee."
 
-#: ../../content/applications/hr/time_off.rst:414
+#: ../../content/applications/hr/time_off.rst:416
 msgid "This milestone form is configured so the employee earns five days a year. They start to earn this time yearly, on January 1st."
 msgstr "Este formulario de hitos está configurado para que el empleado gane cinco días al año. Empieza a ganar este tiempo anualmente, el 1 de enero."
 
-#: ../../content/applications/hr/time_off.rst:417
+#: ../../content/applications/hr/time_off.rst:419
 msgid "The employee can never accrue more than 120 days of time off with this accrual plan. Anytime they have 120 days banked, they will stop accruing more time off."
 msgstr "El empleado nunca puede acumular más de 120 días de tiempo libre con este plan de acumulación. En cuanto tenga 120 días acumulados, dejará de acumular más tiempo libre."
 
-#: ../../content/applications/hr/time_off.rst:420
+#: ../../content/applications/hr/time_off.rst:422
 msgid "Additionally, they can roll over up to 100 days of time off to the next year, and they have three months to use that rollover time."
 msgstr "Además, puede trasladar hasta 100 días de tiempo libre al siguiente año, y tiene tres meses para utilizar ese tiempo trasladado."
 
-#: ../../content/applications/hr/time_off.rst:423
+#: ../../content/applications/hr/time_off.rst:425
 msgid "Note that due to the :guilabel:`Capped accrued time` of 120 days, the employee cannot carry over any time off that exceeds 120 days in total."
 msgstr "Tenga en cuenta que, debido al :guilabel:`Tiempo acumulado limitado` de 120 días, el empleado no puede trasladar ningún tiempo libre que supere los 120 días en total."
 
-#: ../../content/applications/hr/time_off.rst:436
+#: ../../content/applications/hr/time_off.rst:438
 msgid "Public holidays"
 msgstr "Días festivos"
 
-#: ../../content/applications/hr/time_off.rst:438
+#: ../../content/applications/hr/time_off.rst:440
 msgid "Since holidays vary from country to country, or even city to city, there are no public holidays preconfigured in Odoo. To observe public or national holidays, and provide extra days off as holidays to employees, configure the observed public holidays in Odoo."
 msgstr "Dado que los días festivos varían de un país a otro, o incluso de una ciudad a otra, Odoo no incluye días festivos preconfigurados. Para respetar los días festivos públicos o nacionales y ofrecer días libres adicionales a los empleados, configure los días festivos observados en Odoo."
 
-#: ../../content/applications/hr/time_off.rst:442
+#: ../../content/applications/hr/time_off.rst:444
 msgid "It is important to configure public holidays in Odoo, so employees are aware of the days they have off, and do not request time off on days that are already set as a public holiday (non-working days)."
 msgstr "Es importante configurar los días festivos en Odoo para que los empleados sepan qué días tienen libres y no soliciten tiempo libre en días que ya están establecidos como festivos (días no laborables)."
 
-#: ../../content/applications/hr/time_off.rst:446
+#: ../../content/applications/hr/time_off.rst:448
 msgid "Additionally, all public holidays configured in the **Time Off** app are also reflected in any app that uses working schedules, such as **Calendar**, **Planning**, **Manufacturing**, and more."
 msgstr "Además, todos los días festivos configurados en la aplicación **Tiempo personal** también aparecen en las aplicaciones que usan el horario laboral, como **Calendario**, **Planeación**, **Fabricación**, entre otras."
 
-#: ../../content/applications/hr/time_off.rst:449
+#: ../../content/applications/hr/time_off.rst:451
 msgid "Due to Odoo's integration with other apps that use working schedules, it is considered best practice to ensure *all* public holidays are configured."
 msgstr "Debido a que Odoo se integra con otras aplicaciones que usan horarios laborales, se debe asegurar que *todos* los días festivos estén configurados."
 
-#: ../../content/applications/hr/time_off.rst:453
+#: ../../content/applications/hr/time_off.rst:455
 msgid "For an employee on a **Planning** rotation pattern, the shifts of the pattern replace the working schedule while they are on it: a day of time off covers the shifts that start on that day, the rest days of the pattern are greyed in the calendar, and the pattern decides whether a public holiday is a working day. See :doc:`/applications/services/planning/time_off`."
 msgstr "Para un empleado con un patrón de rotación de **Planning**, los turnos del patrón sustituyen al horario laboral mientras está en él: un día de tiempo personal cubre los turnos que empiezan ese día, los días de descanso del patrón aparecen en gris en el calendario, y el patrón decide si un día festivo es un día laborable. Consulte :doc:`/applications/services/planning/time_off`."
 
-#: ../../content/applications/hr/time_off.rst:459
+#: ../../content/applications/hr/time_off.rst:461
 msgid "Create public holidays"
 msgstr "Crear días festivos"
 
-#: ../../content/applications/hr/time_off.rst:461
+#: ../../content/applications/hr/time_off.rst:463
 msgid "To create a public holiday, navigate to :menuselection:`Time Off app --> Configuration --> Public Holidays`. All currently configured public holidays appear in a default list view."
 msgstr "Para crear un día festivo, vaya a :menuselection:`Tiempo personal --> Configuración --> Días festivos`. Todos los días festivos configurados actualmente aparecen en una vista de lista predeterminada."
 
-#: ../../content/applications/hr/time_off.rst:464
+#: ../../content/applications/hr/time_off.rst:466
 msgid "Click the :guilabel:`New` button, and a new line appears at the bottom of the list."
 msgstr "Haga clic en el botón :guilabel:`Nuevo`, aparecerá una línea nueva en la parte inferior de la lista."
 
-#: ../../content/applications/hr/time_off.rst:466
-#: ../../content/applications/hr/time_off.rst:529
+#: ../../content/applications/hr/time_off.rst:468
+#: ../../content/applications/hr/time_off.rst:531
 msgid "Enter the following information on that new line:"
 msgstr "Ingrese la siguiente información en la nueva línea:"
 
-#: ../../content/applications/hr/time_off.rst:468
+#: ../../content/applications/hr/time_off.rst:470
 msgid ":guilabel:`Name`: Enter the name of the holiday."
 msgstr ":guilabel:`Nombre`: Escriba el nombre del día festivo."
 
-#: ../../content/applications/hr/time_off.rst:469
+#: ../../content/applications/hr/time_off.rst:471
 msgid ":guilabel:`Company`: If in a multi-company database, the current company populates this field by default. It is **not** possible to edit this field."
 msgstr ":guilabel:`Empresa`: La empresa actual completa este campo de forma predeterminada si se encuentra en una base de datos multiempresa. **No** es posible editar este campo."
 
-#: ../../content/applications/hr/time_off.rst:473
+#: ../../content/applications/hr/time_off.rst:475
 msgid "The :guilabel:`Company` field is hidden, by default. To view this field, click the :icon:`oi-settings-adjust` :guilabel:`(settings adjusts)` icon in the top-right corner of the list, to the far-right of the column titles, and activate the :guilabel:`Company` selection from the drop-down menu that appears."
 msgstr "El campo :guilabel:`Empresa` está oculto de forma predeterminada. Para ver este campo, haga clic en el icono :icon:`oi-settings-adjust` :guilabel:`(ajustes de configuración)` situado en la esquina superior derecha de la lista, en el extremo derecho de los títulos de columna, y active la selección :guilabel:`Empresa` en el menú desplegable que aparece."
 
-#: ../../content/applications/hr/time_off.rst:478
+#: ../../content/applications/hr/time_off.rst:480
 msgid ":guilabel:`Start Date`: Using the date and time picker, select the date and time the holiday starts, then click :icon:`fa-check` :guilabel:`Apply`. By default, this field is configured for the current date. The start time is set according to the start time for the company (according to the :doc:`working schedules <employees/working_schedules>`). If the user's computer is set to a different time zone, the start time is adjusted accordingly, compared to the company's time zone."
 msgstr ":guilabel:`Fecha de Inicio`: con el selector de fecha y hora, seleccione la fecha y hora en que comienza el permiso, y después haga clic en :icon:`fa-check` :guilabel:`Aplicar`. De forma predeterminada, este campo está configurado con la fecha actual. La hora de inicio se establece según la hora de inicio de la empresa (según los :doc:`horarios de trabajo <employees/working_schedules>`). Si el ordenador del usuario está configurado en una zona horaria diferente, la hora de inicio se ajusta en consecuencia, respecto a la zona horaria de la empresa."
 
-#: ../../content/applications/hr/time_off.rst:483
+#: ../../content/applications/hr/time_off.rst:485
 msgid ":guilabel:`End Date`: Using the date and time picker, select the date and time the holiday ends, then click :icon:`fa-check` :guilabel:`Apply`. By default, this field is configured for the current date, and the time is set to the end time for the company (according to the :doc:`working schedules <employees/working_schedules>`). If the user's computer is set to a different time zone, the start time is adjusted accordingly, compared to the company's time zone."
 msgstr ":guilabel:`Fecha de Fin`: con el selector de fecha y hora, seleccione la fecha y hora en que termina el permiso, y después haga clic en :icon:`fa-check` :guilabel:`Aplicar`. De forma predeterminada, este campo está configurado con la fecha actual, y la hora se establece según la hora de fin de la empresa (según los :doc:`horarios de trabajo <employees/working_schedules>`). Si el ordenador del usuario está configurado en una zona horaria diferente, la hora de inicio se ajusta en consecuencia, respecto a la zona horaria de la empresa."
 
-#: ../../content/applications/hr/time_off.rst:490
+#: ../../content/applications/hr/time_off.rst:492
 msgid "A company located in San Francisco operates from 9:00 AM - 6:00 PM, with an eight hour work day and one hour lunch break."
 msgstr "Una empresa situada en San Francisco cuyo horario laboral es de 9:00 a. m. a 6:00 p. m., su día laboral es de ocho horas con una hora de almuerzo."
 
-#: ../../content/applications/hr/time_off.rst:493
+#: ../../content/applications/hr/time_off.rst:495
 msgid "For a user in New York, with a computer time zone set to Eastern Standard Time, a created public holiday displays a start time of 12:00 PM - 9:00 PM, accounting for the three hour time zone difference."
 msgstr "Para un usuario de Nueva York cuya computadora esté configurada con el huso horario UTC-5, un día festivo mostrará la duración de 12:00 p. m. a 9:00p. m., tomando en cuenta las tres horas de diferencia."
 
-#: ../../content/applications/hr/time_off.rst:497
+#: ../../content/applications/hr/time_off.rst:499
 msgid "Similarly, a user located in Los Angeles, with a computer time zone set to Pacific Standard Time, sees a public holiday time as 9:00 AM - 6:00 PM."
 msgstr "De la misma manera, si el usuario está en Los Ángeles y el huso horario de su computadora está en UTC-7, la duración del día festivo será de 9:00 a. m. a 6:00 p. m."
 
-#: ../../content/applications/hr/time_off.rst:500
+#: ../../content/applications/hr/time_off.rst:502
 msgid ":guilabel:`Working Hours`: If the holiday should only apply to employees who have a specific set of working hours, select the working hours from the drop-down menu. If left blank, the holiday applies to all employees."
 msgstr ":guilabel:`Horas laborales`: Seleccione las horas laborales con el menú desplegable en caso de que el día festivo solo esté destinado a los empleados con un horario en específico. En caso de que no seleccione nada, el día festivo será para todos los empleados."
 
-#: ../../content/applications/hr/time_off.rst:512
+#: ../../content/applications/hr/time_off.rst:514
 msgid "Mandatory days"
 msgstr "Días obligatorios"
 
-#: ../../content/applications/hr/time_off.rst:514
+#: ../../content/applications/hr/time_off.rst:516
 msgid "Some companies have special days where specific departments, or the entire staff, is required to be present, and time off is not allowed on those specific days."
 msgstr "Algunas empresas tienen días especiales donde algunos departamentos o todo el personal deben estar presentes, por lo que no permiten que se tome tiempo personal en esos días."
 
-#: ../../content/applications/hr/time_off.rst:517
+#: ../../content/applications/hr/time_off.rst:519
 msgid "These types of days are called *mandatory days* in Odoo. These can be configured to be company-wide, or department specific. When configured, employees in the specified department or company are unable to submit time off requests for these mandatory days."
 msgstr "En Odoo, estos tipos de días se llaman *días obligatorios* y se pueden configurar ya sea para una empresa o para todo el departamento. Al configurarlos los empleados en ese departamento o empresa no podrán solicitar tiempo personal en esos días."
 
-#: ../../content/applications/hr/time_off.rst:522
+#: ../../content/applications/hr/time_off.rst:524
 msgid "Create mandatory days"
 msgstr "Crear días obligatorios"
 
-#: ../../content/applications/hr/time_off.rst:524
+#: ../../content/applications/hr/time_off.rst:526
 msgid "No mandatory days are configured in Odoo by default. To create a mandatory day, navigate to :menuselection:`Time Off app --> Configuration --> Mandatory Days`."
 msgstr "En Odoo no hay ningún día obligatorio configurado de forma predeterminada. Para crear uno, vaya a :menuselection:`Tiempo personal --> Configuración --> Días obligatorios`."
 
-#: ../../content/applications/hr/time_off.rst:527
+#: ../../content/applications/hr/time_off.rst:529
 msgid "Click the :guilabel:`New` button in the top-left corner, and a blank line appears in the list."
 msgstr "Haga clic en el botón :guilabel:`Nuevo` en la esquina superior izquierda y aparecerá una línea en blanco en la lista."
 
-#: ../../content/applications/hr/time_off.rst:531
+#: ../../content/applications/hr/time_off.rst:533
 msgid ":guilabel:`Name`: Enter the name of the mandatory day."
 msgstr ":guilabel:`Nombre`: Escriba el nombre del día obligatorio."
 
-#: ../../content/applications/hr/time_off.rst:532
+#: ../../content/applications/hr/time_off.rst:534
 msgid ":guilabel:`Company`: If in a multi-company database, this field is visible, and the current company populates this field, by default. Using the drop-down menu, select the company the mandatory day is for."
 msgstr ":guilabel:`Empresa`: Si se encuentra en una base de datos multiempresa este campo será visible y la empresa actual completará el campo. Seleccione la empresa que tendrá el día obligatorio con el menú desplegable."
 
-#: ../../content/applications/hr/time_off.rst:535
+#: ../../content/applications/hr/time_off.rst:537
 msgid ":guilabel:`Departments`: This column is hidden by default. First, click the :icon:`oi-settings-adjust` :guilabel:`(additional options)` icon in the top-right corner, next to :guilabel:`Color`, and then tick the checkbox next to :guilabel:`Departments` to reveal that column."
 msgstr ":guilabel:`Departamentos`: Esta columna está oculta de forma predeterminada. Primero, haga clic en el icono :icon:`oi-settings-adjust` :guilabel:`(opciones adicionales)` que se encuentra en la esquina superior derecha junto a :guilabel:`Color` y después seleccione la casilla situada a un lado de :guilabel:`Departamentos` para que aparezca."
 
-#: ../../content/applications/hr/time_off.rst:540
+#: ../../content/applications/hr/time_off.rst:542
 msgid "Next, select the desired departments from the drop-down menu. Multiple departments can be selected, and there is no limit to the amount of departments that can be added."
 msgstr "Ahora seleccione los departamentos para los que se aplicarán estos días desde el menú desplegable. Puede seleccionar varios departamentos y no hay un límite a la cantidad de departamentos que puede usar."
 
-#: ../../content/applications/hr/time_off.rst:543
+#: ../../content/applications/hr/time_off.rst:545
 msgid "If this field is left blank, the mandatory day applies to the entire company."
 msgstr "Si este campo se deja en blanco, el día obligatorio se aplica a toda la empresa."
 
-#: ../../content/applications/hr/time_off.rst:544
+#: ../../content/applications/hr/time_off.rst:546
 msgid ":guilabel:`Start Date`: Using the calendar picker, select the date the mandatory day starts."
 msgstr ":guilabel:`Fecha de inicio`: Con el selector de calendario seleccione la fecha en la que empieza el día obligatorio."
 
-#: ../../content/applications/hr/time_off.rst:545
+#: ../../content/applications/hr/time_off.rst:547
 msgid ":guilabel:`End Date`: Using the calendar picker, select the date the mandatory day ends. If creating a single mandatory day, the end date should be the same as the start date."
 msgstr ":guilabel:`Fecha de finalización`: Seleccione la fecha en la que termina el día obligatorio con el selector de calendario. Si el día obligatorio dura un solo día, la fecha de finalización debe ser la misma que la fecha de inicio."
 
-#: ../../content/applications/hr/time_off.rst:547
+#: ../../content/applications/hr/time_off.rst:549
 msgid ":guilabel:`Color`: If desired, select a color from the available presented options. If no color is desired, select the `No color` option, represented by a white box with. The selected color appears on the main **Time Off** app dashboard, in both the calendar and in the legend."
 msgstr ":guilabel:`Color`: si lo desea, seleccione un color entre las opciones disponibles. Si no desea ningún color, seleccione la opción `No color`, representada por un cuadro blanco. El color seleccionado aparece en el tablero principal de la aplicación **Tiempo personal**, tanto en el calendario como en la leyenda."
 
-#: ../../content/applications/hr/time_off.rst:561
+#: ../../content/applications/hr/time_off.rst:563
 msgid "To view a color-coded schedule of the user's time off, and/or of the team managed by them, navigate to :menuselection:`Time Off app --> Overview`. This presents a calendar with the default filter of `My Team`, in a quarterly (three month) view."
 msgstr "Para ver un calendario codificado por colores del tiempo libre del usuario o del equipo que gestiona, vaya a :menuselection:`Tiempo personal --> Resumen`. Esto muestra un calendario con el filtro predeterminado `Mi equipo`, en una vista trimestral (de tres meses)."
 
-#: ../../content/applications/hr/time_off.rst:565
+#: ../../content/applications/hr/time_off.rst:567
 msgid "To change the time period displayed, click on the :icon:`fa-calendar` :guilabel:`(time period)` button to reveal a drop-down menu. Then, select either :guilabel:`Today`, :guilabel:`This week`, :guilabel:`This month`, :guilabel:`This year`, or a custom time period, to present the calendar in that corresponding view."
 msgstr "Para cambiar el período de tiempo mostrado, haga clic en el botón :icon:`fa-calendar` :guilabel:`(período de tiempo)` para mostrar un menú desplegable. Después, seleccione :guilabel:`Hoy`, :guilabel:`Esta semana`, :guilabel:`Este mes`, :guilabel:`Este año`, o un período de tiempo personalizado, para mostrar el calendario en la vista correspondiente."
 
-#: ../../content/applications/hr/time_off.rst:570
+#: ../../content/applications/hr/time_off.rst:572
 msgid "To navigate forward or backward in time, in the selected increment (:guilabel:`Month`, :guilabel:`Week`, etc.), click the :icon:`oi-arrow-left` :guilabel:`(left arrow)` or :icon:`oi-arrow-right` :guilabel:`(right arrow)` buttons to move either forward or backward in that specified amount of time. For example, if :guilabel:`Month` is selected, the arrows adjust the view by one month."
 msgstr "Para desplazarse hacia adelante o hacia atrás en el tiempo, según el incremento seleccionado (:guilabel:`Mes`, :guilabel:`Semana`, etc.), haga clic en los botones :icon:`oi-arrow-left` :guilabel:`(flecha izquierda)` o :icon:`oi-arrow-right` :guilabel:`(flecha derecha)` para avanzar o retroceder en esa cantidad de tiempo especificada. Por ejemplo, si selecciona :guilabel:`Mes`, las flechas ajustan la vista en un mes."
 
-#: ../../content/applications/hr/time_off.rst:576
+#: ../../content/applications/hr/time_off.rst:578
 msgid "To return to a view containing the current day, click the :icon:`fa-crosshairs` :guilabel:`(Focus Today)` button at any time."
 msgstr "Para volver a una vista que contenga el día actual, haga clic en el botón :icon:`fa-crosshairs` :guilabel:`(Centrar en hoy)` en cualquier momento."
 
-#: ../../content/applications/hr/time_off.rst:579
+#: ../../content/applications/hr/time_off.rst:581
 msgid "Team members are listed alphabetically on individual lines, and their requested time off, regardless of the status (*validated* or *to approve*), is visible on the calendar."
 msgstr "Los miembros del equipo aparecen en orden alfabético en líneas individuales y su tiempo personal solicitado (no importa si está en estado *validado* o *por aprobar*) está visible en el calendario."
 
-#: ../../content/applications/hr/time_off.rst:582
+#: ../../content/applications/hr/time_off.rst:584
 msgid "Each employee is color-coded. The employee's color is selected at random, and does *not* correspond to the type of time off they requested."
 msgstr "Cada empleado tiene un color que se selecciona de forma aleatoria y *no* está relacionado con el tipo de tiempo personal que solicitaron."
 
-#: ../../content/applications/hr/time_off.rst:585
+#: ../../content/applications/hr/time_off.rst:587
 msgid "The status of the time off is represented by the color detail of the request, either appearing solid (*validated*) or striped (*to approve*)."
 msgstr "El estado del tiempo personal se representa con el color se la solicitud de forma completa (*Validado*) o con líneas (*Por aprobar*)."
 
-#: ../../content/applications/hr/time_off.rst:588
+#: ../../content/applications/hr/time_off.rst:590
 msgid "The number of days or hours requested is written on the request (if there is enough space)."
 msgstr "El número de días u horas solicitadas aparece en la solicitud (si hay suficiente espacio disponible)."
 
-#: ../../content/applications/hr/time_off.rst:590
+#: ../../content/applications/hr/time_off.rst:592
 msgid "At the bottom of the calendar, in the :guilabel:`Total` line, a bar graph shows how many people are projected to be out on any given day. The number on each individual bar represents the number of employees out for those highlighted days."
 msgstr "El gráfico de barras situado en la parte inferior del calendario, en la línea :guilabel:`Total`, muestra el número de personas que se estima no estarán en un día en específico. El número en cada barra individual representa el número de empleados que no estarán disponibles en los días resaltados."
 
-#: ../../content/applications/hr/time_off.rst:594
+#: ../../content/applications/hr/time_off.rst:596
 msgid "Click on a time off entry to view the details for the specific time off entry. The total number of hours or days are listed, along with the start and end time of the time off. To view the details of the time off request in a modal, click the :guilabel:`View` button."
 msgstr "Haga clic en una entrada de tiempo personal para ver sus respectivos detalles. El número total de horas o días están incluidos, además de la hora de inicio y fin del tiempo personal. Haga clic en el botón :guilabel:`Ver` para ver los detalles de la solicitud en una ventana emergente."
 
-#: ../../content/applications/hr/time_off.rst:606
+#: ../../content/applications/hr/time_off.rst:608
 msgid ":doc:`time_off/allocations`"
 msgstr ":doc:`time_off/allocations`"
 
-#: ../../content/applications/hr/time_off.rst:607
+#: ../../content/applications/hr/time_off.rst:609
 msgid ":doc:`time_off/request_time_off`"
 msgstr ":doc:`time_off/request_time_off`"
 
-#: ../../content/applications/hr/time_off.rst:608
+#: ../../content/applications/hr/time_off.rst:610
 msgid ":doc:`time_off/my_time`"
 msgstr ":doc:`time_off/my_time`"
 
-#: ../../content/applications/hr/time_off.rst:609
+#: ../../content/applications/hr/time_off.rst:611
 msgid ":doc:`time_off/management`"
 msgstr ":doc:`time_off/management`"
 
-#: ../../content/applications/hr/time_off.rst:610
+#: ../../content/applications/hr/time_off.rst:612
 msgid ":doc:`time_off/reporting`"
 msgstr ":doc:`time_off/reporting`"
 
-#: ../../content/applications/hr/time_off.rst:611
+#: ../../content/applications/hr/time_off.rst:613
 msgid ":doc:`/applications/services/planning/time_off`"
 msgstr ":doc:`/applications/services/planning/time_off`"
 
@@ -12297,6 +12301,12 @@ msgstr ":guilabel:`Documento de respaldo`: este campo **solo** aparece si el :re
 #: ../../content/applications/hr/time_off/request_time_off.rst:78
 msgid "Navigate to the desired files that should be attached, select them, then click The :guilabel:`Open` button. The files then appear on the time off request form. Multiple documents can be attached, if necessary."
 msgstr "Diríjase a los archivos que se deben adjuntar, selecciónelos, y después haga clic en el botón :guilabel:`Abrir`. Los archivos aparecerán en el formulario de solicitud de tiempo personal. Es posible adjuntar varios documentos en caso de que sea necesario."
+
+#~ msgid ":guilabel:`Badge ID`: click :guilabel:`Generate` at the end of the :guilabel:`Badge ID` line to create a badge number. Once generated, the badge number populates the :guilabel:`Badge ID` field, and :guilabel:`Generate` changes to :guilabel:`Print Badge`. Click :guilabel:`Print Badge` to create a PDF file of the employee's badge. The badge can be printed and used to log into a :abbr:`POS (point of sale)` system or :ref:`check-in <attendances/kiosk-mode-entry>` on an **Attendances** app kiosk."
+#~ msgstr ":guilabel:`ID de credencial`: haga clic en :guilabel:`Generar` al final de la línea :guilabel:`ID de credencial` para crear un número de credencial. Una vez generado, el número de credencial completará el campo :guilabel:`ID de credencial`, y :guilabel:`Generar` cambiará a :guilabel:`Imprimir credencial`. Haga clic en :guilabel:`Imprimir credencial` para crear un archivo PDF de la credencial del empleado. La credencial se puede imprimir y usar para iniciar sesión en un sistema :abbr:`POS (punto de venta)` o para :ref:`registrar la entrada <attendances/kiosk-mode-entry>` en un quiosco de la aplicación **Asistencias**."
+
+#~ msgid "Enable the :guilabel:`Allow Negative Cap` option if employees are able to request more time off than they currently have, allowing a negative balance. If enabled, an :guilabel:`Maximum Excess Amount` field appears. In this field, enter the maximum amount of negative time allowed, in days."
+#~ msgstr "Habilite la opción :guilabel:`Permitir límite negativo` si los empleados pueden solicitar más tiempo libre del que tienen actualmente, lo que permite un saldo negativo. Si la habilita, aparecerá un campo :guilabel:`Cantidad máxima de exceso`. En este campo, introduzca la cantidad máxima de tiempo negativo permitido, en días."
 
 #~ msgid ":guilabel:`Flexible Hours`: tick this checkbox when employees may work their hours freely rather than at fixed times. The :guilabel:`Working Hours` tab then disappears, the :guilabel:`Company Full Time` field is relabeled :guilabel:`Hours per Week`, and :guilabel:`Average Hour per Day` becomes editable."
 #~ msgstr ":guilabel:`Horario flexible`: marque esta casilla cuando los empleados puedan trabajar sus horas libremente en lugar de en horarios fijos. La pestaña :guilabel:`Horas de trabajo` desaparece entonces, el campo :guilabel:`Jornada completa de la compañía` se renombra como :guilabel:`Horas por semana` y :guilabel:`Promedio de horas por día` se vuelve editable."

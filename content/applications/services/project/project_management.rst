@@ -5,8 +5,9 @@
 Project management
 ==================
 
-Odoo Project uses the **Kanban** project management system. This means all projects are broken down
-into tasks, which are categorized on a whiteboard according to what production phase they are in.
+eYssen Project uses the **Kanban** project management system. This means all projects are broken
+down into tasks, which are categorized on a whiteboard according to what production phase they are
+in.
 
 .. admonition:: Did you know?
 
@@ -69,7 +70,7 @@ depending on the activated apps.
 Visibility and collaboration
 ----------------------------
 
-Odoo allows you to set visibility settings for each project, enabling you to make your project
+eYssen allows you to set visibility settings for each project, enabling you to make your project
 available to everyone in your organization or restrict access to certain internal or external users.
 
 To do so, go to the project's :guilabel:`Settings` tab and choose the desired :guilabel:`Visibility`
@@ -130,7 +131,7 @@ Top bar
 =======
 
 In project management, reviewing the various records and documents related to a project is often
-necessary. Odoo Project’s **top bar** provides quick access to these essential resources. You can
+necessary. eYssen Project’s **top bar** provides quick access to these essential resources. You can
 customize each project's top bar to match its specific needs.
 
 To set up the top bar for a project, go to the :guilabel:`Project` app, click the project's card,

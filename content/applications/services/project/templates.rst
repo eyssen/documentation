@@ -46,7 +46,7 @@ Creating a project from a template
 ==================================
 
 Create the project as usual and select the :guilabel:`Template` on the project form. When the
-project is saved, Odoo applies the template:
+project is saved, eYssen applies the template:
 
 - the existing stages and the newly created stages are added to the project, in the order given;
 - the tags and the categories of the template are copied onto the project;

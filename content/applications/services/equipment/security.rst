@@ -25,7 +25,7 @@ Access groups
    * - **Reader**
      - ``equipment_group_reader``
      - View all equipment, brands, models, tags, and documents. Cannot create, edit, or delete.
-       All internal Odoo users receive this group automatically.
+       All internal eYssen users receive this group automatically.
    * - **Officer**
      - ``equipment_group_user``
      - Everything Reader can do, plus: create and edit equipment, link maintenance/fleet/stock,

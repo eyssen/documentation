@@ -2,7 +2,7 @@
 Equipment Form
 ==============
 
-The equipment form is a **single pane of glass** — a central hub where all Odoo data related to a
+The equipment form is a **single pane of glass** — a central hub where all eYssen data related to a
 piece of equipment is visible in one place.
 
 .. screenshot:: services-equipment-form-overview

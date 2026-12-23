@@ -2,7 +2,7 @@
 Integrations
 ============
 
-Equipment Management integrates with several Odoo modules to provide a complete view of each
+Equipment Management integrates with several eYssen modules to provide a complete view of each
 equipment's lifecycle.
 
 Maintenance

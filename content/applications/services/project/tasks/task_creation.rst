@@ -2,7 +2,7 @@
 Task creation
 =============
 
-Tasks in Odoo Project can be created manually or automatically, including from emails or website
+Tasks in eYssen Project can be created manually or automatically, including from emails or website
 forms.
 
 Manual task creation
@@ -111,7 +111,7 @@ following rules apply:
 - The email subject is displayed in the :guilabel:`Task Title` field.
 - The email body is displayed in the :guilabel:`Description` field.
 - The whole content of the email is additionally displayed in the **chatter**.
-- All the recipients of the email (To/Cc/Bcc) that are Odoo users are automatically added as
+- All the recipients of the email (To/Cc/Bcc) that are eYssen users are automatically added as
   **followers** of the task.
 
 Creating tasks from a website form

@@ -2,9 +2,9 @@
 Task dependencies
 =================
 
-Odoo Project allows you to break down projects into tasks and establish relationships between those
-tasks to determine the order in which they are executed. Task dependencies ensure that certain tasks
-begin only after the preceding tasks are completed.
+eYssen Project allows you to break down projects into tasks and establish relationships between
+those tasks to determine the order in which they are executed. Task dependencies ensure that certain
+tasks begin only after the preceding tasks are completed.
 
 To enable task dependencies in projects, go to :menuselection:`Project --> Configuration -->
 Settings`, enable :guilabel:`Task Dependencies`, and click :guilabel:`Save`.
@@ -33,9 +33,9 @@ appears, indicating the dependency from the predecessor task to the successor.
    :module: project
    :notes: English UI, light theme, 1440px width, crop to the tab and the button box.
 
-Odoo automatically manages task progress based on their dependency. Successor tasks are assigned the
-:guilabel:`Waiting` status and cannot be moved to :guilabel:`In Progress` until their predecessor
-task(s) are marked as :guilabel:`Approved`, :guilabel:`Cancelled`, or :guilabel:`Done`.
+eYssen automatically manages task progress based on their dependency. Successor tasks are assigned
+the :guilabel:`Waiting` status and cannot be moved to :guilabel:`In Progress` until their
+predecessor task(s) are marked as :guilabel:`Approved`, :guilabel:`Cancelled`, or :guilabel:`Done`.
 
 Remove dependencies
 ===================

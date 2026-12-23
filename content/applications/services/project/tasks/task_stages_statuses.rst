@@ -15,9 +15,9 @@ the same workflow.
 Creating task stages
 --------------------
 
-Odoo Project doesn’t provide default stages but instead allows you to create custom stages tailored
-to your specific business needs. You are prompted to do so immediately after :ref:`creating a new
-project <project_management/configuration>`.
+eYssen Project doesn’t provide default stages but instead allows you to create custom stages
+tailored to your specific business needs. You are prompted to do so immediately after :ref:`creating
+a new project <project_management/configuration>`.
 
 To create a stage, type its name into the :guilabel:`Stage...` field, then click :guilabel:`Add`.
 
@@ -53,7 +53,7 @@ Task statuses
 
 Task statuses are used to track the status of tasks within the Kanban stage, as well as to close the
 task when it’s done or canceled. Unlike Kanban stages, they cannot be customized; five task statuses
-exist in Odoo and are used as follows:
+exist in eYssen and are used as follows:
 
  - :guilabel:`In Progress`: this is the default state of all tasks, meaning that work required for
    the task to move to the next Kanban stage is ongoing.
@@ -78,7 +78,7 @@ exist in Odoo and are used as follows:
 Task priorities
 ===============
 
-Tasks are prioritized on a four-level scale instead of the single star of standard Odoo. Set the
+Tasks are prioritized on a four-level scale instead of a single star. Set the
 :guilabel:`Priority` on the task form, in the task list, or on the Kanban card:
 
 - :guilabel:`Low`

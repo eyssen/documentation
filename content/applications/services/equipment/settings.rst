@@ -26,7 +26,7 @@ Enable or disable equipment type sub-modules:
   :doc:`equipment_measuring`.
 
 .. note::
-   Enabling a sub-module will install the corresponding Odoo module.
+   Enabling a sub-module will install the corresponding eYssen module.
 
 .. warning::
    Disabling a sub-module uninstalls the module: the data it adds, such as printer counters,

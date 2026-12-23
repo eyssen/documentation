@@ -5,7 +5,7 @@ Sub-tasks
 When handling project tasks, you can often benefit from splitting the workload into smaller
 **sub-tasks**, making it easier to track progress and manage the work.
 
-Odoo’s sub-task feature is particularly useful in some of the following cases:
+eYssen’s sub-task feature is particularly useful in some of the following cases:
 
 - The task workload is too big to handle in one record.
 - There’s a clear sequence of steps to follow.

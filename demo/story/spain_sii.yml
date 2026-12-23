@@ -1,0 +1,21 @@
+# Spain: the SII and the TicketBAI of an invoice. Nothing is sent, the answers of the tax agency are written here.
+base: spain_sii
+country: es
+app: account.menu_finance
+modules: [contacts, sale_management, eyssen_accountant, l10n_es, l10n_es_edi_tbai, l10n_es_aeat_sii_oca]
+
+steps:
+  - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - write: {key: company, sudo: true, values: {vat: ESB12345674}}
+  - write: {key: library, values: {vat: ESB98765431}}
+  - move: {key: i1, partner: library, at: -3, lines: [[desk, 4], [chair, 8]], post: true}
+  - write: {key: company, sudo: true, values: {l10n_es_tbai_tax_agency: bizkaia, l10n_es_tbai_test_env: true}}
+  - record: {key: tb, model: l10n_es_edi_tbai.document, sudo: true, values: {name: TBAI-00012, date: {day: -3}, company_id: "@company", state: accepted, chain_index: 12}}
+  - write: {key: i1, sudo: true, values: {l10n_es_tbai_post_document_id: "@tb"}}
+  - shot: {id: finance-fl-spain-ticketbai-invoice, record: i1, open: &inv account.action_move_out_invoice_type, do: [{click: ".o_notebook_headers .nav-link:has-text('TicketBAI')"}], mark: "%l10n_es_tbai_state"}
+  - write: {key: company, sudo: true, values: {l10n_es_tbai_tax_agency: false}}
+  - write: {key: company, sudo: true, values: {sii_enabled: true, sii_start_date: {day: -60}, sii_test: true, sii_method: manual, sii_period: monthly, sii_description_method: fixed, sii_description: Venta de muebles de oficina, send_mode: delayed, delay_time: 2}}
+  - shot: {id: finance-fl-spain-sii-oca-company, record: company, open: base.action_res_company_form, app: base.menu_administration, tab: sii, mark: ["%sii_enabled", "%sii_test"], crop: form}
+  - move: {key: i2, partner: library, at: -1, lines: [[shelf, 6]], post: true}
+  - write: {key: i2, sudo: true, values: {aeat_state: sent, sii_csv: "4VX7K2QJ9D3M8T5R", sii_send_date: {day: -1, hour: "12:00"}, sii_account_registration_date: {day: -1}}}
+  - shot: {id: finance-fl-spain-sii-oca-invoice, record: i2, open: *inv, tab: page_sii, mark: ["%aeat_state", "%sii_csv"]}

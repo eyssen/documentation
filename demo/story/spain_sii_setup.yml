@@ -1,0 +1,10 @@
+# Spain: the setting of the SII. Its module cannot be installed together with the declarations of the AEAT.
+base: spain_sii_setup
+country: es
+app: account.menu_finance
+modules: [contacts, sale_management, eyssen_accountant, l10n_es, l10n_es_edi_sii]
+
+steps:
+  - write: {key: company, sudo: true, values: {vat: ESB12345674}}
+  - write: {key: company, sudo: true, values: {l10n_es_sii_tax_agency: aeat, l10n_es_sii_test_env: true}}
+  - shot: {id: finance-fl-spain-sii-settings, open: account.action_account_config, setting: "%l10n_es_sii_tax_agency", mark: "%l10n_es_sii_tax_agency"}

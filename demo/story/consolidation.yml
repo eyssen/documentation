@@ -1,0 +1,13 @@
+# Two companies that share accounts: the mapping of codes, the company selector and splitting an account again.
+base: consolidation
+app: account.menu_finance
+modules: [contacts, sale_management, eyssen_accountant]
+
+steps:
+  - record: {key: c2, model: res.company, sudo: true, values: {name: {en: "eYssen Austin", hu: "eYssen Szeged", es: "eYssen Valencia", ro: "eYssen Cluj"}, parent_id: false, currency_id: "@company.currency_id", country_id: "@company.country_id"}}
+  - write: {key: "@xml:base.user_admin", sudo: true, values: {company_ids: {raw: [[4, "@c2"]]}}}
+  - record: {key: shared, model: account.account, sudo: true, context: {allowed_company_ids: ["@company", "@c2"]}, values: {name: {en: "Consulting income", hu: "Tanácsadás árbevétele", es: "Ingresos por consultoría", ro: "Venituri din consultanță"}, account_type: income, company_ids: {raw: [[6, 0, ["@company", "@c2"]]]}, code_mapping_ids: {raw: [[0, 0, {company_id: "@company", code: "919100"}], [0, 0, {company_id: "@c2", code: "911500"}]]}}}
+  - shot: {id: accounting-consolidation-company-selector, open: &acc account.action_account_form, do: &both [{click: ".o_switch_company_menu button"}, {wait: .o_switch_company_menu_dropdown, }, {click: "last: .o-dropdown--menu [role=menuitemcheckbox]"}, {pause: 500}], mark: .o-dropdown--menu}
+  - shot: {id: accounting-consolidation-merge-select-companies, open: *acc, do: *both, mark: ".o-dropdown--menu [role=menuitemcheckbox]", crop: [.o-dropdown--menu], pad: 30}
+  - shot: {id: accounting-consolidation-account-mapping, record: shared, open: *acc, context: {allowed_company_ids: ["@company", "@c2"]}, tab: mapping, mark: "%code_mapping_ids table"}
+  - shot: {id: accounting-consolidation-unmerge-confirmation, open: *acc, view: list, domain: [[id, "=", "@shared"]], do: [{click: "tr.o_data_row .o_list_record_selector input"}, {click: "last: .o_cp_action_menus .dropdown-toggle"}, {click: "last: .o-dropdown--menu .o_menu_item:has-text('@name:account.action_unmerge_accounts')"}, {wait: ".modal-footer"}], mark: ".modal-footer .btn-primary", crop: modal}

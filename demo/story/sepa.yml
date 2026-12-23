@@ -1,0 +1,60 @@
+# SEPA: payment orders, direct debit mandate signature, EPC QR code, Enable Banking and Intrastat. The Spanish company in
+# every language, because these pages need a company that pays in euros.
+base: sepa
+country: es
+app: account.menu_finance
+modules: [contacts, sale_management, stock, eyssen_accountant, account_payment_order, account_banking_sepa_credit_transfer,
+          account_banking_sepa_direct_debit, sign_sepa_mandate, account_qr_code_sepa, account_bank_sync_enablebanking,
+          intrastat_product, eyssen_intrastat]
+
+steps:
+  - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - write: {key: me_user, sudo: true, values: {groups_id: {raw: [[4, "@xml:account_bank_sync.group_bank_sync_admin"]]}}}
+  - write: {key: company, sudo: true, values: {vat: ESB12345674}}
+  - record: {key: es_bank, model: res.bank, values: {name: Banco de Muestra, bic: BMUEESMMXXX}}
+  - record: {key: iban, model: res.partner.bank, values: {partner_id: "@company.partner_id", acc_number: ES9121000418450200051332, bank_id: "@es_bank", allow_out_payment: true}}
+  - write: {key: bank, sudo: true, values: {bank_account_id: "@iban"}}
+  - shot: {id: accounting-epc-qr-code-bank-journal, record: bank, open: account.action_account_journal_form, mark: "%bank_account_id, %bank_id"}
+  - settings: {qr_code: true}
+  - move: {key: inv, partner: office_customer, at: -3, lines: [[desk, 2], [chair, 6]], values: {qr_code_method: sct_qr}, post: true}
+  - paper: {id: accounting-epc-qr-code-invoice, record: inv, report: account.report_invoice_with_payments, pages: [1]}
+
+  # --- Payment orders ------------------------------------------------------------------------------
+  - find: {key: sct, model: account.payment.method, domain: [[code, "=", sepa_credit_transfer], [payment_type, "=", outbound]]}
+  - record: {key: mode, model: account.payment.mode, values: {name: {en: "SEPA transfer", hu: "SEPA átutalás", es: "Transferencia SEPA", ro: "Transfer SEPA"}, payment_method_id: "@sct", bank_account_link: fixed, fixed_journal_id: "@bank", payment_order_ok: true}}
+  - shot: {id: accounting-payment-orders-payment-mode, record: mode, open: account_payment_mode.account_payment_mode_action, mark: "%payment_method_id, %bank_account_link, %fixed_journal_id"}
+  - settings: {sepa_credit_transfer_pain_version: pain.001.001.09, sepa_credit_transfer_address_mode: structured, sepa_direct_debit_pain_version: pain.008.001.08, sepa_direct_debit_address_mode: structured}
+  - shot: {id: accounting-payment-orders-sepa-formats, open: account.action_account_config, ready: "#sepa_credit_transfer_format", mark: ["#sepa_credit_transfer_format", "#sepa_direct_debit_format"], crop: ["#sepa_credit_transfer_format", "#sepa_direct_debit_format"], pad: 14}
+  - record: {key: tb, model: res.partner.bank, values: {partner_id: "@timber", acc_number: ES7921000813610123456789, allow_out_payment: true}}
+  - record: {key: mb, model: res.partner.bank, values: {partner_id: "@metal", acc_number: ES1720852066623456789011, allow_out_payment: true}}
+  - record: {key: ib, model: res.partner.bank, values: {partner_id: "@installer", acc_number: ES6000491500051234567892, allow_out_payment: true}}
+  - move: {key: v1, partner: timber, type: in_invoice, at: -20, raw: true, lines: [[{en: "Oak boards", hu: "Tölgy deszka", es: "Tablas de roble", ro: "Scânduri de stejar"}, 1, 1240]], values: {ref: TB-0118, partner_bank_id: "@tb", payment_mode_id: "@mode"}, post: true}
+  - move: {key: v2, partner: metal, type: in_invoice, at: -14, raw: true, lines: [[{en: "Table legs", hu: Asztallábak, es: "Patas de mesa", ro: "Picioare de masă"}, 40, 18.5]], values: {ref: ME-2026-77, partner_bank_id: "@mb", payment_mode_id: "@mode"}, post: true}
+  - move: {key: v3, partner: installer, type: in_invoice, at: -9, raw: true, lines: [[{en: Installation, hu: Összeszerelés, es: Montaje, ro: Montaj}, 1, 260]], values: {ref: INST-31, partner_bank_id: "@ib", payment_mode_id: "@mode"}, post: true}
+  - record: {key: po, model: account.payment.order, values: {payment_mode_id: "@mode", payment_type: outbound, journal_id: "@bank"}}
+  - find: {key: ml, model: account.move.line, domain: [[move_id, in, {raw: ["@v1", "@v2", "@v3"]}], [account_type, "=", liability_payable]], all: true}
+  - record: {key: wiz, model: account.payment.line.create, context: {active_model: account.payment.order, active_id: "@po"}, values: {order_id: "@po", move_line_ids: {raw: [[6, 0, "@ml"]]}}, then: [create_payment_lines]}
+  - write: {key: po, values: {}, then: [draft2open]}
+  - shot: {id: accounting-payment-orders-order, record: po, open: account_payment_order.account_payment_order_outbound_action, mark: "button[name=open2generated]"}
+  - write: {key: company, sudo: true, values: {sepa_creditor_identifier: ES11000B12345674}}
+  - shot: {id: accounting-sepa-mandate-sign-wizard, record: private, open: contacts.action_contacts, app: contacts.menu_contacts, do: [{click: "last: .o_cp_action_menus .dropdown-toggle"}, {click: "last: .o-dropdown--menu .o_menu_item:has-text('@name:sign_sepa_mandate.sepa_mandate_sign_wizard_action')"}, {wait: ".modal %scheme"}], mark: ".modal %scheme, .modal %mandate_type, .modal %tfa_method", crop: modal}
+
+  # --- Enable Banking ------------------------------------------------------------------------------
+  - settings: {enablebanking_environment: sandbox, enablebanking_application_id: 00000000-1111-2222-3333-444444444444, enablebanking_private_key: sample}
+  - shot: {id: accounting-bank-sync-enablebanking-settings, open: account.action_account_config, ready: "#enablebanking_application", mark: "%enablebanking_environment, %enablebanking_application_id, %enablebanking_private_key", crop: ["#enablebanking_application"], pad: 24}
+  - record: {key: aspsp, model: account.bank.sync.eb.aspsp, sudo: true, values: {name: Banco de Muestra, country: ES, psu_types: business, max_consent_days: 180}}
+  - record: {key: eb, model: account.bank.sync.connection, sudo: true, values: {consent_responsible_id: "@me_user", name: Banco de Muestra, provider: enablebanking, environment: sandbox, eb_country: ES, eb_aspsp_id: "@aspsp", consent_psu_type: business, state: connected, consent_expires_at: {day: 176, hour: "10:00"}, last_refresh: {day: 0, hour: "6:10"}}}
+  - shot: {id: accounting-bank-sync-enablebanking-connection, record: eb, open: account_bank_sync.action_bank_sync_connection, mark: [".o_statusbar_buttons", "%consent_expires_at"]}
+
+  # --- Intrastat -----------------------------------------------------------------------------------
+  - write: {key: company, sudo: true, values: {intrastat_arrivals: extended, intrastat_dispatches: extended}}
+  - record: {key: at, model: res.partner, values: {name: Wiener Büromöbel GmbH, is_company: true, country_id: "@xml:base.at", city: Wien, zip: "1030", street: Musterstraße 12, vat: ATU12345675}}
+  - record: {key: hs, model: hs.code, sudo: true, values: {local_code: "94033011", description: Wooden office desks}}
+  - write: {key: desk, values: {hs_code_id: "@hs", weight: 42}}
+  - find: {key: intra, model: account.fiscal.position, domain: [[company_id, "=", "@company"], [vat_required, "=", true], [country_group_id, "!=", false]]}
+  - write: {key: intra, values: {intrastat: b2b}}
+  - move: {key: exp, partner: at, at: -20, lines: [[desk, 12]], values: {intrastat_transaction_id: "@xml:intrastat_product.intrastat_transaction_11", intrastat_transport_id: {search: [intrastat.transport_mode, [[code, "=", "3"]]]}}, post: true}
+  - shot: {id: accounting-intrastat-invoice-other-info, record: exp, tab: other_info, mark: "%intrastat_transaction_id, %intrastat_transport_id, %src_dest_country_id"}
+  - record: {key: decl, model: intrastat.product.declaration, sudo: true, values: {company_id: "@company", year: "2026", month: "02", declaration_type: dispatches, reporting_level: extended, action: replace}}
+  - write: {key: decl, sudo: true, values: {}, then: [action_gather]}
+  - shot: {id: accounting-intrastat-declaration, record: decl, open: intrastat_product.intrastat_product_intrastat_product_declaration_action, mark: ".o_statusbar_buttons"}

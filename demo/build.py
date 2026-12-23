@@ -97,6 +97,12 @@ def stay_local():
     socket.getaddrinfo = no_lookup
 
 
+def keep_modules(registry):
+    """Saving a label design upgrades its module, which would reload the program in the middle of the story."""
+    if 'product.label' in registry:
+        registry['ir.module.module'].button_immediate_upgrade = lambda self: None
+
+
 def open_equipment(registry):
     """The equipment form looks for purchases with `analytic_distribution like`, which the search refuses, so a piece of
     equipment with an analytic account does not open. To be removed when the equipment module is corrected."""
@@ -1245,6 +1251,7 @@ class Story:
                 odoo.service.server.load_server_wide_modules()
                 registry = odoo.modules.registry.Registry(self.db)
                 open_equipment(registry)
+                keep_modules(registry)
                 with registry.cursor() as cr:
                     self.env = api.Environment(cr, SUPERUSER_ID, {'lang': self.conf['code'], 'tz': self.conf['tz']})
                     if reuse:

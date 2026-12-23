@@ -1,0 +1,140 @@
+# Inventory: packages, tracking and expiration dates, changing the tracking of a product, quick ways of filling a transfer.
+base: inventory_products
+app: stock.menu_stock_root
+modules: [contacts, sale_management, sale_stock, purchase_stock, mrp, delivery, product_expiry, stock_picking_batch, eyssen_add_item_from_previous_stock,
+          eyssen_product_bulk_add_stock, eyssen_quantity_total_stock, eyssen_stock_catalog, eyssen_barcode_stock, analytic_accounts_on_stock_picking, stock_serial_confirm]
+
+steps:
+  - settings: {group_stock_multi_locations: true, group_stock_tracking_lot: true, group_stock_production_lot: true, group_uom: true, group_analytic_accounting: true}
+  - write: {key: desk_template, values: {is_storable: true}}
+  - write: {key: chair_template, values: {is_storable: true}}
+  - write: {key: shelf_template, values: {is_storable: true}}
+  - write: {key: drawer_template, values: {is_storable: true}}
+  - write: {key: lamp_template, values: {is_storable: true}}
+  - find: {key: wh, model: stock.warehouse, domain: []}
+  - find: {key: main, field: [wh, lot_stock_id]}
+  - find: {key: int, field: [wh, int_type_id]}
+  - find: {key: out, field: [wh, out_type_id]}
+  - record: {key: rack1, model: stock.location, values: {name: {en: "Shelf 1", hu: "1. polc", es: "Estante 1", ro: "Raft 1"}, location_id: "@main", usage: internal}}
+  - record: {key: rack2, model: stock.location, values: {name: {en: "Packing area", hu: Csomagoló, es: "Zona de embalaje", ro: "Zonă de ambalare"}, location_id: "@main", usage: internal}}
+  - stock: {at: -60, name: &open {en: "Opening stock", hu: Nyitókészlet, es: "Existencias iniciales", ro: "Stoc inițial"}, lines: [[desk, 20], [chair, 80], [shelf, 18], [lamp, 40], [drawer, 30]]}
+
+  # --- Packages --------------------------------------------------------------------------------------
+  - shot: {id: inventory-package-enable, open: &config stock.action_stock_config_settings, mark: "#product_packs_tracking > .o_setting_left_pane, #product_packs_tracking > .o_setting_right_pane"}
+  - order: {key: s1, partner: office_customer, at: -1, lines: [[chair, 12]], then: action_confirm}
+  - find: {key: d1, field: [s1, picking_ids]}
+  - shot: {id: inventory-package-detailed-operations-icon, record: d1, open: &out stock.action_picking_tree_outgoing, mark: "%move_ids_without_package button.fa-list"}
+  - write: {key: d1, values: {}, then: [action_put_in_pack]}
+  - shot: {id: inventory-package-destination-package, record: d1, open: *out, do: [{click: "first: %move_ids_without_package button.fa-list"}, {wait: ".modal %move_line_ids tr.o_data_row"}], mark: ".modal td[name=result_package_id], .modal th[data-name=result_package_id]", crop: modal}
+  - order: {key: s2, partner: library, at: -1, lines: [[desk, 2]], then: action_confirm}
+  - order: {key: s3, partner: school, at: -1, lines: [[lamp, 6]], then: action_confirm}
+  - find: {key: d2, field: [s2, picking_ids]}
+  - find: {key: d3, field: [s3, picking_ids]}
+  - record: {key: ba, model: stock.picking.batch, values: {picking_type_id: "@out", picking_ids: ["@d2", "@d3"]}, then: [action_confirm, action_put_in_pack]}
+  - shot: {id: inventory-package-put-in-pack, record: ba, open: stock_picking_batch.stock_picking_batch_action, tab: page_detailed_operations, mark: ["button[name=action_put_in_pack]", "th[data-name=result_package_id], td[name=result_package_id]"], crop: form}
+  - record: {key: pt, model: stock.package.type, values: {name: {en: "Cardboard box", hu: Kartondoboz, es: "Caja de cartón", ro: "Cutie de carton"}, packaging_length: 600, width: 400, height: 400, base_weight: 0.8, max_weight: 25}}
+  - shot: {id: inventory-package-package-type-form, record: pt, open: stock.action_package_type_view, crop: form}
+  - record: {key: pk1, model: stock.quant.package, values: {package_type_id: "@pt"}}
+  - record: {key: pk2, model: stock.quant.package, values: {package_use: reusable}}
+  - record: {key: pk3, model: stock.quant.package, values: {}}
+  - packed: {package: pk1, product: lamp, quantity: 4, location: rack1}
+  - packed: {package: pk2, product: drawer, quantity: 6, location: rack2}
+  - packed: {package: pk3, product: chair, quantity: 5, location: rack1}
+  - shot: {id: inventory-package-form, record: pk3, open: &packs stock.action_package_view, crop: form}
+  - shot: {id: inventory-package-kanban, open: *packs, view: kanban, context: {}, crop: kanban}
+
+  # --- Lots, serial numbers and expiration dates ----------------------------------------------------
+  - shot: {id: inventory-product-tracking-enable, open: *config, mark: "#full_traceability > .o_setting_left_pane, #full_traceability > .o_setting_right_pane"}
+  - record: {key: oil, model: product.template, values: {name: {en: "Furniture oil", hu: Bútorolaj, es: "Aceite para muebles", ro: "Ulei pentru mobilă"}, type: consu, is_storable: true, tracking: lot, use_expiration_date: true, expiration_time: 30, use_time: 10, removal_time: 5, alert_time: 15, list_price: {round: 18}, standard_price: {round: 9}, default_code: OIL-01}}
+  - find: {key: oilv, field: [oil, product_variant_id]}
+  - record: {key: scr, model: product.product, values: {name: {en: "Cordless screwdriver", hu: "Akkus csavarbehajtó", es: "Atornillador inalámbrico", ro: "Șurubelniță cu acumulator"}, type: consu, is_storable: true, tracking: serial, list_price: {round: 95}, standard_price: {round: 60}, default_code: DRV-01}}
+  - record: {key: o1, model: stock.lot, values: {name: "0000001", product_id: "@oilv", expiration_date: "2026-04-20 10:00:00", use_date: "2026-04-10 10:00:00", removal_date: "2026-04-15 10:00:00", alert_date: "2026-04-05 10:00:00"}}
+  - record: {key: o2, model: stock.lot, values: {name: "0000002", product_id: "@oilv", expiration_date: "2026-03-16 10:00:00", use_date: "2026-03-06 10:00:00", removal_date: "2026-03-11 10:00:00", alert_date: "2026-03-01 10:00:00"}}
+  - record: {key: o3, model: stock.lot, values: {name: "0000003", product_id: "@oilv", expiration_date: "2026-02-25 10:00:00", use_date: "2026-02-15 10:00:00", removal_date: "2026-02-20 10:00:00", alert_date: "2026-02-10 10:00:00"}}
+  - record: {key: n1, model: stock.lot, values: {name: SN0001, product_id: "@scr"}}
+  - record: {key: n2, model: stock.lot, values: {name: SN0002, product_id: "@scr"}}
+  - record: {key: n3, model: stock.lot, values: {name: SN0003, product_id: "@scr"}}
+  - record: {key: n4, model: stock.lot, values: {name: SN0004, product_id: "@scr"}}
+  - stock: {at: -14, name: *open, lines: [[oilv, 50, null, o1], [oilv, 12, null, o2], [oilv, 4, null, o3], [scr, 1, null, n1], [scr, 1, null, n2], [scr, 1, null, n3], [scr, 1, null, n4]]}
+  - shot: {id: inventory-product-tracking-lot-example, record: o1, open: &lots stock.action_production_lot_form, mark: ["%name", "%product_qty"], crop: form}
+  - shot: {id: inventory-product-tracking-serial-example, open: *lots, view: list, context: {}, domain: [[product_id, "=", "@scr"]], crop: list}
+  - shot: {id: inventory-product-tracking-group-by, open: *lots, view: list, context: {}, do: [{click: .o_searchview_dropdown_toggler}, {click: ".o_group_by_menu .o_menu_item:has-text('@name:stock.field_stock_lot__name'), .o_group_by_menu .o_menu_item"}], mark: .o_group_by_menu, crop: .o_action_manager}
+  - order: {key: s4, partner: library, at: 0, lines: [[scr, 1]], then: action_confirm}
+  - find: {key: d4, field: [s4, picking_ids]}
+  - shot: {id: inventory-confirm-picked-serials-operations, record: d4, open: *out, mark: "%move_ids_without_package th[data-name*=serial_confirm], %move_ids_without_package td[name*=serial_confirm]"}
+  - shot: {id: inventory-expiration-dates-enable, open: *config, mark: "#expiration_dates_serial_numbers > .o_setting_left_pane, #expiration_dates_serial_numbers > .o_setting_right_pane"}
+  - shot: {id: inventory-expiration-dates-product-form, record: oil, open: &products stock.product_template_action_product, tab: inventory, mark: ["%use_expiration_date", ".o_inner_group:has(%expiration_time)"], crop: form}
+  - purchase: {key: p1, partner: metal, at: 0, lines: [[oilv, 10, 9]], then: button_confirm}
+  - find: {key: r1, field: [p1, picking_ids]}
+  - shot: {id: inventory-expiration-dates-validate-error, record: r1, open: &in stock.action_picking_tree_incoming, do: [{click: "button[name=button_validate]:visible"}, {wait: .modal}], mark: ".modal .modal-body", crop: modal}
+  - find: {key: m1, model: stock.move, domain: [[picking_id, "=", "@r1"]]}
+  - write: {key: m1, values: {move_line_ids: {replace: [{picking_id: "@r1", product_id: "@oilv", lot_name: LOT0001, quantity: 10, expiration_date: "2026-04-09 10:00:00"}]}}}
+  - shot: {id: inventory-expiration-dates-on-receipt, record: r1, open: *in, do: [{click: "first: %move_ids_without_package button.fa-list"}, {wait: ".modal %move_line_ids tr.o_data_row"}], mark: ".modal td[name=expiration_date], .modal th[data-name=expiration_date]", crop: modal}
+  - record: {key: polish, model: product.template, values: {name: {en: "Oak polish", hu: Tölgyfa-ápoló, es: "Cera para roble", ro: "Ceară pentru stejar"}, type: consu, is_storable: true, tracking: lot, use_expiration_date: true, expiration_time: 60, use_time: 20, removal_time: 10, alert_time: 25, list_price: {round: 22}, standard_price: {round: 11}, default_code: POL-01}}
+  - find: {key: polishv, field: [polish, product_variant_id]}
+  - record: {key: beeswax, model: product.product, values: {name: {en: Beeswax, hu: Méhviasz, es: "Cera de abeja", ro: "Ceară de albine"}, type: consu, is_storable: true, standard_price: {round: 5}}}
+  - record: {key: linseed, model: product.product, values: {name: {en: "Linseed oil", hu: Lenolaj, es: "Aceite de linaza", ro: "Ulei de in"}, type: consu, is_storable: true, standard_price: {round: 4}}}
+  - stock: {at: -14, name: *open, lines: [[beeswax, 100], [linseed, 100]]}
+  - record: {key: bom, model: mrp.bom, values: {product_tmpl_id: "@polish", product_qty: 1, bom_line_ids: [{product_id: "@beeswax", product_qty: 1}, {product_id: "@linseed", product_qty: 2}]}}
+  - record: {key: mo, model: mrp.production, values: {product_id: "@polishv", product_qty: 12, bom_id: "@bom"}}
+  - shot: {id: inventory-expiration-dates-manufacturing-order, record: mo, open: &mos mrp.mrp_production_action, app: mrp.menu_mrp_root, mark: "%product_id, %product_qty", crop: form}
+  - record: {key: ml, model: stock.lot, values: {name: "0000101", product_id: "@polishv", expiration_date: "2026-05-09 10:00:00", use_date: "2026-04-19 10:00:00", removal_date: "2026-04-29 10:00:00", alert_date: "2026-04-14 10:00:00"}}
+  - write: {key: mo, values: {}, then: [action_confirm]}
+  - write: {key: mo, values: {lot_producing_id: "@ml"}}
+  - shot: {id: inventory-expiration-dates-mo-lot-details, record: ml, open: *lots, mark: "%expiration_date, %use_date, %removal_date, %alert_date", crop: form}
+  - shot: {id: inventory-expiration-dates-group-by, open: *lots, view: list, context: {group_by: ["expiration_date:month"]}, domain: [[expiration_date, "!=", false]], mark: "tr.o_group_header", crop: list}
+  - shot: {id: inventory-expiration-dates-alert-filter, open: *lots, view: list, context: {search_default_expiration_alerts: 1}, mark: .o_searchview_facet, crop: list}
+
+  # --- From no tracking to lots ----------------------------------------------------------------------
+  - record: {key: glue, model: product.template, values: {name: {en: "Wood glue", hu: Faragasztó, es: "Cola para madera", ro: "Adeziv pentru lemn"}, type: consu, is_storable: true, list_price: {round: 8}, standard_price: {round: 4}, default_code: GLUE-01}}
+  - find: {key: gluev, field: [glue, product_variant_id]}
+  - stock: {at: -14, name: *open, lines: [[gluev, 10]]}
+  - shot:
+      id: inventory-reassign-warning
+      record: glue
+      open: *products
+      do: [{click: "%tracking select, %tracking input"}, {select: ["%tracking select", '"lot"']}, {wait: ".modal, .o_notification"}]
+      mark: ".modal .modal-body, .o_notification"
+  - find: {key: gq, model: stock.quant, domain: [[product_id, "=", "@gluev"], [location_id, "=", "@main"]]}
+  - stock: {at: -1, name: &count {en: "Quantity Updated", hu: "Mennyiség módosítva", es: "Cantidad actualizada", ro: "Cantitate actualizată"}, lines: [[gluev, 0]]}
+  - shot: {id: inventory-reassign-zero-quantity, open: &onhand stock.dashboard_open_quants, view: list, context: {inventory_mode: true}, domain: [[product_id, "=", "@gluev"], [location_id, "=", "@main"]], mark: "td[name=inventory_quantity_auto_apply], td[name=quantity]", crop: list}
+  - write: {key: glue, values: {tracking: lot}}
+  - shot: {id: inventory-reassign-tracking-field, record: glue, open: *products, mark: "%tracking", crop: form}
+  - record: {key: gl, model: stock.lot, values: {name: LOT0001, product_id: "@gluev"}}
+  - stock: {at: 0, name: *count, lines: [[gluev, 10, null, gl]]}
+  - shot: {id: inventory-reassign-restore-quantity, open: *onhand, view: list, context: {inventory_mode: true}, domain: [[product_id, "=", "@gluev"], [lot_id, "=", "@gl"]], mark: ["td[name=lot_id]", "td[name=inventory_quantity_auto_apply], td[name=quantity]"], crop: list}
+  - shot: {id: inventory-reassign-history-button, open: *onhand, view: list, context: {inventory_mode: true}, domain: [[product_id, "=", "@gluev"]], mark: "tr.o_data_row:nth-child(1) button:has(.fa-history)", crop: list}
+  - shot: {id: inventory-reassign-history-entry, open: stock.stock_move_line_action, view: list, context: {}, domain: [[product_id, "=", "@gluev"], [lot_id, "=", false]], mark: "tr.o_data_row:nth-child(1) td[name=quantity]", crop: list}
+
+  # --- Quick ways of filling a transfer -------------------------------------------------------------
+  - record: {key: t1, model: stock.picking, values: {picking_type_id: "@int", location_id: "@main", location_dest_id: "@rack1"}}
+  - record: {key: t0, model: stock.picking, values: {picking_type_id: "@int", location_id: "@main", location_dest_id: "@rack1", move_ids: [&mv {name: "x", product_id: "@desk", product_uom_qty: 3, location_id: "@main", location_dest_id: "@rack1"}, {<<: *mv, product_id: "@lamp", product_uom_qty: 12}, {<<: *mv, product_id: "@chair", product_uom_qty: 8}]}, then: [action_confirm]}
+  - shot: {id: inventory-stock-helpers-previous-items-button, record: t1, open: &intern stock.stock_picking_action_picking_type, mark: "button[name=action_add_previous_item]"}
+  - shot: {id: inventory-stock-helpers-previous-items-wizard, record: t1, open: *intern, do: [{click: "button[name=action_add_previous_item]"}, {click: ".modal %previous_picking_id input"}, {click: ".o-autocomplete--dropdown-item:has-text('@t0.name')"}, {select: [".modal %duplication select", '"increase"']}], mark: ".modal %previous_picking_id, .modal %duplication", crop: modal}
+  - shot: {id: inventory-stock-helpers-bulk-add-button, record: t1, open: *intern, mark: "button[name=action_add_bulk_product]", crop: form}
+  # The internal references are only there for this one picture.
+  - write: {key: desk, values: {default_code: DESK-01}}
+  - write: {key: chair, values: {default_code: CHAIR-01}}
+  - write: {key: lamp, values: {default_code: LAMP-01}}
+  - shot: {id: inventory-stock-helpers-bulk-add-paste, record: t1, open: *intern, do: [{click: "button[name=action_add_bulk_product]"}, {wait: ".modal %data textarea"}, {click: ".modal %with_qty input"}, {fill: [".modal %data textarea", "DESK-01;4\nCHAIR-01;16\nLAMP-01;10"]}, {key: Tab}], mark: ".modal %format, .modal %based_on, .modal %with_qty", crop: modal}
+  - write: {key: desk, values: {default_code: false}}
+  - write: {key: chair, values: {default_code: false}}
+  - write: {key: lamp, values: {default_code: false}}
+  - shot: {id: inventory-stock-helpers-bulk-add-csv, record: t1, open: *intern, do: [{click: "button[name=action_add_bulk_product]"}, {select: [".modal %format select", '"csv"']}, {wait: ".modal %file"}, {click: ".modal %header input"}], mark: ".modal %header, .modal %file", crop: modal}
+  - find: {key: kg, model: uom.uom, domain: [[id, "=", "@xml:uom.product_uom_kgm"]]}
+  - record: {key: wax, model: product.product, values: {name: {en: "Upholstery foam", hu: Kárpitszivacs, es: "Espuma para tapicería", ro: "Burete pentru tapițerie"}, type: consu, is_storable: true, uom_id: "@kg", uom_po_id: "@kg", standard_price: {round: 6}}}
+  - stock: {at: -2, name: *open, lines: [[wax, 40]]}
+  - record: {key: t2, model: stock.picking, values: {picking_type_id: "@int", location_id: "@main", location_dest_id: "@rack2", move_ids: [{<<: *mv, product_id: "@desk", product_uom_qty: 4, location_dest_id: "@rack2"}, {<<: *mv, product_id: "@chair", product_uom_qty: 8, location_dest_id: "@rack2"}, {<<: *mv, product_id: "@wax", product_uom: "@kg", product_uom_qty: 3, location_dest_id: "@rack2"}]}, then: [action_confirm]}
+  - shot: {id: inventory-stock-helpers-sum-qty-detailed, record: t2, open: *intern, mark: "%amount_quantities", crop: form}
+  - shot: {id: inventory-stock-helpers-sum-qty-column, open: *intern, view: list, context: {}, mark: "th[data-name=amount_quantities_compact], td[name=amount_quantities_compact]", crop: list}
+  - record: {key: t3, model: stock.picking, values: {picking_type_id: "@int", location_id: "@main", location_dest_id: "@rack2", move_ids: [{<<: *mv, product_id: "@shelf", product_uom_qty: 2, location_dest_id: "@rack2"}, {<<: *mv, product_id: "@lamp", product_uom_qty: 5, location_dest_id: "@rack2"}]}}
+  - shot: {id: inventory-stock-helpers-catalog-button, record: t3, open: *intern, mark: "button[name=action_add_from_catalog_picking]", crop: form}
+  - shot: {id: inventory-stock-helpers-catalog-kanban, record: t3, open: *intern, do: [{click: "button[name=action_add_from_catalog_picking]"}, {wait: article.o_kanban_record}], mark: [".o_control_panel_main_buttons button", ".o_product_added"], crop: .o_action_manager}
+  - shot: {id: inventory-stock-helpers-barcode-scanner, record: t3, open: *intern, mark: ".o_widget_barcode_scanner", crop: form}
+  - record: {key: plan, model: account.analytic.plan, sudo: true, values: {name: {en: Departments, hu: Részlegek, es: Departamentos, ro: Departamente}}}
+  - record: {key: an1, model: account.analytic.account, sudo: true, values: {name: {en: Showroom, hu: Bemutatóterem, es: "Sala de exposición", ro: Showroom}, plan_id: "@plan"}}
+  - purchase: {key: p2, partner: timber, at: -1, lines: [[desk, 3, 250], [shelf, 4, 140]]}
+  - analytic: {order: p2, account: an1}
+  - write: {key: p2, values: {}, then: [button_confirm]}
+  - find: {key: r2, field: [p2, picking_ids]}
+  - shot: {id: inventory-stock-helpers-analytic-distribution, record: r2, open: *in, mark: "th[data-name=analytic], td[name=analytic]", crop: form}

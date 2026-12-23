@@ -367,6 +367,11 @@ class Story:
                              'tel:+1 (650) 555-0111': 'tel:' + conf['phone'], '+1 (650) 555-0111': conf['phone']}.items():
                 env.cr.execute("UPDATE ir_ui_view SET arch_db = replace(arch_db::text, %s, %s)::jsonb WHERE arch_db::text LIKE %s",
                                (old, new, f'%{old}%'))
+        # Reports that are database views count from the clock of the database server, not from the day of the story.
+        env.cr.execute(r"SELECT viewname, definition FROM pg_views WHERE schemaname = 'public' AND definition ~ '(now\(\)|CURRENT_DATE)'")
+        for name, definition in env.cr.fetchall():
+            definition = definition.replace('now()', f"'{self.today}+00'::timestamptz").replace('CURRENT_DATE', f"'{self.today.date()}'::date")
+            env.cr.execute(SQL('CREATE OR REPLACE VIEW %s AS %s', SQL.identifier(name), SQL(definition.replace('%', '%%'))))
         # The settings page does not open with a module that leaves the technical name of its section out.
         env.cr.execute("UPDATE ir_ui_view SET arch_db = replace(arch_db::text, %s, %s)::jsonb WHERE model = 'res.config.settings'",
                        ('<app data-string=\\"Sign\\"', '<app name=\\"sign\\" data-string=\\"Sign\\"'))

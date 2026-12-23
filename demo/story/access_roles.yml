@@ -1,0 +1,86 @@
+# Access roles: the module access_management.
+base: access_roles
+app: base.menu_administration
+modules: [contacts, sale_management, sale_margin, sale_stock, stock, project, access_management, access_management_stock]
+
+steps:
+  - find: {key: so_model, model: ir.model, domain: [[model, "=", sale.order]]}
+  - find: {key: sales, model: res.groups, domain: [[id, "=", "@xml:sales_team.group_sale_salesman"]]}
+  - write: {key: company, values: {}}
+  - record: {key: employee, model: access.role, values: {name: &employee {en: Employee, hu: Munkatárs, es: Empleado, ro: Angajat}, is_default: true, group_ids: ["@xml:base.group_user"]}}
+  - record: {key: seller, model: access.role, values: {name: {en: Salesperson, hu: Értékesítő, es: Comercial, ro: "Agent de vânzări"}, parent_id: "@employee", group_ids: ["@xml:sales_team.group_sale_salesman", "@xml:base.group_partner_manager"]}}
+  - record: {key: assistant, model: access.role, values: {name: {en: "Sales Assistant", hu: "Értékesítési asszisztens", es: "Asistente de ventas", ro: "Asistent vânzări"}, parent_id: "@seller", excluded_group_ids: ["@xml:base.group_partner_manager"], description: {en: "Prepares quotations, does not create contacts.", hu: "Árajánlatokat készít, partnert nem vesz fel.", es: "Prepara presupuestos, no crea contactos.", ro: "Pregătește oferte, nu creează contacte."}}}
+  - record: {key: manager, model: access.role, values: {name: {en: "Sales Manager", hu: "Értékesítési vezető", es: "Responsable de ventas", ro: "Manager de vânzări"}, parent_id: "@seller", group_ids: ["@xml:sales_team.group_sale_manager"]}}
+  - record: {key: keeper, model: access.role, values: {name: {en: "Storekeeper North", hu: "Északi raktáros", es: "Almacenero norte", ro: "Gestionar depozit nord"}, parent_id: "@employee", group_ids: ["@xml:stock.group_stock_user"]}}
+  - record: {key: shop, model: access.role, values: {name: {en: "Shop staff", hu: "Bolti munkatárs", es: "Personal de tienda", ro: "Personal magazin"}, parent_id: "@employee"}}
+  - record: {key: temp, model: access.role, values: {name: {en: "Temporary staff", hu: "Ideiglenes munkatárs", es: "Personal temporal", ro: "Personal temporar"}, parent_id: "@employee"}}
+  - record: {key: u1, model: res.users, values: {name: {en: "Laura Bennett", hu: "Szabó Eszter", es: "Marta Serrano Gil", ro: "Ioana Stan"}, login: laura, email: laura@eyssen.example, access_role_ids: ["@seller"]}}
+  - record: {key: u2, model: res.users, values: {name: {en: "Michael Torres", hu: "Kiss Péter", es: "Diego Molina Vega", ro: "Radu Marin"}, login: michael, email: michael@eyssen.example, access_role_ids: ["@keeper"]}}
+  - record: {key: u3, model: res.users, values: {name: {en: "Grace Miller", hu: "Varga Júlia", es: "Elena Castro León", ro: "Elena Munteanu"}, login: grace, email: grace@eyssen.example, access_role_ids: ["@assistant"]}}
+  - record: {key: u4, model: res.users, values: {name: {en: "Kevin Brooks", hu: "Balogh Tamás", es: "Pablo Ortega Sanz", ro: "Vlad Georgescu"}, login: kevin, email: kevin@eyssen.example, access_role_ids: ["@shop", "@temp"]}}
+
+  # --- What the roles restrict -------------------------------------------------------------------------
+  - record: {key: f1, model: access.role.field, values: {role_id: "@seller", model_id: {search: [ir.model, [[model, "=", product.product]]]}, field_id: {search: [ir.model.fields, [[model, "=", product.product], [name, "=", standard_price]]]}, mode: hidden}}
+  - record: {key: f2, model: access.role.field, values: {role_id: "@seller", model_id: {search: [ir.model, [[model, "=", product.template]]]}, field_id: {search: [ir.model.fields, [[model, "=", product.template], [name, "=", standard_price]]]}, mode: hidden}}
+  - record: {key: f3, model: access.role.field, values: {role_id: "@seller", model_id: {search: [ir.model, [[model, "=", sale.order.line]]]}, field_id: {search: [ir.model.fields, [[model, "=", sale.order.line], [name, "=", purchase_price]]]}, mode: hidden}}
+  - record: {key: f4, model: access.role.field, values: {role_id: "@seller", model_id: {search: [ir.model, [[model, "=", sale.order.line]]]}, field_id: {search: [ir.model.fields, [[model, "=", sale.order.line], [name, "=", margin]]]}, mode: hidden}}
+  - record: {key: f5, model: access.role.field, values: {role_id: "@seller", model_id: {search: [ir.model, [[model, "=", account.move]]]}, field_id: {search: [ir.model.fields, [[model, "=", account.move], [name, "=", partner_id]]]}, mode: readonly, condition: "[('state', '=', 'posted')]"}}
+  - record: {key: f6, model: access.role.field, values: {role_id: "@seller", model_id: {search: [ir.model, [[model, "=", sale.order]]]}, field_id: {search: [ir.model.fields, [[model, "=", sale.order], [name, "=", payment_term_id]]]}, mode: none, choice_domain: "[('sequence', '<', 20)]"}}
+  - record: {key: m1, model: access.role.model, values: {role_id: "@seller", model_id: {search: [ir.model, [[model, "=", project.task]]]}, domain: "[('user_ids', 'in', [2])]", domain_read: false, domain_write: true, domain_create: false, domain_unlink: true}}
+  - record: {key: l1, model: access.role.login, values: {role_id: "@shop", rule_type: network, mode: allowed, network: 203.0.113.0/24, name: {en: Shop, hu: Bolt, es: Tienda, ro: Magazin}}}
+  - record: {key: l2, model: access.role.login, values: {role_id: "@shop", rule_type: period, mode: allowed, dayofweek: "0", hour_from: 8, hour_to: 18}}
+  - record: {key: l3, model: access.role.login, values: {role_id: "@shop", rule_type: period, mode: allowed, dayofweek: "1", hour_from: 8, hour_to: 18}}
+  - record: {key: l4, model: access.role.login, values: {role_id: "@shop", rule_type: period, mode: allowed, dayofweek: "2", hour_from: 8, hour_to: 18}}
+  - record: {key: a1, model: access.role.audit, values: {role_id: "@temp", model_id: {search: [ir.model, [[model, "=", res.partner]]]}, log_create: true, log_write: true, log_unlink: true, store_values: true, snapshot_on_unlink: true, retention_days: 730}}
+  - record: {key: a2, model: access.role.audit, values: {role_id: "@temp", model_id: {search: [ir.model, [[model, "=", product.template]]]}, log_create: false, log_write: false, log_unlink: true, store_values: false, snapshot_on_unlink: true, retention_days: 365}}
+
+  - shot: {id: general-access-roles-role-list, open: &roles access_management.access_role_action, view: list, mark: "th[data-name=parent_id], td[name=parent_id]"}
+  - shot: {id: general-access-roles-role-form-groups, record: assistant, open: *roles, tab: groups, mark: "%group_ids, %excluded_group_ids", crop: form}
+  - shot: {id: general-access-roles-field-lines, record: seller, open: *roles, tab: fields, mark: "%field_line_ids th[data-name=mode], %field_line_ids td[name=mode]", crop: tab}
+  - shot: {id: general-access-roles-model-line, record: seller, open: *roles, tab: models, do: [{click: "%model_line_ids tr.o_data_row td[name=model_id]"}, {wait: ".modal %domain"}], mark: ".modal %domain", crop: modal}
+  - shot:
+      id: general-access-roles-find-buttons
+      record: seller
+      open: *roles
+      tab: buttons
+      do:
+        - {click: ".tab-pane.active button[name='@xml:access_management.access_role_button_discover_action'], .tab-pane.active button.btn-secondary"}
+        - {wait: ".modal %model_id"}
+        - {fill: [".modal %model_id input", "@so_model.name"]}
+        - {click: "first: .o-autocomplete--dropdown-item"}
+        - {click: ".modal button[name=action_discover]"}
+        - {wait: ".modal tr.o_data_row"}
+        - {click: ".modal tr.o_data_row:has(td[data-tooltip=action_cancel]) td[name=selected]"}
+      mark: [".modal td[name=selected], .modal th[data-name=selected]", ".modal button[name=action_apply]"]
+      crop: modal
+  - shot: {id: general-access-roles-login-tab, record: shop, open: *roles, tab: login, mark: "%access_seen_address", crop: tab}
+  - shot: {id: general-access-roles-audit-tab, record: temp, open: *roles, tab: audit, mark: "first: .tab-pane.active .text-muted", crop: tab}
+
+  # --- The audit log: a contact is changed on the screen ------------------------------------------------
+  - write: {key: office_customer, values: {function: false}}
+  - write: {key: private, values: {function: {en: Buyer, hu: Beszerző, es: Comprador, ro: Achizitor}, user_id: "@xml:base.user_admin"}}
+  - record: {key: rule, model: access.audit.rule, values: {model_id: {search: [ir.model, [[model, "=", res.partner]]]}, log_create: true, log_write: true, log_unlink: true, store_values: true, retention_days: 365}}
+  - ui:
+      record: private
+      open: contacts.action_contacts
+      do: [{fill: ["%function input", {en: "Head of Purchasing", hu: "Beszerzési vezető", es: "Jefe de compras", ro: "Șef achiziții"}]}, {fill: ["%phone input", {en: "+1 512-555-0143", hu: "+36 20 555 0143", es: "+34 600 000 143", ro: "+40 740 000 143"}]}, {click: .o_form_button_save}, {wait: ".o_form_status_indicator_buttons.invisible, .o_form_saved"}]
+  - find: {key: log, model: access.audit.log, domain: [[model, "=", res.partner], [operation, "=", write], [origin, "=", ui]], order: id desc}
+  - shot: {id: general-access-roles-audit-log-line, record: log, open: access_management.access_audit_log_action, tab: changes, mark: "%changes_html", crop: form}
+
+  # --- A warehouse only one role may use ----------------------------------------------------------------
+  - record: {key: north, model: stock.warehouse, values: {name: {en: North, hu: Észak, es: Norte, ro: Nord}, code: {en: NORTH, hu: ESZAK, es: NORTE, ro: NORD}, access_role_ids: ["@keeper"]}}
+  - order: {key: so, partner: restaurant, lines: [[chair, 8]], values: {warehouse_id: "@north", user_id: "@u1"}, then: action_confirm}
+  - shot: {id: general-access-roles-warehouse-allowed-roles, record: north, open: stock.action_warehouse_form, app: stock.menu_stock_root, mark: "%access_role_ids, %access_resource_user_summary"}
+  - shot:
+      id: general-access-roles-why-cant-they-see-it
+      open: access_management.access_role_explain_action
+      do:
+        - {fill: [".modal %user_id input", {field: [u1, name]}]}
+        - {click: "first: .o-autocomplete--dropdown-item"}
+        - {fill: [".modal %model_id input", "@so_model.name"]}
+        - {click: "first: .o-autocomplete--dropdown-item"}
+        - {fill: [".modal %res_id input", {field: [so, id]}]}
+        - {click: ".modal button[name=action_check]"}
+        - {wait: ".modal tr.o_data_row"}
+      mark: [".modal %summary", "first: .modal tr.o_data_row"]
+      crop: modal

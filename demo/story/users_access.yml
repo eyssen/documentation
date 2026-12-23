@@ -1,0 +1,25 @@
+# Signing in with a second factor, portal access and the password mail.
+base: users_access
+app: base.menu_administration
+modules: [contacts, auth_totp, auth_totp_mail_enforce, auth_signup, auth_password_policy, portal]
+
+steps:
+  - record: {key: mail_domain, model: mail.alias.domain, values: {name: eyssen.example, company_ids: ["@xml:base.main_company"]}}
+  - record: {key: seller, model: res.users, values: {name: {en: "Laura Bennett", hu: "Molnár Gergő", es: "Lucía Navarro", ro: "Andrei Dumitru"}, login: seller@eyssen.example, email: seller@eyssen.example, password: demo-demo, lang: {en: en_US, hu: hu_HU, es: es_ES, ro: ro_RO}, groups_id: ["@xml:base.group_user"]}}
+  - letter: {id: general-users-password-reset-email, template: auth_signup.reset_password_email, record: seller, mark: "a[href*='/web/reset_password'], a[href*='/web/login']"}
+  # The password is asked for once; after that the window opens at once.
+  - ui: {path: /odoo/action-base.action_res_users_my/2, ready: .modal %name, tab: page_account_security, do: [{click: ".modal button[name=action_totp_enable_wizard]"}, {fill: ["last: .modal %password input", demo-demo]}, {click: "last: .modal button[name=run_check]"}, {wait: "%qrcode img"}]}
+  - shot:
+      id: general-2fa-activation-qr
+      path: /odoo/action-base.action_res_users_my/2
+      ready: .modal %name
+      tab: page_account_security
+      do: &enable [{click: ".modal button[name=action_totp_enable_wizard]"}, {wait: "%qrcode img"}, {pause: 500}]
+      mark: "%qrcode"
+      crop: "last: .modal-content"
+  - shot: {id: general-2fa-secret-visible, path: /odoo/action-base.action_res_users_my/2, ready: .modal %name, tab: page_account_security, do: [{click: ".modal button[name=action_totp_enable_wizard]"}, {wait: "%qrcode img"}, {click: "a[href='#collapseTotpSecret']"}, {pause: 700}], mark: "#collapseTotpSecret", crop: "last: .modal-content"}
+  - write: {key: seller, sudo: true, values: {totp_secret: JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP}}
+  - shot: {id: general-2fa-enabled, record: seller, open: base.action_res_users, tab: account_security, mark: "button[name=action_totp_disable]", crop: form}
+  - shot: {id: general-2fa-login, path: /web/login, guest: true, ready: "input[name=login]", do: [{fill: ["input[name=login]", seller@eyssen.example]}, {fill: ["input[name=password]", demo-demo]}, {click: ".oe_login_buttons button[type=submit]"}, {wait: "input[name=totp_token]"}], mark: "input[name=totp_token]"}
+  - shot: {id: general-portal-grant-dialog, record: school, open: contacts.action_contacts, app: contacts.menu_contacts, do: [{click: "last: .o_cp_action_menus .dropdown-toggle"}, {click: ".o-dropdown--menu .o_menu_item:has-text('@name:portal.partner_wizard_action_create_and_open')"}, {wait: ".modal %user_ids"}], mark: ".modal %user_ids", crop: modal}
+  - shot: {id: general-2fa-enforce-setting, open: base_setup.action_general_configuration, do: [{click: "#auth_totp_policy %auth_totp_enforce input"}, {wait: "%auth_totp_policy"}], mark: "#auth_totp_policy", crop: ["#auth_totp_policy"], pad: 40}

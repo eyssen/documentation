@@ -54,6 +54,7 @@ async function act(step) {
     else if (verb === "inside") await page.frameLocator(arg[0]).locator(arg[1]).first().click(); // a page in a page
     else if (verb === "go") await page.goto(conf.url + arg);
     else if (verb === "key") await page.keyboard.press(arg);
+    else if (verb === "pause") await page.waitForTimeout(arg); // for drawings on a canvas, nothing else tells when they are done
     else if (verb === "wait") await first(arg).waitFor();
     else throw new Error("unknown action " + verb);
     await settle(page);

@@ -1,0 +1,151 @@
+# Project, Field Service and Timesheets.
+base: services
+app: project.menu_main_pm
+modules: [contacts, sale_management, sale_timesheet, purchase, hr_timesheet, project_gantt, eyssen_project_category, eyssen_project_fsm,
+          eyssen_project_worksheet, eyssen_project_product, eyssen_project_sla, eyssen_project_task_priority,
+          eyssen_project_template, eyssen_invoice_from_timesheet, timesheet_view_calendar, project_timesheet_holidays]
+
+steps:
+  - settings: {use_invoice_terms: false, group_project_recurring_tasks: true, group_project_task_dependencies: true, group_project_milestone: true, group_project_stages: false}
+  - record: {key: mail_domain, model: mail.alias.domain, values: {name: eyssen.example, company_ids: ["@xml:base.main_company"]}}
+  - record:
+      key: tech
+      model: res.users
+      values: {name: {en: Michael Torres, hu: Kiss Péter, es: Diego Molina Vega, ro: Radu Marin}, login: tech, email: tech@eyssen.example, groups_id: ["@xml:base.group_user", "@xml:project.group_project_user", "@xml:hr_timesheet.group_hr_timesheet_user"]}
+  - find: {key: me, model: hr.employee, domain: [[user_id, "=", "@xml:base.user_admin"]]}
+  - record: {key: fitter, model: hr.employee, values: {name: {en: Michael Torres, hu: Kiss Péter, es: Diego Molina Vega, ro: Radu Marin}, user_id: "@tech", hourly_cost: {amount: {USD: 32, HUF: 6500, EUR: 21, RON: 75}}}}
+  - write: {key: me, values: {hourly_cost: {amount: {USD: 40, HUF: 8500, EUR: 27, RON: 95}}}}
+
+  # --- Timesheet services ----------------------------------------------------------------------------
+  - record: {key: work, model: product.product, values: {name: {en: Furniture assembly, hu: Bútorszerelés, es: Montaje de muebles, ro: Montaj mobilier}, type: service, list_price: {amount: {USD: 85, HUF: 16000, EUR: 55, RON: 210}}, standard_price: {amount: {USD: 32, HUF: 6500, EUR: 21, RON: 75}}, uom_id: "@xml:uom.product_uom_hour", uom_po_id: "@xml:uom.product_uom_hour", service_policy: delivered_timesheet, invoice_policy: delivery}}
+  - record: {key: s2, model: account.analytic.line.service, values: {name: {en: Assembly, hu: Szerelés, es: Montaje, ro: Montaj}, product_id: "@work", billing_rate: 100}}
+  - record: {key: s3, model: account.analytic.line.service, values: {name: {en: Senior assembly, hu: Vezető szerelő, es: Montaje sénior, ro: Montaj senior}, product_id: "@work", billing_rate: 150}}
+  - record: {key: s1, model: account.analytic.line.service, values: {name: {en: Assistance, hu: Segédmunka, es: Asistencia, ro: Asistență}, product_id: "@work", billing_rate: 70}}
+  - shot: {id: services-timesheets-services-list, open: eyssen_invoice_from_timesheet.account_analytic_line_service_action, do: [{click: "first: td[name=billing_rate]"}], mark: "th[data-name=billing_rate], td[name=billing_rate]"}
+
+  # --- Categories and SLA ----------------------------------------------------------------------------
+  - record: {key: fsm, model: project.category, values: {name: {en: Field Service, hu: Helyszíni szolgáltatás, es: Servicio externo, ro: Service pe teren}, color: 4, sequence: 1, type_fsm: true, type_worksheet: true, type_product: true}}
+  - record: {key: support, model: project.category, values: {name: {en: Support, hu: Támogatás, es: Soporte, ro: Suport}, color: 2, sequence: 2, type_sla: true}}
+  - record: {key: internal, model: project.category, values: {name: {en: Internal, hu: Belső, es: Interno, ro: Intern}, color: 7, sequence: 3}}
+  - shot: {id: services-project-category-list, open: &cats eyssen_project_category.action_project_category, do: [{click: "first: td[name=name]"}], mark: "th[data-name=type_fsm], th[data-name=type_worksheet], th[data-name=type_product], th[data-name=type_sla], td[name=type_fsm], td[name=type_worksheet], td[name=type_product], td[name=type_sla]"}
+  - shot: {id: services-field-service-category-options, open: *cats, do: [{click: "first: td[name=name]"}], mark: "tr.o_selected_row td[name=type_fsm], tr.o_selected_row td[name=type_worksheet], tr.o_selected_row td[name=type_product]"}
+
+  - record: {key: st_new, model: project.task.type, values: {name: &new {en: New, hu: Új, es: Nuevo, ro: Nou}, sequence: 1, user_id: false}}
+  - record: {key: st_plan, model: project.task.type, values: {name: {en: Planned, hu: Tervezett, es: Planificado, ro: Planificat}, sequence: 2, user_id: false}}
+  - record: {key: st_work, model: project.task.type, values: {name: {en: In Progress, hu: Folyamatban, es: En curso, ro: În lucru}, sequence: 3, user_id: false}}
+  - record: {key: st_wait, model: project.task.type, values: {name: {en: Waiting for Customer, hu: Vevőre vár, es: Esperando al cliente, ro: Așteaptă clientul}, sequence: 4, user_id: false}}
+  - record: {key: st_done, model: project.task.type, values: {name: {en: Done, hu: Kész, es: Hecho, ro: Finalizat}, sequence: 5, fold: true, user_id: false}}
+  - find: {key: week, model: resource.calendar, domain: []}
+  - write: {key: week, values: {tz: {en: America/Chicago, hu: Europe/Budapest, es: Europe/Madrid, ro: Europe/Bucharest}}}
+  - record:
+      key: sla1
+      model: project.sla
+      values:
+        name: {en: First response - 4 h, hu: Első válasz - 4 óra, es: Primera respuesta - 4 h, ro: Primul răspuns - 4 h}
+        sla_type: activity
+        time: 4
+        time_unit: hours
+        time_urgent: 2
+        warning_hours: 1
+        calendar_id: "@week"
+        exclude_stage_ids: ["@st_wait"]
+        escalation_ids: [{name: {en: Notify the manager, hu: Vezető értesítése, es: Avisar al responsable, ro: Notificarea managerului}, trigger: urgent, action_type: notify, notify_user_ids: ["@xml:base.user_admin"]}, {name: {en: Raise the priority, hu: Prioritás emelése, es: Subir la prioridad, ro: Creșterea priorității}, trigger: breach, action_type: priority, new_priority: "2"}]
+  - record: {key: sla2, model: project.sla, values: {name: {en: Repair - 3 days, hu: Javítás - 3 nap, es: Reparación - 3 días, ro: Reparație - 3 zile}, sla_type: stage, time: 24, time_unit: hours, time_urgent: 6, warning_hours: 4, calendar_id: "@week", done_stage_ids: ["@st_done"], exclude_stage_ids: ["@st_wait"]}}
+  - shot: {id: services-project-sla-form, record: sla2, open: eyssen_project_sla.action_project_sla, mark: ["%sla_type", "%time, %time_unit", "%exclude_stage_ids"]}
+
+  # --- The project: fitting out a library ------------------------------------------------------------
+  - record:
+      key: lib
+      model: project.project
+      at: -40
+      values: {name: {en: Library fit-out 2026, hu: Könyvtár berendezése 2026, es: Equipamiento de biblioteca 2026, ro: Amenajare bibliotecă 2026}, partner_id: "@library", user_id: "@xml:base.user_admin", date_start: {day: -28}, date: {day: 60}, allow_billable: true, allow_billable_ftss: true, allow_timesheets: true, is_favorite: true, allow_milestones: true, allow_task_dependencies: true, allocated_hours: 120, type_ids: ["@st_new", "@st_plan", "@st_work", "@st_done"], tag_ids: [], alias_name: {en: library, hu: konyvtar, es: biblioteca, ro: biblioteca}, alias_contact: everyone, contains_services_ids: [{service_id: "@s2", qty: 100, date_start: "2026-01-01", date_end: "2026-12-31"}, {service_id: "@s3", qty: 20, date_start: "2026-01-01", date_end: "2026-12-31"}]}
+  - record: {key: tag_school, model: project.tags, values: {name: {en: School, hu: Iskola, es: Colegio, ro: Școală}, color: 3}}
+  - record: {key: ms, model: project.milestone, values: {name: {en: Reading room handed over, hu: Olvasóterem átadása, es: Entrega de la sala de lectura, ro: Predarea sălii de lectură}, project_id: "@lib", deadline: {day: 20}}}
+  - record: &task {key: t1, model: project.task, at: -30, values: {name: {en: Measure the rooms, hu: Helyiségek felmérése, es: Medir las salas, ro: Măsurarea sălilor}, project_id: "@lib", partner_id: "@library", stage_id: "@st_done", state: 1_done, user_ids: ["@xml:base.user_admin"], priority: "1", allocated_hours: 8, planned_date_begin: {day: -8}, planned_date_end: {day: -6}, date_deadline: {day: -6}}}
+  - record: {<<: *task, key: t2, at: -29, values: {name: {en: Draw the floor plan, hu: Alaprajz elkészítése, es: Dibujar el plano, ro: Întocmirea planului}, project_id: "@lib", partner_id: "@library", stage_id: "@st_work", user_ids: ["@xml:base.user_admin"], priority: "2", allocated_hours: 16, planned_date_begin: {day: -5}, planned_date_end: {day: 0}, date_deadline: {day: 1}, depend_on_ids: ["@t1"]}}
+  - record: {<<: *task, key: t3, at: -28, values: {name: {en: Order the shelves, hu: Polcok megrendelése, es: Pedir las estanterías, ro: Comandarea rafturilor}, project_id: "@lib", partner_id: "@library", stage_id: "@st_plan", user_ids: ["@xml:base.user_admin"], priority: "3", allocated_hours: 4, planned_date_begin: {day: 1}, planned_date_end: {day: 3}, date_deadline: {day: 3}, depend_on_ids: ["@t2"]}}
+  - record: {<<: *task, key: t4, at: -27, values: {name: {en: Clear the reading room, hu: Olvasóterem kiürítése, es: Vaciar la sala de lectura, ro: Eliberarea sălii de lectură}, project_id: "@lib", partner_id: "@library", stage_id: "@st_work", user_ids: ["@tech"], priority: "0", allocated_hours: 12, planned_date_begin: {day: -1}, planned_date_end: {day: 2}, date_deadline: {day: 3}}}
+  - record: {<<: *task, key: t5, at: -26, values: {name: {en: Install the shelves, hu: Polcok felszerelése, es: Instalar las estanterías, ro: Montarea rafturilor}, project_id: "@lib", partner_id: "@library", stage_id: "@st_new", user_ids: ["@tech"], priority: "2", allocated_hours: 32, planned_date_begin: {day: 6}, planned_date_end: {day: 10}, date_deadline: {day: 13}, depend_on_ids: ["@t3", "@t4"], milestone_id: "@ms"}}
+  - record: {<<: *task, key: t6, at: -25, values: {name: {en: Assemble the desks, hu: Íróasztalok összeszerelése, es: Montar los escritorios, ro: Asamblarea birourilor}, project_id: "@lib", partner_id: "@library", stage_id: "@st_new", user_ids: ["@tech"], priority: "1", allocated_hours: 24, planned_date_begin: {day: 9}, planned_date_end: {day: 14}, date_deadline: {day: 15}, depend_on_ids: ["@t3"]}}
+  - record: {<<: *task, key: t7, at: -24, values: {name: {en: Connect the desk lamps, hu: Asztali lámpák bekötése, es: Conectar las lámparas, ro: Conectarea lămpilor}, project_id: "@lib", partner_id: "@library", stage_id: "@st_new", user_ids: ["@tech"], priority: "0", allocated_hours: 6, planned_date_begin: {day: 15}, planned_date_end: {day: 16}, date_deadline: {day: 17}, depend_on_ids: ["@t6"]}}
+  - record: {<<: *task, key: t8, at: -23, values: {name: {en: Hand over to the customer, hu: Átadás az ügyfélnek, es: Entrega al cliente, ro: Predarea către client}, project_id: "@lib", partner_id: "@library", stage_id: "@st_new", user_ids: ["@xml:base.user_admin"], priority: "3", allocated_hours: 4, gantt_kind: milestone, planned_date_begin: {day: 20}, planned_date_end: {day: 20}, date_deadline: {day: 20}, depend_on_ids: ["@t5", "@t7"]}}
+  - hours: {task: t1, values: {service_id: "@s2"}, lines: [[-8, 4, &m1 {en: Ground floor, hu: Földszint, es: Planta baja, ro: Parter}, me], [-7, 3.5, {en: Upper floor, hu: Emelet, es: Planta alta, ro: Etaj}, me], [-6, 2, {en: Checking the measurements, hu: Méretek ellenőrzése, es: Comprobación de medidas, ro: Verificarea măsurătorilor}, me]]}
+  - hours: {task: t2, values: {service_id: "@s2"}, lines: [[-5, 3, &d1 {en: First draft, hu: Első vázlat, es: Primer borrador, ro: Prima schiță}, me], [-4, 5, {en: Shelf layout, hu: Polcok elrendezése, es: Distribución de estanterías, ro: Dispunerea rafturilor}, me], [-1, 2.5, {en: Changes after the meeting, hu: Módosítások az egyeztetés után, es: Cambios tras la reunión, ro: Modificări după întâlnire}, me]]}
+  - hours: {task: t4, values: {service_id: "@s2"}, lines: [[-5, 2, {en: Packing the books, hu: Könyvek csomagolása, es: Embalar los libros, ro: Împachetarea cărților}, fitter], [-1, 7, {en: Moving the old shelves, hu: Régi polcok elszállítása, es: Retirar las estanterías viejas, ro: Mutarea rafturilor vechi}, fitter], [0, 1, {en: Moving the old shelves, hu: Régi polcok elszállítása, es: Retirar las estanterías viejas, ro: Mutarea rafturilor vechi}, fitter]]}
+
+  # --- Field service: repairs at the customer --------------------------------------------------------
+  - record: {key: field, model: project.project, at: -39, values: {name: {en: Furniture service 2026, hu: Bútorszerviz 2026, es: Servicio de muebles 2026, ro: Service mobilier 2026}, user_id: "@xml:base.user_admin", partner_id: "@office_customer", date_start: "2026-01-01", date: "2026-12-31", allow_billable: true, allow_timesheets: true, category_ids: ["@fsm"], type_ids: ["@st_new", "@st_plan", "@st_work", "@st_done"], alias_name: {en: service, hu: szerviz, es: servicio, ro: service}}}
+  - record: {key: f1, model: project.task, at: -9, values: {name: {en: Annual desk service, hu: Éves asztalkarbantartás, es: Revisión anual de escritorios, ro: Revizie anuală a birourilor}, project_id: "@field", partner_id: "@office_customer", partner_location_id: "@office_delivery", stage_id: "@st_work", user_ids: ["@tech"], allocated_hours: 5, date_deadline: {day: 2}, description: {en: "<p>Tighten every joint and replace the worn drawer slides.</p>", hu: "<p>Az összes kötés meghúzása és a kopott fióksínek cseréje.</p>", es: "<p>Apretar todas las uniones y cambiar las guías de cajón gastadas.</p>", ro: "<p>Strângerea tuturor îmbinărilor și înlocuirea glisierelor uzate.</p>"}, product_ids: [{product_id: "@drawer", product_uom_qty: 1}, {product_id: "@lamp", product_uom_qty: 4}, {product_id: "@cablebox", product_uom_qty: 2}]}}
+  - record: {key: f2, model: project.task, at: -6, values: {name: {en: Repair of a bookshelf, hu: Könyvespolc javítása, es: Reparación de una estantería, ro: Repararea unei biblioteci}, project_id: "@field", partner_id: "@school", stage_id: "@st_plan", user_ids: ["@tech"], allocated_hours: 2, date_deadline: {day: 4}}}
+  - record: {key: f3, model: project.task, at: -3, values: {name: {en: Replace the lamps, hu: Lámpák cseréje, es: Cambio de lámparas, ro: Înlocuirea lămpilor}, project_id: "@field", partner_id: "@restaurant", stage_id: "@st_new", user_ids: ["@tech"], allocated_hours: 1, date_deadline: {day: 7}}}
+  - hours: {task: f1, values: {service_id: "@s2"}, lines: [[-2, 2.5, {en: Joints tightened on 12 desks, hu: 12 asztal kötéseinek meghúzása, es: Uniones apretadas en 12 escritorios, ro: Îmbinări strânse la 12 birouri}, fitter], [-1, 1.5, {en: Drawer slides replaced, hu: Fióksínek cseréje, es: Guías de cajón cambiadas, ro: Glisiere înlocuite}, fitter]]}
+  - shot: {id: services-field-service-project-categories, record: field, open: &edit project.open_view_project_all_config, mark: "%category_ids"}
+  - shot: {id: services-field-service-task-location, record: f1, open: &tasks project.action_view_all_task, mark: "%partner_location_id"}
+  - shot: {id: services-field-service-products-tab, record: f1, open: *tasks, tab: product, mark: ["a.nav-link[name=product]", "%product_ids"]}
+  - shot: {id: services-field-service-worksheet-buttons, record: f1, open: *tasks, mark: "button[name=action_preview_worksheet], button[name='@xml:eyssen_project_worksheet.action_report_project_task_worksheet']"}
+  - paper: {id: services-field-service-worksheet-pdf, report: eyssen_project_worksheet.action_report_project_task_worksheet, record: f1, pages: [1]}
+
+  # --- Project pages ---------------------------------------------------------------------------------
+  - shot: {id: services-project-gantt-view, open: project.action_view_all_task, view: gantt, context: {search_default_project_id: "@lib", group_by: [user_ids]}, domain: [[project_id, "=", "@lib"]], mark: "first: .o_gantt_scale_selector, .o_view_scale_selector, .o_web_gantt_scales"}
+  - shot: {id: services-project-card-menu, open: &projects project.open_view_project_all, do: [{hover: "first: .o_kanban_record:not(.o_kanban_ghost)"}, {click: "first: .o_kanban_record .o_dropdown_kanban button"}], mark: ".o-dropdown--menu"}
+  - shot: {id: services-project-settings-form, record: lib, open: *edit, tab: settings, mark: ["%user_id", "%date_start, %date", "%allocated_hours"]}
+  - shot: {id: services-project-task-email-alias, record: lib, open: *edit, tab: settings, mark: "[name=alias_def]", crop: form}
+  - shot: {id: services-timesheets-contains-services, record: lib, open: *edit, tab: contains_services, mark: "%contains_services_ids", crop: form}
+  - shot: {id: services-project-top-bar, path: "/odoo/project/@lib/tasks", do: [{click: ".o_control_panel button:has(.fa-sliders)"}], mark: ".o-dropdown--menu, .o_control_panel_navigation .o_embedded_actions, .o_embedded_actions"}
+  - shot: {id: services-project-settings-page, open: project.project_config_settings_action, mark: ".o_setting_box:has(%group_project_recurring_tasks), .o_setting_box:has(%group_project_task_dependencies), .o_setting_box:has(%group_project_stages), .o_setting_box:has(%group_project_milestone)"}
+  - shot: {id: services-project-profitability-report, path: "/odoo/project/@lib/project-dashboard", mark: ".o_rightpanel_section[name=profitability]"}
+  - shot:
+      id: services-project-task-shortcuts
+      path: "/odoo/project/@lib/tasks"
+      do: [{click: .o-kanban-button-new}, {fill: [".o_kanban_quick_create %display_name input, .o_kanban_quick_create %name input", {en: "Prepare the workshop 5h #School @Michael !", hu: "Műhely előkészítése 5h #Iskola @Kiss !", es: "Preparar el taller 5h #Colegio @Diego !", ro: "Pregătirea atelierului 5h #Școală @Radu !"}]}]
+      mark: ".o_kanban_quick_create %display_name, .o_kanban_quick_create %name"
+      crop: .o_action_manager
+      pad: 0
+  - shot: {id: services-project-task-dependency, record: t3, open: *tasks, tab: task_dependencies, mark: ["%depend_on_ids", "button[name=action_dependent_tasks]"]}
+  - shot: {id: services-project-task-priority, open: *tasks, view: list, domain: [[project_id, "=", "@lib"]], do: [{click: .o_searchview_dropdown_toggler}], mark: ["th[data-name=priority], td[name=priority]", ".o_filter_menu .o_menu_item:nth-last-child(-n+4)"]}
+
+  # Templates
+  - record:
+      key: tpl
+      model: project.template
+      values: {name: {en: Furniture installation, hu: Bútorszerelés, es: Instalación de muebles, ro: Montaj mobilier}, stage_ids: ["@st_new", "@st_plan"], stages: {en: "On site, Invoiced|", hu: "Helyszínen, Számlázva|", es: "En las instalaciones, Facturado|", ro: "La client, Facturat|"}, allow_timesheets: true, allow_billable: true, tag_ids: ["@tag_school"], category_ids: ["@fsm"], tasks: {en: "Site survey\nInstallation\nHandover", hu: "Helyszíni felmérés\nTelepítés\nÁtadás", es: "Visita previa\nInstalación\nEntrega", ro: "Vizită la fața locului\nMontaj\nPredare"}}
+  - shot: {id: services-project-template-form, record: tpl, open: eyssen_project_template.action_project_template, mark: ["%stages", "%tasks"]}
+  - shot:
+      id: services-project-template-selection
+      open: *projects
+      do: [{click: .o-kanban-button-new}, {fill: [".modal %name input, .modal %name textarea", {en: Classroom furniture 2026, hu: Tantermi bútorok 2026, es: Muebles de aula 2026, ro: Mobilier pentru clase 2026}]}, {click: ".modal %template_id input"}, {click: "first: .o-autocomplete--dropdown-item"}]
+      mark: ".modal %template_id"
+      crop: modal
+
+  # --- SLA on tasks ----------------------------------------------------------------------------------
+  - record: {key: desk_help, model: project.project, at: -38, values: {name: {en: Customer support, hu: Ügyféltámogatás, es: Atención al cliente, ro: Asistență clienți}, user_id: "@xml:base.user_admin", allow_timesheets: true, category_ids: ["@support"], sla_ids: ["@sla1", "@sla2"], type_ids: ["@st_new", "@st_work", "@st_wait", "@st_done"]}}
+  - record: &case {key: c1, model: project.task, at: -30, values: {name: {en: Drawer does not close, hu: Nem csukódik a fiók, es: El cajón no cierra, ro: Sertarul nu se închide}, project_id: "@desk_help", partner_id: "@school", stage_id: "@st_new"}}
+  - record: {<<: *case, key: c2, at: -26, values: {name: {en: Missing screws, hu: Hiányzó csavarok, es: Faltan tornillos, ro: Lipsesc șuruburi}, project_id: "@desk_help", partner_id: "@private", stage_id: "@st_new"}}
+  - record: {<<: *case, key: c3, at: -20, values: {name: {en: Scratched desk top, hu: Karcos asztallap, es: Tablero rayado, ro: Blat zgâriat}, project_id: "@desk_help", partner_id: "@library", stage_id: "@st_new"}}
+  - record: {<<: *case, key: c4, at: -15, values: {name: {en: Lamp flickers, hu: Vibrál a lámpa, es: La lámpara parpadea, ro: Lampa pâlpâie}, project_id: "@desk_help", partner_id: "@restaurant", stage_id: "@st_new"}}
+  - record: {<<: *case, key: c5, at: -12, values: {name: {en: Shelf is not level, hu: Ferde a polc, es: La estantería está torcida, ro: Raftul nu este drept}, project_id: "@desk_help", partner_id: "@library", stage_id: "@st_new"}}
+  - write: {key: c1, at: -30, values: {stage_id: "@st_done"}}
+  - write: {key: c2, at: -20, values: {stage_id: "@st_done"}}
+  - write: {key: c3, at: -20, values: {stage_id: "@st_work"}}
+  - write: {key: c3, at: -19, values: {stage_id: "@st_done"}}
+  - write: {key: c4, at: -15, values: {stage_id: "@st_done"}}
+  - write: {key: c5, at: -9, values: {stage_id: "@st_done"}}
+  - record: {<<: *case, key: c6, at: -1, values: {name: {en: Desk leg is loose, hu: Mozog az asztal lába, es: La pata del escritorio está suelta, ro: Piciorul biroului este slăbit}, project_id: "@desk_help", partner_id: "@office_customer", stage_id: "@st_new"}}
+  - find: {key: status1, model: project.task.sla.status, domain: [[task_id, "=", "@c6"], [sla_id, "=", "@sla1"]]}
+  - write: {key: status1, sudo: true, values: {state: urgent}}
+  - shot: {id: services-project-sla-task-tab, record: c6, open: *tasks, tab: sla, mark: "th[data-name=state], td[name=state]"}
+  - shot: {id: services-project-sla-analysis, open: eyssen_project_sla.action_project_sla_report, view: pivot, context: {pivot_row_groupby: [sla_id], pivot_column_groupby: [state]}}
+
+  # --- Timesheets ------------------------------------------------------------------------------------
+  - shot: {id: services-timesheets-settings, open: hr_timesheet.hr_timesheet_config_settings_action, app: &time hr_timesheet.timesheet_menu_root, mark: "#time_unit_timesheets_setting"}
+  - shot: {id: services-timesheets-calendar-view, open: hr_timesheet.timesheet_action_all, app: *time, view: calendar, mark: [".o_cp_switch_buttons", ".o_view_scale_selector, .scale_button_selection"]}
+  - shot: {id: services-timesheets-time-off-setting, open: hr_timesheet.hr_timesheet_config_settings_action, app: *time, mark: ".o_setting_box:has(%module_project_timesheet_holidays), .o_setting_box:has(%internal_project_id)"}
+  - find: {key: paid, model: hr.leave.type, domain: [[id, "=", "@xml:hr_holidays.holiday_status_cl"]]}
+  - write: {key: paid, values: {company_id: "@company"}}
+  - shot: {id: services-timesheets-time-off-type, record: paid, open: hr_holidays.open_view_holiday_status, app: hr_holidays.menu_hr_holidays_root, debug: true, mark: "%timesheet_project_id, %timesheet_task_id", crop: form}
+  - record: {key: days, model: hr.leave.allocation, values: {name: {en: Paid time off 2026, hu: Éves szabadság 2026, es: Vacaciones 2026, ro: Concediu 2026}, holiday_status_id: "@paid", employee_id: "@me", number_of_days: 20, date_from: "2026-01-01", date_to: "2026-12-31"}, then: [action_approve]}
+  - record: {key: holiday, model: hr.leave, values: {employee_id: "@me", holiday_status_id: "@paid", request_date_from: {day: 6}, request_date_to: {day: 8}, name: &trip {en: Family trip, hu: Családi utazás, es: Viaje familiar, ro: Călătorie cu familia}}}
+  - write: {key: holiday, values: {}, then: [action_validate]}
+  - shot: {id: services-timesheets-time-off-request, record: holiday, open: hr_holidays.hr_leave_action_my, app: hr_holidays.menu_hr_holidays_root, crop: form}
+  - shot: {id: services-timesheets-time-off-generated, open: &mine hr_timesheet.act_hr_timesheet_line, app: *time, view: calendar, mark: "last: .fc-daygrid-day:has(.o_event)"}
+  - shot: {id: services-timesheets-time-off-cell-detail, open: *mine, app: *time, view: calendar, do: [{click: "last: .o_event"}], mark: .o_cw_popover, crop: .o_action_manager}

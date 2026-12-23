@@ -172,6 +172,7 @@ class Story:
         self.conf = self.world['langs'][lang]
         self.db = f'docdemo_{name}_{lang}'
         self.today = datetime.datetime.fromisoformat(self.world['story_date']).replace(hour=self.conf['hour'])
+        self.today += datetime.timedelta(hours=self.story.get('later', 0))  # the pictures are taken at 10 in the morning, or later
         self.ids, self.models, self.result = {}, {}, {}
         self.first = first_pictures()
 

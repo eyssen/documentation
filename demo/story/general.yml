@@ -174,3 +174,30 @@ steps:
 
   # --- Two-factor sign-in --------------------------------------------------------------------------
   - shot: {id: general-2fa-by-mail-module, open: base.open_module_tree, app: base.menu_management, context: {}, domain: [[name, "=", auth_totp_mail_enforce]], mark: "first: .o_kanban_record", crop: .o_action_manager}
+  - call: {model: ir.config_parameter, method: set_param, args: [google_gmail_client_secret, example]}
+  - call: {model: ir.config_parameter, method: set_param, args: [microsoft_outlook_client_secret, example]}
+  - record: {key: gml, model: ir.mail_server, values: {name: Gmail, sequence: 6, smtp_host: smtp.gmail.com, smtp_port: 587, smtp_encryption: starttls, smtp_authentication: gmail, smtp_user: notifications@eyssen.example, from_filter: notifications@eyssen.example}}
+  - write: {key: gml, sudo: true, values: {google_gmail_refresh_token: example-token}}
+  - shot: {id: general-email-google-token-valid, record: gml, open: *servers, mark: "first: .o_form_sheet .badge", crop: form}
+  - record: {key: otl, model: ir.mail_server, values: {name: Outlook, sequence: 7, smtp_host: smtp.office365.com, smtp_port: 587, smtp_encryption: starttls, smtp_authentication: outlook, smtp_user: notifications@eyssen.example, from_filter: notifications@eyssen.example}}
+  - write: {key: otl, sudo: true, values: {microsoft_outlook_refresh_token: example-token}}
+  - shot: {id: general-email-azure-token-valid, record: otl, open: *servers, mark: "first: .o_form_sheet .badge", crop: form}
+  - shot: {id: general-email-google-forbidden, path: "/google_gmail/confirm?state=x", ready: h1, crop: body, full: false}
+
+  # --- Letters of the mail server --------------------------------------------------------------------
+  - letter:
+      id: general-email-azure-from-name
+      head: &mail
+        - [from, {en: From, hu: Feladó, es: De, ro: De la}, {join: [{field: ["@xml:base.user_admin", name]}, " <notifications@eyssen.example>"]}]
+        - [to, {en: To, hu: Címzett, es: Para, ro: Către}, "@private.email"]
+        - [subject, {en: Subject, hu: Tárgy, es: Asunto, ro: Subiect}, {en: "Your appointment on Friday", hu: "A pénteki időpontja", es: "Su cita del viernes", ro: "Programarea dvs. de vineri"}]
+      text: {en: "<p>Hello,</p><p>We expect you on Friday at 10 a.m. in our showroom.</p>", hu: "<p>Jó napot kívánok!</p><p>Pénteken 10 órakor várjuk a bemutatótermünkben.</p>", es: "<p>Hola:</p><p>Le esperamos el viernes a las 10 en nuestra sala de exposición.</p>", ro: "<p>Bună ziua,</p><p>Vă așteptăm vineri la ora 10 în showroomul nostru.</p>"}
+      mark: .from
+  - letter:
+      id: general-email-inbound-catchall-bounce
+      template: mail.mail_bounce_catchall
+      values: {message: {raw: {email_from: customer@example.com, to: catchall@eyssen.example, body: {en: "Do you have the desk in white as well?", hu: "Fehérben is kapható az íróasztal?", es: "¿Tienen el escritorio también en blanco?", ro: "Aveți biroul și în alb?"}}}}
+  - letter:
+      id: general-email-inbound-loop-bounce
+      template: mail.message_notification_limit_email
+      values: {email: sales@eyssen.example}

@@ -255,3 +255,17 @@ steps:
   - shot: {id: essentials-iap-view-services, setting: iap_credits_setting, mark: "#iap_credits_setting button"}
   - shot: {id: essentials-shortcuts-overlay, open: sale.action_quotations_with_onboarding, app: *sale, view: list, do: [{hold: Control}, {wait: .o_web_hotkey_overlay}, {pause: 500}], mark: "first: .o_control_panel .o_web_hotkey_overlay"}
   - shot: {id: essentials-shortcuts-command-palette, open: sale.action_quotations_with_onboarding, app: *sale, do: [{key: Meta+k}, {wait: .o_command_palette}, {type: [".o_command_palette_search input", {en: /quot, hu: /ajánl, es: /presup, ro: /ofert}]}], mark: "first: .o_command_palette .o_command.focused, .o_command_palette .focused", crop: modal}
+  - shot: {id: essentials-iap-sms-icon, record: private, open: *contacts, app: *people, do: [{hover: "%mobile"}], mark: "%mobile .o_field_phone_sms", crop: ["%phone", "%mobile"], pad: 20}
+  - shot:
+      <<: *loaded
+      id: essentials-import-relation-fields
+      do:
+        - *sheet
+        - pause: 800
+        - click: "last: .o_import_debug_options label"
+        - pause: 1500
+        - click: "last: .o_import_data_content .o_select_menu_toggler"
+        - type: [".o_select_menu_sticky, .o_select_menu_menu input", {label: [res.partner, industry_id]}]
+        - pause: 500
+      mark: .o_select_menu_menu
+      crop: .o_import_action

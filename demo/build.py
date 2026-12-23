@@ -416,6 +416,47 @@ class Story:
         self.env['utanvetellenor.api']._log_to_partner(partner, self.env.company, 200, {
             'raw': {'result': {'good': 1, 'bad': 4, 'reputation': -0.6}}, 'blocked': True, 'reason': 'reputation'})
 
+    def step_layers(self, s):
+        """Date the valuation layers of transfers and counts like their moves; the others get the day of `at`."""
+        self.env.flush_all()
+        self.env.cr.execute("""UPDATE stock_valuation_layer l SET create_date = m.date FROM stock_move m
+                               WHERE m.id = l.stock_move_id AND l.stock_landed_cost_id IS NULL""" if s.get('landed') else
+                            """UPDATE stock_valuation_layer l SET create_date = m.date FROM stock_move m WHERE m.id = l.stock_move_id""")
+        self.env.cr.execute('UPDATE stock_valuation_layer SET create_date = %s WHERE create_date > %s',
+                            (self.at(s.get('at')), self.today + datetime.timedelta(days=1)))
+        self.env.invalidate_all()
+
+    def step_snapshot(self, s):
+        """The value of the stock at the end of a day, saved for comparing."""
+        moment = self.at(s['at']).replace(hour=23, minute=59, second=59)
+        self.env['stock.valuation.at.date.wizard'].with_user(self.user).create({'date': moment}).action_save_snapshot()
+        self.keep(s['key'], self.env['stock.valuation.snapshot'].search([], order='id desc', limit=1))
+
+    def step_negative(self, s):
+        """A valuation entry that takes the worth of a product below zero, as wrong corrections do."""
+        self.at(s['at'])
+        value = self.value(s['value'])
+        self.env['stock.valuation.layer'].create({
+            'product_id': self.ids[s['product']], 'quantity': s['quantity'], 'value': value, 'unit_cost': value / s['quantity'],
+            'company_id': self.env.company.id})
+
+    def step_lots(self, s):
+        """A receipt of a product valued by lots: [lot, quantity, price as a round sum], one purchase for each price."""
+        for lot, quantity, price in s['lots']:
+            self.step_purchase({'key': f'{lot}_po', 'partner': s['partner'], 'at': s['at'] - 1, 'lines': [[s['product'], quantity, price]], 'then': 'button_confirm'})
+            self.at(s['at'])
+            picking = self.env['purchase.order'].browse(self.ids[f'{lot}_po']).picking_ids
+            picking.move_ids.move_line_ids.unlink()
+            picking.move_ids.move_line_ids = [Command.create({
+                'product_id': self.ids[s['product']], 'lot_id': self.ids[lot], 'quantity': quantity, 'picking_id': picking.id})]
+            picking.move_ids.picked = True
+            picking.with_context(skip_backorder=True).button_validate()
+
+    def step_counted(self, s):
+        """A counted quantity that is not applied yet: {quant, quantity}."""
+        quant = self.env['stock.quant'].with_user(self.user).with_context(inventory_mode=True).browse(self.ids[s['quant']])
+        quant.inventory_quantity = s['quantity']
+
     def step_language(self, s):
         """A second language, for the program and the website: {en: es_ES, hu: en_US, ...}."""
         code = self.value(s)

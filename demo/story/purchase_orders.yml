@@ -1,0 +1,211 @@
+# Purchase: requests for quotation, vendor prices, agreements, alternatives, bills, reordering, reports.
+base: purchase
+app: purchase.menu_purchase_root
+modules: [contacts, purchase_requisition, purchase_stock, sale_management, sale_stock, purchase_blanket_order, eyssen_accountant]
+
+steps:
+  - settings: {module_purchase_requisition: true, group_purchase_alternatives: true, use_invoice_terms: false}
+  - sequence: {code: purchase.order, next: 10}
+  - write: {key: desk_template, values: {is_storable: true, purchase_method: receive}}
+  - write: {key: chair_template, values: {is_storable: true, purchase_method: receive}}
+  - write: {key: shelf_template, values: {is_storable: true, purchase_method: receive}}
+  - write: {key: drawer_template, values: {is_storable: true, purchase_method: receive}}
+  - write: {key: lamp_template, values: {is_storable: true, purchase_method: purchase}}
+
+  # --- Vendor prices -------------------------------------------------------------------------------
+  - record: {key: si1, model: product.supplierinfo, values: {partner_id: "@timber", product_tmpl_id: "@desk_template", min_qty: 1, price: {round: 252}, delay: 7}}
+  - record: {key: si2, model: product.supplierinfo, values: {partner_id: "@timber", product_tmpl_id: "@desk_template", min_qty: 10, price: {round: 240}, delay: 10}}
+  - record: {key: si3, model: product.supplierinfo, values: {partner_id: "@timber", product_tmpl_id: "@shelf_template", min_qty: 5, price: {round: 144}, delay: 7}}
+  - record: {key: si4, model: product.supplierinfo, values: {partner_id: "@metal", product_tmpl_id: "@drawer_template", min_qty: 1, price: {round: 120}, delay: 5}}
+  - record: {key: si5, model: product.supplierinfo, values: {partner_id: "@metal", product_tmpl_id: "@chair_template", min_qty: 10, price: {round: 69}, delay: 5}}
+  - shot: {id: purchase-pricelist-product-form, record: desk_template, open: &products purchase.product_normal_action_puchased, tab: purchase, mark: "%seller_ids tr.o_data_row"}
+  - shot:
+      id: purchase-pricelist-export
+      open: &prices product.product_supplierinfo_type_action
+      do: &pick [{click: "tr.o_data_row:nth-child(1) .o_list_record_selector input"}, {click: "tr.o_data_row:nth-child(2) .o_list_record_selector input"}, {click: "tr.o_data_row:nth-child(3) .o_list_record_selector input"}, {click: ".o_cp_action_menus .dropdown-toggle"}]
+      mark: "first: .o-dropdown--menu .o_menu_item"
+      crop: [.o_control_panel, .o_list_table, .o-dropdown--menu]
+      pad: 0
+  - shot:
+      id: purchase-pricelist-export-data
+      open: *prices
+      do: [{click: "tr.o_data_row:nth-child(1) .o_list_record_selector input"}, {click: "tr.o_data_row:nth-child(2) .o_list_record_selector input"}, {click: ".o_cp_action_menus .dropdown-toggle"}, {click: "first: .o-dropdown--menu .o_menu_item"}, {wait: ".modal .o_right_field_panel .o_fields_list li, .modal .o_right_field_panel li"}]
+      mark: ".modal .o_right_field_panel"
+      crop: modal
+  - record: {key: si6, model: product.supplierinfo, values: {partner_id: "@timber", product_tmpl_id: "@shelf_template", min_qty: 5, price: {round: 139}, delay: 7}}
+  - shot: {id: purchase-pricelist-duplicate-values, open: *prices, mark: "tr.o_data_row:nth-child(n+3):nth-child(-n+4)", crop: list}
+  - shot:
+      id: purchase-pricelist-supplier-example
+      open: *prices
+      do: [{click: ".o_cp_action_menus .fa-cog"}, {click: "first: .o-dropdown--menu .o_import_menu, .o-dropdown--menu .o-dropdown-item"}, {upload: ["input[type=file]", {xlsx: [[{label: [product.supplierinfo, partner_id]}, {label: [product.supplierinfo, product_tmpl_id]}, {label: [product.supplierinfo, min_qty]}, {label: [product.supplierinfo, price]}, {label: [product.supplierinfo, delay]}], [{field: [timber, name]}, {field: [desk_template, name]}, 1, {round: 252}, 7], [{field: [metal, name]}, {field: [drawer_template, name]}, 1, {round: 120}, 5]]}]}, {wait: ".o_import_data_content table"}]
+      mark: ".o_control_panel .o_file_input_trigger button, .o_control_panel .o_file_input button"
+      crop: [.o_control_panel, .o_import_action]
+      pad: 0
+
+  # --- Requests for quotation ----------------------------------------------------------------------
+  - find: {key: buy, model: stock.route, domain: [[rule_ids.action, "=", buy]]}
+  - write: {key: chair_template, values: {route_ids: ["@buy"]}}
+  - shot: {id: purchase-rfq-product-purchase-config, record: chair_template, open: *products, tab: inventory, mark: ["%purchase_ok, label[for^=purchase_ok]", "%route_ids"]}
+  - purchase: {key: h1, partner: timber, at: -74, lines: [[desk, 12, 252], [shelf, 10, 144]], then: button_confirm, receive: -66}
+  - purchase: {key: h2, partner: metal, at: -70, lines: [[drawer, 12, 120], [chair, 30, 69]], then: button_confirm, receive: -68}
+  - purchase: {key: h3, partner: timber, at: -38, lines: [[desk, 8, 252], [shelf, 14, 144]], then: button_confirm, receive: -29}
+  - purchase: {key: h4, partner: metal, at: -33, lines: [[drawer, 6, 122], [chair, 24, 69]], then: button_confirm, receive: -31}
+  - purchase: {key: h5, partner: timber, at: -9, lines: [[desk, 14, 240], [shelf, 9, 144]], then: button_confirm, receive: -1}
+  - purchase: {key: h6, partner: installer, at: -30, lines: [[lamp, 20, 24]], then: button_confirm, receive: -29}
+  - purchase: {key: r1, partner: metal, at: -6, lines: [[chair, 40, 69]], values: {date_order: {day: -2}}}
+  - purchase: {key: r2, partner: timber, at: -1, lines: [[shelf, 12, 144]], values: {date_order: {day: 3}}}
+  - write: {key: r2, values: {state: sent}}
+  - shot: {id: purchase-rfq-dashboard, open: &rfqs purchase.purchase_rfq, mark: ".o_purchase_dashboard table, .o_purchase_dashboard"}
+
+  # --- Bills ---------------------------------------------------------------------------------------
+  - shot: {id: purchase-control-bills-selected-policy, open: &config purchase.action_purchase_configuration, mark: "#quantities_billed_vendor > .o_setting_right_pane, #quantities_billed_vendor > .o_setting_left_pane"}
+  - shot: {id: purchase-manage-configuration-settings, open: *config, mark: "#quantities_billed_vendor > .o_setting_right_pane, #quantities_billed_vendor > .o_setting_left_pane"}
+  - purchase: {key: p1, partner: metal, at: -2, lines: [[chair, 20, 69]], then: button_confirm}
+  - shot: &nobill
+      id: purchase-control-bills-error-popup
+      record: p1
+      do: [{click: "first: button[name=action_create_invoice]"}, {wait: ".modal .modal-body"}]
+      mark: ".modal .modal-body"
+      crop: modal
+  - shot: {<<: *nobill, id: purchase-manage-user-error-popup}
+  - shot: {id: purchase-control-bills-billing-status, record: h5, tab: purchase_delivery_invoice, mark: "%invoice_status", crop: tab}
+  - shot: {id: purchase-manage-product-form-control-policy, record: chair_template, open: *products, tab: purchase, mark: "%purchase_method", crop: tab}
+  - purchase: {key: p2, partner: installer, at: -3, lines: [[lamp, 30, 24]], then: button_confirm}
+  - write: {key: p2, values: {}, then: [action_create_invoice]}
+  - find: {key: bill, field: [p2, invoice_ids]}
+  - write: {key: bill, values: {invoice_date: {day: 0}}}
+  - shot: {id: purchase-manage-draft-vendor-bill, record: bill, open: &bills account.action_move_in_invoice_type, mark: ["%invoice_date", "first: button[name=action_post]"], crop: form}
+  - shot:
+      id: purchase-manage-auto-complete
+      open: *bills
+      app: account.menu_finance
+      do: [{click: .o_list_button_add}, {click: "%purchase_vendor_bill_id input"}, {wait: ".o-autocomplete--dropdown-menu"}]
+      mark: ["%purchase_vendor_bill_id", ".o-autocomplete--dropdown-menu"]
+      crop: form
+  - move: {key: b1, type: in_invoice, partner: timber, at: -20, lines: [[desk, 8, 252]], values: {ref: PT-2026-101}, post: true}
+  - move: {key: b2, type: in_invoice, partner: timber, at: -12, lines: [[shelf, 14, 144]], values: {ref: PT-2026-118}, post: true}
+  - move: {key: b3, type: in_invoice, partner: metal, at: -9, lines: [[drawer, 6, 122]], values: {ref: "2026/0341"}, post: true}
+  - shot:
+      id: purchase-manage-batch-billing
+      open: *bills
+      app: account.menu_finance
+      domain: [[partner_id, "=", "@timber"], [move_type, "=", in_invoice]]
+      do: [{click: "thead .o_list_record_selector input"}, {click: "button[name=action_register_payment], button[name=action_force_register_payment]"}, {wait: ".modal button[name=action_create_payments]"}]
+      mark: ".modal %group_payment"
+      crop: modal
+
+  # --- Agreements ----------------------------------------------------------------------------------
+  - shot: &agree {id: purchase-blanket-orders-enabled-setting, open: *config, mark: "#manage_purchase_agreements > .o_setting_left_pane, #manage_purchase_agreements > .o_setting_right_pane"}
+  - shot: {<<: *agree, id: purchase-calls-for-tenders-enabled-setting}
+  - shot: {<<: *agree, id: purchase-purchase-templates-agreements-setting}
+  - record:
+      key: bo
+      model: purchase.requisition
+      values: {vendor_id: "@timber", requisition_type: blanket_order, date_start: {day: 0}, date_end: {day: 296}, reference: {en: Year 2026, hu: 2026. év, es: Año 2026, ro: Anul 2026}, line_ids: [{product_id: "@desk", product_qty: 100, price_unit: {round: 232}}, {product_id: "@shelf", product_qty: 80, price_unit: {round: 135}}]}
+  - shot: {id: purchase-blanket-orders-new-agreement, record: bo, open: &agreements purchase_requisition.action_purchase_requisition, mark: "%requisition_type", crop: form}
+  - write: {key: bo, values: {}, then: [action_confirm]}
+  - shot:
+      id: purchase-blanket-orders-new-quotation
+      record: bo
+      open: *agreements
+      do: [{click: "button[name='@xml:purchase_requisition.action_purchase_requisition_to_so']"}, {wait: "%order_line tr.o_data_row"}]
+      mark: "%order_line"
+      crop: form
+  - purchase: {key: bop, partner: timber, at: -1, lines: [], values: {requisition_id: "@bo"}}
+  - record: {key: bopl1, model: purchase.order.line, values: {order_id: "@bop", product_id: "@desk", product_qty: 10, price_unit: {round: 232}}}
+  - record: {key: bopl2, model: purchase.order.line, values: {order_id: "@bop", product_id: "@shelf", product_qty: 8, price_unit: {round: 135}}}
+  - write: {key: bop, values: {}, then: [button_confirm]}
+  - shot: &smart {id: purchase-blanket-orders-rfq-smart-button, record: bo, open: *agreements, mark: "button[name='@xml:purchase_requisition.action_purchase_requisition_list']", crop: form}
+  - shot: {id: purchase-blanket-orders-product-form, record: desk_template, open: *products, tab: purchase, do: [{click: "%seller_ids .o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=purchase_requisition_id])"}, {key: Escape}], mark: "%seller_ids th[data-name=purchase_requisition_id], %seller_ids td[name=purchase_requisition_id]", crop: tab}
+  - record:
+      key: pt
+      model: purchase.requisition
+      values: {vendor_id: "@metal", requisition_type: purchase_template, reference: {en: Monthly order, hu: Havi rendelés, es: Pedido mensual, ro: Comandă lunară}, line_ids: [{product_id: "@chair", product_qty: 20, price_unit: {round: 69}}, {product_id: "@drawer", product_qty: 10, price_unit: {round: 120}}]}
+      then: [action_confirm]
+  - purchase: {key: ptp, partner: metal, at: -1, lines: [[chair, 20, 69], [drawer, 10, 120]], values: {requisition_id: "@pt"}, then: button_confirm}
+  - shot: {<<: *smart, id: purchase-purchase-templates-rfq-smart-button, record: pt}
+  - record:
+      key: oca
+      model: purchase.blanket.order
+      values: {partner_id: "@timber", validity_date: {day: 296}, date_start: {day: 0}, line_ids: [{product_id: "@desk", product_uom: "@xml:uom.product_uom_unit", original_uom_qty: 60, price_unit: {round: 236}}, {product_id: "@shelf", product_uom: "@xml:uom.product_uom_unit", original_uom_qty: 40, price_unit: {round: 138}}]}
+      then: [action_confirm]
+  - shot: {id: purchase-blanket-orders-oca-form, record: oca, open: purchase_blanket_order.act_open_purchase_blanket_order_view, mark: ["first: .o_statusbar_buttons button.btn-primary", "%line_ids th[data-name*=qty], %line_ids td[name*=qty]"], crop: form}
+
+  # --- Alternatives --------------------------------------------------------------------------------
+  - purchase: {key: a1, partner: timber, at: 0, lines: [[desk, 20, 240], [shelf, 10, 144]]}
+  - shot:
+      id: purchase-calls-for-tenders-create-alternative
+      record: a1
+      tab: alternative_pos
+      do: [{click: "button[name=action_create_alternative]"}, {wait: ".modal %copy_products"}, {click: ".modal %partner_ids input, .modal %partner_id input"}, {click: ".o-autocomplete--dropdown-item:nth-child(2)"}]
+      mark: ".modal %copy_products"
+      crop: modal
+  - purchase: {key: a2, partner: metal, at: 0, lines: [[desk, 20, 236], [shelf, 10, 149]]}
+  - purchase: {key: a3, partner: installer, at: 0, lines: [[desk, 20, 0], [shelf, 10, 0]]}
+  - shot:
+      id: purchase-calls-for-tenders-link-rfq-popup
+      record: a1
+      tab: alternative_pos
+      do: [{click: "%alternative_po_ids .o_field_x2many_list_row_add a"}, {wait: ".modal .o_list_table"}]
+      mark: ".modal .o_list_table tbody tr.o_data_row"
+      crop: modal
+  - record: {key: grp, model: purchase.order.group, values: {order_ids: ["@a1", "@a2", "@a3"]}}
+  - shot: {id: purchase-calls-for-tenders-blank-quotation, record: a3, tab: alternative_pos, mark: "%alternative_po_ids", crop: form}
+  - shot:
+      id: purchase-calls-for-tenders-compare-products
+      record: a1
+      tab: alternative_pos
+      do: [{click: "button[name=action_compare_alternative_lines]"}, {wait: .o_list_view}]
+      mark: "first: button[name=action_choose]"
+      crop: list
+  - shot:
+      id: purchase-calls-for-tenders-keep-or-cancel
+      record: a1
+      do: [{click: "first: button[name=button_confirm]"}, {wait: ".modal footer button"}]
+      mark: ".modal footer button.btn-primary, .modal footer button:nth-of-type(2)"
+      crop: modal
+  - shot: {id: purchase-calls-for-tenders-zero-total, open: *rfqs, mark: "first: tr.o_data_row td[name=amount_total]", crop: list}
+
+  # --- Reordering ----------------------------------------------------------------------------------
+  - shot: {id: purchase-reordering-product-configured, record: chair_template, open: *products, mark: ["%purchase_ok, label[for^=purchase_ok]", "%is_storable, %tracking"]}
+  - record: {key: op1, model: stock.warehouse.orderpoint, values: {product_id: "@chair", product_min_qty: 5, product_max_qty: 25, trigger: auto}}
+  - shot: {id: purchase-reordering-rule-configuration, open: stock.action_orderpoint, mark: "th[data-name=product_min_qty], th[data-name=product_max_qty], td[name=product_min_qty], td[name=product_max_qty]", crop: list}
+  - record: {key: bench, model: product.product, values: {name: {en: Entrance bench, hu: Előszobapad, es: Banco de recibidor, ro: Bancă pentru hol}, type: consu, is_storable: true, list_price: {amount: {USD: 210, HUF: 74900, EUR: 189, RON: 945}}, standard_price: {round: 110}, purchase_ok: true, image_1920: {image: shelf}, route_ids: ["@buy"]}}
+  - find: {key: bench_template, field: [bench, product_tmpl_id]}
+  - shot: {id: purchase-temporary-reordering-smart-buttons, record: bench_template, open: *products, do: [{click: ".o-form-buttonbox .o_button_more"}], mark: ["button[name=action_open_quants], button[name=action_product_tmpl_forecast_report]", ".o-dropdown--menu button[name=action_view_orderpoints]"], crop: form}
+  - order: {key: so1, partner: library, lines: [[bench, 6]], then: action_confirm}
+  - shot: {id: purchase-temporary-reordering-sales-order, record: so1, app: sale.sale_menu_root, mark: "%order_line", crop: form}
+  - shot:
+      id: purchase-temporary-reordering-replenishment-dashboard
+      path: /odoo/action-stock.action_replenishment
+      app: stock.menu_stock_root
+      mark: "button[name=action_replenish], button[name=action_replenish_auto]"
+      crop: list
+  - shot:
+      id: purchase-temporary-reordering-warning-popup
+      path: /odoo/action-stock.action_replenishment
+      app: stock.menu_stock_root
+      do: [{click: "last: button[name=action_replenish]"}, {wait: ".modal .modal-body, .o_notification"}]
+      mark: "last: .modal .modal-body, .o_notification"
+  - record: {key: si7, model: product.supplierinfo, values: {partner_id: "@timber", product_tmpl_id: "@bench_template", min_qty: 1, price: {round: 110}, delay: 7}}
+  - purchase: {key: tpo, partner: timber, at: 0, lines: [[bench, 6, 110]], values: {origin: {field: [so1, name]}}, then: button_confirm}
+  - shot: {id: purchase-temporary-reordering-purchase-order, record: tpo, mark: "button[name=action_view_picking]", crop: form}
+
+  # --- Orders over EDI -----------------------------------------------------------------------------
+  - shot: {id: purchase-edi-po-database-view, record: h5, mark: "%partner_id"}
+  - shot: {id: purchase-edi-po-portal-view, record: h5, portal: true, mark: "#portal_connect_software_modal_btn, a[data-bs-target*=connect]", crop: "#wrapwrap"}
+  - shot:
+      id: purchase-edi-pop-up
+      record: h5
+      portal: true
+      do: [{click: "#portal_connect_software_modal_btn, a[data-bs-target*=connect]"}, {wait: "#copy-button"}]
+      mark: "#copy-button"
+      crop: "first: .modal-content:has(#copy-button)"
+
+  # --- Reports -------------------------------------------------------------------------------------
+  - shot: {id: purchase-analyze-dtr, open: &report purchase.action_purchase_order_report_all, view: graph, context: {graph_mode: bar, graph_measure: delay_pass, graph_groupbys: [partner_id], search_default_orders: 1}}
+  - shot: {id: purchase-analyze-comparison, open: *report, view: pivot, context: {pivot_measures: [price_total], pivot_row_groupby: [product_id], pivot_column_groupby: ["date_order:month"], search_default_orders: 1, search_default_partner_id: "@timber"}, crop: [.o_control_panel, .o_pivot table], pad: 0}
+  - shot: {id: purchase-procurement-expenses-filters-groups, open: *report, view: pivot, do: [{click: .o_searchview_dropdown_toggler}], mark: ".o_filter_menu", crop: [.o_control_panel, .o_search_bar_menu], pad: 0}
+  - shot: {id: purchase-procurement-expenses-sample-report, open: *report, view: pivot, context: {pivot_measures: [qty_ordered, qty_received, price_total, untaxed_total], pivot_row_groupby: [partner_id, category_id], pivot_column_groupby: [], search_default_orders: 1}, mark: ".o_pivot thead th.o_pivot_measure_row", crop: [.o_control_panel, .o_pivot table], pad: 0}
+  - shot: {id: purchase-vendor-costs-filters-groups, open: *report, view: pivot, do: [{click: .o_searchview_dropdown_toggler}], mark: ".o_group_by_menu", crop: [.o_control_panel, .o_search_bar_menu], pad: 0}
+  - shot: {id: purchase-vendor-costs-sample-report, open: *report, view: pivot, context: {pivot_measures: [price_total, price_average], pivot_row_groupby: [partner_id, product_id], pivot_column_groupby: [], search_default_orders: 1}, mark: "last: .o_pivot thead th.o_pivot_measure_row", crop: [.o_control_panel, .o_pivot table], pad: 0}

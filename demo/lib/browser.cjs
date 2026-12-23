@@ -20,7 +20,7 @@ async function start() {
         reducedMotion: "reduce", viewport: { width: 1440, height: 1000 },
     };
     context = await browser.newContext(options);
-    context.setDefaultTimeout(30000);
+    context.setDefaultTimeout(90000);
     // Remembered choices, such as optional columns, must not carry over to the next picture.
     await context.addInitScript(() => { try { localStorage.clear(); } catch { /* about:blank */ } });
     // Style sheets import web fonts. A failed import counts as a failed style sheet, and the website editor does not start.
@@ -90,7 +90,7 @@ async function shot(s) {
         const other = await browser.newContext(options);
         other.on("console", (m) => m.type() === "error" && trouble.push(m.text()));
         other.on("weberror", (e) => trouble.push(String(e.error()?.stack || e.error())));
-        other.setDefaultTimeout(30000);
+        other.setDefaultTimeout(90000);
         const guest = guests[s.guest] = await other.newPage();
         await guest.clock.install({ time: new Date(conf.now) });
         if (s.guest !== true) {

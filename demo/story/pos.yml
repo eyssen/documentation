@@ -1,0 +1,195 @@
+# Point of Sale: the shop. Restaurant, table booking and payment terminals have stories of their own.
+base: pos
+app: point_of_sale.menu_point_root
+modules: [contacts, sale_management, eyssen_accountant, hr, point_of_sale, pos_sale, pos_hr, pos_discount, pos_loyalty, pos_sms, pos_epson_printer,
+          account_qr_code_sepa, custom_receipts_for_pos, eyssen_pos_group, eyssen_pos_logo, eyssen_pos_product_restriction,
+          eyssen_pos_invoice, eyssen_pos_sales_report]
+
+steps:
+  - settings: {use_invoice_terms: false, group_product_pricelist: true, group_cash_rounding: true, group_sale_delivery_address: false}
+
+  # --- Categories and products -----------------------------------------------------------------------
+  - record: {key: c_office, model: pos.category, values: {name: {en: Office, hu: Iroda, es: Oficina, ro: Birou}, color: 4, sequence: 1}}
+  - record: {key: c_desks, model: pos.category, values: {name: {en: Desks, hu: Íróasztalok, es: Escritorios, ro: Birouri}, color: 4, sequence: 2, parent_id: "@c_office"}}
+  - record: {key: c_chairs, model: pos.category, values: {name: {en: Chairs, hu: Székek, es: Sillas, ro: Scaune}, color: 2, sequence: 3, parent_id: "@c_office"}}
+  - record: {key: c_home, model: pos.category, values: {name: {en: Home, hu: Otthon, es: Hogar, ro: Casă}, color: 10, sequence: 4}}
+  - record: {key: c_storage, model: pos.category, values: {name: {en: Storage, hu: Tárolás, es: Almacenaje, ro: Depozitare}, color: 10, sequence: 5, parent_id: "@c_home"}}
+  - record: {key: c_light, model: pos.category, values: {name: {en: Lighting, hu: Világítás, es: Iluminación, ro: Iluminat}, color: 3, sequence: 6, parent_id: "@c_home"}}
+  - record: {key: k_furniture, model: product.category, values: {name: {en: Furniture, hu: Bútor, es: Muebles, ro: Mobilier}}}
+  - record: {key: k_access, model: product.category, values: {name: {en: Accessories, hu: Kiegészítők, es: Accesorios, ro: Accesorii}}}
+  - record: {key: ptag, model: product.tag, values: {name: {en: In store, hu: Boltban kapható, es: En tienda, ro: În magazin}, color: 4}}
+  - write: {key: desk_template, values: {available_in_pos: true, is_storable: true, pos_categ_ids: ["@c_desks", "@c_office"], categ_id: "@k_furniture", product_tag_ids: ["@ptag"]}}
+  - write: {key: chair_template, values: {available_in_pos: true, is_storable: true, pos_categ_ids: ["@c_chairs"], categ_id: "@k_furniture", product_tag_ids: ["@ptag"]}}
+  - write: {key: lamp_template, values: {available_in_pos: true, is_storable: true, pos_categ_ids: ["@c_light"], categ_id: "@k_access", barcode: "5901234123457", product_tag_ids: ["@ptag"]}}
+  - write: {key: drawer_template, values: {available_in_pos: true, is_storable: true, pos_categ_ids: ["@c_storage"], categ_id: "@k_furniture"}}
+  - write: {key: shelf_template, values: {available_in_pos: true, is_storable: true, pos_categ_ids: ["@c_storage"], categ_id: "@k_furniture"}}
+  - write: {key: cablebox_template, values: {available_in_pos: true, is_storable: true, pos_categ_ids: ["@c_desks"], categ_id: "@k_access"}}
+  - shot: {id: pos-configuration-product-available, record: desk_template, open: &products point_of_sale.product_template_action_pos_product, mark: "%available_in_pos, label[for^=available_in_pos]"}
+  - shot: {id: pos-configuration-parent-categories, open: point_of_sale.product_pos_category_action, crop: list}
+  - shot: {id: pos-configuration-product-category, record: desk_template, open: *products, tab: pos, mark: "%pos_categ_ids", crop: form}
+
+  # --- Product sets ----------------------------------------------------------------------------------
+  - record: {key: combo1, model: product.combo, values: {name: {en: Desk and storage, hu: Asztal és tároló, es: Escritorio y almacenaje, ro: Birou și depozitare}, combo_item_ids: [{product_id: "@desk"}, {product_id: "@shelf"}, {product_id: "@drawer", extra_price: {round: 15}}]}}
+  - record: {key: combo2, model: product.combo, values: {name: {en: Seating, hu: Ülőbútor, es: Asiento, ro: Scaun}, combo_item_ids: [{product_id: "@chair"}]}}
+  - record: {key: combo3, model: product.combo, values: {name: {en: Accessory, hu: Kiegészítő, es: Accesorio, ro: Accesoriu}, combo_item_ids: [{product_id: "@lamp"}, {product_id: "@cablebox"}]}}
+  - shot: {id: pos-combos-choice-form, record: combo1, open: product.product_combo_action}
+  - record: {key: set_template, model: product.template, values: {name: {en: Workstation set, hu: Munkaállomás szett, es: Conjunto de puesto de trabajo, ro: Set post de lucru}, type: combo, combo_ids: ["@combo1", "@combo2", "@combo3"], list_price: {amount: {USD: 540, HUF: 189900, EUR: 480, RON: 2390}}, available_in_pos: true, pos_categ_ids: ["@c_office"]}}
+  - find: {key: set, field: [set_template, product_variant_id]}
+  - shot: {id: pos-combos-product-form, record: set_template, open: *products, mark: "%combo_ids", crop: form}
+
+  # --- Pricelists ------------------------------------------------------------------------------------
+  - find: {key: public, model: product.pricelist, domain: []}
+  - record: {key: wholesale, model: product.pricelist, values: {name: {en: Wholesale, hu: Nagykereskedelmi, es: Mayorista, ro: Angro}, item_ids: [{applied_on: 1_product, product_tmpl_id: "@desk_template", compute_price: fixed, fixed_price: {amount: {USD: 370, HUF: 132000, EUR: 335, RON: 1670}}}, {applied_on: 1_product, product_tmpl_id: "@shelf_template", compute_price: fixed, fixed_price: {amount: {USD: 210, HUF: 74900, EUR: 189, RON: 945}}}, {applied_on: 2_product_category, categ_id: "@k_access", compute_price: percentage, percent_price: 15, min_quantity: 5}]}}
+  - record: {key: weekend, model: product.pricelist, values: {name: {en: Weekend offer, hu: Hétvégi akció, es: Oferta de fin de semana, ro: Ofertă de weekend}, item_ids: [{applied_on: 1_product, product_tmpl_id: "@chair_template", compute_price: percentage, percent_price: 20, date_start: "2026-03-14 00:00:00", date_end: "2026-03-15 22:00:00"}, {applied_on: 1_product, product_tmpl_id: "@lamp_template", compute_price: percentage, percent_price: 10, date_start: "2026-03-14 00:00:00", date_end: "2026-03-15 22:00:00"}]}}
+  - shot: {id: pos-pricelists-multiple-prices, record: wholesale, open: &lists product.product_pricelist_action2, crop: form}
+  - shot: {id: pos-discounts-time-limited-pricelist, record: weekend, open: *lists, crop: form}
+  - shot:
+      id: pos-pricelists-advanced-rule
+      record: wholesale
+      open: *lists
+      do: [{click: "%item_ids tr.o_data_row:nth-child(3) td"}, {wait: ".modal %compute_price"}]
+      crop: modal
+
+  # --- The rest of the set-up ------------------------------------------------------------------------
+  - record: {key: exempt, model: account.fiscal.position, values: {name: {en: Tax-exempt organization, hu: Adómentes szervezet, es: Entidad exenta, ro: Organizație scutită}}}
+  - record: {key: export, model: account.fiscal.position, values: {name: {en: Export customer, hu: Export vevő, es: Cliente de exportación, ro: Client export}}}
+  - record: {key: rounding, model: account.cash.rounding, values: {name: {en: Rounding 0.05, hu: Kerekítés 5 Ft-ra, es: "Redondeo a 0,05", ro: "Rotunjire la 0,05"}, rounding: {en: 0.05, hu: 5, es: 0.05, ro: 0.05}, strategy: add_invoice_line, rounding_method: HALF-UP, profit_account_id: "@income", loss_account_id: "@expense"}}
+  - shot: {id: pos-cash-rounding-accounting-setting, open: account.action_account_config, app: account.menu_finance, setting: "%group_cash_rounding"}
+  - find: {key: nomen, model: barcode.nomenclature, domain: [[name, "=", Default Nomenclature]]}
+  - shot: {id: pos-discount-tags-nomenclature, record: nomen, open: barcodes.action_barcode_nomenclature_form, debug: true, mark: ".o_field_widget[name=rule_ids] tr.o_data_row:nth-child(2)"}
+  - record: {key: loyalty, model: loyalty.program, values: {name: {en: Loyalty card, hu: Törzsvásárlói kártya, es: Tarjeta de fidelidad, ro: Card de fidelitate}, program_type: loyalty, trigger: auto, applies_on: both, portal_visible: true, portal_point_name: {en: Points, hu: Pont, es: Puntos, ro: Puncte}, date_from: "2026-01-01", date_to: "2026-12-31", rule_ids: [{reward_point_mode: money, reward_point_amount: {en: 1, hu: 0.01, es: 1, ro: 0.2}}], reward_ids: [{reward_type: discount, discount: 10, discount_mode: percent, discount_applicability: order, required_points: {en: 100, hu: 1000, es: 100, ro: 100}}]}}
+  - record: {key: card, model: loyalty.card, values: {program_id: "@loyalty", partner_id: "@private", points: {en: 150, hu: 1500, es: 150, ro: 150}}}
+  - shot: {id: pos-loyalty-program-form, record: loyalty, open: loyalty.loyalty_program_discount_loyalty_action}
+
+  # --- Two points of sale ----------------------------------------------------------------------------
+  - record: {key: e1, model: hr.employee, values: {name: {en: Laura Bennett, hu: Szabó Eszter, es: Marta Rubio Sanz, ro: Elena Dumitru}, pin: "1234"}}
+  - record: {key: e2, model: hr.employee, values: {name: {en: Michael Torres, hu: Kiss Péter, es: Diego Molina Vega, ro: Radu Marin}, pin: "5678"}}
+  - record: {key: showroom, model: pos.config, values: {name: {en: Showroom, hu: Bemutatóterem, es: Sala de exposición, ro: Showroom}, module_pos_hr: true, basic_employee_ids: ["@e1", "@e2"], advanced_employee_ids: ["@me"]}}
+  - shot: {id: pos-employee-login-setting, open: &conf point_of_sale.action_pos_configuration, setting: multiple_employee_session}
+  - record: {key: cash2, model: account.journal, values: {name: {en: Store cash, hu: Bolti kassza, es: Caja de tienda, ro: Casa magazinului}, type: cash, code: CSH9}}
+  - record: {key: pm_cash, model: pos.payment.method, values: {name: {en: Cash, hu: Készpénz, es: Efectivo, ro: Numerar}, journal_id: "@cash2"}}
+  - find: {key: pm_card, model: pos.payment.method, domain: [[journal_id.type, "=", bank]]}
+  - shot: {id: pos-payment-methods-form, record: pm_cash, open: &methods point_of_sale.action_pos_payment_method_form}
+  - record: {key: pm_qr, model: pos.payment.method, values: {name: {en: Bank app, hu: Banki alkalmazás, es: App del banco, ro: Aplicația băncii}, journal_id: "@bank", sequence: 9}}
+  - shot: {id: pos-qr-payment-method-form, record: pm_qr, open: *methods, do: [{select: ["%payment_method_type select", "\"qr_code\""]}], mark: "%payment_method_type, %qr_code_method", crop: form}
+  - find: {key: month, model: account.payment.term, domain: [[line_ids.nb_days, "=", 30]]}
+  - record: {key: pm_wire, model: pos.payment.method, values: {name: {en: Bank transfer, hu: Banki átutalás, es: Transferencia bancaria, ro: Transfer bancar}, journal_id: "@bank", invoice_payment_term_id: "@month"}}
+  - shot: {id: pos-invoice-payment-term, record: pm_wire, open: *methods, mark: "%invoice_payment_term_id", crop: form}
+  - record:
+      key: shop
+      model: pos.config
+      values:
+        name: {en: Downtown store, hu: Belvárosi bolt, es: Tienda del centro, ro: Magazin centru}
+        payment_method_ids: ["@pm_cash", "@pm_card", "@pm_qr"]
+        module_pos_hr: false
+        limit_categories: true
+        iface_available_categ_ids: ["@c_office", "@c_home"]
+        limit_product_categories: true
+        iface_available_product_categ_ids: ["@k_furniture", "@k_access"]
+        limit_product_tags: true
+        iface_available_product_tag_ids: ["@ptag"]
+        logo_option: custom
+        custom_logo: "@company.logo"
+        screen_saver_background: "@desk.image_1920"
+        other_devices: true
+        epson_printer_ip: 192.168.1.25
+        module_pos_sms: true
+        use_pricelist: true
+        available_pricelist_ids: ["@public", "@wholesale", "@weekend"]
+        pricelist_id: "@public"
+        tax_regime_selection: true
+        fiscal_position_ids: ["@exempt", "@export"]
+        default_fiscal_position_id: false
+        module_pos_discount: true
+        discount_product_id: "@xml:pos_discount.product_product_consumable"
+        cash_rounding: true
+        rounding_method: "@rounding"
+        only_round_cash_method: true
+  - shot: {id: pos-configuration-select-pos, open: *conf, do: [{click: "%pos_config_id input, %pos_config_id select"}], mark: "%pos_config_id"}
+  - shot: {id: pos-configuration-restrict-categories, open: *conf, setting: "%pos_limit_categories"}
+  - shot: {id: pos-configuration-product-restriction, open: *conf, mark: "#pos_limit_product_categories > .o_setting_left_pane, #pos_limit_product_categories > .o_setting_right_pane, #pos_limit_product_tags > .o_setting_left_pane, #pos_limit_product_tags > .o_setting_right_pane", crop: ["#pos_limit_product_categories > .o_setting_left_pane, #pos_limit_product_categories > .o_setting_right_pane, #pos_limit_product_tags > .o_setting_left_pane, #pos_limit_product_tags > .o_setting_right_pane"], pad: 14}
+  - shot: {id: pos-configuration-logo-screensaver, open: *conf, setting: pos_logo_option}
+  - shot: {id: pos-epos-printers-setting, open: *conf, setting: pos_other_devices}
+  - shot: {id: pos-qr-payment-enable, open: *conf, setting: payment_methods_new}
+  - shot: {id: pos-marketing-sms-enabled, open: *conf, setting: pos_sms}
+  - shot: {id: pos-cash-rounding-pos-setting, open: *conf, setting: "%pos_cash_rounding"}
+  - shot: {id: pos-discounts-global-setting, open: *conf, setting: "%pos_module_pos_discount"}
+  - shot: {id: pos-discounts-pricelists-setting, open: *conf, setting: multiple_prices_setting}
+  - shot: {id: pos-pricelists-setting, open: *conf, setting: multiple_prices_setting}
+  - shot: {id: pos-fiscal-position-setting, open: *conf, setting: flexible_taxes}
+  - shot: {id: pos-loyalty-setting, open: *conf, setting: pos-loyalty}
+  - shot: {id: pos-receipts-invoicing-setting, open: *conf, setting: pos_default_journals}
+  - shot: {id: pos-configuration-quick-settings, open: point_of_sale.action_pos_config_kanban, do: [{hover: "last: .o_kanban_record"}, {click: "last: .o_kanban_record .o_dropdown_kanban, .o_kanban_record .o_dropdown_kanban button"}, {click: "a[name=action_pos_config_modal_edit]"}, {wait: .modal-content}], crop: modal}
+  - find: {key: design, model: pos.receipt, domain: []}
+  - write: {key: design, values: {name: {en: Compact receipt, hu: Tömör nyugta, es: Recibo compacto, ro: Bon compact}}}
+  - shot: {id: pos-receipts-custom-design, record: design, open: custom_receipts_for_pos.pos_receipt_action}
+
+  # --- Two weeks of sales ----------------------------------------------------------------------------
+  - record: {key: group, model: pos.group, values: {name: {en: Own stores, hu: Saját boltok, es: Tiendas propias, ro: Magazine proprii}, pos_ids: ["@shop", "@showroom"], user_ids: ["@xml:base.user_admin"], description: {en: Stores run by our own staff, hu: Saját munkatársakkal működő boltok, es: Tiendas con personal propio, ro: Magazine cu personal propriu}, logo_option: custom, custom_logo: "@company.logo", receipt_design_id: "@design"}}
+  - write: {key: shop, values: {limit_product_tags: false, cash_rounding: false, only_round_cash_method: false, logo_option: company, screen_saver_background: false, other_devices: false}}
+  - till: {config: shop, at: -14, opening: {round: 200}, close: true, orders: [{lines: [[desk, 1], [chair, 2]]}, {lines: [[lamp, 3]]}, {lines: [[shelf, 1]], partner: private}, {lines: [[chair, 4]], partner: school}]}
+  - till: {config: showroom, at: -13, opening: {round: 200}, close: true, orders: [{lines: [[desk, 2]]}, {lines: [[drawer, 1], [lamp, 1]]}]}
+  - till: {config: shop, at: -12, opening: {round: 200}, close: true, orders: [{lines: [[lamp, 1], [cablebox, 2]]}, {lines: [[drawer, 2]]}, {lines: [[desk, 1, 10]], partner: office_customer}]}
+  - till: {config: showroom, at: -8, opening: {round: 200}, close: true, orders: [{lines: [[shelf, 2]]}, {lines: [[desk, 1], [lamp, 1]]}, {lines: [[chair, 6]]}]}
+  - till: {config: shop, at: -7, opening: {round: 200}, close: true, orders: [{lines: [[chair, 2]]}, {lines: [[shelf, 1], [lamp, 2]]}, {lines: [[desk, 1]]}, {lines: [[cablebox, 3]]}]}
+  - till: {config: showroom, at: -5, opening: {round: 200}, close: true, orders: [{lines: [[desk, 1], [chair, 1]]}, {lines: [[lamp, 4]]}]}
+  - till: {config: shop, at: -4, opening: {round: 200}, close: true, orders: [{lines: [[drawer, 1]]}, {lines: [[desk, 2], [chair, 4]], partner: library}, {lines: [[lamp, 2]]}]}
+  - till: {config: shop, at: -1, opening: {round: 200}, close: true, orders: [{lines: [[chair, 1], [lamp, 1]]}, {lines: [[shelf, 2]], partner: private, key: past}, {lines: [[cablebox, 1]]}]}
+  - till: {config: shop, at: 0, opening: {round: 200}, orders: [{lines: [[lamp, 2]], hour: "8:10"}, {lines: [[desk, 1], [chair, 1]], partner: private, method: bank, hour: "8:25", key: invoiced, invoice: true}, {lines: [[chair, 2]], partner: restaurant, method: bank, hour: "8:40", key: mailed}, {lines: [[cablebox, 1], [lamp, 1]], method: cash, hour: "8:52", key: walkin}]}
+  - shot: {id: pos-receipts-invoice-smart-button, record: invoiced, open: &orders point_of_sale.action_pos_pos_form, mark: "button[name=action_view_invoice]", crop: form}
+  - shot: {id: pos-marketing-standalone-message, record: mailed, open: *orders, tab: extra, mark: "button[name=action_send_mail]"}
+  - shot:
+      id: pos-marketing-mail-composer
+      open: *orders
+      do: [{click: "tr.o_data_row:nth-child(2) .o_list_record_selector input"}, {click: "tr.o_data_row:nth-child(3) .o_list_record_selector input"}, {click: ".o_cp_action_menus .dropdown-toggle"}, {click: ".o-dropdown--menu .o_menu_item:has-text('@name:point_of_sale.action_send_mail')"}, {wait: ".modal %subject"}]
+      crop: modal
+  - shot: {id: pos-receipts-portal-order-status, path: "/pos/ticket/validate?access_token=@walkin.access_token", guest: true, crop: "#wrap"}
+  - shot: {id: pos-reporting-orders, open: point_of_sale.action_report_pos_order_all, ready: .o_graph_renderer}
+  - shot: {id: pos-reporting-product-sales, open: eyssen_pos_sales_report.action_pos_sales_report, crop: list}
+
+  # --- At the till -----------------------------------------------------------------------------------
+  - shot: {id: pos-overview-session-interface, pos: shop, cart: [[desk, 1], [chair, 2], [lamp, 1]]}
+  - shot: {id: pos-combos-selection-popup, pos: shop, cart: [[set, 1]], do: [{wait: .modal-content}], crop: modal}
+  - shot:
+      id: pos-overview-customer-notes-cart
+      pos: shop
+      do: &notes
+        - click: "[data-product-id='@desk']"
+        - click: .more-btn
+        - click: ".modal .control-buttons button:has(.fa-sticky-note)"
+        - fill: [".modal textarea", {en: Deliver with the legs removed, hu: Leszerelt lábakkal szállítani, es: Entregar con las patas desmontadas, ro: De livrat cu picioarele demontate}]
+        - click: "last: .modal footer .btn-primary"
+        - click: "[data-product-id='@lamp']"
+        - click: .more-btn
+        - click: ".modal .control-buttons button:has(.fa-sticky-note)"
+        - fill: [".modal textarea", {en: Warm white bulb, hu: Meleg fehér izzóval, es: Bombilla blanco cálido, ro: Bec alb cald}]
+        - click: "last: .modal footer .btn-primary"
+      mark: ".orderline .customer-note"
+      crop: .leftpane
+  - shot: {id: pos-overview-customer-notes-receipt, pos: shop, do: [*notes, &paid [{click: .pay-order-button}, {click: ".paymentmethod:nth-child(2)"}, {click: .validation-button.next}, {wait: .receipt-screen .pos-receipt}]], crop: .pos-receipt}
+  - shot: {id: pos-overview-hamburger-menu, pos: shop, do: &burger [{click: ".pos-rightheader button:has(.fa-bars)"}], mark: ".pos-burger-menu-items .dropdown-item:nth-child(3)", crop: [.pos-rightheader, .o-dropdown--menu]}
+  - shot: {id: pos-discounts-manual-disc-button, pos: shop, cart: [[desk, 1], [lamp, 1]], mark: ".numpad button[value='%']", crop: .leftpane}
+  - shot: {id: pos-discounts-global-button, pos: shop, cart: [[desk, 1], [lamp, 1]], do: [{click: .more-btn}], mark: ".modal .js_discount", crop: modal}
+  - shot: {id: pos-discounts-global-in-cart, pos: shop, cart: [[desk, 1], [lamp, 1]], do: [{click: .more-btn}, {click: .modal .js_discount}, {click: "last: .modal footer .btn-primary"}], mark: "last: .orderline", crop: .leftpane}
+  - shot: {id: pos-discounts-pricelist-button, pos: shop, cart: [[desk, 1]], do: &pricelists [{click: .more-btn}, {click: .modal .o_pricelist_button}, {wait: ".modal .selection-item"}], crop: modal}
+  - shot: {id: pos-pricelists-frontend-button, pos: shop, cart: [[desk, 1]], do: [{click: .more-btn}], mark: .modal .o_pricelist_button, crop: modal}
+  - shot: {id: pos-fiscal-position-frontend, pos: shop, cart: [[desk, 1]], do: [{click: .more-btn}, {click: .modal .o_fiscal_position_button}, {wait: ".modal .selection-item"}], crop: modal}
+  - shot: {id: pos-discount-tags-applied, pos: shop, do: [{type: [body, "5901234123457"]}, {key: Enter}, {type: [body, "2250000000007"]}, {key: Enter}], mark: ".orderline.selected", crop: .leftpane}
+  - write: {key: private, values: {street: {en: 12 Sample Lane, hu: Minta köz 12., es: Calle Muestra 12, ro: Str. Model 12}, zip: {en: "78702", hu: "6722", es: "46002", ro: "400002"}, state_id: {en: "@xml:base.state_us_44", hu: false, es: "@xml:base.state_es_v", ro: "@xml:base.RO_CJ"}}}
+  - shot: {id: pos-loyalty-reward-in-pos, pos: shop, cart: [[desk, 1]], do: [{click: .set-partner}, {click: {en: ".partner-list tr:has-text('Daniel Hughes')", hu: ".partner-list tr:has-text('Tóth János')", es: ".partner-list tr:has-text('Javier Romero')", ro: ".partner-list tr:has-text('Mihai Ionescu')"}}], mark: [".loyalty-points", ".more-btn"], crop: .leftpane}
+  - shot: {id: pos-receipts-receipt-preview, pos: shop, cart: [[desk, 1], [chair, 2]], do: *paid}
+  - shot: {id: pos-receipts-reprint, pos: shop, do: [*burger, {click: ".pos-burger-menu-items .dropdown-item:nth-child(2)"}, {click: .pos-search-bar .filter}, {click: "last: .pos-search-bar .filter li, .o-dropdown--menu .o-dropdown-item"}, {click: "first: .order-row"}], mark: ".leftpane .control-buttons button:has(.fa-print)"}
+  - shot: {id: pos-overview-closing-control, pos: shop, do: [*burger, {click: "last: .pos-burger-menu-items .dropdown-item"}, {wait: .close-pos-popup}], crop: modal}
+  - shot: {id: pos-employee-login-select-cashier, pos: showroom, do: [{click: .open-register-btn}, {click: ".select-cashier"}]}
+
+  # --- Rounding --------------------------------------------------------------------------------------
+  - record: {key: cash3, model: account.journal, values: {name: {en: Fair cash, hu: Vásári kassza, es: Caja de feria, ro: Casa târgului}, type: cash, code: CSH8}}
+  - record: {key: pm_cash3, model: pos.payment.method, values: {name: {en: Cash, hu: Készpénz, es: Efectivo, ro: Numerar}, journal_id: "@cash3"}}
+  - record: {key: fair, model: pos.config, values: {name: {en: Fair stand, hu: Vásári stand, es: Puesto de feria, ro: Stand de târg}, payment_method_ids: ["@pm_cash3", "@pm_card"], module_pos_hr: false, cash_rounding: true, rounding_method: "@rounding", only_round_cash_method: false}}
+  - till: {config: fair, at: 0, opening: {round: 200}}
+  - shot: {id: pos-cash-rounding-payment-screen, pos: fair, cart: [[lamp, 1]], pay: true, do: [{click: "first: .paymentmethod"}], mark: ".payment-status-container, .paymentlines-container .rounding"}
+
+  # --- Groups ----------------------------------------------------------------------------------------
+  - shot: {id: pos-groups-form, record: group, open: eyssen_pos_group.action_pos_group_list}
+  - write: {key: shop, values: {show_product_images: true, group_om_logo: group, name: {en: Downtown store, hu: Belvárosi bolt, es: Tienda del centro, ro: Magazin centru}}}
+  - shot: {id: pos-groups-operation-mode, open: *conf, setting: pos_logo_option, mark: "%pos_group_om_logo"}

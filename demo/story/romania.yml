@@ -1,0 +1,24 @@
+# Romania: e-Factura and e-Transport. Nothing is sent, the answers of the authority are written here.
+base: romania
+country: ro
+app: account.menu_finance
+modules: [contacts, sale_management, sale_stock, eyssen_accountant, l10n_ro_edi, l10n_ro_edi_stock]
+
+steps:
+  - write: {key: company, sudo: true, values: {l10n_ro_edi_client_id: client-exemplu, l10n_ro_edi_client_secret: exemplu, l10n_ro_edi_test_env: true}}
+  - shot: {id: finance-fl-romania-efactura-settings, open: account.action_account_config, setting: "%l10n_ro_edi_client_id", mark: "button[name=button_l10n_ro_edi_generate_token]"}
+  - write: {key: company, sudo: true, values: {l10n_ro_edi_access_token: exemplu, l10n_ro_edi_refresh_token: exemplu, l10n_ro_edi_access_expiry_date: {day: 80}, l10n_ro_edi_refresh_expiry_date: {day: 350}}}
+  - move: {key: i1, partner: school, at: -2, lines: [[desk, 12], [chair, 24]], post: true}
+  - record: {key: d1, model: l10n_ro_edi.document, sudo: true, values: {invoice_id: "@i1", state: invoice_sent, datetime: {day: -2, hour: "14:05"}, key_loading: "5012345678"}}
+  - record: {key: d2, model: l10n_ro_edi.document, sudo: true, values: {invoice_id: "@i1", state: invoice_validated, datetime: {day: -2, hour: "15:10"}, key_loading: "5012345678"}}
+  - shot: {id: finance-fl-romania-efactura-invoice, record: i1, open: account.action_move_out_invoice_type, do: [{click: ".o_notebook_headers .nav-link:has-text('E-Factura')"}], mark: "%l10n_ro_edi_state"}
+  - write: {key: desk_template, values: {is_storable: true}}
+  - stock: {at: -20, name: Stoc inițial, lines: [[desk, 60]]}
+  - order: {key: so, partner: school, at: -2, lines: [[desk, 12]], then: action_confirm}
+  - find: {key: out, field: [so, picking_ids]}
+  - record: {key: fee, model: product.product, values: {name: Transport, type: service}}
+  - record: {key: carrier, model: delivery.carrier, values: {name: Transport propriu, delivery_type: fixed, product_id: "@fee", l10n_ro_edi_stock_partner_id: "@timber"}}
+  - write: {key: out, sudo: true, values: {carrier_id: "@carrier", l10n_ro_edi_stock_operation_type: "30", l10n_ro_edi_stock_operation_scope: "101", l10n_ro_edi_stock_vehicle_number: B123ABC, l10n_ro_edi_stock_start_loc_type: location, l10n_ro_edi_stock_end_loc_type: location}}
+  - deliver: {order: so, at: -1}
+  - record: {key: t1, model: l10n_ro_edi.document, sudo: true, values: {picking_id: "@out", state: stock_validated, datetime: {day: -1, hour: "11:20"}, l10n_ro_edi_stock_uit: 3R0C4000000012, l10n_ro_edi_stock_load_id: "60012345"}}
+  - shot: {id: finance-fl-romania-etransport-picking, record: out, open: stock.action_picking_tree_outgoing, app: stock.menu_stock_root, tab: etransport_documents, mark: "td[name=l10n_ro_edi_stock_uit]"}

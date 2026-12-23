@@ -10,9 +10,9 @@ Resupply subcontractor
 In manufacturing, subcontracting is the process of a company engaging a third-party manufacturer, or
 subcontractor, to manufacture products that are then sold by the contracting company.
 
-In Odoo, the *Resupply Subcontractor on Order* route is used to deliver the necessary components for
-a subcontracted product to the subcontractor, each time a purchase order (PO) for that product is
-confirmed.
+In eYssen, the *Resupply Subcontractor on Order* route is used to deliver the necessary components
+for a subcontracted product to the subcontractor, each time a purchase order (PO) for that product
+is confirmed.
 
 The subcontractor then uses the components to manufacture the desired product, before shipping it
 back to the contracting company, or dropshipping it to the end customer.
@@ -193,7 +193,7 @@ from the subcontractor.
    the product's page, **and** there is not enough stock of the product on-hand to fulfill the |SO|.
 
    If there is enough stock on-hand, confirming an |SO| for the product instead creates a delivery
-   order, because Odoo assumes that the |SO| is fulfilled using the stock in the warehouse.
+   order, because eYssen assumes that the |SO| is fulfilled using the stock in the warehouse.
 
    This is not the case for subcontracted products that are dropshipped to the end customer. In that
    case, a |PO| is **always** created, even if there is enough stock on-hand.

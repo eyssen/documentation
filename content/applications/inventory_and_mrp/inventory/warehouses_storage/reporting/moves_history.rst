@@ -2,7 +2,7 @@
 Moves history dashboard
 =======================
 
-The *Moves History* report in Odoo *Inventory* provides a detailed record of product movements
+The *Moves History* report in eYssen *Inventory* provides a detailed record of product movements
 (containing past and current locations), lot numbers, and reasons for movement. Reports can be
 generated for any time frame, making this report essential for analyzing stock levels, monitoring
 inventory turnover, and identifying any discrepancies in inventory.

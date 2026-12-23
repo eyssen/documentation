@@ -2,7 +2,7 @@
 Dispatch management system
 ==========================
 
-The *dispatch management system* feature in Odoo is used to plan and build shipments. Key features
+The *dispatch management system* feature in eYssen is used to plan and build shipments. Key features
 include:
 
 - **Load building**: Group products for specific carriers, assign those :doc:`batches
@@ -65,7 +65,7 @@ truck`). Then, enter the vehicle capacity in the :guilabel:`Max Weight` (in kilo
 Car model
 ---------
 
-Configuring a vehicle's car model is required when adding vehicles in Odoo. Ensure the correct
+Configuring a vehicle's car model is required when adding vehicles in eYssen. Ensure the correct
 *Category* is selected for a car model. Doing so automatically applies weight and volume capacities
 to all vehicles of that type.
 

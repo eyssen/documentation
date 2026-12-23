@@ -2,8 +2,8 @@
 Stock report
 ============
 
-Use the stock report in Odoo *Inventory* for a detailed list of all stored products, including those
-reserved, purchased and in transit, as well as those delivered to customers.
+Use the stock report in eYssen *Inventory* for a detailed list of all stored products, including
+those reserved, purchased and in transit, as well as those delivered to customers.
 
 .. note::
    The reporting feature is only accessible to users with :doc:`admin access

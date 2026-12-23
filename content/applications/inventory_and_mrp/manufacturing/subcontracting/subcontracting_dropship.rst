@@ -12,7 +12,7 @@ Dropship to subcontractor
 In manufacturing, subcontracting is the process of a company engaging a third-party manufacturer, or
 subcontractor, to manufacture products that are then sold by the contracting company.
 
-In Odoo, the *Dropship Subcontractor on Order* route is used to purchase the necessary components
+In eYssen, the *Dropship Subcontractor on Order* route is used to purchase the necessary components
 for a subcontracted product from the vendor, and have them delivered directly to the subcontractor,
 each time a purchase order (PO) for that product is confirmed.
 
@@ -171,7 +171,7 @@ the subcontracted product from the subcontractor.
    route is enabled on the product's page, **and** there is no stock of the product on-hand.
 
    If there is stock on-hand, confirming an |SO| for the product will instead create a delivery
-   order, because Odoo assumes that the |SO| is fulfilled using the stock in the warehouse.
+   order, because eYssen assumes that the |SO| is fulfilled using the stock in the warehouse.
 
    This is not the case for subcontracted products that are dropshipped to the end customer. In that
    case, a *subcontractor* |PO| is **always** created, even if there is stock on-hand.

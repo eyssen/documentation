@@ -51,7 +51,7 @@ Working hours
 These hours also form the basis for calculating *overall equipment efficiency* (OEE).
 
 .. note::
-   By default, Odoo uses the `Standard 40 hours/week` working hours, which expects work centers to
+   By default, eYssen uses the `Standard 40 hours/week` working hours, which expects work centers to
    operate between 8:00 AM and 5:00 PM on Monday through Friday.
 
 To change the working hours, hover over the current :guilabel:`Working Hours` value and click the

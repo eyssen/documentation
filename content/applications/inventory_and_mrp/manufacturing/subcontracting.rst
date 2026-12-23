@@ -26,7 +26,7 @@ niche areas of production, which might not be as profitable outside the bounds o
 engagement. In certain arrangements, it also provides them with the flexibility to choose which
 projects they accept or decline, and how many they work on at any given time.
 
-In Odoo, companies can configure their subcontracting workflows based on a variety of different
+In eYssen, companies can configure their subcontracting workflows based on a variety of different
 factors, including how components are sourced, and what happens to finished products once they are
 manufactured.
 
@@ -51,7 +51,7 @@ manufactured.
 Configuration
 =============
 
-To enable subcontracting in Odoo, navigate to :menuselection:`Manufacturing app --> Configuration
+To enable subcontracting in eYssen, navigate to :menuselection:`Manufacturing app --> Configuration
 --> Settings`, and tick the checkbox next to the :guilabel:`Subcontracting` setting, under the
 :guilabel:`Operations` heading. Then, click :guilabel:`Save`.
 
@@ -63,12 +63,12 @@ To enable subcontracting in Odoo, navigate to :menuselection:`Manufacturing app 
    :module: mrp_subcontracting
    :notes: English UI, light theme, 1440px width, crop to the setting block.
 
-With subcontracting enabled, a few different features become available in Odoo:
+With subcontracting enabled, a few different features become available in eYssen:
 
 - On bills of materials (BoMs), the *BoM Type* field now includes a *Subcontracting* option.
   Enabling the *Subcontracting* |BoM| type designates the |BoM|'s product as a subcontracted
-  product, which means Odoo knows that it is produced by a subcontractor, and not by the company
-  that owns the Odoo database.
+  product, which means eYssen knows that it is produced by a subcontractor, and not by the company
+  that owns the eYssen database.
 - Two subcontracting routes become available in the *Inventory* app, and can be assigned to specific
   products, on the *Inventory* tab of their product pages:
 
@@ -78,8 +78,8 @@ With subcontracting enabled, a few different features become available in Odoo:
 Subcontracting workflows
 ========================
 
-In Odoo, there are three subcontracting workflows, the main difference between them being *how* the
-subcontractor obtains the necessary components:
+In eYssen, there are three subcontracting workflows, the main difference between them being *how*
+the subcontractor obtains the necessary components:
 
 - In the *basic* subcontracting workflow, the subcontractor is fully responsible for obtaining the
   components. This workflow is outlined in the :doc:`subcontracting/subcontracting_basic`
@@ -133,7 +133,7 @@ Subcontractor portal access
 ===========================
 
 If the subcontractor's contact has :doc:`portal access <../../general/users/portal>`, they can
-follow the productions assigned to them without needing access to the Odoo database itself. Once
+follow the productions assigned to them without needing access to the eYssen database itself. Once
 logged into the portal, the subcontractor sees a :guilabel:`Productions` menu, listing every
 receipt linked to a subcontracted manufacturing order for which they are the vendor.
 

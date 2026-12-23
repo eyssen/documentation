@@ -148,7 +148,7 @@ In the :guilabel:`Operations` tab on the :guilabel:`Product` line, the numbers i
 :guilabel:`Demand` column lists `10.00`, while the :guilabel:`Quantity` column lists `0`).
 
 The :guilabel:`Quantity` column lists `0` because the products aren't reserved until two days
-*before* their delivery date. Odoo automatically reserves the products once the scheduled date
+*before* their delivery date. eYssen automatically reserves the products once the scheduled date
 arrives, at which point the :guilabel:`Demand` and :guilabel:`Quantity` columns will match.
 
 .. tip::

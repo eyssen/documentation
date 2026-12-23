@@ -13,7 +13,7 @@ Sometimes, companies might want to invite vendors to submit offers for similar g
 at once. This helps companies select the cheapest, fastest vendors for their specific business
 needs.
 
-In Odoo, this can be done by creating alternative requests for quotation (RfQs) for different
+In eYssen, this can be done by creating alternative requests for quotation (RfQs) for different
 vendors. Once a response is received from each vendor, the product lines from each |RfQ| can be
 compared, and a decision can be made for which products to purchase from which vendors.
 
@@ -47,10 +47,6 @@ Create an |RfQ|
 ===============
 
 To create a new |RfQ|, follow the instructions in the :doc:`rfq` documentation.
-
-.. seealso::
-   `Odoo Tutorial: Purchase Basics and Your First Request for Quotation
-   <https://www.youtube.com/watch?v=o_uI718P1Dc>`_
 
 .. _purchase/manage_deals/create-alternatives:
 

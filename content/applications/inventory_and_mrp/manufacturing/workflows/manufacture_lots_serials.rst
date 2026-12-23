@@ -5,19 +5,19 @@ Manufacture with lots and serial numbers
 .. |MO| replace:: :abbr:`MO (Manufacturing Order)`
 .. |MOs| replace:: :abbr:`MOs (Manufacturing Orders)`
 
-In Odoo, *lot numbers* and *serial numbers* are used to identify and track products in Odoo. Serial
-numbers are used to assign unique numbers to individual products, while lot numbers are used to
-assign a single number to multiple units of a specific product.
+In eYssen, *lot numbers* and *serial numbers* are used to identify and track products in eYssen.
+Serial numbers are used to assign unique numbers to individual products, while lot numbers are used
+to assign a single number to multiple units of a specific product.
 
-When manufacturing products tracked using lots or serial numbers, Odoo requires the lot or serial
+When manufacturing products tracked using lots or serial numbers, eYssen requires the lot or serial
 number to be assigned to each product before manufacturing can be completed. This ensures that each
 product is properly tracked from the moment it enters inventory.
 
 Configure products for tracking
 ===============================
 
-By default, Odoo tracks the quantity of each product on hand, but does not track individual units of
-a product. Lot or serial number tracking must be enabled for each product individually.
+By default, eYssen tracks the quantity of each product on hand, but does not track individual units
+of a product. Lot or serial number tracking must be enabled for each product individually.
 
 To track a product using lots or serial numbers, begin by navigating to :menuselection:`Inventory
 --> Configuration --> Settings`, then scroll down to the :guilabel:`Traceability` section, and tick

@@ -2,10 +2,11 @@
 Scan receipts, deliveries, and internal transfers
 =====================================================
 
-The ``eyssen_barcode_app`` module's :guilabel:`Warehouse Operations` flow replaces Odoo's official
-*Barcode* application (module ``stock_barcode``, not installed in this database): it lets a
-warehouse user browse transfers by operation type and process them (receipts, delivery orders,
-internal transfers, and any other configured operation type) by scanning products and packages.
+The ``eyssen_barcode_app`` module's :guilabel:`Warehouse Operations` flow replaces the paid
+*Barcode* application of Odoo S.A. (module ``stock_barcode``, not installed in this database): it
+lets a warehouse user browse transfers by operation type and process them (receipts, delivery
+orders, internal transfers, and any other configured operation type) by scanning products and
+packages.
 
 Browse operation types
 ========================

@@ -2,12 +2,12 @@
 Routes and push/pull rules
 ==========================
 
-*Routes* in Odoo control the movement of products between different locations, whether internal or
+*Routes* in eYssen control the movement of products between different locations, whether internal or
 external, using push and pull rules. Once set up, these rules help automate the logistics of product
 movement based on specific conditions.
 
 .. seealso::
-   :doc:`Standard routes in Odoo <../daily_operations>`
+   :doc:`Standard routes in eYssen <../daily_operations>`
 
 .. note::
    Routes are applicable on products, product categories, shipping methods, :ref:`packagings
@@ -102,7 +102,7 @@ For more information about configuring rules, skip to the :ref:`Configure rules 
 Configuration
 =============
 
-Since *Routes* are a collection of *Push and Pull Rules*, Odoo helps you manage advanced route
+Since *Routes* are a collection of *Push and Pull Rules*, eYssen helps you manage advanced route
 configurations such as:
 
 - Manage product manufacturing chains.
@@ -126,13 +126,13 @@ To configure a route for a product, first, open the :guilabel:`Inventory` applic
    The :guilabel:`Storage Locations` feature is automatically activated with the
    :guilabel:`Multi-Step Routes` feature.
 
-Once this first step is completed, the user can use pre-configured routes that come with Odoo, or
+Once this first step is completed, the user can use pre-configured routes that come with eYssen, or
 they can create custom routes.
 
 Pre-configured routes
 ---------------------
 
-To access Odoo's pre-configured routes, go to :menuselection:`Inventory --> Configuration -->
+To access eYssen's pre-configured routes, go to :menuselection:`Inventory --> Configuration -->
 Warehouses`. Then, open a warehouse form. In the :guilabel:`Warehouse Configuration` tab, the user
 can view the warehouse's pre-configured routes for :guilabel:`Incoming Shipments` and
 :guilabel:`Outgoing Shipments`.
@@ -147,7 +147,7 @@ can view the warehouse's pre-configured routes for :guilabel:`Incoming Shipments
 Some more advanced routes, such as pick-pack-ship, are also available. The user can select the
 route that best fits their business needs. Once the :guilabel:`Incoming Shipments` and
 :guilabel:`Outgoing Shipments` routes are set, head to :menuselection:`Inventory --> Configuration
---> Routes` to see the specific routes that Odoo generated.
+--> Routes` to see the specific routes that eYssen generated.
 
 .. screenshot:: daily-operations-use-routes-preconfigured
    :menu: Inventory ‣ Configuration ‣ Routes
@@ -270,16 +270,16 @@ The rules are defined on the route form. First, go to :menuselection:`Inventory 
    :module: stock
    :notes: English UI, light theme, 1440px width.
 
-The available rules trigger various actions. If Odoo offers *Push* and *Pull* rules, others are
+The available rules trigger various actions. If eYssen offers *Push* and *Pull* rules, others are
 also available. Each rule has an :guilabel:`Action`:
 
 - :guilabel:`Pull From`: this rule is triggered by a need for the product in a specific location.
   The need can come from a sales order being validated or from a manufacturing order requiring a
-  specific component. When the need appears in the destination location, Odoo generates a picking to
-  fulfill this need.
+  specific component. When the need appears in the destination location, eYssen generates a picking
+  to fulfill this need.
 - :guilabel:`Push To`: this rule is triggered by the arrival of some products in the defined source
-  location. In the case of the user moving products to the source location, Odoo generates a picking
-  to move those products to the destination location.
+  location. In the case of the user moving products to the source location, eYssen generates a
+  picking to move those products to the destination location.
 - :guilabel:`Pull & Push`: this rule allows the generation of pickings in the two situations
   explained above. This means that when products are required at a specific location, a transfer is
   created from the previous location to fulfill that need. This creates a need in the previous

@@ -48,7 +48,7 @@ location during this session.
 Scanning a product's barcode adds it to the table (starting the count at `1`) or increases its
 counted quantity by one if it is already listed; the :guilabel:`+`/:guilabel:`-` buttons on each row
 do the same without a scanner, and the counted-quantity cell can also be typed into directly. The
-:guilabel:`Difference` column compares the counted quantity against what Odoo currently has on
+:guilabel:`Difference` column compares the counted quantity against what eYssen currently has on
 hand, and only appears once a product has been counted.
 
 .. tip::
@@ -58,8 +58,8 @@ hand, and only appears once a product has been counted.
 
 .. note::
    The table only lists products that have already been counted in this session (technically: quants
-   with :guilabel:`Counted Quantity` set). It does not pre-list every product Odoo expects to find at
-   the location.
+   with :guilabel:`Counted Quantity` set). It does not pre-list every product eYssen expects to find
+   at the location.
 
 Finalize the count
 ====================

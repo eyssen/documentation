@@ -84,7 +84,7 @@ operation types that are expected to break open packages.
 Preventing negative stock
 ==========================
 
-By default Odoo allows a stock quant to go negative — useful for some workflows, but often a sign
+By default eYssen allows a stock quant to go negative — useful for some workflows, but often a sign
 of a data-entry mistake or a missed reservation. The ``eyssen_stock_disallow_negative_stock``
 module adds a hard validation guard: any stock move or adjustment that would leave a quant with a
 negative quantity in an **internal** or **transit** location is rejected outright, unless an
@@ -124,9 +124,9 @@ being enabled is enough to allow negative stock for that combination:
    :notes: English UI, light theme, 1440px width, crop to the field group. The checkbox is only shown for
       storable goods.
 
-If none of the three overrides is enabled and an operation would push the quantity below zero, Odoo
-blocks the operation with a validation error naming the product, its internal reference and the
-location.
+If none of the three overrides is enabled and an operation would push the quantity below zero,
+eYssen blocks the operation with a validation error naming the product, its internal reference and
+the location.
 
 .. screenshot:: inventory-stock-control-negative-stock-error
    :menu: Inventory ‣ Delivery Orders ‣ (a delivery) ‣ Validate

@@ -8,9 +8,9 @@ All of a company's stock on-hand contributes to the valuation of its inventory. 
 be reflected in the company's accounting records to accurately show the value of the company and
 all of its assets.
 
-By default, Odoo uses a periodic inventory valuation (also known as manual inventory valuation).
+By default, eYssen uses a periodic inventory valuation (also known as manual inventory valuation).
 This method implies that the accounting team manually posts journal entries, based on the physical
-inventory of the company, and warehouse employees take the time to count the stock. In Odoo, each
+inventory of the company, and warehouse employees take the time to count the stock. In eYssen, each
 product category reflects this, with the :guilabel:`Costing Method` set to :guilabel:`Standard
 Price`, and the :guilabel:`Inventory Valuation` (not visible by default) set to :guilabel:`Manual`.
 
@@ -29,8 +29,8 @@ Alternatively, perpetual (automatic) inventory valuation creates real-time *jour
 
 This document is focused on the proper setup of automatic inventory valuation, which is an
 integrated valuation method that ensures journal entries in the *Accounting* app match stock
-valuation updates in the *Inventory* app. For an introduction of inventory valuation in Odoo, refer
-to the :doc:`using_inventory_valuation` documentation.
+valuation updates in the *Inventory* app. For an introduction of inventory valuation in eYssen,
+refer to the :doc:`using_inventory_valuation` documentation.
 
 .. warning::
    Switching from manual to automatic inventory valuation may cause discrepancies between stock
@@ -43,13 +43,13 @@ to the :doc:`using_inventory_valuation` documentation.
    #. Change the inventory valuation method to *Automatic*
    #. Return the existing stock, with the original monetary value (using an inventory adjustment)
 
-   Once the existing stock is recovered, the Odoo *Accounting* app automatically generates the
+   Once the existing stock is recovered, the eYssen *Accounting* app automatically generates the
    journal entries to corresponding stock valuation records.
 
 Configuration
 =============
 
-To properly set up automatic inventory valuation, follow these steps in Odoo:
+To properly set up automatic inventory valuation, follow these steps in eYssen:
 
 #. :ref:`Install Accounting app and enable specific settings
    <inventory/warehouses_storage/accounting-setup>`
@@ -132,7 +132,7 @@ Costing method
 
 After :ref:`enabling inventory valuation <inventory/warehouses_storage/accounting-setup>`, the
 *costing method* for calculating and recording inventory costs is defined on the product category in
-Odoo.
+eYssen.
 
 Go to :menuselection:`Inventory app --> Configuration --> Product Categories` and select the desired
 product category. In the :guilabel:`Inventory Valuation` section, select the appropriate
@@ -143,9 +143,9 @@ product category. In the :guilabel:`Inventory Valuation` section, select the app
 
    .. tab:: Standard Price
 
-      The default costing method in Odoo. The cost of the product is manually defined on the product
-      form, and this cost is used to compute the valuation. Even if the purchase price on a purchase
-      order differs, the valuation is the cost defined on the product form.
+      The default costing method in eYssen. The cost of the product is manually defined on the
+      product form, and this cost is used to compute the valuation. Even if the purchase price on a
+      purchase order differs, the valuation is the cost defined on the product form.
 
       .. list-table::
          :header-rows: 1
@@ -327,7 +327,7 @@ product category. In the :guilabel:`Inventory Valuation` section, select the app
 When the :guilabel:`Costing Method` is changed, products already in stock that were using the
 :guilabel:`Standard` costing method **do not** change value; rather, the existing units keep their
 value, and any product moves from then on affect the average cost, and the cost of the product will
-change. If the value in the :guilabel:`Cost` field on a product form is changed manually, Odoo
+change. If the value in the :guilabel:`Cost` field on a product form is changed manually, eYssen
 generates a corresponding record in the *Inventory Valuation* report.
 
 .. note::

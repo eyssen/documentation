@@ -56,7 +56,7 @@ a new one by clicking :guilabel:`New`.
 
 On the product form, under the :guilabel:`General Information` tab, set the :guilabel:`Product Type`
 to :guilabel:`Goods`, and make sure the :guilabel:`Track Inventory` checkbox is ticked. This is
-necessary for Odoo to track the product's stock levels and trigger reordering rules.
+necessary for eYssen to track the product's stock levels and trigger reordering rules.
 
 .. screenshot:: inventory-reordering-rules-product-type
    :menu: Inventory ‣ Products ‣ Products ‣ (a product) ‣ General Information tab
@@ -76,7 +76,8 @@ Next, configure the replenishment method (e.g. buy or manufacture).
 If the product is purchased, :ref:`install <general/install>` the **Purchase** app, and confirm that
 the :guilabel:`Purchase` checkbox is enabled under the product name. In the :guilabel:`Purchase`
 tab, add at least one vendor to the :doc:`vendor pricelist <../../../purchase/products/pricelist>`.
-Odoo uses the vendor at the top of the list to generate |RFQs| when reordering rules are triggered.
+eYssen uses the vendor at the top of the list to generate |RFQs| when reordering rules are
+triggered.
 
 In the :guilabel:`Inventory` tab's :guilabel:`Routes` field, tick the :guilabel:`Buy` checkbox.
 
@@ -88,7 +89,7 @@ the :guilabel:`Inventory` tab's :guilabel:`Routes` field, tick the :guilabel:`Ma
 
 Next, ensure at least one :doc:`bill of materials
 <../../../manufacturing/basic_setup/bill_configuration>` (BoM) is displayed in the :guilabel:`Bill
-of Materials` smart button at the top of the product form. This is necessary because Odoo only
+of Materials` smart button at the top of the product form. This is necessary because eYssen only
 creates manufacturing orders (MOs) for products with a |BoM|.
 
 If a |BoM| does not already exist for the product, click the :guilabel:`Bill of Materials` smart
@@ -252,8 +253,8 @@ navigate to :menuselection:`Purchase app --> Orders --> Requests for Quotation`.
 If the :guilabel:`Manufacture` route is selected, then an |MO| is generated. To view and manage
 |MOs|, navigate to :menuselection:`Manufacturing app --> Operations --> Manufacturing Orders`.
 
-When no route is selected, Odoo selects the :guilabel:`Route` specified in the :guilabel:`Inventory`
-tab of the product form.
+When no route is selected, eYssen selects the :guilabel:`Route` specified in the
+:guilabel:`Inventory` tab of the product form.
 
 .. tip::
    The scheduler is set to run once a day, by default.
@@ -311,15 +312,15 @@ generates the purchase or manufacturing order with the specified amounts :guilab
 Route
 =====
 
-Odoo allows for multiple routes to be selected as replenishment methods under the
+eYssen allows for multiple routes to be selected as replenishment methods under the
 :guilabel:`Inventory` tab on each product form. For instance, it is possible to select both
-:guilabel:`Buy` and :guilabel:`Manufacture`, indicating to Odoo that the product can be bought or
+:guilabel:`Buy` and :guilabel:`Manufacture`, indicating to eYssen that the product can be bought or
 manufactured.
 
 .. seealso::
    :ref:`Set route on product form <inventory/warehouses_storage/set-method>`
 
-Odoo also enables users to set a preferred route for a product's reordering rule. This is the
+eYssen also enables users to set a preferred route for a product's reordering rule. This is the
 replenishment method (e.g., buying or manufacturing) that the rule defaults to, if multiple are
 available.
 
@@ -355,9 +356,9 @@ advanced configurations of reordering rules. Consider the following:
 .. _inventory/warehouses_storage/set-vendor:
 
 - :guilabel:`Vendor`: When the selected :guilabel:`Route` is :guilabel:`Buy`, setting the
-  :guilabel:`Vendor` field to one of the multiple vendors on the vendor pricelist indicates to Odoo
-  that the vendor is automatically populated on |RFQs| when a reordering rule triggers the creation
-  of a purchase order.
+  :guilabel:`Vendor` field to one of the multiple vendors on the vendor pricelist indicates to
+  eYssen that the vendor is automatically populated on |RFQs| when a reordering rule triggers the
+  creation of a purchase order.
 
 .. _inventory/warehouses_storage/set-bom-field:
 
@@ -425,9 +426,10 @@ advanced configurations of reordering rules. Consider the following:
 Just-in-time logic
 ==================
 
-*Just-in-time logic* in Odoo minimizes storage costs by placing orders precisely to meet deadlines.
-This is achieved using the :ref:`forecasted date <inventory/warehouses_storage/forecasted-date>`,
-which determines when replenishment is necessary to avoid overstocking.
+*Just-in-time logic* in eYssen minimizes storage costs by placing orders precisely to meet
+deadlines. This is achieved using the :ref:`forecasted date
+<inventory/warehouses_storage/forecasted-date>`, which determines when replenishment is necessary to
+avoid overstocking.
 
 The forecasted date is the **earliest possible date** to receive a product if the replenishment
 process starts immediately. It is calculated by summing the lead times linked to the replenishment
@@ -437,8 +439,8 @@ process, such as :ref:`vendor lead times <inventory/warehouses_storage/purchase-
 automatic and manual reordering rules work this way.
 
 .. example::
-   For a product with a 5-day total lead time and a sales order delivery date in 10 days, Odoo waits
-   5 days to place the order, ensuring it arrives just in time for delivery.
+   For a product with a 5-day total lead time and a sales order delivery date in 10 days, eYssen
+   waits 5 days to place the order, ensuring it arrives just in time for delivery.
 
 Important considerations:
 
@@ -455,7 +457,7 @@ Forecasted date and To Order quantity
 
 The *forecasted date* is the earliest receipt date for a product, if it is ordered right now. It is
 calculated by summing the lead times linked to the product's replenishment process. The total of
-these lead times, added to the current date, determines when Odoo checks for demanded stock.
+these lead times, added to the current date, determines when eYssen checks for demanded stock.
 
 To view the forecasted date go to the replenishment report and click the :icon:`fa-info-circle`
 :guilabel:`(info)` icon for the desired reordering rule. The :guilabel:`Replenishment Information`
@@ -473,7 +475,7 @@ pop-up window displays the :guilabel:`Forecasted Date` and various lead times.
    will appear on the replenishment report today, in the **To Order** field.
 
    However, if the delivery date were later than December 3rd, it would not yet appear on the
-   report. Odoo only displays quantities to replenish when they fall within the forecasted date
+   report. eYssen only displays quantities to replenish when they fall within the forecasted date
    window, ensuring orders are placed precisely when needed.
 
    .. screenshot:: inventory-reordering-rules-replenishment-info
@@ -497,7 +499,7 @@ For example:
 
 The **To Order** quantity is the total demand on the forecasted date.
 
-By timing purchase orders based on the combined lead times, Odoo optimizes stock levels, keeping
+By timing purchase orders based on the combined lead times, eYssen optimizes stock levels, keeping
 inventory minimal while ensuring future requirements are ordered at the last possible
 moment—strategic procrastination without the stress!
 
@@ -540,7 +542,7 @@ Visibility days
 ===============
 
 *Visibility days* enable the ability to determine if additional quantities should be added to the
-planned replenishment. Odoo checks if forecasted stock on the forecasted date will drop below the
+planned replenishment. eYssen checks if forecasted stock on the forecasted date will drop below the
 minimum in the reordering rule. **Only if** it is time to reorder, visibility days check additional
 future demand by the specified number of days.
 
@@ -555,7 +557,7 @@ Next, enable the :guilabel:`Visibility Days` field by clicking the |adjust| to t
 choosing the feature from the drop-down menu. Then, enter the desired visibility days.
 
 .. important::
-   The forecasted date is never pushed forward or extended; Odoo only checks the extra visibility
+   The forecasted date is never pushed forward or extended; eYssen only checks the extra visibility
    days if the stock falls below the minimum threshold on the forecasted date.
 
 Example where visibility days is triggered
@@ -566,10 +568,10 @@ A product shipped from Asia has a combined vendor lead time of 30 days and a shi
 tariffs).
 
 - November 4: Current date. The forecasted date is December 4 (30 days later).
-- |SO| 1: Requires the product by Dec 4. Odoo places the order today, costing $100.
-- |SO| 2: Requires the product by Dec 19. Normally, Odoo would order on Nov 19, costing an
+- |SO| 1: Requires the product by Dec 4. eYssen places the order today, costing $100.
+- |SO| 2: Requires the product by Dec 19. Normally, eYssen would order on Nov 19, costing an
   additional $100.
-- |SO| 3: Requires the product by Dec 25. Normally, Odoo would order on Nov 25, costing another
+- |SO| 3: Requires the product by Dec 25. Normally, eYssen would order on Nov 25, costing another
   $100.
 
 Ordering separately for these sales orders totals $300 in shipping costs.
@@ -584,7 +586,7 @@ Ordering separately for these sales orders totals $300 in shipping costs.
    :module: stock
    :notes: Simple schematic drawing, no UI. Light theme, readable at 1440px.
 
-Setting :guilabel:`Visibility Days` to `20.0` allows Odoo to "look ahead" 20 days from December 4
+Setting :guilabel:`Visibility Days` to `20.0` allows eYssen to "look ahead" 20 days from December 4
 (|SO| 1's forecasted date) to December 24.
 
 - It groups |SO| 2's order with |SO| 1, reducing shipping costs by consolidating orders.
@@ -597,7 +599,7 @@ Considering the example above, if |SO| 1 does not exist, then:
 
 - **November 4**: Current date. The forecasted date is December 4 (30 days later).
 - **November 5**: The forecasted date shifts to December 5.
-- |SO| 2: Requires the product by December 19. Odoo will only trigger the order on November 19,
+- |SO| 2: Requires the product by December 19. eYssen will only trigger the order on November 19,
   meaning the user will not see a replenishment notification until then.
 
 This shows that visibility days complement just-in-time logic by optimizing it to balance

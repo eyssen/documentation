@@ -18,9 +18,9 @@ Most retail products use EAN-13 barcodes, also known as Global Trade Identificat
 To create a new |GTIN| for a product, a company must have a GS1 Company Prefix. See :doc:`GS1
 nomenclature <../operations/gs1_nomenclature>` for more information about using this system.
 
-Odoo supports using any string as a barcode, so users can also create custom internal references to
-use with barcode scanners. See :doc:`Default nomenclature <../operations/barcode_nomenclature>` to
-learn about optional conventions around barcodes and default values in Odoo.
+eYssen supports using any string as a barcode, so users can also create custom internal references
+to use with barcode scanners. See :doc:`Default nomenclature <../operations/barcode_nomenclature>`
+to learn about optional conventions around barcodes and default values in eYssen.
 
 .. note::
    The default nomenclature (|UPC|/|EAN|) is active for every company out of the box, so no setup

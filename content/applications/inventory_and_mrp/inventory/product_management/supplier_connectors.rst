@@ -3,8 +3,8 @@ Supplier connectors
 ===================
 
 The supplier connector brings the catalog, the purchase prices, the stock levels, and the images of
-a wholesaler into Odoo, keeps them up to date, and can send purchase orders to the supplier and read
-back its order confirmations, shipping notices, and invoices. It is a single configurable
+a wholesaler into eYssen, keeps them up to date, and can send purchase orders to the supplier and
+read back its order confirmations, shipping notices, and invoices. It is a single configurable
 connector: the connections, their feeds, and the field mappings are set up on the user interface,
 for any supplier. It works on top of :doc:`Supplier stock and data <supplier_products>`: the
 connector fills the same vendor lines and supplier stock that are described on that page.

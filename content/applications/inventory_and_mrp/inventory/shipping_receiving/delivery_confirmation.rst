@@ -2,7 +2,7 @@
 Delivery confirmation: signature, SMS
 =====================================
 
-Beyond the printed documents, Odoo can collect a **signature** from the person receiving the goods
+Beyond the printed documents, eYssen can collect a **signature** from the person receiving the goods
 and send the customer an **SMS** the moment a delivery is validated. Both are optional features of
 the *Inventory* app and are configured independently of the delivery method.
 
@@ -47,7 +47,7 @@ The signature can be collected either before validating the transfer or after it
 SMS confirmation
 ================
 
-Odoo can text the customer when the last goods movement of their order is validated, so they know
+eYssen can text the customer when the last goods movement of their order is validated, so they know
 the parcel is on its way.
 
 To set it up, go to :menuselection:`Inventory app --> Configuration --> Settings`, and in the
@@ -60,8 +60,8 @@ service, so the database needs SMS credits.
 
 .. note::
    The setting is stored per company, and the message is only sent for **outgoing** transfers whose
-   customer has a valid mobile number. The first time a delivery would trigger an SMS, Odoo shows a
-   confirmation dialog so the message is never sent by accident.
+   customer has a valid mobile number. The first time a delivery would trigger an SMS, eYssen shows
+   a confirmation dialog so the message is never sent by accident.
 
 .. screenshot:: shipping-receiving-delivery-confirmation-sms-setting
    :menu: Inventory ‣ Configuration ‣ Settings

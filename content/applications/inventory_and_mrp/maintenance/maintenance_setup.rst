@@ -5,7 +5,7 @@ Maintenance setup
 .. |MTBF| replace:: :abbr:`MTBF (Mean Time Between Failure)`
 .. |MTTR| replace:: :abbr:`MTTR (Mean Time To Repair)`
 
-Odoo *Maintenance* helps companies schedule corrective and preventive maintenance on the equipment
+eYssen *Maintenance* helps companies schedule corrective and preventive maintenance on the equipment
 used across the company. This helps avoid equipment breakdowns and emergency repair costs.
 
 Dashboard
@@ -104,9 +104,9 @@ Once ready, click :guilabel:`Save` to save changes.
 Equipment
 =========
 
-In Odoo *Maintenance*, *equipment* refers to any machine or tool used by the company. Equipment can
-include technology such as computers or tablets, power tools, vehicles, manufacturing machines, and
-more.
+In eYssen *Maintenance*, *equipment* refers to any machine or tool used by the company. Equipment
+can include technology such as computers or tablets, power tools, vehicles, manufacturing machines,
+and more.
 
 Equipment categories
 --------------------

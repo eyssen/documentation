@@ -14,7 +14,7 @@ Replenish on order (MTO)
 a draft order every time a product is needed to fulfill a sales order (SO) or as a component in a
 manufacturing order (MO).
 
-- For :doc:`purchased products <../../../purchase/manage_deals/rfq>`, Odoo creates a |RFQ|
+- For :doc:`purchased products <../../../purchase/manage_deals/rfq>`, eYssen creates a |RFQ|
 - For :doc:`manufactured products
   <../../../manufacturing/basic_setup/configure_manufacturing_product>`, it creates a |MO|
 
@@ -29,7 +29,7 @@ This approach offers clear traceability, since each |RFQ| or |MO| is tied back t
    document instead of cancelling it.
 
 .. note::
-   If an |RFQ| or |MO| is cancelled, Odoo does not automatically generate a replacement. A new
+   If an |RFQ| or |MO| is cancelled, eYssen does not automatically generate a replacement. A new
    replenishment document must be created manually, but it **cannot** be linked back to the original
    |SO| through the smart button.
 
@@ -44,7 +44,7 @@ In order to use the |MTO| route, the :guilabel:`Multi-Step Routes` feature must 
 so, navigate to :menuselection:`Inventory app --> Configuration --> Settings`, and tick the checkbox
 next to :guilabel:`Multi-Step Routes`, under the :guilabel:`Warehouse` heading.
 
-By default, Odoo sets the |MTO| route as *archived*. This is because |MTO| is a somewhat niche
+By default, eYssen sets the |MTO| route as *archived*. This is because |MTO| is a somewhat niche
 workflow that is only used by certain companies. However, it is easy to unarchive the route in just
 a few simple steps.
 
@@ -92,8 +92,8 @@ Order (MTO)` route in the :guilabel:`Routes` section, along with the :guilabel:`
 
 .. important::
    The :guilabel:`Replenish on Order (MTO)` route **does not** work unless another route is selected
-   as well. This is because Odoo needs to know how to replenish the product when an order is placed
-   for it (buy or manufacture it).
+   as well. This is because eYssen needs to know how to replenish the product when an order is
+   placed for it (buy or manufacture it).
 
 .. screenshot:: inventory-mto-product-routes
    :menu: Inventory ‣ Products ‣ Products ‣ (a product) ‣ Inventory tab
@@ -111,8 +111,8 @@ Click the :guilabel:`Purchase` tab and specify a :guilabel:`Vendor` and the :gui
 sell the product for.
 
 .. important::
-   Specifying a vendor is essential for this workflow, because Odoo cannot generate an |RFQ| without
-   knowing who the product is purchased from.
+   Specifying a vendor is essential for this workflow, because eYssen cannot generate an |RFQ|
+   without knowing who the product is purchased from.
 
 If the product is manufactured, make sure it has a bill of materials (BOM) configured for it. To do
 so, click the :guilabel:`Bill of Materials` smart button at the top of the screen, then click

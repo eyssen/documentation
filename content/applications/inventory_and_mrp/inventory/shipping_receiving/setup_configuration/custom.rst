@@ -55,7 +55,7 @@ connectors. It differs from those options in how the price is found and where th
      - None — no API, no credentials, no per-label fee
 
 .. note::
-   Because nothing reports the parcel's journey back to Odoo, the :guilabel:`Actual Customer
+   Because nothing reports the parcel's journey back to eYssen, the :guilabel:`Actual Customer
    Receipt Date` used by carrier-tracking integrations is never filled for Custom deliveries; the
    sales order's delivery status is still computed from the validated transfers as described in
    :doc:`../delivery_status_and_dates`.

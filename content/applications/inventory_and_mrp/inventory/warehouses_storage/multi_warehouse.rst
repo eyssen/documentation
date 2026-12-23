@@ -2,13 +2,14 @@
 Multi-warehouse operations
 ==========================
 
-Companies that stock the same products in more than one warehouse need three things standard Odoo
-does not fully provide out of the box: a controlled way to move goods *between* warehouses through
-an arbitrary number of pick/pack/ship steps, the ability to source individual sales order lines from
-different warehouses instead of one warehouse per order, and a webshop whose availability is
-computed from several warehouses (or from explicit stock rules) instead of a single warehouse. The
-eYssen multi-warehouse modules add all three, plus carrier-specific pickup/delivery address logic
-for internal transfers shipped through the eYssen **Custom** and **GLS** delivery integrations.
+Companies that stock the same products in more than one warehouse need three things that the
+standard setup does not fully provide out of the box: a controlled way to move goods *between*
+warehouses through an arbitrary number of pick/pack/ship steps, the ability to source individual
+sales order lines from different warehouses instead of one warehouse per order, and a webshop whose
+availability is computed from several warehouses (or from explicit stock rules) instead of a single
+warehouse. The eYssen multi-warehouse modules add all three, plus carrier-specific pickup/delivery
+address logic for internal transfers shipped through the eYssen **Custom** and **GLS** delivery
+integrations.
 
 Key features
 ============
@@ -217,7 +218,7 @@ main warehouse and another from a regional one — instead of forcing the whole 
   the order's.
 
 The :guilabel:`Warehouse` column is only shown to users in the **Multiple Warehouses** group, which
-Odoo enables automatically once a company has more than one warehouse, and becomes read-only once
+eYssen enables automatically once a company has more than one warehouse, and becomes read-only once
 the order leaves the :guilabel:`Quotation` / :guilabel:`Quotation Sent` stage.
 
 Webshop stock availability
@@ -395,7 +396,7 @@ store company does not exist on the supplying company.
 Configuration
 =============
 
-#. **Enable multi-warehouse mode.** This is a standard Odoo mechanism, not an eYssen setting:
+#. **Enable multi-warehouse mode.** This is a standard mechanism, not a separate setting:
    creating a second warehouse for a company (:menuselection:`Inventory --> Configuration -->
    Warehouses --> New`) automatically activates the :guilabel:`Storage Locations` setting and
    grants the **Multiple Warehouses** access group to internal users. The per-line

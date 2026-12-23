@@ -2,7 +2,7 @@
 Serial numbers
 ==============
 
-*Serial numbers* are one of the two ways to identify and track products in Odoo, along with
+*Serial numbers* are one of the two ways to identify and track products in eYssen, along with
 :doc:`lots <lots>`. A serial number is a unique identifier assigned to a product to distinguish it
 from other products in a series. Serial numbers can consist of several character types: they can
 contain numbers, letters, other typographical characters, or any mix of these character types.
@@ -100,7 +100,7 @@ assigned to newly-received or manufactured batches of this product.
 Assign serial numbers
 =====================
 
-In Odoo, serial numbers can be assigned at several times and places:
+In eYssen, serial numbers can be assigned at several times and places:
 
 - When a product is :ref:`already in stock <inventory/product_management/already-in-stock>`
 - Via the :ref:`Moves smart button <inventory/product_management/moves-button>` on a receipt
@@ -122,7 +122,7 @@ do so, go to :menuselection:`Inventory --> Products --> Lots/Serial Numbers`, an
 :guilabel:`Lot/Serial Number` is generated automatically.
 
 .. tip::
-   While Odoo automatically generates a new lot/serial number to follow the most recent number, it
+   While eYssen automatically generates a new lot/serial number to follow the most recent number, it
    can be edited and changed to any desired number, by clicking the line under the
    :guilabel:`Lot/Serial Number` field, and changing the generated number.
 
@@ -258,13 +258,13 @@ the :guilabel:`Open: Stock move` pop-up window.
 Doing so opens a new popup, :guilabel:`Generate Serial numbers`, which contains a few fields:
 
 - :guilabel:`First SN`: Input the first serial number that should start the sequence. From there,
-  Odoo automatically detects what pattern should be followed to generate more serial numbers.
+  eYssen automatically detects what pattern should be followed to generate more serial numbers.
 - :guilabel:`Number of SN`: Specify the desired number of serial numbers to generate.
 
   .. note::
      The number of serials generated will be reflected in the :guilabel:`Quantity` field on a
      receipt or delivery order. Even if the number of serial numbers generated exceeds the
-     :guilabel:`Demand` value, Odoo still allows the quantity (based on the serial numbers) to be
+     :guilabel:`Demand` value, eYssen still allows the quantity (based on the serial numbers) to be
      delivered or received.
 
      .. screenshot:: inventory-serial-numbers-generate-quantity

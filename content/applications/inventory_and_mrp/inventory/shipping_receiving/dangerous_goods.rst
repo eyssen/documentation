@@ -5,8 +5,8 @@ Dangerous goods (ADR)
 Companies that ship hazardous substances by road in Europe must classify those goods according to
 the *European Agreement concerning the International Carriage of Dangerous Goods by Road* (ADR), and
 must know, for every consignment, how close it is to the exemption threshold of the agreement. Two
-eYssen modules bring that information into Odoo: the products carry their ADR classification, and
-every transfer shows the resulting **ADR points**.
+eYssen modules bring that information into the database: the products carry their ADR
+classification, and every transfer shows the resulting **ADR points**.
 
 .. seealso::
    `ADR (treaty) <https://en.wikipedia.org/wiki/ADR_(treaty)>`_ and the
@@ -100,11 +100,11 @@ ADR points on transfers
 =======================
 
 Every transfer shows an :guilabel:`ADR points` figure in the :guilabel:`Other Info` tab, computed as
-the sum of its lines. For each line, Odoo takes the quantity — the product's weight when the product
-has one, otherwise the quantity converted to the product's reference unit of measure — and
+the sum of its lines. For each line, eYssen takes the quantity — the product's weight when the
+product has one, otherwise the quantity converted to the product's reference unit of measure — and
 multiplies it by the factor of the goods entry: a factor tied to the UN number where the agreement
-defines one, and otherwise the factor of the transport category (category 1 → 50, 2 → 3, 3 → 1,
-4 → 0). Lines whose product carries no dangerous goods entry contribute nothing.
+defines one, and otherwise the factor of the transport category (category 1 → 50, 2 → 3, 3 → 1, 4 →
+0). Lines whose product carries no dangerous goods entry contribute nothing.
 
 The figure lets the warehouse see at a glance whether a consignment stays under the ADR exemption
 threshold, and therefore whether the full set of transport requirements applies to the vehicle.

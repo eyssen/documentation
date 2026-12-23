@@ -5,10 +5,10 @@ Manufacturing product configuration
 .. _manufacturing/management/configure-manufacturing-product:
 .. |BOM| replace:: :abbr:`BoM (Bill of Materials)`
 
-In order to manufacture a product in Odoo *Manufacturing*, the product must be properly configured.
-Doing so consists of enabling the *Manufacturing* route and configuring a bill of materials (BoM)
-for the product. Once these steps are completed, the product is selectable when creating a new
-manufacturing order.
+In order to manufacture a product in eYssen *Manufacturing*, the product must be properly
+configured. Doing so consists of enabling the *Manufacturing* route and configuring a bill of
+materials (BoM) for the product. Once these steps are completed, the product is selectable when
+creating a new manufacturing order.
 
 Activate the Manufacture route
 ==============================
@@ -18,7 +18,7 @@ navigating to :menuselection:`Manufacturing --> Products --> Products`. Then, se
 product, or create a new one by clicking :guilabel:`New`.
 
 On the product page, select the :guilabel:`Inventory` tab, then enable the :guilabel:`Manufacture`
-checkbox in the :guilabel:`Operations` section. This tells Odoo the product can be manufactured.
+checkbox in the :guilabel:`Operations` section. This tells eYssen the product can be manufactured.
 
 .. screenshot:: manufacturing-configure-product-route
    :menu: Manufacturing ‣ Products ‣ Products ‣ (product) ‣ Inventory tab
@@ -55,8 +55,8 @@ number) before clicking :guilabel:`Produce All`.
 Configure a bill of materials (BoM)
 ===================================
 
-Next, a |BOM| must be configured for the product so Odoo knows how it is manufactured. A |BOM| is a
-list of the components and operations required to manufacture a product.
+Next, a |BOM| must be configured for the product so eYssen knows how it is manufactured. A |BOM| is
+a list of the components and operations required to manufacture a product.
 
 To create a |BOM| for a specific product, navigate to :menuselection:`Manufacturing --> Products -->
 Products`, then select the product. On the product page, click the :guilabel:`Bill of Materials`
@@ -106,6 +106,6 @@ to finish adding operations, or :guilabel:`Save & New` to add more.
 .. admonition:: Learn more
 
    The section above provides instructions for creating a basic |BOM| that allows a product to be
-   manufactured in Odoo. However, it is by no means an exhaustive summary of all the options
+   manufactured in eYssen. However, it is by no means an exhaustive summary of all the options
    available when configuring a |BOM|. For more information about bills of materials, see the
    documentation on how to :doc:`create a bill of materials <bill_configuration>`.

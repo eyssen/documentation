@@ -4,7 +4,7 @@ Putaway rules
 
 Putaway is the process of routing products to appropriate storage locations upon shipment arrival.
 
-Odoo can accomplish this seamlessly using *putaway rules*, which dictate how products move through
+eYssen can accomplish this seamlessly using *putaway rules*, which dictate how products move through
 specified warehouse locations.
 
 Upon shipment arrival, operations are generated based on putaway rules to efficiently move products
@@ -87,13 +87,13 @@ specified in the :guilabel:`Store to` field.
 
 .. note::
    A best practice for an empty putaway rule is to specify the :guilabel:`Last used`
-   :guilabel:`Sublocation`. Specifying :guilabel:`Last used` ensures that Odoo suggests the last
+   :guilabel:`Sublocation`. Specifying :guilabel:`Last used` ensures that eYssen suggests the last
    location used to store a product.
 
 Putaway rule priority
 ---------------------
 
-Odoo selects a putaway rule based on the following priority list (from highest to lowest) until a
+eYssen selects a putaway rule based on the following priority list (from highest to lowest) until a
 match is found:
 
 #. Package type and product

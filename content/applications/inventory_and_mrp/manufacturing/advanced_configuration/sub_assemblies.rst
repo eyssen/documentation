@@ -118,7 +118,7 @@ the recommended approach for managing a multilevel |BOM|. This setup uses the **
 **Manufacturing**, and **Purchase** apps.
 
 .. important::
-   This is only one example of how to set up a multilevel |BOM| in Odoo. Consider any unique
+   This is only one example of how to set up a multilevel |BOM| in eYssen. Consider any unique
    circumstances that need to be addressed during the configuration, and make sure they are included
    in the setup. If any specific help is needed during setup, consider consulting a support
    provider.
@@ -130,7 +130,7 @@ Follow the steps in the :ref:`Create a multilevel BoM <manufactuing/advanced/cre
 section to build the |BOMs|.
 
 Make sure to build the multilevel |BOM| from the bottom up. Start by creating the lowest-level
-component products in Odoo, then the subassembly products that those are used for, then the |BOM|
+component products in eYssen, then the subassembly products that those are used for, then the |BOM|
 for that subassembly, and repeat until every level of the multilevel |BOM| is created.
 
 Set the initial inventory
@@ -178,7 +178,7 @@ business.
 Enter vendor and manufacturing lead times
 -----------------------------------------
 
-Vendor and manufacturing lead times are used by Odoo to coordinate production and procurement
+Vendor and manufacturing lead times are used by eYssen to coordinate production and procurement
 actions to fulfill orders on time. Set vendor lead times for components that are purchased. These
 can appear at any level in a multilevel |BOM| except the final product. Set manufacturing lead times
 for products that are built using a |BOM|. These can appear at any level in a multilevel |BOM|
@@ -190,16 +190,17 @@ except the lowest level (when individual components are procured).
 Build out operations to handle the production flow
 --------------------------------------------------
 
-First, determine the current manufacturing flow for the business, then match the corresponding Odoo
-setup. The list below are only some of the configuration pieces that could be involved in this step.
+First, determine the current manufacturing flow for the business, then match the corresponding
+eYssen setup. The list below are only some of the configuration pieces that could be involved in
+this step.
 
 - **Manufacturing Steps**: Consider how many manufacturing steps are taken (one-, two-, or
   three-step manufacturing).
 - **Work Centers**: Decide if any :doc:`work centers <using_work_centers>` need to be configured.
 
 .. tip::
-   Manufacturing operations is an art and a science, so configuring an established flow into Odoo is
-   the recommended approach for this step. Read more about :doc:`manufacturing in Odoo
+   Manufacturing operations is an art and a science, so configuring an established flow into eYssen
+   is the recommended approach for this step. Read more about :doc:`manufacturing in eYssen
    <../../manufacturing>`
 
 Configuration summary

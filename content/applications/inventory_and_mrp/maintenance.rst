@@ -7,7 +7,7 @@
 Maintenance
 ===========
 
-**Odoo Maintenance** helps extend the effectiveness of equipment by keeping track of maintenance
+**eYssen Maintenance** helps extend the effectiveness of equipment by keeping track of maintenance
 requirements.
 
 .. toctree::

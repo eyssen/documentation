@@ -22,7 +22,7 @@ be sent from the vendor, since they must first be manufactured by them.
 Configuration
 =============
 
-To use subcontracting in Odoo, navigate to :menuselection:`Manufacturing app --> Configuration -->
+To use subcontracting in eYssen, navigate to :menuselection:`Manufacturing app --> Configuration -->
 Settings`, and tick the checkbox next to the :guilabel:`Subcontracting` setting, under the
 :guilabel:`Operations` heading. Then, click :guilabel:`Save`.
 
@@ -134,7 +134,7 @@ from the subcontractor.
    the product's form, **and** there is not enough stock of the product on-hand to fulfill the |SO|.
 
    If there is enough stock on-hand, confirming an |SO| for the product creates a delivery order
-   instead, because Odoo assumes that the |SO| is fulfilled using the stock in the warehouse.
+   instead, because eYssen assumes that the |SO| is fulfilled using the stock in the warehouse.
 
    This is not the case for subcontracted products that are dropshipped to the end customer. In that
    case, a |PO| is **always** created, even if there is enough stock on-hand.

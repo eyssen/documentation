@@ -156,8 +156,8 @@ fields of the form are as follows:
 - :guilabel:`Weight`: weight of an empty package (e.g. an empty box, pallet).
 
 .. note::
-   Odoo calculates the package's weight by adding the weight of the empty package plus the weight of
-   the item(s), which can be found in the :guilabel:`Weight` field, in the :guilabel:`Inventory`
+   eYssen calculates the package's weight by adding the weight of the empty package plus the weight
+   of the item(s), which can be found in the :guilabel:`Weight` field, in the :guilabel:`Inventory`
    tab, of each product form.
 
 - :guilabel:`Max Weight`: maximum shipping weight allowed in the package.

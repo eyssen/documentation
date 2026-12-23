@@ -15,9 +15,9 @@ The following sections contain examples of how GS1 barcodes provided by the busi
 common warehouse items.
 
 .. important::
-   Odoo **does not** create GS1 barcodes. Businesses must purchase a unique Global Trade Item Number
-   (GTIN) from GS1. Then, they can combine their existing GS1 barcodes with product and supply chain
-   information (also provided by GS1) to create barcodes in Odoo.
+   eYssen **does not** create GS1 barcodes. Businesses must purchase a unique Global Trade Item
+   Number (GTIN) from GS1. Then, they can combine their existing GS1 barcodes with product and
+   supply chain information (also provided by GS1) to create barcodes in eYssen.
 
 .. important::
    In this database, the barcode-scan fields used on receipts, deliveries, transfers, and orders
@@ -41,7 +41,7 @@ To build a GS1 barcode that contains information about a product, its quantities
 number, the following barcode patterns and Application Identifiers (A.I.) are used:
 
 +------------+--------------------------+------+----------------------------------+------------------------------------------+
-|    Name    |        Rule Name         | A.I. |       Barcode Pattern            |              Field in Odoo               |
+|    Name    |        Rule Name         | A.I. |       Barcode Pattern            |              Field in eYssen             |
 +============+==========================+======+==================================+==========================================+
 | Product    | Global Trade Item Number | 01   | (01)(\\d{14})                    | :guilabel:`Barcode` field on product form|
 |            | (GTIN)                   |      |                                  |                                          |
@@ -124,7 +124,7 @@ To build a GS1 barcode that contains products measured in a non-unit quantity, l
 example, the following barcode patterns are used:
 
 +-------------+--------------------------+----------+--------------------+----------------------------+
-|    Name     |        Rule Name         |   A.I.   |  Barcode Pattern   |       Field in Odoo        |
+|    Name     |        Rule Name         |   A.I.   |  Barcode Pattern   |       Field in eYssen      |
 +=============+==========================+==========+====================+============================+
 | Product     | Global Trade Item Number | 01       | (01)(\\d{14})      | :guilabel:`Barcode` field  |
 |             | (GTIN)                   |          |                    | on product form            |

@@ -15,12 +15,12 @@ country that uses the imperial system. In that case, the business needs to conve
 Another case for unit conversion is when a business buys products in a big pack from a supplier, and
 then sells those products in individual units.
 
-Odoo can be set up to use different *units of measure (UoM)* for one product.
+eYssen can be set up to use different *units of measure (UoM)* for one product.
 
 Configuration
 =============
 
-To use different units of measure in Odoo, first go to :menuselection:`Inventory app -->
+To use different units of measure in eYssen, first go to :menuselection:`Inventory app -->
 Configuration --> Settings`, and under the :guilabel:`Products` section, activate the
 :guilabel:`Units of Measure` setting. Then, click :guilabel:`Save`.
 
@@ -38,8 +38,8 @@ Units of measure categories
 
 After enabling the *Units of Measure* setting, view the default units of measure categories in
 :menuselection:`Inventory app --> Configuration --> UoM Categories`. The category is important for
-unit conversion; Odoo can convert a product's units from one unit to another **only** if both units
-belong to the same category.
+unit conversion; eYssen can convert a product's units from one unit to another **only** if both
+units belong to the same category.
 
 .. screenshot:: inventory-uom-categories
    :menu: Inventory ‣ Configuration ‣ UoM Categories
@@ -51,7 +51,7 @@ belong to the same category.
    :notes: English UI, light theme, 1440px width, crop to the list.
 
 Each units of measure category has a reference unit. The reference unit is highlighted in blue in
-the :guilabel:`Uom` column of the :guilabel:`Units of Measure Categories` page. Odoo uses the
+the :guilabel:`Uom` column of the :guilabel:`Units of Measure Categories` page. eYssen uses the
 reference unit as a base for any new units.
 
 To create a new unit, first select the correct category from the :guilabel:`Units of Measure
@@ -162,7 +162,7 @@ document formats that require a standardized unit code.
 Unit conversion
 ===============
 
-Odoo automatically converts unit measurements when products have different :abbr:`UoMs (Units of
+eYssen automatically converts unit measurements when products have different :abbr:`UoMs (Units of
 Measure)` and purchase :abbr:`UoMs (Units of Measure)`.
 
 This occurs in various scenarios, including:
@@ -181,15 +181,15 @@ This occurs in various scenarios, including:
 Buy products in the purchase UoM
 --------------------------------
 
-When creating a new request for quotation (RFQ) in the *Purchase* app, Odoo automatically uses the
+When creating a new request for quotation (RFQ) in the *Purchase* app, eYssen automatically uses the
 product's specified purchase unit of measure. If needed, manually edit the :guilabel:`UoM` value on
 the |RFQ|.
 
 After the |RFQ| is confirmed into a |PO|, click the :guilabel:`Receipt` smart button at the top of
 the |PO|.
 
-Odoo automatically converts the purchase unit of measure into the product's sales/inventory unit of
-measure, so the :guilabel:`Demand` column of the delivery receipt shows the converted quantity.
+eYssen automatically converts the purchase unit of measure into the product's sales/inventory unit
+of measure, so the :guilabel:`Demand` column of the delivery receipt shows the converted quantity.
 
 .. example::
    When the product's purchase :guilabel:`UoM` is `Box of 6`, and its sales/inventory unit of
@@ -251,11 +251,11 @@ purchase |UOM| can be edited directly on the |PO|.
 Sell in a different UoM
 -----------------------
 
-When creating a new quotation in the *Sales* app, Odoo automatically uses the product's specified
+When creating a new quotation in the *Sales* app, eYssen automatically uses the product's specified
 unit of measure. If needed, the :guilabel:`UoM` can be manually edited on the quotation.
 
 After the quotation is sent to the customer, and confirmed into a sales order (SO), click the
-:guilabel:`Delivery` smart button at the top of the |SO|. Odoo automatically converts the unit of
+:guilabel:`Delivery` smart button at the top of the |SO|. eYssen automatically converts the unit of
 measure into the product's inventory unit of measure, so the :guilabel:`Demand` column of the
 delivery shows the converted quantity.
 

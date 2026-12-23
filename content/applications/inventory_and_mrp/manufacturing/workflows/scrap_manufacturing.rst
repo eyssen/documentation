@@ -10,7 +10,7 @@ items are damaged, defective, or no longer usable.
 Tracking scrapped materials helps manufacturers monitor waste, identify process issues, and account
 for production costs.
 
-In Odoo, scrapped items are removed from physical inventory and moved to a virtual location called
+In eYssen, scrapped items are removed from physical inventory and moved to a virtual location called
 *Virtual Locations/Scrap*. This location is not a physical space—it is a way to log and track losses
 without affecting real stock levels.
 

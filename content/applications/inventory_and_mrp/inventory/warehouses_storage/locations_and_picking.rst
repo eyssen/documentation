@@ -2,14 +2,14 @@
 Locations and picking helpers
 =============================
 
-Odoo's stock reservation logic treats every internal location the same way once a removal strategy
-is chosen: it does not let a warehouse restrict a given transfer (or sales order) to a subset of
-shelves, it has no quick hierarchical/type filter on the locations list, and its built-in removal
-strategies (FIFO, LIFO, closest location, FEFO) cannot be reordered by an arbitrary, manually-ranked
-priority. This page documents four small eYssen modules that close those gaps: two that let an
-operation type, transfer or sales order be pinned to specific **storage categories** for picking,
-one that adds a **search panel** to the locations list, and one that adds a rank-based **removal
-priority** strategy and reflects it on the delivery report.
+The standard stock reservation logic treats every internal location the same way once a removal
+strategy is chosen: it does not let a warehouse restrict a given transfer (or sales order) to a
+subset of shelves, it has no quick hierarchical/type filter on the locations list, and its built-in
+removal strategies (FIFO, LIFO, closest location, FEFO) cannot be reordered by an arbitrary,
+manually-ranked priority. This page documents four small eYssen modules that close those gaps: two
+that let an operation type, transfer or sales order be pinned to specific **storage categories** for
+picking, one that adds a **search panel** to the locations list, and one that adds a rank-based
+**removal priority** strategy and reflects it on the delivery report.
 
 Key features
 ============
@@ -115,8 +115,8 @@ Ranking locations for the removal strategy
    :module: eyssen_stock_removal_priority
    :notes: English UI, light theme, 1440px width, crop to the Logistics section.
 
-The ``eyssen_stock_removal_priority`` module adds a new, custom **removal strategy** alongside
-Odoo's built-in FIFO, LIFO, closest-location and FEFO strategies.
+The ``eyssen_stock_removal_priority`` module adds a new, custom **removal strategy** alongside the
+built-in FIFO, LIFO, closest-location and FEFO strategies.
 
 - A :guilabel:`Removal Priority` whole number (default ``1000``) is added to the location, shown on
   the location form next to :guilabel:`Removal Strategy` and as a column on the locations list.
@@ -135,13 +135,13 @@ Odoo's built-in FIFO, LIFO, closest-location and FEFO strategies.
 
 When :guilabel:`Priority` is the active removal strategy, the available stock is taken in
 **ascending removal priority** order, using the location name and then the record order to break
-ties — the same tie-breaking Odoo already applies for the *closest location* strategy. A **lower**
+ties — the same tie-breaking eYssen already applies for the *closest location* strategy. A **lower**
 :guilabel:`Removal Priority` number is therefore picked **before** a higher one, so shelves can be
 ranked explicitly (for example front-of-shelf bins at ``10`` against bulk overflow storage at
 ``1000``) instead of relying purely on stock age or physical distance.
 
 .. note::
-   Quants without a lot are still always sorted after quants with a lot, matching standard Odoo
+   Quants without a lot are still always sorted after quants with a lot, matching the standard
    behavior for all removal strategies.
 
 The module also adjusts the **Delivery Slip** report: the operations table, which normally lists

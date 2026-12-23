@@ -5,9 +5,9 @@ Inter-warehouse replenishment
 .. |MTO| replace:: :abbr:`MTO (Make to Order)`
 
 When a business operates multiple locations, such as warehouses, retail shops, or manufacturing
-facilities, resupplying stock from a central warehouse is sometimes necessary. Odoo uses a *Route*
+facilities, resupplying stock from a central warehouse is sometimes necessary. eYssen uses a *Route*
 configuration that enables locations to replenish from a central distribution center, automatically
-generating *inter-warehouse transfers*. Odoo :guilabel:`Inventory` manages these transfers to keep
+generating *inter-warehouse transfers*. eYssen :guilabel:`Inventory` manages these transfers to keep
 stores in stock.
 
 This guide explains how to conduct inter-warehouse transfers using two replenishment strategies:
@@ -50,7 +50,7 @@ appear on that warehouse's transfers.
 
 In the :guilabel:`Warehouse Configuration` tab, locate the :guilabel:`Resupply From` field. Check
 the box next to the central warehouse's name. If the warehouse can be resupplied by more than one
-warehouse, make sure to check those warehouses' boxes too. Now, Odoo knows which warehouses can
+warehouse, make sure to check those warehouses' boxes too. Now, eYssen knows which warehouses can
 resupply this warehouse.
 
 .. example::
@@ -181,7 +181,7 @@ After completing the setup, trigger replenishment using one of several methods, 
      :module: sale_stock
      :notes: English UI, light theme, 1440px width, crop to the field.
 
-Once triggered, Odoo creates two transfers: One is a *delivery order* from the central, supplying
+Once triggered, eYssen creates two transfers: One is a *delivery order* from the central, supplying
 warehouse, which contains all the necessary products to the store, and the second is a *receipt* at
 the shop, from the main warehouse.
 
@@ -189,7 +189,7 @@ While in transit, the product is located at `Physical Locations/Inter-warehouse 
 
 .. example::
    A sales order for the product at the shop is created. To replenish the product at the shop and
-   ship it from there, Odoo generates a delivery order from the central warehouse's stock,
+   ship it from there, eYssen generates a delivery order from the central warehouse's stock,
    `WH/Stock` to the shop's warehouse `SHOP/Stock`. While the products are traveling between
    warehouses, they are in `Physical Locations/Inter-warehouse transit`.
 

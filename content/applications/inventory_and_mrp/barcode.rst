@@ -7,9 +7,9 @@
 Barcode
 =======
 
-Barcode scanning in this database is provided by a combination of Odoo's standard barcode
-nomenclature engine and a set of eYssen modules that add scanning screens to *Inventory*,
-*Purchase*, and *Sales*.
+Barcode scanning in this database is provided by a combination of the standard barcode nomenclature
+engine and a set of eYssen modules that add scanning screens to *Inventory*, *Purchase*, and
+*Sales*.
 
 - The ``barcodes`` module supplies the barcode-nomenclature engine that decides what a scanned
   code means (a product, a location, a lot, and so on), and ``barcodes_gs1_nomenclature`` adds the
@@ -29,7 +29,7 @@ nomenclature engine and a set of eYssen modules that add scanning screens to *In
   documented with the rest of the transfer form in :doc:`inventory/product_management/stock_helpers`.
 
 .. important::
-   This database does **not** include Odoo's official, paid *Barcode* application (module
+   This database does **not** include the paid *Barcode* application of Odoo S.A. (module
    ``stock_barcode``). Its mobile-optimized scanning screens, batch/wave/cluster transfer
    processing, and RFID support are not available; the eYssen modules above cover the equivalent
    day-to-day scanning needs instead.

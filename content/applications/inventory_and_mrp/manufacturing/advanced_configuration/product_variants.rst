@@ -2,9 +2,9 @@
 Managing BoMs for product variants
 ==================================
 
-Odoo allows one bill of materials (BoM) to be used for multiple variants of the same product. Having
-a consolidated :abbr:`BoM (bill of materials)` for a product with variants saves time by preventing
-the need to manage multiple :abbr:`BoMs (bills of materials)`.
+eYssen allows one bill of materials (BoM) to be used for multiple variants of the same product.
+Having a consolidated :abbr:`BoM (bill of materials)` for a product with variants saves time by
+preventing the need to manage multiple :abbr:`BoMs (bills of materials)`.
 
 Activate product variants
 =========================

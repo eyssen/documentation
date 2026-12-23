@@ -5,8 +5,8 @@ GLS integration
 ===============
 
 *GLS* is one of the most widely used parcel carriers in Hungary, offering both home delivery and
-pickup at a nationwide network of *parcel shops* (the GLS flavour of pickup points). The eYssen GLS
-integration connects Odoo to the *MyGLS* API so a webshop can offer both delivery modes, let the
+pickup at a nationwide network of *parcel shops* (the GLS flavour of pickup points). The GLS
+integration connects eYssen to the *MyGLS* API so a webshop can offer both delivery modes, let the
 shopper choose a parcel shop on the official GLS map at checkout, print shipping labels straight
 from delivery transfers, follow every parcel through the GLS tracking states, collect cash on
 delivery (COD), and even turn parcels that bounce back to the sender into return orders (RMAs)
@@ -27,7 +27,7 @@ Account setup
 =============
 
 The integration talks to the GLS *MyGLS* system, so a MyGLS business contract is required. GLS
-provides the following, which are entered on the shipping method in Odoo:
+provides the following, which are entered on the shipping method in eYssen:
 
 - a **client number** identifying the contract;
 - an **API user** and **API password** for the production system;
@@ -38,7 +38,7 @@ Request the test credentials as well when onboarding: they allow label generatio
 be tried end to end against the separate GLS test system before going live.
 
 .. note::
-   Odoo never transmits the MyGLS password in clear text — every API call authenticates with a
+   eYssen never transmits the MyGLS password in clear text — every API call authenticates with a
    SHA-512 digest of the password, as required by the MyGLS API convention.
 
 Shipping method configuration
@@ -73,7 +73,7 @@ On the :guilabel:`GLS Configuration` tab, fill in:
 - :guilabel:`Client number`: the MyGLS client number.
 
 The standard :guilabel:`Environment` toggle of the shipping method decides everything at once:
-in the *Test* environment, Odoo calls the GLS test API with the test credential pair; in the
+in the *Test* environment, eYssen calls the GLS test API with the test credential pair; in the
 *Production* environment, it calls the live API with the production pair. No other switch is
 needed when going live.
 
@@ -139,7 +139,7 @@ The :guilabel:`Pricing` tab offers two pricing modes:
   on the order's weight, volume, price or quantity; the rules are evaluated in sequence and the
   **first matching rule** sets the shipping price (converted to the order's currency when the
   company currency differs). If no rule matches — for example, the cart is heavier than the last
-  band — the method remains listed at checkout but cannot be selected: Odoo shows *Not available
+  band — the method remains listed at checkout but cannot be selected: eYssen shows *Not available
   for current order*.
 - **Fixed price**: when no pricing rule is defined, the shipping price is the sales price of the
   method's :guilabel:`Delivery Product`, resolved through the order's pricelist; the

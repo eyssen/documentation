@@ -5,7 +5,7 @@ Purchase Analysis report
 .. |PO| replace:: :abbr:`PO (purchase order)`
 .. |POs| replace:: :abbr:`POs (purchase orders)`
 
-The *Purchase Analysis* report provides statistics about products purchased using Odoo's
+The *Purchase Analysis* report provides statistics about products purchased using eYssen's
 **Purchase** app. This data is useful for gaining a deeper understanding of key metrics related to
 purchase orders (POs), including the quantity of products ordered and received, the amount of time
 it takes to receive purchased products, and more.
@@ -14,11 +14,11 @@ To open the Purchase Analysis report, navigate to :menuselection:`Purchase app -
 Purchase`.
 
 .. important::
-   The :guilabel:`Purchase Analysis` report is one of many reports available across the Odoo app
+   The :guilabel:`Purchase Analysis` report is one of many reports available across the eYssen app
    suite. This documentation only covers the measures specific to the :guilabel:`Purchase Analysis`
    report, along with a few use case examples.
 
-   For a full overview of the basic features available in most Odoo reports, see the documentation
+   For a full overview of the basic features available in most eYssen reports, see the documentation
    on :doc:`reporting essentials <../../../essentials/reporting>`.
 
 Measures

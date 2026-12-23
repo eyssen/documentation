@@ -7,7 +7,7 @@ bigger companies might need to keep stock in, or sell from, multiple warehouses 
 locations.
 
 Sometimes products included in a single sales order might take stock from two (or more) warehouses;
-in Odoo, pulling products from multiple warehouses to satisfy sales demands can be done using
+in eYssen, pulling products from multiple warehouses to satisfy sales demands can be done using
 *virtual locations*.
 
 .. important::
@@ -58,7 +58,7 @@ warehouse — the *parent* location of other physical warehouses.
 
    The "virtual" warehouse acts as a single aggregator of all the inventory stored in a company's
    physical warehouses, and is used (for traceability purposes) to create a hierarchy of locations
-   in Odoo.
+   in eYssen.
 
 To create a new warehouse, go to :menuselection:`Inventory app --> Configuration --> Warehouses`,
 and click :guilabel:`Create`. From here, the warehouse :guilabel:`Name` and :guilabel:`Short Name`

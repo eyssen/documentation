@@ -10,7 +10,7 @@ Landed costs
 When shipping products to customers, the landed cost is the total price of a product or shipment,
 including all expenses associated with shipping the product.
 
-In Odoo, the *Landed Costs* feature is used to take additional costs into account when calculating
+In eYssen, the *Landed Costs* feature is used to take additional costs into account when calculating
 the valuation of a product. This includes the cost of shipment, insurance, customs duties, taxes,
 and other fees.
 
@@ -43,7 +43,7 @@ Create landed cost product
 ==========================
 
 For charges that are consistently added as landed costs, a landed cost product can be created in
-Odoo. This way, a landed cost product can be quickly added to a vendor bill as an invoice line,
+eYssen. This way, a landed cost product can be quickly added to a vendor bill as an invoice line,
 instead of having to be manually entered every time a new vendor bill is created.
 
 To do this, create a new product by going to :menuselection:`Inventory app --> Products -->
@@ -99,7 +99,7 @@ Create vendor bill
 ------------------
 
 Once the vendor fulfills the |PO| and sends a bill, a vendor bill can be created from the |PO| in
-Odoo.
+eYssen.
 
 Navigate to the :menuselection:`Purchase app`, and click into the |PO| for which a vendor bill
 should be created. Then, click :guilabel:`Create Bill`. This opens a new :guilabel:`Vendor Bill` in

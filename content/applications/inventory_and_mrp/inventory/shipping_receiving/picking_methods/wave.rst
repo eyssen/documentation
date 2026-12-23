@@ -5,8 +5,8 @@ Wave transfers
 .. |SO| replace:: :abbr:`SO (sales order)`
 
 While a batch transfer is a group of several pickings, a **wave transfer** contains certain parts
-of different pickings. In Odoo, wave transfers are batch transfers with an extra step: transfers are
-split before being grouped in a batch.
+of different pickings. In eYssen, wave transfers are batch transfers with an extra step: transfers
+are split before being grouped in a batch.
 
 Wave picking is ideal for warehouses that need to optimize the handling of high order volumes while
 managing complex picking criteria. With wave transfers, orders are grouped into waves based on
@@ -110,7 +110,7 @@ drop-down menu in the :guilabel:`Docks Location` field.
 
 .. note::
    The :doc:`dispatch management system <../../shipping_receiving/setup_configuration/dispatch>`
-   feature in Odoo is used to plan and build shipments. Assigning batches to loading docks ensures
+   feature in eYssen is used to plan and build shipments. Assigning batches to loading docks ensures
    the right products are pack into the appropriate trucks for delivery.
 
 Select a :guilabel:`Vehicle` from the drop-down. Making a selection in this field automatically

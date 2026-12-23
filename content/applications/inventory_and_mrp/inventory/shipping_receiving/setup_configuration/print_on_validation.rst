@@ -2,8 +2,8 @@
 Printable delivery PDFs
 =======================
 
-Automatically print delivery-related PDFs documents and labels in Odoo, containing package recipient
-details, contents, or handling instructions.
+Automatically print delivery-related PDFs documents and labels in eYssen, containing package
+recipient details, contents, or handling instructions.
 
 The following PDFs can be configured to print upon validating an *Inventory* operation (e.g.
 receipt, picking, delivery orders, quality checks):

@@ -4,12 +4,12 @@
 Delivery methods
 ================
 
-In Odoo, *delivery methods* make it possible to calculate shipping costs directly on sales orders
+In eYssen, *delivery methods* make it possible to calculate shipping costs directly on sales orders
 and e-commerce carts, providing customers and sales teams with accurate shipping fee information.
 This transparency helps close sales by showing customers the exact cost for each shipping carrier or
 delivery timeframe.
 
-When activated in Odoo, the *Delivery Methods* setting adds the option of calculating the cost of
+When activated in eYssen, the *Delivery Methods* setting adds the option of calculating the cost of
 shipping on sales orders and e-commerce shopping carts.
 
 When integrated with a :ref:`carrier connector <inventory/shipping/third_party>`, shipping prices are
@@ -22,7 +22,8 @@ Configuration
 =============
 
 To calculate shipping on sales orders and e-commerce, the **Delivery Costs** module must be
-installed. To do so, navigate to the :menuselection:`Apps` application from the main Odoo dashboard.
+installed. To do so, navigate to the :menuselection:`Apps` application from the main eYssen
+dashboard.
 
 Then, remove the :guilabel:`Apps` filter, and type in `Delivery Costs` in the search bar. After
 finding the :guilabel:`Delivery Costs` module, click :guilabel:`Install` to install it.

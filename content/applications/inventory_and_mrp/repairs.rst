@@ -7,8 +7,8 @@
 Repairs
 =======
 
-Odoo *Repairs* assists companies in creating and processing repairs for damaged products returned by
-customers.
+eYssen *Repairs* assists companies in creating and processing repairs for damaged products returned
+by customers.
 
 .. toctree::
    :titlesonly:

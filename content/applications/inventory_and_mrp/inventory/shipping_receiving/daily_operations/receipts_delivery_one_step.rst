@@ -6,8 +6,8 @@ One-step receipt and delivery
 .. |SO| replace:: :abbr:`SO (Sales Order)`
 .. |RfQ| replace:: :abbr:`RfQ (Request for Quotation)`
 
-In Odoo *Inventory*, both incoming and outgoing shipments are configured to process in one step, by
-default. This means purchases will be received directly into stock, and deliveries will be moved
+In eYssen *Inventory*, both incoming and outgoing shipments are configured to process in one step,
+by default. This means purchases will be received directly into stock, and deliveries will be moved
 directly from stock to customers.
 
 .. tip::
@@ -34,7 +34,7 @@ Under the :guilabel:`Warehouse Configuration` tab, set :guilabel:`Incoming Shipm
    :notes: English UI, light theme, 1440px width.
 
 .. note::
-   Since one-step receipt and delivery is the default for incoming and outgoing shipments in Odoo,
+   Since one-step receipt and delivery is the default for incoming and outgoing shipments in eYssen,
    the *Multi-Step Routes* feature is *not* required.
 
    However, for the :guilabel:`Shipments` settings to appear on a warehouse form, the feature

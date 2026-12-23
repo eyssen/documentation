@@ -276,7 +276,7 @@ selected products' :guilabel:`Counted Quantity` to the :guilabel:`On Hand Quanti
    Sometimes a count occurs, but cannot be applied in the database right away. In the time between
    the actual count and applying the inventory adjustment, product moves can occur. In that case,
    the on-hand quantity in the database can change and no longer be consistent with the counted
-   quantity. As an extra precaution, Odoo asks for confirmation before applying the inventory
+   quantity. As an extra precaution, eYssen asks for confirmation before applying the inventory
    adjustment.
 
 Revert an inventory adjustment
@@ -382,7 +382,7 @@ Finally, once ready, click :guilabel:`Confirm` to request the count.
    Sometimes a count occurs, but cannot be applied in the database right away. In the time between
    the actual count and applying the inventory adjustment, product moves can occur. In that case,
    the on-hand quantity in the database can change and no longer be consistent with the counted
-   quantity. As an extra precaution, Odoo asks for confirmation before applying the inventory
+   quantity. As an extra precaution, eYssen asks for confirmation before applying the inventory
    adjustment.
 
 Adjustment history

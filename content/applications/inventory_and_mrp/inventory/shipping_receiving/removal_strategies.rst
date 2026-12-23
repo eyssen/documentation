@@ -9,9 +9,9 @@ For companies with warehouses, *removal strategies* determine **which** products
 warehouse, and **when**. For example, for perishable products, prioritizing the picking of goods
 with the nearest expiration date helps minimize food spoilage.
 
-The following columns in the table below list the removal strategies available in Odoo, and detail
+The following columns in the table below list the removal strategies available in eYssen, and detail
 how pickings are determined along with the picking order. Leverage these removal strategies to have
-Odoo automatically select how products are selected for orders:
+eYssen automatically select how products are selected for orders:
 
 .. list-table::
    :header-rows: 1

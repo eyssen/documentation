@@ -10,7 +10,7 @@ GS1 barcode nomenclature
 
 
 `GS1 nomenclature <https://www.gs1us.org/>`_ consolidates various product and supply chain data into
-a single barcode. Odoo takes in `unique Global Trade Item Numbers
+a single barcode. eYssen takes in `unique Global Trade Item Numbers
 <https://www.gs1.org/standards/get-barcodes>`_ (GTIN), purchased by businesses, to enable global
 shipping, sales, and eCommerce product listing.
 
@@ -23,7 +23,7 @@ information, such as |GTIN|, lot number, quantity information, and more.
 
 .. seealso::
    - `All GS1 barcodes <https://www.gs1.org/standards/barcodes/application-identifiers>`_
-   - :ref:`Odoo's default GS1 rules <barcode/operations/default-gs1-nomenclature-list>`
+   - :ref:`eYssen's default GS1 rules <barcode/operations/default-gs1-nomenclature-list>`
    - :ref:`Why's my barcode not working? <barcode/operations/troubleshooting>`
 
 .. _barcode/operations/set-up-barcode-nomenclature:
@@ -31,7 +31,7 @@ information, such as |GTIN|, lot number, quantity information, and more.
 Set up barcode nomenclature
 ===========================
 
-The list of GS1 *rules* and *barcode patterns* Odoo supports by default ships as the
+The list of GS1 *rules* and *barcode patterns* eYssen supports by default ships as the
 :guilabel:`Default GS1 Nomenclature` record and is always available; it does not need to be
 installed or enabled separately. To inspect or edit its rules, enable :ref:`developer mode
 <developer-mode>`, then navigate to :menuselection:`Inventory app --> Configuration --> Barcode
@@ -46,7 +46,7 @@ Nomenclatures` and select :guilabel:`Default GS1 Nomenclature`.
    :module: barcodes_gs1_nomenclature
    :notes: English UI, light theme, 1440px width, requires developer mode enabled.
 
-In the rule table, view and edit the GS1 :guilabel:`Rule Names` available in Odoo. The table
+In the rule table, view and edit the GS1 :guilabel:`Rule Names` available in eYssen. The table
 contains all the information that can be condensed with a GS1 barcode, along with the corresponding
 :guilabel:`Barcode Pattern`.
 
@@ -59,10 +59,10 @@ contains all the information that can be condensed with a GS1 barcode, along wit
 
 .. _barcode/operations/create-GS1-barcode:
 
-Use GS1 barcodes in Odoo
-========================
+Use GS1 barcodes in eYssen
+==========================
 
-For product identification using GS1 barcodes in Odoo, businesses obtain a `unique GTIN
+For product identification using GS1 barcodes in eYssen, businesses obtain a `unique GTIN
 <https://www.gs1.org/standards/get-barcodes>`_ as an internationally distinct product identifier
 purchased from GS1. This |GTIN| is combined with specific product details following GS1's designated
 *barcode pattern*. The barcode pattern's arrangement of numbers and letters must adhere to GS1
@@ -70,10 +70,10 @@ conventions for accurate interpretation by global systems along the supply chain
 
 Every barcode starts with a 2-4 digit `application identifier
 <https://www.gs1.org/standards/barcodes/application-identifiers>`_ (A.I.). This required prefix
-universally indicates what kind of information the barcode contains. Odoo follows GS1 rules for
+universally indicates what kind of information the barcode contains. eYssen follows GS1 rules for
 identifying information, as detailed in the :ref:`default GS1 rules list
 <barcode/operations/default-gs1-nomenclature-list>`. Including the relevant |AI| from the list
-enables Odoo to correctly interpret GS1 barcodes. While most barcode patterns have a fixed length
+enables eYssen to correctly interpret GS1 barcodes. While most barcode patterns have a fixed length
 requirement, certain ones, such as lots and serial numbers, have flexible length.
 
 .. tip::
@@ -100,10 +100,10 @@ Create rules
 
 GS1 rules are a specific format of information contained in the barcode, beginning with an |AI| and
 containing a defined length of characters. Scanning GS1 barcodes from the :ref:`default GS1 list
-<barcode/operations/default-gs1-nomenclature-list>` auto-fills corresponding data in the Odoo
+<barcode/operations/default-gs1-nomenclature-list>` auto-fills corresponding data in the eYssen
 database.
 
-Adding GS1 barcode rules in Odoo ensures accurate interpretation of unique, non-standard GS1
+Adding GS1 barcode rules in eYssen ensures accurate interpretation of unique, non-standard GS1
 formats.
 
 To do so, begin by turning on :ref:`developer mode <developer-mode>` and navigating to the
@@ -115,7 +115,7 @@ table, which opens a window to create a new rule. The :guilabel:`Rule Name` fiel
 to identify what the barcode represents. The barcode :guilabel:`Types` are different classifications
 of information that can be understood by the system (e.g. product, quantity, best before date,
 package, coupon). The :guilabel:`Sequence` represents the priority of the rule; this means the
-smaller the value, the higher the rule appears on the table. Odoo follows the sequential order of
+smaller the value, the higher the rule appears on the table. eYssen follows the sequential order of
 this table and will use the first rule it matches based on the sequence. The :guilabel:`Barcode
 Pattern` is how the sequence of letters or numbers is recognized by the system to contain
 information about the product.
@@ -134,16 +134,16 @@ not working as expected:
 #. Ensure that the :guilabel:`Barcode Nomenclature` setting is set as :menuselection:`Default GS1
    Nomenclature`. Jump to the :ref:`nomenclature setup section
    <barcode/operations/set-up-barcode-nomenclature>` for more details.
-#. Ensure that the fields scanned in the barcode are enabled in Odoo. For example, to scan a barcode
-   containing lots and serial numbers, make sure the :guilabel:`Lots & Serial Numbers` feature is
-   enabled in :ref:`Odoo's settings <barcode/operations/lot-setup>` and :ref:`on the product
-   <barcode/operations/lot-setup-on-product>`.
+#. Ensure that the fields scanned in the barcode are enabled in eYssen. For example, to scan a
+   barcode containing lots and serial numbers, make sure the :guilabel:`Lots & Serial Numbers`
+   feature is enabled in :ref:`eYssen's settings <barcode/operations/lot-setup>` and :ref:`on the
+   product <barcode/operations/lot-setup-on-product>`.
 #. Omit punctuation such as parentheses `()` or brackets `[]` between the :abbr:`A.I. (Application
    Identifier)` and the barcode sequence. These are typically used in examples for ease of reading
    and should **not** be included in the final barcode. For more details on building GS1 barcodes,
    go to :ref:`this section <barcode/operations/create-GS1-barcode>`.
-#. When a single barcode contains multiple encoded fields, Odoo requires all rules to be listed in
-   the barcode nomenclature for Odoo to read the barcode. :ref:`This section
+#. When a single barcode contains multiple encoded fields, eYssen requires all rules to be listed in
+   the barcode nomenclature for eYssen to read the barcode. :ref:`This section
    <barcode/operations/create-new-rules>` details how to add new rules in the barcode nomenclature.
 
 #. Test barcodes containing multiple encoded fields, piece by piece, to figure out which field is
@@ -155,11 +155,11 @@ not working as expected:
       barcode.
 
 #. After diagnosing the encoded field is unknown, :ref:`add new rules
-   <barcode/operations/create-new-rules>` to Odoo's default list to recognize GS1 barcodes with
+   <barcode/operations/create-new-rules>` to eYssen's default list to recognize GS1 barcodes with
    unique specifications.
 
    .. important::
-      While the new field will be read, the information won't link to an existing field in Odoo
+      While the new field will be read, the information won't link to an existing field in eYssen
       without developer customizations. However, adding new rules is necessary to ensure the rest of
       the fields in the barcode are interpreted correctly.
 
@@ -168,12 +168,12 @@ not working as expected:
 GS1 nomenclature list
 =====================
 
-The table below contains Odoo's default list of GS1 rules. Barcode patterns are written in regular
+The table below contains eYssen's default list of GS1 rules. Barcode patterns are written in regular
 expressions. Only the first three rules require a `check digit
 <https://www.gs1.org/services/check-digit-calculator>`_ as the final character.
 
 +-----------------------------------------+-------------+------------------------------+--------------------+-----------------------+
-|                Rule Name                |    Type     |       Barcode Pattern        |  GS1 Content Type  |      Odoo field       |
+|                Rule Name                |    Type     |       Barcode Pattern        |  GS1 Content Type  |      eYssen field     |
 +=========================================+=============+==============================+====================+=======================+
 | Serial Shipping Container Code          | Package     | (00)(\\d{18})                | Numeric identifier | Package name          |
 +-----------------------------------------+-------------+------------------------------+--------------------+-----------------------+

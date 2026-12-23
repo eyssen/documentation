@@ -6,11 +6,11 @@ One-step manufacturing
 .. |BOM| replace:: :abbr:`BoM (Bill of Materials)`
 .. |MO| replace:: :abbr:`MO (Manufacturing Order)`
 
-Odoo *Manufacturing* allows users to manufacture products using one, two, or three steps. When using
-one-step manufacturing, Odoo creates a manufacturing order (MO), but does not generate transfers for
-the movement of components out of inventory or finished products into stock. Inventory counts still
-update based on the number of components used and products manufactured, but the act of transferring
-them to and from inventory is not tracked.
+eYssen *Manufacturing* allows users to manufacture products using one, two, or three steps. When
+using one-step manufacturing, eYssen creates a manufacturing order (MO), but does not generate
+transfers for the movement of components out of inventory or finished products into stock. Inventory
+counts still update based on the number of components used and products manufactured, but the act of
+transferring them to and from inventory is not tracked.
 
 .. tip::
    The number of steps used in manufacturing is set at the warehouse level, allowing for each
@@ -32,14 +32,14 @@ them to and from inventory is not tracked.
       :notes: English UI, light theme, 1440px width, crop to the "Manufacture" field.
 
 .. important::
-   Products must be properly configured before they can be manufactured in Odoo. For details on how
-   to do so, see the documentation on how to :ref:`configure a product for manufacturing
+   Products must be properly configured before they can be manufactured in eYssen. For details on
+   how to do so, see the documentation on how to :ref:`configure a product for manufacturing
    <manufacturing/management/configure-manufacturing-product>`.
 
 Create manufacturing order
 ==========================
 
-To manufacture a product in Odoo *Manufacturing*, begin by navigating to
+To manufacture a product in eYssen *Manufacturing*, begin by navigating to
 :menuselection:`Manufacturing --> Operations --> Manufacturing Orders`, and then click
 :guilabel:`New` to create a new |MO|.
 
@@ -71,7 +71,7 @@ To complete work orders from the |MO| itself, begin by navigating to :menuselect
 --> Operations --> Manufacturing Orders`, and then select an |MO|.
 
 On the |MO| page, select the :guilabel:`Work Orders` tab. Once work begins on the first work order
-that needs to be completed, click the :guilabel:`Start` button for that work order. Odoo
+that needs to be completed, click the :guilabel:`Start` button for that work order. eYssen
 *Manufacturing* then starts a timer that keeps track of how long the work order takes to complete.
 
 .. screenshot:: manufacturing-one-step-start-button

@@ -7,7 +7,7 @@ Bill of materials
 .. |MO| replace:: :abbr:`MO (Manufacturing Order)`
 
 A *bill of materials* (or *BoM* for short) documents specific components, along with their
-respective quantities, that are needed to produce or repair a product. In Odoo, |BoMs| serve as
+respective quantities, that are needed to produce or repair a product. In eYssen, |BoMs| serve as
 blueprints for manufactured goods and kits, and often include production operations and step-by-step
 guidelines, as well.
 
@@ -163,8 +163,7 @@ operation are configured:
   the last few operations. Choosing :guilabel:`Set duration manually` enables the :guilabel:`Default
   Duration` field instead.
 - :guilabel:`Default Duration`: estimated amount of time to complete the operation; used for
-  `planning manufacturing orders <https://www.youtube.com/watch?v=TK55jIq00pc>`_ and determining
-  `work center availability <https://www.youtube.com/watch?v=3YwFlD97Bio>`_.
+  planning manufacturing orders and determining work center availability.
 - :guilabel:`Company`: specify the company the |BOM| is available in.
 
 Include operation details in the :guilabel:`Work Sheet` tab. Choose :guilabel:`PDF` to attach a file
@@ -247,7 +246,7 @@ calculate costs, and define how components are consumed.
 - :guilabel:`Manuf. Lead Time`: define the number of days needed to complete a |MO| from the date of
   confirmation.
 - :guilabel:`Days to prepare Manufacturing Order`: number of days needed to replenish components, or
-  manufacture sub-assemblies of the product. Click the :guilabel:`Compute` button to have Odoo
+  manufacture sub-assemblies of the product. Click the :guilabel:`Compute` button to have eYssen
   calculate this value automatically, based on the components' and sub-assemblies' replenishment
   lead times.
 

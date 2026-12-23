@@ -6,7 +6,7 @@ Avoiding equipment breakdowns requires constant equipment maintenance. Timely co
 maintenance for machines and tools that break unexpectedly, as well as preventive maintenance to
 ensure that such issues are avoided, are key to keeping operations running smoothly.
 
-In Odoo *Maintenance*, users can access the *Maintenance Calendar* to create, schedule, and edit
+In eYssen *Maintenance*, users can access the *Maintenance Calendar* to create, schedule, and edit
 both corrective and preventive maintenance requests, to stay on top of equipment maintenance.
 
 Create maintenance request
@@ -80,7 +80,7 @@ maintenance is planned to take.
 .. tip::
    Ticking the :guilabel:`Recurrent` checkbox, only available for :guilabel:`Preventive`
    maintenance, reveals a :guilabel:`Repeat Every` field, and a :guilabel:`Until` field set to
-   :guilabel:`Forever` by default. Use these fields to have Odoo automatically create the next
+   :guilabel:`Forever` by default. Use these fields to have eYssen automatically create the next
    occurrence of the request (in a new stage) once the current one is marked as done. Select
    :guilabel:`Until` and pick an :guilabel:`End Date` to stop the recurrence after a specific date.
 

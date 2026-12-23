@@ -9,7 +9,7 @@ Lead times
 .. |RFQ| replace:: :abbr:`RFQ (request for quotation)`
 .. |PO| replace:: :abbr:`PO (purchase order)`
 
-Accurately forecasting delivery dates is vital for fulfilling customer expectations. In Odoo, the
+Accurately forecasting delivery dates is vital for fulfilling customer expectations. In eYssen, the
 **Inventory** app allows for comprehensive lead time configuration, allowing coordination and
 planning of manufacturing orders, deliveries, and receipts.
 
@@ -17,7 +17,7 @@ Lead time types
 ===============
 
 Different lead times for different operations can impact various stages of the order fulfillment
-process. Here's a summary of the types of lead times in Odoo:
+process. Here's a summary of the types of lead times in eYssen:
 
 .. screenshot:: inventory-lead-times-overview-diagram
    :menu: (diagram)
@@ -56,8 +56,8 @@ process. Here's a summary of the types of lead times in Odoo:
 
 - :ref:`Manufacturing lead time <inventory/warehouses_storage/manuf-lt>`: number of days needed to
   complete a manufacturing order (MO) from the date of confirmation. This lead time includes
-  weekends (non-working hours in Odoo), and is used to forecast an approximate production date for a
-  finished good.
+  weekends (non-working hours in eYssen), and is used to forecast an approximate production date for
+  a finished good.
 
 - :ref:`Days to prepare manufacturing order
   <inventory/warehouses_storage/prepare-manufacturing-order>`: number of days needed to replenish
@@ -79,13 +79,14 @@ Customer lead times and sales security lead times can be configured to automatic
 *expected delivery date* on a :abbr:`SO (Sales Order)`. The expected delivery date ensures a
 realistic *delivery dates* setting for shipments from the warehouse.
 
-Odoo issues a warning message if the set delivery date is earlier than the expected date, as it may
-not be feasible to fulfill the order by that time, which would impact other warehouse operations.
+eYssen issues a warning message if the set delivery date is earlier than the expected date, as it
+may not be feasible to fulfill the order by that time, which would impact other warehouse
+operations.
 
 .. example::
    A :abbr:`SO (sales order)` containing a `Coconut-scented candle` is confirmed on July 11th. The
    product has a customer lead time of 14 days, and the business uses a sales security lead time of
-   1 day. Based on the lead time inputs, Odoo suggests a delivery date in 15 days, on July 26th.
+   1 day. Based on the lead time inputs, eYssen suggests a delivery date in 15 days, on July 26th.
 
    .. screenshot:: inventory-lead-times-sales-delivery-date
       :menu: Sales ‣ Orders ‣ Orders ‣ (a confirmed order) ‣ Other Info tab
@@ -197,7 +198,7 @@ confirm a request for quotation (RFQ) and when to expect the goods.
    * - Expected Arrival
      - Arrival date of the products. Calculated by *Order Deadline* + *Vendor Lead Time*
 
-In addition, Odoo has global security lead times, which are buffers that widen the
+In addition, eYssen has global security lead times, which are buffers that widen the
 :ref:`just-in-time <inventory/warehouses_storage/just-in-time>` (JIT) forecast window. The security
 lead times affect **only** replenishment methods that use :doc:`pull rules
 <../../shipping_receiving/daily_operations/use_routes>`—for example :doc:`reordering rules
@@ -462,8 +463,8 @@ fulfillment:
 - **Vendor lead time**: 4 days
 
 The customer places an order for a manufactured product on September 1st, and the scheduled delivery
-date from the warehouse is on September 20th. Odoo uses lead times and automated reordering rules to
-schedule the necessary operations, based on the outgoing shipment delivery date, September 20th:
+date from the warehouse is on September 20th. eYssen uses lead times and automated reordering rules
+to schedule the necessary operations, based on the outgoing shipment delivery date, September 20th:
 
 .. screenshot:: inventory-lead-times-global-example-diagram
    :menu: (diagram)
@@ -493,6 +494,6 @@ schedule the necessary operations, based on the outgoing shipment delivery date,
   expected delivery date, which was originally set as September 20th. But the sales security lead
   time pushed the date forward by a day.
 
-Odoo's replenishment planning maps a business' order fulfillment process, setting pre-determined
+eYssen's replenishment planning maps a business' order fulfillment process, setting pre-determined
 deadlines and raw material order dates, including buffer days for potential delays. This ensures
 products are delivered on time.

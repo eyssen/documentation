@@ -8,7 +8,7 @@ Two-step receipt and delivery
 .. |RfQ| replace:: :abbr:`RfQ (Request for Quotation)`
 
 Depending on a company's needs, receiving and shipping products in and out of the warehouse might
-require multi-step operations. In Odoo *Inventory*, this can be done using *Multi-Step Routes*.
+require multi-step operations. In eYssen *Inventory*, this can be done using *Multi-Step Routes*.
 
 In the two-step receipt process, products are received in an input area, then transferred to stock.
 This kind of process for incoming shipments might be beneficial for warehouses with specific storage
@@ -33,8 +33,8 @@ This might be beneficial for companies using a First In, First Out (FIFO), Last 
 Configuration
 =============
 
-In Odoo *Inventory*, both incoming and outgoing shipments are configured to process in one step, by
-default. To change these settings, the *Multi-Step Routes* feature must be enabled.
+In eYssen *Inventory*, both incoming and outgoing shipments are configured to process in one step,
+by default. To change these settings, the *Multi-Step Routes* feature must be enabled.
 
 To enable *Multi-Step Routes*, navigate to :menuselection:`Inventory app --> Configuration -->
 Settings`. Under the :guilabel:`Warehouse` section, tick the checkbox next to :guilabel:`Multi-Step

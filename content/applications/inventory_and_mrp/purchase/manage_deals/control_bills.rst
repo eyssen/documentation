@@ -7,7 +7,7 @@ Bill control policies
 .. |PO| replace:: :abbr:`PO (Purchase Order)`
 .. |POs| replace:: :abbr:`POs (Purchase Orders)`
 
-In Odoo's *Purchase* app, the *bill control* policy determines the quantities billed by vendors on
+In eYssen's *Purchase* app, the *bill control* policy determines the quantities billed by vendors on
 every purchase order (PO), for either ordered or received quantities.
 
 The policy selected in the *Purchase* app settings acts as the default value, and is applied to any

@@ -2,7 +2,7 @@
 Invoicing from transfers
 ==========================
 
-Standard Odoo invoices a sale or a purchase order as a whole (or through the order's own
+The standard flow invoices a sale or a purchase order as a whole (or through the order's own
 *Create Invoice* wizard); it does not let a warehouse user turn a specific, already-validated
 **delivery** or **receipt** into an invoice, and it does not keep an explicit record of exactly
 which transfers ended up on which invoice line. eYssen customers who invoice per delivery note, who
@@ -64,10 +64,10 @@ When triggered — on one picking or on a multi-selection — the action:
 - decides the target document type from the transfer's operation type: **outgoing** transfers create
   a customer invoice, any other direction (receipts, internal transfers used as vendor movements)
   creates a vendor bill;
-- resolves a **fulfillment date** per transfer — for a delivery it prefers Odoo's actual completion
+- resolves a **fulfillment date** per transfer — for a delivery it prefers the actual completion
   date and falls back to the transfer's own delivery date; for a receipt it prefers the recorded
-  delivery date (which may be earlier than the date the receipt was validated in Odoo) and falls back
-  to the completion date;
+  delivery date (which may be earlier than the date the receipt was validated in eYssen) and falls
+  back to the completion date;
 - with the Hungarian localization, if the selected transfers do not all share the same fulfillment
   date, the partner must have the :guilabel:`Aggregate Invoice Agreement` box checked, otherwise the
   action is refused — a single invoice may not silently combine several fulfillment dates without
@@ -136,8 +136,9 @@ Picking–invoice traceability
    :notes: English UI, light theme, 1440px width.
 
 Every invoice line created from a transfer — whether through the :guilabel:`Invoicing` button above,
-the :guilabel:`Add Products from Delivery Notes` wizard, or Odoo's own sale/purchase order invoicing
-— keeps a link to the exact stock move(s) it was invoiced from. This is exposed in several places:
+the :guilabel:`Add Products from Delivery Notes` wizard, or the standard sale/purchase order
+invoicing — keeps a link to the exact stock move(s) it was invoiced from. This is exposed in several
+places:
 
 - invoice lines get a read-only :guilabel:`Delivery Note` column listing the name(s) of the picking(s)
   behind the line (with the partner's own document reference in brackets when one was recorded on the
@@ -156,10 +157,10 @@ the :guilabel:`Add Products from Delivery Notes` wizard, or Odoo's own sale/purc
    :notes: English UI, light theme, 1440px width.
 
 - once a stock move is done and has an invoice line linked to it, its quantity can no longer be
-  edited — Odoo refuses the change with an error, so an already-invoiced movement cannot silently
+  edited — eYssen refuses the change with an error, so an already-invoiced movement cannot silently
   drift out of sync with the invoice.
 
-On the sale side, Odoo's standard :guilabel:`Create Invoice` flow is extended so that, for each sale
+On the sale side, the standard :guilabel:`Create Invoice` flow is extended so that, for each sale
 order line, only the done, non-scrapped, customer-facing stock moves that still have an unbilled
 quantity (or, for a refund, only the moves flagged :guilabel:`To Refund`) are linked to the new
 invoice line — so this traceability is populated automatically even when invoicing straight from the
@@ -275,7 +276,7 @@ Usage
 #. From the transfer's list view or form, check its :guilabel:`Invoice Status`. If it is
    :guilabel:`Not invoiced` or :guilabel:`To Invoice`, click :guilabel:`Invoicing` (on the form) or
    select several same-partner transfers and run the bulk action from the list.
-#. Review the draft invoice/bill Odoo opens: it is already filled with one line per unbilled stock
+#. Review the draft invoice/bill eYssen opens: it is already filled with one line per unbilled stock
    move, complete with product, quantity, price and delivery-note reference. Adjust and post it as
    any other invoice.
 #. To add more transfers to an invoice that already exists (for example a partially loaded draft, or

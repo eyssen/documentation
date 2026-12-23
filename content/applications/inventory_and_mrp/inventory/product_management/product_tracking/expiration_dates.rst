@@ -6,14 +6,14 @@ Expiration dates
 
 .. _inventory/product_management/product_tracking/expiration_dates:
 
-In Odoo, *expiration dates* can be used to manage and track the lifecycles of perishable products,
+In eYssen, *expiration dates* can be used to manage and track the lifecycles of perishable products,
 from purchase to sale. Using expiration dates reduces product loss due to unexpected expiry, and
 helps to avoid sending expired products to customers.
 
-In Odoo, only products that are tracked using *lots* and *serial numbers* can be assigned expiration
-information. Once a lot or serial number has been assigned, an expiration date can be set. This is
-especially helpful for companies (such as food manufacturers) that consistently, or exclusively, buy
-and sell perishable products.
+In eYssen, only products that are tracked using *lots* and *serial numbers* can be assigned
+expiration information. Once a lot or serial number has been assigned, an expiration date can be
+set. This is especially helpful for companies (such as food manufacturers) that consistently, or
+exclusively, buy and sell perishable products.
 
 .. seealso::
    - :doc:`../product_tracking/lots`
@@ -228,7 +228,7 @@ the products to the customer.
 .. important::
    To sell perishable products with expiration dates, the :guilabel:`Removal Strategy` for the
    :guilabel:`Location` the products are stored in must be set to :abbr:`FEFO (First Expiry, First
-   Out)`. If there is not enough stock of perishable products in one lot, Odoo will automatically
+   Out)`. If there is not enough stock of perishable products in one lot, eYssen will automatically
    take the remaining quantity required from a second lot with the next-soonest expiration date.
    Removal strategies can also be set on :guilabel:`Product Categories`.
 

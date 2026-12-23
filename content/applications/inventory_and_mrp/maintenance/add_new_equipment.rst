@@ -4,13 +4,13 @@ Add new equipment
 
 .. _maintenance/equipment_management/add_new_equipment:
 
-In Odoo, *equipment* refers to any item that is used in everyday operations, including the
+In eYssen, *equipment* refers to any item that is used in everyday operations, including the
 manufacturing of products. This can mean a piece of machinery on a production line, a tool that is
-used in different locations, or a computer in an office space. Equipment registered in Odoo can be
-owned by the company that uses the Odoo database, or by a third party, such as a vendor in the case
-of equipment rentals.
+used in different locations, or a computer in an office space. Equipment registered in eYssen can be
+owned by the company that uses the eYssen database, or by a third party, such as a vendor in the
+case of equipment rentals.
 
-Using Odoo *Maintenance*, it is possible to track individual pieces of equipment, along with
+Using eYssen *Maintenance*, it is possible to track individual pieces of equipment, along with
 information about their maintenance requirements. To add a new piece of equipment, navigate to
 :menuselection:`Maintenance app --> Equipment`, click :guilabel:`New`, and configure the equipment
 as follows:
@@ -20,7 +20,7 @@ as follows:
   computers, machinery, tools, etc.; new categories can be created by navigating to
   :menuselection:`Configuration --> Equipment Categories` and clicking :guilabel:`New`
 - :guilabel:`Company`: the company that owns the equipment; again, this can be the company that uses
-  the Odoo database, or a third-party company
+  the eYssen database, or a third-party company
 - :guilabel:`Owner`: the user considered responsible for the equipment; this field is set
   automatically once :guilabel:`Used By` is filled out below
 - :guilabel:`Used By`: specify if the equipment is used by a specific :guilabel:`Employee`,

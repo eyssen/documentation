@@ -9,12 +9,12 @@ Manufacturing order costs
 .. |BoMs| replace:: :abbr:`BoMs (Bills of Materials)`
 
 The ability to accurately calculate the cost of manufacturing a product is critical when determining
-product profitability. Odoo's **Manufacturing** app simplifies this calculation by automatically
+product profitability. eYssen's **Manufacturing** app simplifies this calculation by automatically
 calculating the cost to complete each manufacturing order (MO), as well as the average production
 cost of a product, based on all completed |MOs|.
 
 .. important::
-   Odoo's Manufacturing app distinguishes between the *MO cost* and the *real cost* of an |MO|.
+   eYssen's Manufacturing app distinguishes between the *MO cost* and the *real cost* of an |MO|.
 
    The |MO| cost represents how much it *should* cost to complete an |MO|, based on the
    configuration of the product's bill of materials (BoM). This takes into account the cost and
@@ -28,8 +28,8 @@ cost of a product, based on all completed |MOs|.
 Cost configuration
 ==================
 
-Odoo computes |MO| costs based on the configuration of the |BoM| used to manufacture a product. This
-calculation includes the cost and quantity of components and operations listed on the |BoM|, in
+eYssen computes |MO| costs based on the configuration of the |BoM| used to manufacture a product.
+This calculation includes the cost and quantity of components and operations listed on the |BoM|, in
 addition to the operating costs of the work centers where those operations are carried out.
 
 Component cost
@@ -57,7 +57,7 @@ To set the cost of operating the work center for one hour, enter a value in the 
 workcenter` field, located beside the :guilabel:`Cost per hour` section on the work center's
 :guilabel:`General Information` tab. This is the hourly rate used for both the |MO| cost (the
 estimated cost) and the real cost (the actual cost) of every operation performed at that work
-center; Odoo does not track a hourly cost per individual employee.
+center; eYssen does not track a hourly cost per individual employee.
 
 .. screenshot:: manufacturing-mo-costs-workcenter-cost
    :menu: Manufacturing ‣ Configuration ‣ Work Centers ‣ (work center) ‣ General Information tab
@@ -76,7 +76,7 @@ center; Odoo does not track a hourly cost per individual employee.
 |BoM| configuration
 -------------------
 
-Configuring a |BoM| so Odoo can accurately calculate the cost of |MOs| that use it requires two
+Configuring a |BoM| so eYssen can accurately calculate the cost of |MOs| that use it requires two
 steps. First, components **must** be added, and the required quantity specified. Second, operations
 **must** be added, along with the work centers where they are carried out.
 
@@ -98,7 +98,7 @@ By default, the :guilabel:`Duration Computation` field is set to :guilabel:`Set 
 which means that the number entered in :guilabel:`Default Duration` field is always used as the
 expected duration of the operation.
 
-Selecting :guilabel:`Compute based on tracked time` causes Odoo to automatically compute the
+Selecting :guilabel:`Compute based on tracked time` causes eYssen to automatically compute the
 :guilabel:`Default Duration` based on a certain number of work orders, which is set in the
 :guilabel:`Based on` field. Before there are work orders to compute this duration, the value in the
 :guilabel:`Default Duration` field is used instead.
@@ -158,8 +158,8 @@ expected.
 Average manufacturing cost
 ==========================
 
-In addition to the cost of each individual |MO| for a product, Odoo also tracks the average cost of
-manufacturing the product, taking into account the cost of every completed |MO|. To view this,
+In addition to the cost of each individual |MO| for a product, eYssen also tracks the average cost
+of manufacturing the product, taking into account the cost of every completed |MO|. To view this,
 navigate to :menuselection:`Inventory app --> Products --> Products`, and select a product.
 
 The manufacturing cost of the product is displayed per unit of measure in the :guilabel:`Cost`
@@ -187,8 +187,8 @@ the |BoM|.
    :class: alert alert-success
 
    Golf product manufacturer *Fairway Fields* produces a variety of golf products, including an
-   indoor *putting green*. They have configured a |BoM| for the putting green, so Odoo automatically
-   calculates the manufacturing cost of each putting green |MO|.
+   indoor *putting green*. They have configured a |BoM| for the putting green, so eYssen
+   automatically calculates the manufacturing cost of each putting green |MO|.
 
    The |BoM| lists two components:
 

@@ -6,8 +6,8 @@ In order to keep equipment functioning properly, it is often necessary to perfor
 it. This can include preventive maintenance, intended to prevent equipment from breaking down, or
 corrective maintenance, which is used to fix equipment that is broken or otherwise unusable.
 
-In Odoo *Maintenance*, users can create *maintenance requests* to schedule and track the progress of
-equipment maintenance.
+In eYssen *Maintenance*, users can create *maintenance requests* to schedule and track the progress
+of equipment maintenance.
 
 Create maintenance request
 ==========================
@@ -47,7 +47,7 @@ request. Use the text-entry field to enter the time in a `00:00` format.
    For a :guilabel:`Preventive` request, ticking the :guilabel:`Recurrent` checkbox reveals a
    :guilabel:`Repeat Every` field, and an end-date option set to :guilabel:`Forever` by default.
    Configure how often, and for how long, the request should recur: once the current occurrence is
-   marked as done, Odoo automatically creates the next one on the calculated date.
+   marked as done, eYssen automatically creates the next one on the calculated date.
 
 The :guilabel:`Priority` field is used to communicate the importance (or urgency) of the maintenance
 request. Assign the request a priority between zero and three :guilabel:`⭐⭐⭐ (stars)`, by clicking

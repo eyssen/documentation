@@ -3,7 +3,7 @@ Reassign lot/serial numbers
 ===========================
 
 Changing a product's tracking settings to use lots or serial numbers, *after* storing products in
-Odoo without them, can lead to inconsistent records. Follow this documentation to learn how to use
+eYssen without them, can lead to inconsistent records. Follow this documentation to learn how to use
 an inventory adjustment to assign lot or serial numbers to products that were not originally
 assigned lots.
 

@@ -120,4 +120,4 @@ The wizard takes:
    Nothing is added until every row is valid.
 
 .. note::
-   The Excel format needs the ``openpyxl`` Python library in the Odoo environment.
+   The Excel format needs the ``openpyxl`` Python library in the eYssen environment.

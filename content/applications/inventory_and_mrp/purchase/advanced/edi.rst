@@ -9,12 +9,12 @@ EDI purchase-to-sales order import
 Electronic data interchange (EDI) enables companies using different software systems to exchange
 information in a standardized, structured format.
 
-In Odoo, a *purchase order* (PO) can be exported as an XML file and imported as a *sales order* (SO)
-into another Odoo database, removing the need for manual entry of products, quantities, prices, and
-other key information.
+In eYssen, a *purchase order* (PO) can be exported as an XML file and imported as a *sales order*
+(SO) into another eYssen database, removing the need for manual entry of products, quantities,
+prices, and other key information.
 
 The workflow in this document describes how buyers and sellers exchange data directly between their
-Odoo databases. As an alternative, sellers can receive a PDF version of the request for quotation
+eYssen databases. As an alternative, sellers can receive a PDF version of the request for quotation
 (RFQ) by email and :ref:`upload it directly in their Sales dashboard
 <purchase/advanced/rfq-upload>`. **This method is simpler** but does not use the XML-based exchange
 described in the document.
@@ -22,7 +22,7 @@ described in the document.
 .. note::
    Exported XMLs follow the `UBL schema
    <https://docs.peppol.eu/poacc/upgrade-3/syntax/Order/tree/>`_. When exchanging data between two
-   Odoo databases, this schema remains compatible.
+   eYssen databases, this schema remains compatible.
 
    However, implementing custom developments for software that does not support the UBL schema may
    introduce additional complexity.
@@ -122,7 +122,7 @@ file.
 Upload file
 ~~~~~~~~~~~
 
-Next, the seller logs in to their own Odoo database and opens :menuselection:`Sales` app. Click
+Next, the seller logs in to their own eYssen database and opens :menuselection:`Sales` app. Click
 :guilabel:`Upload` and select the downloaded XML file. Alternatively, users can drag and drop the
 file into the :guilabel:`Quotations` dashboard.
 

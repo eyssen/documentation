@@ -4,19 +4,19 @@ Work center time off
 
 .. |MO| replace:: :abbr:`MO (manufacturing order)`
 
-In Odoo, *work centers* are used to carry out manufacturing operations at specific locations.
+In eYssen, *work centers* are used to carry out manufacturing operations at specific locations.
 However, if a work center cannot be used for some reason, work orders begin to pile up at the work
 center until it is operational again.
 
-As a result, it is necessary to make the work center unavailable in Odoo so new work orders are
-routed to alternative work centers that are operational. Using Odoo's *Resource Time Off* feature,
+As a result, it is necessary to make the work center unavailable in eYssen so new work orders are
+routed to alternative work centers that are operational. Using eYssen's *Resource Time Off* feature,
 it is possible to designate a work center as being unavailable for a set period of time. Doing so
 ensures manufacturing operations can continue until the impacted work center is available again.
 
 Configuration
 =============
 
-Before a work center can be designated as unavailable, the Odoo platform must be properly
+Before a work center can be designated as unavailable, the eYssen platform must be properly
 configured. First, it is necessary to enable :ref:`developer mode <developer-mode>`. This allows the
 *Time Off* smart button to appear on each work center's *Working Hours* page.
 
@@ -27,8 +27,8 @@ configured. First, it is necessary to enable :ref:`developer mode <developer-mod
 
 The last step is to properly configure work centers. For this workflow, it is necessary to have at
 least two work centers: one that is made unavailable, and a second that receives the work orders
-that the other cannot accept. If no second work center is configured, Odoo cannot route work orders
-away from the unavailable work center, and they pile up in its queue.
+that the other cannot accept. If no second work center is configured, eYssen cannot route work
+orders away from the unavailable work center, and they pile up in its queue.
 
 To create a work center, navigate to :menuselection:`Manufacturing app --> Configuration --> Work
 Centers --> New`.
@@ -41,7 +41,7 @@ Make sure both work centers are capable of carrying out the same operations, sin
 work center takes over any work orders that cannot be processed at the unavailable one.
 
 On the work center that is made unavailable, select the second work center from the
-:guilabel:`Alternative Workcenters` drop-down menu. Now, Odoo knows to send work orders to the
+:guilabel:`Alternative Workcenters` drop-down menu. Now, eYssen knows to send work orders to the
 second work center when the first is unavailable for any reason.
 
 .. screenshot:: manufacturing-work-center-time-off-alternative
@@ -129,6 +129,6 @@ Click :guilabel:`Plan`, and the work center listed in the :guilabel:`Work Center
    :module: mrp
    :notes: English UI, light theme, 1440px width, crop to the Work Orders tab.
 
-Once the time-off period for the unavailable work center ends, Odoo recognizes the work center is
+Once the time-off period for the unavailable work center ends, eYssen recognizes the work center is
 available again. At this point, clicking the :guilabel:`Plan` button does not route work orders to
 an alternative work center unless the first one is at capacity.

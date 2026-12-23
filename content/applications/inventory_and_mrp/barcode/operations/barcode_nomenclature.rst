@@ -9,24 +9,24 @@ Default barcode nomenclature
 
 *Barcode nomenclatures* define how barcodes are recognized and categorized. When a barcode is
 scanned, it is associated to the **first** rule with a matching pattern. The pattern syntax is
-described in Odoo's nomenclature list using a regular expression, and a barcode is successfully read
-by Odoo if its prefix and/or length matches the one defined in the barcode's rule.
+described in eYssen's nomenclature list using a regular expression, and a barcode is successfully
+read by eYssen if its prefix and/or length matches the one defined in the barcode's rule.
 
 For instance, at a :doc:`Point of Sale <../../../sales/point_of_sale>` station, product weight
 barcodes in the European Article Number (EAN) format, which begin with `21` and have five digits
 specifying the weight, are used to weigh products and generate a barcode depicting the weight and
 price. The `21` and five-digit weight is the barcode pattern used to identify the barcode and can be
-customized to ensure Odoo correctly interprets all barcodes for the business.
+customized to ensure eYssen correctly interprets all barcodes for the business.
 
-Odoo supports |EAN|, Universal Product Code (UPC), and :doc:`GS1 <gs1_nomenclature>` formats. This
-document exclusively focuses on :ref:`default rules and patterns in Odoo
+eYssen supports |EAN|, Universal Product Code (UPC), and :doc:`GS1 <gs1_nomenclature>` formats. This
+document exclusively focuses on :ref:`default rules and patterns in eYssen
 <barcode/operations/default-nomenclature-list>`, which use |UPC| and |EAN| encoding.
 
 .. important::
    To use |UPC| and |EAN| barcodes for uniquely identifying products across the entire supply chain,
    they **must** be `purchased from GS1 <https://www.gs1.org/standards/get-barcodes>`_.
 
-   In Odoo, custom barcode patterns can be defined to recognize barcodes specific to the company.
+   In eYssen, custom barcode patterns can be defined to recognize barcodes specific to the company.
    Barcodes do not need to be purchased if used only within the company, such as in the
    :ref:`example <barcode/operations/product-weight>` where the barcode is written in the |EAN|
    format.
@@ -37,7 +37,7 @@ Configuration
 The :guilabel:`Default Nomenclature` is active for every company out of the box, so the barcode
 actions using |UPC| and |EAN| detailed in the :ref:`default nomenclature list
 <barcode/operations/default-nomenclature-list>` are available for use immediately, with no
-configuration step required; Odoo also automatically handles |UPC|/|EAN| conversion.
+configuration step required; eYssen also automatically handles |UPC|/|EAN| conversion.
 
 If the *Point of Sale* app is installed, the active nomenclature for the company (which rule set
 new barcodes are matched against everywhere, not only in Point of Sale) can be changed from
@@ -51,7 +51,7 @@ technical menu regardless of whether *Point of Sale* is installed.
 Example: product weight barcode
 ===============================
 
-To better understand how barcode nomenclature is used to identify products in Odoo, this example
+To better understand how barcode nomenclature is used to identify products in eYssen, this example
 shows how product weight barcodes in |EAN| format allow a :doc:`Point of Sale
 <../../../sales/point_of_sale>` business to automatically print barcodes, and calculate the price
 using the weight of the item.
@@ -63,7 +63,7 @@ To set up barcodes for weighted products, the following rule is used:
 
    * - Rule Name
      - Barcode Pattern
-     - Field in Odoo
+     - Field in eYssen
    * - Weighted Barcodes 3 Decimals
      - (21)....{NNDDD}
      - :guilabel:`Barcode` field on product form
@@ -120,11 +120,11 @@ Create rules
 ============
 
 .. important::
-   Adding new rules is necessary for |UPC| and |EAN| formats that are **not** in Odoo's default
+   Adding new rules is necessary for |UPC| and |EAN| formats that are **not** in eYssen's default
    list, since barcodes cannot be read successfully if there are unknown fields.
 
-   While new rules can be created, Odoo fields do **not** auto-populate with information from these
-   rules; custom development is required for that.
+   While new rules can be created, eYssen fields do **not** auto-populate with information from
+   these rules; custom development is required for that.
 
 To create a rule, first enable :ref:`developer mode <developer-mode>`. Then, navigate to
 :menuselection:`Inventory app --> Configuration --> Barcode Nomenclatures`, and select
@@ -181,8 +181,8 @@ return to the table of rules.
 Default nomenclature list
 =========================
 
-The table below contains Odoo's list of :guilabel:`Default Nomenclature` rules. Barcode patterns are
-written in regular expressions.
+The table below contains eYssen's list of :guilabel:`Default Nomenclature` rules. Barcode patterns
+are written in regular expressions.
 
 .. list-table::
    :header-rows: 1

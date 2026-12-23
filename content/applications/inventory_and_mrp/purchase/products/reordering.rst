@@ -115,7 +115,7 @@ To manage the reordering rules for a single product, navigate to that product pa
 the :guilabel:`Reordering Rules` smart button at the top of the form.
 
 To manage all reordering rules for every product, go to :menuselection:`Inventory app --> Operations
---> Replenishment`. From this dashboard, typical bulk actions in Odoo can be performed such as
+--> Replenishment`. From this dashboard, typical bulk actions in eYssen can be performed such as
 exporting data or archiving rules that are no longer needed. As well, the :guilabel:`Filters`,
 :guilabel:`Group By` or triple-dotted menu on the form are available to search for and/or organize
 the reordering rules as desired.

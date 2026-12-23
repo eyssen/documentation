@@ -7,8 +7,8 @@ Shipping carrier connectors
 
 .. _inventory/shipping/third_party:
 
-A *shipping carrier connector* links Odoo to a carrier's own system, so that Odoo can verify whether
-the carrier delivers to a given address, :doc:`automatically calculate shipping costs
+A *shipping carrier connector* links eYssen to a carrier's own system, so that eYssen can verify
+whether the carrier delivers to a given address, :doc:`automatically calculate shipping costs
 <../setup_configuration>`, :doc:`generate shipping labels <labels>`, and receive tracking numbers.
 
 Carrier connectors can be applied to a sales order (SO), invoice, or delivery order. For tips on
@@ -228,8 +228,8 @@ Apply a shipping carrier
 Shipping carriers can be applied on a :abbr:`SO (Sales Order)`, invoice, or delivery order.
 
 After configuring the carrier's :ref:`delivery method
-<inventory/shipping_receiving/configure-delivery-method>` in Odoo, create or navigate to a quotation
-by going to :menuselection:`Sales app --> Orders --> Quotations`.
+<inventory/shipping_receiving/configure-delivery-method>` in eYssen, create or navigate to a
+quotation by going to :menuselection:`Sales app --> Orders --> Quotations`.
 
 .. _inventory/shipping_receiving/third-party-so:
 
@@ -302,17 +302,17 @@ Since shipping connectors can sometimes be complex to set up, here are some chec
 things are not working as expected:
 
 #. Ensure the :ref:`warehouse information <inventory/shipping_receiving/configure-source-address>`
-   (e.g., address and phone number) in Odoo is correct **and** matches the records saved in the
+   (e.g., address and phone number) in eYssen is correct **and** matches the records saved in the
    shipping provider's website.
 #. Verify that the :ref:`package type <inventory/warehouses_storage/package-type>` and parameters
    are valid for the shipping carrier. To check, ensure the shipment can be directly created on the
    shipping carrier's website.
-#. When encountering a price mismatch between Odoo's estimated cost and the provider's charge, first
-   ensure the delivery method is set to :ref:`production environment
+#. When encountering a price mismatch between eYssen's estimated cost and the provider's charge,
+   first ensure the delivery method is set to :ref:`production environment
    <inventory/shipping_receiving/production-env>`.
 
-   Then, create the shipment in both the carrier's website and Odoo, and verify the prices are the
-   same across Odoo, the shipping provider, and in the *debug logs*.
+   Then, create the shipment in both the carrier's website and eYssen, and verify the prices are the
+   same across eYssen, the shipping provider, and in the *debug logs*.
 
    .. example::
       When checking for a price mismatch in the debug logs, if the request says the package weighs
@@ -353,8 +353,8 @@ Database Structure section --> Logging`.
    :notes: English UI, light theme, 1440px width, developer mode on.
 
 Click the *HTTP request* line item to open a detailed page, and verify the correct information is
-sent from Odoo to the shipping carrier. In the *HTTP response*, verify that the same information is
-received.
+sent from eYssen to the shipping carrier. In the *HTTP response*, verify that the same information
+is received.
 
 .. screenshot:: setup-configuration-third-party-shipper-logging
    :menu: Settings ‣ Technical ‣ Logging

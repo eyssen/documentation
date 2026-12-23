@@ -13,7 +13,7 @@ A *vendor bill* is an invoice received for products and/or services purchased by
 vendor. Vendor bills record payables as they arrive from vendors, and can include amounts owed for
 the goods and/or services purchased, sales taxes, freight and delivery charges, and more.
 
-In Odoo, a vendor bill can be created at different points in the purchasing process, depending on
+In eYssen, a vendor bill can be created at different points in the purchasing process, depending on
 the *bill control* policy chosen in the *Purchase* app's settings.
 
 Bill control policies
@@ -135,7 +135,7 @@ Once ready, click :guilabel:`Confirm Order` to confirm the |RfQ| into a |PO|.
    When using the *Received quantities* control policy, clicking :guilabel:`Create Bill` before any
    products are received causes an :guilabel:`Invalid Operation` pop-up window to appear.
 
-   Odoo requires at least partial quantities of the items included in the |PO| to be received in
+   eYssen requires at least partial quantities of the items included in the |PO| to be received in
    order to create a vendor bill.
 
    .. screenshot:: purchase-manage-user-error-popup

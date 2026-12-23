@@ -61,7 +61,7 @@ To enable cluster picking, begin by navigating to :menuselection:`Inventory app 
    :module: stock_picking_batch
    :notes: English UI, light theme, 1440px width.
 
-Since batch picking is used to optimize the *pick* operation in Odoo, the :guilabel:`Storage
+Since batch picking is used to optimize the *pick* operation in eYssen, the :guilabel:`Storage
 Locations` and :guilabel:`Multi-Step Routes` options, under the :guilabel:`Warehouse` heading, must
 also be checked on this settings page.
 
@@ -182,7 +182,7 @@ Set the :guilabel:`Destination Package` to the package dedicated to that particu
    At the storage location for apples, `WH/Stock/Shelf A`, assign the apples in all three pickings
    to one of the three reusable packages, `CLUSTER-PACK-1`, `CLUSTER-PACK-2`, or `CLUSTER-PACK-3`.
 
-   Record this in Odoo using the :guilabel:`Destination Package` field in the :guilabel:`Detailed
+   Record this in eYssen using the :guilabel:`Destination Package` field in the :guilabel:`Detailed
    Operations` tab.
 
    .. screenshot:: picking-methods-cluster-batch-example

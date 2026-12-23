@@ -2,7 +2,7 @@
 Warehouses
 ==========
 
-In the Odoo *Inventory* app, a *warehouse* is a physical space with an address for storing items,
+In the eYssen *Inventory* app, a *warehouse* is a physical space with an address for storing items,
 such as a storage facility, distribution center, or physical store.
 
 Each database has a pre-configured warehouse with the company's address. Users can set up multiple
@@ -20,7 +20,7 @@ the warehouse form, which contains the following fields:
 
 - :guilabel:`Warehouse` (*required field*): the full name of the warehouse.
 - :guilabel:`Short Name` (*required field*): the abbreviated code for the warehouse (maximum five
-  characters). The short name for the default warehouse in Odoo is `WH`.
+  characters). The short name for the default warehouse in eYssen is `WH`.
 
   .. important::
      The :guilabel:`Short Name` appears on warehouse documents, so it is recommended to use a
@@ -30,7 +30,7 @@ the warehouse form, which contains the following fields:
   address when creating two or more warehouses, hover over the field, and click the
   :icon:`fa-arrow-right` :guilabel:`(right arrow)`.
 - :guilabel:`Company` (*required field*): the company that owns the warehouse; this can be set as
-  the company that owns the Odoo database, or the company of a customer or vendor.
+  the company that owns the eYssen database, or the company of a customer or vendor.
 
 .. important::
    The options below are available **only** when the *Multi-Step Routes* feature is enabled in

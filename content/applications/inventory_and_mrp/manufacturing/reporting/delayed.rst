@@ -8,9 +8,9 @@ Delays
 .. |MOs| replace:: :abbr:`MOs (manufacturing orders)`
 .. |RfQ| replace:: :abbr:`RfQ (request for quotation)`
 
-Odoo's *Manufacturing* app displays *delays* in manufacturing orders through the :guilabel:`Delayed
-Productions` filter. If the |MO| is delayed, it is highlighted in red on the list view of
-manufacturing orders, to draw attention to the delay.
+eYssen's *Manufacturing* app displays *delays* in manufacturing orders through the
+:guilabel:`Delayed Productions` filter. If the |MO| is delayed, it is highlighted in red on the list
+view of manufacturing orders, to draw attention to the delay.
 
 .. screenshot:: manufacturing-delayed-filter
    :menu: Manufacturing app --> Operations --> Manufacturing Orders

@@ -4,7 +4,7 @@
 Confirm picked serial numbers
 =============================
 
-When a delivery is reserved, Odoo picks a serial number for every unit. Often any unit of the
+When a delivery is reserved, eYssen picks a serial number for every unit. Often any unit of the
 product will do, and staff simply take the nearest one from the shelf. With picked serial numbers
 confirmed by staff, the reserved serial number stays out of sight, and the transfer can only be
 validated once somebody has entered the serial number of the unit that was really taken.
@@ -82,7 +82,7 @@ backorder asks for the serial numbers of its own units.
 If the serial number is reserved elsewhere
 ==========================================
 
-The unit taken from the shelf may be the one Odoo has reserved for another transfer. Enter it
+The unit taken from the shelf may be the one eYssen has reserved for another transfer. Enter it
 anyway: the two transfers exchange their reservations. The other transfer receives the serial number
 that was reserved here, and both stay reserved.
 

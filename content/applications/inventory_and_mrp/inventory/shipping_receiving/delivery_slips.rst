@@ -2,7 +2,7 @@
 Delivery slip customizations
 ============================
 
-eYssen extends Odoo's standard **Delivery Slip** report and the underlying transfer (``stock.picking``)
+eYssen extends the standard **Delivery Slip** report and the underlying transfer (``stock.picking``)
 with a set of features requested by warehouse and accounting teams: extra fields printed on the slip
 (transport vehicle, partner document number, EKÁER), a dedicated tab surfacing the sales order behind a
 dropshipped receipt, pricing information on the transfer itself, and the option to hide the standard
@@ -33,7 +33,7 @@ them on the :guilabel:`Delivery Slip` report:
 - :guilabel:`Transport Vehicle` and :guilabel:`EKÁER` — free-text fields for the transport vehicle
   identifier and the Hungarian EKÁER (Electronic Public Road Trade Control System) number; and
 - :guilabel:`Delivery Date` — an optional date to record when goods physically arrived, for cases where
-  that differs from the date the transfer was validated in Odoo.
+  that differs from the date the transfer was validated in eYssen.
 
 Both :guilabel:`Transport Vehicle` and :guilabel:`EKÁER` are also added as optional columns to the
 transfers list view and as search filters, and the main search box additionally matches the
@@ -63,7 +63,7 @@ or legal wording that only applies to certain product families.
    For Hungarian companies (``country_code == 'HU'``), the printed slip additionally shows a fixed
    acknowledgment-of-receipt statement with :guilabel:`Consignor` / :guilabel:`Consignee` signature
    lines, followed by the free-text :guilabel:`Note` field of the transfer itself if it is filled in.
-   The standard Odoo electronic-signature block is removed and replaced by this printed acknowledgment.
+   The standard electronic-signature block is removed and replaced by this printed acknowledgment.
 
 .. screenshot:: delivery-slips-report-pdf
    :shows: Printed Delivery Note PDF showing the header fields, the category note and the acknowledgment block
@@ -141,7 +141,7 @@ Hiding the "remaining quantities" section
    :module: eyssen_stock_deliveryslip, eyssen_stock_deliveryslip_so_info, eyssen_stock_priced_delivery_note, eyssen_stock_disable_remaining_quantities_on_ds
    :notes: English UI, light theme, 1440px width.
 
-By default, when a delivery is only partially fulfilled and a backorder remains, Odoo's
+By default, when a delivery is only partially fulfilled and a backorder remains, eYssen's
 :guilabel:`Delivery Slip` prints an extra :guilabel:`Remaining quantities not yet delivered:` table
 listing the products and quantities still pending on the open backorder(s). This module forces that
 table to never be printed, on every :guilabel:`Delivery Slip`, regardless of whether a backorder
@@ -152,7 +152,7 @@ tracked internally instead, install this module and the section disappears every
 Configuration
 =============
 
-All four modules are plain, independently installable Odoo apps with no dedicated settings screen:
+All four modules are plain, independently installable apps with no dedicated settings screen:
 
 #. Go to :menuselection:`Apps`, remove the :guilabel:`Apps` filter, and search for the module by name
    or technical name (see :guilabel:`Scope and modules` below).

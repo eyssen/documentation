@@ -5,7 +5,7 @@ Manufacturing backorders
 .. |MO| replace:: :abbr:`MO (Manufacturing Order)`
 
 In some cases, the full quantity of a manufacturing order cannot be produced immediately. When this
-happens, Odoo *Manufacturing* allows for the manufacturing of partial quantities of the order and
+happens, eYssen *Manufacturing* allows for the manufacturing of partial quantities of the order and
 creates a *backorder* for the remaining amount.
 
 In the *Manufacturing* app, creating a backorder splits the original manufacturing order into two

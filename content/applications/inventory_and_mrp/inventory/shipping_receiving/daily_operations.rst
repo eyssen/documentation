@@ -5,12 +5,12 @@
 Inbound and outbound flows
 ==========================
 
-Configuring inbound and outbound flows in Odoo is key to optimizing efficiency, traceability, and
+Configuring inbound and outbound flows in eYssen is key to optimizing efficiency, traceability, and
 cost. Warehouse managers must balance speed and control, choosing between a streamlined process or
 added checkpoints.
 
-Odoo offers one-step, two-step, and three-step flows, with more steps providing greater control but
-increasing operations. The best setup depends on quality checks, packaging, and warehouse size.
+eYssen offers one-step, two-step, and three-step flows, with more steps providing greater control
+but increasing operations. The best setup depends on quality checks, packaging, and warehouse size.
 
 This guide helps businesses determine the most suitable configuration.
 
@@ -19,9 +19,9 @@ One-step flow
 
 The *one-step inventory flow* is the simplest option, with minimal handling steps and the least
 traceability. In this setup, products move directly from vendors to stock or from stock to
-customers, with Odoo only tracking when items enter or leave the warehouse. This makes it ideal for
-businesses with high-volume, low-risk products or fast-moving operations where additional validation
-steps aren’t necessary.
+customers, with eYssen only tracking when items enter or leave the warehouse. This makes it ideal
+for businesses with high-volume, low-risk products or fast-moving operations where additional
+validation steps aren’t necessary.
 
 - **Receiving**: Products go directly into stock.
 - **Shipping**: Products ship directly from stock.
@@ -64,7 +64,7 @@ enforcing stricter processes and improving oversight.
    each step. If the same person handles both, it may cause redundancy and slow operations.
 
    Packing does not require a three-step flow. Activate the :ref:`Packages feature
-   <inventory/warehouses_storage/enable-package>` in Odoo to incorporate this process without
+   <inventory/warehouses_storage/enable-package>` in eYssen to incorporate this process without
    adding extra transfer steps.
 
 - **Receiving**: Products follow a structured process: *input area* → *quality control* → *stock*.
@@ -81,7 +81,7 @@ enforcing stricter processes and improving oversight.
 Add-ons
 =======
 
-To optimize each flow, Odoo provides additional features that can enhance the process.
+To optimize each flow, eYssen provides additional features that can enhance the process.
 
 Storage
 -------
@@ -111,8 +111,8 @@ Delivery
 
 Tailor the outgoing shipment process to fit the business needs. Picking methods and removal
 strategies control how products are reserved for orders, while cross-docking and dropshipping
-determine how they move. Configuring these options in Odoo ensures visibility into product movement
-and confirms that items reach customers efficiently.
+determine how they move. Configuring these options in eYssen ensures visibility into product
+movement and confirms that items reach customers efficiently.
 
 .. cards::
 
@@ -139,7 +139,7 @@ and confirms that items reach customers efficiently.
 Customization
 -------------
 
-Odoo's flexible framework enables businesses to tailor workflows to match specific operational
+eYssen's flexible framework enables businesses to tailor workflows to match specific operational
 needs.
 
 .. cards::

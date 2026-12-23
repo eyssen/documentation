@@ -5,7 +5,7 @@ Import vendor pricelist
 Set vendor prices to auto-populate requests for quotations (RFQs) or purchase orders (POs) with the
 unit price, once the product is added, which reduces errors and saves time.
 
-In Odoo, vendor pricelists can be :ref:`added individually <purchase/products/pricelist>` on the
+In eYssen, vendor pricelists can be :ref:`added individually <purchase/products/pricelist>` on the
 product form, or :ref:`imported in bulk <purchase/products/import-pricelist>`, via an XLSX or CSV
 file.
 
@@ -49,7 +49,7 @@ To import vendor pricelists, ensure the XLSX or CSV file is accurately completed
 obtain a correctly formatted template, including product names, references, and vendor details, is
 to first :ref:`export a pricelist <purchase/products/export-price>` from the database.
 
-Modify the exported file, as needed, then import it back into the Odoo database.
+Modify the exported file, as needed, then import it back into the eYssen database.
 
 .. _purchase/products/export-price:
 
@@ -115,7 +115,7 @@ External ID
 
 *External ID* is a unique identifier used to update existing vendor pricelists. Without it, imported
 records create new entries, instead of updating existing ones. Including this field in the XLSX or
-CSV, indicates the line replaces an existing vendor pricelist in the Odoo database.
+CSV, indicates the line replaces an existing vendor pricelist in the eYssen database.
 
 .. example::
    .. screenshot:: purchase-pricelist-duplicate-values
@@ -147,7 +147,7 @@ Below is a list of commonly-used fields when importing vendor pricelists:
 
    * - Field name
      - Used for
-     - Field in Odoo database
+     - Field in eYssen database
      - Technical name of field
    * - Vendor
      - The only required field for creating a vendor pricelist record. This field specifies the
@@ -156,7 +156,7 @@ Below is a list of commonly-used fields when importing vendor pricelists:
        <purchase/products/pricelist>`.
      - `partner_id`
    * - Product Template
-     - The Odoo product the vendor pricelist entry is related to.
+     - The eYssen product the vendor pricelist entry is related to.
      - :guilabel:`Product` field in the vendor pricelist.
      - `product_tmpl_id`
    * - Product Variant
@@ -205,7 +205,7 @@ Import records
 --------------
 
 With a template downloaded, fill out the XLSX or CSV file with the necessary information. After
-inputting everything, import the file back into the Odoo database, by going to
+inputting everything, import the file back into the eYssen database, by going to
 :menuselection:`Purchase app --> Configuration --> Vendor Pricelists`.
 
 On the page, click the :icon:`fa-cog` :guilabel:`(gear)` icon in the top-left corner. In the

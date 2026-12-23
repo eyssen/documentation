@@ -2,7 +2,7 @@
 Pricing extensions
 ===================
 
-Pricing in Odoo is driven by a product's :guilabel:`Sales Price` and by
+Pricing in eYssen is driven by a product's :guilabel:`Sales Price` and by
 :doc:`pricelists <../../../sales/sales/products_prices/prices/pricing>`. The eYssen modules on this
 page extend that machinery with pricelist **tags**, an explicit **rule order**, a second price
 **currency**, a table of fixed **currency pairs**, pricelist prices shown **on the product**,
@@ -222,7 +222,7 @@ the pricelist's rule list in one step.
    confirmation. Export the pricelist first if the rules may be needed again.
 
 .. note::
-   The Excel import needs the ``openpyxl`` Python library in the Odoo environment.
+   The Excel import needs the ``openpyxl`` Python library in the eYssen environment.
 
 Price history
 =============

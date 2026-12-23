@@ -2,12 +2,12 @@
 Supplier stock and data
 =======================
 
-Odoo tracks what *your own* warehouses hold. When a large part of the catalog is drop-shipped or
-bought to order, the decisive question is a different one: **how much does the supplier have?** The
-eYssen *Supplier Product Management* module (usually shortened to *SPM*) records the supplier's own
-stock next to each vendor line of a product, uses it to warn on purchase and sales orders, and
-calculates the expected cost of the next purchase and the expected margin of the product and of
-every sales order line.
+The **Inventory** app tracks what *your own* warehouses hold. When a large part of the catalog is
+drop-shipped or bought to order, the decisive question is a different one: **how much does the
+supplier have?** The eYssen *Supplier Product Management* module (usually shortened to *SPM*)
+records the supplier's own stock next to each vendor line of a product, uses it to warn on purchase
+and sales orders, and calculates the expected cost of the next purchase and the expected margin of
+the product and of every sales order line.
 
 .. note::
    An earlier module, ``eyssen_supplier_product_management``, implements the same supplier-location

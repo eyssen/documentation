@@ -6,8 +6,8 @@ Overall equipment effectiveness
 .. |OEE| replace:: :abbr:`OEE (overall equipment effectiveness)`
 .. |BoM| replace:: :abbr:`BoM (Bill of Materials)`
 
-In Odoo's *Manufacturing* app, *overall equipment effectiveness* (OEE) represents the amount of time
-a work center is fully productive. |OEE| is displayed as a percentage of the total time a work
+In eYssen's *Manufacturing* app, *overall equipment effectiveness* (OEE) represents the amount of
+time a work center is fully productive. |OEE| is displayed as a percentage of the total time a work
 center is active.
 
 Fully productive time is considered to be time when the work center is operational **and**

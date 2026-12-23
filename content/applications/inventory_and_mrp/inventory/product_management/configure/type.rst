@@ -4,8 +4,8 @@ Product type
 
 .. |BOM| replace:: :abbr:`BoM (Bill of Materials)`
 
-In Odoo, goods and services are both set up as *products*. When setting up a new product, there are
-several fields that should be carefully chosen, as they determine how to invoice and track a
+In eYssen, goods and services are both set up as *products*. When setting up a new product, there
+are several fields that should be carefully chosen, as they determine how to invoice and track a
 business' goods or services.
 
 To configure an existing product, go to :menuselection:`Inventory app --> Products --> Products`,
@@ -35,7 +35,7 @@ Goods vs. services
 
 When configuring a product, a :guilabel:`Product Type` needs to be selected on the
 :guilabel:`General Information` tab of a product form. Each product type impacts different
-operations in other Odoo applications, such as **Sales** and **Purchase**, and should be chosen
+operations in other eYssen applications, such as **Sales** and **Purchase**, and should be chosen
 carefully.
 
 - :guilabel:`Goods`: a tangible, material object (e.g. anything from a hamburger to a house)
@@ -45,7 +45,7 @@ carefully.
   included (*service*))
 
 .. note::
-  Due to their immaterial nature, services are not trackable in Odoo's **Inventory** application.
+  Due to their immaterial nature, services are not trackable in eYssen's **Inventory** application.
 
 .. _inventory/product_management/manufacture:
 
@@ -65,7 +65,7 @@ a few fields and tabs in the product form:
      The :guilabel:`Invoicing Policy` field **only** appears if the **Sales** app is installed.
 
 - :ref:`Track Inventory <inventory/product_management/tracking-inventory>` field: This checkbox
-  determines whether Odoo tracks inventory for this product.
+  determines whether eYssen tracks inventory for this product.
 - Smart buttons: Some smart buttons appear above the form when :guilabel:`Goods` is selected;
   others show upon selecting a :guilabel:`Track Inventory` method. For example,
   :guilabel:`On Hand` and :guilabel:`Forecasted` display when :guilabel:`Track Inventory` is
@@ -101,7 +101,7 @@ delivery is completed.
 Tracked vs. untracked goods
 ---------------------------
 
-The :guilabel:`Track Inventory` field on the product form determines a lot of Odoo's **Inventory**
+The :guilabel:`Track Inventory` field on the product form determines a lot of eYssen's **Inventory**
 operations.
 
 *Tracked* products are those for which stock and inventory are maintained. Examples include finished
@@ -247,7 +247,7 @@ Reordering rules can be configured directly on the product form via the
 :icon:`fa-refresh` :guilabel:`(refresh)` icon.
 
 .. note::
-   If reordering rules already exist on a product, Odoo re-labels this button to
+   If reordering rules already exist on a product, eYssen re-labels this button to
    :guilabel:`Min / Max`, to show the minimum and maximum number of units that must be in stock.
 
 .. _inventory/product_management/po:

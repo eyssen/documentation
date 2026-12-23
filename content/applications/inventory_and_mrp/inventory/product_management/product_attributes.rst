@@ -2,7 +2,7 @@
 Product attribute extensions
 =============================
 
-Odoo's product attributes exist to generate variants. The eYssen extensions on this page reuse the
+Product attributes exist to generate variants. The extensions on this page reuse the
 same attributes as **structured product data**: an attribute can become a field of its own on the
 product form, several attributes can be combined into one displayed value, the selectable values of
 one attribute can be narrowed by another, and a reusable collection of attributes can be applied to

@@ -23,13 +23,13 @@ The server needs the following software.
 
 .. important::
    LibreDWG is distributed under the GPL. The module never links to it and never ships it: it only
-   runs ``dwgread`` as a separate program in a temporary folder. Install it yourself on the Odoo
+   runs ``dwgread`` as a separate program in a temporary folder. Install it yourself on the eYssen
    server.
 
 Install LibreDWG for DWG files
 ------------------------------
 
-**Docker** (Debian or Ubuntu based image): add the following to the Dockerfile of your Odoo image.
+**Docker** (Debian or Ubuntu based image): add the following to the Dockerfile of your eYssen image.
 
 .. code-block:: dockerfile
 

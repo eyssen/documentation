@@ -8,11 +8,11 @@ Reservation methods
 Companies that sell and deliver goods to customers need to make sure they always have stock on-hand,
 so when new sales orders are confirmed, they can deliver products on time.
 
-In Odoo, this can be handled using *reservation methods*. Reservation methods control how products
+In eYssen, this can be handled using *reservation methods*. Reservation methods control how products
 included in a delivery order (DO) should be reserved for delivery, ensuring they are reserved at the
 correct times, for the correct orders.
 
-There are three different reservation methods in Odoo: *At Confirmation*, *Manually*, and *Before
+There are three different reservation methods in eYssen: *At Confirmation*, *Manually*, and *Before
 scheduled date*.
 
 .. tabs::

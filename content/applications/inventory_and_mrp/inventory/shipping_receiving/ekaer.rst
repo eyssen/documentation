@@ -3,7 +3,7 @@ EKÁER notifications (Hungary)
 ==================================
 
 In Hungary, the road transport of goods subject to the Electronic Public Road Trade Control System
-(*EKÁER*) has to be notified to the tax authority (NAV) before the transport starts. Odoo creates
+(*EKÁER*) has to be notified to the tax authority (NAV) before the transport starts. eYssen creates
 these notifications from the warehouse transfers, sends them to the EKÁER service of the NAV, and
 follows them until they are finalized: the NAV returns the EKÁER number (*TCN*) of the
 notification, and the modifications, corrections, deletions, and the finalization at arrival are sent
@@ -15,7 +15,7 @@ from the same record.
      :doc:`Hungarian localization <../../../finance/fiscal_localizations/hungary>`.
    - The notifications are found in :menuselection:`Inventory --> Operations --> EKAER
      Notifications`. Inventory users can create, edit, and send them; deleting a notification record
-     in Odoo is reserved for inventory administrators.
+     in eYssen is reserved for inventory administrators.
    - The access data of the EKÁER service can only be seen and changed by administrators (access
      right :guilabel:`Administration: Settings`).
 
@@ -237,7 +237,7 @@ items added since the last sending as new ones. The :guilabel:`Weight Change Rea
 Checks before sending
 ---------------------
 
-Before sending, modifying, or correcting a notification, Odoo checks its items and refuses to send
+Before sending, modifying, or correcting a notification, eYssen checks its items and refuses to send
 it when:
 
 - a product has no eight-digit VTSZ, KN, or HS code: *The following products have no 8-digit VTSZ,
@@ -270,7 +270,7 @@ Automatic status update
 The scheduled action :guilabel:`EKAER: Refresh the status of open notifications` runs once a day and
 queries the NAV for every :guilabel:`Notified`, :guilabel:`Modified`, or :guilabel:`Corrected`
 notification. A notification finalized, deleted, or made inactive at the NAV gets the
-:guilabel:`Finalized`, :guilabel:`Deleted`, or :guilabel:`Inactive` status in Odoo.
+:guilabel:`Finalized`, :guilabel:`Deleted`, or :guilabel:`Inactive` status in eYssen.
 
 Find the notifications
 ======================

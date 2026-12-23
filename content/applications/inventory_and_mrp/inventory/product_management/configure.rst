@@ -8,11 +8,11 @@
 Configure product
 =================
 
-A group of products in Odoo can be further defined using:
+A group of products in eYssen can be further defined using:
 
 - :doc:`Units of measure (UoM) <configure/uom>`: a standard quantity for specifying product amounts
   (e.g., meters, yards, kilograms). Enables automatic conversion between measurement systems in
-  Odoo, such as centimeters to feet.
+  eYssen, such as centimeters to feet.
 
   - *Ex: Purchasing fabric measured in meters but receiving it in yards from a vendor.*
 
@@ -121,8 +121,8 @@ enables assigning a barcode to a pallet, identifying it as a "pallet type" conta
 This barcode streamlines operations by automatically registering the grouped quantity. Key
 distinctions include:
 
-- **Warehouse tracking limitations**: Odoo tracks only the total quantity, not the number of
-  packagings. For instance, if a pallet with 12 and 24 quantities is received, Odoo records 36
+- **Warehouse tracking limitations**: eYssen tracks only the total quantity, not the number of
+  packagings. For instance, if a pallet with 12 and 24 quantities is received, eYssen records 36
   quantities, not the pallet details.
 - **Packaging barcodes are type-specific, not unique**: Barcodes represent packaging types (e.g.,
   "pallet of 96 soap bars") but do not uniquely identify individual pallets, such as Pallet #1 or
@@ -159,8 +159,8 @@ A fruit juice distributor tracks multiple |UoMs| for their operations:
 - Juice is produced and stored in kilograms.
 - Small samples are stored in grams for recipe testing.
 
-*Unit of Measure* was most suitable. Odoo automatically converts tons to kilograms during
-receipts. However, since Odoo tracks only one |UoM| per product in the database, the company uses
+*Unit of Measure* was most suitable. eYssen automatically converts tons to kilograms during
+receipts. However, since eYssen tracks only one |UoM| per product in the database, the company uses
 lot numbers to differentiate |UoMs|:
 
 - LOT1: Grams (g)

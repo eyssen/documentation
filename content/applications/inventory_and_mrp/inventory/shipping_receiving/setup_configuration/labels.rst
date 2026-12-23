@@ -5,9 +5,9 @@ Print shipping labels
 .. |DO| replace:: :abbr:`DO (Delivery Order)`
 .. |SO| replace:: :abbr:`SO (Sales Order)`
 
-Integrate Odoo with a :doc:`shipping carrier connector <../setup_configuration/third_party_shipper>`
-to automatically generate shipping labels that include prices, destination addresses, tracking
-numbers, and barcodes.
+Integrate eYssen with a :doc:`shipping carrier connector
+<../setup_configuration/third_party_shipper>` to automatically generate shipping labels that include
+prices, destination addresses, tracking numbers, and barcodes.
 
 Configuration
 =============
@@ -47,7 +47,7 @@ operation.
 .. example::
    For :doc:`two-step delivery <../daily_operations/receipts_delivery_two_steps>`, where products
    are placed directly in packages during picking, companies can print shipping labels during
-   picking instead of delivery. Odoo allows users to enable the :guilabel:`Print Label` feature on
+   picking instead of delivery. eYssen allows users to enable the :guilabel:`Print Label` feature on
    the `Pick` operation itself to achieve this flexibility.
 
    .. screenshot:: setup-configuration-labels-pick-print-label

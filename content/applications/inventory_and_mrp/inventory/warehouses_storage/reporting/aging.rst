@@ -19,10 +19,10 @@ typically utilizes one of two accounting systems:
 - **Periodic**: The inventory value is checked on an occasional (periodic) basis, and the value is
   set at this occasional time.
 
-Using :ref:`tracked inventory <inventory/product_management/tracking-inventory>` in Odoo
+Using :ref:`tracked inventory <inventory/product_management/tracking-inventory>` in eYssen
 necessitates a *perpetual* inventory accounting system because of the need to know when and where
 inventory exists, and how much of it is available or forecasted. There are a few common :ref:`stock
-valuation methods <inventory/warehouses_storage/costing_methods>` used in Odoo: *standard price*,
+valuation methods <inventory/warehouses_storage/costing_methods>` used in eYssen: *standard price*,
 *average cost* (AVCO), and *first in, first out* (FIFO) accounting. It is important to know that the
 valuation method chosen for a product impacts the calculation of several fields in the stock
 valuation reports.
@@ -30,10 +30,10 @@ valuation reports.
 Open the dashboard
 ==================
 
-Odoo's *Stock Valuation* dashboard displays the financial value of all tracked inventory, according
-to each product's stock valuation method. This report can provide insights into potential issues in
-the supply chain, such as sunken purchase costs or delays in profitability. To access the dashboard,
-go to :menuselection:`Inventory app --> Reporting --> Valuation`.
+eYssen's *Stock Valuation* dashboard displays the financial value of all tracked inventory,
+according to each product's stock valuation method. This report can provide insights into potential
+issues in the supply chain, such as sunken purchase costs or delays in profitability. To access the
+dashboard, go to :menuselection:`Inventory app --> Reporting --> Valuation`.
 
 .. important::
    The :menuselection:`Reporting` menu in **Inventory** is only accessible to users with
@@ -121,11 +121,11 @@ the desired fields:
 Stock valuation layers (SVLs)
 -----------------------------
 
-Each line item in the :guilabel:`Stock Valuation` report represents a record in Odoo's system known
-as a *stock valuation layer (SVL)*. :abbr:`SVLs (stock move layers)` are generated when products
-move in a way that impacts their stock valuation. Specifically, the stock moves that generate
-:abbr:`SVLs (stock move layers)` are warehouse receipts, deliveries, dropshipping orders, and
-dropshipping returns. These stock moves must first be validated (by clicking the
+Each line item in the :guilabel:`Stock Valuation` report represents a record in eYssen's system
+known as a *stock valuation layer (SVL)*. :abbr:`SVLs (stock move layers)` are generated when
+products move in a way that impacts their stock valuation. Specifically, the stock moves that
+generate :abbr:`SVLs (stock move layers)` are warehouse receipts, deliveries, dropshipping orders,
+and dropshipping returns. These stock moves must first be validated (by clicking the
 :guilabel:`Validate` button) for the :abbr:`SVL (stock move layer)` to be created.
 
 If a product's inventory valuation method changes on the product form, new line items are generated
@@ -134,7 +134,7 @@ For example, if the valuation method changes from *standard price* to either :ab
 Cost)` or :abbr:`FIFO (First In, First Out)` accounting, *revaluation entries* will be
 automatically posted to reflect the change in pricing for goods that remain in stock. One entry will
 be negative to "remove" the old pricing, and the second entry will be positive to record the new
-pricing. These entries are connected to journal entries in Odoo's **Accounting** app.
+pricing. These entries are connected to journal entries in eYssen's **Accounting** app.
 
 Below is an example of what the :guilabel:`Stock Valuation` table shows when a few stock moves have
 occurred for a product using standard price accounting.
@@ -163,7 +163,7 @@ after a product has switched from standard price to :abbr:`FIFO (First In, First
 
 .. example::
    The :guilabel:`Remaining Value` and :guilabel:`Remaining Quantity` fields are derived from what
-   occurs at the :abbr:`SVL (stock move layer)` level in Odoo and, as such, are better understood
+   occurs at the :abbr:`SVL (stock move layer)` level in eYssen and, as such, are better understood
    with an example.
 
    Frankie's Consignment Shop buys sweaters at the cost, or :guilabel:`Unit Value`, of `5.00`
@@ -251,7 +251,7 @@ Graph view
 
 The stock value can be depicted graphically by clicking the :icon:`fa-area-chart`
 :guilabel:`(graph)` icon. By default, the graph is displayed in :icon:`fa-line-chart` line chart
-view and filtered to show the cumulative total of all inventory value over time in Odoo.
+view and filtered to show the cumulative total of all inventory value over time in eYssen.
 
 At the top of the report, a :icon:`fa-bar-chart` bar chart or :icon:`fa-pie-chart` pie chart view
 can be selected instead.
@@ -418,4 +418,4 @@ value changed between two closing dates.
    line.
 
 .. seealso::
-   :doc:`Odoo reporting essentials <../../../../essentials/reporting>`
+   :doc:`eYssen reporting essentials <../../../../essentials/reporting>`

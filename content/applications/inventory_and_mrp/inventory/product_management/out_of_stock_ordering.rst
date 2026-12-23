@@ -2,7 +2,7 @@
 Out-of-stock ordering
 =====================
 
-By default, Odoo prevents customers and sales teams from being fully aware of stock shortages only
+By default, eYssen prevents customers and sales teams from being fully aware of stock shortages only
 through the *forecasted* quantity shown on a product. The **Sale Out of Stock Ordering** feature adds
 an explicit, three-state stock status — :guilabel:`Order`, :guilabel:`Preorder` and
 :guilabel:`Backorder` — to every storable product, and lets a company decide, per product and

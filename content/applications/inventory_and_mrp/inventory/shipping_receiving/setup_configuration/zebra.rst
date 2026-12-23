@@ -4,13 +4,13 @@ Zebra label configuration
 
 .. |ZPL| replace:: :abbr:`ZPL (Zebra Programming Language)`
 
-In Odoo, labels printed in the Zebra Programming Language (ZPL) file format are designed to fit a
+In eYssen, labels printed in the Zebra Programming Language (ZPL) file format are designed to fit a
 four-by-six inch label. To resize (or reformat) text to fit a variety of |ZPL| label sizes,
 :ref:`navigate to the ZPL label view <inventory/shipping_receiving/zpl-view>`, and alter the |ZPL|
 code.
 
 .. warning::
-   When customizing code in Odoo, please note that upgrading the database to newer versions may
+   When customizing code in eYssen, please note that upgrading the database to newer versions may
    break custom |ZPL| code. **Customers are responsible for maintaining their custom code**.
 
 Refer to the following sections for explanations, and example code, for frequently requested Zebra
@@ -25,9 +25,9 @@ label customizations.
 Navigate to ZPL label view
 ==========================
 
-To begin customizing a Zebra label in Odoo, turn on :ref:`developer mode <developer-mode>`, and on
-the main Odoo dashboard, type `Reports`. From the search results that appear in the resulting pop-up
-window, choose :guilabel:`Settings / Technical / Reporting / Reports` to open the
+To begin customizing a Zebra label in eYssen, turn on :ref:`developer mode <developer-mode>`, and on
+the main eYssen dashboard, type `Reports`. From the search results that appear in the resulting
+pop-up window, choose :guilabel:`Settings / Technical / Reporting / Reports` to open the
 :guilabel:`Reports` page.
 
 .. note::
@@ -41,18 +41,18 @@ window, choose :guilabel:`Settings / Technical / Reporting / Reports` to open th
    :notes: English UI, light theme, 1440px width, developer mode on.
 
 On the :guilabel:`Reports` page, in the :guilabel:`Search...` bar, type `ZPL`, and hit :kbd:`Enter`.
-Upon doing so, Odoo presents a list of available Zebra labels in Odoo. Select the desired Zebra
+Upon doing so, eYssen presents a list of available Zebra labels in eYssen. Select the desired Zebra
 label from the list to modify it on a separate page.
 
 .. note::
-   Printable ZPL labels in Odoo:
+   Printable ZPL labels in eYssen:
 
    - :ref:`lot/serial number <inventory/shipping_receiving/lot-sn-labels>`
    - operation type
    - package barcode
    - :ref:`product label <inventory/shipping_receiving/product-labels>`
    - product packaging
-   - finished product (Odoo *Manufacturing* app required)
+   - finished product (eYssen *Manufacturing* app required)
 
 Next, click the :icon:`fa-code` :guilabel:`Qweb Views` smart button, and choose the desired label
 `view <https://www.odoo.com/documentation/18.0/developer/reference/user_interface/view_records.html>`_.
@@ -86,7 +86,7 @@ On the resulting view form, go to the :guilabel:`Architecture` tab to view the |
 Adjust margin
 =============
 
-Text gets cut off from standard |ZPL| labels printed in Odoo when the line exceeds fifty-five
+Text gets cut off from standard |ZPL| labels printed in eYssen when the line exceeds fifty-five
 characters. To fit long product names, or lot numbers, on a single line, adjust the margin.
 
 To begin, navigate to the :ref:`ZPL code of the label <inventory/shipping_receiving/zpl-view>` in
@@ -100,7 +100,7 @@ pixels for printers`) from the left and top margins.
 
 .. example::
 
-    The following is an example where the product's name gets cut off with Odoo's default |ZPL|
+    The following is an example where the product's name gets cut off with the default |ZPL|
     formatting. In the **Fixed** tab, the x-coordinate of the starting position of the label is
     changed from `^FT100,80` to `^FT0,80`, to fit the entire name.
 
@@ -150,8 +150,8 @@ To adjust the size of the barcode to scale, begin by navigating to the :ref:`ZPL
 command (typically in the third line), which is the starting point of the margin for the barcode.
 
 The `^BY` command configures barcode size, and takes three numbers: bar width, width of wide bars
-relative to narrow bars, and bar height. By default, |ZPL| code in Odoo uses `^BY3`, setting the bar
-width to three dots, a typical size that is easy for barcode scanners to read.
+relative to narrow bars, and bar height. By default, |ZPL| code in eYssen uses `^BY3`, setting the
+bar width to three dots, a typical size that is easy for barcode scanners to read.
 
 .. example::
    To shrink the barcode to scale, `^BY3` is reduced to `^BY2`.

@@ -6,9 +6,9 @@
 Manufacturing
 =============
 
-**Odoo Manufacturing** helps manufacturers schedule, plan, and process manufacturing orders, from a
-product's bill of materials and routing, through the work orders carried out at each work center, to
-the reports used to track manufacturing costs, delays, and efficiency.
+**eYssen Manufacturing** helps manufacturers schedule, plan, and process manufacturing orders, from
+a product's bill of materials and routing, through the work orders carried out at each work center,
+to the reports used to track manufacturing costs, delays, and efficiency.
 
 .. toctree::
    :titlesonly:

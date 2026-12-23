@@ -4,7 +4,7 @@ Three-step delivery
 
 Some companies process large amounts of deliveries every day, many of which include multiple
 products or require special packaging. To make this efficient, a packing step is needed before
-shipping out products. For this, Odoo has a three step process for delivering goods.
+shipping out products. For this, eYssen has a three step process for delivering goods.
 
 In the default three-step delivery process, products that are part of a delivery order are picked in
 the warehouse according to their removal strategy, and brought to a packing zone. After the items
@@ -74,7 +74,7 @@ to the :menuselection:`Inventory app`, and locate the :guilabel:`Pick` task card
 Click the :guilabel:`# To Process` button, which reveals the picking order generated from the
 previously confirmed sales order.
 
-Click on the picking to process. If the product is in stock, Odoo will automatically reserve the
+Click on the picking to process. If the product is in stock, eYssen will automatically reserve the
 product. Click :guilabel:`Validate` to mark the picking as done, and complete the transfer to the
 :guilabel:`Packing Zone`.
 

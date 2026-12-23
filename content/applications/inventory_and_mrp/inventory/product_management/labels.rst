@@ -2,9 +2,9 @@
 Product and lot labels
 =======================
 
-Labels are printed from Odoo for two different things: a **product** (its name, internal reference,
-barcode and optionally a price) and a **lot or serial number**. Both are produced from the record
-lists themselves, so no separate label application is needed.
+Labels are printed from eYssen for two different things: a **product** (its name, internal
+reference, barcode and optionally a price) and a **lot or serial number**. Both are produced from
+the record lists themselves, so no separate label application is needed.
 
 Print product labels
 ====================

@@ -183,7 +183,7 @@ works differently:
 - Blanket orders live on their own model, with dedicated :guilabel:`Blanket Orders` and
   :guilabel:`Blanket Order Lines` menus under :menuselection:`Purchase app --> Orders`, separate
   from :guilabel:`Purchase Agreements`.
-- A blanket order line has an :guilabel:`Original quantity`, and Odoo tracks its
+- A blanket order line has an :guilabel:`Original quantity`, and eYssen tracks its
   :guilabel:`Ordered`, :guilabel:`Invoiced`, :guilabel:`Received`, and :guilabel:`Remaining`
   quantities automatically.
 - Its status is computed automatically: :guilabel:`Draft`, :guilabel:`Open`, :guilabel:`Done` (all

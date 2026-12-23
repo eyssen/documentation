@@ -5,10 +5,10 @@
 Inventory management
 ====================
 
-In the Odoo *Inventory* app, :doc:`warehouses <inventory_management/warehouses>` handle the broader
-organization and distribution of stock across different physical sites, while :doc:`locations
-<inventory_management/use_locations>` provide a more detailed breakdown within each warehouse for
-efficient item management.
+In the eYssen *Inventory* app, :doc:`warehouses <inventory_management/warehouses>` handle the
+broader organization and distribution of stock across different physical sites, while
+:doc:`locations <inventory_management/use_locations>` provide a more detailed breakdown within each
+warehouse for efficient item management.
 
 This document serves as an introduction to the terminology and concepts necessary to master
 *Inventory*. For specific instructions and examples of how things work, refer to individual
@@ -43,12 +43,12 @@ inventory more precisely.
 Location types
 --------------
 
-*Location types* in Odoo help categorize and manage where products are, and what actions need to be
-taken with them. By default, on the :menuselection:`Inventory app --> Configuration --> Locations`
-page, only internal locations are displayed.
+*Location types* in eYssen help categorize and manage where products are, and what actions need to
+be taken with them. By default, on the :menuselection:`Inventory app --> Configuration -->
+Locations` page, only internal locations are displayed.
 
-To view the seven location types in Odoo, select any location, and in the :guilabel:`Location Type`
-field, there are:
+To view the seven location types in eYssen, select any location, and in the :guilabel:`Location
+Type` field, there are:
 
 - :guilabel:`Vendor Location`: defines an area where products purchased from vendors originate.
   Items here are **not** in stock.
@@ -69,7 +69,7 @@ field, there are:
 - :guilabel:`Inventory Loss`: counterpart location to consume missing items or create stock,
   accounting for discrepancies.
 
-  In Odoo, examples of inventory loss locations are *Inventory Adjustment*, used to account for
+  In eYssen, examples of inventory loss locations are *Inventory Adjustment*, used to account for
   discrepancies during an inventory count, and *Scrap*, which is where damaged goods are sent to
   account for inventory losses.
 
@@ -105,21 +105,21 @@ field, there are:
    :notes: English UI, light theme, 1440px width, full list view; the colour differences must be visible.
 
 .. note::
-   In Odoo, location types are color-coded:
+   In eYssen, location types are color-coded:
      - **Red**: internal locations
      - **Blue**: view locations
      - **Black**: external locations (including inventory loss, vendor, and customer locations).
 
-View locations in Odoo
-----------------------
+View locations in eYssen
+------------------------
 
-Odoo databases include preconfigured view locations to organize the hierarchy of locations. These
+eYssen databases include preconfigured view locations to organize the hierarchy of locations. These
 provide helpful context, and distinguish between internal and external locations.
 
 - *Physical locations* group internal locations—such as secondary warehouses and subcontractor
   sites. Because :doc:`inventory valuation
   <../product_management/inventory_valuation/inventory_valuation_config>` changes only when goods
-  move from internal to external locations, Odoo uses physical locations to track stock that is
+  move from internal to external locations, eYssen uses physical locations to track stock that is
   off-site or in transit without affecting valuation.
 
 .. _inventory/warehouses_storage/interwarehouse-transit:

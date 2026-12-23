@@ -4,7 +4,7 @@ Packaging
 
 .. |adjust| replace:: :icon:`oi-settings-adjust` :guilabel:`(additional options)`
 
-In Odoo *Inventory*, *packaging* refers to disposable containers holding multiple units of a
+In eYssen *Inventory*, *packaging* refers to disposable containers holding multiple units of a
 specific product.
 
 For example, different packages for cans of soda, such as a 6-pack, a 12-pack, or a case of 36,

@@ -17,7 +17,7 @@ Key features
 - **See the total quantity** of a transfer, per unit of measure, both on the form and in the list
   view.
 - **Add products to a transfer from the product catalog**, the same kanban-based picker used
-  elsewhere in Odoo for sales and purchase orders.
+  elsewhere in eYssen for sales and purchase orders.
 - **Scan a product barcode** to add it to a draft transfer.
 - **See the analytic distribution** of each operation line, and find the transfer behind an
   analytic entry.
@@ -32,7 +32,7 @@ top of the eYssen :guilabel:`Inventory` layer (``eyssen_stock`` and/or ``eyssen_
 
 .. note::
    The bulk-add-products wizard reads Excel files with the ``openpyxl`` Python library, listed in
-   the module's ``requirements.txt``. Make sure it is available in the Odoo environment before
+   the module's ``requirements.txt``. Make sure it is available in the eYssen environment before
    using the Excel import format.
 
 Usage
@@ -176,7 +176,7 @@ Stock catalog
    :notes: English UI, light theme, 1440px width, crop to the bottom of the operations list.
 
 On a draft transfer's :guilabel:`Operations` tab, a :guilabel:`Catalog` link next to
-:guilabel:`Add a line` opens the standard Odoo product catalog kanban view scoped to the transfer,
+:guilabel:`Add a line` opens the standard product catalog kanban view scoped to the transfer,
 the same picker used on sales and purchase orders.
 
 .. screenshot:: inventory-stock-helpers-catalog-kanban

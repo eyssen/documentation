@@ -10,7 +10,7 @@ Process repair orders
 Sometimes, products delivered to customers can break or be damaged in transit, and need to be
 returned for a refund, delivery of a replacement product, or repairs.
 
-In Odoo, repairs for products returned by customers can be tracked in the *Repairs* app. Once
+In eYssen, repairs for products returned by customers can be tracked in the *Repairs* app. Once
 repaired, products can be redelivered to the customer.
 
 The return and repair process for damaged products typically follows the below steps:
@@ -21,14 +21,14 @@ The return and repair process for damaged products typically follows the below s
 
 Repair orders do not always start from a manual return, though: see
 :ref:`Create repair orders automatically <repairs/repair_orders/automatic>` for the two settings
-that let Odoo generate them on its own.
+that let eYssen generate them on its own.
 
 .. _repairs/repair_orders/return-order:
 
 Return order
 ============
 
-Returns can be processed in Odoo via *reverse transfers*, created directly from a sales order (SO)
+Returns can be processed in eYssen via *reverse transfers*, created directly from a sales order (SO)
 once products have been delivered to a customer.
 
 To create a return, navigate to the :menuselection:`Sales app`, and click into an |SO| from which a
@@ -329,7 +329,7 @@ When the delivery has been processed and the product has been returned to the cu
 Create repair orders automatically
 ==================================
 
-Besides creating a repair order by hand, Odoo can also generate one automatically, in two cases.
+Besides creating a repair order by hand, eYssen can also generate one automatically, in two cases.
 
 Repair a returned product directly
 ----------------------------------
@@ -347,7 +347,7 @@ the customer, and the return itself in the :guilabel:`Return` field.
 Create a repair order when a sale is confirmed
 ----------------------------------------------
 
-To have Odoo automatically create a repair order whenever a specific product is sold, go to the
+To have eYssen automatically create a repair order whenever a specific product is sold, go to the
 product's template form (:menuselection:`Sales app --> Products --> Products`), open the
 :guilabel:`Inventory` tab, and tick the :guilabel:`Create Repair` checkbox.
 

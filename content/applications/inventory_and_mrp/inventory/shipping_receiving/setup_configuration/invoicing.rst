@@ -5,7 +5,7 @@ Shipping cost invoicing
 Invoicing customers for shipping after delivery ensures accurate charges based on real-time shipping
 factors like distance, weight, and method.
 
-In Odoo, shipping costs can be invoiced in two ways:
+In eYssen, shipping costs can be invoiced in two ways:
 
 #. Agree with the customer on a fixed cost and :ref:`include it in the sale order.
    <inventory/shipping/invoice-so>`
@@ -75,7 +75,7 @@ In the :guilabel:`Add a shipping method` pop-up window, choose the intended carr
 :guilabel:`Shipping Method` field.
 
 Then, click the :guilabel:`Get Rate` button to the calculate shipping price based on real-time
-shipping data Odoo's shipping carrier integration.
+shipping data eYssen's shipping carrier integration.
 
 The :guilabel:`Cost` is automatically calculated using the weight of the items in the order.
 Finally, click the :guilabel:`Add` button to close the window.

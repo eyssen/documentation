@@ -17,9 +17,9 @@ Follow these steps to complete the setup:
    :doc:`putaway`
 
 .. note::
-   Assigning categories to storage locations tells Odoo these locations meet specific requirements,
-   such as temperature or accessibility. Odoo then evaluates these locations, based on defined
-   capacity, and recommends the best one on the warehouse transfer form.
+   Assigning categories to storage locations tells eYssen these locations meet specific
+   requirements, such as temperature or accessibility. eYssen then evaluates these locations, based
+   on defined capacity, and recommends the best one on the warehouse transfer form.
 
 .. _inventory/routes/enable-storage-categories:
 
@@ -78,10 +78,10 @@ product:
    locations the category has been assigned to.
 
 .. important::
-   Odoo does **not** automatically split quantities across multiple storage locations. If an
+   eYssen does **not** automatically split quantities across multiple storage locations. If an
    incoming receipt contains several units or packages and the first recommended location exceeds
-   its capacity, Odoo still routes all items to that same location instead of selecting another one
-   with available space.
+   its capacity, eYssen still routes all items to that same location instead of selecting another
+   one with available space.
 
    *(Example: If a location can hold 10 units and 12 units arrive, all 12 are still assigned to that
    location.)*
@@ -140,10 +140,10 @@ to set the :guilabel:`Package Type`.
       :notes: English UI, light theme, 1440px width.
 
 .. important::
-   Odoo does **not** automatically split quantities across multiple storage locations. If an
+   eYssen does **not** automatically split quantities across multiple storage locations. If an
    incoming receipt contains several units or packages and the first recommended location exceeds
-   its capacity, Odoo still routes all items to that same location instead of selecting another one
-   with available space.
+   its capacity, eYssen still routes all items to that same location instead of selecting another
+   one with available space.
 
    *(Example: If a location can hold 10 units and 12 units arrive, all 12 are still assigned to that
    location.)*
@@ -221,7 +221,7 @@ lemonade cans is received, the following scenarios happen:
 - If `PAL1` and `PAL2` are empty, the pallet is redirected to `WH/Stock/Pallets/PAL1`.
 - If `PAL1` is full, the pallet is redirected to `WH/Stock/Pallets/PAL2`.
 - If `PAL1` and `PAL2` are full, the pallet is redirected to `WH/Stock/Pallets`.
-- If `PAL1` is partially full (for example, with one pallet), Odoo treats more than one received
+- If `PAL1` is partially full (for example, with one pallet), eYssen treats more than one received
   pallet as a single pallet on the receipt. You must manually separate the two pallets into separate
   storage locations. Click the :guilabel:`Open Move` icon to the right of the :guilabel:`Units`
   field, and then in the :guilabel:`Open: Stock move` box, click :guilabel:`Add a line`. Finally,

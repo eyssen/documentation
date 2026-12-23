@@ -4,17 +4,17 @@ Temporary reordering rules
 
 Some businesses require certain products to always have a minimum quantity of stock on-hand at any
 given time. To avoid stock falling below a certain threshold, companies can create *reordering
-rules* in Odoo to automate purchase orders for specific products.
+rules* in eYssen to automate purchase orders for specific products.
 
 Reordering rules keep the forecasted stock levels above a certain threshold, without exceeding a
 specified upper limit, or maximum amount. When a product with a reordering rule falls below a
-specified quantity, Odoo generates an order using the specified *route* (e.g. *Buy* or
+specified quantity, eYssen generates an order using the specified *route* (e.g. *Buy* or
 *Manufacture*) to replenish the stock.
 
 In certain cases, businesses might opt for *temporary reordering rules* when they do not want
 specific products to be replenished automatically.
 
-In Odoo, a "temporary" reordering rule is created in the replenishment dashboard when a product:
+In eYssen, a "temporary" reordering rule is created in the replenishment dashboard when a product:
 
 #. is configured with a *Buy* route
 #. has no reordering rule configured

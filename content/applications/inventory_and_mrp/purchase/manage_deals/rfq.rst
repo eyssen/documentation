@@ -7,11 +7,11 @@ Requests for quotation
 .. |RFQ| replace:: :abbr:`RFQ (Request for Quotation)`
 .. |RFQs| replace:: :abbr:`RFQs (Requests for Quotation)`
 
-Odoo's requests for quotation (RFQs) feature in the **Purchase** app standardizes ordering products
-from multiple vendors with varying prices and delivery times.
+eYssen's requests for quotation (RFQs) feature in the **Purchase** app standardizes ordering
+products from multiple vendors with varying prices and delivery times.
 
-|RFQs| are documents companies send to vendors requesting product pricing. In Odoo, once the vendor
-approves the |RFQ|, the purchase order (PO) is confirmed to align on lead times and pricing.
+|RFQs| are documents companies send to vendors requesting product pricing. In eYssen, once the
+vendor approves the |RFQ|, the purchase order (PO) is confirmed to align on lead times and pricing.
 
 Configuration
 =============
@@ -193,7 +193,7 @@ the shipping date by email.
 
 .. note::
    :guilabel:`Ask confirmation` only appears if the :guilabel:`Receipt Reminder` setting is enabled,
-   under :menuselection:`Purchase app --> Configuration --> Settings`. When enabled, Odoo
+   under :menuselection:`Purchase app --> Configuration --> Settings`. When enabled, eYssen
    automatically emails a reminder to the vendor a set number of days before the expected receipt,
    for any |PO| where :guilabel:`Ask confirmation` was ticked and the vendor has not yet confirmed.
    The number of days is set per vendor, on the :guilabel:`Sales & Purchase` tab of their contact
@@ -293,7 +293,7 @@ Confirm order
 Clicking :guilabel:`Confirm Order` directly transforms the |RFQ| into an active |PO|.
 
 .. tip::
-   Odoo tracks communications on each order through the chatter of the |PO| form. This shows the
+   eYssen tracks communications on each order through the chatter of the |PO| form. This shows the
    emails sent between the user and the contact, as well as any internal notes and activities.
    Messages, notes, and activities can also be logged on the chatter.
 

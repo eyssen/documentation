@@ -6,9 +6,9 @@ Resupply subcontracting lead times
 .. |RfQ| replace:: :abbr:`RfQ (Request for Quotation)`
 .. |BoM| replace:: :abbr:`BoM (Bill of Materials)`
 
-In Odoo, lead times are used to predict how long it takes to complete a certain action. For example,
-a *delivery lead time* can be set for a purchased product, which specifies the number of days it
-usually takes for the product's vendor to deliver the product to the purchasing company.
+In eYssen, lead times are used to predict how long it takes to complete a certain action. For
+example, a *delivery lead time* can be set for a purchased product, which specifies the number of
+days it usually takes for the product's vendor to deliver the product to the purchasing company.
 
 For subcontracted products specifically, delivery lead times can be configured to take into account
 the amount of time required for the subcontractor to manufacture a product. Doing so allows the
@@ -20,8 +20,8 @@ delivery lead time, to generate the date on which the subcontractor must receive
 components, in order to manufacture the product and deliver it on time.
 
 .. important::
-   Like all lead times in Odoo, lead times for subcontracted products are only an estimate, and are
-   based on how long actions are *expected* to take.
+   Like all lead times in eYssen, lead times for subcontracted products are only an estimate, and
+   are based on how long actions are *expected* to take.
 
    Unforeseen circumstances can impact the completion of these actions, which means that lead times
    should **not** be viewed as guarantees.
@@ -82,8 +82,8 @@ enter the same number of days that was entered in the :guilabel:`Delivery Lead T
    :notes: English UI, light theme, 1440px width, crop to the Miscellaneous tab.
 
 While not all of these days are actually used for manufacturing by the subcontractor, setting the
-same number of days in each field tells Odoo that the subcontractor must receive the components and
-begin production by the start of the product's delivery lead time. This gives the subcontractor
+same number of days in each field tells eYssen that the subcontractor must receive the components
+and begin production by the start of the product's delivery lead time. This gives the subcontractor
 enough time to both manufacture and deliver the product.
 
 Resupply subcontracting workflow

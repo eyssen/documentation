@@ -5,7 +5,7 @@ Work order dependencies
 .. |BOM| replace:: :abbr:`BoM (Bill of Materials)`
 
 When manufacturing certain products, specific operations may need to be completed before others can
-begin. In order to ensure operations are carried out in the correct order, Odoo *Manufacturing*
+begin. In order to ensure operations are carried out in the correct order, eYssen *Manufacturing*
 features a *work order dependencies* setting. Enabling this setting allows for operations on a Bill
 of Materials (BoM) to be *blocked* by other operations that should occur first.
 
@@ -72,7 +72,7 @@ Finally, save the |BOM| by clicking :guilabel:`Save`.
 Plan work orders using dependencies
 ===================================
 
-Once work order dependencies have been configured on a |BOM|, Odoo *Manufacturing* is able to plan
+Once work order dependencies have been configured on a |BOM|, eYssen *Manufacturing* is able to plan
 when work orders are scheduled, based on their dependencies. To plan the work orders for a
 manufacturing order, begin by navigating to :menuselection:`Manufacturing --> Operations -->
 Manufacturing Orders`.

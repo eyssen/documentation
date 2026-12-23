@@ -5,9 +5,9 @@
 Product tracking
 ================
 
-*Lots* and *serial numbers* are the two ways to identify and track products in Odoo. While there are
-similarities between the two traceability methods, there are also notable differences that affect
-receipts, deliveries, and inventory reports.
+*Lots* and *serial numbers* are the two ways to identify and track products in eYssen. While there
+are similarities between the two traceability methods, there are also notable differences that
+affect receipts, deliveries, and inventory reports.
 
 A *lot* usually indicates a specific batch of an item that was received, is currently stored, or was
 shipped from a warehouse. However, it can also pertain to a batch of products manufactured in-house,

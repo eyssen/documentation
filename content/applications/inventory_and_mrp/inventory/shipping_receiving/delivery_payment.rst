@@ -6,11 +6,11 @@ Delivery-based payment methods
 
 Which payment options a webshop should offer depends on how the order will be delivered: cash on
 delivery (COD) only makes sense with a carrier that actually collects money at the door or at a
-pickup point, while a B2B pallet carrier may be strictly prepaid. Standard Odoo offers the same
-payment providers regardless of the chosen delivery method (only the optional Click & Collect
-feature ties its own "Pay on site" option to in-store pickup), and its offline payment flow (the
-one COD is built on) shows wire-transfer wording and a JavaScript-dependent waiting page that fit
-a bank transfer, not a parcel paid at handover.
+pickup point, while a B2B pallet carrier may be strictly prepaid. By default, a webshop offers the
+same payment providers regardless of the chosen delivery method (only the optional Click & Collect
+feature ties its own "Pay on site" option to in-store pickup), and its offline payment flow (the one
+COD is built on) shows wire-transfer wording and a JavaScript-dependent waiting page that fit a bank
+transfer, not a parcel paid at handover.
 
 The eYssen delivery–payment layer solves both problems. The ``eyssen_delivery_payment`` module
 lets each shipping method declare exactly which payment providers may be offered with it, teaches
@@ -68,7 +68,7 @@ COD — the flag is set by the carrier integrations for their own :guilabel:`Pay
 Delivery`-style providers, so COD behavior appears only once at least one carrier module (GLS,
 Foxpost or MPL) is installed. For flagged providers, checkout behaves differently in three ways:
 
-- **Availability follows the delivery address.** For regular (online) providers, Odoo checks the
+- **Availability follows the delivery address.** For regular (online) providers, eYssen checks the
   provider's :guilabel:`Countries` limit against the customer's (billing) address, and its
   currency and amount limits against the order. For COD providers, the compatibility check is
   re-run with the **shipping address** instead — a COD provider limited to Hungary is offered for
@@ -142,7 +142,7 @@ Order confirmation without online payment
 =========================================
 
 With any offline payment method (COD, wire transfer), no payment gateway ever confirms the
-transaction — it simply rests as *pending*. Standard Odoo bridges this with an
+transaction — it simply rests as *pending*. The standard checkout bridges this with an
 intermediate payment-status page ("Please wait…") whose JavaScript polls the server and then
 forwards the customer to the order confirmation. If that JavaScript fails to run — a blocked or
 broken asset bundle, an aggressive privacy extension, a script blocked on that page — the
@@ -204,7 +204,7 @@ edited freely on the provider form.
 
 .. important::
    The scheduled action :guilabel:`Payment: Post-process transactions` must be active for COD and
-   wire-transfer orders to receive their follow-up processing after the skipped status page. Odoo
+   wire-transfer orders to receive their follow-up processing after the skipped status page. eYssen
    activates it automatically when a payment provider is enabled; do not archive it.
 
 Usage

@@ -7,7 +7,7 @@ Lot numbers
 .. |DO| replace:: :abbr:`DO (Delivery Order)`
 .. |list| replace:: :icon:`fa-list` :guilabel:`(list)`
 
-*Lots* are one of the two ways to identify and track products in Odoo. They typically represent a
+*Lots* are one of the two ways to identify and track products in eYssen. They typically represent a
 specific batch of products that were received, stored, shipped, or manufactured in-house.
 
 Manufacturers assign lot numbers to groups of products sharing common properties, facilitating
@@ -180,7 +180,7 @@ pop-up window. Then, click :guilabel:`Validate` on the receipt form.
 On delivery orders
 ------------------
 
-Odoo makes it possible to specify which lot numbers for a product are chosen for outgoing shipment
+eYssen makes it possible to specify which lot numbers for a product are chosen for outgoing shipment
 on a delivery order form.
 
 To begin, create or select an existing quotation from the :menuselection:`Sales` app. After
@@ -259,7 +259,7 @@ Clicking a lot from the :guilabel:`Lot/Serial Number` dashboard reveals a separa
 additional information can be provided about the lot.
 
 .. tip::
-   Odoo automatically generates a new :guilabel:`Lot/Serial Number` to follow the most recent
+   eYssen automatically generates a new :guilabel:`Lot/Serial Number` to follow the most recent
    number. However, it can be edited, by clicking the line under the :guilabel:`Lot/Serial Number`
    field, and changing the generated number to any desired one.
 
@@ -346,8 +346,8 @@ To create a lot number for a product, begin by going to :menuselection:`Inventor
    <inventory/product_management/assign-lots>`.
 
 .. tip::
-   While Odoo automatically generates a new :guilabel:`Lot/Serial Number` to follow the most recent
-   number, it can be edited and changed to any desired number, by clicking the line under the
+   While eYssen automatically generates a new :guilabel:`Lot/Serial Number` to follow the most
+   recent number, it can be edited and changed to any desired number, by clicking the line under the
    :guilabel:`Lot/Serial Number` field on the lot form, and changing the generated number.
 
 Once the new :guilabel:`Lot/Serial Number` is generated, click the blank field next to

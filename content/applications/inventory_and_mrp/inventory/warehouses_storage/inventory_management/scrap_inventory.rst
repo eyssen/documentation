@@ -9,14 +9,14 @@ Sometimes, products in a company's warehouse stock might be found to be damaged 
 the point of being reparable. If it is not possible to repair the product, or return the product to
 a vendor, it can be scrapped.
 
-Odoo *Inventory* allows users to scrap inventory, designating goods or materials that are no longer
-usable or sellable for disposal (or recycling).
+eYssen *Inventory* allows users to scrap inventory, designating goods or materials that are no
+longer usable or sellable for disposal (or recycling).
 
 Scrapping inventory in a database helps stock counts remain accurate, by removing scrapped products
 from physical inventory, and placing it in a virtual scrap location (*Virtual Locations/Scrap*).
 
 .. note::
-   *Virtual locations* in Odoo are **not** real, physical spaces in a warehouse. Rather, they are
+   *Virtual locations* in eYssen are **not** real, physical spaces in a warehouse. Rather, they are
    designated locations in a database that provide tracking of items that shouldn't be counted in a
    physical inventory.
 

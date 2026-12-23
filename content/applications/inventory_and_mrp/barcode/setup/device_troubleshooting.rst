@@ -2,9 +2,9 @@
 Barcode device troubleshooting
 ==============================
 
-Three main types of barcode scanners can be used with Odoo: USB scanners, Bluetooth scanners, and
+Three main types of barcode scanners can be used with eYssen: USB scanners, Bluetooth scanners, and
 mobile computer scanners. While configuring each type of scanner, common issues may arise, in which
-the scanners do not work as intended, and Odoo returns errors to the device.
+the scanners do not work as intended, and eYssen returns errors to the device.
 
 Read the sections below to identify general and unique device issues, related to specific, popular
 types of scanners.
@@ -33,11 +33,11 @@ This can occur due to any of the following reasons:
 - The device has no battery, or is broken. To rule this out, follow the troubleshooting instructions
   in the following sections.
 
-Odoo returns barcode error
---------------------------
+eYssen returns barcode error
+----------------------------
 
 All types of barcode scanners have their own device "language", which affects how they output
-barcode data to the browser. Sometimes, this can cause a scan-enabled field or screen in Odoo to
+barcode data to the browser. Sometimes, this can cause a scan-enabled field or screen in eYssen to
 return a barcode error, or simply do nothing. This could be due to any of the following reasons:
 
 - The computer is configured with a different keyboard layout than the barcode scanner. To rule this
@@ -57,7 +57,7 @@ return a barcode error, or simply do nothing. This could be due to any of the fo
 Android scanners
 ================
 
-The most recent barcode scanner models using Android and Google Chrome should work with Odoo.
+The most recent barcode scanner models using Android and Google Chrome should work with eYssen.
 However, due to the variety of models and configurations, it is recommended to first test a
 scanner's compatibility.
 
@@ -71,7 +71,7 @@ By default, Android barcode scanners pre-process the barcode, then send a full t
 input field does not read this type of output, settings for each type of scanner **must** be
 configured correctly.
 
-Odoo's scan fields expect that the scanner works like an analogue keyboard, and so, only detects
+eYssen's scan fields expect that the scanner works like an analogue keyboard, and so, only detects
 *key events*. Refer to the following sections for configuration settings for the most popular
 devices.
 
@@ -99,7 +99,7 @@ Once that option is enabled, go back to the :guilabel:`Profile` options page, an
 
 .. important::
    The :guilabel:`Send Characters as Events` option **must** be checked on the Zebra scanner, or
-   Odoo **cannot** recognize the barcodes that are scanned.
+   eYssen **cannot** recognize the barcodes that are scanned.
 
 Once the above steps have been taken, perform a test scan to ensure the Zebra scanner is working as
 intended.
@@ -191,9 +191,9 @@ Screenless scanners are barcode scanning devices that have no screens. These inc
 and Bluetooth scanners.
 
 .. important::
-   Odoo supports most USB and Bluetooth barcode scanners, as they all emulate a keyboard. To verify
-   that a scanner is compatible with a specific keyboard layout (or can be configured to do so),
-   check the scanner vendor's own documentation.
+   eYssen supports most USB and Bluetooth barcode scanners, as they all emulate a keyboard. To
+   verify that a scanner is compatible with a specific keyboard layout (or can be configured to do
+   so), check the scanner vendor's own documentation.
 
 NETUM devices
 -------------

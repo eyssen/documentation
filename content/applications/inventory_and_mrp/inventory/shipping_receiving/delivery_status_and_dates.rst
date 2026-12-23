@@ -2,7 +2,7 @@
 Delivery status and dates
 ==========================
 
-Odoo's standard **Sales** app already tracks whether a confirmed order is *Not Delivered*,
+The standard **Sales** app already tracks whether a confirmed order is *Not Delivered*,
 *Started*, *Partially Delivered* or *Fully Delivered*, based purely on the state of its linked
 delivery orders. In day-to-day operations this is not quite enough: warehouse and sales teams also
 need to know *how much* of an order has physically gone out, *when* the last shipment left, and
@@ -53,9 +53,9 @@ is shown as :guilabel:`Cancelled` instead.
 
 .. note::
    The field's built-in help text ("Blue: Not Delivered/Started, Orange: Partially Delivered, Green:
-   Fully Delivered") is Odoo's own and is not extended for the new state. In the list and Kanban
-   views added by this module, :guilabel:`Cancelled` is shown with a red (danger) color to keep it
-   visually distinct from the other three.
+   Fully Delivered") is the standard one and is not extended for the new state. In the list and
+   Kanban views added by this module, :guilabel:`Cancelled` is shown with a red (danger) color to
+   keep it visually distinct from the other three.
 
 Manual "Fully Delivered" override
 ==================================
@@ -181,7 +181,7 @@ Hungarian invoice fulfillment-date consistency
    :module: eyssen_sale_delivery_status, sale_delivery_status_ws, eyssen_l10n_hu_sale_stock_delivery_date
    :notes: English UI, light theme, 1440px width.
 
-Odoo's core accounting keeps a :guilabel:`Delivery Date` field (``delivery_date``) on every invoice.
+The core accounting keeps a :guilabel:`Delivery Date` field (``delivery_date``) on every invoice.
 When the **Inventory** app is installed, ``sale_stock`` automatically syncs that field to the linked
 sale order's :guilabel:`Effective Date` (the completion date of its first delivery) every time the
 invoice is recomputed. Separately, ``eyssen_l10n_hu`` enforces a Hungarian NAV requirement on
@@ -221,7 +221,7 @@ so the corrective-invoice logic always has the final say:
 Configuration
 =============
 
-Both modules are ordinary Odoo apps, installed from :menuselection:`Apps`; neither has a
+Both modules are ordinary apps, installed from :menuselection:`Apps`; neither has a
 :guilabel:`Settings` toggle.
 
 - **Sale Delivery Status** (``eyssen_sale_delivery_status``) depends on ``sale_management``,

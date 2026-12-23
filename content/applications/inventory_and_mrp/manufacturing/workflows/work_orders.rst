@@ -50,8 +50,8 @@ Each work order can be in one of the following states:
 
 .. note::
    By default, work orders are only sequenced according to their operation's order on the |BoM|. To
-   have Odoo enforce that a work order cannot start before another, specific one is finished (e.g.,
-   *paint* cannot start before *sand* is done, even on a different work center), enable the
+   have eYssen enforce that a work order cannot start before another, specific one is finished
+   (e.g., *paint* cannot start before *sand* is done, even on a different work center), enable the
    :guilabel:`Work Order Dependencies` checkbox, located below the :guilabel:`Work Orders` setting.
    Doing so adds a :guilabel:`Blocked By` tab to each work order, used to select its dependencies.
 

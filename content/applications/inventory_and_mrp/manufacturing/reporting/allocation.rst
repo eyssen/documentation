@@ -13,7 +13,7 @@ sometimes necessary to prioritize one |SO| or |MO| over another. In situations w
 insufficient stock on-hand to fulfill every |SO| or |MO|, ensuring that products and components are
 reserved for priority orders is essential.
 
-In Odoo *Manufacturing*, allocation reports are used on |MOs| to assign products to specific sales
+In eYssen *Manufacturing*, allocation reports are used on |MOs| to assign products to specific sales
 orders |SOs|, or components to specific |MOs|. This ensures the products or components are available
 for those orders, and are not used by mistake.
 

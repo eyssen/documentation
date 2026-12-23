@@ -2,7 +2,7 @@
 Kits
 ====
 
-In Odoo, a *kit* is a type of bill of materials (BoM) that can be manufactured and sold. Kits are
+In eYssen, a *kit* is a type of bill of materials (BoM) that can be manufactured and sold. Kits are
 sets of unassembled components sold to customers. They may be sold as standalone products, and are
 also useful tools for managing more complex bills of materials (BoMs).
 

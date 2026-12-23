@@ -5,7 +5,7 @@ MPL integration
 ===============
 
 **MPL** is the parcel service of Magyar Posta, the Hungarian postal operator. The
-``eyssen_delivery_mpl`` module connects an Odoo webshop and warehouse directly to the MPL API v2:
+``eyssen_delivery_mpl`` module connects an eYssen webshop and warehouse directly to the MPL API v2:
 customers choose between home delivery and pickup at an MPL *parcel point* (Csomagautomata,
 PostaPont or Postán maradó) during checkout, the warehouse prints A6 PDF shipping labels straight
 from the delivery order, tracking statuses are synchronized automatically against MPL's
@@ -24,7 +24,7 @@ Account setup
 
 MPL shipping requires a business contract with Magyar Posta and access to the **MPL API v2**. The
 integration authenticates with OAuth2 client credentials, so the following values must be obtained
-from Magyar Posta before configuring Odoo:
+from Magyar Posta before configuring eYssen:
 
 - a *Client ID* / *Client Secret* pair for the **test** (sandbox) environment;
 - a *Client ID* / *Client Secret* pair for the **production** environment;
@@ -132,7 +132,7 @@ The module-added :guilabel:`Pricing` tab supports two pricing modes:
 
 - **Banded pricing**: add one or more :guilabel:`Pricing Rules` (by weight, volume, price or
   quantity). Rules are evaluated in order and the *first* matching rule sets the shipping price; if
-  no rule matches, the method remains listed at checkout but cannot be selected — Odoo shows *Not
+  no rule matches, the method remains listed at checkout but cannot be selected — eYssen shows *Not
   available for current order*.
 - **Fixed fallback**: when no pricing rule is defined, the shipping price is the sales price of the
   method's :guilabel:`Delivery Product`, resolved through the order's pricelist; the
@@ -378,7 +378,7 @@ Two automations build on the state catalogue:
   :guilabel:`Validate Picking on Delivery` together with a :guilabel:`Validate on MPL States`
   list. Once *every* package of a transfer reaches one of the selected states, the transfer is
   validated automatically. This enables a deferred-validation flow: leave the delivery order open
-  after printing the label, let the scheduled actions follow the parcel, and have Odoo close the
+  after printing the label, let the scheduled actions follow the parcel, and have eYssen close the
   transfer when MPL reports delivery.
 
 .. warning::

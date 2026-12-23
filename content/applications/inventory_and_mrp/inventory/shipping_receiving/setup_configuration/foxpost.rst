@@ -5,7 +5,7 @@ Foxpost integration
 ===================
 
 Foxpost is a Hungarian parcel carrier best known for its nationwide network of parcel machines
-(lockers). The **Delivery Foxpost** module (``eyssen_delivery_foxpost``) connects Odoo to the
+(lockers). The **Delivery Foxpost** module (``eyssen_delivery_foxpost``) connects eYssen to the
 Foxpost web API: it adds a :guilabel:`Foxpost` shipping provider with a *parcel machine (APM)* mode
 and a *home delivery* mode, registers each parcel and downloads its PDF label when the delivery
 order is validated, keeps the parcel status in sync with Foxpost, and ships a dedicated *FoxPost
@@ -15,7 +15,7 @@ their parcel machine on the official Foxpost map without leaving checkout.
 To configure the integration, complete these steps:
 
 #. Get the :ref:`Foxpost API credentials <inventory/shipping_receiving/foxpost-account>`.
-#. :ref:`Set up the shipping method(s) in Odoo <inventory/shipping_receiving/foxpost-method>`.
+#. :ref:`Set up the shipping method(s) in eYssen <inventory/shipping_receiving/foxpost-method>`.
 #. Optionally, enable the :ref:`FoxPost COD payment provider
    <inventory/shipping_receiving/foxpost-cod>`.
 
@@ -39,7 +39,7 @@ rehearsed without real parcels being created in the production network.
 
 .. important::
    Credentials are environment-specific: use each set only against the environment it was issued
-   for. Which environment Odoo calls is decided per shipping method by its
+   for. Which environment eYssen calls is decided per shipping method by its
    :guilabel:`Environment` button (see below) — always double-check that the credentials entered on
    the method match the selected environment.
 
@@ -61,7 +61,7 @@ For the fields shared by every third-party carrier, such as :guilabel:`Delivery 
 :guilabel:`Countries`, refer to the :doc:`third-party carrier <third_party_shipper>` documentation.
 
 .. note::
-   To have Odoo register parcels and fetch labels, keep the :guilabel:`Integration Level` at
+   To have eYssen register parcels and fetch labels, keep the :guilabel:`Integration Level` at
    :guilabel:`Get Rate and Create Shipment`. With :guilabel:`Get Rate`, the method only computes
    prices at checkout and never contacts Foxpost at shipping time.
 
@@ -232,7 +232,7 @@ system requires contacting Foxpost.
 Shipping labels
 ===============
 
-When an outgoing delivery with a Foxpost shipping method is validated, Odoo registers the parcel
+When an outgoing delivery with a Foxpost shipping method is validated, eYssen registers the parcel
 with Foxpost and immediately downloads its label:
 
 - The returned parcel identifier is stored on the transfer as :guilabel:`Foxpost parcel ID` and

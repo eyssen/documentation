@@ -39,7 +39,7 @@ Accept the quotation
 ====================
 
 When the customer confirms the sales order, the import becomes :guilabel:`Accepted`. If the quotation
-was accepted outside Odoo, click :guilabel:`Mark as accepted`.
+was accepted outside eYssen, click :guilabel:`Mark as accepted`.
 
 With the setting :guilabel:`Create the BoM when the quotation is confirmed` (on by default) the bill of
 materials is created at once. A failure does not block the order: the error is posted in the

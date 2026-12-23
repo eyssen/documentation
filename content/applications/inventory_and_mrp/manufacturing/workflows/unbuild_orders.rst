@@ -8,7 +8,7 @@ In some cases, it is necessary to dismantle manufactured products into their ind
 This may be required if too many units of a product were built, or if the components of one product
 must be reclaimed to use in the manufacturing of another.
 
-In Odoo *Manufacturing*, products can be dismantled, and their components returned to inventory,
+In eYssen *Manufacturing*, products can be dismantled, and their components returned to inventory,
 using *unbuild orders*. By using unbuild orders to accomplish this task, inventory counts for the
 finished product and its components remain accurate, based on the quantity of products dismantled,
 and the quantity of components reclaimed.
@@ -43,7 +43,7 @@ If the *Lots & Serial Numbers* feature is enabled in the settings of the *Invent
 :guilabel:`Lot/Serial Number` field appears on the unbuild order, which can be used to specify the
 lot(s) or serial number(s) of the product being unbuilt, if any are assigned.
 
-If the Odoo database has been configured with multiple companies, a :guilabel:`Company` field
+If the eYssen database has been configured with multiple companies, a :guilabel:`Company` field
 appears on the unbuild order, which can be used to specify the company that owns the product being
 unbuilt.
 

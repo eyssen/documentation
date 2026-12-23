@@ -31,7 +31,7 @@ Wave & Cluster Transfers` box.
    :module: stock_picking_batch
    :notes: English UI, light theme, 1440px width.
 
-Since batch picking is a method to optimize the *pick* operation in Odoo, the :guilabel:`Storage
+Since batch picking is a method to optimize the *pick* operation in eYssen, the :guilabel:`Storage
 Locations` and :guilabel:`Multi-Step Routes` options under the :guilabel:`Warehouse` heading must
 also be checked on this settings page. When finished, click :guilabel:`Save`.
 

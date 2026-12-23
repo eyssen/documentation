@@ -5,17 +5,17 @@ Basic subcontracting lead times
 .. |PO| replace:: :abbr:`PO (Purchase Order)`
 .. |RfQ| replace:: :abbr:`RfQ (Request for Quotation)`
 
-In Odoo, lead times are used to predict how long it takes to complete a certain action. For example,
-a *delivery lead time* can be set for a purchased product, which specifies the number of days it
-usually takes for the product's vendor to delivery the product to the purchasing company.
+In eYssen, lead times are used to predict how long it takes to complete a certain action. For
+example, a *delivery lead time* can be set for a purchased product, which specifies the number of
+days it usually takes for the product's vendor to delivery the product to the purchasing company.
 
 For subcontracted products specifically, delivery lead times can be configured to take into account
 the amount of time required for the subcontractor to manufacture a product. Doing so allows the
 contracting company to better predict the delivery dates of subcontracted products.
 
 .. important::
-   Like all lead times in Odoo, lead times for subcontracted products are only an estimate, and are
-   based on how long actions are *expected* to take.
+   Like all lead times in eYssen, lead times for subcontracted products are only an estimate, and
+   are based on how long actions are *expected* to take.
 
    Unforeseen circumstances can impact the completion of these actions, which means that lead times
    should not be viewed as guarantees.

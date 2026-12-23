@@ -3,7 +3,7 @@ Cycle counts
 ============
 
 For most companies, warehouse stock only needs to be counted once a year. This is why, by default,
-after making an *inventory adjustment* in Odoo, the scheduled date for the next inventory count is
+after making an *inventory adjustment* in eYssen, the scheduled date for the next inventory count is
 set for the 31st of December of the current year.
 
 However, for some businesses, it's crucial to have an accurate inventory count at all times. These
@@ -14,8 +14,8 @@ physical inventory counts match their inventory records.
 Configuration
 =============
 
-In Odoo, cycle counts are performed by location. Therefore, the *Storage Locations* feature needs to
-be enabled before performing a cycle count.
+In eYssen, cycle counts are performed by location. Therefore, the *Storage Locations* feature needs
+to be enabled before performing a cycle count.
 
 To enable this feature, navigate to :menuselection:`Inventory app --> Configuration --> Settings`,
 and scroll down to the :guilabel:`Warehouse` section. Then, tick the checkbox next to

@@ -7,9 +7,9 @@ Product catalog
 .. |BoM| replace:: :abbr:`BoM (bill of materials)`
 .. |RfQ| replace:: :abbr:`RfQ (request for quotation)`
 
-The product *catalog* is a feature integrated with any Odoo app that allows users to add products or
-components to an order. This includes the **Inventory**, **Manufacturing**, **Sales**, **Purchase**,
-and **Repairs** apps, among others.
+The product *catalog* is a feature integrated with any eYssen app that allows users to add products
+or components to an order. This includes the **Inventory**, **Manufacturing**, **Sales**,
+**Purchase**, and **Repairs** apps, among others.
 
 The product catalog can be accessed from the first tab of a quotation, request for quotation (RfQ),
 order, or bill of materials (BoM) form, and opens in a new page when selected. The catalog displays
@@ -43,7 +43,7 @@ page.
    :module: sale
    :notes: English UI, light theme, 1440px width, crop to the order-lines area.
 
-The product catalog displays a card for each product added to Odoo. Each card displays a few key
+The product catalog displays a card for each product added to eYssen. Each card displays a few key
 details about the corresponding product:
 
 - Product photo

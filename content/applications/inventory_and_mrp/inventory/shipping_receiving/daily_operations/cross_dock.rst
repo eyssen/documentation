@@ -70,7 +70,7 @@ product and set a price for it.
    :module: stock
    :notes: English UI, light theme, 1440px width.
 
-Once done, create a sale order for the product and confirm it. Odoo will automatically create two
+Once done, create a sale order for the product and confirm it. eYssen will automatically create two
 transfers which will be linked to the sale order. The first one is the transfer from the *Input
 Location* to the *Output Location*, corresponding to the move of the product in the *Cross-Dock*
 area. The second one is the delivery order from the *Output Location* to your *Customer Location.

@@ -1,4 +1,4 @@
-# Pictures that are still missing (162)
+# Pictures that are still missing (154)
 
 Generated from the `screenshot` placeholders of the pages that have no picture yet.
 
@@ -212,23 +212,6 @@ Generated from the `screenshot` placeholders of the pages that have no picture y
 ## content/applications/productivity/ai/cad_bom_import.rst
 
 - `manufacturing-cad-import-ai-review`: The AI review tab with the review note, the suggestions list with the proposed quantity,
-
-## content/applications/productivity/ai/competitor_prices.rst
-
-- `ai-competitor-prices-settings`: The "AI" block of the Competitor Prices settings with the two model fields, the "Scheduled AI
-- `ai-competitor-prices-discovery-wizard`: The Find on Competitor Websites window with the explanation, the products, the competitor
-- `ai-competitor-prices-product-finding`: The Product Finding list with products, websites, statuses Found (same GTIN), Found, to
-
-## content/applications/productivity/ai/phone_host.rst
-
-- `productivity-ai-phone-host-provider`: An AI phone provider form with the Account group (provider Twilio Programmable Voice, Account SID, Auth Token hidden), the Webhooks group with the two copyable webhook URLs and the "Regenerate webhook URLs" link, the blue Twilio instructions, and the Phone Numbers tab with one number mapped to a restaurant.
-- `productivity-ai-phone-host-restaurant-tab`: The AI Phone Host tab of a restaurant with the host enabled, "AI Answers" set to "Custom hours", a handover number, the Languages group, the greeting and additional information texts, the answering hours list, the phone numbers list, and the Privacy group; the "AI Calls" smart button at the top.
-- `productivity-ai-phone-host-call`: An AI phone call form with the status bar (In Progress / Ended), the "Delete transcript" button, the Bookings smart button, the Call and Result groups, the AI Usage group, and the Transcript tab with alternating "Caller" and "Host" lines.
-
-## content/applications/productivity/ai/task_memory.rst
-
-- `productivity-ai-task-memory-space`: The form of a work memory space for a project, with readers, contributors and options.
-- `productivity-ai-task-memory-history`: The Task memory window over a task form, with several entries and the related tasks.
 
 ## content/applications/productivity/appointments/guest_messages.rst
 

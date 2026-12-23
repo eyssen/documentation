@@ -20,6 +20,10 @@ if [[ $1 == base ]]; then
     typeset -A code=(en en_US hu en_US,hu_HU es en_US,es_ES ro en_US,ro_RO)
     db=docdemo_base_${base}_$3
     dropdb --if-exists --force $db; rm -rf $DEMO_DATA/filestore/$db; createdb $db
+    # Only an administrator of the server may enable this extension, and only this one demo database gets it.
+    if grep -q '^extensions: \[vector\]' $here/story/$2.yml; then
+        docker exec ${DEMO_PG_CONTAINER:-postgres-18.1} psql -U postgres -d $db -qc 'CREATE EXTENSION IF NOT EXISTS vector'
+    fi
     exec nice -n 15 $py $OWL_SOURCE/odoo-bin -d $db -D $DEMO_DATA --db_host=$PGHOST --db_port=$PGPORT -r $PGUSER \
         --without-demo=all --load-language=$code[$3] -i $mods,$l10n[$3] \
         --no-http --max-cron-threads=0 --stop-after-init --log-level=error

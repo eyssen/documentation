@@ -1295,7 +1295,7 @@ msgstr "Capacidades: ``ask``, ``read``, ``write``; mantenga ``web`` / ``delete``
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:250
 msgid "Access rules: allow read/write on vendor bills / products needed; deny HR and payroll. Model-level write is not enough on its own here: several everyday fields on a bill also write another model, so they need a rule naming the **field**. The ones this flow depends on ship pre-allowed — on ``account.move`` the partner, journal, currency, payment term, delivery date and payment reference, and on ``account.move.line`` the product, account, analytic distribution and partner. Anything else that crosses a model boundary still needs a field rule of your own, notably ``account.move.name`` (:guilabel:`Number`) and, on lines, ``debit``, ``credit`` and ``amount_currency``. See :ref:`ai/policy/cross-model`."
-msgstr "Reglas de acceso: permita la lectura/escritura en las facturas de proveedor y los productos necesarios; deniegue RR. HH. y nómina. Aquí la escritura a nivel de modelo no basta por sí sola: varios campos habituales de una factura también escriben en otro modelo, por lo que necesitan una regla que nombre el **campo**. Los que este flujo necesita vienen ya permitidos de serie: en ``account.move`` el contacto, el diario, la divisa, el plazo de pago, la fecha de entrega y la referencia de pago, y en ``account.move.line`` el producto, la cuenta, la distribución analítica y el contacto. Cualquier otro campo que cruce el límite de un modelo sigue necesitando una regla de campo propia, en especial ``account.move.name`` (:guilabel:`Number`) y, en las líneas, ``debit``, ``credit`` y ``amount_currency``. Consulte :ref:`ai/policy/cross-model`."
+msgstr "Reglas de acceso: permita la lectura/escritura en las facturas de proveedor y los productos necesarios; deniegue RR. HH. y nómina. Aquí la escritura a nivel de modelo no basta por sí sola: varios campos habituales de una factura también escriben en otro modelo, por lo que necesitan una regla que nombre el **campo**. Los que este flujo necesita vienen ya permitidos de serie: en ``account.move`` el contacto, el diario, la divisa, el plazo de pago, la fecha de entrega y la referencia de pago, y en ``account.move.line`` el producto, la cuenta, la distribución analítica y el contacto. Cualquier otro campo que cruce el límite de un modelo sigue necesitando una regla de campo propia, en especial ``account.move.name`` (:guilabel:`Número`) y, en las líneas, ``debit``, ``credit`` y ``amount_currency``. Consulte :ref:`ai/policy/cross-model`."
 
 #: ../../content/applications/productivity/ai/agent_recipes.rst:260
 msgid "Those shipped field rules are re-seeded by every upgrade of the AI app, but only for apps that are already installed. If **Accounting** was added *after* the AI app, upgrade the AI app — until you do, this flow refuses invoice-line writes with no other symptom."
@@ -5398,7 +5398,7 @@ msgstr ":guilabel:`Números de teléfono`: cada número de Twilio, en formato in
 
 #: ../../content/applications/productivity/ai/phone_host.rst:55
 msgid ":guilabel:`Voices` (optional): for each :guilabel:`Language`, the text-to-speech :guilabel:`Voice` of Twilio (for example a Polly or Google voice, e.g. `Google.es-ES-Standard-A`) and the :guilabel:`Speech Language Code` used for speech recognition (e.g. `es-ES`). A language without a line uses the default voice of Twilio and a code derived from the language (`es_ES` becomes `es-ES`)."
-msgstr ":guilabel:`Voces` (opcional): para cada :guilabel:`Idioma`, la :guilabel:`Voice` de síntesis de Twilio (por ejemplo, una voz de Polly o de Google, p. ej., `Google.es-ES-Standard-A`) y el :guilabel:`Código de idioma de voz` usado para el reconocimiento de voz (p. ej., `es-ES`). Un idioma sin línea usa la voz predeterminada de Twilio y un código derivado del idioma (`es_ES` pasa a ser `es-ES`)."
+msgstr ":guilabel:`Voces` (opcional): para cada :guilabel:`Idioma`, la :guilabel:`Voz` de síntesis de Twilio (por ejemplo, una voz de Polly o de Google, p. ej., `Google.es-ES-Standard-A`) y el :guilabel:`Código de idioma de voz` usado para el reconocimiento de voz (p. ej., `es-ES`). Un idioma sin línea usa la voz predeterminada de Twilio y un código derivado del idioma (`es_ES` pasa a ser `es-ES`)."
 
 #: ../../content/applications/productivity/ai/phone_host.rst:60
 msgid ":guilabel:`Conversation`:"
@@ -9428,7 +9428,7 @@ msgstr "Cuando se aprueba una reserva de ese tipo, Odoo crea el lead con los dat
 
 #: ../../content/applications/productivity/appointments/create-opps.rst:34
 msgid "Leads are created on approval, so bookings that stay :guilabel:`Requested`, or that are rejected, do not generate a lead. A website booking does not create a lead on its own: only the :guilabel:`Create CRM Lead` setting of the appointment type does, and a lead already stored on a booking stays linked to it."
-msgstr "Las iniciativas se crean al aprobar, por lo que las reservas que siguen en :guilabel:`Solicitado`, o que se rechazan, no generan ninguna iniciativa. Una reserva desde el sitio web no crea una iniciativa por sí sola: solo lo hace el ajuste :guilabel:`Create CRM Lead` del tipo de cita, y una iniciativa ya almacenada en una reserva sigue vinculada a ella."
+msgstr "Las iniciativas se crean al aprobar, por lo que las reservas que siguen en :guilabel:`Solicitado`, o que se rechazan, no generan ninguna iniciativa. Una reserva desde el sitio web no crea una iniciativa por sí sola: solo lo hace el ajuste :guilabel:`Crear iniciativa de CRM` del tipo de cita, y una iniciativa ya almacenada en una reserva sigue vinculada a ella."
 
 #: ../../content/applications/productivity/appointments/guest_messages.rst:3
 msgid "Guest messages by SMS and WhatsApp"
@@ -10086,7 +10086,7 @@ msgstr "Ahora, copie y pegue el *ID del cliente* y el *Secreto del cliente* desd
 
 #: ../../content/applications/productivity/calendar/google.rst:133
 msgid "Tick the :guilabel:`Pause Synchronization` checkbox to temporarily pause events from being updated. This allows for testing and troubleshooting without removing credentials or uninstalling the synchronization. To resume the sync, clear the checkbox and save."
-msgstr "Marque la casilla :guilabel:`Pause Synchronization` (pausar sincronización) para pausar temporalmente la actualización de eventos. Esto permite realizar pruebas y solucionar problemas sin necesidad de eliminar las credenciales o desinstalar la sincronización. Para reanudar la sincronización, desmarque la casilla y guarde los cambios."
+msgstr "Marque la casilla :guilabel:`Pausar sincronización` para pausar temporalmente la actualización de eventos. Esto permite realizar pruebas y solucionar problemas sin necesidad de eliminar las credenciales o desinstalar la sincronización. Para reanudar la sincronización, desmarque la casilla y guarde los cambios."
 
 #: ../../content/applications/productivity/calendar/google.rst:138
 msgid "Sync calendar in Odoo"
@@ -12131,7 +12131,7 @@ msgstr "Cuando se archiva o restaura un registro, el chatter estándar solo cons
 
 #: ../../content/applications/productivity/discuss/chatter.rst:586
 msgid "To install the module, go to :menuselection:`Settings --> eYssen ERP`, and, in the :guilabel:`General Modules` section, enable :guilabel:`Chatter: Log Archive/Restore (no duplicate with tracking)`."
-msgstr "Para instalar el módulo, vaya a :menuselection:`Ajustes --> eYssen ERP` y, en la sección :guilabel:`General Modules`, active :guilabel:`Chatter: Log Archive/Restore (no duplicate with tracking)`."
+msgstr "Para instalar el módulo, vaya a :menuselection:`Ajustes --> eYssen ERP` y, en la sección :guilabel:`Módulos generales`, active :guilabel:`Chatter: Archivar/Restaurar registro (sin duplicar con el seguimiento)`."
 
 #: ../../content/applications/productivity/discuss/chatter.rst:592
 msgid ":doc:`Discuss Channels <../discuss/team_communication/>`"
@@ -12709,7 +12709,7 @@ msgstr "estilos de texto: :guilabel:`Negrita` (:command:`Ctrl` + :command:`B`), 
 
 #: ../../content/applications/productivity/knowledge.rst:83
 msgid "structure: :guilabel:`Heading 1` to :guilabel:`Heading 3`, :guilabel:`Bullet List`, :guilabel:`Numbered List`, :guilabel:`Checklist`, :guilabel:`Blockquote`, :guilabel:`Callout`, :guilabel:`Code Block`, :guilabel:`Table`, :guilabel:`Horizontal Rule`, :guilabel:`Toggle / Expand` sections, and a :guilabel:`Table of Contents` generated from the headings;"
-msgstr "estructura: de :guilabel:`Título 1` a :guilabel:`Heading 3`, :guilabel:`Lista con viñetas`, :guilabel:`Lista numerada`, :guilabel:`Lista de comprobación`, :guilabel:`Bloque de cita`, :guilabel:`Aviso`, :guilabel:`Bloque de código`, :guilabel:`Table`, :guilabel:`Línea horizontal`, secciones :guilabel:`Alternar/Expandir`, y una :guilabel:`Índice` generada a partir de los títulos;"
+msgstr "estructura: de :guilabel:`Título 1` a :guilabel:`Título 3`, :guilabel:`Lista con viñetas`, :guilabel:`Lista numerada`, :guilabel:`Lista de comprobación`, :guilabel:`Bloque de cita`, :guilabel:`Aviso`, :guilabel:`Bloque de código`, :guilabel:`Tabla`, :guilabel:`Línea horizontal`, secciones :guilabel:`Alternar/Expandir`, y una :guilabel:`Índice` generada a partir de los títulos;"
 
 #: ../../content/applications/productivity/knowledge.rst:87
 msgid "media and links: :guilabel:`Insert Link` (:command:`Ctrl` + :command:`K`), :guilabel:`Insert Image`, :guilabel:`Insert Video`, and :guilabel:`Insert File`."
@@ -13295,7 +13295,7 @@ msgstr ":guilabel:`Secuencial`: se invita a los firmantes según el :guilabel:`P
 
 #: ../../content/applications/productivity/sign.rst:360
 msgid ":guilabel:`More options`: displays the :guilabel:`Workflow` (see :ref:`sign/workflows`), the :guilabel:`Reminder Frequency (Days)`, the :guilabel:`Escalation Before Expiry (Days)` and :guilabel:`Require 2FA` (see :ref:`sign/2fa`)."
-msgstr ":guilabel:`More options`: muestra el :guilabel:`Flujo de trabajo` (véase :ref:`sign/workflows`), la :guilabel:`Frecuencia del recordatorio (días)`, el :guilabel:`Escalado antes de caducar (días)` y :guilabel:`Requerir 2FA` (véase :ref:`sign/2fa`)."
+msgstr ":guilabel:`Más opciones`: muestra el :guilabel:`Flujo de trabajo` (véase :ref:`sign/workflows`), la :guilabel:`Frecuencia del recordatorio (días)`, el :guilabel:`Escalado antes de caducar (días)` y :guilabel:`Requerir 2FA` (véase :ref:`sign/2fa`)."
 
 #: ../../content/applications/productivity/sign.rst:364
 msgid "Click :guilabel:`Review` to continue, or :guilabel:`Save draft` to finish later. A draft is sent with the :guilabel:`Send` button of the request."
@@ -13419,7 +13419,7 @@ msgstr "Autenticación de dos factores (2FA)"
 
 #: ../../content/applications/productivity/sign.rst:461
 msgid "To make sure that the right person opens the document, enable :guilabel:`Require 2FA` (under :guilabel:`More options` in the assistant) and select the :guilabel:`2FA Method`:"
-msgstr "Para asegurarse de que es la persona correcta quien abre el documento, active :guilabel:`Requerir 2FA` (bajo :guilabel:`More options` en el asistente) y seleccione el :guilabel:`Método de 2FA`:"
+msgstr "Para asegurarse de que es la persona correcta quien abre el documento, active :guilabel:`Requerir 2FA` (bajo :guilabel:`Más opciones` en el asistente) y seleccione el :guilabel:`Método de 2FA`:"
 
 #: ../../content/applications/productivity/sign.rst:464
 msgid ":guilabel:`Email`: a 6-digit code is sent to the signer's email address;"
@@ -13467,7 +13467,7 @@ msgstr "Haga clic en :guilabel:`Review and sign`, compruebe el resumen de sus re
 
 #: ../../content/applications/productivity/sign.rst:504
 msgid "To finish another time, click :guilabel:`Save for later` and open the same link again."
-msgstr "Para terminar en otro momento, haga clic en :guilabel:`Save for later` y vuelva a abrir el mismo enlace."
+msgstr "Para terminar en otro momento, haga clic en :guilabel:`Guardar para más tarde` y vuelva a abrir el mismo enlace."
 
 #: ../../content/applications/productivity/sign.rst:506
 msgid "After signing, the page shows who still has to sign. Once everybody has signed, it offers :guilabel:`Download signed PDF`, and the signers receive a download link by email. If the template has a redirect URL, a button leads to it."
@@ -13595,7 +13595,7 @@ msgstr "cada recorrido incluye al menos un firmante, y cada rol solo una vez."
 
 #: ../../content/applications/productivity/sign.rst:602
 msgid "To use a workflow, enable :guilabel:`More options` when choosing the recipients and select the :guilabel:`Workflow`. It replaces the signing order. The :guilabel:`Current Node` of the request shows the active step. If a signer declines, the request ends, whatever the workflow."
-msgstr "Para usar un flujo de trabajo, active :guilabel:`More options` al elegir los destinatarios y seleccione el :guilabel:`Flujo de trabajo`. Sustituye al orden de firma. El :guilabel:`Nodo actual` de la solicitud muestra el paso activo. Si un firmante rechaza, la solicitud finaliza, sea cual sea el flujo de trabajo."
+msgstr "Para usar un flujo de trabajo, active :guilabel:`Más opciones` al elegir los destinatarios y seleccione el :guilabel:`Flujo de trabajo`. Sustituye al orden de firma. El :guilabel:`Nodo actual` de la solicitud muestra el paso activo. Si un firmante rechaza, la solicitud finaliza, sea cual sea el flujo de trabajo."
 
 #: ../../content/applications/productivity/sign.rst:609
 msgid "Bulk send"

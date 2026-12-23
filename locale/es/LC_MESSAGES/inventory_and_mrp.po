@@ -2372,7 +2372,7 @@ msgstr "Para hacer eso, vaya a :menuselection:`Aplicación de inventario --> Con
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:58
 msgid "On the operation type page, in the :guilabel:`Packages` section, tick the :guilabel:`Move Entire Packages` checkbox."
-msgstr "En la página de tipo de operación, en la sección :guilabel:`Packages`, marque la casilla de verificación :guilabel:`Mover paquetes completos`."
+msgstr "En la página de tipo de operación, en la sección :guilabel:`Paquetes`, marque la casilla de verificación :guilabel:`Mover paquetes completos`."
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/package.rst:64
 msgid "Pack items"
@@ -4607,7 +4607,7 @@ msgstr "Cuando la política del producto de una línea del pedido de venta se re
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/out_of_stock_ordering.rst:103
 msgid "Go to :menuselection:`Settings --> General Settings`, open the :guilabel:`eYssen ERP` app tab, and enable :guilabel:`Sale Out of Stock Ordering (Preorder, Backorder)` in the :guilabel:`Sale` section."
-msgstr "Vaya a :menuselection:`Ajustes --> Ajustes generales`, abra la pestaña de la aplicación :guilabel:`eYssen ERP` y active :guilabel:`Sale Out of Stock Ordering (Preorder, Backorder)` en la sección :guilabel:`Ventas`."
+msgstr "Vaya a :menuselection:`Ajustes --> Ajustes generales`, abra la pestaña de la aplicación :guilabel:`eYssen ERP` y active :guilabel:`Pedido de venta sin existencias (reserva anticipada, pedido pendiente)` en la sección :guilabel:`Ventas`."
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/out_of_stock_ordering.rst:106
 msgid "Set the company-wide :guilabel:`Out of Stock Mode` (:guilabel:`Auto` or :guilabel:`Manual`)."
@@ -7966,7 +7966,7 @@ msgstr "Ubicaciones de proveedor"
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:21
 msgid "A **supplier location** is a warehouse or depot of a vendor, from which that vendor can ship. Locations are maintained under :menuselection:`Purchase --> Configuration --> Supplier Locations`, and each one has:"
-msgstr "Una **ubicación de proveedor** es un almacén o depósito de un proveedor, desde el cual dicho proveedor puede enviar. Las ubicaciones se gestionan en :menuselection:`Purchase --> Configuration --> Ubicaciones del proveedor`, y cada una tiene:"
+msgstr "Una **ubicación de proveedor** es un almacén o depósito de un proveedor, desde el cual dicho proveedor puede enviar. Las ubicaciones se gestionan en :menuselection:`Compra --> Configuración --> Ubicaciones del proveedor`, y cada una tiene:"
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:25
 msgid "a :guilabel:`Name` and a :guilabel:`Description`;"
@@ -7994,7 +7994,7 @@ msgstr "Existencias del proveedor"
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:44
 msgid "Supplier stock is recorded per **vendor line** of a product (the lines on a product's :guilabel:`Purchase` tab), per supplier location, and per kind:"
-msgstr "Las existencias del proveedor se registran por **línea de proveedor** de un producto (las líneas de la pestaña :guilabel:`Purchase` de un producto), por ubicación de proveedor y por tipo:"
+msgstr "Las existencias del proveedor se registran por **línea de proveedor** de un producto (las líneas de la pestaña :guilabel:`Compra` de un producto), por ubicación de proveedor y por tipo:"
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:47
 msgid ":guilabel:`Free` — what the supplier can ship right now;"
@@ -8010,7 +8010,7 @@ msgstr ":guilabel:`Esperado`: lo que el proveedor espera recibir, con una :guila
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:52
 msgid "Every line carries its :guilabel:`Quantity` in the supplier's own unit of measure. The full list is available under :menuselection:`Purchase --> SPM --> Supplier Stocks`."
-msgstr "Cada línea lleva su :guilabel:`Cantidad` en la unidad de medida propia del proveedor. La lista completa está disponible en :menuselection:`Purchase --> SPM --> Existencias del proveedor`."
+msgstr "Cada línea lleva su :guilabel:`Cantidad` en la unidad de medida propia del proveedor. La lista completa está disponible en :menuselection:`Compra --> SPM --> Existencias del proveedor`."
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:64
 msgid "Where supplier stock is shown"
@@ -8286,7 +8286,7 @@ msgstr "Escasez de existencias del proveedor"
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:349
 msgid "While a purchase order is a :guilabel:`Draft` or :guilabel:`Sent`, each line compares its quantity against the supplier's :guilabel:`Free` stock for that product, converted into the line's purchase unit of measure, and flags a shortage when the order asks for more than the supplier has. A :guilabel:`Supplier Stock Warning` on the order summarises the shortages."
-msgstr "Mientras un pedido de compra está en estado :guilabel:`Draft` o :guilabel:`Sent`, cada línea compara su cantidad con las existencias :guilabel:`Gratuito` del proveedor para ese producto, convertidas a la unidad de medida de compra de la línea, y señala una escasez cuando el pedido solicita más de lo que el proveedor tiene. Un :guilabel:`Aviso de existencias del proveedor` en el pedido resume las escaseces."
+msgstr "Mientras un pedido de compra está en estado :guilabel:`Borrador` o :guilabel:`Enviado`, cada línea compara su cantidad con las existencias :guilabel:`Gratuito` del proveedor para ese producto, convertidas a la unidad de medida de compra de la línea, y señala una escasez cuando el pedido solicita más de lo que el proveedor tiene. Un :guilabel:`Aviso de existencias del proveedor` en el pedido resume las escaseces."
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/supplier_products.rst:355
 msgid "When the supplier has **no** stock line at all for a product, its stock is treated as *unknown* rather than zero, so no shortage is reported."
@@ -8370,7 +8370,7 @@ msgstr "Cómo se calcula el importe de COD"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/cash_on_delivery.rst:56
 msgid "The ``eyssen_delivery_cod`` module adds a read-only ``cod_amount`` field to :guilabel:`Transfers` (``stock.picking``) and a single method, ``_compute_dynamic_cod()``, that carrier integrations call while preparing a shipment. It is not triggered automatically — GLS (``eyssen_delivery_gls``), Foxpost (``eyssen_delivery_foxpost``) and MPL (``eyssen_delivery_mpl``) each depend on ``eyssen_delivery_cod`` and call the method with their own \"Payment on Delivery\" provider's XML ID when they build the shipping label request for a picking."
-msgstr "El módulo ``eyssen_delivery_cod`` agrega un campo de solo lectura ``cod_amount`` a :guilabel:`Transfers` (``stock.picking``) y un único método, ``_compute_dynamic_cod()``, que las integraciones de transportistas llaman al preparar un envío. No se activa automáticamente: GLS (``eyssen_delivery_gls``), Foxpost (``eyssen_delivery_foxpost``) y MPL (``eyssen_delivery_mpl``) dependen cada uno de ``eyssen_delivery_cod`` y llaman al método con el ID XML de su propio proveedor de \\\"Payment on Delivery\\\" al construir la solicitud de etiqueta de envío de un traslado."
+msgstr "El módulo ``eyssen_delivery_cod`` agrega un campo de solo lectura ``cod_amount`` a :guilabel:`Traslados` (``stock.picking``) y un único método, ``_compute_dynamic_cod()``, que las integraciones de transportistas llaman al preparar un envío. No se activa automáticamente: GLS (``eyssen_delivery_gls``), Foxpost (``eyssen_delivery_foxpost``) y MPL (``eyssen_delivery_mpl``) dependen cada uno de ``eyssen_delivery_cod`` y llaman al método con el ID XML de su propio proveedor de \\\"Payment on Delivery\\\" al construir la solicitud de etiqueta de envío de un traslado."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/cash_on_delivery.rst:71
 msgid "The method only computes an amount when the sales order's **last payment transaction** is on that carrier's own \"Payment on Delivery\" provider; for any other payment method it returns ``0.0`` and logs a warning. When it does apply, the amount is built up as follows:"
@@ -8426,7 +8426,7 @@ msgstr "Filtrado de proveedores de pago al finalizar la compra"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/cash_on_delivery.rst:127
 msgid "The module extends the payment provider's compatible-providers lookup so that any :guilabel:`Payment Provider` with :guilabel:`Utánvét Ellenőr Check` enabled is only offered to customers whose reputation clears the configured threshold."
-msgstr "El módulo amplía la búsqueda de proveedores de pago compatibles para que cualquier :guilabel:`Payment Provider` con la opción :guilabel:`Comprobación de Utánvét Ellenőr` habilitada solo se ofrezca a clientes cuya reputación supere el umbral configurado."
+msgstr "El módulo amplía la búsqueda de proveedores de pago compatibles para que cualquier :guilabel:`Proveedor de pago` con la opción :guilabel:`Comprobación de Utánvét Ellenőr` habilitada solo se ofrezca a clientes cuya reputación supere el umbral configurado."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/cash_on_delivery.rst:138
 msgid "If **no** enabled provider has the check turned on, the module does nothing — there is no performance cost for shops that don't use it."
@@ -8482,7 +8482,7 @@ msgstr "Solo se crea una fila en la cola si el traslado es saliente, está vincu
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/cash_on_delivery.rst:208
 msgid "The queued rows are visible under :menuselection:`Website --> Configuration --> Utánvét Ellenőr signals`, colour-coded by :guilabel:`State` (:guilabel:`Pending`, :guilabel:`Sent`, :guilabel:`Failed`). A scheduled action, :guilabel:`Utánvét Ellenőr: send pending signals`, runs every 10 minutes and drains up to 100 due rows per run, retrying failed calls up to three times with a backoff of 5 minutes, then 30 minutes, then 2 hours, before marking a row :guilabel:`Failed`. An administrator can reset a failed row with the :guilabel:`Retry` button to have the cron pick it up again."
-msgstr "Las filas en cola se pueden ver en :menuselection:`Website --> Configuration --> Señales de Utánvét Ellenőr`, con un código de color según el :guilabel:`Estado` (:guilabel:`Pendiente`, :guilabel:`Enviado`, :guilabel:`Fallido`). Una acción programada, :guilabel:`Utánvét Ellenőr: enviar señales pendientes`, se ejecuta cada 10 minutos y procesa hasta 100 filas pendientes por ejecución, reintentando las llamadas fallidas hasta tres veces con una espera de 5 minutos, luego 30 minutos y luego 2 horas, antes de marcar una fila como :guilabel:`Fallido`. Un administrador puede restablecer una fila fallida con el botón :guilabel:`Volver a intentar` para que el cron vuelva a procesarla."
+msgstr "Las filas en cola se pueden ver en :menuselection:`Sitio web --> Configuración --> Señales de Utánvét Ellenőr`, con un código de color según el :guilabel:`Estado` (:guilabel:`Pendiente`, :guilabel:`Enviado`, :guilabel:`Fallido`). Una acción programada, :guilabel:`Utánvét Ellenőr: enviar señales pendientes`, se ejecuta cada 10 minutos y procesa hasta 100 filas pendientes por ejecución, reintentando las llamadas fallidas hasta tres veces con una espera de 5 minutos, luego 30 minutos y luego 2 horas, antes de marcar una fila como :guilabel:`Fallido`. Un administrador puede restablecer una fila fallida con el botón :guilabel:`Volver a intentar` para que el cron vuelva a procesarla."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/cash_on_delivery.rst:220
 msgid "``eyssen_delivery_cod`` needs no setup: install it as a dependency of a carrier module and the COD computation runs automatically for orders paid through that carrier's \"Payment on Delivery\" method."
@@ -8498,11 +8498,11 @@ msgstr "Instale ``utanvetellenor``."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/cash_on_delivery.rst:227
 msgid "Go to :menuselection:`Website --> Configuration --> Settings --> Shop - Checkout Process --> Utánvét Ellenőr` and set:"
-msgstr "Vaya a :menuselection:`Website --> Configuration --> Settings --> Shop - Checkout Process --> Utánvét Ellenőr` y configure:"
+msgstr "Vaya a :menuselection:`Sitio web --> Configuración --> Ajustes --> Tienda - Proceso de pago --> Utánvét Ellenőr` y configure:"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/cash_on_delivery.rst:230
 msgid ":guilabel:`Mode` — :guilabel:`Sandbox` or :guilabel:`Production`;"
-msgstr ":guilabel:`Mode`: :guilabel:`Entorno de pruebas` o :guilabel:`Producción`;"
+msgstr ":guilabel:`Modo`: :guilabel:`Entorno de pruebas` o :guilabel:`Producción`;"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/cash_on_delivery.rst:231
 msgid "the matching public/private key pair for that mode;"
@@ -8526,7 +8526,7 @@ msgstr ":guilabel:`Nivel de detalle del chatter`: :guilabel:`Todas las llamadas 
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/cash_on_delivery.rst:248
 msgid "On each payment provider that should be gated (typically a cash-on-delivery or bank-transfer method), open the :guilabel:`Configuration` tab, :guilabel:`Availability` group, and enable :guilabel:`Utánvét Ellenőr Check`."
-msgstr "En cada proveedor de pago que deba protegerse (normalmente un método de pago contra reembolso o de transferencia bancaria), abra la pestaña :guilabel:`Configuration`, grupo :guilabel:`Availability`, y habilite :guilabel:`Comprobación de Utánvét Ellenőr`."
+msgstr "En cada proveedor de pago que deba protegerse (normalmente un método de pago contra reembolso o de transferencia bancaria), abra la pestaña :guilabel:`Configuración`, grupo :guilabel:`Disponibilidad`, y habilite :guilabel:`Comprobación de Utánvét Ellenőr`."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/cash_on_delivery.rst:254
 msgid "The integration is a **joint-controller data sharing arrangement**: it sends the customer's e-mail, phone, postal code, country code and address line to a third party. Sign the Utánvét Ellenőr joint data controller agreement and update the shop's privacy policy before enabling the check in :guilabel:`Production` mode."
@@ -8534,7 +8534,7 @@ msgstr "La integración es un **acuerdo de corresponsabilidad en el tratamiento 
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/cash_on_delivery.rst:261
 msgid "Sandbox and production API keys are stored in clear text on the company record; the password widget in :guilabel:`Settings` only masks the value on screen. Access to :guilabel:`Settings` is restricted to the :guilabel:`Administration / Settings` (``base.group_system``) group, and the same group is required to open the signal queue and to see the API keys — never lower that restriction. Use different key pairs for sandbox and production so a leaked test key cannot be replayed against the live database."
-msgstr "Las claves de API de sandbox y de producción se almacenan en texto sin cifrar en el registro de la empresa; el widget de contraseña en :guilabel:`Settings` solo oculta el valor en pantalla. El acceso a :guilabel:`Settings` está restringido al grupo :guilabel:`Administration / Settings` (``base.group_system``), y se requiere el mismo grupo para abrir la cola de señales y ver las claves de API; nunca reduzca esta restricción. Utilice pares de claves diferentes para sandbox y producción, de modo que una clave de prueba filtrada no se pueda reutilizar contra la base de datos en producción."
+msgstr "Las claves de API de sandbox y de producción se almacenan en texto sin cifrar en el registro de la empresa; el widget de contraseña en :guilabel:`Ajustes` solo oculta el valor en pantalla. El acceso a :guilabel:`Ajustes` está restringido al grupo :guilabel:`Administration / Settings` (``base.group_system``), y se requiere el mismo grupo para abrir la cola de señales y ver las claves de API; nunca reduzca esta restricción. Utilice pares de claves diferentes para sandbox y producción, de modo que una clave de prueba filtrada no se pueda reutilizar contra la base de datos en producción."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/cash_on_delivery.rst:273
 msgid "A customer checks out on the website. If any offered payment provider has :guilabel:`Utánvét Ellenőr Check` enabled, the module looks up (or reuses the cached) reputation verdict for that customer and hides the guarded providers if the customer is blocked, or if the API failed and the fallback policy is set to :guilabel:`Block payment`. Other payment methods stay available either way."
@@ -10581,7 +10581,7 @@ msgstr "**Las pantallas de pago pendiente eliminan el texto de transferencia ban
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_payment.rst:82
 msgid "**The order confirmation card turns green.** On the order confirmation page, a pending COD payment is shown as a green success card instead of the blue \"waiting for payment\" card, and the card displays the provider's :guilabel:`Pending Message` — by default *\"Your order has been confirmed. Please pay upon delivery.\"* (in Hungarian: *\"Rendelésed visszaigazolásra került. Kérjük, fizess átvételkor.\"*)."
-msgstr "**La tarjeta de confirmación del pedido se vuelve verde.** En la página de confirmación del pedido, un pago COD pendiente se muestra como una tarjeta verde de éxito en lugar de la tarjeta azul «esperando el pago», y la tarjeta muestra el :guilabel:`Pending Message` del proveedor —de forma predeterminada *«Su pedido ha sido confirmado. Pague al recibirlo.»* (en húngaro: *«Rendelésed visszaigazolásra került. Kérjük, fizess átvételkor.»*)."
+msgstr "**La tarjeta de confirmación del pedido se vuelve verde.** En la página de confirmación del pedido, un pago COD pendiente se muestra como una tarjeta verde de éxito en lugar de la tarjeta azul «esperando el pago», y la tarjeta muestra el :guilabel:`Mensaje pendiente` del proveedor —de forma predeterminada *«Su pedido ha sido confirmado. Pague al recibirlo.»* (en húngaro: *«Rendelésed visszaigazolásra került. Kérjük, fizess átvételkor.»*)."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_payment.rst:96
 msgid "Each carrier integration ships its own COD provider:"
@@ -10669,11 +10669,11 @@ msgstr "El módulo ``payment_custom_skip_status`` elimina esta fragilidad en el 
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_payment.rst:160
 msgid "The redirect deliberately does not finalize the transaction on the spot. The follow-up work — marking the quotation as sent, generating the payment reference, sending the payment-status e-mail — is left to the standard :guilabel:`Payment: Post-process transactions` scheduled action, which runs every 10 minutes. Customers see their confirmation page instantly; the paperwork catches up within minutes."
-msgstr "La redirección, de forma deliberada, no finaliza la transacción en el acto. El trabajo posterior —marcar el presupuesto como enviado, generar la referencia de pago, enviar el correo de estado del pago— queda a cargo de la acción planificada estándar :guilabel:`Payment: Post-process transactions`, que se ejecuta cada 10 minutos. Los clientes ven su página de confirmación al instante; el papeleo se pone al día en cuestión de minutos."
+msgstr "La redirección, de forma deliberada, no finaliza la transacción en el acto. El trabajo posterior —marcar el presupuesto como enviado, generar la referencia de pago, enviar el correo de estado del pago— queda a cargo de la acción planificada estándar :guilabel:`Pago: transacciones posprocesadas`, que se ejecuta cada 10 minutos. Los clientes ven su página de confirmación al instante; el papeleo se pone al día en cuestión de minutos."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_payment.rst:167
 msgid "The skip applies to *all* offline custom payment methods, not only COD: wire-transfer customers also land directly on the order confirmation page, where the provider's payment instructions (the bank details from its :guilabel:`Pending Message`) are still displayed in the confirmation card; the :guilabel:`Communication` transfer reference appears there once the :guilabel:`Payment: Post-process transactions` action has assigned it, within a few minutes."
-msgstr "La omisión se aplica a *todos* los métodos de pago personalizados sin conexión, no solo al COD: los clientes que pagan por transferencia bancaria también llegan directamente a la página de confirmación del pedido, donde las instrucciones de pago del proveedor (los datos bancarios de su :guilabel:`Pending Message`) siguen mostrándose en la tarjeta de confirmación; la referencia de transferencia :guilabel:`Comunicación` aparece ahí en cuanto la acción :guilabel:`Payment: Post-process transactions` la asigna, en unos minutos."
+msgstr "La omisión se aplica a *todos* los métodos de pago personalizados sin conexión, no solo al COD: los clientes que pagan por transferencia bancaria también llegan directamente a la página de confirmación del pedido, donde las instrucciones de pago del proveedor (los datos bancarios de su :guilabel:`Mensaje pendiente`) siguen mostrándose en la tarjeta de confirmación; la referencia de transferencia :guilabel:`Comunicación` aparece ahí en cuanto la acción :guilabel:`Pago: transacciones posprocesadas` la asigna, en unos minutos."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_payment.rst:176
 msgid "Installing ``eyssen_delivery_payment`` automatically installs ``payment_custom_skip_status`` as a dependency; the latter has no settings of its own."
@@ -10697,15 +10697,15 @@ msgstr "Para influir en qué proveedor atiende un método de pago ofrecido por v
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_payment.rst:193
 msgid "The customer-facing COD text comes from each COD provider's :guilabel:`Pending Message` and can be edited freely on the provider form."
-msgstr "El texto de COD orientado al cliente procede del :guilabel:`Pending Message` de cada proveedor de COD y puede editarse libremente en el formulario del proveedor."
+msgstr "El texto de COD orientado al cliente procede del :guilabel:`Mensaje pendiente` de cada proveedor de COD y puede editarse libremente en el formulario del proveedor."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_payment.rst:197
 msgid "The COD pending messages are provisioned automatically when the module is installed (a one-time migration also applied them when upgrading to version 18.0.1.1): every COD provider whose :guilabel:`Pending Message` is empty or still contains the generic \"waiting for approval\" default receives the COD copy, in English and — when the Hungarian language is installed — in Hungarian. A provider whose message has been customized in every installed language is left untouched (if either the English or the Hungarian text still holds the default, both are replaced with the COD copy)."
-msgstr "Los mensajes pendientes de COD se aprovisionan automáticamente al instalar el módulo (una migración puntual también los aplicó al actualizar a la versión 18.0.1.1): todo proveedor de COD cuyo :guilabel:`Pending Message` esté vacío o siga conteniendo el texto genérico predeterminado «waiting for approval» recibe el texto de COD, en inglés y —cuando el idioma húngaro está instalado— en húngaro. Un proveedor cuyo mensaje se haya personalizado en todos los idiomas instalados se deja sin modificar (si el texto en inglés o en húngaro sigue teniendo el valor predeterminado, ambos se sustituyen por el texto de COD)."
+msgstr "Los mensajes pendientes de COD se aprovisionan automáticamente al instalar el módulo (una migración puntual también los aplicó al actualizar a la versión 18.0.1.1): todo proveedor de COD cuyo :guilabel:`Mensaje pendiente` esté vacío o siga conteniendo el texto genérico predeterminado «waiting for approval» recibe el texto de COD, en inglés y —cuando el idioma húngaro está instalado— en húngaro. Un proveedor cuyo mensaje se haya personalizado en todos los idiomas instalados se deja sin modificar (si el texto en inglés o en húngaro sigue teniendo el valor predeterminado, ambos se sustituyen por el texto de COD)."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_payment.rst:206
 msgid "The scheduled action :guilabel:`Payment: Post-process transactions` must be active for COD and wire-transfer orders to receive their follow-up processing after the skipped status page. Odoo activates it automatically when a payment provider is enabled; do not archive it."
-msgstr "La acción planificada :guilabel:`Payment: Post-process transactions` debe estar activa para que los pedidos con COD y con transferencia bancaria reciban su procesamiento posterior tras omitir la página de estado. Odoo la activa automáticamente al habilitar un proveedor de pago; no la archive."
+msgstr "La acción planificada :guilabel:`Pago: transacciones posprocesadas` debe estar activa para que los pedidos con COD y con transferencia bancaria reciban su procesamiento posterior tras omitir la página de estado. Odoo la activa automáticamente al habilitar un proveedor de pago; no la archive."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/delivery_payment.rst:213
 msgid "The administrator fills the :guilabel:`Enabled payment acquirers` list on each shipping method, pairing every carrier with the payment options that make sense for it."
@@ -11701,7 +11701,7 @@ msgstr "Albaranes en la factura impresa"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:218
 msgid "The :guilabel:`Delivery Note` column of the invoice lines can also be printed. Go to :menuselection:`Invoicing --> Configuration --> Settings`, and in the :guilabel:`Customer Invoices` block enable :guilabel:`Display Delivery Notes on Invoices` (*Show the delivery note numbers on each invoice line*). The setting is per company. The printed invoice then shows, under the description of each invoice line that has a delivery note, the text :guilabel:`Delivery Note:` followed by the delivery note number(s) in a smaller font. Lines without a delivery note are printed as usual."
-msgstr "La columna :guilabel:`Albarán` de las líneas de factura también se puede imprimir. Vaya a :menuselection:`Facturación --> Configuración --> Ajustes` y, en el bloque :guilabel:`Customer Invoices`, active :guilabel:`Mostrar albaranes en las facturas` (*Mostrar los números de albarán en cada línea de factura*). El ajuste se aplica por empresa. La factura impresa muestra entonces, bajo la descripción de cada línea de factura que tenga albarán, el texto :guilabel:`Albarán:` seguido del número o números de albarán en una fuente más pequeña. Las líneas sin albarán se imprimen como de costumbre."
+msgstr "La columna :guilabel:`Albarán` de las líneas de factura también se puede imprimir. Vaya a :menuselection:`Facturación --> Configuración --> Ajustes` y, en el bloque :guilabel:`Facturas de cliente`, active :guilabel:`Mostrar albaranes en las facturas` (*Mostrar los números de albarán en cada línea de factura*). El ajuste se aplica por empresa. La factura impresa muestra entonces, bajo la descripción de cada línea de factura que tenga albarán, el texto :guilabel:`Albarán:` seguido del número o números de albarán en una fuente más pequeña. Las líneas sin albarán se imprimen como de costumbre."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/invoicing_from_transfers.rst:226
 msgid "Blocking the invoicing of undelivered quantities"
@@ -14558,7 +14558,7 @@ msgstr "Cuando se valida una entrega saliente con un método de envío Foxpost, 
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:238
 msgid "The returned parcel identifier is stored on the transfer as :guilabel:`Foxpost parcel ID` and becomes the transfer's :guilabel:`Tracking Reference`."
-msgstr "El identificador de paquete devuelto se guarda en el albarán como :guilabel:`ID de paquete Foxpost` y pasa a ser la :guilabel:`Tracking Reference` del albarán."
+msgstr "El identificador de paquete devuelto se guarda en el albarán como :guilabel:`ID de paquete Foxpost` y pasa a ser la :guilabel:`Referencia de rastreo` del albarán."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:240
 msgid "The PDF label is attached to the transfer and posted to its chatter as `LabelFoxpost-<parcel id>.pdf`, ready to print."
@@ -14570,7 +14570,7 @@ msgstr "Si Foxpost rechaza el paquete (ID de máquina no válido, datos con form
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:245
 msgid "Parcel registration on validation requires the method's :guilabel:`Integration Level` to be :guilabel:`Get Rate and Create Shipment` and the :guilabel:`Generate Shipping Labels` option to be enabled on the operation type (:menuselection:`Inventory app --> Configuration --> Operations Types`); both are the defaults for delivery operations."
-msgstr "El registro del paquete al validar requiere que el :guilabel:`Integration Level` del método sea :guilabel:`Get Rate and Create Shipment` y que la opción :guilabel:`Generate Shipping Labels` esté activada en el tipo de operación (:menuselection:`Inventory app --> Configuration --> Operations Types`); ambos son los valores predeterminados para las operaciones de entrega."
+msgstr "El registro del paquete al validar requiere que el :guilabel:`Nivel de integración` del método sea :guilabel:`Obtener tarifas y crear envío` y que la opción :guilabel:`Generar etiquetas de envío` esté activada en el tipo de operación (:menuselection:`Inventory app --> Configuración --> Tipos de operaciones`); ambos son los valores predeterminados para las operaciones de entrega."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:250
 msgid "If the label download fails (a network hiccup after a successful registration, for example), the parcel stays registered and the label can be re-downloaded at any time with the :guilabel:`Get Foxpost Label` header button on the transfer. The button is available whenever the transfer already has a parcel ID; labels are printed in A6 size."
@@ -14592,7 +14592,7 @@ msgstr "Una vez registrado un paquete, el albarán muestra su estado en tiempo r
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:268
 msgid "A scheduled action, :guilabel:`Picking: Update foxpost tracking information`, polls the Foxpost tracking API every 3 hours for every transfer whose parcel has not yet reached a final state (delivered, returned, or expired), so open parcels keep updating without any manual work. The interval can be changed under :menuselection:`Settings --> Technical --> Automation: Scheduled Actions`, and the :guilabel:`Update Foxpost Status` header button on the transfer refreshes a single parcel on demand."
-msgstr "Una acción programada, :guilabel:`Albarán: actualizar la información de seguimiento de Foxpost`, consulta la API de seguimiento de Foxpost cada 3 horas para todos los albaranes cuyo paquete aún no haya alcanzado un estado final (entregado, devuelto o caducado), de modo que los paquetes abiertos se sigan actualizando sin intervención manual. El intervalo se puede cambiar en :menuselection:`Settings --> Technical --> Automation: Scheduled Actions`, y el botón de cabecera :guilabel:`Actualizar estado de Foxpost` del albarán actualiza un único paquete bajo demanda."
+msgstr "Una acción programada, :guilabel:`Albarán: actualizar la información de seguimiento de Foxpost`, consulta la API de seguimiento de Foxpost cada 3 horas para todos los albaranes cuyo paquete aún no haya alcanzado un estado final (entregado, devuelto o caducado), de modo que los paquetes abiertos se sigan actualizando sin intervención manual. El intervalo se puede cambiar en :menuselection:`Ajustes --> Técnico --> Automation: Scheduled Actions`, y el botón de cabecera :guilabel:`Actualizar estado de Foxpost` del albarán actualiza un único paquete bajo demanda."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:275
 msgid "When Foxpost reports that the customer has received the parcel — picked it up at the machine, or accepted the home delivery — the event date is recorded on the transfer as the actual customer receipt date. That date feeds the order's delivery status and the delivery-date reporting described in :doc:`../delivery_status_and_dates`."
@@ -14612,7 +14612,7 @@ msgstr "Obtenga de Foxpost las :ref:`credenciales de API de prueba y producción
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:289
 msgid "In :menuselection:`Inventory app --> Configuration --> Delivery Methods`, open *Foxpost Parcelmachine* and/or *Foxpost Home delivery* (or create new methods with :guilabel:`Provider` set to :guilabel:`Foxpost`), then:"
-msgstr "En :menuselection:`Inventory app --> Configuration --> Delivery Methods`, abra *Foxpost Parcelmachine* y/o *Foxpost Home delivery* (o cree nuevos métodos con el :guilabel:`Provider` establecido en :guilabel:`Foxpost`), y luego:"
+msgstr "En :menuselection:`Inventory app --> Configuración --> Métodos de envío`, abra *Foxpost Parcelmachine* y/o *Foxpost Home delivery* (o cree nuevos métodos con el :guilabel:`Proveedor` establecido en :guilabel:`Foxpost`), y luego:"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:293
 msgid "enter the :guilabel:`API User`, :guilabel:`API Password`, and :guilabel:`API Key`;"
@@ -14620,7 +14620,7 @@ msgstr "introduzca el :guilabel:`Usuario de la API`, la :guilabel:`Contraseña d
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:294
 msgid "check the :guilabel:`Delivery type` and, if needed, the :guilabel:`Countries` restriction;"
-msgstr "revise el :guilabel:`Tipo de entrega` y, si es necesario, la restricción de :guilabel:`Countries`;"
+msgstr "revise el :guilabel:`Tipo de entrega` y, si es necesario, la restricción de :guilabel:`Países`;"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:295
 msgid "configure the :guilabel:`Pricing` tab (fixed price or banded rules);"
@@ -14628,7 +14628,7 @@ msgstr "configure la pestaña :guilabel:`Precio` (precio fijo o reglas por tramo
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:296
 msgid "test in :guilabel:`Test Environment`, then switch to :guilabel:`Production Environment` with the production credentials;"
-msgstr "realice pruebas en el :guilabel:`Test Environment` y, después, cambie al :guilabel:`Production Environment` con las credenciales de producción;"
+msgstr "realice pruebas en el :guilabel:`Entorno de pruebas` y, después, cambie al :guilabel:`Production Environment` con las credenciales de producción;"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:298
 msgid "publish the method so it appears on the website."
@@ -14636,15 +14636,15 @@ msgstr "publique el método para que aparezca en el sitio web."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:300
 msgid "To offer COD, enable and publish the :guilabel:`FoxPost COD, with credit card at parcelmachine or at delivery` payment provider under :menuselection:`Website --> Configuration --> eCommerce: Payment Providers`."
-msgstr "Para ofrecer el pago contra reembolso, active y publique el proveedor de pago :guilabel:`FoxPost contra reembolso, con tarjeta de crédito en el casillero automático o en la entrega` en :menuselection:`Website --> Configuration --> eCommerce: Payment Providers`."
+msgstr "Para ofrecer el pago contra reembolso, active y publique el proveedor de pago :guilabel:`FoxPost contra reembolso, con tarjeta de crédito en el casillero automático o en la entrega` en :menuselection:`Sitio web --> Configuración --> eCommerce: Payment Providers`."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:303
 msgid "Add the shop's other payment providers (card, wire transfer) to each Foxpost method's :guilabel:`Payment Providers` tab, so COD is not the only choice (see :doc:`../delivery_payment`)."
-msgstr "Añada los demás proveedores de pago de la tienda (tarjeta, transferencia bancaria) a la pestaña :guilabel:`Payment Providers` de cada método Foxpost, de modo que el pago contra reembolso no sea la única opción (véase :doc:`../delivery_payment`)."
+msgstr "Añada los demás proveedores de pago de la tienda (tarjeta, transferencia bancaria) a la pestaña :guilabel:`Proveedores de pago` de cada método Foxpost, de modo que el pago contra reembolso no sea la única opción (véase :doc:`../delivery_payment`)."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:306
 msgid "Verify that the outgoing operation type has :guilabel:`Generate Shipping Labels` enabled."
-msgstr "Compruebe que el tipo de operación saliente tiene activada la opción :guilabel:`Generate Shipping Labels`."
+msgstr "Compruebe que el tipo de operación saliente tiene activada la opción :guilabel:`Generar etiquetas de envío`."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/foxpost.rst:311
 msgid "The customer checks out on the website and selects a Foxpost method. For a parcel machine method, the Foxpost map opens and they pick their machine; for home delivery, the parcel goes to their shipping address."
@@ -14712,11 +14712,11 @@ msgstr "Odoo nunca transmite la contraseña de MyGLS en texto plano: cada llamad
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:47
 msgid "Installing ``eyssen_delivery_gls`` creates two ready-made shipping methods, :guilabel:`GLS Parcel Shop` and :guilabel:`GLS Home delivery`. To configure them (or to create additional GLS methods), go to :menuselection:`Inventory app --> Configuration --> Delivery Methods` and open the method. With :guilabel:`Provider` set to :guilabel:`GLS`, two extra tabs appear on the form: :guilabel:`Pricing` and :guilabel:`GLS Configuration`."
-msgstr "Al instalar ``eyssen_delivery_gls`` se crean dos métodos de envío ya preparados, :guilabel:`Punto de recogida GLS` y :guilabel:`Entrega a domicilio GLS`. Para configurarlos (o crear métodos GLS adicionales), vaya a :menuselection:`Inventory app --> Configuration --> Delivery Methods` y abra el método. Con el :guilabel:`Provider` establecido en :guilabel:`GLS`, aparecen dos pestañas adicionales en el formulario: :guilabel:`Precio` y :guilabel:`Configuración de GLS`."
+msgstr "Al instalar ``eyssen_delivery_gls`` se crean dos métodos de envío ya preparados, :guilabel:`Punto de recogida GLS` y :guilabel:`Entrega a domicilio GLS`. Para configurarlos (o crear métodos GLS adicionales), vaya a :menuselection:`Inventory app --> Configuración --> Métodos de envío` y abra el método. Con el :guilabel:`Proveedor` establecido en :guilabel:`GLS`, aparecen dos pestañas adicionales en el formulario: :guilabel:`Precio` y :guilabel:`Configuración de GLS`."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:53
 msgid "For the generic fields shared by all carriers — :guilabel:`Delivery Product`, availability countries, publishing the method on the website — refer to :doc:`third_party_shipper`. Remember to **publish** each method that should be offered in the webshop."
-msgstr "Para los campos genéricos compartidos por todos los transportistas (:guilabel:`Delivery Product`, países de disponibilidad, publicación del método en el sitio web), consulte :doc:`third_party_shipper`. Recuerde **publicar** cada método que deba ofrecerse en la tienda web."
+msgstr "Para los campos genéricos compartidos por todos los transportistas (:guilabel:`Producto de entrega`, países de disponibilidad, publicación del método en el sitio web), consulte :doc:`third_party_shipper`. Recuerde **publicar** cada método que deba ofrecerse en la tienda web."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:68
 msgid "On the :guilabel:`GLS Configuration` tab, fill in:"
@@ -14736,7 +14736,7 @@ msgstr ":guilabel:`Número de cliente`: el número de cliente de MyGLS."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:75
 msgid "The standard :guilabel:`Environment` toggle of the shipping method decides everything at once: in the *Test* environment, Odoo calls the GLS test API with the test credential pair; in the *Production* environment, it calls the live API with the production pair. No other switch is needed when going live."
-msgstr "El interruptor estándar :guilabel:`Environment` del método de envío decide todo a la vez: en el entorno *Test*, Odoo llama a la API de prueba de GLS con el par de credenciales de prueba; en el entorno *Production*, llama a la API en vivo con el par de producción. No es necesario ningún otro cambio al pasar a producción."
+msgstr "El interruptor estándar :guilabel:`Entorno` del método de envío decide todo a la vez: en el entorno *Test*, Odoo llama a la API de prueba de GLS con el par de credenciales de prueba; en el entorno *Production*, llama a la API en vivo con el par de producción. No es necesario ningún otro cambio al pasar a producción."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:81
 msgid "The credential fields are only visible to users with :guilabel:`Administration / Settings` access. If the applicable credentials are left empty, validating a GLS delivery does **not** fail: the transfer is validated normally and a chatter note records that no GLS parcel was created, so an unconfigured method never blocks the warehouse."
@@ -14824,7 +14824,7 @@ msgstr "**Precios por tramos**: añada una o varias líneas a la lista :guilabel
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:144
 msgid "**Fixed price**: when no pricing rule is defined, the shipping price is the sales price of the method's :guilabel:`Delivery Product`, resolved through the order's pricelist; the :guilabel:`Fixed Price` field edits that product's base sales price, and pricelist rules on the delivery product override it per pricelist (and therefore per website)."
-msgstr "**Precio fijo**: cuando no se define ninguna regla de precios, el precio de envío es el precio de venta del :guilabel:`Delivery Product` del método, resuelto a través de la tarifa del pedido; el campo :guilabel:`Fixed Price` edita el precio de venta base de ese producto, y las reglas de tarifa sobre el producto de entrega lo sobrescriben por tarifa (y, por tanto, por sitio web)."
+msgstr "**Precio fijo**: cuando no se define ninguna regla de precios, el precio de envío es el precio de venta del :guilabel:`Producto de entrega` del método, resuelto a través de la tarifa del pedido; el campo :guilabel:`Precio fijo` edita el precio de venta base de ese producto, y las reglas de tarifa sobre el producto de entrega lo sobrescriben por tarifa (y, por tanto, por sitio web)."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:150
 msgid "Two rules — *weight <= 2 kg → 990 Ft* and *weight <= 10 kg → 1 590 Ft* — charge 990 Ft for a 1.5 kg cart and 1 590 Ft for a 7 kg cart, and show the GLS method as *Not available for current order* for a 25 kg cart."
@@ -14832,7 +14832,7 @@ msgstr "Dos reglas —*weight <= 2 kg → 990 Ft* y *weight <= 10 kg → 1 590 F
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:154
 msgid "The core carrier option :guilabel:`Free if order amount is above` keeps working on top of both modes: when it applies, the shipping price drops to zero while the real cost is still recorded on the order."
-msgstr "La opción básica del transportista :guilabel:`Free if order amount is above` sigue funcionando junto a ambos modos: cuando se aplica, el precio de envío baja a cero mientras el coste real se sigue registrando en el pedido."
+msgstr "La opción básica del transportista :guilabel:`Gratis si el importe del pedido es superior a` sigue funcionando junto a ambos modos: cuando se aplica, el precio de envío baja a cero mientras el coste real se sigue registrando en el pedido."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:161
 msgid "Installing the module also creates the GLS-specific :guilabel:`Payment on Delivery` payment provider — a COD-style provider that lets the shopper place the order online and pay the courier or the parcel shop at handover; the sales order itself is still confirmed in the back office (see :doc:`../delivery_payment`). It is created disabled, like any payment provider, and must be enabled and published before use."
@@ -15086,7 +15086,7 @@ msgstr "Los paquetes con servicios o valores distintos, los paquetes con seguro 
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:372
 msgid "The module ships a catalogue of 90 GLS parcel states, editable under :menuselection:`Inventory app --> Configuration --> GLS Parcel States` (visible to administrators). Each state has a code, a translatable name, and a :guilabel:`Delivered State` checkbox; the two \"parcel has been delivered\" states (codes `05` and `92`) come pre-flagged as delivered."
-msgstr "El módulo incluye un catálogo de 90 estados de paquete de GLS, editable en :menuselection:`Inventory app --> Configuration --> Estados del paquete GLS` (visible para los administradores). Cada estado tiene un código, un nombre traducible y una casilla :guilabel:`Estado de entrega`; los dos estados de \"parcel has been delivered\" (códigos `05` y `92`) vienen marcados de antemano como entregados."
+msgstr "El módulo incluye un catálogo de 90 estados de paquete de GLS, editable en :menuselection:`Inventory app --> Configuración --> Estados del paquete GLS` (visible para los administradores). Cada estado tiene un código, un nombre traducible y una casilla :guilabel:`Estado de entrega`; los dos estados de \"parcel has been delivered\" (códigos `05` y `92`) vienen marcados de antemano como entregados."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:377
 msgid "Tracking is synchronised automatically by two scheduled actions that run every three hours: one polls every in-flight labelled transfer, the other rotates through labelled packages (a limited batch per run, each package at most once per hour by default). The latest status text, the mapped state and the status date are stored on the transfer and on the matching package. Users can also refresh on demand with the :guilabel:`Update GLS Status` button in the transfer header, or the inline :guilabel:`Update` arrow next to the :guilabel:`Parcel state`."
@@ -15099,7 +15099,7 @@ msgstr "Dos automatizaciones se basan en el catálogo de estados:"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:386
 msgid "**Auto-validation**: on the operation type (:menuselection:`Inventory app --> Configuration --> Operations Types`), tick :guilabel:`Validate Picking on Delivery` and pick the states in :guilabel:`Validate on GLS States`. A transfer is then validated automatically as soon as its parcel — or, for packed transfers, **all** of its packages — reaches one of the chosen states. Packed transfers are validated without creating a backorder; an unpacked transfer is only auto-validated when it can be validated outright (a partial unpacked transfer is left open for manual processing). This suits flows where the transfer is kept open until GLS confirms the handover or the delivery."
-msgstr "**Autovalidación**: en el tipo de operación (:menuselection:`Inventory app --> Configuration --> Operations Types`), marque :guilabel:`Validate Picking on Delivery` y elija los estados en :guilabel:`Validar en los estados de GLS`. El albarán se valida entonces automáticamente en cuanto su paquete, o, en el caso de los albaranes empaquetados, **todos** sus paquetes, alcanza uno de los estados elegidos. Los albaranes empaquetados se validan sin crear una entrega parcial pendiente; un albarán no empaquetado solo se autovalida cuando puede validarse por completo (un albarán no empaquetado parcial se deja abierto para procesamiento manual). Esto se adapta a los flujos en los que el albarán se mantiene abierto hasta que GLS confirma la entrega al transportista o al cliente."
+msgstr "**Autovalidación**: en el tipo de operación (:menuselection:`Inventory app --> Configuración --> Tipos de operaciones`), marque :guilabel:`Validar albarán en la entrega` y elija los estados en :guilabel:`Validar en los estados de GLS`. El albarán se valida entonces automáticamente en cuanto su paquete, o, en el caso de los albaranes empaquetados, **todos** sus paquetes, alcanza uno de los estados elegidos. Los albaranes empaquetados se validan sin crear una entrega parcial pendiente; un albarán no empaquetado solo se autovalida cuando puede validarse por completo (un albarán no empaquetado parcial se deja abierto para procesamiento manual). Esto se adapta a los flujos en los que el albarán se mantiene abierto hasta que GLS confirma la entrega al transportista o al cliente."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:394
 msgid "**Delivered date**: when a parcel reaches a state flagged :guilabel:`Delivered State`, the date the customer actually received the goods is stamped on the transfer. This feeds the delivery status and dates shown on sales orders and the customer portal — see :doc:`../delivery_status_and_dates`."
@@ -15135,11 +15135,11 @@ msgstr "Etiquetas de devolución GLS"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:431
 msgid "For an approved return RMA, the module generates a GLS **return label**: the customer's address is the pickup side and the company's address the destination. The RMA's :guilabel:`Return Method` selects the GLS return service:"
-msgstr "Para un RMA de devolución aprobado, el módulo genera una **etiqueta de devolución** GLS: la dirección del cliente es el punto de recogida y la dirección de la empresa es el destino. El :guilabel:`Return Method` del RMA selecciona el servicio de devolución de GLS:"
+msgstr "Para un RMA de devolución aprobado, el módulo genera una **etiqueta de devolución** GLS: la dirección del cliente es el punto de recogida y la dirección de la empresa es el destino. El :guilabel:`Método de devolución` del RMA selecciona el servicio de devolución de GLS:"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:439
 msgid ":guilabel:`Return Method`"
-msgstr ":guilabel:`Return Method`"
+msgstr ":guilabel:`Método de devolución`"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:440
 msgid "Behavior"
@@ -15147,7 +15147,7 @@ msgstr "Comportamiento"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:441
 msgid ":guilabel:`Parcel Locker`"
-msgstr ":guilabel:`Parcel Locker`"
+msgstr ":guilabel:`Taquilla de paquetería`"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:442
 msgid "The customer drops the parcel in a GLS locker; when GLS issues a locker PIN for the parcel, it is stored as :guilabel:`GLS Locker PIN` next to the label."
@@ -15164,7 +15164,7 @@ msgstr "El cliente entrega el paquete en cualquier tienda de paquetería GLS."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:446
 msgid ":guilabel:`Collect from Customer`"
-msgstr ":guilabel:`Collect from Customer`"
+msgstr ":guilabel:`Cobrar del cliente`"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:447
 msgid "A GLS courier collects the parcel at the customer's address."
@@ -15196,7 +15196,7 @@ msgstr "Cuando una cadena de albaranes recrea los paquetes para su siguiente pas
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:478
 msgid "The internal transfers list can be searched by GLS parcel number through its :guilabel:`Tracking Number` search field."
-msgstr "La lista de traslados internos se puede buscar por número de paquete GLS a través de su campo de búsqueda :guilabel:`Tracking Number`."
+msgstr "La lista de traslados internos se puede buscar por número de paquete GLS a través de su campo de búsqueda :guilabel:`Número de seguimiento`."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:481
 msgid "Install this bridge only when both the multi-warehouse module and the GLS carrier are in use; it has no configuration of its own."
@@ -15216,15 +15216,15 @@ msgstr "**Métodos de envío** (:menuselection:`Inventory app --> Configuración
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:498
 msgid "**Payments**: enable and publish the :guilabel:`Payment on Delivery` provider; review each GLS method's :guilabel:`Enabled payment acquirers` list and add the shop's other providers (see :doc:`../delivery_payment`)."
-msgstr "**Pagos**: active y publique el proveedor :guilabel:`Pago contra entrega`; revise la lista :guilabel:`Enabled payment acquirers` de cada método GLS y añada los demás proveedores de la tienda (véase :doc:`../delivery_payment`)."
+msgstr "**Pagos**: active y publique el proveedor :guilabel:`Pago contra entrega`; revise la lista :guilabel:`Adquirentes de pago habilitados` de cada método GLS y añada los demás proveedores de la tienda (véase :doc:`../delivery_payment`)."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:501
 msgid "**Operation types** (:menuselection:`Inventory app --> Configuration --> Operations Types`): optionally enable :guilabel:`Validate Picking on Delivery` and select the :guilabel:`Validate on GLS States` for the outgoing operation type."
-msgstr "**Tipos de operación** (:menuselection:`Inventory app --> Configuration --> Operations Types`): active opcionalmente :guilabel:`Validate Picking on Delivery` y seleccione los :guilabel:`Validar en los estados de GLS` para el tipo de operación saliente."
+msgstr "**Tipos de operación** (:menuselection:`Inventory app --> Configuración --> Tipos de operaciones`): active opcionalmente :guilabel:`Validar albarán en la entrega` y seleccione los :guilabel:`Validar en los estados de GLS` para el tipo de operación saliente."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:504
 msgid "**State catalogue** (:menuselection:`Inventory app --> Configuration --> GLS Parcel States`): review the :guilabel:`Delivered State` flags (codes `05` and `92` by default). With ``rma_delivery_gls``, the non-pickup RMA trigger flags (codes `23` and `40` by default) are technical fields on the state records, not shown in the list — adjust them in developer mode."
-msgstr "**Catálogo de estados** (:menuselection:`Inventory app --> Configuration --> Estados del paquete GLS`): revise las marcas de :guilabel:`Estado de entrega` (códigos `05` y `92` de forma predeterminada). Con ``rma_delivery_gls``, las marcas que activan el RMA por falta de recogida (códigos `23` y `40` de forma predeterminada) son campos técnicos de los registros de estado, no se muestran en la lista; ajústelas en modo desarrollador."
+msgstr "**Catálogo de estados** (:menuselection:`Inventory app --> Configuración --> Estados del paquete GLS`): revise las marcas de :guilabel:`Estado de entrega` (códigos `05` y `92` de forma predeterminada). Con ``rma_delivery_gls``, las marcas que activan el RMA por falta de recogida (códigos `23` y `40` de forma predeterminada) son campos técnicos de los registros de estado, no se muestran en la lista; ajústelas en modo desarrollador."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:508
 msgid "**Scheduled actions**: the transfer- and package-tracking crons run every three hours; the return-tracking cron (with ``rma_delivery_gls``) runs daily."
@@ -15232,7 +15232,7 @@ msgstr "**Acciones programadas**: los crons de seguimiento de albaranes y de paq
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:510
 msgid "**System parameters** (:menuselection:`Settings --> Technical --> System Parameters`) tune the polling volume. None of these parameters exists by default — the built-in default applies until the parameter is created manually with a different value:"
-msgstr "Los **parámetros del sistema** (:menuselection:`Settings --> Technical --> System Parameters`) ajustan el volumen de consultas. Ninguno de estos parámetros existe de forma predeterminada: se aplica el valor predeterminado incorporado hasta que el parámetro se crea manualmente con un valor distinto:"
+msgstr "Los **parámetros del sistema** (:menuselection:`Ajustes --> Técnico --> Parámetros del sistema`) ajustan el volumen de consultas. Ninguno de estos parámetros existe de forma predeterminada: se aplica el valor predeterminado incorporado hasta que el parámetro se crea manualmente con un valor distinto:"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:518
 msgid "Parameter"
@@ -15312,7 +15312,7 @@ msgstr "El comprador paga en línea con cualquier proveedor habilitado para el m
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:551
 msgid "The warehouse prepares the delivery, using :guilabel:`Put in Pack` once per physical parcel when shipping more than one."
-msgstr "El almacén prepara la entrega, usando :guilabel:`Put in Pack` una vez por cada paquete físico cuando se envía más de uno."
+msgstr "El almacén prepara la entrega, usando :guilabel:`Poner en paquete` una vez por cada paquete físico cuando se envía más de uno."
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/setup_configuration/gls.rst:553
 msgid "Validating the transfer (or clicking :guilabel:`Print GLS Label`) registers the shipment with GLS: parcel numbers are assigned to the packages, the label PDF is stored on the transfer and attached in the chatter, and any COD amount is included automatically."
@@ -17474,7 +17474,7 @@ msgstr "Las ubicaciones de vista **no** deben tener productos, pero puede moverl
 
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management.rst:63
 msgid ":guilabel:`Internal Location`: storage locations within the warehouse. Items stored in these locations are accounted for in :doc:`inventory valuation <../product_management/inventory_valuation/using_inventory_valuation>`."
-msgstr ":guilabel:`Internal Location`: ubicaciones de almacenamiento dentro del almacén. Los artículos almacenados en estas ubicaciones se contabilizan en :doc:`valoración de inventario <../product_management/inventory_valuation/using_inventory_valuation>`."
+msgstr ":guilabel:`Ubicación interna`: ubicaciones de almacenamiento dentro del almacén. Los artículos almacenados en estas ubicaciones se contabilizan en :doc:`valoración de inventario <../product_management/inventory_valuation/using_inventory_valuation>`."
 
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management.rst:67
 msgid ":guilabel:`Customer Location`: where sold products are tracked; items here are no longer in stock."
@@ -17809,7 +17809,7 @@ msgstr "Para cambiar el día, haga clic en `31` e ingrese un número de `1-31`, 
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/count_products.rst:329
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/cycle_counts.rst:142
 msgid "Then, to change the month, click :guilabel:`December` to reveal the drop-down menu, and select the desired month."
-msgstr "Para cambiar el mes haga clic en :guilabel:`December` y podrá ver el menú desplegable con los meses."
+msgstr "Para cambiar el mes haga clic en :guilabel:`Diciembre` y podrá ver el menú desplegable con los meses."
 
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/inventory_management/count_products.rst:332
 msgid "Once all desired changes have been made, click :guilabel:`Save` to save all changes."

@@ -1,4 +1,4 @@
-# Pictures that are still missing (154)
+# Pictures that are still missing (151)
 
 Generated from the `screenshot` placeholders of the pages that have no picture yet.
 
@@ -218,10 +218,6 @@ Generated from the `screenshot` placeholders of the pages that have no picture y
 - `productivity-appointments-guest-messages-wa-suggested`: The "Suggested WhatsApp Templates" dialog with the account, the name prefix "appointment_", two languages as tags, the list of events with the "Create" checkboxes, and the preview of the texts; the "Submit for Approval" and "Close" buttons in the footer.
 - `productivity-appointments-guest-messages-wa-tab`: The WhatsApp tab of an appointment type: "WhatsApp Notifications" enabled, the account selected, "Acknowledge Replies" ticked, the "Suggested Templates" and "Reload Variables" buttons, the Templates group with a template per event, the "Variables and Buttons" list, and the "Text Replies" group with keywords.
 
-## content/applications/productivity/dashboards/my_dashboard.rst
-
-- `productivity-my-dashboard-column-limits`: The bottom of My Dashboard with the left and right caret icons that mark the column limits of a two-column layout.
-
 ## content/applications/sales/crm/acquire_leads/lead_mining.rst
 
 - `sales-crm-lead-mining-iap-credits`: The In-App Purchase services page listing the Lead Generation service with its remaining credit balance and the Buy Credits button.
@@ -269,10 +265,6 @@ Generated from the `screenshot` placeholders of the pages that have no picture y
 
 - `pos-hardware-customer-display`: The customer-facing display window during checkout, listing two order lines with
 
-## content/applications/sales/point_of_sale/shop/barcode.rst
-
-- `pos-barcode-inventory-setting`: The "Barcode" section of the Inventory settings with the "Barcode Scanner" option enabled.
-
 ## content/applications/sales/sales/gelato.rst
 
 - `sales-gelato-company-in-gelato`: The company information page on the Gelato platform, with the company name, address and VAT number.
@@ -287,10 +279,6 @@ Generated from the `screenshot` placeholders of the pages that have no picture y
 - `sales-product-images-pse-create`: The "Create a new search engine" form with the name, the "Search the entire web" option and the "Image search" toggle enabled.
 - `sales-product-images-pse-created`: The confirmation page shown after the search engine is created, with the embed code containing the search engine ID.
 - `sales-product-images-pse-id`: The Basic section of the search engine overview, showing the "Search engine ID" field with its copy button.
-
-## content/applications/sales/sales/sales_quotations/get_signature_to_validate.rst
-
-- `sales-get-signature-customer-signature-tab`: The "Customer Signature" tab of a confirmed sales order, showing the stored signature image and the signer's name.
 
 ## content/applications/sales/subscriptions/automatic_payments.rst
 

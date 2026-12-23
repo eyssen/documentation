@@ -1,0 +1,119 @@
+# Inventory: reports on stock, locations, moves and forecasts, the product catalog, locations that may be picked, warehouse form.
+base: inventory_reports
+app: stock.menu_stock_root
+modules: [contacts, sale_management, sale_stock, purchase_stock, mrp, product_expiry, pos_self_order, eyssen_stock_location_pickable, eyssen_stock_location_pickable_sale,
+          eyssen_stock_location_searchpanel, eyssen_stock_removal_priority]
+
+steps:
+  - settings: {group_stock_multi_locations: true, group_stock_adv_location: true, group_stock_production_lot: true}
+  - write: {key: desk_template, values: {is_storable: true}}
+  - write: {key: chair_template, values: {is_storable: true}}
+  - write: {key: shelf_template, values: {is_storable: true}}
+  - write: {key: drawer_template, values: {is_storable: true}}
+  - write: {key: lamp_template, values: {is_storable: true}}
+  - write: {key: cablebox_template, values: {is_storable: true}}
+  - find: {key: wh, model: stock.warehouse, domain: []}
+  - write: {key: wh, values: {name: {en: "Main Warehouse", hu: "Központi raktár", es: "Almacén central", ro: "Depozit central"}}}
+  - find: {key: main, field: [wh, lot_stock_id]}
+  - find: {key: out, field: [wh, out_type_id]}
+  - record: {key: rack1, model: stock.location, values: {name: {en: "Shelf 1", hu: "1. polc", es: "Estante 1", ro: "Raft 1"}, location_id: "@main", usage: internal, removal_priority: 10}}
+  - record: {key: rack2, model: stock.location, values: {name: {en: "Shelf 2", hu: "2. polc", es: "Estante 2", ro: "Raft 2"}, location_id: "@main", usage: internal, removal_priority: 100}}
+  - record: {key: rack3, model: stock.location, values: {name: {en: "Shelf 3", hu: "3. polc", es: "Estante 3", ro: "Raft 3"}, location_id: "@main", usage: internal, removal_priority: 1000}}
+  - record: {key: rack4, model: stock.location, values: {name: {en: "Shelf 4", hu: "4. polc", es: "Estante 4", ro: "Raft 4"}, location_id: "@main", usage: internal}}
+  - record: {key: rack5, model: stock.location, values: {name: {en: "Shelf 5", hu: "5. polc", es: "Estante 5", ro: "Raft 5"}, location_id: "@main", usage: internal}}
+  - record: {key: rack6, model: stock.location, values: {name: {en: "Shelf 6", hu: "6. polc", es: "Estante 6", ro: "Raft 6"}, location_id: "@main", usage: internal}}
+  - stock: {at: -60, name: &open {en: "Opening stock", hu: Nyitókészlet, es: "Existencias iniciales", ro: "Stoc inițial"}, lines: [[desk, 6, rack1], [chair, 4, rack1], [chair, 5, rack2], [chair, 40, rack3], [shelf, 18, rack2], [lamp, 30, rack3], [cablebox, 65]]}
+  - shot: {id: inventory-warehouses-form, record: wh, open: stock.action_warehouse_form, mark: ["%code", "%reception_steps, %delivery_steps"]}
+  - shot: {id: inventory-management-locations-list, open: &locations stock.action_location_form, context: {}, view: list}
+  - stock: {at: -2, name: {en: "Yearly count", hu: "Éves leltár", es: "Recuento anual", ro: "Inventar anual"}, lines: [[cablebox, 60]]}
+  - find: {key: loss, model: stock.move.line, domain: [[product_id, "=", "@cablebox"], [is_inventory, "=", true]], order: id desc}
+  - shot: {id: inventory-management-inventory-loss, open: &moves stock.stock_move_line_action, view: list, context: {}, domain: [[id, "=", "@loss"]], mark: "th[data-name=location_dest_id], td[name=location_dest_id]", crop: list}
+
+  # --- Expired goods and goods left in a transit place ----------------------------------------------
+  - record: {key: oil, model: product.product, values: {name: {en: "Furniture oil", hu: Bútorolaj, es: "Aceite para muebles", ro: "Ulei pentru mobilă"}, type: consu, is_storable: true, tracking: lot, use_expiration_date: true, list_price: {round: 18}, standard_price: {round: 9}, default_code: OIL-01}}
+  - record: {key: wax, model: product.product, values: {name: {en: "Beeswax polish", hu: "Méhviaszos fényező", es: "Cera de abejas", ro: "Ceară de albine"}, type: consu, is_storable: true, tracking: lot, use_expiration_date: true, list_price: {round: 14}, standard_price: {round: 7}, default_code: WAX-01}}
+  - record: {key: l1, model: stock.lot, values: {name: OIL-2502, product_id: "@oil", expiration_date: "2026-02-20 12:00:00", alert_date: "2026-02-01 12:00:00", removal_date: "2026-02-10 12:00:00"}}
+  - record: {key: l2, model: stock.lot, values: {name: OIL-2503, product_id: "@oil", expiration_date: "2026-03-05 12:00:00", alert_date: "2026-02-15 12:00:00", removal_date: "2026-02-25 12:00:00"}}
+  - record: {key: l3, model: stock.lot, values: {name: WAX-2501, product_id: "@wax", expiration_date: "2026-03-01 12:00:00", alert_date: "2026-02-10 12:00:00", removal_date: "2026-02-20 12:00:00"}}
+  - find: {key: inp, field: [wh, wh_input_stock_loc_id]}
+  - write: {key: inp, values: {active: true}}
+  - stock: {at: -50, name: *open, lines: [[oil, 12, rack2, l1], [oil, 20, rack2, l2], [wax, 15, rack3, l3], [lamp, 500, inp]]}
+  - shot: {id: inventory-locations-dead-stock, open: &quants stock.dashboard_open_quants, view: list, context: {search_default_internal_loc: 1, search_default_expiration_alerts: 1}, mark: .o_searchview .o_searchview_facet}
+  - shot:
+      id: inventory-locations-search-location
+      open: *quants
+      view: list
+      context: {}
+      do: [{click: .o_searchview_input}, {type: {en: Input, hu: Input, es: Input, ro: Input}}, {wait: .o_searchview_autocomplete}]
+      mark: ".o_searchview_autocomplete li:has-text('@name:stock.stock_location_locations'), .o_searchview_autocomplete li:nth-child(2)"
+      crop: .o_action_manager
+  - shot: {id: inventory-locations-stranded, open: *quants, view: list, domain: [[location_id, "=", "@inp"]], context: {}, mark: "td[name=quantity], td[name=inventory_quantity_auto_apply]", crop: list}
+  - shot: {id: inventory-locations-empty, open: *locations, view: list, context: {search_default_empty_location: 1}, mark: [".o_searchview_facet", "th[data-name=is_empty], td[name=is_empty]"], crop: list}
+
+  # --- Moves -----------------------------------------------------------------------------------------
+  - order: {key: a1, partner: library, at: -12, lines: [[shelf, 3], [lamp, 4]], then: action_confirm}
+  - deliver: {order: a1, at: -10}
+  - purchase: {key: p1, partner: timber, at: -14, lines: [[desk, 4, 250], [shelf, 6, 140]], then: button_confirm, receive: -6}
+  - shot: {id: inventory-moves-history-report, open: *moves, view: list}
+  - order: {key: a2, partner: school, at: -1, lines: [[chair, 12]], then: action_confirm}
+  - order: {key: a3, partner: restaurant, at: -1, lines: [[chair, 8]], then: action_confirm}
+  - shot: {id: inventory-locations-reserved-for, open: *moves, view: list, domain: [[product_id, "=", "@chair"]], context: {search_default_todo: 1}, mark: .o_searchview_facet, crop: list}
+  - find: {key: qc, model: stock.quant, domain: [[product_id, "=", "@shelf"], [location_id, "=", "@rack2"]]}
+  - counted: {quant: qc, quantity: 15}
+  - order: {key: a4, partner: library, at: -1, lines: [[shelf, 2]], then: action_confirm}
+  - deliver: {order: a4, at: -1}
+  - shot: {id: inventory-locations-conflicts, open: *quants, view: list, context: {search_default_internal_loc: 1, search_default_conflicts: 1}, mark: ".o_searchview_facet:last-of-type", crop: list}
+  - shot: {id: inventory-locations-conflict-history, open: *moves, view: list, domain: [[product_id, "=", "@shelf"]], context: {search_default_done: 1}, mark: "first: tr.o_data_row", crop: list}
+
+  # --- Forecasts -------------------------------------------------------------------------------------
+  - purchase: {key: p2, partner: timber, at: -2, lines: [[desk, 10, 250]], then: button_confirm}
+  - order: {key: b1, partner: office_customer, at: -1, lines: [[desk, 8]], then: action_confirm}
+  - order: {key: b2, partner: library, at: 0, lines: [[desk, 7]], then: action_confirm}
+  - shot: {id: inventory-stock-report, open: stock.action_product_stock_view, view: list}
+  - shot: {id: inventory-forecast-open-from-so, record: b1, app: sale.sale_menu_root, do: [{click: ".fa-area-chart"}, {wait: .o_popover}], mark: [".fa-area-chart", ".o_popover .btn"]}
+  - shot: &fc {id: inventory-forecast-chart, record: desk_template, open: &products stock.product_template_action_product, do: [{click: "button[name=action_product_tmpl_forecast_report]"}, {wait: .o_stock_forecasted_page canvas}], crop: ".o_stock_forecasted_page .o_graph_renderer, .o_stock_forecasted_page canvas"}
+  - shot: {<<: *fc, id: inventory-forecast-table, mark: ".o_stock_forecasted_page table tr td:nth-child(1)", crop: .o_stock_forecasted_page table}
+  - shot: {<<: *fc, id: inventory-forecast-split-orders, mark: ".o_stock_forecasted_page table tbody tr:has(button), .o_stock_forecasted_page table tbody tr:has(a)", crop: .o_action_manager}
+  - record: {key: stool, model: product.template, values: {name: {en: "Bar stool", hu: Bárszék, es: "Taburete de bar", ro: "Scaun de bar"}, type: consu, is_storable: true, list_price: {round: 110}, standard_price: {round: 60}, default_code: STOOL-01}}
+  - find: {key: stoolv, field: [stool, product_variant_id]}
+  - order: {key: b3, partner: restaurant, at: 0, lines: [[stoolv, 5]], then: action_confirm}
+  - shot: {<<: *fc, id: inventory-forecast-negative-quantity, record: stool, mark: ".o_stock_forecasted_page .text-danger", crop: .o_action_manager}
+  - record: {key: bom, model: mrp.bom, values: {product_tmpl_id: "@stool", product_qty: 1, bom_line_ids: [{product_id: "@lamp", product_qty: 1}, {product_id: "@drawer", product_qty: 2}]}}
+  - make: {key: mo, product: stoolv, qty: 10, at: 0}
+  - shot: {<<: *fc, id: inventory-forecast-manufacturing, record: stool, do: [{click: "button[name=action_product_tmpl_forecast_report]"}, {wait: .o_stock_forecasted_page canvas}, {click: .o_bom_overview_report}, {wait: .o_mrp_bom_report_page table}], mark: ".o_mrp_bom_report_page table tbody", crop: .o_action_manager}
+  - write: {key: chair_template, values: {available_in_pos: true}}
+  - shot: {id: inventory-stock-report-available-in-self, record: chair_template, open: *products, tab: pos, mark: "%self_order_available", crop: form}
+
+  # --- Catalog ---------------------------------------------------------------------------------------
+  - order: {key: c0, partner: library, at: 0, lines: []}
+  - shot: {id: inventory-product-catalog-button, record: c0, app: sale.sale_menu_root, mark: "button[name=action_add_from_catalog]"}
+  - shot: &cat {id: inventory-product-catalog-filters, record: c0, app: sale.sale_menu_root, do: &catalog [{click: "button[name=action_add_from_catalog]"}, {wait: .o_product_kanban_catalog_view article.o_kanban_record}], mark: .o_search_panel}
+  - find: {key: deskid, field: [desk_template, product_variant_id]}
+  - shot: {<<: *cat, id: inventory-product-catalog-card, mark: [], crop: "article.o_kanban_record:has-text('@chair_template.name')", pad: 10}
+  - shot: {<<: *cat, id: inventory-product-catalog-added, do: [{click: "button[name=action_add_from_catalog]"}, {click: "article.o_kanban_record:has-text('@chair_template.name') .o_product_catalog_buttons button"}, {wait: ".o_product_added .o_product_catalog_quantity"}, {fill: [".o_product_added .o_product_catalog_quantity input", "3"]}, {key: Tab}], mark: [".o_product_added .o_product_catalog_quantity", ".o_product_added .fa-trash"], crop: .o_product_added, pad: 10}
+  - shot: {<<: *cat, id: inventory-product-catalog-list-view, do: [{click: "button[name=action_add_from_catalog]"}, {wait: article.o_kanban_record}, {click: ".o_cp_switch_buttons .o_list"}, {wait: .o_list_view}], mark: .o_cp_switch_buttons, crop: .o_action_manager}
+
+  # --- From which places goods may be picked --------------------------------------------------------
+  - record: {key: cat1, model: stock.storage.category, values: {name: {en: "Forward pick", hu: "Kézi raktár", es: "Zona de preparación", ro: "Zonă de culegere"}}}
+  - record: {key: cat2, model: stock.storage.category, values: {name: {en: "Bulk storage", hu: Tömbraktár, es: "Almacenaje masivo", ro: "Depozitare în vrac"}}}
+  - write: {key: rack1, values: {storage_category_id: "@cat1"}}
+  - write: {key: rack3, values: {storage_category_id: "@cat2"}}
+  - write: {key: out, values: {allow_pick_categories: ["@cat1", "@cat2"]}}
+  - shot: {id: inventory-locations-picking-operation-type, record: out, open: stock.action_picking_type_list, mark: "%allow_pick_categories"}
+  - find: {key: dl, field: [b2, picking_ids]}
+  - write: {key: dl, values: {allow_pick_categories: ["@cat1"]}}
+  - shot: {id: inventory-locations-picking-transfer-allow-categories, record: dl, open: stock.action_picking_tree_outgoing, mark: "%allow_pick_categories", crop: form}
+  - write: {key: c0, values: {allow_pick_categories: ["@cat1"]}}
+  - shot: {id: inventory-locations-picking-sale-order, record: c0, app: sale.sale_menu_root, tab: other_information, mark: "%allow_pick_categories", crop: form}
+  - shot: {id: inventory-locations-picking-search-panel, open: *locations, view: list, context: {}, mark: .o_search_panel}
+  - shot: {id: inventory-locations-picking-removal-priority, record: rack1, open: *locations, mark: "%removal_priority", crop: form}
+  - find: {key: goods, model: product.category, domain: [[id, "=", "@xml:product.product_category_all"]]}
+  - find: {key: prio, model: product.removal, domain: [[id, "=", "@xml:eyssen_stock_removal_priority.removal_priority"]]}
+  - write: {key: goods, values: {removal_strategy_id: "@prio"}}
+  - shot: {id: inventory-locations-picking-priority-strategy, record: goods, open: product.product_category_action_form, mark: "%removal_strategy_id", crop: form}
+  - find: {key: chairc, field: [chair_template, categ_id]}
+  - write: {key: chairc, values: {removal_strategy_id: "@prio"}}
+  - write: {key: out, values: {allow_pick_categories: {replace: []}}}
+  - order: {key: e1, partner: school, at: 0, lines: [[chair, 14]], then: action_confirm}
+  - deliver: {order: e1, at: 0}
+  - paper: {id: inventory-locations-picking-delivery-slip-order, report: stock.action_report_delivery, record: e1_out, pages: [1]}

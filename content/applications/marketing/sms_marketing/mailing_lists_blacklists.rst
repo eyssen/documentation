@@ -2,10 +2,10 @@
 Mailing lists and blacklists
 ============================
 
-Creating or importing mailing lists in Odoo is very useful when curating content to specific groups
-of people that already share similar demographics or interests. Mailing lists are also a great way
-to get started if a company is migrating from another system, and already has a established
-audience.
+Creating or importing mailing lists in eYssen is very useful when curating content to specific
+groups of people that already share similar demographics or interests. Mailing lists are also a
+great way to get started if a company is migrating from another system, and already has a
+established audience.
 
 Moreover, providing an audience with the option to 'unsubscribe' from mailings, helps businesses
 maintain good customer relations, by giving recipients the power to control what they are (and
@@ -92,7 +92,7 @@ more of the configured mailing lists in the database.
    :notes: English UI, light theme, 1440px width.
 
 .. note::
-   By default, Odoo reveals the :guilabel:`Mailing List Contacts` page with the :guilabel:`Exclude
+   By default, eYssen reveals the :guilabel:`Mailing List Contacts` page with the :guilabel:`Exclude
    Blacklisted Phone` filter in the search bar. Therefore only showing contact information for
    recipients who still want to receive communications and mailings.
 
@@ -119,8 +119,8 @@ Message Service)` mailing promotions a certain customer has received (or not rec
 Blacklist
 =========
 
-Odoo *SMS Marketing* has a :guilabel:`Blacklist` feature that provides recipients with the power to
-add their phone number to a list of people who no longer want to receieve communications or
+eYssen *SMS Marketing* has a :guilabel:`Blacklist` feature that provides recipients with the power
+to add their phone number to a list of people who no longer want to receieve communications or
 mailings.
 
 This is also known as the unsubscribe process: customers will automatically be added onto a

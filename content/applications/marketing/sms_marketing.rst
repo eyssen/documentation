@@ -8,7 +8,7 @@ Utilizing :abbr:`SMS (Short Message Service)` outreach in communication strategi
 companies expand their market reach, especially in some countries, where emails might not be very
 common, or even used at all.
 
-Odoo's *SMS Marketing* application can also help boost conversion rates around valuable actions,
+eYssen's *SMS Marketing* application can also help boost conversion rates around valuable actions,
 such as event registrations, free trials, purchases, etc., since text and mobile-based marketing
 channels typically yield higher :abbr:`CTOR (click-to-open rate)` and :abbr:`CTR (click-through
 rate)` outcomes.
@@ -28,7 +28,7 @@ rate)` outcomes.
    .. card:: SMS marketing campaigns
       :target: sms_marketing/marketing_campaigns
 
-      Discover how to create and customize SMS marketing campaigns for any occasion with Odoo.
+      Discover how to create and customize SMS marketing campaigns for any occasion with eYssen.
 
    .. card:: Mailing lists and blacklists
       :target: sms_marketing/mailing_lists_blacklists
@@ -39,24 +39,24 @@ rate)` outcomes.
    .. card:: Pricing and FAQ
       :target: sms_marketing/pricing_and_faq
 
-      Find out more about Odoo's SMS pricing, and check out some of the most frequently asked
+      Find out more about eYssen's SMS pricing, and check out some of the most frequently asked
       questions.
 
    .. card:: Twilio
       :target: sms_marketing/twilio
 
-      In some countries with stricter regulations, the out-of-the-box solution proposed by Odoo may
-      not work. In this case, you can use our Twilio integration to send SMS worldwide.
+      In some countries with stricter regulations, the out-of-the-box solution of Odoo S.A. may not
+      work. In this case, you can use our Twilio integration to send SMS worldwide.
 
 SMS marketing dashboard
 =======================
 
-When the application is opened, Odoo displays the main :guilabel:`SMS Marketing` dashboard, which
+When the application is opened, eYssen displays the main :guilabel:`SMS Marketing` dashboard, which
 showcases the various SMS mailings that have been created, along with pertinent information and data
 related to that specific message.
 
-The :icon:`oi-view-kanban` :guilabel:`Kanban` view is the default Odoo uses when the application is
-opened, which provides an organized display of the SMS mailings that have been created, and what
+The :icon:`oi-view-kanban` :guilabel:`Kanban` view is the default eYssen uses when the application
+is opened, which provides an organized display of the SMS mailings that have been created, and what
 their current status is at the moment.
 
 .. note::
@@ -73,7 +73,7 @@ The :icon:`fa-calendar` :guilabel:`Calendar` view shows when SMS mailings are sc
 sent. Clicking a future date opens a blank SMS template to be scheduled for that date.
 
 Lastly, the :icon:`fa-area-chart` :guilabel:`Graph` view visualizes that same SMS-related data in
-series of graphs and charts. Odoo also provides various ways to sort and group the data for more
+series of graphs and charts. eYssen also provides various ways to sort and group the data for more
 detailed analysis.
 
 .. toctree::

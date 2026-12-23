@@ -7,8 +7,8 @@ Surveys
 Companies gather valuable insights from customers and employees through surveys, aiding informed
 decision-making.
 
-With Odoo *Surveys*, users create various surveys, questionnaires, certifications, assessments, and
-so much more. These can be used to collect feedback, evaluate the success of a recent event, and
+With eYssen *Surveys*, users create various surveys, questionnaires, certifications, assessments,
+and so much more. These can be used to collect feedback, evaluate the success of a recent event, and
 measure the satisfaction of customers and/or employees. This process yields valuable insights into
 shifting market trends.
 
@@ -17,32 +17,32 @@ shifting market trends.
    .. card:: Create surveys
       :target: surveys/create
 
-      Discover how to create surveys with Odoo.
+      Discover how to create surveys with eYssen.
 
    .. card:: Scoring surveys
       :target: surveys/scoring
 
-      Learn how to create and analyze survey scores with Odoo.
+      Learn how to create and analyze survey scores with eYssen.
 
    .. card:: Create questions
       :target: surveys/questions
 
-      See how to create, configure, and customize all types of survey questions with Odoo.
+      See how to create, configure, and customize all types of survey questions with eYssen.
 
    .. card:: Live Session surveys
       :target: surveys/live_session
 
-      Find out everything there is to know about Odoo's unique Live Session surveys.
+      Find out everything there is to know about eYssen's unique Live Session surveys.
 
    .. card:: Survey analysis
       :target: surveys/analysis
 
-      Explore the various ways to analyze surveys using Odoo's in-depth reporting pages.
+      Explore the various ways to analyze surveys using eYssen's in-depth reporting pages.
 
 Dashboard
 =========
 
-Upon opening the *Surveys* application, Odoo presents the main dashboard of the *Surveys*
+Upon opening the *Surveys* application, eYssen presents the main dashboard of the *Surveys*
 application, otherwise known as the :guilabel:`Surveys` page.
 
 .. screenshot:: surveys-surveys-surveys-dashboard
@@ -56,7 +56,7 @@ application, otherwise known as the :guilabel:`Surveys` page.
    The *Surveys* dashboard can be accessed at any time throughout the application by clicking
    :menuselection:`Surveys` from the header menu.
 
-In the upper-left corner, there is a :guilabel:`New` button. When clicked, Odoo presents a blank
+In the upper-left corner, there is a :guilabel:`New` button. When clicked, eYssen presents a blank
 survey form that can be used to create a survey.
 
 On the dashboard, all the surveys that have been created in the database are displayed in a default
@@ -150,13 +150,13 @@ dots)` icon is clicked, a drop-down menu with some configuration-related options
 
 The options are:
 
-- :guilabel:`Edit Survey`: when clicked, Odoo reveals the survey form for that particular survey,
+- :guilabel:`Edit Survey`: when clicked, eYssen reveals the survey form for that particular survey,
   which can then be modified in a number of different ways.
-- :guilabel:`Share`: when clicked, Odoo reveals the :guilabel:`Share a Survey` pop-up form that can
-  be used to invite potential participants to the survey.
-- :guilabel:`Delete`: when clicked, Odoo presents a pop-up window, wherein the user **must** confirm
-  they want to delete the survey entirely, which they can do by clicking the :guilabel:`Delete`
-  button at the bottom of the pop-up window.
+- :guilabel:`Share`: when clicked, eYssen reveals the :guilabel:`Share a Survey` pop-up form that
+  can be used to invite potential participants to the survey.
+- :guilabel:`Delete`: when clicked, eYssen presents a pop-up window, wherein the user **must**
+  confirm they want to delete the survey entirely, which they can do by clicking the
+  :guilabel:`Delete` button at the bottom of the pop-up window.
 - :guilabel:`Color`: users can opt to choose a color to add to the survey line on the dashboard for
   added organizational purposes, if needed.
 
@@ -232,7 +232,7 @@ Create surveys
 ==============
 
 Learn about all the different options and configurations that can be utilized when creating a survey
-in Odoo.
+in eYssen.
 
 .. seealso::
    :doc:`surveys/create`
@@ -240,7 +240,7 @@ in Odoo.
 Scoring surveys
 ===============
 
-Discover how to measure a survey participant's performance, or overall satisfaction, with Odoo's
+Discover how to measure a survey participant's performance, or overall satisfaction, with eYssen's
 detailed (and fully customizable) survey scoring options.
 
 .. seealso::
@@ -249,8 +249,8 @@ detailed (and fully customizable) survey scoring options.
 Create questions
 ================
 
-With Odoo *Surveys*, there are many question types and options to choose from, providing the ability
-to create any kind of unique survey, questionnarire, and/or certification.
+With eYssen *Surveys*, there are many question types and options to choose from, providing the
+ability to create any kind of unique survey, questionnarire, and/or certification.
 
 .. seealso::
    :doc:`surveys/questions`
@@ -258,7 +258,7 @@ to create any kind of unique survey, questionnarire, and/or certification.
 Live Session surveys
 ====================
 
-The *Live Session* survey option available in Odoo can enhance in-person demonstrations and
+The *Live Session* survey option available in eYssen can enhance in-person demonstrations and
 presentations, where participants' real-time responses can be used to dictate where the conversation
 goes next.
 
@@ -269,8 +269,8 @@ Survey analysis
 ===============
 
 Once the surveys start to come in, it is time to analyze the responses from your participants.
-Fortuantely, the in-depth reporting pages and options available in Odoo *Surveys* provide countless
-ways to examine everything related to surveys, and their submitted responses.
+Fortuantely, the in-depth reporting pages and options available in eYssen *Surveys* provide
+countless ways to examine everything related to surveys, and their submitted responses.
 
 .. seealso::
    :doc:`surveys/analysis`

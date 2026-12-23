@@ -2,11 +2,11 @@
 Mailing lists
 =============
 
-Mailing lists in Odoo are used for both pre and post sales communications in the *Email Marketing*
+Mailing lists in eYssen are used for both pre and post sales communications in the *Email Marketing*
 application. They provide sales teams with qualified lead lists, focus group participants, or
 current customers that fulfill specific criteria.
 
-Mailing lists can be generated in Odoo and exported as a downloadable file, or built by importing
+Mailing lists can be generated in eYssen and exported as a downloadable file, or built by importing
 contacts via copy/paste or file upload.
 
 Create mailing lists
@@ -59,14 +59,14 @@ The smart buttons available on a mailing list form are:
 - :guilabel:`% Blacklist`: percentage of recipients that have blacklisted themselves from the
   mailing list altogether
 
-Once all the configurations on the mailing list form are complete, Odoo automatically adds the new
+Once all the configurations on the mailing list form are complete, eYssen automatically adds the new
 mailing list to the :guilabel:`Mailing List` page in the *Email Marketing* app
 (:menuselection:`Email Marketing app --> Mailing Lists --> Mailing Lists`).
 
 Add contacts to mailing list
 ============================
 
-In Odoo *Email Marketing*, there are a few different ways to add contacts to a mailing list.
+In eYssen *Email Marketing*, there are a few different ways to add contacts to a mailing list.
 
 From the :guilabel:`Mailing Lists` page (:menuselection:`Email Marketing --> Mailing Lists -->
 Mailing Lists`), click the :guilabel:`Total Contacts` link on the line of the desired mailing list
@@ -166,18 +166,18 @@ To delete any mailing list from a contact form, simply click the :guilabel:`🗑
 Link mailing list to website
 ============================
 
-When a mailing list is created in the database, Odoo provides the option to directly link the
-mailing list to the Odoo-built website (created via the Odoo *Website* application).
+When a mailing list is created in the database, eYssen provides the option to directly link the
+mailing list to the website of the database (created via the *Website* application).
 
 To link a mailing list to a website, navigate to the front-end of the website, which can be
 accomplished in a variety of ways throughout the database. The most direct way to get to the
 front-end of the website is to simply open the :menuselection:`Website` application from the main
-Odoo dashboard.
+eYssen dashboard.
 
-Doing so reveals the designated homepage of the Odoo-built website for the database.
+Doing so reveals the designated homepage of the website for the database.
 
 From the front-end of the website, click the :guilabel:`Edit` button in the upper-right corner. When
-clicked, Odoo reveals a right-sidebar, filled with drag-and-drop *building blocks*, packed with
+clicked, eYssen reveals a right-sidebar, filled with drag-and-drop *building blocks*, packed with
 various features, options, and design elements.
 
 Next, in the search bar of the right-sidebar, search for `Newsletter`. The :guilabel:`Newsletter`
@@ -255,7 +255,7 @@ Once the desired configurations and customizations are complete, be sure to clic
 
 Now, when a visitor enters their email address, and clicks the button to subscribe, they are
 instantly subscribed to that pre-configured mailing list. They are also added as a contact for that
-mailing list in Odoo *Email Marketing*.
+mailing list in eYssen *Email Marketing*.
 
 .. seealso::
    - :doc:`../email_marketing`

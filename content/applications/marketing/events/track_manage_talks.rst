@@ -2,22 +2,21 @@
 Talks, proposals, and agenda
 ============================
 
-With Odoo *Events*, users can utilize a fully-integrated event website, where attendees can quickly
-access various tracks (talks, presentations, etc.), view entire agendas, and propose talks for the
-event.
+With eYssen *Events*, users can utilize a fully-integrated event website, where attendees can
+quickly access various tracks (talks, presentations, etc.), view entire agendas, and propose talks
+for the event.
 
 Event website
 =============
 
-To access an event website, navigate to the specific event form in the Odoo *Events* app, and click
-the :guilabel:`Go to Website` smart button. Or, while on the Odoo-built website for the company,
-click the :guilabel:`Events` header option, and select the desired event to view that event's
-website.
+To access an event website, navigate to the specific event form in the eYssen *Events* app, and
+click the :guilabel:`Go to Website` smart button. Or, while on the website of the company, click the
+:guilabel:`Events` header option, and select the desired event to view that event's website.
 
 On the event website, there is an event-specific subheader menu with different options to choose
 from.
 
-With the *Schedule & Tracks* setting enabled in the Odoo *Events* app, the following links are
+With the *Schedule & Tracks* setting enabled in the eYssen *Events* app, the following links are
 automatically added to the subheader menu, located on the event website: :guilabel:`Talks`,
 :guilabel:`Talk Proposals`, and :guilabel:`Agenda`.
 
@@ -57,8 +56,8 @@ options: :guilabel:`Favorites` and :guilabel:`All Talks`.
 Selecting :guilabel:`Favorites` shows *only* the tracks that have been favorited by the attendee.
 
 .. note::
-   If no tracks have been favorited, and the :guilabel:`Favorites` filter is selected, Odoo presents
-   all the event tracks.
+   If no tracks have been favorited, and the :guilabel:`Favorites` filter is selected, eYssen
+   presents all the event tracks.
 
 Selecting :guilabel:`All Talks` shows *all* the tracks, regardless if they have been favorited or
 not.

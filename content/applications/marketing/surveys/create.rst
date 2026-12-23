@@ -2,7 +2,7 @@
 Create surveys
 ==============
 
-To create a survey in the Odoo *Surveys* application, navigate to :menuselection:`Surveys app -->
+To create a survey in the eYssen *Surveys* application, navigate to :menuselection:`Surveys app -->
 New` to reveal a blank survey form.
 
 .. note::
@@ -354,7 +354,7 @@ Those buttons are the following:
   Users can tell if they are in a test version of the survey if there is a blue banner at the top of
   the screen, reading: `This is a Test Survey --> Edit Survey`.
 
-  If the link in the blue banner is clicked, Odoo returns the user to the survey form.
+  If the link in the blue banner is clicked, eYssen returns the user to the survey form.
 - :guilabel:`Print`: clicking this button opens a new tab to a printable version of the survey that
   the user can proceed to print for their records.
 - :guilabel:`Close`: clicking this button closes the survey (i.e. archives it), which is represented

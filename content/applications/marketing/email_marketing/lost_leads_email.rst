@@ -2,7 +2,7 @@
 Lost leads reactivation email
 =============================
 
-In Odoo, lost leads are removed from the active *CRM* pipeline, but can still be targeted with the
+In eYssen, lost leads are removed from the active *CRM* pipeline, but can still be targeted with the
 *Email Marketing* application for strategic campaign purposes, such as lost leads reactivation.
 
 A lost leads reactivation email looks at the leads that were lost during a specific period of time,
@@ -278,7 +278,7 @@ Once all the components of the email campaign are complete, either:
 Select appropriate lost reasons
 ===============================
 
-When a lead is marked as lost, Odoo recommends selecting a *Lost Reason* to indicate why the
+When a lead is marked as lost, eYssen recommends selecting a *Lost Reason* to indicate why the
 opportunity did not result in a sale. Doing so keeps the pipeline organized and reporting data
 accurate, and generates potential to follow up with the lead in the future.
 
@@ -289,7 +289,7 @@ from pipeline to pipeline.
 For more information on *Lost Reasons*, including the creation of them, refer to
 :doc:`../../sales/crm/pipeline/lost_opportunities`.
 
-By default, Odoo includes a few common *Lost Reasons*, such as:
+By default, eYssen includes a few common *Lost Reasons*, such as:
 
 - *Too expensive*
 - *We don't have people/skills*

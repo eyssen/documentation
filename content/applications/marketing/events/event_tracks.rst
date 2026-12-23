@@ -2,11 +2,11 @@
 Event tracks
 ============
 
-Odoo *Events* provides the ability to create, schedule, and manage talks, lectures, demonstrations,
-presentations, etc., which known as *Tracks* in Odoo.
+eYssen *Events* provides the ability to create, schedule, and manage talks, lectures,
+demonstrations, presentations, etc., which known as *Tracks* in eYssen.
 
-The Odoo *Events* application also has an option to allow event attendees to propose talks (tracks)
-for an event, which can then be approved (or disapproved).
+The eYssen *Events* application also has an option to allow event attendees to propose talks
+(tracks) for an event, which can then be approved (or disapproved).
 
 Configuration
 =============
@@ -103,7 +103,7 @@ blank event track form to create an event track.
    :module: website_event_track
    :notes: English UI, light theme, 1440px width.
 
-Start by giving this track a :guilabel:`Title`. This field is **required** by Odoo.
+Start by giving this track a :guilabel:`Title`. This field is **required** by eYssen.
 
 Then, if desired, add an accompanying image to the track via the :icon:`fa-pencil`
 :guilabel:`(pencil)` icon that appears when the cursor hovers over the :icon:`fa-camera`
@@ -223,8 +223,8 @@ The :guilabel:`Interactivity` tab on an event track form features a single optio
    :module: website_event_track
    :notes: English UI, light theme, 1440px width.
 
-When the checkbox beside :guilabel:`Magic Button` is ticked, Odoo displays a *call to action* button
-to attendees on the track sidebar, while the track is taking place.
+When the checkbox beside :guilabel:`Magic Button` is ticked, eYssen displays a *call to action*
+button to attendees on the track sidebar, while the track is taking place.
 
 With that checkbox ticked, three more options appear, all of which are related to the
 :guilabel:`Magic Button`:
@@ -244,7 +244,7 @@ Add Quiz button
 ~~~~~~~~~~~~~~~
 
 The :guilabel:`Add Quiz` button **only** appears on event track forms if the *Event Gamification*
-setting is enabled in the Odoo *Events* settings.
+setting is enabled in the eYssen *Events* settings.
 
 To add a quiz to the event track, click the :guilabel:`Add Quiz` button. Doing so reveals a separate
 page where an event track quiz can be created and configured.
@@ -319,7 +319,7 @@ should be in from the status bar in the upper-right corner (e.g. :guilabel:`Conf
    desired track card can be dragged-and-dropped into the appropriate Kanban stage.
 
 If an event track has *not* been published yet, and it is moved to the :guilabel:`Published` stage,
-Odoo automatically publishes the track on the event website.
+eYssen automatically publishes the track on the event website.
 
 An event track can *also* be published by opening the desired event track form, and clicking the
 :guilabel:`Go to Website` smart button. Then, in order for the track page to be viewable (and

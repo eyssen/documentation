@@ -2,7 +2,7 @@
 Live Session surveys
 ====================
 
-With the Odoo *Surveys* application, users can enhance in-person demonstrations and presentations
+With the eYssen *Surveys* application, users can enhance in-person demonstrations and presentations
 with the *Live Session* feature.
 
 *Live Session* surveys function the same way as a normal survey, but with a host or moderator, who
@@ -34,7 +34,7 @@ Any of the survey type options (:guilabel:`Survey`, :guilabel:`Live Session`,
 can be used to create a *Live Session*.
 
 However, selecting the :guilabel:`Live Session` survey type radio button streamlines the process
-because Odoo auto-selects the optimal settings and options for a *Live Session* survey when that
+because eYssen auto-selects the optimal settings and options for a *Live Session* survey when that
 option is selected.
 
 .. important::

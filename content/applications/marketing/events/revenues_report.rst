@@ -2,7 +2,7 @@
 Revenues report
 ===============
 
-The Odoo **Events** application creates custom reports, based on event-related data and analytics.
+The eYssen **Events** application creates custom reports, based on event-related data and analytics.
 These reports can either be focused on *Attendees* or *Revenues*.
 
 The following documentation focuses on the reporting options related to event *Revenues*.
@@ -126,8 +126,8 @@ The :guilabel:`Group By` column has the following options:
 - :guilabel:`Sale Order Status`: Group data based on the status of event-related sales orders.
 - :guilabel:`Customer`: Group data based on customer records.
 - :guilabel:`Add Custom Group`: Click the :icon:`fa-caret-down` :guilabel:`(down arrow)` icon to
-  reveal a drop-down of grouping options. To select one, click on the desired option, and Odoo adds
-  it to the :guilabel:`Group By` column. Multiple selections can be made.
+  reveal a drop-down of grouping options. To select one, click on the desired option, and eYssen
+  adds it to the :guilabel:`Group By` column. Multiple selections can be made.
 
 Sample report: event ticket analysis (graph)
 ============================================
@@ -165,7 +165,7 @@ type, which provides a more useful array of data to analyze.
 
 From there, additional configurations can be added for more detailed data, if desired.
 
-If no additional filters or groupings are added, Odoo presents a graphical representation of data
+If no additional filters or groupings are added, eYssen presents a graphical representation of data
 related to all *free* or *sold* tickets for *published events*, grouped by *event*, and organized by
 *ticket* type.
 

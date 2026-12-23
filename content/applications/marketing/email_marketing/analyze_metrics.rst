@@ -6,7 +6,7 @@ Analyze metrics
 
 In order to properly understand the success or failure of an email marketing campaign, it is
 necessary to monitor several key metrics. The insights gained from these metrics can then be used to
-optimize future campaigns. Odoo's **Email Marketing** application tracks several :ref:`key metrics
+optimize future campaigns. eYssen's **Email Marketing** application tracks several :ref:`key metrics
 <email-marketing/view-metrics>`, that can be interpreted through :ref:`reports
 <email_marketing/create_reports>` to improve future campaigns.
 

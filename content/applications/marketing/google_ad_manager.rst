@@ -5,9 +5,9 @@ Google Ad Manager
 =================
 
 The *Google Ad Manager* module (`google_ad_manager`) brings the ad trafficking objects of a Google
-Ad Manager network into Odoo and keeps them in sync in both directions. Sales orders, line items,
+Ad Manager network into eYssen and keeps them in sync in both directions. Sales orders, line items,
 creatives and the ad inventory can be reviewed — and, where Google allows it, maintained — from
-Odoo, next to the advertisers that are already contacts in the database.
+eYssen, next to the advertisers that are already contacts in the database.
 
 Configuration
 =============
@@ -18,7 +18,7 @@ Connection
 Go to :menuselection:`Ad Manager --> Configuration --> Connections` and create a connection:
 
 - :guilabel:`Name`: a name for this connection.
-- :guilabel:`Company`: the Odoo company the connection belongs to.
+- :guilabel:`Company`: the eYssen company the connection belongs to.
 - :guilabel:`Network Code`: the code of the Google Ad Manager network.
 - the **service account key** of the Google service account authorized on that network.
 - :guilabel:`Application Name`: the name reported to Google, `eYssen Odoo` by default.
@@ -26,7 +26,7 @@ Go to :menuselection:`Ad Manager --> Configuration --> Connections` and create a
   synchronization runs for this connection, and how often.
 
 :guilabel:`Test Connection` verifies the credentials and fills in the network's display name,
-currency, time zone and root ad unit, which are read from Google and cannot be edited in Odoo.
+currency, time zone and root ad unit, which are read from Google and cannot be edited in eYssen.
 :guilabel:`Sync Now` starts a synchronization immediately.
 
 .. screenshot:: marketing-google-ad-manager-connection
@@ -47,7 +47,7 @@ Synchronization
 Each synchronization is recorded under :menuselection:`Ad Manager --> Reporting --> Sync Runs`, with
 its start and end time, its status, the number of records pulled from Google, pushed to Google,
 skipped, and in error, and the full log. This is the place to look when a record does not appear, or
-when a change made in Odoo did not reach Google.
+when a change made in eYssen did not reach Google.
 
 .. screenshot:: marketing-google-ad-manager-sync-runs
    :menu: Ad Manager ‣ Reporting ‣ Sync Runs
@@ -59,8 +59,8 @@ when a change made in Odoo did not reach Google.
 
 Every synchronized record carries its own state, shown on the record itself:
 
-- :guilabel:`New local`: created in Odoo, not sent to Google yet;
-- :guilabel:`Dirty local`: changed in Odoo since the last synchronization;
+- :guilabel:`New local`: created in eYssen, not sent to Google yet;
+- :guilabel:`Dirty local`: changed in eYssen since the last synchronization;
 - :guilabel:`Synced`: identical on both sides;
 - :guilabel:`Error`: the last synchronization of this record failed; the reason is shown on the
   record;
@@ -73,8 +73,8 @@ Advertisers and agencies
 ========================
 
 :menuselection:`Ad Manager --> Companies` lists the advertisers and agencies of the network, with
-their :guilabel:`Type` and contact email. Each of them can be linked to an Odoo :guilabel:`Contact`,
-so that the ad orders of a customer can be related to the rest of their file.
+their :guilabel:`Type` and contact email. Each of them can be linked to an eYssen
+:guilabel:`Contact`, so that the ad orders of a customer can be related to the rest of their file.
 
 Orders and line items
 =====================

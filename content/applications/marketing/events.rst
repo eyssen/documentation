@@ -4,16 +4,16 @@
 Events
 ======
 
-Explore the various aspects of the Odoo **Events** detailed dashboard, and useful settings, that can
-be utilized to generate and gather valuable data about events (and their attendees), which can then
-be used to improve decision-making and event-planning.
+Explore the various aspects of the eYssen **Events** detailed dashboard, and useful settings, that
+can be utilized to generate and gather valuable data about events (and their attendees), which can
+then be used to improve decision-making and event-planning.
 
 .. cards::
 
    .. card:: Create events
       :target: events/create_events
 
-      Discover how to create events with Odoo.
+      Discover how to create events with eYssen.
 
    .. card:: Sell event tickets
       :target: events/sell_tickets
@@ -23,7 +23,7 @@ be used to improve decision-making and event-planning.
    .. card:: Track and manage talks
       :target: events/track_manage_talks
 
-      See how to create, track, and manage event tracks with Odoo.
+      See how to create, track, and manage event tracks with eYssen.
 
    .. card:: Event templates
       :target: events/event_templates
@@ -33,7 +33,7 @@ be used to improve decision-making and event-planning.
    .. card:: Event tracks
       :target: events/event_tracks
 
-      Learn how to create, track, and manage event tracks with Odoo.
+      Learn how to create, track, and manage event tracks with eYssen.
 
    .. card:: Event booths
       :target: events/event_booths
@@ -43,19 +43,20 @@ be used to improve decision-making and event-planning.
    .. card:: Registration Desk
       :target: events/registration_desk
 
-      Instantly grant access to event attendees with Odoo's Registration Desk feature.
+      Instantly grant access to event attendees with eYssen's Registration Desk feature.
 
    .. card:: Revenues report
       :target: events/revenues_report
 
-      Analyze the financial success of events with Odoo.
+      Analyze the financial success of events with eYssen.
 
 Events dashboard
 ================
 
-When the **Events** application is opened, Odoo reveals the main :guilabel:`Events` dashboard, which
-can be viewed in a number of different ways. Those different view options are accessible from the
-:guilabel:`Events` dashboard in the upper-right corner, via a series of view-related icon buttons.
+When the **Events** application is opened, eYssen reveals the main :guilabel:`Events` dashboard,
+which can be viewed in a number of different ways. Those different view options are accessible from
+the :guilabel:`Events` dashboard in the upper-right corner, via a series of view-related icon
+buttons.
 
 By default, the :guilabel:`Events` dashboard is displayed in the :icon:`oi-view-kanban`
 :guilabel:`Kanban` view, which is populated with a variety of pipeline stages.
@@ -102,7 +103,7 @@ organizational access.
 Settings
 ========
 
-To access the event settings and feature options in Odoo **Events**, navigate to
+To access the event settings and feature options in eYssen **Events**, navigate to
 :menuselection:`Events app --> Configuration --> Settings`. From here, tick the checkboxes beside
 the desired settings and/or features, and click :guilabel:`Save` to activate them.
 
@@ -110,7 +111,8 @@ Events section
 --------------
 
 In the :guilabel:`Events` section of the :guilabel:`Settings` page, there are selectable features
-that can be enabled to add various elements to events created with the Odoo **Events** application.
+that can be enabled to add various elements to events created with the eYssen **Events**
+application.
 
 .. screenshot:: events-events-settings-events-section
    :menu: Events ‣ Configuration ‣ Settings
@@ -139,7 +141,7 @@ and exhibitors on event pages, which can serve as a valuable incentive to encour
 businesses to participate in the event.
 
 The :guilabel:`Jitsi Server Domain` field represents an external conferencing service that is
-integrated with Odoo. It is what is used to create and host virtual conferences, community rooms,
+integrated with eYssen. It is what is used to create and host virtual conferences, community rooms,
 and other similar elements for events.
 
 The :guilabel:`Community Chat Rooms` feature allows users to create virtual conference rooms for
@@ -185,7 +187,7 @@ setting that is directly related to how attendees can attend/enter the event.
    :notes: English UI, light theme, 1440px width.
 
 The :guilabel:`Use Event Barcode` setting, when activated, enables barcode (and QR code) scanning
-for attendees to enter the event. This provides attendees with quick access, and helps Odoo users
+for attendees to enter the event. This provides attendees with quick access, and helps eYssen users
 easily track, manage, and analyze all event attendees.
 
 The :guilabel:`Barcode Nomenclature` field, beneath the :guilabel:`Use Event Barcode` setting, is
@@ -243,7 +245,7 @@ the events by it.
 Create events
 =============
 
-With Odoo **Events**, events can be manually created from scratch or built off of pre-made
+With eYssen **Events**, events can be manually created from scratch or built off of pre-made
 templates.
 
 Once launched, the **Events** application then integrates with the **Website** app for the front-end
@@ -259,7 +261,7 @@ Sell event tickets
 Create custom ticket tiers (with various price points) for potential event attendees to choose from,
 directly on the event template form, under the *Tickets* tab.
 
-Odoo simplifies the ticket-purchasing process by providing plenty of payment method options, as
+eYssen simplifies the ticket-purchasing process by providing plenty of payment method options, as
 well.
 
 .. seealso::
@@ -286,7 +288,7 @@ event-creation process.
 Event booths
 ============
 
-Explore the various ways to create, manage, and sell event booths with the Odoo **Events**
+Explore the various ways to create, manage, and sell event booths with the eYssen **Events**
 application.
 
 .. seealso::
@@ -296,7 +298,7 @@ Event tracks
 ============
 
 Find out how to create, manage, and schedule different experiences (aka *Tracks*) for events with
-Odoo.
+eYssen.
 
 .. seealso::
    :doc:`events/event_tracks`
@@ -304,7 +306,7 @@ Odoo.
 Registration desk
 =================
 
-Grant access to event attendees quickly and easily with the Odoo **Events** *Registration Desk*
+Grant access to event attendees quickly and easily with the eYssen **Events** *Registration Desk*
 feature.
 
 .. seealso::

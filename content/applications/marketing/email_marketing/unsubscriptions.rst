@@ -12,7 +12,7 @@ Unsubscribe and blacklist
 
 In addition to having the option to unsubscribe from specific mailing lists, the recipient can also
 *blacklist* themselves during the unsubscription process, meaning they will not receive *any* more
-marketing emails from the Odoo database.
+marketing emails from the eYssen database.
 
 In order to provide recipients with the ability to blacklist themselves, a specific feature **must**
 be enabled in the *Email Marketing* application.
@@ -39,9 +39,9 @@ By default, an *Unsubscribe* link appears at the bottom of all mailing templates
    `/unsubscribe_from_list` in the body of the email, or use a block from the *Footers* section of
    the email builder, which includes the unsubscribe link.
 
-If a recipient clicks the *Unsubscribe* link in a mailing, Odoo instantly unsubscribes them from the
-mailing list, presents them with a :guilabel:`Mailing Subscriptions` page where they can directly
-manage their subscriptions, and informs them that they've been :guilabel:`Successfully
+If a recipient clicks the *Unsubscribe* link in a mailing, eYssen instantly unsubscribes them from
+the mailing list, presents them with a :guilabel:`Mailing Subscriptions` page where they can
+directly manage their subscriptions, and informs them that they've been :guilabel:`Successfully
 Unsubscribed`.
 
 .. screenshot:: email-marketing-unsubscriptions-mailing-subscriptions-page
@@ -52,16 +52,16 @@ Unsubscribed`.
    :module: mass_mailing
    :notes: English UI, light theme, 1440px width.
 
-Beneath that, Odoo asks the former subscriber to :guilabel:`Please let us know why you updated your
-subscription`, and the user can proceed to choose the appropriate opt-out reason from a series of
-options presented to them.
+Beneath that, eYssen asks the former subscriber to :guilabel:`Please let us know why you updated
+your subscription`, and the user can proceed to choose the appropriate opt-out reason from a series
+of options presented to them.
 
 .. note::
    The opt-out answer options can be created and modified by navigating to :menuselection:`Email
    Marketing app --> Configuration --> Optout Reasons`.
 
 Once they've chosen the appropriate opt-out reason from the options presented to them, they can
-click the :guilabel:`Send` button. Odoo then logs their reasoning for unsubscribing in the *Email
+click the :guilabel:`Send` button. eYssen then logs their reasoning for unsubscribing in the *Email
 Marketing* app for future analysis.
 
 Blacklist
@@ -71,7 +71,7 @@ For a recipient to remove (i.e. blacklist) themselves from **all** marketing ema
 unsubscription process, on the :guilabel:`Mailing Subscriptions` page, they must click
 :guilabel:`Exclude Me`.
 
-Upon clicking :guilabel:`Exclude Me`, Odoo informs the recipient they have been successfully
+Upon clicking :guilabel:`Exclude Me`, eYssen informs the recipient they have been successfully
 blacklisted, with a message reading: :guilabel:`✔️ Email added to our blocklist`.
 
 .. screenshot:: email-marketing-unsubscriptions-mailing-subscriptions-blocklist-question
@@ -81,12 +81,12 @@ blacklisted, with a message reading: :guilabel:`✔️ Email added to our blockl
    :module: mass_mailing
    :notes: English UI, light theme, 1440px width.
 
-Beneath that, Odoo asks the former subscriber to :guilabel:`Please let us know why you want to be
+Beneath that, eYssen asks the former subscriber to :guilabel:`Please let us know why you want to be
 added to our blocklist`, and the user can proceed to choose the appropriate reason from a series of
 options presented to them.
 
 Once they've chosen the appropriate reason from the options presented to them, they can click the
-:guilabel:`Send` button. Odoo then logs their reasoning for blacklisting themselves in the *Email
+:guilabel:`Send` button. eYssen then logs their reasoning for blacklisting themselves in the *Email
 Marketing* app for future analysis.
 
 Blacklisted email addresses
@@ -102,7 +102,7 @@ Marketing app --> Configuration --> Blacklisted Email Addresses`.
    :module: mass_mailing
    :notes: English UI, light theme, 1440px width.
 
-When a blacklisted record is selected from this list, Odoo reveals a separate page with the
+When a blacklisted record is selected from this list, eYssen reveals a separate page with the
 recipient's contact information, along with the provided :guilabel:`Reason` why they chose to
 blacklist themselves.
 

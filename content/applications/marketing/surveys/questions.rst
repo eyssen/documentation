@@ -2,16 +2,16 @@
 Create questions
 ================
 
-In Odoo *Surveys*, crafting and tailoring survey questions is crucial for :doc:`creating and
+In eYssen *Surveys*, crafting and tailoring survey questions is crucial for :doc:`creating and
 customizing surveys <../surveys/create>`.
 
-Fortunately, Odoo provides numerous ways to configure tailored questions for any kind of survey.
+Fortunately, eYssen provides numerous ways to configure tailored questions for any kind of survey.
 
 To access a list of *all* the questions that have been created in the database, navigate to
 :menuselection:`Surveys app --> Questions & Answers --> Questions`. There, users can view and modify
 any question from any survey.
 
-However, there is only one place in the Odoo *Surveys* application where survey questions can be
+However, there is only one place in the eYssen *Surveys* application where survey questions can be
 created. To do that, navigate to a survey form, by going to :menuselection:`Surveys app --> New`, or
 by selecting any pre-existing survey from the :guilabel:`Surveys` page (:menuselection:`Surveys app
 --> Surveys`).
@@ -158,10 +158,10 @@ must be an email` and :guilabel:`Save as user nickname`.
    :notes: English UI, light theme, 1440px width.
 
 If the :guilabel:`Input must be an email` option is enabled, a new field, :guilabel:`Save as user
-email` appears. If that box is ticked, Odoo saves the participant's answer to that specific question
-as their email address.
+email` appears. If that box is ticked, eYssen saves the participant's answer to that specific
+question as their email address.
 
-If the :guilabel:`Save as user nickname` option is enabled, Odoo saves the participant's answer as
+If the :guilabel:`Save as user nickname` option is enabled, eYssen saves the participant's answer as
 its nickname.
 
 For all other applicable :guilabel:`Question Type` options that provide answer options to the
@@ -259,7 +259,7 @@ answer`.
 In the :guilabel:`Comment Message` field, type in a guiding message to help participants know what
 is expected of them (e.g. `If other, please specify`).
 
-If the :guilabel:`Comment is an answer` option is enabled, Odoo takes the participant's commented
+If the :guilabel:`Comment is an answer` option is enabled, eYssen takes the participant's commented
 response as an answer, and not just commentary on the question. This is best utilized in surveys
 where there is no scoring option enabled.
 
@@ -302,8 +302,8 @@ If the :guilabel:`Validate Entry` option is enabled, two additional fields appea
 In the :guilabel:`Min/Max Limits` field, designate the minimum and maximum allowed quantities for
 that specific question.
 
-In the :guilabel:`Validation Error` field, enter a custom message that Odoo displays when an answer
-is not valid.
+In the :guilabel:`Validation Error` field, enter a custom message that eYssen displays when an
+answer is not valid.
 
 In the :guilabel:`Placeholder` field, enter a guiding direction to help participants know what they
 should write in the :guilabel:`Multiple Lines Text Box` presented to them.

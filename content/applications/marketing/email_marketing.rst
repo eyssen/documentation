@@ -4,7 +4,7 @@
 Email Marketing
 ===============
 
-The Odoo *Email Marketing* app provides drag-and-drop design tools, pre-built templates, and other
+The eYssen *Email Marketing* app provides drag-and-drop design tools, pre-built templates, and other
 interactive features to create engaging email campaigns. The *Email Marketing* app also provides
 detailed reporting metrics to track the campaigns' overall effectiveness.
 
@@ -40,7 +40,7 @@ Email marketing dashboard
 =========================
 
 After installing the application, click the :menuselection:`Email Marketing` app icon from the main
-Odoo dashboard. Doing so reveals the main :guilabel:`Mailings` dashboard in the default list view.
+eYssen dashboard. Doing so reveals the main :guilabel:`Mailings` dashboard in the default list view.
 
 .. screenshot:: email-marketing-email-marketing-mailings-dashboard
    :menu: Email Marketing ‣ Mailings
@@ -244,8 +244,8 @@ These options provide various ways to specify and organize the information seen 
       The options are: :guilabel:`My Mailings`, :guilabel:`Sent Date`, :guilabel:`A/B Tests`,
       :guilabel:`A/B Tests to review`, :guilabel:`Archived`, and :guilabel:`Add Custom Filter`.
 
-      If :guilabel:`Add Custom Filter` is selected, Odoo reveals a pop-up window, with three
-      customizable fields to fill in, in order to create custom filter rules for Odoo to use to
+      If :guilabel:`Add Custom Filter` is selected, eYssen reveals a pop-up window, with three
+      customizable fields to fill in, in order to create custom filter rules for eYssen to use to
       retrieve results that fit more specific criteria.
 
       .. screenshot:: email-marketing-email-marketing-add-custom-filter-popup
@@ -335,8 +335,8 @@ The features are:
 - :guilabel:`Blacklist Option when Unsubscribing`: allows recipients to blacklist themselves from
   future mailings during the unsubscribing process.
 - :guilabel:`Dedicated Server`: provides the option to utilize a separate, dedicated server for
-  mailings. When enabled, Odoo reveals a new field (and link), in which the specific server
-  configurations must be entered, in order for it to connect properly to Odoo.
+  mailings. When enabled, eYssen reveals a new field (and link), in which the specific server
+  configurations must be entered, in order for it to connect properly to eYssen.
 - :guilabel:`24H Stat Mailing Reports`: allows users to check how well mailings have performed a day
   after it has been sent.
 
@@ -400,13 +400,13 @@ chosen from the adjacent :guilabel:`Select mailing lists` field drop-down menu.
 .. tip::
    More than one mailing list can be chosen from the :guilabel:`Select mailing lists` field.
 
-Odoo then sends the email to contacts on that specific mailing list(s).
+eYssen then sends the email to contacts on that specific mailing list(s).
 
 .. seealso::
    :doc:`email_marketing/mailing_lists`
 
 When the :guilabel:`Recipients` field is clicked, a drop-down menu of other options is revealed.
-Each option provides different ways Odoo can create a target audience for the email.
+Each option provides different ways eYssen can create a target audience for the email.
 
 .. screenshot:: email-marketing-email-marketing-recipients-dropdown
    :menu: Email Marketing ‣ Mailings ‣ New
@@ -511,7 +511,7 @@ from.
    :module: mass_mailing
    :notes: English UI, light theme, 1440px width.
 
-Select the desired template, and proceed to modify every element of its design details with Odoo's
+Select the desired template, and proceed to modify every element of its design details with eYssen's
 drag-and-drop building blocks, which appear on the right sidebar when a template is chosen.
 
 .. screenshot:: email-marketing-email-marketing-template-building-blocks
@@ -531,7 +531,7 @@ various aspects of the building block can be customized.
 
 .. tip::
    To build an email from the ground up, without any building block elements, select the
-   :guilabel:`Plain Text` template. When selected, Odoo provides a completely blank email canvas,
+   :guilabel:`Plain Text` template. When selected, eYssen provides a completely blank email canvas,
    which can be customized in a number of way using the front-end rich text editor that accepts
    forward slash `/` commands.
 
@@ -592,7 +592,7 @@ The options in the :guilabel:`Winner Selection` field are as follows:
 - :guilabel:`Revenues`: the mailing with the most revenue generated is determined to be the
   "winning" version.
 
-The :guilabel:`Send Final On` field allows users to choose a date that is used to know *when* Odoo
+The :guilabel:`Send Final On` field allows users to choose a date that is used to know *when* eYssen
 should determine the "winning" email, and subsequently, send that version of the email to the
 remaining recipients.
 
@@ -605,7 +605,7 @@ remaining recipients.
    :notes: English UI, light theme, 1440px width.
 
 To the right of those fields is a :guilabel:`Create an Alternative Version` button. When clicked,
-Odoo presents a new :guilabel:`Mail Body` tab for the user to create an alternate version of the
+eYssen presents a new :guilabel:`Mail Body` tab for the user to create an alternate version of the
 email to test.
 
 .. _email_marketing/settings_tab:
@@ -671,7 +671,7 @@ Tracking
    If the desired campaign is not available in the initial drop-down menu, select :guilabel:`Search
    More` to reveal a complete list of all mailing campaigns in the database.
 
-   Or, type the name of the desired mailing campaign in the :guilabel:`Campaign` field, until Odoo
+   Or, type the name of the desired mailing campaign in the :guilabel:`Campaign` field, until eYssen
    reveals the desired campaign in the drop-down menu. Then, select the desired campaign.
 
 Send, schedule, test
@@ -696,8 +696,8 @@ The :guilabel:`Send` button reveals a :guilabel:`Ready to unleash emails?` pop-u
    :module: mass_mailing
    :notes: English UI, light theme, 1440px width.
 
-When the :guilabel:`Send to all` button is clicked, Odoo sends the email to the desired recipients.
-Once Odoo has sent the mailing, the status changes to :guilabel:`Sent`.
+When the :guilabel:`Send to all` button is clicked, eYssen sends the email to the desired
+recipients. Once eYssen has sent the mailing, the status changes to :guilabel:`Sent`.
 
 .. _email_marketing/schedule:
 
@@ -725,9 +725,9 @@ In this pop-up window, click the :guilabel:`Send on` field to reveal a calendar 
    :module: mass_mailing
    :notes: English UI, light theme, 1440px width.
 
-From the calendar pop-up window, select the future date and time for Odoo to send this email. Then,
-click :guilabel:`✔️ Apply`. When a date and time are chosen, click the :guilabel:`Schedule` button,
-and the status of the mailing changes to :guilabel:`In Queue`.
+From the calendar pop-up window, select the future date and time for eYssen to send this email.
+Then, click :guilabel:`✔️ Apply`. When a date and time are chosen, click the :guilabel:`Schedule`
+button, and the status of the mailing changes to :guilabel:`In Queue`.
 
 .. tip::
    To send a newsletter every week with current content, such as upcoming events or new blog posts,
@@ -748,7 +748,7 @@ The :guilabel:`Test` button reveals a :guilabel:`Test Mailing` pop-up window.
    :module: mass_mailing
    :notes: English UI, light theme, 1440px width.
 
-From this pop-up window, enter the email addresses of the contacts to whom Odoo should send this
+From this pop-up window, enter the email addresses of the contacts to whom eYssen should send this
 test email in the :guilabel:`Recipients` field. Multiple contacts can be added in this field, if
 desired.
 
@@ -784,8 +784,9 @@ activated in the *Settings* page of the *Email Marketing* application. To do tha
 Once the :guilabel:`Mailing Campaigns` feature is activated, a new :guilabel:`Campaigns` menu option
 appears in the header.
 
-When that is clicked, Odoo reveals a separate :guilabel:`Campaigns` page, displaying all the mailing
-campaigns in the database, and the current stage they are in, showcased in a default Kanban view.
+When that is clicked, eYssen reveals a separate :guilabel:`Campaigns` page, displaying all the
+mailing campaigns in the database, and the current stage they are in, showcased in a default Kanban
+view.
 
 .. screenshot:: email-marketing-email-marketing-campaigns-page
    :menu: Email Marketing ‣ Campaigns

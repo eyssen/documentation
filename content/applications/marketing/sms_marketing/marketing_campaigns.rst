@@ -2,7 +2,7 @@
 SMS campaign settings
 =====================
 
-Utilizing :abbr:`SMS (Short Message Service)` campaigns with Odoo *SMS Marketing* isn't just an
+Utilizing :abbr:`SMS (Short Message Service)` campaigns with eYssen *SMS Marketing* isn't just an
 effective advertisement strategy, it's also a great way to remind people about upcoming events,
 issued invoices, and so much more.
 
@@ -12,7 +12,7 @@ settings and features must be enabled first.
 SMS campaign setting
 ====================
 
-To enable :abbr:`SMS (Short Message Service)` campaigns in Odoo, make sure the *Mailing Campaigns*
+To enable :abbr:`SMS (Short Message Service)` campaigns in eYssen, make sure the *Mailing Campaigns*
 feature is activated by going to :menuselection:`Email Marketing --> Configuration --> Settings`,
 and then enable :guilabel:`Mailing Campaigns` and :guilabel:`Save` the changes.
 
@@ -53,17 +53,17 @@ When clicked, a series of other options appear.
 
 In the first field, enter a desired percentage of recipients to conduct the A/B Test on.
 
-Beneath the percentage field is the :guilabel:`Winner Selection` field. This is what Odoo will use
-to determine the successful result of an A/B Test. In other words, this tells Odoo how to pick a
+Beneath the percentage field is the :guilabel:`Winner Selection` field. This is what eYssen will use
+to determine the successful result of an A/B Test. In other words, this tells eYssen how to pick a
 winning A/B test.
 
 The following sections are available: :guilabel:`Manual`, :guilabel:`Highest Click Rate`,
 :guilabel:`Leads`, :guilabel:`Quotations`, or :guilabel:`Revenues`.
 
-Finally, the :guilabel:`Send Final On` field is listed. This represents the date-time that Odoo uses
-as a deadline to determine the winning mailing variation. Then, Odoo sends that winning mailing
-variation to the remaining recipients, who weren't involved in the test, at that prior date and
-time.
+Finally, the :guilabel:`Send Final On` field is listed. This represents the date-time that eYssen
+uses as a deadline to determine the winning mailing variation. Then, eYssen sends that winning
+mailing variation to the remaining recipients, who weren't involved in the test, at that prior date
+and time.
 
 .. tip::
    Quickly create different versions of the mailing to add to the A/B Test by clicking the
@@ -91,7 +91,7 @@ posts, SMSs, and push notifications).
 Campaign templates
 ==================
 
-Click :guilabel:`Create` to create a new campaign, and Odoo reveals a blank campaign template form
+Click :guilabel:`Create` to create a new campaign, and eYssen reveals a blank campaign template form
 to fill out. Alternatively, select any previously-made campaign in order to duplicate, review, or
 edit its campaign template form.
 
@@ -106,17 +106,17 @@ edit its campaign template form.
 With each campaign, the options to :guilabel:`Send Mailing` and :guilabel:`Send SMS` are available
 above the template form.
 
-Whenever one of those communication options is added to the campaign, Odoo will create a new
+Whenever one of those communication options is added to the campaign, eYssen will create a new
 corresponding tab on the template form, where those types of messages can be reviewed or edited,
 along with various data sets related to each specific mailing.
 
-At the top of the template, there are various analytical smart buttons. When clicked, Odoo reveals
+At the top of the template, there are various analytical smart buttons. When clicked, eYssen reveals
 in-depth metrics related to that specific topic (e.g. :guilabel:`Mailings`, :guilabel:`SMS`,
 :guilabel:`Clicks`, :guilabel:`Opportunities`, :guilabel:`Quotations`, or :guilabel:`Revenues`) on a
 separate page.
 
 Beneath the smart buttons, are fields for :guilabel:`Campaign Name` and :guilabel:`Responsible`.
-Odoo also allows for various :guilabel:`Tags` to be added, as well (if necessary).
+eYssen also allows for various :guilabel:`Tags` to be added, as well (if necessary).
 
 Sending SMSs through the Contacts app
 =====================================
@@ -152,11 +152,11 @@ Set up SMS templates for future use
 ===================================
 
 In order to set up :guilabel:`SMS Templates` for future use, activate :ref:`developer mode
-<developer-mode>`, by navigating to the main Odoo dashboard that is full of apps, and select the
+<developer-mode>`, by navigating to the main eYssen dashboard that is full of apps, and select the
 :menuselection:`Settings app`. Then, scroll down to the :guilabel:`Developer Tools` section, and
 click :guilabel:`Activate the Developer Mode`.
 
-Once *developer mode* is activated, the main Odoo dashboard appears once more, with a now-visible
+Once *developer mode* is activated, the main eYssen dashboard appears once more, with a now-visible
 bug icon, which is located at the top-right corner of the dashboard; this bug icon indicates that
 developer mode is currently active.
 
@@ -172,9 +172,9 @@ Service)` templates for future marketing campaigns.
    :module: mass_mailing_sms
    :notes: English UI, light theme, 1440px width.
 
-Inside of the :guilabel:`SMS Templates` dashboard, Odoo reveals an entire page of :abbr:`SMS (Short
-Message Service)` templates. The default :guilabel:`List` view showcases each template's name, and
-to which recipients it applies.
+Inside of the :guilabel:`SMS Templates` dashboard, eYssen reveals an entire page of :abbr:`SMS
+(Short Message Service)` templates. The default :guilabel:`List` view showcases each template's
+name, and to which recipients it applies.
 
 On this page, :abbr:`SMS (Short Message Service)` templates can be edited or created from scratch.
 

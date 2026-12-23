@@ -2,13 +2,13 @@
 Registration Desk
 =================
 
-Use the *Registration Desk* feature in Odoo **Events** to grant access to registered event attendees
-as they arrive, and store attendee-related data in the reporting metrics.
+Use the *Registration Desk* feature in eYssen **Events** to grant access to registered event
+attendees as they arrive, and store attendee-related data in the reporting metrics.
 
 Registration Desk page
 ======================
 
-On a mobile device (on the Odoo app or in a browser), open the :menuselection:`Events app`, and
+On a mobile device (on the eYssen app or in a browser), open the :menuselection:`Events app`, and
 click the :guilabel:`Registration Desk` to view the :guilabel:`Registration Desk` page.
 
 .. screenshot:: events-registration-desk-registration-desk-page
@@ -28,11 +28,11 @@ Scan the codes present on event attendee badges, by navigating to :menuselection
 Registration Desk`, and selecting the :guilabel:`Scan a badge` option.
 
 .. important::
-   Odoo **must** be granted access to the camera being used for the :guilabel:`Scan a badge` option
-   to work.
+   eYssen **must** be granted access to the camera being used for the :guilabel:`Scan a badge`
+   option to work.
 
-Once Odoo has access to the camera, a :guilabel:`Barcode Scanner` pop-up window appears, showing the
-camera's point-of-view. There is also a specified view finder box present, whose size can be
+Once eYssen has access to the camera, a :guilabel:`Barcode Scanner` pop-up window appears, showing
+the camera's point-of-view. There is also a specified view finder box present, whose size can be
 manually modified, accordingly, using the :icon:`fa-crop` :guilabel:`(crop)` icon.
 
 .. screenshot:: events-registration-desk-barcode-scanner-window
@@ -45,7 +45,7 @@ manually modified, accordingly, using the :icon:`fa-crop` :guilabel:`(crop)` ico
 
 When the badge code is in the middle of the view finder box, the code is scanned, the
 :guilabel:`Barcode Scanner` pop-up window disappears, and the attendee is granted access to the
-event. Once the code is scanned, their attendance is logged in the Odoo **Events** app.
+event. Once the code is scanned, their attendance is logged in the eYssen **Events** app.
 
 If the barcode being scanned is invalid, an error pop-up message appears in the upper-right corner.
 
@@ -55,8 +55,8 @@ Select attendee
 Manually grant access to event attendees, by navigating to :menuselection:`Events app -->
 Registration Desk`, and selecting the :guilabel:`Select Attendee` option.
 
-Odoo reveals an :guilabel:`Attendees` page, with all the attendees for every event in the database,
-in a default :icon:`oi-view-kanban` :guilabel:`Kanban` view.
+eYssen reveals an :guilabel:`Attendees` page, with all the attendees for every event in the
+database, in a default :icon:`oi-view-kanban` :guilabel:`Kanban` view.
 
 .. screenshot:: events-registration-desk-attendees-page
    :menu: Events ‣ Registration Desk ‣ Select Attendee
@@ -86,7 +86,7 @@ the previous action.
    options.
 
    For example, click the :guilabel:`Event` option, in the :guilabel:`Group By` column. Then, click
-   away to remove the drop-down menu. Odoo reveals the :guilabel:`Attendees` page with
+   away to remove the drop-down menu. eYssen reveals the :guilabel:`Attendees` page with
    event-specific columns, allowing users to locate specific event attendees.
 
 .. seealso::

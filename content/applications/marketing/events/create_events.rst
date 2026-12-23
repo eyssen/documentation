@@ -3,7 +3,7 @@ Create events
 =============
 
 With the *Events* application, event organizers can create and configure in-person or online-only
-events in Odoo. Each new event contains a number of customizable options that are geared around
+events in eYssen. Each new event contains a number of customizable options that are geared around
 specific event logistics, as needed per event, such as ticket sales and registration desk, booths,
 tracks, sponsors, rooms, and more.
 
@@ -39,7 +39,7 @@ event form.
    multi-company environment.
 
    These are just *additional* elements that can be used for an event. They are **not** required to
-   create, host, and manage an event with Odoo *Events*.
+   create, host, and manage an event with eYssen *Events*.
 
 Event form
 ==========
@@ -97,7 +97,7 @@ The following are fields found on an event form:
   field **only** appears if working in a multi-company environment. This field is auto-populated,
   but modifiable, and is **required**.
 - :guilabel:`Website`: choose to restrict the publishing of this event to a specific website created
-  in Odoo. If this field is left blank, the event can be published on *all* websites in the
+  in eYssen. If this field is left blank, the event can be published on *all* websites in the
   database. To learn more, refer to the :doc:`Multiple websites
   <../../websites/website/configuration/multi_website>` documentation.
 - :guilabel:`Venue`: enter event venue details. This field pulls pertinent information from the
@@ -145,7 +145,7 @@ select either :guilabel:`Create` or :guilabel:`Create and edit...` from the resu
 menu.
 
 .. important::
-   Upon installing Odoo *Events*, a new product type, *Event Ticket*, becomes available on product
+   Upon installing eYssen *Events*, a new product type, *Event Ticket*, becomes available on product
    forms (:menuselection:`Sales --> Products --> Products`). In order for an event registration
    product to be selectable in the *Tickets* tab, the event registration :guilabel:`Product Type`
    **must** be set to :guilabel:`Event Ticket`.
@@ -204,7 +204,7 @@ can be scheduled to be sent at specific intervals leading up to, and following, 
    :notes: English UI, light theme, 1440px width.
 
 .. note::
-   By default, Odoo provides three separate pre-configured communications on every new event form.
+   By default, eYssen provides three separate pre-configured communications on every new event form.
    One is an email sent after each registration to confirm the purchase with the attendee. The other
    two are email event reminders that are scheduled to be sent at different time intervals leading
    up to the event to remind the recipient of the upcoming event.
@@ -229,7 +229,7 @@ Mail
 Select an existing email template from the :guilabel:`Template` drop-down menu.
 
 Next, define the :guilabel:`Interval`, :guilabel:`Unit`, and :guilabel:`Trigger` from their
-respective drop-down fields, letting Odoo know when the communication should be sent.
+respective drop-down fields, letting eYssen know when the communication should be sent.
 
 The :guilabel:`Unit` options are: :guilabel:`Immediately`, :guilabel:`Hours`, :guilabel:`Days`,
 :guilabel:`Weeks`, and :guilabel:`Months`.
@@ -284,14 +284,14 @@ generation rules.
    :notes: English UI, light theme, 1440px width.
 
 .. note::
-   By default, Odoo provides three questions in the :guilabel:`Questions` tab for every event form.
-   The default questions require the registrant(s) to provide their :guilabel:`Name` and
+   By default, eYssen provides three questions in the :guilabel:`Questions` tab for every event
+   form. The default questions require the registrant(s) to provide their :guilabel:`Name` and
    :guilabel:`Email`, and make it optional to include their :guilabel:`Phone` number, as well.
 
    The information gathered from the :guilabel:`Questions` tab can be found on the
    :guilabel:`Attendees` dashboard, accessible via the :icon:`fa-users` :guilabel:`Attendees` smart
-   button. Odoo populates individual records that contain basic information about the registrant(s),
-   as well as their preferences.
+   button. eYssen populates individual records that contain basic information about the
+   registrant(s), as well as their preferences.
 
 To add a question in the :guilabel:`Questions` tab, click :guilabel:`Add a line`. Doing so reveals a
 :guilabel:`Create Question` pop-up window. From here, users can create and configure their question.
@@ -305,13 +305,13 @@ To add a question in the :guilabel:`Questions` tab, click :guilabel:`Add a line`
    :notes: English UI, light theme, 1440px width.
 
 First, enter the question in the field at the top of the form. Then, decide if the question should
-require a :guilabel:`Mandatory Answer` and/or if Odoo should :guilabel:`Ask once per order`, by
+require a :guilabel:`Mandatory Answer` and/or if eYssen should :guilabel:`Ask once per order`, by
 ticking their respective boxes, if desired.
 
 If the :guilabel:`Ask once per order` checkbox is ticked, the question will only be asked once, and
 its value is propogated to every attendee in the order (if multiple tickets are purchased at once).
-If the checkbox is *not* ticked for this setting, Odoo will present the question for every attendee
-that is connected to that registration.
+If the checkbox is *not* ticked for this setting, eYssen will present the question for every
+attendee that is connected to that registration.
 
 Next, select a :guilabel:`Question Type` option:
 
@@ -342,7 +342,7 @@ The informative columns are the following:
 - :guilabel:`Answers` (if applicable)
 
 For :guilabel:`Selection` and :guilabel:`Text Input` types, a :icon:`fa-bar-chart` :guilabel:`Stats`
-button appears on the right side of the question line. When clicked, Odoo reveals a separate page,
+button appears on the right side of the question line. When clicked, eYssen reveals a separate page,
 showcasing the response metrics to that specific question.
 
 To delete any question from the :guilabel:`Questions` tab, click the :icon:`fa-trash-o`
@@ -408,7 +408,7 @@ Remember to include a link to the registration page on the event website, allowi
 recipients to quickly register.
 
 .. tip::
-   Sending emails from Odoo is subject to a daily limit, which, by default, is 200. To learn more
+   Sending emails from eYssen is subject to a daily limit, which, by default, is 200. To learn more
    about daily limits, visit the :ref:`email-issues-outgoing-delivery-failure-messages-limit` documentation.
 
 .. seealso::

@@ -2,8 +2,8 @@
 Event templates
 ===============
 
-The Odoo *Events* application provides the ability to customize and configure event templates, which
-can be used to expedite the event-creation process.
+The eYssen *Events* application provides the ability to customize and configure event templates,
+which can be used to expedite the event-creation process.
 
 These templates can be created and personalized in the application, and then selected from an event
 form, in order to quickly apply a series of settings and elements to the new event, all of which can
@@ -12,7 +12,7 @@ be further modified, if needed.
 Event templates page
 ====================
 
-In the Odoo *Events* application, event templates can quickly be created and modified.
+In the eYssen *Events* application, event templates can quickly be created and modified.
 
 To begin, navigate to :menuselection:`Events app --> Configuration --> Event Templates`. Doing so
 reveals the :guilabel:`Event Templates` page. Here, find all the existing event templates in the
@@ -25,7 +25,7 @@ database.
    :module: event, event_booth
    :notes: English UI, light theme, 1440px width.
 
-By default, Odoo provides three pre-configured event templates: :guilabel:`Exhibition`,
+By default, eYssen provides three pre-configured event templates: :guilabel:`Exhibition`,
 :guilabel:`Training`, and :guilabel:`Sport`, which all have their own unique customizations applied
 to them.
 
@@ -39,7 +39,7 @@ icon, located to the left of each event template line on the :guilabel:`Event Te
 Create event template
 =====================
 
-There are two ways to create and configure an event template in Odoo *Events*.
+There are two ways to create and configure an event template in eYssen *Events*.
 
 #. **On the dashboard**, by navigating to :menuselection:`Events app --> Configuration --> Event
    Templates` and clicking the :guilabel:`New` button in the upper-left corner. Doing so reveals a
@@ -138,7 +138,7 @@ more information about those tabs, refer to the :doc:`create_events` documentati
    configuration can be selected in the required *Product* field of a booth or booth category form.
 
 .. note::
-   Event booths can be created and customized in two ways in the Odoo *Events* application. Either
+   Event booths can be created and customized in two ways in the eYssen *Events* application. Either
    in the :guilabel:`Booths` tab of an event template form, or by navigating to
    :menuselection:`Events app --> Configuration --> Booth Categories`, and click :guilabel:`New`.
 
@@ -211,7 +211,7 @@ Once the booth has been saved, it appears in the :guilabel:`Booths` tab on the e
 Use event templates
 ===================
 
-Once an event template is complete, it is accessible on all event forms in the Odoo *Events*
+Once an event template is complete, it is accessible on all event forms in the eYssen *Events*
 application.
 
 To use an event template, navigate to the :menuselection:`Events app` and click :guilabel:`New` to

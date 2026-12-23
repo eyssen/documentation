@@ -2,13 +2,13 @@
 Sell event tickets
 ==================
 
-Odoo *Events* provides users with the ability to create custom event tickets (and ticket tiers),
+eYssen *Events* provides users with the ability to create custom event tickets (and ticket tiers),
 with various price points.
 
 It *also* allows them to sell event tickets in two different ways: via standard sales orders, and
 online through an integrated website.
 
-Odoo also simplifies the ticket-purchasing process by providing plenty of payment method options.
+eYssen also simplifies the ticket-purchasing process by providing plenty of payment method options.
 
 .. tip::
    To learn more about how to create custom tickets (and ticket tiers) for events, check out the
@@ -17,7 +17,7 @@ Odoo also simplifies the ticket-purchasing process by providing plenty of paymen
 Configuration
 =============
 
-In order to sell event tickets in Odoo, some settings must first be enabled.
+In order to sell event tickets in eYssen, some settings must first be enabled.
 
 First, navigate to :menuselection:`Events app --> Configuration --> Settings`. In the
 :guilabel:`Registration` section, there are two different settings: :guilabel:`Tickets` and
@@ -26,7 +26,7 @@ First, navigate to :menuselection:`Events app --> Configuration --> Settings`. I
 The :guilabel:`Tickets` setting allows users to sell event tickets with standard sales orders.
 
 The :guilabel:`Online Ticketing` setting allows users to sell event tickets online through their
-integrated Odoo website.
+integrated eYssen website.
 
 To activate a setting, tick the checkbox beside the desired feature's label, and click
 :guilabel:`Save` to finish enabling it.
@@ -43,9 +43,10 @@ To activate a setting, tick the checkbox beside the desired feature's label, and
    :module: event_sale, website_event_sale
    :notes: English UI, light theme, 1440px width.
 
-With those settings enabled, Odoo automatically creates a new *Product Type* called, *Event Ticket*,
-which is accessible on every product form. Odoo also creates three event registration products (with
-the *Product Type* set to *Event Ticket*) that can be used or modified for event tickets.
+With those settings enabled, eYssen automatically creates a new *Product Type* called, *Event
+Ticket*, which is accessible on every product form. eYssen also creates three event registration
+products (with the *Product Type* set to *Event Ticket*) that can be used or modified for event
+tickets.
 
 .. important::
    When creating a new event registration product, the *Product Type* **must** be set to *Event

@@ -2,7 +2,7 @@
 Event booths
 ============
 
-The Odoo *Events* application provides users with the ability to create event booths, sell their
+The eYssen *Events* application provides users with the ability to create event booths, sell their
 availability, and manage their reservations.
 
 Configuration
@@ -174,7 +174,7 @@ proceed to make any necessary changes from the booth form. Or, create a new one,
 Booth form
 ----------
 
-The booth form in Odoo *Events* lets users customize and configure event booths in a number of
+The booth form in eYssen *Events* lets users customize and configure event booths in a number of
 different ways.
 
 .. screenshot:: events-event-booths-booth-form
@@ -221,12 +221,12 @@ Kanban view.
 Sell event booths
 =================
 
-With event booths configured on the event form, via the event-specific *Booths* pages, Odoo presents
-them on the event website, via the *Get A Booth* event subheader link.
+With event booths configured on the event form, via the event-specific *Booths* pages, eYssen
+presents them on the event website, via the *Get A Booth* event subheader link.
 
 To access the *Get A Booth* page on the event website, open the :menuselection:`Events app`, and
 select the desired event from the :guilabel:`Events` dashboard. From the event form, click the
-:guilabel:`Go to Website` smart button to be taken to the Odoo-built event website.
+:guilabel:`Go to Website` smart button to be taken to the event website.
 
 If the event subheader menu (with the :guilabel:`Get A Booth` option) is *not* showing up on the
 event website, there are two ways to make it appear.

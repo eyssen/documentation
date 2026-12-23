@@ -4,9 +4,9 @@ Survey analysis
 
 After surveys have been created and sent to participants, it is only a matter of time before the
 responses start to come in. When they do, it is important to know where and how to analyze them in
-the Odoo *Surveys* application.
+the eYssen *Surveys* application.
 
-Fortunately, Odoo provides numerous ways to view survey responses, allowing users to access and
+Fortunately, eYssen provides numerous ways to view survey responses, allowing users to access and
 analyze survey responses as they are submitted.
 
 See results
@@ -50,7 +50,7 @@ page filled with all of that particular survey's results and responses, with an 
    :notes: English UI, light theme, 1440px width.
 
 At the top of the page, there is an :guilabel:`Edit Survey` link, in the middle of a blue header
-banner. When clicked, Odoo returns the user to the survey form for that particular survey.
+banner. When clicked, eYssen returns the user to the survey form for that particular survey.
 
 Beneath that, is the title of the survey, and its description, if one was configured for it on its
 survey form.
@@ -132,7 +132,7 @@ representation, of how it was answered by participants, beneath the :guilabel:`R
 section.
 
 Each question is displayed above its corresponding results. To the left of the question is an
-:guilabel:`👁️ (eye)` icon. When clicked, Odoo hides the visual and data-related results and
+:guilabel:`👁️ (eye)` icon. When clicked, eYssen hides the visual and data-related results and
 responses. When clicked again, that question's visual and data-related results re-appear.
 
 To the far-right of the question, there are indicators to see how many participants
@@ -250,9 +250,9 @@ in a :guilabel:`Data` tab, or to the far-right of a :guilabel:`User Response` li
    :module: survey
    :notes: English UI, light theme, 1440px width.
 
-When that :guilabel:`filter` icon is clicked, Odoo returns the user to the top of the results page,
-with that chosen filter applied, showing the results of each question for participants who submitted
-that particular answer for that specific question.
+When that :guilabel:`filter` icon is clicked, eYssen returns the user to the top of the results
+page, with that chosen filter applied, showing the results of each question for participants who
+submitted that particular answer for that specific question.
 
 .. screenshot:: surveys-analysis-applied-filter
    :menu: Surveys ‣ Surveys ‣ See results
@@ -293,7 +293,7 @@ specific survey, along with a collection of pertinent information related to eac
 
 Here, users can view information related to individual participants who took that specific survey.
 If they desire to see a more detailed breakdown of their various answers and responses, they can
-click on any participant, and Odoo reveals a separate page showing that participant's survey
+click on any participant, and eYssen reveals a separate page showing that participant's survey
 details, along with their submitted answers.
 
 .. screenshot:: surveys-analysis-individual-participant-page
@@ -336,7 +336,7 @@ To work with the individual answers across all surveys — for instance to expor
 a specific answer given to a question — go to :menuselection:`Surveys app --> Questions & Answers
 --> Detailed Answers`. Each line is one answer of one participant to one question, with the survey,
 the question, the participant and the value given, so the list can be filtered and grouped like any
-other Odoo report.
+other eYssen report.
 
 The same menu also holds:
 

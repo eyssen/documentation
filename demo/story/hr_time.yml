@@ -26,6 +26,7 @@ steps:
   - find: {key: extra, model: hr.attendance, domain: [[employee_id, "=", "@me"], [overtime_hours, ">", 1]], order: check_in desc}
   - shot: {id: hr-attendances-management-list, open: &manage hr_attendance.hr_attendance_management_action, app: *att, mark: "th[data-name=overtime_hours], td[name=overtime_hours]"}
   - shot: {id: hr-attendances-record-detail, record: extra, open: *manage, app: *att, mark: ["%overtime_hours, %validated_overtime_hours", "button[name=action_approve_overtime]"], crop: form}
+  - shot: {id: hr-attendances-entry-details, record: extra, open: hr_attendance.hr_attendance_action, app: *att, mark: ["%worked_hours", "%validated_overtime_hours"], crop: form}
   - shot: {id: hr-attendances-systray-check-in, open: hr.open_view_employee_list_my, app: hr.menu_hr_root, do: &clock [{click: ".o_menu_systray button:has(i[aria-label])"}, {wait: .o_att_menu_container}], mark: .o_att_menu_container .btn-success}
   - record: {key: now, model: hr.attendance, values: {employee_id: "@me", check_in: {day: 0, hour: "8:02"}}}
   - shot: {id: hr-attendances-systray-checked-in, open: hr.open_view_employee_list_my, app: hr.menu_hr_root, do: *clock, mark: ".o_att_menu_container .att_container .text-info", crop: [.o_att_menu_container, .o_menu_systray]}

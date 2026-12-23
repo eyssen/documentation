@@ -1,0 +1,60 @@
+# The AI review of a parts list read from steel drawings. The AI modules need the "vector" extension of PostgreSQL,
+# which only an administrator of the database server can enable. What the AI proposes is written here by hand.
+base: ai_cad
+extensions: [vector]
+app: mrp.menu_mrp_root
+modules: [contacts, sale_management, purchase, eyssen_accountant, mrp_cad_bom_import, ai_mrp_cad_bom]
+
+steps:
+  - find: {key: s235, model: product.material, domain: [[id, "=", "@xml:eyssen_product_material.material_s235jr"]]}
+  - record:
+      key: imp
+      model: cad.bom.import
+      values:
+        reference: {en: "Staircase steel structure", hu: "Lépcsőház acélszerkezet", es: "Estructura metálica de escalera", ro: "Structură metalică scară"}
+        partner_id: "@school"
+        default_material_id: "@s235"
+        bolt_grade: "8.8"
+        currency_id: {field: [company, currency_id]}
+        line_ids:
+          - &c {sequence: 1, mark: S1, item_kind: profile, section_family: HEA, section_designation: HEA 200, length: 3200, quantity: 4, material_id: "@s235", quantity_given: true, length_given: true, source: table}
+          - {<<: *c, sequence: 2, mark: G1, section_family: IPE, section_designation: IPE 200, length: 6000, quantity: 2}
+          - {<<: *c, sequence: 3, mark: GM1, section_family: UPN, section_designation: UPN 200, length: 0, quantity: 1, needs_review: true, quantity_given: false, length_given: false, source: label}
+          - {<<: *c, sequence: 4, mark: R1, section_family: L, section_designation: L 50x5, length: 2500, quantity: 1, needs_review: true, quantity_given: false, source: label}
+          - {<<: *c, sequence: 5, mark: P1, item_kind: purlin, section_family: Z, section_designation: Z200/2.0, length: 0, quantity: 10, needs_review: true, length_given: false, source: label}
+  - write: {key: imp, sudo: true, values: {state: parsed, table_count: 1}, then: [action_refresh]}
+  - find: {key: l3, model: cad.bom.import.line, domain: [[import_id, "=", "@imp"], [mark, "=", GM1]]}
+  - find: {key: l4, model: cad.bom.import.line, domain: [[import_id, "=", "@imp"], [mark, "=", R1]]}
+  - find: {key: l5, model: cad.bom.import.line, domain: [[import_id, "=", "@imp"], [mark, "=", P1]]}
+  - write:
+      key: l3
+      sudo: true
+      values:
+        ai_state: suggested
+        ai_qty: 2
+        ai_length_mm: 5400
+        ai_confidence: 0.92
+        ai_reasoning: {en: "Both sides of the stairs have the same stringer.", hu: "A lépcső mindkét oldalán azonos gerenda van.", es: "Los dos lados de la escalera llevan la misma zanca.", ro: "Ambele laturi ale scării au același vang."}
+        ai_evidence: {en: "Side view, dimension 5400", hu: "Oldalnézet, 5400-as méret", es: "Vista lateral, cota 5400", ro: "Vedere laterală, cota 5400"}
+  - write:
+      key: l4
+      sudo: true
+      values:
+        ai_state: suggested
+        ai_qty: 8
+        ai_confidence: 0.81
+        ai_reasoning: {en: "Two crossed braces in each of the four fields.", hu: "Mind a négy mezőben két keresztmerevítő van.", es: "Dos arriostramientos cruzados en cada uno de los cuatro vanos.", ro: "Două contravântuiri încrucișate în fiecare dintre cele patru câmpuri."}
+        ai_evidence: {en: "Label R1 appears 8 times", hu: "Az R1 felirat 8-szor szerepel", es: "La etiqueta R1 aparece 8 veces", ro: "Eticheta R1 apare de 8 ori"}
+  - write:
+      key: l5
+      sudo: true
+      values:
+        ai_state: suggested
+        ai_length_mm: 6000
+        ai_confidence: 0.54
+        ai_reasoning: {en: "The spacing of the frames suggests this length.", hu: "A keretek távolsága erre a hosszra utal.", es: "La separación de los pórticos sugiere esta longitud.", ro: "Distanța dintre cadre sugerează această lungime."}
+        ai_evidence: {en: "Axis spacing 6000", hu: "Tengelytávolság 6000", es: "Separación entre ejes 6000", ro: "Distanța dintre axe 6000"}
+  - record: {key: i1, model: cad.bom.ai.issue, sudo: true, values: {import_id: "@imp", line_id: "@l5", sequence: 1, code: low_confidence, severity: warning, message: {en: "P1: the length is only an estimate.", hu: "P1: a hossz csak becslés.", es: "P1: la longitud es solo una estimación.", ro: "P1: lungimea este doar o estimare."}}}
+  - record: {key: i2, model: cad.bom.ai.issue, sudo: true, values: {import_id: "@imp", sequence: 2, code: bolt_no_nut, severity: info, message: {en: "The list has no nuts and washers.", hu: "A lista nem tartalmaz anyát és alátétet.", es: "La lista no contiene tuercas ni arandelas.", ro: "Lista nu conține piulițe și șaibe."}}}
+  - write: {key: imp, sudo: true, values: {ai_analysed_on: {day: 0, hour: "9:40"}, ai_threshold: 0.7, ai_summary: {en: "<p>Three lines were incomplete on the drawing. Two suggestions are reliable, check the length of the purlins.</p>", hu: "<p>Három tétel hiányos volt a rajzon. Két javaslat megbízható, a szelemenek hosszát ellenőrizd.</p>", es: "<p>Tres líneas estaban incompletas en el plano. Dos sugerencias son fiables; compruebe la longitud de las correas.</p>", ro: "<p>Trei linii erau incomplete pe desen. Două sugestii sunt sigure; verificați lungimea panelor.</p>"}}}
+  - shot: {id: manufacturing-cad-import-ai-review, record: imp, open: mrp_cad_bom_import.action_cad_bom_import, tab: ai_review, mark: ["%ai_suggestion_line_ids th[data-name=ai_confidence], %ai_suggestion_line_ids td[name=ai_confidence]", ".o_ai_cad_accept"], crop: tab, width: 1700}

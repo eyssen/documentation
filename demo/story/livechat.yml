@@ -114,9 +114,30 @@ steps:
   - record: {key: c1, model: mail.canned.response, values: {group_ids: ["@xml:im_livechat.im_livechat_group_user"], source: {en: greeting, hu: köszöntés, es: saludo, ro: salut}, substitution: {en: "Hello, how can I help you?", hu: "Üdvözlöm, miben segíthetek?", es: "Hola, ¿en qué puedo ayudarle?", ro: "Bună ziua, cu ce vă pot ajuta?"}}}
   - record: {key: c2, model: mail.canned.response, values: {group_ids: ["@xml:im_livechat.im_livechat_group_user"], source: {en: hours, hu: nyitvatartás, es: horario, ro: program}, substitution: {en: "Our showroom is open Monday to Friday from 9 a.m. to 5 p.m.", hu: "Bemutatótermünk hétfőtől péntekig 9 és 17 óra között van nyitva.", es: "Nuestra exposición abre de lunes a viernes de 9 a 17 h.", ro: "Showroomul nostru este deschis de luni până vineri între 9 și 17."}}}
   - record: {key: c3, model: mail.canned.response, values: {group_ids: ["@xml:im_livechat.im_livechat_group_user"], source: {en: bye, hu: viszlát, es: adiós, ro: pa}, substitution: {en: "Thank you for contacting us, have a nice day!", hu: "Köszönjük megkeresését, szép napot kívánunk!", es: "Gracias por contactar con nosotros. ¡Que tenga un buen día!", ro: "Vă mulțumim că ne-ați contactat. O zi frumoasă!"}}}
+  - chat:
+      key: rated
+      channel: site
+      agent: admin
+      visitor: {en: "Visitor 155", hu: "155. látogató", es: "Visitante 155", ro: "Vizitator 155"}
+      at: 0
+      rating: 5
+      rating_message: true
+      lines:
+        - [visitor, {en: "Do you have the shelf in white?", hu: "Fehérben is van a polcból?", es: "¿Tienen la estantería en blanco?", ro: "Aveți raftul și în alb?"}]
+        - [agent, {en: "Yes, it can be delivered within a week.", hu: "Igen, egy héten belül szállítható.", es: "Sí, se puede entregar en una semana.", ro: "Da, poate fi livrat într-o săptămână."}]
+        - [visitor, {en: "Great, thank you!", hu: "Nagyszerű, köszönöm!", es: "¡Estupendo, gracias!", ro: "Minunat, mulțumesc!"}]
   - chat: {key: now1, channel: site, agent: admin, visitor: {en: "Visitor 158", hu: "158. látogató", es: "Visitante 158", ro: "Vizitator 158"}, at: 0, open: true, lines: [[visitor, {en: "Hello, is the oak desk available in a larger size?", hu: "Üdvözlöm, van nagyobb méretben is a tölgyfa íróasztal?", es: "Hola, ¿el escritorio de roble está disponible en un tamaño mayor?", ro: "Bună ziua, biroul din stejar este disponibil și într-o mărime mai mare?"}]]}
   - chat: {key: now2, channel: site, agent: admin, visitor: {en: "Visitor 160", hu: "160. látogató", es: "Visitante 160", ro: "Vizitator 160"}, at: 0, open: true, lines: [[visitor, {en: "When is your showroom open?", hu: "Mikor van nyitva a bemutatótermük?", es: "¿Cuándo abre su exposición?", ro: "Când este deschis showroomul?"}]]}
   - shot: {id: livechat-participate-menu-bar, open: contacts.action_contacts, app: contacts.menu_contacts, mark: ".o_menu_systray button:has(.fa-comments)", crop: [.o_main_navbar], pad: 0, hide: ".o_notification_manager, .o-mail-ChatWindow"}
   - shot: {id: livechat-participate-managing-chat-responses, path: &now "/odoo/action-mail.action_discuss?active_id=discuss.channel_@now1", do: [{wait: ".o-mail-Message"}], mark: ".o-mail-DiscussSidebarChannel-container:has(.o-mail-DiscussSidebarChannel[title*='158']), .o-mail-DiscussSidebarChannel-container:has-text('160')", hide: ".o_notification_manager, .o-mail-ChatWindow"}
   - shot: {id: livechat-responses-response-list, path: *now, do: [{type: [.o-mail-Composer-input, ":"]}, {wait: .o-mail-Composer-suggestionList}], mark: .o-mail-NavigableList, crop: &talk [.o-mail-Discuss-content], hide: ".o_notification_manager, .o-mail-ChatWindow"}
   - shot: {id: livechat-responses-responses-lead, path: *now, do: [{type: [.o-mail-Composer-input, {en: "/lead Website inquiry", hu: "/lead Webhelyes érdeklődés", es: "/lead Consulta desde el sitio web", ro: "/lead Solicitare de pe site"}]}, {key: Enter}, {wait: ".o-mail-Message a[data-oe-model='crm.lead'], .o-mail-Message a[href*=lead]"}], mark: "last: .o-mail-Message a", crop: *talk, hide: ".o_notification_manager, .o-mail-ChatWindow"}
+  - shot: {id: livechat-ratings-live-chat-ratings-operator-window, path: "/odoo/action-mail.action_discuss?active_id=discuss.channel_@rated", do: [{wait: ".o_livechat_emoji_rating"}, {pause: 600}], mark: "last: .o-mail-Message, .o-mail-NotificationMessage", crop: *talk, hide: ".o_notification_manager, .o-mail-ChatWindow"}
+  - shot:
+      id: livechat-responses-responses-history
+      path: *now
+      meanwhile: {key: admin, method: _bus_send_history_message, after: 12, args: [{record: now1}, {raw: ["https://www.eyssen.example/shop", "https://www.eyssen.example/shop/desk-12", "https://www.eyssen.example/shop/cart"]}]}
+      do: [{type: [.o-mail-Composer-input, /history]}, {key: Escape}, {key: Enter}, {wait: ".o-mail-Message a[href*='eyssen.example']"}, {pause: 500}]
+      mark: "last: .o-mail-Message"
+      crop: *talk
+      hide: ".o_notification_manager, .o-mail-ChatWindow"

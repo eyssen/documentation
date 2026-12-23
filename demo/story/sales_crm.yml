@@ -156,6 +156,7 @@ steps:
   - shot: {id: sales-crm-forecast-report, open: &forecast crm.crm_lead_action_forecast, view: graph}
   - shot: {id: sales-crm-forecast-pie-chart, open: *forecast, view: graph, context: {default_type: opportunity, search_default_forecast: 1, search_default_saleschannel: 1, forecast_field: date_deadline}, do: [{click: "button[data-mode=pie]"}], mark: "button[data-mode=pie]", crop: .o_action_manager}
   - shot: {id: sales-crm-forecast-pivot, open: *forecast, view: pivot, crop: [.o_control_panel, ".o_pivot table"], pad: 0}
+  - shot: {id: sales-crm-forecast-prorated-revenue, open: *forecast, view: kanban, mark: "first: .o_kanban_group:has(.o_kanban_record) .o_animated_number", crop: .o_action_manager}
 
   # --- Win and loss --------------------------------------------------------------------------------
   - shot: {id: sales-crm-win-loss-reporting-menu, open: *report, do: &repmenu [{click: ".o_menu_sections [data-menu-xmlid='crm.crm_menu_report']"}], mark: "[data-menu-xmlid='crm.crm_opportunity_report_menu']"}

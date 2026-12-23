@@ -7,6 +7,9 @@ from PIL import Image, ImageDraw, ImageFont
 WOOD, DARK, STEEL, BLUE, LIGHT = '#c8925a', '#8a5e34', '#5c6670', '#2f5f9e', '#e9edf2'
 # shape name -> list of (kind, box or points in a 100 x 100 grid, colour)
 SHAPES = {
+    'shirt': [('poly', [30, 22, 44, 18, 56, 18, 70, 22, 90, 42, 78, 52, 71, 45, 71, 86, 29, 86, 29, 45, 22, 52, 10, 42], '#5b7fa6'),
+              ('poly', [44, 18, 56, 18, 50, 30], '#e8edf3'), ('line', [50, 30, 50, 86], '#46658a')],
+    'tin': [('box', [22, 38, 78, 78], '#c9973f'), ('box', [20, 28, 80, 40], '#4a4f57'), ('box', [32, 48, 68, 68], '#f7f1e4')],
     'desk': [('box', (10, 36, 90, 44), WOOD), ('box', (14, 44, 19, 84), DARK), ('box', (81, 44, 86, 84), DARK),
              ('box', (56, 44, 81, 58), DARK), ('box', (66, 50, 71, 52), LIGHT)],
     'chair': [('round', (32, 12, 68, 46), BLUE), ('box', (47, 44, 53, 54), STEEL), ('round', (26, 52, 74, 62), BLUE),

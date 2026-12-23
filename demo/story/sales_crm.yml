@@ -1,0 +1,249 @@
+# CRM: leads, pipeline, activities, sales teams and reports.
+base: sales_crm
+app: crm.crm_menu_root
+modules: [contacts, crm, sale_crm, sale_management, crm_iap_mine, crm_iap_enrich, partner_autocomplete, board]
+
+steps:
+  - sequence: {code: sale.order, next: 31}
+  - settings: {use_invoice_terms: false, predictive_lead_scoring_start_date: "2025-01-01", group_use_lead: true, module_crm_iap_enrich: true, group_product_pricelist: false}
+
+  - record: {key: mail_domain, model: mail.alias.domain, values: {name: eyssen.example, company_ids: ["@xml:base.main_company"]}}
+
+  # --- People --------------------------------------------------------------------------------------
+  - record: {key: europe, model: crm.team, at: -60, values: {name: {en: Offices, hu: Irodák, es: Oficinas, ro: Birouri}, user_id: "@xml:base.user_admin", use_leads: true, alias_name: sales, invoiced_target: {amount: {USD: 12000, HUF: 4000000, EUR: 11000, RON: 54000}}}}
+  - record: {key: public, model: crm.team, at: -60, values: {name: {en: Public sector, hu: Közszféra, es: Sector público, ro: Sectorul public}, user_id: "@xml:base.user_admin", use_leads: true, alias_name: public, invoiced_target: {amount: {USD: 9000, HUF: 3000000, EUR: 8000, RON: 40000}}}}
+  - record:
+      key: seller
+      model: res.users
+      values: {name: {en: Laura Bennett, hu: Molnár Gergő, es: Lucía Navarro, ro: Andrei Dumitru}, login: seller, email: seller@eyssen.example, lang: &lang {en: en_US, hu: hu_HU, es: es_ES, ro: ro_RO}, groups_id: ["@xml:base.group_user", "@xml:sales_team.group_sale_salesman_all_leads"]}
+  - record: {key: seller2, model: res.users, values: {name: {en: Michael Reed, hu: Szabó Dóra, es: Pablo Ortega, ro: Elena Stan}, login: seller2, email: seller2@eyssen.example, lang: *lang, groups_id: ["@xml:base.group_user", "@xml:sales_team.group_sale_salesman_all_leads"]}}
+  - record: {key: m1, model: crm.team.member, values: {crm_team_id: "@europe", user_id: "@xml:base.user_admin"}}
+  - record: {key: m2, model: crm.team.member, values: {crm_team_id: "@public", user_id: "@seller"}}
+
+  # --- Closed deals of the last months, for the reports --------------------------------------------
+  - lead: {name: &furniture {en: Office furniture, hu: Irodabútor, es: Mobiliario de oficina, ro: Mobilier de birou}, partner: office_customer, at: -330, revenue: 6200, stage: 3, won: -300, values: &off {team_id: "@europe", source_id: "@xml:utm.utm_source_newsletter"}}
+  - lead: {name: &chairs {en: Chairs for the meeting room, hu: Székek a tárgyalóba, es: Sillas para la sala de reuniones, ro: Scaune pentru sala de ședințe}, partner: restaurant, at: -300, revenue: 2400, stage: 2, lost: -280, values: *off}
+  - lead: {name: &shelves {en: Shelves for the reading room, hu: Polcok az olvasóterembe, es: Estanterías para la sala de lectura, ro: Rafturi pentru sala de lectură}, partner: library, at: -270, revenue: 8800, stage: 3, won: -220, values: &pub {team_id: "@public", user_id: "@seller", source_id: "@xml:utm.utm_source_search_engine"}}
+  - lead: {name: &classroom {en: Classroom chairs, hu: Tantermi székek, es: Sillas para las aulas, ro: Scaune pentru săli de clasă}, partner: school, at: -240, revenue: 7300, stage: 2, lost: -215, reason: 3, values: *pub}
+  - lead: {name: &lamps {en: Desk lamps, hu: Asztali lámpák, es: Lámparas de escritorio, ro: Lămpi de birou}, partner: office_customer, at: -200, revenue: 1500, stage: 3, won: -180, values: *off}
+  - lead: {name: &reception {en: Reception desk, hu: Recepciós pult, es: Mostrador de recepción, ro: Birou de recepție}, partner: private, at: -170, revenue: 2100, stage: 1, lost: -165, values: *off}
+  - lead: {name: *furniture, partner: school, at: -140, revenue: 9400, stage: 3, lost: -110, values: *pub}
+  - lead: {name: *chairs, partner: library, at: -115, revenue: 3100, stage: 3, won: -90, values: *pub}
+  - lead: {name: *lamps, partner: restaurant, at: -80, revenue: 900, stage: 2, lost: -70, reason: 3, values: *off}
+  - lead: {name: *furniture, partner: restaurant, at: -66, revenue: 5200, stage: 3, won: -45, values: *off}
+
+  # --- The open pipeline ---------------------------------------------------------------------------
+  - lead: {key: deal, name: *furniture, partner: office_customer, at: -12, stage: 2, revenue: 15000, values: {team_id: "@europe", date_deadline: "2026-04-15", source_id: "@xml:utm.utm_source_newsletter"}}
+  - lead: {key: opp2, name: *shelves, partner: library, at: -25, stage: 3, revenue: 9800, values: {<<: *pub, date_deadline: "2026-03-27"}}
+  - lead: {key: opp3, name: *classroom, partner: school, at: -20, stage: 2, revenue: 12400, values: {<<: *pub, date_deadline: "2026-04-22"}}
+  - lead: {key: opp4, name: *lamps, partner: restaurant, at: -9, stage: 1, revenue: 1200, values: {<<: *off, date_deadline: "2026-03-20"}}
+  - lead: {key: opp5, name: &standing {en: Standing desks, hu: Állítható íróasztalok, es: Escritorios elevables, ro: Birouri reglabile}, partner: office_customer, at: -34, stage: 3, revenue: 18600, values: {<<: *off, date_deadline: "2026-05-12"}}
+  - lead: {key: opp6, name: *reception, partner: private, at: -5, stage: 1, revenue: 2300, values: {<<: *off, date_deadline: "2026-06-10"}}
+  - lead: {key: opp7, name: *shelves, partner: school, at: -16, stage: 1, revenue: 6100, values: {<<: *pub, date_deadline: "2026-07-08"}}
+  - lead: {key: opp8, name: *chairs, partner: office_customer, at: -14, stage: 2, revenue: 5400, values: {<<: *off, date_deadline: "2026-08-19"}}
+  - activity: {record: opp2, type: mail.mail_activity_data_call, due: -4}
+  - activity: {record: opp3, type: mail.mail_activity_data_todo, due: 0}
+  - activity: {record: opp4, type: mail.mail_activity_data_email, due: 3}
+  - activity: {record: opp5, type: mail.mail_activity_data_call, due: 0}
+  - activity: {record: opp5, type: mail.mail_activity_data_todo, due: 9}
+  - activity: {record: opp6, type: mail.mail_activity_data_email, due: -2}
+  - activity: {record: opp7, type: mail.mail_activity_data_call, due: 6}
+
+  # --- Leads ---------------------------------------------------------------------------------------
+  - lead: {key: lead, type: lead, name: &interest {en: Interest in office chairs, hu: Érdeklődés irodai székek iránt, es: Interés en sillas de oficina, ro: Interes pentru scaune de birou}, at: -6, values: {team_id: "@europe", source_id: "@xml:utm.utm_source_newsletter", medium_id: "@xml:utm.utm_medium_email", partner_name: &studio {en: Bluebird Design Studio, hu: Kékmadár Stúdió, es: Estudio Pájaro Azul, ro: Studioul Pasărea Albastră}, contact_name: {en: Grace Turner, hu: Farkas Eszter, es: Marta Gil Soto, ro: Ioana Rusu}, email_from: grace@bluebird.example, phone: "+1 555 0100", website: https://bluebird.example, country_id: "@xml:base.us", city: {en: Austin, hu: Szeged, es: Valencia, ro: Cluj-Napoca}}}
+  - write: {key: lead, values: {country_id: {field: [office_customer, country_id]}}}
+  - lead: {key: lead2, type: lead, name: {en: Chairs for our studio, hu: Székek a stúdiónkba, es: Sillas para nuestro estudio, ro: Scaune pentru studioul nostru}, at: -3, values: {team_id: "@europe", source_id: "@xml:utm.utm_source_search_engine", partner_name: *studio, email_from: office@bluebird.example, phone: "+1 555 0101", country_id: {field: [office_customer, country_id]}, city: {en: Austin, hu: Szeged, es: Valencia, ro: Cluj-Napoca}}}
+  - lead: {key: opp9, name: {en: Studio furniture, hu: Stúdióbútor, es: Mobiliario para el estudio, ro: Mobilier pentru studio}, at: -2, stage: 1, revenue: 4200, values: {team_id: "@europe", partner_name: *studio, email_from: grace@bluebird.example, phone: "+1 555 0100", date_deadline: "2026-04-30"}}
+  - lead: {key: lead3, type: lead, name: {en: Desks for a new office, hu: Íróasztalok új irodába, es: Escritorios para una oficina nueva, ro: Birouri pentru un sediu nou}, at: -22, values: {team_id: "@europe", source_id: "@xml:utm.utm_source_newsletter", partner_name: {en: Harbor Light Travel, hu: Révfény Utazási Iroda, es: Viajes Luz del Puerto, ro: Agenția Lumina Portului}, email_from: info@harborlight.example, country_id: "@xml:base.at", city: Wien}}
+  - lead: {key: lead4, type: lead, name: {en: Library furniture, hu: Könyvtári bútor, es: Mobiliario de biblioteca, ro: Mobilier de bibliotecă}, at: -18, values: {team_id: "@public", user_id: "@seller", source_id: "@xml:utm.utm_source_search_engine", partner_name: {en: Hilltop Music School, hu: Dombtető Zeneiskola, es: Escuela de Música La Colina, ro: Școala de Muzică Dealul}, email_from: office@hilltop.example, country_id: {field: [office_customer, country_id]}, city: {en: Dallas, hu: Debrecen, es: Sevilla, ro: Timișoara}}}
+  - lead: {key: lead5, type: lead, name: {en: Price list request, hu: Árlistát kér, es: Solicitud de tarifa, ro: Solicitare listă de prețuri}, at: -15, values: {team_id: "@public", user_id: "@seller", source_id: "@xml:utm.utm_source_newsletter", email_from: buyer@greenfield.example, partner_name: {en: Greenfield Clinic, hu: Zöldmező Rendelő, es: Clínica Campo Verde, ro: Clinica Câmpul Verde}, country_id: "@xml:base.at", city: Graz}}
+  - lead: {key: lead6, type: lead, name: {en: Chairs for a waiting room, hu: Székek váróterembe, es: Sillas para una sala de espera, ro: Scaune pentru o sală de așteptare}, at: -11, values: {team_id: "@europe", source_id: "@xml:utm.utm_source_search_engine", email_from: hello@riverside.example, partner_name: {en: Riverside Dental, hu: Folyópart Fogászat, es: Dental Ribera, ro: Dentistul de pe Mal}, country_id: "@xml:base.at", city: Wien}}
+  - activity: {record: lead3, type: mail.mail_activity_data_call, due: -14, summary: {en: First call, hu: Első hívás, es: Primera llamada, ro: Primul apel}, at: -20}
+  - activity: {record: lead4, type: mail.mail_activity_data_email, due: -6}
+  - activity: {record: lead5, type: mail.mail_activity_data_call, due: -9}
+  - activity: {record: lead6, type: mail.mail_activity_data_todo, due: -3}
+
+  # What the daily job of lead scoring does: learn from the closed deals.
+  - call: {model: crm.lead, method: _cron_update_automated_probabilities}
+
+  # --- Convert leads -------------------------------------------------------------------------------
+  - shot: {id: sales-crm-convert-leads-setting, open: &conf crm.crm_config_settings_action, setting: "%group_use_lead"}
+  - shot: {id: sales-crm-convert-leads-menu, open: &leads crm.crm_lead_all_leads, mark: ".o_menu_sections [data-menu-xmlid='crm.crm_menu_leads']", crop: .o_main_navbar, pad: 0}
+  - shot: {id: sales-crm-convert-team-leads-button, record: europe, mark: ".o_form_sheet div:has(> %use_leads), %use_leads", crop: form}
+  - shot: {id: sales-crm-convert-similar-leads-button, record: lead, open: *leads, mark: "button[name=action_show_potential_duplicates]", crop: form}
+  - shot: {id: sales-crm-convert-button, record: lead, open: *leads, mark: &convert "button[name='@xml:crm.action_crm_lead2opportunity_partner']", crop: header}
+  - shot: {id: sales-crm-convert-popup, record: lead, open: *leads, do: [{click: *convert}, {click: ".modal %name input[data-value=convert]"}], mark: ".modal %name", crop: modal}
+
+  # --- Manual entry and e-mail ---------------------------------------------------------------------
+  - lead: {key: mailed, type: lead, name: {en: Quotation for desks, hu: Árajánlat íróasztalokra, es: Presupuesto de escritorios, ro: Ofertă pentru birouri}, at: -1, values: {team_id: "@europe", contact_name: {en: Oliver Grant, hu: Balogh Márk, es: Hugo Prieto, ro: Vlad Munteanu}, email_from: oliver@cedarhouse.example, partner_name: {en: Cedar House Hotel, hu: Cédrusház Szálló, es: Hotel Casa del Cedro, ro: Hotel Casa Cedrului}}}
+  - record: {key: sender, model: res.partner, values: {name: {en: Oliver Grant, hu: Balogh Márk, es: Hugo Prieto, ro: Vlad Munteanu}, email: oliver@cedarhouse.example}}
+  - message: {record: mailed, at: -1, author: sender, email: oliver@cedarhouse.example, kind: email, text: {en: "<p>Hello,</p><p>We are furnishing twelve hotel rooms and need a desk and a lamp for each of them. Could you send us a quotation?</p><p>Kind regards,<br/>Oliver Grant</p>", hu: "<p>Tisztelt Cím!</p><p>Tizenkét szállodai szobát rendezünk be, mindegyikbe egy íróasztal és egy lámpa kell. Kérem, küldjenek árajánlatot!</p><p>Üdvözlettel:<br/>Balogh Márk</p>", es: "<p>Hola:</p><p>Estamos amueblando doce habitaciones de hotel y necesitamos un escritorio y una lámpara para cada una. ¿Podrían enviarnos un presupuesto?</p><p>Un saludo,<br/>Hugo Prieto</p>", ro: "<p>Bună ziua,</p><p>Mobilăm douăsprezece camere de hotel și avem nevoie de un birou și o lampă pentru fiecare. Ne puteți trimite o ofertă?</p><p>Cu stimă,<br/>Vlad Munteanu</p>"}}
+  - shot: {id: sales-crm-email-alias-team, record: europe, mark: ".o_inner_group:has(%alias_name) [name=alias_def], %alias_name", crop: form}
+  - shot: {id: sales-crm-email-lead-chatter, record: mailed, open: *leads, mark: "last: .o-mail-Message:has(p)", crop: .o-mail-Thread}
+  - shot: {id: sales-crm-email-opportunity-form, record: deal, crop: form}
+  - shot: {id: sales-crm-email-pipeline-kanban, open: &pipe crm.crm_lead_action_pipeline, mark: "first: .o_kanban_group:first-of-type .o_kanban_record", crop: .o_action_manager}
+
+  # --- Lead mining and enrichment ------------------------------------------------------------------
+  - shot: {id: sales-crm-lead-mining-setting, open: *conf, setting: "%module_crm_iap_mine"}
+  - shot: {id: sales-crm-lead-mining-button, open: *leads, mark: .o_button_generate_leads, crop: list}
+  - shot: {id: sales-crm-lead-mining-popup, open: *leads, do: [{click: .o_button_generate_leads}, {click: ".modal %filter_on_size input"}, {fill: [".modal %company_size_min input", "10"]}, {fill: [".modal %company_size_max input", "50"]}, {key: Tab}], mark: ".modal %country_ids, .modal %state_ids, .modal %industry_ids, .modal %filter_on_size, .modal %company_size_max", crop: modal}
+  - lead: {key: mined, type: lead, name: &mined {en: Maple Yard Architects, hu: Juharudvar Építésziroda, es: Arquitectos Patio de Arces, ro: Arhitecții Curtea Arțarilor}, at: -1, values: {team_id: "@europe", partner_name: *mined, email_from: hello@mapleyard.example, phone: "+1 555 0142", website: https://mapleyard.example, country_id: {field: [office_customer, country_id]}, city: {en: Dallas, hu: Debrecen, es: Sevilla, ro: Timișoara}}}
+  - message: &data {record: mined, at: -1, template: iap_mail.enrich_company, values: {flavor_text: {en: "Opportunity created by the lead mining request.", hu: "Az érdeklődő a leadgenerálási kérésből jött létre.", es: "Lead creado por la solicitud de generación de leads.", ro: "Lead creat de solicitarea de generare de leaduri."}, name: *mined, description: {en: Architecture and interior design., hu: Építészet és belsőépítészet., es: Arquitectura e interiorismo., ro: Arhitectură și design interior.}, founded_year: 2011, industry: {en: Architecture, hu: Építészet, es: Arquitectura, ro: Arhitectură}, employees: 24, phone_numbers: ["+1 555 0142"], email: [hello@mapleyard.example]}}
+  - shot: {id: sales-crm-lead-mining-generated-lead, record: mined, open: *leads, mark: "last: .o-mail-Message-body:has(.row), .o-mail-Message:has(.row)", crop: [.o_control_panel, .o_form_sheet_bg, .o-mail-Thread]}
+  - shot: {id: sales-crm-lead-enrichment-setting, open: *conf, setting: "%module_crm_iap_enrich", mark: "%lead_enrich_auto"}
+  - message: {<<: *data, record: lead, values: {flavor_text: {en: "Lead enriched based on email address", hu: "Az érdeklődő adatai az e-mail-cím alapján kiegészítve", es: "Lead enriquecido a partir del correo electrónico", ro: "Lead îmbogățit pe baza adresei de e-mail"}, name: *studio, description: {en: Graphic and product design., hu: Grafikai és terméktervezés., es: Diseño gráfico y de producto., ro: Design grafic și de produs.}, sector_primary: {en: Design, hu: Tervezés, es: Diseño, ro: Design}, employees: 18, estimated_annual_revenue: {en: $1M-$10M, hu: 100–500 millió Ft, es: 1-10 M€, ro: 5-10 mil. lei}, phone_numbers: ["+1 555 0100"], timezone: {en: America/Chicago, hu: Europe/Budapest, es: Europe/Madrid, ro: Europe/Bucharest}, tech: [nginx, google_analytics]}}
+  - shot: {id: sales-crm-lead-enrichment-chatter, record: lead, open: *leads, mark: "last: .o-mail-Message:has(.row)", crop: .o-mail-Thread}
+  - shot: {id: sales-crm-lead-enrichment-manual-button, record: lead3, open: *leads, mark: "button[name=iap_enrich]", crop: form}
+  - shot: {id: sales-crm-lead-enrichment-buy-credits, open: *conf, setting: "%module_crm_iap_enrich", mark: ".o_setting_box:has(%module_crm_iap_enrich) .o_field_widget[name=iap_buy_more_credits], .o_setting_box:has(%module_crm_iap_enrich) .o_widget_iap_buy_more_credits"}
+  - shot: {id: sales-crm-partner-autocomplete-setting, setting: "%module_partner_autocomplete"}
+
+  # --- Quotations from an opportunity --------------------------------------------------------------
+  - shot: {id: sales-crm-send-quotes-new-quotation-button, record: deal, mark: &newquote "button[name=action_sale_quotations_new]", crop: header}
+  - shot: {id: sales-crm-send-quotes-quotation-form, record: deal, do: [{click: *newquote}, {wait: "%order_line"}], mark: "%partner_id", crop: form}
+  - record:
+      key: quote
+      model: sale.order
+      values:
+        partner_id: "@office_customer"
+        opportunity_id: "@deal"
+        order_line:
+          - {display_type: line_section, name: {en: Seating, hu: Ülőbútor, es: Asientos, ro: Scaune}}
+          - {product_id: "@chair", product_uom_qty: 24}
+          - {product_id: "@shelf", product_uom_qty: 4}
+          - {display_type: line_section, name: {en: Desks, hu: Íróasztalok, es: Escritorios, ro: Birouri}}
+          - {product_id: "@desk", product_uom_qty: 12}
+          - {product_id: "@drawer", product_uom_qty: 12}
+  - shot: {id: sales-crm-send-quotes-order-sections, record: quote, mark: ["first: tr.o_is_line_section", "last: tr.o_is_line_section"], crop: tab}
+  - shot: {id: sales-crm-send-quotes-catalog, record: quote, do: [{click: "button[name=action_add_from_catalog]"}, {wait: ".o_kanban_view .o_kanban_record"}], crop: .o_action_manager}
+  - shot: {id: sales-crm-send-quotes-catalog-quantity, record: quote, do: [{click: "button[name=action_add_from_catalog]"}, {wait: ".o_kanban_view .o_kanban_record"}], mark: "first: .o_product_catalog_quantity, .o_product_added .input-group", crop: "first: .o_product_added"}
+
+  # --- Activities ----------------------------------------------------------------------------------
+  - shot: {id: sales-crm-activities-view, open: *pipe, view: activity, context: {default_type: opportunity}}
+  - write: {key: "@xml:mail.mail_activity_data_call", values: {suggested_next_type_ids: ["@xml:mail.mail_activity_data_meeting", "@xml:mail.mail_activity_data_email"]}}
+  - shot: {id: sales-crm-activity-type-action, path: &call "/odoo/action-sales_team.mail_activity_type_action_config_sales/@xml:mail.mail_activity_data_call", mark: "%category", crop: form}
+  - shot: {id: sales-crm-activity-type-next, path: *call, mark: "%chaining_type, %suggested_next_type_ids", crop: form}
+  - activity: {record: deal, type: mail.mail_activity_data_call, due: 0, summary: {en: Discuss the quotation, hu: Ajánlat egyeztetése, es: Comentar el presupuesto, ro: Discutarea ofertei}}
+  - shot: {id: sales-crm-activity-suggested, record: deal, do: [{click: ".o-mail-Activity .o-mail-Activity-markDone"}, {click: ".o-mail-ActivityMarkAsDone button[aria-label], .o-mail-ActivityMarkAsDone .btn-primary"}, {wait: .modal}], mark: ".modal .o_selection_badge", crop: modal}
+  - record:
+      key: qualify
+      model: mail.activity.plan
+      values:
+        name: {en: Lead qualification, hu: Érdeklődő minősítése, es: Cualificación de leads, ro: Calificarea leadului}
+        res_model: crm.lead
+        template_ids:
+          - {sequence: 1, activity_type_id: "@xml:mail.mail_activity_data_call", summary: {en: Introductory call, hu: Bemutatkozó hívás, es: Llamada de presentación, ro: Apel de prezentare}, delay_count: 1, delay_unit: days, responsible_type: on_demand}
+          - {sequence: 2, activity_type_id: "@xml:mail.mail_activity_data_email", summary: {en: Send the brochure, hu: Prospektus küldése, es: Enviar el folleto, ro: Trimiterea broșurii}, delay_count: 3, delay_unit: days, responsible_type: on_demand}
+          - {sequence: 3, activity_type_id: "@xml:mail.mail_activity_data_meeting", summary: {en: On-site survey, hu: Helyszíni felmérés, es: Visita inicial, ro: Vizită inițială}, delay_count: 1, delay_unit: weeks, responsible_type: on_demand}
+  - shot: {id: sales-crm-activity-plan-form, record: qualify, open: crm.mail_activity_plan_action_lead, mark: "%template_ids", crop: form}
+  - shot: {id: sales-crm-activity-plan-launch, record: opp8, do: &plan [{click: .o-mail-Chatter-activity}, {click: ".modal %plan_id input"}, {click: ".o-autocomplete--dropdown-item"}], mark: ".modal %plan_id, .modal %plan_summary", crop: modal}
+  - ui: {record: opp8, do: [{click: .o-mail-Chatter-activity}, {click: ".modal %plan_id input"}, {click: ".o-autocomplete--dropdown-item"}, {click: ".modal footer .btn-primary"}]}
+  - shot: {id: sales-crm-activity-plan-chatter, record: opp8, mark: .o-mail-ActivityList, crop: .o-mail-Chatter}
+
+  # --- Expected revenue report ---------------------------------------------------------------------
+  - shot: {id: sales-crm-expected-revenue-fields, record: deal, mark: "%date_deadline"}
+  - shot: &revenue
+      id: sales-crm-expected-revenue-custom-filter
+      open: &report crm.crm_opportunity_report_action
+      filter: "['&', ('date_deadline', '<=', '2026-04-30'), '&', ('expected_revenue', '>', 0), ('team_id', 'in', [@europe, @public])]"
+      mark: ".modal .o_tree_editor_condition"
+  - shot: {<<: *revenue, id: sales-crm-expected-revenue-match-all, mark: "first: .modal .o_tree_editor_connector"}
+  - shot: {id: sales-crm-expected-revenue-graph-icons, open: *report, crop: [.o_graph_view .o_control_panel, ".o_graph_renderer .btn-group, .o_graph_view .o_cp_bottom, .o_graph_button"], pad: 0}
+  - shot: {id: sales-crm-expected-revenue-list-icon, open: *report, mark: .o_switch_view.o_list, crop: .o_control_panel, pad: 0}
+  - shot: {id: sales-crm-expected-revenue-toggle-icon, open: *report, view: list, mark: ".o_list_renderer .o_optional_columns_dropdown button", crop: list}
+  - shot: {id: sales-crm-expected-revenue-pivot-icon, open: *report, mark: .o_switch_view.o_pivot, crop: .o_control_panel, pad: 0}
+
+  # --- Forecast ------------------------------------------------------------------------------------
+  - shot: {id: sales-crm-forecast-report, open: &forecast crm.crm_lead_action_forecast, view: graph}
+  - shot: {id: sales-crm-forecast-pie-chart, open: *forecast, view: graph, context: {default_type: opportunity, search_default_forecast: 1, search_default_saleschannel: 1, forecast_field: date_deadline}, do: [{click: "button[data-mode=pie]"}], mark: "button[data-mode=pie]", crop: .o_action_manager}
+  - shot: {id: sales-crm-forecast-pivot, open: *forecast, view: pivot, crop: [.o_control_panel, ".o_pivot table"], pad: 0}
+
+  # --- Win and loss --------------------------------------------------------------------------------
+  - shot: {id: sales-crm-win-loss-reporting-menu, open: *report, do: &repmenu [{click: ".o_menu_sections [data-menu-xmlid='crm.crm_menu_report']"}], mark: "[data-menu-xmlid='crm.crm_opportunity_report_menu']"}
+  - shot: {id: sales-crm-win-loss-default-page, open: *report, crop: .o_action_manager}
+  - shot: {id: sales-crm-win-loss-search-panel, open: *report, do: [{click: .o_searchview_dropdown_toggler}], crop: [.o_control_panel, .o_search_bar_menu], pad: 0}
+  - shot: {id: sales-crm-win-loss-add-branch, open: *report, filter: "['&', ('expected_revenue', '>', 1000), '|', ('team_id', 'in', [@europe]), ('user_id', 'in', [@seller])]", mark: "last: .modal .o_tree_editor_node:has(> .o_tree_editor_row > .o_tree_editor_connector)"}
+  - shot: {id: sales-crm-win-loss-graph-view, open: *report, mark: "button[data-mode=bar], button[data-mode=line], button[data-mode=pie]", crop: .o_action_manager}
+  - shot: {id: sales-crm-win-loss-pivot-view, open: *report, view: pivot, mark: ".o_pivot_flip_button, .o_pivot_expand_button, .o_pivot_download", crop: [.o_control_panel, ".o_pivot table"], pad: 0}
+  - shot: {id: sales-crm-win-loss-list-view, open: *report, view: list, mark: ".o_list_renderer .o_optional_columns_dropdown button", crop: list}
+  - shot: {id: sales-crm-win-loss-filters-panel, open: *report, context: &winloss {search_default_filter_opportunity: 1, search_default_won: 1, search_default_lost: 1, search_default_stage: 1}, do: [{click: .o_searchview_dropdown_toggler}], mark: ".o_filter_menu .o_menu_item:nth-of-type(6), .o_filter_menu .o_menu_item:nth-of-type(7)", crop: [.o_control_panel, .o_search_bar_menu], pad: 0}
+  - shot: {id: sales-crm-win-loss-active-custom-filter, open: *report, filter: "['|', ('active', '=', True), ('active', '=', False)]", mark: ".modal .o_tree_editor_condition"}
+  - shot: {id: sales-crm-win-loss-search-criteria, open: *report, context: &created {search_default_filter_create_date: 1, search_default_filter_active: 1, search_default_filter_inactive: 1, search_default_stage: 1}, mark: .o_searchview_facet, crop: .o_control_panel, pad: 0}
+  - shot: {id: sales-crm-win-loss-basic-report, open: *report, context: *winloss, crop: .o_action_manager}
+  - shot: {id: sales-crm-win-loss-won-lost-filters, open: *report, do: [{click: .o_searchview_dropdown_toggler}], mark: ".o_filter_menu .o_menu_item:nth-of-type(6), .o_filter_menu .o_menu_item:nth-of-type(7)", crop: [.o_control_panel, .o_search_bar_menu], pad: 0}
+  - shot: {id: sales-crm-win-loss-pivot-report, open: *report, view: pivot, context: *winloss, crop: [.o_control_panel, ".o_pivot table"], pad: 0}
+  - shot: {id: sales-crm-win-loss-list-report, open: *report, view: list, context: {search_default_won: 1, search_default_lost: 1}, crop: list}
+  - shot: {id: sales-crm-win-loss-save-favorite, open: *report, context: *winloss, do: [{click: .o_searchview_dropdown_toggler}, {click: ".o_add_favorite, .o_favorite_menu .o_accordion_toggle"}, {fill: [".o_favorite_menu input[type=text]", {en: Win/Loss 2026, hu: Mérleg 2026, es: Balance 2026, ro: Bilanț 2026}]}], mark: ".o_favorite_menu input[type=text], .o_favorite_menu .o-checkbox", crop: [.o_control_panel, .o_search_bar_menu], pad: 0}
+  - ui: {open: *report, do: [{click: ".o_cp_action_menus .dropdown-toggle, .o_cp_action_menus button"}, {click: ".o_add_to_board .o_accordion_toggle, .o_add_to_board"}, {fill: [".o_add_to_board input, .o-dropdown--menu input[type=text]", {en: Pipeline, hu: Folyamat, es: Flujo, ro: Flux}]}, {click: ".o_add_to_board .btn-primary, .o-dropdown--menu .btn-primary"}]}
+  - shot: {id: sales-crm-win-loss-my-dashboard, open: board.open_board_my_dash_action, ready: .o_dashboard, do: [{wait: ".o_dashboard canvas"}], mark: .o-dashboard-action, crop: .o_action_manager}
+
+  # --- Lost opportunities --------------------------------------------------------------------------
+  - lead: {key: lost1, name: *chairs, partner: school, at: -30, stage: 2, revenue: 3600, lost: -10, values: {team_id: "@public"}}
+  - lead: {key: lost2, name: *reception, partner: library, at: -28, stage: 2, revenue: 2700, lost: -8, values: {team_id: "@public"}}
+  - lead: {key: lost3, name: *standing, partner: restaurant, at: -26, stage: 1, revenue: 7900, lost: -6, reason: 3, values: {team_id: "@europe"}}
+  - shot: {id: sales-crm-lost-button, record: deal, mark: &lost "button[name='@xml:crm.crm_lead_lost_action']"}
+  - shot: {id: sales-crm-lost-reason-popup, record: deal, do: [{click: *lost}, {click: ".modal %lost_reason_id input"}, {click: ".o-autocomplete--dropdown-item:nth-child(1)"}], mark: ".modal %lost_reason_id", crop: modal}
+  - shot: {id: sales-crm-lost-banner, record: lost1, mark: .ribbon, crop: form}
+  - shot: {id: sales-crm-lost-filter, open: *pipe, view: list, context: &onlylost {default_type: opportunity, search_default_filter_lost: 1}, mark: .o_searchview_facet, crop: list}
+  - shot: {id: sales-crm-lost-custom-filter, open: *pipe, view: list, context: *onlylost, filter: "[('lost_reason_id', 'in', [@xml:crm.lost_reason_1])]", do: [{click: ".modal footer .btn-primary"}], mark: "last: .o_searchview_facet", crop: list}
+  - shot: {id: sales-crm-lost-custom-filter-popup, open: *pipe, view: list, context: *onlylost, filter: "[('lost_reason_id', 'in', [@xml:crm.lost_reason_1, @xml:crm.lost_reason_3])]", mark: "last: .modal .o_tree_editor_editor"}
+  - shot: {id: sales-crm-lost-restore-button, record: lost1, mark: "button[name=toggle_active]", crop: header}
+  - shot: {id: sales-crm-lost-unarchive-action, open: *pipe, view: list, context: *onlylost, do: [{click: "thead .o_list_record_selector input"}, {click: ".o_cp_action_menus .dropdown-toggle:last-of-type, .o_cp_action_menus button.dropdown-toggle"}], mark: ".o-dropdown--menu .o_menu_item:has(.oi-unarchive)", crop: [.o_control_panel, .o_list_table, .o-dropdown--menu]}
+
+  # --- Sales teams ---------------------------------------------------------------------------------
+  - shot: {id: sales-crm-team-form, path: /odoo/action-sales_team.crm_team_action_config/new}
+  - shot: {id: sales-crm-team-add-salespersons, record: europe, do: [{click: ".o-kanban-button-new, %member_ids button, %crm_team_member_ids button"}, {click: ".modal tr.o_data_row:nth-child(1) .o_list_record_selector input"}, {click: ".modal tr.o_data_row:nth-child(2) .o_list_record_selector input"}], mark: ".modal tr.o_data_row", crop: modal}
+  - settings: {crm_use_auto_assignment: true, is_membership_multi: true}
+  - write: {key: m1, values: {assignment_max: 30}}
+  - shot: {id: sales-crm-team-member-popup, record: europe, do: [{click: "%crm_team_member_ids .o_kanban_record"}, {wait: ".modal %user_id"}], mark: ".modal %assignment_max, .modal %assignment_domain", crop: modal}
+  - shot: {id: sales-crm-multi-teams-setting, open: *conf, setting: "%is_membership_multi"}
+  - shot: {id: sales-crm-teams-overview, open: sales_team.crm_team_action_pipeline, crop: .o_action_manager}
+
+  # --- Similar records -----------------------------------------------------------------------------
+  - shot: {id: sales-crm-merge-similar-button, record: opp9, mark: &similar "button[name=action_show_potential_duplicates]"}
+  - shot: {id: sales-crm-merge-select, record: opp9, do: [{click: *similar}, {click: .o_switch_view.o_list}, {click: "tr.o_data_row:nth-child(1) .o_list_record_selector input"}, {click: "tr.o_data_row:nth-child(2) .o_list_record_selector input"}, {click: ".o_cp_action_menus button.dropdown-toggle"}], mark: "last: .o-dropdown--menu .o_menu_item", crop: [.o_control_panel, .o_list_table, .o-dropdown--menu]}
+  - shot: {id: sales-crm-merge-contact-info, record: opp9, do: [{click: *similar}, {click: .o_switch_view.o_list}], mark: "th[data-name=email_from], td[name=email_from], th[data-name=phone], td[name=phone]", crop: list}
+
+  # --- Lead distribution ---------------------------------------------------------------------------
+  - shot: {id: sales-crm-lead-distribution-created-on, open: *leads, filter: "[('create_date', '>=', '2026-01-01 00:00:00')]", mark: ".modal .o_tree_editor_condition"}
+  - shot: {id: sales-crm-lead-distribution-sales-team, open: *leads, filter: "['&', ('create_date', '>=', '2026-01-01 00:00:00'), ('team_id', 'in', [@europe])]", mark: "last: .modal .o_tree_editor_condition"}
+  - shot: {id: sales-crm-lead-distribution-active, open: *leads, filter: "['&', '&', ('create_date', '>=', '2026-01-01 00:00:00'), ('team_id', 'in', [@europe]), '|', ('active', '=', True), ('active', '=', False)]", mark: "last: .modal .o_tree_editor_node:has(> .o_tree_editor_row > .o_tree_editor_connector)"}
+
+  # --- Lead scoring --------------------------------------------------------------------------------
+  - shot: {id: sales-crm-lead-scoring-probability, record: opp5, mark: "#probability"}
+  - shot: {id: sales-crm-lead-scoring-update-probabilities, open: *conf, do: [{click: "button[name='@xml:crm.crm_lead_pls_update_action']"}, {wait: ".modal %pls_start_date"}], mark: [".modal %pls_start_date", ".modal footer .btn-primary, .modal button[name=action_update_crm_lead_probabilities]"], crop: modal}
+  - write: {key: opp8, values: {probability: 50}}
+  - shot: {id: sales-crm-lead-scoring-gear-icon, record: opp8, mark: "button[name=action_set_automated_probability]", crop: header}
+  - shot: {id: sales-crm-lead-scoring-rule-based-setting, open: *conf, setting: "%crm_use_auto_assignment"}
+  - write: {key: europe, values: {assignment_domain: "[('probability', '>=', 20)]"}}
+  - shot: {id: sales-crm-lead-scoring-team-domain, record: europe, mark: "%assignment_domain", crop: form}
+
+  # --- Marketing attribution -----------------------------------------------------------------------
+  - shot: {id: sales-crm-attribution-reporting-menu, open: &lreport crm.crm_opportunity_report_action_lead, do: *repmenu, mark: "[data-menu-xmlid='crm.crm_opportunity_report_menu_lead']"}
+  - shot: {id: sales-crm-attribution-list-view-button, open: *lreport, mark: .o_switch_view.o_list, crop: .o_control_panel, pad: 0}
+  - shot: {id: sales-crm-attribution-search-panel, open: *lreport, view: list, context: &attribution {search_default_filter_lead: 1, search_default_filter_active: 1, search_default_filter_create_date: 1, search_default_source: 1, search_default_country: 2}, do: [{click: .o_searchview_dropdown_toggler}], mark: [".o_filter_menu .selected", ".o_group_by_menu .selected"], crop: [.o_control_panel, .o_search_bar_menu], pad: 0}
+  - shot: {id: sales-crm-attribution-nested-groups, open: *lreport, view: list, context: {search_default_filter_lead: 1, search_default_country: 1, search_default_city: 2}, mark: "last: .o_searchview_facet", crop: .o_control_panel, pad: 0}
+  - shot: {id: sales-crm-attribution-grouped-results, open: *lreport, view: list, context: *attribution, do: [{click: ".o_group_header:nth-child(1)"}, {click: "last: .o_group_header"}], crop: list}
+
+  # --- Quality leads -------------------------------------------------------------------------------
+  - record: {key: fav, model: ir.filters, values: {name: {en: Quality leads, hu: Minőségi érdeklődők, es: Leads de calidad, ro: Leaduri de calitate}, model_id: crm.lead, action_id: "@xml:crm.crm_opportunity_report_action_lead", user_id: "@xml:base.user_admin", is_default: true, context: "{'group_by': ['user_id']}", domain: "[('create_date', '>=', '2026-01-01'), ('stage_id', '!=', 1), ('type', '=', 'opportunity')]"}}
+  - shot: {id: sales-crm-quality-leads-report, open: *lreport, view: list, do: [{click: ".o_group_header:nth-child(1)"}], mark: .o_searchview_facet}
+  - shot: &quality
+      id: sales-crm-quality-leads-custom-filter
+      open: *lreport
+      filter: "['&', '&', '&', ('create_date', '>=', '2026-01-01 00:00:00'), ('stage_id', 'not in', [@xml:crm.stage_lead1]), ('user_id', 'in', [@xml:base.user_admin, @seller]), ('activity_ids', '!=', False)]"
+      mark: ".modal .o_tree_editor_condition"
+  - shot: {<<: *quality, id: sales-crm-quality-leads-include-archived, do: [{click: ".modal .form-switch input"}], mark: ".modal .form-switch"}
+  - shot: {<<: *quality, id: sales-crm-quality-leads-match-options, do: [{click: ".modal .o_tree_editor_connector button"}], mark: [".modal .o_tree_editor_connector button", .o-dropdown--menu]}
+  - shot: {<<: *quality, id: sales-crm-quality-leads-match-all, mark: "first: .modal .o_tree_editor_connector"}
+
+  # --- Unattended leads ----------------------------------------------------------------------------
+  - shot: {id: sales-crm-unattended-leads-report, open: *leads, view: list, context: {default_type: lead, search_default_activities_overdue: 1}, mark: ".o_searchview .o_searchview_facet"}
+  - shot: {id: sales-crm-unattended-leads-chatter, record: lead3, open: *leads, mark: .o-mail-ActivityList, crop: .o-mail-Chatter}
+  - shot: {id: sales-crm-unattended-leads-due-filter, open: *leads, filter: "[('activity_ids', 'any', ['&', ('activity_type_id', 'in', [@xml:mail.mail_activity_data_call]), ('date_deadline', '<=', '2026-03-10')])]", mark: "last: .modal .o_tree_editor_condition"}
+  - shot: {id: sales-crm-unattended-leads-custom-filter, open: *leads, filter: &unattended "['&', '&', ('activity_date_deadline', '<=', '2026-03-10'), ('team_id', 'in', [@europe, @public]), ('active', '=', True)]", mark: ".modal .o_tree_editor_condition"}
+  - shot: {id: sales-crm-unattended-leads-filter-facet, open: *leads, filter: *unattended, do: [{click: ".modal footer .btn-primary"}], mark: "last: .o_searchview_facet", crop: .o_control_panel, pad: 0}
+  - shot: {id: sales-crm-unattended-leads-groupings, open: *leads, context: {default_type: lead, search_default_salesperson: 1}, do: [{click: .o_searchview_dropdown_toggler}], mark: ".o_group_by_menu .selected", crop: [.o_control_panel, .o_search_bar_menu], pad: 0}
+
+  # --- Apps that are not installed yet -------------------------------------------------------------
+  - shot: {id: sales-crm-gamification-install, path: "/odoo/action-base.open_module_tree", do: [{click: .o_facet_remove}, {fill: [.o_searchview_input, gamification_sale_crm]}, {key: Enter}], mark: "first: .o_kanban_record button[name=button_immediate_install]"}
+  - shot: {id: sales-crm-resellers-module, path: "/odoo/action-base.open_module_tree", do: [{click: .o_facet_remove}, {fill: [.o_searchview_input, website_crm_partner_assign]}, {key: Enter}], mark: "first: .o_kanban_record button[name=button_immediate_install]"}

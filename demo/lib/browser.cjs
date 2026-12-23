@@ -10,6 +10,7 @@ const settle = async (page) => {
     await page.waitForTimeout(600);
 };
 let browser, context, page, options;
+const trouble = []; // errors on the pages, for the message about a picture that could not be taken
 
 async function start() {
     browser = await chromium.launch({ executablePath: process.env.DEMO_CHROMIUM,
@@ -22,6 +23,8 @@ async function start() {
     context.setDefaultTimeout(12000);
     // Remembered choices, such as optional columns, must not carry over to the next picture.
     await context.addInitScript(() => { try { localStorage.clear(); } catch { /* about:blank */ } });
+    context.on("weberror", (e) => trouble.push(e.error().stack || String(e.error())));
+    context.on("console", (m) => m.type() === "error" && trouble.push(m.text()));
     page = await context.newPage();
     await page.clock.install({ time: new Date(conf.now) });
     await page.goto(conf.url + "/web/login");
@@ -41,6 +44,7 @@ async function act(step) {
     else if (verb === "type") await first(arg[0]).pressSequentially(String(arg[1]), { delay: 40 });
     else if (verb === "upload") await page.locator(arg[0]).first().setInputFiles(arg[1]);
     else if (verb === "inside") await page.frameLocator(arg[0]).locator(arg[1]).first().click(); // a page in a page
+    else if (verb === "go") await page.goto(conf.url + arg);
     else if (verb === "key") await page.keyboard.press(arg);
     else if (verb === "wait") await first(arg).waitFor();
     else throw new Error("unknown action " + verb);
@@ -52,35 +56,51 @@ async function act(step) {
 const boxes = (selectors) => page.evaluate((list) => list.map((sel) => {
     // "first: .x" and "last: .x" take only one visible match instead of the union of all.
     const [, one, list_] = sel.match(/^(?:(first|last): )?(.*)$/s);
-    let found = [...document.querySelectorAll(list_)].map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height);
+    const parts = (e) => e.matches(".o_field_widget") ? [e, ...e.querySelectorAll(".o_list_renderer")] : [e]; // the head of a list sticks out of its field
+    let found = [...document.querySelectorAll(list_)].flatMap(parts).map((e) => e.getBoundingClientRect()).filter((r) => r.width && r.height);
     if (one) found = one === "first" ? found.slice(0, 1) : found.slice(-1);
     if (!found.length) throw new Error("nothing visible for " + sel);
     const x = Math.min(...found.map((r) => r.left)), y = Math.min(...found.map((r) => r.top));
     return { x, y, r: Math.max(...found.map((r) => r.right)), b: Math.max(...found.map((r) => r.bottom)) };
 }), selectors);
 
-let guest, member;
+let member;
+const guests = {};
 async function shot(s) {
-    if (s.guest && !guest) { // a visitor who is not signed in
+    member = member || page;
+    if (s.guest && !guests[s.guest]) { // true: a visitor who is not signed in, a login: a customer with portal access
         const other = await browser.newContext(options);
         other.setDefaultTimeout(12000);
-        guest = await other.newPage();
+        const guest = guests[s.guest] = await other.newPage();
         await guest.clock.install({ time: new Date(conf.now) });
+        if (s.guest !== true) {
+            await guest.goto(conf.url + "/web/login");
+            await guest.fill("#login", s.guest);
+            await guest.fill("#password", conf.password);
+            await guest.click(".oe_login_form button[type=submit]");
+            await guest.waitForURL((url) => !url.pathname.startsWith("/web/login"));
+        }
     }
-    member = member || page;
-    page = s.guest ? guest : member;
+    page = s.guest ? guests[s.guest] : member;
     await page.setViewportSize({ width: s.width || 1440, height: s.height || 1000 });
     // A blank page in between drops the state of the previous picture.
     await page.goto("about:blank");
     // Forms that are not in a menu open under the app that was used last.
     if (s.app) await context.addInitScript((id) => { try { sessionStorage.setItem("menu_id", id); } catch { /* about:blank */ } }, s.app);
+    if (s.pos) { // The till keeps its orders in the browser. Every picture starts with an empty one.
+        await page.goto(conf.url + "/web/static/img/favicon.ico");
+        await page.evaluate(async () => { for (const { name } of await indexedDB.databases()) await new Promise((done) => {
+            const request = indexedDB.deleteDatabase(name); request.onsuccess = request.onerror = request.onblocked = done; }); });
+    }
     await page.goto(s.path.startsWith("file:") ? s.path : conf.url + s.path);
-    await page.waitForSelector(s.ready || ".o_action_manager .o_view_controller, .o_action_manager .o_form_view, #wrapwrap");
+    await page.waitForSelector(s.ready || ".o_action_manager .o_view_controller, .o_action_manager .o_form_view, #wrapwrap",
+        { timeout: s.ready ? 60000 : 20000 }); // the website editor takes long to start
     await settle(page);
     for (const step of s.do || []) await act(step);
     // Everything in the crop (or the mark, in a full window) has to fit into the window, inner scroll areas included.
     const target = (s.crop || (s.full && s.highlight) || [])[0];
     if (target) await page.locator(target.replace(/^(first|last): /, ""))[target.startsWith("last: ") ? "last" : "first"]().evaluate((e) => {
+        e = e.closest(".o_setting_box") || e;
         const box = e.getBoundingClientRect();
         if (box.top < 0 || box.bottom > innerHeight - 180) e.scrollIntoView({ block: "center" });
     }, undefined, { timeout: 4000 });
@@ -128,7 +148,12 @@ const commands = {
     try { await start(); say({ ok: true }); } catch (e) { say({ error: String(e) }); process.exit(1); }
     for await (const line of readline.createInterface({ input: process.stdin })) {
         const [name, arg] = JSON.parse(line);
-        try { say({ ok: true, ...(await commands[name](arg)) }); } catch (e) { if (arg.out) await page.screenshot({ path: arg.out + ".failed.png", scale: "css" }).catch(() => {}); say({ error: String(e.message || e).split("\n").slice(0, 4).join(" | ") }); }
+        try { say({ ok: true, ...(await commands[name](arg)) }); } catch (e) {
+            if (arg.out) await page.screenshot({ path: arg.out + ".failed.png", scale: "css" }).catch(() => {});
+            // What the program itself says went wrong.
+            if (await page.locator(".o_error_dialog").count()) e = `${e.message || e}`.split("\n")[0] + "\n" + trouble.slice(-2).join(" / ").replace(/\n\s*/g, " / ").slice(0, 2500);
+            say({ error: String(e.message || e).split("\n").slice(0, 4).join(" | ") });
+        }
     }
     await browser.close();
 })();

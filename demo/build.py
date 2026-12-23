@@ -20,6 +20,8 @@ import socket
 import subprocess
 import sys
 import tempfile
+import uuid
+import zoneinfo
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -31,7 +33,7 @@ import markupsafe  # noqa: E402
 import openpyxl  # noqa: E402
 import yaml  # noqa: E402
 import odoo  # noqa: E402
-from odoo import SUPERUSER_ID, Command, api  # noqa: E402
+from odoo import SUPERUSER_ID, Command, api, fields  # noqa: E402
 import clock  # noqa: E402
 import drawings  # noqa: E402
 import mark  # noqa: E402
@@ -65,7 +67,7 @@ ACTIONS = {  # the menu in which a record opens when the step names no other
     'project.task': 'project.action_view_all_task',
 }
 ROUND = {'USD': 1, 'EUR': 1, 'HUF': 400, 'RON': 5}  # what a round example sum is multiplied with
-PASSWORD = 'demo'  # local throw-away databases only
+PASSWORD = 'demo-demo'  # test databases on this computer only; long enough for auth_password_policy
 
 
 def stay_local():
@@ -173,11 +175,17 @@ class Story:
         if isinstance(val, str) and val.startswith('@xml:'):
             return self.env.ref(val[5:]).id
         if isinstance(val, str) and val.startswith('@'):
-            return self.ids[val[1:]]
+            key, _, name = val[1:].partition('.')
+            return self.env[self.models[key]].browse(self.ids[key])[name] if name else self.ids[key]
         if isinstance(val, dict) and set(val) == set(LANGS):
             return self.value(val[self.lang])
         if isinstance(val, dict) and set(val) == {'day'}:
             return self.today + datetime.timedelta(days=val['day'])
+        if isinstance(val, dict) and set(val) == {'day', 'hour'}:  # a local time: {day: -1, hour: "8:02"}
+            hour, minute = map(int, str(val['hour']).split(':'))
+            day = datetime.date.fromisoformat(val['day']) if isinstance(val['day'], str) else self.today + datetime.timedelta(days=val['day'])
+            local = datetime.datetime.combine(day, datetime.time(hour, minute))
+            return local.replace(tzinfo=zoneinfo.ZoneInfo(self.conf['tz'])).astimezone(datetime.timezone.utc).replace(tzinfo=None)
         if isinstance(val, dict) and set(val) == {'amount'}:
             return val['amount'][self.conf['currency']]
         if isinstance(val, dict) and set(val) == {'round'}:  # a round sum, the same example in every currency
@@ -194,6 +202,8 @@ class Story:
                     return [plain(x) for x in v]
                 return {k: plain(x) for k, x in v.items()} if isinstance(v, dict) and set(v) != set(LANGS) else self.value(v)
             return plain(val['raw'])
+        if isinstance(val, dict) and set(val) == {'replace'}:  # lines instead of the ones that are there
+            return [Command.clear(), *self.value(val['replace'])]
         if isinstance(val, dict) and set(val) == {'split'}:  # shares on several analytic accounts
             return {str(self.ids[key]): share for key, share in val['split']}
         if isinstance(val, dict) and set(val) == {'image'}:
@@ -211,8 +221,10 @@ class Story:
                                            for term in domain], limit=1).id
         if isinstance(val, dict) and set(val) == {'field'}:
             key, name = val['field']
-            value = self.env[self.models[key]].browse(self.ids[key])[name]
-            return value.id if isinstance(value, odoo.models.BaseModel) else value
+            value = (self.env.ref(key[5:]) if key.startswith('@xml:') else self.env[self.models[key]].browse(self.ids[key]))[name]
+            if isinstance(value, odoo.models.BaseModel):
+                return value.id if len(value) < 2 and not name.endswith('_ids') else [Command.set(value.ids)]
+            return value
         if isinstance(val, list) and val and all(isinstance(v, dict) for v in val):
             return [Command.create({k: self.value(v) for k, v in line.items()}) for line in val]
         if isinstance(val, list):
@@ -299,6 +311,8 @@ class Story:
                              'tel:+1 (650) 555-0111': 'tel:' + conf['phone'], '+1 (650) 555-0111': conf['phone']}.items():
                 env.cr.execute("UPDATE ir_ui_view SET arch_db = replace(arch_db::text, %s, %s)::jsonb WHERE arch_db::text LIKE %s",
                                (old, new, f'%{old}%'))
+        company.partner_id.lang = conf['code']
+        env.ref('base.public_user').with_context(active_test=False).lang = conf['code']  # pages without a login, such as the kiosk
         self.user = user
 
         def partner(key, spec, parent=None):
@@ -548,6 +562,8 @@ class Story:
             return re.sub(r'@[\w:.]+', lambda m: str(self.value(m[0])), self.value(s['path']))
         if s.get('website'):
             return self.env[self.models[s['record']]].browse(self.ids[s['record']]).website_url
+        if s.get('pos'):  # the till itself
+            return f"/pos/ui?config_id={self.ids[s['pos']]}"
         if s.get('portal'):
             return self.env[self.models[s['record']]].browse(self.ids[s['record']]).get_portal_url()
         action = s['open'] if 'open' in s else ACTIONS.get(self.models[s['record']])
@@ -557,6 +573,92 @@ class Story:
         query = [f"view_type={s['view']}"] if s.get('view') else []
         query += ['debug=1'] if s.get('debug') else []
         return path + ('?' + '&'.join(query) if query else '')
+
+    def step_attendance(self, s):
+        """Working days of several employees. `extra` and `absent`: every how many days one of them stays longer or is away."""
+        for number, key in enumerate(s['employees']):
+            for day in range(s['from'], s['to'] + 1):
+                if (self.today + datetime.timedelta(days=day)).weekday() > 4 or day % s.get('absent', {}).get(key, 10**6) == 0:
+                    continue
+                start, end = 52 + (day * 7 + number * 5) % 14, (day * 5 + number * 3) % 16
+                long = day % s.get('extra', {}).get(key, 10**6) == 0
+                self.env['hr.attendance'].create({
+                    'employee_id': self.ids[key],
+                    'check_in': self.value({'day': day, 'hour': f'{7 + start // 60}:{start % 60}'}),
+                    'check_out': self.value({'day': day, 'hour': f'{18 if long else 17}:{end + (20 if long else 0)}'})})
+
+    def step_hours(self, s):
+        """Time spent on a task: lines of [day, hours, text, employee]."""
+        task = self.env['project.task'].browse(self.ids[s['task']])
+        for day, hours, text, who in s['lines']:
+            moment = self.at(day)
+            self.env['account.analytic.line'].create({
+                'project_id': task.project_id.id, 'task_id': task.id, 'date': moment.date(), 'unit_amount': hours,
+                'name': self.value(text), 'employee_id': self.ids[who],
+                **{k: self.value(v) for k, v in s.get('values', {}).items()}})
+
+    def step_make(self, s):
+        """Short form for a manufacturing order. `done` is the quantity that is produced at once."""
+        moment = self.at(s.get('at'))
+        product = self.env['product.product'].browse(self.ids[s['product']])
+        order = self.env['mrp.production'].with_user(self.user).create({
+            'product_id': product.id, 'product_qty': s.get('qty', 1), 'product_uom_id': product.uom_id.id,
+            'date_start': moment, **{k: self.value(v) for k, v in s.get('values', {}).items()}})
+        self.keep(s['key'], order)
+        for name in s.get('then', ['action_confirm']):
+            getattr(order, name)()
+        if order.workorder_ids:
+            self.keep(f"{s['key']}_wo", order.workorder_ids[0])
+        if s.get('done'):
+            order.qty_producing = s['done']
+            order._set_qty_producing()
+            order.with_context(skip_backorder=True, skip_consumption=True).button_mark_done()
+
+    def step_till(self, s):
+        """A day at a point of sale. Orders: {lines: [[product, quantity, discount]], partner, method, hour, key, invoice}.
+        The register stays open unless `close` is set; `counted` is the difference of the cash count at the end."""
+        config = self.env['pos.config'].browse(self.ids[s['config']])
+        self.at(s.get('at'))
+        if not config.current_session_id:
+            config.with_user(self.user).open_ui()
+            config.current_session_id.set_opening_control(self.value(s.get('opening', 0)), '')
+        session = config.current_session_id
+        self.keep(s.get('key', f"{s['config']}_session"), session)
+        for number, order in enumerate(s.get('orders', [])):
+            partner = self.env['res.partner'].browse(self.ids[order['partner']]) if order.get('partner') else self.env['res.partner']
+            moment = self.value({'day': s.get('at', 0), 'hour': order.get('hour', f'{8 + number // 2}:{number * 17 % 60:02d}')})
+            clock.move(moment)
+            lines = []
+            for key, quantity, *discount in order['lines']:
+                product = self.env['product.product'].browse(self.ids[key])
+                taxes = product.taxes_id.filtered(lambda t: t.company_id == config.company_id)
+                price = config.pricelist_id._get_product_price(product, quantity) if config.pricelist_id else product.lst_price
+                total = taxes.compute_all(price * (1 - (discount[0] if discount else 0) / 100), config.currency_id, quantity, product=product)
+                lines.append(Command.create({
+                    'product_id': product.id, 'full_product_name': product.display_name, 'qty': quantity, 'price_unit': price,
+                    'discount': discount[0] if discount else 0, 'tax_ids': [Command.set(taxes.ids)], 'pack_lot_ids': [],
+                    'price_subtotal': total['total_excluded'], 'price_subtotal_incl': total['total_included'],
+                    'uuid': str(uuid.uuid5(uuid.NAMESPACE_OID, f"{session.id}-{number}-{key}"))}))
+            total = config.currency_id.round(sum(line[2]['price_subtotal_incl'] for line in lines))
+            base = config.currency_id.round(sum(line[2]['price_subtotal'] for line in lines))
+            kind = order.get('method', 'cash' if number % 3 == 0 else 'bank')
+            method = config.payment_method_ids.filtered(lambda m: m.type == kind)[:1]
+            code = str(uuid.uuid5(uuid.NAMESPACE_OID, f'{session.id}-{number}'))
+            self.env['pos.order'].with_user(self.user).sync_from_ui([{
+                'name': f'Order {session.id:05d}-001-{number + 1:04d}',
+                'uuid': code, 'access_token': code, 'sequence_number': number + 1, 'session_id': session.id, 'user_id': self.user.id,
+                'date_order': fields.Datetime.to_string(moment), 'partner_id': partner.id, 'lines': lines,
+                'pricelist_id': config.pricelist_id.id, 'fiscal_position_id': False, 'last_order_preparation_change': '{}',
+                'amount_total': total, 'amount_tax': total - base, 'amount_paid': total, 'amount_return': 0, 'state': 'paid',
+                'to_invoice': order.get('invoice', False),
+                'payment_ids': [Command.create({'amount': total, 'name': fields.Datetime.to_string(moment), 'payment_method_id': method.id})]}])
+            if order.get('key'):
+                self.keep(order['key'], self.env['pos.order'].search([('uuid', '=', code)], limit=1))
+        if s.get('close'):
+            session.post_closing_cash_details(session.cash_register_balance_end + self.value(s.get('counted', 0)))
+            answer = session.close_session_from_ui()
+            if not answer.get('successful'):
+                raise ValueError(answer)
 
     def step_ui(self, s):
         self.env.cr.commit()
@@ -571,8 +673,13 @@ class Story:
     def short_forms(self, s):
         """setting: x, tab: x, mark: x, crop: <name>, filter: <domain>, and %field for the widget of a field."""
         s = dict(s)
-        if isinstance(s.get('do'), dict):  # other clicks per language
-            s['do'] = s['do'][self.lang]
+        for name in ('do', 'mark', 'crop'):
+            if isinstance(s.get(name), dict):  # other clicks or places per language
+                s[name] = s[name][self.lang]
+        if s.get('pos'):  # `cart` puts products on the order, `pay` goes on to the payment screen
+            cart = [{'click': f"[data-product-id='{self.ids[key]}']"} for key, times in s.pop('cart', []) for _ in range(times)]
+            pay = [{'click': '.pay-order-button'}, {'wait': '.payment-screen'}] if s.pop('pay', False) else []
+            s = {'ready': '.pos .product-screen, .pos .screen-login, .pos .floor-map', **s, 'do': [*cart, *pay, *s.get('do', [])]}
         if domain := s.pop('filter', None):  # the custom filter window; the rules are typed into its code editor
             domain = re.sub(r'@[\w:.]+', lambda m: str(self.value(m[0])), domain)
             s = {'debug': True, 'crop': 'modal', 'hide': '.o_domain_selector_debug_container, .o_debug_manager', **s, 'do': [
@@ -596,6 +703,7 @@ class Story:
 
         def fields(value):
             if isinstance(value, str):
+                value = re.sub(r'@name:([\w.]+)', lambda m: self.env.ref(m[1]).display_name, value)  # entries of the Actions menu
                 value = re.sub(r'@xml:([\w.]+)', lambda m: str(self.env.ref(m[1]).id), value)  # buttons of actions
                 return re.sub(r'%([a-z]\w*)', r'.o_field_widget[name=\1]', value)
             if isinstance(value, list):

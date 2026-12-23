@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 11:52+0100\n"
+"POT-Creation-Date: 2026-12-23 13:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Hungarian <hu@li.org>\n"
@@ -886,6 +886,7 @@ msgstr "**Statikus objektumok**: szállítási módok, fizetési módok, raktár
 #: ../../content/applications/websites/ecommerce/connectors.rst:34
 #: ../../content/applications/websites/ecommerce/connectors.rst:116
 #: ../../content/applications/websites/ecommerce/payments.rst:14
+#: ../../content/applications/websites/website.rst:28
 #: ../../content/applications/websites/website/configuration.rst:5
 #: ../../content/applications/websites/website/configuration/cookies_bar.rst:31
 #: ../../content/applications/websites/website/reporting/link_tracker.rst:10
@@ -4907,13 +4908,96 @@ msgstr "Google"
 msgid "The **Google** app connects your website to Google Analytics 4, Google Tag Manager, Google Ads, Search Console, Business Profile, and Merchant Center. All its settings are in one place: :menuselection:`Google --> Configuration --> Settings`."
 msgstr "A **Google** alkalmazás összekapcsolja a weboldalát a Google Analytics 4-gyel, a Google Tag Managerrel, a Google Adsszel, a Search Consoleval, a Business Profile-lal és a Merchant Centerrel. Az összes beállítása egy helyen van: :menuselection:`Google --> Konfiguráció --> Beállítások`."
 
-#: ../../content/applications/websites/google.rst:64
-msgid "The Google app is based on the :doc:`shared tracking base </applications/websites/website/tracking/overview>`: read the pages about :doc:`consent </applications/websites/website/tracking/cookie_consent>`, :doc:`privacy </applications/websites/website/tracking/privacy>`, and :doc:`testing </applications/websites/website/tracking/troubleshooting>`."
-msgstr "A Google alkalmazás a :doc:`közös követési alapra </applications/websites/website/tracking/overview>` épül: olvassa el a :doc:`hozzájárulásról </applications/websites/website/tracking/cookie_consent>`, az :doc:`adatvédelemről </applications/websites/website/tracking/privacy>` és a :doc:`tesztelésről </applications/websites/website/tracking/troubleshooting>` szóló oldalakat."
+#: ../../content/applications/websites/google.rst:14
+#: ../../content/applications/websites/google/tags.rst:3
+msgid "Tags and Analytics"
+msgstr "Címkék és Analytics"
 
+#: ../../content/applications/websites/google.rst:14
+msgid "Google tag (Google Analytics 4), Google Tag Manager, GA4 user ID and debug mode."
+msgstr "Google-címke (Google Analytics 4), Google Tag Manager, GA4 felhasználóazonosító és hibakeresési mód."
+
+#: ../../content/applications/websites/google.rst:19
+#: ../../content/applications/websites/google/consent_mode.rst:3
+msgid "Consent mode"
+msgstr "Hozzájárulási mód"
+
+#: ../../content/applications/websites/google.rst:19
+msgid "Advanced and basic Consent Mode v2, regional defaults, ads data redaction, URL passthrough."
+msgstr "Haladó és alapszintű Consent Mode v2, regionális alapértékek, hirdetési adatok kitakarása, URL-átadás."
+
+#: ../../content/applications/websites/google.rst:24
 #: ../../content/applications/websites/google/ads.rst:3
 msgid "Google Ads"
 msgstr "Google Ads"
+
+#: ../../content/applications/websites/google.rst:24
+msgid "Conversion actions, enhanced conversions, dynamic remarketing, cart data, new customers."
+msgstr "Konverziós műveletek, továbbfejlesztett konverziók, dinamikus remarketing, kosáradatok, új vevők."
+
+#: ../../content/applications/websites/google.rst:29
+#: ../../content/applications/websites/google/measurement_protocol.rst:3
+msgid "Measurement Protocol"
+msgstr "Measurement Protocol"
+
+#: ../../content/applications/websites/google.rst:29
+msgid "Send refunds, lead stages, store sales, and confirmed purchases to GA4 from the server."
+msgstr "Küldjön visszatérítéseket, lead szakaszokat, üzleti eladásokat és megerősített vásárlásokat a GA4-be a szerverről."
+
+#: ../../content/applications/websites/google.rst:34
+#: ../../content/applications/websites/google/connection.rst:3
+msgid "Connection"
+msgstr "Kapcsolat"
+
+#: ../../content/applications/websites/google.rst:34
+msgid "Connect a Google account with your own OAuth client or through a broker."
+msgstr "Csatlakoztasson Google-fiókot saját OAuth-klienssel vagy közvetítőn keresztül."
+
+#: ../../content/applications/websites/google.rst:39
+msgid "Search Console and reviews"
+msgstr "Search Console és értékelések"
+
+#: ../../content/applications/websites/google.rst:39
+msgid "Search statistics and Business Profile reviews in Odoo."
+msgstr "Keresési statisztikák és Business Profile-értékelések az Odoo-ban."
+
+#: ../../content/applications/websites/google.rst:44
+#: ../../content/applications/websites/google/merchant_center.rst:3
+msgid "Merchant Center"
+msgstr "Merchant Center"
+
+#: ../../content/applications/websites/google.rst:44
+msgid "Product feed, Merchant API synchronization, product statuses, promotions, Customer Reviews."
+msgstr "Termékfeed, Merchant API-szinkronizálás, termékállapotok, promóciók, vásárlói értékelések."
+
+#: ../../content/applications/websites/google.rst:49
+#: ../../content/applications/websites/google/offline_conversions.rst:3
+msgid "Offline conversions and audiences"
+msgstr "Offline konverziók és közönségek"
+
+#: ../../content/applications/websites/google.rst:49
+msgid "Upload orders to Google Ads and feed Customer Match audiences."
+msgstr "Töltse fel a rendeléseket a Google Ads-be, és táplálja a Customer Match közönségeket."
+
+#: ../../content/applications/websites/google.rst:54
+msgid "Google Ads lead forms"
+msgstr "Google Ads leadűrlapok"
+
+#: ../../content/applications/websites/google.rst:54
+msgid "Create CRM leads from lead form assets and report the lead stages."
+msgstr "Hozzon létre CRM-érdeklődőket a leadűrlap-eszközökből, és jelentse a lead szakaszokat."
+
+#: ../../content/applications/websites/google.rst:59
+msgid "Table reservations"
+msgstr "Asztalfoglalás"
+
+#: ../../content/applications/websites/google.rst:59
+msgid "Reservation link on the Business Profile, and bookings on Google through the Actions Center."
+msgstr "Foglalási link a Business Profile-on, valamint foglalás a Google-on az Actions Centeren keresztül."
+
+#: ../../content/applications/websites/google.rst:64
+msgid "The Google app is based on the :doc:`shared tracking base </applications/websites/website/tracking/overview>`: read the pages about :doc:`consent </applications/websites/website/tracking/cookie_consent>`, :doc:`privacy </applications/websites/website/tracking/privacy>`, and :doc:`testing </applications/websites/website/tracking/troubleshooting>`."
+msgstr "A Google alkalmazás a :doc:`közös követési alapra </applications/websites/website/tracking/overview>` épül: olvassa el a :doc:`hozzájárulásról </applications/websites/website/tracking/cookie_consent>`, az :doc:`adatvédelemről </applications/websites/website/tracking/privacy>` és a :doc:`tesztelésről </applications/websites/website/tracking/troubleshooting>` szóló oldalakat."
 
 #: ../../content/applications/websites/google/ads.rst:5
 msgid "The Google app reports the actions of the website to Google Ads as **conversions**, so that your campaigns optimize for sales and leads, and sends the products viewed and bought for **dynamic remarketing**. Conversions are sent by the Google tag when the visitor accepted the marketing cookies."
@@ -5058,10 +5142,6 @@ msgstr ":doc:`offline_conversions`"
 msgid ":doc:`/applications/websites/website/tracking/privacy`"
 msgstr ":doc:`/applications/websites/website/tracking/privacy`"
 
-#: ../../content/applications/websites/google/connection.rst:3
-msgid "Connection"
-msgstr "Kapcsolat"
-
 #: ../../content/applications/websites/google/connection.rst:5
 msgid "Search Console, Business Profile, Merchant Center, offline conversions, and Customer Match use the Google APIs. They need a Google account that manages the assets (the website property, the business location, the Merchant Center account, the Google Ads account) and a :doc:`connection </applications/websites/website/tracking/connections>` between Odoo and that account."
 msgstr "A Search Console, a Business Profile, a Merchant Center, az offline konverziók és a Customer Match a Google API-kat használja. Szükségük van egy Google-fiókra, amely kezeli az eszközöket (a weboldal-tulajdont, az üzleti helyszínt, a Merchant Center-fiókot, a Google Ads-fiókot), valamint az Odoo és e fiók közötti :doc:`kapcsolatra </applications/websites/website/tracking/connections>`."
@@ -5110,10 +5190,6 @@ msgstr ":doc:`search_console_reviews`"
 #: ../../content/applications/websites/google/connection.rst:48
 msgid ":doc:`merchant_center`"
 msgstr ":doc:`merchant_center`"
-
-#: ../../content/applications/websites/google/consent_mode.rst:3
-msgid "Consent mode"
-msgstr "Hozzájárulási mód"
 
 #: ../../content/applications/websites/google/consent_mode.rst:5
 msgid "*Google Consent Mode v2* tells the Google tags what the visitor allowed, so that they adapt their behavior. It is required for the audiences and measurement of Google Ads in the European Economic Area. The Google app sends the seven consent signals of Consent Mode v2 and updates them when the visitor makes a choice in the :doc:`consent banner or consent platform </applications/websites/website/tracking/cookie_consent>`:"
@@ -5377,10 +5453,6 @@ msgstr "Ugyanazon szabály konverziói a GA4-nek is elküldésre kerülnek, ha a
 msgid ":doc:`/applications/sales/crm/optimize/lead_tracking`"
 msgstr ":doc:`/applications/sales/crm/optimize/lead_tracking`"
 
-#: ../../content/applications/websites/google/measurement_protocol.rst:3
-msgid "Measurement Protocol"
-msgstr "Measurement Protocol"
-
 #: ../../content/applications/websites/google/measurement_protocol.rst:5
 msgid "The **GA4 Measurement Protocol** lets the server send events to Google Analytics 4 when no browser is involved: a refund posted by the accountant, a lead that moves in the CRM pipeline, a sale at the point of sale, or a purchase confirmed days after the visit. The server events are queued, sent every few minutes, and visible in the :doc:`server events list </applications/websites/website/tracking/server_events>`."
 msgstr "A **GA4 Measurement Protocol** lehetővé teszi, hogy a szerver eseményeket küldjön a Google Analytics 4-nek, ha nincs jelen böngésző: a könyvelő által könyvelt visszatérítés, a CRM értékesítési folyamatában haladó érdeklődő, egy eladás a kassza-pontnál, vagy a látogatás után napokkal visszaigazolt vásárlás. A szerveres események sorba kerülnek, néhány percenként elküldésre kerülnek, és a :doc:`szerveres események listájában </applications/websites/website/tracking/server_events>` láthatók."
@@ -5489,10 +5561,6 @@ msgstr "Tesztelés közben engedélyezze az :guilabel:`MP ellenőrző mód` beá
 #: ../../content/applications/websites/google/measurement_protocol.rst:88
 msgid ":doc:`tags`"
 msgstr ":doc:`tags`"
-
-#: ../../content/applications/websites/google/merchant_center.rst:3
-msgid "Merchant Center"
-msgstr "Merchant Center"
 
 #: ../../content/applications/websites/google/merchant_center.rst:5
 msgid "Google Merchant Center displays your products in Google Shopping, Free listings, Performance Max, and YouTube. The app offers two ways to give your products to Merchant Center, which can be used together:"
@@ -5735,10 +5803,6 @@ msgstr ":doc:`/applications/websites/ecommerce/product_feeds`"
 #: ../../content/applications/websites/meta/catalog.rst:112
 msgid ":doc:`/applications/websites/ecommerce/tracking`"
 msgstr ":doc:`/applications/websites/ecommerce/tracking`"
-
-#: ../../content/applications/websites/google/offline_conversions.rst:3
-msgid "Offline conversions and audiences"
-msgstr "Offline konverziók és közönségek"
 
 #: ../../content/applications/websites/google/offline_conversions.rst:5
 msgid "Many sales are completed after the click: a bank transfer paid three days later, an order confirmed by a salesperson, a quote that becomes a deal. The app uploads these results to Google Ads, with the **Data Manager API**, and feeds **Customer Match** lists with your customers. Both require the :doc:`Google connection <connection>` and the Google Ads account."
@@ -6432,10 +6496,6 @@ msgstr ":doc:`/applications/sales/point_of_sale/restaurant/table_booking`"
 #: ../../content/applications/websites/meta/whatsapp.rst:160
 msgid ":doc:`connection`"
 msgstr ":doc:`connection`"
-
-#: ../../content/applications/websites/google/tags.rst:3
-msgid "Tags and Analytics"
-msgstr "Címkék és Analytics"
 
 #: ../../content/applications/websites/google/tags.rst:5
 msgid "The Google app loads the Google tag (`gtag.js`, for Google Analytics 4 and Google Ads), Google Tag Manager, or both, only after the :doc:`visitor's consent </applications/websites/website/tracking/cookie_consent>`, with the :doc:`Consent Mode <consent_mode>` signals already set."
@@ -7637,6 +7697,68 @@ msgstr "Meta"
 msgid "The **Meta** app connects your website, your shop, your CRM, and your point of sale to Facebook and Instagram. All its settings are in one place: :menuselection:`Meta --> Configuration --> Settings`."
 msgstr "A **Meta** alkalmazás összekapcsolja a weboldalát, a webáruházát, a CRM-jét és az értékesítési pontját a Facebookkal és az Instagrammal. Az összes beállítása egy helyen van: :menuselection:`Meta --> Konfiguráció --> Beállítások`."
 
+#: ../../content/applications/websites/meta.rst:13
+#: ../../content/applications/websites/meta/pixel.rst:3
+msgid "Meta Pixel"
+msgstr "Meta Pixel"
+
+#: ../../content/applications/websites/meta.rst:13
+msgid "Measure the visits and purchases in Meta Ads Manager, with the consent of the visitors."
+msgstr "Mérje a látogatásokat és a vásárlásokat a Meta Ads Managerben, a látogatók hozzájárulásával."
+
+#: ../../content/applications/websites/meta.rst:18
+#: ../../content/applications/websites/meta/conversions_api.rst:3
+msgid "Conversions API"
+msgstr "Conversions API"
+
+#: ../../content/applications/websites/meta.rst:18
+msgid "Send purchases, leads, store sales, and CRM stages from the server, deduplicated with the pixel."
+msgstr "Küldjön vásárlásokat, érdeklődőket, üzleti eladásokat és CRM-szakaszokat a szerverről, a pixellel deduplikálva."
+
+#: ../../content/applications/websites/meta.rst:23
+#: ../../content/applications/websites/meta/connection.rst:3
+msgid "Connection and webhooks"
+msgstr "Kapcsolat és webhookok"
+
+#: ../../content/applications/websites/meta.rst:23
+msgid "Connect a Meta account with your own app or a broker, and receive Meta notifications."
+msgstr "Csatlakoztasson Meta-fiókot saját alkalmazással vagy közvetítővel, és fogadja a Meta értesítéseit."
+
+#: ../../content/applications/websites/meta.rst:28
+msgid "Product catalog"
+msgstr "Termékkatalógus"
+
+#: ../../content/applications/websites/meta.rst:28
+msgid "Publish your products in a Meta catalog, with real-time price and stock updates."
+msgstr "Tegye közzé termékeit egy Meta-katalógusban, valós idejű ár- és készletfrissítéssel."
+
+#: ../../content/applications/websites/meta.rst:33
+#: ../../content/applications/websites/meta/lead_ads.rst:3
+msgid "Lead Ads and Conversion Leads"
+msgstr "Lead Ads és Conversion Leads"
+
+#: ../../content/applications/websites/meta.rst:33
+msgid "Create CRM leads from Facebook and Instagram lead forms and report their stages to Meta."
+msgstr "Hozzon létre CRM-érdeklődőket a Facebook- és Instagram-leadűrlapokból, és jelentse a szakaszaikat a Metának."
+
+#: ../../content/applications/websites/meta.rst:38
+#: ../../content/applications/websites/meta/social.rst:3
+msgid "Facebook and Instagram inbox and posts"
+msgstr "Facebook- és Instagram-postaláda és bejegyzések"
+
+#: ../../content/applications/websites/meta.rst:38
+msgid "Answer messages in Discuss and publish posts on your pages and Instagram accounts."
+msgstr "Válaszoljon az üzenetekre a Beszélgetések alkalmazásban, és tegyen közzé bejegyzéseket oldalain és Instagram-fiókjaiban."
+
+#: ../../content/applications/websites/meta.rst:43
+#: ../../content/applications/websites/meta/whatsapp.rst:3
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: ../../content/applications/websites/meta.rst:43
+msgid "Send templates and answer customers on WhatsApp with the official Cloud API."
+msgstr "Küldjön sablonokat és válaszoljon a vevőknek WhatsAppon a hivatalos Cloud API-val."
+
 #: ../../content/applications/websites/meta.rst:48
 msgid "The Meta app is based on the :doc:`shared tracking base </applications/websites/website/tracking/overview>`: read the pages about :doc:`consent </applications/websites/website/tracking/cookie_consent>`, :doc:`privacy </applications/websites/website/tracking/privacy>`, and :doc:`testing </applications/websites/website/tracking/troubleshooting>`."
 msgstr "A Meta alkalmazás a :doc:`közös követési alapra </applications/websites/website/tracking/overview>` épül: olvassa el a :doc:`hozzájárulásról </applications/websites/website/tracking/cookie_consent>`, az :doc:`adatvédelemről </applications/websites/website/tracking/privacy>` és a :doc:`tesztelésről </applications/websites/website/tracking/troubleshooting>` szóló oldalakat."
@@ -7781,10 +7903,6 @@ msgstr "A katalógusfrissítések nem függnek a látogatók sütijeitől: nem t
 msgid "Check in Commerce Manager, under *Catalog > Items* and *Diagnostics*, that the products arrive and that Meta does not report issues. The events of the pixel should show a high *match rate* of the content IDs with the catalog in Events Manager."
 msgstr "A Commerce Managerben, a *Catalog > Items* és a *Diagnostics* alatt ellenőrizze, hogy a termékek megérkeznek, és a Meta nem jelez problémát. A pixel eseményeinek magas *egyezési arányt* kell mutatniuk a tartalomazonosítók és a katalógus között az Events Managerben."
 
-#: ../../content/applications/websites/meta/connection.rst:3
-msgid "Connection and webhooks"
-msgstr "Kapcsolat és webhookok"
-
 #: ../../content/applications/websites/meta/connection.rst:5
 msgid "The Conversions API (without an access token), the product catalog, Lead Ads, the Facebook and Instagram pages, and WhatsApp use the Meta API. They need a **Meta connection** to the account that manages your business assets, and, to receive notifications in real time, a **webhook**."
 msgstr "A Conversions API (hozzáférési token nélkül), a termékkatalógus, a Lead Ads, a Facebook- és Instagram-oldalak és a WhatsApp a Meta API-t használja. Szükségük van egy **Meta-kapcsolatra** az üzleti eszközeit kezelő fiókhoz, valamint az értesítések valós idejű fogadásához egy **webhookra**."
@@ -7918,10 +8036,6 @@ msgstr ":doc:`lead_ads`"
 #: ../../content/applications/websites/meta/social.rst:103
 msgid ":doc:`whatsapp`"
 msgstr ":doc:`whatsapp`"
-
-#: ../../content/applications/websites/meta/conversions_api.rst:3
-msgid "Conversions API"
-msgstr "Conversions API"
 
 #: ../../content/applications/websites/meta/conversions_api.rst:5
 msgid "The **Conversions API** sends events to Meta **from the server**, in addition to (or instead of) the :doc:`pixel <pixel>`. It is not affected by ad blockers or by the browsers that limit scripts, and it can report events that happen when nobody is on the website: a payment confirmed later, a lead qualified by a salesperson, or a sale at the store counter."
@@ -8085,10 +8199,6 @@ msgstr "A :menuselection:`Meta --> Szerveres események` lista mutatja az elkül
 #: ../../content/applications/websites/meta/conversions_api.rst:138
 msgid ":doc:`pixel`"
 msgstr ":doc:`pixel`"
-
-#: ../../content/applications/websites/meta/lead_ads.rst:3
-msgid "Lead Ads and Conversion Leads"
-msgstr "Lead Ads és Conversion Leads"
 
 #: ../../content/applications/websites/meta/lead_ads.rst:5
 msgid "With **Lead Ads**, people fill in a form inside the Facebook or Instagram ad, without visiting your website. Odoo receives each lead **in real time** in the CRM, with its ad and its campaign. Then, with **Conversion Leads**, Odoo reports to Meta what happens to these leads (qualified, won, lost), so that Meta shows your ads to the people who are most likely to become customers."
@@ -8266,10 +8376,6 @@ msgstr "A leggyakoribb problémák: egy nem feliratkoztatott oldal, a letiltott 
 #: ../../content/applications/websites/meta/pixel.rst:117
 msgid ":doc:`conversions_api`"
 msgstr ":doc:`conversions_api`"
-
-#: ../../content/applications/websites/meta/pixel.rst:3
-msgid "Meta Pixel"
-msgstr "Meta Pixel"
 
 #: ../../content/applications/websites/meta/pixel.rst:5
 msgid "The **Meta Pixel** measures what your visitors do on the website (page views, product views, searches, carts, checkouts, purchases, leads) in Meta Ads Manager. It lets you build audiences, optimize campaigns for conversions, and measure their results."
@@ -8459,10 +8565,6 @@ msgstr "Minden eseménynek egyedi azonosítója van. Amikor a :doc:`Conversions 
 msgid "Check the events with the **Meta Pixel Helper** browser extension, or in the *Test events* tab of Events Manager. See :ref:`meta/capi/test` and :doc:`/applications/websites/website/tracking/troubleshooting`."
 msgstr "Ellenőrizze az eseményeket a **Meta Pixel Helper** böngészőbővítménnyel, vagy az Events Manager *Test events* lapján. Lásd: :ref:`meta/capi/test` és :doc:`/applications/websites/website/tracking/troubleshooting`."
 
-#: ../../content/applications/websites/meta/social.rst:3
-msgid "Facebook and Instagram inbox and posts"
-msgstr "Facebook- és Instagram-postaláda és bejegyzések"
-
 #: ../../content/applications/websites/meta/social.rst:5
 msgid "The **Meta Social** feature brings the conversations of your Facebook pages and Instagram professional accounts into **Discuss**, and lets you publish posts on them from Odoo. Your team answers the customers who write on Messenger or Instagram without leaving Odoo, and plans the posts of all the accounts in one place."
 msgstr "A **Meta Social** funkció a Facebook-oldalai és Instagram-üzleti fiókjai beszélgetéseit a **Discuss** alkalmazásba hozza, és lehetővé teszi, hogy az Odoóból bejegyzéseket tegyen közzé rajtuk. A csapata anélkül válaszol a Messengeren vagy az Instagramon író ügyfeleknek, hogy kilépne az Odoóból, és egy helyen tervezi az összes fiók bejegyzését."
@@ -8570,10 +8672,6 @@ msgstr "A bejegyzés állapotai: :guilabel:`Piszkozat`, :guilabel:`Ütemezett`, 
 #: ../../content/applications/websites/meta/social.rst:97
 msgid "The messages and the posts are not related to the cookie consent: they are the communication between your company and the people who contacted you. The data of the contacts (names, user names, messages) are stored in Odoo; mention it in your privacy policy."
 msgstr "Az üzenetek és a bejegyzések nem kapcsolódnak a sütihozzájáruláshoz: ez a vállalata és a megkeresők közötti kommunikáció. A kapcsolatok adatai (nevek, felhasználónevek, üzenetek) az Odoóban tárolódnak; említse meg az adatvédelmi tájékoztatójában."
-
-#: ../../content/applications/websites/meta/whatsapp.rst:3
-msgid "WhatsApp"
-msgstr "WhatsApp"
 
 #: ../../content/applications/websites/meta/whatsapp.rst:5
 msgid "With the **WhatsApp** feature, you talk to your customers on WhatsApp from Odoo, through the official **WhatsApp Business Cloud API** of Meta. You can send message **templates** from contacts, quotations, sales orders, invoices, and CRM leads, receive the answers in **Discuss**, and follow the delivery of each message (sent, delivered, read, failed)."
@@ -8759,6 +8857,83 @@ msgstr "Weboldal"
 msgid "**Odoo Website** offers a user-friendly platform for creating and managing your website. It includes various tools and features to help you design, publish, and maintain web pages without needing advanced technical skills. You can easily customize layouts, add multimedia content, and integrate with other Odoo apps to expand your website's functionality."
 msgstr "**Odoo Weboldal** felhasználóbarát platformot kínál weboldala létrehozásához és kezeléséhez. Számos eszközt és funkciót tartalmaz, amelyek segítenek a weboldalak tervezésében, közzétételében és karbantartásában anélkül, hogy fejlett technikai ismeretekre lenne szükség. Könnyedén testreszabhatja az elrendezéseket, hozzáadhat multimédiás tartalmakat, és integrálhatja más Odoo alkalmazásokkal a weboldal funkcionalitásának bővítése érdekében."
 
+#: ../../content/applications/websites/website.rst:16
+#: ../../content/applications/websites/website/web_design.rst:7
+msgid "Web design"
+msgstr "Webdesign"
+
+#: ../../content/applications/websites/website.rst:16
+msgid "Design your website using building blocks and website themes."
+msgstr "Tervezze meg weboldalát építőelemek és weboldaltémák segítségével."
+
+#: ../../content/applications/websites/website.rst:22
+#: ../../content/applications/websites/website/structure.rst:7
+msgid "Structure"
+msgstr "Struktúra"
+
+#: ../../content/applications/websites/website.rst:22
+msgid "Manage website pages, menus, and search engine optimization."
+msgstr "Kezelje a weboldal oldalait, menüit és a keresőoptimalizálást."
+
+#: ../../content/applications/websites/website.rst:28
+msgid "Configure domain names, address autocompletion, Google Search Console, cookies bar, translations, multiple websites, form spam protection, content delivery network (CDN)."
+msgstr "Konfigurálja a domainneveket, a cím automatikus kiegészítését, a Google Search Console-t, a sütik sávot, a fordításokat, a több weboldalt, az űrlapok spam elleni védelmét és a tartalomszolgáltató hálózatot (CDN)."
+
+#: ../../content/applications/websites/website.rst:35
+#: ../../content/applications/websites/website/configuration/multi_website.rst:164
+#: ../../content/applications/websites/website/reporting.rst:5
+msgid "Reporting"
+msgstr "Jelentések"
+
+#: ../../content/applications/websites/website.rst:35
+msgid "Monitor your website's traffic with website analytics and set up link trackers."
+msgstr "Kövesse nyomon weboldala forgalmát a weboldal-analitikával, és állítson be linkkövetőket."
+
+#: ../../content/applications/websites/website.rst:40
+#: ../../content/applications/websites/website/tracking.rst:5
+msgid "Tracking and consent"
+msgstr "Követés és hozzájárulás"
+
+#: ../../content/applications/websites/website.rst:40
+msgid "Connect your website to Google and Meta: cookie consent, server events, connections, and privacy."
+msgstr "Kapcsolja össze weboldalát a Google-lel és a Metával: süti-hozzájárulás, szerveresemények, kapcsolatok és adatvédelem."
+
+#: ../../content/applications/websites/website.rst:46
+#: ../../content/applications/websites/website/mail_groups.rst:3
+msgid "Mail groups"
+msgstr "Levelezési csoportok"
+
+#: ../../content/applications/websites/website.rst:46
+msgid "Configure mail groups to allow website visitors to participate in public discussions via email."
+msgstr "Konfiguráljon levelezési csoportokat, hogy a weboldal látogatói e-mailben vehessenek részt nyilvános beszélgetésekben."
+
+#: ../../content/applications/websites/website.rst:52
+#: ../../content/applications/websites/website/store_locator.rst:3
+msgid "Store locator"
+msgstr "Üzletkereső"
+
+#: ../../content/applications/websites/website.rst:52
+msgid "Publish your physical stores with their address and opening hours."
+msgstr "Tegye közzé fizikai üzleteit a címükkel és nyitvatartási idejükkel."
+
+#: ../../content/applications/websites/website.rst:57
+#: ../../content/applications/websites/website/appointments.rst:3
+msgid "Online appointments"
+msgstr "Online időpontfoglalás"
+
+#: ../../content/applications/websites/website.rst:57
+msgid "Let visitors book an appointment on the website and pay for it online."
+msgstr "Tegye lehetővé, hogy a látogatók időpontot foglaljanak a weboldalon, és online fizessenek érte."
+
+#: ../../content/applications/websites/website.rst:62
+#: ../../content/applications/websites/website/table_booking.rst:3
+msgid "Online table booking"
+msgstr "Online asztalfoglalás"
+
+#: ../../content/applications/websites/website.rst:62
+msgid "Let guests book a table at your restaurants on the website, or with a widget on another website."
+msgstr "Tegye lehetővé, hogy a vendégek asztalt foglaljanak éttermeibe a weboldalon vagy egy másik weboldalon elhelyezett widgettel."
+
 #: ../../content/applications/websites/website.rst:69
 msgid ":doc:`Map your own domain name <website/configuration/domain_names>` to the database so that visitors can access the website with an address such as `www.example.com`."
 msgstr ":doc:`Rendelje a saját domainnevét <website/configuration/domain_names>` az adatbázishoz, hogy a látogatók például `www.example.com` formátumú címen érhessék el a weboldalt."
@@ -8766,10 +8941,6 @@ msgstr ":doc:`Rendelje a saját domainnevét <website/configuration/domain_names
 #: ../../content/applications/websites/website.rst:73
 msgid ":doc:`../general/integrations/unsplash`"
 msgstr ":doc:`../general/integrations/unsplash`"
-
-#: ../../content/applications/websites/website/appointments.rst:3
-msgid "Online appointments"
-msgstr "Online időpontfoglalás"
 
 #: ../../content/applications/websites/website/appointments.rst:5
 msgid "The *eYssen Appointment (Website)* module (`appointment_website`) publishes the appointment types configured in the **Appointments** app on the website, so that visitors can book a slot themselves. The *eYssen Appointment (Website Payment)* module (`appointment_website_payment`) adds a payment step for paid appointment types."
@@ -9975,11 +10146,6 @@ msgstr "Kattintson az :guilabel:`Árlisták` gombra új árlisták meghatározá
 msgid "Select the pricelist or click :guilabel:`New` to create a new one, then select the :guilabel:`Configuration` tab and set the :guilabel:`Website` field."
 msgstr "Válassza ki az árlistát, vagy kattintson az :guilabel:`Új` gombra egy új létrehozásához, majd válassza ki a :guilabel:`Konfiguráció` fület, és állítsa be a :guilabel:`Weboldal` mezőt."
 
-#: ../../content/applications/websites/website/configuration/multi_website.rst:164
-#: ../../content/applications/websites/website/reporting.rst:5
-msgid "Reporting"
-msgstr "Jelentések"
-
 #: ../../content/applications/websites/website/configuration/multi_website.rst:169
 msgid "Each website has its own :ref:`analytics <analytics/plausible>`. To switch between websites, click the buttons in the upper right corner."
 msgstr "Minden weboldalnak megvan a saját :ref:`analitikája <analytics/plausible>`. A weboldalak közötti váltáshoz kattintson a jobb felső sarokban található gombokra."
@@ -10390,10 +10556,6 @@ msgstr "Amikor egy régiót választott látogató portálfiókkal lép be, a r�
 msgid "With the **Theme Prime** theme, install the *Website Region Selector - Theme Prime* module (`website_region_selector_theme_prime`) as well, so that the selector button is rendered in that theme's header."
 msgstr "A **Theme Prime** téma esetén telepítse a *Website Region Selector - Theme Prime* modult (`website_region_selector_theme_prime`) is, hogy a választó gombja megjelenjen az adott téma fejlécében."
 
-#: ../../content/applications/websites/website/mail_groups.rst:3
-msgid "Mail groups"
-msgstr "Levelezési csoportok"
-
 #: ../../content/applications/websites/website/mail_groups.rst:5
 msgid "The **mail groups** feature allows website visitors to have a public discussion by email. They can join a group to receive emails from other group members (i.e., website users who have subscribed to the group) and send new ones to all group members."
 msgstr "A **levelezési csoportok** funkció lehetővé teszi a weboldal látogatói számára, hogy nyilvános vitát folytassanak e-mailben. Csatlakozhatnak egy csoporthoz, hogy e-maileket kapjanak a csoport többi tagjától (azaz a csoporthoz feliratkozott weboldal felhasználóktól), és újakat küldhetnek az összes csoporttagnak."
@@ -10731,10 +10893,6 @@ msgstr "A követett linkek teljesítményének méréséhez kattintson a :guilab
 msgid "Scroll down to the :guilabel:`Statistics` section to get an overview of the number of clicks of your tracked links. You can display information for a specific period by clicking the :guilabel:`All Time`, :guilabel:`Last Month`, or :guilabel:`Last Week` options."
 msgstr "Görgessen le a :guilabel:`Statisztikák` szakaszhoz, hogy áttekintést kapjon a követett linkek kattintásainak számáról. Meghatározott időszakra vonatkozó információkat jeleníthet meg a :guilabel:`Összes idő`, :guilabel:`Elmúlt hónap`, vagy :guilabel:`Elmúlt hét` opciókra kattintva."
 
-#: ../../content/applications/websites/website/store_locator.rst:3
-msgid "Store locator"
-msgstr "Üzletkereső"
-
 #: ../../content/applications/websites/website/store_locator.rst:5
 msgid "The *Website Store Locator* module (`website_store_locator`) publishes the company's physical stores on a public page at `/stores`, with their address, contact details, opening hours and a short description. The page is crawlable, so the stores can be found through search engines as well."
 msgstr "A *Website Store Locator* modul (`website_store_locator`) a `/stores` címen lévő nyilvános oldalon teszi közzé a vállalat fizikai üzleteit, a címükkel, elérhetőségeikkel, nyitvatartásukkal és egy rövid leírással. Az oldal indexelhető, így az üzletek a keresőmotorokon keresztül is megtalálhatók."
@@ -10795,17 +10953,36 @@ msgstr "A közzétett üzletek a `/stores` címen jelennek meg, mindegyik egy-eg
 msgid "When :doc:`Click & Collect <../ecommerce/shipping>` is also in use, the same opening hours are shown on the store locator page and in the Click & Collect step of the checkout: both read the same field. Install the *Website Store Locator / Click & Collect bridge* module (`website_store_locator_collect`) to remove the duplicated :guilabel:`Opening Hours` field that would otherwise appear twice on the warehouse form."
 msgstr "Ha a :doc:`Click & Collect <../ecommerce/shipping>` funkciót is használja, ugyanaz a nyitvatartás jelenik meg az üzletkereső oldalon és a fizetési folyamat Click & Collect lépésében: mindkettő ugyanazt a mezőt olvassa. Telepítse a *Website Store Locator / Click & Collect bridge* modult (`website_store_locator_collect`), hogy eltűnjön az a duplikált :guilabel:`Nyitvatartás` mező, amely egyébként kétszer jelenne meg a raktár űrlapján."
 
-#: ../../content/applications/websites/website/structure.rst:7
-msgid "Structure"
-msgstr "Struktúra"
-
 #: ../../content/applications/websites/website/structure.rst:9
 msgid "Structure your website using :doc:`pages <../website/structure/pages>`, provide consistent visual and navigational framework with :doc:`headers and footers <../website/structure/header_footer>` and optimize your online presence with :doc:`Search Engine Optimization (SEO) <../website/structure/seo>`."
 msgstr "Strukturálja weboldalát :doc:`oldalak <../website/structure/pages>` segítségével, biztosítson következetes vizuális és navigációs keretet :doc:`fejlécekkel és láblécekkel <../website/structure/header_footer>`, és optimalizálja online jelenlétét :doc:`Keresőoptimalizálással (SEO) <../website/structure/seo>`."
 
+#: ../../content/applications/websites/website/structure.rst:15
+#: ../../content/applications/websites/website/structure/pages.rst:5
+msgid "Pages"
+msgstr "Oldalak"
+
+#: ../../content/applications/websites/website/structure.rst:15
+msgid "Create pages for your website and customize their content and appearance to your needs."
+msgstr "Hozzon létre oldalakat weboldalához, és igazítsa tartalmukat és megjelenésüket az igényeihez."
+
+#: ../../content/applications/websites/website/structure.rst:21
 #: ../../content/applications/websites/website/structure/header_footer.rst:3
 msgid "Headers and footers"
 msgstr "Fejlécek és láblécek"
+
+#: ../../content/applications/websites/website/structure.rst:21
+msgid "Create a consistent look and feel for your website by customizing the header and footer, and help users navigate through web pages effectively by providing clear menus, links, and calls to action."
+msgstr "Alakítson ki egységes megjelenést weboldalán a fejléc és a lábléc testreszabásával, és segítse a felhasználókat a weboldalak közötti hatékony navigációban áttekinthető menükkel, hivatkozásokkal és cselekvésre ösztönző elemekkel."
+
+#: ../../content/applications/websites/website/structure.rst:30
+#: ../../content/applications/websites/website/structure/seo.rst:3
+msgid "Search Engine Optimization (SEO)"
+msgstr "Keresőoptimalizálás (SEO)"
+
+#: ../../content/applications/websites/website/structure.rst:30
+msgid "Improve your website’s visibility and ranking in search engine results."
+msgstr "Javítsa weboldala láthatóságát és helyezését a keresőmotorok találati listáin."
 
 #: ../../content/applications/websites/website/structure/header_footer.rst:5
 msgid "The website header is the top section of a web page and usually contains elements such as the logo, the :ref:`menu <website/header_footer/header-content>`, the search bar, the sign-in/customer account button, etc. The footer is displayed at the bottom of a web page and usually contains information such as contact details, links, legal notices, and other options."
@@ -11142,10 +11319,6 @@ msgstr "Adjon hozzá egy :guilabel:`Görgetés a tetejére gomb`, és válassza 
 msgid "Hide or show the footer by toggling the :guilabel:`Page visibility` switch."
 msgstr "A lábléc elrejtéséhez vagy megjelenítéséhez kapcsolja be vagy ki a :guilabel:`Oldal láthatóság` kapcsolót."
 
-#: ../../content/applications/websites/website/structure/pages.rst:5
-msgid "Pages"
-msgstr "Oldalak"
-
 #: ../../content/applications/websites/website/structure/pages.rst:7
 msgid "Odoo allows you to create pages for your website and customize their content and appearance to your needs."
 msgstr "Az Odoo lehetővé teszi, hogy oldalakat hozzon létre weboldalához, és testre szabja azok tartalmát és megjelenését az igényeinek megfelelően."
@@ -11433,10 +11606,6 @@ msgstr "`Google dokumentáció az átirányításokról és a keresésről <http
 #: ../../content/applications/websites/website/structure/pages.rst:222
 msgid ":doc:`seo`"
 msgstr ":doc:`seo`"
-
-#: ../../content/applications/websites/website/structure/seo.rst:3
-msgid "Search Engine Optimization (SEO)"
-msgstr "Keresőoptimalizálás (SEO)"
 
 #: ../../content/applications/websites/website/structure/seo.rst:5
 msgid "Search Engine Optimization, often abbreviated as SEO, is a digital marketing strategy to improve a website's visibility and ranking in search engine results (e.g., in Google). It involves optimizing various elements on your website, including its content, social sharing, URLs, images, and page speed."
@@ -11883,10 +12052,6 @@ msgstr "A *Blog Sitemap SEO* modullal (`website_blog_sitemap_seo`) a blog címke
 msgid ":doc:`../configuration/translate`"
 msgstr ":doc:`../configuration/translate`"
 
-#: ../../content/applications/websites/website/table_booking.rst:3
-msgid "Online table booking"
-msgstr "Online asztalfoglalás"
-
 #: ../../content/applications/websites/website/table_booking.rst:5
 msgid "Restaurants that take reservations in the **Point of Sale** can also take them online. Each restaurant gets its own public booking page, which can be published on your website, added to any page with the :guilabel:`Table Booking` building block, embedded in another website with a short piece of code, and linked from Google."
 msgstr "Az **Értékesítési pont** alkalmazásban foglalásokat fogadó éttermek online is fogadhatnak foglalásokat. Minden étterem saját nyilvános foglalási oldalt kap, amelyet közzétehet a weboldalán, bármelyik oldalhoz hozzáadhat az :guilabel:`Asztalfoglalás` építőelemmel, rövid kóddal beágyazhat egy másik weboldalba, és a Google-ról is hivatkozhat rá."
@@ -11932,6 +12097,7 @@ msgid "The restaurant's :guilabel:`Visibility` still applies:"
 msgstr "Az étterem :guilabel:`Láthatóság` beállítása továbbra is érvényes:"
 
 #: ../../content/applications/websites/website/table_booking.rst:59
+#: ../../content/applications/websites/website/web_design.rst:42
 #: ../../content/applications/websites/website/web_design/visibility.rst:3
 msgid "Visibility"
 msgstr "Láthatóság"
@@ -12280,10 +12446,6 @@ msgstr ":doc:`/applications/productivity/appointments/guest_messages`"
 #: ../../content/applications/websites/website/table_booking.rst:353
 msgid ":doc:`appointments`"
 msgstr ":doc:`appointments`"
-
-#: ../../content/applications/websites/website/tracking.rst:5
-msgid "Tracking and consent"
-msgstr "Követés és hozzájárulás"
 
 #: ../../content/applications/websites/website/tracking/connections.rst:3
 msgid "Connections"
@@ -13673,17 +13835,49 @@ msgstr "A webhook nincs ellenőrizve, vagy nem érkezik értesítés"
 msgid "See :ref:`meta/webhooks/troubleshooting`."
 msgstr "Lásd: :ref:`meta/webhooks/troubleshooting`."
 
-#: ../../content/applications/websites/website/web_design.rst:7
-msgid "Web design"
-msgstr "Webdesign"
-
 #: ../../content/applications/websites/website/web_design.rst:9
 msgid "Design your website using :doc:`building blocks <../website/web_design/building_blocks>` and the ready-made designs of the :doc:`eYssen Catalog <../website/web_design/catalog>`, customize its :doc:`theme <../website/web_design/themes>` with various options, structure and present content with :doc:`elements <../website/web_design/elements>`, and display or hide building blocks using :doc:`visibility settings <../website/web_design/visibility>`."
 msgstr "Tervezze meg weboldalát :doc:`építőelemek <../website/web_design/building_blocks>` és az :doc:`eYssen katalógus <../website/web_design/catalog>` kész mintái segítségével, szabja testre a :doc:`témáját <../website/web_design/themes>` különböző lehetőségekkel, strukturálja és mutassa be a tartalmat :doc:`elemek <../website/web_design/elements>` segítségével, és jelenítse meg vagy rejtse el az építőelemeket a :doc:`láthatósági beállítások <../website/web_design/visibility>` használatával."
 
+#: ../../content/applications/websites/website/web_design.rst:17
 #: ../../content/applications/websites/website/web_design/building_blocks.rst:5
 msgid "Building blocks"
 msgstr "Építőelemek"
+
+#: ../../content/applications/websites/website/web_design.rst:17
+msgid "Design your website by dragging and dropping building blocks, then editing them to fit your content and layout needs."
+msgstr "Tervezze meg weboldalát építőelemek áthúzásával, majd szerkessze őket a tartalmi és elrendezési igényeinek megfelelően."
+
+#: ../../content/applications/websites/website/web_design.rst:24
+#: ../../content/applications/websites/website/web_design/catalog.rst:7
+msgid "eYssen Catalog"
+msgstr "eYssen katalógus"
+
+#: ../../content/applications/websites/website/web_design.rst:24
+msgid "Insert ready-made blocks, popups, and landing pages, and prepare drafts with AI."
+msgstr "Szúrjon be kész blokkokat, felugró ablakokat és landing oldalakat, és készítsen vázlatokat mesterséges intelligenciával."
+
+#: ../../content/applications/websites/website/web_design.rst:30
+#: ../../content/applications/websites/website/web_design/themes.rst:3
+msgid "General theme"
+msgstr "Általános téma"
+
+#: ../../content/applications/websites/website/web_design.rst:30
+msgid "Customize your website’s theme by adjusting its colors, fonts, and layout."
+msgstr "Szabja testre weboldala témáját a színek, betűtípusok és az elrendezés módosításával."
+
+#: ../../content/applications/websites/website/web_design.rst:36
+#: ../../content/applications/websites/website/web_design/elements.rst:3
+msgid "Elements"
+msgstr "Elemek"
+
+#: ../../content/applications/websites/website/web_design.rst:36
+msgid "Structure and present content effectively with elements such as titles, lists, etc."
+msgstr "Strukturálja és jelenítse meg hatékonyan a tartalmat olyan elemekkel, mint a címek, listák stb."
+
+#: ../../content/applications/websites/website/web_design.rst:42
+msgid "Display or hide building blocks based on several criteria."
+msgstr "Jelenítsen meg vagy rejtsen el építőelemeket különböző feltételek alapján."
 
 #: ../../content/applications/websites/website/web_design/building_blocks.rst:7
 msgid "You can design your website by :ref:`dragging and dropping building blocks <website/building_blocks/add>`, then :ref:`editing them <website/building_blocks/edit>` to fit your content and layout needs."
@@ -13984,10 +14178,6 @@ msgstr "Cserélje le a horgony nevet, és kattintson a :guilabel:`Mentés és m�
 #: ../../content/applications/websites/website/web_design/building_blocks.rst:368
 msgid "Once the anchor is saved, you can :ref:`link to it <website/elements/links>` from anywhere on your website."
 msgstr "Miután a horgony el van mentve, bárhonnan :ref:`hivatkozhat rá <website/elements/links>` a weboldalán."
-
-#: ../../content/applications/websites/website/web_design/catalog.rst:7
-msgid "eYssen Catalog"
-msgstr "eYssen katalógus"
 
 #: ../../content/applications/websites/website/web_design/catalog.rst:9
 msgid "The **eYssen Catalog** adds ready-made blocks, popups and complete landing pages to the website editor. You choose a design, adapt it if needed, and insert it into your page. What you insert is an ordinary part of your page: you edit it like any other :doc:`building block <building_blocks>`."
@@ -14681,10 +14871,6 @@ msgstr "A megjelenítési feltételek és a kampányszűrő a beépített felugr
 msgid "When you :ref:`duplicate a page <website/pages/duplicate-page>`, its popups are independent of the originals: a visitor who closed the popup on one page still sees it on the other."
 msgstr "Ha :ref:`megkettőz egy oldalt <website/pages/duplicate-page>`, a felugró ablakai függetlenek az eredetiektől: az a látogató, aki az egyik oldalon bezárta a felugró ablakot, a másikon továbbra is látja."
 
-#: ../../content/applications/websites/website/web_design/elements.rst:3
-msgid "Elements"
-msgstr "Elemei"
-
 #: ../../content/applications/websites/website/web_design/elements.rst:5
 msgid "Elements help structure and present content effectively. They range from text-based components like :ref:`titles <website/elements/titles>`, :ref:`lists <website/elements/lists>` and :ref:`text highlights <website/elements/text_highlights>` to interactive ones such as :ref:`buttons <website/elements/buttons>` and :ref:`links <website/elements/links>`. Visual elements like :ref:`images <website/elements/images>`, :ref:`icons <website/elements/icons>`, :ref:`videos <website/elements/videos>`, and :ref:`animations <website/elements/animations>` can also be added to improve content presentation and organization."
 msgstr "Az elemek segítenek a tartalom hatékony strukturálásában és bemutatásában. Ezek a szövegalapú komponensektől, mint például a :ref:`címek <website/elements/titles>`, :ref:`listák <website/elements/lists>` és :ref:`szövegkiemelések <website/elements/text_highlights>`, az interaktív elemekig, mint például a :ref:`gombok <website/elements/buttons>` és :ref:`hivatkozások <website/elements/links>`, terjednek. Vizuális elemek, mint például :ref:`képek <website/elements/images>`, :ref:`ikonok <website/elements/icons>`, :ref:`videók <website/elements/videos>`, és :ref:`animációk <website/elements/animations>`, szintén hozzáadhatók a tartalom bemutatásának és szervezésének javítása érdekében."
@@ -14986,10 +15172,6 @@ msgstr "Animációk :guilabel:`On hover` hozzáadhatók a :ref:`képekhez <websi
 #: ../../content/applications/websites/website/web_design/elements.rst:213
 msgid ":doc:`Odoo HTML editor </applications/essentials/html_editor>`"
 msgstr ":doc:`Odoo HTML szerkesztő </applications/essentials/html_editor>`"
-
-#: ../../content/applications/websites/website/web_design/themes.rst:3
-msgid "General theme"
-msgstr "Általános téma"
 
 #: ../../content/applications/websites/website/web_design/themes.rst:5
 msgid "Odoo offers various options to shape your website’s theme, including its :ref:`colors <website/themes/colors>`, :ref:`fonts <website/themes/fonts>`, and :ref:`layout <website/themes/page-layouts>`."

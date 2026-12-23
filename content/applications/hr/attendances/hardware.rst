@@ -31,8 +31,8 @@ Kiosks are set up using one of the following types of devices:
 
 .. _attendances/hardware/badges:
 
-Badges
-======
+Employee badges
+===============
 
 Badges are a way for employees to quickly sign in and out from a kiosk, as badges are scanned by the
 kiosk's camera to identify the employee.

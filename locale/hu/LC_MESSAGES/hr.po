@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 22:52+0100\n"
+"POT-Creation-Date: 2026-12-23 13:37+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Hungarian <hu@li.org>\n"
@@ -82,6 +82,7 @@ msgstr "Az alkalmazott jelenléti jóváhagyójának megtekintéséhez lépjen a
 #: ../../content/applications/hr/attendances.rst:69
 #: ../../content/applications/hr/attendances/kiosks.rst:22
 #: ../../content/applications/hr/performance/configuration.rst:3
+#: ../../content/applications/hr/salary.rst:51
 #: ../../content/applications/hr/salary/configuration.rst:3
 #: ../../content/applications/hr/time_off.rst:33
 msgid "Configuration"
@@ -629,8 +630,7 @@ msgid "It is recommended to place kiosks on a secure stand, or mount them secure
 msgstr "Javasolt a kioszkpultokat biztonságos állványon elhelyezni, vagy biztonságosan falra rögzíteni."
 
 #: ../../content/applications/hr/attendances/hardware.rst:35
-#: ../../content/applications/hr/employees/badges.rst:3
-msgid "Badges"
+msgid "Employee badges"
 msgstr "Belépőkártyák"
 
 #: ../../content/applications/hr/attendances/hardware.rst:37
@@ -1078,6 +1078,78 @@ msgstr "Alkalmazottak"
 msgid "Odoo **Employees** centralizes :doc:`personnel files <employees/new_employee>`, employment :doc:`contracts <employees/contracts>`, and :doc:`departmental hierarchies <employees/departments>` in one system. Properly configuring its settings ensures the dashboard shows each employee's real-time attendance and work location—data that drives payroll accuracy, capacity planning, and compliance reporting."
 msgstr "Az Odoo **Munkavállalók** alkalmazása egy rendszerben fogja össze a :doc:`személyi anyagokat <employees/new_employee>`, a munkaviszonyra vonatkozó :doc:`szerződéseket <employees/contracts>` és a :doc:`szervezeti hierarchiát <employees/departments>`. A beállítások megfelelő konfigurálásával az irányítópult valós időben mutatja minden munkavállaló jelenlétét és munkavégzési helyét – ezek az adatok alapozzák meg a bérszámfejtés pontosságát, a kapacitástervezést és a jogszabályi jelentéseket."
 
+#: ../../content/applications/hr/employees.rst:15
+#: ../../content/applications/hr/employees/new_employee.rst:3
+msgid "New employees"
+msgstr "Új alkalmazottak"
+
+#: ../../content/applications/hr/employees.rst:15
+msgid "Set up new employee records."
+msgstr "Hozzon létre új alkalmazotti nyilvántartásokat."
+
+#: ../../content/applications/hr/employees.rst:20
+#: ../../content/applications/hr/employees/departments.rst:3
+msgid "Departments"
+msgstr "Részlegek"
+
+#: ../../content/applications/hr/employees.rst:20
+msgid "Create and manage the departments employees are a part of."
+msgstr "Hozza létre és kezelje azokat a részlegeket, amelyekhez az alkalmazottak tartoznak."
+
+#: ../../content/applications/hr/employees.rst:25
+#: ../../content/applications/hr/employees/contracts.rst:3
+msgid "Contracts"
+msgstr "Szerződések"
+
+#: ../../content/applications/hr/employees.rst:25
+msgid "Manage and create employee contracts."
+msgstr "Kezelje és hozza létre az alkalmazotti szerződéseket."
+
+#: ../../content/applications/hr/employees.rst:30
+#: ../../content/applications/hr/employees/certifications.rst:3
+msgid "Certifications"
+msgstr "Tanúsítványok"
+
+#: ../../content/applications/hr/employees.rst:30
+msgid "Certify employees as subject matter experts with certifications."
+msgstr "Tanúsítványokkal minősítse az alkalmazottakat szakterületük szakértőivé."
+
+#: ../../content/applications/hr/employees.rst:35
+#: ../../content/applications/hr/employees/badges.rst:3
+msgid "Badges"
+msgstr "Jelvények"
+
+#: ../../content/applications/hr/employees.rst:35
+msgid "Grant badges to employees for performance and achievements."
+msgstr "Adjon jelvényeket az alkalmazottaknak teljesítményükért és eredményeikért."
+
+#: ../../content/applications/hr/employees.rst:40
+#: ../../content/applications/hr/employees/working_schedules.rst:3
+msgid "Working schedules"
+msgstr "Munkaidő-beosztások"
+
+#: ../../content/applications/hr/employees.rst:40
+msgid "Define the hours employees are expected to work."
+msgstr "Határozza meg, hány órát kell az alkalmazottaknak dolgozniuk."
+
+#: ../../content/applications/hr/employees.rst:45
+#: ../../content/applications/hr/employees/equipment.rst:3
+msgid "Equipment"
+msgstr "Eszközök"
+
+#: ../../content/applications/hr/employees.rst:45
+msgid "Manage and track employee equipment."
+msgstr "Kezelje és kövesse nyomon az alkalmazotti eszközöket."
+
+#: ../../content/applications/hr/employees.rst:50
+#: ../../content/applications/hr/employees/offboarding.rst:3
+msgid "Offboarding"
+msgstr "Kiléptetés"
+
+#: ../../content/applications/hr/employees.rst:50
+msgid "Take care of employee records when collaboration ends."
+msgstr "Gondoskodjon az alkalmazotti nyilvántartásokról az együttműködés megszűnésekor."
+
 #: ../../content/applications/hr/employees.rst:58
 #: ../../content/applications/hr/fleet/new_vehicle.rst:16
 #: ../../content/applications/hr/lunch.rst:19
@@ -1249,10 +1321,6 @@ msgstr "Ezután írjon be egy rövid összefoglalót arról, hogy miért adomán
 msgid "Users cannot grant themselves badges. An error message appears if attempted."
 msgstr "A felhasználók nem adományozhatnak maguknak jelvényeket. Hibaüzenet jelenik meg, ha megpróbálják."
 
-#: ../../content/applications/hr/employees/certifications.rst:3
-msgid "Certifications"
-msgstr "Tanúsítványok"
-
 #: ../../content/applications/hr/employees/certifications.rst:5
 msgid "When jobs require specific knowledge, it is necessary to track employee certifications to ensure the necessary knowledge and certifications are in place."
 msgstr "Amikor a munkakörök speciális ismereteket igényelnek, szükséges nyomon követni az alkalmazottak tanúsítványait annak biztosítása érdekében, hogy a szükséges ismeretek és tanúsítványok rendelkezésre álljanak."
@@ -1405,10 +1473,6 @@ msgstr "A fő **Employees** alkalmazás irányítópultján kattintson egy munka
 msgid "This :guilabel:`ADD` button **only** appears on employee profiles that already have a certification."
 msgstr "Ez az :guilabel:`ADD` gomb **csak** azokon a munkavállalói profilokon jelenik meg, amelyeknél már szerepel tanúsítvány."
 
-#: ../../content/applications/hr/employees/contracts.rst:3
-msgid "Contracts"
-msgstr "Szerződések"
-
 #: ../../content/applications/hr/employees/contracts.rst:5
 msgid "A *contract* records the terms of an employee's position: when the employment starts and ends, the job position and department, the working schedule, and the gross wage. Every employee who is paid, or whose working time has to be tracked against a schedule, needs a running contract."
 msgstr "A *szerződés* rögzíti a munkavállaló pozíciójának feltételeit: mikor kezdődik és ér véget a munkaviszony, mi a munkakör és az osztály, milyen a munkarend, és mekkora a bruttó bér. Minden munkavállalónak, aki bért kap, vagy akinek a munkaidejét munkarendhez kell mérni, élő szerződésre van szüksége."
@@ -1546,10 +1610,6 @@ msgstr ":doc:`working_schedules`"
 #: ../../content/applications/hr/employees/contracts.rst:123
 msgid ":doc:`../salary`"
 msgstr ":doc:`../salary`"
-
-#: ../../content/applications/hr/employees/departments.rst:3
-msgid "Departments"
-msgstr "Részlegek"
 
 #: ../../content/applications/hr/employees/departments.rst:5
 msgid "All employees in the **Employees** app fall under specific departments within a company."
@@ -1697,10 +1757,6 @@ msgstr "Kattintson a :guilabel:`Kibontás` gombra egy részleg kártyáján a ki
 msgid "Click anywhere on a department card to open the department form. Click the :guilabel:`(#) Employees` smart button to view a list of all the employees in that department."
 msgstr "Kattintson bárhol egy részleg kártyáján a részleg űrlapjának megnyitásához. Kattintson a :guilabel:`(#) Alkalmazottak` intelligens gombra, hogy megtekintse az adott részlegben lévő összes alkalmazott listáját."
 
-#: ../../content/applications/hr/employees/equipment.rst:3
-msgid "Equipment"
-msgstr "Eszközök"
-
 #: ../../content/applications/hr/employees/equipment.rst:5
 msgid "Many employees are given various items to use while they work, such as laptops, phones, and printers. Most companies track their equipment, to see who is using what, as well as having a record of important information regarding the equipment, such as serial numbers, warranty information, and maintenance history."
 msgstr "Sok alkalmazott különféle eszközöket kap munkavégzéshez, például laptopokat, telefonokat és nyomtatókat. A legtöbb vállalat nyomon követi az eszközöket, hogy lássa, ki mit használ, és hogy nyilvántartást vezessen az eszközökre vonatkozó fontos információkról, például sorozatszámokról, garanciainformációkról és karbantartási előzményekről."
@@ -1788,10 +1844,6 @@ msgstr "Egy azonos űrlap jelenik meg, *minden* információval kitöltve, kivé
 #: ../../content/applications/hr/employees/equipment.rst:95
 msgid "Enter the :guilabel:`Serial Number` on the form, and make any other necessary changes, such as the assigned :guilabel:`Employee`."
 msgstr "Adja meg a :guilabel:`Sorozatszám` értékét az űrlapon, és végezze el a szükséges egyéb módosításokat, például a hozzárendelt :guilabel:`Alkalmazott` megadását."
-
-#: ../../content/applications/hr/employees/new_employee.rst:3
-msgid "New employees"
-msgstr "Új alkalmazottak"
 
 #: ../../content/applications/hr/employees/new_employee.rst:5
 msgid "When a new employee is hired, the first step is to create a new employee record. This record is a centralized place where all important information about the employee is stored, including :ref:`general information <employees/general-info>`, :ref:`job history and skills <employees/resume>`, :ref:`various work information <employees/work-info-tab>`, :ref:`personal details <employees/private-info>`, and various :ref:`settings <employees/hr-settings>` that affect integrations with other apps in the database."
@@ -2542,10 +2594,6 @@ msgstr ":guilabel:`PIN kód`: adja meg az alkalmazott PIN-számát ebben a mező
 msgid ":guilabel:`Badge ID`: click :guilabel:`Generate` at the end of the :guilabel:`Badge ID` line to create a badge number, or enter one manually (up to 18 letters, digits, or symbols, without spaces or accented characters). Once generated, the badge number populates the :guilabel:`Badge ID` field, and :guilabel:`Generate` changes to :guilabel:`Print Badge`. Click :guilabel:`Print Badge` to create a PDF file of the employee's badge. The badge can be printed and used to log into a :abbr:`POS (point of sale)` system or :ref:`check-in <attendances/kiosk-mode-entry>` on an **Attendances** app kiosk."
 msgstr ":guilabel:`Névkártya azonosító`: kattintson a :guilabel:`Generálás` gombra a :guilabel:`Névkártya azonosító` sor végén a jelvényszám létrehozásához, vagy adjon meg egyet kézzel (legfeljebb 18 betű, számjegy vagy szimbólum, szóközök és ékezetes karakterek nélkül). A generálás után a jelvényszám kitölti a :guilabel:`Névkártya azonosító` mezőt, és a :guilabel:`Generálás` :guilabel:`Névkártya  nyomtatás` lehetőségre változik. A :guilabel:`Névkártya  nyomtatás` gombra kattintva PDF-fájlt hozhat létre az alkalmazott jelvényéről. A jelvény kinyomtatható és felhasználható :abbr:`POS (point of sale)` rendszerbe való belépéshez, vagy az **Attendances** alkalmazás kioszkján való :ref:`bejelentkezéshez <attendances/kiosk-mode-entry>`."
 
-#: ../../content/applications/hr/employees/offboarding.rst:3
-msgid "Offboarding"
-msgstr "Kiléptetés"
-
 #: ../../content/applications/hr/employees/offboarding.rst:5
 msgid "When an employee leaves the company, it is important to have an :ref:`offboarding plan <employees/offboarding>` to ensure all necessary steps are followed, such as returning equipment, revoking access to business systems, filling out HR forms, having an exit interview, and more. Depending on the company, there could be several different offboarding plans, configured for specific departments or divisions, that have different requirements and steps from the main offboarding plan."
 msgstr "Amikor egy alkalmazott elhagyja a vállalatot, fontos, hogy legyen egy :ref:`kiléptetési terv <employees/offboarding>`, amely biztosítja az összes szükséges lépés betartását, például a felszerelés visszaadását, az üzleti rendszerekhez való hozzáférés visszavonását, a HR-űrlapok kitöltését, a kilépési interjút és egyebeket. A vállalattól függően több különböző kiléptetési terv is létezhet, amelyek meghatározott részlegekre vagy divíziókra vannak konfigurálva, és eltérő követelményekkel és lépésekkel rendelkeznek a fő kiléptetési tervhez képest."
@@ -2962,10 +3010,6 @@ msgstr "Az összes ütemezett tevékenység megjelenik mind az alkalmazotti prof
 #: ../../content/applications/hr/employees/onboarding.rst:172
 msgid "If any activity assignments were configured to :guilabel:`Ask at launch`, an :guilabel:`Assigned to` field appears on the :guilabel:`Launch Plan` pop-up window. Using the drop-down menu, select the user responsible for all the unassigned activities."
 msgstr "Ha bármely tevékenység-hozzárendelés úgy lett konfigurálva, hogy :guilabel:`Indításkor kérdezzen`, megjelenik egy :guilabel:`Felelős` mező a :guilabel:`Terv indítása` felugró ablakban. A legördülő menü segítségével válassza ki az összes hozzá nem rendelt tevékenységért felelős felhasználót."
-
-#: ../../content/applications/hr/employees/working_schedules.rst:3
-msgid "Working schedules"
-msgstr "Munkaidő-beosztások"
 
 #: ../../content/applications/hr/employees/working_schedules.rst:5
 msgid "A *working schedule* defines the hours employees are expected to work. It is set on the employee's :doc:`contract <contracts>` and on the employee record, and it is the reference against which :doc:`attendances <../attendances>` and :doc:`time off <../time_off>` are measured."
@@ -10117,6 +10161,55 @@ msgstr "A **Bérek** alkalmazáshoz szükség van a :doc:`Munkavállalók <emplo
 msgid "Everything that differs between countries — salary components, contribution regimes and engagement types — is data, shipped by a localization module. Install the localization for the company's country, for example :doc:`Hungary <salary/hungary>`, before using the application; without one the catalogues are empty."
 msgstr "Minden, ami országonként eltér – a bérelemek, a járulékrezsimek és a jogviszonytípusok –, adat, amelyet egy lokalizációs modul szállít. Telepítse a vállalat országához tartozó lokalizációt, például a :doc:`magyar <salary/hungary>` csomagot, mielőtt használni kezdi az alkalmazást; enélkül a katalógusok üresek."
 
+#: ../../content/applications/hr/salary.rst:31
+#: ../../content/applications/hr/salary/engagements.rst:3
+msgid "Engagements and salary terms"
+msgstr "Jogviszonyok és bérmegállapodások"
+
+#: ../../content/applications/hr/salary.rst:31
+msgid "Record employment relationships and the agreed salary that applies from a given date."
+msgstr "Rögzítse a jogviszonyokat és az adott dátumtól érvényes, megállapodott bért."
+
+#: ../../content/applications/hr/salary.rst:36
+#: ../../content/applications/hr/salary/salary_periods.rst:3
+msgid "Salary periods"
+msgstr "Bérügyi időszakok"
+
+#: ../../content/applications/hr/salary.rst:36
+msgid "Open a month, generate its sheets, and close it immutably."
+msgstr "Nyisson meg egy hónapot, generálja le a bérlapjait, majd zárja le megváltoztathatatlanul."
+
+#: ../../content/applications/hr/salary.rst:41
+#: ../../content/applications/hr/salary/salary_sheets.rst:3
+msgid "Salary sheets"
+msgstr "Bérlapok"
+
+#: ../../content/applications/hr/salary.rst:41
+msgid "The monthly grid of amounts and days per engagement."
+msgstr "Az összegek és napok havi táblázata jogviszonyonként."
+
+#: ../../content/applications/hr/salary.rst:46
+#: ../../content/applications/hr/salary/reconciliation.rst:3
+msgid "Reconciliation"
+msgstr "Egyeztetés"
+
+#: ../../content/applications/hr/salary.rst:46
+msgid "Import the payroll provider's statement and handle the deviations."
+msgstr "Importálja a bérszámfejtő kimutatását, és kezelje az eltéréseket."
+
+#: ../../content/applications/hr/salary.rst:51
+msgid "Salary components, engagement types, contribution regimes and time off mapping."
+msgstr "Bérelemek, jogviszonytípusok, járulékrezsimek és szabadságtípusok megfeleltetése."
+
+#: ../../content/applications/hr/salary.rst:56
+#: ../../content/applications/hr/salary/hungary.rst:3
+msgid "Hungary"
+msgstr "Magyarország"
+
+#: ../../content/applications/hr/salary.rst:56
+msgid "The Hungarian data set and its specific rules."
+msgstr "A magyar adatkészlet és annak sajátos szabályai."
+
 #: ../../content/applications/hr/salary.rst:66
 msgid "The application ships three access groups, configured per user in :menuselection:`Settings --> Users & Companies --> Users`:"
 msgstr "Az alkalmazás három hozzáférési csoportot tartalmaz, amelyeket felhasználónként a :menuselection:`Beállítások --> Felhasználók és vállalatok --> Felhasználók` menüpontban lehet beállítani:"
@@ -10325,10 +10418,6 @@ msgstr ":doc:`hungary`"
 msgid ":doc:`engagements`"
 msgstr ":doc:`engagements`"
 
-#: ../../content/applications/hr/salary/engagements.rst:3
-msgid "Engagements and salary terms"
-msgstr "Jogviszonyok és bérmegállapodások"
-
 #: ../../content/applications/hr/salary/engagements.rst:5
 msgid "An *engagement* is one employment relationship between the company and a person. The same person may hold several engagements at the same time — an employment relationship and a mandate contract, for example — which a single contract record cannot express."
 msgstr "A *jogviszony* egy munkavégzésre irányuló kapcsolat a vállalat és egy személy között. Ugyanannak a személynek egyszerre több jogviszonya is lehet – például egy munkaviszony és egy megbízási szerződés –, amit egyetlen szerződésrekord nem tud kifejezni."
@@ -10461,10 +10550,6 @@ msgstr ":doc:`salary_periods`"
 #: ../../content/applications/hr/salary/reconciliation.rst:118
 msgid ":doc:`configuration`"
 msgstr ":doc:`configuration`"
-
-#: ../../content/applications/hr/salary/hungary.rst:3
-msgid "Hungary"
-msgstr "Magyarország"
 
 #: ../../content/applications/hr/salary/hungary.rst:5
 msgid "The Hungarian human resources localization consists of two modules:"
@@ -10610,10 +10695,6 @@ msgstr "A magyar adatokat adózás szerinti bontásban kell átadni a bérszámf
 msgid ":doc:`../employees/contracts`"
 msgstr ":doc:`../employees/contracts`"
 
-#: ../../content/applications/hr/salary/reconciliation.rst:3
-msgid "Reconciliation"
-msgstr "Egyeztetés"
-
 #: ../../content/applications/hr/salary/reconciliation.rst:5
 msgid "When the payroll calculation is done by an external provider, the figures that leave Odoo and the figures that come back have to agree. *Reconciliation* imports the provider's statement, matches every line to a :doc:`salary sheet <salary_sheets>` line, and reports what differs."
 msgstr "Ha a bérszámfejtést külső szolgáltató végzi, az Odoo-ból kimenő és a visszaérkező adatoknak egyezniük kell. Az *egyeztetés* beimportálja a szolgáltató kimutatását, minden sort egy :doc:`bérlap <salary_sheets>` sorához párosít, és jelenti az eltéréseket."
@@ -10734,10 +10815,6 @@ msgstr "A bérlap :guilabel:`Rekonciliáció` állapota összegzi az eredményt:
 msgid ":menuselection:`Salary app --> Reporting --> Salary Analysis` opens all salary sheet lines, which can be grouped and pivoted by period, employee, component and nature, with the :guilabel:`With a Deviation`, :guilabel:`Open Deviation` and :guilabel:`Only in the External File` filters, in list, pivot and graph view."
 msgstr "A :menuselection:`Bérek alkalmazás --> Kimutatások --> Bérelemzés` menüpont az összes bérlapsort megnyitja, amelyek időszak, munkavállaló, bérelem és jelleg szerint csoportosíthatók és pivotálhatók, a :guilabel:`Eltéréssel`, :guilabel:`Nyitott eltérés` és :guilabel:`Csak a külső fájlban` szűrőkkel, lista, pivot és grafikon nézetben."
 
-#: ../../content/applications/hr/salary/salary_periods.rst:3
-msgid "Salary periods"
-msgstr "Bérügyi időszakok"
-
 #: ../../content/applications/hr/salary/salary_periods.rst:5
 msgid "A *salary period* is one payroll month of one company. It is the unit that is opened, filled, reconciled and finally closed. Closing a period freezes everything it contains."
 msgstr "A *bérügyi időszak* egy vállalat egy bérszámfejtési hónapja. Ez az az egység, amelyet megnyitnak, feltöltenek, egyeztetnek, végül lezárnak. Az időszak lezárása befagyaszt mindent, ami benne van."
@@ -10850,10 +10927,6 @@ msgstr ":doc:`salary_sheets`"
 #: ../../content/applications/hr/salary/salary_sheets.rst:94
 msgid ":doc:`reconciliation`"
 msgstr ":doc:`reconciliation`"
-
-#: ../../content/applications/hr/salary/salary_sheets.rst:3
-msgid "Salary sheets"
-msgstr "Bérlapok"
 
 #: ../../content/applications/hr/salary/salary_sheets.rst:5
 msgid "A *salary sheet* is the monthly grid of one engagement: what the employee earns, what is deducted, what the employer pays, and how many days of each kind the month contains. Every value on it is a line referring to a :ref:`salary component <salary/components>` — the base salary included — so the sheet can be compared line by line with the payroll provider's figures."

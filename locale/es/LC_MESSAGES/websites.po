@@ -26,7 +26,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 11:52+0100\n"
+"POT-Creation-Date: 2026-12-23 13:34+0100\n"
 "PO-Revision-Date: 2025-11-19 20:10+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-18-doc/websites/es/>\n"
@@ -905,6 +905,7 @@ msgstr "**Objetos estáticos**: métodos de envío, métodos de pago, almacenes/
 #: ../../content/applications/websites/ecommerce/connectors.rst:34
 #: ../../content/applications/websites/ecommerce/connectors.rst:116
 #: ../../content/applications/websites/ecommerce/payments.rst:14
+#: ../../content/applications/websites/website.rst:28
 #: ../../content/applications/websites/website/configuration.rst:5
 #: ../../content/applications/websites/website/configuration/cookies_bar.rst:31
 #: ../../content/applications/websites/website/reporting/link_tracker.rst:10
@@ -4926,13 +4927,96 @@ msgstr "Google"
 msgid "The **Google** app connects your website to Google Analytics 4, Google Tag Manager, Google Ads, Search Console, Business Profile, and Merchant Center. All its settings are in one place: :menuselection:`Google --> Configuration --> Settings`."
 msgstr "La aplicación **Google** conecta su sitio web con Google Analytics 4, Google Tag Manager, Google Ads, Search Console, Business Profile y Merchant Center. Todos sus ajustes están en un solo lugar: :menuselection:`Google --> Configuración --> Ajustes`."
 
-#: ../../content/applications/websites/google.rst:64
-msgid "The Google app is based on the :doc:`shared tracking base </applications/websites/website/tracking/overview>`: read the pages about :doc:`consent </applications/websites/website/tracking/cookie_consent>`, :doc:`privacy </applications/websites/website/tracking/privacy>`, and :doc:`testing </applications/websites/website/tracking/troubleshooting>`."
-msgstr "La aplicación de Google se basa en la :doc:`base de seguimiento compartida </applications/websites/website/tracking/overview>`: lea las páginas sobre el :doc:`consentimiento </applications/websites/website/tracking/cookie_consent>`, la :doc:`privacidad </applications/websites/website/tracking/privacy>` y las :doc:`pruebas </applications/websites/website/tracking/troubleshooting>`."
+#: ../../content/applications/websites/google.rst:14
+#: ../../content/applications/websites/google/tags.rst:3
+msgid "Tags and Analytics"
+msgstr "Etiquetas y Analytics"
 
+#: ../../content/applications/websites/google.rst:14
+msgid "Google tag (Google Analytics 4), Google Tag Manager, GA4 user ID and debug mode."
+msgstr "Etiqueta de Google (Google Analytics 4), Google Tag Manager, ID de usuario de GA4 y modo de depuración."
+
+#: ../../content/applications/websites/google.rst:19
+#: ../../content/applications/websites/google/consent_mode.rst:3
+msgid "Consent mode"
+msgstr "Modo de consentimiento"
+
+#: ../../content/applications/websites/google.rst:19
+msgid "Advanced and basic Consent Mode v2, regional defaults, ads data redaction, URL passthrough."
+msgstr "Consent Mode v2 avanzado y básico, valores predeterminados por región, ocultación de datos de anuncios, transferencia mediante URL."
+
+#: ../../content/applications/websites/google.rst:24
 #: ../../content/applications/websites/google/ads.rst:3
 msgid "Google Ads"
 msgstr "Google Ads"
+
+#: ../../content/applications/websites/google.rst:24
+msgid "Conversion actions, enhanced conversions, dynamic remarketing, cart data, new customers."
+msgstr "Acciones de conversión, conversiones mejoradas, remarketing dinámico, datos del carrito, clientes nuevos."
+
+#: ../../content/applications/websites/google.rst:29
+#: ../../content/applications/websites/google/measurement_protocol.rst:3
+msgid "Measurement Protocol"
+msgstr "Measurement Protocol"
+
+#: ../../content/applications/websites/google.rst:29
+msgid "Send refunds, lead stages, store sales, and confirmed purchases to GA4 from the server."
+msgstr "Envíe reembolsos, etapas de leads, ventas en tienda y compras confirmadas a GA4 desde el servidor."
+
+#: ../../content/applications/websites/google.rst:34
+#: ../../content/applications/websites/google/connection.rst:3
+msgid "Connection"
+msgstr "Conexión"
+
+#: ../../content/applications/websites/google.rst:34
+msgid "Connect a Google account with your own OAuth client or through a broker."
+msgstr "Conecte una cuenta de Google con su propio cliente OAuth o a través de un intermediario."
+
+#: ../../content/applications/websites/google.rst:39
+msgid "Search Console and reviews"
+msgstr "Search Console y reseñas"
+
+#: ../../content/applications/websites/google.rst:39
+msgid "Search statistics and Business Profile reviews in Odoo."
+msgstr "Estadísticas de búsqueda y reseñas de Business Profile en Odoo."
+
+#: ../../content/applications/websites/google.rst:44
+#: ../../content/applications/websites/google/merchant_center.rst:3
+msgid "Merchant Center"
+msgstr "Merchant Center"
+
+#: ../../content/applications/websites/google.rst:44
+msgid "Product feed, Merchant API synchronization, product statuses, promotions, Customer Reviews."
+msgstr "Feed de productos, sincronización con Merchant API, estado de los productos, promociones, reseñas de clientes."
+
+#: ../../content/applications/websites/google.rst:49
+#: ../../content/applications/websites/google/offline_conversions.rst:3
+msgid "Offline conversions and audiences"
+msgstr "Conversiones sin conexión y audiencias"
+
+#: ../../content/applications/websites/google.rst:49
+msgid "Upload orders to Google Ads and feed Customer Match audiences."
+msgstr "Suba órdenes a Google Ads y alimente las audiencias de Customer Match."
+
+#: ../../content/applications/websites/google.rst:54
+msgid "Google Ads lead forms"
+msgstr "Formularios de oportunidades de Google Ads"
+
+#: ../../content/applications/websites/google.rst:54
+msgid "Create CRM leads from lead form assets and report the lead stages."
+msgstr "Cree leads de CRM a partir de los recursos de formulario de leads e informe las etapas de los leads."
+
+#: ../../content/applications/websites/google.rst:59
+msgid "Table reservations"
+msgstr "Reservas de mesa"
+
+#: ../../content/applications/websites/google.rst:59
+msgid "Reservation link on the Business Profile, and bookings on Google through the Actions Center."
+msgstr "Enlace de reserva en Business Profile y reservas en Google a través de Actions Center."
+
+#: ../../content/applications/websites/google.rst:64
+msgid "The Google app is based on the :doc:`shared tracking base </applications/websites/website/tracking/overview>`: read the pages about :doc:`consent </applications/websites/website/tracking/cookie_consent>`, :doc:`privacy </applications/websites/website/tracking/privacy>`, and :doc:`testing </applications/websites/website/tracking/troubleshooting>`."
+msgstr "La aplicación de Google se basa en la :doc:`base de seguimiento compartida </applications/websites/website/tracking/overview>`: lea las páginas sobre el :doc:`consentimiento </applications/websites/website/tracking/cookie_consent>`, la :doc:`privacidad </applications/websites/website/tracking/privacy>` y las :doc:`pruebas </applications/websites/website/tracking/troubleshooting>`."
 
 #: ../../content/applications/websites/google/ads.rst:5
 msgid "The Google app reports the actions of the website to Google Ads as **conversions**, so that your campaigns optimize for sales and leads, and sends the products viewed and bought for **dynamic remarketing**. Conversions are sent by the Google tag when the visitor accepted the marketing cookies."
@@ -5077,10 +5161,6 @@ msgstr ":doc:`offline_conversions`"
 msgid ":doc:`/applications/websites/website/tracking/privacy`"
 msgstr ":doc:`/applications/websites/website/tracking/privacy`"
 
-#: ../../content/applications/websites/google/connection.rst:3
-msgid "Connection"
-msgstr "Conexión"
-
 #: ../../content/applications/websites/google/connection.rst:5
 msgid "Search Console, Business Profile, Merchant Center, offline conversions, and Customer Match use the Google APIs. They need a Google account that manages the assets (the website property, the business location, the Merchant Center account, the Google Ads account) and a :doc:`connection </applications/websites/website/tracking/connections>` between Odoo and that account."
 msgstr "Search Console, Business Profile, Merchant Center, las conversiones offline y Customer Match utilizan las API de Google. Necesitan una cuenta de Google que gestione los activos (la propiedad del sitio web, la ubicación de la empresa, la cuenta de Merchant Center, la cuenta de Google Ads) y una :doc:`conexión </applications/websites/website/tracking/connections>` entre Odoo y esa cuenta."
@@ -5129,10 +5209,6 @@ msgstr ":doc:`search_console_reviews`"
 #: ../../content/applications/websites/google/connection.rst:48
 msgid ":doc:`merchant_center`"
 msgstr ":doc:`merchant_center`"
-
-#: ../../content/applications/websites/google/consent_mode.rst:3
-msgid "Consent mode"
-msgstr "Modo de consentimiento"
 
 #: ../../content/applications/websites/google/consent_mode.rst:5
 msgid "*Google Consent Mode v2* tells the Google tags what the visitor allowed, so that they adapt their behavior. It is required for the audiences and measurement of Google Ads in the European Economic Area. The Google app sends the seven consent signals of Consent Mode v2 and updates them when the visitor makes a choice in the :doc:`consent banner or consent platform </applications/websites/website/tracking/cookie_consent>`:"
@@ -5396,10 +5472,6 @@ msgstr "Las conversiones de la misma regla también se envían a GA4 cuando el :
 msgid ":doc:`/applications/sales/crm/optimize/lead_tracking`"
 msgstr ":doc:`/applications/sales/crm/optimize/lead_tracking`"
 
-#: ../../content/applications/websites/google/measurement_protocol.rst:3
-msgid "Measurement Protocol"
-msgstr "Measurement Protocol"
-
 #: ../../content/applications/websites/google/measurement_protocol.rst:5
 msgid "The **GA4 Measurement Protocol** lets the server send events to Google Analytics 4 when no browser is involved: a refund posted by the accountant, a lead that moves in the CRM pipeline, a sale at the point of sale, or a purchase confirmed days after the visit. The server events are queued, sent every few minutes, and visible in the :doc:`server events list </applications/websites/website/tracking/server_events>`."
 msgstr "El **Measurement Protocol de GA4** permite que el servidor envíe eventos a Google Analytics 4 cuando no hay un navegador implicado: un reembolso contabilizado por el contable, un lead que avanza en el embudo del CRM, una venta en el punto de venta o una compra confirmada días después de la visita. Los eventos del servidor se ponen en cola, se envían cada pocos minutos y son visibles en la :doc:`lista de eventos del servidor </applications/websites/website/tracking/server_events>`."
@@ -5508,10 +5580,6 @@ msgstr "Active :guilabel:`Modo de validación de MP` mientras hace pruebas: los 
 #: ../../content/applications/websites/google/measurement_protocol.rst:88
 msgid ":doc:`tags`"
 msgstr ":doc:`tags`"
-
-#: ../../content/applications/websites/google/merchant_center.rst:3
-msgid "Merchant Center"
-msgstr "Merchant Center"
 
 #: ../../content/applications/websites/google/merchant_center.rst:5
 msgid "Google Merchant Center displays your products in Google Shopping, Free listings, Performance Max, and YouTube. The app offers two ways to give your products to Merchant Center, which can be used together:"
@@ -5754,10 +5822,6 @@ msgstr ":doc:`/applications/websites/ecommerce/product_feeds`"
 #: ../../content/applications/websites/meta/catalog.rst:112
 msgid ":doc:`/applications/websites/ecommerce/tracking`"
 msgstr ":doc:`/applications/websites/ecommerce/tracking`"
-
-#: ../../content/applications/websites/google/offline_conversions.rst:3
-msgid "Offline conversions and audiences"
-msgstr "Conversiones sin conexión y audiencias"
 
 #: ../../content/applications/websites/google/offline_conversions.rst:5
 msgid "Many sales are completed after the click: a bank transfer paid three days later, an order confirmed by a salesperson, a quote that becomes a deal. The app uploads these results to Google Ads, with the **Data Manager API**, and feeds **Customer Match** lists with your customers. Both require the :doc:`Google connection <connection>` and the Google Ads account."
@@ -6451,10 +6515,6 @@ msgstr ":doc:`/applications/sales/point_of_sale/restaurant/table_booking`"
 #: ../../content/applications/websites/meta/whatsapp.rst:160
 msgid ":doc:`connection`"
 msgstr ":doc:`connection`"
-
-#: ../../content/applications/websites/google/tags.rst:3
-msgid "Tags and Analytics"
-msgstr "Etiquetas y Analytics"
 
 #: ../../content/applications/websites/google/tags.rst:5
 msgid "The Google app loads the Google tag (`gtag.js`, for Google Analytics 4 and Google Ads), Google Tag Manager, or both, only after the :doc:`visitor's consent </applications/websites/website/tracking/cookie_consent>`, with the :doc:`Consent Mode <consent_mode>` signals already set."
@@ -7656,6 +7716,68 @@ msgstr "Meta"
 msgid "The **Meta** app connects your website, your shop, your CRM, and your point of sale to Facebook and Instagram. All its settings are in one place: :menuselection:`Meta --> Configuration --> Settings`."
 msgstr "La aplicación **Meta** conecta su sitio web, su tienda, su CRM y su punto de venta con Facebook e Instagram. Todos sus ajustes están en un solo lugar: :menuselection:`Meta --> Configuración --> Ajustes`."
 
+#: ../../content/applications/websites/meta.rst:13
+#: ../../content/applications/websites/meta/pixel.rst:3
+msgid "Meta Pixel"
+msgstr "Píxel de Meta"
+
+#: ../../content/applications/websites/meta.rst:13
+msgid "Measure the visits and purchases in Meta Ads Manager, with the consent of the visitors."
+msgstr "Mida las visitas y las compras en Meta Ads Manager, con el consentimiento de los visitantes."
+
+#: ../../content/applications/websites/meta.rst:18
+#: ../../content/applications/websites/meta/conversions_api.rst:3
+msgid "Conversions API"
+msgstr "Conversions API"
+
+#: ../../content/applications/websites/meta.rst:18
+msgid "Send purchases, leads, store sales, and CRM stages from the server, deduplicated with the pixel."
+msgstr "Envíe compras, leads, ventas en tienda y etapas de CRM desde el servidor, deduplicados con el píxel."
+
+#: ../../content/applications/websites/meta.rst:23
+#: ../../content/applications/websites/meta/connection.rst:3
+msgid "Connection and webhooks"
+msgstr "Conexión y webhooks"
+
+#: ../../content/applications/websites/meta.rst:23
+msgid "Connect a Meta account with your own app or a broker, and receive Meta notifications."
+msgstr "Conecte una cuenta de Meta con su propia aplicación o un intermediario, y reciba las notificaciones de Meta."
+
+#: ../../content/applications/websites/meta.rst:28
+msgid "Product catalog"
+msgstr "Catálogo de productos"
+
+#: ../../content/applications/websites/meta.rst:28
+msgid "Publish your products in a Meta catalog, with real-time price and stock updates."
+msgstr "Publique sus productos en un catálogo de Meta, con actualizaciones de precios y existencias en tiempo real."
+
+#: ../../content/applications/websites/meta.rst:33
+#: ../../content/applications/websites/meta/lead_ads.rst:3
+msgid "Lead Ads and Conversion Leads"
+msgstr "Lead Ads y Conversion Leads"
+
+#: ../../content/applications/websites/meta.rst:33
+msgid "Create CRM leads from Facebook and Instagram lead forms and report their stages to Meta."
+msgstr "Cree leads de CRM a partir de formularios de leads de Facebook e Instagram e informe sus etapas a Meta."
+
+#: ../../content/applications/websites/meta.rst:38
+#: ../../content/applications/websites/meta/social.rst:3
+msgid "Facebook and Instagram inbox and posts"
+msgstr "Bandeja de entrada y publicaciones de Facebook e Instagram"
+
+#: ../../content/applications/websites/meta.rst:38
+msgid "Answer messages in Discuss and publish posts on your pages and Instagram accounts."
+msgstr "Responda los mensajes en Conversaciones y publique en sus páginas y cuentas de Instagram."
+
+#: ../../content/applications/websites/meta.rst:43
+#: ../../content/applications/websites/meta/whatsapp.rst:3
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: ../../content/applications/websites/meta.rst:43
+msgid "Send templates and answer customers on WhatsApp with the official Cloud API."
+msgstr "Envíe plantillas y responda a los clientes por WhatsApp con la Cloud API oficial."
+
 #: ../../content/applications/websites/meta.rst:48
 msgid "The Meta app is based on the :doc:`shared tracking base </applications/websites/website/tracking/overview>`: read the pages about :doc:`consent </applications/websites/website/tracking/cookie_consent>`, :doc:`privacy </applications/websites/website/tracking/privacy>`, and :doc:`testing </applications/websites/website/tracking/troubleshooting>`."
 msgstr "La aplicación Meta se basa en la :doc:`base de seguimiento compartida </applications/websites/website/tracking/overview>`: lea las páginas sobre el :doc:`consentimiento </applications/websites/website/tracking/cookie_consent>`, la :doc:`privacidad </applications/websites/website/tracking/privacy>` y las :doc:`pruebas </applications/websites/website/tracking/troubleshooting>`."
@@ -7800,10 +7922,6 @@ msgstr "Las actualizaciones del catálogo no dependen de las cookies de los visi
 msgid "Check in Commerce Manager, under *Catalog > Items* and *Diagnostics*, that the products arrive and that Meta does not report issues. The events of the pixel should show a high *match rate* of the content IDs with the catalog in Events Manager."
 msgstr "Compruebe en Commerce Manager, en *Catalog > Items* y *Diagnostics*, que los productos llegan y que Meta no informa de problemas. Los eventos del píxel deberían mostrar una *tasa de coincidencia* alta de los ID de contenido con el catálogo en Events Manager."
 
-#: ../../content/applications/websites/meta/connection.rst:3
-msgid "Connection and webhooks"
-msgstr "Conexión y webhooks"
-
 #: ../../content/applications/websites/meta/connection.rst:5
 msgid "The Conversions API (without an access token), the product catalog, Lead Ads, the Facebook and Instagram pages, and WhatsApp use the Meta API. They need a **Meta connection** to the account that manages your business assets, and, to receive notifications in real time, a **webhook**."
 msgstr "La Conversions API (sin un token de acceso), el catálogo de productos, Lead Ads, las páginas de Facebook e Instagram y WhatsApp usan la API de Meta. Necesitan una **conexión de Meta** a la cuenta que gestiona sus activos empresariales y, para recibir notificaciones en tiempo real, un **webhook**."
@@ -7937,10 +8055,6 @@ msgstr ":doc:`lead_ads`"
 #: ../../content/applications/websites/meta/social.rst:103
 msgid ":doc:`whatsapp`"
 msgstr ":doc:`whatsapp`"
-
-#: ../../content/applications/websites/meta/conversions_api.rst:3
-msgid "Conversions API"
-msgstr "Conversions API"
 
 #: ../../content/applications/websites/meta/conversions_api.rst:5
 msgid "The **Conversions API** sends events to Meta **from the server**, in addition to (or instead of) the :doc:`pixel <pixel>`. It is not affected by ad blockers or by the browsers that limit scripts, and it can report events that happen when nobody is on the website: a payment confirmed later, a lead qualified by a salesperson, or a sale at the store counter."
@@ -8104,10 +8218,6 @@ msgstr "La lista :menuselection:`Meta --> Eventos del servidor` muestra los even
 #: ../../content/applications/websites/meta/conversions_api.rst:138
 msgid ":doc:`pixel`"
 msgstr ":doc:`pixel`"
-
-#: ../../content/applications/websites/meta/lead_ads.rst:3
-msgid "Lead Ads and Conversion Leads"
-msgstr "Lead Ads y Conversion Leads"
 
 #: ../../content/applications/websites/meta/lead_ads.rst:5
 msgid "With **Lead Ads**, people fill in a form inside the Facebook or Instagram ad, without visiting your website. Odoo receives each lead **in real time** in the CRM, with its ad and its campaign. Then, with **Conversion Leads**, Odoo reports to Meta what happens to these leads (qualified, won, lost), so that Meta shows your ads to the people who are most likely to become customers."
@@ -8285,10 +8395,6 @@ msgstr "Los problemas más frecuentes son una página no suscrita, el ajuste :gu
 #: ../../content/applications/websites/meta/pixel.rst:117
 msgid ":doc:`conversions_api`"
 msgstr ":doc:`conversions_api`"
-
-#: ../../content/applications/websites/meta/pixel.rst:3
-msgid "Meta Pixel"
-msgstr "Píxel de Meta"
 
 #: ../../content/applications/websites/meta/pixel.rst:5
 msgid "The **Meta Pixel** measures what your visitors do on the website (page views, product views, searches, carts, checkouts, purchases, leads) in Meta Ads Manager. It lets you build audiences, optimize campaigns for conversions, and measure their results."
@@ -8478,10 +8584,6 @@ msgstr "Cada evento tiene un ID único. Cuando la :doc:`Conversions API <convers
 msgid "Check the events with the **Meta Pixel Helper** browser extension, or in the *Test events* tab of Events Manager. See :ref:`meta/capi/test` and :doc:`/applications/websites/website/tracking/troubleshooting`."
 msgstr "Compruebe los eventos con la extensión de navegador **Meta Pixel Helper**, o en la pestaña *Test events* de Events Manager. Vea :ref:`meta/capi/test` y :doc:`/applications/websites/website/tracking/troubleshooting`."
 
-#: ../../content/applications/websites/meta/social.rst:3
-msgid "Facebook and Instagram inbox and posts"
-msgstr "Bandeja de entrada y publicaciones de Facebook e Instagram"
-
 #: ../../content/applications/websites/meta/social.rst:5
 msgid "The **Meta Social** feature brings the conversations of your Facebook pages and Instagram professional accounts into **Discuss**, and lets you publish posts on them from Odoo. Your team answers the customers who write on Messenger or Instagram without leaving Odoo, and plans the posts of all the accounts in one place."
 msgstr "La función **Meta Social** trae las conversaciones de sus páginas de Facebook y cuentas profesionales de Instagram a **Discuss**, y le permite publicar en ellas desde Odoo. Su equipo responde a los clientes que escriben por Messenger o Instagram sin salir de Odoo, y planifica las publicaciones de todas las cuentas en un solo lugar."
@@ -8589,10 +8691,6 @@ msgstr "Los estados de una publicación son :guilabel:`Borrador`, :guilabel:`Pro
 #: ../../content/applications/websites/meta/social.rst:97
 msgid "The messages and the posts are not related to the cookie consent: they are the communication between your company and the people who contacted you. The data of the contacts (names, user names, messages) are stored in Odoo; mention it in your privacy policy."
 msgstr "Los mensajes y las publicaciones no están relacionados con el consentimiento de cookies: son la comunicación entre su empresa y las personas que le contactaron. Los datos de los contactos (nombres, nombres de usuario, mensajes) se guardan en Odoo; menciónelo en su política de privacidad."
-
-#: ../../content/applications/websites/meta/whatsapp.rst:3
-msgid "WhatsApp"
-msgstr "WhatsApp"
 
 #: ../../content/applications/websites/meta/whatsapp.rst:5
 msgid "With the **WhatsApp** feature, you talk to your customers on WhatsApp from Odoo, through the official **WhatsApp Business Cloud API** of Meta. You can send message **templates** from contacts, quotations, sales orders, invoices, and CRM leads, receive the answers in **Discuss**, and follow the delivery of each message (sent, delivered, read, failed)."
@@ -8778,6 +8876,83 @@ msgstr "Sitio web"
 msgid "**Odoo Website** offers a user-friendly platform for creating and managing your website. It includes various tools and features to help you design, publish, and maintain web pages without needing advanced technical skills. You can easily customize layouts, add multimedia content, and integrate with other Odoo apps to expand your website's functionality."
 msgstr "La aplicación **Sitio web de Odoo** ofrece una plataforma fácil de usar para crear y gestionar su sitio web y cuenta con varias herramientas y funciones que le permiten diseñar, publicar y mantener páginas web sin tener conocimientos técnicos avanzados. Además, puede personalizar los diseños con facilidad, agregar contenido multimedia e integrar otras aplicaciones de Odoo para ampliar la funcionalidad de su sitio."
 
+#: ../../content/applications/websites/website.rst:16
+#: ../../content/applications/websites/website/web_design.rst:7
+msgid "Web design"
+msgstr "Diseño web"
+
+#: ../../content/applications/websites/website.rst:16
+msgid "Design your website using building blocks and website themes."
+msgstr "Diseñe su sitio web con bloques de creación y temas de sitio web."
+
+#: ../../content/applications/websites/website.rst:22
+#: ../../content/applications/websites/website/structure.rst:7
+msgid "Structure"
+msgstr "Estructura"
+
+#: ../../content/applications/websites/website.rst:22
+msgid "Manage website pages, menus, and search engine optimization."
+msgstr "Gestione las páginas, los menús y la optimización de motores de búsqueda del sitio web."
+
+#: ../../content/applications/websites/website.rst:28
+msgid "Configure domain names, address autocompletion, Google Search Console, cookies bar, translations, multiple websites, form spam protection, content delivery network (CDN)."
+msgstr "Configure nombres de dominio, autocompletado de direcciones, Google Search Console, barra de cookies, traducciones, varios sitios web, protección contra spam en los formularios y red de distribución de contenido (CDN)."
+
+#: ../../content/applications/websites/website.rst:35
+#: ../../content/applications/websites/website/configuration/multi_website.rst:164
+#: ../../content/applications/websites/website/reporting.rst:5
+msgid "Reporting"
+msgstr "Informes"
+
+#: ../../content/applications/websites/website.rst:35
+msgid "Monitor your website's traffic with website analytics and set up link trackers."
+msgstr "Monitoree el tráfico de su sitio web con las analíticas del sitio web y configure rastreadores de enlaces."
+
+#: ../../content/applications/websites/website.rst:40
+#: ../../content/applications/websites/website/tracking.rst:5
+msgid "Tracking and consent"
+msgstr "Seguimiento y consentimiento"
+
+#: ../../content/applications/websites/website.rst:40
+msgid "Connect your website to Google and Meta: cookie consent, server events, connections, and privacy."
+msgstr "Conecte su sitio web con Google y Meta: consentimiento de cookies, eventos de servidor, conexiones y privacidad."
+
+#: ../../content/applications/websites/website.rst:46
+#: ../../content/applications/websites/website/mail_groups.rst:3
+msgid "Mail groups"
+msgstr "Grupos de correo"
+
+#: ../../content/applications/websites/website.rst:46
+msgid "Configure mail groups to allow website visitors to participate in public discussions via email."
+msgstr "Configure grupos de correo para que los visitantes del sitio web participen en debates públicos por correo electrónico."
+
+#: ../../content/applications/websites/website.rst:52
+#: ../../content/applications/websites/website/store_locator.rst:3
+msgid "Store locator"
+msgstr "Localizador de tiendas"
+
+#: ../../content/applications/websites/website.rst:52
+msgid "Publish your physical stores with their address and opening hours."
+msgstr "Publique sus tiendas físicas con su dirección y horario de apertura."
+
+#: ../../content/applications/websites/website.rst:57
+#: ../../content/applications/websites/website/appointments.rst:3
+msgid "Online appointments"
+msgstr "Citas en línea"
+
+#: ../../content/applications/websites/website.rst:57
+msgid "Let visitors book an appointment on the website and pay for it online."
+msgstr "Permita que los visitantes reserven una cita en el sitio web y la paguen en línea."
+
+#: ../../content/applications/websites/website.rst:62
+#: ../../content/applications/websites/website/table_booking.rst:3
+msgid "Online table booking"
+msgstr "Reserva de mesa en línea"
+
+#: ../../content/applications/websites/website.rst:62
+msgid "Let guests book a table at your restaurants on the website, or with a widget on another website."
+msgstr "Permita que los comensales reserven una mesa en sus restaurantes desde el sitio web o con un widget en otro sitio web."
+
 #: ../../content/applications/websites/website.rst:69
 msgid ":doc:`Map your own domain name <website/configuration/domain_names>` to the database so that visitors can access the website with an address such as `www.example.com`."
 msgstr ":doc:`Vincule su propio nombre de dominio <website/configuration/domain_names>` a la base de datos para que los visitantes puedan acceder al sitio web con una dirección como `www.example.com`."
@@ -8785,10 +8960,6 @@ msgstr ":doc:`Vincule su propio nombre de dominio <website/configuration/domain_
 #: ../../content/applications/websites/website.rst:73
 msgid ":doc:`../general/integrations/unsplash`"
 msgstr ":doc:`../general/integrations/unsplash`"
-
-#: ../../content/applications/websites/website/appointments.rst:3
-msgid "Online appointments"
-msgstr "Citas en línea"
 
 #: ../../content/applications/websites/website/appointments.rst:5
 msgid "The *eYssen Appointment (Website)* module (`appointment_website`) publishes the appointment types configured in the **Appointments** app on the website, so that visitors can book a slot themselves. The *eYssen Appointment (Website Payment)* module (`appointment_website_payment`) adds a payment step for paid appointment types."
@@ -9994,11 +10165,6 @@ msgstr "Haga clic en :guilabel:`Listas de precios` para definir listas nuevas o 
 msgid "Select the pricelist or click :guilabel:`New` to create a new one, then select the :guilabel:`Configuration` tab and set the :guilabel:`Website` field."
 msgstr "Seleccione la lista de precios o haga clic en :guilabel:`Nuevo` para crear una, luego vaya a la pestaña :guilabel:`Configuración` y seleccione el :guilabel:`Sitio web` en el campo correspondiente."
 
-#: ../../content/applications/websites/website/configuration/multi_website.rst:164
-#: ../../content/applications/websites/website/reporting.rst:5
-msgid "Reporting"
-msgstr "Informes"
-
 #: ../../content/applications/websites/website/configuration/multi_website.rst:169
 msgid "Each website has its own :ref:`analytics <analytics/plausible>`. To switch between websites, click the buttons in the upper right corner."
 msgstr "Cada sitio web tiene sus propios :ref:`datos analíticos <analytics/plausible>`. Para alternar entre sitios web, haga clic en los botones situados en la esquina superior derecha."
@@ -10409,10 +10575,6 @@ msgstr "Cuando un visitante que ha elegido una región inicia sesión con una cu
 msgid "With the **Theme Prime** theme, install the *Website Region Selector - Theme Prime* module (`website_region_selector_theme_prime`) as well, so that the selector button is rendered in that theme's header."
 msgstr "Con el tema **Theme Prime**, instale también el módulo *Selector de Región del Sitio Web - Theme Prime* (`website_region_selector_theme_prime`), para que el botón del selector se muestre en el encabezado de ese tema."
 
-#: ../../content/applications/websites/website/mail_groups.rst:3
-msgid "Mail groups"
-msgstr "Grupos de correo"
-
 #: ../../content/applications/websites/website/mail_groups.rst:5
 msgid "The **mail groups** feature allows website visitors to have a public discussion by email. They can join a group to receive emails from other group members (i.e., website users who have subscribed to the group) and send new ones to all group members."
 msgstr "La función **grupos de correo** permite que los visitantes al sitio web tengan una discusión pública por correo. Pueden unirse a un grupo para recibir correos de otros miembros de ese grupo (es decir, usuarios del sitio web que se suscribieron al grupo) y enviar nuevos correos a todos los miembros."
@@ -10750,10 +10912,6 @@ msgstr "Para medir el rendimiento de los enlaces rastreados, haga clic en el bot
 msgid "Scroll down to the :guilabel:`Statistics` section to get an overview of the number of clicks of your tracked links. You can display information for a specific period by clicking the :guilabel:`All Time`, :guilabel:`Last Month`, or :guilabel:`Last Week` options."
 msgstr "Desplácese hacia abajo hasta la sección :guilabel:`Estadísticas` para obtener una visión general del número de clics de sus enlaces rastreados. Puede mostrar la información de un periodo específico haciendo clic en las opciones :guilabel:`Todo el tiempo`, :guilabel:`Mes pasado` o :guilabel:`Semana pasada`."
 
-#: ../../content/applications/websites/website/store_locator.rst:3
-msgid "Store locator"
-msgstr "Localizador de tiendas"
-
 #: ../../content/applications/websites/website/store_locator.rst:5
 msgid "The *Website Store Locator* module (`website_store_locator`) publishes the company's physical stores on a public page at `/stores`, with their address, contact details, opening hours and a short description. The page is crawlable, so the stores can be found through search engines as well."
 msgstr "El módulo *Localizador de Tiendas del Sitio Web* (`website_store_locator`) publica las tiendas físicas de la empresa en una página pública en `/stores`, con su dirección, datos de contacto, horario de apertura y una breve descripción. La página es rastreable, de manera que las tiendas también se pueden encontrar mediante motores de búsqueda."
@@ -10814,17 +10972,36 @@ msgstr "Las tiendas publicadas se listan en `/stores`, cada una como una tarjeta
 msgid "When :doc:`Click & Collect <../ecommerce/shipping>` is also in use, the same opening hours are shown on the store locator page and in the Click & Collect step of the checkout: both read the same field. Install the *Website Store Locator / Click & Collect bridge* module (`website_store_locator_collect`) to remove the duplicated :guilabel:`Opening Hours` field that would otherwise appear twice on the warehouse form."
 msgstr "Cuando también se usa :doc:`Clic y recoger <../ecommerce/shipping>`, el mismo horario de apertura se muestra en la página del localizador de tiendas y en el paso de Clic y recoger del proceso de pago: ambos leen el mismo campo. Instale el módulo *Puente Localizador de Tiendas del Sitio Web / Clic y Recoger* (`website_store_locator_collect`) para eliminar el campo duplicado :guilabel:`Horario de apertura` que de otro modo aparecería dos veces en el formulario del almacén."
 
-#: ../../content/applications/websites/website/structure.rst:7
-msgid "Structure"
-msgstr "Estructura"
-
 #: ../../content/applications/websites/website/structure.rst:9
 msgid "Structure your website using :doc:`pages <../website/structure/pages>`, provide consistent visual and navigational framework with :doc:`headers and footers <../website/structure/header_footer>` and optimize your online presence with :doc:`Search Engine Optimization (SEO) <../website/structure/seo>`."
 msgstr "Estructure su sitio web mediante :doc:`páginas <../website/structure/pages>`, proporcione un marco visual y de navegación coherente con :doc:`encabezados y pies de página <../website/structure/header_footer>` y optimice su presencia en línea con la :doc:`optimización para motores de búsqueda (SEO) <../website/structure/seo>`."
 
+#: ../../content/applications/websites/website/structure.rst:15
+#: ../../content/applications/websites/website/structure/pages.rst:5
+msgid "Pages"
+msgstr "Páginas"
+
+#: ../../content/applications/websites/website/structure.rst:15
+msgid "Create pages for your website and customize their content and appearance to your needs."
+msgstr "Cree páginas para su sitio web y personalice su contenido y apariencia según sus necesidades."
+
+#: ../../content/applications/websites/website/structure.rst:21
 #: ../../content/applications/websites/website/structure/header_footer.rst:3
 msgid "Headers and footers"
 msgstr "Encabezados y pies de página"
+
+#: ../../content/applications/websites/website/structure.rst:21
+msgid "Create a consistent look and feel for your website by customizing the header and footer, and help users navigate through web pages effectively by providing clear menus, links, and calls to action."
+msgstr "Cree una apariencia coherente para su sitio web al personalizar el encabezado y el pie de página, y ayude a los usuarios a navegar con eficacia por las páginas con menús, enlaces y llamadas a la acción claros."
+
+#: ../../content/applications/websites/website/structure.rst:30
+#: ../../content/applications/websites/website/structure/seo.rst:3
+msgid "Search Engine Optimization (SEO)"
+msgstr "Optimización de motores de búsqueda (SEO)"
+
+#: ../../content/applications/websites/website/structure.rst:30
+msgid "Improve your website’s visibility and ranking in search engine results."
+msgstr "Mejore la visibilidad y el posicionamiento de su sitio web en los resultados de los motores de búsqueda."
 
 #: ../../content/applications/websites/website/structure/header_footer.rst:5
 msgid "The website header is the top section of a web page and usually contains elements such as the logo, the :ref:`menu <website/header_footer/header-content>`, the search bar, the sign-in/customer account button, etc. The footer is displayed at the bottom of a web page and usually contains information such as contact details, links, legal notices, and other options."
@@ -11161,10 +11338,6 @@ msgstr "Agregue un :guilabel:`Botón \"Desplazar hacia arriba\"` y elija su posi
 msgid "Hide or show the footer by toggling the :guilabel:`Page visibility` switch."
 msgstr "Oculte o muestre el pie de página activando o desactivando el interruptor :guilabel:`Visibilidad de la página`."
 
-#: ../../content/applications/websites/website/structure/pages.rst:5
-msgid "Pages"
-msgstr "Páginas"
-
 #: ../../content/applications/websites/website/structure/pages.rst:7
 msgid "Odoo allows you to create pages for your website and customize their content and appearance to your needs."
 msgstr "Odoo le permite crear páginas para su sitio web y personalizar el contenido y la apariencia según sus necesidades. "
@@ -11452,10 +11625,6 @@ msgstr "`Documentación de Google acerca de redirecciones y búsqueda <https://d
 #: ../../content/applications/websites/website/structure/pages.rst:222
 msgid ":doc:`seo`"
 msgstr ":doc:`seo`"
-
-#: ../../content/applications/websites/website/structure/seo.rst:3
-msgid "Search Engine Optimization (SEO)"
-msgstr "Optimización de motores de búsqueda (SEO)"
 
 #: ../../content/applications/websites/website/structure/seo.rst:5
 msgid "Search Engine Optimization, often abbreviated as SEO, is a digital marketing strategy to improve a website's visibility and ranking in search engine results (e.g., in Google). It involves optimizing various elements on your website, including its content, social sharing, URLs, images, and page speed."
@@ -11902,10 +12071,6 @@ msgstr "Con el módulo *Blog Sitemap SEO* (`website_blog_sitemap_seo`), las pág
 msgid ":doc:`../configuration/translate`"
 msgstr ":doc:`../configuration/translate`"
 
-#: ../../content/applications/websites/website/table_booking.rst:3
-msgid "Online table booking"
-msgstr "Reserva de mesa en línea"
-
 #: ../../content/applications/websites/website/table_booking.rst:5
 msgid "Restaurants that take reservations in the **Point of Sale** can also take them online. Each restaurant gets its own public booking page, which can be published on your website, added to any page with the :guilabel:`Table Booking` building block, embedded in another website with a short piece of code, and linked from Google."
 msgstr "Los restaurantes que aceptan reservas en el **Punto de venta** también pueden aceptarlas en línea. Cada restaurante tiene su propia página pública de reservas, que puede publicarse en su sitio web, añadirse a cualquier página con el bloque de creación :guilabel:`Reserva de mesa`, integrarse en otro sitio web con un pequeño fragmento de código y enlazarse desde Google."
@@ -11951,6 +12116,7 @@ msgid "The restaurant's :guilabel:`Visibility` still applies:"
 msgstr "La :guilabel:`Visibilidad` del restaurante sigue aplicándose:"
 
 #: ../../content/applications/websites/website/table_booking.rst:59
+#: ../../content/applications/websites/website/web_design.rst:42
 #: ../../content/applications/websites/website/web_design/visibility.rst:3
 msgid "Visibility"
 msgstr "Visibilidad"
@@ -12299,10 +12465,6 @@ msgstr ":doc:`/applications/productivity/appointments/guest_messages`"
 #: ../../content/applications/websites/website/table_booking.rst:353
 msgid ":doc:`appointments`"
 msgstr ":doc:`appointments`"
-
-#: ../../content/applications/websites/website/tracking.rst:5
-msgid "Tracking and consent"
-msgstr "Seguimiento y consentimiento"
 
 #: ../../content/applications/websites/website/tracking/connections.rst:3
 msgid "Connections"
@@ -13692,17 +13854,49 @@ msgstr "El webhook no está verificado o no llega ninguna notificación"
 msgid "See :ref:`meta/webhooks/troubleshooting`."
 msgstr "Vea :ref:`meta/webhooks/troubleshooting`."
 
-#: ../../content/applications/websites/website/web_design.rst:7
-msgid "Web design"
-msgstr "Diseño web"
-
 #: ../../content/applications/websites/website/web_design.rst:9
 msgid "Design your website using :doc:`building blocks <../website/web_design/building_blocks>` and the ready-made designs of the :doc:`eYssen Catalog <../website/web_design/catalog>`, customize its :doc:`theme <../website/web_design/themes>` with various options, structure and present content with :doc:`elements <../website/web_design/elements>`, and display or hide building blocks using :doc:`visibility settings <../website/web_design/visibility>`."
 msgstr "Diseñe su sitio web con :doc:`bloques de creación <../website/web_design/building_blocks>` y los diseños listos para usar del :doc:`Catálogo eYssen <../website/web_design/catalog>`, personalice su :doc:`tema <../website/web_design/themes>` con varias opciones, estructure y presente el contenido con :doc:`elementos <../website/web_design/elements>`, y muestre u oculte bloques de creación mediante la :doc:`configuración de visibilidad <../website/web_design/visibility>`."
 
+#: ../../content/applications/websites/website/web_design.rst:17
 #: ../../content/applications/websites/website/web_design/building_blocks.rst:5
 msgid "Building blocks"
 msgstr "Bloques de creación"
+
+#: ../../content/applications/websites/website/web_design.rst:17
+msgid "Design your website by dragging and dropping building blocks, then editing them to fit your content and layout needs."
+msgstr "Diseñe su sitio web arrastrando y soltando bloques de creación y editándolos después para adaptarlos a sus necesidades de contenido y diseño."
+
+#: ../../content/applications/websites/website/web_design.rst:24
+#: ../../content/applications/websites/website/web_design/catalog.rst:7
+msgid "eYssen Catalog"
+msgstr "Catálogo eYssen"
+
+#: ../../content/applications/websites/website/web_design.rst:24
+msgid "Insert ready-made blocks, popups, and landing pages, and prepare drafts with AI."
+msgstr "Inserte bloques, ventanas emergentes y páginas de destino ya preparados, y genere borradores con IA."
+
+#: ../../content/applications/websites/website/web_design.rst:30
+#: ../../content/applications/websites/website/web_design/themes.rst:3
+msgid "General theme"
+msgstr "Tema general"
+
+#: ../../content/applications/websites/website/web_design.rst:30
+msgid "Customize your website’s theme by adjusting its colors, fonts, and layout."
+msgstr "Personalice el tema de su sitio web ajustando sus colores, tipos de letra y diseño."
+
+#: ../../content/applications/websites/website/web_design.rst:36
+#: ../../content/applications/websites/website/web_design/elements.rst:3
+msgid "Elements"
+msgstr "Elementos"
+
+#: ../../content/applications/websites/website/web_design.rst:36
+msgid "Structure and present content effectively with elements such as titles, lists, etc."
+msgstr "Estructure y presente el contenido de forma eficaz con elementos como títulos, listas, etc."
+
+#: ../../content/applications/websites/website/web_design.rst:42
+msgid "Display or hide building blocks based on several criteria."
+msgstr "Muestre u oculte bloques de creación según varios criterios."
 
 #: ../../content/applications/websites/website/web_design/building_blocks.rst:7
 msgid "You can design your website by :ref:`dragging and dropping building blocks <website/building_blocks/add>`, then :ref:`editing them <website/building_blocks/edit>` to fit your content and layout needs."
@@ -14003,10 +14197,6 @@ msgstr "Reemplace el nombre del ancla y haga clic en :guilabel:`Guardar & copiar
 #: ../../content/applications/websites/website/web_design/building_blocks.rst:368
 msgid "Once the anchor is saved, you can :ref:`link to it <website/elements/links>` from anywhere on your website."
 msgstr "Una vez que se haya guardado el ancla, puede :ref:`enlazarla <website/elements/links>` desde cualquier parte de su sitio web."
-
-#: ../../content/applications/websites/website/web_design/catalog.rst:7
-msgid "eYssen Catalog"
-msgstr "Catálogo eYssen"
 
 #: ../../content/applications/websites/website/web_design/catalog.rst:9
 msgid "The **eYssen Catalog** adds ready-made blocks, popups and complete landing pages to the website editor. You choose a design, adapt it if needed, and insert it into your page. What you insert is an ordinary part of your page: you edit it like any other :doc:`building block <building_blocks>`."
@@ -14700,10 +14890,6 @@ msgstr "Las reglas de visualización y el filtro de campaña también están dis
 msgid "When you :ref:`duplicate a page <website/pages/duplicate-page>`, its popups are independent of the originals: a visitor who closed the popup on one page still sees it on the other."
 msgstr "Cuando :ref:`duplica una página <website/pages/duplicate-page>`, sus ventanas emergentes son independientes de las originales: un visitante que cerró la ventana emergente en una página la sigue viendo en la otra."
 
-#: ../../content/applications/websites/website/web_design/elements.rst:3
-msgid "Elements"
-msgstr "Elementos"
-
 #: ../../content/applications/websites/website/web_design/elements.rst:5
 msgid "Elements help structure and present content effectively. They range from text-based components like :ref:`titles <website/elements/titles>`, :ref:`lists <website/elements/lists>` and :ref:`text highlights <website/elements/text_highlights>` to interactive ones such as :ref:`buttons <website/elements/buttons>` and :ref:`links <website/elements/links>`. Visual elements like :ref:`images <website/elements/images>`, :ref:`icons <website/elements/icons>`, :ref:`videos <website/elements/videos>`, and :ref:`animations <website/elements/animations>` can also be added to improve content presentation and organization."
 msgstr "Los elementos ayudan a estructurar y presentar el contenido de forma eficaz. Van desde componentes basados en texto, como :ref:`títulos <website/elements/titles>`, :ref:`listas <website/elements/lists>` y :ref:`resaltados de texto <website/elements/text_highlights>`, hasta elementos interactivos como :ref:`botones <website/elements/buttons>` y :ref:`enlaces <website/elements/links>`. También se pueden añadir elementos visuales, como :ref:`imágenes <website/elements/images>`, :ref:`iconos <website/elements/icons>`, :ref:`vídeos <website/elements/videos>` y :ref:`animaciones <website/elements/animations>`, para mejorar la presentación y organización del contenido."
@@ -15005,10 +15191,6 @@ msgstr "Las animaciones :guilabel:`Al pasar el cursor` se pueden añadir a las :
 #: ../../content/applications/websites/website/web_design/elements.rst:213
 msgid ":doc:`Odoo HTML editor </applications/essentials/html_editor>`"
 msgstr ":doc:`Editor HTML de Odoo </applications/essentials/html_editor>`"
-
-#: ../../content/applications/websites/website/web_design/themes.rst:3
-msgid "General theme"
-msgstr "Tema general"
 
 #: ../../content/applications/websites/website/web_design/themes.rst:5
 msgid "Odoo offers various options to shape your website’s theme, including its :ref:`colors <website/themes/colors>`, :ref:`fonts <website/themes/fonts>`, and :ref:`layout <website/themes/page-layouts>`."

@@ -67,23 +67,35 @@ class Card(SphinxDirective):
         div_card_body = Div(classes=['card-body', 'pb-0'])
         div_card += div_card_body
 
-        h4_title = H4(classes=['card-title', 'text-primary', 'mb-1'])
-        h4_title += nodes.Text(self.arguments[0])
+        h4_title = self._make_text_node(
+            H4, self.arguments[0], ['card-title', 'text-primary', 'mb-1']
+        )
         div_card_body += h4_title
 
-        p_card_text = nodes.paragraph(classes=['card-text', 'text-dark', 'fw-normal'])
-        p_card_text += nodes.Text('\n'.join(self.content))
+        p_card_text = self._make_text_node(
+            nodes.paragraph, '\n'.join(self.content), ['card-text', 'text-dark', 'fw-normal']
+        )
         div_card_body += p_card_text
 
         div_card_footer = Div(classes=['card-footer', 'border-0'])
         div_card += div_card_footer
 
         if 'tag' in self.options:
-            span_badge = Span(classes=['badge', 'rounded-pill', 'bg-dark', 'mt-auto', 'mb-2'])
-            div_card_footer += span_badge
-            span_badge += nodes.Text(self.options['tag'])
+            div_card_footer += self._make_text_node(
+                Span, self.options['tag'],
+                ['badge', 'rounded-pill', 'bg-dark', 'mt-auto', 'mb-2'],
+            )
 
         return [a_col]
+
+    def _make_text_node(self, node_class, text, classes):
+        """ Create a text node that Sphinx extracts and translates.
+
+        Sphinx only translates instances of `nodes.TextElement` that have a source and a line.
+        """
+        node = node_class(text, text, classes=classes)
+        self.set_source_info(node)
+        return node
 
 
 class Div(nodes.General, nodes.Element):
@@ -94,11 +106,11 @@ class A(nodes.General, nodes.Element):
     custom_tag_name = 'a'
 
 
-class Span(nodes.General, nodes.Element):
+class Span(nodes.General, nodes.TextElement):
     custom_tag_name = 'span'
 
 
-class H4(nodes.General, nodes.Element):
+class H4(nodes.General, nodes.TextElement):
     custom_tag_name = 'h4'
 
 

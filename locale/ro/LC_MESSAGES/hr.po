@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 22:52+0100\n"
+"POT-Creation-Date: 2026-12-23 13:37+0100\n"
 "PO-Revision-Date: 2025-11-19 20:11+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Romanian <https://translate.odoo.com/projects/odoo-18-doc/hr/ro/>\n"
@@ -96,6 +96,7 @@ msgstr "Pentru a vedea cine este aprobatorul de prezențe pentru un angajat, acc
 #: ../../content/applications/hr/attendances.rst:69
 #: ../../content/applications/hr/attendances/kiosks.rst:22
 #: ../../content/applications/hr/performance/configuration.rst:3
+#: ../../content/applications/hr/salary.rst:51
 #: ../../content/applications/hr/salary/configuration.rst:3
 #: ../../content/applications/hr/time_off.rst:33
 msgid "Configuration"
@@ -643,9 +644,8 @@ msgid "It is recommended to place kiosks on a secure stand, or mount them secure
 msgstr "Este recomandat ca kiosk-urile să fie plasate pe un suport sigur sau montate ferm pe un perete."
 
 #: ../../content/applications/hr/attendances/hardware.rst:35
-#: ../../content/applications/hr/employees/badges.rst:3
-msgid "Badges"
-msgstr "Insigne"
+msgid "Employee badges"
+msgstr "Badge-urile angajaților"
 
 #: ../../content/applications/hr/attendances/hardware.rst:37
 msgid "Badges are a way for employees to quickly sign in and out from a kiosk, as badges are scanned by the kiosk's camera to identify the employee."
@@ -1092,6 +1092,78 @@ msgstr "Angajați"
 msgid "Odoo **Employees** centralizes :doc:`personnel files <employees/new_employee>`, employment :doc:`contracts <employees/contracts>`, and :doc:`departmental hierarchies <employees/departments>` in one system. Properly configuring its settings ensures the dashboard shows each employee's real-time attendance and work location—data that drives payroll accuracy, capacity planning, and compliance reporting."
 msgstr "Aplicația Odoo **Angajați** centralizează într-un singur sistem :doc:`fișele de personal <employees/new_employee>`, :doc:`contractele <employees/contracts>` de muncă și :doc:`ierarhiile departamentale <employees/departments>`. Configurarea corectă a setărilor asigură că tabloul de bord afișează prezența și locația de lucru ale fiecărui angajat în timp real — date care stau la baza acurateței salarizării, a planificării capacității și a raportării de conformitate."
 
+#: ../../content/applications/hr/employees.rst:15
+#: ../../content/applications/hr/employees/new_employee.rst:3
+msgid "New employees"
+msgstr "Angajați noi"
+
+#: ../../content/applications/hr/employees.rst:15
+msgid "Set up new employee records."
+msgstr "Configurați fișele angajaților noi."
+
+#: ../../content/applications/hr/employees.rst:20
+#: ../../content/applications/hr/employees/departments.rst:3
+msgid "Departments"
+msgstr "Departamente"
+
+#: ../../content/applications/hr/employees.rst:20
+msgid "Create and manage the departments employees are a part of."
+msgstr "Creați și gestionați departamentele din care fac parte angajații."
+
+#: ../../content/applications/hr/employees.rst:25
+#: ../../content/applications/hr/employees/contracts.rst:3
+msgid "Contracts"
+msgstr "Contracte"
+
+#: ../../content/applications/hr/employees.rst:25
+msgid "Manage and create employee contracts."
+msgstr "Gestionați și creați contractele angajaților."
+
+#: ../../content/applications/hr/employees.rst:30
+#: ../../content/applications/hr/employees/certifications.rst:3
+msgid "Certifications"
+msgstr "Certificări"
+
+#: ../../content/applications/hr/employees.rst:30
+msgid "Certify employees as subject matter experts with certifications."
+msgstr "Atestați angajații ca experți în domeniu cu ajutorul certificărilor."
+
+#: ../../content/applications/hr/employees.rst:35
+#: ../../content/applications/hr/employees/badges.rst:3
+msgid "Badges"
+msgstr "Insigne"
+
+#: ../../content/applications/hr/employees.rst:35
+msgid "Grant badges to employees for performance and achievements."
+msgstr "Acordați insigne angajaților pentru performanță și realizări."
+
+#: ../../content/applications/hr/employees.rst:40
+#: ../../content/applications/hr/employees/working_schedules.rst:3
+msgid "Working schedules"
+msgstr "Programe de lucru"
+
+#: ../../content/applications/hr/employees.rst:40
+msgid "Define the hours employees are expected to work."
+msgstr "Definiți orele în care angajații trebuie să lucreze."
+
+#: ../../content/applications/hr/employees.rst:45
+#: ../../content/applications/hr/employees/equipment.rst:3
+msgid "Equipment"
+msgstr "Echipament"
+
+#: ../../content/applications/hr/employees.rst:45
+msgid "Manage and track employee equipment."
+msgstr "Gestionați și urmăriți echipamentul angajaților."
+
+#: ../../content/applications/hr/employees.rst:50
+#: ../../content/applications/hr/employees/offboarding.rst:3
+msgid "Offboarding"
+msgstr "Ieșire din organizație"
+
+#: ../../content/applications/hr/employees.rst:50
+msgid "Take care of employee records when collaboration ends."
+msgstr "Ocupați-vă de fișele angajaților la încetarea colaborării."
+
 #: ../../content/applications/hr/employees.rst:58
 #: ../../content/applications/hr/fleet/new_vehicle.rst:16
 #: ../../content/applications/hr/lunch.rst:19
@@ -1263,10 +1335,6 @@ msgstr "Apoi, introduceți un scurt rezumat al motivului pentru care se acordă 
 msgid "Users cannot grant themselves badges. An error message appears if attempted."
 msgstr "Utilizatorii nu își pot acorda singuri insigne. Dacă încearcă, va apărea un mesaj de eroare."
 
-#: ../../content/applications/hr/employees/certifications.rst:3
-msgid "Certifications"
-msgstr "Certificări"
-
 #: ../../content/applications/hr/employees/certifications.rst:5
 msgid "When jobs require specific knowledge, it is necessary to track employee certifications to ensure the necessary knowledge and certifications are in place."
 msgstr "Când posturile necesită cunoștințe specifice, este necesar să urmăriți certificările angajaților pentru a vă asigura că dețin cunoștințele și certificările necesare."
@@ -1419,10 +1487,6 @@ msgstr "În tabloul de bord principal al aplicației **Angajați**, faceți clic
 msgid "This :guilabel:`ADD` button **only** appears on employee profiles that already have a certification."
 msgstr "Acest buton :guilabel:`ADAUGĂ` apare **doar** pe profilurile angajaților care au deja o certificare."
 
-#: ../../content/applications/hr/employees/contracts.rst:3
-msgid "Contracts"
-msgstr "Contracte"
-
 #: ../../content/applications/hr/employees/contracts.rst:5
 msgid "A *contract* records the terms of an employee's position: when the employment starts and ends, the job position and department, the working schedule, and the gross wage. Every employee who is paid, or whose working time has to be tracked against a schedule, needs a running contract."
 msgstr "Un *contract* consemnează termenii postului unui angajat: când începe și când se încheie angajarea, funcția și departamentul, programul de lucru și salariul brut. Fiecare angajat care este plătit, sau al cărui timp de lucru trebuie urmărit în raport cu un program, are nevoie de un contract în curs."
@@ -1560,10 +1624,6 @@ msgstr ":doc:`working_schedules`"
 #: ../../content/applications/hr/employees/contracts.rst:123
 msgid ":doc:`../salary`"
 msgstr ":doc:`../salary`"
-
-#: ../../content/applications/hr/employees/departments.rst:3
-msgid "Departments"
-msgstr "Departamente"
 
 #: ../../content/applications/hr/employees/departments.rst:5
 msgid "All employees in the **Employees** app fall under specific departments within a company."
@@ -1711,10 +1771,6 @@ msgstr "Faceți clic pe butonul :guilabel:`Desfășurare` de pe cardul unui depa
 msgid "Click anywhere on a department card to open the department form. Click the :guilabel:`(#) Employees` smart button to view a list of all the employees in that department."
 msgstr "Faceți clic oriunde pe un card de departament pentru a deschide formularul departamentului. Faceți clic pe butonul inteligent :guilabel:`(#) Angajați` pentru a vedea lista tuturor angajaților din acel departament."
 
-#: ../../content/applications/hr/employees/equipment.rst:3
-msgid "Equipment"
-msgstr "Echipament"
-
 #: ../../content/applications/hr/employees/equipment.rst:5
 msgid "Many employees are given various items to use while they work, such as laptops, phones, and printers. Most companies track their equipment, to see who is using what, as well as having a record of important information regarding the equipment, such as serial numbers, warranty information, and maintenance history."
 msgstr "Mulți angajați primesc diverse obiecte pentru a le folosi la locul de muncă, precum laptopuri, telefoane sau imprimante. Majoritatea companiilor își urmăresc echipamentele pentru a ști cine folosește ce, precum și pentru a avea o evidență a informațiilor importante despre echipamente, cum ar fi numerele de serie, garanția și istoricul de mentenanță."
@@ -1802,10 +1858,6 @@ msgstr "Va apărea un formular identic, cu *toate* informațiile completate, cu 
 #: ../../content/applications/hr/employees/equipment.rst:95
 msgid "Enter the :guilabel:`Serial Number` on the form, and make any other necessary changes, such as the assigned :guilabel:`Employee`."
 msgstr "Introduceți :guilabel:`Numărul de serie` în formular și faceți orice alte modificări necesare, cum ar fi :guilabel:`Angajatul` atribuit."
-
-#: ../../content/applications/hr/employees/new_employee.rst:3
-msgid "New employees"
-msgstr "Angajați noi"
 
 #: ../../content/applications/hr/employees/new_employee.rst:5
 msgid "When a new employee is hired, the first step is to create a new employee record. This record is a centralized place where all important information about the employee is stored, including :ref:`general information <employees/general-info>`, :ref:`job history and skills <employees/resume>`, :ref:`various work information <employees/work-info-tab>`, :ref:`personal details <employees/private-info>`, and various :ref:`settings <employees/hr-settings>` that affect integrations with other apps in the database."
@@ -2556,10 +2608,6 @@ msgstr ":guilabel:`Cod PIN`: introdu codul PIN al angajatului în acest câmp. A
 msgid ":guilabel:`Badge ID`: click :guilabel:`Generate` at the end of the :guilabel:`Badge ID` line to create a badge number, or enter one manually (up to 18 letters, digits, or symbols, without spaces or accented characters). Once generated, the badge number populates the :guilabel:`Badge ID` field, and :guilabel:`Generate` changes to :guilabel:`Print Badge`. Click :guilabel:`Print Badge` to create a PDF file of the employee's badge. The badge can be printed and used to log into a :abbr:`POS (point of sale)` system or :ref:`check-in <attendances/kiosk-mode-entry>` on an **Attendances** app kiosk."
 msgstr ":guilabel:`ID ecuson`: faceți clic pe :guilabel:`Generează` la finalul liniei :guilabel:`ID ecuson` pentru a crea un număr de ecuson sau introduceți unul manual (cel mult 18 litere, cifre sau simboluri, fără spații sau caractere cu accente). După generare, numărul de ecuson completează câmpul :guilabel:`ID ecuson`, iar :guilabel:`Generează` se transformă în :guilabel:`Tipărește ecuson`. Faceți clic pe :guilabel:`Tipărește ecuson` pentru a crea un fișier PDF cu ecusonul angajatului. Ecusonul poate fi tipărit și folosit pentru autentificare într-un sistem :abbr:`POS (punct de vânzare)` sau pentru :ref:`pontaj <attendances/kiosk-mode-entry>` la un chioșc al aplicației **Prezențe**."
 
-#: ../../content/applications/hr/employees/offboarding.rst:3
-msgid "Offboarding"
-msgstr "Ieșire din organizație"
-
 #: ../../content/applications/hr/employees/offboarding.rst:5
 msgid "When an employee leaves the company, it is important to have an :ref:`offboarding plan <employees/offboarding>` to ensure all necessary steps are followed, such as returning equipment, revoking access to business systems, filling out HR forms, having an exit interview, and more. Depending on the company, there could be several different offboarding plans, configured for specific departments or divisions, that have different requirements and steps from the main offboarding plan."
 msgstr "Când un angajat părăsește compania, este important să existe un :ref:`plan de offboarding <employees/offboarding>` pentru a te asigura că toți pașii necesari sunt urmați, cum ar fi returnarea echipamentelor, revocarea accesului la sistemele companiei, completarea formularelor HR, susținerea unui interviu de ieșire și altele. În funcție de companie, pot exista mai multe planuri de offboarding, configurate pentru anumite departamente sau divizii, care au cerințe și pași diferiți față de planul principal."
@@ -2976,10 +3024,6 @@ msgstr "Toate activitățile programate apar atât în zona de discuții a profi
 #: ../../content/applications/hr/employees/onboarding.rst:172
 msgid "If any activity assignments were configured to :guilabel:`Ask at launch`, an :guilabel:`Assigned to` field appears on the :guilabel:`Launch Plan` pop-up window. Using the drop-down menu, select the user responsible for all the unassigned activities."
 msgstr "Dacă unele atribuiri de activități au fost configurate ca :guilabel:`Întreabă la lansare`, în fereastra pop-up :guilabel:`Lansează planul` va apărea câmpul :guilabel:`Atribuit către`. Folosește meniul derulant pentru a selecta utilizatorul responsabil de toate activitățile neatribuite."
-
-#: ../../content/applications/hr/employees/working_schedules.rst:3
-msgid "Working schedules"
-msgstr "Programe de lucru"
 
 #: ../../content/applications/hr/employees/working_schedules.rst:5
 msgid "A *working schedule* defines the hours employees are expected to work. It is set on the employee's :doc:`contract <contracts>` and on the employee record, and it is the reference against which :doc:`attendances <../attendances>` and :doc:`time off <../time_off>` are measured."
@@ -10131,6 +10175,55 @@ msgstr "**Salariu** necesită aplicațiile :doc:`Angajați <employees>` și :doc
 msgid "Everything that differs between countries — salary components, contribution regimes and engagement types — is data, shipped by a localization module. Install the localization for the company's country, for example :doc:`Hungary <salary/hungary>`, before using the application; without one the catalogues are empty."
 msgstr "Tot ce diferă între țări — componente salariale, regimuri de contribuții și tipuri de angajare — este date, livrate de un modul de localizare. Instalați localizarea pentru țara companiei, de exemplu :doc:`Ungaria <salary/hungary>`, înainte de a folosi aplicația; fără una, cataloagele sunt goale."
 
+#: ../../content/applications/hr/salary.rst:31
+#: ../../content/applications/hr/salary/engagements.rst:3
+msgid "Engagements and salary terms"
+msgstr "Angajări și condiții salariale"
+
+#: ../../content/applications/hr/salary.rst:31
+msgid "Record employment relationships and the agreed salary that applies from a given date."
+msgstr "Înregistrați angajările și salariul convenit care se aplică de la o anumită dată."
+
+#: ../../content/applications/hr/salary.rst:36
+#: ../../content/applications/hr/salary/salary_periods.rst:3
+msgid "Salary periods"
+msgstr "Perioade salariale"
+
+#: ../../content/applications/hr/salary.rst:36
+msgid "Open a month, generate its sheets, and close it immutably."
+msgstr "Deschideți o lună, generați fișele acesteia și închideți-o definitiv, fără posibilitate de modificare."
+
+#: ../../content/applications/hr/salary.rst:41
+#: ../../content/applications/hr/salary/salary_sheets.rst:3
+msgid "Salary sheets"
+msgstr "Fișe de salariu"
+
+#: ../../content/applications/hr/salary.rst:41
+msgid "The monthly grid of amounts and days per engagement."
+msgstr "Grila lunară de sume și zile pentru fiecare angajare."
+
+#: ../../content/applications/hr/salary.rst:46
+#: ../../content/applications/hr/salary/reconciliation.rst:3
+msgid "Reconciliation"
+msgstr "Reconciliere"
+
+#: ../../content/applications/hr/salary.rst:46
+msgid "Import the payroll provider's statement and handle the deviations."
+msgstr "Importați situația de la furnizorul de salarizare și gestionați abaterile."
+
+#: ../../content/applications/hr/salary.rst:51
+msgid "Salary components, engagement types, contribution regimes and time off mapping."
+msgstr "Componente salariale, tipuri de angajare, regimuri de contribuții și maparea concediilor."
+
+#: ../../content/applications/hr/salary.rst:56
+#: ../../content/applications/hr/salary/hungary.rst:3
+msgid "Hungary"
+msgstr "Ungaria"
+
+#: ../../content/applications/hr/salary.rst:56
+msgid "The Hungarian data set and its specific rules."
+msgstr "Setul de date pentru Ungaria și regulile sale specifice."
+
 #: ../../content/applications/hr/salary.rst:66
 msgid "The application ships three access groups, configured per user in :menuselection:`Settings --> Users & Companies --> Users`:"
 msgstr "Aplicația livrează trei grupuri de acces, configurate pentru fiecare utilizator în :menuselection:`Setări --> Users & Companies --> Utilizatori`:"
@@ -10339,10 +10432,6 @@ msgstr ":doc:`hungary`"
 msgid ":doc:`engagements`"
 msgstr ":doc:`engagements`"
 
-#: ../../content/applications/hr/salary/engagements.rst:3
-msgid "Engagements and salary terms"
-msgstr "Angajări și condiții salariale"
-
 #: ../../content/applications/hr/salary/engagements.rst:5
 msgid "An *engagement* is one employment relationship between the company and a person. The same person may hold several engagements at the same time — an employment relationship and a mandate contract, for example — which a single contract record cannot express."
 msgstr "O *angajare* este un raport de muncă între companie și o persoană. Aceeași persoană poate avea mai multe angajări în același timp — de exemplu un raport de muncă și un contract de mandat — lucru pe care o singură înregistrare de contract nu îl poate exprima."
@@ -10475,10 +10564,6 @@ msgstr ":doc:`salary_periods`"
 #: ../../content/applications/hr/salary/reconciliation.rst:118
 msgid ":doc:`configuration`"
 msgstr ":doc:`configuration`"
-
-#: ../../content/applications/hr/salary/hungary.rst:3
-msgid "Hungary"
-msgstr "Ungaria"
 
 #: ../../content/applications/hr/salary/hungary.rst:5
 msgid "The Hungarian human resources localization consists of two modules:"
@@ -10624,10 +10709,6 @@ msgstr "Cifrele maghiare trebuie predate furnizorului de salarizare împărțite
 msgid ":doc:`../employees/contracts`"
 msgstr ":doc:`../employees/contracts`"
 
-#: ../../content/applications/hr/salary/reconciliation.rst:3
-msgid "Reconciliation"
-msgstr "Reconciliere"
-
 #: ../../content/applications/hr/salary/reconciliation.rst:5
 msgid "When the payroll calculation is done by an external provider, the figures that leave Odoo and the figures that come back have to agree. *Reconciliation* imports the provider's statement, matches every line to a :doc:`salary sheet <salary_sheets>` line, and reports what differs."
 msgstr "Când calculul salarizării este făcut de un furnizor extern, cifrele care pleacă din Odoo și cele care se întorc trebuie să corespundă. *Reconcilierea* importă extrasul furnizorului, potrivește fiecare linie cu o linie a unei :doc:`fișe de salariu <salary_sheets>` și raportează ce diferă."
@@ -10748,10 +10829,6 @@ msgstr "Starea :guilabel:`Reconciliere` a fișei rezumă rezultatul: :guilabel:`
 msgid ":menuselection:`Salary app --> Reporting --> Salary Analysis` opens all salary sheet lines, which can be grouped and pivoted by period, employee, component and nature, with the :guilabel:`With a Deviation`, :guilabel:`Open Deviation` and :guilabel:`Only in the External File` filters, in list, pivot and graph view."
 msgstr ":menuselection:`Aplicația Salariu --> Raportare --> Analiză salarii` deschide toate liniile fișelor de salariu, care pot fi grupate și analizate pivot după perioadă, angajat, componentă și natură, cu filtrele :guilabel:`Cu abatere`, :guilabel:`Abatere deschisă` și :guilabel:`Doar în fișierul extern`, în vizualizările listă, pivot și grafic."
 
-#: ../../content/applications/hr/salary/salary_periods.rst:3
-msgid "Salary periods"
-msgstr "Perioade salariale"
-
 #: ../../content/applications/hr/salary/salary_periods.rst:5
 msgid "A *salary period* is one payroll month of one company. It is the unit that is opened, filled, reconciled and finally closed. Closing a period freezes everything it contains."
 msgstr "O *perioadă salarială* este o lună de salarizare a unei companii. Este unitatea care este deschisă, completată, reconciliată și, în final, închisă. Închiderea unei perioade îngheață tot ce conține."
@@ -10864,10 +10941,6 @@ msgstr ":doc:`salary_sheets`"
 #: ../../content/applications/hr/salary/salary_sheets.rst:94
 msgid ":doc:`reconciliation`"
 msgstr ":doc:`reconciliation`"
-
-#: ../../content/applications/hr/salary/salary_sheets.rst:3
-msgid "Salary sheets"
-msgstr "Fișe de salariu"
 
 #: ../../content/applications/hr/salary/salary_sheets.rst:5
 msgid "A *salary sheet* is the monthly grid of one engagement: what the employee earns, what is deducted, what the employer pays, and how many days of each kind the month contains. Every value on it is a line referring to a :ref:`salary component <salary/components>` — the base salary included — so the sheet can be compared line by line with the payroll provider's figures."

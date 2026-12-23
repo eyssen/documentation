@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 11:52+0100\n"
+"POT-Creation-Date: 2026-12-23 13:34+0100\n"
 "PO-Revision-Date: 2025-11-13 20:11+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Romanian <https://translate.odoo.com/projects/odoo-18-doc/inventory_and_mrp/ro/>\n"
@@ -2220,6 +2220,7 @@ msgid "Applies to both contained products and the container"
 msgstr "Se aplică atât produselor conținute, cât și containerului"
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/configure.rst:99
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:147
 msgid "Custom routes"
 msgstr "Rute personalizate"
 
@@ -2983,6 +2984,7 @@ msgid "Replenishment"
 msgstr "Reaprovizionare"
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/type.rst:240
+#: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment.rst:23
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/reordering_rules.rst:3
 msgid "Reordering rules"
 msgstr "Reguli de reordonare"
@@ -8671,6 +8673,32 @@ msgstr "Stocare"
 msgid "To organize and store products efficiently, use:"
 msgstr "Pentru a organiza și depozita eficient produsele, folosește:"
 
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:93
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/putaway.rst:3
+msgid "Putaway rules"
+msgstr "Reguli de depozitare"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:93
+msgid "Guide products to specific storage locations based on predefined rules"
+msgstr "Direcționați produsele către locații de depozitare specifice pe baza unor reguli predefinite"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:98
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/storage_category.rst:3
+msgid "Storage categories"
+msgstr "Categoriile de depozitare"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:98
+msgid "Set item or weight limits to prevent overstocking at the location and ensure proper organization"
+msgstr "Stabiliți limite de articole sau de greutate pentru a preveni supraîncărcarea locației și pentru a asigura o organizare corespunzătoare"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:104
+msgid "Consignment"
+msgstr "Consignație"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:104
+msgid "Keep track of products owned by third parties"
+msgstr "Țineți evidența produselor deținute de terți"
+
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:110
 msgid "Delivery"
 msgstr "Livrare"
@@ -8679,6 +8707,41 @@ msgstr "Livrare"
 msgid "Tailor the outgoing shipment process to fit the business needs. Picking methods and removal strategies control how products are reserved for orders, while cross-docking and dropshipping determine how they move. Configuring these options in Odoo ensures visibility into product movement and confirms that items reach customers efficiently."
 msgstr "Personalizează procesul de expediere a comenzilor pentru a se potrivi nevoilor afacerii. Metodele de picking și strategiile de eliminare controlează modul în care produsele sunt rezervate pentru comenzi, în timp ce cross-docking-ul și dropshipping-ul determină modul în care acestea se mișcă. Configurarea acestor opțiuni în Odoo asigură vizibilitate asupra mișcării produselor și confirmă că articolele ajung eficient la clienți."
 
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:119
+msgid "Cross dock"
+msgstr "Cross-dock"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:119
+msgid "Receive products and immediately transfer them to another warehouse without storing them"
+msgstr "Recepționați produse și transferați-le imediat în alt depozit, fără a le depozita"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:124
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/dropshipping.rst:3
+msgid "Dropshipping"
+msgstr "Livrare directă"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:124
+msgid "Coordinate with vendors to deliver orders directly to customers, bypassing internal stock"
+msgstr "Coordonați-vă cu vânzătorii pentru a livra comenzile direct clienților, ocolind stocul intern"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:129
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods.rst:5
+msgid "Picking methods"
+msgstr "Metode de picking"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:129
+msgid "Optimize picking operations using piece, batch, cluster, or wave picking techniques"
+msgstr "Optimizați operațiunile de picking folosind tehnici de picking pe bucată, pe loturi, pe grupuri sau în valuri"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:134
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst:6
+msgid "Removal strategies"
+msgstr "Strategii de eliminare"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:134
+msgid "Use FIFO, LIFO, or FEFO strategies to automate the selection of products for delivery"
+msgstr "Folosiți strategiile FIFO, LIFO sau FEFO pentru a automatiza selectarea produselor de livrat"
+
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:140
 msgid "Customization"
 msgstr "Personalizare"
@@ -8686,6 +8749,10 @@ msgstr "Personalizare"
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:142
 msgid "Odoo's flexible framework enables businesses to tailor workflows to match specific operational needs."
 msgstr "Platforma flexibilă Odoo permite companiilor să adapteze fluxurile de lucru la nevoile operaționale specifice."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:147
+msgid "Define tailored receiving or delivery workflows to meet specific business needs"
+msgstr "Definiți fluxuri de recepție sau livrare personalizate pentru a răspunde nevoilor specifice ale afacerii"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/cross_dock.rst:3
 msgid "Organize a cross-dock in a warehouse"
@@ -8834,10 +8901,6 @@ msgstr "Faceți clic pe transferul de livrare (WH/OUT) pentru a deschide comanda
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/delivery_three_steps.rst:134
 msgid "Once the delivery order is validated, the product leaves the :guilabel:`WH/Output` location and moves to the :guilabel:`Partners/Customers` location. Then, the status of the document will change to :guilabel:`Done`."
 msgstr "Odată validată comanda de livrare, produsul părăsește locația :guilabel:`WH/Output` și se mută în locația :guilabel:`Parteneri/Clienți`. Apoi, starea documentului se va schimba în :guilabel:`Done`."
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/dropshipping.rst:3
-msgid "Dropshipping"
-msgstr "Livrare directă"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/dropshipping.rst:7
 msgid "Dropshipping is an order fulfillment strategy that allows sellers to have items shipped directly from suppliers to customers. Normally, a seller purchases a product from a supplier, stores it in their inventory, and ships it to the end customer once an order is placed. With dropshipping, the supplier is responsible for storing and shipping the item. This benefits the seller by reducing inventory costs, including the price of operating warehouses."
@@ -8994,10 +9057,6 @@ msgstr "Raport stoc disponibil"
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/owned_stock.rst:132
 msgid "View the :guilabel:`Stock On Hand` dashboard by navigating to :menuselection:`Inventory --> Reporting --> Inventory Report`. From this report, the :guilabel:`Locations` of all stock on-hand are displayed, in addition to the quantities per location. For consignment products, the :guilabel:`Owner` column will be populated with the owner of those products, or the original vendor who supplied the products in the first place."
 msgstr "Vezi tabloul de bord :guilabel:`Stoc disponibil` navigând la :menuselection:`Inventar --> Rapoarte --> Raport inventar`. Din acest raport, locațiile tuturor stocurilor disponibile sunt afișate, pe lângă cantitățile pe locație. Pentru produsele în consignație, coloana :guilabel:`Proprietar` va fi completată cu proprietarul acelor produse sau cu furnizorul original care a furnizat produsele inițial."
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/putaway.rst:3
-msgid "Putaway rules"
-msgstr "Reguli de depozitare"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/putaway.rst:5
 msgid "Putaway is the process of routing products to appropriate storage locations upon shipment arrival."
@@ -9780,10 +9839,6 @@ msgstr "Dacă câmpul :guilabel:`Depozit` lipsește din formularul de comandă, 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/stock_warehouses.rst:246
 msgid "To use a virtual *parent* location as the default warehouse for sales orders, each salesperson should have the virtual warehouse assigned to them from the drop-down menu next to :guilabel:`Default Warehouse` on their employee form."
 msgstr "Pentru a utiliza o locație virtuală *părinte* ca depozit implicit pentru comenzile de vânzări, fiecare agent de vânzări ar trebui să aibă depozitul virtual alocat din meniul derulant de lângă :guilabel:`Depozit implicit` din formularul de angajat."
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/storage_category.rst:3
-msgid "Storage categories"
-msgstr "Categoriile de depozitare"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/storage_category.rst:5
 msgid "A *storage category* is used with :doc:`putaway rules <putaway>` to assign a storage location to incoming products while accounting for the capacity of that location."
@@ -11865,10 +11920,6 @@ msgstr "Comenzi restante"
 msgid "If a delivery is shipped partially and a backorder is created for the rest while the order is still unpaid, the backorder is held too, even if the original transfer was released by hand. Its stock follows the :guilabel:`Stock before payment` choice of the payment term."
 msgstr "Dacă o livrare este expediată parțial și se creează o comandă restantă pentru rest cât timp comanda este încă neplătită, comanda restantă este de asemenea reținută, chiar dacă transferul original a fost eliberat manual. Stocul acesteia respectă alegerea :guilabel:`Stoc înainte de plată` a termenului de plată."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods.rst:5
-msgid "Picking methods"
-msgstr "Metode de picking"
-
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:3
 msgid "Batch picking"
 msgstr "Alegerea loturilor"
@@ -12424,10 +12475,6 @@ msgstr ":guilabel:`Produs`: Împarte transferurile după produs, apoi grupează 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:145
 msgid ":guilabel:`Product Category`: Split transfers by product category, then group transfers that have the same product category."
 msgstr ":guilabel:`Categorie produs`: Împarte transferurile după categoria de produs, apoi grupează transferurile care au aceeași categorie de produs."
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst:6
-msgid "Removal strategies"
-msgstr "Strategii de eliminare"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst:8
 msgid "For companies with warehouses, *removal strategies* determine **which** products are taken from the warehouse, and **when**. For example, for perishable products, prioritizing the picking of goods with the nearest expiration date helps minimize food spoilage."
@@ -19019,6 +19066,27 @@ msgstr "În Odoo, stocul poate fi reaprovizionat în trei moduri: *reguli de rea
 msgid "Each replenishment mechanism triggers the creation or suggestion of a purchase order (PO) or manufacturing order (MO), with the best choice depending on the business process."
 msgstr "Fiecare mecanism de reaprovizionare declanșează crearea sau sugerarea unei comenzi de achiziție (PO) sau a unei comenzi de producție (MO), alegerea optimă depinzând de procesul de business."
 
+#: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment.rst:23
+msgid "Automatically suggest or generate POs or MOs when stock falls below a minimum level."
+msgstr "Sugerați sau generați automat comenzi de achiziție sau de fabricație atunci când stocul scade sub un nivel minim."
+
+#: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment.rst:23
+msgid "Recommended"
+msgstr "Recomandat"
+
+#: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment.rst:30
+#: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/resupply_warehouses.rst:91
+msgid "MTO"
+msgstr "MTO"
+
+#: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment.rst:30
+msgid "Automatically generate POs or MOs when sales orders are confirmed."
+msgstr "Generați automat comenzi de achiziție sau de fabricație atunci când comenzile de vânzare sunt confirmate."
+
+#: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment.rst:30
+msgid "Beginner-friendly"
+msgstr "Potrivit pentru începători"
+
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment.rst:37
 msgid "Replenishment strategies"
 msgstr "Strategii de reaprovizionare"
@@ -20446,10 +20514,6 @@ msgstr "În fila :guilabel:`Inventory`, noua rută apare ca :guilabel:`X: Supply
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/resupply_warehouses.rst:84
 msgid "Tick the :guilabel:`X: Supply Product from Y` checkbox, which is intended to be used with the |MTO| route or a reordering rule to replenish stock by moving the product from one warehouse to another. Proceed to the dedicated sections below to continue the process."
 msgstr "Bifați caseta :guilabel:`X: Supply Product from Y`, care este destinată utilizării cu ruta |MTO| sau cu o regulă de reaprovizionare pentru a reaproviziona stocul mutând produsul dintr-un depozit în altul. Continuați cu secțiunile dedicate de mai jos pentru a continua procesul."
-
-#: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/resupply_warehouses.rst:91
-msgid "MTO"
-msgstr "MTO"
 
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/resupply_warehouses.rst:93
 msgid "To replenish products using the make-to-order method, go to the product form and ensure the :ref:`MTO route is unarchived <inventory/warehouses_storage/unarchive-mto>`, so it appears in the :guilabel:`Routes` section of the :guilabel:`Inventory` tab."
@@ -25868,6 +25932,33 @@ msgstr "Pe de altă parte a relației, subcontractarea permite subcontractanțil
 msgid "In Odoo, companies can configure their subcontracting workflows based on a variety of different factors, including how components are sourced, and what happens to finished products once they are manufactured."
 msgstr "În Odoo, companiile își pot configura fluxurile de lucru de subcontractare în funcție de o varietate de factori diferiți, inclusiv de modul în care provin componentele și ce se întâmplă cu produsele finite odată ce sunt fabricate."
 
+#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting.rst:35
+#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_basic.rst:3
+msgid "Basic subcontracting"
+msgstr "Subcontractare de bază"
+
+#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting.rst:35
+msgid "Subcontract products without supplying the subcontractor with components."
+msgstr "Subcontractați produse fără a furniza componente subcontractantului."
+
+#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting.rst:40
+#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_resupply.rst:3
+msgid "Resupply subcontractor"
+msgstr "Reaprovizionare subcontractant"
+
+#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting.rst:40
+msgid "Ship components to a subcontractor each time a PO for a subcontracted product is confirmed."
+msgstr "Expediați componente unui subcontractant de fiecare dată când se confirmă o comandă de achiziție pentru un produs subcontractat."
+
+#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting.rst:45
+#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_dropship.rst:3
+msgid "Dropship to subcontractor"
+msgstr "Dropship către subcontractant"
+
+#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting.rst:45
+msgid "Dropship components to a subcontractor each time a PO for a subcontracted product is confirmed."
+msgstr "Livrați componente prin dropshipping unui subcontractant de fiecare dată când se confirmă o comandă de achiziție pentru un produs subcontractat."
+
 #: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting.rst:54
 msgid "To enable subcontracting in Odoo, navigate to :menuselection:`Manufacturing app --> Configuration --> Settings`, and tick the checkbox next to the :guilabel:`Subcontracting` setting, under the :guilabel:`Operations` heading. Then, click :guilabel:`Save`."
 msgstr "Pentru a activa subcontractarea în Odoo, navigați la :menuselection:`Aplicație de fabricație --> Configurare --> Setări` și bifați caseta de selectare de lângă setarea :guilabel:`Subcontractare`, sub titlul :guilabel:`Operațiuni`. Apoi, faceți clic pe :guilabel:`Salvați`."
@@ -26372,10 +26463,6 @@ msgstr "Mike's Bikes este nevoie de două zile pentru a livra componentele, așa
 msgid "Mike's Bikes ships the components to Bike Friends on the scheduled date of May 23rd, and they arrive on the deadline of May 25th. This gives Bike Friends enough time to manufacture the unicycle, and ship it back to Mike's Bikes by the expected arrival date of May 30th."
 msgstr "Mike's Bikes livrează componentele către Bike Friends la data programată de 23 mai, iar acestea ajung în termenul limită de 25 mai. Acest lucru oferă Bike Friends suficient timp pentru a produce monociclul și a-l expedia înapoi la Mike's Bikes până la data estimată a sosirii, 30 mai."
 
-#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_basic.rst:3
-msgid "Basic subcontracting"
-msgstr "Subcontractare de bază"
-
 #: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_basic.rst:10
 #: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_dropship.rst:12
 #: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_resupply.rst:10
@@ -26606,10 +26693,6 @@ msgstr "Dacă fluxul de lucru de subcontractare a fost început de către un cli
 #: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_basic.rst:206
 msgid "Once the product has been shipped to the customer, navigate to the :menuselection:`Sales` app, and select the |SO|. Select the :guilabel:`Delivery` smart button at the top of the page to open the delivery order, and click :guilabel:`Validate` on the order to confirm that the product has been shipped."
 msgstr "Odată ce produsul a fost livrat clientului, navigați la aplicația :menuselection:`Vânzări` și selectați |SO|. Selectați butonul inteligent :guilabel:`Livrare` din partea de sus a paginii pentru a deschide comanda de livrare și faceți clic pe :guilabel:`Validare` pe comandă pentru a confirma că produsul a fost expediat."
-
-#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_dropship.rst:3
-msgid "Dropship to subcontractor"
-msgstr "Dropship către subcontractant"
 
 #: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_dropship.rst:15
 msgid "In Odoo, the *Dropship Subcontractor on Order* route is used to purchase the necessary components for a subcontracted product from the vendor, and have them delivered directly to the subcontractor, each time a purchase order (PO) for that product is confirmed."
@@ -26851,10 +26934,6 @@ msgstr "Dacă produsul subcontractat ar trebui să fie expediat, selectați buto
 #: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_dropship.rst:273
 msgid "Once the product has been shipped to the customer, navigate to the :menuselection:`Sales` app, and select the |SO|. Select the :guilabel:`Delivery` smart button at the top of the page to open the delivery order, and click :guilabel:`Validate` to confirm that the product has been shipped to the customer."
 msgstr "Odată ce produsul a fost livrat clientului, navigați la aplicația :menuselection:`Vânzări` și selectați |SO|. Selectați butonul inteligent :guilabel:`Livrare` din partea de sus a paginii pentru a deschide comanda de livrare și faceți clic pe :guilabel:`Validare` pentru a confirma că produsul a fost livrat clientului."
-
-#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_resupply.rst:3
-msgid "Resupply subcontractor"
-msgstr "Reaprovizionare subcontractant"
 
 #: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_resupply.rst:13
 msgid "In Odoo, the *Resupply Subcontractor on Order* route is used to deliver the necessary components for a subcontracted product to the subcontractor, each time a purchase order (PO) for that product is confirmed."

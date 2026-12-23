@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 11:52+0100\n"
+"POT-Creation-Date: 2026-12-23 13:34+0100\n"
 "PO-Revision-Date: 2025-11-19 20:11+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Romanian <https://translate.odoo.com/projects/odoo-18-doc/websites/ro/>\n"
@@ -896,6 +896,7 @@ msgstr "**Obiecte statice**: metode de expediere, metode de plată, depozite/loc
 #: ../../content/applications/websites/ecommerce/connectors.rst:34
 #: ../../content/applications/websites/ecommerce/connectors.rst:116
 #: ../../content/applications/websites/ecommerce/payments.rst:14
+#: ../../content/applications/websites/website.rst:28
 #: ../../content/applications/websites/website/configuration.rst:5
 #: ../../content/applications/websites/website/configuration/cookies_bar.rst:31
 #: ../../content/applications/websites/website/reporting/link_tracker.rst:10
@@ -4917,13 +4918,96 @@ msgstr "Google"
 msgid "The **Google** app connects your website to Google Analytics 4, Google Tag Manager, Google Ads, Search Console, Business Profile, and Merchant Center. All its settings are in one place: :menuselection:`Google --> Configuration --> Settings`."
 msgstr "Aplicația **Google** conectează site-ul dumneavoastră web la Google Analytics 4, Google Tag Manager, Google Ads, Search Console, Business Profile și Merchant Center. Toate setările sale se află într-un singur loc: :menuselection:`Google --> Configurare --> Setări`."
 
-#: ../../content/applications/websites/google.rst:64
-msgid "The Google app is based on the :doc:`shared tracking base </applications/websites/website/tracking/overview>`: read the pages about :doc:`consent </applications/websites/website/tracking/cookie_consent>`, :doc:`privacy </applications/websites/website/tracking/privacy>`, and :doc:`testing </applications/websites/website/tracking/troubleshooting>`."
-msgstr "Aplicația Google se bazează pe :doc:`baza comună de urmărire </applications/websites/website/tracking/overview>`: citiți paginile despre :doc:`consimțământ </applications/websites/website/tracking/cookie_consent>`, :doc:`confidențialitate </applications/websites/website/tracking/privacy>` și :doc:`testare </applications/websites/website/tracking/troubleshooting>`."
+#: ../../content/applications/websites/google.rst:14
+#: ../../content/applications/websites/google/tags.rst:3
+msgid "Tags and Analytics"
+msgstr "Etichete și Analytics"
 
+#: ../../content/applications/websites/google.rst:14
+msgid "Google tag (Google Analytics 4), Google Tag Manager, GA4 user ID and debug mode."
+msgstr "Eticheta Google (Google Analytics 4), Google Tag Manager, ID de utilizator GA4 și modul de depanare."
+
+#: ../../content/applications/websites/google.rst:19
+#: ../../content/applications/websites/google/consent_mode.rst:3
+msgid "Consent mode"
+msgstr "Modul de consimțământ"
+
+#: ../../content/applications/websites/google.rst:19
+msgid "Advanced and basic Consent Mode v2, regional defaults, ads data redaction, URL passthrough."
+msgstr "Consent Mode v2 avansat și de bază, valori implicite regionale, mascarea datelor din reclame, transmiterea prin URL."
+
+#: ../../content/applications/websites/google.rst:24
 #: ../../content/applications/websites/google/ads.rst:3
 msgid "Google Ads"
 msgstr "Google Ads"
+
+#: ../../content/applications/websites/google.rst:24
+msgid "Conversion actions, enhanced conversions, dynamic remarketing, cart data, new customers."
+msgstr "Acțiuni de conversie, conversii îmbunătățite, remarketing dinamic, date din coș, clienți noi."
+
+#: ../../content/applications/websites/google.rst:29
+#: ../../content/applications/websites/google/measurement_protocol.rst:3
+msgid "Measurement Protocol"
+msgstr "Measurement Protocol"
+
+#: ../../content/applications/websites/google.rst:29
+msgid "Send refunds, lead stages, store sales, and confirmed purchases to GA4 from the server."
+msgstr "Trimiteți rambursări, etape ale lead-urilor, vânzări în magazin și achiziții confirmate către GA4 de pe server."
+
+#: ../../content/applications/websites/google.rst:34
+#: ../../content/applications/websites/google/connection.rst:3
+msgid "Connection"
+msgstr "Conexiune"
+
+#: ../../content/applications/websites/google.rst:34
+msgid "Connect a Google account with your own OAuth client or through a broker."
+msgstr "Conectați un cont Google cu propriul client OAuth sau printr-un intermediar."
+
+#: ../../content/applications/websites/google.rst:39
+msgid "Search Console and reviews"
+msgstr "Search Console și recenzii"
+
+#: ../../content/applications/websites/google.rst:39
+msgid "Search statistics and Business Profile reviews in Odoo."
+msgstr "Statistici de căutare și recenzii Business Profile în Odoo."
+
+#: ../../content/applications/websites/google.rst:44
+#: ../../content/applications/websites/google/merchant_center.rst:3
+msgid "Merchant Center"
+msgstr "Merchant Center"
+
+#: ../../content/applications/websites/google.rst:44
+msgid "Product feed, Merchant API synchronization, product statuses, promotions, Customer Reviews."
+msgstr "Flux de produse, sincronizare Merchant API, starea produselor, promoții, recenzii ale clienților."
+
+#: ../../content/applications/websites/google.rst:49
+#: ../../content/applications/websites/google/offline_conversions.rst:3
+msgid "Offline conversions and audiences"
+msgstr "Conversii offline și audiențe"
+
+#: ../../content/applications/websites/google.rst:49
+msgid "Upload orders to Google Ads and feed Customer Match audiences."
+msgstr "Încărcați comenzile în Google Ads și alimentați audiențele Customer Match."
+
+#: ../../content/applications/websites/google.rst:54
+msgid "Google Ads lead forms"
+msgstr "Formulare de lead Google Ads"
+
+#: ../../content/applications/websites/google.rst:54
+msgid "Create CRM leads from lead form assets and report the lead stages."
+msgstr "Creați piste CRM din componentele formularelor de lead și raportați etapele lead-urilor."
+
+#: ../../content/applications/websites/google.rst:59
+msgid "Table reservations"
+msgstr "Rezervări de mese"
+
+#: ../../content/applications/websites/google.rst:59
+msgid "Reservation link on the Business Profile, and bookings on Google through the Actions Center."
+msgstr "Link de rezervare în Business Profile și rezervări pe Google prin Actions Center."
+
+#: ../../content/applications/websites/google.rst:64
+msgid "The Google app is based on the :doc:`shared tracking base </applications/websites/website/tracking/overview>`: read the pages about :doc:`consent </applications/websites/website/tracking/cookie_consent>`, :doc:`privacy </applications/websites/website/tracking/privacy>`, and :doc:`testing </applications/websites/website/tracking/troubleshooting>`."
+msgstr "Aplicația Google se bazează pe :doc:`baza comună de urmărire </applications/websites/website/tracking/overview>`: citiți paginile despre :doc:`consimțământ </applications/websites/website/tracking/cookie_consent>`, :doc:`confidențialitate </applications/websites/website/tracking/privacy>` și :doc:`testare </applications/websites/website/tracking/troubleshooting>`."
 
 #: ../../content/applications/websites/google/ads.rst:5
 msgid "The Google app reports the actions of the website to Google Ads as **conversions**, so that your campaigns optimize for sales and leads, and sends the products viewed and bought for **dynamic remarketing**. Conversions are sent by the Google tag when the visitor accepted the marketing cookies."
@@ -5068,10 +5152,6 @@ msgstr ":doc:`offline_conversions`"
 msgid ":doc:`/applications/websites/website/tracking/privacy`"
 msgstr ":doc:`/applications/websites/website/tracking/privacy`"
 
-#: ../../content/applications/websites/google/connection.rst:3
-msgid "Connection"
-msgstr "Conexiune"
-
 #: ../../content/applications/websites/google/connection.rst:5
 msgid "Search Console, Business Profile, Merchant Center, offline conversions, and Customer Match use the Google APIs. They need a Google account that manages the assets (the website property, the business location, the Merchant Center account, the Google Ads account) and a :doc:`connection </applications/websites/website/tracking/connections>` between Odoo and that account."
 msgstr "Search Console, Business Profile, Merchant Center, conversiile offline și Customer Match folosesc API-urile Google. Acestea necesită un cont Google care administrează activele (proprietatea site-ului web, locația afacerii, contul Merchant Center, contul Google Ads) și o :doc:`conexiune </applications/websites/website/tracking/connections>` între Odoo și acel cont."
@@ -5120,10 +5200,6 @@ msgstr ":doc:`search_console_reviews`"
 #: ../../content/applications/websites/google/connection.rst:48
 msgid ":doc:`merchant_center`"
 msgstr ":doc:`merchant_center`"
-
-#: ../../content/applications/websites/google/consent_mode.rst:3
-msgid "Consent mode"
-msgstr "Modul de consimțământ"
 
 #: ../../content/applications/websites/google/consent_mode.rst:5
 msgid "*Google Consent Mode v2* tells the Google tags what the visitor allowed, so that they adapt their behavior. It is required for the audiences and measurement of Google Ads in the European Economic Area. The Google app sends the seven consent signals of Consent Mode v2 and updates them when the visitor makes a choice in the :doc:`consent banner or consent platform </applications/websites/website/tracking/cookie_consent>`:"
@@ -5387,10 +5463,6 @@ msgstr "Conversiile aceleiași reguli sunt trimise și către GA4 atunci când :
 msgid ":doc:`/applications/sales/crm/optimize/lead_tracking`"
 msgstr ":doc:`/applications/sales/crm/optimize/lead_tracking`"
 
-#: ../../content/applications/websites/google/measurement_protocol.rst:3
-msgid "Measurement Protocol"
-msgstr "Measurement Protocol"
-
 #: ../../content/applications/websites/google/measurement_protocol.rst:5
 msgid "The **GA4 Measurement Protocol** lets the server send events to Google Analytics 4 when no browser is involved: a refund posted by the accountant, a lead that moves in the CRM pipeline, a sale at the point of sale, or a purchase confirmed days after the visit. The server events are queued, sent every few minutes, and visible in the :doc:`server events list </applications/websites/website/tracking/server_events>`."
 msgstr "**GA4 Measurement Protocol** permite serverului să trimită evenimente către Google Analytics 4 atunci când nu este implicat niciun browser: o rambursare postată de contabil, o pistă care avansează în fluxul CRM, o vânzare la punctul de vânzare sau o achiziție confirmată la câteva zile după vizită. Evenimentele de pe server sunt puse în coadă, trimise la fiecare câteva minute și vizibile în :doc:`lista evenimentelor de pe server </applications/websites/website/tracking/server_events>`."
@@ -5499,10 +5571,6 @@ msgstr "Activați :guilabel:`Mod de validare MP` în timpul testării: eveniment
 #: ../../content/applications/websites/google/measurement_protocol.rst:88
 msgid ":doc:`tags`"
 msgstr ":doc:`tags`"
-
-#: ../../content/applications/websites/google/merchant_center.rst:3
-msgid "Merchant Center"
-msgstr "Merchant Center"
 
 #: ../../content/applications/websites/google/merchant_center.rst:5
 msgid "Google Merchant Center displays your products in Google Shopping, Free listings, Performance Max, and YouTube. The app offers two ways to give your products to Merchant Center, which can be used together:"
@@ -5745,10 +5813,6 @@ msgstr ":doc:`/applications/websites/ecommerce/product_feeds`"
 #: ../../content/applications/websites/meta/catalog.rst:112
 msgid ":doc:`/applications/websites/ecommerce/tracking`"
 msgstr ":doc:`/applications/websites/ecommerce/tracking`"
-
-#: ../../content/applications/websites/google/offline_conversions.rst:3
-msgid "Offline conversions and audiences"
-msgstr "Conversii offline și audiențe"
 
 #: ../../content/applications/websites/google/offline_conversions.rst:5
 msgid "Many sales are completed after the click: a bank transfer paid three days later, an order confirmed by a salesperson, a quote that becomes a deal. The app uploads these results to Google Ads, with the **Data Manager API**, and feeds **Customer Match** lists with your customers. Both require the :doc:`Google connection <connection>` and the Google Ads account."
@@ -6442,10 +6506,6 @@ msgstr ":doc:`/applications/sales/point_of_sale/restaurant/table_booking`"
 #: ../../content/applications/websites/meta/whatsapp.rst:160
 msgid ":doc:`connection`"
 msgstr ":doc:`connection`"
-
-#: ../../content/applications/websites/google/tags.rst:3
-msgid "Tags and Analytics"
-msgstr "Etichete și Analytics"
 
 #: ../../content/applications/websites/google/tags.rst:5
 msgid "The Google app loads the Google tag (`gtag.js`, for Google Analytics 4 and Google Ads), Google Tag Manager, or both, only after the :doc:`visitor's consent </applications/websites/website/tracking/cookie_consent>`, with the :doc:`Consent Mode <consent_mode>` signals already set."
@@ -7647,6 +7707,68 @@ msgstr "Meta"
 msgid "The **Meta** app connects your website, your shop, your CRM, and your point of sale to Facebook and Instagram. All its settings are in one place: :menuselection:`Meta --> Configuration --> Settings`."
 msgstr "Aplicația **Meta** conectează site-ul web, magazinul, CRM-ul și punctul de vânzare la Facebook și Instagram. Toate setările sale se află într-un singur loc: :menuselection:`Meta --> Configurare --> Setări`."
 
+#: ../../content/applications/websites/meta.rst:13
+#: ../../content/applications/websites/meta/pixel.rst:3
+msgid "Meta Pixel"
+msgstr "Pixel Meta"
+
+#: ../../content/applications/websites/meta.rst:13
+msgid "Measure the visits and purchases in Meta Ads Manager, with the consent of the visitors."
+msgstr "Măsurați vizitele și achizițiile în Meta Ads Manager, cu consimțământul vizitatorilor."
+
+#: ../../content/applications/websites/meta.rst:18
+#: ../../content/applications/websites/meta/conversions_api.rst:3
+msgid "Conversions API"
+msgstr "Conversions API"
+
+#: ../../content/applications/websites/meta.rst:18
+msgid "Send purchases, leads, store sales, and CRM stages from the server, deduplicated with the pixel."
+msgstr "Trimiteți achiziții, piste, vânzări în magazin și etape CRM de pe server, deduplicate cu pixelul."
+
+#: ../../content/applications/websites/meta.rst:23
+#: ../../content/applications/websites/meta/connection.rst:3
+msgid "Connection and webhooks"
+msgstr "Conexiune și webhook-uri"
+
+#: ../../content/applications/websites/meta.rst:23
+msgid "Connect a Meta account with your own app or a broker, and receive Meta notifications."
+msgstr "Conectați un cont Meta cu propria aplicație sau printr-un intermediar și primiți notificările Meta."
+
+#: ../../content/applications/websites/meta.rst:28
+msgid "Product catalog"
+msgstr "Catalog de produse"
+
+#: ../../content/applications/websites/meta.rst:28
+msgid "Publish your products in a Meta catalog, with real-time price and stock updates."
+msgstr "Publicați produsele într-un catalog Meta, cu actualizări în timp real ale prețurilor și stocurilor."
+
+#: ../../content/applications/websites/meta.rst:33
+#: ../../content/applications/websites/meta/lead_ads.rst:3
+msgid "Lead Ads and Conversion Leads"
+msgstr "Lead Ads și Conversion Leads"
+
+#: ../../content/applications/websites/meta.rst:33
+msgid "Create CRM leads from Facebook and Instagram lead forms and report their stages to Meta."
+msgstr "Creați piste CRM din formularele de lead Facebook și Instagram și raportați etapele lor către Meta."
+
+#: ../../content/applications/websites/meta.rst:38
+#: ../../content/applications/websites/meta/social.rst:3
+msgid "Facebook and Instagram inbox and posts"
+msgstr "Inbox și postări Facebook și Instagram"
+
+#: ../../content/applications/websites/meta.rst:38
+msgid "Answer messages in Discuss and publish posts on your pages and Instagram accounts."
+msgstr "Răspundeți la mesaje în Discuții și publicați postări pe paginile și conturile dvs. de Instagram."
+
+#: ../../content/applications/websites/meta.rst:43
+#: ../../content/applications/websites/meta/whatsapp.rst:3
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: ../../content/applications/websites/meta.rst:43
+msgid "Send templates and answer customers on WhatsApp with the official Cloud API."
+msgstr "Trimiteți șabloane și răspundeți clienților pe WhatsApp cu API-ul oficial Cloud API."
+
 #: ../../content/applications/websites/meta.rst:48
 msgid "The Meta app is based on the :doc:`shared tracking base </applications/websites/website/tracking/overview>`: read the pages about :doc:`consent </applications/websites/website/tracking/cookie_consent>`, :doc:`privacy </applications/websites/website/tracking/privacy>`, and :doc:`testing </applications/websites/website/tracking/troubleshooting>`."
 msgstr "Aplicația Meta se bazează pe :doc:`baza comună de urmărire </applications/websites/website/tracking/overview>`: citiți paginile despre :doc:`consimțământ </applications/websites/website/tracking/cookie_consent>`, :doc:`confidențialitate </applications/websites/website/tracking/privacy>` și :doc:`testare </applications/websites/website/tracking/troubleshooting>`."
@@ -7791,10 +7913,6 @@ msgstr "Actualizările catalogului nu depind de cookie-urile vizitatorilor: nu c
 msgid "Check in Commerce Manager, under *Catalog > Items* and *Diagnostics*, that the products arrive and that Meta does not report issues. The events of the pixel should show a high *match rate* of the content IDs with the catalog in Events Manager."
 msgstr "Verificați în Commerce Manager, la *Catalog > Items* și *Diagnostics*, că produsele ajung și că Meta nu raportează probleme. Evenimentele pixelului ar trebui să arate o *rată de potrivire* ridicată a ID-urilor de conținut cu catalogul în Events Manager."
 
-#: ../../content/applications/websites/meta/connection.rst:3
-msgid "Connection and webhooks"
-msgstr "Conexiune și webhook-uri"
-
 #: ../../content/applications/websites/meta/connection.rst:5
 msgid "The Conversions API (without an access token), the product catalog, Lead Ads, the Facebook and Instagram pages, and WhatsApp use the Meta API. They need a **Meta connection** to the account that manages your business assets, and, to receive notifications in real time, a **webhook**."
 msgstr "Conversions API (fără token de acces), catalogul de produse, Lead Ads, paginile Facebook și Instagram și WhatsApp folosesc API-ul Meta. Acestea au nevoie de o **conexiune Meta** la contul care administrează activele dumneavoastră de afaceri și, pentru a primi notificări în timp real, de un **webhook**."
@@ -7928,10 +8046,6 @@ msgstr ":doc:`lead_ads`"
 #: ../../content/applications/websites/meta/social.rst:103
 msgid ":doc:`whatsapp`"
 msgstr ":doc:`whatsapp`"
-
-#: ../../content/applications/websites/meta/conversions_api.rst:3
-msgid "Conversions API"
-msgstr "Conversions API"
 
 #: ../../content/applications/websites/meta/conversions_api.rst:5
 msgid "The **Conversions API** sends events to Meta **from the server**, in addition to (or instead of) the :doc:`pixel <pixel>`. It is not affected by ad blockers or by the browsers that limit scripts, and it can report events that happen when nobody is on the website: a payment confirmed later, a lead qualified by a salesperson, or a sale at the store counter."
@@ -8095,10 +8209,6 @@ msgstr "Lista :menuselection:`Meta --> Evenimente de pe server` afișează eveni
 #: ../../content/applications/websites/meta/conversions_api.rst:138
 msgid ":doc:`pixel`"
 msgstr ":doc:`pixel`"
-
-#: ../../content/applications/websites/meta/lead_ads.rst:3
-msgid "Lead Ads and Conversion Leads"
-msgstr "Lead Ads și Conversion Leads"
 
 #: ../../content/applications/websites/meta/lead_ads.rst:5
 msgid "With **Lead Ads**, people fill in a form inside the Facebook or Instagram ad, without visiting your website. Odoo receives each lead **in real time** in the CRM, with its ad and its campaign. Then, with **Conversion Leads**, Odoo reports to Meta what happens to these leads (qualified, won, lost), so that Meta shows your ads to the people who are most likely to become customers."
@@ -8276,10 +8386,6 @@ msgstr "Cele mai frecvente probleme sunt o pagină neabonată, setarea :guilabel
 #: ../../content/applications/websites/meta/pixel.rst:117
 msgid ":doc:`conversions_api`"
 msgstr ":doc:`conversions_api`"
-
-#: ../../content/applications/websites/meta/pixel.rst:3
-msgid "Meta Pixel"
-msgstr "Pixel Meta"
 
 #: ../../content/applications/websites/meta/pixel.rst:5
 msgid "The **Meta Pixel** measures what your visitors do on the website (page views, product views, searches, carts, checkouts, purchases, leads) in Meta Ads Manager. It lets you build audiences, optimize campaigns for conversions, and measure their results."
@@ -8469,10 +8575,6 @@ msgstr "Fiecare eveniment are un ID unic. Când :doc:`Conversions API <conversio
 msgid "Check the events with the **Meta Pixel Helper** browser extension, or in the *Test events* tab of Events Manager. See :ref:`meta/capi/test` and :doc:`/applications/websites/website/tracking/troubleshooting`."
 msgstr "Verificați evenimentele cu extensia de browser **Meta Pixel Helper** sau în fila *Test events* din Events Manager. Vezi :ref:`meta/capi/test` și :doc:`/applications/websites/website/tracking/troubleshooting`."
 
-#: ../../content/applications/websites/meta/social.rst:3
-msgid "Facebook and Instagram inbox and posts"
-msgstr "Inbox și postări Facebook și Instagram"
-
 #: ../../content/applications/websites/meta/social.rst:5
 msgid "The **Meta Social** feature brings the conversations of your Facebook pages and Instagram professional accounts into **Discuss**, and lets you publish posts on them from Odoo. Your team answers the customers who write on Messenger or Instagram without leaving Odoo, and plans the posts of all the accounts in one place."
 msgstr "Funcția **Meta Social** aduce conversațiile paginilor dumneavoastră Facebook și ale conturilor profesionale Instagram în **Discuss** și vă permite să publicați postări pe acestea din Odoo. Echipa dumneavoastră răspunde clienților care scriu pe Messenger sau Instagram fără să părăsească Odoo și planifică postările tuturor conturilor într-un singur loc."
@@ -8580,10 +8682,6 @@ msgstr "Stările unei postări sunt :guilabel:`Ciornă`, :guilabel:`Programat`, 
 #: ../../content/applications/websites/meta/social.rst:97
 msgid "The messages and the posts are not related to the cookie consent: they are the communication between your company and the people who contacted you. The data of the contacts (names, user names, messages) are stored in Odoo; mention it in your privacy policy."
 msgstr "Mesajele și postările nu au legătură cu consimțământul pentru cookie-uri: sunt comunicarea dintre compania dumneavoastră și persoanele care v-au contactat. Datele contactelor (nume, nume de utilizator, mesaje) sunt stocate în Odoo; menționați acest lucru în politica de confidențialitate."
-
-#: ../../content/applications/websites/meta/whatsapp.rst:3
-msgid "WhatsApp"
-msgstr "WhatsApp"
 
 #: ../../content/applications/websites/meta/whatsapp.rst:5
 msgid "With the **WhatsApp** feature, you talk to your customers on WhatsApp from Odoo, through the official **WhatsApp Business Cloud API** of Meta. You can send message **templates** from contacts, quotations, sales orders, invoices, and CRM leads, receive the answers in **Discuss**, and follow the delivery of each message (sent, delivered, read, failed)."
@@ -8769,6 +8867,83 @@ msgstr "Site web"
 msgid "**Odoo Website** offers a user-friendly platform for creating and managing your website. It includes various tools and features to help you design, publish, and maintain web pages without needing advanced technical skills. You can easily customize layouts, add multimedia content, and integrate with other Odoo apps to expand your website's functionality."
 msgstr "**Odoo Website** oferă o platformă prietenoasă pentru crearea și gestionarea website-ului. Include diverse instrumente și funcționalități care vă ajută să proiectați, publicați și să mențineți pagini web fără a avea nevoie de abilități tehnice avansate. Puteți personaliza cu ușurință layout-urile, adăuga conținut multimedia și integra cu alte aplicații Odoo pentru a extinde funcționalitatea website-ului."
 
+#: ../../content/applications/websites/website.rst:16
+#: ../../content/applications/websites/website/web_design.rst:7
+msgid "Web design"
+msgstr "Design web"
+
+#: ../../content/applications/websites/website.rst:16
+msgid "Design your website using building blocks and website themes."
+msgstr "Proiectați-vă site-ul web folosind blocuri de construcție și teme de site."
+
+#: ../../content/applications/websites/website.rst:22
+#: ../../content/applications/websites/website/structure.rst:7
+msgid "Structure"
+msgstr "Structură"
+
+#: ../../content/applications/websites/website.rst:22
+msgid "Manage website pages, menus, and search engine optimization."
+msgstr "Gestionați paginile, meniurile și optimizarea pentru motoarele de căutare ale site-ului web."
+
+#: ../../content/applications/websites/website.rst:28
+msgid "Configure domain names, address autocompletion, Google Search Console, cookies bar, translations, multiple websites, form spam protection, content delivery network (CDN)."
+msgstr "Configurați numele de domeniu, completarea automată a adreselor, Google Search Console, bara de cookie-uri, traducerile, mai multe site-uri web, protecția formularelor împotriva spamului și rețeaua de distribuție a conținutului (CDN)."
+
+#: ../../content/applications/websites/website.rst:35
+#: ../../content/applications/websites/website/configuration/multi_website.rst:164
+#: ../../content/applications/websites/website/reporting.rst:5
+msgid "Reporting"
+msgstr "Raportare"
+
+#: ../../content/applications/websites/website.rst:35
+msgid "Monitor your website's traffic with website analytics and set up link trackers."
+msgstr "Monitorizați traficul site-ului web cu analizele site-ului și configurați urmărirea linkurilor."
+
+#: ../../content/applications/websites/website.rst:40
+#: ../../content/applications/websites/website/tracking.rst:5
+msgid "Tracking and consent"
+msgstr "Urmărire și consimțământ"
+
+#: ../../content/applications/websites/website.rst:40
+msgid "Connect your website to Google and Meta: cookie consent, server events, connections, and privacy."
+msgstr "Conectați site-ul web la Google și Meta: consimțământ pentru cookie-uri, evenimente de server, conexiuni și confidențialitate."
+
+#: ../../content/applications/websites/website.rst:46
+#: ../../content/applications/websites/website/mail_groups.rst:3
+msgid "Mail groups"
+msgstr "Grupuri de mail"
+
+#: ../../content/applications/websites/website.rst:46
+msgid "Configure mail groups to allow website visitors to participate in public discussions via email."
+msgstr "Configurați grupuri de mail pentru a permite vizitatorilor site-ului web să participe la discuții publice prin e-mail."
+
+#: ../../content/applications/websites/website.rst:52
+#: ../../content/applications/websites/website/store_locator.rst:3
+msgid "Store locator"
+msgstr "Localizator de magazine"
+
+#: ../../content/applications/websites/website.rst:52
+msgid "Publish your physical stores with their address and opening hours."
+msgstr "Publicați magazinele fizice cu adresa și programul lor de funcționare."
+
+#: ../../content/applications/websites/website.rst:57
+#: ../../content/applications/websites/website/appointments.rst:3
+msgid "Online appointments"
+msgstr "Programări online"
+
+#: ../../content/applications/websites/website.rst:57
+msgid "Let visitors book an appointment on the website and pay for it online."
+msgstr "Permiteți vizitatorilor să facă o programare pe site-ul web și să o plătească online."
+
+#: ../../content/applications/websites/website.rst:62
+#: ../../content/applications/websites/website/table_booking.rst:3
+msgid "Online table booking"
+msgstr "Rezervare online a meselor"
+
+#: ../../content/applications/websites/website.rst:62
+msgid "Let guests book a table at your restaurants on the website, or with a widget on another website."
+msgstr "Permiteți clienților să rezerve o masă la restaurantele dvs. pe site-ul web sau cu un widget pe un alt site."
+
 #: ../../content/applications/websites/website.rst:69
 msgid ":doc:`Map your own domain name <website/configuration/domain_names>` to the database so that visitors can access the website with an address such as `www.example.com`."
 msgstr ":doc:`Asociați propriul nume de domeniu <website/configuration/domain_names>` bazei de date, astfel încât vizitatorii să poată accesa site-ul cu o adresă precum `www.example.com`."
@@ -8776,10 +8951,6 @@ msgstr ":doc:`Asociați propriul nume de domeniu <website/configuration/domain_n
 #: ../../content/applications/websites/website.rst:73
 msgid ":doc:`../general/integrations/unsplash`"
 msgstr ":doc:`../general/integrations/unsplash`"
-
-#: ../../content/applications/websites/website/appointments.rst:3
-msgid "Online appointments"
-msgstr "Programări online"
 
 #: ../../content/applications/websites/website/appointments.rst:5
 msgid "The *eYssen Appointment (Website)* module (`appointment_website`) publishes the appointment types configured in the **Appointments** app on the website, so that visitors can book a slot themselves. The *eYssen Appointment (Website Payment)* module (`appointment_website_payment`) adds a payment step for paid appointment types."
@@ -9985,11 +10156,6 @@ msgstr "Faceți clic pe :guilabel:`Liste de prețuri` pentru a defini liste de p
 msgid "Select the pricelist or click :guilabel:`New` to create a new one, then select the :guilabel:`Configuration` tab and set the :guilabel:`Website` field."
 msgstr "Selectați lista de prețuri sau faceți clic pe :guilabel:`Nou` pentru a crea una nouă, apoi selectați fila :guilabel:`Configurare` și setați câmpul :guilabel:`Site web`."
 
-#: ../../content/applications/websites/website/configuration/multi_website.rst:164
-#: ../../content/applications/websites/website/reporting.rst:5
-msgid "Reporting"
-msgstr "Raportare"
-
 #: ../../content/applications/websites/website/configuration/multi_website.rst:169
 msgid "Each website has its own :ref:`analytics <analytics/plausible>`. To switch between websites, click the buttons in the upper right corner."
 msgstr "Fiecare site web are propriul său :ref:`analytics <analytics/plausible>`. Pentru a comuta între site-uri web, faceți clic pe butoanele din colțul din dreapta sus."
@@ -10400,10 +10566,6 @@ msgstr "Când un vizitator care a ales o regiune se autentifică cu un cont de p
 msgid "With the **Theme Prime** theme, install the *Website Region Selector - Theme Prime* module (`website_region_selector_theme_prime`) as well, so that the selector button is rendered in that theme's header."
 msgstr "Cu tema **Theme Prime**, instalați și modulul *Website Region Selector - Theme Prime* (`website_region_selector_theme_prime`), astfel încât butonul selectorului să fie redat în antetul acelei teme."
 
-#: ../../content/applications/websites/website/mail_groups.rst:3
-msgid "Mail groups"
-msgstr "Grupuri de mail"
-
 #: ../../content/applications/websites/website/mail_groups.rst:5
 msgid "The **mail groups** feature allows website visitors to have a public discussion by email. They can join a group to receive emails from other group members (i.e., website users who have subscribed to the group) and send new ones to all group members."
 msgstr "Funcția **grupuri de e-mail** permite vizitatorilor site-ului web să aibă o discuție publică prin e-mail. Se pot alătura unui grup pentru a primi e-mailuri de la alți membri ai grupului (adică, utilizatorii site-ului web care s-au abonat la grup) și să trimită e-mailuri noi tuturor membrilor grupului."
@@ -10741,10 +10903,6 @@ msgstr "Pentru a măsura performanța linkurilor urmărite, faceți clic pe buto
 msgid "Scroll down to the :guilabel:`Statistics` section to get an overview of the number of clicks of your tracked links. You can display information for a specific period by clicking the :guilabel:`All Time`, :guilabel:`Last Month`, or :guilabel:`Last Week` options."
 msgstr "Derulați în jos la secțiunea :guilabel:`Statistici` pentru a obține o imagine de ansamblu asupra numărului de clicuri ale linkurilor urmărite. Puteți afișa informații pentru o anumită perioadă făcând clic pe opțiunile :guilabel:`Toate timpul`, :guilabel:`Luna trecută` sau :guilabel:`Săptămâna trecută`."
 
-#: ../../content/applications/websites/website/store_locator.rst:3
-msgid "Store locator"
-msgstr "Localizator de magazine"
-
 #: ../../content/applications/websites/website/store_locator.rst:5
 msgid "The *Website Store Locator* module (`website_store_locator`) publishes the company's physical stores on a public page at `/stores`, with their address, contact details, opening hours and a short description. The page is crawlable, so the stores can be found through search engines as well."
 msgstr "Modulul *Website Store Locator* (`website_store_locator`) publică magazinele fizice ale companiei pe o pagină publică la `/stores`, cu adresa, datele de contact, programul de funcționare și o scurtă descriere. Pagina poate fi parcursă de crawlere, astfel încât magazinele pot fi găsite și prin motoarele de căutare."
@@ -10805,17 +10963,36 @@ msgstr "Magazinele publicate sunt listate la `/stores`, fiecare sub forma unui c
 msgid "When :doc:`Click & Collect <../ecommerce/shipping>` is also in use, the same opening hours are shown on the store locator page and in the Click & Collect step of the checkout: both read the same field. Install the *Website Store Locator / Click & Collect bridge* module (`website_store_locator_collect`) to remove the duplicated :guilabel:`Opening Hours` field that would otherwise appear twice on the warehouse form."
 msgstr "Când este folosit și :doc:`Click & Collect <../ecommerce/shipping>`, același program de funcționare este afișat pe pagina localizatorului de magazine și în etapa Click & Collect a finalizării comenzii: ambele citesc același câmp. Instalați modulul *Website Store Locator / Click & Collect bridge* (`website_store_locator_collect`) pentru a elimina câmpul duplicat :guilabel:`Ore de funcționare`, care altfel ar apărea de două ori în formularul depozitului."
 
-#: ../../content/applications/websites/website/structure.rst:7
-msgid "Structure"
-msgstr "Structură"
-
 #: ../../content/applications/websites/website/structure.rst:9
 msgid "Structure your website using :doc:`pages <../website/structure/pages>`, provide consistent visual and navigational framework with :doc:`headers and footers <../website/structure/header_footer>` and optimize your online presence with :doc:`Search Engine Optimization (SEO) <../website/structure/seo>`."
 msgstr "Structurați-vă site-ul folosind :doc:`pagini <../website/structure/pages>`, oferiți un cadru vizual și de navigare coerent cu :doc:`anteturi și subsoluri <../website/structure/header_footer>` și optimizați-vă prezența online cu :doc:`optimizarea pentru motoarele de căutare (SEO) <../website/structure/seo>`."
 
+#: ../../content/applications/websites/website/structure.rst:15
+#: ../../content/applications/websites/website/structure/pages.rst:5
+msgid "Pages"
+msgstr "Pagini"
+
+#: ../../content/applications/websites/website/structure.rst:15
+msgid "Create pages for your website and customize their content and appearance to your needs."
+msgstr "Creați pagini pentru site-ul web și personalizați conținutul și aspectul acestora după nevoile dvs."
+
+#: ../../content/applications/websites/website/structure.rst:21
 #: ../../content/applications/websites/website/structure/header_footer.rst:3
 msgid "Headers and footers"
 msgstr "Antete și subsoluri"
+
+#: ../../content/applications/websites/website/structure.rst:21
+msgid "Create a consistent look and feel for your website by customizing the header and footer, and help users navigate through web pages effectively by providing clear menus, links, and calls to action."
+msgstr "Creați un aspect unitar pentru site-ul web personalizând antetul și subsolul și ajutați utilizatorii să navigheze eficient prin paginile web oferind meniuri, linkuri și îndemnuri la acțiune clare."
+
+#: ../../content/applications/websites/website/structure.rst:30
+#: ../../content/applications/websites/website/structure/seo.rst:3
+msgid "Search Engine Optimization (SEO)"
+msgstr "Optimizare pentru motoarele de căutare (SEO)"
+
+#: ../../content/applications/websites/website/structure.rst:30
+msgid "Improve your website’s visibility and ranking in search engine results."
+msgstr "Îmbunătățiți vizibilitatea și clasarea site-ului web în rezultatele motoarelor de căutare."
 
 #: ../../content/applications/websites/website/structure/header_footer.rst:5
 msgid "The website header is the top section of a web page and usually contains elements such as the logo, the :ref:`menu <website/header_footer/header-content>`, the search bar, the sign-in/customer account button, etc. The footer is displayed at the bottom of a web page and usually contains information such as contact details, links, legal notices, and other options."
@@ -11152,10 +11329,6 @@ msgstr "Adaugă un :guilabel:`Buton de derulare sus` și alege poziția acestuia
 msgid "Hide or show the footer by toggling the :guilabel:`Page visibility` switch."
 msgstr "Ascunde sau afișează footer-ul comutând butonul :guilabel:`Vizibilitate pagină`."
 
-#: ../../content/applications/websites/website/structure/pages.rst:5
-msgid "Pages"
-msgstr "Pagini"
-
 #: ../../content/applications/websites/website/structure/pages.rst:7
 msgid "Odoo allows you to create pages for your website and customize their content and appearance to your needs."
 msgstr "Odoo vă permite să creați pagini pentru site-ul dvs. și să personalizați conținutul și aspectul acestora în funcție de nevoile dvs."
@@ -11443,10 +11616,6 @@ msgstr "`Documentația Google despre redirecționări și căutare <https://deve
 #: ../../content/applications/websites/website/structure/pages.rst:222
 msgid ":doc:`seo`"
 msgstr ":doc:`seo`"
-
-#: ../../content/applications/websites/website/structure/seo.rst:3
-msgid "Search Engine Optimization (SEO)"
-msgstr "Optimizare pentru motoarele de căutare (SEO)"
 
 #: ../../content/applications/websites/website/structure/seo.rst:5
 msgid "Search Engine Optimization, often abbreviated as SEO, is a digital marketing strategy to improve a website's visibility and ranking in search engine results (e.g., in Google). It involves optimizing various elements on your website, including its content, social sharing, URLs, images, and page speed."
@@ -11893,10 +12062,6 @@ msgstr "Cu modulul *Blog Sitemap SEO* (`website_blog_sitemap_seo`), paginile de 
 msgid ":doc:`../configuration/translate`"
 msgstr ":doc:`../configuration/translate`"
 
-#: ../../content/applications/websites/website/table_booking.rst:3
-msgid "Online table booking"
-msgstr "Rezervare online a meselor"
-
 #: ../../content/applications/websites/website/table_booking.rst:5
 msgid "Restaurants that take reservations in the **Point of Sale** can also take them online. Each restaurant gets its own public booking page, which can be published on your website, added to any page with the :guilabel:`Table Booking` building block, embedded in another website with a short piece of code, and linked from Google."
 msgstr "Restaurantele care primesc rezervări în **Punct de vânzare** le pot primi și online. Fiecare restaurant are propria pagină publică de rezervare, care poate fi publicată pe site-ul dumneavoastră web, adăugată pe orice pagină cu blocul de construcție :guilabel:`Rezervare masă`, integrată într-un alt site web cu o scurtă secvență de cod și legată din Google."
@@ -11942,6 +12107,7 @@ msgid "The restaurant's :guilabel:`Visibility` still applies:"
 msgstr ":guilabel:`Vizibilitate` a restaurantului se aplică în continuare:"
 
 #: ../../content/applications/websites/website/table_booking.rst:59
+#: ../../content/applications/websites/website/web_design.rst:42
 #: ../../content/applications/websites/website/web_design/visibility.rst:3
 msgid "Visibility"
 msgstr "Vizibilitate"
@@ -12290,10 +12456,6 @@ msgstr ":doc:`/applications/productivity/appointments/guest_messages`"
 #: ../../content/applications/websites/website/table_booking.rst:353
 msgid ":doc:`appointments`"
 msgstr ":doc:`appointments`"
-
-#: ../../content/applications/websites/website/tracking.rst:5
-msgid "Tracking and consent"
-msgstr "Urmărire și consimțământ"
 
 #: ../../content/applications/websites/website/tracking/connections.rst:3
 msgid "Connections"
@@ -13683,17 +13845,49 @@ msgstr "Webhook-ul nu este verificat sau nu ajunge nicio notificare"
 msgid "See :ref:`meta/webhooks/troubleshooting`."
 msgstr "Vezi :ref:`meta/webhooks/troubleshooting`."
 
-#: ../../content/applications/websites/website/web_design.rst:7
-msgid "Web design"
-msgstr "Design web"
-
 #: ../../content/applications/websites/website/web_design.rst:9
 msgid "Design your website using :doc:`building blocks <../website/web_design/building_blocks>` and the ready-made designs of the :doc:`eYssen Catalog <../website/web_design/catalog>`, customize its :doc:`theme <../website/web_design/themes>` with various options, structure and present content with :doc:`elements <../website/web_design/elements>`, and display or hide building blocks using :doc:`visibility settings <../website/web_design/visibility>`."
 msgstr "Proiectați-vă site-ul folosind :doc:`blocuri de construcție <../website/web_design/building_blocks>` și designurile gata făcute din :doc:`eYssen Catalog <../website/web_design/catalog>`, personalizați-i :doc:`tema <../website/web_design/themes>` cu diverse opțiuni, structurați și prezentați conținutul cu :doc:`elemente <../website/web_design/elements>` și afișați sau ascundeți blocurile de construcție folosind :doc:`setările de vizibilitate <../website/web_design/visibility>`."
 
+#: ../../content/applications/websites/website/web_design.rst:17
 #: ../../content/applications/websites/website/web_design/building_blocks.rst:5
 msgid "Building blocks"
 msgstr "Blocuri de construcție"
+
+#: ../../content/applications/websites/website/web_design.rst:17
+msgid "Design your website by dragging and dropping building blocks, then editing them to fit your content and layout needs."
+msgstr "Proiectați-vă site-ul web prin glisarea și plasarea blocurilor de construcție, apoi editați-le pentru a se potrivi nevoilor de conținut și de aspect."
+
+#: ../../content/applications/websites/website/web_design.rst:24
+#: ../../content/applications/websites/website/web_design/catalog.rst:7
+msgid "eYssen Catalog"
+msgstr "eYssen Catalog"
+
+#: ../../content/applications/websites/website/web_design.rst:24
+msgid "Insert ready-made blocks, popups, and landing pages, and prepare drafts with AI."
+msgstr "Inserați blocuri, ferestre pop-up și pagini de destinație gata făcute și pregătiți ciorne cu AI."
+
+#: ../../content/applications/websites/website/web_design.rst:30
+#: ../../content/applications/websites/website/web_design/themes.rst:3
+msgid "General theme"
+msgstr "Temă generală"
+
+#: ../../content/applications/websites/website/web_design.rst:30
+msgid "Customize your website’s theme by adjusting its colors, fonts, and layout."
+msgstr "Personalizați tema site-ului web ajustând culorile, fonturile și aspectul."
+
+#: ../../content/applications/websites/website/web_design.rst:36
+#: ../../content/applications/websites/website/web_design/elements.rst:3
+msgid "Elements"
+msgstr "Elemente"
+
+#: ../../content/applications/websites/website/web_design.rst:36
+msgid "Structure and present content effectively with elements such as titles, lists, etc."
+msgstr "Structurați și prezentați conținutul eficient cu elemente precum titluri, liste etc."
+
+#: ../../content/applications/websites/website/web_design.rst:42
+msgid "Display or hide building blocks based on several criteria."
+msgstr "Afișați sau ascundeți blocuri de construcție în funcție de mai multe criterii."
 
 #: ../../content/applications/websites/website/web_design/building_blocks.rst:7
 msgid "You can design your website by :ref:`dragging and dropping building blocks <website/building_blocks/add>`, then :ref:`editing them <website/building_blocks/edit>` to fit your content and layout needs."
@@ -13994,10 +14188,6 @@ msgstr "Înlocuiește numele ancorei și apasă :guilabel:`Salvează & copiază`
 #: ../../content/applications/websites/website/web_design/building_blocks.rst:368
 msgid "Once the anchor is saved, you can :ref:`link to it <website/elements/links>` from anywhere on your website."
 msgstr "După ce ancora a fost salvată, poți :ref:`face legătură către ea <website/elements/links>` de oriunde de pe site."
-
-#: ../../content/applications/websites/website/web_design/catalog.rst:7
-msgid "eYssen Catalog"
-msgstr "eYssen Catalog"
 
 #: ../../content/applications/websites/website/web_design/catalog.rst:9
 msgid "The **eYssen Catalog** adds ready-made blocks, popups and complete landing pages to the website editor. You choose a design, adapt it if needed, and insert it into your page. What you insert is an ordinary part of your page: you edit it like any other :doc:`building block <building_blocks>`."
@@ -14691,10 +14881,6 @@ msgstr "Regulile de afișare și filtrul de campanie sunt disponibile și pentru
 msgid "When you :ref:`duplicate a page <website/pages/duplicate-page>`, its popups are independent of the originals: a visitor who closed the popup on one page still sees it on the other."
 msgstr "Când :ref:`duplicați o pagină <website/pages/duplicate-page>`, ferestrele sale pop-up sunt independente de originale: un vizitator care a închis fereastra pop-up pe o pagină o vede în continuare pe cealaltă."
 
-#: ../../content/applications/websites/website/web_design/elements.rst:3
-msgid "Elements"
-msgstr "Elemente"
-
 #: ../../content/applications/websites/website/web_design/elements.rst:5
 msgid "Elements help structure and present content effectively. They range from text-based components like :ref:`titles <website/elements/titles>`, :ref:`lists <website/elements/lists>` and :ref:`text highlights <website/elements/text_highlights>` to interactive ones such as :ref:`buttons <website/elements/buttons>` and :ref:`links <website/elements/links>`. Visual elements like :ref:`images <website/elements/images>`, :ref:`icons <website/elements/icons>`, :ref:`videos <website/elements/videos>`, and :ref:`animations <website/elements/animations>` can also be added to improve content presentation and organization."
 msgstr "Elementele ajută la structurarea și prezentarea eficientă a conținutului. Acestea variază de la componente bazate pe text precum :ref:`titluri <website/elements/titles>`, :ref:`liste <website/elements/lists>` și :ref:`sublinieri de text <website/elements/text_highlights>` la elemente interactive precum :ref:`butoane <website/elements/buttons>` și :ref:`linkuri <website/elements/links>`. Elementele vizuale precum :ref:`imagini <website/elements/images>`, :ref:`iconițe <website/elements/icons>`, :ref:`videoclipuri <website/elements/videos>` și :ref:`animații <website/elements/animations>` pot fi adăugate pentru a îmbunătăți prezentarea și organizarea conținutului."
@@ -14996,10 +15182,6 @@ msgstr "Animațiile :guilabel:`La trecerea mouse-ului` pot fi adăugate la :ref:
 #: ../../content/applications/websites/website/web_design/elements.rst:213
 msgid ":doc:`Odoo HTML editor </applications/essentials/html_editor>`"
 msgstr ":doc:`Editorul HTML Odoo </applications/essentials/html_editor>`"
-
-#: ../../content/applications/websites/website/web_design/themes.rst:3
-msgid "General theme"
-msgstr "Temă generală"
 
 #: ../../content/applications/websites/website/web_design/themes.rst:5
 msgid "Odoo offers various options to shape your website’s theme, including its :ref:`colors <website/themes/colors>`, :ref:`fonts <website/themes/fonts>`, and :ref:`layout <website/themes/page-layouts>`."

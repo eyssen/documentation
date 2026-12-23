@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 11:52+0100\n"
+"POT-Creation-Date: 2026-12-23 13:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Hungarian <hu@li.org>\n"
@@ -2205,6 +2205,7 @@ msgid "Applies to both contained products and the container"
 msgstr "A tárolt termékekre és a tárolóra egyaránt vonatkozik"
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/configure.rst:99
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:147
 msgid "Custom routes"
 msgstr "Egyéni útvonalak"
 
@@ -2968,6 +2969,7 @@ msgid "Replenishment"
 msgstr "Feltöltés"
 
 #: ../../content/applications/inventory_and_mrp/inventory/product_management/configure/type.rst:240
+#: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment.rst:23
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/reordering_rules.rst:3
 msgid "Reordering rules"
 msgstr "Újrarendelési szabályok"
@@ -8656,6 +8658,32 @@ msgstr "Tárolás"
 msgid "To organize and store products efficiently, use:"
 msgstr "A termékek hatékony szervezéséhez és tárolásához használja a következőket:"
 
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:93
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/putaway.rst:3
+msgid "Putaway rules"
+msgstr "Elhelyezési szabályok"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:93
+msgid "Guide products to specific storage locations based on predefined rules"
+msgstr "Irányítsa a termékeket meghatározott tárolóhelyekre előre definiált szabályok alapján"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:98
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/storage_category.rst:3
+msgid "Storage categories"
+msgstr "Tárolási kategóriák"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:98
+msgid "Set item or weight limits to prevent overstocking at the location and ensure proper organization"
+msgstr "Állítson be darabszám- vagy súlykorlátot a helyszín túltöltésének megelőzésére és a megfelelő rendszerezés biztosítására"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:104
+msgid "Consignment"
+msgstr "Bizományosi készlet"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:104
+msgid "Keep track of products owned by third parties"
+msgstr "Tartsa nyilván a harmadik felek tulajdonában lévő termékeket"
+
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:110
 msgid "Delivery"
 msgstr "Szállítás"
@@ -8664,6 +8692,41 @@ msgstr "Szállítás"
 msgid "Tailor the outgoing shipment process to fit the business needs. Picking methods and removal strategies control how products are reserved for orders, while cross-docking and dropshipping determine how they move. Configuring these options in Odoo ensures visibility into product movement and confirms that items reach customers efficiently."
 msgstr "Szabja az üzleti igényekhez a kimenő szállítmányok folyamatát. A kitárolási módszerek és az eltávolítási stratégiák szabályozzák, hogyan foglalják le a termékeket a rendelésekhez, míg a cross-docking és a dropshipping meghatározza azok mozgását. Ezen beállítások konfigurálása az Odoo-ban átláthatóságot biztosít a termékek mozgásában, és megerősíti, hogy az áruk hatékonyan jutnak el a vevőkhöz."
 
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:119
+msgid "Cross dock"
+msgstr "Cross-dock"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:119
+msgid "Receive products and immediately transfer them to another warehouse without storing them"
+msgstr "Vegye át a termékeket, és tárolás nélkül azonnal szállítsa át őket egy másik raktárba"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:124
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/dropshipping.rst:3
+msgid "Dropshipping"
+msgstr "Közvetlen szállítás"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:124
+msgid "Coordinate with vendors to deliver orders directly to customers, bypassing internal stock"
+msgstr "Egyeztessen a szállítókkal, hogy a megrendeléseket közvetlenül a vevőknek szállítsák, a belső készlet megkerülésével"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:129
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods.rst:5
+msgid "Picking methods"
+msgstr "Komissiózási módszerek"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:129
+msgid "Optimize picking operations using piece, batch, cluster, or wave picking techniques"
+msgstr "Optimalizálja a komissiózást darabonkénti, kötegelt, csoportos vagy hullámkomissiózási technikákkal"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:134
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst:6
+msgid "Removal strategies"
+msgstr "Kivételezési stratégiák"
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:134
+msgid "Use FIFO, LIFO, or FEFO strategies to automate the selection of products for delivery"
+msgstr "Alkalmazzon FIFO, LIFO vagy FEFO stratégiát a kiszállítandó termékek automatikus kiválasztásához"
+
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:140
 msgid "Customization"
 msgstr "Testreszabás"
@@ -8671,6 +8734,10 @@ msgstr "Testreszabás"
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:142
 msgid "Odoo's flexible framework enables businesses to tailor workflows to match specific operational needs."
 msgstr "Az Odoo rugalmas keretrendszere lehetővé teszi a vállalkozások számára, hogy a munkafolyamatokat az adott operatív igényekhez igazítsák."
+
+#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations.rst:147
+msgid "Define tailored receiving or delivery workflows to meet specific business needs"
+msgstr "Határozzon meg egyedi bevételezési vagy kiszállítási munkafolyamatokat az egyedi üzleti igények kielégítésére"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/cross_dock.rst:3
 msgid "Organize a cross-dock in a warehouse"
@@ -8819,10 +8886,6 @@ msgstr "Kattintson a kiszállítási (WH/OUT) átvitelre a szállítási megbíz
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/delivery_three_steps.rst:134
 msgid "Once the delivery order is validated, the product leaves the :guilabel:`WH/Output` location and moves to the :guilabel:`Partners/Customers` location. Then, the status of the document will change to :guilabel:`Done`."
 msgstr "Miután a szállítási megbízást érvényesítették, a termék elhagyja a :guilabel:`WH/Kimenet` helyet, és a :guilabel:`Partnerek/Vevők` helyre kerül. Ezt követően a dokumentum állapota :guilabel:`Kész` értékre változik."
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/dropshipping.rst:3
-msgid "Dropshipping"
-msgstr "Közvetlen szállítás"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/dropshipping.rst:7
 msgid "Dropshipping is an order fulfillment strategy that allows sellers to have items shipped directly from suppliers to customers. Normally, a seller purchases a product from a supplier, stores it in their inventory, and ships it to the end customer once an order is placed. With dropshipping, the supplier is responsible for storing and shipping the item. This benefits the seller by reducing inventory costs, including the price of operating warehouses."
@@ -8979,10 +9042,6 @@ msgstr "Készletkimutatás"
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/owned_stock.rst:132
 msgid "View the :guilabel:`Stock On Hand` dashboard by navigating to :menuselection:`Inventory --> Reporting --> Inventory Report`. From this report, the :guilabel:`Locations` of all stock on-hand are displayed, in addition to the quantities per location. For consignment products, the :guilabel:`Owner` column will be populated with the owner of those products, or the original vendor who supplied the products in the first place."
 msgstr "A :guilabel:`Aktuális készlet` irányítópultot a :menuselection:`Készlet --> Jelentések --> Készletjelentés` menüpontra navigálva tekintheti meg. Ebből a jelentésből az összes aktuálisan készleten lévő termék :guilabel:`Helyszínei` megtekinthetők, a helyszínenkénti mennyiségekkel együtt. Bizományosi termékek esetén az :guilabel:`Tulajdonos` oszlop ki lesz töltve az adott termékek tulajdonosával, vagy azzal az eredeti szállítóval, aki a termékeket eredetileg szállította."
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/putaway.rst:3
-msgid "Putaway rules"
-msgstr "Elhelyezési szabályok"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/putaway.rst:5
 msgid "Putaway is the process of routing products to appropriate storage locations upon shipment arrival."
@@ -9765,10 +9824,6 @@ msgstr "Ha a :guilabel:`Raktár` mező hiányzik az értékesítési rendelés �
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/stock_warehouses.rst:246
 msgid "To use a virtual *parent* location as the default warehouse for sales orders, each salesperson should have the virtual warehouse assigned to them from the drop-down menu next to :guilabel:`Default Warehouse` on their employee form."
 msgstr "Ahhoz, hogy egy virtuális *szülő* helyszín legyen az alapértelmezett raktár az értékesítési rendelésekhez, minden értékesítőhöz hozzá kell rendelni a virtuális raktárat az alkalmazotti űrlapon az :guilabel:`Alapértelmezett raktár` melletti legördülő menüből."
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/storage_category.rst:3
-msgid "Storage categories"
-msgstr "Tárolási kategóriák"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/daily_operations/storage_category.rst:5
 msgid "A *storage category* is used with :doc:`putaway rules <putaway>` to assign a storage location to incoming products while accounting for the capacity of that location."
@@ -11850,10 +11905,6 @@ msgstr "Hátralékok"
 msgid "If a delivery is shipped partially and a backorder is created for the rest while the order is still unpaid, the backorder is held too, even if the original transfer was released by hand. Its stock follows the :guilabel:`Stock before payment` choice of the payment term."
 msgstr "Ha egy szállítást részben kiszállítanak, és a fennmaradó részre hátralék jön létre, miközben a rendelés még nincs kifizetve, a hátralék is visszatartásra kerül, akkor is, ha az eredeti transzfert kézzel oldották fel. A készlete a fizetési feltétel :guilabel:`Készlet fizetés előtt` választását követi."
 
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods.rst:5
-msgid "Picking methods"
-msgstr "Komissiózási módszerek"
-
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/batch.rst:3
 msgid "Batch picking"
 msgstr "Kötegelt komissiózás"
@@ -12409,10 +12460,6 @@ msgstr ":guilabel:`Product`: Az átvitelek felosztása termék szerint, majd az 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/picking_methods/wave.rst:145
 msgid ":guilabel:`Product Category`: Split transfers by product category, then group transfers that have the same product category."
 msgstr ":guilabel:`Product Category`: Az átvitelek felosztása termékkategória szerint, majd az azonos termékkategóriával rendelkező átvitelek csoportosítása."
-
-#: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst:6
-msgid "Removal strategies"
-msgstr "Kivételezési stratégiák"
 
 #: ../../content/applications/inventory_and_mrp/inventory/shipping_receiving/removal_strategies.rst:8
 msgid "For companies with warehouses, *removal strategies* determine **which** products are taken from the warehouse, and **when**. For example, for perishable products, prioritizing the picking of goods with the nearest expiration date helps minimize food spoilage."
@@ -19004,6 +19051,27 @@ msgstr "Az Odoo-ban a készlet háromféleképpen tölthető fel: *újrarendelé
 msgid "Each replenishment mechanism triggers the creation or suggestion of a purchase order (PO) or manufacturing order (MO), with the best choice depending on the business process."
 msgstr "Minden utánpótlási mechanizmus egy beszerzési rendelés (PO) vagy gyártási rendelés (MO) létrehozását vagy javaslatát indítja el, a legjobb választás az üzleti folyamattól függ."
 
+#: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment.rst:23
+msgid "Automatically suggest or generate POs or MOs when stock falls below a minimum level."
+msgstr "Automatikusan javasoljon vagy hozzon létre beszerzési vagy gyártási rendeléseket, ha a készlet a minimális szint alá csökken."
+
+#: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment.rst:23
+msgid "Recommended"
+msgstr "Ajánlott"
+
+#: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment.rst:30
+#: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/resupply_warehouses.rst:91
+msgid "MTO"
+msgstr "MTO"
+
+#: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment.rst:30
+msgid "Automatically generate POs or MOs when sales orders are confirmed."
+msgstr "Automatikusan hozzon létre beszerzési vagy gyártási rendeléseket az értékesítési megrendelések megerősítésekor."
+
+#: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment.rst:30
+msgid "Beginner-friendly"
+msgstr "Kezdőknek is ajánlott"
+
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment.rst:37
 msgid "Replenishment strategies"
 msgstr "Utánpótlási stratégiák"
@@ -20431,10 +20499,6 @@ msgstr "A :guilabel:`Készlet` fülön az új útvonal :guilabel:`X: Termék ell
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/resupply_warehouses.rst:84
 msgid "Tick the :guilabel:`X: Supply Product from Y` checkbox, which is intended to be used with the |MTO| route or a reordering rule to replenish stock by moving the product from one warehouse to another. Proceed to the dedicated sections below to continue the process."
 msgstr "Jelölje be az :guilabel:`X: Termék ellátása Y-ból` jelölőnégyzetet, amelyet a |MTO| útvonallal vagy egy újrarendelési szabállyal együtt használnak a készlet feltöltésére azáltal, hogy a terméket egyik raktárból a másikba mozgatják. Folytassa a folyamatot az alábbi dedikált szekciókban."
-
-#: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/resupply_warehouses.rst:91
-msgid "MTO"
-msgstr "MTO"
 
 #: ../../content/applications/inventory_and_mrp/inventory/warehouses_storage/replenishment/resupply_warehouses.rst:93
 msgid "To replenish products using the make-to-order method, go to the product form and ensure the :ref:`MTO route is unarchived <inventory/warehouses_storage/unarchive-mto>`, so it appears in the :guilabel:`Routes` section of the :guilabel:`Inventory` tab."
@@ -25853,6 +25917,33 @@ msgstr "A kapcsolat másik oldalán az alvállalkozás lehetővé teszi az alvá
 msgid "In Odoo, companies can configure their subcontracting workflows based on a variety of different factors, including how components are sourced, and what happens to finished products once they are manufactured."
 msgstr "Az Odoo-ban a vállalatok különböző tényezők alapján konfigurálhatják alvállalkozási munkafolyamataikat, beleértve az alkatrészek beszerzésének módját és a késztermékekkel kapcsolatos teendőket a gyártás után."
 
+#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting.rst:35
+#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_basic.rst:3
+msgid "Basic subcontracting"
+msgstr "Alap alvállalkozás"
+
+#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting.rst:35
+msgid "Subcontract products without supplying the subcontractor with components."
+msgstr "Adjon termékeket alvállalkozásba anélkül, hogy alkatrészeket biztosítana az alvállalkozónak."
+
+#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting.rst:40
+#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_resupply.rst:3
+msgid "Resupply subcontractor"
+msgstr "Alvállalkozó újratöltése"
+
+#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting.rst:40
+msgid "Ship components to a subcontractor each time a PO for a subcontracted product is confirmed."
+msgstr "Küldjön alkatrészeket az alvállalkozónak minden alkalommal, amikor egy alvállalkozásba adott termék beszerzési rendelését megerősítik."
+
+#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting.rst:45
+#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_dropship.rst:3
+msgid "Dropship to subcontractor"
+msgstr "Közvetlen szállítás az alvállalkozónak"
+
+#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting.rst:45
+msgid "Dropship components to a subcontractor each time a PO for a subcontracted product is confirmed."
+msgstr "Küldessen alkatrészeket közvetlen szállítással az alvállalkozónak minden alkalommal, amikor egy alvállalkozásba adott termék beszerzési rendelését megerősítik."
+
 #: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting.rst:54
 msgid "To enable subcontracting in Odoo, navigate to :menuselection:`Manufacturing app --> Configuration --> Settings`, and tick the checkbox next to the :guilabel:`Subcontracting` setting, under the :guilabel:`Operations` heading. Then, click :guilabel:`Save`."
 msgstr "Az alvállalkozói tevékenység engedélyezéséhez az Odoo-ban navigáljon a következőhöz: :menuselection:`Manufacturing app --> Configuration --> Settings`, és jelölje be a :guilabel:`Subcontracting` beállítás melletti jelölőnégyzetet a :guilabel:`Operations` fejléc alatt. Ezután kattintson a :guilabel:`Save` gombra."
@@ -26357,10 +26448,6 @@ msgstr "A Mike's Bikes két nap alatt szállítja le az alkatrészeket, ezért f
 msgid "Mike's Bikes ships the components to Bike Friends on the scheduled date of May 23rd, and they arrive on the deadline of May 25th. This gives Bike Friends enough time to manufacture the unicycle, and ship it back to Mike's Bikes by the expected arrival date of May 30th."
 msgstr "A Mike's Bikes május 23-án, az ütemezett napon szállítja az alkatrészeket a Bike Friends-nek, és azok május 25-én, a határidő napján érkeznek meg. Ez elegendő időt biztosít a Bike Friends számára, hogy legyártsák az egykerekűt, és visszaküldjék a Mike's Bikes-nek a várható érkezési dátumra, május 30-ra."
 
-#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_basic.rst:3
-msgid "Basic subcontracting"
-msgstr "Alap alvállalkozás"
-
 #: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_basic.rst:10
 #: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_dropship.rst:12
 #: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_resupply.rst:10
@@ -26591,10 +26678,6 @@ msgstr "Ha az alvállalkozási munkafolyamatot egy ügyfél |SO| indította el, 
 #: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_basic.rst:206
 msgid "Once the product has been shipped to the customer, navigate to the :menuselection:`Sales` app, and select the |SO|. Select the :guilabel:`Delivery` smart button at the top of the page to open the delivery order, and click :guilabel:`Validate` on the order to confirm that the product has been shipped."
 msgstr "Miután a terméket az ügyfélnek szállították, navigáljon a :menuselection:`Sales` alkalmazáshoz, és válassza ki a |SO|-t. Válassza ki a :guilabel:`Delivery` okos gombot az oldal tetején a szállítási rendelés megnyitásához, majd kattintson a :guilabel:`Validate` gombra a rendelésen annak megerősítéséhez, hogy a terméket kiszállították."
-
-#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_dropship.rst:3
-msgid "Dropship to subcontractor"
-msgstr "Közvetlen szállítás az alvállalkozónak"
 
 #: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_dropship.rst:15
 msgid "In Odoo, the *Dropship Subcontractor on Order* route is used to purchase the necessary components for a subcontracted product from the vendor, and have them delivered directly to the subcontractor, each time a purchase order (PO) for that product is confirmed."
@@ -26836,10 +26919,6 @@ msgstr "Ha az alvállalkozott terméket közvetlenül kell szállítani, válass
 #: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_dropship.rst:273
 msgid "Once the product has been shipped to the customer, navigate to the :menuselection:`Sales` app, and select the |SO|. Select the :guilabel:`Delivery` smart button at the top of the page to open the delivery order, and click :guilabel:`Validate` to confirm that the product has been shipped to the customer."
 msgstr "Miután a terméket kiszállították az ügyfélnek, navigáljon a :menuselection:`Értékesítés` appba, és válassza ki a |SO| rendelést. Válassza a :guilabel:`Szállítás` okos gombot az oldal tetején, hogy megnyissa a szállítási rendelést, és kattintson a :guilabel:`Érvényesítés` gombra, hogy megerősítse, a terméket kiszállították az ügyfélnek."
-
-#: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_resupply.rst:3
-msgid "Resupply subcontractor"
-msgstr "Alvállalkozó újratöltése"
 
 #: ../../content/applications/inventory_and_mrp/manufacturing/subcontracting/subcontracting_resupply.rst:13
 msgid "In Odoo, the *Resupply Subcontractor on Order* route is used to deliver the necessary components for a subcontracted product to the subcontractor, each time a purchase order (PO) for that product is confirmed."

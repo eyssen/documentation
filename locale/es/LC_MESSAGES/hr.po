@@ -25,7 +25,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 22:52+0100\n"
+"POT-Creation-Date: 2026-12-23 13:37+0100\n"
 "PO-Revision-Date: 2025-11-19 20:10+0000\n"
 "Last-Translator: Weblate <noreply-mt-weblate@weblate.org>\n"
 "Language-Team: Spanish <https://translate.odoo.com/projects/odoo-18-doc/hr/es/>\n"
@@ -100,6 +100,7 @@ msgstr "Para ver quién es el aprobador de asistencias de un empleado, vaya a la
 #: ../../content/applications/hr/attendances.rst:69
 #: ../../content/applications/hr/attendances/kiosks.rst:22
 #: ../../content/applications/hr/performance/configuration.rst:3
+#: ../../content/applications/hr/salary.rst:51
 #: ../../content/applications/hr/salary/configuration.rst:3
 #: ../../content/applications/hr/time_off.rst:33
 msgid "Configuration"
@@ -647,9 +648,8 @@ msgid "It is recommended to place kiosks on a secure stand, or mount them secure
 msgstr "Lo recomendable es poner los quioscos en un estand asegurado, o montarlo en la pared."
 
 #: ../../content/applications/hr/attendances/hardware.rst:35
-#: ../../content/applications/hr/employees/badges.rst:3
-msgid "Badges"
-msgstr "Insignias"
+msgid "Employee badges"
+msgstr "Credenciales de empleados"
 
 #: ../../content/applications/hr/attendances/hardware.rst:37
 msgid "Badges are a way for employees to quickly sign in and out from a kiosk, as badges are scanned by the kiosk's camera to identify the employee."
@@ -1096,6 +1096,78 @@ msgstr "Empleados"
 msgid "Odoo **Employees** centralizes :doc:`personnel files <employees/new_employee>`, employment :doc:`contracts <employees/contracts>`, and :doc:`departmental hierarchies <employees/departments>` in one system. Properly configuring its settings ensures the dashboard shows each employee's real-time attendance and work location—data that drives payroll accuracy, capacity planning, and compliance reporting."
 msgstr "La aplicación **Empleados** de Odoo centraliza los :doc:`expedientes de personal <employees/new_employee>`, los :doc:`contratos <employees/contracts>` laborales y las :doc:`jerarquías departamentales <employees/departments>` en un solo sistema. Configurar sus ajustes de forma correcta garantiza que el tablero muestre la asistencia y la ubicación de trabajo de cada empleado en tiempo real, datos que son la base de la precisión de la nómina, la planificación de la capacidad y los informes de cumplimiento."
 
+#: ../../content/applications/hr/employees.rst:15
+#: ../../content/applications/hr/employees/new_employee.rst:3
+msgid "New employees"
+msgstr "Nuevos empleados"
+
+#: ../../content/applications/hr/employees.rst:15
+msgid "Set up new employee records."
+msgstr "Configure los registros de nuevos empleados."
+
+#: ../../content/applications/hr/employees.rst:20
+#: ../../content/applications/hr/employees/departments.rst:3
+msgid "Departments"
+msgstr "Departamentos"
+
+#: ../../content/applications/hr/employees.rst:20
+msgid "Create and manage the departments employees are a part of."
+msgstr "Cree y gestione los departamentos a los que pertenecen los empleados."
+
+#: ../../content/applications/hr/employees.rst:25
+#: ../../content/applications/hr/employees/contracts.rst:3
+msgid "Contracts"
+msgstr "Contratos"
+
+#: ../../content/applications/hr/employees.rst:25
+msgid "Manage and create employee contracts."
+msgstr "Gestione y cree contratos de empleados."
+
+#: ../../content/applications/hr/employees.rst:30
+#: ../../content/applications/hr/employees/certifications.rst:3
+msgid "Certifications"
+msgstr "Certificaciones"
+
+#: ../../content/applications/hr/employees.rst:30
+msgid "Certify employees as subject matter experts with certifications."
+msgstr "Certifique a los empleados como expertos en la materia mediante certificaciones."
+
+#: ../../content/applications/hr/employees.rst:35
+#: ../../content/applications/hr/employees/badges.rst:3
+msgid "Badges"
+msgstr "Insignias"
+
+#: ../../content/applications/hr/employees.rst:35
+msgid "Grant badges to employees for performance and achievements."
+msgstr "Otorgue insignias a los empleados por su desempeño y sus logros."
+
+#: ../../content/applications/hr/employees.rst:40
+#: ../../content/applications/hr/employees/working_schedules.rst:3
+msgid "Working schedules"
+msgstr "Horarios de trabajo"
+
+#: ../../content/applications/hr/employees.rst:40
+msgid "Define the hours employees are expected to work."
+msgstr "Defina las horas que se espera que trabajen los empleados."
+
+#: ../../content/applications/hr/employees.rst:45
+#: ../../content/applications/hr/employees/equipment.rst:3
+msgid "Equipment"
+msgstr "Equipo"
+
+#: ../../content/applications/hr/employees.rst:45
+msgid "Manage and track employee equipment."
+msgstr "Gestione y haga seguimiento del equipo de los empleados."
+
+#: ../../content/applications/hr/employees.rst:50
+#: ../../content/applications/hr/employees/offboarding.rst:3
+msgid "Offboarding"
+msgstr "Salida"
+
+#: ../../content/applications/hr/employees.rst:50
+msgid "Take care of employee records when collaboration ends."
+msgstr "Ocúpese de los registros de los empleados cuando finaliza la colaboración."
+
 #: ../../content/applications/hr/employees.rst:58
 #: ../../content/applications/hr/fleet/new_vehicle.rst:16
 #: ../../content/applications/hr/lunch.rst:19
@@ -1267,10 +1339,6 @@ msgstr "A continuación, escriba un breve resumen de por qué se otorga la insig
 msgid "Users cannot grant themselves badges. An error message appears if attempted."
 msgstr "Los usuarios no se pueden otorgar insignias a sí mismos. Si lo intentan, aparecerá un mensaje de error."
 
-#: ../../content/applications/hr/employees/certifications.rst:3
-msgid "Certifications"
-msgstr "Certificaciones"
-
 #: ../../content/applications/hr/employees/certifications.rst:5
 msgid "When jobs require specific knowledge, it is necessary to track employee certifications to ensure the necessary knowledge and certifications are in place."
 msgstr "Es necesario que lleve seguimiento de las certificaciones de sus empleados en caso de que estos deban contar con ciertos conocimientos específicos para realizar sus funciones. Estas certificaciones garantizan que tengan el conocimiento."
@@ -1423,10 +1491,6 @@ msgstr "En el tablero principal de la aplicación **Empleados**, haga clic en el
 msgid "This :guilabel:`ADD` button **only** appears on employee profiles that already have a certification."
 msgstr "Este botón :guilabel:`AGREGAR` **solo** aparece en los perfiles de empleados que ya tienen una certificación."
 
-#: ../../content/applications/hr/employees/contracts.rst:3
-msgid "Contracts"
-msgstr "Contratos"
-
 #: ../../content/applications/hr/employees/contracts.rst:5
 msgid "A *contract* records the terms of an employee's position: when the employment starts and ends, the job position and department, the working schedule, and the gross wage. Every employee who is paid, or whose working time has to be tracked against a schedule, needs a running contract."
 msgstr "Un *contrato* registra los términos del puesto de un empleado: cuándo inicia y termina el empleo, el puesto de trabajo y el departamento, el horario laboral y el salario bruto. Todo empleado al que se le pague, o cuyo tiempo de trabajo deba compararse con un horario, necesita un contrato en curso."
@@ -1564,10 +1628,6 @@ msgstr ":doc:`working_schedules`"
 #: ../../content/applications/hr/employees/contracts.rst:123
 msgid ":doc:`../salary`"
 msgstr ":doc:`../salary`"
-
-#: ../../content/applications/hr/employees/departments.rst:3
-msgid "Departments"
-msgstr "Departamentos"
 
 #: ../../content/applications/hr/employees/departments.rst:5
 msgid "All employees in the **Employees** app fall under specific departments within a company."
@@ -1715,10 +1775,6 @@ msgstr "Haga clic en el botón :guilabel:`Desplegar` en la tarjeta del departame
 msgid "Click anywhere on a department card to open the department form. Click the :guilabel:`(#) Employees` smart button to view a list of all the employees in that department."
 msgstr "Haga clic en cualquier parte de una tarjeta de departamento para abrir el formulario del departamento. Haga clic en el botón inteligente :guilabel:`(#) Empleados` para ver una lista de todos los empleados de ese departamento."
 
-#: ../../content/applications/hr/employees/equipment.rst:3
-msgid "Equipment"
-msgstr "Equipo"
-
 #: ../../content/applications/hr/employees/equipment.rst:5
 msgid "Many employees are given various items to use while they work, such as laptops, phones, and printers. Most companies track their equipment, to see who is using what, as well as having a record of important information regarding the equipment, such as serial numbers, warranty information, and maintenance history."
 msgstr "A muchos empleados se les entregan varios artículos para usar durante su trabajo, como laptops, teléfonos e impresoras. La mayoría de las empresas hacen un seguimiento de sus equipos para saber quién usa qué, además de mantener un registro de información importante relacionada con el equipo, como números de serie, información de garantía e historial de mantenimiento."
@@ -1806,10 +1862,6 @@ msgstr "Aparece un formulario idéntico, con *toda* la información completada, 
 #: ../../content/applications/hr/employees/equipment.rst:95
 msgid "Enter the :guilabel:`Serial Number` on the form, and make any other necessary changes, such as the assigned :guilabel:`Employee`."
 msgstr "Ingrese el :guilabel:`Número de serie` en el formulario y realice cualquier otro cambio necesario, como el :guilabel:`Empleado` asignado."
-
-#: ../../content/applications/hr/employees/new_employee.rst:3
-msgid "New employees"
-msgstr "Nuevos empleados"
 
 #: ../../content/applications/hr/employees/new_employee.rst:5
 msgid "When a new employee is hired, the first step is to create a new employee record. This record is a centralized place where all important information about the employee is stored, including :ref:`general information <employees/general-info>`, :ref:`job history and skills <employees/resume>`, :ref:`various work information <employees/work-info-tab>`, :ref:`personal details <employees/private-info>`, and various :ref:`settings <employees/hr-settings>` that affect integrations with other apps in the database."
@@ -2560,10 +2612,6 @@ msgstr ":guilabel:`Código PIN`: introduzca en este campo el número de PIN del 
 msgid ":guilabel:`Badge ID`: click :guilabel:`Generate` at the end of the :guilabel:`Badge ID` line to create a badge number, or enter one manually (up to 18 letters, digits, or symbols, without spaces or accented characters). Once generated, the badge number populates the :guilabel:`Badge ID` field, and :guilabel:`Generate` changes to :guilabel:`Print Badge`. Click :guilabel:`Print Badge` to create a PDF file of the employee's badge. The badge can be printed and used to log into a :abbr:`POS (point of sale)` system or :ref:`check-in <attendances/kiosk-mode-entry>` on an **Attendances** app kiosk."
 msgstr ":guilabel:`ID de credencial`: haga clic en :guilabel:`Generar` al final de la línea :guilabel:`ID de credencial` para crear un número de credencial, o introduzca uno manualmente (hasta 18 letras, dígitos o símbolos, sin espacios ni caracteres acentuados). Una vez generado, el número de credencial completará el campo :guilabel:`ID de credencial`, y :guilabel:`Generar` cambiará a :guilabel:`Imprimir credencial`. Haga clic en :guilabel:`Imprimir credencial` para crear un archivo PDF de la credencial del empleado. La credencial se puede imprimir y usar para iniciar sesión en un sistema :abbr:`POS (punto de venta)` o para :ref:`registrar la entrada <attendances/kiosk-mode-entry>` en un quiosco de la aplicación **Asistencias**."
 
-#: ../../content/applications/hr/employees/offboarding.rst:3
-msgid "Offboarding"
-msgstr "Salida"
-
 #: ../../content/applications/hr/employees/offboarding.rst:5
 msgid "When an employee leaves the company, it is important to have an :ref:`offboarding plan <employees/offboarding>` to ensure all necessary steps are followed, such as returning equipment, revoking access to business systems, filling out HR forms, having an exit interview, and more. Depending on the company, there could be several different offboarding plans, configured for specific departments or divisions, that have different requirements and steps from the main offboarding plan."
 msgstr "Cuando un empleado deja la empresa, es importante contar con un :ref:`plan de salida <employees/offboarding>` para garantizar que se sigan todos los pasos necesarios, como la devolución de equipo, la revocación del acceso a los sistemas de la empresa, completar formularios de RR. HH., realizar una entrevista de salida, entre otros. Según la empresa, puede haber varios planes de salida distintos, configurados para departamentos o divisiones específicas, que tengan requisitos y pasos diferentes al plan de salida principal."
@@ -2980,10 +3028,6 @@ msgstr "Todas las actividades programadas aparecen tanto en el chatter del perfi
 #: ../../content/applications/hr/employees/onboarding.rst:172
 msgid "If any activity assignments were configured to :guilabel:`Ask at launch`, an :guilabel:`Assigned to` field appears on the :guilabel:`Launch Plan` pop-up window. Using the drop-down menu, select the user responsible for all the unassigned activities."
 msgstr "Si alguna asignación de actividad se configuró como :guilabel:`Preguntar al iniciar`, aparecerá un campo :guilabel:`Asignado a` en la ventana emergente :guilabel:`Iniciar plan`. Con el menú desplegable, seleccione al usuario responsable de todas las actividades sin asignar."
-
-#: ../../content/applications/hr/employees/working_schedules.rst:3
-msgid "Working schedules"
-msgstr "Horarios de trabajo"
 
 #: ../../content/applications/hr/employees/working_schedules.rst:5
 msgid "A *working schedule* defines the hours employees are expected to work. It is set on the employee's :doc:`contract <contracts>` and on the employee record, and it is the reference against which :doc:`attendances <../attendances>` and :doc:`time off <../time_off>` are measured."
@@ -10135,6 +10179,55 @@ msgstr "**Salario** requiere las aplicaciones :doc:`Empleados <employees>` y :do
 msgid "Everything that differs between countries — salary components, contribution regimes and engagement types — is data, shipped by a localization module. Install the localization for the company's country, for example :doc:`Hungary <salary/hungary>`, before using the application; without one the catalogues are empty."
 msgstr "Todo lo que difiere entre países (componentes salariales, regímenes de cotización y tipos de vínculo laboral) son datos, distribuidos por un módulo de localización. Instale la localización del país de la empresa, por ejemplo :doc:`Hungría <salary/hungary>`, antes de usar la aplicación; sin ella, los catálogos están vacíos."
 
+#: ../../content/applications/hr/salary.rst:31
+#: ../../content/applications/hr/salary/engagements.rst:3
+msgid "Engagements and salary terms"
+msgstr "Vínculos laborales y condiciones salariales"
+
+#: ../../content/applications/hr/salary.rst:31
+msgid "Record employment relationships and the agreed salary that applies from a given date."
+msgstr "Registre los vínculos laborales y el salario acordado que se aplica a partir de una fecha determinada."
+
+#: ../../content/applications/hr/salary.rst:36
+#: ../../content/applications/hr/salary/salary_periods.rst:3
+msgid "Salary periods"
+msgstr "Períodos de salario"
+
+#: ../../content/applications/hr/salary.rst:36
+msgid "Open a month, generate its sheets, and close it immutably."
+msgstr "Abra un mes, genere sus hojas y ciérrelo de forma inmutable."
+
+#: ../../content/applications/hr/salary.rst:41
+#: ../../content/applications/hr/salary/salary_sheets.rst:3
+msgid "Salary sheets"
+msgstr "Hojas de salario"
+
+#: ../../content/applications/hr/salary.rst:41
+msgid "The monthly grid of amounts and days per engagement."
+msgstr "La cuadrícula mensual de importes y días por vínculo laboral."
+
+#: ../../content/applications/hr/salary.rst:46
+#: ../../content/applications/hr/salary/reconciliation.rst:3
+msgid "Reconciliation"
+msgstr "Conciliación"
+
+#: ../../content/applications/hr/salary.rst:46
+msgid "Import the payroll provider's statement and handle the deviations."
+msgstr "Importe el estado de cuenta del proveedor de nómina y gestione las desviaciones."
+
+#: ../../content/applications/hr/salary.rst:51
+msgid "Salary components, engagement types, contribution regimes and time off mapping."
+msgstr "Componentes salariales, tipos de vínculo laboral, regímenes de cotización y asignación de ausencias."
+
+#: ../../content/applications/hr/salary.rst:56
+#: ../../content/applications/hr/salary/hungary.rst:3
+msgid "Hungary"
+msgstr "Hungría"
+
+#: ../../content/applications/hr/salary.rst:56
+msgid "The Hungarian data set and its specific rules."
+msgstr "El conjunto de datos húngaro y sus reglas específicas."
+
 #: ../../content/applications/hr/salary.rst:66
 msgid "The application ships three access groups, configured per user in :menuselection:`Settings --> Users & Companies --> Users`:"
 msgstr "La aplicación incluye tres grupos de acceso, configurados por usuario en :menuselection:`Ajustes --> Usuarios y compañías --> Usuarios`:"
@@ -10343,10 +10436,6 @@ msgstr ":doc:`hungary`"
 msgid ":doc:`engagements`"
 msgstr ":doc:`engagements`"
 
-#: ../../content/applications/hr/salary/engagements.rst:3
-msgid "Engagements and salary terms"
-msgstr "Vínculos laborales y condiciones salariales"
-
 #: ../../content/applications/hr/salary/engagements.rst:5
 msgid "An *engagement* is one employment relationship between the company and a person. The same person may hold several engagements at the same time — an employment relationship and a mandate contract, for example — which a single contract record cannot express."
 msgstr "Un *vínculo laboral* es una relación de empleo entre la empresa y una persona. La misma persona puede tener varios vínculos laborales al mismo tiempo (una relación de empleo y un contrato de mandato, por ejemplo), algo que un único registro de contrato no puede expresar."
@@ -10479,10 +10568,6 @@ msgstr ":doc:`salary_periods`"
 #: ../../content/applications/hr/salary/reconciliation.rst:118
 msgid ":doc:`configuration`"
 msgstr ":doc:`configuration`"
-
-#: ../../content/applications/hr/salary/hungary.rst:3
-msgid "Hungary"
-msgstr "Hungría"
 
 #: ../../content/applications/hr/salary/hungary.rst:5
 msgid "The Hungarian human resources localization consists of two modules:"
@@ -10628,10 +10713,6 @@ msgstr "Las cifras húngaras deben entregarse al proveedor de nómina desglosada
 msgid ":doc:`../employees/contracts`"
 msgstr ":doc:`../employees/contracts`"
 
-#: ../../content/applications/hr/salary/reconciliation.rst:3
-msgid "Reconciliation"
-msgstr "Conciliación"
-
 #: ../../content/applications/hr/salary/reconciliation.rst:5
 msgid "When the payroll calculation is done by an external provider, the figures that leave Odoo and the figures that come back have to agree. *Reconciliation* imports the provider's statement, matches every line to a :doc:`salary sheet <salary_sheets>` line, and reports what differs."
 msgstr "Cuando el cálculo de la nómina lo realiza un proveedor externo, las cifras que salen de Odoo y las cifras que regresan deben coincidir. La *conciliación* importa el extracto del proveedor, empareja cada línea con una línea de la :doc:`hoja de salario <salary_sheets>` e informa de lo que difiere."
@@ -10752,10 +10833,6 @@ msgstr "El estado de :guilabel:`Conciliación` de la hoja resume el resultado: :
 msgid ":menuselection:`Salary app --> Reporting --> Salary Analysis` opens all salary sheet lines, which can be grouped and pivoted by period, employee, component and nature, with the :guilabel:`With a Deviation`, :guilabel:`Open Deviation` and :guilabel:`Only in the External File` filters, in list, pivot and graph view."
 msgstr ":menuselection:`Salario --> Informes --> Análisis salarial` abre todas las líneas de las hojas de salario, que se pueden agrupar y dinamizar por período, empleado, componente y naturaleza, con los filtros :guilabel:`Con una desviación`, :guilabel:`Desviación Abierta` y :guilabel:`Solo en el archivo externo`, en vista de lista, tabla dinámica y gráfico."
 
-#: ../../content/applications/hr/salary/salary_periods.rst:3
-msgid "Salary periods"
-msgstr "Períodos de salario"
-
 #: ../../content/applications/hr/salary/salary_periods.rst:5
 msgid "A *salary period* is one payroll month of one company. It is the unit that is opened, filled, reconciled and finally closed. Closing a period freezes everything it contains."
 msgstr "Un *período de salario* es un mes de nómina de una empresa. Es la unidad que se abre, se completa, se concilia y finalmente se cierra. Cerrar un período congela todo lo que contiene."
@@ -10868,10 +10945,6 @@ msgstr ":doc:`salary_sheets`"
 #: ../../content/applications/hr/salary/salary_sheets.rst:94
 msgid ":doc:`reconciliation`"
 msgstr ":doc:`reconciliation`"
-
-#: ../../content/applications/hr/salary/salary_sheets.rst:3
-msgid "Salary sheets"
-msgstr "Hojas de salario"
 
 #: ../../content/applications/hr/salary/salary_sheets.rst:5
 msgid "A *salary sheet* is the monthly grid of one engagement: what the employee earns, what is deducted, what the employer pays, and how many days of each kind the month contains. Every value on it is a line referring to a :ref:`salary component <salary/components>` — the base salary included — so the sheet can be compared line by line with the payroll provider's figures."

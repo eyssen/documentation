@@ -1,0 +1,217 @@
+# Sales: blanket orders, commissions, order extensions, sales reports, targets and service credits.
+base: sales_more
+modules: [contacts, sale_management, sale_stock, sale_blanket_order, commission, sales_target, service_credit, eyssen_sale,
+          eyssen_add_item_from_previous_sale, eyssen_sale_version, eyssen_sale_price_calculator,
+          eyssen_sale_quantity_limit, report_conditional_logo, eyssen_product_sales_report, eyssen_combined_sales_report]
+
+steps:
+  - sequence: {code: sale.order, next: 31}
+  - settings: {use_invoice_terms: false, group_product_pricelist: true, product_weight_in_lbs: {en: "1", hu: "0", es: "0", ro: "0"}}
+
+  # A colleague, so that targets and commissions have two salespeople.
+  - record:
+      key: seller
+      model: res.users
+      values:
+        name: {en: Laura Bennett, hu: Molnár Gergő, es: Lucía Navarro, ro: Andrei Dumitru}
+        login: seller
+        email: seller@eyssen.example
+        groups_id: ["@xml:base.group_user", "@xml:sales_team.group_sale_salesman_all_leads"]
+  # Product categories with stock, so that the reports know the cost of goods.
+  - record: {key: cat_furniture, model: product.category, values: {name: {en: Furniture, hu: Bútor, es: Mobiliario, ro: Mobilier}}}
+  - record: {key: cat_accessories, model: product.category, values: {name: {en: Accessories, hu: Kiegészítők, es: Accesorios, ro: Accesorii}}}
+  - write: {key: desk_template, values: {is_storable: true, categ_id: "@cat_furniture"}}
+  - write: {key: chair_template, values: {is_storable: true, categ_id: "@cat_furniture"}}
+  - write: {key: drawer_template, values: {is_storable: true, categ_id: "@cat_furniture"}}
+  - write: {key: shelf_template, values: {is_storable: true, categ_id: "@cat_furniture"}}
+  - write: {key: lamp_template, values: {is_storable: true, categ_id: "@cat_accessories"}}
+  - write: {key: cablebox_template, values: {is_storable: true, categ_id: "@cat_accessories"}}
+  - record: &stock {key: s1, model: stock.quant, at: -60, values: {product_id: "@desk", location_id: "@xml:stock.stock_location_stock", inventory_quantity: 400}, then: [action_apply_inventory]}
+  - record: {<<: *stock, values: {product_id: "@chair", location_id: "@xml:stock.stock_location_stock", inventory_quantity: 900}}
+  - record: {<<: *stock, values: {product_id: "@drawer", location_id: "@xml:stock.stock_location_stock", inventory_quantity: 200}}
+  - record: {<<: *stock, values: {product_id: "@shelf", location_id: "@xml:stock.stock_location_stock", inventory_quantity: 200}}
+  - record: {<<: *stock, values: {product_id: "@lamp", location_id: "@xml:stock.stock_location_stock", inventory_quantity: 500}}
+  - record: {<<: *stock, values: {product_id: "@cablebox", location_id: "@xml:stock.stock_location_stock", inventory_quantity: 300}}
+
+  # --- Sales of the last weeks ---------------------------------------------------------------------
+  - record:
+      key: plan
+      model: commission.plan
+      at: -60
+      values:
+        name: {en: Sales 2026, hu: Értékesítés 2026, es: Ventas 2026, ro: Vânzări 2026}
+        date_from: "2026-01-01"
+        date_to: "2026-12-31"
+        rule_ids:
+          - {sequence: 1, name: {en: Goods 1.5%, hu: "Termékek 1,5%", es: "Productos 1,5 %", ro: "Produse 1,5%"}, rate_type: percent, rate: 1.5, product_type: consu}
+          - {sequence: 2, name: {en: Services 3%, hu: Szolgáltatások 3%, es: Servicios 3 %, ro: Servicii 3%}, rate_type: percent, rate: 3, product_type: service}
+      then: [action_start]
+  - order: {key: o1, partner: school, at: -52, lines: [[chair, 60], [desk, 4]], then: action_confirm, values: {user_id: "@seller"}}
+  - deliver: {order: o1, at: -50}
+  - invoice: {key: i1, order: o1, at: -49, pay: true}
+  - order: {key: o2, partner: library, at: -44, lines: [[shelf, 24], [lamp, 20]], then: action_confirm}
+  - deliver: {order: o2, at: -42}
+  - invoice: {key: i2, order: o2, at: -42, pay: true}
+  - order: {key: o3, partner: private, at: -36, lines: [[desk, 1], [lamp, 2], [cablebox, 1]], then: action_confirm, values: {website_id: "@xml:website.default_website", user_id: false}}
+  - deliver: {order: o3, at: -35}
+  - invoice: {key: i3, order: o3, at: -35, pay: true}
+  - order: {key: o4, partner: office_customer, at: -30, lines: [[desk, 12], [drawer, 12]], then: action_confirm, values: {user_id: "@seller"}}
+  - deliver: {order: o4, at: -28}
+  - invoice: {key: i4, order: o4, at: -28, pay: true}
+  - order: {key: o5, partner: restaurant, at: -20, lines: [[chair, 36], [cablebox, 8]], then: action_confirm, values: {website_id: "@xml:website.default_website", user_id: false}}
+  - deliver: {order: o5, at: -19}
+  - invoice: {key: i5, order: o5, at: -19, pay: true}
+  - order: {key: o6, partner: office_customer, at: -9, lines: [[shelf, 6], [lamp, 12]], then: action_confirm}
+  - deliver: {order: o6, at: -8}
+  - invoice: {key: i6, order: o6, at: -8, post: true}
+  - record: {key: shop, model: pos.config, values: {name: {en: Showroom, hu: Bemutatóterem, es: Exposición, ro: Showroom}}}
+  - record: {key: ses, model: pos.session, at: -15, values: {config_id: "@shop", user_id: "@xml:base.user_admin"}}
+  - record:
+      key: pos1
+      model: pos.order
+      at: -15
+      values:
+        name: Showroom/0001
+        session_id: "@ses"
+        date_order: {day: -15}
+        state: done
+        amount_tax: 0
+        amount_total: &pos_total {amount: {USD: 1295, HUF: 463500, EUR: 1168, RON: 5815}}
+        amount_paid: *pos_total
+        amount_return: 0
+        lines:
+          - {product_id: "@lamp", qty: 10, price_unit: {field: [lamp, list_price]}, price_subtotal: &l1 {amount: {USD: 490, HUF: 179000, EUR: 450, RON: 2250}}, price_subtotal_incl: *l1, total_cost: {amount: {USD: 245, HUF: 89500, EUR: 225, RON: 1125}}, is_total_cost_computed: true}
+          - {product_id: "@chair", qty: 6, price_unit: {field: [chair, list_price]}, price_subtotal: &l2 {amount: {USD: 750, HUF: 269400, EUR: 672, RON: 3360}}, price_subtotal_incl: *l2, total_cost: {amount: {USD: 412.5, HUF: 148170, EUR: 369.6, RON: 1848}}, is_total_cost_computed: true}
+  - shot: {id: sales-product-sales-report-list, open: eyssen_product_sales_report.action_product_sales_report, mark: "th[data-name=cost_total], th[data-name=margin], th[data-name=margin_percent], tfoot tr td:last-child"}
+  # A saved default search opens the pivot with the measures and the grouping of the page.
+  - record:
+      key: pivot
+      model: ir.filters
+      values:
+        name: {en: Channels, hu: Csatornák, es: Canales, ro: Canale}
+        model_id: combined.sales.report
+        action_id: "@xml:eyssen_combined_sales_report.action_combined_sales_report"
+        user_id: "@xml:base.user_admin"
+        is_default: true
+        domain: "[]"
+        context: "{'group_by': ['categ_id'], 'pivot_measures': ['price_subtotal', 'margin'], 'pivot_row_groupby': ['categ_id'], 'pivot_column_groupby': ['sale_channel']}"
+  - shot:
+      id: sales-combined-sales-report-pivot
+      open: eyssen_combined_sales_report.action_combined_sales_report
+      do: [{click: ".o_switch_view.o_pivot"}, {wait: .o_pivot table}]
+      mark: ".o_pivot thead tr:nth-child(2) th"
+      height: 1000
+      crop: [.o_control_panel, ".o_pivot table"]
+      pad: 0
+
+  # --- Commissions ---------------------------------------------------------------------------------
+  - write: {key: plan, values: {}, then: [action_collect]}
+  - shot:
+      id: sales-commissions-access-rights
+      open: base.action_res_users
+      record: seller
+      tab: access_rights
+      mark: ".o_inner_group:has([name$='_@xml:commission.group_commission_manager'])"
+  - shot: {id: sales-commissions-plan-form, record: plan, open: commission.commission_plan_action, mark: [.o_statusbar_status, .o_statusbar_buttons], crop: form}
+  - record:
+      key: bands
+      model: commission.rule
+      values:
+        name: {en: Margin bands, hu: Fedezeti sávok, es: Tramos de margen, ro: Praguri de marjă}
+        plan_id: "@plan"
+        active: true
+        rate_type: margin_percent_bands
+        band_ids: [{range_from: 10, range_to: 20, rate: 1}, {range_from: 20, range_to: 30, rate: 1.5}, {range_from: 30, range_to: 0, rate: 2.5}]
+  - shot: {id: sales-commissions-rule-bands, record: bands, open: commission.commission_rule_action, tab: bands, mark: "%band_ids", crop: form}
+  - write: {key: o4, values: {user_id: "@xml:base.user_admin", commission_user_id: "@seller"}}
+  - shot: {id: sales-commissions-deal-salesperson, record: o4, tab: other_information, mark: ["%commission_user_id", "button[name=action_view_commission_lines]"], crop: form}
+  - shot:
+      id: sales-commissions-list
+      path: "/odoo/action-commission.commission_line_action"
+      do: [{click: .o_facet_remove}, {click: .o_searchview_dropdown_toggler}, {click: ".o_filter_menu .o-dropdown-item:nth-of-type(2)"}, {click: ".o_group_by_menu .o-dropdown-item:nth-of-type(1)"}, {key: Escape}, {click: .o_group_header}]
+      mark: [.o_searchview_facet, "tfoot td"]
+      crop: list
+
+  # --- Targets -------------------------------------------------------------------------------------
+  - record:
+      key: target
+      model: sales.target
+      values: {salesperson_id: "@seller", responsible_id: "@xml:base.user_admin", target_point: invoice_validate, start_date: "2026-01-01", end_date: "2026-03-31", target_amount: {amount: {USD: 22000, HUF: 7800000, EUR: 19500, RON: 97000}}}
+      then: [action_confirm]
+  - shot: {id: sales-targets-form, record: target, open: sales_target.sales_target_action, mark: ".o_inner_group:has(%achievement_amount)"}
+
+  # --- Blanket orders ------------------------------------------------------------------------------
+  - record:
+      key: blanket
+      model: sale.blanket.order
+      at: -40
+      values:
+        partner_id: "@office_customer"
+        pricelist_id: {search: [product.pricelist, []]}
+        validity_date: "2026-12-31"
+        line_ids:
+          - {product_id: "@chair", original_uom_qty: 1000, price_unit: {amount: {USD: 110, HUF: 39900, EUR: 99, RON: 495}}, product_uom: "@xml:uom.product_uom_unit"}
+          - {product_id: "@lamp", original_uom_qty: 400, price_unit: {amount: {USD: 42, HUF: 15400, EUR: 39, RON: 195}}, product_uom: "@xml:uom.product_uom_unit"}
+      then: [action_confirm]
+  - ui:
+      record: blanket
+      open: &blanket sale_blanket_order.act_open_blanket_order_view
+      do: [{click: &calloff "button[name='@xml:sale_blanket_order.action_create_sale_order']"}, {click: ".modal tr.o_data_row:nth-child(1) td[name=qty]"}, {fill: [".modal td[name=qty] input", "300"]}, {click: ".modal tr.o_data_row:nth-child(2) td[name=qty]"}, {fill: [".modal td[name=qty] input", "100"]}, {click: ".modal button[name=create_sale_order]"}, {wait: ".o_list_view, .o_form_view %order_line"}]
+  - shot: {id: sales-blanket-orders-form, record: blanket, open: *blanket, do: [{click: "%line_ids .o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=remaining_uom_qty])"}, {key: Escape}], mark: [*calloff, "th[data-name=remaining_uom_qty], td[name=remaining_uom_qty]"]}
+  - shot:
+      id: sales-blanket-orders-create-so
+      record: blanket
+      open: *blanket
+      do: [{click: *calloff}, {click: ".modal tr.o_data_row:nth-child(1) td[name=qty]"}, {fill: [".modal td[name=qty] input", "100"]}]
+      mark: ".modal th[data-name=qty], .modal td[name=qty]"
+      crop: modal
+
+  # --- Order extensions ----------------------------------------------------------------------------
+  - order: {key: ext, partner: office_customer, at: 0, lines: [[chair, 8], [desk, 4]], values: {default_settlement_start: "2026-03-01", default_settlement_end: "2026-03-31"}}
+  - record: {key: buyer, model: res.partner, values: {name: {en: Rebecca Moore, hu: Nagy Péter, es: Carlos Ruiz Vega, ro: Radu Marin}, parent_id: "@office_customer", type: contact, email: buyer@office-customer.example}}
+  - write: {key: ext, values: {partner_contact_person_id: "@buyer"}}
+  - shot: {id: sales-order-extensions-eyssen-sale, record: ext, mark: ["%partner_contact_person_id", "%line_data_locked"]}
+  - shot:
+      id: sales-order-extensions-previous-items
+      record: ext
+      do: [{click: "button[name=action_add_previous_item]"}, {type: [".modal %previous_order_id input", S0003]}, {click: ".o-autocomplete--dropdown-item:nth-child(2)"}]
+      mark: ".modal %duplication"
+      crop: modal
+  - record: {key: sup, model: product.supplierinfo, values: {partner_id: "@metal", product_tmpl_id: "@chair_template", min_qty: 10, price: {field: [chair, standard_price]}}}
+  - shot:
+      id: sales-order-extensions-price-calculator
+      record: ext
+      do: [{click: "%order_line button[name=action_price_wizard]"}, {wait: ".modal button[name=set_price]"}]
+      height: 1700
+      mark: [".modal .o_inner_group:has(%pct_plus)", ".modal button[name=set_price]"]
+      crop: modal
+  - write: {key: ext, values: {}, then: [action_quotation_sent]}
+  - ui: {record: ext, do: [{click: "button[name=action_create_version]"}, {wait: "button[name=action_view_versions]"}]}
+  - find: {key: ver, model: sale.order, domain: [[parent_version_id, "=", "@ext"]]}
+  - write: {key: ver, values: {}, then: [action_quotation_sent]}
+  - shot: {id: sales-order-extensions-versions, record: ver, mark: ["button[name=action_create_version]", "button[name=action_view_versions]"], crop: form}
+  - write: {key: chair_template, values: {qty_min: 2, qty_max: 100, qty_multiplier: 2}}
+  - shot: {id: sales-order-extensions-quantity-limits, record: chair_template, tab: sales, mark: "%qty_min, %qty_max, %qty_multiplier", crop: ".o_inner_group:has(%qty_min)"}
+  - write: {key: "@xml:sales_team.salesteam_website_sales", values: {invoice_logo: {logo: Webshop}}}
+  - shot: {id: sales-order-extensions-team-logo, path: "/odoo/action-sales_team.crm_team_action_config/@xml:sales_team.salesteam_website_sales", mark: ".o_inner_group:has(%invoice_logo)", crop: form}
+
+  # --- Service credits -----------------------------------------------------------------------------
+  - record:
+      key: support
+      model: product.product
+      values: {name: {en: Support package 40 h, hu: 40 órás támogatási csomag, es: Paquete de soporte 40 h, ro: Pachet de asistență 40 h}, type: service, list_price: {amount: {USD: 3400, HUF: 860000, EUR: 2500, RON: 12500}}, service_policy: ordered_prepaid, creates_service_credit: true, service_credit_hours: 40, service_credit_warn_hours: 5}
+  - find: {key: support_template, field: [support, product_tmpl_id]}
+  - shot: {id: sales-service-credits-product, record: support_template, mark: ["%creates_service_credit", "%service_credit_hours, %service_credit_warn_hours"]}
+  - record: {key: hour, model: product.product, values: {name: {en: Support hour, hu: Támogatási óra, es: Hora de soporte, ro: Oră de asistență}, type: service, list_price: {amount: {USD: 85, HUF: 21500, EUR: 63, RON: 315}}, uom_id: "@xml:uom.product_uom_hour", uom_po_id: "@xml:uom.product_uom_hour"}}
+  - record: {key: work, model: account.analytic.line.service, values: {name: {en: Support, hu: Támogatás, es: Soporte, ro: Asistență}, product_id: "@hour", billing_rate: 100}}
+  - record: {key: sproj, model: project.project, at: -40, values: {name: {en: Office support, hu: Irodai támogatás, es: Soporte de oficina, ro: Asistență birou}, partner_id: "@office_customer", allow_timesheets: true}}
+  - order: {key: sc, partner: office_customer, at: -38, lines: [[support, 1]], then: action_confirm}
+  - invoice: {key: sci, order: sc, at: -38, pay: true}
+  - find: {key: credit, model: service.credit, domain: [[invoice_id, "=", "@sci"]]}
+  - write: {key: credit, values: {project_ids: ["@sproj"], date_start: {day: -38}}}
+  - record: {key: task1, model: project.task, values: {name: {en: Workstation setup, hu: Munkaállomások beállítása, es: Puesta a punto de puestos, ro: Configurarea posturilor de lucru}, project_id: "@sproj"}}
+  - record: {key: w1, model: account.analytic.line, values: {date: {day: -30}, project_id: "@sproj", task_id: "@task1", service_id: "@work", unit_amount: 5, name: {en: On-site survey, hu: Helyszíni felmérés, es: Visita inicial, ro: Vizită inițială}}}
+  - record: {key: w2, model: account.analytic.line, values: {date: {day: -7}, project_id: "@sproj", task_id: "@task1", service_id: "@work", unit_amount: 4, name: {en: Installation, hu: Telepítés, es: Instalación, ro: Instalare}}}
+  - record: {key: w3, model: account.analytic.line, values: {date: {day: -3}, project_id: "@sproj", task_id: "@task1", service_id: "@work", unit_amount: 3, name: {en: Staff training, hu: Munkatársak betanítása, es: Formación del personal, ro: Instruirea personalului}}}
+  - shot: {id: sales-service-credits-form, record: credit, open: service_credit.service_credit_action, mark: ["%hours_used", "%hours_remaining"], crop: form}
+  - paper: {id: sales-service-credits-usage-detail, report: service_credit.action_report_credit_detail, record: credit, pages: [1]}

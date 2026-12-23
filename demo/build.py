@@ -119,6 +119,13 @@ def first_pictures():
     return {match[1] for match in found if match}
 
 
+def free_port():
+    """Several stories may run at the same time."""
+    with socket.socket() as probe:
+        probe.bind(('127.0.0.1', 0))
+        return probe.getsockname()[1]
+
+
 class Browser:
     def __init__(self, conf):
         env = dict(os.environ)
@@ -181,6 +188,12 @@ class Story:
                                   [(self.value(label), name) for label, name in spec.get('fields', [])])
         if isinstance(val, dict) and set(val) == {'analytic'}:  # everything on one analytic account
             return {str(self.value(val['analytic'])): 100}
+        if isinstance(val, dict) and set(val) == {'raw'}:  # lists and dicts as they are, only the texts in this language
+            def plain(v):
+                if isinstance(v, list):
+                    return [plain(x) for x in v]
+                return {k: plain(x) for k, x in v.items()} if isinstance(v, dict) and set(v) != set(LANGS) else self.value(v)
+            return plain(val['raw'])
         if isinstance(val, dict) and set(val) == {'split'}:  # shares on several analytic accounts
             return {str(self.ids[key]): share for key, share in val['split']}
         if isinstance(val, dict) and set(val) == {'image'}:
@@ -599,7 +612,7 @@ class Story:
 
     def ui_steps(self, s):
         """Texts that are typed in may have language versions."""
-        return [{verb: [arg[0], self.value(arg[1])] if isinstance(arg, list) else arg}
+        return [{verb: [arg[0], self.value(arg[1])] if isinstance(arg, list) else self.value(arg) if isinstance(arg, dict) else arg}
                 for step in s.get('do', []) for verb, arg in step.items()]
 
     def step_shot(self, s):
@@ -783,7 +796,7 @@ if __name__ == '__main__':
     parser.add_argument('--port', type=int, help='another port, to run two stories at the same time')
     args = parser.parse_args()
     story = Story(args.story, args.lang, only=args.only and args.only.split(','), check=args.check,
-                  port=args.port or 18200 + LANGS.index(args.lang))
+                  port=args.port or free_port())
     story.run(keep=args.keep or args.reuse, reuse=args.reuse)
     for sid, state in story.result.items():
         print(f'{args.lang} {state:8} {sid}')

@@ -4,6 +4,8 @@
 On-premise
 ==========
 
+You can download eYssen and use it on your own server free of charge. No subscription is needed.
+
 .. _on-premise/duplicate:
 
 Duplicate a database

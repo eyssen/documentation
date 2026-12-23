@@ -41,6 +41,9 @@ There are two types of hosting:
      - Included
      - Included
 
+eYssen Cloud is available with a subscription, which includes the server and extra services. Its
+price depends on the number of users.
+
 The plans, the resources, and the backup schedule of each plan are listed on the `pricing page
 <https://www.eyssen.com/pricing>`_.
 

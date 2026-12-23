@@ -621,8 +621,9 @@ STATUS
   .. important::
      Employees do **not** need to be users of the database.
 
-     *Employees* do **not** count towards the eYssen subscription billing, while *Users* **do**
-     count towards billing. If the new employee should also be a user, the user **must** be created.
+     The price of an eYssen subscription depends on the number of *users*. *Employees* who are not
+     users do **not** count. A downloaded eYssen that you run on your own server is free, regardless
+     of the number of users. If the new employee should also be a user, the user **must** be created.
 
      After the employee is created, click :guilabel:`Create User` at the end of the
      :guilabel:`Related User` line. A :guilabel:`Create User` form appears.

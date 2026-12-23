@@ -92,10 +92,9 @@ clicking :guilabel:`New`, and filling out the :guilabel:`Create Operators` form.
 complete, click :guilabel:`Save & Close`, or :guilabel:`Save & New` for multiple record creations.
 
 .. danger::
-   Creating a new user can impact the status of an eYssen subscription, as the total number of users
-   in a database counts towards the billing rate. Proceed with caution before creating a new user.
-   If a user already exists, adding them as an operator will **not** alter the subscription or
-   billing rate for a database.
+   If you have an eYssen subscription, creating a new user can change its price, because the price
+   depends on the number of users. If a user already exists, adding them as an operator does **not**
+   change the price.
 
 .. _livechat/options-tab:
 

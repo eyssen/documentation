@@ -1,0 +1,124 @@
+# Subscriptions, consumer withdrawal and members.
+base: subscriptions
+app: &subs subscription.menu_subscription
+modules: [contacts, sale_management, stock, account, subscription, website_sale, website_sale_stock, eyssen_rma_website_sale, membership]
+
+steps:
+  - find: {key: site, model: website, domain: []}
+  - write: {key: site, values: {name: "@company.name"}}
+  - record: {key: buyer, model: res.users, values: {partner_id: "@private", login: private@customer.example, password: demo-demo, lang: {en: en_US, hu: hu_HU, es: es_ES, ro: ro_RO}, groups_id: ["@xml:base.group_portal"]}}
+  - find: {key: month, model: subscription.period, domain: [[id, "=", "@xml:subscription.subs_period_monthly"]]}
+  - find: {key: year, model: subscription.period, domain: [[id, "=", "@xml:subscription.subs_period_annual"]]}
+
+  - record: {key: host, model: product.product, values: {name: {en: "Hosting, Standard plan", hu: "Tárhely, normál csomag", es: "Alojamiento, plan estándar", ro: "Găzduire, plan standard"}, type: service, list_price: {round: 29}, subscription_ok: true, invoice_policy: order, subscription_pricing_ids: [{period_id: "@month", price: {round: 29}}, {period_id: "@year", price: {round: 290}}]}}
+  - record: {key: care, model: product.product, values: {name: {en: "Maintenance", hu: "Karbantartás", es: "Mantenimiento", ro: "Mentenanță"}, type: service, list_price: {round: 29}, subscription_ok: true, invoice_policy: order}}
+  - record: {key: seat, model: product.product, values: {name: {en: "Mailbox", hu: "Postafiók", es: "Buzón de correo", ro: "Căsuță poștală"}, type: service, list_price: {round: 5}, subscription_ok: true, invoice_policy: order}}
+  - find: {key: host_template, field: [host, product_tmpl_id]}
+  - write: {key: host_template, values: {subscription_ok: true}}
+  - find: {key: care_template, field: [care, product_tmpl_id]}
+  - write: {key: care_template, values: {subscription_ok: true}}
+  - find: {key: seat_template, field: [seat, product_tmpl_id]}
+  - write: {key: seat_template, values: {subscription_ok: true}}
+  - record: {key: coupon, model: subscription.coupon, values: {name: {en: "Welcome discount", hu: "Üdvözlő kedvezmény", es: "Descuento de bienvenida", ro: "Reducere de bun venit"}, code: WELCOME10, discount_type: pct, value: 10, valid_from: "2026-01-01", valid_to: "2026-12-31", max_uses: 100}}
+  - record: {key: formula, sudo: true, model: subscription.formula, values: {name: {en: "Active users", hu: "Aktív felhasználók", es: "Usuarios activos", ro: "Utilizatori activi"}, code: users_active, formula_text: "result = 12", last_evaluated_at: {day: 0, hour: "6:00"}, last_result: 12}}
+
+  # older contracts for the reports; the contract numbers are random otherwise
+  - record: {key: c1, model: subscription.contract, at: -300, values: {name: h3v8q2m6t9x4k1b7, partner_id: "@restaurant", date_start: {day: -300}, line_ids: [{name: {en: "Hosting, Standard plan", hu: "Tárhely, normál csomag", es: "Alojamiento, plan estándar", ro: "Găzduire, plan standard"}, product_id: "@host", uom_id: "@xml:uom.product_uom_unit", payment_term_id: "@xml:account.account_payment_term_15days", price: {round: 29}, quantity: 2, invoice_period_id: "@month", invoice_method: future, invoice_basis: start_date, date_start: "2025-05-15"}]}, then: [action_confirm]}
+  - record: {key: c2, model: subscription.contract, at: -240, values: {name: w5d2r8n4j7c1p6z9, partner_id: "@library", date_start: {day: -240}, line_ids: [{name: {en: "Hosting, Standard plan", hu: "Tárhely, normál csomag", es: "Alojamiento, plan estándar", ro: "Găzduire, plan standard"}, product_id: "@host", uom_id: "@xml:uom.product_uom_unit", payment_term_id: "@xml:account.account_payment_term_15days", price: {round: 29}, quantity: 1, invoice_period_id: "@month", invoice_method: future, invoice_basis: start_date, date_start: "2025-07-15"}]}, then: [action_confirm]}
+  - record: {key: c3, model: subscription.contract, at: -180, values: {name: f9k4x7a2s5g8m3l6, partner_id: "@school", date_start: {day: -180}, line_ids: [{name: {en: "Hosting, Standard plan", hu: "Tárhely, normál csomag", es: "Alojamiento, plan estándar", ro: "Găzduire, plan standard"}, product_id: "@host", uom_id: "@xml:uom.product_uom_unit", payment_term_id: "@xml:account.account_payment_term_15days", price: {round: 29}, quantity: 5, invoice_period_id: "@month", invoice_method: future, invoice_basis: start_date, date_start: "2025-09-15"}]}, then: [action_confirm]}
+  - record: {key: c4, model: subscription.contract, at: -120, values: {name: b6t1y9e3u4o8v2h5, partner_id: "@restaurant", date_start: {day: -120}, line_ids: [{name: {en: "Maintenance", hu: "Karbantartás", es: "Mantenimiento", ro: "Mentenanță"}, product_id: "@care", uom_id: "@xml:uom.product_uom_unit", payment_term_id: "@xml:account.account_payment_term_15days", price: {round: 49}, quantity: 1, invoice_period_id: "@month", invoice_method: future, invoice_basis: start_date, date_start: "2025-11-15"}]}, then: [action_confirm]}
+  - record: {key: c5, model: subscription.contract, at: -60, values: {name: q8z5c3w7n1d6r4j2, partner_id: "@school", date_start: {day: -60}, line_ids: [{name: {en: "Maintenance", hu: "Karbantartás", es: "Mantenimiento", ro: "Mentenanță"}, product_id: "@care", uom_id: "@xml:uom.product_uom_unit", payment_term_id: "@xml:account.account_payment_term_15days", price: {round: 49}, quantity: 2, invoice_period_id: "@month", invoice_method: future, invoice_basis: start_date, date_start: "2026-01-15"}]}, then: [action_confirm]}
+  - record: {key: main, model: subscription.contract, at: -99, values: {name: m4p7g2k9s6a1x3f8, partner_id: "@office_customer", date_start: "2025-12-01", post_policy: auto, line_ids: [{name: {en: "Hosting, Standard plan", hu: "Tárhely, normál csomag", es: "Alojamiento, plan estándar", ro: "Găzduire, plan standard"}, product_id: "@host", uom_id: "@xml:uom.product_uom_unit", payment_term_id: "@xml:account.account_payment_term_15days", price: {round: 29}, quantity: 1, invoice_period_id: "@month", invoice_method: future, invoice_basis: start_date, date_start: "2025-12-01"}, {name: {en: "Maintenance", hu: "Karbantartás", es: "Mantenimiento", ro: "Mentenanță"}, product_id: "@care", uom_id: "@xml:uom.product_uom_unit", payment_term_id: "@xml:account.account_payment_term_15days", price: {round: 29}, quantity: 1, invoice_period_id: "@month", invoice_method: future, invoice_basis: start_date, date_start: "2025-12-01"}]}, then: [action_confirm]}
+  - record: {key: second, model: subscription.contract, at: -20, values: {name: t2e6l8b5h9y3q7w1, partner_id: "@private", date_start: {day: -20}, line_ids: [{name: {en: "Hosting, Standard plan", hu: "Tárhely, normál csomag", es: "Alojamiento, plan estándar", ro: "Găzduire, plan standard"}, product_id: "@host", uom_id: "@xml:uom.product_uom_unit", payment_term_id: "@xml:account.account_payment_term_15days", price: {round: 29}, quantity: 1, invoice_period_id: "@month", invoice_method: future, invoice_basis: start_date, date_start: {day: -20}}]}, then: [action_confirm]}
+  - record: {key: third, model: subscription.contract, at: -40, values: {name: x7n3v5j1f8d4c9r6, partner_id: "@private", date_start: {day: -40}, line_ids: [{name: {en: "Maintenance", hu: "Karbantartás", es: "Mantenimiento", ro: "Mentenanță"}, product_id: "@care", uom_id: "@xml:uom.product_uom_unit", payment_term_id: "@xml:account.account_payment_term_15days", price: {round: 29}, quantity: 1, invoice_period_id: "@month", invoice_method: future, invoice_basis: start_date, date_start: {day: -40}}]}, then: [action_confirm]}
+  - find: {key: l1, model: subscription.line, domain: [[contract_id, "=", "@main"], [product_id, "=", "@host"]]}
+  - find: {key: lines, model: subscription.line, domain: [[contract_id, "=", "@main"]], all: true}
+  - find: {key: ln_main, model: subscription.line, domain: [[contract_id, "=", "@main"]], all: true}
+  - write: {key: ln_main, values: {}, then: [action_activate]}
+  - find: {key: ln_second, model: subscription.line, domain: [[contract_id, "=", "@second"]], all: true}
+  - write: {key: ln_second, values: {}, then: [action_activate]}
+  - find: {key: ln_third, model: subscription.line, domain: [[contract_id, "=", "@third"]], all: true}
+  - write: {key: ln_third, values: {}, then: [action_activate]}
+  - find: {key: ln_c1, model: subscription.line, domain: [[contract_id, "=", "@c1"]], all: true}
+  - write: {key: ln_c1, values: {}, then: [action_activate]}
+  - find: {key: ln_c2, model: subscription.line, domain: [[contract_id, "=", "@c2"]], all: true}
+  - write: {key: ln_c2, values: {}, then: [action_activate]}
+  - find: {key: ln_c3, model: subscription.line, domain: [[contract_id, "=", "@c3"]], all: true}
+  - write: {key: ln_c3, values: {}, then: [action_activate]}
+  - find: {key: ln_c4, model: subscription.line, domain: [[contract_id, "=", "@c4"]], all: true}
+  - write: {key: ln_c4, values: {}, then: [action_activate]}
+  - find: {key: ln_c5, model: subscription.line, domain: [[contract_id, "=", "@c5"]], all: true}
+  - write: {key: ln_c5, values: {}, then: [action_activate]}
+  - call: {model: subscription.line, method: _cron_generate_invoices, at: -99}
+  - call: {model: subscription.line, method: _cron_generate_invoices, at: -68}
+  - call: {model: subscription.line, method: _cron_generate_invoices, at: -37}
+  - call: {model: subscription.line, method: _cron_generate_invoices, at: -9}
+  - find: {key: inv, model: account.move, domain: [[partner_id, "=", "@office_customer"], [move_type, "=", out_invoice]], order: "invoice_date desc, id desc"}
+  - created: {key: c1, at: -300}
+  - created: {key: c2, at: -240}
+  - created: {key: c3, at: -180}
+  - created: {key: c4, at: -120}
+  - created: {key: c5, at: -60}
+  - created: {key: main, at: -99}
+  - created: {key: second, at: -20}
+  - created: {key: third, at: -40}
+  - write: {key: third, values: {}, then: [action_suspend]}
+
+  - shot: {id: sales-subscriptions-menu, open: &contracts subscription.action_subscription_contract, view: list, mark: .o_menu_sections}
+  - shot: {id: sales-subscriptions-billing-periods, open: subscription.action_subscription_period, view: list, mark: "th[data-name=period_type], td[name=period_type]", crop: list}
+  - shot: {id: sales-subscriptions-coupon-form, record: coupon, open: subscription.action_subscription_coupon, mark: ".o_inner_group:has(%discount_type)", crop: form}
+  - shot: {id: sales-subscriptions-formula-form, record: formula, open: subscription.action_subscription_formula, mark: ".o_inner_group:has(%last_result)", crop: form}
+  - shot: {id: sales-subscriptions-contract-form, record: main, open: *contracts, mark: [.o_statusbar_buttons, .o_statusbar_status]}
+  - shot: {id: sales-subscriptions-line-form, record: l1, open: &slines subscription.action_subscription_line, mark: ".o_inner_group:has(%pricing_model)"}
+  - shot: {id: sales-subscriptions-line-billed-periods, record: l1, open: *slines, tab: invoice_lines, mark: "th[data-name=subscription_period_start], td[name=subscription_period_start], th[data-name=subscription_period_end], td[name=subscription_period_end]", crop: form}
+  - shot: {id: sales-subscriptions-generated-invoice, record: inv, open: account.action_move_out_invoice_type, app: account.menu_finance, mark: "td[name=product_id]"}
+  - record: {key: tiered, model: subscription.line, values: {contract_id: "@main", name: {en: "Mailboxes", hu: "Postafiókok", es: "Buzones de correo", ro: "Căsuțe poștale"}, product_id: "@seat", uom_id: "@xml:uom.product_uom_unit", payment_term_id: "@xml:account.account_payment_term_15days", pricing_model: tiered, price: {round: 5}, quantity: 35, invoice_period_id: "@month", invoice_method: future, invoice_basis: start_date, date_start: {day: 0}, tier_ids: [{sequence: 1, mode: graduated, min_qty: 0, max_qty: 10, unit_price: {round: 5}}, {sequence: 2, mode: graduated, min_qty: 10, max_qty: 50, unit_price: {round: 4}}, {sequence: 3, mode: graduated, min_qty: 50, max_qty: 0, unit_price: {round: 3}}]}}
+  - shot: {id: sales-subscriptions-line-tiers, record: tiered, open: *slines, tab: tiers, mark: "%tier_ids", crop: form}
+  - record: {key: d1, sudo: true, model: subscription.dunning.attempt, values: {contract_id: "@main", invoice_id: "@inv", attempt_no: 1, attempted_at: {day: -8, hour: "6:00"}, state: soft_decline, decline_code: insufficient_funds, decline_reason: {en: "Insufficient funds", hu: "Nincs elegendő fedezet", es: "Fondos insuficientes", ro: "Fonduri insuficiente"}, next_retry_at: {day: -5, hour: "6:00"}}}
+  - record: {key: d2, sudo: true, model: subscription.dunning.attempt, values: {contract_id: "@main", invoice_id: "@inv", attempt_no: 2, attempted_at: {day: -5, hour: "6:00"}, state: soft_decline, decline_code: insufficient_funds, decline_reason: {en: "Insufficient funds", hu: "Nincs elegendő fedezet", es: "Fondos insuficientes", ro: "Fonduri insuficiente"}, next_retry_at: {day: 0, hour: "6:00"}}}
+  - record: {key: d3, sudo: true, model: subscription.dunning.attempt, values: {contract_id: "@main", invoice_id: "@inv", attempt_no: 3, attempted_at: {day: 0, hour: "6:00"}, state: success}}
+  - shot: {id: sales-subscriptions-dunning-attempts, record: main, open: *contracts, tab: dunning, mark: ["td[name=state]", "th[data-name=next_retry_at], td[name=next_retry_at]"], crop: form}
+  - shot: {id: sales-subscriptions-product-flag, record: host_template, open: &goods sale.product_template_action, app: &sales sale.sale_menu_root, mark: "%subscription_ok"}
+  - shot: {id: sales-subscriptions-product-recurring-prices, record: host_template, open: *goods, app: *sales, tab: subscription, mark: "%subscription_pricing_ids", crop: form}
+  - shot: {id: sales-subscriptions-mrr-report, open: &mrr subscription.action_subscription_reporting, view: pivot, ready: ".o_pivot table"}
+  - shot: {id: sales-subscriptions-mrr-graph, open: *mrr, view: graph, ready: .o_graph_renderer, crop: .o_action_manager}
+  - shot: {id: sales-subscriptions-portal-list, path: /my/subscriptions, guest: &me private@customer.example, mark: "#wrap .badge"}
+  - shot: {id: sales-subscriptions-portal-detail, path: "/my/subscription/@second", guest: *me, mark: "#wrap button.btn-danger", crop: ["#wrap"]}
+
+  # --- Withdrawal from the contract ----------------------------------------------------------------
+  - record: {key: reader, model: product.product, values: {name: {en: "Card reader", hu: "Kártyaolvasó", es: "Lector de tarjetas", ro: "Cititor de carduri"}, type: consu, is_storable: true, tracking: serial, list_price: {round: 180}}}
+  - record: {key: sn1, model: stock.lot, values: {name: SN-26-0451, product_id: "@reader"}}
+  - record: {key: sn2, model: stock.lot, values: {name: SN-26-0452, product_id: "@reader"}}
+  - write: {key: chair_template, values: {is_storable: true}}
+  - write: {key: lamp_template, values: {is_storable: true}}
+  - stock: {at: -30, name: {en: "Opening stock", hu: "Nyitókészlet", es: "Existencias iniciales", ro: "Stoc inițial"}, lines: [[lamp, 40], [chair, 40], [reader, 1, null, sn1], [reader, 1, null, sn2]]}
+  - order: {key: so1, partner: private, at: -9, values: {website_id: "@site"}, lines: [[chair, 2], [reader, 1]], then: action_confirm}
+  - order: {key: so2, partner: private, at: -8, values: {website_id: "@site"}, lines: [[lamp, 2]], then: action_confirm}
+  - order: {key: so3, partner: private, at: -7, values: {website_id: "@site"}, lines: [[lamp, 1], [chair, 1]], then: action_confirm}
+  - deliver: {order: so2, at: -7}
+  - deliver: {order: so3, at: -6}
+  - deliver: {order: so1, at: -5}
+  - shot: {id: sales-withdrawal-settings, open: sale.action_sale_config_settings, app: *sales, mark: ".o_setting_box:has(%withdrawal_period_days), .o_setting_box:has(%withdrawal_transit_buffer_days)", crop: .o_action_manager}
+  - shot: &wd {id: sales-withdrawal-portal-declaration-form, path: "/my/orders/@so1/withdrawal", guest: *me, do: [{fill: ["main tbody input[type=number]", 1]}, {click: "main tbody input[type=checkbox]"}], mark: ["main table", "main button.btn-warning"]}
+  - shot: {id: sales-withdrawal-portal-confirmation, path: "/my/orders/@so1/withdrawal", guest: *me, do: [{fill: ["main tbody input[type=number]", 1]}, {click: "main tbody input[type=checkbox]"}, {click: "main button.btn-warning"}, {wait: "main .alert-heading"}], mark: "main .alert-success, main .alert:has(.alert-heading)", crop: ["main .container"]}
+  - ui: {path: "/my/orders/@so2/withdrawal", guest: *me, do: [{fill: ["main tbody input[type=number]", 1]}, {click: "main button.btn-warning"}, {wait: "main .alert-heading"}]}
+  - ui: {path: "/my/orders/@so3/withdrawal", guest: *me, do: [{fill: ["main tbody input[type=number]", 1]}, {click: "main button.btn-warning"}, {wait: "main .alert-heading"}]}
+  - find: {key: wd, model: customer.rma.order, domain: [[is_withdrawal, "=", true]], order: id}
+  - shot: {id: sales-withdrawal-backend-list, open: &wds eyssen_rma.action_customer_withdrawal, app: *sales, view: list, mark: "td[name=state]"}
+  - shot: {id: sales-withdrawal-backend-form, record: wd, open: *wds, app: *sales, mark: [".o_form_sheet .alert-info", ".o_statusbar_buttons"], crop: form}
+  - shot: {id: sales-withdrawal-backend-declaration-tab, record: wd, open: *wds, app: *sales, tab: declaration, crop: form}
+
+  # --- Members ---------------------------------------------------------------------------------------
+  - record: {key: gold, model: product.product, values: {name: {en: "Gold membership", hu: "Arany tagság", es: "Membresía oro", ro: "Abonament aur"}, type: service, membership: true, membership_date_from: "2026-01-01", membership_date_to: "2026-12-31", list_price: {round: 180}}}
+  - record: {key: basic, model: product.product, values: {name: {en: "Basic membership", hu: "Alaptagság", es: "Membresía básica", ro: "Abonament de bază"}, type: service, membership: true, membership_date_from: "2026-01-01", membership_date_to: "2026-12-31", list_price: {round: 90}}}
+  - find: {key: gold_template, field: [gold, product_tmpl_id]}
+  - record: {key: mb0, model: membership.invoice, at: -60, context: {active_model: res.partner, active_ids: ["@office_customer"]}, values: {product_id: "@gold", member_price: {round: 180}}, then: [membership_invoice]}
+  - record: {key: mb1, model: membership.invoice, at: -53, context: {active_model: res.partner, active_ids: ["@restaurant"]}, values: {product_id: "@gold", member_price: {round: 180}}, then: [membership_invoice]}
+  - record: {key: mb2, model: membership.invoice, at: -46, context: {active_model: res.partner, active_ids: ["@school"]}, values: {product_id: "@basic", member_price: {round: 90}}, then: [membership_invoice]}
+  - record: {key: mb3, model: membership.invoice, at: -39, context: {active_model: res.partner, active_ids: ["@library"]}, values: {product_id: "@basic", member_price: {round: 90}}, then: [membership_invoice]}
+  - record: {key: mb4, model: membership.invoice, at: -32, context: {active_model: res.partner, active_ids: ["@private"]}, values: {product_id: "@basic", member_price: {round: 90}}, then: [membership_invoice]}
+  - record: {key: mb5, model: membership.invoice, at: -25, context: {active_model: res.partner, active_ids: ["@installer"]}, values: {product_id: "@gold", member_price: {round: 180}}, then: [membership_invoice]}
+  - record: {key: mb6, model: membership.invoice, at: -18, context: {active_model: res.partner, active_ids: ["@timber"]}, values: {product_id: "@basic", member_price: {round: 90}}, then: [membership_invoice]}
+  - shot: {id: sales-members-product-form, record: gold_template, open: membership.action_membership_products, app: &memb membership.menu_association, mark: [".o_field_widget[name=membership_date_from], .o_field_widget[name=membership_date_to]", "%list_price"]}
+  - shot: {id: sales-members-analysis-report, open: membership.action_report_membership_tree, app: *memb, view: graph, context: {search_default_product: 1}, ready: .o_graph_renderer}
+  - shot: {id: sales-members-directory-module, open: base.open_module_tree, app: base.menu_management, view: kanban, context: {}, domain: [[name, in, {raw: [website_membership, membership]}]], mark: ".o_kanban_record button[name=button_immediate_install]", crop: .o_action_manager}

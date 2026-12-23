@@ -23,7 +23,9 @@ picture can be redone at any time and only the pictures that really look differe
     demo/run.sh marks                              # redraw the marks of all pictures, takes no new ones
 
 Languages: `en` (US company, USD), `hu`, `es`, `ro`. The result of a picture is `new`, `changed`,
-`same` or `FAILED`. Run the languages one after the other, a run takes about two minutes.
+`same` or `FAILED`. Run the languages one after the other, a run takes two to ten minutes. At most five runs at the
+same time: every database takes a share of the shared memory of the local PostgreSQL server (64 MB in Docker), and
+it restarts when that is full. Drop `docdemo_*` databases that are not needed any more.
 
 Pictures are stored as `content/screenshots/<first word of the id>/<id>.webp` for English and
 `<id>.<lang>.webp` for the others. The id is the one in the `.. screenshot::` directive.
@@ -40,10 +42,37 @@ Pictures are stored as `content/screenshots/<first word of the id>/<id>.webp` fo
 | `paper` | A picture of pages of a printed report. |
 | `shot` | A picture: what to open (`open`, `record`, `portal`, `path`), what to do first (`do`), what to mark (`highlight`, plus `numbered: true` when the marks are steps that the text goes through in this order), what to cut out (`crop`). The first picture of a documentation page always shows the whole window. |
 
+The other short forms (`lead`, `purchase`, `stock`, `deliver`, `invoice`, `move`, `make`, `till`, `attendance`,
+`mailing`, `respond`, …) are described where they are written: `step_<name>` in `build.py`.
+`record`, `write` and `find` take `sudo: true` where the user may not do it; `find` names a record that the
+program made itself, `delete` and `settings` do what they say.
+
+Story-wide keys: `base` (stories with the same base share a prepared database, so run them one after the
+other), `modules`, `app` (the menu shown at the top), `later: N` (the clock stands N hours later),
+`country: hu` (a page about one country: that company, currency and chart of accounts in every language, only the
+language of the screens differs).
+
+Options of a picture:
+
+| Option | Meaning |
+| --- | --- |
+| `view`, `context`, `domain`, `filter`, `tab`, `setting` | Which view, default filters, records, notebook page or settings box. |
+| `do` | `click`, `maybe` (click if it is there), `hover`, `fill`, `type`, `select`, `upload`, `inside` (in a frame), `go`, `key`, `pause`, `wait`. |
+| `mark`, `highlight`, `numbered` | What to frame. |
+| `crop`, `pad`, `width`, `height` | `form`, `list`, `kanban`, `modal`, `buttons`, `tab`, `header`, or selectors. |
+| `guest`, `portal`, `website`, `debug` | Seen without login, by a customer, on the website, in developer mode. |
+| `hide` | Parts that must not be seen. |
+
+Selectors: `%field` is the widget of a field, `@xml:…` an id, `@name:module.action` the translated name of an
+action, `@key.field` a value of our own record; `first:`, `last:` and `in:` (inside the website editor) go in front.
+
 Values: `"@key"` is a record made earlier, `"@xml:module.name"` a record of Odoo,
 `{en: .., hu: .., es: .., ro: ..}` a text per language, `{day: 3}` a date, `{amount: {USD: ..}}` a price
 per currency,
-`{pdf: ..}` a drawn PDF file, `{search: [model, domain]}` and `{field: [key, name]}` an existing record or value.
+`{pdf: ..}` a drawn PDF file, `{search: [model, domain]}` and `{field: [key, name]}` an existing record or value,
+`{round: 95}` a round price in every currency, `{day: 3, hour: "9:05"}` a time, `{raw: ..}` a list or dict as it is,
+`{replace: [..]}` lines instead of the present ones, `{image: chair}` a drawn picture, `{join: [..]}` texts put together,
+`{csv: ..}` and `{xlsx: ..}` a file. Quote every text that holds a comma, a colon or a question mark.
 
 A failed picture leaves what the page looked like in `~/.cache/eyssen-docs-demo/failed`. The demo process and its
 browser cannot reach anything outside this computer.

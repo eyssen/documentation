@@ -51,7 +51,7 @@ async function act(step) {
     else if (verb === "type") await first(arg[0]).pressSequentially(String(arg[1]), { delay: 40 });
     else if (verb === "select") await first(arg[0]).selectOption(arg[1]);
     else if (verb === "upload") await page.locator(arg[0]).first().setInputFiles(arg[1]);
-    else if (verb === "inside") await page.frameLocator(arg[0]).locator(arg[1]).first().click(); // a page in a page
+    else if (verb === "inside") await page.frameLocator(arg[0]).locator(arg[1]).first().click(arg[2] || {}); // a page in a page
     else if (verb === "go") await page.goto(conf.url + arg);
     else if (verb === "key") await page.keyboard.press(arg);
     else if (verb === "pause") await page.waitForTimeout(arg); // for drawings on a canvas, nothing else tells when they are done

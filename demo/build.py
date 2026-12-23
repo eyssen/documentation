@@ -284,6 +284,33 @@ class Story:
         self.env.cr._now = None
         return moment
 
+    def keep_accounts(self, company):
+        """What the chart of accounts of a company brings along."""
+        env = self.env
+        category = env['product.category'].search([], limit=1).with_company(company)
+        for key, record in {
+                'company': company, 'sale_tax': company.account_sale_tax_id, 'purchase_tax': company.account_purchase_tax_id,
+                'income': category.property_account_income_categ_id, 'expense': category.property_account_expense_categ_id,
+                **{kind: env['account.journal'].search([('type', '=', kind), ('company_id', '=', company.id)], limit=1)
+                   for kind in ('bank', 'cash', 'sale', 'purchase', 'general')}}.items():
+            self.keep(key, record)
+
+    def step_land(self, s):
+        """A company in another country; the pictures after it are taken there."""
+        country = self.env.ref('base.' + s['country'])
+        country.currency_id.active = True
+        company = self.env['res.company'].create({
+            'name': s['name'], 'country_id': country.id, 'currency_id': country.currency_id.id,
+            'email': self.world['company_email'], 'logo': self.env.ref('base.main_company').logo,
+            'iap_enrich_auto_done': True, **{k: self.value(v) for k, v in s.get('values', {}).items()}})
+        # Only this company, so that the web client cannot stay in the one before it.
+        self.user.write({'company_ids': [Command.set(company.ids)], 'company_id': company.id})
+        self.env = self.env(context=dict(self.env.context, allowed_company_ids=company.ids))
+        self.env['account.chart.template'].try_loading(s.get('chart', s['country']), company, install_demo=False)
+        company = company.with_env(self.env)
+        self.keep_accounts(company)
+        self.keep(s['key'], company)
+
     # -- the world -----------------------------------------------------------------------------------
     def build_world(self):
         env, conf, lang, place, world = self.env, self.conf, self.lang, self.place, self.world
@@ -310,13 +337,7 @@ class Story:
         user = env.ref('base.user_admin')
         user.write({'name': world['user'][place], 'lang': conf['code'], 'tz': conf['tz'], 'password': PASSWORD,
                     'email': 'sales@eyssen.example', 'signature': False, 'eyssen_color_scheme': 'light'})
-        category = env['product.category'].search([], limit=1).with_company(company)
-        for key, record in {  # what the chart of accounts brings along
-                'company': company, 'sale_tax': company.account_sale_tax_id, 'purchase_tax': company.account_purchase_tax_id,
-                'income': category.property_account_income_categ_id, 'expense': category.property_account_expense_categ_id,
-                **{kind: env['account.journal'].search([('type', '=', kind), ('company_id', '=', company.id)], limit=1)
-                   for kind in ('bank', 'cash', 'sale', 'purchase', 'general')}}.items():
-            self.keep(key, record)
+        self.keep_accounts(company)
         if 'stock.warehouse' in env:
             env['stock.warehouse'].search([]).write({'name': vals['name']})
         if 'hr.employee' in env:
@@ -1125,8 +1146,12 @@ class Story:
         self.env['ir.config_parameter'].set_param('report.url', f'http://127.0.0.1:{self.port}')
         self.start_browser()  # the layout of the report is read from the server
         self.env.cr.commit()
-        content, _type = self.env['ir.actions.report'].with_user(self.user)._render_qweb_pdf(
-            s['report'], [self.ids[s['record']]])
+        report, data = s.get('report'), None
+        records = [i for key in s.get('records', [s['record']] if 'record' in s else [])
+                   for i in (self.ids[key] if isinstance(self.ids[key], list) else [self.ids[key]])]
+        if s.get('wizard'):  # a sheet of product labels, as the wizard of the labels prints it
+            report, data = self.env[self.models[s['wizard']]].browse(self.ids[s['wizard']])._prepare_report_data()
+        content, _type = self.env['ir.actions.report'].with_user(self.user)._render_qweb_pdf(report, records, data=data)
         source = Path(self.tmp) / f'{sid}.pdf'
         source.write_bytes(content)
         dpi, gap = 120, 24

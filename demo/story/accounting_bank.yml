@@ -1,0 +1,232 @@
+# Accounting > Bank, Payments and Reporting: reconciliation, reminders, online payment, analytics, budgets, reports.
+base: accounting
+app: account.menu_finance
+modules: [contacts, sale_management, purchase, eyssen_accountant, account_dynamic_reports, account_partner_balance,
+          account_payment_followup, account_payment_warning, account_comment_template,
+          account_tax_unece, account_xlsx_reports, currency_rate_live, base_vat, l10n_eu_oss, payment_custom, payment_demo]
+
+steps:
+  - settings: {group_multi_currency: true, use_invoice_terms: false, group_analytic_accounting: true}
+  - write: {key: "@xml:base.EUR", values: {active: true}}
+  - write: {key: "@xml:base.USD", values: {active: true}}
+  - record: {key: rate, model: res.currency.rate, values: {name: {day: -40}, currency_id: &foreign {en: "@xml:base.EUR", hu: "@xml:base.EUR", es: "@xml:base.USD", ro: "@xml:base.EUR"}, inverse_company_rate: {en: 1.1, hu: 395.6, es: 0.91, ro: 5.04}}}
+
+  # --- Business of the last months -----------------------------------------------------------------
+  - move: {key: old1, partner: office_customer, at: -95, lines: [[desk, 12], [chair, 20]], post: true, pay: -60}
+  - move: {key: old2, partner: school, at: -88, lines: [[chair, 40]], post: true, pay: -52}
+  - move: {key: old3, partner: library, at: -64, lines: [[shelf, 14]], post: true, pay: -35}
+  - move: {key: bill1, type: in_invoice, partner: timber, at: -80, lines: [[desk, 12, 252], [shelf, 14, 144]], values: {ref: PT-2025-977}, post: true, pay: -50}
+  - move: {key: bill2, type: in_invoice, partner: metal, at: -58, lines: [[drawer, 12, 120]], values: {ref: "2026/0044"}, post: true, pay: -30}
+  - move: {key: bill3, type: in_invoice, partner: timber, at: -20, lines: [[desk, 10, 252]], values: {ref: PT-2026-118, invoice_date_due: {day: 10}}, post: true}
+  - move: {key: bill4, type: in_invoice, partner: metal, at: -14, lines: [[drawer, 6, 120]], values: {ref: "2026/0341", invoice_date_due: {day: 16}}, post: true}
+  - move: {key: bill5, type: in_invoice, partner: installer, at: -6, lines: [[{en: Assembly work, hu: Összeszerelés, es: Montaje, ro: Montaj}, 1, 480]], values: {ref: "00087", invoice_date_due: {day: 24}}, post: true}
+  - move: {key: bill6, type: in_invoice, partner: timber, at: -3, lines: [[shelf, 10, 144]], values: {ref: PT-2026-131, invoice_date_due: {day: 38}}, post: true}
+
+  # --- Bank ----------------------------------------------------------------------------------------
+  - move: {key: in1, partner: restaurant, at: -9, lines: [[lamp, 12, 100]], post: true}
+  - move: {key: in2, partner: library, at: -8, lines: [[shelf, 3]], post: true}
+  - record: &line
+      key: l1
+      model: account.bank.statement.line
+      values: {journal_id: "@bank", date: {day: -5}, partner_id: "@restaurant", payment_ref: {field: [in1, name]}, amount: {field: [in1, amount_total]}}
+  - record: {<<: *line, key: l2, values: {journal_id: "@bank", date: {day: -4}, partner_id: "@library", payment_ref: {field: [in2, name]}, amount: {field: [in2, amount_total]}}}
+  - record: {<<: *line, key: l3, values: {journal_id: "@bank", date: {day: -4}, payment_ref: &fee {en: BANK FEE MARCH, hu: SZÁMLAVEZETÉSI DÍJ, es: COMISIÓN BANCARIA, ro: COMISION ADMINISTRARE}, amount: {round: -15}}}
+  - record: {<<: *line, key: l4, values: {journal_id: "@bank", date: {day: -3}, partner_id: "@timber", payment_ref: PT-2026-118, amount: {round: -2520}}}
+  - record: {<<: *line, key: l5, values: {journal_id: "@bank", date: {day: -2}, partner_id: "@school", payment_ref: {en: Advance for chairs, hu: Előleg székekre, es: Anticipo para sillas, ro: Avans pentru scaune}, amount: {round: 800}}}
+  - record: {<<: *line, key: l6, values: {journal_id: "@bank", date: {day: -1}, partner_id: "@private", payment_ref: {en: Lamps, hu: Lámpák, es: Lámparas, ro: Lămpi}, amount: {round: 196}}}
+  - record:
+      key: stmt
+      model: account.bank.statement
+      values: {name: {en: Bank statement 03/09/2026, hu: Bankszámlakivonat 2026.03.09., es: Extracto bancario 09/03/2026, ro: Extras de cont 09.03.2026}, date: {day: -1}, balance_start: {round: 12400}, line_ids: ["@l1", "@l2", "@l3", "@l4", "@l5", "@l6"]}
+  - write: {key: stmt, values: {balance_start: {round: 12400}}}
+  - write: {key: stmt, values: {balance_end_real: {field: [stmt, balance_end]}}}
+  - shot: {id: accounting-bank-dashboard-card, open: &dashboard account.open_account_journal_dashboard_kanban, mark: &card "first: .o_kanban_record:has(#dashboard_bank_cash_left)"}
+  - shot: {id: accounting-reconciliation-entry-points, open: *dashboard, mark: "first: #dashboard_bank_cash_left button[name='@xml:account_reconcile_oca.action_bank_statement_line_reconcile']"}
+  - shot:
+      id: accounting-reconciliation-view
+      open: *dashboard
+      do: [{click: "first: #dashboard_bank_cash_left button[name='@xml:account_reconcile_oca.action_bank_statement_line_reconcile']"}, {wait: ".o_reconcile_create_statement, .o_account_reconcile_oca_statusbar"}, {pause: 3000}, {click: "last: .o_reconcile_record, .o_kanban_record:not(.o_kanban_ghost)"}]
+      mark: ["button[name=reconcile_bank_line]", "%reconcile_data_info"]
+      crop: .o_action_manager
+      pad: 0
+  - shot: {id: accounting-bank-statement-form, record: stmt, path: "/odoo/m-account.bank.statement/@stmt", mark: "%balance_start, %balance_end_real"}
+  - record: {key: bank_foreign, model: account.journal, values: {name: {en: Bank EUR, hu: Bank EUR, es: Banco USD, ro: Bancă EUR}, type: bank, code: BNK2, currency_id: *foreign}}
+  - shot: {id: accounting-foreign-currency-journal, record: bank_foreign, mark: "%currency_id"}
+  - move: {key: fxb, type: in_invoice, partner: metal, raw: true, lines: [[drawer, 10, 120]], values: {currency_id: *foreign, ref: "2026/0402"}}
+  - shot: {id: accounting-foreign-currency-bill, record: fxb, open: &bills account.action_move_in_invoice_type, mark: "%currency_id", crop: form}
+
+  # Reconciliation models
+  - record: {key: acc_fee, model: account.account, values: {code: {en: "620900", hu: "532950", es: "626950", ro: "627950"}, name: {en: Bank charges, hu: Bankköltségek, es: Servicios bancarios, ro: Cheltuieli cu serviciile bancare}, account_type: expense}}
+  - record:
+      key: rm_fee
+      model: account.reconcile.model
+      values: {name: {en: Bank fees, hu: Bankköltség, es: Comisiones bancarias, ro: Comisioane bancare}, rule_type: writeoff_suggestion, sequence: 20, match_label: contains, match_label_param: *fee, line_ids: [{account_id: "@acc_fee", amount_type: percentage, amount_string: "100", label: {en: Bank fee, hu: Bankköltség, es: Comisión bancaria, ro: Comision bancar}}]}
+  - shot: {id: accounting-reconciliation-models-sequence, open: &models account.action_account_reconcile_model, mark: "td.o_handle_cell", crop: list}
+  - find: {key: perfect, model: account.reconcile.model, domain: [[rule_type, "=", invoice_matching], [auto_reconcile, "=", true]]}
+  - find: {key: partial, model: account.reconcile.model, domain: [[rule_type, "=", invoice_matching], [id, "!=", "@perfect"]]}
+  - shot: {id: accounting-reconciliation-models-perfect-match, record: perfect, open: *models, mark: ["%auto_reconcile", "%match_text_location_label, %match_text_location_note, %match_text_location_reference"], crop: form}
+  - shot: {id: accounting-reconciliation-models-partial-match, record: partial, open: *models, mark: "%allow_payment_tolerance, %payment_tolerance_param, %payment_tolerance_type", crop: form}
+  - shot: {id: accounting-reconciliation-models-bank-fees, record: rm_fee, open: *models, mark: ["%match_label, %match_label_param", "%line_ids tr.o_data_row"], crop: form}
+  - record:
+      key: rm_regex
+      model: account.reconcile.model
+      values: {name: {en: Our invoice numbers, hu: Saját számlaszámok, es: Nuestros números de factura, ro: Numerele facturilor noastre}, rule_type: writeoff_suggestion, sequence: 30, match_label: match_regex, match_label_param: "INV/[0-9]{4}/[0-9]+", line_ids: [{account_id: "@income", amount_type: percentage, amount_string: "100"}]}
+  - shot: {id: accounting-reconciliation-models-regex, record: rm_regex, open: *models, mark: "%match_label, %match_label_param", crop: tab}
+  - write: {key: perfect, values: {partner_mapping_line_ids: [{payment_ref_regex: {en: "COPPER KETTLE", hu: "RÉZÜST", es: "PEROL DE COBRE", ro: "CEAUNUL DE ARAMĂ"}, partner_id: "@restaurant"}, {payment_ref_regex: {en: "MILLBROOK", hu: "MALOMPATAKI", es: "ARROYO DEL MOLINO", ro: "PÂRÂUL MORII"}, partner_id: "@library"}]}}
+  - shot: {id: accounting-reconciliation-models-partner-mapping, record: perfect, open: *models, tab: page_partner_mapping, mark: "%partner_mapping_line_ids", crop: form}
+
+  # --- Payments ------------------------------------------------------------------------------------
+  - record: {key: acc_out, model: account.account, values: {code: {en: "101490", hu: "389100", es: "572990", ro: "512590"}, name: {en: Outstanding receipts, hu: Úton lévő bevételek, es: Cobros pendientes, ro: Încasări în curs}, account_type: asset_current, reconcile: true}}
+  - find: {key: inmethod, model: account.payment.method.line, domain: [[journal_id, "=", "@bank"], [payment_type, "=", inbound]]}
+  - write: {key: inmethod, values: {payment_account_id: "@acc_out"}}
+  - move: {key: p1, partner: library, at: -12, lines: [[shelf, 2]], post: true, pay: -7}
+  - shot:
+      id: accounting-payments-information-icon
+      record: p1
+      do: [{click: "%invoice_payments_widget .js_payment_info, %invoice_payments_widget a.fa-info-circle, %invoice_payments_widget .fa-info-circle"}]
+      mark: ["%invoice_payments_widget .fa-info-circle", .o_popover]
+  - move: {key: p2, partner: school, at: -10, lines: [[chair, 8]], post: true}
+  - record:
+      key: pay2
+      model: account.payment
+      at: -5
+      values: {payment_type: inbound, partner_type: customer, partner_id: "@school", amount: {round: 500}, journal_id: "@bank", memo: {en: Bank transfer, hu: Banki átutalás, es: Transferencia bancaria, ro: Transfer bancar}}
+      then: [action_post]
+  - shot: {id: accounting-payments-outstanding-add, record: p2, mark: "first: %invoice_outstanding_credits_debits_widget a.js_payment_credit, %invoice_outstanding_credits_debits_widget .outstanding_credit_assign", crop: form}
+  - move: {key: p3, partner: school, at: -9, lines: [[lamp, 6]], post: true}
+  - shot:
+      id: accounting-payments-reconcile-tool
+      open: account_reconcile_oca.account_account_reconcile_act_window
+      do: [{click: ".o_kanban_record:not(.o_kanban_ghost)"}]
+      crop: .o_action_manager
+      pad: 0
+  - move: {key: p4, partner: restaurant, at: -4, lines: [[lamp, 1, 1000]]}
+  - find: {key: p4l, model: account.move.line, domain: [[move_id, "=", "@p4"], [display_type, "=", product]]}
+  - write: {key: p4l, values: {tax_ids: []}}
+  - write: {key: p4, values: {}, then: [action_post]}
+  - shot:
+      id: accounting-payments-partial-payment
+      record: p4
+      do: [{click: "button[name=action_register_payment]"}, {fill: [".modal %amount input", {en: "990", hu: "396000", es: "990", ro: "4950"}]}, {key: Tab}, {click: ".modal %payment_difference_handling input[data-value=reconcile]"}]
+      mark: ".modal %payment_difference, .modal %payment_difference_handling, .modal %writeoff_account_id, .modal %writeoff_label"
+      crop: modal
+  - record: {key: landlord, model: res.partner, values: {name: {en: Granite Row Properties LLC, hu: Gránitsor Ingatlan Kft., es: "Inmuebles Calle Granito, S.L.", ro: Imobiliare Aleea Granitului S.R.L.}, is_company: true, is_supplier: true, country_id: {field: [office_customer, country_id]}, email: rent@landlord.example}}
+  - record: {key: rtpl, model: account.recurring.template, values: {name: {en: Monthly rent, hu: Havi bérleti díj, es: Alquiler mensual, ro: Chirie lunară}, journal_id: "@bank", recurring_period: months, recurring_interval: 1, journal_state: draft, state: done}}
+  - record:
+      key: rent
+      model: recurring.payment
+      values: {template_id: "@rtpl", partner_id: "@landlord", payment_type: outbound, amount: {round: 900}, date_begin: {day: -68}, date_end: {day: 295}, description: {en: Office rent, hu: Irodabérlet, es: Alquiler de la oficina, ro: Chirie birou}}
+      then: [action_done]
+  - shot: {id: accounting-payments-recurring-payment, record: rent, open: om_recurring_payments.action_account_recurring_payment, mark: "%line_ids", crop: form}
+  - shot: {id: accounting-payments-forecast-bills-to-pay, open: *bills, context: {default_move_type: in_invoice, search_default_to_check: 0, search_default_in_invoice: 1, search_default_open: 1, group_by: "invoice_date_due:month"}, do: [], mark: ".o_searchview"}
+  - record: {key: iban, model: res.partner.bank, values: {partner_id: "@timber", acc_number: {en: "000123456789", hu: "11773016-11111018-00000000", es: "ES91 2100 0418 4502 0005 1332", ro: "RO49 AAAA 1B31 0075 9384 0000"}, allow_out_payment: true}}
+  - shot: {id: accounting-trusted-accounts-send-money, record: timber, open: account.res_partner_action_supplier, tab: accounting, mark: "th[data-name=allow_out_payment], td[name=allow_out_payment]"}
+
+  # Paying online
+  - find: {key: demo_provider, model: payment.provider, domain: [[code, "=", demo]]}
+  - write: {key: demo_provider, values: {state: test, is_published: true}}
+  - find: {key: wire, model: payment.provider, domain: [[code, "=", custom]]}
+  - write: {key: wire, values: {state: enabled, is_published: true}}
+  - settings: {module_account_payment: true}
+  - shot: {id: accounting-online-payments-pay-now, record: p4, portal: true, mark: "first: a[data-bs-target='#pay_with']", crop: "#wrapwrap"}
+  - shot:
+      id: accounting-online-payments-providers
+      record: p4
+      portal: true
+      do: [{click: "a[data-bs-target='#pay_with']"}, {wait: "#o_payment_methods"}]
+      mark: "#o_payment_methods"
+  - letter: {id: accounting-online-payments-email, template: account.email_template_edi_invoice, record: p4, layout: {en: View Invoice, hu: Számla megtekintése, es: Ver factura, ro: Vizualizați factura}, mark: "main td[style*=background] a, main a[style*=background]"}
+
+  # --- Reminders -----------------------------------------------------------------------------------
+  - move: {key: late1, partner: office_customer, at: -50, lines: [[drawer, 4]], values: {invoice_date_due: {day: -38}}, post: true}
+  - move: {key: late2, partner: office_customer, at: -36, lines: [[lamp, 10]], values: {invoice_date_due: {day: -17}}, post: true}
+  - move: {key: late3, partner: school, at: -30, lines: [[chair, 6]], values: {invoice_date_due: {day: -9}}, post: true}
+  - move: {key: late4, partner: library, at: -20, lines: [[shelf, 2]], values: {invoice_date_due: {day: -2}}, post: true}
+  - find: {key: lvl8, model: payment.followup.line, domain: [[delay, "=", 8]]}
+  - find: {key: lvl30, model: payment.followup.line, domain: [[delay, "=", 30]]}
+  - shot: {id: accounting-follow-up-levels-list, open: &levels account_payment_followup.payment_followup_line_action}
+  - shot: {id: accounting-follow-up-level-form, record: lvl8, open: *levels, crop: form}
+  - settings: {followup_interest_enabled: true, followup_interest_rate: 8, followup_collection_fee_enabled: true, followup_collection_fee: 40}
+  - shot: {id: accounting-follow-up-interest-settings, open: &config account.action_account_config, setting: followup_interest_settings}
+  - shot: {id: accounting-follow-up-settled-settings, open: *config, setting: followup_settled_policy_setting}
+  - write: {key: office_customer, values: {followup_responsible_id: "@xml:base.user_admin", followup_next_action_date: {day: 0}, followup_note: {en: They asked for a copy of the invoice last week., hu: Múlt héten kérték a számla másolatát., es: La semana pasada pidieron una copia de la factura., ro: Săptămâna trecută au cerut o copie a facturii.}}}
+  - shot: {id: accounting-follow-up-partner-tab, record: office_customer, open: account.res_partner_action_customer, tab: followup_tab, crop: tab}
+  - shot:
+      id: accounting-follow-up-invoice-bulk
+      open: account.action_move_out_invoice_type
+      context: {default_move_type: out_invoice, search_default_late: 1}
+      do: [{click: "thead .o_list_record_selector input"}, {click: ".o_cp_action_menus .dropdown-toggle"}, {wait: ".o-dropdown--menu"}]
+      mark: "last: .o-dropdown--menu .o_menu_item"
+      crop: list
+  - record: {key: log1, model: payment.followup.log, values: {partner_id: "@office_customer", date: {day: -30}, followup_line_id: "@lvl8", channel: email, move_ids: ["@late1"], note: {en: Reminder sent, hu: Emlékeztető elküldve, es: Recordatorio enviado, ro: Memento trimis}}}
+  - record: {key: log2, model: payment.followup.log, values: {partner_id: "@office_customer", date: {day: -8}, followup_line_id: "@lvl30", channel: email, move_ids: ["@late1", "@late2"], note: {en: Reminder sent, hu: Emlékeztető elküldve, es: Recordatorio enviado, ro: Memento trimis}}}
+  - record: {key: log3, model: payment.followup.log, values: {partner_id: "@school", date: {day: -1}, followup_line_id: "@lvl8", channel: email, move_ids: ["@late3"], note: {en: Reminder sent, hu: Emlékeztető elküldve, es: Recordatorio enviado, ro: Memento trimis}}}
+  - shot: {id: accounting-follow-up-log, open: account_payment_followup.payment_followup_log_action, crop: list}
+  - paper: {id: accounting-follow-up-report, report: account_payment_followup.action_report_payment_followup, record: office_customer, pages: [1]}
+  - move: {key: warn, partner: office_customer, lines: [[desk, 2]]}
+  - shot: {id: accounting-follow-up-payment-warning, record: warn, mark: "%partner_overdue_warning", crop: form}
+
+  # --- Reporting -----------------------------------------------------------------------------------
+  - record: {key: plan1, model: account.analytic.plan, values: {name: {en: Departments, hu: Részlegek, es: Departamentos, ro: Departamente}}}
+  - record: {key: plan2, model: account.analytic.plan, values: {name: {en: Projects, hu: Projektek, es: Proyectos, ro: Proiecte}}}
+  - record: {key: an1, model: account.analytic.account, values: {name: {en: Showroom, hu: Bemutatóterem, es: Sala de exposición, ro: Showroom}, plan_id: "@plan1"}}
+  - record: {key: an2, model: account.analytic.account, values: {name: {en: Online shop, hu: Webáruház, es: Tienda en línea, ro: Magazin online}, plan_id: "@plan1"}}
+  - record: {key: an3, model: account.analytic.account, values: {name: {en: Library refit, hu: Könyvtárfelújítás, es: Reforma de la biblioteca, ro: Reamenajarea bibliotecii}, plan_id: "@plan2"}}
+  - move: {key: ana, partner: library, lines: [[shelf, 6]]}
+  - find: {key: anal, model: account.move.line, domain: [[move_id, "=", "@ana"], [display_type, "=", product]]}
+  - write: {key: anal, values: {analytic_distribution: {split: [[an1, 60], [an2, 40]]}}}
+  - shot:
+      id: accounting-analytic-distribution
+      record: ana
+      do: [{click: "%invoice_line_ids td[name=analytic_distribution]"}, {click: "%invoice_line_ids td[name=analytic_distribution] .o_input_dropdown, %invoice_line_ids td[name=analytic_distribution] .o_field_tags"}, {wait: .analytic_distribution_popup}]
+      mark: ".analytic_distribution_popup"
+  - record: {key: acc_fuel, model: account.account, values: {code: {en: "612100", hu: "511950", es: "628950", ro: "602250"}, name: {en: Fuel, hu: Üzemanyag, es: Combustible, ro: Combustibil}, account_type: expense}}
+  - record: {key: acc_car, model: account.account, values: {code: {en: "612200", hu: "522950", es: "622950", ro: "611950"}, name: {en: Vehicle maintenance, hu: Járműkarbantartás, es: Mantenimiento de vehículos, ro: Întreținerea vehiculelor}, account_type: expense}}
+  - record: {key: acc_carins, model: account.account, values: {code: {en: "612300", hu: "532960", es: "625960", ro: "613960"}, name: {en: Vehicle insurance, hu: Járműbiztosítás, es: Seguro de vehículos, ro: Asigurarea vehiculelor}, account_type: expense}}
+  - record: {key: pos1, model: account.budget.post, values: {name: {en: Vehicle costs, hu: Járműköltségek, es: Gastos de vehículos, ro: Costuri cu vehiculele}, account_ids: ["@acc_fuel", "@acc_car", "@acc_carins"]}}
+  - record: {key: pos2, model: account.budget.post, values: {name: {en: Goods purchased, hu: Árubeszerzés, es: Compra de mercancías, ro: Achiziții de mărfuri}, account_ids: ["@expense"]}}
+  - record: {key: pos3, model: account.budget.post, values: {name: {en: Bank charges, hu: Bankköltségek, es: Gastos bancarios, ro: Cheltuieli bancare}, account_ids: ["@acc_fee"]}}
+  - shot: {id: accounting-budget-position, record: pos1, open: om_account_budget.open_budget_post_form, mark: "%account_ids", crop: form}
+  - record:
+      key: vehicle
+      model: account.move
+      values: {move_type: entry, journal_id: "@general", date: {day: -20}, ref: {en: Vehicle costs, hu: Járműköltségek, es: Gastos de vehículos, ro: Costuri cu vehiculele}, line_ids: [{account_id: "@acc_fuel", debit: {round: 1450}, credit: 0, analytic_distribution: {split: [[an1, 100]]}}, {account_id: "@acc_carins", debit: {round: 1100}, credit: 0, analytic_distribution: {split: [[an1, 100]]}}, {account_id: "@acc_fee", debit: {round: 60}, credit: 0, analytic_distribution: {split: [[an2, 100]]}}, {account_id: {field: [bank, default_account_id]}, debit: 0, credit: {round: 2610}}]}
+      then: [action_post]
+  - record:
+      key: budget
+      model: crossovered.budget
+      values:
+        name: {en: 2026 operating budget, hu: 2026. évi működési költségvetés, es: Presupuesto operativo 2026, ro: Buget operațional 2026}
+        date_from: "2026-01-01"
+        date_to: "2026-12-31"
+        crossovered_budget_line:
+          - {general_budget_id: "@pos1", analytic_account_id: "@an1", date_from: "2026-01-01", date_to: "2026-12-31", planned_amount: {round: -2400}}
+          - {general_budget_id: "@pos1", analytic_account_id: "@an2", date_from: "2026-01-01", date_to: "2026-12-31", planned_amount: {round: -4800}}
+          - {general_budget_id: "@pos2", date_from: "2026-01-01", date_to: "2026-12-31", planned_amount: {round: -36000}}
+          - {general_budget_id: "@pos3", analytic_account_id: "@an2", date_from: "2026-01-01", date_to: "2026-12-31", planned_amount: {round: -600}}
+      then: [action_budget_confirm]
+  - shot: {id: accounting-budget-lines, record: budget, open: om_account_budget.act_crossovered_budget_view, mark: "th[data-name=practical_amount], th[data-name=theoritical_amount], th[data-name=percentage], td[name=practical_amount], td[name=theoritical_amount], td[name=percentage]", crop: form}
+  - shot: {id: accounting-dynamic-reports-filters, path: /odoo/action-account_dynamic_reports.action_balance_sheet, ready: .o_dynamic_report_table, mark: .o_dynamic_report_filter_bar}
+  - shot:
+      id: accounting-partner-balance-dynamic
+      path: /odoo/action-account_partner_balance.action_partner_balance_dynamic
+      ready: .o_dynamic_report_table
+      do: [{click: ".o_dynamic_report_table tbody tr .o_dynamic_report_caret"}]
+  - shot:
+      id: accounting-partner-balance-letter
+      path: /odoo/action-account_partner_balance.action_account_partner_balance_filter
+      ready: ".modal %as_of_date"
+      do: [{click: ".modal footer button.btn-primary"}, {click: "thead .o_list_record_selector input"}, {click: ".o_control_panel button[name*=letter], .o_control_panel_actions button.btn-primary"}, {wait: ".modal %include_attachment"}]
+      mark: ".modal %as_of_date, .modal %include_attachment"
+      crop: modal
+  - shot: {id: accounting-pdf-reports-wizard, path: /odoo/action-accounting_pdf_reports.action_account_general_ledger_menu, ready: ".modal %sortby", mark: ".modal footer button.btn-primary, .modal footer button[name=print_xlsx]"}
+  - shot:
+      id: accounting-tax-returns-grids
+      record: in2
+      tab: aml_tab
+      mark: "%line_ids th[data-name=tax_tag_ids], %line_ids td[name=tax_tag_ids]"
+  - write: {key: company, values: {fiscalyear_lock_date: "2025-12-31"}}
+  - shot: {id: accounting-year-end-lock-dates, path: /odoo/action-om_fiscal_year.action_view_change_lock_date, ready: .modal .o_form_view, mark: "last: .modal .o_inner_group"}
+  - write: {key: sale, values: {restrict_mode_hash_table: true}}
+  - move: {key: h1, partner: library, at: -1, lines: [[lamp, 3]], post: true}
+  - paper: {id: accounting-data-inalterability-overview, report: account.action_report_account_hash_integrity, record: company, pages: [1]}

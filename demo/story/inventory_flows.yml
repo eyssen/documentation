@@ -1,0 +1,313 @@
+# Inventory: routes and rules, receipts and deliveries in several steps, cross-dock, putaway, dropshipping,
+# several warehouses, replenishment and lead times.
+base: inventory_flows
+app: stock.menu_stock_root
+modules: [contacts, sale_management, sale_stock, purchase_stock, mrp, stock_dropshipping, delivery]
+
+steps:
+  - settings: {group_stock_multi_locations: true, group_stock_adv_location: true, group_stock_tracking_lot: true, group_stock_tracking_owner: true}
+  - write: {key: desk_template, values: {is_storable: true}}
+  - write: {key: chair_template, values: {is_storable: true}}
+  - write: {key: shelf_template, values: {is_storable: true}}
+  - write: {key: drawer_template, values: {is_storable: true}}
+  - write: {key: lamp_template, values: {is_storable: true}}
+  - write: {key: cablebox_template, values: {is_storable: true}}
+  - find: {key: wh, model: stock.warehouse, domain: []}
+  - write: {key: wh, values: {name: {en: Main Warehouse, hu: Központi raktár, es: Almacén central, ro: Depozit central}}}
+
+  - stock: {at: -60, name: {en: Opening stock, hu: Nyitókészlet, es: Existencias iniciales, ro: Stoc inițial}, lines: [[desk, 14], [chair, 60], [drawer, 30], [lamp, 12]]}
+  - record: {key: si1, model: product.supplierinfo, values: {partner_id: "@timber", product_tmpl_id: "@shelf_template", min_qty: 1, price: {round: 144}, delay: 10}}
+  - record: {key: si2, model: product.supplierinfo, values: {partner_id: "@timber", product_tmpl_id: "@desk_template", min_qty: 1, price: {round: 252}, delay: 7}}
+  - record: {key: si3, model: product.supplierinfo, values: {partner_id: "@metal", product_tmpl_id: "@lamp_template", min_qty: 1, price: {round: 24}, delay: 4}}
+
+  # --- Settings --------------------------------------------------------------------------------------
+  - shot: &multi {id: daily-operations-use-routes-multi-steps-feature, open: &conf stock.action_stock_config_settings, mark: "#use_own_routes > .o_setting_left_pane, #use_own_routes > .o_setting_right_pane"}
+  - shot: {<<: *multi, id: daily-operations-cross-dock-cross2}
+  - shot: &both {<<: *multi, id: daily-operations-delivery-three-steps-multi-step-routes, mark: "#track_product_location > .o_setting_left_pane, #track_product_location > .o_setting_right_pane, #use_own_routes > .o_setting_left_pane, #use_own_routes > .o_setting_right_pane"}
+  - shot: {<<: *both, id: daily-operations-receipts-three-steps-multi-step-routes}
+  - shot: {<<: *both, id: daily-operations-putaway-activate-multi-step-routes}
+  - shot: {<<: *multi, id: inventory-resupply-enable-storage-locations, mark: "#track_product_location > .o_setting_left_pane, #track_product_location > .o_setting_right_pane"}
+  - shot: {<<: *multi, id: daily-operations-storage-category-enable-categories, mark: "#track_product_location > .o_setting_left_pane, #track_product_location > .o_setting_right_pane"}
+  - shot: {<<: *multi, id: daily-operations-owned-stock-enable-consignment, mark: "#owner_stored_products > .o_setting_left_pane, #owner_stored_products > .o_setting_right_pane"}
+  - shot: {<<: *multi, id: inventory-lead-times-sales-security, mark: ".o_setting_box:has(%use_security_lead)"}
+  - shot: {<<: *multi, id: inventory-lead-times-manuf-security, open: mrp.action_mrp_configuration, app: mrp.menu_mrp_root, mark: "#security_lead_time > .o_setting_left_pane, #security_lead_time > .o_setting_right_pane"}
+
+  # --- Routes ----------------------------------------------------------------------------------------
+  - shot: {id: daily-operations-use-routes-example-preconfigured-warehouse, record: wh, open: &whs stock.action_warehouse_form, mark: "%reception_steps, %delivery_steps"}
+  - shot: {id: daily-operations-use-routes-preconfigured, open: &routes stock.action_routes_form}
+  - find: {key: in_route, field: [wh, reception_route_id]}
+  - write: {key: wh, values: {delivery_steps: pick_ship, reception_steps: two_steps}}
+  - find: {key: out_route, field: [wh, delivery_route_id]}
+  - find: {key: push, model: stock.rule, domain: [[action, "=", push], [route_id, "=", "@in_route"]]}
+  - find: {key: pull, model: stock.rule, domain: [[action, "=", pull], [route_id, "=", "@out_route"]]}
+  - shot: {id: daily-operations-use-routes-push-rule, record: push, open: &rules stock.action_rules_form, mark: "%action"}
+  - shot: {id: daily-operations-use-routes-pull-rule, record: pull, open: *rules, mark: "%action", crop: form}
+  - shot: {id: daily-operations-use-routes-rules-example, record: in_route, open: *routes, crop: form}
+  - shot: {id: daily-operations-cross-dock-cross3, record: wh, open: *whs, mark: ["%reception_steps", "%delivery_steps"], crop: form}
+  - find: {key: cross, field: [wh, crossdock_route_id]}
+  - shot: {id: daily-operations-cross-dock-cross4, open: *routes, mark: "tr.o_data_row:has-text('@cross.name')", crop: list}
+
+  # --- Cross-dock ------------------------------------------------------------------------------------
+  - find: {key: buy, model: stock.route, domain: [[id, "=", "@xml:purchase_stock.route_warehouse0_buy"]]}
+  - write: {key: shelf_template, values: {route_ids: ["@buy", "@cross"]}}
+  - write: {key: cross, values: {product_selectable: true}}
+  - shot: {id: daily-operations-cross-dock-cross5, record: shelf_template, open: &products stock.product_template_action_product, tab: purchase, crop: form}
+  - shot: {id: daily-operations-cross-dock-cross6, record: shelf_template, open: *products, tab: inventory, mark: ["#route_ids_0, %route_ids"], crop: form}
+  - order: {key: so1, partner: library, at: -2, lines: [[shelf, 4]], then: action_confirm}
+  - find: {key: po1, model: purchase.order, domain: [[partner_id, "=", "@timber"]]}
+  - shot: {id: daily-operations-cross-dock-cross9, record: po1, app: purchase.menu_purchase_root, crop: form}
+  - write: {key: po1, values: {}, then: [button_confirm]}
+  - find: {key: in1, field: [po1, picking_ids]}
+  - shot: {id: daily-operations-cross-dock-cross10, record: in1, open: &receipts stock.action_picking_tree_incoming, mark: "%location_dest_id", crop: form}
+  - deliver: {record: in1, at: -1}
+  - find: {key: x1, model: stock.picking, domain: [[picking_type_id.sequence_code, "=", XD]]}
+  - shot: {id: daily-operations-cross-dock-cross11, record: x1, open: &moves stock.stock_picking_action_picking_type, mark: &now ".o_statusbar_status .o_arrow_button_current", crop: form}
+  - deliver: {record: x1, at: -1}
+  - shot: {id: daily-operations-cross-dock-cross12, record: x1, open: *moves, crop: form}
+  - find: {key: out1, model: stock.picking, domain: [[sale_id, "=", "@so1"], [picking_type_id.code, "=", outgoing]]}
+  # In this version the two transfers appear once the goods have arrived, not with the order.
+  - shot: {id: daily-operations-cross-dock-cross7, record: so1, app: sale.sale_menu_root, mark: "button[name=action_view_delivery]", crop: form}
+  - shot: {id: daily-operations-cross-dock-cross8, open: *moves, view: list, domain: [[sale_id, "=", "@so1"]], mark: &state "th[data-name=state], td[name=state]", crop: list}
+  - shot: {id: daily-operations-cross-dock-cross13, record: out1, open: &deliveries stock.action_picking_tree_outgoing, crop: form}
+  - deliver: {record: out1, at: 0}
+  - shot: {id: daily-operations-cross-dock-cross14, record: out1, open: *deliveries, crop: form}
+  - write: {key: shelf_template, values: {route_ids: ["@buy"]}}
+
+  # --- Three steps -----------------------------------------------------------------------------------
+  - write: {key: wh, values: {delivery_steps: pick_pack_ship, reception_steps: three_steps}}
+  - shot: {id: daily-operations-delivery-three-steps-outgoing-shipments, record: wh, open: *whs, mark: "%delivery_steps", crop: form}
+  - shot: {id: daily-operations-receipts-three-steps-incoming-shipments, record: wh, open: *whs, mark: "%reception_steps", crop: form}
+  - find: {key: out3, field: [wh, delivery_route_id]}
+  - shot: {id: daily-operations-use-routes-advanced-custom-route, record: out3, open: *routes, crop: form}
+  - shot: {id: daily-operations-use-routes-add-new-rules, record: out3, open: *routes, mark: "%rule_ids .o_field_x2many_list_row_add", crop: form}
+  - find: {key: pick_rule, model: stock.rule, domain: [[route_id, "=", "@out3"]], order: id}
+  - shot: {id: daily-operations-use-routes-pull-from-rule-stock-to-packing, record: pick_rule, open: *rules, crop: form}
+  - order: {key: so2, partner: school, at: 0, lines: [[chair, 12]], then: action_confirm}
+  - find: {key: pick, model: stock.picking, domain: [[sale_id, "=", "@so2"], [picking_type_id.sequence_code, "=", PICK]]}
+  - shot: {id: daily-operations-use-routes-transfers-overview, open: *moves, view: list, domain: [[sale_id, "=", "@so2"]], crop: list}
+  - shot: {id: daily-operations-use-routes-waiting-status, open: *moves, view: list, domain: [[sale_id, "=", "@so2"]], mark: *state, crop: list}
+  - shot: {id: daily-operations-use-routes-on-transfers, record: pick, open: *moves, crop: form}
+  - shot: {id: daily-operations-use-routes-detailed-transfer, record: pick, open: *moves, do: &detail [{click: "first: button.fa-list[name='Open Move']"}, {wait: .modal-content}], crop: modal}
+  - shot: {id: daily-operations-delivery-three-steps-smart-button, record: so2, app: sale.sale_menu_root, mark: "button[name=action_view_delivery]", crop: form}
+  - shot: {id: daily-operations-delivery-three-steps-picking-order, record: pick, open: *moves, mark: &places "%location_id, %location_dest_id", crop: form}
+  - deliver: {record: pick, at: 0}
+  - find: {key: pack, model: stock.picking, domain: [[group_id.sale_id, "=", "@so2"], [picking_type_id.sequence_code, "=", PACK]]}
+  - shot: {id: daily-operations-delivery-three-steps-packing-order, record: pack, open: *moves, mark: *places, crop: form}
+  - shot: {id: daily-operations-use-routes-detailed-2, record: pack, open: *moves, do: *detail, crop: modal}
+  - deliver: {record: pack, at: 0}
+  - find: {key: ship, model: stock.picking, domain: [[group_id.sale_id, "=", "@so2"], [picking_type_id.code, "=", outgoing]]}
+  - shot: {id: daily-operations-delivery-three-steps-order, record: ship, open: *deliveries, mark: "first: button[name=button_validate]", crop: form}
+  - deliver: {record: ship, at: 0}
+  - shot: {id: daily-operations-use-routes-transfers-status, open: *moves, view: list, domain: [[group_id.sale_id, "=", "@so2"]], mark: *state, crop: list}
+  - purchase: {key: po2, partner: timber, at: -5, lines: [[desk, 5]], then: button_confirm}
+  - find: {key: in2, field: [po2, picking_ids]}
+  - shot: {id: daily-operations-receipts-three-steps-receipt-form, record: in2, open: *receipts, crop: form}
+  - deliver: {record: in2, at: -1}
+  - find: {key: qc, model: stock.picking, domain: [[group_id.name, "=", "@po2.name"], [picking_type_id.sequence_code, "=", QC]]}
+  - shot: {id: daily-operations-receipts-three-steps-internal-transfer, record: qc, open: *moves, mark: *places, crop: form}
+  - deliver: {record: qc, at: 0}
+  - find: {key: store, model: stock.picking, domain: [[group_id.name, "=", "@po2.name"], [picking_type_id.sequence_code, "=", STOR]]}
+  - shot: {id: daily-operations-receipts-three-steps-second-transfer, record: store, open: *moves, mark: *places, crop: form}
+  - deliver: {record: store, at: 0}
+  - shot: {id: daily-operations-receipts-three-steps-smart-button, record: po2, app: purchase.menu_purchase_root, mark: "button[name=action_view_picking]", crop: form}
+
+  # A route of our own
+  - record: {key: own, model: stock.route, values: {name: {en: Bulky goods, hu: Terjedelmes áru, es: Mercancía voluminosa, ro: Marfă voluminoasă}, product_categ_selectable: true, product_selectable: true, warehouse_selectable: true, warehouse_ids: ["@wh"], sale_selectable: true, rule_ids: [{name: {en: "Stock → Output", hu: "Készlet → Kimenő", es: "Existencias → Salida", ro: "Stoc → Ieșire"}, action: pull, location_src_id: "@wh.lot_stock_id", location_dest_id: "@wh.wh_output_stock_loc_id", picking_type_id: "@wh.int_type_id", procure_method: make_to_stock}]}}
+  - find: {key: all, model: product.category, domain: [], order: id}
+  - write: {key: all, values: {route_ids: ["@own"]}}
+  - shot: {id: daily-operations-use-routes-example, record: own, open: *routes, mark: "%product_categ_selectable, label[for^=product_categ_selectable], %product_selectable, label[for^=product_selectable], %warehouse_selectable, %warehouse_ids, label[for^=warehouse_selectable], %sale_selectable, label[for^=sale_selectable]", crop: form}
+  - shot: {id: daily-operations-use-routes-logistic-section, record: own, open: *routes, mark: "%product_categ_selectable, label[for^=product_categ_selectable]", crop: form}
+  - shot: {id: daily-operations-use-routes-applicable-on-warehouse, record: own, open: *routes, mark: "%warehouse_selectable, %warehouse_ids, label[for^=warehouse_selectable]", crop: form}
+  - shot: {id: daily-operations-use-routes-add-to-sales-lines, record: own, open: *routes, mark: "%sale_selectable, label[for^=sale_selectable]", crop: form}
+  - write: {key: desk_template, values: {route_ids: ["@own", "@buy"]}}
+  - shot: {id: daily-operations-use-routes-on-product-route, record: desk_template, open: *products, tab: inventory, mark: "%route_ids", crop: form}
+  - write: {key: desk_template, values: {route_ids: ["@buy"]}}
+  - write: {key: wh, values: {delivery_steps: ship_only, reception_steps: one_step}}
+
+  # --- Putaway and storage categories ----------------------------------------------------------------
+  - record: {key: rack1, model: stock.location, values: {name: {en: Shelf 1, hu: 1. polc, es: Estante 1, ro: Raft 1}, location_id: "@xml:stock.stock_location_stock", usage: internal}}
+  - record: {key: rack2, model: stock.location, values: {name: {en: Shelf 2, hu: 2. polc, es: Estante 2, ro: Raft 2}, location_id: "@xml:stock.stock_location_stock", usage: internal}}
+  - record: {key: rule1, model: stock.putaway.rule, values: {location_in_id: "@xml:stock.stock_location_stock", product_id: "@lamp", location_out_id: "@rack1"}}
+  - record: {key: rule2, model: stock.putaway.rule, values: {location_in_id: "@xml:stock.stock_location_stock", product_id: "@chair", location_out_id: "@rack2"}}
+  - shot: {id: daily-operations-putaway-create-rules, open: &putaway stock.action_putaway_tree, crop: list}
+  - record: {key: pallet, model: stock.package.type, values: {name: {en: Pallet, hu: Raklap, es: Palé, ro: Palet}}}
+  - record: {key: cat1, model: stock.storage.category, values: {name: {en: Pallet zone, hu: Raklapos zóna, es: Zona de palés, ro: Zona de paleți}, allow_new_product: same, max_weight: 1200, package_capacity_ids: [{package_type_id: "@pallet", quantity: 2}], product_capacity_ids: [{product_id: "@drawer", quantity: 10}]}}
+  - record: {key: cat2, model: stock.storage.category, values: {name: {en: Small parts, hu: Apró alkatrészek, es: Piezas pequeñas, ro: Piese mici}, allow_new_product: mixed, max_weight: 150}}
+  - shot: {id: daily-operations-storage-category-capacity-by-product, record: cat1, open: &cats stock.action_storage_category, tab: product_capacity, mark: "%product_capacity_ids", crop: form}
+  - shot: {id: daily-operations-storage-category, record: cat1, open: *cats, tab: package_capacity, mark: "%allow_new_product", crop: form}
+  - record: {key: pal1, model: stock.location, values: {name: {en: Pallet place 1, hu: 1. raklaphely, es: Hueco de palé 1, ro: Loc palet 1}, location_id: "@xml:stock.stock_location_stock", usage: internal, storage_category_id: "@cat1"}}
+  - record: {key: pal2, model: stock.location, values: {name: {en: Pallet place 2, hu: 2. raklaphely, es: Hueco de palé 2, ro: Loc palet 2}, location_id: "@xml:stock.stock_location_stock", usage: internal, storage_category_id: "@cat1"}}
+  - shot: {id: daily-operations-storage-category-location, record: pal1, open: &locations stock.action_location_form, mark: "%storage_category_id", crop: form}
+  - record: {key: rule3, model: stock.putaway.rule, values: {location_in_id: "@xml:stock.stock_location_stock", package_type_ids: ["@pallet"], location_out_id: "@xml:stock.stock_location_stock", sublocation: closest_location, storage_category_id: "@cat1"}}
+  - record: {key: rule4, model: stock.putaway.rule, values: {location_in_id: "@xml:stock.stock_location_stock", product_id: "@drawer", location_out_id: "@xml:stock.stock_location_stock", sublocation: closest_location, storage_category_id: "@cat1"}}
+  - record: {key: rule5, model: stock.putaway.rule, values: {location_in_id: "@xml:stock.stock_location_stock", category_id: "@all", location_out_id: "@rack1"}}
+  - shot: {id: daily-operations-putaway-example, open: *putaway, mark: ".o_list_table tbody tr.o_data_row", crop: list}
+  - shot: {id: daily-operations-storage-category-smart-putaways, open: *putaway, mark: "th[data-name=storage_category_id], td[name=storage_category_id]", crop: list}
+  - purchase: {key: po3, partner: metal, at: -1, lines: [[drawer, 20, 120]], then: button_confirm}
+  - find: {key: in3, field: [po3, picking_ids]}
+  - shot: {id: daily-operations-storage-category-package-stock-move, record: in3, open: *receipts, do: *detail, mark: ".modal th[data-name=location_dest_id], .modal td[name=location_dest_id]", crop: modal}
+
+  # --- Dropshipping ----------------------------------------------------------------------------------
+  - find: {key: drop, model: stock.route, domain: [[id, "=", "@xml:stock_dropshipping.route_drop_shipping"]]}
+  - write: {key: cablebox_template, values: {route_ids: ["@drop"], seller_ids: [{partner_id: "@metal", min_qty: 1, price: {round: 40}, delay: 3}]}}
+  - shot: {id: daily-operations-dropshipping-sold-purchased-checkboxes, record: cablebox_template, open: *products, mark: "%sale_ok, label[for^=sale_ok], %purchase_ok, label[for^=purchase_ok]"}
+  - shot: {id: daily-operations-dropshipping-product-vendor-config, record: cablebox_template, open: *products, tab: purchase, mark: "%seller_ids", crop: form}
+  - shot: {id: daily-operations-dropshipping-enable-dropship-route, record: cablebox_template, open: *products, tab: inventory, mark: "%route_ids", crop: form}
+  - order: {key: so3, partner: restaurant, at: -1, lines: [[cablebox, 6]], then: action_confirm}
+  - shot: {id: daily-operations-dropshipping-dropship-sales-order, record: so3, app: sale.sale_menu_root, mark: "button[name=action_view_purchase_orders]", crop: form}
+  - find: {key: po4, model: purchase.order, domain: [[order_line.product_id, "=", "@cablebox"]]}
+  - write: {key: po4, values: {}, then: [button_confirm]}
+  - shot: {id: daily-operations-dropshipping-dropship-purchase-order, record: po4, app: purchase.menu_purchase_root, mark: "button[name=action_view_dropship]", crop: form}
+  - find: {key: ds, field: [po4, picking_ids]}
+  - shot: {id: daily-operations-dropshipping-validate-dropship-receipt, record: ds, open: stock_dropshipping.action_picking_tree_dropship, mark: "first: button[name=button_validate]", crop: form}
+  - find: {key: ds_type, field: [ds, picking_type_id]}
+  - shot: {id: daily-operations-dropshipping-view-all-dropship-orders, open: stock.stock_picking_type_action, mark: ".o_kanban_record:has(button.btn-primary[name=get_action_picking_tree_ready]):last-of-type"}
+
+  # --- Goods of somebody else ------------------------------------------------------------------------
+  - record: {key: in4, model: stock.picking, at: -6, values: {picking_type_id: "@wh.in_type_id", partner_id: "@installer", owner_id: "@installer", location_id: "@xml:stock.stock_location_suppliers", location_dest_id: "@wh.lot_stock_id", move_ids: [{name: {en: Bookshelf, hu: Könyvespolc, es: Estantería, ro: Bibliotecă}, product_id: "@shelf", product_uom_qty: 8, location_id: "@xml:stock.stock_location_suppliers", location_dest_id: "@wh.lot_stock_id"}]}, then: [action_confirm]}
+  - shot: {id: daily-operations-owned-stock-receipt-fields, record: in4, open: *receipts, mark: "%owner_id", crop: form}
+  - deliver: {record: in4, at: -6}
+  - order: {key: so4, partner: library, at: -3, lines: [[shelf, 3]], then: action_confirm}
+  - shot: {id: daily-operations-owned-stock-sales-order, record: so4, app: sale.sale_menu_root, crop: form}
+  - deliver: {order: so4, at: -2}
+  - shot:
+      id: daily-operations-owned-stock-moves-history
+      open: stock.stock_move_line_action
+      domain: [[product_id, "=", "@shelf"], [owner_id, "!=", false]]
+      context: {group_by: [owner_id]}
+      do: [{click: ".o_group_header"}, {wait: ".o_data_row"}]
+      mark: ".o_group_header"
+      crop: list
+
+  # --- Replenishment ---------------------------------------------------------------------------------
+  - shot: {id: inventory-mto-archived-filter, open: *routes, do: [{click: .o_searchview_dropdown_toggler}, {click: ".o_filter_menu .o_menu_item:nth-last-child(1 of .o_menu_item:not(.o_add_custom_filter))"}], mark: ".o_filter_menu .o_menu_item.selected, .o_filter_menu .o_menu_item:has(.fa-check)"}
+  - shot:
+      id: inventory-mto-unarchive
+      open: *routes
+      domain: [[active, "=", false]]
+      do: [{click: "first: tr.o_data_row .o_list_record_selector input"}, {click: ".o_cp_action_menus .dropdown-toggle"}]
+      mark: ".o-dropdown--menu .o_menu_item:has(.oi-unarchive)"
+  - write: {key: "@xml:stock.route_warehouse0_mto", values: {active: true}}
+  - write: {key: lamp_template, values: {route_ids: ["@xml:stock.route_warehouse0_mto", "@buy"]}}
+  - shot: {id: inventory-mto-product-routes, record: lamp_template, open: *products, tab: inventory, mark: "%route_ids", crop: form}
+  - write: {key: lamp_template, values: {route_ids: ["@buy"]}}
+  - write: {key: "@xml:stock.route_warehouse0_mto", values: {active: false}}
+  - shot: {id: inventory-reordering-rules-product-type, record: desk_template, open: *products, mark: "%type, %is_storable, label[for^=is_storable]"}
+  - record: {key: op1, model: stock.warehouse.orderpoint, values: {product_id: "@desk", location_id: "@wh.lot_stock_id", product_min_qty: 20, product_max_qty: 40, trigger: manual, route_id: "@buy"}}
+  - record: {key: op2, model: stock.warehouse.orderpoint, values: {product_id: "@lamp", location_id: "@wh.lot_stock_id", product_min_qty: 20, product_max_qty: 60, qty_multiple: 10, trigger: manual, route_id: "@buy"}}
+  - record: {key: op3, model: stock.warehouse.orderpoint, values: {product_id: "@shelf", location_id: "@wh.lot_stock_id", product_min_qty: 10, product_max_qty: 25, qty_multiple: 5, trigger: manual, route_id: "@buy"}}
+  - shot: {id: inventory-replenishment-dashboard, open: &replenish stock.action_replenishment, window: stock.action_orderpoint_replenish, context: &none {search_default_filter_to_reorder: 0}, mark: ["th[data-name=qty_to_order], td[name=qty_to_order]", "button[name=action_replenish]"]}
+  - shot: {id: inventory-reordering-rules-manual-order, open: *replenish, window: stock.action_orderpoint_replenish, domain: [[id, "=", "@op2"]], mark: "button[name=action_replenish]", crop: list}
+  - shot:
+      id: inventory-reordering-rules-new-line
+      open: *replenish
+      window: stock.action_orderpoint_replenish
+      domain: [[id, "=", "@op3"]]
+      do: &columns [{click: ".o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=qty_multiple])"}, {key: Escape}]
+      mark: "th[data-name=product_min_qty], td[name=product_min_qty], th[data-name=product_max_qty], td[name=product_max_qty]"
+      crop: list
+  - shot: {id: inventory-replenishment-order-to-max, open: *replenish, window: stock.action_orderpoint_replenish, context: *none, do: [{click: "first: tr.o_data_row .o_list_record_selector input"}, {click: ".o_control_panel button:has(.o_dropdown_title)"}, {wait: .o-dropdown--menu}], mark: "last: .o-dropdown--menu .o-dropdown-item"}
+  - shot: {id: inventory-lead-times-forecasted-date-popup, open: *replenish, window: stock.action_orderpoint_replenish, domain: [[id, "=", "@op2"]], do: &info [{click: "button[name=action_stock_replenishment_info]"}, {wait: .modal-content}], crop: modal}
+  - shot: {id: inventory-reordering-rules-replenishment-info, open: *replenish, window: stock.action_orderpoint_replenish, domain: [[id, "=", "@op3"]], do: *info, crop: modal}
+  - record: {key: op4, model: stock.warehouse.orderpoint, values: {product_id: "@drawer", location_id: "@wh.lot_stock_id", product_min_qty: 5, product_max_qty: 30, trigger: auto}}
+  - shot:
+      id: inventory-reordering-rules-auto-trigger
+      open: *replenish
+      window: stock.action_orderpoint_replenish
+      domain: [[id, "=", "@op4"]]
+      context: *none
+      do: [{click: ".o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=trigger])"}, {key: Escape}]
+      mark: ["th[data-name=trigger], td[name=trigger]", "th[data-name=qty_forecast], td[name=qty_forecast]"]
+      crop: list
+  - shot:
+      id: inventory-reordering-rules-preferred-route
+      open: *replenish
+      window: stock.action_orderpoint_replenish
+      domain: [[id, "=", "@op1"]]
+      do: [{click: "td[name=route_id]"}, {fill: ["%route_id input", ""]}, {wait: ".o-autocomplete--dropdown-menu"}]
+      mark: ".o-autocomplete--dropdown-menu"
+  - record: {key: stool, model: product.product, values: {name: {en: Bar stool, hu: Bárszék, es: Taburete de bar, ro: Scaun de bar}, is_storable: true, list_price: {round: 90}, standard_price: {round: 45}, sale_delay: 14, route_ids: ["@buy"], seller_ids: [{partner_id: "@timber", min_qty: 1, price: {round: 45}, delay: 4}]}}
+  - find: {key: stool_template, field: [stool, product_tmpl_id]}
+  - record: {key: op5, model: stock.warehouse.orderpoint, values: {product_id: "@stool", location_id: "@wh.lot_stock_id", product_min_qty: 0, product_max_qty: 0, trigger: manual, route_id: "@buy"}}
+  - order: {key: so5, partner: restaurant, at: 0, lines: [[stool, 5]], values: {commitment_date: "2026-04-20 10:00:00"}, then: action_confirm}
+  - shot: {id: inventory-reordering-rules-zero-forecast, open: *replenish, window: stock.action_orderpoint_replenish, domain: [[id, "=", "@op5"]], context: *none, mark: ["th[data-name=qty_forecast], td[name=qty_forecast]", "th[data-name=qty_to_order], td[name=qty_to_order]"], crop: list}
+  - shot: {id: inventory-reordering-rules-forecasted-report, open: *replenish, window: stock.action_orderpoint_replenish, domain: [[id, "=", "@op5"]], context: *none, do: [{click: "button[name=action_product_forecast_report]"}, {wait: .o_stock_forecasted_page, }]}
+  - order: {key: so6, partner: private, at: 0, lines: [[stool, 1]], then: action_confirm}
+  - write: {key: so6, values: {commitment_date: {day: 1}}}
+  - shot:
+      id: inventory-reordering-rules-zero-zero-one
+      open: *replenish
+      window: stock.action_orderpoint_replenish
+      domain: [[id, "=", "@op5"]]
+      context: *none
+      do: [{click: ".o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=route_id])"}, {key: Escape}]
+      mark: "th[data-name=product_min_qty], td[name=product_min_qty], th[data-name=product_max_qty], td[name=product_max_qty], th[data-name=qty_to_order], td[name=qty_to_order]"
+      crop: list
+  - write: {key: "@xml:stock.route_warehouse0_mto", values: {active: true}}
+  - write: {key: lamp_template, values: {route_ids: ["@xml:stock.route_warehouse0_mto", "@buy"]}}
+  - order: {key: so7, partner: office_customer, at: 0, lines: [[lamp, 6]], then: action_confirm}
+  - shot: {id: inventory-reordering-rules-procurement-group, record: so7, app: sale.sale_menu_root, mark: "button[name=action_view_purchase_orders]", crop: form}
+
+  # --- Lead times ------------------------------------------------------------------------------------
+  - shot: {id: inventory-lead-times-customer-lead-time, record: stool_template, open: *products, tab: inventory, mark: "%sale_delay", crop: form}
+  - order: {key: so8, partner: library, at: -1, lines: [[stool, 2]], then: action_confirm}
+  - shot: {id: inventory-lead-times-sales-delivery-date, record: so8, app: sale.sale_menu_root, tab: other_information, mark: "[name=commitment_date_div], %commitment_date", crop: form}
+  - order: {key: so9, partner: school, at: 0, lines: [[stool, 2], [chair, 4]]}
+  - shot: {id: inventory-lead-times-shipping-policy, record: so9, app: sale.sale_menu_root, tab: other_information, mark: "%picking_policy", crop: form}
+  - purchase: {key: po5, partner: timber, at: 0, lines: [[shelf, 12]]}
+  - write: {key: po5, values: {date_order: "2026-03-12 09:00:00", date_planned: "2026-03-22 09:00:00"}}
+  - shot: {id: inventory-lead-times-order-deadline, record: po5, app: purchase.menu_purchase_root, mark: "%date_order, %date_planned", crop: form}
+  - shot: {id: inventory-lead-times-vendor-lead-time, record: shelf_template, open: *products, tab: purchase, mark: "%seller_ids th[data-name=delay], %seller_ids td[name=delay]", crop: form}
+  - record: {key: bom, model: mrp.bom, values: {product_tmpl_id: "@desk_template", produce_delay: 14, days_to_prepare_mo: 3, bom_line_ids: [{product_id: "@drawer", product_qty: 1}, {product_id: "@cablebox", product_qty: 1}]}}
+  - shot: {id: inventory-lead-times-manuf-lead-time, record: bom, open: mrp.mrp_bom_form_action, app: mrp.menu_mrp_root, tab: miscellaneous, mark: "%produce_delay", crop: form}
+
+  # --- A second warehouse ----------------------------------------------------------------------------
+  - record: {key: shop, model: stock.warehouse, values: {name: {en: City Store, hu: Belvárosi üzlet, es: Tienda del centro, ro: Magazin centru}, code: SHOP, partner_id: "@company.partner_id", resupply_wh_ids: ["@wh"]}}
+  - shot: {id: inventory-resupply-warehouse-config, record: shop, open: *whs, mark: "%resupply_wh_ids", crop: form}
+  - find: {key: supply, model: stock.route, domain: [[supplied_wh_id, "=", "@shop"]]}
+  - write: {key: drawer_template, values: {route_ids: ["@xml:stock.route_warehouse0_mto", "@supply"]}}
+  - shot: {id: inventory-resupply-mto-routes, record: drawer_template, open: *products, tab: inventory, mark: "%route_ids", crop: form}
+  - record: {key: op6, model: stock.warehouse.orderpoint, values: {product_id: "@drawer", warehouse_id: "@shop", location_id: "@shop.lot_stock_id", product_min_qty: 0, product_max_qty: 0, trigger: manual, route_id: "@supply"}}
+  - shot:
+      id: inventory-resupply-reordering-rule
+      open: *replenish
+      window: stock.action_orderpoint_replenish
+      domain: [[id, "=", "@op6"]]
+      context: *none
+      do: [{click: ".o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=route_id])"}, {key: Escape}]
+      mark: "th[data-name=location_id], td[name=location_id], th[data-name=route_id], td[name=route_id]"
+      crop: list
+  - shot:
+      id: inventory-resupply-replenish-popup
+      record: drawer_template
+      open: *products
+      do: [{click: "button[name='@xml:stock.action_product_replenish']"}, {wait: .modal-content}, {click: ".modal %warehouse_id input"}, {click: {en: ".o-autocomplete--dropdown-item:has-text('City Store')", hu: ".o-autocomplete--dropdown-item:has-text('Belvárosi üzlet')", es: ".o-autocomplete--dropdown-item:has-text('Tienda del centro')", ro: ".o-autocomplete--dropdown-item:has-text('Magazin centru')"}}, {fill: [".modal %quantity input", "10"]}]
+      mark: ".modal %warehouse_id"
+      crop: modal
+  - order: {key: so10, partner: private, at: 0, lines: [[drawer, 2]], values: {warehouse_id: "@shop"}}
+  - shot: {id: inventory-resupply-quotation-warehouse, record: so10, app: sale.sale_menu_root, tab: other_information, mark: "%warehouse_id", crop: form}
+  - write: {key: so10, values: {}, then: [action_confirm]}
+  - shot: {id: inventory-resupply-transfers, open: *moves, view: list, domain: [[product_id, "=", "@drawer"], "|", [location_id.usage, "=", transit], [location_dest_id.usage, "=", transit]], mark: "th[data-name=location_id], td[name=location_id], th[data-name=location_dest_id], td[name=location_dest_id]", crop: list}
+  - record: {key: op7, model: stock.warehouse.orderpoint, values: {product_id: "@chair", warehouse_id: "@shop", location_id: "@shop.lot_stock_id", product_min_qty: 6, product_max_qty: 12, trigger: manual, route_id: "@supply"}}
+  - shot: {id: inventory-replenishment-select-warehouse, open: *replenish, window: stock.action_orderpoint_replenish, domain: [[id, "=", "@op7"]], do: [*info, {click: ".modal .nav-link[name=page_warehouses]"}], mark: [".modal th[data-name=free_qty], .modal td[name=free_qty]", ".modal button[name=select_route]"], crop: modal}
+
+  # --- One warehouse above two others ----------------------------------------------------------------
+  - record: {key: virt, model: stock.warehouse, values: {name: {en: Virtual Warehouses, hu: Virtuális raktárak, es: Almacenes virtuales, ro: Depozite virtuale}, code: VWH, partner_id: "@company.partner_id"}}
+  - shot: {id: daily-operations-stock-warehouses-create-warehouse, record: virt, open: *whs}
+  - find: {key: shop_stock, field: [shop, view_location_id]}
+  - find: {key: wh_view, field: [wh, view_location_id]}
+  - find: {key: virt_stock, field: [virt, lot_stock_id]}
+  - write: {key: shop_stock, values: {location_id: "@virt.view_location_id"}}
+  - write: {key: wh_view, values: {location_id: "@virt.view_location_id"}}
+  - shot: {id: daily-operations-stock-warehouses-configure-physical-wh, record: shop_stock, open: *locations, mark: "%location_id", crop: form}
+  - shot: {id: daily-operations-stock-warehouses-set-location-type-view, record: shop_stock, open: *locations, mark: "%usage", crop: form}
+  - find: {key: shop_shelf, field: [shop, lot_stock_id]}
+  - stock: {at: -1, name: {en: Opening stock, hu: Nyitókészlet, es: Existencias iniciales, ro: Stoc inițial}, lines: [[chair, 9, shop_shelf], [lamp, 7, shop_shelf]]}
+  - shot: {id: daily-operations-stock-warehouses-on-hand, open: stock.dashboard_open_quants, view: list, domain: [[location_id.usage, "=", internal]], context: {group_by: [location_id], search_default_locationgroup: 0, search_default_internal_loc: 0}, crop: list}
+  - order: {key: so11, partner: school, at: 0, lines: [[chair, 4]], values: {warehouse_id: "@virt"}}
+  - shot: {id: daily-operations-stock-warehouses-set-virtual-wh, record: so11, app: sale.sale_menu_root, tab: other_information, mark: "%warehouse_id", crop: form}
+  - write: {key: so11, values: {}, then: [action_confirm]}
+  - find: {key: out11, field: [so11, picking_ids]}
+  - shot: {id: daily-operations-stock-warehouses-delivery-order, record: out11, open: *deliveries, mark: "%location_id", crop: form}
+  - find: {key: admin, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - shot: {id: daily-operations-stock-warehouses-employee-form, open: base.action_res_users, record: admin, app: base.menu_administration, tab: preferences, mark: "%property_warehouse_id"}

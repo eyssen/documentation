@@ -1,0 +1,138 @@
+# Salary register and its reconciliation with the external payroll. A page about Hungary: its company in every language.
+base: hr_salary
+country: hu
+app: hr_salary_sheet.menu_hr_salary_root
+modules: [contacts, hr, hr_contract, hr_holidays, hr_employee_extra, hr_salary_sheet, l10n_hu_hr, l10n_hu_hr_salary_sheet]
+
+steps:
+  - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - write: {key: me_user, values: {groups_id: {raw: [[4, "@xml:hr_salary_sheet.group_hr_salary_manager"], [4, "@xml:hr.group_hr_manager"]]}}}
+  - write: {key: company, values: {hr_salary_payroll_mode: external, hr_salary_provider_name: Bérszámfejtő Kft., hr_salary_variance_tolerance_amount: 100, hr_salary_variance_tolerance_percent: 0.5}}
+  - shot: {id: hr-salary-settings, open: hr_salary_sheet.hr_salary_config_settings_action, mark: "#hr_salary_tolerance_setting"}
+  - find: {key: base, model: hr.salary.component, domain: [[id, "=", "@xml:l10n_hu_hr_salary_sheet.salary_component_base"]]}
+  - write: {key: base, values: {external_code_ids: {replace: [{provider: Bérszámfejtő Kft., code: "0101"}]}}}
+  - shot: {id: hr-salary-component-form, height: 1250, record: base, open: hr_salary_sheet.hr_salary_component_action, mark: ["%included_in_gross, %included_in_net, %included_in_employer_cost", "%external_code_ids"]}
+  - record: {key: dw, model: hr.department, values: {name: {en: "Warehouse", hu: "Raktár", es: "Almacén", ro: "Depozit"}}}
+  - write: {key: me, values: {department_id: "@dw"}}
+  - record: {key: s1, model: hr.employee, values: {name: Nagy Péter, department_id: "@dw"}}
+  - record: {key: s2, model: hr.employee, values: {name: Szabó Eszter, department_id: "@dw"}}
+  - record: {key: s3, model: hr.employee, values: {name: Kiss Péter, department_id: "@dw"}}
+  - record: {key: s4, model: hr.employee, values: {name: Varga Júlia, department_id: "@dw"}}
+  - record: {key: s5, model: hr.employee, values: {name: Balogh Tamás, department_id: "@dw"}}
+  - record: {key: s6, model: hr.employee, values: {name: Farkas Dóra, department_id: "@dw"}}
+  - record: {key: s7, model: hr.employee, values: {name: Lakatos Ádám, department_id: "@dw"}}
+  - record: {key: s8, model: hr.employee, values: {name: Papp Réka, department_id: "@dw"}}
+  - record: {key: s9, model: hr.employee, values: {name: Molnár Gergő, department_id: "@dw"}}
+  - record: {key: s10, model: hr.employee, values: {name: Horváth Lilla, department_id: "@dw"}}
+  - record: {key: s11, model: hr.employee, values: {name: Németh Gábor, department_id: "@dw"}}
+  - record: {key: c_me, model: hr.contract, values: {name: {en: "Employment contract", hu: "Munkaszerződés", es: "Contrato de trabajo", ro: "Contract de muncă"}, employee_id: "@me", wage: 650000, date_start: "2023-05-02", state: open}}
+  - record: {key: g_me, model: hr.salary.engagement, values: {employee_id: "@me", engagement_type_id: "@xml:l10n_hu_hr_salary_sheet.salary_engagement_type_employment", date_start: "2023-05-02", external_ref: "1001", contract_id: "@c_me"}}
+  - record: {key: t_me0, model: hr.salary.term, values: {engagement_id: "@g_me", date_from: "2023-05-02", amount: 590000, amount_basis: gross, amount_unit: month, work_time_rate: 100, regime_id: "@xml:l10n_hu_hr_salary_sheet.salary_regime_normal", change_reason: hire}}
+  - write: {key: t_me0, values: {}, then: [action_confirm]}
+  - record: {key: t_me, model: hr.salary.term, values: {engagement_id: "@g_me", date_from: "2026-01-01", amount: 650000, amount_basis: gross, amount_unit: month, work_time_rate: 100, regime_id: "@xml:l10n_hu_hr_salary_sheet.salary_regime_normal", change_reason: raise}}
+  - write: {key: t_me, values: {}, then: [action_confirm]}
+  - record: {key: c_s2, model: hr.contract, values: {name: {en: "Employment contract", hu: "Munkaszerződés", es: "Contrato de trabajo", ro: "Contract de muncă"}, employee_id: "@s2", wage: 520000, date_start: "2024-01-01", state: open}}
+  - record: {key: g_s2, model: hr.salary.engagement, values: {employee_id: "@s2", engagement_type_id: "@xml:l10n_hu_hr_salary_sheet.salary_engagement_type_employment", date_start: "2024-01-01", external_ref: "1002", contract_id: "@c_s2"}}
+  - record: {key: t_s2, model: hr.salary.term, values: {engagement_id: "@g_s2", date_from: "2024-01-01", amount: 520000, amount_basis: gross, amount_unit: month, work_time_rate: 100, regime_id: "@xml:l10n_hu_hr_salary_sheet.salary_regime_normal", change_reason: hire}}
+  - write: {key: t_s2, values: {}, then: [action_confirm]}
+  - record: {key: c_s3, model: hr.contract, values: {name: {en: "Employment contract", hu: "Munkaszerződés", es: "Contrato de trabajo", ro: "Contract de muncă"}, employee_id: "@s3", wage: 470000, date_start: "2024-02-01", state: open}}
+  - record: {key: g_s3, model: hr.salary.engagement, values: {employee_id: "@s3", engagement_type_id: "@xml:l10n_hu_hr_salary_sheet.salary_engagement_type_employment", date_start: "2024-02-01", external_ref: "1003", contract_id: "@c_s3"}}
+  - record: {key: t_s3, model: hr.salary.term, values: {engagement_id: "@g_s3", date_from: "2024-02-01", amount: 470000, amount_basis: gross, amount_unit: month, work_time_rate: 100, regime_id: "@xml:l10n_hu_hr_salary_sheet.salary_regime_normal", change_reason: hire}}
+  - write: {key: t_s3, values: {}, then: [action_confirm]}
+  - record: {key: c_s4, model: hr.contract, values: {name: {en: "Employment contract", hu: "Munkaszerződés", es: "Contrato de trabajo", ro: "Contract de muncă"}, employee_id: "@s4", wage: 560000, date_start: "2024-03-01", state: open}}
+  - record: {key: g_s4, model: hr.salary.engagement, values: {employee_id: "@s4", engagement_type_id: "@xml:l10n_hu_hr_salary_sheet.salary_engagement_type_employment", date_start: "2024-03-01", external_ref: "1004", contract_id: "@c_s4"}}
+  - record: {key: t_s4, model: hr.salary.term, values: {engagement_id: "@g_s4", date_from: "2024-03-01", amount: 560000, amount_basis: gross, amount_unit: month, work_time_rate: 100, regime_id: "@xml:l10n_hu_hr_salary_sheet.salary_regime_normal", change_reason: hire, secondary_regime_id: "@xml:l10n_hu_hr_salary_sheet.salary_regime_ekho", secondary_ratio: 40}}
+  - write: {key: t_s4, values: {}, then: [action_confirm]}
+  - record: {key: c_s5, model: hr.contract, values: {name: {en: "Employment contract", hu: "Munkaszerződés", es: "Contrato de trabajo", ro: "Contract de muncă"}, employee_id: "@s5", wage: 610000, date_start: "2024-04-01", state: open}}
+  - record: {key: g_s5, model: hr.salary.engagement, values: {employee_id: "@s5", engagement_type_id: "@xml:l10n_hu_hr_salary_sheet.salary_engagement_type_employment", date_start: "2024-04-01", external_ref: "1005", contract_id: "@c_s5"}}
+  - record: {key: t_s5, model: hr.salary.term, values: {engagement_id: "@g_s5", date_from: "2024-04-01", amount: 610000, amount_basis: gross, amount_unit: month, work_time_rate: 100, regime_id: "@xml:l10n_hu_hr_salary_sheet.salary_regime_normal", change_reason: hire}}
+  - write: {key: t_s5, values: {}, then: [action_confirm]}
+  - record: {key: c_s6, model: hr.contract, values: {name: {en: "Employment contract", hu: "Munkaszerződés", es: "Contrato de trabajo", ro: "Contract de muncă"}, employee_id: "@s6", wage: 450000, date_start: "2024-05-01", state: open}}
+  - record: {key: g_s6, model: hr.salary.engagement, values: {employee_id: "@s6", engagement_type_id: "@xml:l10n_hu_hr_salary_sheet.salary_engagement_type_employment", date_start: "2024-05-01", external_ref: "1006", contract_id: "@c_s6"}}
+  - record: {key: t_s6, model: hr.salary.term, values: {engagement_id: "@g_s6", date_from: "2024-05-01", amount: 450000, amount_basis: gross, amount_unit: month, work_time_rate: 100, regime_id: "@xml:l10n_hu_hr_salary_sheet.salary_regime_normal", change_reason: hire}}
+  - write: {key: t_s6, values: {}, then: [action_confirm]}
+  - record: {key: c_s7, model: hr.contract, values: {name: {en: "Employment contract", hu: "Munkaszerződés", es: "Contrato de trabajo", ro: "Contract de muncă"}, employee_id: "@s7", wage: 495000, date_start: "2024-06-01", state: open}}
+  - record: {key: g_s7, model: hr.salary.engagement, values: {employee_id: "@s7", engagement_type_id: "@xml:l10n_hu_hr_salary_sheet.salary_engagement_type_employment", date_start: "2024-06-01", external_ref: "1007", contract_id: "@c_s7"}}
+  - record: {key: t_s7, model: hr.salary.term, values: {engagement_id: "@g_s7", date_from: "2024-06-01", amount: 495000, amount_basis: gross, amount_unit: month, work_time_rate: 100, regime_id: "@xml:l10n_hu_hr_salary_sheet.salary_regime_normal", change_reason: hire}}
+  - write: {key: t_s7, values: {}, then: [action_confirm]}
+  - record: {key: c_s8, model: hr.contract, values: {name: {en: "Employment contract", hu: "Munkaszerződés", es: "Contrato de trabajo", ro: "Contract de muncă"}, employee_id: "@s8", wage: 530000, date_start: "2024-07-01", state: open}}
+  - record: {key: g_s8, model: hr.salary.engagement, values: {employee_id: "@s8", engagement_type_id: "@xml:l10n_hu_hr_salary_sheet.salary_engagement_type_employment", date_start: "2024-07-01", external_ref: "1008", contract_id: "@c_s8"}}
+  - record: {key: t_s8, model: hr.salary.term, values: {engagement_id: "@g_s8", date_from: "2024-07-01", amount: 530000, amount_basis: gross, amount_unit: month, work_time_rate: 100, regime_id: "@xml:l10n_hu_hr_salary_sheet.salary_regime_normal", change_reason: hire}}
+  - write: {key: t_s8, values: {}, then: [action_confirm]}
+  - record: {key: c_s9, model: hr.contract, values: {name: {en: "Employment contract", hu: "Munkaszerződés", es: "Contrato de trabajo", ro: "Contract de muncă"}, employee_id: "@s9", wage: 580000, date_start: "2024-08-01", state: open}}
+  - record: {key: g_s9, model: hr.salary.engagement, values: {employee_id: "@s9", engagement_type_id: "@xml:l10n_hu_hr_salary_sheet.salary_engagement_type_employment", date_start: "2024-08-01", external_ref: "1009", contract_id: "@c_s9"}}
+  - record: {key: t_s9, model: hr.salary.term, values: {engagement_id: "@g_s9", date_from: "2024-08-01", amount: 580000, amount_basis: gross, amount_unit: month, work_time_rate: 100, regime_id: "@xml:l10n_hu_hr_salary_sheet.salary_regime_normal", change_reason: hire}}
+  - write: {key: t_s9, values: {}, then: [action_confirm]}
+  - record: {key: c_s10, model: hr.contract, values: {name: {en: "Employment contract", hu: "Munkaszerződés", es: "Contrato de trabajo", ro: "Contract de muncă"}, employee_id: "@s10", wage: 465000, date_start: "2024-09-01", state: open}}
+  - record: {key: g_s10, model: hr.salary.engagement, values: {employee_id: "@s10", engagement_type_id: "@xml:l10n_hu_hr_salary_sheet.salary_engagement_type_employment", date_start: "2024-09-01", external_ref: "1010", contract_id: "@c_s10"}}
+  - record: {key: t_s10, model: hr.salary.term, values: {engagement_id: "@g_s10", date_from: "2024-09-01", amount: 465000, amount_basis: gross, amount_unit: month, work_time_rate: 100, regime_id: "@xml:l10n_hu_hr_salary_sheet.salary_regime_normal", change_reason: hire}}
+  - write: {key: t_s10, values: {}, then: [action_confirm]}
+  - record: {key: c_s11, model: hr.contract, values: {name: {en: "Employment contract", hu: "Munkaszerződés", es: "Contrato de trabajo", ro: "Contract de muncă"}, employee_id: "@s11", wage: 890000, date_start: "2024-01-01", state: open}}
+  - record: {key: g_s11, model: hr.salary.engagement, values: {employee_id: "@s11", engagement_type_id: "@xml:l10n_hu_hr_salary_sheet.salary_engagement_type_employment", date_start: "2024-01-01", external_ref: "1011", contract_id: "@c_s11"}}
+  - record: {key: t_s11, model: hr.salary.term, values: {engagement_id: "@g_s11", date_from: "2024-01-01", amount: 890000, amount_basis: gross, amount_unit: month, work_time_rate: 100, regime_id: "@xml:l10n_hu_hr_salary_sheet.salary_regime_normal", change_reason: hire}}
+  - write: {key: t_s11, values: {}, then: [action_confirm]}
+  - record: {key: g_s1, model: hr.salary.engagement, values: {employee_id: "@s1", engagement_type_id: "@xml:l10n_hu_hr_salary_sheet.salary_engagement_type_mandate", date_start: "2025-06-01", external_ref: "1020"}}
+  - record: {key: t_s1, model: hr.salary.term, values: {engagement_id: "@g_s1", date_from: "2025-06-01", amount: 180000, amount_basis: gross, amount_unit: month, work_time_rate: 100, regime_id: "@xml:l10n_hu_hr_salary_sheet.salary_regime_normal", change_reason: hire}}
+  - write: {key: t_s1, values: {}, then: [action_confirm]}
+  - write: {key: g_me, values: {}, then: [action_start]}
+  - write: {key: g_s1, values: {}, then: [action_start]}
+  - write: {key: g_s2, values: {}, then: [action_start]}
+  - write: {key: g_s3, values: {}, then: [action_start]}
+  - write: {key: g_s4, values: {}, then: [action_start]}
+  - write: {key: g_s5, values: {}, then: [action_start]}
+  - write: {key: g_s6, values: {}, then: [action_start]}
+  - write: {key: g_s7, values: {}, then: [action_start]}
+  - write: {key: g_s8, values: {}, then: [action_start]}
+  - write: {key: g_s9, values: {}, then: [action_start]}
+  - write: {key: g_s10, values: {}, then: [action_start]}
+  - write: {key: g_s11, values: {}, then: [action_start]}
+  - write: {key: g_s1, values: {date_end: "2025-12-31"}, then: [action_end]}
+  - shot: {id: hr-salary-engagements-list, open: hr_salary_sheet.hr_salary_engagement_action, view: list, context: {group_by: [state]}, do: [{click: "tr.o_group_header:nth-child(1)"}, {click: "last: tr.o_group_header"}], mark: "td[name=state], th[data-name=state]"}
+  - shot: {id: hr-salary-term-form, record: t_me, open: hr_salary_sheet.hr_salary_term_action, mark: ".o_inner_group:has(%amount)"}
+  - record: {key: p1, model: hr.salary.period, values: {date_from: "2026-01-01", date_to: "2026-01-31"}}
+  - write: {key: p1, values: {}, then: [action_open]}
+  - record: {key: gen_p1, model: hr.salary.period.generate, values: {period_id: "@p1"}}
+  - write: {key: gen_p1, values: {}, then: [action_generate]}
+  - record: {key: p2, model: hr.salary.period, values: {date_from: "2026-02-01", date_to: "2026-02-28"}}
+  - write: {key: p2, values: {}, then: [action_open]}
+  - record: {key: gen_p2, model: hr.salary.period.generate, values: {period_id: "@p2"}}
+  - write: {key: gen_p2, values: {}, then: [action_generate]}
+  - record: {key: p3, model: hr.salary.period, values: {date_from: "2026-03-01", date_to: "2026-03-31"}}
+  - write: {key: p3, values: {}, then: [action_open]}
+  - record: {key: gen_p3, model: hr.salary.period.generate, values: {period_id: "@p3"}}
+  - write: {key: gen_p3, values: {}, then: [action_generate]}
+  - find: {key: old, model: hr.salary.sheet, domain: [[period_id, "=", "@p1"]], all: true}
+  - write: {key: old, values: {}, then: [action_confirm]}
+  - find: {key: feb, model: hr.salary.sheet, domain: [[period_id, "=", "@p2"]], all: true}
+  - find: {key: sh, model: hr.salary.sheet, domain: [[period_id, "=", "@p2"], [employee_id, "=", "@me"]]}
+  - record: {key: l1, model: hr.salary.sheet.line, values: {sheet_id: "@sh", component_id: "@xml:l10n_hu_hr_salary_sheet.salary_component_bonus_var", amount: 60000}}
+  - record: {key: l2, model: hr.salary.sheet.line, values: {sheet_id: "@sh", component_id: "@xml:l10n_hu_hr_salary_sheet.salary_component_other_ded", amount: 8000}}
+  - write: {key: feb, values: {}, then: [action_confirm]}
+  - shot: {id: hr-salary-sheet-form, record: sh, open: &sheets hr_salary_sheet.hr_salary_sheet_action, mark: "%line_ids"}
+  - find: {key: ek, model: hr.salary.sheet, domain: [[period_id, "=", "@p2"], [employee_id, "=", "@s4"]]}
+  - shot: {id: hr-salary-hu-regime-split, record: ek, open: *sheets, tab: l10n_hu_regime_split, mark: "last: .tab-pane.active .o_inner_group .o_inner_group, .tab-pane.active .o_inner_group:has(%l10n_hu_amount_gross_ekho)"}
+  - record: {key: rel_dep1, model: hr.employee.dependent, values: {employee_id: "@me", name: Kovács Lili, relationship: child, birthday: "2015-05-14", is_dependent: true}}
+  - record: {key: rel_dep2, model: hr.employee.dependent, values: {employee_id: "@me", name: Kovács Bence, relationship: child, birthday: "2018-09-02", is_dependent: true}}
+  - record: {key: rel, model: hr.employee.tax.relief, values: {employee_id: "@me", relief_type_id: "@xml:l10n_hu_hr.tax_relief_type_family", amount_monthly: 266660, date_from: "2026-01-01", dependent_ids: ["@rel_dep1", "@rel_dep2"], declaration_date: "2026-01-05"}}
+  - shot: {id: hr-salary-hu-tax-reliefs, record: me, open: hr.open_view_employee_list_my, app: hr.menu_hr_root, tab: l10n_hu_tax_reliefs, mark: "%tax_relief_ids th[data-name=dependent_ids], %tax_relief_ids td[name=dependent_ids], %tax_relief_ids th[data-name=state], %tax_relief_ids td[name=state]"}
+  - write: {key: p2, values: {}, then: [action_start_reconciling]}
+  - shot: {id: hr-salary-statement-import, record: p2, open: &per hr_salary_sheet.hr_salary_period_action, do: [{click: ".o_statusbar_buttons button[name='@xml:hr_salary_sheet.hr_salary_statement_import_action']"}, {wait: ".modal %provider"}, {upload: [".modal input[type=file]", {csv: [[Azonosító, Jogcím, Összeg], ["1001", "0101", "650000"], ["1002", "0101", "520000"]], name: 2026-02-berszamfejtes.csv}]}, {select: [".modal %delimiter select", "\";\""]}], mark: ".modal .o_inner_group:has(%column_employee)", crop: modal}
+  - record: {key: st, model: hr.salary.statement, values: {period_id: "@p2", provider: Bérszámfejtő Kft., date_received: "2026-03-05", state: imported}}
+  - record: {key: sl0, model: hr.salary.statement.line, values: {statement_id: "@st", raw_employee_ref: "1001", raw_component_code: "0101", raw_amount: "650000", amount: 650000}}
+  - record: {key: sl1, model: hr.salary.statement.line, values: {statement_id: "@st", raw_employee_ref: "1002", raw_component_code: "0101", raw_amount: "520000", amount: 520000}}
+  - record: {key: sl2, model: hr.salary.statement.line, values: {statement_id: "@st", raw_employee_ref: "1003", raw_component_code: "0101", raw_amount: "458000", amount: 458000}}
+  - record: {key: sl3, model: hr.salary.statement.line, values: {statement_id: "@st", raw_employee_ref: "1004", raw_component_code: "0101", raw_amount: "560000", amount: 560000}}
+  - record: {key: sl4, model: hr.salary.statement.line, values: {statement_id: "@st", raw_employee_ref: "1005", raw_component_code: "0101", raw_amount: "610000", amount: 610000}}
+  - record: {key: sl5, model: hr.salary.statement.line, values: {statement_id: "@st", raw_employee_ref: "1006", raw_component_code: "0101", raw_amount: "459000", amount: 459000}}
+  - record: {key: sl6, model: hr.salary.statement.line, values: {statement_id: "@st", raw_employee_ref: "1007", raw_component_code: "0101", raw_amount: "495000", amount: 495000}}
+  - record: {key: sl7, model: hr.salary.statement.line, values: {statement_id: "@st", raw_employee_ref: "1008", raw_component_code: "0101", raw_amount: "530000", amount: 530000}}
+  - record: {key: sl8, model: hr.salary.statement.line, values: {statement_id: "@st", raw_employee_ref: "1009", raw_component_code: "0101", raw_amount: "580000", amount: 580000}}
+  - record: {key: sl9, model: hr.salary.statement.line, values: {statement_id: "@st", raw_employee_ref: "1010", raw_component_code: "0101", raw_amount: "465000", amount: 465000}}
+  - record: {key: sl10, model: hr.salary.statement.line, values: {statement_id: "@st", raw_employee_ref: "1011", raw_component_code: "0101", raw_amount: "890000", amount: 890000}}
+  - write: {key: st, values: {}, then: [action_match]}
+  - find: {key: dl, model: hr.salary.sheet.line, domain: [[period_id, "=", "@p2"], [employee_id, "=", "@s3"], [component_id, "=", "@base"]]}
+  - write: {key: dl, values: {}, then: [action_accept_variance]}
+  - shot: {id: hr-salary-reconciliation-deviations, open: hr_salary_sheet.hr_salary_sheet_line_action, view: list, context: {}, domain: [[period_id, "=", "@p2"], [employee_id, in, {raw: ["@s3", "@s6"]}], [component_id, "=", "@base"]], mark: "button[name=action_accept_variance], button[name=action_waive_variance]"}
+  - shot: {id: hr-salary-period-form, record: p2, open: *per, mark: ".o_inner_group:has(%amount_gross_total), .o_inner_group:has(%amount_external_total)"}
+  - write: {key: p1, values: {}, then: [action_close]}
+  - shot: {id: hr-salary-periods-list, open: *per, view: list, mark: "td[name=state], th[data-name=state], td[name=amount_diff_total], th[data-name=amount_diff_total]"}

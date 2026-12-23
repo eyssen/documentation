@@ -1,0 +1,169 @@
+# Discuss, the chatter, canned responses, ICE servers and the mailbox.
+base: discuss
+app: mail.menu_root_discuss
+modules: [contacts, crm, sale_management, mailbox, mail_composer_cc_bcc, eyssen_mail_follower_notification]
+
+hide: ".o_notification_manager, .o-mail-ChatBubble"
+steps:
+  - settings: {group_use_lead: false}
+  - record: {key: u1, model: res.users, values: {login: laura, name: {en: "Laura Bennett", hu: "Szabó Eszter", es: "Marta Serrano Gil", ro: "Ioana Stan"}, email: laura@eyssen.example}}
+  - record: {key: u2, model: res.users, values: {login: michael, name: {en: "Michael Torres", hu: "Kiss Péter", es: "Diego Molina Vega", ro: "Radu Marin"}, email: michael@eyssen.example}}
+  - find: {key: laura, field: [u1, partner_id]}
+  - find: {key: michael, field: [u2, partner_id]}
+  - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - find: {key: admin, model: res.partner, domain: [[id, "=", "@xml:base.partner_admin"]]}
+
+  # --- Channels --------------------------------------------------------------------------------------
+  - record: {key: sales, model: discuss.channel, at: -20, values: {name: {en: sales-team, hu: értékesítés, es: equipo-de-ventas, ro: echipa-vanzari}, description: {en: "Offers and customers", hu: "Ajánlatok és ügyfelek", es: "Presupuestos y clientes", ro: "Oferte și clienți"}, channel_type: channel, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@laura"}, {partner_id: "@michael"}]}}
+  - record: {key: stock, model: discuss.channel, at: -20, values: {name: {en: warehouse, hu: raktár, es: almacén, ro: depozit}, channel_type: channel, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@michael"}]}}
+  - record: {key: news, model: discuss.channel, at: -20, values: {name: {en: company-news, hu: céges-hírek, es: noticias-de-la-empresa, ro: noutati-companie}, channel_type: channel, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@laura"}]}}
+  - record: {key: direct, model: discuss.channel, at: -3, values: {name: Chat, channel_type: chat, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@laura"}]}}
+  - message: {record: sales, at: -1, author: laura, text: {en: "The library has asked for a new offer for the bookcases.", hu: "A könyvtár új ajánlatot kért a könyvszekrényekre.", es: "La biblioteca ha pedido un nuevo presupuesto para las librerías.", ro: "Biblioteca a cerut o ofertă nouă pentru biblioteci."}}
+  - message: {record: sales, at: -1, author: michael, text: {en: "We have eight in stock, so we can deliver next week.", hu: "Nyolc darab van raktáron, így jövő héten szállíthatunk.", es: "Tenemos ocho en existencias, así que podemos entregar la próxima semana.", ro: "Avem opt pe stoc, deci putem livra săptămâna viitoare."}}
+  - message: {record: sales, at: 0, author: admin, text: {en: "Great, I will send the offer this morning.", hu: "Remek, ma délelőtt elküldöm az ajánlatot.", es: "Perfecto, enviaré el presupuesto esta mañana.", ro: "Excelent, trimit oferta în această dimineață."}}
+  - message: {record: sales, at: 0, author: laura, text: {en: "Please copy me on the message.", hu: "Kérlek, engem is tegyél másolatba.", es: "Ponme en copia, por favor.", ro: "Te rog să mă pui în copie."}}
+  - message: {record: direct, at: 0, author: laura, text: {en: "Do you have five minutes before the meeting?", hu: "Van öt perced a megbeszélés előtt?", es: "¿Tienes cinco minutos antes de la reunión?", ro: "Ai cinci minute înainte de ședință?"}}
+  - shot:
+      id: productivity-discuss-conversation-actions
+      path: &sales "/odoo/action-mail.action_discuss?active_id=discuss.channel_@sales"
+      do: [{wait: ".o-mail-Message"}, {hover: "last: .o-mail-Message"}]
+      mark: "last: .o-mail-Message-actions"
+  - shot: {id: productivity-discuss-composer-tools, path: *sales, do: [{wait: ".o-mail-Composer"}], mark: ".o-mail-Composer-actions", crop: [.o-mail-Discuss-content]}
+  - shot:
+      id: productivity-discuss-create-channel
+      path: *sales
+      do: [{hover: "first: .o-mail-DiscussSidebarCategory"}, {click: "first: .o-mail-DiscussSidebarCategory-actions button:has(.fa-plus)"}, {type: [".o-discuss-ChannelSelector input", {en: spring-fair, hu: tavaszi-vásár, es: feria-de-primavera, ro: targ-de-primavara}]}, {wait: ".o-discuss-ChannelSelector-list"}]
+      mark: ".o-discuss-ChannelSelector"
+      crop: [.o-mail-DiscussSidebar]
+  - shot: {id: productivity-discuss-channel-settings, record: sales, open: mail.discuss_channel_action_view, mark: "%group_public_id", crop: form}
+  - shot:
+      id: productivity-discuss-invite-members
+      path: *sales
+      do: [{click: ".o-mail-Discuss-headerActions button:has(.fa-user-plus)"}, {wait: .o-discuss-ChannelInvitation-search}]
+      crop: [.o-discuss-ChannelInvitation-search, .o-discuss-ChannelInvitation-invitationBox, .o-mail-Discuss-headerActions]
+      pad: 16
+  - find: {key: mem1, model: discuss.channel.member, domain: [[channel_id, "=", "@sales"], [partner_id, "=", "@laura"]]}
+  - record: {key: rtc1, model: discuss.channel.rtc.session, sudo: true, values: {channel_member_id: "@mem1"}}
+  - shot: {id: productivity-discuss-meeting, path: *sales, do: [{wait: .o-discuss-Call}, {click: ".o-discuss-CallActionList button:has(.fa-phone)"}, {wait: ".o-discuss-CallActionList .btn-danger"}], mark: .o-discuss-CallActionList-bar, crop: [.o-mail-Discuss-content]}
+  - shot: {id: productivity-discuss-preferences, open: base.action_res_users, record: me_user, app: base.menu_administration, tab: preferences, mark: "%notification_type", crop: form}
+  - shot: {id: productivity-discuss-other-apps, open: contacts.action_contacts, app: contacts.menu_contacts, mark: ".o_menu_systray button:has(.fa-comments)"}
+
+  # --- Canned responses ------------------------------------------------------------------------------
+  - record: {key: c1, model: mail.canned.response, values: {source: {en: greeting, hu: köszöntés, es: saludo, ro: salut}, substitution: &hello {en: "Hello, thank you for your message. How can I help you?", hu: "Üdvözlöm, köszönjük az üzenetét. Miben segíthetek?", es: "Hola, gracias por su mensaje. ¿En qué puedo ayudarle?", ro: "Bună ziua, vă mulțumim pentru mesaj. Cu ce vă pot ajuta?"}}}
+  - record: {key: c2, model: mail.canned.response, values: {source: {en: hours, hu: nyitvatartás, es: horario, ro: program}, substitution: {en: "Our showroom is open Monday to Friday from 9 a.m. to 5 p.m.", hu: "Bemutatótermünk hétfőtől péntekig 9 és 17 óra között van nyitva.", es: "Nuestra exposición abre de lunes a viernes de 9 a 17 h.", ro: "Showroomul nostru este deschis de luni până vineri între 9 și 17."}}}
+  - record: {key: c3, model: mail.canned.response, values: {source: {en: bye, hu: viszlát, es: adiós, ro: pa}, substitution: {en: "Thank you for contacting us, have a nice day!", hu: "Köszönjük megkeresését, szép napot kívánunk!", es: "Gracias por contactar con nosotros. ¡Que tenga un buen día!", ro: "Vă mulțumim că ne-ați contactat. O zi frumoasă!"}}}
+  - shot: {id: productivity-canned-responses-list, open: mail.mail_canned_response_action, mark: "th[data-name=source], td[name=source], th[data-name=substitution], td[name=substitution]"}
+  - shot:
+      id: productivity-canned-responses-using
+      path: &direct "/odoo/action-mail.action_discuss?active_id=discuss.channel_@direct"
+      do: [{type: [.o-mail-Composer-input, ":"]}, {wait: .o-mail-Composer-suggestionList}]
+      mark: .o-mail-Composer-suggestionList .o-open, .o-mail-NavigableList
+      crop: [.o-mail-Discuss-content]
+  - message: {record: direct, at: 0, author: admin, text: *hello}
+  - shot: {id: productivity-canned-responses-sample, path: *direct, do: [{wait: ".o-mail-Message"}], crop: [.o-mail-Discuss-content]}
+
+  # --- Settings --------------------------------------------------------------------------------------
+  - settings: {use_twilio_rtc_servers: true, twilio_account_sid: AC00000000000000000000000000000000, twilio_account_token: "00000000000000000000000000000000"}
+  - shot: {id: productivity-ice-servers-odoo-settings, open: &config base_setup.action_general_configuration, app: base.menu_administration, mark: ".o_setting_box:has(%use_twilio_rtc_servers) > .o_setting_right_pane"}
+  - shot: {id: productivity-ice-servers-button, open: *config, app: base.menu_administration, mark: "button[name='@xml:mail.action_ice_servers']", crop: [".o_setting_box:has(button[name='@xml:mail.action_ice_servers'])"], pad: 14}
+  - settings: {use_twilio_rtc_servers: false}
+  - record: {key: ice1, model: mail.ice.server, values: {server_type: stun, uri: "stun.eyssen.example:3478"}}
+  - record: {key: ice2, model: mail.ice.server, values: {server_type: turn, uri: "turn.eyssen.example:3478", username: discuss, credential: example-only}}
+  - shot: {id: productivity-ice-servers-list, open: mail.action_ice_servers, app: base.menu_administration, crop: list}
+
+  # --- The chatter -----------------------------------------------------------------------------------
+  - lead: {key: deal, name: {en: "Furniture for the new office", hu: "Bútorok az új irodába", es: "Mobiliario para la nueva oficina", ro: "Mobilier pentru biroul nou"}, partner: office_customer, at: -6, stage: 2, revenue: 15000}
+  - message: {record: deal, at: -5, author: office_customer, kind: email, text: {en: "<p>Hello,</p><p>Could you also quote ten desk lamps?</p>", hu: "<p>Üdvözlöm!</p><p>Tíz asztali lámpára is tudnának ajánlatot adni?</p>", es: "<p>Hola:</p><p>¿Podrían presupuestar también diez lámparas de escritorio?</p>", ro: "<p>Bună ziua,</p><p>Puteți include în ofertă și zece lămpi de birou?</p>"}}
+  - message: {record: deal, at: -4, author: admin, text: {en: "<p>Of course, you will receive the updated quotation tomorrow.</p>", hu: "<p>Természetesen, a módosított ajánlatot holnap küldjük.</p>", es: "<p>Por supuesto, mañana recibirá el presupuesto actualizado.</p>", ro: "<p>Desigur, veți primi mâine oferta actualizată.</p>"}}
+  - shot: {id: productivity-chatter-send-message, record: deal, app: crm.crm_menu_root, do: [{click: .o-mail-Chatter-sendMessage}, {wait: ".o-mail-Chatter .o-mail-Composer"}], mark: ".o-mail-Chatter-top .small:has(> .fw-bold)"}
+  - shot: {id: productivity-chatter-expand-icon, record: deal, app: crm.crm_menu_root, do: [{click: .o-mail-Chatter-sendMessage}, {wait: .o-mail-Composer-fullComposer}], mark: .o-mail-Composer-fullComposer, crop: &chatter [.o-mail-Chatter]}
+  - shot: {id: productivity-chatter-full-composer, record: deal, app: crm.crm_menu_root, do: &full [{click: .o-mail-Chatter-sendMessage}, {click: .o-mail-Composer-fullComposer}, {wait: ".modal %subject"}], crop: modal}
+  - shot: {id: productivity-chatter-notify-followers, record: deal, app: crm.crm_menu_root, do: *full, mark: ".modal %notify_followers", crop: modal}
+  - record: {key: archive, model: res.partner, values: {name: {en: "Archive mailbox", hu: "Archív postafiók", es: "Buzón de archivo", ro: "Căsuță de arhivă"}, email: archive@eyssen.example}}
+  - shot:
+      id: productivity-chatter-cc-bcc
+      record: deal
+      app: crm.crm_menu_root
+      do: [*full, {fill: [".modal %partner_cc_ids input", {en: "Laura Bennett", hu: "Szabó Eszter", es: "Marta Serrano", ro: "Ioana Stan"}]}, {click: "first: .o-autocomplete--dropdown-item"}, {fill: [".modal %partner_bcc_ids input", {en: Archive, hu: Archív, es: Buzón, ro: Căsuță}]}, {click: "first: .o-autocomplete--dropdown-item"}, {click: ".modal %subject input"}]
+      mark: ".modal %partner_cc_ids, .modal %partner_bcc_ids"
+      crop: modal
+  - shot:
+      id: productivity-chatter-ai-prompt
+      record: deal
+      app: crm.crm_menu_root
+      do: [*full, {click: ".modal .o_field_widget button[data-hotkey=c], .modal button.btn-light[data-hotkey=c]"}, {wait: .o-prompt-input}, {fill: [".o-prompt-input textarea", {en: "Write a short follow-up email about our furniture offer.", hu: "Írj egy rövid utókövető e-mailt a bútorajánlatunkról.", es: "Escribe un breve correo de seguimiento sobre nuestro presupuesto de mobiliario.", ro: "Scrie un scurt e-mail de revenire despre oferta noastră de mobilier."}]}]
+      crop: ["last: .modal-content"]
+  - shot:
+      id: productivity-chatter-ai-draft
+      record: deal
+      app: crm.crm_menu_root
+      do: [*full, {fill: [".modal .odoo-editor-editable", {en: "Hello, I am following up on the furniture offer for your new office. Do you have any questions about it? I would be happy to arrange a visit to our showroom this week.", hu: "Üdvözlöm! Az új irodájukba szánt bútorajánlatunkkal kapcsolatban keresem. Van-e kérdése az ajánlattal kapcsolatban? Szívesen egyeztetek egy bemutatótermi látogatást erre a hétre.", es: "Hola: le escribo en relación con el presupuesto de mobiliario para su nueva oficina. ¿Tiene alguna pregunta? Con gusto organizamos una visita a nuestra exposición esta semana.", ro: "Bună ziua, revin cu privire la oferta de mobilier pentru biroul dvs. nou. Aveți întrebări despre ofertă? Cu plăcere stabilim o vizită la showroomul nostru în această săptămână."}]}]
+      crop: modal
+  - shot:
+      id: productivity-chatter-edit-subscription
+      record: deal
+      app: crm.crm_menu_root
+      do: [{click: .o-mail-Followers-button}, {click: "first: .o-mail-Follower button:has(.fa-pencil), .o-mail-Follower .fa-pencil"}, {wait: .modal-content}]
+      mark: ".modal .modal-body"
+      crop: modal
+  - shot: {id: productivity-chatter-edit-message, record: deal, app: crm.crm_menu_root, do: &menu [{hover: "first: .o-mail-Chatter .o-mail-Message"}, {click: "first: .o-mail-Message-actions button.dropdown-toggle, .o-mail-Message-actions .o-dropdown"}, {wait: .o-mail-Message-moreMenu}], mark: ".o-mail-Message-moreMenu .o-dropdown-item:has(.fa-pencil)", crop: *chatter}
+  - shot:
+      id: productivity-chatter-search
+      record: deal
+      app: crm.crm_menu_root
+      do: [{click: ".o-mail-Chatter-topbar button:has(.oi-search)"}, {fill: [".o-mail-Chatter-topbar input", {en: lamps, hu: lámp, es: lámparas, ro: lămpi}]}, {key: Enter}, {wait: .o-mail-MessageCard-jump}, {hover: "first: .o-mail-MessageCardList .card"}]
+      mark: [".o-mail-Chatter-topbar .oi-search", ".o-mail-MessageCard-jump"]
+      crop: *chatter
+  - settings: {google_translate_api_key: example-only}
+  - message: {record: deal, at: -1, author: office_customer, kind: email, text: {en: "<p>Guten Tag, wann können Sie die Möbel liefern?</p>", hu: "<p>Guten Tag, wann können Sie die Möbel liefern?</p>", es: "<p>Guten Tag, wann können Sie die Möbel liefern?</p>", ro: "<p>Guten Tag, wann können Sie die Möbel liefern?</p>"}}
+  - find: {key: german, model: mail.message, domain: [[model, "=", crm.lead], [res_id, "=", "@deal"], [message_type, "=", email]], order: id desc}
+  - record: {key: translated, model: mail.message.translation, sudo: true, values: {message_id: "@german", source_lang: de, target_lang: {en: en, hu: hu, es: es, ro: ro}, body: {en: "<p>Hello, when can you deliver the furniture?</p>", hu: "<p>Jó napot, mikor tudják szállítani a bútorokat?</p>", es: "<p>Buenos días, ¿cuándo pueden entregar los muebles?</p>", ro: "<p>Bună ziua, când puteți livra mobilierul?</p>"}}}
+  - shot: {id: productivity-chatter-translate, record: deal, app: crm.crm_menu_root, do: [*menu, {click: ".o-mail-Message-moreMenu .o-dropdown-item:has(.fa-language)"}, {wait: ".o-mail-Message-translated, .o-mail-Message:has-text('de'), .o-mail-Message"}, *menu], mark: ".o-mail-Message-moreMenu .o-dropdown-item:has(.fa-language)", crop: *chatter}
+  - message: {record: deal, at: 0, author: admin, text: {en: "<p>I have asked the warehouse about the lamps in <a href='#' class='o_channel_redirect' data-oe-model='discuss.channel' data-oe-id='2'>#warehouse</a>.</p>", hu: "<p>A lámpákról a raktárat kérdeztem itt: <a href='#' class='o_channel_redirect' data-oe-model='discuss.channel' data-oe-id='2'>#raktár</a>.</p>", es: "<p>He preguntado por las lámparas en <a href='#' class='o_channel_redirect' data-oe-model='discuss.channel' data-oe-id='2'>#almacén</a>.</p>", ro: "<p>Am întrebat despre lămpi în <a href='#' class='o_channel_redirect' data-oe-model='discuss.channel' data-oe-id='2'>#depozit</a>.</p>"}}
+  - shot: {id: productivity-discuss-channel-in-chatter, record: deal, app: crm.crm_menu_root, mark: "first: .o-mail-Message a.o_channel_redirect", crop: *chatter}
+  - activity: {key: a1, record: deal, type: mail.mail_activity_data_email, due: -2, summary: {en: "Send the brochure", hu: "Prospektus elküldése", es: "Enviar el folleto", ro: "Trimiterea broșurii"}}
+  - activity: {key: a2, record: deal, type: mail.mail_activity_data_call, due: 0, summary: {en: "Discuss the delivery date", hu: "Szállítási időpont egyeztetése", es: "Acordar la fecha de entrega", ro: "Stabilirea datei de livrare"}}
+  - activity: {key: a3, record: deal, type: mail.mail_activity_data_meeting, due: 4, summary: {en: "Visit to the new office", hu: "Látogatás az új irodában", es: "Visita a la nueva oficina", ro: "Vizită la biroul nou"}}
+  - write: {key: a2, values: {note: {en: "<p>Ask whether the elevator can be used.</p>", hu: "<p>Rákérdezni, használható-e a lift.</p>", es: "<p>Preguntar si se puede usar el ascensor.</p>", ro: "<p>De întrebat dacă se poate folosi liftul.</p>"}}}
+  - shot: {id: productivity-chatter-activity-icons, record: deal, app: crm.crm_menu_root, crop: [.o-mail-ActivityList]}
+  - shot: {id: productivity-chatter-activity-details, record: deal, app: crm.crm_menu_root, do: [{click: ".o-mail-Activity:nth-of-type(2) .fa-info-circle, .o-mail-Activity:has(.text-warning) .fa-info-circle"}, {wait: .o-mail-Activity-details}], crop: [.o-mail-ActivityList]}
+  - record: {key: plan, model: ir.attachment, values: {name: {en: floor-plan.pdf, hu: alaprajz.pdf, es: plano-de-planta.pdf, ro: plan-etaj.pdf}, res_model: crm.lead, res_id: "@deal", datas: {pdf: {title: {en: "Floor plan", hu: Alaprajz, es: "Plano de planta", ro: "Plan etaj"}, lines: [{en: "Office on the third floor", hu: "Iroda a harmadik emeleten", es: "Oficina en la tercera planta", ro: "Birou la etajul trei"}]}}}}
+  - shot: {id: productivity-chatter-attach-files, record: deal, app: crm.crm_menu_root, do: [{click: .o-mail-Chatter-attachFiles}, {wait: .o-mail-AttachmentBox}], mark: [.o-mail-Chatter-attachFiles, .o-mail-AttachmentBox], crop: *chatter}
+  - ui: {record: deal, app: crm.crm_menu_root, do: [{click: ".o-mail-Activity:has(.text-warning) .o-mail-Activity-markDone"}, {fill: [".o-mail-ActivityMarkAsDone textarea", {en: "They would like the delivery on March 24.", hu: "Március 24-ére kérik a szállítást.", es: "Quieren la entrega el 24 de marzo.", ro: "Doresc livrarea pe 24 martie."}]}, {click: ".o-mail-ActivityMarkAsDone button[aria-label=Done], .o-mail-ActivityMarkAsDone .btn-primary"}, {wait: ".o-mail-Message:has(.fa-check), .o-mail-Message"}]}
+  - shot: {id: productivity-chatter-completed-activity, record: deal, app: crm.crm_menu_root, crop: *chatter}
+  - write: {key: office_customer, values: {phone: {en: "+1 512-555-0142", hu: "+36 52 000 142", es: "+34 954 00 01 42", ro: "+40 256 000 142"}}}
+  - record: {key: fresh, model: res.partner, values: {name: {en: "Birch Street Studio LLC", hu: "Nyírfa Stúdió Kft.", es: "Estudio Abedul, S.L.", ro: "Studio Mesteacăn S.R.L."}, is_company: true}}
+  - shot: {id: productivity-chatter-creation-message, record: fresh, open: &contacts contacts.action_contacts, app: contacts.menu_contacts, crop: *chatter}
+  - order: {key: so1, partner: office_customer, at: -2, lines: [[desk, 3]], then: action_confirm}
+  - message: {record: so1, at: 0, author: admin, note: true, text: {en: "<p>The customer would like delivery in the morning.</p>", hu: "<p>Az ügyfél délelőtti szállítást kér.</p>", es: "<p>El cliente prefiere la entrega por la mañana.</p>", ro: "<p>Clientul dorește livrarea dimineața.</p>"}}
+  - shot: {id: productivity-chatter-thread-update, record: so1, app: sale.sale_menu_root}
+  - message: {record: deal, at: 0, author: laura, kind: email, text: {en: "<p>The customer confirmed the delivery date.</p>", hu: "<p>Az ügyfél megerősítette a szállítási időpontot.</p>", es: "<p>El cliente ha confirmado la fecha de entrega.</p>", ro: "<p>Clientul a confirmat data livrării.</p>"}}
+
+  # --- Mailbox ---------------------------------------------------------------------------------------
+  - record: {key: l1, model: mail.label, values: {name: {en: Offers, hu: Ajánlatok, es: Presupuestos, ro: Oferte}, color: 4, user_id: "@xml:base.user_admin"}}
+  - record: {key: l2, model: mail.label, values: {name: {en: Deliveries, hu: Szállítások, es: Entregas, ro: Livrări}, color: 10, user_id: "@xml:base.user_admin"}}
+  - shot: {id: productivity-mailbox-overview, open: mailbox.mailbox_action_view, app: mailbox.menu_mailbox_root, ready: ".o_action_manager .o_searchview", do: [{click: ".o_facet_remove"}, {click: "button:has(> .fa-list)"}, {pause: 800}, {click: "first: .o_mailbox_message_rows > *"}, {wait: .o_mailbox_preview_header}]}
+
+  # The quick search appears from twenty conversations up.
+  - record: {key: ch0, model: discuss.channel, at: -10, values: {name: {en: design, hu: tervezés, es: diseño, ro: proiectare}, channel_type: channel, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@laura"}]}}
+  - record: {key: ch1, model: discuss.channel, at: -10, values: {name: {en: purchasing, hu: beszerzés, es: compras, ro: achizitii}, channel_type: channel, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@laura"}]}}
+  - record: {key: ch2, model: discuss.channel, at: -10, values: {name: {en: accounting, hu: könyvelés, es: contabilidad, ro: contabilitate}, channel_type: channel, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@laura"}]}}
+  - record: {key: ch3, model: discuss.channel, at: -10, values: {name: {en: human-resources, hu: személyügy, es: recursos-humanos, ro: resurse-umane}, channel_type: channel, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@laura"}]}}
+  - record: {key: ch4, model: discuss.channel, at: -10, values: {name: {en: marketing, hu: marketing, es: marketing, ro: marketing}, channel_type: channel, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@laura"}]}}
+  - record: {key: ch5, model: discuss.channel, at: -10, values: {name: {en: after-sales, hu: ügyfélszolgálat, es: posventa, ro: post-vanzare}, channel_type: channel, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@laura"}]}}
+  - record: {key: ch6, model: discuss.channel, at: -10, values: {name: {en: workshop, hu: műhely, es: taller, ro: atelier}, channel_type: channel, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@laura"}]}}
+  - record: {key: ch7, model: discuss.channel, at: -10, values: {name: {en: quality, hu: minőség, es: calidad, ro: calitate}, channel_type: channel, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@laura"}]}}
+  - record: {key: ch8, model: discuss.channel, at: -10, values: {name: {en: deliveries, hu: szállítás, es: entregas, ro: livrari}, channel_type: channel, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@laura"}]}}
+  - record: {key: ch9, model: discuss.channel, at: -10, values: {name: {en: showroom, hu: bemutatóterem, es: exposicion, ro: showroom}, channel_type: channel, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@laura"}]}}
+  - record: {key: ch10, model: discuss.channel, at: -10, values: {name: {en: webshop, hu: webáruház, es: tienda-web, ro: magazin-online}, channel_type: channel, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@laura"}]}}
+  - record: {key: ch11, model: discuss.channel, at: -10, values: {name: {en: it-support, hu: informatika, es: informatica, ro: suport-it}, channel_type: channel, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@laura"}]}}
+  - record: {key: ch12, model: discuss.channel, at: -10, values: {name: {en: projects, hu: projektek, es: proyectos, ro: proiecte}, channel_type: channel, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@laura"}]}}
+  - record: {key: ch13, model: discuss.channel, at: -10, values: {name: {en: sales-reports, hu: értékesítési-riportok, es: informes-de-ventas, ro: rapoarte-vanzari}, channel_type: channel, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@laura"}]}}
+  - record: {key: ch14, model: discuss.channel, at: -10, values: {name: {en: events, hu: rendezvények, es: eventos, ro: evenimente}, channel_type: channel, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@laura"}]}}
+  - record: {key: ch15, model: discuss.channel, at: -10, values: {name: {en: ideas, hu: ötletek, es: ideas, ro: idei}, channel_type: channel, channel_member_ids: [{partner_id: "@admin"}, {partner_id: "@laura"}]}}
+  - shot:
+      id: productivity-discuss-quick-search
+      path: *sales
+      do: [{fill: [".o-mail-DiscussSidebar input", {en: sales, hu: érték, es: ventas, ro: vanz}]}]
+      mark: ".o-mail-DiscussSidebar input"
+      crop: [.o-mail-DiscussSidebar]

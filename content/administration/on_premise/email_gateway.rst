@@ -2,18 +2,18 @@
 Email gateway
 =============
 
-The Odoo mail gateway allows you to inject directly all the received emails in Odoo.
+The eYssen mail gateway allows you to inject directly all the received emails in eYssen.
 
 Its principle is straightforward: your SMTP server executes the "mailgate" script for every new
 incoming email.
 
-The script takes care of connecting to your Odoo database through XML-RPC, and send the emails via
+The script takes care of connecting to your eYssen database through XML-RPC, and send the emails via
 the `MailThread.message_process()` feature.
 
 Prerequisites
 -------------
 
-- Administrator access to the Odoo database.
+- Administrator access to the eYssen database.
 - Your own mail server such as Postfix or Exim.
 - Technical knowledge on how to configure an email server.
 

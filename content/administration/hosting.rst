@@ -18,7 +18,7 @@ From on-premise to eYssen Cloud
 .. important::
    - Shared hosting is *not* compatible with **custom modules**, i.e., modules that are not part of
      the eYssen code. Uninstall them first, or choose private hosting.
-   - The database must run Odoo 18.0. A database with an earlier version must be upgraded
+   - The database must run version 18.0. A database with an earlier version must be upgraded
      first.
 
 #. For shared hosting, create a :ref:`duplicate of the database <on-premise/duplicate>` and
@@ -54,7 +54,7 @@ From eYssen Cloud to on-premise
 ===============================
 
 #. `Contact eYssen <https://www.eyssen.com/contactus>`_ and request a full backup of the database.
-   It is a standard Odoo backup that contains the database and the filestore.
+   It is a standard backup that contains the database and the filestore.
 #. For private hosting, download the content of :file:`~/code/user` in VS Code, or push it to your
    own repository.
 #. Install the eYssen code and the custom modules on the server. It must be at least as recent as

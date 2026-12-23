@@ -15,7 +15,7 @@ Open VS Code
 #. Wait while the :guilabel:`Starting VS Code…` page is displayed. The editor only starts when it is
    needed, which usually takes a few seconds.
 #. Enter the VS Code password of the instance. eYssen provides it with the instance. It is not the
-   password of an Odoo user.
+   password of an eYssen user.
 
 The editor stops after eight hours without use and starts again at the next visit. An open browser
 tab counts as use.
@@ -67,5 +67,5 @@ the server restarts or is replaced:
    - Edited files must first be saved in the editor. Automatic saving in VS Code is turned off by
      default, so that a half-finished change is not used by accident.
    - Files stored outside the home directory are lost when the server restarts.
-   - Python packages installed from the terminal are not available to the Odoo server. If a module
+   - Python packages installed from the terminal are not available to the eYssen server. If a module
      needs an additional package, `contact eYssen <https://www.eyssen.com/contactus>`_.

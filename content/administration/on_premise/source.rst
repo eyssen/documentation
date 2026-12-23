@@ -2,38 +2,28 @@
 Source install
 ==============
 
-The source 'installation' is not about installing Odoo but running it directly from the source
-instead.
+eYssen runs directly from its source code. There is no separate installer: download the source code,
+prepare the environment, and start the server.
 
-Using the Odoo source can be more convenient for module developers as it is more easily accessible
-than using packaged installers.
-
-It makes starting and stopping Odoo more flexible and explicit than the services set up by the
-packaged installers. Also, it allows overriding settings using `command-line parameters
+The server is started and stopped from the command line, where the settings can be overridden with
+`command-line parameters
 <https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline>`_ without
-needing to edit a configuration file.
-
-Finally, it provides greater control over the system's setup and allows to more easily keep (and
-run) multiple versions of Odoo side-by-side.
+needing to edit a configuration file. It is also easy to keep (and run) multiple versions of eYssen
+side-by-side.
 
 Fetch the sources
 -----------------
 
-There are two ways to obtain the source code of Odoo: as a ZIP **archive** or through **Git**.
+The source code of eYssen is available in the `eYssen repository on GitHub
+<https://github.com/eyssen/eyssen>`_. There are two ways to obtain it: as a ZIP **archive** or
+through **Git**.
 
 Archive
 ~~~~~~~
 
-Community edition:
-
-- `Odoo download page <https://www.odoo.com/page/download>`_
-- `GitHub Community repository <https://github.com/odoo/odoo>`_
-- `Nightly server <https://nightly.odoo.com>`_
-
-Enterprise edition:
-
-- `Odoo download page <https://www.odoo.com/page/download>`_
-- `GitHub Enterprise repository <https://github.com/odoo/enterprise>`_
+On the page of the `repository <https://github.com/eyssen/eyssen>`_, select the branch of the
+version (e.g., `18.0`), click :guilabel:`Code`, and select :guilabel:`Download ZIP`. Then, extract
+the archive.
 
 .. _install/source/git:
 
@@ -44,10 +34,8 @@ Git
    It is required to have `Git <https://git-scm.com/>`_ installed, and it is recommended to have a
    basic knowledge of Git commands to proceed.
 
-To clone a Git repository, choose between cloning with HTTPS or SSH. In most cases, the best option
-is HTTPS. However, choose SSH to contribute to Odoo source code or when following the `Getting
-Started developer tutorial
-<https://www.odoo.com/documentation/18.0/developer/tutorials/server_framework_101.html>`_.
+To clone the repository, choose between cloning with HTTPS or SSH. In most cases, the best option is
+HTTPS. Replace `18.0` with the version to install.
 
 .. tabs::
 
@@ -59,15 +47,13 @@ Started developer tutorial
 
             .. code-block:: console
 
-               $ git clone https://github.com/odoo/odoo.git
-               $ git clone https://github.com/odoo/enterprise.git
+               $ git clone --branch 18.0 https://github.com/eyssen/eyssen.git
 
          .. tab:: Clone with SSH
 
             .. code-block:: console
 
-               $ git clone git@github.com:odoo/odoo.git
-               $ git clone git@github.com:odoo/enterprise.git
+               $ git clone --branch 18.0 git@github.com:eyssen/eyssen.git
 
    .. group-tab:: Windows
 
@@ -77,15 +63,13 @@ Started developer tutorial
 
             .. code-block:: doscon
 
-               C:\> git clone https://github.com/odoo/odoo.git
-               C:\> git clone https://github.com/odoo/enterprise.git
+               C:\> git clone --branch 18.0 https://github.com/eyssen/eyssen.git
 
          .. tab:: Clone with SSH
 
             .. code-block:: doscon
 
-               C:\> git clone git@github.com:odoo/odoo.git
-               C:\> git clone git@github.com:odoo/enterprise.git
+               C:\> git clone --branch 18.0 git@github.com:eyssen/eyssen.git
 
    .. group-tab:: Mac OS
 
@@ -95,22 +79,13 @@ Started developer tutorial
 
             .. code-block:: console
 
-               $ git clone https://github.com/odoo/odoo.git
-               $ git clone https://github.com/odoo/enterprise.git
+               $ git clone --branch 18.0 https://github.com/eyssen/eyssen.git
 
          .. tab:: Clone with SSH
 
             .. code-block:: console
 
-               $ git clone git@github.com:odoo/odoo.git
-               $ git clone git@github.com:odoo/enterprise.git
-
-.. note::
-   **The Enterprise git repository does not contain the full Odoo source code**. It is only a
-   collection of extra add-ons. The main server code is in the Community edition. Running the
-   Enterprise version means running the server from the Community version with the `addons-path`
-   option set to the folder with the Enterprise edition. It is required to clone both the Community
-   and Enterprise repositories to have a working Odoo Enterprise installation.
+               $ git clone --branch 18.0 git@github.com:eyssen/eyssen.git
 
 .. _install/source/prepare:
 
@@ -120,11 +95,7 @@ Prepare
 Python
 ~~~~~~
 
-Odoo requires **Python 3.10** or later to run.
-
-.. versionchanged:: 17
-    Minimum requirement updated from Python 3.7 to Python 3.10.
-
+eYssen requires **Python 3.12** or later to run.
 
 .. tabs::
 
@@ -146,8 +117,8 @@ Odoo requires **Python 3.10** or later to run.
       to download and install Python 3 if needed.
 
 .. note::
-   If Python 3 is already installed, make sure that the version is 3.10 or above, as previous
-   versions are not compatible with Odoo.
+   If Python 3 is already installed, make sure that the version is 3.12 or above, as previous
+   versions are not compatible with eYssen.
 
    .. tabs::
 
@@ -194,7 +165,7 @@ Odoo requires **Python 3.10** or later to run.
 PostgreSQL
 ~~~~~~~~~~
 
-Odoo uses PostgreSQL as its database management system.
+eYssen uses PostgreSQL as its database management system.
 
 .. tabs::
 
@@ -222,7 +193,7 @@ Odoo uses PostgreSQL as its database management system.
          `$PATH` variable by following the `Postgres.app CLI tools instructions
          <https://postgresapp.com/documentation/cli-tools.html>`_.
 
-By default, the only user is `postgres`. As Odoo forbids connecting as `postgres`, create a new
+By default, the only user is `postgres`. As eYssen forbids connecting as `postgres`, create a new
 PostgreSQL user.
 
 .. tabs::
@@ -283,11 +254,13 @@ Dependencies
 
             .. code-block:: console
 
-               $ cd odoo #CommunityPath
+               $ cd eyssen
                $ sudo ./setup/debinstall.sh
 
             The `setup/debinstall.sh` script will parse the `debian/control
-            <{GITHUB_PATH}/debian/control>`_ file and install the found packages.
+            <{GITHUB_PATH}/debian/control>`_ file and install the found packages. Then, install the
+            additional Python packages of eYssen, listed in the :file:`requirements-eyssen.txt`
+            file, with **pip**.
 
          .. tab:: Install with pip
 
@@ -304,28 +277,21 @@ Dependencies
 
                $ sudo apt install python3-pip libldap2-dev libpq-dev libsasl2-dev
 
-            Odoo dependencies are listed in the :file:`requirements.txt` file located at the root of
-            the Odoo Community directory.
-
-            .. note::
-               The Python packages in :file:`requirements.txt` are based on their stable/LTS
-               Debian/Ubuntu corresponding version at the moment of the Odoo release. For example,
-               for Odoo 15.0, the `python3-babel` package version is 2.8.0 in Debian Bullseye and
-               2.6.0 in Ubuntu Focal. The lowest version is then chosen in the
-               :file:`requirements.txt`.
+            The dependencies are listed in the :file:`requirements.txt` and
+            :file:`requirements-eyssen.txt` files located at the root of the eYssen directory.
 
             .. tip::
                It can be preferable not to mix Python module packages between different instances of
-               Odoo or with the system. However, it is possible to use `virtualenv
+               eYssen or with the system. However, it is possible to use `virtualenv
                <https://pypi.org/project/virtualenv/>`_ to create isolated Python environments.
 
-            Navigate to the path of the Odoo Community installation (:file:`CommunityPath`) and run
-            **pip** on the requirements file to install the requirements for the current user.
+            Navigate to the path of the eYssen installation (:file:`eYssenPath`) and run **pip** on
+            the requirements files to install the requirements for the current user.
 
             .. code-block:: console
 
-               $ cd /CommunityPath
-               $ pip install -r requirements.txt
+               $ cd /eYssenPath
+               $ pip install -r requirements.txt -r requirements-eyssen.txt
 
    .. group-tab:: Windows
 
@@ -333,41 +299,41 @@ Dependencies
       Studio <https://visualstudio.microsoft.com/downloads/>`_. Select **C++ build tools** in the
       **Workloads** tab and install them when prompted.
 
-      Odoo dependencies are listed in the `requirements.txt` file located at the root of the Odoo
-      Community directory.
+      The dependencies are listed in the :file:`requirements.txt` and :file:`requirements-eyssen.txt`
+      files located at the root of the eYssen directory.
 
          .. tip::
             It can be preferable not to mix Python module packages between different instances of
-            Odoo or with the system. However, it is possible to use `virtualenv
+            eYssen or with the system. However, it is possible to use `virtualenv
             <https://pypi.org/project/virtualenv/>`_ to create isolated Python environments.
 
-      Navigate to the path of the Odoo Community installation (`CommunityPath`) and run **pip** on
-      the requirements file in a terminal **with Administrator privileges**:
+      Navigate to the path of the eYssen installation (`eYssenPath`) and run **pip** on the
+      requirements files in a terminal **with Administrator privileges**:
 
       .. code-block:: doscon
 
-         C:\> cd \CommunityPath
+         C:\> cd \eYssenPath
          C:\> pip install setuptools wheel
-         C:\> pip install -r requirements.txt
+         C:\> pip install -r requirements.txt -r requirements-eyssen.txt
 
    .. group-tab:: Mac OS
 
-      Odoo dependencies are listed in the `requirements.txt` file located at the root of the Odoo
-      Community directory.
+      The dependencies are listed in the :file:`requirements.txt` and :file:`requirements-eyssen.txt`
+      files located at the root of the eYssen directory.
 
          .. tip::
             It can be preferable not to mix Python module packages between different instances of
-            Odoo or with the system. However, it is possible to use `virtualenv
+            eYssen or with the system. However, it is possible to use `virtualenv
             <https://pypi.org/project/virtualenv/>`_ to create isolated Python environments.
 
-      Navigate to the path of the Odoo Community installation (`CommunityPath`) and run **pip** on
-      the requirements file:
+      Navigate to the path of the eYssen installation (`eYssenPath`) and run **pip** on the
+      requirements files:
 
       .. code-block:: console
 
-         $ cd /CommunityPath
+         $ cd /eYssenPath
          $ pip3 install setuptools wheel
-         $ pip3 install -r requirements.txt
+         $ pip3 install -r requirements.txt -r requirements-eyssen.txt
 
       .. warning::
          Non-Python dependencies must be installed with a package manager (`Homebrew
@@ -426,21 +392,16 @@ Dependencies
 
 .. _install/source/running_odoo:
 
-Running Odoo
-------------
+Running eYssen
+--------------
 
-Once all dependencies are set up, Odoo can be launched by running `odoo-bin`, the command-line
-interface of the server. It is located at the root of the Odoo Community directory.
+Once all dependencies are set up, eYssen can be launched by running `odoo-bin`, the command-line
+interface of the server. It is located at the root of the eYssen directory.
 
 To configure the server, either specify `command-line arguments
 <https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-server>`_ or
 a `configuration file
 <https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-config>`_.
-
-.. tip::
-   For the Enterprise edition, add the path to the `enterprise` add-ons to the `addons-path`
-   argument. Note that it must come before the other paths in `addons-path` for add-ons to be loaded
-   correctly.
 
 Common necessary configurations are:
 
@@ -455,20 +416,20 @@ A typical way to run the server would be:
 
       .. code-block:: console
 
-         $ cd /CommunityPath
+         $ cd /eYssenPath
          $ python3 odoo-bin --addons-path=addons -d mydb
 
-      Where `CommunityPath` is the path of the Odoo Community installation, and `mydb` is the name
+      Where `eYssenPath` is the path of the eYssen installation, and `mydb` is the name
       of the PostgreSQL database.
 
    .. group-tab:: Windows
 
       .. code-block:: doscon
 
-         C:\> cd CommunityPath/
+         C:\> cd eYssenPath/
          C:\> python odoo-bin -r dbuser -w dbpassword --addons-path=addons -d mydb
 
-      Where `CommunityPath` is the path of the Odoo Community installation, `dbuser` is the
+      Where `eYssenPath` is the path of the eYssen installation, `dbuser` is the
       PostgreSQL login, `dbpassword` is the PostgreSQL password, and `mydb` is the name of the
       PostgreSQL database.
 
@@ -476,19 +437,19 @@ A typical way to run the server would be:
 
       .. code-block:: console
 
-         $ cd /CommunityPath
+         $ cd /eYssenPath
          $ python3 odoo-bin --addons-path=addons -d mydb
 
-      Where `CommunityPath` is the path of the Odoo Community installation, and `mydb` is the name
+      Where `eYssenPath` is the path of the eYssen installation, and `mydb` is the name
       of the PostgreSQL database.
 
 After the server has started (the INFO log `odoo.modules.loading: Modules loaded.` is printed), open
-http://localhost:8069 in a web browser and log into the Odoo database with the base administrator
+http://localhost:8069 in a web browser and log into the eYssen database with the base administrator
 account: use `admin` as the email and, again, `admin` as the password.
 
 .. tip::
    - From there, create and manage new :doc:`users <../../applications/general/users>`.
-   - The user account used to log into Odoo's web interface differs from the ``--db_user`` CLI
+   - The user account used to log into eYssen's web interface differs from the ``--db_user`` CLI
      argument.
 
 .. seealso::

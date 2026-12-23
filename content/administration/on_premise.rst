@@ -16,7 +16,6 @@ which executes all :file:`neutralize.sql` scripts for every installed module.
 
 .. toctree::
 
-   on_premise/packages
    on_premise/source
    on_premise/update
    on_premise/deploy

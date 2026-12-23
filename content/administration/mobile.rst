@@ -1,6 +1,6 @@
-================
-Odoo mobile apps
-================
+==================
+eYssen mobile apps
+==================
 
 Progressive web app (PWA)
 =========================
@@ -8,14 +8,14 @@ Progressive web app (PWA)
 PWAs are web-based applications designed to function across different devices and platforms,
 leveraging web browsers to deliver user experiences similar to native apps.
 
-The Odoo PWA features include:
+The eYssen PWA features include:
 
 - Quick access by adding the PWA to a device's home screen
 - Seamless and borderless navigation experience
 - Push notifications
 - SSO authentication
 
-To install the Odoo PWA, launch a browser supporting PWAs, and sign in to an Odoo database. The
+To install the eYssen PWA, launch a browser supporting PWAs, and sign in to an eYssen database. The
 instructions to install a PWA depend on the platform and browser used.
 
 .. tabs::
@@ -26,7 +26,7 @@ instructions to install a PWA depend on the platform and browser used.
       :guilabel:`Install`.
 
       **Firefox**: open Firefox's menu (:guilabel:`⋮`), select :guilabel:`Install`, and either touch
-      and hold the Odoo icon or tap :guilabel:`Add automatically`.
+      and hold the eYssen icon or tap :guilabel:`Add automatically`.
 
       The PWA can also be installed with **Samsung Internet**, **Edge**, and **Opera**.
 

@@ -2,9 +2,10 @@
 eYssen code
 ===========
 
-The eYssen code (`eyssen-owl`) contains Odoo and all the modules developed or maintained by eYssen. New
-features and corrections are added to it continuously. A private instance stays on its version until
-you change it. eYssen does not update it without you.
+The eYssen code (`eyssen-owl`) contains the whole program: the core, based on Odoo Community, and
+all the modules developed or maintained by eYssen. New features and corrections are added to it
+continuously. A private instance stays on its version until you change it. eYssen does not update it
+without you.
 
 Update the eYssen code regularly to receive security and bug fixes.
 
@@ -29,7 +30,7 @@ The steps are the same on single-server and multi-server instances.
 
       $ odoo-code pin --owl=18.0
 
-   `18.0` stands for the latest version of the eYssen code for Odoo 18.
+   `18.0` stands for the latest version of the eYssen 18 code.
 
 #. Wait until all servers are in the `ok` state:
 
@@ -42,8 +43,9 @@ The steps are the same on single-server and multi-server instances.
 The command does the following:
 
 #. It downloads the new version.
-#. It updates the installed modules whose code changed. Odoo keeps running during this step, but it can
-   be slower. If the update of a module fails, the pin does not move and the servers keep their code.
+#. It updates the installed modules whose code changed. eYssen keeps running during this step, but
+   it can be slower. If the update of a module fails, the pin does not move and the servers keep
+   their code.
 #. It pins the new version.
 #. The servers notice the change within about 30 seconds and restart with the new code.
 
@@ -52,7 +54,7 @@ The command does the following:
 Restart on one or more servers
 ------------------------------
 
-- **Single server**: the instance is not available while Odoo restarts. Update when few people are
+- **Single server**: the instance is not available while eYssen restarts. Update when few people are
   working.
 - **Multiple servers**: the servers restart one after another. Each one waits until the previous one
   works again, so the instance stays available.
@@ -102,5 +104,5 @@ If the problem persists, `contact eYssen <https://www.eyssen.com/contactus>`_ an
 Move to a new major version
 ===========================
 
-``odoo-code`` changes the version of the eYssen code within the same major version of Odoo. To
+``odoo-code`` changes the version of the eYssen code within the same major version. To
 move to a new major version, `contact eYssen <https://www.eyssen.com/contactus>`_.

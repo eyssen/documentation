@@ -2,7 +2,7 @@
 System configuration
 ====================
 
-This document describes basic steps to set up Odoo in production or on an
+This document describes basic steps to set up eYssen in production or on an
 internet-facing server. It follows :doc:`installation <../on_premise>`, and is
 not generally necessary for a development systems that is not exposed on the
 internet.
@@ -14,7 +14,7 @@ internet.
 dbfilter
 ========
 
-Odoo is a multi-tenant system: a single Odoo system may run and serve a number
+eYssen is a multi-tenant system: a single eYssen system may run and serve a number
 of database instances. It is also highly customizable, with customizations
 (starting from the modules being loaded) depending on the "current database".
 
@@ -23,10 +23,10 @@ company user: the database can be selected when logging in, and customizations
 loaded afterwards.
 
 However it is an issue for non-logged users (portal, website) which aren't
-bound to a database: Odoo needs to know which database should be used to load
+bound to a database: eYssen needs to know which database should be used to load
 the website page or perform the operation. If multi-tenancy is not used that is not an
 issue, there's only one database to use, but if there are multiple databases
-accessible Odoo needs a rule to know which one it should use.
+accessible eYssen needs a rule to know which one it should use.
 
 That is one of the purposes of ``--db-filter``:
 it specifies how the database should be selected based on the hostname (domain)
@@ -83,17 +83,17 @@ By default, PostgreSQL only allows connection over UNIX sockets and loopback
 connections (from "localhost", the same machine the PostgreSQL server is
 installed on).
 
-UNIX socket is fine if you want Odoo and PostgreSQL to execute on the same
-machine, and is the default when no host is provided, but if you want Odoo and
+UNIX socket is fine if you want eYssen and PostgreSQL to execute on the same
+machine, and is the default when no host is provided, but if you want eYssen and
 PostgreSQL to execute on different machines [#different-machines]_ it will
 need to `listen to network interfaces`_ [#remote-socket]_, either:
 
 * Only accept loopback connections and `use an SSH tunnel`_ between the
-  machine on which Odoo runs and the one on which PostgreSQL runs, then
-  configure Odoo to connect to its end of the tunnel
-* Accept connections to the machine on which Odoo is installed, possibly
+  machine on which eYssen runs and the one on which PostgreSQL runs, then
+  configure eYssen to connect to its end of the tunnel
+* Accept connections to the machine on which eYssen is installed, possibly
   over ssl (see `PostgreSQL connection settings`_ for details), then configure
-  Odoo to connect over the network
+  eYssen to connect over the network
 
 Configuration sample
 --------------------
@@ -119,16 +119,13 @@ in ``/etc/postgresql/<YOUR POSTGRESQL VERSION>/main/postgresql.conf`` set:
 
 .. _setup/deploy/odoo:
 
-Configuring Odoo
-----------------
+Configuring eYssen
+------------------
 
-Out of the box, Odoo connects to a local postgres over UNIX socket via port
+Out of the box, eYssen connects to a local postgres over UNIX socket via port
 5432. This can be overridden using `the database options
 <https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-server-database>`_
 when your Postgres deployment is not local and/or does not use the installation defaults.
-
-The :doc:`packaged installers <packages>` will automatically
-create a new user (``odoo``) and set it as the database user.
 
 * The database management screens are protected by the ``admin_passwd``
   setting. This setting can only be set using configuration files, and is
@@ -170,11 +167,11 @@ set:
 
 .. _postgresql_ssl_connect:
 
-SSL Between Odoo and PostgreSQL
--------------------------------
+SSL Between eYssen and PostgreSQL
+---------------------------------
 
-Since Odoo 11.0, you can enforce ssl connection between Odoo and PostgreSQL.
-in Odoo the db_sslmode control the ssl security of the connection
+You can enforce ssl connection between eYssen and PostgreSQL.
+in eYssen the db_sslmode control the ssl security of the connection
 with value chosen out of 'disable', 'allow', 'prefer', 'require', 'verify-ca'
 or 'verify-full'
 
@@ -185,7 +182,7 @@ or 'verify-full'
 Builtin server
 ==============
 
-Odoo includes built-in HTTP, cron, and live-chat servers, using either multi-threading or
+eYssen includes built-in HTTP, cron, and live-chat servers, using either multi-threading or
 multi-processing.
 
 The **multi-threaded** server is a simpler server primarily used for development, demonstrations,
@@ -233,8 +230,8 @@ LiveChat
 In multi-processing, a dedicated LiveChat worker is automatically started and listens on
 the ``--gevent-port``. By default, the HTTP requests will keep
 accessing the normal HTTP workers instead of the LiveChat one. You must deploy a proxy in front of
-Odoo and redirect incoming requests whose path starts with ``/websocket/`` to the LiveChat worker.
-You must also start Odoo in ``--proxy-mode`` so it uses the real
+eYssen and redirect incoming requests whose path starts with ``/websocket/`` to the LiveChat worker.
+You must also start eYssen in ``--proxy-mode`` so it uses the real
 client headers (such as hostname, scheme, and IP) instead of the proxy ones.
 
 Configuration sample
@@ -246,7 +243,7 @@ Configuration sample
 * 60 users / 6 = 10 <- theoretical number of worker needed
 * (4 * 2) + 1 = 9 <- theoretical maximal number of worker
 * We'll use 8 workers + 1 for cron. We'll also use a monitoring system to measure cpu load, and check if it's between 7 and 7.5 .
-* RAM = 9 * ((0.8*150) + (0.2*1024)) ~= 3GB RAM for Odoo
+* RAM = 9 * ((0.8*150) + (0.2*1024)) ~= 3GB RAM for eYssen
 
 in `the configuration file
 <https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-config-file>`_:
@@ -267,12 +264,12 @@ in `the configuration file
 HTTPS
 =====
 
-Whether it's accessed via website/web client or web service, Odoo transmits
+Whether it's accessed via website/web client or web service, eYssen transmits
 authentication information in cleartext. This means a secure deployment of
-Odoo must use HTTPS\ [#switching]_. SSL termination can be implemented via
+eYssen must use HTTPS\ [#switching]_. SSL termination can be implemented via
 just about any SSL termination proxy, but requires the following setup:
 
-* Enable Odoo's proxy mode (``--proxy-mode``). This should only be enabled when Odoo is behind a
+* Enable eYssen's proxy mode (``--proxy-mode``). This should only be enabled when eYssen is behind a
   reverse proxy
 * Set up the SSL termination proxy (`Nginx termination example`_)
 * Set up the proxying itself (`Nginx proxying example`_)
@@ -393,26 +390,25 @@ to prevent authenticated `CSRF`_.
   proxy_cookie_flags session_id samesite=lax secure;
 
 
-Odoo as a WSGI Application
-==========================
+eYssen as a WSGI Application
+============================
 
-It is also possible to mount Odoo as a standard WSGI_ application. Odoo
+It is also possible to mount eYssen as a standard WSGI_ application. eYssen
 provides the base for a WSGI launcher script as ``odoo-wsgi.example.py``. That
 script should be customized (possibly after copying it from the setup directory) to correctly set the
 configuration directly in ``odoo.tools.config`` rather than through the
 command-line or a configuration file.
 
 However the WSGI server will only expose the main HTTP endpoint for the web
-client, website and webservice API. Because Odoo does not control the creation
+client, website and webservice API. Because eYssen does not control the creation
 of workers anymore it can not setup cron or livechat workers
 
 Cron Workers
 ------------
 
-Starting one of the built-in Odoo servers next to the WSGI server is required to process cron jobs.
-That server must be configured to only process crons and not HTTP requests using the
-``--no-http`` cli option or the ``http_enable = False`` configuration
-file setting.
+Starting one of the built-in eYssen servers next to the WSGI server is required to process cron
+jobs. That server must be configured to only process crons and not HTTP requests using the
+``--no-http`` cli option or the ``http_enable = False`` configuration file setting.
 
 On Linux-like systems, using the multi-processing server over the multi-threading one is recommended
 to benefit from better hardware usage and increased stability, i.e., using
@@ -427,7 +423,7 @@ need a lot of processing power. All requests whose path starts with ``/websocket
 directed to that server. A regular (thread/process-based) WSGI server should be used for all other
 requests.
 
-The Odoo cron server can also be used to serve the live chat requests. Just drop
+The eYssen cron server can also be used to serve the live chat requests. Just drop
 the ``--no-http`` cli option from the cron server and make sure requests
 whose path starts with ``/websocket/`` are directed to this server, either on
 the ``--http-port`` (multi-threading server) or on
@@ -438,16 +434,16 @@ the ``--gevent-port`` (multi-processing server).
 Serving static files and attachments
 ====================================
 
-For development convenience, Odoo directly serves all static files and attachments in its modules.
+For development convenience, eYssen directly serves all static files and attachments in its modules.
 This may not be ideal when it comes to performances, and static files should generally be served by
 a static HTTP server.
 
 Serving static files
 --------------------
 
-Odoo static files are located in each module's :file:`static/` folder, so static files can be served
-by intercepting all requests to :samp:`/{MODULE}/static/{FILE}`, and looking up the right module
-(and file) in the various addons paths.
+eYssen static files are located in each module's :file:`static/` folder, so static files can be
+served by intercepting all requests to :samp:`/{MODULE}/static/{FILE}`, and looking up the right
+module (and file) in the various addons paths.
 
 It is recommended to set the ``Content-Security-Policy: default-src 'none'`` header on all images
 delivered by the web server. It is not strictly necessary as users cannot modify/inject content
@@ -485,49 +481,29 @@ The actual ``root`` and ``try_files`` directives are dependant on your installat
 your ``--addons-path``.
 
 .. example::
+   Say eYssen has been cloned in :file:`/opt/eyssen`, and that the ``--addons-path`` is
+   ``'/opt/eyssen/odoo/addons,/opt/eyssen/addons'``.
 
-   .. tabs::
+   The ``root`` and ``try_files`` should be:
 
-      .. group-tab:: Debian package
+   .. code-block:: nginx
 
-         Say Odoo has been installed via the **debian packages** for Community and Enterprise, and
-         that the ``--addons-path`` is
-         ``'/usr/lib/python3/dist-packages/odoo/addons'``.
-
-         The ``root`` and ``try_files`` should be:
-
-         .. code-block:: nginx
-
-            root /usr/lib/python3/dist-packages/odoo/addons;
-            try_files $uri @odoo;
-
-      .. group-tab:: Git sources
-
-         Say Odoo has been installed via the **sources**, that both the Community and Enterprise git
-         repositories were cloned in :file:`/opt/odoo/community` and :file:`/opt/odoo/enterprise`
-         respectively, and that the ``--addons-path`` is
-         ``'/opt/odoo/community/odoo/addons,/opt/odoo/community/addons,/opt/odoo/enterprise'``.
-
-         The ``root`` and ``try_files`` should be:
-
-         .. code-block:: nginx
-
-            root /opt/odoo;
-            try_files /community/odoo/addons$uri /community/addons$uri /enterprise$uri @odoo;
+      root /opt/eyssen;
+      try_files /odoo/addons$uri /addons$uri @odoo;
 
 Serving attachments
 -------------------
 
-Attachments are files stored in the filestore which access is regulated by Odoo. They cannot be
+Attachments are files stored in the filestore which access is regulated by eYssen. They cannot be
 directly accessed via a static web server as accessing them requires multiple lookups in the
 database to determine where the files are stored and whether the current user can access them or
 not.
 
-Nevertheless, once the file has been located and the access rights verified by Odoo, it is a good
-idea to serve the file using the static web server instead of Odoo. For Odoo to delegate serving
+Nevertheless, once the file has been located and the access rights verified by eYssen, it is a good
+idea to serve the file using the static web server instead of eYssen. For eYssen to delegate serving
 files to the static web server, the `X-Sendfile <https://tn123.org/mod_xsendfile/>`_ (apache) or
 `X-Accel <https://www.nginx.com/resources/wiki/start/topics/examples/x-accel/>`_ (nginx) extensions
-must be enabled and configured on the static web server. Once it is set up, start Odoo with the
+must be enabled and configured on the static web server. Once it is set up, start eYssen with the
 ``--x-sendfile`` CLI flag (this unique flag is used for both
 X-Sendfile and X-Accel).
 
@@ -544,9 +520,9 @@ X-Sendfile and X-Accel).
              alias /path/to/odoo/data-dir/filestore;
          }
 
-     In case you don't know what is the path to your filestore, start Odoo with the
+     In case you don't know what is the path to your filestore, start eYssen with the
      ``--x-sendfile`` option and navigate to the ``/web/filestore`` URL
-     directly via Odoo (don't navigate to the URL via NGINX). This logs a warnings, the message
+     directly via eYssen (don't navigate to the URL via NGINX). This logs a warnings, the message
      contains the configuration you need.
 
 
@@ -605,7 +581,7 @@ security-related topics:
 - Configure your server in multi-process mode with proper limits matching your typical
   usage (memory/CPU/timeouts). See also :ref:`builtin_server`.
 
-- Run Odoo behind a web server providing HTTPS termination with a valid SSL certificate,
+- Run eYssen behind a web server providing HTTPS termination with a valid SSL certificate,
   in order to prevent eavesdropping on cleartext communications. SSL certificates are
   cheap, and many free options exist.
   Configure the web proxy to limit the size of requests, set appropriate timeouts,
@@ -630,23 +606,23 @@ security-related topics:
   machines than the production ones. And apply the same security precautions as for
   production.
 
-- If your public-facing Odoo server has access to sensitive internal network resources
+- If your public-facing eYssen server has access to sensitive internal network resources
   or services (e.g. via a private VLAN), implement appropriate firewall rules to
-  protect those internal resources. This will ensure that the Odoo server cannot
+  protect those internal resources. This will ensure that the eYssen server cannot
   be used accidentally (or as a result of malicious user actions) to access or disrupt
   those internal resources.
   Typically this can be done by applying an outbound default DENY rule on the firewall,
-  then only explicitly authorizing access to internal resources that the Odoo server
+  then only explicitly authorizing access to internal resources that the eYssen server
   needs to access.
   `Systemd IP traffic access control <http://0pointer.net/blog/ip-accounting-and-access-lists-with-systemd.html>`_
   may also be useful to implement per-process network access control.
 
-- If your public-facing Odoo server is behind a Web Application Firewall, a load-balancer,
+- If your public-facing eYssen server is behind a Web Application Firewall, a load-balancer,
   a transparent DDoS protection service (like CloudFlare) or a similar network-level
-  device, you may wish to avoid direct access to the Odoo system. It is generally
-  difficult to keep the endpoint IP addresses of your Odoo servers secret. For example
+  device, you may wish to avoid direct access to the eYssen system. It is generally
+  difficult to keep the endpoint IP addresses of your eYssen servers secret. For example
   they can appear in web server logs when querying public systems, or in the headers
-  of emails posted from Odoo.
+  of emails posted from eYssen.
   In such a situation you may want to configure your firewall so that the endpoints
   are not accessible publicly except from the specific IP addresses of your WAF,
   load-balancer or proxy service. Service providers like CloudFlare usually maintain
@@ -658,7 +634,7 @@ security-related topics:
 - Setup daily backups of your databases and filestore data, and copy them to a remote
   archiving server that is not accessible from the server itself.
 
-- Deploying Odoo on Linux is strongly recommended over Windows. Should you choose nevertheless
+- Deploying eYssen on Linux is strongly recommended over Windows. Should you choose nevertheless
   to deploy on a Windows platform, a thorough security hardening review of the server should be
   conducted and is outside of the scope of this guide.
 
@@ -669,7 +645,7 @@ Blocking Brute Force Attacks
 ----------------------------
 
 For internet-facing deployments, brute force attacks on user passwords are very common, and this
-threat should not be neglected for Odoo servers. Odoo emits a log entry whenever a login attempt
+threat should not be neglected for eYssen servers. eYssen emits a log entry whenever a login attempt
 is performed, and reports the result: success or failure, along with the target login and source IP.
 
 The log entries will have the following form.
@@ -755,39 +731,36 @@ Reset the master password
 -------------------------
 
 There may be instances where the master password is misplaced, or compromised, and needs to be
-reset. The following process is for system administrators of an Odoo on-premise database detailing
+reset. The following process is for system administrators of an eYssen on-premise database detailing
 how to manually reset and re-encrypt the master password.
 
-When creating a new on-premise database, a random master password is generated. Odoo recommends
+When creating a new on-premise database, a random master password is generated. eYssen recommends
 using this password to secure the database. This password is implemented by default, so there is a
-secure master password for any Odoo on-premise deployment.
+secure master password for any eYssen on-premise deployment.
 
 .. warning::
-   When creating an Odoo on-premise database the installation is accessible to anyone on the
+   When creating an eYssen on-premise database the installation is accessible to anyone on the
    internet, until this password is set to secure the database.
 
-The master password is specified in the Odoo configuration file (`odoo.conf` or `odoorc` (hidden
-file)). The Odoo master password is needed to modify, create, or delete a database through the
+The master password is specified in the eYssen configuration file (`odoo.conf` or `odoorc` (hidden
+file)). The eYssen master password is needed to modify, create, or delete a database through the
 graphical user interface (GUI).
 
 Locate configuration file
 ~~~~~~~~~~~~~~~~~~~~~~~~~
 
-First, open the Odoo configuration file (`odoo.conf` or `odoorc` (hidden file)).
+First, open the eYssen configuration file (`odoo.conf` or `odoorc` (hidden file)).
 
 .. tabs::
 
    .. tab:: Windows
 
-      The configuration file is located at: `c:\\ProgramFiles\\Odoo{VERSION}\\server\\odoo.conf`
+      The configuration file is :file:`odoo.conf`, in the eYssen directory.
 
    .. tab:: Linux
 
-      Depending on how Odoo is installed on the Linux machine, the configuration file is located in
-      one of two different places:
-
-      - Package installation: `/etc/odoo.conf`
-      - Source installation: `~/.odoorc`
+      The configuration file is located at: `~/.odoorc`, in the home directory of the user who runs
+      the server.
 
 Change old password
 ~~~~~~~~~~~~~~~~~~~
@@ -818,9 +791,9 @@ file to a temporary password.
 
       Modify the master password line using the following Unix command detailed below.
 
-      Connect to the Odoo server's terminal via Secure Shell (SSH) protocol, and edit the
+      Connect to the eYssen server's terminal via Secure Shell (SSH) protocol, and edit the
       configuration file. To modify the configuration file, enter the following command:
-      :command:`sudo nano /etc/odoo.conf`
+      :command:`nano ~/.odoorc`
 
       After opening the configuration file, modify the master password line `admin_passwd =
       $pbkdf2-sha…` to `admin_passwd = newpassword1234`. This password can be anything, as long as
@@ -838,28 +811,11 @@ file to a temporary password.
    password reset by adding a semicolon `;` at the beginning of the line. This ensures the database
    is secure throughout the entire password reset process.
 
-Restart Odoo server
-~~~~~~~~~~~~~~~~~~~
+Restart eYssen server
+~~~~~~~~~~~~~~~~~~~~~
 
-After setting the temporary password, a restart of the Odoo server is **required**.
-
-.. tabs::
-
-   .. group-tab:: Graphical user interface
-
-      To restart the Odoo server, first, type `services` into the Windows :guilabel:`Search` bar.
-      Then, select the :guilabel:`Services` application, and scroll down to the :guilabel:`Odoo`
-      service.
-
-      Next, right click on :guilabel:`Odoo`, and select :guilabel:`Start` or :guilabel:`Restart`.
-      This action manually restarts the Odoo server.
-
-   .. group-tab:: Command-line interface
-
-      Restart the Odoo server by typing the command: :command:`sudo service odoo15 restart`
-
-      .. note::
-         Change the number after `odoo` to fit the specific version the server is running on.
+After setting the temporary password, a restart of the eYssen server is **required**. Stop the
+server and start it again the way you usually do.
 
 Use web interface to re-encrypt password
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -880,13 +836,13 @@ At this point, the password has been successfully reset, and a hashed version of
 now appears in the configuration file.
 
 .. seealso::
-   For more information on Odoo database security, see this documentation:
+   For more information on eYssen database security, see this documentation:
    :ref:`db_manager_security`.
 
 Supported Browsers
 ==================
 
-Odoo supports the latest version of the following browsers.
+eYssen supports the latest version of the following browsers.
 
 - Google Chrome
 - Mozilla Firefox
@@ -894,7 +850,7 @@ Odoo supports the latest version of the following browsers.
 - Apple Safari
 
 .. [#different-machines]
-    to have multiple Odoo installations use the same PostgreSQL database,
+    to have multiple eYssen installations use the same PostgreSQL database,
     or to provide more computing resources to both software.
 .. [#remote-socket]
     technically a tool like socat_ can be used to proxy UNIX sockets across

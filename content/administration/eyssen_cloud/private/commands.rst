@@ -19,7 +19,7 @@ Server
    * - ``odoo-status``
      - Shows whether the server is running, since when, and whether it answers.
    * - ``odoo-restart``
-     - Restarts Odoo and waits until it answers again. Needed after changing Python code.
+     - Restarts eYssen and waits until it answers again. Needed after changing Python code.
    * - ``odoo-log``
      - Displays the last 200 lines of the log and follows it. Use ``--lines=1000`` to display more
        lines. Press :kbd:`Ctrl+C` to stop.
@@ -46,7 +46,7 @@ Modules and database
    * - ``odoo-update all``
      - Updates all installed modules. This can take a long time.
    * - ``odoo-shell``
-     - Opens a Python shell with access to the Odoo models. Changes are only stored after
+     - Opens a Python shell with access to the eYssen models. Changes are only stored after
        ``env.cr.commit()``.
    * - ``odoo-db``
      - Opens the PostgreSQL command line (``psql``) on the database.

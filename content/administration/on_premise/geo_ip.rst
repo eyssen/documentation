@@ -24,7 +24,7 @@ Installation
 .. note::
    If you don't want to locate the geoip database in :file:`/usr/share/GeoIP/`, use the
    ``--geoip-city-db`` and
-   ``--geoip-country-db`` options of the Odoo command line
+   ``--geoip-country-db`` options of the eYssen command line
    interface. These options take the absolute path to the GeoIP database file and use it as the
    GeoIP database. For example:
 
@@ -35,8 +35,8 @@ Installation
    .. seealso::
       - `CLI documentation <https://www.odoo.com/documentation/18.0/developer/reference/cli.html>`_.
 
-Test GeoIP geolocation in your Odoo website
-===========================================
+Test GeoIP geolocation in your eYssen website
+=============================================
 
 Edit a web page to include some geo-ip information such as the country name of the current
 request IP address. To do so:
@@ -57,7 +57,7 @@ In case you read "**geoip failure**" instead then the geolocalization failed. Th
 
 #. The browsing IP address is the localhost (``127.0.0.1``) or a local area network one. If you
    don't know, you can access your website using mobile data.
-#. You are using a reverse-proxy (apache, nginx) in front of Odoo but didn't start Odoo with the
+#. You are using a reverse-proxy (apache, nginx) in front of eYssen but didn't start eYssen with the
    proxy-mode enabled. See proxy mode (``--proxy-mode``).
 #. The GeoIP database is corrupt, missing or unaccessible. In such case a warning was logged in the
    server logs.

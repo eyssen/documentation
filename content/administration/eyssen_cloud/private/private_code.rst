@@ -11,8 +11,8 @@ change it and does not connect to your repository.
 Add modules
 ===========
 
-Every module must be placed directly in :file:`~/code/user`, e.g., :file:`~/code/user/my_module`. Odoo
-does not find modules in deeper subdirectories.
+Every module must be placed directly in :file:`~/code/user`, e.g., :file:`~/code/user/my_module`.
+eYssen does not find modules in deeper subdirectories.
 
 Copy the module
 ---------------

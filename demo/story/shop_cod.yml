@@ -1,0 +1,28 @@
+# The web shop with payment on delivery: the payment methods at checkout and the page after the order.
+base: shop_cod
+app: website.menu_website_configuration
+modules: [contacts, sale_management, stock, eyssen_accountant, website_sale, eyssen_delivery_gls, eyssen_delivery_cod, eyssen_delivery_payment, utanvetellenor, payment_custom]
+
+steps:
+  - settings: {use_invoice_terms: false}
+  - find: {key: site, model: website, domain: []}
+  - write: {key: site, values: {name: "@company.name"}}
+  - write: {key: chair_template, values: {is_published: true}}
+  - write: {key: desk_template, values: {is_published: true}}
+  - record: {key: iban, model: res.partner.bank, values: {partner_id: "@company.partner_id", acc_number: {en: "000123456789", hu: "11773016-11111018-00000000", es: "ES91 2100 0418 4502 0005 1332", ro: "RO49 AAAA 1B31 0075 9384 0000"}, allow_out_payment: true}}
+  - write: {key: bank, sudo: true, values: {bank_account_id: "@iban"}}
+  - find: {key: wire, model: payment.provider, domain: [[code, "=", custom], [custom_mode, "=", wire_transfer]]}
+  - write: {key: wire, sudo: true, values: {state: enabled, is_published: true}, then: [action_recompute_pending_msg]}
+  # The payment on delivery of a carrier is offered only when a delivery method of this carrier is in the shop.
+  - find: {key: gls, model: delivery.carrier, domain: [[id, "=", "@xml:eyssen_delivery_gls.gls_delivery"]]}
+  - write: {key: gls, sudo: true, values: {website_published: true, gls_delivery_type: hd, fixed_price: {round: 12}}}
+  - find: {key: cod, model: payment.provider, domain: [[id, "=", "@xml:eyssen_delivery_gls.payment_provider_gls_cod"]]}
+  - write: {key: cod, sudo: true, values: {state: enabled, is_published: true, available_country_ids: {raw: [[5]]}, name: &cod {en: "Payment on Delivery", hu: "Utánvétes fizetés", es: "Pago contra reembolso", ro: "Plata la livrare"}, pending_msg: {en: "<p>Your order has been received. Please pay the courier when the parcel arrives.</p>", hu: "<p>A rendelésedet megkaptuk. A csomag átvételekor a futárnál fizethetsz.</p>", es: "<p>Hemos recibido su pedido. Pague al repartidor cuando reciba el paquete.</p>", ro: "<p>Am primit comanda dvs. Plătiți curierului la primirea coletului.</p>"}}}
+  - find: {key: cod_method, field: [cod, payment_method_ids]}
+  - write: {key: cod_method, sudo: true, values: {active: true, name: *cod, image: {image: cablebox}}}
+  - write: {key: private, values: {street: {en: "18 Maple Street", hu: "Tisza utca 18.", es: "Calle Olmo, 18", ro: "Strada Teiului 18"}, zip: {en: "78701", hu: "6720", es: "28010", ro: "400001"}, phone: {en: "+1 512-555-0142", hu: "+36 20 000 0142", es: "+34 600 00 01 42", ro: "+40 700 000 142"}}}
+  - record: {key: buyer, model: res.users, values: {partner_id: "@private", login: private@customer.example, password: demo-demo, lang: {en: en_US, hu: hu_HU, es: es_ES, ro: ro_RO}, groups_id: ["@xml:base.group_portal"]}}
+  - order: {key: basket, partner: private, at: 0, lines: [[desk, 1], [chair, 2]]}
+  - write: {key: basket, values: {website_id: "@site"}}
+  - shot: &shop {id: cash-on-delivery-checkout-payment-methods, record: desk_template, website: true, guest: private@customer.example, do: &pay [{click: "#add_to_cart"}, {wait: .my_cart_quantity}, {go: /shop/checkout}, {pause: 800}, {go: /shop/payment}, {wait: "#o_payment_methods, #payment_method"}], mark: "li[name=o_payment_option]:has(input[data-provider-custom-mode=gls_cod], input[data-provider-id='@cod'])", crop: ["#wrap"]}
+  - shot: {<<: *shop, id: delivery-payment-cod-confirmation-card, do: [*pay, {click: "li[name=o_payment_option]:has(input[data-provider-id='@cod']) label"}, {click: "last: button[name=o_payment_submit_button]"}, {wait: ".alert-success"}], mark: "#wrap .alert-success", crop: ["#wrap"]}

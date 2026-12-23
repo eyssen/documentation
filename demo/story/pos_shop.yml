@@ -11,6 +11,9 @@ steps:
   - record: {key: j_stripe, model: account.journal, values: {name: Stripe, type: bank, code: BT1}}
   - record: {key: pm_stripe, model: pos.payment.method, values: {name: Stripe, journal_id: "@j_stripe", payment_method_type: terminal, use_payment_terminal: stripe, stripe_serial_number: WSC513105011295}}
   - shot: {id: pos-stripe-payment-method, record: pm_stripe, open: point_of_sale.action_pos_payment_method_form}
+  - find: {key: stripe, model: payment.provider, domain: [[code, "=", stripe]], archived: true}
+  - write: {key: stripe, sudo: true, values: {stripe_publishable_key: pk_test_example, stripe_secret_key: sk_test_example}}
+  - shot: {id: pos-stripe-connect-form, record: stripe, open: payment.action_payment_provider, app: point_of_sale.menu_point_root, mark: ["%stripe_publishable_key", "%stripe_secret_key"], crop: form}
   - record: {key: j_six, model: account.journal, values: {name: SIX, type: bank, code: BT3}}
   - record: {key: pm_six, model: pos.payment.method, values: {name: SIX, journal_id: "@j_six", payment_method_type: terminal, use_payment_terminal: six, six_terminal_ip: 192.168.1.42}}
   - shot: {id: pos-six-payment-method, record: pm_six, open: point_of_sale.action_pos_payment_method_form, mark: ["%use_payment_terminal", "%six_terminal_ip"]}
@@ -50,6 +53,30 @@ steps:
   - write: {key: shop, sudo: true, values: {tracking_website_id: "@site"}}
   - shot: {id: pos-settings-store-sales, open: *conf, mark: "%pos_tracking_website_id", setting: "%pos_tracking_website_id"}
 
+  # --- What the customer sees -----------------------------------------------------------------------
+  - find: {key: unit, field: [desk, uom_id]}
+  - shot:
+      id: pos-hardware-customer-display
+      path: "/pos_customer_display/@shop/@shop.access_token"
+      guest: true
+      ready: .o_customer_display
+      meanwhile:
+        key: shop
+        method: update_customer_display
+        after: 12
+        args:
+          - raw:
+              lines:
+                - &line {productName: "@desk.name", price: {money: [desk, 1]}, qty: "1", unit: "@unit.name", unitPrice: {money: [desk, 1]}, oldUnitPrice: "", discount: "0", customerNote: "", internalNote: "", comboParent: "", packLotLines: [], price_without_discount: {money: [desk, 1]}, taxGroupLabels: "", isSelected: false, imageSrc: {join: [/web/image/product.product/, "@desk", /image_128]}}
+                - {<<: *line, productName: "@chair.name", price: {money: [chair, 4]}, qty: "4", unit: "@unit.name", unitPrice: {money: [chair, 1]}, isSelected: true, imageSrc: {join: [/web/image/product.product/, "@chair", /image_128]}}
+              finalized: false
+              amount: {money: [desk, 1, chair, 4]}
+              paymentLines: []
+              change: false
+              generalNote: ""
+          - "@shop.access_token"
+      do: [{wait: .o_customer_display .orderline}, {pause: 800}]
+
   # --- Terminals that only work with Indian rupees ---------------------------------------------------
   - land: {key: co_in, name: "eYssen India Pvt. Ltd.", country: in, values: {street: "14 Example Road", city: Ahmedabad, zip: "380001", state_id: "@xml:base.state_in_gj"}}
   - record: {key: j_razorpay, model: account.journal, values: {name: Razorpay, type: bank, code: BT2}}
@@ -58,3 +85,4 @@ steps:
   - record: {key: j_paytm, model: account.journal, values: {name: PayTM, type: bank, code: BT4}}
   - record: {key: pm_paytm, model: pos.payment.method, values: {name: PayTM, journal_id: "@j_paytm", payment_method_type: terminal, use_payment_terminal: paytm, paytm_mid: TEST0001, paytm_tid: "12345678", paytm_merchant_key: test-key}}
   - shot: {id: pos-paytm-payment-method, record: pm_paytm, open: point_of_sale.action_pos_payment_method_form, mark: ".o_field_widget[name^=paytm]"}
+

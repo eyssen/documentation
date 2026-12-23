@@ -1,0 +1,34 @@
+# Pages that need a company with euros: the QR code of a bank app at the till, a subscription collected by direct debit.
+base: euro_company
+country: es
+app: point_of_sale.menu_point_root
+modules: [contacts, sale_management, stock, eyssen_accountant, point_of_sale, account_qr_code_sepa, subscription_sepa_direct_debit]
+
+steps:
+  - settings: {group_sale_delivery_address: false, qr_code: true}
+  - write: {key: company, sudo: true, values: {vat: ESB12345674, sepa_creditor_identifier: ES11000B12345674}}
+  - record: {key: es_bank, model: res.bank, values: {name: Banco de Muestra, bic: BMUEESMMXXX}}
+  - record: {key: iban, model: res.partner.bank, values: {partner_id: "@company.partner_id", acc_number: ES9121000418450200051332, bank_id: "@es_bank", allow_out_payment: true}}
+  - write: {key: bank, sudo: true, values: {bank_account_id: "@iban"}}
+
+  # --- The till --------------------------------------------------------------------------------------
+  - write: {key: desk_template, values: {available_in_pos: true}}
+  - write: {key: chair_template, values: {available_in_pos: true}}
+  - write: {key: lamp_template, values: {available_in_pos: true}}
+  - record: {key: cj, model: account.journal, values: {name: {en: "Store till", hu: "Bolti kassza", es: "Caja de tienda", ro: "Casa magazinului"}, type: cash, code: CSH7}}
+  - record: {key: pm_cash, model: pos.payment.method, values: {name: {en: Cash, hu: Készpénz, es: Efectivo, ro: Numerar}, journal_id: "@cj"}}
+  - record: {key: pm_qr, model: pos.payment.method, values: {name: {en: "Bank app (QR code)", hu: "Banki alkalmazás (QR-kód)", es: "App bancaria (código QR)", ro: "Aplicație bancară (cod QR)"}, journal_id: "@bank", payment_method_type: qr_code, qr_code_method: sct_qr}}
+  - record: {key: shop, model: pos.config, values: {name: {en: "Downtown store", hu: "Belvárosi bolt", es: "Tienda del centro", ro: "Magazin centru"}, payment_method_ids: ["@pm_cash", "@pm_qr"]}}
+  - till: {config: shop, at: 0, opening: {round: 200}}
+  - shot: {id: pos-qr-payment-screen, pos: shop, cart: [[desk, 1], [chair, 2]], pay: true, do: [{click: ".paymentmethod:has-text('QR')"}, {click: .send_payment_request}, {wait: ".modal img, .modal .qr-code"}, {pause: 600}], mark: [".modal img", "first: .modal footer .btn-primary"]}
+
+  # --- A subscription collected by direct debit -----------------------------------------------------
+  - find: {key: sdd, model: account.payment.method, domain: [[code, "=", sepa_direct_debit], [payment_type, "=", inbound]]}
+  - record: {key: mode, model: account.payment.mode, values: {name: {en: "SEPA direct debit", hu: "SEPA csoportos beszedés", es: "Adeudo directo SEPA", ro: "Debitare directă SEPA"}, payment_method_id: "@sdd", bank_account_link: fixed, fixed_journal_id: "@bank", payment_order_ok: true}}
+  - record: {key: ob, model: res.partner.bank, values: {partner_id: "@office_customer", acc_number: ES7921000813610123456789, allow_out_payment: true}}
+  - record: {key: mandate, model: account.banking.mandate, values: {format: sepa, type: recurrent, scheme: CORE, partner_id: "@office_customer", partner_bank_id: "@ob", unique_mandate_reference: "SEPA-0042", signature_date: {day: -30}}, then: [validate]}
+  - record: {key: host_template, model: product.template, values: {name: &plan {en: "Hosting, Standard plan", hu: "Tárhely, normál csomag", es: "Alojamiento, plan estándar", ro: "Găzduire, plan standard"}, type: service, list_price: 29}}
+  - find: {key: host, field: [host_template, product_variant_id]}
+  - find: {key: month, model: subscription.period, domain: [[id, "=", "@xml:subscription.subs_period_monthly"]]}
+  - record: {key: contract, model: subscription.contract, at: -30, values: {name: m4p7g2k9s6a1x3f8, partner_id: "@office_customer", date_start: {day: -30}, sepa_payment_mode_id: "@mode", sepa_mandate_id: "@mandate", line_ids: [{name: *plan, product_id: "@host", uom_id: "@xml:uom.product_uom_unit", payment_term_id: "@xml:account.account_payment_term_15days", price: 29, quantity: 1, invoice_period_id: "@month", invoice_method: future, invoice_basis: start_date, date_start: {day: -30}}]}}
+  - shot: {id: sales-subscriptions-sepa-contract, record: contract, open: subscription.action_subscription_contract, app: subscription.menu_subscription, mark: ["%sepa_payment_mode_id", "%sepa_mandate_id"], crop: form}

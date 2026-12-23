@@ -1,0 +1,43 @@
+# Automation rules and their actions.
+base: automation_rules
+app: base.menu_administration
+modules: [contacts, sale_management, project, crm, calendar, base_automation]
+
+steps:
+  - find: {key: m_sale, model: ir.model, domain: [[model, "=", sale.order]]}
+  - find: {key: m_partner, model: ir.model, domain: [[model, "=", res.partner]]}
+  - find: {key: m_event, model: ir.model, domain: [[model, "=", calendar.event]]}
+  - find: {key: m_task, model: ir.model, domain: [[model, "=", project.task]]}
+  - find: {key: m_lead, model: ir.model, domain: [[model, "=", crm.lead]]}
+  - find: {key: d_start, model: ir.model.fields, domain: [[model, "=", calendar.event], [name, "=", start]]}
+  - find: {key: d_email, model: ir.model.fields, domain: [[model, "=", res.partner], [name, "=", email]]}
+  - record: {key: vip, model: res.partner.category, values: {name: {en: "New customer", hu: "Új ügyfél", es: "Cliente nuevo", ro: "Client nou"}, color: 4}}
+  - record: {key: r1, model: base.automation, values: {name: &follow {en: "Follow up unhappy customers", hu: "Elégedetlen ügyfelek utánkövetése", es: "Seguimiento de clientes descontentos", ro: "Urmărirea clienților nemulțumiți"}, model_id: "@m_sale", trigger: on_time_created, trg_date_range: 3, trg_date_range_type: month, filter_domain: "[('state', '=', 'sale')]"}}
+  - record: {key: s1, model: ir.actions.server, values: {name: &call {en: "Call the customer", hu: "Ügyfél felhívása", es: "Llamar al cliente", ro: "Apel către client"}, model_id: "@m_sale", base_automation_id: "@r1", usage: base_automation, state: next_activity, activity_type_id: "@xml:mail.mail_activity_data_todo", activity_summary: *call, activity_date_deadline_range: 2, activity_date_deadline_range_type: days, activity_user_type: generic, activity_user_field_name: user_id}}
+  - record: {key: r2, model: base.automation, values: {name: {en: "Welcome new individual contacts", hu: "Új magánszemélyek köszöntése", es: "Bienvenida a nuevos contactos", ro: "Bun venit contactelor noi"}, model_id: "@m_partner", trigger: on_create_or_write, filter_pre_domain: "[('email', '=', False)]", filter_domain: "['&', ('is_company', '=', False), ('email', '!=', False)]", trigger_field_ids: ["@d_email"]}}
+  - record: {key: s2, model: ir.actions.server, values: {name: {en: "Remove the tag", hu: "Címke levétele", es: "Quitar la etiqueta", ro: "Eliminare etichetă"}, model_id: "@m_partner", base_automation_id: "@r2", usage: base_automation, state: object_write, update_path: category_id, update_m2m_operation: remove, evaluation_type: value, resource_ref: {ref: vip}}}
+  - record: {key: r3, model: base.automation, values: {name: {en: "Meeting reminder", hu: Találkozó-emlékeztető, es: "Recordatorio de reunión", ro: "Reamintire întâlnire"}, model_id: "@m_event", trigger: on_time, trg_date_id: "@d_start", trg_date_range: -30, trg_date_range_type: minutes}}
+  - record: {key: r4, model: base.automation, values: {name: {en: "Order from the partner portal", hu: "Rendelés a partneroldalról", es: "Pedido desde el portal", ro: "Comandă din portalul partenerilor"}, model_id: "@m_sale", trigger: on_webhook, webhook_uuid: 5f0c1a52-7d3e-4b8a-9c61-2e84d7a0b913}}
+  - record: {key: r5, model: base.automation, values: {name: {en: "Set the task deadline", hu: "Feladat határidejének beállítása", es: "Fijar la fecha límite de la tarea", ro: "Setarea termenului sarcinii"}, model_id: "@m_task", trigger: on_create}}
+  - record: {key: s5, model: ir.actions.server, values: {name: {en: "Two weeks from now", hu: "Két hét múlva", es: "Dentro de dos semanas", ro: "Peste două săptămâni"}, model_id: "@m_task", base_automation_id: "@r5", usage: base_automation, state: object_write, update_path: date_deadline, evaluation_type: equation, value: "datetime.datetime.now() + dateutil.relativedelta.relativedelta(weeks=2)"}}
+  - record: {key: r6, model: base.automation, values: {name: {en: "Call new leads", hu: "Új érdeklődők felhívása", es: "Llamar a nuevas iniciativas", ro: "Apel către lead-urile noi"}, model_id: "@m_lead", trigger: on_create}}
+  - record: {key: s6, model: ir.actions.server, values: {name: *call, model_id: "@m_lead", base_automation_id: "@r6", usage: base_automation, state: next_activity, activity_type_id: "@xml:mail.mail_activity_data_call", activity_summary: *call, activity_date_deadline_range: 1, activity_date_deadline_range_type: days, activity_user_type: generic, activity_user_field_name: user_id}}
+  - record: {key: pr, model: project.project, values: {name: {en: "Office fit-out", hu: Irodaberendezés, es: "Equipamiento de oficina", ro: "Amenajare birou"}, type_ids: [{name: {en: New, hu: Új, es: Nuevo, ro: Nou}, sequence: 1}, {name: {en: "In progress", hu: Folyamatban, es: "En curso", ro: "În lucru"}, sequence: 2}, {name: {en: Done, hu: Kész, es: Hecho, ro: Finalizat}, sequence: 3}]}}
+  - find: {key: stage, model: project.task.type, domain: [[project_ids, in, {raw: ["@pr"]}]], order: sequence, all: true}
+  - record: {key: k1, model: project.task, values: {name: {en: "Measure the rooms", hu: "Helyiségek felmérése", es: "Medir las salas", ro: "Măsurarea încăperilor"}, project_id: "@pr"}}
+  - record: {key: k2, model: project.task, values: {name: {en: "Choose the desks", hu: "Íróasztalok kiválasztása", es: "Elegir los escritorios", ro: "Alegerea birourilor"}, project_id: "@pr"}}
+  # The rule above counts from the real clock.
+  - write: {key: k1, values: {date_deadline: "2026-03-24 12:00:00"}}
+  - write: {key: k2, values: {date_deadline: "2026-03-24 12:00:00"}}
+
+  - shot: {id: general-automation-rules-form, record: r1, open: &rules base_automation.base_automation_act, mark: ["%trigger", "first: .o_notebook_content button.btn-secondary"]}
+  - shot: {id: general-automation-rules-example-activity-conditions, record: r1, open: *rules, mark: ["%trigger, %trg_date_range, %trg_date_range_type", "%filter_domain"], crop: form}
+  - shot: {id: general-automation-rules-kanban-stage, path: "/odoo/project/@pr/tasks", app: project.menu_main_pm, do: [{hover: ".o_kanban_group:nth-child(2) .o_kanban_header"}, {click: ".o_kanban_group:nth-child(2) .o_kanban_config button"}], mark: ".o-dropdown--menu .o_column_automations, .o-dropdown--menu .o-dropdown-item:has(.fa-magic)", crop: .o_action_manager}
+  - shot: {id: general-automation-rules-before-update-domain, record: r2, open: *rules, debug: true, mark: ["%filter_pre_domain", "%filter_domain"], crop: form}
+  - shot: {id: general-automation-rules-on-save-creation, record: r2, open: *rules, debug: true, mark: ["%filter_pre_domain, %filter_domain", "%trigger_field_ids"], crop: form}
+  - shot: {id: general-automation-rules-trigger-delay-message, record: r1, open: *rules, mark: ".alert-info", crop: form}
+  - shot: {id: general-automation-rules-timing-trigger, record: r3, open: *rules, mark: "%trigger, %trg_date_range, %trg_date_range_type, %trg_date_id", crop: form}
+  - shot: {id: general-automation-rules-webhook-trigger, record: r4, open: *rules, mark: "%url", crop: form}
+  - shot: {id: general-automation-rules-update-record-tags, record: r2, open: *rules, do: [{click: "%action_server_ids .o_kanban_record"}, {wait: ".modal %state"}], mark: ".modal %update_path, .modal %update_m2m_operation", crop: modal}
+  - shot: {id: general-automation-rules-update-record-compute, record: r5, open: *rules, do: [{click: "%action_server_ids .o_kanban_record"}, {wait: ".modal %state"}], mark: [".modal %evaluation_type", ".modal .o_field_widget[name=value]"], crop: modal}
+  - shot: {id: general-automation-rules-create-activity, record: r6, open: *rules, do: [{click: "%action_server_ids .o_kanban_record"}, {wait: ".modal %state"}], mark: [".modal %activity_type_id", ".modal %activity_user_type"], crop: modal}

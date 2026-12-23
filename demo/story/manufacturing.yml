@@ -62,6 +62,14 @@ steps:
       tab: operations
       do: [{click: "%operation_ids .o_field_x2many_list_row_add a"}, {fill: [".modal %name input", *assembly]}, {click: ".modal %workcenter_id input"}, {click: "first: .o-autocomplete--dropdown-item"}]
       crop: modal
+  - shot:
+      id: manufacturing-bom-description-chatgpt
+      record: bom
+      open: *boms
+      tab: operations
+      do: [{click: "%operation_ids .o_field_x2many_list_row_add a"}, {click: ".modal .nav-link[name=worksheet]"}, {click: ".modal %worksheet_type input[data-value=text]"}, {click: ".modal %note .odoo-editor-editable"}, {key: "/"}, {wait: ".o-we-powerbox"}, {hover: ".o-we-powerbox .o-we-command:has-text('ChatGPT')"}, {pause: 500}]
+      mark: ".o-we-powerbox .o-we-command:has-text('ChatGPT')"
+      crop: .modal-content
   - shot: {id: manufacturing-bom-copy-existing-operations, record: bom, open: *boms, tab: operations, mark: "button[name=copy_existing_operations], %operation_ids .o_field_x2many_list_row_add a:nth-of-type(2), %operation_ids .o_field_x2many_list_row_add button", crop: tab}
 
   # --- Kit and levels --------------------------------------------------------------------------------

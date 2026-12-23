@@ -5,6 +5,9 @@ modules: [contacts, sale_management, sale_stock, sale_blanket_order, commission,
           eyssen_sale_quantity_limit, report_conditional_logo, eyssen_product_sales_report, eyssen_combined_sales_report]
 
 steps:
+  - find: {key: company, model: res.company, domain: []}
+  - write: {key: company, sudo: true, values: {vat: {en: "12-3456789", hu: HU12345676, es: ESB12345674, ro: RO1234567897}}}
+  - shot: {id: sales-gelato-company-in-odoo, record: company, open: base.action_res_company_form, app: base.menu_administration, mark: ["%name", ".o_address_format", "%vat"], crop: form}
   - sequence: {code: sale.order, next: 31}
   - settings: {use_invoice_terms: false, group_product_pricelist: true, product_weight_in_lbs: {en: "1", hu: "0", es: "0", ro: "0"}}
 

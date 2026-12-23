@@ -36,6 +36,7 @@ async function start() {
     await page.waitForURL(/\/odoo/);
 }
 
+let held;
 async function act(step) {
     const [[verb, arg]] = Object.entries(step);
     const first = (s) => { // "in: .x" looks inside the page that is shown in the website editor
@@ -54,6 +55,7 @@ async function act(step) {
     else if (verb === "inside") await page.frameLocator(arg[0]).locator(arg[1]).first().click(arg[2] || {}); // a page in a page
     else if (verb === "go") await page.goto(conf.url + arg);
     else if (verb === "key") await page.keyboard.press(arg);
+    else if (verb === "hold") { await page.keyboard.down(arg); held = arg; } // stays pressed until the picture is taken
     else if (verb === "pause") await page.waitForTimeout(arg); // for drawings on a canvas, nothing else tells when they are done
     else if (verb === "wait") await first(arg).waitFor();
     else throw new Error("unknown action " + verb);
@@ -101,6 +103,7 @@ async function shot(s) {
     }
     page = s.guest ? guests[s.guest] : member;
     await page.setViewportSize({ width: s.width || 1440, height: s.height || 1000 });
+    if (held) { await member.keyboard.up(held); held = null; }
     // A blank page in between drops the state of the previous picture.
     await page.goto("about:blank");
     // Forms that are not in a menu open under the app that was used last.

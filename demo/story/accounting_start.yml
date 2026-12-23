@@ -1,0 +1,195 @@
+# Accounting > Get started and Taxes: chart of accounts, currencies, tax settings, fiscal positions.
+base: accounting
+app: account.menu_finance
+modules: [contacts, sale_management, purchase, eyssen_accountant, account_dynamic_reports, account_partner_balance,
+          account_payment_followup, account_payment_warning, account_comment_template,
+          account_tax_unece, account_xlsx_reports, currency_rate_live, base_vat, l10n_eu_oss, payment_custom, payment_demo]
+
+steps:
+  - settings: {group_multi_currency: true, use_invoice_terms: false, group_fiscal_year: true, group_cash_rounding: true}
+
+  # --- Get started ---------------------------------------------------------------------------------
+  - shot: {id: accounting-get-started-fiscal-periods-settings, open: &config account.action_account_config, mark: &fy ".o_setting_box:has(%fiscalyear_last_month):has(%group_fiscal_year)", crop: *fy, pad: 14}
+  - record: {key: setup, model: ir.actions.act_window, values: {name: {en: Chart of Accounts, hu: Számlatükör, es: Plan contable, ro: Plan de conturi}, res_model: account.account, view_mode: list, view_id: "@xml:account.init_accounts_tree"}}
+  - shot:
+      id: accounting-get-started-setup-chart-of-accounts
+      path: /odoo/action-@setup
+      mark: "th[data-name=opening_debit], th[data-name=opening_credit], tr.o_data_row:nth-child(-n+14) td[name=opening_debit], tr.o_data_row:nth-child(-n+14) td[name=opening_credit]"
+      crop: [.o_control_panel, ".o_list_table thead", ".o_list_table tr.o_data_row:nth-child(-n+14)"]
+      pad: 0
+  - shot:
+      id: accounting-chart-of-accounts-list
+      open: &accounts account.action_account_form
+      do: [{click: ".o_list_renderer .o_optional_columns_dropdown button"}]
+      mark: [".o_optional_columns_dropdown button", .o-dropdown--menu]
+  - shot:
+      id: accounting-chart-of-accounts-account-groups
+      open: om_account_accountant.action_account_group_action
+      do:
+        - click: .o_list_button_add
+        - fill: ["%name input", {en: Property and equipment, hu: Tárgyi eszközök, es: Inmovilizado material, ro: Imobilizări corporale}]
+        - fill: ["%code_prefix_start input", "12"]
+        - fill: ["%code_prefix_end input", "12"]
+      mark: "%code_prefix_start, %code_prefix_end"
+      crop: form
+
+  # --- Several currencies --------------------------------------------------------------------------
+  - write: {key: "@xml:base.EUR", values: {active: true}}
+  - write: {key: "@xml:base.USD", values: {active: true}}
+  - record: {key: rate1, model: res.currency.rate, values: {name: {day: -40}, currency_id: &foreign {en: "@xml:base.EUR", hu: "@xml:base.EUR", es: "@xml:base.USD", ro: "@xml:base.EUR"}, inverse_company_rate: {en: 1.09, hu: 392.4, es: 0.92, ro: 5.02}}}
+  - record: {key: rate2, model: res.currency.rate, values: {name: {day: -1}, currency_id: *foreign, inverse_company_rate: {en: 1.1, hu: 395.6, es: 0.91, ro: 5.04}}}
+  - shot: {id: accounting-multi-currency-enable, open: base.action_currency_form, mark: "th[data-name=active], tr.o_data_row:nth-child(-n+12) td[name=active]", pad: 0, crop: [.o_control_panel, ".o_list_table thead", ".o_list_table tr.o_data_row:nth-child(-n+12)"]}
+  - shot: {id: accounting-multi-currency-manual-rate, path: {en: "/odoo/m-res.currency/@xml:base.EUR", hu: "/odoo/m-res.currency/@xml:base.EUR", es: "/odoo/m-res.currency/@xml:base.USD", ro: "/odoo/m-res.currency/@xml:base.EUR"}, mark: "%rate_ids .o_field_x2many_list_row_add a", crop: form}
+  - shot:
+      id: accounting-multi-currency-live-rates
+      open: *config
+      do: [{click: "#currency_rate_live_update button[name=action_currency_rate_import]"}, {wait: ".modal %date_from"}]
+      mark: ".modal .o_form_sheet, .modal .o_form_renderer"
+  - record: &bank2
+      key: bank_foreign
+      model: account.journal
+      values:
+        name: {en: Bank EUR, hu: Bank EUR, es: Banco USD, ro: Bancă EUR}
+        type: bank
+        code: BNK2
+        currency_id: *foreign
+  - shot: {id: accounting-multi-currency-journal-currency, record: bank_foreign, mark: "%currency_id", crop: form}
+  - move: {key: fx1, partner: school, at: -30, raw: true, lines: [[desk, 3, 380]], values: {currency_id: *foreign}, post: true}
+  - move: {key: fx2, partner: school, raw: true, lines: [[chair, 12, 115]], values: {currency_id: *foreign}}
+  - shot: {id: accounting-multi-currency-invoice-currency, record: fx2, mark: "%journal_id, %currency_id", crop: header}
+  - shot:
+      id: accounting-multi-currency-register-payment
+      record: fx1
+      do: [{click: "button[name=action_register_payment]"}, {wait: ".modal button[name=action_create_payments]"}]
+      mark: ".modal %currency_id"
+      crop: modal
+  - record: {key: outstanding, model: account.account, values: {code: {en: "101900", hu: "389100", es: "572989", ro: "581200"}, name: {en: Payments in transit, hu: Úton lévő fizetések, es: Cobros en tránsito, ro: Încasări în tranzit}, account_type: asset_current, reconcile: true}}
+  - find: {key: method, model: account.payment.method.line, domain: [[journal_id, "=", "@bank_foreign"], [payment_type, "=", inbound]]}
+  - write: {key: method, values: {payment_account_id: "@outstanding"}}
+  - pay: {key: fx1}
+  - find: {key: exch, model: account.move, domain: [[journal_id.code, "=", EXCH]]}
+  - shot: {id: accounting-multi-currency-exchange-entry, record: exch, open: &entries account.action_move_journal_line, mark: "%line_ids tr.o_data_row", crop: form}
+  - record:
+      key: st_foreign
+      model: account.bank.statement.line
+      values: {journal_id: "@bank", date: {day: -2}, partner_id: "@library", payment_ref: {en: Card payment, hu: Kártyás fizetés, es: Pago con tarjeta, ro: Plată cu cardul}, amount: {en: 110, hu: 39560, es: 91, ro: 504}, foreign_currency_id: *foreign, amount_currency: 100}
+  - shot: {id: accounting-multi-currency-transaction-foreign, record: st_foreign, open: account_statement_base.account_bank_statement_line_action, mark: ["%foreign_currency_id", "%amount_currency"], crop: .o_form_view}
+
+  # --- Taxes ---------------------------------------------------------------------------------------
+  - shot: {id: accounting-taxes-default-taxes-product, open: account.product_product_action_sellable, do: [{click: ".o_list_button_add, .o-kanban-button-new"}], mark: "%taxes_id"}
+  - shot: {id: accounting-taxes-default-taxes-settings, setting: default_taxes, open: *config}
+  - shot: {id: accounting-taxes-list-activation, open: &taxes account.action_tax_form, mark: "th[data-name=active], tr.o_data_row:nth-child(-n+12) td[name=active]", pad: 0, crop: [.o_control_panel, ".o_list_table thead", ".o_list_table tr.o_data_row:nth-child(-n+12)"]}
+  - shot: {id: accounting-taxes-tax-form, record: sale_tax, crop: form}
+  - shot: {id: accounting-taxes-definition-tab, record: sale_tax, mark: "%invoice_repartition_line_ids, %refund_repartition_line_ids", crop: tab}
+  - find: {key: unece_type, model: unece.code.list, domain: [[type, "=", tax_type], [code, "=", VAT]]}
+  - find: {key: unece_categ, model: unece.code.list, domain: [[type, "=", tax_categ], [code, "=", S]]}
+  - write: {key: sale_tax, values: {unece_type_id: "@unece_type", unece_categ_id: "@unece_categ"}}
+  - shot: {id: accounting-taxes-unece-fields, record: sale_tax, tab: advanced_options, mark: "%unece_type_id, %unece_categ_id", crop: tab}
+  - move: {key: tx1, partner: library, at: -3, lines: [[shelf, 4], [lamp, 10]], post: true}
+  - paper: {id: accounting-taxes-invoice-label, report: account.account_invoices, record: tx1, pages: [1]}
+  - record: {key: ecogroup, model: account.tax.group, values: {name: {en: Eco fee, hu: Környezetvédelmi díj, es: Ecotasa, ro: Ecotaxă}, sequence: 1}}
+  - record:
+      key: eco
+      model: account.tax
+      values: {name: {en: Eco fee 5%, hu: "Környezetvédelmi díj 5%", es: "Ecotasa 5%", ro: "Ecotaxă 5%"}, invoice_label: {en: Eco fee 5%, hu: "Környezetvédelmi díj 5%", es: "Ecotasa 5%", ro: "Ecotaxă 5%"}, amount: 5, type_tax_use: sale, include_base_amount: true, sequence: 0, tax_group_id: "@ecogroup"}
+  - shot: {id: accounting-taxes-list-sequence, open: *taxes, mark: "tr.o_data_row:nth-child(-n+6) .o_handle_cell", pad: 0, crop: [.o_control_panel, ".o_list_table thead", ".o_list_table tr.o_data_row:nth-child(-n+8)"]}
+  - shot: {id: accounting-taxes-ecotax, record: eco, tab: advanced_options, mark: "%include_base_amount", crop: form}
+  - move: {key: tx2, partner: school, lines: [[desk, 1, 1000]]}
+  - find: {key: tx2l, model: account.move.line, domain: [[move_id, "=", "@tx2"], [display_type, "=", product]]}
+  - write: {key: tx2l, values: {tax_ids: ["@eco", "@sale_tax"]}}
+  - shot: {id: accounting-taxes-subsequent-line, record: tx2, mark: ["%invoice_line_ids td[name=tax_ids]", "%tax_totals"], crop: tab}
+
+  # Retention
+  - record: {key: retgroup, model: account.tax.group, values: {name: {en: Withholding, hu: Visszatartás, es: Retención, ro: Reținere la sursă}, sequence: 90}}
+  - record:
+      key: ret
+      model: account.tax
+      values: {name: {en: Withholding 10%, hu: "Visszatartás 10%", es: "Retención 10%", ro: "Reținere 10%"}, invoice_label: {en: "-10%", hu: "-10%", es: "-10%", ro: "-10%"}, amount: -10, type_tax_use: sale, sequence: 60, tax_group_id: "@retgroup"}
+  - shot: {id: accounting-taxes-retention-negative-amount, record: ret, mark: "%amount"}
+  - shot: {id: accounting-taxes-retention-tax-group, record: ret, tab: advanced_options, mark: "%tax_group_id", crop: tab}
+  - move: {key: tx3, partner: library, lines: [[{en: Interior design advice, hu: Belsőépítészeti tanácsadás, es: Asesoría de interiorismo, ro: Consultanță de amenajare}, 1, 1000]]}
+  - find: {key: tx3l, model: account.move.line, domain: [[move_id, "=", "@tx3"], [display_type, "=", product]]}
+  - write: {key: tx3l, values: {tax_ids: ["@sale_tax", "@ret"]}}
+  - shot: {id: accounting-taxes-retention-invoice, record: tx3, mark: ["%invoice_line_ids td[name=tax_ids]", "%tax_totals"], crop: tab}
+
+  # Cash basis
+  - record: {key: transit, model: account.account, values: {code: {en: "252900", hu: "467900", es: "477989", ro: "442890"}, name: {en: Tax not yet due, hu: Még nem esedékes ÁFA, es: IVA pendiente de devengo, ro: TVA neexigibilă în tranzit}, account_type: liability_current, reconcile: true}}
+  - settings: {tax_exigibility: true}
+  - find: {key: caba, model: account.journal, domain: [[code, "=", CABA]]}
+  - shot: {id: accounting-taxes-cash-basis-settings, setting: tax_exigibility, open: *config}
+  - record:
+      key: cash_tax
+      model: account.tax
+      values: {name: {en: 15% cash basis, hu: "15% pénzforgalmi", es: "15% criterio de caja", ro: "15% TVA la încasare"}, invoice_label: {en: "15%", hu: "15%", es: "15%", ro: "15%"}, amount: 15, type_tax_use: sale, sequence: 61, tax_group_id: {field: [sale_tax, tax_group_id]}, tax_exigibility: on_payment, cash_basis_transition_account_id: "@transit"}
+  - find: {key: cash_line, model: account.tax.repartition.line, domain: [[tax_id, "=", "@cash_tax"], [repartition_type, "=", tax], [document_type, "=", invoice]]}
+  - find: {key: sale_line, model: account.tax.repartition.line, domain: [[tax_id, "=", "@sale_tax"], [repartition_type, "=", tax], [document_type, "=", invoice]]}
+  - write: {key: cash_line, values: {account_id: {field: [sale_line, account_id]}}}
+  - shot: {id: accounting-taxes-cash-basis-account-column, record: cash_tax, mark: "%invoice_repartition_line_ids th[data-name=account_id], %invoice_repartition_line_ids td[name=account_id]", crop: tab}
+  - shot: {id: accounting-taxes-cash-basis-advanced-options, record: cash_tax, tab: advanced_options, mark: "%tax_exigibility, %cash_basis_transition_account_id", crop: tab}
+  - move: {key: tx4, partner: restaurant, at: -2, lines: [[shelf, 1, 1000]]}
+  - find: {key: tx4l, model: account.move.line, domain: [[move_id, "=", "@tx4"], [display_type, "=", product]]}
+  - write: {key: tx4l, values: {tax_ids: ["@cash_tax"]}}
+  - write: {key: tx4, values: {}, then: [action_post]}
+  - shot: {id: accounting-taxes-cash-basis-invoice, record: tx4, mark: ["%invoice_line_ids tr.o_data_row", "%tax_totals"], crop: form}
+
+  # Distance selling, checks of tax numbers
+  - shot: {id: accounting-taxes-eu-distance-selling-setting, setting: eu_service, open: *config}
+
+  # Fiscal positions
+  - record:
+      key: abroad
+      model: res.partner
+      values: {name: {en: "Lindenhof Büromöbel GmbH", hu: "Lindenhof Büromöbel GmbH", es: "Lindenhof Büromöbel GmbH", ro: "Lindenhof Büromöbel GmbH"}, is_company: true, is_customer: true, country_id: "@xml:base.at", city: Wien, street: Musterstraße 8, zip: "1010", email: office@lindenhof.example, lang: {en: en_US, hu: hu_HU, es: es_ES, ro: ro_RO}, vat: ATU12345675}
+  - record: {key: zerogroup, model: account.tax.group, values: {name: {en: "0% Export", hu: "0% EU", es: "0% UE", ro: "0% UE"}, sequence: 91}}
+  - record: {key: zero, model: account.tax, values: {name: {en: "0% Export", hu: "0% EU", es: "0% UE", ro: "0% UE"}, invoice_label: {en: "0%", hu: "0%", es: "0%", ro: "0%"}, amount: 0, type_tax_use: sale, sequence: 70, tax_group_id: "@zerogroup"}}
+  - record: {key: income_eu, model: account.account, values: {code: {en: "400900", hu: "931900", es: "700900", ro: "707900"}, name: {en: Export sales, hu: Közösségen belüli értékesítés, es: Ventas intracomunitarias, ro: Vânzări intracomunitare}, account_type: income}}
+  - record:
+      key: fp
+      model: account.fiscal.position
+      values:
+        name: {en: Customers in Europe, hu: Közösségen belüli vevők, es: Clientes intracomunitarios, ro: Clienți intracomunitari}
+        auto_apply: true
+        vat_required: true
+        sequence: 0
+        country_group_id: "@xml:base.europe"
+        tax_ids: [{tax_src_id: "@sale_tax", tax_dest_id: "@zero"}]
+        account_ids: [{account_src_id: "@income", account_dest_id: "@income_eu"}]
+  - shot: {id: accounting-fiscal-positions-tax-mapping, record: fp, tab: tax_mapping, mark: "%tax_ids tr.o_data_row"}
+  - shot: {id: accounting-fiscal-positions-account-mapping, record: fp, tab: account_mapping, mark: "%account_ids tr.o_data_row", crop: tab}
+  - shot: {id: accounting-fiscal-positions-automatic, record: fp, mark: ["%auto_apply", "%vat_required", "%country_group_id"], crop: form}
+  - write: {key: abroad, values: {property_account_position_id: "@fp"}}
+  - move: {key: fpi, partner: abroad, lines: [[desk, 6]]}
+  - shot: {id: accounting-fiscal-positions-manual, record: fpi, tab: other_info, mark: "%fiscal_position_id", crop: tab}
+  - shot: {id: accounting-fiscal-positions-customer, record: abroad, open: account.res_partner_action_customer, tab: sales_purchases, mark: "%property_account_position_id", crop: tab}
+  - write: {key: fpi, values: {}, then: [action_post]}
+  - paper: {id: accounting-taxes-invoice-tax-group, report: account.account_invoices, record: fpi, pages: [1]}
+  - settings: {vat_check_vies: true}
+  - write: {key: abroad, values: {vies_valid: true}}
+  - shot: {id: accounting-taxes-vies-intra-community-valid, record: abroad, open: contacts.action_contacts, mark: "%vies_valid"}
+
+  # Companies and private customers
+  - settings: {group_product_pricelist: true}
+  - shot: {id: accounting-taxes-b2b-b2c-settings, open: *config, mark: "#default_taxes %account_price_include"}
+  - write: {key: chair, values: {list_price: {en: 100, hu: 40000, es: 100, ro: 500}}}
+  - record: &incl
+      key: tax_incl
+      model: account.tax
+      values:
+        name: {en: 8.25% (included), hu: "27% (bruttó)", es: "21% (incluido)", ro: "21% (inclus)"}
+        invoice_label: {en: "8.25%", hu: "27%", es: "21%", ro: "21%"}
+        amount: {en: 8.25, hu: 27, es: 21, ro: 21}
+        type_tax_use: sale
+        price_include_override: tax_included
+        sequence: 65
+        tax_group_id: {field: [sale_tax, tax_group_id]}
+  - record:
+      key: b2c
+      model: product.pricelist
+      values: {name: B2C, item_ids: [{applied_on: 1_product, product_tmpl_id: "@chair_template", compute_price: fixed, fixed_price: {en: 108.25, hu: 50800, es: 121, ro: 605}}]}
+  - record: {key: fp_b2c, model: account.fiscal.position, values: {name: B2C, tax_ids: [{tax_src_id: "@sale_tax", tax_dest_id: "@tax_incl"}]}}
+  - shot: {id: accounting-taxes-b2b-b2c-pricelist, record: b2c, open: product.product_pricelist_action2, app: sale.sale_menu_root, mark: "%item_ids tr.o_data_row", crop: form}
+  - shot: {id: accounting-taxes-b2b-b2c-fiscal-position, record: fp_b2c, tab: tax_mapping, mark: "%tax_ids tr.o_data_row", crop: form}
+  - order: {key: so_b2b, partner: restaurant, lines: [[chair, 1]]}
+  - shot: {id: accounting-taxes-b2b-b2c-quotation-b2b, record: so_b2b, app: sale.sale_menu_root, mark: "%tax_totals", crop: form}
+  - order: {key: so_b2c, partner: private, lines: [[chair, 1]], values: {pricelist_id: "@b2c", fiscal_position_id: "@fp_b2c"}}
+  - shot: {id: accounting-taxes-b2b-b2c-quotation-b2c, record: so_b2c, app: sale.sale_menu_root, mark: ["%pricelist_id", "%tax_totals"], crop: form}

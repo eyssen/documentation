@@ -1,0 +1,110 @@
+# Lunch orders of the employees.
+base: lunch
+app: lunch.menu_lunch
+modules: [contacts, hr, lunch]
+
+steps:
+  - find: {key: admin, model: res.users, domain: [[id, "=", "@me.user_id"]]}
+  - settings: {company_lunch_minimum_threshold: {round: 20}}
+  - find: {key: office, model: lunch.location, domain: [], order: id}
+  - write: {key: office, values: {name: {en: "Head office", hu: "Központi iroda", es: "Oficina central", ro: "Sediul central"}, address: {en: "1400 Example Street\nAustin TX 78701", hu: "Minta utca 14.\n1138 Budapest", es: "Calle Ejemplo 14\n46001 Valencia", ro: "Strada Exemplu 14\n010101 București"}}}
+  - record: {key: depot, model: lunch.location, values: {name: {en: Warehouse, hu: Raktár, es: Almacén, ro: Depozit}, address: {en: "220 Depot Road\nAustin TX 78744", hu: "Raktár utca 2.\n1097 Budapest", es: "Calle del Almacén 2\n46015 Valencia", ro: "Strada Depozitului 2\n032451 București"}}}
+  - write: {key: admin, values: {last_lunch_location_id: "@office"}}
+  - record: {key: u1, model: res.users, values: {login: laura, name: {en: "Laura Bennett", hu: "Szabó Eszter", es: "Marta Serrano Gil", ro: "Ioana Stan"}, last_lunch_location_id: "@office"}}
+  - record: {key: u2, model: res.users, values: {login: michael, name: {en: "Michael Torres", hu: "Kiss Péter", es: "Diego Molina Vega", ro: "Radu Marin"}, last_lunch_location_id: "@office"}}
+  - record: {key: u3, model: res.users, values: {login: grace, name: {en: "Grace Miller", hu: "Varga Júlia", es: "Elena Castro León", ro: "Elena Munteanu"}, last_lunch_location_id: "@depot"}}
+
+  # --- Vendors and products --------------------------------------------------------------------------
+  - record: {key: p1, model: res.partner, values: {is_company: true, name: {en: "Oak Street Pizza", hu: "Tölgyfa Pizzéria", es: "Pizzería La Encina", ro: "Pizzeria Stejarul"}, email: pizza@example.com, phone: {en: "+1 512 555 0142", hu: "+36 1 555 0142", es: "+34 960 555 142", ro: "+40 21 555 0142"}, street: {en: "18 Oak Street", hu: "Tölgyfa utca 18.", es: "Calle Encina 18", ro: "Strada Stejarului 18"}, city: {en: Austin, hu: Budapest, es: Valencia, ro: București}, zip: {en: "78702", hu: "1024", es: "46003", ro: "020335"}, country_id: "@company.country_id"}}
+  - record: {key: p2, model: res.partner, values: {is_company: true, name: {en: "Soup Corner", hu: "Leveses Sarok", es: "El Rincón de la Sopa", ro: "Colțul cu Supe"}, email: soup@example.com, phone: {en: "+1 512 555 0143", hu: "+36 1 555 0143", es: "+34 960 555 143", ro: "+40 21 555 0143"}, country_id: "@company.country_id"}}
+  - record: {key: p3, model: res.partner, values: {is_company: true, name: {en: "Green Bowl", hu: "Zöld Tál", es: "Cuenco Verde", ro: "Bolul Verde"}, email: salad@example.com, phone: {en: "+1 512 555 0144", hu: "+36 1 555 0144", es: "+34 960 555 144", ro: "+40 21 555 0144"}, country_id: "@company.country_id"}}
+  - record:
+      key: pizza
+      model: lunch.supplier
+      values: &week
+        partner_id: "@p1"
+        available_location_ids: ["@office", "@depot"]
+        responsible_id: "@admin"
+        delivery: delivery
+        send_by: mail
+        automatic_email_time: 11.5
+        moment: am
+        tz: "@admin.tz"
+        topping_label_1: {en: Toppings, hu: Feltétek, es: Ingredientes, ro: Toppinguri}
+        topping_quantity_1: 0_more
+        topping_ids_1:
+          - {topping_category: 1, name: {en: Mushrooms, hu: Gomba, es: Champiñones, ro: Ciuperci}, price: {en: 1, hu: 300, es: 1, ro: 4}}
+          - {topping_category: 1, name: {en: Olives, hu: Olívabogyó, es: Aceitunas, ro: Măsline}, price: {en: 1, hu: 300, es: 1, ro: 4}}
+          - {topping_category: 1, name: {en: Ham, hu: Sonka, es: Jamón, ro: Șuncă}, price: {en: 1.5, hu: 450, es: 1.5, ro: 6}}
+          - {topping_category: 1, name: {en: "Extra cheese", hu: "Extra sajt", es: "Extra de queso", ro: "Extra brânză"}, price: {en: 1.5, hu: 450, es: 1.5, ro: 6}}
+        topping_label_2: {en: "Free beverage", hu: "Ingyenes ital", es: "Bebida gratuita", ro: "Băutură gratuită"}
+        topping_quantity_2: "1"
+        topping_ids_2:
+          - {topping_category: 2, name: {en: "Still water", hu: "Szénsavmentes víz", es: "Agua sin gas", ro: "Apă plată"}, price: 0}
+          - {topping_category: 2, name: {en: "Sparkling water", hu: "Szénsavas víz", es: "Agua con gas", ro: "Apă minerală"}, price: 0}
+          - {topping_category: 2, name: {en: "Apple juice", hu: Almalé, es: "Zumo de manzana", ro: "Suc de mere"}, price: 0}
+  - record: {key: soup, model: lunch.supplier, values: {partner_id: "@p2", available_location_ids: ["@office", "@depot"], responsible_id: "@admin", delivery: no_delivery, send_by: phone, tz: "@admin.tz"}}
+  - record: {key: salad, model: lunch.supplier, values: {partner_id: "@p3", available_location_ids: ["@office", "@depot"], responsible_id: "@admin", delivery: delivery, send_by: phone, tz: "@admin.tz"}}
+  - record: {key: k1, model: lunch.product.category, values: {name: {en: Pizzas, hu: Pizzák, es: Pizzas, ro: Pizza}}}
+  - record: {key: k2, model: lunch.product.category, values: {name: {en: Soups, hu: Levesek, es: Sopas, ro: Supe}}}
+  - record: {key: k3, model: lunch.product.category, values: {name: {en: Salads, hu: Saláták, es: Ensaladas, ro: Salate}}}
+  - record: {key: m1, model: lunch.product, values: {category_id: "@k1", supplier_id: "@pizza", price: {en: 9, hu: 2500, es: 9, ro: 38}, name: {en: "Margherita 9 in", hu: "Margherita 23 cm", es: "Margarita 23 cm", ro: "Margherita 23 cm"}, description: {en: "Tomato sauce, mozzarella, basil", hu: "Paradicsomszósz, mozzarella, bazsalikom", es: "Salsa de tomate, mozzarella, albahaca", ro: "Sos de roșii, mozzarella, busuioc"}}}
+  - record: {key: m2, model: lunch.product, values: {category_id: "@k1", supplier_id: "@pizza", price: {en: 11, hu: 2900, es: 11, ro: 44}, name: {en: "Garden vegetables 9 in", hu: "Kerti zöldséges 23 cm", es: "Verduras de la huerta 23 cm", ro: "Legume de grădină 23 cm"}, description: {en: "Peppers, zucchini, red onion", hu: "Paprika, cukkini, lilahagyma", es: "Pimiento, calabacín, cebolla roja", ro: "Ardei, dovlecel, ceapă roșie"}}}
+  - record: {key: m3, model: lunch.product, values: {category_id: "@k2", supplier_id: "@soup", price: {en: 6, hu: 1400, es: 5, ro: 19}, name: {en: "Tomato soup", hu: Paradicsomleves, es: "Sopa de tomate", ro: "Supă de roșii"}, description: {en: "With croutons", hu: "Pirított kenyérkockával", es: "Con picatostes", ro: "Cu crutoane"}}}
+  - record: {key: m4, model: lunch.product, values: {category_id: "@k2", supplier_id: "@soup", price: {en: 7, hu: 1600, es: 6, ro: 22}, name: {en: "Chicken noodle soup", hu: Tyúkhúsleves, es: "Sopa de pollo con fideos", ro: "Supă de pui cu tăiței"}, description: {en: "Large bowl", hu: "Nagy adag", es: "Ración grande", ro: "Porție mare"}}}
+  - record: {key: m5, model: lunch.product, values: {category_id: "@k3", supplier_id: "@salad", price: {en: 10, hu: 2300, es: 9, ro: 34}, name: {en: "Chickpea bowl", hu: "Csicseriborsós tál", es: "Ensalada de garbanzos", ro: "Bol cu năut"}, description: {en: "Chickpeas, cucumber, feta", hu: "Csicseriborsó, uborka, feta", es: "Garbanzos, pepino, queso feta", ro: "Năut, castravete, brânză feta"}}}
+  - record: {key: m6, model: lunch.product, values: {category_id: "@k3", supplier_id: "@salad", price: {en: 11, hu: 2600, es: 10, ro: 38}, name: {en: "Grilled chicken salad", hu: "Grillcsirkés saláta", es: "Ensalada de pollo a la plancha", ro: "Salată cu pui la grătar"}, description: {en: "With yogurt dressing", hu: "Joghurtos öntettel", es: "Con salsa de yogur", ro: "Cu dressing de iaurt"}}}
+
+  - shot: {id: hr-lunch-vendor-info, record: pizza, open: &vendors lunch.lunch_vendors_action, mark: ".o_address_format, %email, %phone"}
+  - shot: {id: hr-lunch-vendor-availability, record: pizza, open: *vendors, mark: ".o_widget_week_days", crop: form}
+  - shot: {id: hr-lunch-vendor-orders, record: pizza, open: *vendors, mark: "%automatic_email_time", crop: form}
+  - shot: {id: hr-lunch-vendor-extra-toppings, record: pizza, open: *vendors, mark: ["%topping_quantity_1", "%topping_ids_1"], crop: form}
+  - shot: {id: hr-lunch-vendor-extra-beverage, record: pizza, open: *vendors, mark: "%topping_quantity_2", crop: form}
+  - shot: {id: hr-lunch-product-form, record: m1, open: lunch.lunch_product_action, mark: "%supplier_id, %price"}
+  - shot: {id: hr-lunch-product-category, record: k2, open: lunch.lunch_product_category_action, mark: "%name", crop: form}
+  - shot: {id: hr-lunch-locations, open: lunch.lunch_location_action, mark: .o_list_button_add}
+  - record: {key: alert, model: lunch.alert, values: {name: {en: "Order your lunch", hu: Ebédrendelés, es: "Pida su comida", ro: "Comandați prânzul"}, message: {en: "Please place your lunch order by 11:30.", hu: "Kérjük, 11:30-ig add le az ebédrendelésed.", es: "Haga su pedido de comida antes de las 11:30.", ro: "Vă rugăm să comandați prânzul până la 11:30."}, mode: chat, recipients: everyone, notification_time: 10.5, notification_moment: am, tz: "@admin.tz", sat: false, sun: false, location_ids: ["@office"]}}
+  - shot: {id: hr-lunch-alert-form, record: alert, open: lunch.lunch_alert_action, mark: "%notification_time, .o_widget_week_days", crop: form}
+  - shot: {id: hr-lunch-settings-translation, open: lunch.lunch_config_settings_action, mark: "#lunch_notification"}
+
+  # --- Money -----------------------------------------------------------------------------------------
+  - record: {key: c1, model: lunch.cashmove, values: {user_id: "@admin", date: {day: -20}, amount: {round: 60}, description: &paid {en: "Cash payment", hu: "Készpénzes befizetés", es: "Pago en efectivo", ro: "Plată în numerar"}}}
+  - record: {key: c2, model: lunch.cashmove, values: {user_id: "@u1", date: {day: -19}, amount: {round: 40}, description: *paid}}
+  - record: {key: c3, model: lunch.cashmove, values: {user_id: "@u2", date: {day: -18}, amount: {round: 10}, description: *paid}}
+  - record: {key: c4, model: lunch.cashmove, values: {user_id: "@u1", date: {day: -8}, amount: {round: 30}, description: *paid}}
+  - record: {key: c5, model: lunch.cashmove, values: {user_id: "@admin", date: {day: -6}, amount: {round: 50}, description: *paid}}
+  - record: {key: c6, model: lunch.cashmove, values: {user_id: "@u3", date: {day: -5}, amount: {round: 50}, description: *paid}}
+  - shot: {id: hr-lunch-cash-moves, open: &moves lunch.lunch_cashmove_action_payment, mark: "th[data-name=amount], td[name=amount]"}
+  - shot: {id: hr-lunch-cash-move-form, record: c2, open: *moves, mark: "%amount", crop: form}
+
+  # --- Orders ----------------------------------------------------------------------------------------
+  - record: {key: o1, model: lunch.order, values: {user_id: "@admin", date: {day: -13}, product_id: "@m3", state: confirmed, lunch_location_id: "@office"}}
+  - record: {key: o2, model: lunch.order, values: {user_id: "@admin", date: {day: -11}, product_id: "@m5", state: confirmed, lunch_location_id: "@office"}}
+  - record: {key: o3, model: lunch.order, values: {user_id: "@admin", date: {day: -7}, product_id: "@m4", state: confirmed, lunch_location_id: "@office"}}
+  - record: {key: o4, model: lunch.order, values: {user_id: "@admin", date: {day: -5}, product_id: "@m6", state: confirmed, lunch_location_id: "@office"}}
+  - record: {key: o5, model: lunch.order, values: {user_id: "@u1", date: {day: -5}, product_id: "@m3", quantity: 2, state: confirmed, lunch_location_id: "@office"}}
+  - record: {key: o6, model: lunch.order, values: {user_id: "@u2", date: {day: -4}, product_id: "@m6", state: confirmed, lunch_location_id: "@office"}}
+  - record: {key: o7, model: lunch.order, values: {user_id: "@u2", date: {day: -1}, product_id: "@m5", state: confirmed, lunch_location_id: "@office"}}
+  - shot: {id: hr-lunch-order-dashboard, open: &order lunch.lunch_product_action_order, view: kanban, mark: [".o_lunch_banner", ".o_search_panel"]}
+  - shot: &popup {id: hr-lunch-order-error, open: *order, view: kanban, do: [&choose {click: {en: ".o_kanban_record:has-text('Margherita')", hu: ".o_kanban_record:has-text('Margherita')", es: ".o_kanban_record:has-text('Margarita')", ro: ".o_kanban_record:has-text('Margherita')"}}, {wait: .modal-content}, {click: "button[name=add_to_cart]"}, {wait: ".modal-content .text-prewrap, .o_error_dialog, .o_dialog_warning"}], mark: "last: .modal-body", crop: "last: .modal-content"}
+  - shot: {<<: *popup, id: hr-lunch-product-popup, do: [*choose, {wait: .modal-content}, {click: "first: %topping_ids_1 input"}, {click: "last: %topping_ids_1 input"}, {click: "first: %topping_ids_2 input"}], mark: ["%topping_ids_1", ".modal %price"], crop: modal}
+  - record: {key: n1, model: lunch.order, values: {user_id: "@admin", date: {day: 0}, product_id: "@m3", state: new, lunch_location_id: "@office"}}
+  - record: {key: n2, model: lunch.order, values: {user_id: "@admin", date: {day: 0}, product_id: "@m5", state: new, lunch_location_id: "@office"}}
+  - shot: {id: hr-lunch-your-order, open: *order, view: kanban, mark: ".o_lunch_banner .offset-lg-1", crop: .o_lunch_banner}
+  - write: {key: n1, values: {state: ordered}}
+  - write: {key: n2, values: {state: ordered}}
+  - record: {key: t1, model: lunch.order, values: {user_id: "@admin", date: {day: 0}, product_id: "@m1", state: ordered, lunch_location_id: "@office"}}
+  - record: {key: t2, model: lunch.order, values: {user_id: "@u1", date: {day: 0}, product_id: "@m2", state: ordered, lunch_location_id: "@office"}}
+  - record: {key: t3, model: lunch.order, values: {user_id: "@u2", date: {day: 0}, product_id: "@m1", state: ordered, lunch_location_id: "@office"}}
+  - record: {key: t4, model: lunch.order, values: {user_id: "@u3", date: {day: 0}, product_id: "@m2", quantity: 2, state: ordered, lunch_location_id: "@depot"}}
+  - record: {key: t5, model: lunch.order, values: {user_id: "@u1", date: {day: 0}, product_id: "@m4", state: sent, lunch_location_id: "@office"}}
+  - record: {key: t6, model: lunch.order, values: {user_id: "@u3", date: {day: 0}, product_id: "@m3", state: sent, lunch_location_id: "@depot"}}
+  - record: {key: t7, model: lunch.order, values: {user_id: "@u3", date: {day: 0}, product_id: "@m6", state: confirmed, lunch_location_id: "@depot"}}
+  - shot: {id: hr-lunch-today-orders, open: &today lunch.lunch_order_action_by_supplier, do: &open [{click: "first: tr.o_group_header"}, {click: "last: tr.o_group_header"}], mark: [".o_searchview_input_container", "th[data-name=state], td[name=state]"]}
+  - shot: {id: hr-lunch-send-orders, open: *today, mark: "button[name=action_send_orders]", domain: [[supplier_id, "=", "@pizza"], [date, "=", "2026-03-10"]], crop: list}
+  - shot: {id: hr-lunch-cancel-order, open: *today, domain: [[supplier_id, "=", "@soup"], [date, "=", "2026-03-10"]], mark: "button[name=action_cancel]", crop: list}
+  - shot: {id: hr-lunch-confirm-orders, open: *today, domain: [[supplier_id, "=", "@soup"], [date, "=", "2026-03-10"]], mark: ["button[name=action_confirm]", "button[name=action_confirm_orders]"], crop: list}
+  - shot: {id: hr-lunch-control-vendors, open: lunch.lunch_order_action_control_suppliers, mark: "tr.o_group_header"}
+  - shot: {id: hr-lunch-my-orders, open: lunch.lunch_order_action, mark: "th[data-name=state], td[name=state]"}
+  - shot: {id: hr-lunch-my-account, open: lunch.lunch_cashmove_report_action_account, mark: "tfoot .o_list_number", crop: list}
+  - shot: {id: hr-lunch-control-accounts, open: lunch.lunch_cashmove_report_action_control_accounts, do: [{click: "tr.o_group_header:nth-child(1)"}, {click: "last: tr.o_group_header"}], mark: "first: tr.o_group_header", crop: list}

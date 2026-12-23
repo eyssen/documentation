@@ -13,7 +13,7 @@ let browser, context, page, options;
 const trouble = []; // errors on the pages, for the message about a picture that could not be taken
 
 async function start() {
-    browser = await chromium.launch({ executablePath: process.env.DEMO_CHROMIUM,
+    browser = await chromium.launch({ executablePath: `${__dirname}/chromium.sh`, env: { ...process.env, DEMO_LANGUAGE: conf.locale },
         args: ["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"] });
     options = {
         locale: conf.locale, timezoneId: conf.tz, deviceScaleFactor: 2, colorScheme: "light",

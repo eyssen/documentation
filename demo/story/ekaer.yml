@@ -1,0 +1,21 @@
+# Inventory: road transport notifications (EKAER). A page about Hungary: its company in every language.
+base: ekaer
+country: hu
+app: stock.menu_stock_root
+modules: [contacts, sale_management, sale_stock, stock_delivery, eyssen_accountant, eyssen_l10n_hu, eyssen_l10n_hu_ekaer]
+
+steps:
+  - write: {key: company, values: {vat_hu: 12345676-2-06, vat: HU12345676}}
+  - write: {key: company, sudo: true, values: {ekaer_enable: true, ekaer_mode: test, ekaer_send_disable: true, ekaer_test_user: minta01, ekaer_test_pass: minta, ekaer_test_sign_key: minta}}
+  - shot: {id: inventory-ekaer-settings, open: stock.action_stock_config_settings, ready: "#ekaer_settings", mark: ["%ekaer_mode", "#ekaer_test_credentials"]}
+  - write: {key: desk_template, values: {is_storable: true, weight: 38, hs_code: "940330"}}
+  - write: {key: shelf_template, values: {is_storable: true, weight: 24, hs_code: "940330"}}
+  - stock: {at: -40, name: {en: "Opening stock", hu: Nyitókészlet, es: "Existencias iniciales", ro: "Stoc inițial"}, lines: [[desk, 120], [shelf, 80]]}
+  - record: {key: vienna, model: res.partner, values: {name: Donauholz Handels GmbH, is_company: true, is_customer: true, street: Mustergasse 12, zip: "1020", city: Wien, country_id: "@xml:base.at", email: office@donauholz.example, property_payment_term_id: "@xml:account.account_payment_term_15days"}}
+  - order: {key: so, partner: vienna, at: 0, lines: [[desk, 60], [shelf, 40]], then: action_confirm}
+  - find: {key: out, field: [so, picking_ids]}
+  - shot: {id: inventory-ekaer-picking-button, record: out, open: stock.action_picking_tree_outgoing, mark: "button[name=action_create_ekaer]"}
+  - write: {key: out, values: {}, then: [action_create_ekaer]}
+  - find: {key: ek, model: ekaer, domain: []}
+  - write: {key: ek, sudo: true, values: {vehicle_platenumber: ABC-123, vehicle_country_id: "@xml:base.hu", carrier: Minta Fuvar Kft., load_date: {day: 0, hour: "13:00"}, arrival_date: {day: 0, hour: "18:00"}, tcn: E0000000000000, state: sent}}
+  - shot: {id: inventory-ekaer-form, record: ek, open: eyssen_l10n_hu_ekaer.ekaer_action, tab: items, mark: ["button[name=action_modify], button[name=action_finalize], button[name=action_correction], button[name=action_delete], button[name=action_query]", "%tcn"]}

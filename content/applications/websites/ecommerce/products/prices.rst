@@ -2,7 +2,7 @@
 Prices
 ======
 
-Odoo offers multiple options to configure prices on the ecommerce. For example, you can apply
+eYssen offers multiple options to configure prices on the ecommerce. For example, you can apply
 :ref:`prices per unit <ecommerce/prices/price-per-unit>`, offer :ref:`discounts
 <ecommerce/prices/discounts>`, and set up :ref:`pricelists <ecommerce/prices/pricelists>`.
 
@@ -90,7 +90,7 @@ price on the product page, follow these steps:
 Pricelists
 ==========
 
-Pricelists in Odoo allow to manage flexible pricing rules and to offer different prices and
+Pricelists in eYssen allow to manage flexible pricing rules and to offer different prices and
 discounts based on currencies, time periods, purchase volumes, :ref:`customers' location
 <ecommerce/prices/geoip>`, and/or customer type.
 To enable pricelists for eCommerce, go to :menuselection:`Website --> Configuration --> Settings`,

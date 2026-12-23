@@ -210,4 +210,4 @@ choose the :guilabel:`Effect` of the animation, as well as the :guilabel:`Color`
 :guilabel:`Stroke Width`.
 
 .. seealso::
-   :doc:`Odoo HTML editor </applications/essentials/html_editor>`
+   :doc:`eYssen HTML editor </applications/essentials/html_editor>`

@@ -2,7 +2,7 @@
 Performance management
 ======================
 
-Odoo integrates a variety of tools to analyze and improve the performance of your eCommerce
+eYssen integrates a variety of tools to analyze and improve the performance of your eCommerce
 website.
 
 Data monitoring
@@ -34,7 +34,7 @@ export of the report to a file.
 Analytics
 =========
 
-It is possible to link your Odoo website with :ref:`analytics/plausible` and
+It is possible to link your eYssen website with :ref:`analytics/plausible` and
 :ref:`analytics/google-analytics`.
 
 .. _ecommerce/performance/visitors:

@@ -3,9 +3,9 @@ Lead Ads and Conversion Leads
 =============================
 
 With **Lead Ads**, people fill in a form inside the Facebook or Instagram ad, without visiting your
-website. Odoo receives each lead **in real time** in the CRM, with its ad and its campaign. Then,
-with **Conversion Leads**, Odoo reports to Meta what happens to these leads (qualified, won, lost),
-so that Meta shows your ads to the people who are most likely to become customers.
+website. eYssen receives each lead **in real time** in the CRM, with its ad and its campaign. Then,
+with **Conversion Leads**, eYssen reports to Meta what happens to these leads (qualified, won,
+lost), so that Meta shows your ads to the people who are most likely to become customers.
 
 Prerequisites
 =============
@@ -21,7 +21,7 @@ Receive the leads
 Go to :menuselection:`Meta --> Configuration --> Settings`. In the :guilabel:`Lead Ads` block:
 
 #. Enable :guilabel:`Lead Ads`. This setting applies to the whole company.
-#. Click :guilabel:`Load Pages`. Odoo reads the Facebook pages that the Meta connection can manage
+#. Click :guilabel:`Load Pages`. eYssen reads the Facebook pages that the Meta connection can manage
    and saves their access.
 #. Open the :guilabel:`Pages` (also in :menuselection:`Meta --> Lead Ads --> Pages`). For each page
    whose leads you want, click :guilabel:`Subscribe to Leads`. The :guilabel:`Subscribed to Leads`
@@ -37,7 +37,7 @@ Go to :menuselection:`Meta --> Configuration --> Settings`. In the :guilabel:`Le
    :notes: English UI, light theme, 1440px width, crop to the block.
 
 From then on, every lead sent through a form of a subscribed page creates a lead in the CRM within a
-few minutes. A form that Odoo does not know yet is added automatically, with the default settings.
+few minutes. A form that eYssen does not know yet is added automatically, with the default settings.
 
 Lead forms
 ----------
@@ -82,7 +82,7 @@ Import past leads
 -----------------
 
 In the :guilabel:`Import Past Leads` tab of a form, choose a date and click :guilabel:`Import
-Leads`. Odoo imports the leads received since this date and tells how many are new. Meta keeps the
+Leads`. eYssen imports the leads received since this date and tells how many are new. Meta keeps the
 leads for **90 days**. Leads already imported are not duplicated.
 
 The leads in the CRM
@@ -129,7 +129,7 @@ Test Lead Ads
 
 #. In the *Lead Ads Testing Tool* of Meta (*Tools > Lead Ads Testing*), select your page and your form,
    and click *Create lead*.
-#. In Odoo, open the CRM. The test lead appears within a few minutes, with the source Facebook.
+#. In eYssen, open the CRM. The test lead appears within a few minutes, with the source Facebook.
 #. If it does not appear, open :menuselection:`Meta --> Webhook Notifications`: the notification
    should be there, in the status :guilabel:`Processed`. See
    :ref:`meta/webhooks/troubleshooting`.

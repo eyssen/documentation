@@ -2,11 +2,11 @@
 Multiple websites
 =================
 
-Odoo allows you to create multiple websites from the same database. This can be useful, for example,
-if you have multiple brands operating under your organization, or to create separate websites for
-different products/services, or different audiences. In these cases, having different websites can
-help avoid confusion and make it easier to tailor your digital outreach strategies and reach your
-target audience.
+eYssen allows you to create multiple websites from the same database. This can be useful, for
+example, if you have multiple brands operating under your organization, or to create separate
+websites for different products/services, or different audiences. In these cases, having different
+websites can help avoid confusion and make it easier to tailor your digital outreach strategies and
+reach your target audience.
 
 Each website can be designed and configured independently with its own :doc:`domain name
 <domain_names>`, :doc:`theme <../web_design/themes>`, :doc:`pages <../structure/pages>`, :doc:`menus

@@ -2,7 +2,7 @@
 Ordering and checkout
 =====================
 
-Odoo eCommerce provides several options to organize the ordering and checkout process. It offers
+eYssen eCommerce provides several options to organize the ordering and checkout process. It offers
 different :ref:`order button <ecommerce/checkout/order-buttons>` options and sequential
 :ref:`checkout steps <ecommerce/checkout/steps>`, some of which support additional features. The
 related buttons and checkout pages can be customized using the website editor.
@@ -12,7 +12,7 @@ related buttons and checkout pages can be customized using the website editor.
 Order buttons
 =============
 
-To customize the ordering process in Odoo eCommerce, you can:
+To customize the ordering process in eYssen eCommerce, you can:
 
 - change the :ref:`Add to Cart <ecommerce/checkout/add-to-cart>` button's behavior,
 - replace it with a :ref:`customized <ecommerce/checkout/prevent-sale>` button,

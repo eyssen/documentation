@@ -2,9 +2,9 @@
 Marketplace connectors
 ======================
 
-Besides the Odoo webshop, products can also be sold on an external webshop platform. The eYssen
-connectors keep such a platform and Odoo in sync, so that the catalog, the stock and the orders stay
-in one place — Odoo — while the storefront runs elsewhere.
+Besides the eYssen webshop, products can also be sold on an external webshop platform. The
+connectors keep such a platform and eYssen in sync, so that the catalog, the stock and the orders
+stay in one place — eYssen — while the storefront runs elsewhere.
 
 Two connectors are available:
 
@@ -23,12 +23,12 @@ Shopify
 The *eYssen Shopify Connector* module (`shopify`) synchronizes products, stock, orders and
 fulfillments with a Shopify shop:
 
-- **Products**: Odoo → Shopify;
-- **Stock**: Odoo → Shopify;
-- **Orders**: Shopify → Odoo, through webhooks, so that new orders arrive immediately;
-- **Fulfillments**: Odoo → Shopify, when the delivery is validated in Odoo;
+- **Products**: eYssen → Shopify;
+- **Stock**: eYssen → Shopify;
+- **Orders**: Shopify → eYssen, through webhooks, so that new orders arrive immediately;
+- **Fulfillments**: eYssen → Shopify, when the delivery is validated in eYssen;
 - **Static objects**: shipping methods, payment methods, warehouses/locations and tax rates, so
-  that the Shopify values are mapped to the matching Odoo records.
+  that the Shopify values are mapped to the matching eYssen records.
 
 Configuration
 -------------
@@ -57,14 +57,14 @@ automatically; the :guilabel:`Last ... Sync Date` fields show when each synchron
 Mapping
 -------
 
-Before the first synchronization, map the Shopify values to the Odoo records under
+Before the first synchronization, map the Shopify values to the eYssen records under
 :menuselection:`Shopify --> Configuration`:
 
-- :guilabel:`Shipping Methods`: each Shopify shipping option to an Odoo delivery method;
-- :guilabel:`Payment Methods`: each Shopify payment gateway to an Odoo payment method;
-- :guilabel:`Warehouses/Locations`: each Shopify location to an Odoo warehouse, so that the stock
+- :guilabel:`Shipping Methods`: each Shopify shipping option to an eYssen delivery method;
+- :guilabel:`Payment Methods`: each Shopify payment gateway to an eYssen payment method;
+- :guilabel:`Warehouses/Locations`: each Shopify location to an eYssen warehouse, so that the stock
   published to Shopify comes from the right warehouse;
-- :guilabel:`Tax Rates`: each Shopify tax rate to an Odoo tax.
+- :guilabel:`Tax Rates`: each Shopify tax rate to an eYssen tax.
 
 .. screenshot:: ecommerce-connectors-shopify-configuration-menu
    :menu: Shopify ‣ Configuration
@@ -77,7 +77,7 @@ Before the first synchronization, map the Shopify values to the Odoo records und
 Products
 --------
 
-Products are published to Shopify from Odoo. On the product form, the connector adds:
+Products are published to Shopify from eYssen. On the product form, the connector adds:
 
 - :guilabel:`Sync to Shopify`: whether this product is published;
 - :guilabel:`Shopify Status`: the state of the product on Shopify;
@@ -109,7 +109,7 @@ arrive through webhooks without any action.
 Unas
 ====
 
-The *eYssen Unas Connector* module (`unas`) synchronizes an Unas webshop with Odoo: products,
+The *eYssen Unas Connector* module (`unas`) synchronizes an Unas webshop with eYssen: products,
 customers and orders, together with the shipping and payment method mapping.
 
 Configuration
@@ -134,10 +134,10 @@ last synchronization dates of the products, the partners and the orders are stor
 Mapping
 -------
 
-Unas identifies its records by its own IDs, which the connector stores on the matching Odoo records
-as :guilabel:`Unas ID`: on products, on contacts, on sales orders, on delivery methods and on
-payment terms. Fill in the :guilabel:`Unas ID` of the delivery methods and the payment terms once,
-so that imported orders get the right shipping and payment conditions.
+Unas identifies its records by its own IDs, which the connector stores on the matching eYssen
+records as :guilabel:`Unas ID`: on products, on contacts, on sales orders, on delivery methods and
+on payment terms. Fill in the :guilabel:`Unas ID` of the delivery methods and the payment terms
+once, so that imported orders get the right shipping and payment conditions.
 
 Synchronization queue
 ---------------------

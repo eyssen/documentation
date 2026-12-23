@@ -20,8 +20,8 @@ Set up the Conversions API
 
 #. In Meta Events Manager, open your dataset (pixel), then *Settings > Conversions API*, and
    generate an **access token** for a system user, or use a :doc:`Meta connection <connection>`.
-#. In Odoo, go to :menuselection:`Meta --> Configuration --> Settings`. In the :guilabel:`Conversions
-   API` block, enable :guilabel:`Conversions API` and fill in:
+#. In eYssen, go to :menuselection:`Meta --> Configuration --> Settings`. In the
+   :guilabel:`Conversions API` block, enable :guilabel:`Conversions API` and fill in:
 
    .. list-table::
       :header-rows: 1
@@ -83,7 +83,7 @@ Each event contains the event name, the time, the event ID, the page address, th
 quantities, prices) and the value, plus information that helps Meta to recognize the person:
 
 - the **hashed** (SHA-256) email, phone number, first name, last name, city, state, ZIP code, and
-  country of the customer, and an external ID (the hashed customer ID in Odoo);
+  country of the customer, and an external ID (the hashed customer ID in eYssen);
 - the IP address and the browser of the visitor, and the Meta click and browser identifiers
   (`fbc` and `fbp` cookies).
 
@@ -116,7 +116,7 @@ Test the Conversions API
 
 #. In Events Manager, open the dataset, go to the *Test events* tab, and copy the **test event
    code**.
-#. In Odoo, enable :guilabel:`Test Events` and paste the code in the :guilabel:`Test Event Code`
+#. In eYssen, enable :guilabel:`Test Events` and paste the code in the :guilabel:`Test Event Code`
    field.
 #. Click :guilabel:`Send Test Event`. A *PageView* event is queued and sent in a few seconds. It
    appears in the *Test events* tab and in the :menuselection:`Meta --> Server Events` list.

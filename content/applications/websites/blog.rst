@@ -2,8 +2,8 @@
 Blog
 ====
 
-**Odoo Blog** allows you to create and manage blog posts on your website to engage your audience and
-build a community.
+**eYssen Blog** allows you to create and manage blog posts on your website to engage your audience
+and build a community.
 
 .. tip::
    If the Blog module is not yet installed, click :guilabel:`+New` on the website builder, select
@@ -235,7 +235,7 @@ pages of your blogs:
   is wrong as well.
 
 .. note::
-   Tag pages with several tags at once (e.g., `/tag/a,b`) keep the standard Odoo behavior.
+   Tag pages with several tags at once (e.g., `/tag/a,b`) keep the standard behavior.
 
 .. _blog/index-seo:
 

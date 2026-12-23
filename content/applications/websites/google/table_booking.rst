@@ -23,12 +23,12 @@ differ in what Google shows and, above all, in what Google requires from you:
      - Acceptance as an Actions Center partner by Google, and the feeds.
    * - :guilabel:`Actions Center: Reservations End-to-End`
      - Booking directly on Google (Search and Maps): the guest chooses the party size and the time
-       on Google, and the booking is created in Odoo.
+       on Google, and the booking is created in eYssen.
      - Acceptance as an Actions Center partner by Google, the feeds, the booking server, the
        real-time updates, and Google's review of the integration in a sandbox before production.
 
 .. important::
-   - Google decides who may use the Actions Center integrations. Odoo provides the feeds, the
+   - Google decides who may use the Actions Center integrations. eYssen provides the feeds, the
      booking server and the real-time updates, but you (or your service provider) must apply to
      Google, complete the setup in the Actions Center, and pass Google's review. The simplest
      option, available to any restaurant with a verified Business Profile, is the
@@ -75,24 +75,25 @@ merchant ID, their feed switch and the state of their reservation link.
 Business Profile reservation link
 =================================
 
-With this integration, Odoo publishes a *Reserve a table* link on the Google Business Profile of
+With this integration, eYssen publishes a *Reserve a table* link on the Google Business Profile of
 each restaurant. The link opens the restaurant's booking page on your website, and the bookings
 made there are recorded with the :guilabel:`Google` source.
 
 Prerequisites
 -------------
 
-Outside Odoo, the restaurant (or its agency) must:
+Outside eYssen, the restaurant (or its agency) must:
 
 #. Request access to the Business Profile APIs for the Google Cloud project of the OAuth client
    used by the connection, with Google's *Business Profile API access* form. Until Google approves
-   the request, these APIs have a quota of zero requests, and Odoo shows a message about the quota.
+   the request, these APIs have a quota of zero requests, and eYssen shows a message about the
+   quota.
 #. Enable the *My Business Account Management API*, *My Business Business Information API* and
    *My Business Place Actions API* in that Google Cloud project.
 #. Make sure that the Business Profile of the restaurant is verified, and that the Google account of
    the connection is an owner or a manager of it.
 
-In Odoo, the restaurant's online booking must be published, with the visibility
+In eYssen, the restaurant's online booking must be published, with the visibility
 :guilabel:`Public` or :guilabel:`Unlisted`, because Google links to its booking page.
 
 Publishing the link
@@ -118,7 +119,7 @@ Publishing the link
 
 The group shows the :guilabel:`Reservation Link` state (:guilabel:`Not published`,
 :guilabel:`Published` or :guilabel:`Error`), the :guilabel:`Published Link`, the
-:guilabel:`Last Synchronisation` and, after a failure, the :guilabel:`Last Error`. Odoo explains
+:guilabel:`Last Synchronisation` and, after a failure, the :guilabel:`Last Error`. eYssen explains
 the most common errors in plain words: an API that is not enabled, the quota of an API access that
 is not approved yet, an account that may not manage the profile, an expired authorisation (connect
 the connection again), or a link that was removed on Google.
@@ -126,7 +127,7 @@ the connection again), or a link that was removed on Google.
 - :guilabel:`Update Link` sends the current address of the booking page again. If the booking page
   link changes (with :guilabel:`Generate a new link`), the tab warns that *The booking page link
   changed: update the link on Google.*
-- :guilabel:`Remove Link` deletes the link from the Business Profile (Odoo asks for confirmation).
+- :guilabel:`Remove Link` deletes the link from the Business Profile (eYssen asks for confirmation).
   To move the restaurant to another Business Profile, remove the link first.
 
 The reservation link group is available on every restaurant linked to an integration that has a
@@ -145,7 +146,7 @@ is, or becomes, a partner of Google's Actions Center. To start:
    match on Maps.
 #. In the Actions Center, complete the setup tasks and register the SFTP dropbox credentials (a
    public SSH key, or a password if Google offers one).
-#. In Odoo, create the integration with the matching level and fill in the
+#. In eYssen, create the integration with the matching level and fill in the
    :guilabel:`Actions Center Partner ID`.
 
 Restaurants in the feeds
@@ -173,7 +174,7 @@ terms.
 Feeds
 -----
 
-Odoo writes the feeds that Google expects, as JSON files, and uploads them to the SFTP dropbox of
+eYssen writes the feeds that Google expects, as JSON files, and uploads them to the SFTP dropbox of
 the Actions Center:
 
 - the **merchants** feed: one entry per restaurant, with its address and contact details; with the
@@ -227,7 +228,7 @@ Google expects a complete upload every 24 hours: for the End-to-End integration,
 :guilabel:`Generate Feeds Automatically` and :guilabel:`Upload Generated Feeds`.
 
 .. note::
-   Uploading needs the *paramiko* Python library on the server. Without it, Odoo says so: ask your
+   Uploading needs the *paramiko* Python library on the server. Without it, eYssen says so: ask your
    system administrator to install it, or download the generated files and upload them by hand.
 
 .. _google/table-booking/end-to-end:
@@ -236,7 +237,7 @@ Bookings on Google (End-to-End)
 ===============================
 
 With the End-to-End integration, Google calls your database as its *booking server* to check the
-availability and to create, change and cancel bookings, and Odoo informs Google of every change in
+availability and to create, change and cancel bookings, and eYssen informs Google of every change in
 real time.
 
 Booking server
@@ -246,7 +247,7 @@ On the :guilabel:`Booking Server` tab of the integration:
 
 #. Click :guilabel:`Generate Credentials`. A window shows the :guilabel:`Booking Server URL`
    (`https://<your domain>/google/reserve/<key>`), a username and a password. Copy the password
-   immediately: it cannot be shown again (Odoo only keeps a hash of it).
+   immediately: it cannot be shown again (eYssen only keeps a hash of it).
 #. In the Actions Center, enter the URL and the credentials on the booking server page, separately
    for Sandbox and Production.
 #. Make sure :guilabel:`Booking Server Active` is on. When it is off, Google gets a *service
@@ -305,8 +306,8 @@ booking. To enable it:
 #. On the :guilabel:`Real-time Updates` tab of the integration, paste the key into
    :guilabel:`Service Account Key (JSON)` (administrators only), and check that the
    :guilabel:`Actions Center Partner ID` is filled in.
-#. Enable :guilabel:`Real-time Updates` and click :guilabel:`Test Service Account`: Odoo asks Google
-   for an access token and confirms that the service account works.
+#. Enable :guilabel:`Real-time Updates` and click :guilabel:`Test Service Account`: eYssen asks
+   Google for an access token and confirms that the service account works.
 
 From then on, every new, changed or cancelled table booking — whatever the channel — updates the
 availability of the restaurant's day on Google (both days when a booking is moved), and changes made
@@ -331,7 +332,7 @@ in :guilabel:`Production`: switch the :guilabel:`Environment` of the integration
 Request log
 ===========
 
-Every call between Odoo and Google — booking server requests, real-time updates, Business Profile
+Every call between eYssen and Google — booking server requests, real-time updates, Business Profile
 calls and feed uploads — is logged in :menuselection:`Point of Sale --> Table Booking -->
 Configuration --> Google Request Log` (also with the :guilabel:`Request Log` smart button of the
 integration), with the type, the direction, the method, the HTTP status, the duration and the

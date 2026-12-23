@@ -2,7 +2,7 @@
 Delivery
 ========
 
-Odoo eCommerce allows you to configure various delivery methods, enabling customers to choose
+eYssen eCommerce allows you to configure various delivery methods, enabling customers to choose
 their preferred option at :doc:`checkout <checkout>`. These methods include :ref:`carrier connectors
 <ecommerce/shipping/external-provider>`, :ref:`custom options <ecommerce/shipping/custom-method>`
 such as flat-rate or free shipping, shipping :ref:`Based on Rules <inventory/shipping/rules>`, and
@@ -48,7 +48,7 @@ carrier account and set the desired fee in the related field. The shipping conne
 fee and includes it in the final price at checkout. Contact your carrier for further assistance
 with this configuration.
 
-Alternatively, enter `0` in your third-party shipping provider account, then set the fee in Odoo.
+Alternatively, enter `0` in your third-party shipping provider account, then set the fee in eYssen.
 To do so, access the desired :ref:`shipping method's form
 <inventory/shipping_receiving/configure-delivery-method>` and enter the fee in the :guilabel:`Margin
 on Rate` field to add a percentage to the shipping costs and/or the :guilabel:`Additional margin`

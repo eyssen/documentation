@@ -3,8 +3,8 @@ Facebook and Instagram inbox and posts
 ======================================
 
 The **Meta Social** feature brings the conversations of your Facebook pages and Instagram professional
-accounts into **Discuss**, and lets you publish posts on them from Odoo. Your team answers the
-customers who write on Messenger or Instagram without leaving Odoo, and plans the posts of all the
+accounts into **Discuss**, and lets you publish posts on them from eYssen. Your team answers the
+customers who write on Messenger or Instagram without leaving eYssen, and plans the posts of all the
 accounts in one place.
 
 .. important::
@@ -16,7 +16,7 @@ Load the accounts
 =================
 
 #. In :menuselection:`Meta --> Configuration --> Settings`, in the :guilabel:`Pages and Instagram
-   Accounts` setting, click :guilabel:`Load Accounts`. Odoo reads the Facebook pages that the
+   Accounts` setting, click :guilabel:`Load Accounts`. eYssen reads the Facebook pages that the
    Meta connection manages, and the Instagram professional accounts linked to these pages.
 #. Click :guilabel:`Accounts` (or open :menuselection:`Meta --> Configuration --> Facebook & Instagram
    Accounts`) to see them. The number of accounts is displayed next to the buttons.
@@ -38,7 +38,7 @@ For each account, switch on what you need:
    * - Setting
      - Description
    * - :guilabel:`Inbox`
-     - Receive the messages of the account in Discuss and answer them from Odoo. Select the
+     - Receive the messages of the account in Discuss and answer them from eYssen. Select the
        :guilabel:`Responsible Users`: they are the members of the conversations. At least one is
        required. Click :guilabel:`Subscribe to Messages` so that Meta sends the messages to your
        database.
@@ -46,7 +46,7 @@ For each account, switch on what you need:
      - Allows to answer up to seven days after the last message of the customer. Enable it only if
        your Meta app is approved for this feature.
    * - :guilabel:`Publishing`
-     - Publish posts from Odoo on this account.
+     - Publish posts from eYssen on this account.
    * - :guilabel:`Website`
      - The website whose address is used for the public image links sent to Instagram.
 
@@ -59,7 +59,8 @@ conversation** in Discuss with the responsible users.
 
 - Texts, images, videos, audio, files, stickers, reactions, buttons, and shared posts are posted in
   the conversation.
-- Write your answer in the conversation: Odoo sends it to Messenger or Instagram (texts and images).
+- Write your answer in the conversation: eYssen sends it to Messenger or Instagram (texts and
+  images).
 - Meta only allows to answer **within 24 hours** after the last message of the customer (seven days
   with the human agent tag). After this window, the answer stays in the conversation but is not
   delivered, and the error is displayed.
@@ -96,7 +97,7 @@ The statuses of a post are :guilabel:`Draft`, :guilabel:`Scheduled`, :guilabel:`
 .. note::
    The messages and the posts are not related to the cookie consent: they are the communication between
    your company and the people who contacted you. The data of the contacts (names, user names, messages)
-   are stored in Odoo; mention it in your privacy policy.
+   are stored in eYssen; mention it in your privacy policy.
 
 .. seealso::
    - :doc:`connection`

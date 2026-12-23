@@ -4,17 +4,17 @@
 Pages
 =====
 
-Odoo allows you to create pages for your website and customize their content and appearance to your
-needs.
+eYssen allows you to create pages for your website and customize their content and appearance to
+your needs.
 
 .. _website/pages/page_type:
 
 **Static** pages, such as the homepage or any :ref:`custom-created <website/pages/page_creation>`,
 contain fixed content that does not change dynamically. You can manually create these pages, define
 their URLs, and adapt their :ref:`properties <website/pages/page_management>` as needed. **Dynamic**
-pages, on the other hand, are generated dynamically. All pages generated automatically by Odoo, for
-example, when you install an app or module (e.g., `/shop` or `/blog`) or publish a new product or
-:doc:`blog post <../../blog>`, are dynamic pages and are therefore managed differently.
+pages, on the other hand, are generated dynamically. All pages generated automatically by eYssen,
+for example, when you install an app or module (e.g., `/shop` or `/blog`) or publish a new product
+or :doc:`blog post <../../blog>`, are dynamic pages and are therefore managed differently.
 
 .. _website/pages/page_creation:
 
@@ -172,7 +172,7 @@ URL redirect mapping consists in sending visitors and search engines to a URL di
 the one they initially requested. This technique is used, for example, to prevent broken links when
 you :ref:`delete a page <website/pages/delete-page>`,
 :ref:`modify its URL <website/pages/page_properties>`, or migrate your site from another platform to
-an Odoo :doc:`domain <../configuration/domain_names>`. It can also be used to improve :doc:`seo`.
+an eYssen :doc:`domain <../configuration/domain_names>`. It can also be used to improve :doc:`seo`.
 
 To access existing URL redirections and create new ones, :doc:`activate the developer mode
 </applications/general/developer_mode>` and go to :menuselection:`Website --> Configuration -->

@@ -8,10 +8,10 @@ various elements on your website, including its content, social sharing, URLs, i
 speed.
 
 .. note::
-   - Odoo provides several modules to help you build your website content, such as
+   - eYssen provides several modules to help you build your website content, such as
      :doc:`eCommerce <../../ecommerce>`, :doc:`Blog <../../blog>`, :doc:`eLearning
      <../../elearning>`, and :doc:`Forum <../../forum>`.
-   - All Odoo :doc:`themes <../web_design/themes>` rely on the CSS Framework `Bootstrap
+   - All eYssen :doc:`themes <../web_design/themes>` rely on the CSS Framework `Bootstrap
      <https://getbootstrap.com/>`_ to render efficiently according to the device: desktop, tablet,
      or mobile, which positively impacts ranking in search engines.
 
@@ -35,7 +35,7 @@ Optimize SEO`.
 
 .. note::
    If you change the title of a blog post or the name of a product, the link to the related webpage
-   is automatically updated. The old link still functions as Odoo creates a
+   is automatically updated. The old link still functions as eYssen creates a
    :ref:`301 redirect <website/pages/URL-redirection>`, maintaining the SEO.
 
 Keywords and Meta tags
@@ -59,7 +59,7 @@ Meta tags and meta keywords
 **Meta tags** are HTML elements that provide information about a webpage to search engines and
 website visitors. They play a crucial role in SEO by helping search engines understand the content
 and context of a webpage and attract visitors with appealing content. They can be edited in the
-:guilabel:`optimize SEO` pop-up. There are two types of meta tags in Odoo:
+:guilabel:`optimize SEO` pop-up. There are two types of meta tags in eYssen:
 
 - :guilabel:`Title` tags specify a webpage's title and are displayed as a clickable link in search
   engine results. They should be concise, descriptive, and relevant to the page's content. You can
@@ -92,9 +92,9 @@ search engines to optimize SEO ranking.
    Compare how your website ranks using `Google Page Speed <https://pagespeed.web.dev/?utm_source=psi&utm_medium=redirect>`_
    or `Pingdom Website Speed Test <https://tools.pingdom.com/>`_.
 
-Odoo automatically compresses uploaded images and converts them to `Webp`. With this file format,
+eYssen automatically compresses uploaded images and converts them to `Webp`. With this file format,
 photos are smaller, which increases the page loading speed and, therefore, gives a better ranking in
-SEO. All images used in Odoo official :doc:`themes <../web_design/themes>` are also compressed by
+SEO. All images used in the built-in :doc:`themes <../web_design/themes>` are also compressed by
 default. If you are using a third-party theme, it may provide images that are not compressed
 efficiently.
 
@@ -135,17 +135,17 @@ in :abbr:`SEO (Search Engine Optimization)`, serving as the foundation for a web
 and organic traffic.
 
 .. note::
-   **When you first create your website on Odoo, it will not appear directly in search engine
+   **When you first create your website on eYssen, it will not appear directly in search engine
    results.** Search engines need time to crawl and index it, which can take anywhere from a few
    days to several weeks. For Google, you can use the :doc:`Search Console <../configuration/google_search_console>`
    and request indexing for specific URLs, though this does not guarantee faster results.
    If you have an existing website and are migrating, your previous website may still appear instead
    of the new one during that timeframe.
 
-SEO impact when migrating your existing website to Odoo
--------------------------------------------------------
+SEO impact when migrating your existing website to eYssen
+---------------------------------------------------------
 
-In most cases, migrating to Odoo will not negatively impact your SEO. While no platform can
+In most cases, migrating to eYssen will not negatively impact your SEO. While no platform can
 guarantee that rankings will remain unchanged, follow these best practices to significantly reduce
 the risk.
 
@@ -216,11 +216,11 @@ Sitemap
 =======
 
 The sitemap points out website pages and their relation to each other to search engine crawlers.
-Odoo generates a `/sitemap.xml` file, including all URLs. For performance reasons, this file is
+eYssen generates a `/sitemap.xml` file, including all URLs. For performance reasons, this file is
 cached and updated every 12 hours.
 
 .. note::
-   If your website has a lot of pages, Odoo automatically creates a Sitemap Index file, respecting
+   If your website has a lot of pages, eYssen automatically creates a Sitemap Index file, respecting
    the `sitemaps.org protocol <http://www.sitemaps.org/protocol.html>`_, grouping sitemap URLs in
    45000 chunks per file.
 
@@ -270,7 +270,7 @@ access. Its primary purpose is to:
    media files (images, videos), CSS stylesheets, and JavaScript files, and from reading the content
    (text) of specific pages.
 
-When indexing your website, search engines first look at the robots.txt file. Odoo automatically
+When indexing your website, search engines first look at the robots.txt file. eYssen automatically
 creates one robot.txt file available on `mydatabase.example.com/robots.txt`.
 
 .. note::
@@ -308,7 +308,7 @@ By default, Google supports many `rich snippets <https://developers.google.com/s
 for content types, including Reviews, People, Products, Businesses, Events, and Organizations.
 
 Microdata is a set of tags, introduced with HTML5, that help search engines better understand your
-content and display it in a relevant way. Odoo implements microdata as defined in the schema.org
+content and display it in a relevant way. eYssen implements microdata as defined in the schema.org
 `specification <https://schema.org/docs/gs.html>`_ for events, eCommerce products, forum posts, and
 contact addresses. This allows your product pages to be displayed in Google using extra information
 like the price and rating of a product:
@@ -386,7 +386,7 @@ text you enter here takes precedence at `/llms.txt`; if it is empty, the generat
 Hreflang HTML tags
 ------------------
 
-Odoo automatically includes `hreflang` and `x-default` tags in the code of your website's
+eYssen automatically includes `hreflang` and `x-default` tags in the code of your website's
 multilingual pages. These HTML attributes are crucial in informing search engines about a specific
 page's language and geographical targeting.
 

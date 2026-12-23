@@ -2,8 +2,8 @@
 Commands and canned responses
 =============================
 
-In the Odoo **Live Chat** application, *commands* allow the user to perform specific actions both
-inside the chat window, and through other Odoo applications. The **Live Chat** app also includes
+In the eYssen **Live Chat** application, *commands* allow the user to perform specific actions both
+inside the chat window, and through other eYssen applications. The **Live Chat** app also includes
 *canned responses*. These are customized, preconfigured substitutions that allow users to replace
 shortcut entries in place of longer, well-thought out responses to some of the most common questions
 and comments.

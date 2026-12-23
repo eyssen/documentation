@@ -8,7 +8,7 @@ is the shop page of your website.
 
 The product catalog includes a :ref:`top bar <ecommerce/catalog/top-bar>`, a :ref:`side panel
 <ecommerce/catalog/side-panel>`, and a :ref:`product listing area
-<ecommerce/catalog/product-listing>`. With Odoo, you can :ref:`customize the layout
+<ecommerce/catalog/product-listing>`. With eYssen, you can :ref:`customize the layout
 <ecommerce/catalog/customize-layout>`, filter by :ref:`categories and attributes
 <ecommerce/catalog/categories>`, and use :ref:`additional features
 <ecommerce/catalog/additional-features>` according to your needs.

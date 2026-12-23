@@ -2,7 +2,7 @@
 B2B and B2C
 ===========
 
-Odoo eCommerce is designed to fulfill the needs of both B2B and B2C companies. It allows you to
+eYssen eCommerce is designed to fulfill the needs of both B2B and B2C companies. It allows you to
 configure :doc:`prices <products/prices>`, manage :doc:`access <customer_accounts>` for specific
 customers, and :ref:`customize the website <ecommerce/b2b_b2c/multiple-websites>` to support B2B,
 B2C, or both business models.

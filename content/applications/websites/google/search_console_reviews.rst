@@ -2,7 +2,7 @@
 Search Console and Business Profile
 ===================================
 
-Two Google products can be read in Odoo, next to your website statistics: the performance of your
+Two Google products can be read in eYssen, next to your website statistics: the performance of your
 pages in Google Search, and the reviews of your business on Google Maps. Both require a
 :doc:`Google connection <connection>`.
 
@@ -11,7 +11,7 @@ pages in Google Search, and the reviews of your business on Google Maps. Both re
 Search Console statistics
 =========================
 
-Odoo imports the daily clicks, impressions, click-through rate, and average position of your pages
+eYssen imports the daily clicks, impressions, click-through rate, and average position of your pages
 from Google Search Console, and lets you analyze them in graphs, pivot tables, and lists.
 
 Set it up
@@ -61,8 +61,8 @@ the filters :guilabel:`Last 7 Days` and :guilabel:`Last 28 Days`, search by :gui
 Business Profile reviews
 ========================
 
-Odoo synchronizes the Google reviews of your business location every hour. You can read them,
-reply to them from Odoo, and assign a to-do to the person who must answer the bad ones.
+eYssen synchronizes the Google reviews of your business location every hour. You can read them,
+reply to them from eYssen, and assign a to-do to the person who must answer the bad ones.
 
 Set it up
 ---------

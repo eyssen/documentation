@@ -45,7 +45,7 @@ Create the feeds as described in :doc:`/applications/websites/ecommerce/product_
    :data: Merchant Center ID "123456789" (throw-away), feed "Google Shopping ES".
    :notes: English UI, light theme, 1440px width, crop to the block.
 
-To let Merchant Center fetch the feed, open the feed in Odoo, copy its **Feed URL** (the secret
+To let Merchant Center fetch the feed, open the feed in eYssen, copy its **Feed URL** (the secret
 address, see :ref:`ecommerce/feeds/url`), and in Merchant Center add a **scheduled fetch** of this
 URL under *Products > Feeds*.
 
@@ -59,8 +59,8 @@ content, or the publication of a product are sent as soon as they happen, withou
 fetch. It sends the items of the :guilabel:`Product Feed` selected above, with the same columns.
 
 #. In Merchant Center, create (or reuse) a **primary API data source** for your products.
-#. In the Odoo settings, enable :guilabel:`Merchant API Product Sync`. A reminder is displayed if no
-   :guilabel:`Product Feed` is selected.
+#. In the eYssen settings, enable :guilabel:`Merchant API Product Sync`. A reminder is displayed if
+   no :guilabel:`Product Feed` is selected.
 #. Fill in the data source:
 
    .. list-table::
@@ -71,7 +71,7 @@ fetch. It sends the items of the :guilabel:`Product Feed` selected above, with t
         - Description
       * - :guilabel:`Data Source`
         - The data source in the form `accounts/123/dataSources/456`. Click :guilabel:`Create Data
-          Source` to let Odoo create it (or find the one with the same name).
+          Source` to let eYssen create it (or find the one with the same name).
       * - :guilabel:`Content Language`
         - The two-letter language of the products, for example `es`. Defaults to the language of
           the feed.
@@ -90,7 +90,7 @@ there.
 Product statuses
 ----------------
 
-Every day, Odoo imports the status of the products from Merchant Center. Click :guilabel:`Import
+Every day, eYssen imports the status of the products from Merchant Center. Click :guilabel:`Import
 Statuses` to do it immediately; the date is displayed in :guilabel:`Statuses`. The status appears:
 
 - in the :guilabel:`Google Merchant Center` group of the :guilabel:`Marketing` tab of the product
@@ -137,7 +137,7 @@ products.
    click :guilabel:`Create Data Source`.
 #. Click :guilabel:`Send Promotions`.
 
-Odoo sends the discount code programs that are valid today and give a **percentage** or a **fixed
+eYssen sends the discount code programs that are valid today and give a **percentage** or a **fixed
 amount on the whole order**. Programs without an end date are published for 180 days. The other
 programs are skipped, and the reason is displayed (for example: no discount code, or a discount that is
 not on the whole order).

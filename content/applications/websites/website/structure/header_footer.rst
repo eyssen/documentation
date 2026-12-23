@@ -231,7 +231,7 @@ together with a revision :guilabel:`History` that can be compared and restored.
 Hide a dynamic menu item for non-logged in users
 ------------------------------------------------
 
-To hide a dynamic menu item (i.e., a menu item generated automatically by Odoo, for example, when
+To hide a dynamic menu item (i.e., a menu item generated automatically by eYssen, for example, when
 you install an app or module, such as `Events`, `Courses`, etc.) for non-logged in users, follow
 these steps:
 

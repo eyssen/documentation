@@ -39,7 +39,7 @@ Search Console, Business Profile, and Merchant Center. All its settings are in o
    .. card:: Search Console and reviews
       :target: google/search_console_reviews
 
-      Search statistics and Business Profile reviews in Odoo.
+      Search statistics and Business Profile reviews in eYssen.
 
    .. card:: Merchant Center
       :target: google/merchant_center

@@ -3,8 +3,8 @@ Meta catalog
 ============
 
 A **Meta catalog** holds the products that Meta can show in dynamic ads, in the Facebook and Instagram
-shops, and in product tags. Odoo fills it from the products of your eCommerce in two ways that work
-together:
+shops, and in product tags. eYssen fills it from the products of your eCommerce in two ways that
+work together:
 
 - a **product feed** that Meta downloads every day;
 - **real-time updates** that push the changes of price, stock, content, and publication to the catalog
@@ -37,13 +37,13 @@ enable :guilabel:`Catalog Feed`:
      - The ID of the catalog in Commerce Manager (digits only).
    * - :guilabel:`Meta Feed`
      - The :doc:`product feed </applications/websites/ecommerce/product_feeds>` of the *Meta catalog*
-       channel. Click :guilabel:`Configure Feed`: Odoo creates it for the website if it does not
+       channel. Click :guilabel:`Configure Feed`: eYssen creates it for the website if it does not
        exist, and opens it so that you can adjust the columns, the language, the currency, and the
        prices.
    * - :guilabel:`Commerce Manager Feed ID`
-     - Filled in by Odoo when the feed is registered. Clear it to register the feed again.
+     - Filled in by eYssen when the feed is registered. Clear it to register the feed again.
 
-Then click :guilabel:`Register the Feed in Commerce Manager`. Odoo creates the data feed in the
+Then click :guilabel:`Register the Feed in Commerce Manager`. eYssen creates the data feed in the
 catalog, with a **daily** download of the address of the feed. The first download can take a few
 minutes. You can also register the address of the feed by hand in Commerce Manager (*Data sources >
 Data feed > Scheduled feed*) and skip this button.
@@ -66,11 +66,11 @@ The daily download is too slow for a price that changes or a product that sells 
 
 - When a product is changed (price, name, description, images, marketing data, publication, and so
   on), the change is queued and sent to the catalog in batches.
-- Stock and pricelist changes do not modify the product itself, so Odoo checks them **every hour**:
-  it recomputes the data of the items and sends those that changed, including the scheduled price
-  rules and the stock movements.
+- Stock and pricelist changes do not modify the product itself, so eYssen checks them **every
+  hour**: it recomputes the data of the items and sends those that changed, including the scheduled
+  price rules and the stock movements.
 - A product that is unpublished, archived, or deleted is **removed** from the catalog.
-- Meta processes the batches asynchronously. Odoo checks the result every hour and flags the items
+- Meta processes the batches asynchronously. eYssen checks the result every hour and flags the items
   that Meta rejected, with the reason.
 
 The data sent is the one of the Meta feed, with the same columns and IDs, so the file and the updates

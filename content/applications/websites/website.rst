@@ -6,10 +6,10 @@
 Website
 =======
 
-**Odoo Website** offers a user-friendly platform for creating and managing your website. It includes
-various tools and features to help you design, publish, and maintain web pages without needing
-advanced technical skills. You can easily customize layouts, add multimedia content, and integrate
-with other Odoo apps to expand your website's functionality.
+**eYssen Website** offers a user-friendly platform for creating and managing your website. It
+includes various tools and features to help you design, publish, and maintain web pages without
+needing advanced technical skills. You can easily customize layouts, add multimedia content, and
+integrate with other eYssen apps to expand your website's functionality.
 
 .. cards::
 

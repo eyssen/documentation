@@ -54,7 +54,7 @@ Options
    * - :guilabel:`Advanced Matching`
      - Sends the **hashed** email, phone, name, and address of the logged-in customer, or of the
        customer of the order on the confirmation page, with the pixel events, to improve the
-       matching with Meta accounts. The data is hashed with SHA-256 in Odoo before it leaves the
+       matching with Meta accounts. The data is hashed with SHA-256 in eYssen before it leaves the
        server.
    * - :guilabel:`Custom Events`
      - Also sends the events that Meta has no standard event for, as custom events: *ViewCart*,

@@ -12,8 +12,8 @@ own address (e.g., `www.yourdomain.com`), :ref:`configure a domain name you own
 
 .. note::
    Registering a domain name and managing its :abbr:`DNS (domain name system)` records is done at
-   your domain registrar, not in Odoo. If you are unsure which registrar or :abbr:`DNS (domain name
-   system)` service hosts your domain, contact your hosting provider or system administrator.
+   your domain registrar, not in eYssen. If you are unsure which registrar or :abbr:`DNS (domain
+   name system)` service hosts your domain, contact your hosting provider or system administrator.
 
 .. _domain-name/dns-records:
 
@@ -75,7 +75,7 @@ provider. The values to enter for the :guilabel:`Name`, :guilabel:`Content`, and
 Configure an existing domain name
 =================================
 
-If you already have a domain name, you can use it for your Odoo website.
+If you already have a domain name, you can use it for your eYssen website.
 
 .. warning::
    It is strongly recommended to follow **in order** these steps to avoid any :ref:`SSL certificate
@@ -83,17 +83,17 @@ If you already have a domain name, you can use it for your Odoo website.
 
    #. :ref:`Add a CNAME record <domain-name/cname>`
    #. :ref:`Redirect your naked domain name <domain-name/naked>` (optional, but recommended)
-   #. :ref:`Map your domain name to your Odoo database <domain-name/db-map>`
-   #. :ref:`Map your domain name to your Odoo website <domain-name/website-map>`
+   #. :ref:`Map your domain name to your eYssen database <domain-name/db-map>`
+   #. :ref:`Map your domain name to your eYssen website <domain-name/website-map>`
 
 .. _domain-name/cname:
 
 Add a CNAME record
 ------------------
 
-Adding a CNAME record to forward your domain name to the address of your Odoo database is required.
-The CNAME record's target address is the database's address as provided by your hosting provider
-(e.g., `mycompany.example-hosting.com`).
+Adding a CNAME record to forward your domain name to the address of your eYssen database is
+required. The CNAME record's target address is the database's address as provided by your hosting
+provider (e.g., `mycompany.example-hosting.com`).
 
 The specific instructions depend on your DNS hosting service.
 
@@ -210,12 +210,12 @@ Using Cloudflare to secure and redirect a naked domain
 
 .. _domain-name/db-map:
 
-Map a domain name to an Odoo database
--------------------------------------
+Map a domain name to an eYssen database
+---------------------------------------
 
 .. warning::
    Ensure you have :ref:`added a CNAME record <domain-name/cname>` to your domain name's DNS
-   **before** mapping your domain name to your Odoo database.
+   **before** mapping your domain name to your eYssen database.
 
    Failing to do so may prevent the validation of the :ref:`SSL certificate <domain-name/ssl>` and
    could result in a *certificate name mismatch* error. Web browsers often display this as a
@@ -280,8 +280,8 @@ group under Administration)`.
 
 .. _domain-name/website-map:
 
-Map a domain name to an Odoo website
-------------------------------------
+Map a domain name to an eYssen website
+--------------------------------------
 
 Mapping your domain name to your website is different than mapping it to your database:
 
@@ -305,7 +305,7 @@ the one you want to configure. In the :guilabel:`Domain` field, enter the addres
    :notes: English UI, light theme, 1440px width, crop to the Website Info block.
 
 .. warning::
-   Mapping your domain name to your Odoo website prevents search engines from indexing the
+   Mapping your domain name to your eYssen website prevents search engines from indexing the
    database's original address (e.g., `mycompany.example-hosting.com`).
 
    If both addresses are already indexed, it may take some time before the indexation of the second
@@ -315,11 +315,11 @@ the one you want to configure. In the :guilabel:`Domain` field, enter the addres
 .. note::
    If you have multiple websites and companies on your database, make sure to select the right
    :guilabel:`Company` under :menuselection:`Website --> Configuration --> Settings`. Doing so
-   indicates Odoo which URL to use as the :ref:`base URL <domain-name/web-base-url>` according to
+   indicates eYssen which URL to use as the :ref:`base URL <domain-name/web-base-url>` according to
    the company in use.
 
 .. tip::
    When migrating from an existing website, make sure to set up the necessary :ref:`redirects
    <website/pages/url-redirection>` before adding your domain name. For example, if a previous URL
-   like `/path/about/something` existed, redirect it to the new corresponding page on your Odoo
+   like `/path/about/something` existed, redirect it to the new corresponding page on your eYssen
    website, such as `/something`.

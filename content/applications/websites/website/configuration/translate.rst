@@ -87,7 +87,7 @@ Translate your website
 
 Select your desired language from the language selector to see your content in another language.
 Then, click the :guilabel:`Translate` button in the top-right corner to manually activate the
-translation mode so that you can translate what has not been translated automatically by Odoo.
+translation mode so that you can translate what has not been translated automatically by eYssen.
 
 Translated text strings are highlighted in green; text strings that were not translated
 automatically are highlighted in yellow.

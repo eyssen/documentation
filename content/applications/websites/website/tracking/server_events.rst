@@ -40,7 +40,7 @@ Protocol, the Meta Conversions API, the Data Manager API, or the Merchant API), 
    * - :guilabel:`Discarded`
      - Expired before it could be sent (the providers refuse events that are too old).
 
-If an attempt fails because of a temporary problem, Odoo tries again after 1 minute, 5 minutes,
+If an attempt fails because of a temporary problem, eYssen tries again after 1 minute, 5 minutes,
 30 minutes, 2 hours, 6 hours, and 24 hours. Then the event stays in :guilabel:`Error`, unless it
 expired, in which case it is :guilabel:`Discarded`.
 

@@ -3,7 +3,7 @@ Order handling
 ==============
 
 When a customer orders on your eCommerce, there are **three** record types required to be handle in
-Odoo:
+eYssen:
 
 - :ref:`Sales orders <handling/sales>`;
 - :ref:`Delivery orders <handling/delivery>`;
@@ -92,11 +92,11 @@ process this delivery.
 
 Packing eCommerce orders usually requires picking the product, preparing the packaging, printing the
 shipping label(s) and shipping to the customer. Depending on the number of orders, strategy, or
-resources, those steps can be considered as one or multiple actions in Odoo.
+resources, those steps can be considered as one or multiple actions in eYssen.
 
-An automatic email can be sent to the customer when the transfer status in Odoo is “done”. To do so,
-enable the feature in the settings of the
-:doc:`Inventory </applications/inventory_and_mrp/inventory>` app.
+An automatic email can be sent to the customer when the transfer status in eYssen is “done”. To do
+so, enable the feature in the settings of the :doc:`Inventory
+</applications/inventory_and_mrp/inventory>` app.
 
 .. note::
    If customers are allowed to pay when picking up their order in stores or by wire transfer, the

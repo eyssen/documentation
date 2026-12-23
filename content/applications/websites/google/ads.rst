@@ -36,8 +36,8 @@ Ads, create the action under *Goals > Conversions > New conversion action*, choo
 set it up **manually** with the Google tag. Copy its **conversion label**: it is the part after the
 slash in the `send_to` value of the event snippet (`AW-123456789/AbC-D_efG-h12_34-567`).
 
-In Odoo, click :guilabel:`Conversion Actions` (or go to :menuselection:`Google --> Configuration -->
-Conversion Actions`) and create a line:
+In eYssen, click :guilabel:`Conversion Actions` (or go to :menuselection:`Google --> Configuration
+--> Conversion Actions`) and create a line:
 
 .. list-table::
    :header-rows: 1

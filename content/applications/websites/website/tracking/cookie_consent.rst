@@ -249,7 +249,7 @@ External consent platform (CMP)
 ===============================
 
 If you already use a consent management platform, let it collect the consent and hand the result to
-Odoo. Set :guilabel:`Consent Source` to :guilabel:`External consent platform (CMP)`: the consent
+eYssen. Set :guilabel:`Consent Source` to :guilabel:`External consent platform (CMP)`: the consent
 banner of the website is hidden, and the following fields appear.
 
 .. list-table::
@@ -266,7 +266,7 @@ banner of the website is hidden, and the following fields appear.
        top of the head of every page. Leave it empty if the platform is loaded another way, for
        example through Google Tag Manager.
 
-Odoo reads the choice of the visitor from the platform and maps its categories to the four
+eYssen reads the choice of the visitor from the platform and maps its categories to the four
 categories above (for example, the *Preferences* category of Cookiebot to :guilabel:`Functional`,
 *Statistics* to :guilabel:`Analytics`, and *Marketing* to :guilabel:`Marketing`). Each time the
 visitor changes the choice, the tracking tags are updated, and embedded content follows the

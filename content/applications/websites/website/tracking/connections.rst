@@ -26,9 +26,9 @@ Two ways to connect
      - Description
    * - :guilabel:`Own app credentials`
      - You create your own Google Cloud OAuth client or your own Meta app and enter its identifier
-       and secret in Odoo. You control the app, its verification, and its quotas.
+       and secret in eYssen. You control the app, its verification, and its quotas.
    * - :guilabel:`Broker service`
-     - Your database connects through a **broker**: a central Odoo database that owns one verified
+     - Your database connects through a **broker**: a central eYssen database that owns one verified
        Google OAuth client and one Meta app and serves many databases. You do not create any app;
        you only enter the broker URL, your instance ID, and the instance secret that the broker's
        administrator gave you. See :doc:`/applications/general/tracking_broker`.
@@ -59,7 +59,7 @@ the :guilabel:`Redirect Uri` field in the app (it ends with `/website_tracking/o
 and the :guilabel:`Broker Instance Secret`.
 
 Click :guilabel:`Connect`. You are sent to Google or Meta to sign in with the account that manages
-your assets and to accept the permissions, then you come back to Odoo. The status changes to
+your assets and to accept the permissions, then you come back to eYssen. The status changes to
 :guilabel:`Connected`, and the :guilabel:`Connected Account`, the :guilabel:`Scopes`, and the
 :guilabel:`Token Expiry` are displayed.
 
@@ -87,7 +87,7 @@ your assets and to accept the permissions, then you come back to Odoo. The statu
      - Revokes the authorization at Google or Meta (or at the broker) and erases the tokens. The
        connection stays in the list as :guilabel:`Not connected`.
 
-The status is :guilabel:`Error` when Odoo cannot get a token anymore (revoked access, expired
+The status is :guilabel:`Error` when eYssen cannot get a token anymore (revoked access, expired
 token, wrong secret). The reason is displayed in :guilabel:`Last Error`; fix it and click
 :guilabel:`Reconnect`.
 

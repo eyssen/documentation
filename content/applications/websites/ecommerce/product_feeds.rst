@@ -6,8 +6,8 @@ A **product feed** is a file that lists your eCommerce products with their price
 images, and identifiers. Google Merchant Center, Meta catalogs, and price comparison sites download it
 regularly to publish your products in their shopping ads, free listings, and shops.
 
-Odoo generates the feeds from the products of your website, keeps them up to date, and serves them at
-a secret address. You can create as many feeds as you need: one per website, language, currency,
+eYssen generates the feeds from the products of your website, keeps them up to date, and serves them
+at a secret address. You can create as many feeds as you need: one per website, language, currency,
 pricelist, or sales channel.
 
 .. note::
@@ -161,7 +161,7 @@ You can add, remove, or reorder the columns, and change for each one:
    * - :guilabel:`Name`
      - The name of the attribute in the file.
    * - :guilabel:`Value`
-     - :guilabel:`Standard value` (computed by Odoo), :guilabel:`Product field` (any field of the
+     - :guilabel:`Standard value` (computed by eYssen), :guilabel:`Product field` (any field of the
        product, for example `categ_id.name`), :guilabel:`Fixed text`, :guilabel:`Product attribute`
        (a variant attribute), or :guilabel:`Mapped value` (a value replaced according to a table).
    * - :guilabel:`Prefix`, :guilabel:`Suffix`

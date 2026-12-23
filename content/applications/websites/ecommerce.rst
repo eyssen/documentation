@@ -7,7 +7,7 @@
 eCommerce
 =========
 
-Run a modern open-source online store with Odoo eCommerce. Learn how to sell online, promote
+Run a modern open-source online store with eYssen eCommerce. Learn how to sell online, promote
 products and increase your average cart sizes.
 
 .. seealso::

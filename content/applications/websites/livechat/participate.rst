@@ -4,7 +4,7 @@ Participate in live chat
 
 *Operators* are the users who respond to live chat requests from customers and website visitors. The
 information below outlines the necessary steps for operators participating in live chat
-conversations on an Odoo database.
+conversations on an eYssen database.
 
 Set an online chat name
 -----------------------
@@ -72,14 +72,14 @@ to disconnect from the channel.
    :notes: English UI, light theme, 1440px width.
 
 .. important::
-   Operators that do not show any activity in Odoo for more than thirty minutes are considered
+   Operators that do not show any activity in eYssen for more than thirty minutes are considered
    disconnected, and subsequently removed from the channel.
 
 Manage live chat requests
 -------------------------
 
 When an operator is active in a channel, chat windows open in the bottom-right corner of the screen,
-no matter what page they are on in Odoo. This allows them to access other pages and apps, while
+no matter what page they are on in eYssen. This allows them to access other pages and apps, while
 still participating in the conversation.
 
 Live chat conversations can also be viewed by navigating to the :menuselection:`Discuss app`. New

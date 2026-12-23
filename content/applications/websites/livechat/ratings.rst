@@ -86,7 +86,7 @@ Add ratings page to site
 ------------------------
 
 Once the rating page has been published, it has to be manually added to the website. To do this, go
-to the main Odoo dashboard and open the **Website** application. :menuselection:`Website app -->
+to the main eYssen dashboard and open the **Website** application. :menuselection:`Website app -->
 Site --> Pages`, then click :guilabel:`New`.
 
 This opens a :guilabel:`New Page` pop-up window. In the :guilabel:`Page Title` field, enter

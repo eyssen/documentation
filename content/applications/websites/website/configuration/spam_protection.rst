@@ -49,7 +49,7 @@ On Cloudflare
 
   - For the :guilabel:`Non-interactive` and :guilabel:`Invisible` modes, visitors are never
     prompted to interact. In :guilabel:`Non-interactive` mode, a loading widget can be displayed to
-    warn visitors that Turnstile protects the form; however, the widget is not supported by Odoo.
+    warn visitors that Turnstile protects the form; however, the widget is not supported by eYssen.
 
     .. note::
        If the Turnstile check fails, visitors are not able to submit the form, and the following
@@ -69,17 +69,17 @@ On Cloudflare
    :alt: Adding a website to Cloudflare Turnstile
 
 The generated keys are then displayed. Leave the page open for convenience, as copying the keys in
-Odoo is required next.
+eYssen is required next.
 
-On Odoo
--------
+On eYssen
+---------
 
 - From the database dashboard, click :guilabel:`Settings`. Under :guilabel:`Integrations`, enable
   :guilabel:`Cloudflare Turnstile` and click :guilabel:`Save`.
 - Open the Cloudflare Turnstile page, copy the :guilabel:`Site Key`, and paste it into the
-  :guilabel:`CF Site Key` field in Odoo.
+  :guilabel:`CF Site Key` field in eYssen.
 - Open the Cloudflare Turnstile page, copy the :guilabel:`Secret Key`, and paste it into the
-  :guilabel:`CF Secret Key` field in Odoo.
+  :guilabel:`CF Secret Key` field in eYssen.
 - Click :guilabel:`Save`.
 
 .. tip::
@@ -116,10 +116,10 @@ On the website registration page:
    :alt: reCAPTCHA website registration example
 
 A new page with the generated keys is then displayed. Leave it open for convenience, as copying the
-keys to Odoo is required next.
+keys to eYssen is required next.
 
-On Odoo
--------
+On eYssen
+---------
 
 - From the database dashboard, click :guilabel:`Settings`. Under :guilabel:`Integrations`, enable
   :guilabel:`reCAPTCHA` if needed.
@@ -129,9 +129,9 @@ On Odoo
      integration` module, as many other modules would also be removed.
 
 - Open the Google reCAPTCHA page, copy the :guilabel:`Site key`, and paste it into the
-  :guilabel:`Site Key` field in Odoo.
+  :guilabel:`Site Key` field in eYssen.
 - Open the Google reCAPTCHA page, copy the :guilabel:`Secret key`, and paste it into the
-  :guilabel:`Secret Key` field in Odoo.
+  :guilabel:`Secret Key` field in eYssen.
 - Change the default :guilabel:`Minimum score` (`0.70`) if necessary, using a value between `1.00`
   and `0.00`. The higher the threshold is, the more difficult it is to pass the reCAPTCHA, and vice
   versa.  Out of the 11 levels, only the following four score levels are available by default:

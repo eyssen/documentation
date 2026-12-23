@@ -19,7 +19,7 @@ Connect Meta
 
 #. Click :guilabel:`Connect`, sign in with the Facebook account that manages your business assets,
    and accept the permissions. Select all the assets (pages, catalogs, ad accounts, WhatsApp
-   accounts) that Odoo may use.
+   accounts) that eYssen may use.
 #. In :menuselection:`Meta --> Configuration --> Settings`, in the :guilabel:`Meta API` block, select
    the connection in the :guilabel:`Meta Connection` field.
 
@@ -33,8 +33,8 @@ Connect Meta
    :data: Connection "Meta - Main account".
    :notes: English UI, light theme, 1440px width, crop to the block.
 
-One connection serves every Meta feature: Odoo asks for all the permissions at once. The
-:guilabel:`Graph API Version` field (administrators only) is the version of the Meta API that Odoo
+One connection serves every Meta feature: eYssen asks for all the permissions at once. The
+:guilabel:`Graph API Version` field (administrators only) is the version of the Meta API that eYssen
 calls; keep the default value unless a Meta announcement tells you to change it.
 
 .. important::
@@ -48,7 +48,7 @@ Webhooks
 ========
 
 Meta calls your database when something happens: a person fills in a lead form, a customer writes
-on Messenger, Instagram, or WhatsApp, or a message is delivered. Odoo stores the notification and
+on Messenger, Instagram, or WhatsApp, or a message is delivered. eYssen stores the notification and
 processes it a few minutes later.
 
 #. In the :guilabel:`Meta API` block, enable :guilabel:`Webhooks`. This setting applies to the whole
@@ -68,7 +68,7 @@ webhooks (Lead Ads, Facebook and Instagram messages, WhatsApp) require **your ow
 administrator of the broker tells you that the notifications are forwarded to your database.
 
 .. note::
-   Odoo refuses a notification whose signature does not match the app secret. If you have several
+   eYssen refuses a notification whose signature does not match the app secret. If you have several
    companies with webhooks enabled, each company must use its own Meta app, or the same app and
    secret.
 
@@ -97,7 +97,7 @@ Webhook troubleshooting
 -----------------------
 
 - **Meta refuses the callback URL.** The database must be reachable from the Internet over HTTPS, the
-  verify token in Meta must be identical to the one in Odoo, and :guilabel:`Webhooks` must be
+  verify token in Meta must be identical to the one in eYssen, and :guilabel:`Webhooks` must be
   enabled.
 - **Nothing arrives.** Check that your Meta app is in *Live* mode, and that the page or the
   WhatsApp account is subscribed to the app.

@@ -73,7 +73,7 @@ HTML file upload
 ----------------
 
 This method involves uploading an HTML file provided by Google containing the verification code you
-have to put in your Odoo's Website Settings. Google verifies ownership by checking for this code.
+have to put in your eYssen's Website Settings. Google verifies ownership by checking for this code.
 
 #. Once you added your website URL under the URL prefix option and clicked :guilabel:`continue`,
    expand the HTML file section where you find a download :icon:`fa-download` button.
@@ -96,7 +96,7 @@ have to put in your Odoo's Website Settings. Google verifies ownership by checki
       :module: website
       :notes: English UI, light theme, 1440px width.
 
-#. In your Odoo database, go to :menuselection:`Website --> Configuration --> Settings`,
+#. In your eYssen database, go to :menuselection:`Website --> Configuration --> Settings`,
    and enable :guilabel:`Google Search Console` in the :guilabel:`SEO` section. Paste the
    verification code (e.g., `google123abc.html`) in the dedicated field.
 
@@ -116,7 +116,7 @@ have to put in your Odoo's Website Settings. Google verifies ownership by checki
 HTML tag
 --------
 
-This method involves copying a meta tag provided by Google and pasting it into your Odoo website.
+This method involves copying a meta tag provided by Google and pasting it into your eYssen website.
 To verify your site ownership using an HTML tag, follow these instructions:
 
 #. Expand the HTML tag section.
@@ -130,7 +130,7 @@ To verify your site ownership using an HTML tag, follow these instructions:
       :notes: English UI, light theme, 1440px width.
 
 #. :guilabel:`Copy` the HTML tag to clipboard.
-#. On your Odoo website, click :guilabel:`Edit` in the upper-right corner, go to
+#. On your eYssen website, click :guilabel:`Edit` in the upper-right corner, go to
    the :guilabel:`Theme` tab, scroll down to the :guilabel:`Advanced` section, then
    click :guilabel:`<head> and </body>` next to :guilabel:`Code Injection`.
    Paste the copied tag into the first field (:guilabel:`<head>`), and click :guilabel:`Save`.

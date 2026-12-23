@@ -4,7 +4,7 @@
 Products
 ========
 
-**Odoo eCommerce** allows you to :ref:`add products <ecommerce/products/add-products>` and manage
+**eYssen eCommerce** allows you to :ref:`add products <ecommerce/products/add-products>` and manage
 your :ref:`product pages <ecommerce/products/product-page>` directly from the Website app. It also
 allows you to add :ref:`product variants <ecommerce/products/product-variants>` and
 :ref:`digital files <ecommerce/products/digital-files>`, :ref:`translating
@@ -79,8 +79,8 @@ by adding :ref:`variants <ecommerce/products/product-variants>`, :ref:`digital d
 
 You can also add an ecommerce-specific product description to be displayed below
 the product name on the product's page. To do so, go to the :guilabel:`Sales`
-tab, scroll down to the :guilabel:`Ecommerce description` section, and add a description. Use Odoo's
-:doc:`rich-text editor <../../essentials/html_editor>` features to personalize the content.
+tab, scroll down to the :guilabel:`Ecommerce description` section, and add a description. Use
+eYssen's :doc:`rich-text editor <../../essentials/html_editor>` features to personalize the content.
 
 .. tip::
    Click the :guilabel:`Go to Website` smart button to return to the frontend product's page.

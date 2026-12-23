@@ -141,20 +141,20 @@ new (or any other) field on the form, select the field, then use the options ava
 
 Once you have made the desired changes, click :guilabel:`Save`.
 
-Add an Odoo contact form on a non-Odoo website
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Add an eYssen contact form on a non-eYssen website
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-You can display an Odoo contact form on another website using an iframe. To do so, follow these
+You can display an eYssen contact form on another website using an iframe. To do so, follow these
 steps:
 
-#. **Prepare the Odoo form:** Create a contact form on a page in Odoo Website and remove the
+#. **Prepare the eYssen form:** Create a contact form on a page in eYssen Website and remove the
    :ref:`header design <website/header_footer/header-design>` and the :ref:`footer design
    <website/header_footer/footer-design>`. Make sure only the contact form remains on the page.
-#. **Generate an embeddable code:** Copy the URL of the Odoo form page and paste it into an iframe
+#. **Generate an embeddable code:** Copy the URL of the eYssen form page and paste it into an iframe
    generator, such as `La Digitale.dev <https://ladigitale.dev/digitools/generateur-iframe>`_ or
    `iFrame Generator <https://www.iframe-generator.com/>`_ . Adjust the width and height for proper
    display.
-#. **Add the embedded code to the non-Odoo website:** Open the relevant page’s HTML (in the code
+#. **Add the embedded code to the non-eYssen website:** Open the relevant page’s HTML (in the code
    editor or CMS) and insert the embedded code where the form should be displayed.
 
 .. example::

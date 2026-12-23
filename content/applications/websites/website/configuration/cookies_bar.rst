@@ -21,11 +21,11 @@ to decide whether to store all or only essential cookies on their device.
    - Cookies bars are required to obtain visitors' consent for optional cookies only. Consent is not
      required for essential cookies.
 
-   - Odoo is compliant with `Google consent mode v2
+   - eYssen is compliant with `Google consent mode v2
      <https://support.google.com/tagmanager/answer/13695607>`_: the consent state is set to
-     *denied* by default and updated to *granted* or *denied* according to the visitor's choice. In
-     eYssen ERP, the :ref:`Google consent mode (advanced) <cookies-bar/consent-mode-advanced>`
-     module also lets the Google tag load before the choice is made.
+     *denied* by default and updated to *granted* or *denied* according to the visitor's choice. The
+     :ref:`Google consent mode (advanced) <cookies-bar/consent-mode-advanced>` module also lets the
+     Google tag load before the choice is made.
 
 Configuration
 =============
@@ -116,7 +116,7 @@ Open your website in a private browsing window and open the developer tools of y
 Cookies policy
 ==============
 
-When you enable the cookies bar for your website, Odoo creates the **Cookie Policy** page
+When you enable the cookies bar for your website, eYssen creates the **Cookie Policy** page
 (`/cookie-policy`) containing a list of cookies set by default, with their purpose and examples.
 
 .. spoiler:: Click here to preview the list of default cookies
@@ -132,20 +132,20 @@ When you enable the cookies bar for your website, Odoo creates the **Cookie Poli
         - Authenticate visitors, protect visitor data and allow the website to deliver the services
           visitors expects, such as maintaining the content of their cart, or allowing file uploads.
           The website will not work properly without these cookies.
-        - session_id (Odoo)
+        - session_id (eYssen)
       * - Essential - Preferences
         - Remember information about the preferred look or behavior of the website, such as the
           preferred language or region. The website will continue to function without these cookies,
           but the visitor’s experience may be affected.
-        - frontend_lang (Odoo)
+        - frontend_lang (eYssen)
       * - Optional - Interaction History
         - Collect information about your interactions with the website, the pages you've seen, and
           any specific marketing campaign that brought you to the website. The website will work
           without these cookies, but some features or services may not perform optimally.
-        - im_livechat_previous_operator (Odoo),
-          utm_campaign (Odoo),
-          utm_source (Odoo),
-          utm_medium (Odoo)
+        - im_livechat_previous_operator (eYssen),
+          utm_campaign (eYssen),
+          utm_source (eYssen),
+          utm_medium (eYssen)
       * - Optional - Advertising & Marketing
         - Make advertising more engaging to visitors and more valuable to publishers and advertisers,
           such as providing more relevant ads when you visit other websites that display ads or to

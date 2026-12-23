@@ -35,7 +35,7 @@ restaurant, and go to the :guilabel:`Online Booking` tab.
 - :guilabel:`Phone Required Online`: guests must enter a phone number when booking online.
 - :guilabel:`Generate a new link`: replaces the identifier in the address. The current booking page
   link, the links published on Google, and every embedded widget stop working, so use it only if
-  the link must be withdrawn (Odoo asks for confirmation).
+  the link must be withdrawn (eYssen asks for confirmation).
 
 .. screenshot:: website-table-booking-online-tab
    :menu: Point of Sale ‣ Table Booking ‣ Configuration ‣ Restaurants ‣ (restaurant) ‣ Online Booking
@@ -240,9 +240,9 @@ other text.
 The booking widget on other websites
 ====================================
 
-The booking form can also be shown on a website that is not built with Odoo, for example the
-restaurant's own site. The form runs in a frame served by your Odoo website, so the bookings,
-availability and payments stay in Odoo.
+The booking form can also be shown on a website that is not built with eYssen, for example the
+restaurant's own site. The form runs in a frame served by your eYssen website, so the bookings,
+availability and payments stay in eYssen.
 
 #. On the restaurant's :guilabel:`Online Booking` tab, list the websites that may show the widget in
    the :guilabel:`Widget on Other Websites` field, one per line, with the scheme and the host only:
@@ -314,7 +314,7 @@ Tracking bookings
 When a booking is completed (not for a waitlist entry or a rescheduling), the form sends an
 `appointment_booked` event with the restaurant, the language, the status (*confirmed* or
 *requested*), the number of guests, and the deposit amount and currency. It contains no personal
-data. On your Odoo website, the event goes to the website's tracking (see
+data. On your eYssen website, the event goes to the website's tracking (see
 :ref:`website/appointments/tracking`). In the widget, the event is fired on the other website
 instead, so that its own analytics and its own cookie consent apply; the page also receives a
 `table_booking:booked` browser event that its developers can use.

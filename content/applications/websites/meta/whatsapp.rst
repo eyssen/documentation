@@ -2,10 +2,10 @@
 WhatsApp
 ========
 
-With the **WhatsApp** feature, you talk to your customers on WhatsApp from Odoo, through the official
-**WhatsApp Business Cloud API** of Meta. You can send message **templates** from contacts, quotations,
-sales orders, invoices, and CRM leads, receive the answers in **Discuss**, and follow the delivery of
-each message (sent, delivered, read, failed).
+With the **WhatsApp** feature, you talk to your customers on WhatsApp from eYssen, through the
+official **WhatsApp Business Cloud API** of Meta. You can send message **templates** from contacts,
+quotations, sales orders, invoices, and CRM leads, receive the answers in **Discuss**, and follow
+the delivery of each message (sent, delivered, read, failed).
 
 .. important::
    This feature is not installed automatically. Install *WhatsApp (Meta Cloud API)* from
@@ -29,7 +29,7 @@ Go to :menuselection:`Meta --> WhatsApp --> Accounts` (administrators only), and
    * - :guilabel:`WhatsApp Business Account` group
      - The :guilabel:`WhatsApp Business Account ID` and the :guilabel:`Phone Number ID`, shown in
        the WhatsApp Manager of Meta. The display phone number, the verified name, and the quality
-       rating are filled in by Odoo.
+       rating are filled in by eYssen.
    * - :guilabel:`Authentication`
      - :guilabel:`System user access token`: paste the permanent token of a system user of your
        business. Or :guilabel:`Meta connection`: use a :doc:`Meta connection <connection>`.
@@ -59,7 +59,7 @@ Templates
 =========
 
 WhatsApp only allows to start a conversation with a **template** that Meta approved. Create and submit
-your templates in the WhatsApp Manager of Meta. In Odoo, :menuselection:`Meta --> WhatsApp -->
+your templates in the WhatsApp Manager of Meta. In eYssen, :menuselection:`Meta --> WhatsApp -->
 Templates` lists the templates downloaded with :guilabel:`Sync Templates`, with their language,
 category (:guilabel:`Marketing`, :guilabel:`Utility`, :guilabel:`Authentication`), and status
 (:guilabel:`Approved`, :guilabel:`Pending`, :guilabel:`Rejected`, :guilabel:`Paused`, and so on).
@@ -94,7 +94,7 @@ On a contact, a quotation, a sales order, an invoice, or a lead, open the :guila
 click :guilabel:`Send WhatsApp`:
 
 #. Select the :guilabel:`Account` and check the :guilabel:`Phone` of the customer and its
-   :guilabel:`Country`. Odoo formats the number in the international format.
+   :guilabel:`Country`. eYssen formats the number in the international format.
 #. Choose the :guilabel:`Mode`:
 
    - :guilabel:`Template`: select an approved template. The variables are filled in from the document;

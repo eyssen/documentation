@@ -2,7 +2,7 @@
 Reports
 =======
 
-Odoo **Live Chat** includes several reports that allow for the monitoring of operator performance
+eYssen **Live Chat** includes several reports that allow for the monitoring of operator performance
 and the identification of trends in customer conversations.
 
 The following reports are included in the **Live Chat** app:

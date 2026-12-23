@@ -2,7 +2,7 @@
 General theme
 =============
 
-Odoo offers various options to shape your website’s theme, including its
+eYssen offers various options to shape your website’s theme, including its
 :ref:`colors <website/themes/colors>`, :ref:`fonts <website/themes/fonts>`, and
 :ref:`layout <website/themes/page-layouts>`.
 
@@ -33,8 +33,8 @@ it to your website.
 Colors
 ======
 
-Odoo's website editor features two main types of colors: :ref:`theme colors <website/themes/theme-colors>`
-and :ref:`status colors <website/themes/status-colors>`.
+eYssen's website editor features two main types of colors: :ref:`theme colors
+<website/themes/theme-colors>` and :ref:`status colors <website/themes/status-colors>`.
 
 .. _website/themes/theme-colors:
 
@@ -51,7 +51,7 @@ To edit your website's colors, go to the :guilabel:`Colors` section in the websi
 - Click on the paint palette icon and choose a color palette. As a result, all color customizations
   are reset; click a color dot to change a specific color.
 
-Odoo automatically creates :guilabel:`Color Presets` for your chosen palette. These are predefined
+eYssen automatically creates :guilabel:`Color Presets` for your chosen palette. These are predefined
 color combinations applied to different elements of your website to provide a structured and
 visually appealing design. When you select a color palette, its presets define how those colors are
 distributed across different elements from a building block, such as buttons, backgrounds, and text.
@@ -118,7 +118,7 @@ menu and select the desired layout. Under :guilabel:`Page Layout`, customize you
 Fonts
 =====
 
-Odoo allows you to customize the font family and size for specific elements on your website,
+eYssen allows you to customize the font family and size for specific elements on your website,
 including paragraphs, headings, buttons, and input fields.
 
 - :guilabel:`Font Family`: In the :guilabel:`Paragraph`, :guilabel:`Headings`, and
@@ -135,9 +135,9 @@ Additionally, each element-specific section offers extra styling options, such a
 Custom fonts
 ------------
 
-It is possible to use fonts on your website that are not offered by default in Odoo. To add a custom
-font, click the dropdown menu related to the :guilabel:`Font Family` field and select :guilabel:`Add
-a Custom Font` at the bottom of the dropdown menu. In the pop-up window:
+It is possible to use fonts on your website that are not offered by default in eYssen. To add a
+custom font, click the dropdown menu related to the :guilabel:`Font Family` field and select
+:guilabel:`Add a Custom Font` at the bottom of the dropdown menu. In the pop-up window:
 
 - To add a Google font, click on :guilabel:`Select a Google Font` and click on the desired font
   in the list. Toggle off the :guilabel:`Serve font from Google servers` if your website is operated

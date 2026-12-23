@@ -6,7 +6,7 @@ The **Google** and **Meta** (Facebook & Instagram) apps connect your website, yo
 your CRM and your point of sale to the advertising and analytics platforms of Google and Meta. They
 measure what visitors do on the website, report purchases and leads back to your ad accounts, publish
 your product catalog, import the leads of lead ad forms into the CRM, and, for Meta, answer Messenger,
-Instagram, and WhatsApp messages from Odoo.
+Instagram, and WhatsApp messages from eYssen.
 
 Both apps are built on a **shared base** that handles everything that must be identical for every
 platform: the visitor's consent, the queue of events sent from the server, the hashing of personal

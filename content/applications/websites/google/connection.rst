@@ -5,7 +5,7 @@ Connection
 Search Console, Business Profile, Merchant Center, offline conversions, and Customer Match use the
 Google APIs. They need a Google account that manages the assets (the website property, the business
 location, the Merchant Center account, the Google Ads account) and a :doc:`connection
-</applications/websites/website/tracking/connections>` between Odoo and that account.
+</applications/websites/website/tracking/connections>` between eYssen and that account.
 
 Connect
 =======

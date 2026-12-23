@@ -4,7 +4,7 @@
 Live Chat
 =========
 
-Odoo **Live Chat** allows users to communicate with website visitors in real-time. With **Live
+eYssen **Live Chat** allows users to communicate with website visitors in real-time. With **Live
 Chat**, leads can be qualified for their sales potential, support questions can be answered in real
 time, and issues can be directed to the appropriate team for further investigation or follow up.
 **Live Chat** also provides the opportunity for instant feedback from customers.
@@ -92,7 +92,7 @@ clicking :guilabel:`New`, and filling out the :guilabel:`Create Operators` form.
 complete, click :guilabel:`Save & Close`, or :guilabel:`Save & New` for multiple record creations.
 
 .. danger::
-   Creating a new user can impact the status of an Odoo subscription, as the total number of users
+   Creating a new user can impact the status of an eYssen subscription, as the total number of users
    in a database counts towards the billing rate. Proceed with caution before creating a new user.
    If a user already exists, adding them as an operator will **not** alter the subscription or
    billing rate for a database.
@@ -250,11 +250,11 @@ Widget tab
 ----------
 
 The :guilabel:`Widget` tab on the live chat channel detail form provides an embeddable code snippet
-for external, non-Odoo websites. This code can be added to a website to provide access to a live
+for external, non-eYssen websites. This code can be added to a website to provide access to a live
 chat window.
 
 .. tip::
-   The live chat widget can be added to websites created through Odoo by navigating to
+   The live chat widget can be added to websites created through eYssen by navigating to
    :menuselection:`Website app --> Configuration --> Settings`. Then, scroll to the
    :menuselection:`Email & Marketing` section. In the :guilabel:`Channel` field, select the channel
    to add to the site. Click :guilabel:`Save` to apply.

@@ -54,11 +54,11 @@ Google ad (with marketing consent).
 #. In the settings, enable :guilabel:`Offline Purchase Conversions`.
 
 With :guilabel:`Restate Refunded Orders` (enabled by default), when a credit note of an uploaded
-order is posted, Odoo sends the remaining value of the order: Google Ads replaces the conversion value
-(conversion adjustment). Click :guilabel:`Conversion Actions` to open the list.
+order is posted, eYssen sends the remaining value of the order: Google Ads replaces the conversion
+value (conversion adjustment). Click :guilabel:`Conversion Actions` to open the list.
 
 The conversion is queued as a :doc:`server event </applications/websites/website/tracking/server_events>`,
-and Google accepts clicks of the last 90 days: the identifiers are kept in Odoo for the same time
+and Google accepts clicks of the last 90 days: the identifiers are kept in eYssen for the same time
 (see :ref:`tracking/consent/retention`).
 
 .. _google/offline/customer-match:
@@ -78,7 +78,7 @@ Customer Match audiences
 
 #. In the Google Ads audience manager (*Tools > Shared library > Audience manager*), create a
    **customer list** with the option *Upload emails, phones and/or mailing addresses*, and copy its ID.
-#. In Odoo, create an audience:
+#. In eYssen, create an audience:
 
    .. list-table::
       :header-rows: 1

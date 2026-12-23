@@ -60,7 +60,7 @@ What is sent to eyssen.com
 - When you open the catalog: the identifier of the connection, the language of the page and your own
   language.
 - After you save a page with catalog items: which item was saved, its version, language and type
-  (block or landing page), when it was first saved, how many copies are in use, and the Odoo
+  (block or landing page), when it was first saved, how many copies are in use, and the eYssen
   version. This is how available updates are identified.
 
 The content of your pages and your edits are not sent. Visitors of your website do not connect to
@@ -140,7 +140,7 @@ needs a label. Some designs also have a :guilabel:`Section label`, the short lin
 
 :guilabel:`Insert` adds the customized block. :guilabel:`Reset` goes back to the original.
 :guilabel:`Back` returns to the list and keeps your changes: open the same item again to go on. The
-changes are lost when you close the popup or insert another item, and Odoo asks for confirmation
+changes are lost when you close the popup or insert another item, and eYssen asks for confirmation
 first.
 
 Cards

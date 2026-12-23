@@ -2,7 +2,7 @@
 Forum
 =====
 
-**Odoo Forum** is a question-and-answer forum designed with providing customer support in mind.
+**eYssen Forum** is a question-and-answer forum designed with providing customer support in mind.
 Adding a forum to a website enables you to build a community, encourage engagement, and share
 knowledge.
 
@@ -52,7 +52,7 @@ determine which forum functionalities users can access, from being able to vote 
 having moderator rights. They are also used to set user :ref:`ranks <forum/ranks>`.
 
 .. important::
-   - A user's karma points are shared across all forums, courses, etc., of a single Odoo website.
+   - A user's karma points are shared across all forums, courses, etc., of a single eYssen website.
    - eLearning users can earn karma points through different :ref:`course interactions
      <elearning/karma>` and by :ref:`completing quizzes <elearning/content-quiz>`.
 
@@ -335,8 +335,8 @@ Interact with posts
 Different actions are possible on a post.
 
 - Mark a question as **favorite** by clicking the star button (:guilabel:`☆`).
-- Follow a post and get **notifications** (by email or within Odoo) when it is answered by clicking
-  the bell button (:guilabel:`🔔`).
+- Follow a post and get **notifications** (by email or within eYssen) when it is answered by
+  clicking the bell button (:guilabel:`🔔`).
 - **Vote** *for* (up arrow :guilabel:`▲`) or *against* (down arrow :guilabel:`▼`) a question or
   answer.
 - Mark an answer as **best** by clicking the check mark button (:guilabel:`✔`). This option is only

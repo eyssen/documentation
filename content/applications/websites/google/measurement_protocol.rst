@@ -13,7 +13,7 @@ Set it up
 
 #. In Google Analytics, open *Admin > Data streams*, select your web stream, and under *Measurement
    Protocol API secrets* create a secret.
-#. In Odoo, go to :menuselection:`Google --> Configuration --> Settings`. In the :guilabel:`Google
+#. In eYssen, go to :menuselection:`Google --> Configuration --> Settings`. In the :guilabel:`Google
    Analytics` block, enable :guilabel:`Measurement Protocol` and fill in:
 
 .. list-table::

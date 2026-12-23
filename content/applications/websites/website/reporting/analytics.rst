@@ -5,11 +5,11 @@ Website analytics
 Website analytics helps website owners monitor how people use their site. It provides data on
 visitor demographics, behavior, and interactions, helping improve websites and marketing strategies.
 
-You can track your Odoo website's traffic using :ref:`analytics/plausible` or
+You can track your eYssen website's traffic using :ref:`analytics/plausible` or
 :ref:`analytics/google-analytics`. We recommend using Plausible.io as it is privacy-friendly,
 lightweight, and easy to use.
 
-The Plausible Analytics dashboard is also integrated into Odoo and can be accessed
+The Plausible Analytics dashboard is also integrated into eYssen and can be accessed
 via :menuselection:`Website --> Reporting --> Analytics`.
 
 .. _analytics/plausible:
@@ -41,7 +41,7 @@ to the database as follows:
 
 #. In the sidebar, select :guilabel:`Visibility`, then click :guilabel:`Add Shared link`.
 #. Enter a :guilabel:`Name`, leave the :guilabel:`Password (optional)` field empty, as the Plausible
-   analytics dashboard integration in Odoo does not support it, then click :guilabel:`Create
+   analytics dashboard integration in eYssen does not support it, then click :guilabel:`Create
    shared link`.
 
 #. Copy the shared link.
@@ -54,19 +54,19 @@ to the database as follows:
       :module: website
       :notes: English UI, light theme, 1440px width.
 
-#. In Odoo, go to :menuselection:`Website --> Configuration --> Settings`.
+#. In eYssen, go to :menuselection:`Website --> Configuration --> Settings`.
 #. In the :guilabel:`SEO` section, enable :guilabel:`Plausible Analytics`, then paste the
    :guilabel:`Shared Link Auth` and click :guilabel:`Save`.
 
 .. tip::
    If you have :doc:`multiple websites <../configuration/multi_website>`, add your websites to your
    Plausible.io account by going to `<https://plausible.io/sites>`_ and clicking :guilabel:`+ Add
-   Website`. In Odoo, in the **Website settings**, make sure to select the website in the
+   Website`. In eYssen, in the **Website settings**, make sure to select the website in the
    :guilabel:`Settings of Website` field at the top of the page before pasting the
    :guilabel:`Shared link`.
 
 .. note::
-   Odoo automatically pushes two custom goals: `Lead Generation` and `Shop`.
+   eYssen automatically pushes two custom goals: `Lead Generation` and `Shop`.
 
 .. seealso::
    `Plausible Analytics documentation <https://plausible.io/docs>`_
@@ -76,7 +76,7 @@ to the database as follows:
 Google Analytics
 ================
 
-To follow your Odoo website's traffic with Google Analytics:
+To follow your eYssen website's traffic with Google Analytics:
 
 #. Create or sign in to a Google account using the following link: `<https://analytics.google.com>`_.
 #. - If you are setting up Google Analytics for the first time, click :guilabel:`Start measuring`
@@ -109,14 +109,14 @@ To follow your Odoo website's traffic with Google Analytics:
       :module: website_google_analytics
       :notes: English UI, light theme, 1440px width.
 
-#. In Odoo, go to :menuselection:`Website --> Configuration --> Settings`.
+#. In eYssen, go to :menuselection:`Website --> Configuration --> Settings`.
 #. In the :guilabel:`SEO` section, enable :guilabel:`Google Analytics`, then paste the
    :guilabel:`Measurement ID` and click :guilabel:`Save`.
 
 .. tip::
    If you have :doc:`multiple websites <../configuration/multi_website>` with separate domains, it
    is recommended to create `one property <https://support.google.com/analytics/answer/9304153?hl=en/&visit_id=638278591144564289-3612494643&rd=2#property>`_
-   per domain. In Odoo, in the **Website settings**, make sure to select the website in the
+   per domain. In eYssen, in the **Website settings**, make sure to select the website in the
    :guilabel:`Settings of Website` field at the top of the page before pasting the
    :guilabel:`Measurement ID`.
 
@@ -139,7 +139,7 @@ then enter the :guilabel:`Container ID` in :menuselection:`Google --> Configurat
 
 .. note::
    The data is collected in the marketing tools used to monitor the website (e.g., Google Analytics,
-   Plausible, Facebook Pixel), not in Odoo.
+   Plausible, Facebook Pixel), not in eYssen.
 
 .. seealso::
    `Setting up click triggers on Google

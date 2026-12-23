@@ -49,7 +49,7 @@ What is sent
      - Only for :guilabel:`Enhanced Conversions`, :guilabel:`Advanced Matching`, the Conversions
        API, Customer Match, and offline conversions. It is **normalized (trimmed, lowercased,
        phone numbers in international format) and hashed with SHA-256** before leaving the server;
-       Odoo never sends the email address or the phone number in clear text. Enhanced conversions
+       eYssen never sends the email address or the phone number in clear text. Enhanced conversions
        and advanced matching also require marketing consent.
    * - Customer identifier
      - The :guilabel:`GA4 User ID` is a keyed hash of the customer, never the email address. The
@@ -65,8 +65,8 @@ What is sent
    * - Never sent
      - Passwords, payment card data, and bank details are not part of any event.
 
-Data stored in Odoo
-===================
+Data stored in eYssen
+=====================
 
 - **Orders and leads** created from a tracked visit store the Google and Meta click identifiers, the
   GA4 client identifier, the IP address, the user agent, and the consent state at the time (in the
@@ -103,7 +103,7 @@ Google Tag Manager
    The tags that you create in a GTM container are under your responsibility: check what they send.
 
 Third-party domains
-   Scripts of Google and Meta that Odoo manages itself are removed from the blocked third-party
+   Scripts of Google and Meta that eYssen manages itself are removed from the blocked third-party
    list of the website, so that they are loaded after consent and not blanked. Other embedded
    services stay blocked until the visitor accepts the :guilabel:`Functional` cookies.
 

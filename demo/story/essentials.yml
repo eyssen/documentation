@@ -253,4 +253,5 @@ steps:
   # --- In-app services, keyboard ---------------------------------------------------------------------
   - write: {key: private, values: {mobile: {en: "+1 512-555-0142", hu: "+36 20 000 0042", es: "+34 600 00 00 42", ro: "+40 700 000 042"}}}
   - shot: {id: essentials-iap-view-services, setting: iap_credits_setting, mark: "#iap_credits_setting button"}
+  - shot: {id: essentials-shortcuts-overlay, open: sale.action_quotations_with_onboarding, app: *sale, view: list, do: [{hold: Control}, {wait: .o_web_hotkey_overlay}, {pause: 500}], mark: "first: .o_control_panel .o_web_hotkey_overlay"}
   - shot: {id: essentials-shortcuts-command-palette, open: sale.action_quotations_with_onboarding, app: *sale, do: [{key: Meta+k}, {wait: .o_command_palette}, {type: [".o_command_palette_search input", {en: /quot, hu: /ajánl, es: /presup, ro: /ofert}]}], mark: "first: .o_command_palette .o_command.focused, .o_command_palette .focused", crop: modal}

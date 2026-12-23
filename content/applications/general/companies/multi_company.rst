@@ -7,8 +7,8 @@ Multi-company
 
 .. |mcd| replace:: multi-company database
 
-In Odoo, multiple companies can be configured under one database. This allows some data to be shared
-among companies while maintaining some separation between entities.
+In eYssen, multiple companies can be configured under one database. This allows some data to be
+shared among companies while maintaining some separation between entities.
 
 A centralized management environment allows authorized users to select multiple companies
 simultaneously and set their specific warehouses, customers, equipment, and contacts. It also
@@ -113,7 +113,7 @@ Multinational companies
 A multinational retail chain operating in the United States and Canada must manage transactions in
 USD and CAD.
 
-Since each country has its own tax laws and regulations, using Odoo’s multi-company feature is
+Since each country has its own tax laws and regulations, using eYssen’s multi-company feature is
 highly beneficial.
 
 This setup keeps the accounting of each company separate while sharing products and contacts. It

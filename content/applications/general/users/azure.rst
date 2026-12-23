@@ -2,11 +2,11 @@
 Microsoft Azure sign-in authentication
 ======================================
 
-The Microsoft Azure OAuth sign-in authentication is a useful function that allows Odoo users to sign
-in to their database with their Microsoft Azure account.
+The Microsoft Azure OAuth sign-in authentication is a useful function that allows eYssen users to
+sign in to their database with their Microsoft Azure account.
 
 This is particularly helpful if the organization uses Azure Workspace, and wants employees within
-the organization to connect to Odoo using their Microsoft Accounts.
+the organization to connect to eYssen using their Microsoft Accounts.
 
 .. tip::
    Keep at least one administrator account that logs in with a password, so the database remains
@@ -19,10 +19,10 @@ the organization to connect to Odoo using their Microsoft Accounts.
 Configuration
 =============
 
-Integrating the Microsoft sign-in function requires configuration on Microsoft and Odoo.
+Integrating the Microsoft sign-in function requires configuration on Microsoft and eYssen.
 
-Odoo System Parameter
----------------------
+eYssen System Parameter
+-----------------------
 
 First activate the :ref:`developer mode <developer-mode>`, and then go to :menuselection:`Settings
 --> Technical --> System Parameters`.
@@ -37,7 +37,7 @@ Microsoft Azure dashboard
 Create a new application
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-Now that the system parameters in Odoo have been set up, it's time to create a corresponding
+Now that the system parameters in eYssen have been set up, it's time to create a corresponding
 application inside of Microsoft Azure. To get started creating the new application, go to
 `Microsoft's Azure Portal <https://portal.azure.com/>`_. Log in with the :guilabel:`Microsoft
 Outlook Office 365` account if there is one, otherwise, log in with a personal :guilabel:`Microsoft
@@ -67,10 +67,9 @@ organizational directory only (Default Directory only - Single tenant)`.
    Single tenant)` if the target audience is company users.
 
 Under the :guilabel:`Redirect URL` section, select :guilabel:`Web` as the platform, and then input
-`https://<odoo base url>/auth_oauth/signin` in the :guilabel:`URL` field. The Odoo base :abbr:`URL
-(Uniform Resource Locator)` is the canonical domain at which your Odoo instance can be reached (e.g.,
-*erp.example.com*). Then, click
-:guilabel:`Register`, and the application is created.
+`https://<odoo base url>/auth_oauth/signin` in the :guilabel:`URL` field. The eYssen base :abbr:`URL
+(Uniform Resource Locator)` is the canonical domain at which your eYssen instance can be reached
+(e.g., *erp.example.com*). Then, click :guilabel:`Register`, and the application is created.
 
 Authentication
 ~~~~~~~~~~~~~~
@@ -79,7 +78,7 @@ Edit the new app's authentication by clicking on the :guilabel:`Authentication` 
 left menu after being redirected to the application's settings from the previous step.
 
 Next, the type of *tokens* needed for the OAuth authentication will be chosen. These are not
-currency tokens but rather authentication tokens that are passed between Microsoft and Odoo.
+currency tokens but rather authentication tokens that are passed between Microsoft and eYssen.
 Therefore, there is no cost for these tokens; they are used merely for authentication purposes
 between two :abbr:`APIs (application programming interfaces)`. Select the tokens that should be
 issued by the authorization endpoint by scrolling down the screen and check the boxes labeled:
@@ -98,7 +97,7 @@ Gather credentials
 With the application created and authenticated in the Microsoft Azure console, credentials will be
 gathered next. To do so, click on the :guilabel:`Overview` menu item in the left-hand column. Select
 and copy the :guilabel:`Application (client) ID` in the window that appears. Paste this credential
-to a clipboard / notepad, as this credential will be used in the Odoo configuration later.
+to a clipboard / notepad, as this credential will be used in the eYssen configuration later.
 
 After finishing this step, click on :guilabel:`Endpoints` on the top menu and click the *copy icon*
 next to :guilabel:`OAuth 2.0 authorization endpoint (v2)` field. Paste this value in the clipboard /
@@ -108,12 +107,12 @@ notepad.
    :align: center
    :alt: Application ID and OAuth 2.0 authorization endpoint (v2) credentials.
 
-Odoo setup
-----------
+eYssen setup
+------------
 
 Finally, the last step in the Microsoft Azure OAuth configuration is to configure some settings in
-Odoo. Navigate to :menuselection:`Settings --> Integrations --> OAuth Authentication` and check the
-box to activate the OAuth login feature. Click :guilabel:`Save` to ensure the progress is saved.
+eYssen. Navigate to :menuselection:`Settings --> Integrations --> OAuth Authentication` and check
+the box to activate the OAuth login feature. Click :guilabel:`Save` to ensure the progress is saved.
 Then, sign in to the database once the login screen loads.
 
 Once again, navigate to :menuselection:`Settings --> Integrations --> OAuth Authentication` and
@@ -142,23 +141,23 @@ Windows logo on the login page.
    :module: auth_oauth
    :notes: English UI, developer mode active; blur the Client ID.
 
-:guilabel:`Save` the changes to complete the OAuth authentication setup in Odoo.
+:guilabel:`Save` the changes to complete the OAuth authentication setup in eYssen.
 
 User experience flows
 ---------------------
 
-For a user to log in to Odoo using Microsoft Azure, the user must be on the :menuselection:`Odoo
-password reset page`. This is the only way that Odoo is able to link the Microsoft Azure account and
-allow the user to log in.
+For a user to log in to eYssen using Microsoft Azure, the user must be on the :menuselection:`eYssen
+password reset page`. This is the only way that eYssen is able to link the Microsoft Azure account
+and allow the user to log in.
 
 .. note::
    Existing users must :ref:`reset their password <users/reset-password>` to access the
-   :menuselection:`Odoo password reset page`. New Odoo users must click the new user invitation link
-   that was sent via email, then click on :guilabel:`Microsoft Azure`. Users should not set a new
-   password.
+   :menuselection:`eYssen password reset page`. New eYssen users must click the new user invitation
+   link that was sent via email, then click on :guilabel:`Microsoft Azure`. Users should not set a
+   new password.
 
-To sign in to Odoo for the first time using the Microsoft Azure OAuth provider, navigate to the
-:menuselection:`Odoo password reset page` (using the new user invitation link). A password reset
+To sign in to eYssen for the first time using the Microsoft Azure OAuth provider, navigate to the
+:menuselection:`eYssen password reset page` (using the new user invitation link). A password reset
 page should appear. Then, click on the option labeled :guilabel:`Microsoft Azure`. The page will
 redirect to the Microsoft login page.
 
@@ -178,7 +177,7 @@ may be required.
    :alt: Enter Microsoft login credentials.
 
 Finally, after logging in to the account, the page will redirect to a permissions page where the
-user will be prompted to :guilabel:`Accept` the conditions that the Odoo application will access
+user will be prompted to :guilabel:`Accept` the conditions that the eYssen application will access
 their Microsoft information.
 
 .. image:: azure/accept-access.png

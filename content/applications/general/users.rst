@@ -6,7 +6,7 @@
 Users
 =====
 
-Odoo defines a *user* as someone who has access to a database. An administrator can add as many
+eYssen defines a *user* as someone who has access to a database. An administrator can add as many
 users as the company needs and, in order to restrict the type of information each user can access,
 rules can be applied to each user. Users and access rights can be added and changed at any point.
 
@@ -68,14 +68,14 @@ User type
 bar, and then :ref:`setting a filter <search/preconfigured-filters>` for either :guilabel:`Internal
 User` or :guilabel:`Portal User`.
 
-Odoo databases have three types of users: :guilabel:`Internal User`, :guilabel:`Portal`, and
+eYssen databases have three types of users: :guilabel:`Internal User`, :guilabel:`Portal`, and
 :guilabel:`Public`. Users are considered *internal database* users. Portal users are *external
 users*, who only have access to the database portal to view records. Public users are those visiting
 websites, via the website's frontend. See the documentation on :doc:`users/portal`.
 
 The :guilabel:`Portal` user option does **not** allow the administrator to choose access rights.
 These users have specific access rights pre-set (such as, record rules and restricted menus), and
-usually do not belong to the usual Odoo groups.
+usually do not belong to the usual eYssen groups.
 
 .. _users/deactivate:
 
@@ -92,7 +92,7 @@ from the :guilabel:`Confirmation` pop-up window that appears.
 .. danger::
    **Never** deactivate the main/administrator user (admin). Making changes to admin users can have
    a detrimental impact on the database. This includes *impotent admin*, which means that no user in
-   the database can make changes to the access rights. For this reason, contact your Odoo partner or
+   the database can make changes to the access rights. For this reason, contact eYssen or your
    system administrator before making changes.
 
 .. _users/passwords-management:
@@ -101,10 +101,10 @@ Password management
 ===================
 
 Password management is an important part of granting users autonomous access to the database at all
-times. Odoo offers a few different methods to reset a user's password.
+times. eYssen offers a few different methods to reset a user's password.
 
 .. tip::
-   Odoo has a setting to specify the length needed for a password. This setting can be accessed by
+   eYssen has a setting to specify the length needed for a password. This setting can be accessed by
    navigating to :menuselection:`Settings app --> Permissions` section, and entering the desired
    password length in the :guilabel:`Minimum Password Length` field. By default the value is `8`.
 
@@ -121,8 +121,8 @@ Reset password
 --------------
 
 Sometimes, users might wish to reset their personal password for added security, so they are the
-only ones with access to the password. Odoo offers two different reset options: one initiated by the
-user to reset the password, and another where the administrator triggers a reset.
+only ones with access to the password. eYssen offers two different reset options: one initiated by
+the user to reset the password, and another where the administrator triggers a reset.
 
 .. _users/reset-password-login:
 
@@ -155,12 +155,12 @@ and click on :guilabel:`Send Password Reset Instructions` on the user form. An e
 automatically sent to them with password reset instructions.
 
 .. note::
-   The :guilabel:`Send Password Reset Instructions` button **only** appears if the Odoo invitation
+   The :guilabel:`Send Password Reset Instructions` button **only** appears if the eYssen invitation
    email has already been confirmed by the user. Otherwise, a :guilabel:`Re-send Invitation Email`
    button appears.
 
 This email contains all the instructions needed to reset the password, along with a link redirecting
-the user to an Odoo login page.
+the user to an eYssen login page.
 
 .. screenshot:: general-users-password-reset-email
    :menu: (email client)
@@ -191,7 +191,7 @@ the :guilabel:`Change Password` pop-up window that appears, and confirm the chan
    user can set the password themselves by using the :ref:`password reset email
    <users/reset-password-email>`.
 
-After clicking :guilabel:`Change Password`, the page is redirected to an Odoo login page where the
+After clicking :guilabel:`Change Password`, the page is redirected to an eYssen login page where the
 database can be re-accessed using the new password.
 
 .. _users/default-access-rights:
@@ -227,7 +227,7 @@ The following options are available:
 - :doc:`Two-factor Authentication <users/2fa>`: enable or disable |2fa|.
 - :guilabel:`Log out from all devices`: close all the other sessions of the user, e.g., after
   losing a device. The active sessions are listed in the :guilabel:`Devices` tab.
-- :guilabel:`API Keys`: API keys are used to connect to Odoo from external tools (e.g., scripts or
+- :guilabel:`API Keys`: API keys are used to connect to eYssen from external tools (e.g., scripts or
   integrations) without a password or two-factor authentication. Click :guilabel:`New API Key`,
   enter a description, select a :guilabel:`Duration` (from :guilabel:`1 Day` to :guilabel:`1 Year`;
   administrators can also choose :guilabel:`Persistent Key` or :guilabel:`Custom Date`), confirm the
@@ -267,7 +267,7 @@ company.
 
 .. warning::
    If multi-company access is not configured correctly, it could lead to inconsistent multi-company
-   behaviors. Because of this, only experienced Odoo users should make access rights changes to
+   behaviors. Because of this, only experienced eYssen users should make access rights changes to
    users for databases with a multi-company configuration. For technical explanations, refer to the
    developer documentation on `multi-company guidelines <https://www.odoo.com/documentation/18.0/developer/howtos/company.html>`_.
 

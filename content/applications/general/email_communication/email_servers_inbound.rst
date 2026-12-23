@@ -2,7 +2,7 @@
 Manage inbound messages
 =======================
 
-An inbound message is an email delivered to an Odoo database. Anyone can send an email to an email
+An inbound message is an email delivered to an eYssen database. Anyone can send an email to an email
 alias created in the database or reply to an email that was previously sent from the database based
 on the *reply-to* header.
 
@@ -93,7 +93,7 @@ By default the name *bounce* will be used. Enable :ref:`developer-mode` and go t
 
 When an error occurs, a notification is received and displayed in a red envelope in the chatter. In
 some cases, the red envelope can just contain a `no error` message, meaning there is an error that
-could not be handled by Odoo.
+could not be handled by eYssen.
 
 A notification will also be displayed in the Discuss icon on the navigation bar.
 
@@ -120,9 +120,9 @@ A notification will also be displayed in the Discuss icon on the navigation bar.
 Receiving emails
 ================
 
-Odoo does not receive emails by itself: the emails sent to the aliases, the catchall, and the bounce
-address of the :ref:`alias domain <email-outbound-alias-domain>` are delivered to the mail server
-of that domain, and must then be brought into the database with one of the methods described
+eYssen does not receive emails by itself: the emails sent to the aliases, the catchall, and the
+bounce address of the :ref:`alias domain <email-outbound-alias-domain>` are delivered to the mail
+server of that domain, and must then be brought into the database with one of the methods described
 below. On hosted databases, this is usually set up by the hosting provider.
 
 .. _email-inbound-custom-domain:
@@ -159,7 +159,7 @@ are done to `[alias]@my-custom-domain.com`. Replies to other models are sent to 
 Since this custom domain is used, all emails using an alias (replies, bounces and direct sends) are
 sent to an address of the domain. They are thus delivered to the email server linked to the domain
 (MX record). To display them in the chatter or to create new records, it is necessary to retrieve
-these incoming emails in the Odoo database.
+these incoming emails in the eYssen database.
 
 .. list-table::
    :header-rows: 1
@@ -183,7 +183,7 @@ these incoming emails in the Odoo database.
 
 .. important::
    The redirection and the MX record methods require a mail server that passes the emails to the
-   Odoo database through the :doc:`mail gateway script
+   eYssen database through the :doc:`mail gateway script
    </administration/on_premise/email_gateway>`. Going
    through this script requires **advanced technical and infrastructure knowledge**.
 
@@ -236,13 +236,13 @@ redirected as well.
 Incoming mail servers
 ---------------------
 
-As mentioned earlier, using redirections is the recommended method to receive emails in Odoo.
+As mentioned earlier, using redirections is the recommended method to receive emails in eYssen.
 However, it is also possible to set up incoming mail servers. Using this method means creating an
 incoming email server for each mailbox on your server, catchall, bounce, and every alias of the
 database, in order to fetch all incoming emails.
 
 .. warning::
-   Odoo's *Incoming Mail Servers* feature is designed for shared inboxes (e.g.,
+   eYssen's *Incoming Mail Servers* feature is designed for shared inboxes (e.g.,
    `sales@yourcompany.com` or `support@yourcompany.com`) to route messages to team pipelines,
    tasks, or other documents.
 
@@ -294,11 +294,11 @@ unreachable server), the failure is kept on the server, and the other servers ar
 Fix the connection (or reconfirm the server), then click :guilabel:`Fetch Now`: the error disappears
 as soon as a fetch succeeds.
 
-Additionally, using an incoming mail server in Odoo gives the opportunity to create new records in a
-specified model. Each incoming mail server can create records in a different model.
+Additionally, using an incoming mail server in eYssen gives the opportunity to create new records in
+a specified model. Each incoming mail server can create records in a different model.
 
 .. example::
-   Emails received on `task@company-name.com` are fetched by the Odoo database. All fetched emails
+   Emails received on `task@company-name.com` are fetched by the eYssen database. All fetched emails
    will create a new project task in the database.
 
    .. screenshot:: general-email-inbound-server-form
@@ -319,7 +319,7 @@ emails sent to your domain. **Advanced technical knowledge is required.**
 
 .. important::
    This configuration requires a dedicated subdomain (e.g., `@mail.mydomain.com`) whose MX record
-   points to a mail server that passes all received emails to the Odoo database through the mail
+   points to a mail server that passes all received emails to the eYssen database through the mail
    gateway. Ask your hosting provider or system administrator for the value of the MX record.
 
 .. _email-inbound-loops:
@@ -327,7 +327,7 @@ emails sent to your domain. **Advanced technical knowledge is required.**
 Infinite email loops
 ====================
 
-In some cases, infinite mailing loops can be created. Odoo provides some protection against such
+In some cases, infinite mailing loops can be created. eYssen provides some protection against such
 loops, ensuring the same sender cannot send too many emails **that would create records** to an
 alias in a specific time span.
 
@@ -351,8 +351,8 @@ To change the default behavior, enable :ref:`developer-mode`, then go to :menuse
 Allow alias domain system parameter
 ===================================
 
-Incoming aliases are set in the Odoo database to create records by receiving incoming emails. To
-view aliases set in the Odoo database, first activate the :ref:`developer mode <developer-mode>`.
+Incoming aliases are set in the eYssen database to create records by receiving incoming emails. To
+view aliases set in the eYssen database, first activate the :ref:`developer mode <developer-mode>`.
 Then, go to :menuselection:`Settings app --> Technical --> Aliases`.
 
 The following system parameter, `mail.catchall.domain.allowed`, set with allowed alias domain
@@ -360,12 +360,12 @@ values, separated by commas, filters out correctly addressed emails to aliases. 
 for which the alias can create a task, lead, opportunity, etc., eliminates false positives where
 email addresses with only the prefix alias, not the domain, are present.
 
-In some instances, matches have been made in the Odoo database when an email is received with the
+In some instances, matches have been made in the eYssen database when an email is received with the
 same alias prefix and a different domain on the incoming email address. This is true in the sender,
 recipient, and :abbr:`CC (Carbon Copy)` email addresses of an incoming email.
 
 .. example::
-   When Odoo receives emails with the `commercial` prefix alias in the sender, recipient, or
+   When eYssen receives emails with the `commercial` prefix alias in the sender, recipient, or
    :abbr:`CC (Carbon Copy)` email addresses (e.g. commercial\@example.com), the database falsely
    treats the email as the full `commercial` alias, with a different domain, and therefore, creates
    a task/lead/opportunity/etc.
@@ -388,6 +388,6 @@ Local-part based incoming detection
 ===================================
 
 When creating a new alias, there is an option to enable :guilabel:`Local-part based incoming
-detection`. If enabled, Odoo only requires the local-part to match for routing an incoming email. If
-this feature is turned off, Odoo requires the whole email address to match for routing an incoming
-email.
+detection`. If enabled, eYssen only requires the local-part to match for routing an incoming email.
+If this feature is turned off, eYssen requires the whole email address to match for routing an
+incoming email.

@@ -2,11 +2,11 @@
 Google Sign-In Authentication
 =============================
 
-The *Google Sign-In Authentication* is a useful function that allows Odoo users to sign in to their
-database with their Google account.
+The *Google Sign-In Authentication* is a useful function that allows eYssen users to sign in to
+their database with their Google account.
 
 This is particularly helpful if the organization uses Google Workspace, and wants employees within
-the organization to connect to Odoo using their Google Accounts.
+the organization to connect to eYssen using their Google Accounts.
 
 .. tip::
    Keep at least one administrator account that logs in with a password, so the database remains
@@ -21,7 +21,7 @@ the organization to connect to Odoo using their Google Accounts.
 Configuration
 =============
 
-The integration of the Google sign-in function requires configuration both on Google *and* Odoo.
+The integration of the Google sign-in function requires configuration both on Google *and* eYssen.
 
 .. _google-sign-in/api:
 
@@ -103,7 +103,7 @@ Credentials
       :notes: Google website.
 
 #. Select :guilabel:`Web Application` as the :guilabel:`Application Type`. Now, configure the
-   allowed pages on which Odoo will be redirected.
+   allowed pages on which eYssen will be redirected.
 
    In order to achieve this, in the :guilabel:`Authorized redirect URIs` field, enter the database's
    domain immediately followed by `/auth_oauth/signin`. For example:
@@ -111,12 +111,12 @@ Credentials
 
 #. Now that the *OAuth client* has been created, a screen will appear with the :guilabel:`Client ID`
    and :guilabel:`Client Secret`. Copy the :guilabel:`Client ID` for later, as it will be necessary
-   for the configuration in Odoo, which will be covered in the following steps.
+   for the configuration in eYssen, which will be covered in the following steps.
 
 .. _google-sign-in/auth-odoo:
 
-Google Authentication on Odoo
------------------------------
+Google Authentication on eYssen
+-------------------------------
 
 .. _google-sign-in/client-id:
 
@@ -132,14 +132,14 @@ Once the previous steps are complete, two keys are generated on the Google API D
 
 .. _google-sign-in/odoo-activation:
 
-Odoo activation
-~~~~~~~~~~~~~~~
+eYssen activation
+~~~~~~~~~~~~~~~~~
 
-#. Go to :menuselection:`Odoo General Settings --> Integrations` and activate :guilabel:`OAuth
+#. Go to :menuselection:`eYssen General Settings --> Integrations` and activate :guilabel:`OAuth
    Authentication`.
 
    .. note::
-      Odoo may prompt the user to log-in again after this step.
+      eYssen may prompt the user to log-in again after this step.
 
 #. Go back to :menuselection:`General Settings --> Integrations --> OAuth Authentication`, activate
    the selection and :guilabel:`Save`. Next, return to :menuselection:`General Settings -->
@@ -159,11 +159,11 @@ Odoo activation
 
 .. _google-sign-in/log-in:
 
-Log in to Odoo with Google
-==========================
+Log in to eYssen with Google
+============================
 
-To link the Google account to the Odoo profile, click on :guilabel:`Log in with Google` when first
-logging into Odoo.
+To link the Google account to the eYssen profile, click on :guilabel:`Log in with Google` when first
+logging into eYssen.
 
    .. screenshot:: general-google-signin-login
       :menu: (Odoo login / reset password page)

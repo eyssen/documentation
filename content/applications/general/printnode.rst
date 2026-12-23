@@ -76,7 +76,7 @@ An obsolete printer can be archived: it is then no longer offered.
 Choose the printer of each report
 ---------------------------------
 
-When a report is printed directly, Odoo chooses the printer in the following order, the first
+When a report is printed directly, eYssen chooses the printer in the following order, the first
 match wins:
 
 #. a :ref:`printer rule <printnode/rules>` for this report **and** this user;

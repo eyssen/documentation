@@ -5,10 +5,10 @@ Portal access
 .. _portal/main:
 
 Portal access is given to users who need the ability to view certain documents or information within
-an Odoo database.
+an eYssen database.
 
 Some common use cases for providing portal access include allowing customers to read/view any or all
-of the following in Odoo:
+of the following in eYssen:
 
 - leads/opportunities
 - quotations/sales orders
@@ -27,10 +27,10 @@ of the following in Odoo:
 Provide portal access to customers
 ==================================
 
-From the main Odoo dashboard, select the :guilabel:`Contacts` application. If the contact is not yet
-created in the database, click :guilabel:`New`, enter the details of the contact,
-and then save it. Otherwise, choose an existing contact, and then click the :icon:`fa-cog`
-:guilabel:`(Actions)` icon located at the top of the form.
+From the main eYssen dashboard, select the :guilabel:`Contacts` application. If the contact is not
+yet created in the database, click :guilabel:`New`, enter the details of the contact, and then save
+it. Otherwise, choose an existing contact, and then click the :icon:`fa-cog` :guilabel:`(Actions)`
+icon located at the top of the form.
 
 .. screenshot:: general-portal-grant-action
    :menu: Contacts ‣ (a contact)
@@ -43,7 +43,7 @@ and then save it. Otherwise, choose an existing contact, and then click the :ico
 Then select :guilabel:`Grant portal access`. A pop-up window appears, with an optional
 :guilabel:`Invitation Message` and the list of contacts, with the following columns:
 
-- :guilabel:`Contact`: the recorded name of the contact in the Odoo database.
+- :guilabel:`Contact`: the recorded name of the contact in the eYssen database.
 - :guilabel:`Email`: the contact's email address that they will use to log into the portal. An icon
   next to the address shows whether it is valid, invalid, or already used by another user. The
   address can be corrected directly in the list.
@@ -62,7 +62,7 @@ Click :guilabel:`Close` when finished.
    :notes: English UI, crop to the dialog.
 
 An email will be sent to the specified email address, indicating that the contact is now a portal
-user for that Odoo database.
+user for that eYssen database.
 
 .. tip::
    To grant portal access to multiple users at once, navigate to a company contact, then click
@@ -108,7 +108,7 @@ search for (and open) the portal user that needs to be edited.
 
 Next, click into the :guilabel:`Email Address` field, and
 proceed to make any necessary changes to this field. The :guilabel:`Email Address` field is used to
-log into the Odoo portal.
+log into the eYssen portal.
 
 .. note::
    Changing the :guilabel:`Email Address` (or login) only changes the *username* on the customer's
@@ -133,7 +133,7 @@ Change customer info
 
 First enter the username and password (login) into the database login page to access the portal user
 account. A portal dashboard will appear upon successfully logging in. Portal documents from the
-various installed Odoo applications will appear with the number count of each.
+various installed eYssen applications will appear with the number count of each.
 
 .. seealso::
    :ref:`Portal access documentation <portal/main>`.
@@ -154,7 +154,7 @@ changes, by typing in the current :guilabel:`Password`, :guilabel:`New Password`
 password. Lastly, click on :guilabel:`Change Password` to complete the password change.
 
 .. note::
-   If a customer would like to change the login, as documented above, contact the Odoo database
+   If a customer would like to change the login, as documented above, contact the eYssen database
    point-of-contact. :ref:`See above documentation on changing the portal username <portal/login>`.
 
 Add two-factor authentication

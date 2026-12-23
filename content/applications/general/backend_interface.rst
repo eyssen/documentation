@@ -102,11 +102,11 @@ down to the :guilabel:`Companies` section:
   each company are initialized with the eYssen default images.
 - :guilabel:`Backend ThemeColors`: pick the :guilabel:`Brand`, :guilabel:`Primary`,
   :guilabel:`Success`, :guilabel:`Info`, :guilabel:`Warning`, and :guilabel:`Danger` colors. The
-  brand color replaces the standard Odoo brand color (e.g., in the navigation bar), the primary
-  color is used for the main buttons and the links, and the four others for the corresponding
-  badges, alerts, and buttons. By default, the brand color is a dark ink color (`#111827`) and the
-  primary color is a deep blue (`#093f7d`); databases that were using the former red primary color
-  switched to the blue one, unless the color had been customized.
+  brand color replaces the standard brand color (e.g., in the navigation bar), the primary color is
+  used for the main buttons and the links, and the four others for the corresponding badges, alerts,
+  and buttons. By default, the brand color is a dark ink color (`#111827`) and the primary color is
+  a deep blue (`#093f7d`); databases that were using the former red primary color switched to the
+  blue one, unless the color had been customized.
 
 Click :guilabel:`Save`. The style sheets of the back end are regenerated with the new colors, and
 the page reloads.
@@ -220,11 +220,11 @@ the column, and the same width is applied the next time a list of the same model
 Quick creation disabled in many2one fields
 ==========================================
 
-When typing a new value in a many2one field (e.g., a customer on a quotation), Odoo normally offers
-:guilabel:`Create "value"`, which creates the record at once with just a name. With the *Disable
-Many2one Quick Create* module (`web_no_quick_create`), this option is removed from many2one fields,
-to avoid incomplete contacts, products, etc. Only :guilabel:`Create and edit...` remains, which opens
-the full creation form.
+When typing a new value in a many2one field (e.g., a customer on a quotation), eYssen normally
+offers :guilabel:`Create "value"`, which creates the record at once with just a name. With the
+*Disable Many2one Quick Create* module (`web_no_quick_create`), this option is removed from many2one
+fields, to avoid incomplete contacts, products, etc. Only :guilabel:`Create and edit...` remains,
+which opens the full creation form.
 
 .. _backend-interface/clickable-tags:
 

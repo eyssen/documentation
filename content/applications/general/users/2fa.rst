@@ -41,7 +41,7 @@ Password managers are another option. Common examples include:
 Two-factor authentication setup
 ===============================
 
-After selecting an authenticator, log in to Odoo, then click the profile avatar in the upper-right
+After selecting an authenticator, log in to eYssen, then click the profile avatar in the upper-right
 corner, and select :guilabel:`My Profile` from the resulting drop-down menu.
 
 Click the :guilabel:`Account Security` tab, then slide the :guilabel:`Two-Factor Authentication`
@@ -103,7 +103,7 @@ Enter the code into the :guilabel:`Verification Code` field, then click :guilabe
 Logging in
 ==========
 
-To confirm |2fa| setup is complete, log out of Odoo.
+To confirm |2fa| setup is complete, log out of eYssen.
 
 On the login page, input the username and password, then click :guilabel:`Log in`. On the
 :guilabel:`Two-factor Authentication` page, input the code provided by the chosen authenticator in
@@ -134,9 +134,9 @@ to revoke all of them.
 Enforce two-factor authentication
 =================================
 
-To enforce the use of |2fa| for all users, first navigate to :menuselection:`Main Odoo Dashboard -->
-Apps`. Remove the :guilabel:`Apps` filter from the :guilabel:`Search...` bar, then search for `2FA
-by mail`.
+To enforce the use of |2fa| for all users, first navigate to :menuselection:`Main eYssen Dashboard
+--> Apps`. Remove the :guilabel:`Apps` filter from the :guilabel:`Search...` bar, then search for
+`2FA by mail`.
 
 Click :guilabel:`Install` on the Kanban card for the :guilabel:`2FA by mail` module.
 

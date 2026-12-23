@@ -2,7 +2,7 @@
 Unsplash
 ========
 
-**Unsplash** is a recognized stock photography library integrated with Odoo.
+**Unsplash** is a recognized stock photography library integrated with eYssen.
 
 To use Unsplash pictures, an Unsplash access key is required. Proceed as follows:
 
@@ -19,7 +19,7 @@ To use Unsplash pictures, an Unsplash access key is required. Proceed as follows
 #. On the application details page, scroll down to the :guilabel:`Keys` section and copy the
    :guilabel:`Access Key` and :guilabel:`Application ID`.
 
-#. In Odoo, go to :menuselection:`General Settings` and enable the :guilabel:`Unsplash Image
+#. In eYssen, go to :menuselection:`General Settings` and enable the :guilabel:`Unsplash Image
    Library` feature. Then, enter the Unsplash :guilabel:`Access Key` and :guilabel:`Application ID`.
 
 .. screenshot:: general-unsplash-setting

@@ -3,13 +3,13 @@ Outlook Plugin
 ==============
 
 Outlook allows for third-party applications to connect in order to execute database actions from
-emails. Odoo has a plugin for Outlook that allows for the creation of an opportunity from the email
+emails. There is a plugin for Outlook that allows for the creation of an opportunity from the email
 panel.
 
 Configuration
 =============
 
-The Outlook :doc:`Mail Plugin <../mail_plugins>` needs to be configured both on Odoo and Outlook.
+The Outlook :doc:`Mail Plugin <../mail_plugins>` needs to be configured both on eYssen and Outlook.
 
 .. _mail-plugin/outlook/enable-mail-plugin:
 
@@ -66,7 +66,7 @@ read the warning and click on :guilabel:`Install`.
 Connect the database
 --------------------
 
-Now, Outlook will be connected to the Odoo database. First, open any email in the Outlook mailbox,
+Now, Outlook will be connected to the eYssen database. First, open any email in the Outlook mailbox,
 click on the :guilabel:`More actions` button in the upper right-side, and select :guilabel:`Odoo for
 Outlook`.
 
@@ -79,7 +79,7 @@ The right-side panel can now display **Company Insights**. At the bottom, click 
 
 .. image:: outlook/panel-login.png
    :align: center
-   :alt: Logging in the Odoo database
+   :alt: Logging in the eYssen database
 
 .. note::
    Only a limited amount of **Company Insights** (*Lead Enrichment*) requests are available for
@@ -90,7 +90,7 @@ The right-side panel can now display **Company Insights**. At the bottom, click 
    settings prevented it from loading. Note that these settings also change if the browser is in
    "Incognito" mode.
 
-   To fix this issue, configure the browser to always allow cookies on Odoo's plugin page.
+   To fix this issue, configure the browser to always allow cookies on the page of the plugin.
 
    For Google Chrome, change the browser cookie settings by following the guide at:
    `https://support.google.com/chrome/answer/95647
@@ -99,11 +99,11 @@ The right-side panel can now display **Company Insights**. At the bottom, click 
 
    Once this is complete, the Outlook panel needs to be opened again.
 
-Now, enter the Odoo database URL and click on :guilabel:`Login`.
+Now, enter the eYssen database URL and click on :guilabel:`Login`.
 
 .. image:: outlook/enter-database-url.png
    :align: center
-   :alt: Entering the Odoo database URL
+   :alt: Entering the eYssen database URL
 
 Next, click on :guilabel:`Allow` to open the pop-up window.
 
@@ -154,5 +154,5 @@ Using the plugin
 Now that the plug-in is installed and operational, all that needs to be done to create a lead is to
 click on the `O` [Odoo icon] or navigate to :guilabel:`More actions` and click on :guilabel:`Odoo
 for Outlook`. The side panel will appear on the right-side, and under :guilabel:`Opportunities`
-click on :guilabel:`New`. A new window with the created opportunity in the Odoo database will
+click on :guilabel:`New`. A new window with the created opportunity in the eYssen database will
 populate.

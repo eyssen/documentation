@@ -45,7 +45,7 @@ msgid "**Administrators manage the database**: The administrator of the database
 msgstr ""
 
 #: ../../content/applications/general/apps_modules.rst:31
-msgid "**Odoo apps can have dependencies**: Installing some apps and features with dependencies may also install additional apps and modules that are technically required, even if database users do not actively use them."
+msgid "**eYssen apps can have dependencies**: Installing some apps and features with dependencies may also install additional apps and modules that are technically required, even if database users do not actively use them."
 msgstr ""
 
 #: ../../content/applications/general/apps_modules.rst:34
@@ -73,7 +73,7 @@ msgid "Upgrade apps and modules"
 msgstr ""
 
 #: ../../content/applications/general/apps_modules.rst:65
-msgid "With each :doc:`new Odoo release </administration/supported_versions>`, new improvements or app features are added. Upgrade the app to use these new improvements and features."
+msgid "With each :doc:`new eYssen release </administration/supported_versions>`, new improvements or app features are added. Upgrade the app to use these new improvements and features."
 msgstr ""
 
 #: ../../content/applications/general/apps_modules.rst:68
@@ -554,16 +554,16 @@ msgid "Trigger automated actions based on a specific event in an external system
 msgstr ""
 
 #: ../../content/applications/general/automation_rules.rst:293
-msgid "After the webhook is configured in Odoo, where the webhook's URL is generated and the target record defined, it needs to be implemented in the external system."
+msgid "After the webhook is configured in eYssen, where the webhook's URL is generated and the target record defined, it needs to be implemented in the external system."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules.rst:297
 #: ../../content/applications/general/automation_rules/webhooks.rst:6
-msgid "It is *highly recommended* to consult with a developer, solution architect, or another technical role when deciding to use webhooks and throughout the implementation process. If not properly configured, webhooks may disrupt the Odoo database and can take time to revert."
+msgid "It is *highly recommended* to consult with a developer, solution architect, or another technical role when deciding to use webhooks and throughout the implementation process. If not properly configured, webhooks may disrupt the eYssen database and can take time to revert."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules.rst:310
-msgid "It is also possible to set up an automated action that :ref:`sends data to a external system's webhook <general/automation-rules/action-webhook>` when an event occurs in your Odoo database."
+msgid "It is also possible to set up an automated action that :ref:`sends data to a external system's webhook <general/automation-rules/action-webhook>` when an event occurs in your eYssen database."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules.rst:314
@@ -783,27 +783,27 @@ msgid "Webhooks"
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:10
-msgid "Webhooks, which are automation rules with the :guilabel:`On webhook` trigger, allow you to automate an action in your Odoo database when a specific event occurs in another, external system."
+msgid "Webhooks, which are automation rules with the :guilabel:`On webhook` trigger, allow you to automate an action in your eYssen database when a specific event occurs in another, external system."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:13
-msgid "In practice, this works as follows: when the event occurs in the external system, a data file (the \"payload\") is sent to the Odoo webhook's URL via a `POST` API request, and a predefined action is performed in your Odoo database."
+msgid "In practice, this works as follows: when the event occurs in the external system, a data file (the \"payload\") is sent to the eYssen webhook's URL via a `POST` API request, and a predefined action is performed in your eYssen database."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:17
-msgid "Unlike scheduled actions, which run at predefined intervals, or manual API requests, which need to be explicitly invoked, webhooks enable real-time, event-driven communication and automation. For example, you can set up a webhook to have your Odoo inventory data updated automatically when a sales order is confirmed in an external point-of-sale system."
+msgid "Unlike scheduled actions, which run at predefined intervals, or manual API requests, which need to be explicitly invoked, webhooks enable real-time, event-driven communication and automation. For example, you can set up a webhook to have your eYssen inventory data updated automatically when a sales order is confirmed in an external point-of-sale system."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:22
-msgid "Setting up a webhook in Odoo requires no coding when connecting two Odoo databases, but :ref:`testing a webhook <general/automation-rules/webhooks/test-webhook>` requires an external tool. :ref:`Custom target records or actions <general/automation-rules/webhooks/webhook-example>` may require programming skills."
+msgid "Setting up a webhook in eYssen requires no coding when connecting two eYssen databases, but :ref:`testing a webhook <general/automation-rules/webhooks/test-webhook>` requires an external tool. :ref:`Custom target records or actions <general/automation-rules/webhooks/webhook-example>` may require programming skills."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:28
-msgid "This article covers creating a webhook that *receives* data from an external source. However, it is also possible to create an automated action that :ref:`sends data to an external webhook <general/automation-rules/action-webhook>` when a change occurs in your Odoo database."
+msgid "This article covers creating a webhook that *receives* data from an external source. However, it is also possible to create an automated action that :ref:`sends data to an external webhook <general/automation-rules/action-webhook>` when a change occurs in your eYssen database."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:35
-msgid "Create a webhook in Odoo"
+msgid "Create a webhook in eYssen"
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:38
@@ -839,7 +839,7 @@ msgid "The webhook's URL is automatically generated, but can be changed if neede
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:65
-msgid "The URL is **confidential** and should be treated with care. Sharing it online or without caution can provide unintended access to the Odoo database. If the URL is updated after the initial implementation, make sure to update it in the external system."
+msgid "The URL is **confidential** and should be treated with care. Sharing it online or without caution can provide unintended access to the eYssen database. If the URL is updated after the initial implementation, make sure to update it in the external system."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:69
@@ -847,11 +847,11 @@ msgid "If desired, enable :guilabel:`Log Calls` to track the history of API requ
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:72
-msgid "If the system sending the webhook is not Odoo, adjust the :guilabel:`Target Record` code to look for the JSON record included in the payload when the API request is made to the webhook's URL. If the system sending the webhook is an Odoo database, ensure that the `id` and `model` appear in the payload."
+msgid "If the system sending the webhook is not eYssen, adjust the :guilabel:`Target Record` code to look for the JSON record included in the payload when the API request is made to the webhook's URL. If the system sending the webhook is an eYssen database, ensure that the `id` and `model` appear in the payload."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:77
-msgid "If the webhook is used to create records in the Odoo database, use `model.browse(i)` or `model.search(i)` instead of the default :guilabel:`Target Record` format."
+msgid "If the webhook is used to create records in the eYssen database, use `model.browse(i)` or `model.search(i)` instead of the default :guilabel:`Target Record` format."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:80
@@ -891,7 +891,7 @@ msgid "In Postman, create a new HTTP request and set its method to :guilabel:`PO
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:106
-msgid "Copy the webhook's URL from your Odoo database using the :icon:`fa-link` :guilabel:`(link)` icon and paste it into the URL field in Postman."
+msgid "Copy the webhook's URL from your eYssen database using the :icon:`fa-link` :guilabel:`(link)` icon and paste it into the URL field in Postman."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:108
@@ -915,15 +915,15 @@ msgid "In the :guilabel:`Response` viewer at the bottom of the screen in Postman
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:118
-msgid "A `200 OK` or `status: ok` message indicates that the webhook is functioning properly on Odoo's side. From here, implementation can begin with the other system to automatically send the API requests to the Odoo webhook's URL."
+msgid "A `200 OK` or `status: ok` message indicates that the webhook is functioning properly on eYssen's side. From here, implementation can begin with the other system to automatically send the API requests to the eYssen webhook's URL."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:122
-msgid "If any other response is returned, the number associated with it helps to identify the problem. For example, a `500 Internal Server Error` message means that Odoo could not interpret the call properly. In this case, ensure the fields found in the JSON file are properly mapped in the webhook's configuration and in the system sending the test call."
+msgid "If any other response is returned, the number associated with it helps to identify the problem. For example, a `500 Internal Server Error` message means that eYssen could not interpret the call properly. In this case, ensure the fields found in the JSON file are properly mapped in the webhook's configuration and in the system sending the test call."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:128
-msgid "Turning on call logging in the webhook's configuration in Odoo provides error logs if the webhook is not functioning as intended."
+msgid "Turning on call logging in the webhook's configuration in eYssen provides error logs if the webhook is not functioning as intended."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:132
@@ -931,7 +931,7 @@ msgid "Implement a webhook in an external system"
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:134
-msgid "When the webhook has been successfully created in Odoo and tested, implement it in the system that sends data to the Odoo database, making sure the `POST` API requests are sent to the webhook's URL."
+msgid "When the webhook has been successfully created in eYssen and tested, implement it in the system that sends data to the eYssen database, making sure the `POST` API requests are sent to the webhook's URL."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:140
@@ -939,7 +939,7 @@ msgid "Webhook use cases"
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:142
-msgid "Below are two examples of how to use webhooks in Odoo. A test payload is provided for each example, and can be found in the section on testing the webhook. `Postman <https://www.postman.com/>`_ is used to send the test payload."
+msgid "Below are two examples of how to use webhooks in eYssen. A test payload is provided for each example, and can be found in the section on testing the webhook. `Postman <https://www.postman.com/>`_ is used to send the test payload."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:147
@@ -951,7 +951,7 @@ msgid "This webhook updates a sales order in the **Sales** app to `USD` when the
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:153
-msgid "This could be useful for subsidiaries outside the United States with a mother company located inside the United States or during mergers when consolidating data into one Odoo database."
+msgid "This could be useful for subsidiaries outside the United States with a mother company located inside the United States or during mergers when consolidating data into one eYssen database."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:157
@@ -977,7 +977,7 @@ msgid "`payload.get('model')` retrieves the value associated with the `model` ke
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:169
-msgid "`payload.get('id')` retrieves the value associated with the `id` key in the payload, i.e., the number of the target sales order in your Odoo database with the `S` and leading zeros removed."
+msgid "`payload.get('id')` retrieves the value associated with the `id` key in the payload, i.e., the number of the target sales order in your eYssen database with the `S` and leading zeros removed."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:172
@@ -1018,7 +1018,7 @@ msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:188
 #: ../../content/applications/general/automation_rules/webhooks.rst:264
-msgid "Copy the URL of the Odoo webhook using the :icon:`fa-link` :guilabel:`(link)` icon and paste it into the URL field in Postman."
+msgid "Copy the URL of the eYssen webhook using the :icon:`fa-link` :guilabel:`(link)` icon and paste it into the URL field in Postman."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:191
@@ -1027,7 +1027,7 @@ msgid "Set the file type to :guilabel:`JSON`, then copy this code, i.e., the pay
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:201
-msgid "In your Odoo database, choose a sales order to test the webhook on. In the pasted code, replace `SALES ORDER NUMBER` with the sales order's number without the `S` or any zeros before the number. For example, a sales order with the number `S00007` should be entered as `7` in Postman."
+msgid "In your eYssen database, choose a sales order to test the webhook on. In the pasted code, replace `SALES ORDER NUMBER` with the sales order's number without the `S` or any zeros before the number. For example, a sales order with the number `S00007` should be entered as `7` in Postman."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:205
@@ -1040,7 +1040,7 @@ msgid "Create a new contact"
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:215
-msgid "This webhook uses custom code to create a new contact in an Odoo database when the external system sends a `POST` API request to the webhook's URL that includes the contact's information. This could be helpful for automatically creating new vendors or customers."
+msgid "This webhook uses custom code to create a new contact in an eYssen database when the external system sends a `POST` API request to the webhook's URL that includes the contact's information. This could be helpful for automatically creating new vendors or customers."
 msgstr ""
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:224
@@ -1164,7 +1164,7 @@ msgid ":guilabel:`Backend Theme Appearance`: upload the :guilabel:`Appsbar Image
 msgstr ""
 
 #: ../../content/applications/general/backend_interface.rst:103
-msgid ":guilabel:`Backend ThemeColors`: pick the :guilabel:`Brand`, :guilabel:`Primary`, :guilabel:`Success`, :guilabel:`Info`, :guilabel:`Warning`, and :guilabel:`Danger` colors. The brand color replaces the standard Odoo brand color (e.g., in the navigation bar), the primary color is used for the main buttons and the links, and the four others for the corresponding badges, alerts, and buttons. By default, the brand color is a dark ink color (`#111827`) and the primary color is a deep blue (`#093f7d`); databases that were using the former red primary color switched to the blue one, unless the color had been customized."
+msgid ":guilabel:`Backend ThemeColors`: pick the :guilabel:`Brand`, :guilabel:`Primary`, :guilabel:`Success`, :guilabel:`Info`, :guilabel:`Warning`, and :guilabel:`Danger` colors. The brand color replaces the standard brand color (e.g., in the navigation bar), the primary color is used for the main buttons and the links, and the four others for the corresponding badges, alerts, and buttons. By default, the brand color is a dark ink color (`#111827`) and the primary color is a deep blue (`#093f7d`); databases that were using the former red primary color switched to the blue one, unless the color had been customized."
 msgstr ""
 
 #: ../../content/applications/general/backend_interface.rst:111
@@ -1260,7 +1260,7 @@ msgid "Quick creation disabled in many2one fields"
 msgstr ""
 
 #: ../../content/applications/general/backend_interface.rst:223
-msgid "When typing a new value in a many2one field (e.g., a customer on a quotation), Odoo normally offers :guilabel:`Create \"value\"`, which creates the record at once with just a name. With the *Disable Many2one Quick Create* module (`web_no_quick_create`), this option is removed from many2one fields, to avoid incomplete contacts, products, etc. Only :guilabel:`Create and edit...` remains, which opens the full creation form."
+msgid "When typing a new value in a many2one field (e.g., a customer on a quotation), eYssen normally offers :guilabel:`Create \"value\"`, which creates the record at once with just a name. With the *Disable Many2one Quick Create* module (`web_no_quick_create`), this option is removed from many2one fields, to avoid incomplete contacts, products, etc. Only :guilabel:`Create and edit...` remains, which opens the full creation form."
 msgstr ""
 
 #: ../../content/applications/general/backend_interface.rst:232
@@ -1291,7 +1291,7 @@ msgid "Companies"
 msgstr ""
 
 #: ../../content/applications/general/companies.rst:7
-msgid "In Odoo, a company is an individual business entity that operates independently, with its own legal identity, financial records, and specific operational settings."
+msgid "In eYssen, a company is an individual business entity that operates independently, with its own legal identity, financial records, and specific operational settings."
 msgstr ""
 
 #: ../../content/applications/general/companies.rst:11
@@ -1483,7 +1483,7 @@ msgid "Each branch is linked to its parent company but may contain different or 
 msgstr ""
 
 #: ../../content/applications/general/companies.rst:139
-msgid "Clarify the company's structure and hierarchy before creating companies and branches in Odoo. A company defined as a parent cannot be converted into a branch later, as doing so may result in :doc:`access rights <users/access_rights>` issues."
+msgid "Clarify the company's structure and hierarchy before creating companies and branches in eYssen. A company defined as a parent cannot be converted into a branch later, as doing so may result in :doc:`access rights <users/access_rights>` issues."
 msgstr ""
 
 #: ../../content/applications/general/companies.rst:142
@@ -1544,7 +1544,7 @@ msgid "Shared records"
 msgstr ""
 
 #: ../../content/applications/general/companies.rst:194
-msgid "In Odoo, some records are, by default, either specific to a single entity or shared across the parent company and all its branches."
+msgid "In eYssen, some records are, by default, either specific to a single entity or shared across the parent company and all its branches."
 msgstr ""
 
 #: ../../content/applications/general/companies.rst:197
@@ -1604,7 +1604,7 @@ msgid "Adding additional :abbr:`KPIs (key performance indicators)` (custom devel
 msgstr ""
 
 #: ../../content/applications/general/companies/digest_emails.rst:28
-msgid "By default, the :guilabel:`Digest Email` feature is enabled. :guilabel:`Your Odoo Periodic Digest` serves as the primary template, which includes all :abbr:`KPI (key performance indicator)` measurements across the Odoo database, and is sent daily to administrators."
+msgid "By default, the :guilabel:`Digest Email` feature is enabled. :guilabel:`Your Odoo Periodic Digest` serves as the primary template, which includes all :abbr:`KPI (key performance indicator)` measurements across the eYssen database, and is sent daily to administrators."
 msgstr ""
 
 #: ../../content/applications/general/companies/digest_emails.rst:33
@@ -1701,7 +1701,7 @@ msgid "To add a :abbr:`KPI (key performance indicator)` to the digest email, tic
 msgstr ""
 
 #: ../../content/applications/general/companies/digest_emails.rst:115
-msgid "The following :abbr:`KPIs (key performance indicators)` are available in the :guilabel:`KPIs` tab on a digest email template form out-of-box in Odoo:"
+msgid "The following :abbr:`KPIs (key performance indicators)` are available in the :guilabel:`KPIs` tab on a digest email template form out-of-box in eYssen:"
 msgstr ""
 
 #: ../../content/applications/general/companies/digest_emails.rst:127
@@ -1993,7 +1993,7 @@ msgid "Creating different templates that are tailored to specific situations let
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:13
-msgid "Email templates in Odoo use QWeb or XML, which allows for editing emails in their final rendering, making customizations more robust, without having to edit any code whatsoever. This means that Odoo can use a Graphical User Interface (GUI) to edit emails, which edits the backend code. When the received email is read by the end user's program, different formatting and graphics will appear in the final form of it."
+msgid "Email templates in eYssen use QWeb or XML, which allows for editing emails in their final rendering, making customizations more robust, without having to edit any code whatsoever. This means that eYssen can use a Graphical User Interface (GUI) to edit emails, which edits the backend code. When the received email is read by the end user's program, different formatting and graphics will appear in the final form of it."
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:19
@@ -2009,7 +2009,7 @@ msgid "The *powerbox* feature can be used when working with email templates. Thi
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:29
-msgid "Additionally, the XML/HTML code of the email template can be edited directly, via the :guilabel:`</>` icon. Dynamic placeholders (referencing fields within Odoo) are also available for use in the email template."
+msgid "Additionally, the XML/HTML code of the email template can be edited directly, via the :guilabel:`</>` icon. Dynamic placeholders (referencing fields within eYssen) are also available for use in the email template."
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:34
@@ -2165,11 +2165,11 @@ msgid "Dynamic placeholders"
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:129
-msgid "*Dynamic placeholders* reference certain fields within the Odoo database to produce unique data in the email template."
+msgid "*Dynamic placeholders* reference certain fields within the eYssen database to produce unique data in the email template."
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:133
-msgid "Many companies like to customize their emails with a personalized piece of customer information to grab attention. This can be accomplished in Odoo by referencing a field within a model by inserting a dynamic placeholder. For example, a customer's name can be referenced in the email from the :guilabel:`Customer` field on the :guilabel:`Sales Order` model. The dynamic placeholder for this field is: `{{ object.partner_id }}`."
+msgid "Many companies like to customize their emails with a personalized piece of customer information to grab attention. This can be accomplished in eYssen by referencing a field within a model by inserting a dynamic placeholder. For example, a customer's name can be referenced in the email from the :guilabel:`Customer` field on the :guilabel:`Sales Order` model. The dynamic placeholder for this field is: `{{ object.partner_id }}`."
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:139
@@ -2177,7 +2177,7 @@ msgid "Dynamic placeholders are encoded to display fields from within the databa
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:144
-msgid "To use the dynamic placeholders in the :guilabel:`Body` of an email open the **powerbox** feature by typing in `/` into the body of the email template under the :guilabel:`Content` tab. Scroll to the bottom of the options list, to :guilabel:`Marketing Tools`. Next, select :guilabel:`Dynamic Placeholder`. Then select the dynamic placeholder from a list of available options and follow the prompts to configure it with the desired corresponding Odoo field. Each dynamic placeholder will vary in configuration."
+msgid "To use the dynamic placeholders in the :guilabel:`Body` of an email open the **powerbox** feature by typing in `/` into the body of the email template under the :guilabel:`Content` tab. Scroll to the bottom of the options list, to :guilabel:`Marketing Tools`. Next, select :guilabel:`Dynamic Placeholder`. Then select the dynamic placeholder from a list of available options and follow the prompts to configure it with the desired corresponding eYssen field. Each dynamic placeholder will vary in configuration."
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:160
@@ -2189,7 +2189,7 @@ msgid "To search the available fields, simply type in the front-end name (on use
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:169
-msgid "Customizing email templates are out of the scope of Odoo Support."
+msgid "Customizing email templates are out of the scope of eYssen Support."
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:172
@@ -2221,7 +2221,7 @@ msgid "Add multiple email addresses by adding a comma `,` between the addresses 
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:219
-msgid "The :guilabel:`Reply To` field is **only** used for mass mailing (sending emails in bulk). Bulk emails can be sent in almost every Odoo application that has a list view option."
+msgid "The :guilabel:`Reply To` field is **only** used for mass mailing (sending emails in bulk). Bulk emails can be sent in almost every eYssen application that has a list view option."
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:222
@@ -2229,7 +2229,7 @@ msgid "To send mass mails, while in :guilabel:`list` view, check the boxes next 
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:227
-msgid "If it is possible to send an email, a mail composer pop-up window appears, with values that can be defined and customized. This option will be available on the :guilabel:`Action` button on pages where emails can be sent in bulk---for example, on the :guilabel:`Customers` page of the CRM app. This action occurs throughout the Odoo database."
+msgid "If it is possible to send an email, a mail composer pop-up window appears, with values that can be defined and customized. This option will be available on the :guilabel:`Action` button on pages where emails can be sent in bulk---for example, on the :guilabel:`Customers` page of the CRM app. This action occurs throughout the eYssen database."
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:241
@@ -2253,7 +2253,7 @@ msgid "Transactional emails and corresponding URLs"
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:256
-msgid "In Odoo, multiple events can trigger the sending of automated emails. These emails are known as *transactional emails*, and sometimes contain links redirecting to the Odoo database."
+msgid "In eYssen, multiple events can trigger the sending of automated emails. These emails are known as *transactional emails*, and sometimes contain links redirecting to the eYssen database."
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:259
@@ -2269,15 +2269,15 @@ msgid "The `web.base.url` key can only have a single value, meaning that, in a m
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:273
-msgid "If the :guilabel:`Value` of the :guilabel:`web.base.url` system parameter is equal to `https://www.mycompany.com` and there are two separate companies in Odoo with different website URLs: `https://www.mycompany2.com` and `https://www.mycompany1.com`, the links created by Odoo to share a document, or send a transactional email, come from the domain: `https://www.mycompany.com`, regardless of which company sends the document or email."
+msgid "If the :guilabel:`Value` of the :guilabel:`web.base.url` system parameter is equal to `https://www.mycompany.com` and there are two separate companies in eYssen with different website URLs: `https://www.mycompany2.com` and `https://www.mycompany1.com`, the links created by eYssen to share a document, or send a transactional email, come from the domain: `https://www.mycompany.com`, regardless of which company sends the document or email."
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:279
-msgid "This is not always the case, as some Odoo applications (*eCommerce*, for example) have a link established in the database with the *Website* application. In that case, if a specific domain is defined for the website, the URL generated in the email template uses the domain defined on the corresponding website of the company."
+msgid "This is not always the case, as some eYssen applications (*eCommerce*, for example) have a link established in the database with the *Website* application. In that case, if a specific domain is defined for the website, the URL generated in the email template uses the domain defined on the corresponding website of the company."
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:285
-msgid "When a customer makes a purchase on an Odoo *eCommerce* website, the order has an established link with that website. As a result, the links in the confirmation email sent to the customer use the domain name for that specific website."
+msgid "When a customer makes a purchase on an eYssen *eCommerce* website, the order has an established link with that website. As a result, the links in the confirmation email sent to the customer use the domain name for that specific website."
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:289
@@ -2289,7 +2289,7 @@ msgid "Updating translations within email templates"
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:295
-msgid "In Odoo, email templates are automatically translated for all users in the database for all of the languages installed. Changing the translations shouldn't be necessary. However, if for a specific reason, some of the translations need to be changed, it can be done."
+msgid "In eYssen, email templates are automatically translated for all users in the database for all of the languages installed. Changing the translations shouldn't be necessary. However, if for a specific reason, some of the translations need to be changed, it can be done."
 msgstr ""
 
 #: ../../content/applications/general/companies/email_template.rst:300
@@ -2321,7 +2321,7 @@ msgid ":ref:`Branches <general/companies/branches>`"
 msgstr ""
 
 #: ../../content/applications/general/companies/multi_company.rst:10
-msgid "In Odoo, multiple companies can be configured under one database. This allows some data to be shared among companies while maintaining some separation between entities."
+msgid "In eYssen, multiple companies can be configured under one database. This allows some data to be shared among companies while maintaining some separation between entities."
 msgstr ""
 
 #: ../../content/applications/general/companies/multi_company.rst:13
@@ -2429,7 +2429,7 @@ msgid "A multinational retail chain operating in the United States and Canada mu
 msgstr ""
 
 #: ../../content/applications/general/companies/multi_company.rst:116
-msgid "Since each country has its own tax laws and regulations, using Odoo’s multi-company feature is highly beneficial."
+msgid "Since each country has its own tax laws and regulations, using eYssen’s multi-company feature is highly beneficial."
 msgstr ""
 
 #: ../../content/applications/general/companies/multi_company.rst:119
@@ -2606,7 +2606,7 @@ msgid "Developer mode (debug mode)"
 msgstr ""
 
 #: ../../content/applications/general/developer_mode.rst:7
-msgid "The developer mode, also known as debug mode, unlocks access to advanced :ref:`tools and settings <developer-mode/tools>` in Odoo."
+msgid "The developer mode, also known as debug mode, unlocks access to advanced :ref:`tools and settings <developer-mode/tools>` in eYssen."
 msgstr ""
 
 #: ../../content/applications/general/developer_mode.rst:11
@@ -2662,19 +2662,19 @@ msgid "Database administrators can access the technical menu from the :guilabel:
 msgstr ""
 
 #: ../../content/applications/general/email_communication.rst:5
-msgid "Communication in Odoo by email"
+msgid "Communication in eYssen by email"
 msgstr ""
 
 #: ../../content/applications/general/email_communication.rst:7
-msgid "Communication in Odoo related to records such as CRM opportunities, sales orders, invoices, ... have a discussion thread called **chatter**, often displayed on the right side of the record."
+msgid "Communication in eYssen related to records such as CRM opportunities, sales orders, invoices, ... have a discussion thread called **chatter**, often displayed on the right side of the record."
 msgstr ""
 
 #: ../../content/applications/general/email_communication.rst:10
-msgid "On the chatter, you can send direct emails or Odoo notifications to the followers of a document (depending on their notification preferences), log internal notes, send SMSes, and schedule activities."
+msgid "On the chatter, you can send direct emails or eYssen notifications to the followers of a document (depending on their notification preferences), log internal notes, send SMSes, and schedule activities."
 msgstr ""
 
 #: ../../content/applications/general/email_communication.rst:14
-msgid "If a follower replies to a message, the reply updates the chatter, and Odoo relays it to the followers as a notification. All emails - outgoing and incoming - appear in the same chatter."
+msgid "If a follower replies to a message, the reply updates the chatter, and eYssen relays it to the followers as a notification. All emails - outgoing and incoming - appear in the same chatter."
 msgstr ""
 
 #: ../../content/applications/general/email_communication.rst:20
@@ -2690,7 +2690,7 @@ msgid "Using your own domain"
 msgstr ""
 
 #: ../../content/applications/general/email_communication.rst:31
-msgid "To send emails :ref:`from your own domain <email-outbound-custom-domain>`, **additional configuration is necessary** on the domain and within Odoo. This requires technical knowledge (mainly regarding DNS and mail protocols)."
+msgid "To send emails :ref:`from your own domain <email-outbound-custom-domain>`, **additional configuration is necessary** on the domain and within eYssen. This requires technical knowledge (mainly regarding DNS and mail protocols)."
 msgstr ""
 
 #: ../../content/applications/general/email_communication.rst:35
@@ -2702,7 +2702,7 @@ msgid "The :ref:`SPF and DKIM <email-domain-spf>` records of the domain must aut
 msgstr ""
 
 #: ../../content/applications/general/email_communication.rst:44
-msgid "For incoming emails, after adding your own domain, :ref:`replies from customers will come back to your domain <email-inbound-custom-domain>`, and you will need to use one of the three possible ways to get the emails back into Odoo (using either :ref:`incoming mail server <email-inbound-custom-domain-incoming-server>`, :ref:`redirection/forwarding <email-inbound-custom-domain-redirections>` or :ref:`DNS MX record <email-inbound-custom-domain-mx>`). Everything is covered in the :doc:`Manage inbound messages documentation <email_communication/email_servers_inbound>`."
+msgid "For incoming emails, after adding your own domain, :ref:`replies from customers will come back to your domain <email-inbound-custom-domain>`, and you will need to use one of the three possible ways to get the emails back into eYssen (using either :ref:`incoming mail server <email-inbound-custom-domain-incoming-server>`, :ref:`redirection/forwarding <email-inbound-custom-domain-redirections>` or :ref:`DNS MX record <email-inbound-custom-domain-mx>`). Everything is covered in the :doc:`Manage inbound messages documentation <email_communication/email_servers_inbound>`."
 msgstr ""
 
 #: ../../content/applications/general/email_communication.rst:55
@@ -2726,7 +2726,7 @@ msgid "Using a third-party provider's mail server"
 msgstr ""
 
 #: ../../content/applications/general/email_communication.rst:72
-msgid "Odoo's documentation also covers several popular mail servers. As they require specific authorizations and configuration, they add a layer of complexity. Research the requirements of the chosen provider before configuring it."
+msgid "eYssen's documentation also covers several popular mail servers. As they require specific authorizations and configuration, they add a layer of complexity. Research the requirements of the chosen provider before configuring it."
 msgstr ""
 
 #: ../../content/applications/general/email_communication.rst:76
@@ -2786,11 +2786,11 @@ msgid "`Technical start of Odoo database with an outgoing mail server configured
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:3
-msgid "Connect Microsoft Outlook 365 to Odoo using Azure OAuth"
+msgid "Connect Microsoft Outlook 365 to eYssen using Azure OAuth"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:5
-msgid "Odoo is compatible with Microsoft's Azure OAuth for Microsoft 365. In order to send and receive secure emails from a custom domain, all that is required is to configure a few settings on the Azure platform and on the back end of the Odoo database. This configuration works with either a personal email address or an address created by a custom domain."
+msgid "eYssen is compatible with Microsoft's Azure OAuth for Microsoft 365. In order to send and receive secure emails from a custom domain, all that is required is to configure a few settings on the Azure platform and on the back end of the eYssen database. This configuration works with either a personal email address or an address created by a custom domain."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:11
@@ -2839,7 +2839,7 @@ msgid "API permissions"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:49
-msgid "The :guilabel:`API permissions` should be set next. Odoo will need specific API permissions to be able to read (IMAP) and send (SMTP) emails in the Microsoft 365 setup. First, click the :guilabel:`API permissions` link, located in the left menu bar. Next, click on the :guilabel:`(+) Add a Permission` button and select :guilabel:`Microsoft Graph` under :guilabel:`Commonly Used Microsoft APIs`. After, select the :guilabel:`Delegated Permissions` option."
+msgid "The :guilabel:`API permissions` should be set next. eYssen will need specific API permissions to be able to read (IMAP) and send (SMTP) emails in the Microsoft 365 setup. First, click the :guilabel:`API permissions` link, located in the left menu bar. Next, click on the :guilabel:`(+) Add a Permission` button and select :guilabel:`Microsoft Graph` under :guilabel:`Commonly Used Microsoft APIs`. After, select the :guilabel:`Delegated Permissions` option."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:55
@@ -2859,7 +2859,7 @@ msgid "The :guilabel:`User.Read` permission will be added by default."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:None
-msgid "API permissions needed for Odoo integration are listed under the Microsoft Graph."
+msgid "API permissions needed for eYssen integration are listed under the Microsoft Graph."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:69
@@ -2884,7 +2884,7 @@ msgid "In the left sidebar menu, select :guilabel:`Users and Groups`. Next, clic
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:88
-msgid "Under :guilabel:`Users` or :guilabel:`Groups`, click on :guilabel:`None Selected` and add the users or group of users that will be sending emails from the :guilabel:`Microsoft account` in Odoo. :guilabel:`Add` the users/groups, click :guilabel:`Select`, and then :guilabel:`Assign` them to the application."
+msgid "Under :guilabel:`Users` or :guilabel:`Groups`, click on :guilabel:`None Selected` and add the users or group of users that will be sending emails from the :guilabel:`Microsoft account` in eYssen. :guilabel:`Add` the users/groups, click :guilabel:`Select`, and then :guilabel:`Assign` them to the application."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:94
@@ -2893,7 +2893,7 @@ msgid "Create credentials"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:96
-msgid "Now that the Microsoft Azure app is set up, credentials need to be created for the Odoo setup. These include the :guilabel:`Client ID` and :guilabel:`Client Secret`. To start, the :guilabel:`Client ID` can be copied from the :guilabel:`Overview` page of the app. The :guilabel:`Client ID` or :guilabel:`Application ID` is located under the :guilabel:`Display Name` in the :guilabel:`Essentials` overview of the app."
+msgid "Now that the Microsoft Azure app is set up, credentials need to be created for the eYssen setup. These include the :guilabel:`Client ID` and :guilabel:`Client Secret`. To start, the :guilabel:`Client ID` can be copied from the :guilabel:`Overview` page of the app. The :guilabel:`Client ID` or :guilabel:`Application ID` is located under the :guilabel:`Display Name` in the :guilabel:`Essentials` overview of the app."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:None
@@ -2921,7 +2921,7 @@ msgid "Client Secret Value or Value in the app's credentials."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:128
-msgid "After these steps, the following items should be ready to be set up in Odoo:"
+msgid "After these steps, the following items should be ready to be set up in eYssen:"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:130
@@ -2938,7 +2938,7 @@ msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:136
 #: ../../content/applications/general/email_communication/google_oauth.rst:110
-msgid "Setup in Odoo"
+msgid "Setup in eYssen"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:139
@@ -2946,7 +2946,7 @@ msgid "Enter Microsoft Outlook credentials"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:141
-msgid "First, open the Odoo database and navigate to the :guilabel:`Apps` module. Then, remove the :guilabel:`Apps` filter from the search bar and type in `Outlook`. After that, install the module called :guilabel:`Microsoft Outlook`."
+msgid "First, open the eYssen database and navigate to the :guilabel:`Apps` module. Then, remove the :guilabel:`Apps` filter from the search bar and type in `Outlook`. After that, install the module called :guilabel:`Microsoft Outlook`."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:145
@@ -2983,19 +2983,19 @@ msgid "Then, click on :guilabel:`Connect your Outlook account`."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:175
-msgid "A new window from Microsoft opens to complete the :guilabel:`authorization process`. Select the appropriate email address that is being configured in Odoo."
+msgid "A new window from Microsoft opens to complete the :guilabel:`authorization process`. Select the appropriate email address that is being configured in eYssen."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:None
-msgid "Permission page to grant access between newly created app and Odoo."
+msgid "Permission page to grant access between newly created app and eYssen."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:182
-msgid "Then, allow Odoo to access the Microsoft account by clicking on :guilabel:`Yes`. After this, the page will navigate back to the newly configured :guilabel:`Outgoing Mail Server` in Odoo. The configuration automatically loads the :guilabel:`token` in Odoo, and a tag stating :guilabel:`Outlook Token Valid` appears in green."
+msgid "Then, allow eYssen to access the Microsoft account by clicking on :guilabel:`Yes`. After this, the page will navigate back to the newly configured :guilabel:`Outgoing Mail Server` in eYssen. The configuration automatically loads the :guilabel:`token` in eYssen, and a tag stating :guilabel:`Outlook Token Valid` appears in green."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:194
-msgid "Finally, click :guilabel:`Test Connection`. A confirmation message should appear. The Odoo database can now send safe, secure emails through Microsoft Outlook using OAuth authentication."
+msgid "Finally, click :guilabel:`Test Connection`. A confirmation message should appear. The eYssen database can now send safe, secure emails through Microsoft Outlook using OAuth authentication."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:200
@@ -3127,11 +3127,11 @@ msgid "Configure incoming email server"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:295
-msgid "The incoming account should be configured in a similar way to the outgoing email account. Navigate to the :guilabel:`Incoming Mail Servers` in the :guilabel:`Technical Menu` and :guilabel:`Create` a new configuration. Check or Select the button next to :guilabel:`Outlook Oauth Authentication` and enter the :guilabel:`Microsoft Outlook username`.  Click on :guilabel:`Connect your Outlook account`. Odoo will state: :guilabel:`Outlook Token Valid` Now :guilabel:`Test and Confirm` the account. The account should be ready to receive email to the Odoo database."
+msgid "The incoming account should be configured in a similar way to the outgoing email account. Navigate to the :guilabel:`Incoming Mail Servers` in the :guilabel:`Technical Menu` and :guilabel:`Create` a new configuration. Check or Select the button next to :guilabel:`Outlook Oauth Authentication` and enter the :guilabel:`Microsoft Outlook username`.  Click on :guilabel:`Connect your Outlook account`. eYssen will state: :guilabel:`Outlook Token Valid` Now :guilabel:`Test and Confirm` the account. The account should be ready to receive email to the eYssen database."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_domain.rst:3
-msgid "Configure DNS records to send emails in Odoo"
+msgid "Configure DNS records to send emails in eYssen"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_domain.rst:5
@@ -3143,7 +3143,7 @@ msgid "When emails are sent from a **custom domain**, **configuring SPF and DKIM
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_domain.rst:12
-msgid "The records must authorize the mail server that actually sends the emails: the :ref:`default mail server <email-outbound-custom-domain-odoo-server>` of the Odoo server configuration, or the :ref:`external outgoing mail server <email-outbound-custom-domain-smtp-server>` configured in the database. The exact values (SPF `include` or IP addresses, DKIM selector and key) are provided by the operator of that mail server, e.g., the hosting provider or the email service."
+msgid "The records must authorize the mail server that actually sends the emails: the :ref:`default mail server <email-outbound-custom-domain-odoo-server>` of the eYssen server configuration, or the :ref:`external outgoing mail server <email-outbound-custom-domain-smtp-server>` configured in the database. The exact values (SPF `include` or IP addresses, DKIM selector and key) are provided by the operator of that mail server, e.g., the hosting provider or the email service."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_domain.rst:19
@@ -3159,7 +3159,7 @@ msgid "The Sender Policy Framework (SPF) protocol allows the owner of a domain n
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_domain.rst:32
-msgid "In Odoo, the **SPF test is performed on the bounce address** defined under the :guilabel:`Alias Domain` field found under the database's :guilabel:`General Settings`. If using a custom domain as :guilabel:`Alias Domain`, it is necessary to configure it to be SPF-compliant."
+msgid "In eYssen, the **SPF test is performed on the bounce address** defined under the :guilabel:`Alias Domain` field found under the database's :guilabel:`General Settings`. If using a custom domain as :guilabel:`Alias Domain`, it is necessary to configure it to be SPF-compliant."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_domain.rst:36
@@ -3195,7 +3195,7 @@ msgid "When sending an email, the outgoing mail server includes a unique :abbr:`
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_domain.rst:71
-msgid "DKIM signing is performed by the mail server, not by Odoo itself. Enabling DKIM is **strongly recommended** when sending emails **from a custom domain**."
+msgid "DKIM signing is performed by the mail server, not by eYssen itself. Enabling DKIM is **strongly recommended** when sending emails **from a custom domain**."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_domain.rst:74
@@ -3303,7 +3303,7 @@ msgid "Manage inbound messages"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:5
-msgid "An inbound message is an email delivered to an Odoo database. Anyone can send an email to an email alias created in the database or reply to an email that was previously sent from the database based on the *reply-to* header."
+msgid "An inbound message is an email delivered to an eYssen database. Anyone can send an email to an email alias created in the database or reply to an email that was previously sent from the database based on the *reply-to* header."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:12
@@ -3375,7 +3375,7 @@ msgid "By default the name *bounce* will be used. Enable :ref:`developer-mode` a
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:94
-msgid "When an error occurs, a notification is received and displayed in a red envelope in the chatter. In some cases, the red envelope can just contain a `no error` message, meaning there is an error that could not be handled by Odoo."
+msgid "When an error occurs, a notification is received and displayed in a red envelope in the chatter. In some cases, the red envelope can just contain a `no error` message, meaning there is an error that could not be handled by eYssen."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:98
@@ -3391,7 +3391,7 @@ msgid "Receiving emails"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:123
-msgid "Odoo does not receive emails by itself: the emails sent to the aliases, the catchall, and the bounce address of the :ref:`alias domain <email-outbound-alias-domain>` are delivered to the mail server of that domain, and must then be brought into the database with one of the methods described below. On hosted databases, this is usually set up by the hosting provider."
+msgid "eYssen does not receive emails by itself: the emails sent to the aliases, the catchall, and the bounce address of the :ref:`alias domain <email-outbound-alias-domain>` are delivered to the mail server of that domain, and must then be brought into the database with one of the methods described below. On hosted databases, this is usually set up by the hosting provider."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:131
@@ -3411,7 +3411,7 @@ msgid "If emails are sent using the default mail server while using a custom dom
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:159
-msgid "Since this custom domain is used, all emails using an alias (replies, bounces and direct sends) are sent to an address of the domain. They are thus delivered to the email server linked to the domain (MX record). To display them in the chatter or to create new records, it is necessary to retrieve these incoming emails in the Odoo database."
+msgid "Since this custom domain is used, all emails using an alias (replies, bounces and direct sends) are sent to an address of the domain. They are thus delivered to the email server linked to the domain (MX record). To display them in the chatter or to create new records, it is necessary to retrieve these incoming emails in the eYssen database."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:168
@@ -3463,7 +3463,7 @@ msgid "Using a subdomain is required. Requires advanced technical knowledge."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:185
-msgid "The redirection and the MX record methods require a mail server that passes the emails to the Odoo database through the :doc:`mail gateway script </administration/on_premise/email_gateway>`. Going through this script requires **advanced technical and infrastructure knowledge**."
+msgid "The redirection and the MX record methods require a mail server that passes the emails to the eYssen database through the :doc:`mail gateway script </administration/on_premise/email_gateway>`. Going through this script requires **advanced technical and infrastructure knowledge**."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:191
@@ -3527,11 +3527,11 @@ msgid "Incoming mail servers"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:239
-msgid "As mentioned earlier, using redirections is the recommended method to receive emails in Odoo. However, it is also possible to set up incoming mail servers. Using this method means creating an incoming email server for each mailbox on your server, catchall, bounce, and every alias of the database, in order to fetch all incoming emails."
+msgid "As mentioned earlier, using redirections is the recommended method to receive emails in eYssen. However, it is also possible to set up incoming mail servers. Using this method means creating an incoming email server for each mailbox on your server, catchall, bounce, and every alias of the database, in order to fetch all incoming emails."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:245
-msgid "Odoo's *Incoming Mail Servers* feature is designed for shared inboxes (e.g., `sales@yourcompany.com` or `support@yourcompany.com`) to route messages to team pipelines, tasks, or other documents."
+msgid "eYssen's *Incoming Mail Servers* feature is designed for shared inboxes (e.g., `sales@yourcompany.com` or `support@yourcompany.com`) to route messages to team pipelines, tasks, or other documents."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:249
@@ -3603,11 +3603,11 @@ msgid "Fix the connection (or reconfirm the server), then click :guilabel:`Fetch
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:297
-msgid "Additionally, using an incoming mail server in Odoo gives the opportunity to create new records in a specified model. Each incoming mail server can create records in a different model."
+msgid "Additionally, using an incoming mail server in eYssen gives the opportunity to create new records in a specified model. Each incoming mail server can create records in a different model."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:301
-msgid "Emails received on `task@company-name.com` are fetched by the Odoo database. All fetched emails will create a new project task in the database."
+msgid "Emails received on `task@company-name.com` are fetched by the eYssen database. All fetched emails will create a new project task in the database."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:315
@@ -3619,7 +3619,7 @@ msgid "A third option is to create a MX record in your DNS zone which specifies 
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:321
-msgid "This configuration requires a dedicated subdomain (e.g., `@mail.mydomain.com`) whose MX record points to a mail server that passes all received emails to the Odoo database through the mail gateway. Ask your hosting provider or system administrator for the value of the MX record."
+msgid "This configuration requires a dedicated subdomain (e.g., `@mail.mydomain.com`) whose MX record points to a mail server that passes all received emails to the eYssen database through the mail gateway. Ask your hosting provider or system administrator for the value of the MX record."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:328
@@ -3627,7 +3627,7 @@ msgid "Infinite email loops"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:330
-msgid "In some cases, infinite mailing loops can be created. Odoo provides some protection against such loops, ensuring the same sender cannot send too many emails **that would create records** to an alias in a specific time span."
+msgid "In some cases, infinite mailing loops can be created. eYssen provides some protection against such loops, ensuring the same sender cannot send too many emails **that would create records** to an alias in a specific time span."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:334
@@ -3651,7 +3651,7 @@ msgid "Allow alias domain system parameter"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:354
-msgid "Incoming aliases are set in the Odoo database to create records by receiving incoming emails. To view aliases set in the Odoo database, first activate the :ref:`developer mode <developer-mode>`. Then, go to :menuselection:`Settings app --> Technical --> Aliases`."
+msgid "Incoming aliases are set in the eYssen database to create records by receiving incoming emails. To view aliases set in the eYssen database, first activate the :ref:`developer mode <developer-mode>`. Then, go to :menuselection:`Settings app --> Technical --> Aliases`."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:358
@@ -3659,11 +3659,11 @@ msgid "The following system parameter, `mail.catchall.domain.allowed`, set with 
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:363
-msgid "In some instances, matches have been made in the Odoo database when an email is received with the same alias prefix and a different domain on the incoming email address. This is true in the sender, recipient, and :abbr:`CC (Carbon Copy)` email addresses of an incoming email."
+msgid "In some instances, matches have been made in the eYssen database when an email is received with the same alias prefix and a different domain on the incoming email address. This is true in the sender, recipient, and :abbr:`CC (Carbon Copy)` email addresses of an incoming email."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:368
-msgid "When Odoo receives emails with the `commercial` prefix alias in the sender, recipient, or :abbr:`CC (Carbon Copy)` email addresses (e.g. commercial\\@example.com), the database falsely treats the email as the full `commercial` alias, with a different domain, and therefore, creates a task/lead/opportunity/etc."
+msgid "When eYssen receives emails with the `commercial` prefix alias in the sender, recipient, or :abbr:`CC (Carbon Copy)` email addresses (e.g. commercial\\@example.com), the database falsely treats the email as the full `commercial` alias, with a different domain, and therefore, creates a task/lead/opportunity/etc."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:373
@@ -3679,7 +3679,7 @@ msgid "Local-part based incoming detection"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:390
-msgid "When creating a new alias, there is an option to enable :guilabel:`Local-part based incoming detection`. If enabled, Odoo only requires the local-part to match for routing an incoming email. If this feature is turned off, Odoo requires the whole email address to match for routing an incoming email."
+msgid "When creating a new alias, there is an option to enable :guilabel:`Local-part based incoming detection`. If enabled, eYssen only requires the local-part to match for routing an incoming email. If this feature is turned off, eYssen requires the whole email address to match for routing an incoming email."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:3
@@ -3691,7 +3691,7 @@ msgid "Sending emails with the default configuration"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:10
-msgid "If no outgoing mail server is configured in the database, Odoo sends emails through the SMTP server defined in the server's configuration file or command-line options (`smtp_server`, `smtp_port`, etc.). This default server is set up by the system administrator or the hosting provider."
+msgid "If no outgoing mail server is configured in the database, eYssen sends emails through the SMTP server defined in the server's configuration file or command-line options (`smtp_server`, `smtp_port`, etc.). This default server is set up by the system administrator or the hosting provider."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:14
@@ -3771,7 +3771,7 @@ msgid "All email aliases (e.g., related to CRM teams or projects) must have thei
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:101
-msgid "To receive emails in the Odoo database within the corresponding chatter (CRM, invoices, sales orders, etc.), one of these three methods must be used:"
+msgid "To receive emails in the eYssen database within the corresponding chatter (CRM, invoices, sales orders, etc.), one of these three methods must be used:"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:104
@@ -3787,7 +3787,7 @@ msgid ":ref:`MX record <email-inbound-custom-domain-mx>` (requires advanced tech
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:108
-msgid "Using a custom domain implies that specific :ref:`local-parts <email-outbound-custom-domain-smtp-server-local-part>` might be used by Odoo to send emails."
+msgid "Using a custom domain implies that specific :ref:`local-parts <email-outbound-custom-domain-smtp-server-local-part>` might be used by eYssen to send emails."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:114
@@ -3799,7 +3799,7 @@ msgid "An external outgoing mail server must be paired with a domain whose DNS r
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:119
-msgid "To add an external SMTP server in Odoo, open :guilabel:`Settings`, and enable the :guilabel:`Use Custom Email Servers` option found under the :guilabel:`Emails` section. Then, click :guilabel:`Save` at the top of the page to save the changes."
+msgid "To add an external SMTP server in eYssen, open :guilabel:`Settings`, and enable the :guilabel:`Use Custom Email Servers` option found under the :guilabel:`Emails` section. Then, click :guilabel:`Save` at the top of the page to save the changes."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:123
@@ -3839,7 +3839,7 @@ msgid "Local-part values"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:159
-msgid "Below are presented the different local-part values that can be used by Odoo to send emails. It might be required to whitelist them in your mail server:"
+msgid "Below are presented the different local-part values that can be used by eYssen to send emails. It might be required to whitelist them in your mail server:"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:162
@@ -3883,7 +3883,7 @@ msgid "Personalized mail servers"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:183
-msgid "Transactional emails and mass mailings can be sent using separate email servers in Odoo. Doing so means day-to-day emails, quotations, or invoices sent to clients will be handled as *transactional emails*. *Mass mailing emails*, including the sending of batches of invoices or quotations, will be managed by the Email Marketing application."
+msgid "Transactional emails and mass mailings can be sent using separate email servers in eYssen. Doing so means day-to-day emails, quotations, or invoices sent to clients will be handled as *transactional emails*. *Mass mailing emails*, including the sending of batches of invoices or quotations, will be managed by the Email Marketing application."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:189
@@ -3895,7 +3895,7 @@ msgid "First, activate the :ref:`developer-mode` and go to :menuselection:`Setti
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:206
-msgid "Now, go to :menuselection:`Email Marketing --> Configuration --> Settings`, enable :guilabel:`Dedicated Server`, and select the appropriate email server. Odoo uses the server with the lowest priority value for transactional emails, and the server selected here for mass mailings."
+msgid "Now, go to :menuselection:`Email Marketing --> Configuration --> Settings`, enable :guilabel:`Dedicated Server`, and select the appropriate email server. eYssen uses the server with the lowest priority value for transactional emails, and the server selected here for mass mailings."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:220
@@ -3907,7 +3907,7 @@ msgid "It’s **highly recommended** to configure the FROM Filtering on the outg
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:226
-msgid "The :guilabel:`FROM Filtering` field allows for the use of a specific outgoing email server depending on the *From* email address or domain that Odoo is sending on behalf of. The **value must be a domain or a complete address** that matches the sender’s email address and is trusted on the outgoing mail server provider's side."
+msgid "The :guilabel:`FROM Filtering` field allows for the use of a specific outgoing email server depending on the *From* email address or domain that eYssen is sending on behalf of. The **value must be a domain or a complete address** that matches the sender’s email address and is trusted on the outgoing mail server provider's side."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:231
@@ -3919,11 +3919,11 @@ msgid "Some outgoing mail servers require a specific configuration of the FROM f
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:236
-msgid "When an email is sent from Odoo, the following sequence is used to choose the outgoing email server:"
+msgid "When an email is sent from eYssen, the following sequence is used to choose the outgoing email server:"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:238
-msgid "First, Odoo searches for a server that has the same FROM filtering value as the From value (i.e., email address) defined in the outgoing email. This configuration is ideal if all users of a company share the same domain but have different local-parts."
+msgid "First, eYssen searches for a server that has the same FROM filtering value as the From value (i.e., email address) defined in the outgoing email. This configuration is ideal if all users of a company share the same domain but have different local-parts."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:243
@@ -3931,19 +3931,19 @@ msgid "If the sender's email address is `test@example.com`, only an email server
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:246
-msgid "If no server is found based on the first criteria, Odoo looks for the first server without a FROM filtering value set. The email will be overridden with the notification address."
+msgid "If no server is found based on the first criteria, eYssen looks for the first server without a FROM filtering value set. The email will be overridden with the notification address."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:249
-msgid "If no server is found based on the second criteria, Odoo uses the first server, and the email will be overridden with the notification address."
+msgid "If no server is found based on the second criteria, eYssen uses the first server, and the email will be overridden with the notification address."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:253
-msgid "To determine which server is first, Odoo uses the priority value (the lower the value is, the higher the priority is). Failing to do so, the first server is determined by the servers' names, using alphabetical order."
+msgid "To determine which server is first, eYssen uses the priority value (the lower the value is, the higher the priority is). Failing to do so, the first server is determined by the servers' names, using alphabetical order."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:257
-msgid "If there is no mail server, Odoo relies on the :ref:`system parameter <email-outbound-default-from-filtering>` value."
+msgid "If there is no mail server, eYssen relies on the :ref:`system parameter <email-outbound-default-from-filtering>` value."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:260
@@ -4011,15 +4011,15 @@ msgid "When an email is sent from the chatter, customers can reply directly to i
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:347
-msgid "Upon receiving the reply, Odoo then uses the subscribed followers (based on the subscribed subtypes) to send them a notification by email, or in the Odoo inbox, depending on the user’s preferences."
+msgid "Upon receiving the reply, eYssen then uses the subscribed followers (based on the subscribed subtypes) to send them a notification by email, or in the eYssen inbox, depending on the user’s preferences."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:351
-msgid "If a customer with the email address `“Mary” <mary@customer.example.com>` makes a direct reply to an email coming from the Odoo database, Odoo's default behavior is to redistribute the email's content to all other followers within the thread."
+msgid "If a customer with the email address `“Mary” <mary@customer.example.com>` makes a direct reply to an email coming from the eYssen database, eYssen's default behavior is to redistribute the email's content to all other followers within the thread."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:355
-msgid "As Mary’s domain does not belong to the alias domain, Odoo overrides the email address and uses the notification email address to notify the followers. This override depends on the configuration done in the database. By default, the email `FROM` address will be overridden with the value `notifications@company-name.com` instead of `mary@customer.example.com`."
+msgid "As Mary’s domain does not belong to the alias domain, eYssen overrides the email address and uses the notification email address to notify the followers. This override depends on the configuration done in the database. By default, the email `FROM` address will be overridden with the value `notifications@company-name.com` instead of `mary@customer.example.com`."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:360
@@ -4047,15 +4047,15 @@ msgid "This page lists the most common emailing issues and their solutions."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:10
-msgid "Odoo is not an email provider"
+msgid "eYssen is not an email provider"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:12
-msgid "Odoo does not function like a classic email inbox, such as Gmail, Outlook, Yahoo, etc."
+msgid "eYssen does not function like a classic email inbox, such as Gmail, Outlook, Yahoo, etc."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:14
-msgid "While Odoo uses emails as a way to notify and communicate with users/customers, it is, by design, not a replacement for a dedicated email server. Therefore, it might not behave in the expected way when compared to a traditional email inbox."
+msgid "While eYssen uses emails as a way to notify and communicate with users/customers, it is, by design, not a replacement for a dedicated email server. Therefore, it might not behave in the expected way when compared to a traditional email inbox."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:18
@@ -4067,11 +4067,11 @@ msgid "By default, once a notification or transactional email (quote, invoice, d
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:25
-msgid "There is no concept of (blind) carbon copy ([B]CC). Odoo uses the concept of *followers* added to a chatter to automatically decide when and how :ref:`a contact is notified <email-outbound-notifications>` or receives a copy of an email."
+msgid "There is no concept of (blind) carbon copy ([B]CC). eYssen uses the concept of *followers* added to a chatter to automatically decide when and how :ref:`a contact is notified <email-outbound-notifications>` or receives a copy of an email."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:28
-msgid "Incoming emails are handled by checking if the *TO* email address is a valid email address in the Odoo database or, in case of a reply email, if there is a reference in the email header that matches a message sent from the Odoo database. All other emails will be bounced and **not** temporarily parked in a spam or quarantine folder. In other words, any email unrelated to an Odoo database is lost."
+msgid "Incoming emails are handled by checking if the *TO* email address is a valid email address in the eYssen database or, in case of a reply email, if there is a reference in the email header that matches a message sent from the eYssen database. All other emails will be bounced and **not** temporarily parked in a spam or quarantine folder. In other words, any email unrelated to an eYssen database is lost."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:37
@@ -4083,7 +4083,7 @@ msgid "Changing the email address of the admin user account"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:44
-msgid "When an Odoo database is created, the main admin account is assigned a placeholder email address. It is recommended to **replace the admin email address** with a valid email address to prevent outgoing email issues."
+msgid "When an eYssen database is created, the main admin account is assigned a placeholder email address. It is recommended to **replace the admin email address** with a valid email address to prevent outgoing email issues."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:48
@@ -4103,7 +4103,7 @@ msgid "Left-click the envelope to display information about the delivery, and, i
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:78
-msgid "Click :guilabel:`See Error Details` to get extra information for the fail reason, **if** Odoo was able to process the original error or bounce email."
+msgid "Click :guilabel:`See Error Details` to get extra information for the fail reason, **if** eYssen was able to process the original error or bounce email."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:81
@@ -4115,7 +4115,7 @@ msgid "Click :guilabel:`Ignore all` to ignore all currently failing emails and t
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:88
-msgid "Unsent emails also appear in the Odoo email queue. To access it, activate the :ref:`developer mode <developer-mode>` and go to :menuselection:`Settings --> Technical --> Email: Emails`."
+msgid "Unsent emails also appear in the eYssen email queue. To access it, activate the :ref:`developer mode <developer-mode>` and go to :menuselection:`Settings --> Technical --> Email: Emails`."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:98
@@ -4127,7 +4127,7 @@ msgid "Optionally, queued emails can be sent immediately by clicking :guilabel:`
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:106
-msgid "Sent emails are periodically cleaned from the queue. This is controlled by the *Auto-Vacuum* scheduled action that cleans redundant data on your Odoo database."
+msgid "Sent emails are periodically cleaned from the queue. This is controlled by the *Auto-Vacuum* scheduled action that cleans redundant data on your eYssen database."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:112
@@ -4163,7 +4163,7 @@ msgid "Retry sending the email later. To do so, activate the :ref:`developer mod
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:138
-msgid "Every email leaving your Odoo database counts towards the limit, whether triggered manually or automatically. By default, any internal message, notification, logged note, etc., counts as an email if it notifies someone via email. This can be mitigated by receiving :ref:`notifications in Odoo <discuss_app/notification_preferences>` instead of by email."
+msgid "Every email leaving your eYssen database counts towards the limit, whether triggered manually or automatically. By default, any internal message, notification, logged note, etc., counts as an email if it notifies someone via email. This can be mitigated by receiving :ref:`notifications in eYssen <discuss_app/notification_preferences>` instead of by email."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:146
@@ -4175,7 +4175,7 @@ msgid "`Simple Mail Transport Protocol (SMTP) <https://en.wikipedia.org/wiki/Sim
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:152
-msgid "If you use :ref:`an external STMP server to send emails <email-outbound-custom-domain-smtp-server>`, a standard set of `SMTP error codes exists <https://en.wikipedia.org/wiki/List_of_SMTP_server_return_codes#Common_status_codes>`_. While the code numbers are not specific to Odoo, the exact content of the error message might vary from email server to email server."
+msgid "If you use :ref:`an external STMP server to send emails <email-outbound-custom-domain-smtp-server>`, a standard set of `SMTP error codes exists <https://en.wikipedia.org/wiki/List_of_SMTP_server_return_codes#Common_status_codes>`_. While the code numbers are not specific to eYssen, the exact content of the error message might vary from email server to email server."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:159
@@ -4199,7 +4199,7 @@ msgid "No error populated"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:186
-msgid "Odoo is not always capable of providing information on the reason a delivery failed. The different email providers implement their own policy on bounced emails, and it is not always possible for Odoo to interpret it correctly."
+msgid "eYssen is not always capable of providing information on the reason a delivery failed. The different email providers implement their own policy on bounced emails, and it is not always possible for eYssen to interpret it correctly."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:190
@@ -4207,7 +4207,7 @@ msgid "If there is a recurring problem with the same customer or the same domain
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:194
-msgid "One of the most common reasons for an email failing to be sent with no error message is related to the :ref:`SPF <email-domain-spf>` or :ref:`DKIM <email-domain-dkim>` configuration. Also, verify that the implemented email notification setup is adapted to your business needs. See the :doc:`Communication in Odoo by email documentation <../email_communication>` for more information."
+msgid "One of the most common reasons for an email failing to be sent with no error message is related to the :ref:`SPF <email-domain-spf>` or :ref:`DKIM <email-domain-dkim>` configuration. Also, verify that the implemented email notification setup is adapted to your business needs. See the :doc:`Communication in eYssen by email documentation <../email_communication>` for more information."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:203
@@ -4215,11 +4215,11 @@ msgid "Execution time"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:205
-msgid "The exact time of an email is sent is handled by a system utility *cron* (scheduled action) that can be used to schedule tasks to run automatically at predetermined intervals. Odoo uses this approach to send emails that are considered \"not urgent\" (i.e., newsletters formats such as mass mailing, and events). This avoids cluttering the mail servers and, instead, prioritizes individual communication."
+msgid "The exact time of an email is sent is handled by a system utility *cron* (scheduled action) that can be used to schedule tasks to run automatically at predetermined intervals. eYssen uses this approach to send emails that are considered \"not urgent\" (i.e., newsletters formats such as mass mailing, and events). This avoids cluttering the mail servers and, instead, prioritizes individual communication."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:213
-msgid "A cron is an action that Odoo runs in the background to execute particular code to complete a task. Odoo also creates cron triggers in certain workflows that can trigger a scheduled action earlier than its scheduled date. Running a scheduled action manually or changing its frequency is generally not recommended, as it might create errors or break specific workflows."
+msgid "A cron is an action that eYssen runs in the background to execute particular code to complete a task. eYssen also creates cron triggers in certain workflows that can trigger a scheduled action earlier than its scheduled date. Running a scheduled action manually or changing its frequency is generally not recommended, as it might create errors or break specific workflows."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:218
@@ -4267,7 +4267,7 @@ msgid "Incoming emails"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:278
-msgid "When there is an issue with incoming emails, there might not be an indication, per se, in Odoo. It is the sending email client, who tries to contact a database, that will get a bounce message (most of the time a :guilabel:`550: mailbox unavailable` error message)."
+msgid "When there is an issue with incoming emails, there might not be an indication, per se, in eYssen. It is the sending email client, who tries to contact a database, that will get a bounce message (most of the time a :guilabel:`550: mailbox unavailable` error message)."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:285
@@ -4279,7 +4279,7 @@ msgid "If there is a recurring issue with the same client or domain, check the s
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:290
-msgid "Server logs are a text-only record of the actions performed by the Odoo server, with timestamps. They can be helpful to track emails received by or leaving the database: fetching errors of incoming mail servers, mail gateway errors, and repeated sending attempts appear in the logs. The logs are available to the system administrator or the hosting provider."
+msgid "Server logs are a text-only record of the actions performed by the eYssen server, with timestamps. They can be helpful to track emails received by or leaving the database: fetching errors of incoming mail servers, mail gateway errors, and repeated sending attempts appear in the logs. The logs are available to the system administrator or the hosting provider."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:296
@@ -4291,7 +4291,7 @@ msgid "Information for support requests"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:304
-msgid "Here is a list of helpful information to include when reaching out to your support provider (the hosting provider, your Odoo partner, or your system administrator):"
+msgid "Here is a list of helpful information to include when reaching out to your support provider (the hosting provider, eYssen, or your system administrator):"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:307
@@ -4323,15 +4323,15 @@ msgid "For **outgoing emails**: either provide the EML/MSG of the email or speci
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:333
-msgid "An explanation of the exact flow that is being followed to normally receive those emails in Odoo. Try to answer the following questions:"
+msgid "An explanation of the exact flow that is being followed to normally receive those emails in eYssen. Try to answer the following questions:"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:336
-msgid "Is this a notification message from a reply being received in Odoo?"
+msgid "Is this a notification message from a reply being received in eYssen?"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:337
-msgid "Is this a message being sent from the Odoo database?"
+msgid "Is this a message being sent from the eYssen database?"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:338
@@ -4355,15 +4355,15 @@ msgid "Is it a generic issue or is it specific to a use case? If specific to a u
 msgstr ""
 
 #: ../../content/applications/general/email_communication/faq.rst:346
-msgid "Is it working as expected? In case the email is sent using Odoo, the bounce email should reach the Odoo database and display the :ref:`red envelope <email-issues-outgoing-delivery-failure>`."
+msgid "Is it working as expected? In case the email is sent using eYssen, the bounce email should reach the eYssen database and display the :ref:`red envelope <email-issues-outgoing-delivery-failure>`."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:3
-msgid "Connect Gmail to Odoo using Google OAuth"
+msgid "Connect Gmail to eYssen using Google OAuth"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:5
-msgid "Odoo is compatible with Google's OAuth for Gmail. In order to send secure emails from a custom domain, all that is required is to configure a few settings on Google's *Workspace* platform, as well as on the back end of the Odoo database. This configuration works by using either a personal email address or an address created by a custom domain."
+msgid "eYssen is compatible with Google's OAuth for Gmail. In order to send secure emails from a custom domain, all that is required is to configure a few settings on Google's *Workspace* platform, as well as on the back end of the eYssen database. This configuration works by using either a personal email address or an address created by a custom domain."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:11
@@ -4389,7 +4389,7 @@ msgid "Create a new project"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:24
-msgid "To get started, go to the `Google API Console <https://console.developers.google.com>`_. Log in with your *Google Workspace* account if you have one, otherwise log in with your personal Gmail account (this should match the email address you want to configure in Odoo)."
+msgid "To get started, go to the `Google API Console <https://console.developers.google.com>`_. Log in with your *Google Workspace* account if you have one, otherwise log in with your personal Gmail account (this should match the email address you want to configure in eYssen)."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:28
@@ -4446,7 +4446,7 @@ msgid "On the :guilabel:`OAuth consent screen` step, under the :guilabel:`App in
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:71
-msgid "Next, under :menuselection:`App Domain --> Authorized domains`, click on :guilabel:`Add Domain` and enter the domain of the Odoo database (e.g., `company-name.com`)."
+msgid "Next, under :menuselection:`App Domain --> Authorized domains`, click on :guilabel:`Add Domain` and enter the domain of the eYssen database (e.g., `company-name.com`)."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:74
@@ -4490,7 +4490,7 @@ msgid "Under the :guilabel:`Authorized redirect URIs` label, click the button :g
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:101
-msgid "Next, click on :guilabel:`Create` to generate an OAuth :guilabel:`Client ID` and :guilabel:`Client Secret`. Finally, copy each generated value for later use when configuring in Odoo, and then navigate to the Odoo database."
+msgid "Next, click on :guilabel:`Create` to generate an OAuth :guilabel:`Client ID` and :guilabel:`Client Secret`. Finally, copy each generated value for later use when configuring in eYssen, and then navigate to the eYssen database."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:None
@@ -4502,7 +4502,7 @@ msgid "Enter Google Credentials"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:115
-msgid "First, open Odoo and navigate to the :guilabel:`Apps` module. Then, remove the :guilabel:`Apps` filter from the search bar and type in `Google`. Install the module called :guilabel:`Google Gmail`."
+msgid "First, open eYssen and navigate to the :guilabel:`Apps` module. Then, remove the :guilabel:`Apps` filter from the search bar and type in `Google`. Install the module called :guilabel:`Google Gmail`."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:119
@@ -4522,19 +4522,19 @@ msgid "Next, click on :guilabel:`Gmail OAuth Authentication` or :guilabel:`Gmail
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:145
-msgid "A new window labeled :guilabel:`Google` opens to complete the authorization process. Select the appropriate email address that is being configured in Odoo."
+msgid "A new window labeled :guilabel:`Google` opens to complete the authorization process. Select the appropriate email address that is being configured in eYssen."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:148
-msgid "If the email address is a personal account, then an extra step pops up, so click :guilabel:`Continue` to allow the verification and connect the Gmail account to Odoo."
+msgid "If the email address is a personal account, then an extra step pops up, so click :guilabel:`Continue` to allow the verification and connect the Gmail account to eYssen."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:151
-msgid "Then, allow Odoo to access the Google account by clicking on :guilabel:`Continue` or :guilabel:`Allow`. After that, the page navigates back to the newly configured outgoing email server in Odoo. The configuration automatically loads the token in Odoo, and a tag stating :guilabel:`Gmail Token Valid` appears in green."
+msgid "Then, allow eYssen to access the Google account by clicking on :guilabel:`Continue` or :guilabel:`Allow`. After that, the page navigates back to the newly configured outgoing email server in eYssen. The configuration automatically loads the token in eYssen, and a tag stating :guilabel:`Gmail Token Valid` appears in green."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:163
-msgid "Finally, :guilabel:`Test the Connection`. A confirmation message should appear. The Odoo database can now send safe, secure emails through Google using OAuth authentication."
+msgid "Finally, :guilabel:`Test the Connection`. A confirmation message should appear. The eYssen database can now send safe, secure emails through Google using OAuth authentication."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:167
@@ -4570,7 +4570,7 @@ msgid "403 Access Denied Error."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:193
-msgid "To correct this error, return to the :guilabel:`OAuth consent screen` under :guilabel:`APIs & Services` and add test user(s) to the app. Add the email that you are configuring in Odoo."
+msgid "To correct this error, return to the :guilabel:`OAuth consent screen` under :guilabel:`APIs & Services` and add test user(s) to the app. Add the email that you are configuring in eYssen."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:197
@@ -4578,7 +4578,7 @@ msgid "Gmail Module not updated"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:199
-msgid "If the *Google Gmail* module in Odoo has not been updated to the latest version, then a :guilabel:`Forbidden` error message populates."
+msgid "If the *Google Gmail* module in eYssen has not been updated to the latest version, then a :guilabel:`Forbidden` error message populates."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:208
@@ -4598,7 +4598,7 @@ msgid "Error 400 Redirect URI Mismatch."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:222
-msgid "To correct this error, delete the credentials already created and create new credentials, selecting :guilabel:`Web Application` for the :guilabel:`Application Type`. Then, under :guilabel:`Authorized redirect URIs`, click :guilabel:`ADD URI` and type: `https://<odoo base url>/google_gmail/confirm` in the field, replacing `<odoo base url>` with the URL of the Odoo database (e.g., `https://erp.company-name.com`)."
+msgid "To correct this error, delete the credentials already created and create new credentials, selecting :guilabel:`Web Application` for the :guilabel:`Application Type`. Then, under :guilabel:`Authorized redirect URIs`, click :guilabel:`ADD URI` and type: `https://<odoo base url>/google_gmail/confirm` in the field, replacing `<odoo base url>` with the URL of the eYssen database (e.g., `https://erp.company-name.com`)."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:3
@@ -4606,7 +4606,7 @@ msgid "Mailjet API"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:5
-msgid "Odoo is compatible with Mailjet's :abbr:`API (Application Programming Interface)` for mass mailing. Set up a dedicated mass mailing server through Mailjet by configuring settings in the Mailjet account and the Odoo database. In some circumstances, settings need to be configured on the custom domain's :abbr:`DNS (Domain Name System)` settings as well."
+msgid "eYssen is compatible with Mailjet's :abbr:`API (Application Programming Interface)` for mass mailing. Set up a dedicated mass mailing server through Mailjet by configuring settings in the Mailjet account and the eYssen database. In some circumstances, settings need to be configured on the custom domain's :abbr:`DNS (Domain Name System)` settings as well."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:11
@@ -4626,7 +4626,7 @@ msgid "SMTP and Send API Settings link in the Senders & Domains section of Mailj
 msgstr ""
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:23
-msgid "Then, copy the :abbr:`SMTP (Simple Mail Transfer Protocol)` configuration settings onto a notepad. They can be found under the :guilabel:`Configuration (SMTP only)` section. The :abbr:`SMTP (Simple Mail Transfer Protocol)` configuration settings include the server address, the security option needed (Use :abbr:`SSL (Secure Sockets Layer)`/:abbr:`TLS (Transport Layer Security)`), and the port number. The settings are needed to configure Mailjet in Odoo, which is covered in the :ref:`last section <maintain/mailjet-api/odoo-setup>`."
+msgid "Then, copy the :abbr:`SMTP (Simple Mail Transfer Protocol)` configuration settings onto a notepad. They can be found under the :guilabel:`Configuration (SMTP only)` section. The :abbr:`SMTP (Simple Mail Transfer Protocol)` configuration settings include the server address, the security option needed (Use :abbr:`SSL (Secure Sockets Layer)`/:abbr:`TLS (Transport Layer Security)`), and the port number. The settings are needed to configure Mailjet in eYssen, which is covered in the :ref:`last section <maintain/mailjet-api/odoo-setup>`."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:31
@@ -4646,7 +4646,7 @@ msgid "Next, click on the button labeled :guilabel:`Retrieve your API credential
 msgstr ""
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:44
-msgid "Then, click on the eye icon to reveal the :guilabel:`API key`. Copy this key to a notepad, as this serves as the :guilabel:`Username` in the Odoo configuration. Next, click on the :guilabel:`Generate Secret Key` button to generate the :guilabel:`Secret Key`. Copy this key to a notepad, as this serves as the :guilabel:`Password` in the Odoo configuration."
+msgid "Then, click on the eye icon to reveal the :guilabel:`API key`. Copy this key to a notepad, as this serves as the :guilabel:`Username` in the eYssen configuration. Next, click on the :guilabel:`Generate Secret Key` button to generate the :guilabel:`Secret Key`. Copy this key to a notepad, as this serves as the :guilabel:`Password` in the eYssen configuration."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:50
@@ -4666,7 +4666,7 @@ msgid "Determine if a sender's email address or the entire domain needs to be ad
 msgstr ""
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:66
-msgid "Either all email addresses of the Odoo database users who are sending emails using Mailjet's servers need to be configured or the domain(s) of the users' email addresses can be configured."
+msgid "Either all email addresses of the eYssen database users who are sending emails using Mailjet's servers need to be configured or the domain(s) of the users' email addresses can be configured."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:69
@@ -4690,7 +4690,7 @@ msgid "catchall\\@yourdomain.com"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:80
-msgid "Replace `yourdomain` with the custom domain for the Odoo database. If there isn't one, then use the :guilabel:`mail.catchall.domain` system parameter."
+msgid "Replace `yourdomain` with the custom domain for the eYssen database. If there isn't one, then use the :guilabel:`mail.catchall.domain` system parameter."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:83
@@ -4710,7 +4710,7 @@ msgid "`Mailjet's DMARC documentation <https://documentation.mailjet.com/hc/en-u
 msgstr ""
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:98
-msgid "If the database is not using a custom domain, then in order to verify the sender's address, a temporary alias (of the three email addresses mentioned above) should be set up in Odoo CRM to create a lead. Then, the database is able to receive the verification email and verify the accounts."
+msgid "If the database is not using a custom domain, then in order to verify the sender's address, a temporary alias (of the three email addresses mentioned above) should be set up in eYssen CRM to create a lead. Then, the database is able to receive the verification email and verify the accounts."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:106
@@ -4730,7 +4730,7 @@ msgid "After that, fill out the :guilabel:`Add a new Domain` page on Mailjet and
 msgstr ""
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:121
-msgid "After adding the domain, a validation page will populate. Unless the Odoo database is on-premise (in which case, choose :guilabel:`Option 1`), choose :guilabel:`Option 2: Create a DNS Record`. Copy the TXT record information to a notepad and then navigate to the domain's :abbr:`DNS (Domain Name System)` provider to complete validation."
+msgid "After adding the domain, a validation page will populate. Unless the eYssen database is on-premise (in which case, choose :guilabel:`Option 1`), choose :guilabel:`Option 2: Create a DNS Record`. Copy the TXT record information to a notepad and then navigate to the domain's :abbr:`DNS (Domain Name System)` provider to complete validation."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:None
@@ -4778,11 +4778,11 @@ msgid "Authenticate the domain with SPF/DKIM records in Mailjet."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:168
-msgid "Set up in Odoo"
+msgid "Set up in eYssen"
 msgstr ""
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:170
-msgid "To complete the setup, navigate to the Odoo database and go to the :guilabel:`Settings`. With :ref:`developer-mode` turned on, go to the :menuselection:`Technical Menu --> Email --> Outgoing Mail Servers`. Then, create a new outgoing server configuration by clicking on the :guilabel:`Create` button."
+msgid "To complete the setup, navigate to the eYssen database and go to the :guilabel:`Settings`. With :ref:`developer-mode` turned on, go to the :menuselection:`Technical Menu --> Email --> Outgoing Mail Servers`. Then, create a new outgoing server configuration by clicking on the :guilabel:`Create` button."
 msgstr ""
 
 #: ../../content/applications/general/email_communication/mailjet_api.rst:175
@@ -6385,7 +6385,7 @@ msgid "The Vision Software connector, formerly installed by the :guilabel:`Suppl
 msgstr ""
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:652
-msgid "Some options that used to be on the :guilabel:`eYssen ERP` page are no longer displayed, because the feature they installed became part of the standard applications, or because the module is no longer part of eYssen ERP: :guilabel:`Partner Extension` (the customer and supplier flags and the company profile are now standard fields of the contacts), :guilabel:`Product Catalog` (the catalog list is part of *Sales*), :guilabel:`Attribute Management` with :guilabel:`Attribute Management - Website Sale`, :guilabel:`Product Multi Website` (the website selection of a product is standard in the *eCommerce*), :guilabel:`Vision Software API` and :guilabel:`Calculate Warehouse Stock`. The features of the first five options stay available without ticking anything; the last two are gone. The :guilabel:`Attribute Collection` option is now found next to :guilabel:`Variants` in the settings of *Sales*, *Purchase*, *Inventory* and *eCommerce*."
+msgid "Some options that used to be on the :guilabel:`eYssen ERP` page are no longer displayed, because the feature they installed became part of the standard applications, or because the module is no longer part of eYssen: :guilabel:`Partner Extension` (the customer and supplier flags and the company profile are now standard fields of the contacts), :guilabel:`Product Catalog` (the catalog list is part of *Sales*), :guilabel:`Attribute Management` with :guilabel:`Attribute Management - Website Sale`, :guilabel:`Product Multi Website` (the website selection of a product is standard in the *eCommerce*), :guilabel:`Vision Software API` and :guilabel:`Calculate Warehouse Stock`. The features of the first five options stay available without ticking anything; the last two are gone. The :guilabel:`Attribute Collection` option is now found next to :guilabel:`Variants` in the settings of *Sales*, *Purchase*, *Inventory* and *eCommerce*."
 msgstr ""
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:667
@@ -6409,11 +6409,11 @@ msgid "Options you do not see in Settings"
 msgstr ""
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:687
-msgid "eYssen ERP is based on the Community edition of Odoo and contains no Enterprise code. The general :guilabel:`Settings` screens therefore only offer what can actually be installed and used in your database:"
+msgid "eYssen is based on the Community edition of Odoo and contains no Enterprise code. The general :guilabel:`Settings` screens therefore only offer what can actually be installed and used in your database:"
 msgstr ""
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:691
-msgid "The checkbox of an application or feature whose module is **not part of eYssen ERP** (or cannot be installed) is hidden. If the option was its only field, the whole setting disappears; if every setting of a block is hidden, the block title disappears too. If every setting of an application is hidden, the application does not appear in the left-hand list of the :guilabel:`Settings` page at all; when a link opens the page on an application that is not displayed, the first application of the list is shown instead."
+msgid "The checkbox of an application or feature whose module is **not part of eYssen** (or cannot be installed) is hidden. If the option was its only field, the whole setting disappears; if every setting of a block is hidden, the block title disappears too. If every setting of an application is hidden, the application does not appear in the left-hand list of the :guilabel:`Settings` page at all; when a link opens the page on an application that is not displayed, the first application of the list is shown instead."
 msgstr ""
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:697
@@ -6421,7 +6421,7 @@ msgid "The checkbox of a module that **is available** is a plain checkbox: tick 
 msgstr ""
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:699
-msgid "A few options that only exist as placeholders, without any behavior in eYssen ERP, are hidden as well. This is the case, for example, of the timesheet reminders, the invoicing policy placeholder of *Timesheets*, and of the resulting *Timesheets Control* block."
+msgid "A few options that only exist as placeholders, without any behavior in eYssen, are hidden as well. This is the case, for example, of the timesheet reminders, the invoicing policy placeholder of *Timesheets*, and of the resulting *Timesheets Control* block."
 msgstr ""
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:702
@@ -6429,7 +6429,7 @@ msgid "No option shows an edition badge or offers to upgrade to another edition.
 msgstr ""
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:708
-msgid "The Odoo documentation describes some options that are not available in eYssen ERP. If an option mentioned in the Odoo documentation is missing from your :guilabel:`Settings`, it belongs to a module that is not part of this distribution. The :ref:`eYssen ERP options <eyssen-erp-settings/options>` and the :doc:`Apps <apps_modules>` dashboard list what is installable."
+msgid "If an option that you know from Odoo is missing from your :guilabel:`Settings`, it belongs to a module that is not part of eYssen. The :ref:`eYssen ERP options <eyssen-erp-settings/options>` and the :doc:`Apps <apps_modules>` dashboard list what is installable."
 msgstr ""
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:715
@@ -6437,7 +6437,7 @@ msgid "About"
 msgstr ""
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:717
-msgid "The :guilabel:`About` section, at the bottom of the page, displays the version and the publisher of eYssen ERP. It shows the Odoo version line (e.g., *Version: 18.0*) without any edition mention."
+msgid "The :guilabel:`About` section, at the bottom of the page, displays the version and the publisher of eYssen. It shows the version line (e.g., *Version: 18.0*) without any edition mention."
 msgstr ""
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:723
@@ -6445,11 +6445,11 @@ msgid "Version and edition reported to external tools"
 msgstr ""
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:725
-msgid "The version of the server is published, without authentication, at `/web/webclient/version_info` and through the `version` method of the `/xmlrpc/2/common` and `/jsonrpc` endpoints. It ends with the suffix `+eyssen`. In the `server_version_info` list, the last element is the *edition marker*: Odoo uses an empty value for Community and `e` for Enterprise. eYssen ERP reports `eyssen`, which all Odoo clients read as **not Enterprise**."
+msgid "The version of the server is published, without authentication, at `/web/webclient/version_info` and through the `version` method of the `/xmlrpc/2/common` and `/jsonrpc` endpoints. It ends with the suffix `+eyssen`. In the `server_version_info` list, the last element is the *edition marker*: Odoo uses an empty value for Community and `e` for Enterprise. eYssen reports `eyssen`, which all Odoo clients read as **not Enterprise**."
 msgstr ""
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:731
-msgid "Integrators and monitoring tools that test the edition should therefore compare the marker with `e` (Enterprise) and treat any other value as a non-Enterprise edition. Testing for an empty value only would wrongly classify eYssen ERP as a different edition. The web client, the Point of Sale, and the spreadsheet features no longer behave as on an Enterprise database."
+msgid "Integrators and monitoring tools that test the edition should therefore compare the marker with `e` (Enterprise) and treat any other value as a non-Enterprise edition. Testing for an empty value only would wrongly classify eYssen as a different edition. The web client, the Point of Sale, and the spreadsheet features no longer behave as on an Enterprise database."
 msgstr ""
 
 #: ../../content/applications/general/eyssen_erp_settings.rst:737
@@ -6473,7 +6473,7 @@ msgid "The module can be used to prevent large files from being uploaded to and 
 msgstr ""
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:13
-msgid "Files generated by Odoo (e.g., PDF of sales orders) are always stored on the database's server."
+msgid "Files generated by eYssen (e.g., PDF of sales orders) are always stored on the database's server."
 msgstr ""
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:14
@@ -6509,7 +6509,7 @@ msgid "Click the :icon:`fa-ellipsis-v` (:guilabel:`Actions`) button, then select
 msgstr ""
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:50
-msgid "Go to :menuselection:`Add key --> Create new key`, select :guilabel:`JSON` as the :guilabel:`Key type`, and click :guilabel:`Create`. Store the downloaded JSON file containing the key securely. It will be used when :ref:`configuring Odoo <cloud-storage/google/odoo>`."
+msgid "Go to :menuselection:`Add key --> Create new key`, select :guilabel:`JSON` as the :guilabel:`Key type`, and click :guilabel:`Create`. Store the downloaded JSON file containing the key securely. It will be used when :ref:`configuring eYssen <cloud-storage/google/odoo>`."
 msgstr ""
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:63
@@ -6521,7 +6521,7 @@ msgid "Open the navigation sidebar on the Google Cloud console, then go to :menu
 msgstr ""
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:67
-msgid "Enter a bucket name following the `bucket naming guidelines <https://cloud.google.com/storage/docs/buckets?_gl=1*h4hwrv*_ga*MTcwNDM2NDE1Ny4xNzQzNzUxOTEy*_ga_WH2QY8WWF5*MTc0Mzc2NDMyOS4zLjEuMTc0Mzc2NDMyOS42MC4wLjA.#naming>`_ and note it down as it will be used when :ref:`configuring Odoo <cloud-storage/google/odoo>`."
+msgid "Enter a bucket name following the `bucket naming guidelines <https://cloud.google.com/storage/docs/buckets?_gl=1*h4hwrv*_ga*MTcwNDM2NDE1Ny4xNzQzNzUxOTEy*_ga_WH2QY8WWF5*MTc0Mzc2NDMyOS4zLjEuMTc0Mzc2NDMyOS42MC4wLjA.#naming>`_ and note it down as it will be used when :ref:`configuring eYssen <cloud-storage/google/odoo>`."
 msgstr ""
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:69
@@ -6543,7 +6543,7 @@ msgstr ""
 #: ../../content/applications/general/integrations/cloud_storage.rst:100
 #: ../../content/applications/general/integrations/cloud_storage.rst:287
 #: ../../content/applications/general/integrations/google_translate.rst:100
-msgid "Odoo configuration"
+msgid "eYssen configuration"
 msgstr ""
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:102
@@ -6592,7 +6592,7 @@ msgid "Click :guilabel:`New registration`, enter an application :guilabel:`Name`
 msgstr ""
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:141
-msgid "Note down the :guilabel:`Application (client) ID` and :guilabel:`Directory (tenant) ID` as they will be used when :ref:`configuring Odoo <cloud-storage/microsoft/odoo>`."
+msgid "Note down the :guilabel:`Application (client) ID` and :guilabel:`Directory (tenant) ID` as they will be used when :ref:`configuring eYssen <cloud-storage/microsoft/odoo>`."
 msgstr ""
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:143
@@ -6600,11 +6600,11 @@ msgid "Click :guilabel:`Add a certificate or secret` next to :guilabel:`Client c
 msgstr ""
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:147
-msgid "For security reasons, leave the :guilabel:`Expires` field on `180 days (6 months)` or choose a shorter expiration interval. Before the secret expires, adding a new client secret and updating :ref:`Odoo’s configuration <cloud-storage/microsoft/odoo>` with the new value is necessary."
+msgid "For security reasons, leave the :guilabel:`Expires` field on `180 days (6 months)` or choose a shorter expiration interval. Before the secret expires, adding a new client secret and updating :ref:`eYssen’s configuration <cloud-storage/microsoft/odoo>` with the new value is necessary."
 msgstr ""
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:152
-msgid "Copy the client secret's :guilabel:`Value` and store it securely. It will be used when :ref:`configuring Odoo <cloud-storage/microsoft/odoo>`."
+msgid "Copy the client secret's :guilabel:`Value` and store it securely. It will be used when :ref:`configuring eYssen <cloud-storage/microsoft/odoo>`."
 msgstr ""
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:164
@@ -6620,7 +6620,7 @@ msgid "Click :guilabel:`Create new` below the :guilabel:`Resource group` field, 
 msgstr ""
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:169
-msgid "Enter a unique :guilabel:`Storage account name` and note it down as it will be used when :ref:`configuring Odoo <cloud-storage/microsoft/odoo>`."
+msgid "Enter a unique :guilabel:`Storage account name` and note it down as it will be used when :ref:`configuring eYssen <cloud-storage/microsoft/odoo>`."
 msgstr ""
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:171
@@ -6636,7 +6636,7 @@ msgid "Open your storage account resource, for example by searching for its name
 msgstr ""
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:187
-msgid "Enter a :guilabel:`Name`, note it down as it will be used when :ref:`configuring Odoo <cloud-storage/microsoft/odoo>`, and click :guilabel:`Create`."
+msgid "Enter a :guilabel:`Name`, note it down as it will be used when :ref:`configuring eYssen <cloud-storage/microsoft/odoo>`, and click :guilabel:`Create`."
 msgstr ""
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:199
@@ -6899,7 +6899,7 @@ msgid "Google Translate"
 msgstr ""
 
 #: ../../content/applications/general/integrations/google_translate.rst:5
-msgid "*Google Translate* can be used to translate user generated text in the Odoo chatter."
+msgid "*Google Translate* can be used to translate user generated text in the eYssen chatter."
 msgstr ""
 
 #: ../../content/applications/general/integrations/google_translate.rst:8
@@ -6907,7 +6907,7 @@ msgid "Google API console"
 msgstr ""
 
 #: ../../content/applications/general/integrations/google_translate.rst:10
-msgid "A majority of the setup for integrating *Google Translate* into Odoo is done with the *Google API console*. Once the following processes are complete, an *API key* is created to input in Odoo."
+msgid "A majority of the setup for integrating *Google Translate* into eYssen is done with the *Google API console*. Once the following processes are complete, an *API key* is created to input in eYssen."
 msgstr ""
 
 #: ../../content/applications/general/integrations/google_translate.rst:14
@@ -6979,7 +6979,7 @@ msgid "To do that, go to the *API restrictions* by clicking on :guilabel:`Edit A
 msgstr ""
 
 #: ../../content/applications/general/integrations/google_translate.rst:83
-msgid "It is recommended that the Odoo *Translate API* be restricted to **only** allow requests from the configured Odoo database and to the *Cloud Translation API*."
+msgid "It is recommended that the eYssen *Translate API* be restricted to **only** allow requests from the configured eYssen database and to the *Cloud Translation API*."
 msgstr ""
 
 #: ../../content/applications/general/integrations/google_translate.rst:86
@@ -6999,7 +6999,7 @@ msgid "Do **not** share the API key publicly or expose it in client-side code."
 msgstr ""
 
 #: ../../content/applications/general/integrations/google_translate.rst:102
-msgid "To access the integration in Odoo, navigate to the :menuselection:`Settings app --> Discuss section`. Enter the API key into the field labeled :guilabel:`Message Translation`. Then, :guilabel:`Save` the settings, and *Google Translate* can be used in any chatter throughout the database."
+msgid "To access the integration in eYssen, navigate to the :menuselection:`Settings app --> Discuss section`. Enter the API key into the field labeled :guilabel:`Message Translation`. Then, :guilabel:`Save` the settings, and *Google Translate* can be used in any chatter throughout the database."
 msgstr ""
 
 #: ../../content/applications/general/integrations/google_translate.rst:115
@@ -7019,7 +7019,7 @@ msgid "Mail Plugins"
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins.rst:13
-msgid "Mail Plugins are connectors that bridge your mailbox with your Odoo database. With them, you can interact with your Odoo database directly from your mailbox by:"
+msgid "Mail Plugins are connectors that bridge your mailbox with your eYssen database. With them, you can interact with your eYssen database directly from your mailbox by:"
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins.rst:16
@@ -7027,7 +7027,7 @@ msgid "Creating leads and centralizing prospects' emails into the CRM app."
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins.rst:17
-msgid "Generating tasks in any Odoo project."
+msgid "Generating tasks in any eYssen project."
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins.rst:18
@@ -7083,7 +7083,7 @@ msgid "Gmail Plugin"
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:5
-msgid "The *Gmail Plugin* integrates an Odoo database with a Gmail inbox, so users can keep track of all their work between Gmail and Odoo, without losing any information."
+msgid "The *Gmail Plugin* integrates an eYssen database with a Gmail inbox, so users can keep track of all their work between Gmail and eYssen, without losing any information."
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:9
@@ -7127,7 +7127,7 @@ msgid "This removes the `odoo.com` domain constraint from the Gmail Plugin progr
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:48
-msgid "Next, in the ZIP file, go to :menuselection:`mail-client-extensions-master --> gmail`, and open the file called :guilabel:`appsscript.json`. In the :guilabel:`urlFetchWhitelist` section, replace all the references to `odoo.com` with the domain of the Odoo database."
+msgid "Next, in the ZIP file, go to :menuselection:`mail-client-extensions-master --> gmail`, and open the file called :guilabel:`appsscript.json`. In the :guilabel:`urlFetchWhitelist` section, replace all the references to `odoo.com` with the domain of the eYssen database."
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:52
@@ -7139,15 +7139,15 @@ msgid "The computer must be able to run Linux commands in order to follow the in
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:59
-msgid "After that, share the Google Project with the Gmail account that the user wishes to connect to Odoo. Then, click :guilabel:`Publish` and :guilabel:`Deploy from manifest`. Lastly, click :guilabel:`Install the add-on` to install the Gmail Plugin."
+msgid "After that, share the Google Project with the Gmail account that the user wishes to connect to eYssen. Then, click :guilabel:`Publish` and :guilabel:`Deploy from manifest`. Lastly, click :guilabel:`Install the add-on` to install the Gmail Plugin."
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:64
-msgid "Configure the Odoo database"
+msgid "Configure the eYssen database"
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:66
-msgid "The :guilabel:`Mail Plugin` feature must be enabled in the Odoo database in order to use the Gmail Plugin. To enable the feature, go to :menuselection:`Settings --> General Settings`. Under the :guilabel:`Integrations` section, activate :guilabel:`Mail Plugin`, and then click :guilabel:`Save`."
+msgid "The :guilabel:`Mail Plugin` feature must be enabled in the eYssen database in order to use the Gmail Plugin. To enable the feature, go to :menuselection:`Settings --> General Settings`. Under the :guilabel:`Integrations` section, activate :guilabel:`Mail Plugin`, and then click :guilabel:`Save`."
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:78
@@ -7155,15 +7155,15 @@ msgid "Configure the Gmail inbox"
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:80
-msgid "In the Gmail inbox, a purple Odoo icon is now visible on the right side panel. Click on the Odoo icon to open up the Odoo plugin window. Then, click on any email in the inbox. Click :guilabel:`Authorize Access` in the plugin window to grant Odoo access to the Gmail inbox."
+msgid "In the Gmail inbox, a purple Odoo icon is now visible on the right side panel. Click on this icon to open up the plugin window. Then, click on any email in the inbox. Click :guilabel:`Authorize Access` in the plugin window to grant the plugin access to the Gmail inbox."
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:None
-msgid "The Authorize Access button in the right sidebar of the Odoo plugin panel."
+msgid "The Authorize Access button in the right sidebar of the plugin panel."
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:88
-msgid "Next, click :guilabel:`Login`. Then, enter the URL of the Odoo database that the user wishes to connect to the Gmail inbox, and log in to the database."
+msgid "Next, click :guilabel:`Login`. Then, enter the URL of the eYssen database that the user wishes to connect to the Gmail inbox, and log in to the database."
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:92
@@ -7171,7 +7171,7 @@ msgid "Use the general URL for the database, not the URL of a specific page in t
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:96
-msgid "Finally, click :guilabel:`Allow` to let Gmail access the Odoo database. The browser will then show a :guilabel:`Success!` message. After that, close the window. The Gmail inbox and Odoo database are now connected."
+msgid "Finally, click :guilabel:`Allow` to let Gmail access the eYssen database. The browser will then show a :guilabel:`Success!` message. After that, close the window. The Gmail inbox and eYssen database are now connected."
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:3
@@ -7179,11 +7179,11 @@ msgid "Outlook Plugin"
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:5
-msgid "Outlook allows for third-party applications to connect in order to execute database actions from emails. Odoo has a plugin for Outlook that allows for the creation of an opportunity from the email panel."
+msgid "Outlook allows for third-party applications to connect in order to execute database actions from emails. There is a plugin for Outlook that allows for the creation of an opportunity from the email panel."
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:12
-msgid "The Outlook :doc:`Mail Plugin <../mail_plugins>` needs to be configured both on Odoo and Outlook."
+msgid "The Outlook :doc:`Mail Plugin <../mail_plugins>` needs to be configured both on eYssen and Outlook."
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:17
@@ -7243,7 +7243,7 @@ msgid "Connect the database"
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:69
-msgid "Now, Outlook will be connected to the Odoo database. First, open any email in the Outlook mailbox, click on the :guilabel:`More actions` button in the upper right-side, and select :guilabel:`Odoo for Outlook`."
+msgid "Now, Outlook will be connected to the eYssen database. First, open any email in the Outlook mailbox, click on the :guilabel:`More actions` button in the upper right-side, and select :guilabel:`Odoo for Outlook`."
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:None
@@ -7255,7 +7255,7 @@ msgid "The right-side panel can now display **Company Insights**. At the bottom,
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:None
-msgid "Logging in the Odoo database"
+msgid "Logging in the eYssen database"
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:85
@@ -7267,7 +7267,7 @@ msgid "If, after a short while, the panel is still empty, it is possible that th
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:93
-msgid "To fix this issue, configure the browser to always allow cookies on Odoo's plugin page."
+msgid "To fix this issue, configure the browser to always allow cookies on the page of the plugin."
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:95
@@ -7279,11 +7279,11 @@ msgid "Once this is complete, the Outlook panel needs to be opened again."
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:102
-msgid "Now, enter the Odoo database URL and click on :guilabel:`Login`."
+msgid "Now, enter the eYssen database URL and click on :guilabel:`Login`."
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:None
-msgid "Entering the Odoo database URL"
+msgid "Entering the eYssen database URL"
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:108
@@ -7332,7 +7332,7 @@ msgid "Using the plugin"
 msgstr ""
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:154
-msgid "Now that the plug-in is installed and operational, all that needs to be done to create a lead is to click on the `O` [Odoo icon] or navigate to :guilabel:`More actions` and click on :guilabel:`Odoo for Outlook`. The side panel will appear on the right-side, and under :guilabel:`Opportunities` click on :guilabel:`New`. A new window with the created opportunity in the Odoo database will populate."
+msgid "Now that the plug-in is installed and operational, all that needs to be done to create a lead is to click on the `O` [Odoo icon] or navigate to :guilabel:`More actions` and click on :guilabel:`Odoo for Outlook`. The side panel will appear on the right-side, and under :guilabel:`Opportunities` click on :guilabel:`New`. A new window with the created opportunity in the eYssen database will populate."
 msgstr ""
 
 #: ../../content/applications/general/integrations/unsplash.rst:3
@@ -7340,7 +7340,7 @@ msgid "Unsplash"
 msgstr ""
 
 #: ../../content/applications/general/integrations/unsplash.rst:5
-msgid "**Unsplash** is a recognized stock photography library integrated with Odoo."
+msgid "**Unsplash** is a recognized stock photography library integrated with eYssen."
 msgstr ""
 
 #: ../../content/applications/general/integrations/unsplash.rst:7
@@ -7364,7 +7364,7 @@ msgid "On the application details page, scroll down to the :guilabel:`Keys` sect
 msgstr ""
 
 #: ../../content/applications/general/integrations/unsplash.rst:22
-msgid "In Odoo, go to :menuselection:`General Settings` and enable the :guilabel:`Unsplash Image Library` feature. Then, enter the Unsplash :guilabel:`Access Key` and :guilabel:`Application ID`."
+msgid "In eYssen, go to :menuselection:`General Settings` and enable the :guilabel:`Unsplash Image Library` feature. Then, enter the Unsplash :guilabel:`Access Key` and :guilabel:`Application ID`."
 msgstr ""
 
 #: ../../content/applications/general/integrations/unsplash.rst:33
@@ -7428,7 +7428,7 @@ msgid "Map provider"
 msgstr ""
 
 #: ../../content/applications/general/map_view.rst:56
-msgid "The maps provided with eYssen ERP use OpenStreetMap, which needs no setting. A map can also be configured to use Google Maps: it then reuses the API key entered for the geolocation in :menuselection:`Settings --> General Settings --> Integrations`. Without a key, the map displays :guilabel:`Add a Google Maps key in Settings to use this map.`. When the map library cannot be loaded (e.g., without an Internet connection), the map displays :guilabel:`The map library did not load.`."
+msgid "The maps provided with eYssen use OpenStreetMap, which needs no setting. A map can also be configured to use Google Maps: it then reuses the API key entered for the geolocation in :menuselection:`Settings --> General Settings --> Integrations`. Without a key, the map displays :guilabel:`Add a Google Maps key in Settings to use this map.`. When the map library cannot be loaded (e.g., without an Internet connection), the map displays :guilabel:`The map library did not load.`."
 msgstr ""
 
 #: ../../content/applications/general/pdf_engine.rst:3
@@ -7436,7 +7436,7 @@ msgid "PDF engine"
 msgstr ""
 
 #: ../../content/applications/general/pdf_engine.rst:5
-msgid "The PDF reports (invoices, quotations, delivery slips, etc.) are produced from the report templates by a *PDF engine*. eYssen ERP offers two:"
+msgid "The PDF reports (invoices, quotations, delivery slips, etc.) are produced from the report templates by a *PDF engine*. eYssen offers two:"
 msgstr ""
 
 #: ../../content/applications/general/pdf_engine.rst:8
@@ -7444,7 +7444,7 @@ msgid ":guilabel:`Wkhtmltopdf`: the engine used so far. It stays the default, so
 msgstr ""
 
 #: ../../content/applications/general/pdf_engine.rst:10
-msgid ":guilabel:`Paper Muncher`: a newer engine, which comes with the next major version of Odoo. The report templates stay as they are."
+msgid ":guilabel:`Paper Muncher`: a newer engine, which comes with the next major version. The report templates stay as they are."
 msgstr ""
 
 #: ../../content/applications/general/pdf_engine.rst:13
@@ -7572,7 +7572,7 @@ msgid "Choose the printer of each report"
 msgstr ""
 
 #: ../../content/applications/general/printnode.rst:79
-msgid "When a report is printed directly, Odoo chooses the printer in the following order, the first match wins:"
+msgid "When a report is printed directly, eYssen chooses the printer in the following order, the first match wins:"
 msgstr ""
 
 #: ../../content/applications/general/printnode.rst:82
@@ -7760,7 +7760,7 @@ msgid "Connection broker for Google and Meta"
 msgstr ""
 
 #: ../../content/applications/general/tracking_broker.rst:5
-msgid "A **connection broker** is a central Odoo database that owns **one** verified Google OAuth client and **one** Meta app, and lets many other Odoo databases (the *instances*) connect to Google and Meta accounts through it. The instances do not create any app at Google or Meta: their administrators just click :guilabel:`Connect`."
+msgid "A **connection broker** is a central eYssen database that owns **one** verified Google OAuth client and **one** Meta app, and lets many other eYssen databases (the *instances*) connect to Google and Meta accounts through it. The instances do not create any app at Google or Meta: their administrators just click :guilabel:`Connect`."
 msgstr ""
 
 #: ../../content/applications/general/tracking_broker.rst:10
@@ -7816,7 +7816,7 @@ msgid "You can list several keys separated by commas: the first one encrypts, al
 msgstr ""
 
 #: ../../content/applications/general/tracking_broker.rst:55
-msgid "Without the option in the configuration file, Odoo generates a key and keeps it in the database. A warning is displayed in the settings. A key stored in the database is lost with it: use the configuration file in production, and keep a copy of the key in a safe place. If the key is lost, all the connections must be made again."
+msgid "Without the option in the configuration file, eYssen generates a key and keeps it in the database. A warning is displayed in the settings. A key stored in the database is lost with it: use the configuration file in production, and keep a copy of the key in a safe place. If the key is lost, all the connections must be made again."
 msgstr ""
 
 #: ../../content/applications/general/tracking_broker.rst:61
@@ -7901,7 +7901,7 @@ msgid ":guilabel:`Instance ID`"
 msgstr ""
 
 #: ../../content/applications/general/tracking_broker.rst:121
-msgid "The identifier of the instance, generated by Odoo. Copy it."
+msgid "The identifier of the instance, generated by eYssen. Copy it."
 msgstr ""
 
 #: ../../content/applications/general/tracking_broker.rst:122
@@ -8021,7 +8021,7 @@ msgid ":doc:`/applications/websites/meta/connection`"
 msgstr ""
 
 #: ../../content/applications/general/users.rst:9
-msgid "Odoo defines a *user* as someone who has access to a database. An administrator can add as many users as the company needs and, in order to restrict the type of information each user can access, rules can be applied to each user. Users and access rights can be added and changed at any point."
+msgid "eYssen defines a *user* as someone who has access to a database. An administrator can add as many users as the company needs and, in order to restrict the type of information each user can access, rules can be applied to each user. Users and access rights can be added and changed at any point."
 msgstr ""
 
 #: ../../content/applications/general/users.rst:14
@@ -8069,11 +8069,11 @@ msgid ":guilabel:`User Type` can be chosen on the :guilabel:`Manage Users` page 
 msgstr ""
 
 #: ../../content/applications/general/users.rst:71
-msgid "Odoo databases have three types of users: :guilabel:`Internal User`, :guilabel:`Portal`, and :guilabel:`Public`. Users are considered *internal database* users. Portal users are *external users*, who only have access to the database portal to view records. Public users are those visiting websites, via the website's frontend. See the documentation on :doc:`users/portal`."
+msgid "eYssen databases have three types of users: :guilabel:`Internal User`, :guilabel:`Portal`, and :guilabel:`Public`. Users are considered *internal database* users. Portal users are *external users*, who only have access to the database portal to view records. Public users are those visiting websites, via the website's frontend. See the documentation on :doc:`users/portal`."
 msgstr ""
 
 #: ../../content/applications/general/users.rst:76
-msgid "The :guilabel:`Portal` user option does **not** allow the administrator to choose access rights. These users have specific access rights pre-set (such as, record rules and restricted menus), and usually do not belong to the usual Odoo groups."
+msgid "The :guilabel:`Portal` user option does **not** allow the administrator to choose access rights. These users have specific access rights pre-set (such as, record rules and restricted menus), and usually do not belong to the usual eYssen groups."
 msgstr ""
 
 #: ../../content/applications/general/users.rst:83
@@ -8089,7 +8089,7 @@ msgid "After selecting the appropriate user to be archived, click the :icon:`fa-
 msgstr ""
 
 #: ../../content/applications/general/users.rst:93
-msgid "**Never** deactivate the main/administrator user (admin). Making changes to admin users can have a detrimental impact on the database. This includes *impotent admin*, which means that no user in the database can make changes to the access rights. For this reason, contact your Odoo partner or system administrator before making changes."
+msgid "**Never** deactivate the main/administrator user (admin). Making changes to admin users can have a detrimental impact on the database. This includes *impotent admin*, which means that no user in the database can make changes to the access rights. For this reason, contact eYssen or your system administrator before making changes."
 msgstr ""
 
 #: ../../content/applications/general/users.rst:101
@@ -8097,11 +8097,11 @@ msgid "Password management"
 msgstr ""
 
 #: ../../content/applications/general/users.rst:103
-msgid "Password management is an important part of granting users autonomous access to the database at all times. Odoo offers a few different methods to reset a user's password."
+msgid "Password management is an important part of granting users autonomous access to the database at all times. eYssen offers a few different methods to reset a user's password."
 msgstr ""
 
 #: ../../content/applications/general/users.rst:107
-msgid "Odoo has a setting to specify the length needed for a password. This setting can be accessed by navigating to :menuselection:`Settings app --> Permissions` section, and entering the desired password length in the :guilabel:`Minimum Password Length` field. By default the value is `8`."
+msgid "eYssen has a setting to specify the length needed for a password. This setting can be accessed by navigating to :menuselection:`Settings app --> Permissions` section, and entering the desired password length in the :guilabel:`Minimum Password Length` field. By default the value is `8`."
 msgstr ""
 
 #: ../../content/applications/general/users.rst:121
@@ -8109,7 +8109,7 @@ msgid "Reset password"
 msgstr ""
 
 #: ../../content/applications/general/users.rst:123
-msgid "Sometimes, users might wish to reset their personal password for added security, so they are the only ones with access to the password. Odoo offers two different reset options: one initiated by the user to reset the password, and another where the administrator triggers a reset."
+msgid "Sometimes, users might wish to reset their personal password for added security, so they are the only ones with access to the password. eYssen offers two different reset options: one initiated by the user to reset the password, and another where the administrator triggers a reset."
 msgstr ""
 
 #: ../../content/applications/general/users.rst:130
@@ -8137,11 +8137,11 @@ msgid "Go to :menuselection:`Settings app --> Users & Companies --> Users`, sele
 msgstr ""
 
 #: ../../content/applications/general/users.rst:158
-msgid "The :guilabel:`Send Password Reset Instructions` button **only** appears if the Odoo invitation email has already been confirmed by the user. Otherwise, a :guilabel:`Re-send Invitation Email` button appears."
+msgid "The :guilabel:`Send Password Reset Instructions` button **only** appears if the eYssen invitation email has already been confirmed by the user. Otherwise, a :guilabel:`Re-send Invitation Email` button appears."
 msgstr ""
 
 #: ../../content/applications/general/users.rst:162
-msgid "This email contains all the instructions needed to reset the password, along with a link redirecting the user to an Odoo login page."
+msgid "This email contains all the instructions needed to reset the password, along with a link redirecting the user to an eYssen login page."
 msgstr ""
 
 #: ../../content/applications/general/users.rst:174
@@ -8157,7 +8157,7 @@ msgid "This operation only modifies the password of the users in this database. 
 msgstr ""
 
 #: ../../content/applications/general/users.rst:194
-msgid "After clicking :guilabel:`Change Password`, the page is redirected to an Odoo login page where the database can be re-accessed using the new password."
+msgid "After clicking :guilabel:`Change Password`, the page is redirected to an eYssen login page where the database can be re-accessed using the new password."
 msgstr ""
 
 #: ../../content/applications/general/users.rst:200
@@ -8189,7 +8189,7 @@ msgid ":guilabel:`Log out from all devices`: close all the other sessions of the
 msgstr ""
 
 #: ../../content/applications/general/users.rst:230
-msgid ":guilabel:`API Keys`: API keys are used to connect to Odoo from external tools (e.g., scripts or integrations) without a password or two-factor authentication. Click :guilabel:`New API Key`, enter a description, select a :guilabel:`Duration` (from :guilabel:`1 Day` to :guilabel:`1 Year`; administrators can also choose :guilabel:`Persistent Key` or :guilabel:`Custom Date`), confirm the password, and click :guilabel:`Generate key`. Copy the key immediately: it cannot be displayed again. Existing keys can be deleted with the :icon:`fa-trash` :guilabel:`(delete)` icon."
+msgid ":guilabel:`API Keys`: API keys are used to connect to eYssen from external tools (e.g., scripts or integrations) without a password or two-factor authentication. Click :guilabel:`New API Key`, enter a description, select a :guilabel:`Duration` (from :guilabel:`1 Day` to :guilabel:`1 Year`; administrators can also choose :guilabel:`Persistent Key` or :guilabel:`Custom Date`), confirm the password, and click :guilabel:`Generate key`. Copy the key immediately: it cannot be displayed again. Existing keys can be deleted with the :icon:`fa-trash` :guilabel:`(delete)` icon."
 msgstr ""
 
 #: ../../content/applications/general/users.rst:238
@@ -8213,7 +8213,7 @@ msgid "The :guilabel:`Allowed Companies` field can contain multiple companies. T
 msgstr ""
 
 #: ../../content/applications/general/users.rst:269
-msgid "If multi-company access is not configured correctly, it could lead to inconsistent multi-company behaviors. Because of this, only experienced Odoo users should make access rights changes to users for databases with a multi-company configuration. For technical explanations, refer to the developer documentation on `multi-company guidelines <https://www.odoo.com/documentation/18.0/developer/howtos/company.html>`_."
+msgid "If multi-company access is not configured correctly, it could lead to inconsistent multi-company behaviors. Because of this, only experienced eYssen users should make access rights changes to users for databases with a multi-company configuration. For technical explanations, refer to the developer documentation on `multi-company guidelines <https://www.odoo.com/documentation/18.0/developer/howtos/company.html>`_."
 msgstr ""
 
 #: ../../content/applications/general/users.rst:283
@@ -8289,7 +8289,7 @@ msgid "Two-factor authentication setup"
 msgstr ""
 
 #: ../../content/applications/general/users/2fa.rst:44
-msgid "After selecting an authenticator, log in to Odoo, then click the profile avatar in the upper-right corner, and select :guilabel:`My Profile` from the resulting drop-down menu."
+msgid "After selecting an authenticator, log in to eYssen, then click the profile avatar in the upper-right corner, and select :guilabel:`My Profile` from the resulting drop-down menu."
 msgstr ""
 
 #: ../../content/applications/general/users/2fa.rst:47
@@ -8321,7 +8321,7 @@ msgid "Logging in"
 msgstr ""
 
 #: ../../content/applications/general/users/2fa.rst:106
-msgid "To confirm |2fa| setup is complete, log out of Odoo."
+msgid "To confirm |2fa| setup is complete, log out of eYssen."
 msgstr ""
 
 #: ../../content/applications/general/users/2fa.rst:108
@@ -8345,7 +8345,7 @@ msgid "Enforce two-factor authentication"
 msgstr ""
 
 #: ../../content/applications/general/users/2fa.rst:137
-msgid "To enforce the use of |2fa| for all users, first navigate to :menuselection:`Main Odoo Dashboard --> Apps`. Remove the :guilabel:`Apps` filter from the :guilabel:`Search...` bar, then search for `2FA by mail`."
+msgid "To enforce the use of |2fa| for all users, first navigate to :menuselection:`Main eYssen Dashboard --> Apps`. Remove the :guilabel:`Apps` filter from the :guilabel:`Search...` bar, then search for `2FA by mail`."
 msgstr ""
 
 #: ../../content/applications/general/users/2fa.rst:141
@@ -8646,7 +8646,7 @@ msgid ":doc:`2fa`"
 msgstr ""
 
 #: ../../content/applications/general/users/access_rights.rst:5
-msgid "*Access rights* are permissions that determine the content and applications users can access and edit. In Odoo, these permissions can be set for individual users or for groups of users. Limiting permissions to only those who need them ensures that users do not modify or delete anything they should not have access to."
+msgid "*Access rights* are permissions that determine the content and applications users can access and edit. In eYssen, these permissions can be set for individual users or for groups of users. Limiting permissions to only those who need them ensures that users do not modify or delete anything they should not have access to."
 msgstr ""
 
 #: ../../content/applications/general/users/access_rights.rst:10
@@ -8658,7 +8658,7 @@ msgid ":doc:`access_roles`: give users their groups through roles, and restrict 
 msgstr ""
 
 #: ../../content/applications/general/users/access_rights.rst:17
-msgid "Making changes to access rights can have a detrimental impact on the database. This includes *impotent admin*, which means that no user in the database can make changes to the access rights. For this reason, Odoo recommends contacting an Odoo Business Analyst, or our Support Team, before making changes."
+msgid "Making changes to access rights can have a detrimental impact on the database. This includes *impotent admin*, which means that no user in the database can make changes to the access rights. For this reason, it is recommended to contact eYssen before making changes."
 msgstr ""
 
 #: ../../content/applications/general/users/access_rights.rst:23
@@ -8706,11 +8706,11 @@ msgid "Create and modify groups"
 msgstr ""
 
 #: ../../content/applications/general/users/access_rights.rst:84
-msgid "*Groups* are app-specific sets of permissions that are used to manage common access rights for a large amount of users. Administrators can modify the existing groups in Odoo, or create new ones to define rules for models within an application."
+msgid "*Groups* are app-specific sets of permissions that are used to manage common access rights for a large amount of users. Administrators can modify the existing groups in eYssen, or create new ones to define rules for models within an application."
 msgstr ""
 
 #: ../../content/applications/general/users/access_rights.rst:88
-msgid "To access groups, first activate Odoo's :ref:`developer mode <developer-mode>`, then go to :menuselection:`Settings app --> Users & Companies --> Groups`."
+msgid "To access groups, first activate eYssen's :ref:`developer mode <developer-mode>`, then go to :menuselection:`Settings app --> Users & Companies --> Groups`."
 msgstr ""
 
 #: ../../content/applications/general/users/access_rights.rst:98
@@ -8750,7 +8750,7 @@ msgid ":guilabel:`Menus` tab: defines which models the group can have access to.
 msgstr ""
 
 #: ../../content/applications/general/users/access_rights.rst:135
-msgid ":guilabel:`Views` tab: lists which views in Odoo the group has access to. Click :guilabel:`Add a line` to add a view to the group."
+msgid ":guilabel:`Views` tab: lists which views in eYssen the group has access to. Click :guilabel:`Add a line` to add a view to the group."
 msgstr ""
 
 #: ../../content/applications/general/users/access_rights.rst:137
@@ -8822,7 +8822,7 @@ msgid "This record rule is to enable MRP consumption warnings for subcontractors
 msgstr ""
 
 #: ../../content/applications/general/users/access_rights.rst:186
-msgid "Odoo has a library of preconfigured record rules for ease of use. Users without knowledge of domains (and domain expressions) should consult an Odoo Business Analyst, or the Odoo Support Team, before making changes."
+msgid "eYssen has a library of preconfigured record rules for ease of use. Users without knowledge of domains (and domain expressions) should contact eYssen before making changes."
 msgstr ""
 
 #: ../../content/applications/general/users/access_rights.rst:193
@@ -10962,11 +10962,11 @@ msgid "Microsoft Azure sign-in authentication"
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:5
-msgid "The Microsoft Azure OAuth sign-in authentication is a useful function that allows Odoo users to sign in to their database with their Microsoft Azure account."
+msgid "The Microsoft Azure OAuth sign-in authentication is a useful function that allows eYssen users to sign in to their database with their Microsoft Azure account."
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:8
-msgid "This is particularly helpful if the organization uses Azure Workspace, and wants employees within the organization to connect to Odoo using their Microsoft Accounts."
+msgid "This is particularly helpful if the organization uses Azure Workspace, and wants employees within the organization to connect to eYssen using their Microsoft Accounts."
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:12
@@ -10984,11 +10984,11 @@ msgid ":doc:`../email_communication/azure_oauth`"
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:22
-msgid "Integrating the Microsoft sign-in function requires configuration on Microsoft and Odoo."
+msgid "Integrating the Microsoft sign-in function requires configuration on Microsoft and eYssen."
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:25
-msgid "Odoo System Parameter"
+msgid "eYssen System Parameter"
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:27
@@ -11004,7 +11004,7 @@ msgid "Microsoft Azure dashboard"
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:40
-msgid "Now that the system parameters in Odoo have been set up, it's time to create a corresponding application inside of Microsoft Azure. To get started creating the new application, go to `Microsoft's Azure Portal <https://portal.azure.com/>`_. Log in with the :guilabel:`Microsoft Outlook Office 365` account if there is one, otherwise, log in with a personal :guilabel:`Microsoft account`."
+msgid "Now that the system parameters in eYssen have been set up, it's time to create a corresponding application inside of Microsoft Azure. To get started creating the new application, go to `Microsoft's Azure Portal <https://portal.azure.com/>`_. Log in with the :guilabel:`Microsoft Outlook Office 365` account if there is one, otherwise, log in with a personal :guilabel:`Microsoft account`."
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:47
@@ -11028,7 +11028,7 @@ msgid "Choose :guilabel:`Personal Microsoft accounts only` if the target audienc
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:69
-msgid "Under the :guilabel:`Redirect URL` section, select :guilabel:`Web` as the platform, and then input `https://<odoo base url>/auth_oauth/signin` in the :guilabel:`URL` field. The Odoo base :abbr:`URL (Uniform Resource Locator)` is the canonical domain at which your Odoo instance can be reached (e.g., *erp.example.com*). Then, click :guilabel:`Register`, and the application is created."
+msgid "Under the :guilabel:`Redirect URL` section, select :guilabel:`Web` as the platform, and then input `https://<odoo base url>/auth_oauth/signin` in the :guilabel:`URL` field. The eYssen base :abbr:`URL (Uniform Resource Locator)` is the canonical domain at which your eYssen instance can be reached (e.g., *erp.example.com*). Then, click :guilabel:`Register`, and the application is created."
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:76
@@ -11040,7 +11040,7 @@ msgid "Edit the new app's authentication by clicking on the :guilabel:`Authentic
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:81
-msgid "Next, the type of *tokens* needed for the OAuth authentication will be chosen. These are not currency tokens but rather authentication tokens that are passed between Microsoft and Odoo. Therefore, there is no cost for these tokens; they are used merely for authentication purposes between two :abbr:`APIs (application programming interfaces)`. Select the tokens that should be issued by the authorization endpoint by scrolling down the screen and check the boxes labeled: :guilabel:`Access tokens (used for implicit flows)` and :guilabel:`ID tokens (used for implicit and hybrid flows)`."
+msgid "Next, the type of *tokens* needed for the OAuth authentication will be chosen. These are not currency tokens but rather authentication tokens that are passed between Microsoft and eYssen. Therefore, there is no cost for these tokens; they are used merely for authentication purposes between two :abbr:`APIs (application programming interfaces)`. Select the tokens that should be issued by the authorization endpoint by scrolling down the screen and check the boxes labeled: :guilabel:`Access tokens (used for implicit flows)` and :guilabel:`ID tokens (used for implicit and hybrid flows)`."
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:None
@@ -11056,7 +11056,7 @@ msgid "Gather credentials"
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:98
-msgid "With the application created and authenticated in the Microsoft Azure console, credentials will be gathered next. To do so, click on the :guilabel:`Overview` menu item in the left-hand column. Select and copy the :guilabel:`Application (client) ID` in the window that appears. Paste this credential to a clipboard / notepad, as this credential will be used in the Odoo configuration later."
+msgid "With the application created and authenticated in the Microsoft Azure console, credentials will be gathered next. To do so, click on the :guilabel:`Overview` menu item in the left-hand column. Select and copy the :guilabel:`Application (client) ID` in the window that appears. Paste this credential to a clipboard / notepad, as this credential will be used in the eYssen configuration later."
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:103
@@ -11069,11 +11069,11 @@ msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:112
 #: ../../content/applications/general/users/facebook.rst:104
-msgid "Odoo setup"
+msgid "eYssen setup"
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:114
-msgid "Finally, the last step in the Microsoft Azure OAuth configuration is to configure some settings in Odoo. Navigate to :menuselection:`Settings --> Integrations --> OAuth Authentication` and check the box to activate the OAuth login feature. Click :guilabel:`Save` to ensure the progress is saved. Then, sign in to the database once the login screen loads."
+msgid "Finally, the last step in the Microsoft Azure OAuth configuration is to configure some settings in eYssen. Navigate to :menuselection:`Settings --> Integrations --> OAuth Authentication` and check the box to activate the OAuth login feature. Click :guilabel:`Save` to ensure the progress is saved. Then, sign in to the database once the login screen loads."
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:119
@@ -11097,7 +11097,7 @@ msgid "Check the box next to the :guilabel:`Allowed` field to enable the OAuth p
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:145
-msgid ":guilabel:`Save` the changes to complete the OAuth authentication setup in Odoo."
+msgid ":guilabel:`Save` the changes to complete the OAuth authentication setup in eYssen."
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:148
@@ -11105,15 +11105,15 @@ msgid "User experience flows"
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:150
-msgid "For a user to log in to Odoo using Microsoft Azure, the user must be on the :menuselection:`Odoo password reset page`. This is the only way that Odoo is able to link the Microsoft Azure account and allow the user to log in."
+msgid "For a user to log in to eYssen using Microsoft Azure, the user must be on the :menuselection:`eYssen password reset page`. This is the only way that eYssen is able to link the Microsoft Azure account and allow the user to log in."
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:155
-msgid "Existing users must :ref:`reset their password <users/reset-password>` to access the :menuselection:`Odoo password reset page`. New Odoo users must click the new user invitation link that was sent via email, then click on :guilabel:`Microsoft Azure`. Users should not set a new password."
+msgid "Existing users must :ref:`reset their password <users/reset-password>` to access the :menuselection:`eYssen password reset page`. New eYssen users must click the new user invitation link that was sent via email, then click on :guilabel:`Microsoft Azure`. Users should not set a new password."
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:160
-msgid "To sign in to Odoo for the first time using the Microsoft Azure OAuth provider, navigate to the :menuselection:`Odoo password reset page` (using the new user invitation link). A password reset page should appear. Then, click on the option labeled :guilabel:`Microsoft Azure`. The page will redirect to the Microsoft login page."
+msgid "To sign in to eYssen for the first time using the Microsoft Azure OAuth provider, navigate to the :menuselection:`eYssen password reset page` (using the new user invitation link). A password reset page should appear. Then, click on the option labeled :guilabel:`Microsoft Azure`. The page will redirect to the Microsoft login page."
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:172
@@ -11125,7 +11125,7 @@ msgid "Enter Microsoft login credentials."
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:180
-msgid "Finally, after logging in to the account, the page will redirect to a permissions page where the user will be prompted to :guilabel:`Accept` the conditions that the Odoo application will access their Microsoft information."
+msgid "Finally, after logging in to the account, the page will redirect to a permissions page where the user will be prompted to :guilabel:`Accept` the conditions that the eYssen application will access their Microsoft information."
 msgstr ""
 
 #: ../../content/applications/general/users/azure.rst:None
@@ -11137,7 +11137,7 @@ msgid "Facebook sign-in authentication"
 msgstr ""
 
 #: ../../content/applications/general/users/facebook.rst:5
-msgid "The *Facebook* OAuth sign-in function allows Odoo users to sign in to their database with their Facebook account."
+msgid "The *Facebook* OAuth sign-in function allows eYssen users to sign in to their database with their Facebook account."
 msgstr ""
 
 #: ../../content/applications/general/users/facebook.rst:13
@@ -11277,11 +11277,11 @@ msgid "Google Sign-In Authentication"
 msgstr ""
 
 #: ../../content/applications/general/users/google.rst:5
-msgid "The *Google Sign-In Authentication* is a useful function that allows Odoo users to sign in to their database with their Google account."
+msgid "The *Google Sign-In Authentication* is a useful function that allows eYssen users to sign in to their database with their Google account."
 msgstr ""
 
 #: ../../content/applications/general/users/google.rst:8
-msgid "This is particularly helpful if the organization uses Google Workspace, and wants employees within the organization to connect to Odoo using their Google Accounts."
+msgid "This is particularly helpful if the organization uses Google Workspace, and wants employees within the organization to connect to eYssen using their Google Accounts."
 msgstr ""
 
 #: ../../content/applications/general/users/google.rst:17
@@ -11289,7 +11289,7 @@ msgid ":doc:`../email_communication/google_oauth`"
 msgstr ""
 
 #: ../../content/applications/general/users/google.rst:24
-msgid "The integration of the Google sign-in function requires configuration both on Google *and* Odoo."
+msgid "The integration of the Google sign-in function requires configuration both on Google *and* eYssen."
 msgstr ""
 
 #: ../../content/applications/general/users/google.rst:29
@@ -11345,7 +11345,7 @@ msgid "Click on :guilabel:`Create Credentials`, and select :guilabel:`OAuth clie
 msgstr ""
 
 #: ../../content/applications/general/users/google.rst:105
-msgid "Select :guilabel:`Web Application` as the :guilabel:`Application Type`. Now, configure the allowed pages on which Odoo will be redirected."
+msgid "Select :guilabel:`Web Application` as the :guilabel:`Application Type`. Now, configure the allowed pages on which eYssen will be redirected."
 msgstr ""
 
 #: ../../content/applications/general/users/google.rst:108
@@ -11353,11 +11353,11 @@ msgid "In order to achieve this, in the :guilabel:`Authorized redirect URIs` fie
 msgstr ""
 
 #: ../../content/applications/general/users/google.rst:112
-msgid "Now that the *OAuth client* has been created, a screen will appear with the :guilabel:`Client ID` and :guilabel:`Client Secret`. Copy the :guilabel:`Client ID` for later, as it will be necessary for the configuration in Odoo, which will be covered in the following steps."
+msgid "Now that the *OAuth client* has been created, a screen will appear with the :guilabel:`Client ID` and :guilabel:`Client Secret`. Copy the :guilabel:`Client ID` for later, as it will be necessary for the configuration in eYssen, which will be covered in the following steps."
 msgstr ""
 
 #: ../../content/applications/general/users/google.rst:119
-msgid "Google Authentication on Odoo"
+msgid "Google Authentication on eYssen"
 msgstr ""
 
 #: ../../content/applications/general/users/google.rst:124
@@ -11373,15 +11373,15 @@ msgid "Google OAuth Client ID generated."
 msgstr ""
 
 #: ../../content/applications/general/users/google.rst:136
-msgid "Odoo activation"
+msgid "eYssen activation"
 msgstr ""
 
 #: ../../content/applications/general/users/google.rst:138
-msgid "Go to :menuselection:`Odoo General Settings --> Integrations` and activate :guilabel:`OAuth Authentication`."
+msgid "Go to :menuselection:`eYssen General Settings --> Integrations` and activate :guilabel:`OAuth Authentication`."
 msgstr ""
 
 #: ../../content/applications/general/users/google.rst:142
-msgid "Odoo may prompt the user to log-in again after this step."
+msgid "eYssen may prompt the user to log-in again after this step."
 msgstr ""
 
 #: ../../content/applications/general/users/google.rst:144
@@ -11393,11 +11393,11 @@ msgid "Google OAuth2 configuration can also be accessed by clicking on :guilabel
 msgstr ""
 
 #: ../../content/applications/general/users/google.rst:163
-msgid "Log in to Odoo with Google"
+msgid "Log in to eYssen with Google"
 msgstr ""
 
 #: ../../content/applications/general/users/google.rst:165
-msgid "To link the Google account to the Odoo profile, click on :guilabel:`Log in with Google` when first logging into Odoo."
+msgid "To link the Google account to the eYssen profile, click on :guilabel:`Log in with Google` when first logging into eYssen."
 msgstr ""
 
 #: ../../content/applications/general/users/google.rst:176
@@ -11474,7 +11474,7 @@ msgid "LDAP authentication"
 msgstr ""
 
 #: ../../content/applications/general/users/ldap.rst:5
-msgid "To configure :abbr:`LDAP (Lightweight Directory Access Protocol)` authentication in Odoo:"
+msgid "To configure :abbr:`LDAP (Lightweight Directory Access Protocol)` authentication in eYssen:"
 msgstr ""
 
 #: ../../content/applications/general/users/ldap.rst:7
@@ -11518,7 +11518,7 @@ msgid "In the :guilabel:`User Information` section:"
 msgstr ""
 
 #: ../../content/applications/general/users/ldap.rst:28
-msgid "Enable :guilabel:`Create user` to create a user profile in Odoo the first time someone logs in using LDAP;"
+msgid "Enable :guilabel:`Create user` to create a user profile in eYssen the first time someone logs in using LDAP;"
 msgstr ""
 
 #: ../../content/applications/general/users/ldap.rst:30
@@ -11554,11 +11554,11 @@ msgid "Portal access"
 msgstr ""
 
 #: ../../content/applications/general/users/portal.rst:7
-msgid "Portal access is given to users who need the ability to view certain documents or information within an Odoo database."
+msgid "Portal access is given to users who need the ability to view certain documents or information within an eYssen database."
 msgstr ""
 
 #: ../../content/applications/general/users/portal.rst:10
-msgid "Some common use cases for providing portal access include allowing customers to read/view any or all of the following in Odoo:"
+msgid "Some common use cases for providing portal access include allowing customers to read/view any or all of the following in eYssen:"
 msgstr ""
 
 #: ../../content/applications/general/users/portal.rst:13
@@ -11598,7 +11598,7 @@ msgid "Provide portal access to customers"
 msgstr ""
 
 #: ../../content/applications/general/users/portal.rst:30
-msgid "From the main Odoo dashboard, select the :guilabel:`Contacts` application. If the contact is not yet created in the database, click :guilabel:`New`, enter the details of the contact, and then save it. Otherwise, choose an existing contact, and then click the :icon:`fa-cog` :guilabel:`(Actions)` icon located at the top of the form."
+msgid "From the main eYssen dashboard, select the :guilabel:`Contacts` application. If the contact is not yet created in the database, click :guilabel:`New`, enter the details of the contact, and then save it. Otherwise, choose an existing contact, and then click the :icon:`fa-cog` :guilabel:`(Actions)` icon located at the top of the form."
 msgstr ""
 
 #: ../../content/applications/general/users/portal.rst:43
@@ -11606,7 +11606,7 @@ msgid "Then select :guilabel:`Grant portal access`. A pop-up window appears, wit
 msgstr ""
 
 #: ../../content/applications/general/users/portal.rst:46
-msgid ":guilabel:`Contact`: the recorded name of the contact in the Odoo database."
+msgid ":guilabel:`Contact`: the recorded name of the contact in the eYssen database."
 msgstr ""
 
 #: ../../content/applications/general/users/portal.rst:47
@@ -11622,7 +11622,7 @@ msgid "To grant portal access, make sure the contact's :guilabel:`Email` is vali
 msgstr ""
 
 #: ../../content/applications/general/users/portal.rst:64
-msgid "An email will be sent to the specified email address, indicating that the contact is now a portal user for that Odoo database."
+msgid "An email will be sent to the specified email address, indicating that the contact is now a portal user for that eYssen database."
 msgstr ""
 
 #: ../../content/applications/general/users/portal.rst:68
@@ -11666,7 +11666,7 @@ msgid "First, navigate to :menuselection:`Settings app --> Users`. Then, under :
 msgstr ""
 
 #: ../../content/applications/general/users/portal.rst:109
-msgid "Next, click into the :guilabel:`Email Address` field, and proceed to make any necessary changes to this field. The :guilabel:`Email Address` field is used to log into the Odoo portal."
+msgid "Next, click into the :guilabel:`Email Address` field, and proceed to make any necessary changes to this field. The :guilabel:`Email Address` field is used to log into the eYssen portal."
 msgstr ""
 
 #: ../../content/applications/general/users/portal.rst:114
@@ -11690,7 +11690,7 @@ msgid "Change customer info"
 msgstr ""
 
 #: ../../content/applications/general/users/portal.rst:134
-msgid "First enter the username and password (login) into the database login page to access the portal user account. A portal dashboard will appear upon successfully logging in. Portal documents from the various installed Odoo applications will appear with the number count of each."
+msgid "First enter the username and password (login) into the database login page to access the portal user account. A portal dashboard will appear upon successfully logging in. Portal documents from the various installed eYssen applications will appear with the number count of each."
 msgstr ""
 
 #: ../../content/applications/general/users/portal.rst:139
@@ -11716,7 +11716,7 @@ msgid "If the customer would like to change their password for portal access, cl
 msgstr ""
 
 #: ../../content/applications/general/users/portal.rst:157
-msgid "If a customer would like to change the login, as documented above, contact the Odoo database point-of-contact. :ref:`See above documentation on changing the portal username <portal/login>`."
+msgid "If a customer would like to change the login, as documented above, contact the eYssen database point-of-contact. :ref:`See above documentation on changing the portal username <portal/login>`."
 msgstr ""
 
 #: ../../content/applications/general/users/portal.rst:161

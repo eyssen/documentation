@@ -2,7 +2,7 @@
 LDAP authentication
 ===================
 
-To configure :abbr:`LDAP (Lightweight Directory Access Protocol)` authentication in Odoo:
+To configure :abbr:`LDAP (Lightweight Directory Access Protocol)` authentication in eYssen:
 
 #. Open the Settings app, scroll down to the :guilabel:`Integrations` section, and enable
    :guilabel:`LDAP Authentication`.
@@ -25,8 +25,8 @@ To configure :abbr:`LDAP (Lightweight Directory Access Protocol)` authentication
 
 #. In the :guilabel:`User Information` section:
 
-   - Enable :guilabel:`Create user` to create a user profile in Odoo the first time someone logs in
-     using LDAP;
+   - Enable :guilabel:`Create user` to create a user profile in eYssen the first time someone logs
+     in using LDAP;
    - Select the :guilabel:`Template User` to be used to create the new user profiles. If no template
      is selected, the administrator's profile is used.
 

@@ -5,7 +5,7 @@ Developer mode (debug mode)
 ===========================
 
 The developer mode, also known as debug mode, unlocks access to advanced :ref:`tools and settings
-<developer-mode/tools>` in Odoo.
+<developer-mode/tools>` in eYssen.
 
 .. warning::
    Proceed with caution, as some developer tools and technical settings are considered advanced and

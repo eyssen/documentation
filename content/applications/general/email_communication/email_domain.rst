@@ -1,6 +1,6 @@
-============================================
-Configure DNS records to send emails in Odoo
-============================================
+==============================================
+Configure DNS records to send emails in eYssen
+==============================================
 
 This documentation presents three complementary authentication protocols (SPF, DKIM, and DMARC) used
 to prove the legitimacy of an email sender. Not complying with these protocols will greatly reduce
@@ -10,7 +10,7 @@ When emails are sent from a **custom domain**, **configuring SPF and DKIM record
 essential** to prevent emails from being quarantined as spam or not being delivered to recipients.
 
 The records must authorize the mail server that actually sends the emails: the :ref:`default mail
-server <email-outbound-custom-domain-odoo-server>` of the Odoo server configuration, or the
+server <email-outbound-custom-domain-odoo-server>` of the eYssen server configuration, or the
 :ref:`external outgoing mail server <email-outbound-custom-domain-smtp-server>` configured in the
 database. The exact values (SPF `include` or IP addresses, DKIM selector and key) are provided by
 the operator of that mail server, e.g., the hosting provider or the email service.
@@ -29,7 +29,7 @@ servers are allowed to send emails from that domain. When a server receives an i
 checks whether the IP address of the sending server is on the list of allowed IPs according to the
 sender's :abbr:`SPF (Sender Policy Framework)` record.
 
-In Odoo, the **SPF test is performed on the bounce address** defined under the :guilabel:`Alias
+In eYssen, the **SPF test is performed on the bounce address** defined under the :guilabel:`Alias
 Domain` field found under the database's :guilabel:`General Settings`. If using a custom domain as
 :guilabel:`Alias Domain`, it is necessary to configure it to be SPF-compliant.
 
@@ -68,7 +68,7 @@ Mail)` signature in the headers. The recipient's server decrypts this signature 
 record in the database's domain name. If the signature and the key contained in the record match, it
 proves the message is authentic and has not been altered during transport.
 
-DKIM signing is performed by the mail server, not by Odoo itself. Enabling DKIM is **strongly
+DKIM signing is performed by the mail server, not by eYssen itself. Enabling DKIM is **strongly
 recommended** when sending emails **from a custom domain**.
 
 To enable DKIM, add the record provided by the mail server operator to the :abbr:`DNS (Domain Name

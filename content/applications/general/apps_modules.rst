@@ -28,7 +28,7 @@ By default, an :guilabel:`Apps` filter is applied. To search for modules too, se
 
    - **Administrators manage the database**: The administrator of the database is responsible for
      its usage, as they know best how their organization works.
-   - **Odoo apps can have dependencies**: Installing some apps and features with dependencies may
+   - **eYssen apps can have dependencies**: Installing some apps and features with dependencies may
      also install additional apps and modules that are technically required, even if database users
      do not actively use them.
    - **Duplicate the database to test apps**: Testing on a duplicate database reveals what app
@@ -62,7 +62,7 @@ app's card.
 Upgrade apps and modules
 ========================
 
-With each :doc:`new Odoo release </administration/supported_versions>`, new improvements or app
+With each :doc:`new eYssen release </administration/supported_versions>`, new improvements or app
 features are added. Upgrade the app to use these new improvements and features.
 
 Go to :menuselection:`Settings --> Apps` and then on the app to upgrade, click the :icon:`fa-ellipsis-v`

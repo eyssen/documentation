@@ -2,8 +2,8 @@
 Gmail Plugin
 ============
 
-The *Gmail Plugin* integrates an Odoo database with a Gmail inbox, so users can keep track of all
-their work between Gmail and Odoo, without losing any information.
+The *Gmail Plugin* integrates an eYssen database with a Gmail inbox, so users can keep track of all
+their work between Gmail and eYssen, without losing any information.
 
 Installation and configuration
 ==============================
@@ -47,7 +47,7 @@ This removes the `odoo.com` domain constraint from the Gmail Plugin program.
 
 Next, in the ZIP file, go to :menuselection:`mail-client-extensions-master --> gmail`, and open the
 file called :guilabel:`appsscript.json`. In the :guilabel:`urlFetchWhitelist` section, replace all
-the references to `odoo.com` with the domain of the Odoo database.
+the references to `odoo.com` with the domain of the eYssen database.
 
 Then, in the same :guilabel:`gmail` folder, open the file called :guilabel:`README.md`. Follow the
 instructions in the :guilabel:`README.md` file to push the Gmail Plugin files as a Google Project.
@@ -56,14 +56,14 @@ instructions in the :guilabel:`README.md` file to push the Gmail Plugin files as
    The computer must be able to run Linux commands in order to follow the instructions on the
    :guilabel:`README.md` file.
 
-After that, share the Google Project with the Gmail account that the user wishes to connect to Odoo.
-Then, click :guilabel:`Publish` and :guilabel:`Deploy from manifest`. Lastly, click
+After that, share the Google Project with the Gmail account that the user wishes to connect to
+eYssen. Then, click :guilabel:`Publish` and :guilabel:`Deploy from manifest`. Lastly, click
 :guilabel:`Install the add-on` to install the Gmail Plugin.
 
-Configure the Odoo database
----------------------------
+Configure the eYssen database
+-----------------------------
 
-The :guilabel:`Mail Plugin` feature must be enabled in the Odoo database in order to use the Gmail
+The :guilabel:`Mail Plugin` feature must be enabled in the eYssen database in order to use the Gmail
 Plugin. To enable the feature, go to :menuselection:`Settings --> General Settings`. Under the
 :guilabel:`Integrations` section, activate :guilabel:`Mail Plugin`, and then click :guilabel:`Save`.
 
@@ -77,15 +77,15 @@ Plugin. To enable the feature, go to :menuselection:`Settings --> General Settin
 Configure the Gmail inbox
 -------------------------
 
-In the Gmail inbox, a purple Odoo icon is now visible on the right side panel. Click on the Odoo
-icon to open up the Odoo plugin window. Then, click on any email in the inbox. Click
-:guilabel:`Authorize Access` in the plugin window to grant Odoo access to the Gmail inbox.
+In the Gmail inbox, a purple Odoo icon is now visible on the right side panel. Click on this icon to
+open up the plugin window. Then, click on any email in the inbox. Click :guilabel:`Authorize Access`
+in the plugin window to grant the plugin access to the Gmail inbox.
 
 .. image:: gmail/authorize-access.png
    :align: center
-   :alt: The Authorize Access button in the right sidebar of the Odoo plugin panel.
+   :alt: The Authorize Access button in the right sidebar of the plugin panel.
 
-Next, click :guilabel:`Login`. Then, enter the URL of the Odoo database that the user wishes to
+Next, click :guilabel:`Login`. Then, enter the URL of the eYssen database that the user wishes to
 connect to the Gmail inbox, and log in to the database.
 
 .. note::
@@ -93,6 +93,6 @@ connect to the Gmail inbox, and log in to the database.
    example, use `https://erp.mycompany.com`, not
    `https://erp.mycompany.com/odoo/action-menu`.
 
-Finally, click :guilabel:`Allow` to let Gmail access the Odoo database. The browser will then show
-a :guilabel:`Success!` message. After that, close the window. The Gmail inbox and Odoo database are
-now connected.
+Finally, click :guilabel:`Allow` to let Gmail access the eYssen database. The browser will then show
+a :guilabel:`Success!` message. After that, close the window. The Gmail inbox and eYssen database
+are now connected.

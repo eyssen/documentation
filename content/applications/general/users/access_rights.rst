@@ -3,7 +3,7 @@ Access rights
 =============
 
 *Access rights* are permissions that determine the content and applications users can access and
-edit. In Odoo, these permissions can be set for individual users or for groups of users. Limiting
+edit. In eYssen, these permissions can be set for individual users or for groups of users. Limiting
 permissions to only those who need them ensures that users do not modify or delete anything they
 should not have access to.
 
@@ -16,7 +16,7 @@ should not have access to.
 .. danger::
    Making changes to access rights can have a detrimental impact on the database. This includes
    *impotent admin*, which means that no user in the database can make changes to the access rights.
-   For this reason, Odoo recommends contacting an Odoo Business Analyst, or our Support Team, before
+   For this reason, it is recommended to contact eYssen before
    making changes.
 
 .. tip::
@@ -82,10 +82,10 @@ Create and modify groups
 ========================
 
 *Groups* are app-specific sets of permissions that are used to manage common access rights for a
-large amount of users. Administrators can modify the existing groups in Odoo, or create new ones to
-define rules for models within an application.
+large amount of users. Administrators can modify the existing groups in eYssen, or create new ones
+to define rules for models within an application.
 
-To access groups, first activate Odoo's :ref:`developer mode <developer-mode>`, then go to
+To access groups, first activate eYssen's :ref:`developer mode <developer-mode>`, then go to
 :menuselection:`Settings app --> Users & Companies --> Groups`.
 
 .. screenshot:: general-access-rights-groups-menu
@@ -132,7 +132,7 @@ The group form contains multiple tabs for managing all elements of the group. In
 
 - :guilabel:`Menus` tab: defines which models the group can have access to. Click
   :guilabel:`Add a line` to add a specific menu.
-- :guilabel:`Views` tab: lists which views in Odoo the group has access to. Click :guilabel:`Add a
+- :guilabel:`Views` tab: lists which views in eYssen the group has access to. Click :guilabel:`Add a
   line` to add a view to the group.
 - :guilabel:`Access Rights` tab: lists the first level of rights (models) that this group has. The
   :guilabel:`Name` column represents the name for the current group's access to the model
@@ -183,9 +183,8 @@ The group form contains multiple tabs for managing all elements of the group. In
 
      This record rule is to enable MRP consumption warnings for subcontractors.
 
-     Odoo has a library of preconfigured record rules for ease of use. Users without knowledge of
-     domains (and domain expressions) should consult an Odoo Business Analyst, or the Odoo Support
-     Team, before making changes.
+     eYssen has a library of preconfigured record rules for ease of use. Users without knowledge of
+     domains (and domain expressions) should contact eYssen before making changes.
 
 .. _access-rights/superuser:
 

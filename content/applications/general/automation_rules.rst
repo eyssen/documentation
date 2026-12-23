@@ -290,13 +290,13 @@ External
 Trigger automated actions based on a specific event in an external system or application using a
 :doc:`webhook <automation_rules/webhooks>`.
 
-After the webhook is configured in Odoo, where the webhook's URL is generated and the target record
-defined, it needs to be implemented in the external system.
+After the webhook is configured in eYssen, where the webhook's URL is generated and the target
+record defined, it needs to be implemented in the external system.
 
 .. warning::
   It is *highly recommended* to consult with a developer, solution architect, or another technical
   role when deciding to use webhooks and throughout the implementation process. If not properly
-  configured, webhooks may disrupt the Odoo database and can take time to revert.
+  configured, webhooks may disrupt the eYssen database and can take time to revert.
 
 .. screenshot:: general-automation-rules-webhook-trigger
    :menu: Settings ‣ Technical ‣ Automation ‣ Automation Rules
@@ -308,7 +308,7 @@ defined, it needs to be implemented in the external system.
 
 .. note::
    It is also possible to set up an automated action that :ref:`sends data to a external system's
-   webhook <general/automation-rules/action-webhook>` when an event occurs in your Odoo database.
+   webhook <general/automation-rules/action-webhook>` when an event occurs in your eYssen database.
 
 .. seealso::
    :doc:`Webhook documentation <automation_rules/webhooks>`

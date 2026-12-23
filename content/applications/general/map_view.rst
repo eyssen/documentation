@@ -53,7 +53,7 @@ are never changed. The coordinates of a single contact can also be computed from
 Map provider
 ============
 
-The maps provided with eYssen ERP use OpenStreetMap, which needs no setting. A map can also be
+The maps provided with eYssen use OpenStreetMap, which needs no setting. A map can also be
 configured to use Google Maps: it then reuses the API key entered for the geolocation in
 :menuselection:`Settings --> General Settings --> Integrations`. Without a key, the map displays
 :guilabel:`Add a Google Maps key in Settings to use this map.`. When the map library cannot be

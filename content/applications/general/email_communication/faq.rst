@@ -6,12 +6,12 @@ This page lists the most common emailing issues and their solutions.
 
 .. _email-issues-provider:
 
-Odoo is not an email provider
-=============================
+eYssen is not an email provider
+===============================
 
-Odoo does not function like a classic email inbox, such as Gmail, Outlook, Yahoo, etc.
+eYssen does not function like a classic email inbox, such as Gmail, Outlook, Yahoo, etc.
 
-While Odoo uses emails as a way to notify and communicate with users/customers, it is, by design,
+While eYssen uses emails as a way to notify and communicate with users/customers, it is, by design,
 not a replacement for a dedicated email server. Therefore, it might not behave in the expected way
 when compared to a traditional email inbox.
 
@@ -22,14 +22,14 @@ The main differences are the following:
   in the chatter of the related record. It prevents cluttering the database with multiple copies of
   the content of the same email (when sent to multiple recipients) if the content is already present
   in the chatter.
-- There is no concept of (blind) carbon copy ([B]CC). Odoo uses the concept of *followers* added to
-  a chatter to automatically decide when and how :ref:`a contact is notified
+- There is no concept of (blind) carbon copy ([B]CC). eYssen uses the concept of *followers* added
+  to a chatter to automatically decide when and how :ref:`a contact is notified
   <email-outbound-notifications>` or receives a copy of an email.
 - Incoming emails are handled by checking if the *TO* email address is a valid email address in the
-  Odoo database or, in case of a reply email, if there is a reference in the email header that
-  matches a message sent from the Odoo database. All other emails will be bounced and **not**
-  temporarily parked in a spam or quarantine folder. In other words, any email unrelated to an Odoo
-  database is lost.
+  eYssen database or, in case of a reply email, if there is a reference in the email header that
+  matches a message sent from the eYssen database. All other emails will be bounced and **not**
+  temporarily parked in a spam or quarantine folder. In other words, any email unrelated to an
+  eYssen database is lost.
 
 .. _email-issues-outgoing:
 
@@ -41,9 +41,9 @@ Outgoing emails
 Changing the email address of the admin user account
 ----------------------------------------------------
 
-When an Odoo database is created, the main admin account is assigned a placeholder email address. It
-is recommended to **replace the admin email address** with a valid email address to prevent outgoing
-email issues.
+When an eYssen database is created, the main admin account is assigned a placeholder email address.
+It is recommended to **replace the admin email address** with a valid email address to prevent
+outgoing email issues.
 
 To do so, on the admin account, click the user icon, click :guilabel:`My Profile` (or
 :guilabel:`Preferences`), and update the :guilabel:`Email` field found under the
@@ -75,7 +75,7 @@ Left-click the envelope to display information about the delivery, and, if possi
    :module: mail
    :notes: English UI, crop to the dialog.
 
-Click :guilabel:`See Error Details` to get extra information for the fail reason, **if** Odoo was
+Click :guilabel:`See Error Details` to get extra information for the fail reason, **if** eYssen was
 able to process the original error or bounce email.
 
 Click :guilabel:`Send & close` to retry sending the email to all **toggled-on**
@@ -85,7 +85,7 @@ Click :guilabel:`Send & close` to retry sending the email to all **toggled-on**
 Click :guilabel:`Ignore all` to ignore all currently failing emails and turn the envelope icon from
 red to white.
 
-Unsent emails also appear in the Odoo email queue. To access it, activate the :ref:`developer mode
+Unsent emails also appear in the eYssen email queue. To access it, activate the :ref:`developer mode
 <developer-mode>` and go to :menuselection:`Settings --> Technical --> Email: Emails`.
 
 .. screenshot:: general-email-faq-email-queue
@@ -104,7 +104,7 @@ Optionally, queued emails can be sent immediately by clicking :guilabel:`Send No
 
 .. note::
    Sent emails are periodically cleaned from the queue. This is controlled by the *Auto-Vacuum*
-   scheduled action that cleans redundant data on your Odoo database.
+   scheduled action that cleans redundant data on your eYssen database.
 
 .. _email-issues-outgoing-delivery-failure-messages:
 
@@ -135,10 +135,10 @@ If the sending limit is reached, you can:
   the unsent email.
 
 .. important::
-   Every email leaving your Odoo database counts towards the limit, whether triggered manually or
+   Every email leaving your eYssen database counts towards the limit, whether triggered manually or
    automatically. By default, any internal message, notification, logged note, etc., counts as an
    email if it notifies someone via email. This can be mitigated by receiving :ref:`notifications in
-   Odoo <discuss_app/notification_preferences>` instead of by email.
+   eYssen <discuss_app/notification_preferences>` instead of by email.
 
 .. _email-issues-outgoing-delivery-failure-messages-smtp:
 
@@ -152,8 +152,8 @@ emails between email servers and/or email clients.
 If you use :ref:`an external STMP server to send emails <email-outbound-custom-domain-smtp-server>`,
 a standard set of `SMTP error codes exists
 <https://en.wikipedia.org/wiki/List_of_SMTP_server_return_codes#Common_status_codes>`_. While the
-code numbers are not specific to Odoo, the exact content of the error message might vary from email
-server to email server.
+code numbers are not specific to eYssen, the exact content of the error message might vary from
+email server to email server.
 
 .. example::
    A 550 SMTP permanent delivery error from sendgrid.com:
@@ -183,9 +183,9 @@ If the issue cannot be resolved and keeps occurring, contact :ref:`your support 
 No error populated
 ******************
 
-Odoo is not always capable of providing information on the reason a delivery failed. The different
-email providers implement their own policy on bounced emails, and it is not always possible for Odoo
-to interpret it correctly.
+eYssen is not always capable of providing information on the reason a delivery failed. The different
+email providers implement their own policy on bounced emails, and it is not always possible for
+eYssen to interpret it correctly.
 
 If there is a recurring problem with the same customer or the same domain, contact :ref:`your
 support provider <email-issues-support>`.
@@ -194,7 +194,7 @@ support provider <email-issues-support>`.
    One of the most common reasons for an email failing to be sent with no error message is related
    to the :ref:`SPF <email-domain-spf>` or :ref:`DKIM <email-domain-dkim>` configuration. Also,
    verify that the implemented email notification setup is adapted to your business needs. See the
-   :doc:`Communication in Odoo by email documentation <../email_communication>` for more
+   :doc:`Communication in eYssen by email documentation <../email_communication>` for more
    information.
 
 .. _email-issues-outgoing-execution-time:
@@ -203,15 +203,15 @@ Execution time
 --------------
 
 The exact time of an email is sent is handled by a system utility *cron* (scheduled action) that can
-be used to schedule tasks to run automatically at predetermined intervals. Odoo uses this approach
+be used to schedule tasks to run automatically at predetermined intervals. eYssen uses this approach
 to send emails that are considered "not urgent" (i.e., newsletters formats such as mass mailing,
 and events). This avoids cluttering the mail servers and, instead, prioritizes
 individual communication.
 
 .. spoiler:: What is a cron?
 
-   A cron is an action that Odoo runs in the background to execute particular code to complete a
-   task. Odoo also creates cron triggers in certain workflows that can trigger a scheduled action
+   A cron is an action that eYssen runs in the background to execute particular code to complete a
+   task. eYssen also creates cron triggers in certain workflows that can trigger a scheduled action
    earlier than its scheduled date. Running a scheduled action manually or changing its frequency
    is generally not recommended, as it might create errors or break specific workflows.
 
@@ -275,7 +275,7 @@ order based on their creation date.
 Incoming emails
 ===============
 
-When there is an issue with incoming emails, there might not be an indication, per se, in Odoo. It
+When there is an issue with incoming emails, there might not be an indication, per se, in eYssen. It
 is the sending email client, who tries to contact a database, that will get a bounce message (most
 of the time a :guilabel:`550: mailbox unavailable` error message).
 
@@ -287,7 +287,7 @@ Email is not received
 If there is a recurring issue with the same client or domain, check the server logs and contact
 :ref:`your support provider <email-issues-support>`.
 
-Server logs are a text-only record of the actions performed by the Odoo server, with timestamps.
+Server logs are a text-only record of the actions performed by the eYssen server, with timestamps.
 They can be helpful to track emails received by or leaving the database: fetching errors of
 incoming mail servers, mail gateway errors, and repeated sending attempts appear in the logs. The
 logs are available to the system administrator or the hosting provider.
@@ -302,7 +302,7 @@ Information for support requests
 ================================
 
 Here is a list of helpful information to include when reaching out to your support provider (the
-hosting provider, your Odoo partner, or your system administrator):
+hosting provider, eYssen, or your system administrator):
 
 #. An export of the full email from the inbox. These are usually in `.eml` or `.msg` file formats
    containing technical information required for an investigation. The exact process to download the
@@ -330,11 +330,11 @@ hosting provider, your Odoo partner, or your system administrator):
       date/time when the email was sent (e.g., email sent on the 10th January 2024 11:45 AM Central
       European Time).
 
-#. An explanation of the exact flow that is being followed to normally receive those emails in Odoo.
-   Try to answer the following questions:
+#. An explanation of the exact flow that is being followed to normally receive those emails in
+   eYssen. Try to answer the following questions:
 
-   - Is this a notification message from a reply being received in Odoo?
-   - Is this a message being sent from the Odoo database?
+   - Is this a notification message from a reply being received in eYssen?
+   - Is this a message being sent from the eYssen database?
    - Is there an incoming email server being used, or is the email being redirected/forwarded
      through a custom email server or provider?
    - Is there an example of an email that has been correctly forwarded?
@@ -343,5 +343,6 @@ hosting provider, your Odoo partner, or your system administrator):
 #. An answer to the following questions:
 
    - Is it a generic issue or is it specific to a use case? If specific to a use case, which one?
-   - Is it working as expected? In case the email is sent using Odoo, the bounce email should reach
-     the Odoo database and display the :ref:`red envelope <email-issues-outgoing-delivery-failure>`.
+   - Is it working as expected? In case the email is sent using eYssen, the bounce email should
+     reach the eYssen database and display the :ref:`red envelope
+     <email-issues-outgoing-delivery-failure>`.

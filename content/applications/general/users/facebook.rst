@@ -2,7 +2,7 @@
 Facebook sign-in authentication
 ===============================
 
-The *Facebook* OAuth sign-in function allows Odoo users to sign in to their database with their
+The *Facebook* OAuth sign-in function allows eYssen users to sign in to their database with their
 Facebook account.
 
 .. tip::
@@ -100,8 +100,8 @@ After reviewing the information, click :guilabel:`Publish`.
    testing, and use cases, can be found in the `Meta for developers documentation
    <https://developers.facebook.com/docs/development>`_.
 
-Odoo setup
-==========
+eYssen setup
+============
 
 First, activate :ref:`Developer mode <developer-mode/activation>`.
 

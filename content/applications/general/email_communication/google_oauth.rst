@@ -1,10 +1,10 @@
-========================================
-Connect Gmail to Odoo using Google OAuth
-========================================
+==========================================
+Connect Gmail to eYssen using Google OAuth
+==========================================
 
-Odoo is compatible with Google's OAuth for Gmail. In order to send secure emails from a custom
+eYssen is compatible with Google's OAuth for Gmail. In order to send secure emails from a custom
 domain, all that is required is to configure a few settings on Google's *Workspace* platform, as
-well as on the back end of the Odoo database. This configuration works by using either a personal
+well as on the back end of the eYssen database. This configuration works by using either a personal
 email address or an address created by a custom domain.
 
 .. tip::
@@ -23,7 +23,7 @@ Create a new project
 
 To get started, go to the `Google API Console <https://console.developers.google.com>`_. Log in
 with your *Google Workspace* account if you have one, otherwise log in with your personal Gmail
-account (this should match the email address you want to configure in Odoo).
+account (this should match the email address you want to configure in eYssen).
 
 After that, click on :guilabel:`Create Project`, located on the far right of the :guilabel:`OAuth
 consent screen`. If a project has already been created in this account, then the :guilabel:`New
@@ -69,7 +69,7 @@ On the :guilabel:`OAuth consent screen` step, under the :guilabel:`App informati
 :guilabel:`User support` email field.
 
 Next, under :menuselection:`App Domain --> Authorized domains`, click on :guilabel:`Add Domain` and
-enter the domain of the Odoo database (e.g., `company-name.com`).
+enter the domain of the eYssen database (e.g., `company-name.com`).
 
 After that, under the :guilabel:`Developer contact information` section, enter the organization's
 email address. Google uses this email address to notify the organization about any changes to your
@@ -99,20 +99,20 @@ from the dropdown menu.
 - Under the :guilabel:`Authorized redirect URIs` label, click the button :guilabel:`ADD URI`, and
   then input `https://<odoo base url>/google_gmail/confirm` in the :guilabel:`URIs 1` field.
 - Next, click on :guilabel:`Create` to generate an OAuth :guilabel:`Client ID` and :guilabel:`Client
-  Secret`. Finally, copy each generated value for later use when configuring in Odoo, and then
-  navigate to the Odoo database.
+  Secret`. Finally, copy each generated value for later use when configuring in eYssen, and then
+  navigate to the eYssen database.
 
 .. image:: google_oauth/client-credentials.png
    :align: center
    :alt: Client ID and Client Secret for Google OAuth.
 
-Setup in Odoo
-=============
+Setup in eYssen
+===============
 
 Enter Google Credentials
 ------------------------
 
-First, open Odoo and navigate to the :guilabel:`Apps` module. Then, remove the :guilabel:`Apps`
+First, open eYssen and navigate to the :guilabel:`Apps` module. Then, remove the :guilabel:`Apps`
 filter from the search bar and type in `Google`. Install the module called :guilabel:`Google
 Gmail`.
 
@@ -143,14 +143,14 @@ Next, click on :guilabel:`Gmail OAuth Authentication` or :guilabel:`Gmail` (unde
 :guilabel:`Connect your Gmail Account`.
 
 A new window labeled :guilabel:`Google` opens to complete the authorization process. Select the
-appropriate email address that is being configured in Odoo.
+appropriate email address that is being configured in eYssen.
 
 If the email address is a personal account, then an extra step pops up, so click
-:guilabel:`Continue` to allow the verification and connect the Gmail account to Odoo.
+:guilabel:`Continue` to allow the verification and connect the Gmail account to eYssen.
 
-Then, allow Odoo to access the Google account by clicking on :guilabel:`Continue` or
+Then, allow eYssen to access the Google account by clicking on :guilabel:`Continue` or
 :guilabel:`Allow`. After that, the page navigates back to the newly configured outgoing email
-server in Odoo. The configuration automatically loads the token in Odoo, and a tag stating
+server in eYssen. The configuration automatically loads the token in eYssen, and a tag stating
 :guilabel:`Gmail Token Valid` appears in green.
 
 .. screenshot:: general-email-google-token-valid
@@ -160,7 +160,7 @@ server in Odoo. The configuration automatically loads the token in Odoo, and a t
    :module: google_gmail
    :notes: English UI, crop to the form.
 
-Finally, :guilabel:`Test the Connection`. A confirmation message should appear. The Odoo database
+Finally, :guilabel:`Test the Connection`. A confirmation message should appear. The eYssen database
 can now send safe, secure emails through Google using OAuth authentication.
 
 Google OAuth FAQ
@@ -191,12 +191,12 @@ populate.
    :alt: 403 Access Denied Error.
 
 To correct this error, return to the :guilabel:`OAuth consent screen` under :guilabel:`APIs &
-Services` and add test user(s) to the app. Add the email that you are configuring in Odoo.
+Services` and add test user(s) to the app. Add the email that you are configuring in eYssen.
 
 Gmail Module not updated
 ------------------------
 
-If the *Google Gmail* module in Odoo has not been updated to the latest version, then a
+If the *Google Gmail* module in eYssen has not been updated to the latest version, then a
 :guilabel:`Forbidden` error message populates.
 
 .. screenshot:: general-email-google-forbidden
@@ -223,4 +223,4 @@ To correct this error, delete the credentials already created and create new cre
 :guilabel:`Web Application` for the :guilabel:`Application Type`. Then, under :guilabel:`Authorized
 redirect URIs`, click :guilabel:`ADD URI` and type:
 `https://<odoo base url>/google_gmail/confirm` in the field, replacing `<odoo base url>` with the
-URL of the Odoo database (e.g., `https://erp.company-name.com`).
+URL of the eYssen database (e.g., `https://erp.company-name.com`).

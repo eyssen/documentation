@@ -1,17 +1,17 @@
 :show-content:
 
-==============================
-Communication in Odoo by email
-==============================
+================================
+Communication in eYssen by email
+================================
 
-Communication in Odoo related to records such as CRM opportunities, sales orders, invoices, ...
+Communication in eYssen related to records such as CRM opportunities, sales orders, invoices, ...
 have a discussion thread called **chatter**, often displayed on the right side of the record.
 
-On the chatter, you can send direct emails or Odoo notifications to the followers of a document
+On the chatter, you can send direct emails or eYssen notifications to the followers of a document
 (depending on their notification preferences), log internal notes, send SMSes,
 and schedule activities.
 
-If a follower replies to a message, the reply updates the chatter, and Odoo relays it to the
+If a follower replies to a message, the reply updates the chatter, and eYssen relays it to the
 followers as a notification. All emails - outgoing and incoming - appear in the same chatter.
 
 .. _email-online-sh:
@@ -29,7 +29,7 @@ Using your own domain
 ---------------------
 
 To send emails :ref:`from your own domain <email-outbound-custom-domain>`, **additional
-configuration is necessary** on the domain and within Odoo. This requires technical knowledge
+configuration is necessary** on the domain and within eYssen. This requires technical knowledge
 (mainly regarding DNS and mail protocols).
 
 By adding a domain and configuring the administration access rights, you can also access the
@@ -43,7 +43,7 @@ documentation.
 
 For incoming emails, after adding your own domain, :ref:`replies from customers will come back to
 your domain <email-inbound-custom-domain>`, and you will need to use one of the three possible ways
-to get the emails back into Odoo (using either :ref:`incoming mail server
+to get the emails back into eYssen (using either :ref:`incoming mail server
 <email-inbound-custom-domain-incoming-server>`, :ref:`redirection/forwarding
 <email-inbound-custom-domain-redirections>` or :ref:`DNS MX record
 <email-inbound-custom-domain-mx>`). Everything is covered in the :doc:`Manage inbound messages
@@ -69,7 +69,7 @@ If you are on-premise, you will have to completely configure your outgoing and i
 Using a third-party provider's mail server
 ==========================================
 
-Odoo's documentation also covers several popular mail servers. As they require specific
+eYssen's documentation also covers several popular mail servers. As they require specific
 authorizations and configuration, they add a layer of complexity. Research the requirements of
 the chosen provider before configuring it.
 

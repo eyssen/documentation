@@ -10,10 +10,10 @@ message for the right audience. This increases the quality of the message and th
 engagement rate with the customer.
 
 .. note::
-   Email templates in Odoo use QWeb or XML, which allows for editing emails in their final
+   Email templates in eYssen use QWeb or XML, which allows for editing emails in their final
    rendering, making customizations more robust, without having to edit any code whatsoever. This
-   means that Odoo can use a Graphical User Interface (GUI) to edit emails, which edits the backend
-   code. When the received email is read by the end user's program, different formatting and
+   means that eYssen can use a Graphical User Interface (GUI) to edit emails, which edits the
+   backend code. When the received email is read by the end user's program, different formatting and
    graphics will appear in the final form of it.
 
 Access email templates in :ref:`developer mode <developer-mode>` by navigating to
@@ -27,7 +27,7 @@ ability to directly edit the formatting and text in an email template, as well a
 links, buttons, or images.
 
 Additionally, the XML/HTML code of the email template can be edited directly, via the
-:guilabel:`</>` icon. Dynamic placeholders (referencing fields within Odoo) are also available for
+:guilabel:`</>` icon. Dynamic placeholders (referencing fields within eYssen) are also available for
 use in the email template.
 
 Powerbox
@@ -126,12 +126,12 @@ icon again.
 Dynamic placeholders
 --------------------
 
-*Dynamic placeholders* reference certain fields within the Odoo database to produce unique data in
+*Dynamic placeholders* reference certain fields within the eYssen database to produce unique data in
 the email template.
 
 .. example::
    Many companies like to customize their emails with a personalized piece of customer information
-   to grab attention. This can be accomplished in Odoo by referencing a field within a model by
+   to grab attention. This can be accomplished in eYssen by referencing a field within a model by
    inserting a dynamic placeholder. For example, a customer's name can be referenced in the email
    from the :guilabel:`Customer` field on the :guilabel:`Sales Order` model. The dynamic placeholder
    for this field is: `{{ object.partner_id }}`.
@@ -145,7 +145,7 @@ To use the dynamic placeholders in the :guilabel:`Body` of an email open the **p
 typing in `/` into the body of the email template under the :guilabel:`Content` tab. Scroll to the
 bottom of the options list, to :guilabel:`Marketing Tools`. Next, select :guilabel:`Dynamic
 Placeholder`. Then select the dynamic placeholder from a list of available options and follow the
-prompts to configure it with the desired corresponding Odoo field. Each dynamic placeholder will
+prompts to configure it with the desired corresponding eYssen field. Each dynamic placeholder will
 vary in configuration.
 
 .. screenshot:: general-email-template-dynamic-placeholder
@@ -166,7 +166,7 @@ vary in configuration.
    the email template is created for.
 
 .. warning::
-   Customizing email templates are out of the scope of Odoo Support.
+   Customizing email templates are out of the scope of eYssen Support.
 
 Rich text editor
 ----------------
@@ -217,7 +217,7 @@ masse using this template.
    :notes: English UI, developer mode active, crop to the relevant area.
 
 The :guilabel:`Reply To` field is **only** used for mass mailing (sending emails in bulk). Bulk
-emails can be sent in almost every Odoo application that has a list view option.
+emails can be sent in almost every eYssen application that has a list view option.
 
 To send mass mails, while in :guilabel:`list` view, check the boxes next to the desired records
 where the emails are to be sent, click the :guilabel:`Action` button (represented by a :guilabel:`⚙️
@@ -227,7 +227,7 @@ options can vary by the particular list view and application.
 If it is possible to send an email, a mail composer pop-up window appears, with values that can be
 defined and customized. This option will be available on the :guilabel:`Action` button on pages
 where emails can be sent in bulk---for example, on the :guilabel:`Customers` page of the CRM app.
-This action occurs throughout the Odoo database.
+This action occurs throughout the eYssen database.
 
 .. screenshot:: general-email-template-composer-mass
    :menu: Contacts ‣ List view ‣ select records ‣ Actions ‣ Send email
@@ -253,8 +253,8 @@ it, for blind carbon copy recipients, and default Cc and Bcc contacts can be set
 Transactional emails and corresponding URLs
 ===========================================
 
-In Odoo, multiple events can trigger the sending of automated emails. These emails are known as
-*transactional emails*, and sometimes contain links redirecting to the Odoo database.
+In eYssen, multiple events can trigger the sending of automated emails. These emails are known as
+*transactional emails*, and sometimes contain links redirecting to the eYssen database.
 
 By default, links generated by the database use the dynamic `web.base.url` key defined in the system
 parameters. For more information about this, see :ref:`system parameters
@@ -271,20 +271,20 @@ parameter used to generate all the links.
 
    .. example::
       If the :guilabel:`Value` of the :guilabel:`web.base.url` system parameter is equal to
-      `https://www.mycompany.com` and there are two separate companies in Odoo with different
+      `https://www.mycompany.com` and there are two separate companies in eYssen with different
       website URLs: `https://www.mycompany2.com` and `https://www.mycompany1.com`, the links created
-      by Odoo to share a document, or send a transactional email, come from the domain:
+      by eYssen to share a document, or send a transactional email, come from the domain:
       `https://www.mycompany.com`, regardless of which company sends the document or email.
 
-   This is not always the case, as some Odoo applications (*eCommerce*, for example) have a link
+   This is not always the case, as some eYssen applications (*eCommerce*, for example) have a link
    established in the database with the *Website* application. In that case, if a specific domain is
    defined for the website, the URL generated in the email template uses the domain defined on the
    corresponding website of the company.
 
    .. example::
-      When a customer makes a purchase on an Odoo *eCommerce* website, the order has an established
-      link with that website. As a result, the links in the confirmation email sent to the customer
-      use the domain name for that specific website.
+      When a customer makes a purchase on an eYssen *eCommerce* website, the order has an
+      established link with that website. As a result, the links in the confirmation email sent to
+      the customer use the domain name for that specific website.
 
 For more information about how to configure domains, check out the :doc:`domain name documentation
 </applications/websites/website/configuration/domain_names>`.
@@ -292,7 +292,7 @@ For more information about how to configure domains, check out the :doc:`domain 
 Updating translations within email templates
 --------------------------------------------
 
-In Odoo, email templates are automatically translated for all users in the database for all of the
+In eYssen, email templates are automatically translated for all users in the database for all of the
 languages installed. Changing the translations shouldn't be necessary. However, if for a specific
 reason, some of the translations need to be changed, it can be done.
 

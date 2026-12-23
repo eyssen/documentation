@@ -4,8 +4,8 @@
 Companies
 =========
 
-In Odoo, a company is an individual business entity that operates independently, with its own legal
-identity, financial records, and specific operational settings.
+In eYssen, a company is an individual business entity that operates independently, with its own
+legal identity, financial records, and specific operational settings.
 
 .. seealso::
    - :ref:`general/companies/branches`
@@ -136,9 +136,9 @@ as its address or logo. A branch can be a parent company of branches at a lower 
 multi-level architecture.
 
 .. important::
-   - Clarify the company's structure and hierarchy before creating companies and branches in Odoo. A
-     company defined as a parent cannot be converted into a branch later, as doing so may result in
-     :doc:`access rights <users/access_rights>` issues.
+   - Clarify the company's structure and hierarchy before creating companies and branches in eYssen.
+     A company defined as a parent cannot be converted into a branch later, as doing so may result
+     in :doc:`access rights <users/access_rights>` issues.
    - Always create the parent company first.
 
 To create a branch, follow these steps in the Settings app:
@@ -191,7 +191,7 @@ can manage all associated branches.
 Shared records
 ~~~~~~~~~~~~~~
 
-In Odoo, some records are, by default, either specific to a single entity or shared across the
+In eYssen, some records are, by default, either specific to a single entity or shared across the
 parent company and all its branches.
 
 When creating a quotation, invoice, or vendor bill, the active company or branch is automatically

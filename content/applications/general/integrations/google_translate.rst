@@ -2,13 +2,13 @@
 Google Translate
 ================
 
-*Google Translate* can be used to translate user generated text in the Odoo chatter.
+*Google Translate* can be used to translate user generated text in the eYssen chatter.
 
 Google API console
 ==================
 
-A majority of the setup for integrating *Google Translate* into Odoo is done with the *Google API
-console*. Once the following processes are complete, an *API key* is created to input in Odoo.
+A majority of the setup for integrating *Google Translate* into eYssen is done with the *Google API
+console*. Once the following processes are complete, an *API key* is created to input in eYssen.
 
 .. seealso::
    `Google Translate setup on Google <https://cloud.google.com/translate/docs/setup>`_
@@ -80,8 +80,8 @@ Copy the :guilabel:`API key` for use in the next section.
    restrictions can be set. This includes setting an application to restrict the use of the API key,
    and whether this API key can call any API.
 
-   It is recommended that the Odoo *Translate API* be restricted to **only** allow requests from the
-   configured Odoo database and to the *Cloud Translation API*.
+   It is recommended that the eYssen *Translate API* be restricted to **only** allow requests from
+   the configured eYssen database and to the *Cloud Translation API*.
 
    To add the website restriction, click :guilabel:`Websites`, under the :guilabel:`Set an
    application restriction`. Then, enter the address of the database *Google Translate* is being
@@ -96,10 +96,10 @@ Copy the :guilabel:`API key` for use in the next section.
    - Save the API key: copy the API key and store it somewhere secure.
    - Do **not** share the API key publicly or expose it in client-side code.
 
-Odoo configuration
-==================
+eYssen configuration
+====================
 
-To access the integration in Odoo, navigate to the :menuselection:`Settings app --> Discuss
+To access the integration in eYssen, navigate to the :menuselection:`Settings app --> Discuss
 section`. Enter the API key into the field labeled :guilabel:`Message Translation`. Then,
 :guilabel:`Save` the settings, and *Google Translate* can be used in any chatter throughout the
 database.

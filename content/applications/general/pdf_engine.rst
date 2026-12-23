@@ -3,11 +3,11 @@ PDF engine
 ==========
 
 The PDF reports (invoices, quotations, delivery slips, etc.) are produced from the report templates
-by a *PDF engine*. eYssen ERP offers two:
+by a *PDF engine*. eYssen offers two:
 
 - :guilabel:`Wkhtmltopdf`: the engine used so far. It stays the default, so that nothing changes in
   your printed documents as long as you do not choose otherwise;
-- :guilabel:`Paper Muncher`: a newer engine, which comes with the next major version of Odoo. The
+- :guilabel:`Paper Muncher`: a newer engine, which comes with the next major version. The
   report templates stay as they are.
 
 The engine can be chosen for the whole database, and for each report separately, so that a report

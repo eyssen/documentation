@@ -27,7 +27,7 @@ A variety of settings can be configured for digest emails, such as:
 .. note::
    By default, the :guilabel:`Digest Email` feature is enabled. :guilabel:`Your Odoo Periodic
    Digest` serves as the primary template, which includes all :abbr:`KPI (key performance
-   indicator)` measurements across the Odoo database, and is sent daily to administrators.
+   indicator)` measurements across the eYssen database, and is sent daily to administrators.
 
 .. warning::
    When creating duplicates of databases that have sending capabilities (not testing-mode), the
@@ -113,7 +113,7 @@ desired :abbr:`KPI (key performance indicator)`. After all :abbr:`KPIs (key perf
 are added (or deselected), click :guilabel:`Save`.
 
 The following :abbr:`KPIs (key performance indicators)` are available in the :guilabel:`KPIs` tab on
-a digest email template form out-of-box in Odoo:
+a digest email template form out-of-box in eYssen:
 
 .. screenshot:: general-digest-kpis
    :menu: Settings ‣ Statistics ‣ Configure Digest Emails ‣ (digest)

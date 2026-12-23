@@ -7,9 +7,10 @@ Manage outbound messages
 Sending emails with the default configuration
 =============================================
 
-If no outgoing mail server is configured in the database, Odoo sends emails through the SMTP server
-defined in the server's configuration file or command-line options (`smtp_server`, `smtp_port`,
-etc.). This default server is set up by the system administrator or the hosting provider.
+If no outgoing mail server is configured in the database, eYssen sends emails through the SMTP
+server defined in the server's configuration file or command-line options (`smtp_server`,
+`smtp_port`, etc.). This default server is set up by the system administrator or the hosting
+provider.
 
 The sender addresses are built from the company's :ref:`alias domain
 <email-outbound-alias-domain>`.
@@ -98,7 +99,7 @@ the custom domain mail server.
    :module: mail
    :notes: Simple schematic drawing, not a UI screenshot.
 
-To receive emails in the Odoo database within the corresponding chatter (CRM, invoices, sales
+To receive emails in the eYssen database within the corresponding chatter (CRM, invoices, sales
 orders, etc.), one of these three methods must be used:
 
 - :ref:`Redirections/forwarding <email-inbound-custom-domain-redirections>`,
@@ -106,7 +107,7 @@ orders, etc.), one of these three methods must be used:
 - :ref:`MX record <email-inbound-custom-domain-mx>` (requires advanced technical knowledge)
 
 Using a custom domain implies that specific :ref:`local-parts
-<email-outbound-custom-domain-smtp-server-local-part>` might be used by Odoo to send emails.
+<email-outbound-custom-domain-smtp-server-local-part>` might be used by eYssen to send emails.
 
 .. _email-outbound-custom-domain-smtp-server:
 
@@ -116,7 +117,7 @@ Sending emails with an external SMTP server
 .. note::
    An external outgoing mail server must be paired with a domain whose DNS records you can manage.
 
-To add an external SMTP server in Odoo, open :guilabel:`Settings`, and enable the :guilabel:`Use
+To add an external SMTP server in eYssen, open :guilabel:`Settings`, and enable the :guilabel:`Use
 Custom Email Servers` option found under the :guilabel:`Emails` section. Then, click
 :guilabel:`Save` at the top of the page to save the changes.
 
@@ -156,7 +157,7 @@ is recommended to consult your provider’s documentation.
 Local-part values
 ~~~~~~~~~~~~~~~~~
 
-Below are presented the different local-part values that can be used by Odoo to send emails. It
+Below are presented the different local-part values that can be used by eYssen to send emails. It
 might be required to whitelist them in your mail server:
 
 - The Alias Domain Bounce Alias (default value = `bounce`),
@@ -180,7 +181,7 @@ Setting up different servers for transactional and mass emails
 Personalized mail servers
 -------------------------
 
-Transactional emails and mass mailings can be sent using separate email servers in Odoo. Doing so
+Transactional emails and mass mailings can be sent using separate email servers in eYssen. Doing so
 means day-to-day emails, quotations, or invoices sent to clients will be handled as *transactional
 emails*. *Mass mailing emails*, including the sending of batches of invoices or quotations, will be
 managed by the Email Marketing application.
@@ -204,8 +205,8 @@ transactional emails are given priority.
    :notes: English UI, developer mode active, crop to the list.
 
 Now, go to :menuselection:`Email Marketing --> Configuration --> Settings`, enable
-:guilabel:`Dedicated Server`, and select the appropriate email server. Odoo uses the server with the
-lowest priority value for transactional emails, and the server selected here for mass mailings.
+:guilabel:`Dedicated Server`, and select the appropriate email server. eYssen uses the server with
+the lowest priority value for transactional emails, and the server selected here for mass mailings.
 
 .. screenshot:: general-email-outbound-dedicated-server
    :menu: Email Marketing ‣ Configuration ‣ Settings
@@ -224,37 +225,38 @@ FROM filtering
    the instructions of your provider.
 
 The :guilabel:`FROM Filtering` field allows for the use of a specific outgoing email server
-depending on the *From* email address or domain that Odoo is sending on behalf of. The **value must
-be a domain or a complete address** that matches the sender’s email address and is trusted on the
-outgoing mail server provider's side.
+depending on the *From* email address or domain that eYssen is sending on behalf of. The **value
+must be a domain or a complete address** that matches the sender’s email address and is trusted on
+the outgoing mail server provider's side.
 
 If FROM filtering is not used, emails will go out using the notification address.
 
 .. warning::
    Some outgoing mail servers require a specific configuration of the FROM filter.
 
-When an email is sent from Odoo, the following sequence is used to choose the outgoing email server:
+When an email is sent from eYssen, the following sequence is used to choose the outgoing email
+server:
 
-- First, Odoo searches for a server that has the same FROM filtering value as the From value (i.e.,
-  email address) defined in the outgoing email. This configuration is ideal if all users of a
+- First, eYssen searches for a server that has the same FROM filtering value as the From value
+  (i.e., email address) defined in the outgoing email. This configuration is ideal if all users of a
   company share the same domain but have different local-parts.
 
 .. example::
    If the sender's email address is `test@example.com`, only an email server having a FROM filtering
    value equal to `test@example.com` or `example.com` can be used.
 
-- If no server is found based on the first criteria, Odoo looks for the first server without a FROM
-  filtering value set. The email will be overridden with the notification address.
+- If no server is found based on the first criteria, eYssen looks for the first server without a
+  FROM filtering value set. The email will be overridden with the notification address.
 
-- If no server is found based on the second criteria, Odoo uses the first server, and the email will
-  be overridden with the notification address.
+- If no server is found based on the second criteria, eYssen uses the first server, and the email
+  will be overridden with the notification address.
 
 .. note::
-   To determine which server is first, Odoo uses the priority value (the lower the value is, the
+   To determine which server is first, eYssen uses the priority value (the lower the value is, the
    higher the priority is). Failing to do so, the first server is determined by the servers' names,
    using alphabetical order.
 
-- If there is no mail server, Odoo relies on the :ref:`system parameter
+- If there is no mail server, eYssen relies on the :ref:`system parameter
   <email-outbound-default-from-filtering>` value.
 
 It is also possible to combine an outgoing mail server record with the default mail server of the
@@ -344,15 +346,16 @@ When an email is sent from the chatter, customers can reply directly to it. If a
 directly to an email, the answer is logged in the same chatter, thus functioning as a message thread
 related to the record.
 
-Upon receiving the reply, Odoo then uses the subscribed followers (based on the subscribed subtypes)
-to send them a notification by email, or in the Odoo inbox, depending on the user’s preferences.
+Upon receiving the reply, eYssen then uses the subscribed followers (based on the subscribed
+subtypes) to send them a notification by email, or in the eYssen inbox, depending on the user’s
+preferences.
 
 .. example::
    If a customer with the email address `“Mary” <mary@customer.example.com>` makes a direct reply to
-   an email coming from the Odoo database, Odoo's default behavior is to redistribute the email's
-   content to all other followers within the thread.
+   an email coming from the eYssen database, eYssen's default behavior is to redistribute the
+   email's content to all other followers within the thread.
 
-   As Mary’s domain does not belong to the alias domain, Odoo overrides the email address and uses
+   As Mary’s domain does not belong to the alias domain, eYssen overrides the email address and uses
    the notification email address to notify the followers. This override depends on the
    configuration done in the database. By default, the email `FROM` address will be overridden with
    the value `notifications@company-name.com` instead of `mary@customer.example.com`.

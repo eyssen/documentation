@@ -1,10 +1,10 @@
-=======================================================
-Connect Microsoft Outlook 365 to Odoo using Azure OAuth
-=======================================================
+=========================================================
+Connect Microsoft Outlook 365 to eYssen using Azure OAuth
+=========================================================
 
-Odoo is compatible with Microsoft's Azure OAuth for Microsoft 365. In order to send and receive
+eYssen is compatible with Microsoft's Azure OAuth for Microsoft 365. In order to send and receive
 secure emails from a custom domain, all that is required is to configure a few settings on the
-Azure platform and on the back end of the Odoo database. This configuration works with either a
+Azure platform and on the back end of the eYssen database. This configuration works with either a
 personal email address or an address created by a custom domain.
 
 .. seealso::
@@ -46,7 +46,7 @@ After the URL has been added to the field, :guilabel:`Register` the application,
 API permissions
 ---------------
 
-The :guilabel:`API permissions` should be set next. Odoo will need specific API permissions to be
+The :guilabel:`API permissions` should be set next. eYssen will need specific API permissions to be
 able to read (IMAP) and send (SMTP) emails in the Microsoft 365 setup. First, click the
 :guilabel:`API permissions` link, located in the left menu bar. Next, click on the :guilabel:`(+)
 Add a Permission` button and select :guilabel:`Microsoft Graph` under :guilabel:`Commonly Used
@@ -63,7 +63,7 @@ In the search bar, search for the following :guilabel:`Delegated permissions` an
 
 .. image:: azure_oauth/permissions.png
    :align: center
-   :alt: API permissions needed for Odoo integration are listed under the Microsoft Graph.
+   :alt: API permissions needed for eYssen integration are listed under the Microsoft Graph.
 
 Assign users and groups
 =======================
@@ -86,14 +86,14 @@ added, or only :guilabel:`Users`. Personal accounts will only allow for :guilabe
 added.
 
 Under :guilabel:`Users` or :guilabel:`Groups`, click on :guilabel:`None Selected` and add the users
-or group of users that will be sending emails from the :guilabel:`Microsoft account` in Odoo.
+or group of users that will be sending emails from the :guilabel:`Microsoft account` in eYssen.
 :guilabel:`Add` the users/groups, click :guilabel:`Select`, and then :guilabel:`Assign` them to the
 application.
 
 Create credentials
 ------------------
 
-Now that the Microsoft Azure app is set up, credentials need to be created for the Odoo setup.
+Now that the Microsoft Azure app is set up, credentials need to be created for the eYssen setup.
 These include the :guilabel:`Client ID` and :guilabel:`Client Secret`. To start, the
 :guilabel:`Client ID` can be copied from the :guilabel:`Overview` page of the app. The
 :guilabel:`Client ID` or :guilabel:`Application ID` is located under the :guilabel:`Display Name`
@@ -125,20 +125,20 @@ The :guilabel:`Secret ID` is not needed.
    :align: center
    :alt: Client Secret Value or Value in the app's credentials.
 
-After these steps, the following items should be ready to be set up in Odoo:
+After these steps, the following items should be ready to be set up in eYssen:
 
 - A client ID (:guilabel:`Client ID` or :guilabel:`Application ID`)
 - A client secret (:guilabel:`Value` or :guilabel:`Client Secret Value`)
 
 This completes the setup on the :guilabel:`Microsoft Azure Portal` side.
 
-Setup in Odoo
-=============
+Setup in eYssen
+===============
 
 Enter Microsoft Outlook credentials
 -----------------------------------
 
-First, open the Odoo database and navigate to the :guilabel:`Apps` module. Then, remove the
+First, open the eYssen database and navigate to the :guilabel:`Apps` module. Then, remove the
 :guilabel:`Apps` filter from the search bar and type in `Outlook`. After that, install the module
 called :guilabel:`Microsoft Outlook`.
 
@@ -173,15 +173,15 @@ If the :guilabel:`From Filter` field is empty, enter either a :ref:`domain or em
 Then, click on :guilabel:`Connect your Outlook account`.
 
 A new window from Microsoft opens to complete the :guilabel:`authorization process`. Select the
-appropriate email address that is being configured in Odoo.
+appropriate email address that is being configured in eYssen.
 
 .. image:: azure_oauth/verify-outlook.png
    :align: center
-   :alt: Permission page to grant access between newly created app and Odoo.
+   :alt: Permission page to grant access between newly created app and eYssen.
 
-Then, allow Odoo to access the Microsoft account by clicking on :guilabel:`Yes`. After this, the
-page will navigate back to the newly configured :guilabel:`Outgoing Mail Server` in Odoo. The
-configuration automatically loads the :guilabel:`token` in Odoo, and a tag stating
+Then, allow eYssen to access the Microsoft account by clicking on :guilabel:`Yes`. After this, the
+page will navigate back to the newly configured :guilabel:`Outgoing Mail Server` in eYssen. The
+configuration automatically loads the :guilabel:`token` in eYssen, and a tag stating
 :guilabel:`Outlook Token Valid` appears in green.
 
 .. screenshot:: general-email-azure-token-valid
@@ -191,8 +191,8 @@ configuration automatically loads the :guilabel:`token` in Odoo, and a tag stati
    :module: microsoft_outlook
    :notes: English UI, crop to the form.
 
-Finally, click :guilabel:`Test Connection`. A confirmation message should appear. The Odoo database
-can now send safe, secure emails through Microsoft Outlook using OAuth authentication.
+Finally, click :guilabel:`Test Connection`. A confirmation message should appear. The eYssen
+database can now send safe, secure emails through Microsoft Outlook using OAuth authentication.
 
 .. _azure_oauth/notifications:
 
@@ -296,5 +296,5 @@ The incoming account should be configured in a similar way to the outgoing email
 to the :guilabel:`Incoming Mail Servers` in the :guilabel:`Technical Menu` and :guilabel:`Create` a
 new configuration. Check or Select the button next to :guilabel:`Outlook Oauth Authentication` and
 enter the :guilabel:`Microsoft Outlook username`.  Click on :guilabel:`Connect your Outlook
-account`. Odoo will state: :guilabel:`Outlook Token Valid` Now :guilabel:`Test and Confirm` the
-account. The account should be ready to receive email to the Odoo database.
+account`. eYssen will state: :guilabel:`Outlook Token Valid` Now :guilabel:`Test and Confirm` the
+account. The account should be ready to receive email to the eYssen database.

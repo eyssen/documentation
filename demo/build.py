@@ -1210,7 +1210,7 @@ class Story:
             self.ids, self.models = json.loads(memory.read_text())
             self.story['steps'] = [step for step in self.story['steps'] if set(step) & {'shot', 'paper', 'sheet'}]
         else:
-            subprocess.run(['dropdb', '--if-exists', self.db], check=True, stderr=subprocess.DEVNULL)
+            subprocess.run(['dropdb', '--if-exists', '--force', self.db], check=True, stderr=subprocess.DEVNULL)
             subprocess.run(['createdb', '-T', base, self.db], check=True)
             shutil.rmtree(store / self.db, ignore_errors=True)
             subprocess.run(['cp', '-cR', str(store / base), str(store / self.db)], check=True)
@@ -1252,7 +1252,7 @@ class Story:
             if keep:
                 memory.write_text(json.dumps([self.ids, self.models]))
             else:
-                subprocess.run(['dropdb', '--if-exists', self.db], check=False)
+                subprocess.run(['dropdb', '--if-exists', '--force', self.db], check=False)
                 shutil.rmtree(store / self.db, ignore_errors=True)
 
 

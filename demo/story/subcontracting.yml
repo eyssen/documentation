@@ -1,0 +1,46 @@
+# Subcontracting: basic, with components sent to the subcontractor, and with components dropshipped to it.
+base: subcontracting
+app: mrp.menu_mrp_root
+modules: [contacts, eyssen_accountant, purchase, stock, mrp, mrp_subcontracting, mrp_subcontracting_purchase, mrp_subcontracting_dropshipping]
+
+steps:
+  - find: {key: wh, model: stock.warehouse, domain: [[company_id, "=", "@company"]]}
+  - record: {key: bolt, model: res.partner, values: {name: {en: "Bench Assembly LLC", hu: "Szerelőpad Kft.", es: "Montajes Banco, S.L.", ro: "Atelier Montaj S.R.L."}, is_company: true, supplier_rank: 1, email: workshop@assembly.example, country_id: {field: [timber, country_id]}}}
+  - record: {key: frame_r, model: product.product, values: {name: {en: "Table frame", hu: "Asztalkeret", es: "Estructura de mesa", ro: "Cadru de masă"}, type: consu, is_storable: true, standard_price: {round: 60}, route_ids: {raw: [[4, "@xml:mrp_subcontracting.route_resupply_subcontractor_mto"]]}, seller_ids: [{partner_id: "@metal", price: {round: 60}, delay: 2}]}}
+  - record: {key: frame_d, model: product.product, values: {name: {en: "Table frame, XL", hu: "Asztalkeret, XL", es: "Estructura de mesa, XL", ro: "Cadru de masă, XL"}, type: consu, is_storable: true, standard_price: {round: 60}, route_ids: {raw: [[4, "@xml:mrp_subcontracting_dropshipping.route_subcontracting_dropshipping"], [4, "@xml:purchase_stock.route_warehouse0_buy"]]}, seller_ids: [{partner_id: "@metal", price: {round: 60}, delay: 2}]}}
+  - record: {key: top_r, model: product.product, values: {name: {en: "Table top", hu: "Asztallap", es: "Tablero de mesa", ro: "Blat de masă"}, type: consu, is_storable: true, standard_price: {round: 80}, route_ids: {raw: [[4, "@xml:mrp_subcontracting.route_resupply_subcontractor_mto"]]}, seller_ids: [{partner_id: "@metal", price: {round: 80}, delay: 2}]}}
+  - record: {key: top_d, model: product.product, values: {name: {en: "Table top, XL", hu: "Asztallap, XL", es: "Tablero de mesa, XL", ro: "Blat de masă, XL"}, type: consu, is_storable: true, standard_price: {round: 80}, route_ids: {raw: [[4, "@xml:mrp_subcontracting_dropshipping.route_subcontracting_dropshipping"], [4, "@xml:purchase_stock.route_warehouse0_buy"]]}, seller_ids: [{partner_id: "@metal", price: {round: 80}, delay: 2}]}}
+  - record: {key: legs, model: product.product, values: {name: {en: "Set of table legs", hu: "Asztalláb készlet", es: "Juego de patas", ro: "Set picioare de masă"}, type: consu, standard_price: {round: 40}}}
+  - record: {key: plate, model: product.product, values: {name: {en: "Oak table top", hu: "Tölgy asztallap", es: "Tablero de roble", ro: "Blat din stejar"}, type: consu, standard_price: {round: 55}}}
+  - record: {key: basic, model: product.product, values: {name: {en: "Meeting table", hu: "Tárgyalóasztal", es: "Mesa de reuniones", ro: "Masă de ședințe"}, type: consu, is_storable: true, list_price: {round: 390}, standard_price: {round: 190}, route_ids: {raw: [[4, "@xml:purchase_stock.route_warehouse0_buy"]]}, seller_ids: [{partner_id: "@bolt", price: {round: 95}, delay: 5}]}}
+  - find: {key: basic_t, field: [basic, product_tmpl_id]}
+  - record: {key: bom_basic, model: mrp.bom, values: {product_tmpl_id: "@basic_t", product_qty: 1, type: subcontract, subcontractor_ids: ["@bolt"], produce_delay: 5, bom_line_ids: [{product_id: "@legs", product_qty: 1}, {product_id: "@plate", product_qty: 1}]}}
+  - record: {key: resup, model: product.product, values: {name: {en: "Bistro table", hu: "Bisztróasztal", es: "Mesa de bistró", ro: "Masă de bistro"}, type: consu, is_storable: true, list_price: {round: 450}, standard_price: {round: 190}, route_ids: {raw: [[4, "@xml:purchase_stock.route_warehouse0_buy"]]}, seller_ids: [{partner_id: "@bolt", price: {round: 95}, delay: 5}]}}
+  - find: {key: resup_t, field: [resup, product_tmpl_id]}
+  - record: {key: bom_resup, model: mrp.bom, values: {product_tmpl_id: "@resup_t", product_qty: 1, type: subcontract, subcontractor_ids: ["@bolt"], produce_delay: 5, bom_line_ids: [{product_id: "@frame_r", product_qty: 1}, {product_id: "@top_r", product_qty: 1}]}}
+  - record: {key: drop, model: product.product, values: {name: {en: "Conference table", hu: "Konferenciaasztal", es: "Mesa de conferencias", ro: "Masă de conferință"}, type: consu, is_storable: true, list_price: {round: 510}, standard_price: {round: 190}, route_ids: {raw: [[4, "@xml:purchase_stock.route_warehouse0_buy"]]}, seller_ids: [{partner_id: "@bolt", price: {round: 95}, delay: 5}]}}
+  - find: {key: drop_t, field: [drop, product_tmpl_id]}
+  - record: {key: bom_drop, model: mrp.bom, values: {product_tmpl_id: "@drop_t", product_qty: 1, type: subcontract, subcontractor_ids: ["@bolt"], produce_delay: 5, bom_line_ids: [{product_id: "@frame_d", product_qty: 1}, {product_id: "@top_d", product_qty: 1}]}}
+  - stock: {lines: [[frame_r, 40], [top_r, 40]]}
+  - shot: {id: manufacturing-subcontracting-setting, open: mrp.action_mrp_configuration, mark: ".o_setting_box:has(%module_mrp_subcontracting)"}
+  - shot: {id: manufacturing-subcontracting-basic-bom-type, record: bom_basic, open: &boms mrp.mrp_bom_form_action, mark: ["%type", "%subcontractor_ids"]}
+  - shot: {id: manufacturing-subcontracting-resupply-bom-type, record: bom_resup, open: *boms, mark: ["%type", "%subcontractor_ids"], crop: form}
+  - shot: {id: manufacturing-subcontracting-dropship-bom-type, record: bom_drop, open: *boms, mark: ["%type", "%subcontractor_ids"], crop: form}
+  - shot: {id: manufacturing-subcontracting-lead-times-basic-delivery, record: basic_t, open: &prods stock.product_template_action_product, app: stock.menu_stock_root, tab: purchase, mark: "%seller_ids th[data-name=delay], %seller_ids td[name=delay]"}
+  - shot: {id: manufacturing-subcontracting-lead-times-resupply-delivery, record: resup_t, open: *prods, app: stock.menu_stock_root, tab: purchase, mark: "%seller_ids th[data-name=delay], %seller_ids td[name=delay]", crop: form}
+  - shot: {id: manufacturing-subcontracting-lead-times-dropship-delivery, record: drop_t, open: *prods, app: stock.menu_stock_root, tab: purchase, mark: "%seller_ids th[data-name=delay], %seller_ids td[name=delay]", crop: form}
+  - shot: {id: manufacturing-subcontracting-lead-times-resupply-manuf, record: bom_resup, open: *boms, tab: miscellaneous, mark: "%produce_delay", crop: form}
+  - shot: {id: manufacturing-subcontracting-lead-times-dropship-manuf, record: bom_drop, open: *boms, tab: miscellaneous, mark: "%produce_delay", crop: form}
+  - purchase: {key: po_basic, partner: bolt, at: 0, lines: [[basic, 4, 95]], then: button_confirm}
+  - purchase: {key: po_resup, partner: bolt, at: 0, lines: [[resup, 6, 95]], then: button_confirm}
+  - purchase: {key: po_drop, partner: bolt, at: 0, lines: [[drop, 5, 95]], then: button_confirm}
+  - shot: {id: manufacturing-subcontracting-basic-po, record: po_basic, open: &pos purchase.purchase_form_action, app: &pur purchase.menu_purchase_root, mark: "button[name=action_view_picking]"}
+  - shot: {id: manufacturing-subcontracting-lead-times-basic-arrival, record: po_basic, open: *pos, app: *pur, mark: "%date_planned", crop: form}
+  - shot: {id: manufacturing-subcontracting-resupply-po, record: po_resup, open: *pos, app: *pur, mark: "button[name=action_view_subcontracting_resupply]"}
+  - find: {key: rs, model: stock.picking, domain: [[picking_type_id.sequence_code, "=", RES]], order: id desc}
+  - shot: {id: manufacturing-subcontracting-lead-times-resupply-scheduled, record: rs, open: stock.action_picking_tree_all, app: stock.menu_stock_root, mark: "%scheduled_date, %date_deadline"}
+  - shot: {id: manufacturing-subcontracting-dropship-subcontractor-po, record: po_drop, open: *pos, app: *pur, mark: "button[name=action_view_picking]"}
+  - find: {key: po_vendor, model: purchase.order, domain: [[partner_id, "=", "@metal"]], order: id desc}
+  - shot: {id: manufacturing-subcontracting-lead-times-dropship-deadline, record: po_vendor, open: *pos, app: *pur, mark: "%date_order, %date_planned"}
+  - write: {key: po_vendor, values: {}, then: [button_confirm]}
+  - shot: {id: manufacturing-subcontracting-dropship-vendor-po, record: po_vendor, open: *pos, app: *pur, mark: "button[name=action_view_dropship]"}

@@ -345,7 +345,7 @@ class Story:
         env['account.journal'].search([('type', '=', 'bank')]).write({'currency_id': currency.id})
         if tax := dict(world['sales_tax'].get(place, {})):
             group = tax.pop('group')
-            company.account_sale_tax_id.write({**tax, 'invoice_label': tax['name']})
+            (company.account_sale_tax_id + company.account_purchase_tax_id).write({**tax, 'invoice_label': tax['name']})
             company.account_sale_tax_id.tax_group_id.name = group
         env['product.pricelist'].with_context(active_test=False).search([]).write({'currency_id': currency.id})
         user = env.ref('base.user_admin')
@@ -378,7 +378,8 @@ class Story:
                                              'language_ids': [Command.set(language.ids)]})
             address = f"{vals['street']}, {vals['city']}"
             for old, new in {'3575 Fake Buena Vista Avenue': address, 'info@yourcompany.example.com': world['company_email'],
-                             'info@yourcompany.com': world['company_email'], '+1 555-555-5556': conf['phone'],
+                             'info@yourcompany.com': world['company_email'], 'info@sucompañía.example.com': world['company_email'],
+                             'info@sucompañía.com': world['company_email'], '+1 555-555-5556': conf['phone'],
                              'tel:+1 (650) 555-0111': 'tel:' + conf['phone'], '+1 (650) 555-0111': conf['phone']}.items():
                 env.cr.execute("UPDATE ir_ui_view SET arch_db = replace(arch_db::text, %s, %s)::jsonb WHERE arch_db::text LIKE %s",
                                (old, new, f'%{old}%'))

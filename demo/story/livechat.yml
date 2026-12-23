@@ -1,0 +1,122 @@
+# Live chat: channels, chatbots, conversations, ratings and reports.
+base: livechat
+app: im_livechat.menu_livechat_root
+modules: [contacts, crm, website, im_livechat, website_livechat, crm_livechat]
+
+steps:
+  - settings: {group_use_lead: true}
+  - record: {key: u1, model: res.users, values: {login: laura, name: {en: "Laura Bennett", hu: "Szabó Eszter", es: "Marta Serrano Gil", ro: "Ioana Stan"}, email: laura@eyssen.example, groups_id: ["@xml:base.group_user", "@xml:im_livechat.im_livechat_group_user"]}}
+  - find: {key: laura, field: [u1, partner_id]}
+  - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - find: {key: admin, model: res.partner, domain: [[id, "=", "@xml:base.partner_admin"]]}
+  - write: {key: me_user, values: {groups_id: {raw: [[4, "@xml:im_livechat.im_livechat_group_manager"]]}, livechat_username: {en: Emma, hu: Anita, es: Lucía, ro: Ana}}}
+  - find: {key: site, model: im_livechat.channel, domain: [], order: id}
+  - write: {key: site, values: {name: {en: "Website chat", hu: Webhelycsevegés, es: "Chat del sitio web", ro: "Chat pe site"}, user_ids: ["@me_user", "@u1"], button_text: {en: "Have a question? Chat with us.", hu: "Kérdése van? Írjon nekünk!", es: "¿Tiene alguna pregunta? Escríbanos.", ro: "Aveți o întrebare? Scrieți-ne."}, default_message: {en: "Hello, how can we help you?", hu: "Üdvözöljük! Miben segíthetünk?", es: "Hola, ¿en qué podemos ayudarle?", ro: "Bună ziua, cu ce vă putem ajuta?"}}}
+
+  # --- Conversations of the last two weeks -----------------------------------------------------------
+  - chat: {channel: site, agent: laura, visitor: &v1 {en: "Visitor 112", hu: "112. látogató", es: "Visitante 112", ro: "Vizitator 112"}, at: -12, hour: "9:20", rating: 5, feedback: {en: "Fast and friendly answer.", hu: "Gyors és kedves válasz.", es: "Respuesta rápida y amable.", ro: "Răspuns rapid și amabil."}, lines: &t1 [[visitor, {en: "Do you deliver to other cities?", hu: "Más városokba is szállítanak?", es: "¿Hacen entregas en otras ciudades?", ro: "Livrați și în alte orașe?"}], [agent, {en: "Yes, delivery is available nationwide.", hu: "Igen, az egész országban szállítunk.", es: "Sí, entregamos en todo el país.", ro: "Da, livrăm în toată țara."}], [visitor, {en: "Great, thank you!", hu: "Remek, köszönöm!", es: "¡Estupendo, gracias!", ro: "Excelent, mulțumesc!"}]]}
+  - chat: {channel: site, agent: admin, visitor: &v2 {en: "Visitor 118", hu: "118. látogató", es: "Visitante 118", ro: "Vizitator 118"}, at: -11, hour: "11:05", rating: 5, feedback: {en: "", hu: "", es: "", ro: ""}, lines: &t2 [[visitor, {en: "How long is the warranty on the desks?", hu: "Mennyi az asztalok garanciája?", es: "¿Cuánto dura la garantía de los escritorios?", ro: "Cât durează garanția birourilor?"}], [agent, {en: "Five years on the frame and two years on the top.", hu: "A vázra öt, a lapra két év.", es: "Cinco años para la estructura y dos para el tablero.", ro: "Cinci ani pentru cadru și doi ani pentru blat."}], [visitor, {en: "Thanks, that is what I wanted to know.", hu: "Köszönöm, erre voltam kíváncsi.", es: "Gracias, era lo que quería saber.", ro: "Mulțumesc, asta voiam să știu."}]]}
+  - chat: {channel: site, agent: laura, visitor: {en: "Visitor 121", hu: "121. látogató", es: "Visitante 121", ro: "Vizitator 121"}, at: -10, hour: "14:40", rating: 3, pace: 140, feedback: {en: "I had to wait a little.", hu: "Egy kicsit várnom kellett.", es: "Tuve que esperar un poco.", ro: "A trebuit să aștept puțin."}, lines: *t1}
+  - chat: {channel: site, agent: admin, visitor: {en: "Visitor 125", hu: "125. látogató", es: "Visitante 125", ro: "Vizitator 125"}, at: -8, hour: "10:15", rating: 5, feedback: {en: "Very helpful advice.", hu: "Nagyon hasznos tanácsot kaptam.", es: "Un consejo muy útil.", ro: "Sfaturi foarte utile."}, lines: *t2}
+  - chat: {channel: site, agent: laura, visitor: {en: "Visitor 131", hu: "131. látogató", es: "Visitante 131", ro: "Vizitator 131"}, at: -7, hour: "13:30", rating: 5, lines: *t2}
+  - chat: {channel: site, agent: laura, visitor: {en: "Visitor 134", hu: "134. látogató", es: "Visitante 134", ro: "Vizitator 134"}, at: -6, hour: "9:50", rating: 1, pace: 260, feedback: {en: "Nobody could tell me the price.", hu: "Senki nem tudta megmondani az árat.", es: "Nadie pudo decirme el precio.", ro: "Nimeni nu mi-a putut spune prețul."}, lines: *t1}
+  - chat: {channel: site, agent: admin, visitor: {en: "Visitor 140", hu: "140. látogató", es: "Visitante 140", ro: "Vizitator 140"}, at: -5, hour: "15:10", rating: 5, feedback: {en: "Thank you for the quick help!", hu: "Köszönöm a gyors segítséget!", es: "¡Gracias por la ayuda rápida!", ro: "Mulțumesc pentru ajutorul rapid!"}, lines: *t1}
+  - chat: {channel: site, agent: laura, visitor: {en: "Visitor 143", hu: "143. látogató", es: "Visitante 143", ro: "Vizitator 143"}, at: -4, hour: "11:25", rating: 3, pace: 90, lines: *t2}
+  - chat: {channel: site, agent: admin, visitor: {en: "Visitor 147", hu: "147. látogató", es: "Visitante 147", ro: "Vizitator 147"}, at: -3, hour: "9:35", rating: 5, lines: *t1}
+  - chat:
+      key: long
+      channel: site
+      agent: admin
+      visitor: {en: "Visitor 152", hu: "152. látogató", es: "Visitante 152", ro: "Vizitator 152"}
+      at: -1
+      hour: "10:10"
+      rating: 5
+      feedback: {en: "I got an answer to everything.", hu: "Mindenre választ kaptam.", es: "Me respondieron a todo.", ro: "Am primit răspuns la toate întrebările."}
+      lines:
+        - [visitor, {en: "Hello, I am furnishing an office for eight people.", hu: "Jó napot, nyolcfős irodát rendezek be.", es: "Hola, estoy amueblando una oficina para ocho personas.", ro: "Bună ziua, mobilez un birou pentru opt persoane."}]
+        - [agent, {en: "Hello, happy to help. Which furniture do you need?", hu: "Üdvözlöm, szívesen segítek. Milyen bútorra van szüksége?", es: "Hola, encantada de ayudarle. ¿Qué muebles necesita?", ro: "Bună ziua, vă ajut cu plăcere. De ce mobilier aveți nevoie?"}]
+        - [visitor, {en: "Eight oak desks and the same number of chairs.", hu: "Nyolc tölgyfa íróasztalra és ugyanennyi székre.", es: "Ocho escritorios de roble y otras tantas sillas.", ro: "Opt birouri din stejar și tot atâtea scaune."}]
+        - [agent, {en: "Both are in stock at the moment.", hu: "Jelenleg mindkettő van raktáron.", es: "Ahora mismo hay existencias de ambos.", ro: "Ambele sunt acum în stoc."}]
+        - [visitor, {en: "Can you assemble them as well?", hu: "Össze is szerelik?", es: "¿También los montan?", ro: "Le și montați?"}]
+        - [agent, {en: "Yes, our colleagues assemble everything on delivery.", hu: "Igen, kollégáink a szállításkor mindent összeszerelnek.", es: "Sí, nuestros compañeros montan todo en la entrega.", ro: "Da, colegii noștri montează totul la livrare."}]
+        - [visitor, {en: "How soon could you deliver?", hu: "Milyen hamar tudják szállítani?", es: "¿En cuánto tiempo podrían entregarlo?", ro: "Cât de repede puteți livra?"}]
+        - [agent, {en: "Next week, Tuesday or Thursday.", hu: "A jövő héten, kedden vagy csütörtökön.", es: "La próxima semana, el martes o el jueves.", ro: "Săptămâna viitoare, marți sau joi."}]
+        - [visitor, {en: "Thursday is fine, please send me an offer.", hu: "A csütörtök megfelel, kérek egy ajánlatot.", es: "El jueves me va bien, envíeme un presupuesto.", ro: "Joi este bine, vă rog să-mi trimiteți o ofertă."}]
+        - [agent, {en: "You will receive it by email this afternoon.", hu: "Délután e-mailben megkapja.", es: "Lo recibirá esta tarde por correo electrónico.", ro: "O veți primi pe e-mail în această după-amiază."}]
+
+  # --- Taking part -----------------------------------------------------------------------------------
+  - shot: {id: livechat-participate-online-chat-name, open: base.action_res_users, record: me_user, app: base.menu_administration, tab: preferences, mark: "%livechat_username"}
+  - shot: {id: livechat-participate-leave-channel, record: site, open: &channels im_livechat.im_livechat_channel_action, mark: "button[name=action_quit], button[name=action_join]"}
+
+
+  # --- Reports ---------------------------------------------------------------------------------------
+  - shot: {id: livechat-reports-sessions-history, open: im_livechat.discuss_channel_action, view: list}
+  - shot: {id: livechat-reports-chat-transcript, path: "/odoo/action-mail.action_discuss?active_id=discuss.channel_@long", do: [{wait: ".o-mail-Message"}]}
+  - shot: {id: livechat-reports-sessions-statistics, open: im_livechat.im_livechat_report_channel_action, view: graph, mark: [".o_graph_view .dropdown-toggle.btn-primary, .o_graph_buttons .dropdown-toggle"]}
+  - shot: {id: livechat-reports-operator-analysis, open: im_livechat.im_livechat_report_operator_action, view: pivot}
+
+  # --- Ratings ---------------------------------------------------------------------------------------
+  - shot: {id: livechat-ratings-live-chat-ratings-report, open: &ratings im_livechat.rating_rating_action_livechat_report, view: kanban}
+  - shot: {id: livechat-ratings-live-chat-ratings-visible-internally, record: long_rating, open: *ratings, mark: "%is_internal", crop: form}
+  - shot: {id: livechat-ratings-live-chat-published-icon, record: site, open: *channels, mark: "%is_published", crop: form}
+  - write: {key: site, values: {is_published: true}}
+  - shot: {id: livechat-ratings-live-chat-ratings-unpublished, path: "/odoo/action-website.website_preview?path=/livechat/channel/@site", ready: "iframe.o_iframe", do: [{wait: "in: #wrap"}], mark: .o_menu_systray .o_website_publish_container}
+
+  # --- The landing page of the app -------------------------------------------------------------------
+  - shot: {id: livechat-livechat-enable-setting, open: website.action_website_configuration, app: website.menu_website_configuration, mark: "#livechat > .o_setting_left_pane, #livechat > .o_setting_right_pane"}
+  - shot: {id: livechat-livechat-open-channel, record: site, open: *channels, mark: ["%name", ".o_notebook_headers"], crop: form}
+  - shot: {id: livechat-livechat-pop-up, record: site, open: *channels, tab: operators, do: [{click: "%user_ids .o_kanban_record:has-text('@me_user.name')"}, {wait: .modal-content}], crop: modal}
+  - write: {key: site, values: {user_ids: ["@u1"]}}
+  - record: {key: pres, model: bus.presence, sudo: true, values: {user_id: "@u1", status: online}}
+  - shot: {id: livechat-livechat-chat-button, path: /contactus, guest: true, do: [{wait: .o-livechat-LivechatButton}], mark: .o-livechat-LivechatButton}
+  - shot: {id: livechat-livechat-chat-window, path: /contactus, guest: true, do: [{click: .o-livechat-LivechatButton}, {wait: ".o-mail-ChatWindow .o-mail-Composer-input"}], mark: [.o-mail-ChatWindow-header, ".o-mail-ChatWindow .o-mail-Composer"], crop: [.o-mail-ChatWindow]}
+  - record: {key: show, model: im_livechat.channel.rule, values: {channel_id: "@site", regex_url: /contactus, action: display_button}}
+  - shot: {id: livechat-livechat-create-rules, record: site, open: *channels, tab: channel_rules, do: [{click: "%rule_ids td[name=regex_url]"}, {wait: ".modal %regex_url"}], mark: [".modal %action", ".modal %regex_url"], crop: modal}
+  - delete: {key: show}
+  - delete: {key: pres}
+  - shot: {id: livechat-livechat-widget-code, record: site, open: *channels, tab: configuration_widget, mark: "%script_external", crop: form}
+
+  # --- Chatbots --------------------------------------------------------------------------------------
+  - find: {key: bot, model: chatbot.script, domain: [], order: id}
+  - find: {key: hello, model: chatbot.script.step, domain: [[chatbot_script_id, "=", "@bot"]], order: sequence}
+  - write: {key: hello, values: {message: {en: "Welcome to eYssen! 👋", hu: "Üdvözli az eYssen! 👋", es: "¡Bienvenido a eYssen! 👋", ro: "Bun venit la eYssen! 👋"}}}
+  - shot: {id: livechat-chatbots-chatbot-welcome-bot, record: bot, open: &bots im_livechat.chatbot_script_action, mark: "%script_step_ids"}
+  - shot: {id: livechat-chatbots-chatbot-only-if, record: bot, open: *bots, do: [{click: "%script_step_ids tr.o_data_row:nth-child(3) td[name=message]"}, {wait: ".modal %triggering_answer_ids"}], mark: ".modal %triggering_answer_ids", crop: modal}
+  - record: {key: rule, model: im_livechat.channel.rule, values: {channel_id: "@site", regex_url: /contactus, action: auto_popup, auto_popup_timer: 1, chatbot_script_id: "@bot"}}
+  - shot: {id: livechat-chatbots-chatbot-add-to-channel, record: site, open: *channels, tab: channel_rules, do: [{click: "%rule_ids td[name=regex_url]"}, {wait: ".modal %chatbot_script_id"}], mark: ".modal %chatbot_script_id", crop: modal}
+  - shot: {id: livechat-chatbots-chatbot-visitor-view, path: /contactus, guest: new, do: [{wait: ".o-mail-ChatWindow .o-mail-Message ul li"}], mark: .o-mail-ChatWindow}
+  - shot: {id: livechat-chatbots-chatbot-no-operator, path: /contactus, guest: true, do: [{click: "first: .o-mail-ChatWindow .o-mail-Message ul li"}, {pause: 9000}], mark: "last: .o-mail-ChatWindow .o-mail-Message", crop: &window [.o-mail-ChatWindow]}
+  - shot: {id: livechat-chatbots-chatbot-invalid-email, path: /contactus, guest: true, do: [{type: [.o-mail-Composer-input, {en: "emily.example", hu: "emese.example", es: "elena.example", ro: "elena.example"}]}, {key: Enter}, {wait: ".o-mail-Message:has-text('.example') ~ .o-mail-Message"}], mark: "last: .o-mail-ChatWindow .o-mail-Message", crop: *window}
+  - shot: {id: livechat-chatbots-refresh-button, path: /contactus, guest: true, do: [{type: [.o-mail-Composer-input, "visitor@office-customer.example"]}, {key: Enter}, {wait: ".o-mail-ChatWindow button:has(.fa-refresh)"}], mark: ".o-mail-ChatWindow button:has(.fa-refresh)", crop: *window}
+  - delete: {key: rule}
+  - record: {key: pres2, model: bus.presence, sudo: true, values: {user_id: "@u1", status: online}}
+  - shot: {id: livechat-ratings-live-chat-ratings-faces, path: /contactus, guest: new, do: [{click: .o-livechat-LivechatButton}, {type: [.o-mail-Composer-input, {en: "Thank you, that is all.", hu: "Köszönöm, ennyi volt.", es: "Gracias, eso es todo.", ro: "Mulțumesc, asta a fost tot."}]}, {key: Enter}, {pause: 2500}, {click: ".o-mail-ChatWindow-header button:has(.oi-close)"}, {click: .o-livechat-CloseConfirmation-leave}, {wait: ".o-mail-ChatWindow img[role=button]"}], mark: ".o-mail-ChatWindow img[role=button]", crop: *window}
+  - shot:
+      id: livechat-ratings-live-chat-thank-you
+      path: /contactus
+      guest: new
+      do:
+        - {click: .o-livechat-LivechatButton}
+        - {type: [.o-mail-Composer-input, {en: "Thank you, that is all.", hu: "Köszönöm, ennyi volt.", es: "Gracias, eso es todo.", ro: "Mulțumesc, asta a fost tot."}]}
+        - {key: Enter}
+        - {pause: 2500}
+        - {click: ".o-mail-ChatWindow-header button:has(.oi-close)"}
+        - {click: .o-livechat-CloseConfirmation-leave}
+        - {click: "first: .o-mail-ChatWindow img[role=button]"}
+        - {click: ".o-mail-ChatWindow .btn-primary.align-self-end"}
+        - {wait: ".o-mail-ChatWindow p.fw-bold"}
+      mark: ".o-mail-ChatWindow p.fw-bold"
+      crop: *window
+
+  # --- Open conversations, last: from here on their windows are open on every page ---------------------
+  - find: {key: sample, model: mail.canned.response, domain: [], order: id}
+  - delete: {key: sample}
+  - record: {key: c1, model: mail.canned.response, values: {group_ids: ["@xml:im_livechat.im_livechat_group_user"], source: {en: greeting, hu: köszöntés, es: saludo, ro: salut}, substitution: {en: "Hello, how can I help you?", hu: "Üdvözlöm, miben segíthetek?", es: "Hola, ¿en qué puedo ayudarle?", ro: "Bună ziua, cu ce vă pot ajuta?"}}}
+  - record: {key: c2, model: mail.canned.response, values: {group_ids: ["@xml:im_livechat.im_livechat_group_user"], source: {en: hours, hu: nyitvatartás, es: horario, ro: program}, substitution: {en: "Our showroom is open Monday to Friday from 9 a.m. to 5 p.m.", hu: "Bemutatótermünk hétfőtől péntekig 9 és 17 óra között van nyitva.", es: "Nuestra exposición abre de lunes a viernes de 9 a 17 h.", ro: "Showroomul nostru este deschis de luni până vineri între 9 și 17."}}}
+  - record: {key: c3, model: mail.canned.response, values: {group_ids: ["@xml:im_livechat.im_livechat_group_user"], source: {en: bye, hu: viszlát, es: adiós, ro: pa}, substitution: {en: "Thank you for contacting us, have a nice day!", hu: "Köszönjük megkeresését, szép napot kívánunk!", es: "Gracias por contactar con nosotros. ¡Que tenga un buen día!", ro: "Vă mulțumim că ne-ați contactat. O zi frumoasă!"}}}
+  - chat: {key: now1, channel: site, agent: admin, visitor: {en: "Visitor 158", hu: "158. látogató", es: "Visitante 158", ro: "Vizitator 158"}, at: 0, open: true, lines: [[visitor, {en: "Hello, is the oak desk available in a larger size?", hu: "Üdvözlöm, van nagyobb méretben is a tölgyfa íróasztal?", es: "Hola, ¿el escritorio de roble está disponible en un tamaño mayor?", ro: "Bună ziua, biroul din stejar este disponibil și într-o mărime mai mare?"}]]}
+  - chat: {key: now2, channel: site, agent: admin, visitor: {en: "Visitor 160", hu: "160. látogató", es: "Visitante 160", ro: "Vizitator 160"}, at: 0, open: true, lines: [[visitor, {en: "When is your showroom open?", hu: "Mikor van nyitva a bemutatótermük?", es: "¿Cuándo abre su exposición?", ro: "Când este deschis showroomul?"}]]}
+  - shot: {id: livechat-participate-menu-bar, open: contacts.action_contacts, app: contacts.menu_contacts, mark: ".o_menu_systray button:has(.fa-comments)", crop: [.o_main_navbar], pad: 0, hide: ".o_notification_manager, .o-mail-ChatWindow"}
+  - shot: {id: livechat-participate-managing-chat-responses, path: &now "/odoo/action-mail.action_discuss?active_id=discuss.channel_@now1", do: [{wait: ".o-mail-Message"}], mark: ".o-mail-DiscussSidebarChannel-container:has(.o-mail-DiscussSidebarChannel[title*='158']), .o-mail-DiscussSidebarChannel-container:has-text('160')", hide: ".o_notification_manager, .o-mail-ChatWindow"}
+  - shot: {id: livechat-responses-response-list, path: *now, do: [{type: [.o-mail-Composer-input, ":"]}, {wait: .o-mail-Composer-suggestionList}], mark: .o-mail-NavigableList, crop: &talk [.o-mail-Discuss-content], hide: ".o_notification_manager, .o-mail-ChatWindow"}
+  - shot: {id: livechat-responses-responses-lead, path: *now, do: [{type: [.o-mail-Composer-input, {en: "/lead Website inquiry", hu: "/lead Webhelyes érdeklődés", es: "/lead Consulta desde el sitio web", ro: "/lead Solicitare de pe site"}]}, {key: Enter}, {wait: ".o-mail-Message a[data-oe-model='crm.lead'], .o-mail-Message a[href*=lead]"}], mark: "last: .o-mail-Message a", crop: *talk, hide: ".o_notification_manager, .o-mail-ChatWindow"}

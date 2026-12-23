@@ -87,6 +87,14 @@ def stay_local():
         return connect(self, address)
     socket.socket.connect = only_local
 
+    look_up = socket.getaddrinfo
+
+    def no_lookup(host, port, *args, **kwargs):  # fictional hosts look public, but nothing can connect to them
+        if str(host).endswith(('.example.com', '.example')):
+            return [(socket.AF_INET, socket.SOCK_STREAM, 6, '', ('93.184.215.14', port or 0))]
+        return look_up(host, port, *args, **kwargs)
+    socket.getaddrinfo = no_lookup
+
 
 def image_path(sid, lang):
     """content/screenshots/<first word of the id>/<id>[.<lang>].webp, English without a suffix."""
@@ -217,6 +225,8 @@ class Story:
             return plain(val['raw'])
         if isinstance(val, dict) and set(val) == {'replace'}:  # lines instead of the ones that are there
             return [Command.clear(), *self.value(val['replace'])]
+        if isinstance(val, dict) and set(val) == {'join'}:  # one text made of several values
+            return ''.join(str(self.value(part)) for part in val['join'])
         if isinstance(val, dict) and set(val) == {'ref'}:  # fields that name a record of any model
             return f"{self.models[val['ref']]},{self.ids[val['ref']]}"
         if isinstance(val, dict) and set(val) == {'split'}:  # shares on several analytic accounts
@@ -228,8 +238,12 @@ class Story:
         if isinstance(val, dict) and set(val) == {'label'}:  # what a field is called in this language
             model, name = val['label']
             return self.env[model].with_context(lang=self.conf['code']).fields_get([name])[name]['string']
+        if isinstance(val, dict) and set(val) == {'date_text'}:  # a date as it is typed in this language
+            return datetime.date.fromisoformat(val['date_text']).strftime(self.env['res.lang']._get_data(code=self.conf['code']).date_format)
         if val == {'own_address': True}:  # where this test server answers
             return f'http://127.0.0.1:{self.port}'
+        if isinstance(val, dict) and set(val) == {'till_log'}:  # log files of a Hungarian cash register, one for each fiscal day
+            return [self.till_log(number) for number in val['till_log']]
         if isinstance(val, dict) and set(val) == {'xlsx'}:
             return self.sheet_file(val['xlsx'])
         if isinstance(val, dict) and set(val) == {'csv', 'name'}:
@@ -688,6 +702,21 @@ class Story:
         order.picking_ids.filtered(lambda p: p.state not in ('done', 'cancel')).with_context(skip_backorder=True).button_validate()
         self.keep(s['order'] + '_out', order.picking_ids.sorted('id')[-1])
 
+    def till_log(self, number):
+        """The log of one day: card and cash sales; on the last day the closing says 800 more than the receipts."""
+        from odoo.addons.l10n_hu_opf.tests.common import LogBuilder
+        day = (self.today - datetime.timedelta(days=43 - number)).strftime('%Y-%m-%d')
+        log = LogBuilder('A12345678', (self.env.company.vat_hu or '')[:8], number, f'{day}T08:00:00+01:00').day_open(number, f'{day}T08:01:00+01:00')
+        sales = [('Asztali lámpa', 18900), ('Tárgyalószék', 45900), ('Kábeldoboz', 6900), ('Könyvespolc', 80600)]
+        for i, (name, amount) in enumerate(sales, 1):
+            paid = {'cash' if i % 2 else 'card': amount}
+            log.receipt(f'{number:04d}/{i:05d}', f'{day}T{9 + i:02d}:15:00+01:00', [(name, amount, 'C00')], **paid)
+        total = sum(amount for _name, amount in sales)
+        log.daily_report(number, f'{day}T18:05:00+01:00', {'C00': total + (800 if number == 42 else 0)})
+        target = os.path.join(self.tmp, log.file_name)
+        Path(target).write_bytes(log.p7b())
+        return target
+
     def step_invoice(self, s):
         """Invoice an order: all of it, or a down payment of `percent`. `post` and `pay` go further."""
         moment = self.at(s.get('at'))
@@ -843,6 +872,15 @@ class Story:
                 'project_id': task.project_id.id, 'task_id': task.id, 'date': moment.date(), 'unit_amount': hours,
                 'name': self.value(text), 'employee_id': self.ids[who],
                 **{k: self.value(v) for k, v in s.get('values', {}).items()}})
+
+    def step_reading(self, s):
+        """Prices read from a competitor's page: `price` is a share of our own price, `stock: false` is sold out."""
+        self.at(s.get('at'))
+        listing = self.env['competitor.listing'].browse(self.ids[s['listing']])
+        own = listing.product_tmpl_id.list_price
+        price = round(own * s['price'], 2 if own < 1000 else 0)
+        listing._record({'price': price, 'method': s.get('method', 'jsonld'), 'title': listing.product_tmpl_id.name,
+                         'availability': 'in_stock' if s.get('stock', True) else 'out_of_stock'}, datetime.datetime.now())
 
     def step_respond(self, s):
         """Someone fills in a survey. `answers` follow the questions: the number of an option (a list for several),

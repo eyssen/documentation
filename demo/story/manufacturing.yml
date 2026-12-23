@@ -1,0 +1,260 @@
+# Manufacturing: bills of materials, work centers, orders, by-products, lots, split and merge, scrap, unbuild.
+base: manufacturing
+app: mrp.menu_mrp_root
+modules: [contacts, sale_management, sale_stock, sale_mrp, purchase_stock, mrp, mrp_account]
+
+steps:
+  - settings: {group_mrp_routings: true, group_mrp_byproducts: true, group_mrp_workorder_dependencies: true, group_product_variant: true, group_stock_production_lot: true, group_stock_multi_locations: true, group_stock_adv_location: true, group_mrp_reception_report: true}
+  - shot: {id: manufacturing-bom-enable-work-orders, open: &conf mrp.action_mrp_configuration, mark: ".o_setting_box:has(%group_mrp_routings)", crop: .o_action_manager}
+  - shot: {id: manufacturing-bom-byproducts-setting, open: *conf, mark: &by ".o_setting_box:has(%group_mrp_byproducts)", crop: .o_action_manager}
+  - shot: {id: manufacturing-byproducts-setting, open: *conf, mark: *by}
+  - shot: {id: manufacturing-product-variants-settings, open: stock.action_stock_config_settings, app: &stock stock.menu_stock_root, mark: ".o_setting_box:has(%group_product_variant)"}
+
+  # --- Work centers ----------------------------------------------------------------------------------
+  - record: {key: tag, model: mrp.workcenter.tag, values: {name: {en: Assembly, hu: Összeszerelés, es: Montaje, ro: Asamblare}}}
+  - find: {key: week, model: resource.calendar, domain: []}
+  - record: {key: wc2, model: mrp.workcenter, values: {name: {en: Assembly line 2, hu: 2. szerelősor, es: Línea de montaje 2, ro: Linia de asamblare 2}, code: AL2, tag_ids: ["@tag"], costs_hour: {round: 28}}}
+  - record: {key: saw, model: mrp.workcenter, values: {name: {en: Cutting station, hu: Szabászat, es: Puesto de corte, ro: Stație de debitare}, code: CUT, costs_hour: {round: 35}, oee_target: 85}}
+  - record: {key: wc1, model: mrp.workcenter, values: {name: {en: Assembly line 1, hu: 1. szerelősor, es: Línea de montaje 1, ro: Linia de asamblare 1}, code: AL1, tag_ids: ["@tag"], alternative_workcenter_ids: ["@wc2"], costs_hour: {round: 30}, time_efficiency: 100, default_capacity: 2, oee_target: 90, time_start: 5, time_stop: 5, capacity_ids: [{product_id: "@chair", capacity: 4, time_start: 5, time_stop: 5}, {product_id: "@desk", capacity: 1, time_start: 10, time_stop: 5}]}}
+
+  # --- Products and bills ----------------------------------------------------------------------------
+  - record: {key: route_buy, model: product.product, values: {name: {en: Table top, hu: Asztallap, es: Tablero de mesa, ro: Blat de masă}, type: consu, is_storable: true, standard_price: {round: 90}, list_price: {round: 140}}}
+  - record: {key: legs, model: product.product, values: {name: {en: Table leg, hu: Asztalláb, es: Pata de mesa, ro: Picior de masă}, type: consu, is_storable: true, standard_price: {round: 14}, list_price: {round: 22}}}
+  - record: {key: screws, model: product.product, values: {name: {en: Set of screws, hu: Csavarkészlet, es: Juego de tornillos, ro: Set de șuruburi}, type: consu, is_storable: true, standard_price: {round: 3}, list_price: {round: 5}}}
+  - record: {key: box, model: product.product, values: {name: {en: Drawer box, hu: Fiókdoboz, es: Cajón, ro: Cutie de sertar}, type: consu, is_storable: true, standard_price: {round: 40}, list_price: {round: 60}}}
+  - record: {key: slide, model: product.product, values: {name: {en: Drawer slide, hu: Fióksín, es: Guía de cajón, ro: Glisieră}, type: consu, is_storable: true, standard_price: {round: 9}, list_price: {round: 15}}}
+  - record: {key: handle, model: product.product, values: {name: {en: Drawer handle, hu: Fiókfogantyú, es: Tirador de cajón, ro: Mâner de sertar}, type: consu, is_storable: true, standard_price: {round: 4}, list_price: {round: 8}}}
+  - record: {key: waste, model: product.product, values: {name: {en: Scrap wood, hu: Hulladékfa, es: Restos de madera, ro: Resturi de lemn}, type: consu, is_storable: true, standard_price: {round: 2}}}
+  - record: {key: mroute, model: product.product, values: {name: {en: Coat rack, hu: Állófogas, es: Perchero, ro: Cuier}, type: consu, is_storable: true, standard_price: {round: 45}, list_price: {round: 95}, route_ids: ["@xml:mrp.route_warehouse0_manufacture"]}}
+  - find: {key: rack_template, field: [mroute, product_tmpl_id]}
+  - write: {key: drawer_template, values: {route_ids: ["@xml:mrp.route_warehouse0_manufacture"]}}
+  - shot: {id: manufacturing-configure-product-route, record: drawer_template, open: &products mrp.product_template_action, tab: inventory, mark: "%route_ids .form-check:has(input:checked), %route_ids .o-checkbox:has(input:checked)", crop: form}
+  - shot: {id: manufacturing-configure-product-bom-button, record: drawer_template, open: *products, mark: "button[name=action_view_bom], button[name='@xml:mrp.template_open_bom']"}
+  - record:
+      key: bom
+      model: mrp.bom
+      values:
+        product_tmpl_id: "@drawer_template"
+        product_qty: 1
+        code: DU-01
+        produce_delay: 2
+        days_to_prepare_mo: 1
+        consumption: warning
+        bom_line_ids: [{product_id: "@box", product_qty: 3}, {product_id: "@slide", product_qty: 6}]
+        operation_ids: [{name: &assembly {en: Assembly, hu: Összeszerelés, es: Montaje, ro: Asamblare}, workcenter_id: "@wc1", time_cycle_manual: 60}]
+  - shot: {id: manufacturing-configure-product-components-tab, record: bom, open: &boms mrp.mrp_bom_form_action, crop: tab}
+  - shot: {id: manufacturing-configure-product-operations-tab, record: bom, open: *boms, tab: operations, crop: tab}
+  - shot:
+      id: manufacturing-bom-add-component
+      record: bom
+      open: *boms
+      do: [{click: "first: %bom_line_ids .o_field_x2many_list_row_add a"}, {type: ["%bom_line_ids tr.o_selected_row %product_id input", {en: Drawer h, hu: Fiókf, es: Tirad, ro: Mâner}]}, {wait: .o-autocomplete--dropdown-menu}]
+      mark: .o-autocomplete--dropdown-menu
+      crop: form
+  - record: {key: bl, model: mrp.bom.line, values: {bom_id: "@bom", product_id: "@handle", product_qty: 3}}
+  - record: {key: bl2, model: mrp.bom.line, values: {bom_id: "@bom", product_id: "@screws", product_qty: 1}}
+  - shot: {id: manufacturing-bom-example, record: bom, open: *boms}
+  - shot: {id: manufacturing-bom-misc-tab, record: bom, open: *boms, tab: miscellaneous, crop: tab}
+  - shot:
+      id: manufacturing-bom-create-operations
+      record: bom
+      open: *boms
+      tab: operations
+      do: [{click: "%operation_ids .o_field_x2many_list_row_add a"}, {fill: [".modal %name input", *assembly]}, {click: ".modal %workcenter_id input"}, {click: "first: .o-autocomplete--dropdown-item"}]
+      crop: modal
+  - shot: {id: manufacturing-bom-copy-existing-operations, record: bom, open: *boms, tab: operations, mark: "button[name=copy_existing_operations], %operation_ids .o_field_x2many_list_row_add a:nth-of-type(2), %operation_ids .o_field_x2many_list_row_add button", crop: tab}
+
+  # --- Kit and levels --------------------------------------------------------------------------------
+  - record: {key: seat, model: product.product, values: {name: {en: Seat, hu: Ülőlap, es: Asiento, ro: Șezut}, type: consu, is_storable: true}}
+  - record: {key: chair_legs, model: product.product, values: {name: {en: Chair legs, hu: Széklábak, es: Patas de silla, ro: Picioare de scaun}, type: consu, is_storable: true}}
+  - record: {key: manual, model: product.product, values: {name: {en: Assembly instructions, hu: Összeszerelési útmutató, es: Instrucciones de montaje, ro: Instrucțiuni de montaj}, type: consu, is_storable: true}}
+  - record: {key: kit, model: product.product, values: {name: {en: Office chair kit, hu: Irodaiszék-készlet, es: Kit de silla de oficina, ro: Kit scaun de birou}, type: consu}}
+  - record: {key: kitbom, model: mrp.bom, values: {product_tmpl_id: {field: [kit, product_tmpl_id]}, type: phantom, bom_line_ids: [{product_id: "@seat", product_qty: 1}, {product_id: "@chair_legs", product_qty: 1}, {product_id: "@manual", product_qty: 1}]}}
+  - shot: {id: manufacturing-kit-shipping-bom-selection, record: kitbom, open: *boms, mark: "%type .o_radio_item:has(input:checked)"}
+  - record: {key: frame, model: product.product, values: {name: {en: Table frame, hu: Asztalkeret, es: Estructura de mesa, ro: Cadru de masă}, type: consu, is_storable: true, standard_price: {round: 65}}}
+  - record: {key: framebom, model: mrp.bom, values: {product_tmpl_id: {field: [frame, product_tmpl_id]}, bom_line_ids: [{product_id: "@legs", product_qty: 4}, {product_id: "@screws", product_qty: 1}]}}
+  - shot: {id: manufacturing-sub-assemblies-sublevel-bom, record: framebom, open: *boms}
+  - record:
+      key: deskbom
+      model: mrp.bom
+      values:
+        product_tmpl_id: "@desk_template"
+        allow_operation_dependencies: true
+        bom_line_ids: [{product_id: "@route_buy", product_qty: 1}, {product_id: "@frame", product_qty: 1}, {product_id: "@screws", product_qty: 2}]
+        operation_ids: [{name: &cut {en: Cut, hu: Szabás, es: Corte, ro: Debitare}, workcenter_id: "@saw", time_cycle_manual: 60, sequence: 1}, {name: *assembly, workcenter_id: "@wc1", time_cycle_manual: 45, sequence: 2}]
+  - shot: {id: manufacturing-sub-assemblies-top-level-bom, record: deskbom, open: *boms, crop: form}
+  - shot: {id: manufacturing-work-order-deps-operation-dependencies, record: deskbom, open: *boms, tab: miscellaneous, mark: "%allow_operation_dependencies"}
+  - shot: {id: manufacturing-work-order-deps-operations-settings, record: deskbom, open: *boms, tab: operations, do: [{click: "%operation_ids .o_optional_columns_dropdown button"}], mark: ".o-dropdown--menu .o-dropdown-item:has(input[name=blocked_by_operation_ids])", crop: form}
+  - find: {key: op1, model: mrp.routing.workcenter, domain: [[bom_id, "=", "@deskbom"], [workcenter_id, "=", "@saw"]]}
+  - find: {key: op2, model: mrp.routing.workcenter, domain: [[bom_id, "=", "@deskbom"], [workcenter_id, "=", "@wc1"]]}
+  - shot:
+      id: manufacturing-work-order-deps-blocked-by
+      record: deskbom
+      open: *boms
+      tab: operations
+      do: [{click: "last: %operation_ids tr.o_data_row td[name=name]"}, {click: ".modal %blocked_by_operation_ids input"}, {wait: .o-autocomplete--dropdown-menu}]
+      mark: ".modal %blocked_by_operation_ids"
+      crop: modal
+  - write: {key: op2, values: {blocked_by_operation_ids: ["@op1"]}}
+
+  # --- Opening stock ---------------------------------------------------------------------------------
+  - stock: {at: -40, name: {en: Opening stock, hu: Nyitókészlet, es: Existencias iniciales, ro: Stoc inițial}, lines: [[route_buy, 60], [legs, 240], [screws, 300], [box, 120], [slide, 240], [handle, 150], [frame, 20], [seat, 40], [chair_legs, 40]]}
+
+  # --- Orders ----------------------------------------------------------------------------------------
+  - make: {key: mo1, product: drawer, qty: 2, at: 0}
+  - shot: {id: manufacturing-bom-component-status, record: mo1, open: &mos mrp.mrp_production_action, mark: "%components_availability"}
+  - shot: {id: manufacturing-bom-consumed-field, record: mo1, open: *mos, mark: "first: %move_raw_ids td[name=picked]", crop: tab}
+  - shot: {id: manufacturing-one-step-start-button, record: mo1, open: *mos, tab: operations, mark: "button[name=button_start]"}
+  - shot: {id: manufacturing-two-step-start-button, record: mo1, open: *mos, tab: operations, mark: "button[name=button_start]", crop: form}
+  - shot: {id: manufacturing-three-step-start-button, record: mo1, open: *mos, tab: operations, mark: "button[name=button_start]", crop: form}
+  - write: {key: mo1_wo, values: {}, then: [button_start]}
+  - shot: {id: manufacturing-one-step-done-button, record: mo1, open: *mos, tab: operations, mark: "button[name=button_finish]", crop: form}
+  - shot: {id: manufacturing-two-step-done-button, record: mo1, open: *mos, tab: operations, mark: "button[name=button_finish]", crop: form}
+  - shot: {id: manufacturing-three-step-done-button, record: mo1, open: *mos, tab: operations, mark: "button[name=button_finish]", crop: form}
+  - make: {key: mo2, product: drawer, qty: 1, at: 0}
+  - find: {key: mo2h, model: stock.move, domain: [[raw_material_production_id, "=", "@mo2"], [product_id, "=", "@handle"]]}
+  - shot:
+      id: manufacturing-bom-consumption-warning
+      record: mo2
+      open: *mos
+      do: [{fill: ["%qty_producing input", "1"]}, {key: Tab}, {click: "%move_raw_ids tr.o_data_row:nth-child(3) td[name=quantity]"}, {fill: ["%move_raw_ids tr.o_data_row:nth-child(3) td[name=quantity] input", "4"]}, {key: Tab}, {click: "first: button[name=button_mark_done]"}, {wait: ".modal %mrp_consumption_warning_line_ids"}]
+      crop: modal
+  - shot: {id: manufacturing-mo-costs-workcenter-cost, record: wc1, open: &centers mrp.mrp_workcenter_action, mark: "#costs_hour"}
+  - shot: {id: manufacturing-mo-costs-overview, record: mo1, open: *mos, do: &overview [{click: "button[name='@xml:mrp.action_report_mo_overview']"}, {wait: .o_mrp_mo_overview_thead, }], crop: .o_action_manager}
+  - make: {key: mo3, product: desk, qty: 1, at: 0}
+  - shot: {id: manufacturing-mo-costs-example-before, record: mo3, open: *mos, do: *overview, crop: .o_action_manager}
+  - shot: {id: manufacturing-work-order-deps-status-tags, record: mo3, open: *mos, tab: operations, mark: "%workorder_ids td[name=state]", crop: form}
+  - write: {key: mo3, values: {}, then: [button_plan]}
+  - shot: {id: manufacturing-work-order-deps-start-field, record: mo3, open: *mos, tab: operations, do: [{click: "%workorder_ids .o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=date_start])"}, {key: Escape}], mark: "%workorder_ids th[data-name=date_start], %workorder_ids td[name=date_start]", crop: form}
+  - write: {key: mo3_wo, values: {}, then: [button_start]}
+  - record: {key: spent, model: mrp.workcenter.productivity, values: {workorder_id: "@mo3_wo", workcenter_id: "@saw", loss_id: "@xml:mrp.block_reason7", date_start: "2026-03-10 06:00:00", date_end: "2026-03-10 07:20:00", user_id: "@xml:base.user_admin"}}
+  - shot: {id: manufacturing-mo-costs-example-during, record: mo3, open: *mos, do: *overview, crop: .o_action_manager}
+
+  # Older orders, for the reports
+  - make: {key: old1, product: drawer, qty: 4, at: -20, done: 4}
+  - make: {key: old2, product: desk, qty: 2, at: -14, done: 2}
+  - make: {key: old3, product: drawer, qty: 3, at: -8, done: 3}
+  - record: {key: p1, model: mrp.workcenter.productivity, values: {workcenter_id: "@wc1", loss_id: "@xml:mrp.block_reason7", date_start: "2026-03-05 08:00:00", date_end: "2026-03-05 14:30:00"}}
+  - record: {key: p2, model: mrp.workcenter.productivity, values: {workcenter_id: "@wc1", loss_id: "@xml:mrp.block_reason1", date_start: "2026-03-05 14:30:00", date_end: "2026-03-05 15:30:00"}}
+  - record: {key: p3, model: mrp.workcenter.productivity, values: {workcenter_id: "@wc2", loss_id: "@xml:mrp.block_reason7", date_start: "2026-03-05 08:00:00", date_end: "2026-03-05 12:00:00"}}
+  - record: {key: p4, model: mrp.workcenter.productivity, values: {workcenter_id: "@wc2", loss_id: "@xml:mrp.block_reason0", date_start: "2026-03-05 12:00:00", date_end: "2026-03-05 15:00:00"}}
+  - record: {key: p5, model: mrp.workcenter.productivity, values: {workcenter_id: "@saw", loss_id: "@xml:mrp.block_reason7", date_start: "2026-03-05 08:00:00", date_end: "2026-03-05 15:00:00"}}
+  - record: {key: p6, model: mrp.workcenter.productivity, values: {workcenter_id: "@saw", loss_id: "@xml:mrp.block_reason2", date_start: "2026-03-05 15:00:00", date_end: "2026-03-05 15:40:00"}}
+  - shot: {id: manufacturing-oee-report, open: mrp.mrp_workcenter_productivity_report, view: graph, context: {graph_measure: duration, graph_groupbys: [workcenter_id, loss_type]}, mark: "canvas"}
+  - shot: {id: manufacturing-work-centers-form, record: wc1, open: *centers}
+  - shot: {id: manufacturing-work-centers-general-info, record: wc1, open: *centers, tab: general_info, crop: tab}
+  - shot: {id: manufacturing-work-centers-specific-capacities, record: wc1, open: *centers, tab: capacity, crop: tab}
+  - shot: {id: manufacturing-work-centers-smart-buttons, record: wc1, open: *centers, crop: .o-form-buttonbox}
+  - shot: {id: manufacturing-work-centers-working-hours, record: week, open: &hours resource.action_resource_calendar_form, crop: form}
+
+  # Shifts
+  - record: {key: day, model: resource.calendar, values: {name: &day {en: Day shift, hu: Nappali műszak, es: Turno de día, ro: Schimb de zi}, attendance_ids: [{name: *day, dayofweek: "0", hour_from: 5, hour_to: 13, day_period: morning}, {name: *day, dayofweek: "1", hour_from: 5, hour_to: 13, day_period: morning}, {name: *day, dayofweek: "2", hour_from: 5, hour_to: 13, day_period: morning}, {name: *day, dayofweek: "3", hour_from: 5, hour_to: 13, day_period: morning}, {name: *day, dayofweek: "4", hour_from: 5, hour_to: 13, day_period: morning}]}}
+  - record: {key: night, model: resource.calendar, values: {name: &night {en: Night shift, hu: Éjszakai műszak, es: Turno de noche, ro: Schimb de noapte}, attendance_ids: [{name: *night, dayofweek: "0", hour_from: 13, hour_to: 21, day_period: afternoon}, {name: *night, dayofweek: "1", hour_from: 13, hour_to: 21, day_period: afternoon}, {name: *night, dayofweek: "2", hour_from: 13, hour_to: 21, day_period: afternoon}, {name: *night, dayofweek: "3", hour_from: 13, hour_to: 21, day_period: afternoon}, {name: *night, dayofweek: "4", hour_from: 13, hour_to: 21, day_period: afternoon}]}}
+  - shot: {id: manufacturing-work-centers-shift-day, record: day, open: *hours, crop: form}
+  - shot: {id: manufacturing-work-centers-shift-night, record: night, open: *hours, crop: form}
+  - record: {key: l1d, model: mrp.workcenter, values: {name: {en: Assembly line 1 - Day, hu: 1. szerelősor – nappal, es: Línea de montaje 1 - Día, ro: Linia de asamblare 1 - Zi}, code: AL1-D, resource_calendar_id: "@day", sequence: 1, costs_hour: {round: 30}}}
+  - record: {key: l1n, model: mrp.workcenter, values: {name: {en: Assembly line 1 - Night, hu: 1. szerelősor – éjszaka, es: Línea de montaje 1 - Noche, ro: Linia de asamblare 1 - Noapte}, code: AL1-N, resource_calendar_id: "@night", sequence: 1, costs_hour: {round: 36}}}
+  - record: {key: l2d, model: mrp.workcenter, values: {name: {en: Assembly line 2 - Day, hu: 2. szerelősor – nappal, es: Línea de montaje 2 - Día, ro: Linia de asamblare 2 - Zi}, code: AL2-D, resource_calendar_id: "@day", sequence: 2, costs_hour: {round: 28}}}
+  - record: {key: l2n, model: mrp.workcenter, values: {name: {en: Assembly line 2 - Night, hu: 2. szerelősor – éjszaka, es: Línea de montaje 2 - Noche, ro: Linia de asamblare 2 - Noapte}, code: AL2-N, resource_calendar_id: "@night", sequence: 2, costs_hour: {round: 34}}}
+  - shot: {id: manufacturing-work-centers-shift-workcenters, open: *centers, domain: [[code, ilike, "-"]], crop: list}
+
+  # --- By-products, lots, serial numbers -------------------------------------------------------------
+  - record: {key: rackbom, model: mrp.bom, values: {product_tmpl_id: "@rack_template", bom_line_ids: [{product_id: "@legs", product_qty: 3}, {product_id: "@screws", product_qty: 1}], operation_ids: [{name: *cut, workcenter_id: "@saw", time_cycle_manual: 20}]}}
+  - find: {key: rackop, model: mrp.routing.workcenter, domain: [[bom_id, "=", "@rackbom"]]}
+  - record: {key: byp, model: mrp.bom.byproduct, values: {bom_id: "@rackbom", product_id: "@waste", product_qty: 0.5, cost_share: 2, operation_id: "@rackop"}}
+  - shot: {id: manufacturing-bom-add-by-product, record: rackbom, open: *boms, tab: by_products, crop: tab}
+  - shot: {id: manufacturing-byproducts-tab, record: rackbom, open: *boms, tab: by_products, do: [{click: "%byproduct_ids .o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=cost_share])"}, {key: Escape}], mark: "%byproduct_ids th[data-name=cost_share], %byproduct_ids td[name=cost_share]", crop: tab}
+  - make: {key: mo4, product: mroute, qty: 2, at: -1, done: 2}
+  - shot: {id: manufacturing-byproducts-product-moves, record: mo4, open: *mos, do: [{click: "button[name='@xml:mrp.action_mrp_production_moves']"}, {wait: .o_list_view}], crop: list}
+  - record: {key: varnish, model: product.product, values: {name: {en: Wood varnish 1 l, hu: "Falakk, 1 l", es: Barniz para madera 1 l, ro: Lac pentru lemn 1 l}, type: consu, is_storable: true, tracking: lot, standard_price: {round: 6}}}
+  - record: {key: varbom, model: mrp.bom, values: {product_tmpl_id: {field: [varnish, product_tmpl_id]}, bom_line_ids: [{product_id: "@waste", product_qty: 1}]}}
+  - make: {key: mo5, product: varnish, qty: 10, at: 0}
+  - shot: {id: manufacturing-lots-lot-field, record: mo5, open: *mos, mark: "%lot_producing_id, button[name=action_generate_serial]"}
+  - record: {key: motor, model: product.product, values: {name: {en: Height-adjustable desk, hu: Állítható magasságú asztal, es: Escritorio de altura regulable, ro: Birou cu înălțime reglabilă}, type: consu, is_storable: true, tracking: serial, standard_price: {round: 200}}}
+  - record: {key: motorbom, model: mrp.bom, values: {product_tmpl_id: {field: [motor, product_tmpl_id]}, bom_line_ids: [{product_id: "@route_buy", product_qty: 1}, {product_id: "@legs", product_qty: 2}]}}
+  - make: {key: mo6, product: motor, qty: 1, at: 0}
+  - shot: {id: manufacturing-serials-sn-field, record: mo6, open: *mos, mark: "%lot_producing_id, button[name=action_generate_serial]", crop: form}
+  - record: {key: sn, model: stock.lot, values: {name: "0000001", product_id: "@motor"}}
+  - write: {key: mo6, values: {lot_producing_id: "@sn"}}
+  - shot: {id: manufacturing-configure-product-lot-field, record: mo6, open: *mos, mark: "%lot_producing_id", crop: form}
+  - make: {key: mo7, product: motor, qty: 2, at: 0}
+  - shot: {id: manufacturing-serials-batch-production, record: mo7, open: *mos, do: [{click: "first: button[name=button_mark_done], button[name=action_generate_serial]"}, {wait: ".modal .modal-body"}, {click: ".modal button[name=action_generate_production_text], .modal .btn-secondary"}], crop: modal}
+
+  # --- Partial production, scrap, split and merge ----------------------------------------------------
+  - make: {key: mo8, product: mroute, qty: 10, at: 0}
+  - shot: {id: manufacturing-backorders-quantity-field, record: mo8, open: *mos, do: [{fill: ["%qty_producing input", "5"]}, {key: Tab}], mark: "%qty_producing"}
+  - shot: {id: manufacturing-backorders-create-button, record: mo8, open: *mos, do: [{fill: ["%qty_producing input", "5"]}, {key: Tab}, {click: "first: button[name=button_mark_done]"}, {wait: ".modal button[name=action_backorder]"}], mark: ".modal button[name=action_backorder]", crop: modal}
+  - make: {key: mo9, product: mroute, qty: 6, at: 0}
+  - shot: {id: manufacturing-scrap-cog-menu, record: mo9, open: *mos, do: &cog [{click: ".o_cp_action_menus .dropdown-toggle"}], mark: ".o-dropdown--menu .o-dropdown-item:has-text('@name:mrp.action_production_order_scrap')"}
+  - shot: {id: manufacturing-split-settings-button, record: mo9, open: *mos, do: *cog, mark: ".o-dropdown--menu .o-dropdown-item:has-text('@name:mrp.action_production_order_split')"}
+  - make: {key: mo10, product: mroute, qty: 2, at: 1}
+  - make: {key: mo11, product: mroute, qty: 3, at: 1}
+  - shot: {id: manufacturing-merge-select-orders, open: *mos, domain: [[product_id, "=", "@mroute"], [state, "=", confirmed]], do: &two [{click: "tbody tr.o_data_row:nth-child(1) .o_list_record_selector input"}, {click: "tbody tr.o_data_row:nth-child(2) .o_list_record_selector input"}], mark: "tbody tr.o_data_row:nth-child(-n+2) .o_list_record_selector"}
+  - shot: {id: manufacturing-merge-actions-menu, open: *mos, domain: [[product_id, "=", "@mroute"], [state, "=", confirmed]], do: [{click: "tbody tr.o_data_row:nth-child(1) .o_list_record_selector input"}, {click: "tbody tr.o_data_row:nth-child(2) .o_list_record_selector input"}, {click: ".o_cp_action_menus .dropdown-toggle"}], mark: .o-dropdown--menu, crop: .o_action_manager}
+
+  # --- Late order ------------------------------------------------------------------------------------
+  - make: {key: late, product: drawer, qty: 5, at: -9, values: {date_deadline: "2026-03-05 08:00:00"}}
+  - shot: {id: manufacturing-delayed-filter, open: *mos, context: {search_default_planning_issues: 1}, mark: "th[data-name=date_deadline], td[name=date_deadline], th[data-name=date_start], td[name=date_start]"}
+  - shot: {id: manufacturing-delayed-deadline, record: late, open: *mos, mark: "%date_deadline, %date_start", crop: form}
+
+  # --- Unbuild ---------------------------------------------------------------------------------------
+  - record: {key: ub, model: mrp.unbuild, values: {product_id: "@mroute", bom_id: "@rackbom", product_qty: 1}}
+  - shot: {id: manufacturing-unbuild-order-form, record: ub, open: &unbuild mrp.mrp_unbuild, mark: "button[name=action_validate]"}
+  - record: {key: ub2, model: mrp.unbuild, values: {product_id: "@frame", bom_id: "@framebom", product_qty: 50}}
+  - shot: {id: manufacturing-unbuild-insufficient-quantity, record: ub2, open: *unbuild, do: [{click: "button[name=action_validate]"}, {wait: ".modal footer"}], mark: ".modal footer button.btn-primary", crop: modal}
+
+  # --- Work orders and time off ----------------------------------------------------------------------
+  - shot: {id: manufacturing-work-orders-list, open: &wos mrp.mrp_workorder_todo, mark: "first: tr.o_data_row:has(button[name=button_pending]) .o_list_button, tr.o_data_row td.o_list_button"}
+  - shot: {id: manufacturing-work-orders-status-dropdown, open: *wos, do: [{click: "last: tr.o_data_row .o_widget_mo_view_list_dropdown button"}], mark: ".o-dropdown--menu .o-dropdown-item:nth-child(2)", crop: .o_action_manager}
+  - shot: {id: manufacturing-work-orders-block-workcenter, open: *wos, do: [{click: "last: tr.o_data_row .o_widget_mo_view_list_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:nth-child(2)"}, {click: ".modal %loss_id input, .modal .o_field_widget input"}], mark: "first: .modal .o_field_widget:has(input)", crop: modal}
+  - record: {key: spent2, model: mrp.workcenter.productivity, values: {workorder_id: "@mo3_wo", workcenter_id: "@saw", loss_id: "@xml:mrp.block_reason5", date_start: "2026-03-10 07:20:00", date_end: "2026-03-10 07:35:00", user_id: "@xml:base.user_admin"}}
+  - shot: {id: manufacturing-work-orders-time-tracking, record: mo3_wo, open: *wos, tab: time_tracking, mark: "%time_ids th[data-name=loss_id], %time_ids td[name=loss_id]", crop: form}
+  - shot: {id: manufacturing-work-center-time-off-alternative, record: wc1, open: *centers, mark: "%alternative_workcenter_ids"}
+  - shot: {id: manufacturing-work-center-time-off-working-hours-button, record: wc1, open: *centers, do: [{click: "%resource_calendar_id input"}, {key: Escape}], mark: "%resource_calendar_id .o_external_button, %resource_calendar_id .o_form_uri", crop: form}
+  - find: {key: wc1res, field: [wc1, resource_id]}
+  - make: {key: mo12, product: drawer, qty: 2, at: 0}
+  - shot: {id: manufacturing-work-center-time-off-before-planning, record: mo12, open: *mos, tab: operations, mark: "%workorder_ids td[name=workcenter_id]", crop: form}
+  - record: {key: broken, model: resource.calendar.leaves, values: {name: {en: Broken equipment, hu: Meghibásodott gép, es: Equipo averiado, ro: Echipament defect}, resource_id: "@wc1res", calendar_id: "@week", date_from: "2026-03-10 05:00:00", date_to: "2026-03-13 18:00:00", time_type: leave}}
+  - shot: {id: manufacturing-work-center-time-off-form, record: broken, open: resource.action_resource_calendar_leave_tree, mark: "%resource_id", crop: form}
+  - write: {key: mo12, values: {}, then: [button_plan]}
+  - shot: {id: manufacturing-work-center-time-off-after-planning, record: mo12, open: *mos, tab: operations, mark: "%workorder_ids td[name=workcenter_id]", crop: form}
+
+  # --- Allocation ------------------------------------------------------------------------------------
+  - order: {key: so1, partner: library, at: -1, lines: [[mroute, 12]], then: action_confirm}
+  - order: {key: so2, partner: school, at: -1, lines: [[mroute, 8]], then: action_confirm}
+  - shot: {id: manufacturing-allocation-button, record: mo9, open: *mos, mark: "button[name=action_view_reception_report]"}
+  - shot: {id: manufacturing-allocation-reception-report-product, record: mo9, open: *mos, do: [{click: "button[name=action_view_reception_report]"}, {wait: .o_report_reception}], mark: "first: button[name=assign_link]", crop: .o_action_manager}
+
+  # --- Variants --------------------------------------------------------------------------------------
+  - record: {key: color, model: product.attribute, values: {name: {en: Colour, hu: Szín, es: Color, ro: Culoare}, display_type: color, create_variant: always, value_ids: [{name: {en: Red, hu: Piros, es: Rojo, ro: Roșu}, html_color: "#c0392b"}, {name: {en: Blue, hu: Kék, es: Azul, ro: Albastru}, html_color: "#2e6da4"}, {name: {en: Green, hu: Zöld, es: Verde, ro: Verde}, html_color: "#3a8f4d"}]}}
+  - shot: {id: manufacturing-product-variants-attribute, record: color, open: product.attribute_action, app: *stock, crop: form}
+  - find: {key: red, model: product.attribute.value, domain: [[attribute_id, "=", "@color"]]}
+  - find: {key: blue, model: product.attribute.value, domain: [[attribute_id, "=", "@color"], [id, ">", "@red"]]}
+  - record: {key: stool_template, model: product.template, values: {name: {en: Upholstered stool, hu: Kárpitozott ülőke, es: Taburete tapizado, ro: Taburet tapițat}, type: consu, is_storable: true, list_price: {round: 80}, attribute_line_ids: [{attribute_id: "@color", value_ids: ["@red", "@blue"]}]}}
+  - shot: {id: manufacturing-product-variants-product-form, record: stool_template, open: *products, tab: variants, crop: form}
+  - record: {key: redcloth, model: product.product, values: {name: {en: Red fabric, hu: Piros szövet, es: Tela roja, ro: Material roșu}, type: consu, is_storable: true}}
+  - record: {key: bluecloth, model: product.product, values: {name: {en: Blue fabric, hu: Kék szövet, es: Tela azul, ro: Material albastru}, type: consu, is_storable: true}}
+  - find: {key: redval, model: product.template.attribute.value, domain: [[product_tmpl_id, "=", "@stool_template"], [product_attribute_value_id, "=", "@red"]]}
+  - find: {key: blueval, model: product.template.attribute.value, domain: [[product_tmpl_id, "=", "@stool_template"], [product_attribute_value_id, "=", "@blue"]]}
+  - record: {key: stoolbom, model: mrp.bom, values: {product_tmpl_id: "@stool_template", bom_line_ids: [{product_id: "@legs", product_qty: 4}, {product_id: "@redcloth", product_qty: 1, bom_product_template_attribute_value_ids: ["@redval"]}, {product_id: "@bluecloth", product_qty: 1, bom_product_template_attribute_value_ids: ["@blueval"]}]}}
+  - shot: {id: manufacturing-product-variants-apply-on-variants, record: stoolbom, open: *boms, do: [{click: "%bom_line_ids .o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=bom_product_template_attribute_value_ids])"}, {key: Escape}], mark: "%bom_line_ids th[data-name=bom_product_template_attribute_value_ids], %bom_line_ids td[name=bom_product_template_attribute_value_ids]", crop: form}
+  - find: {key: redstool, model: product.product, domain: [[product_tmpl_id, "=", "@stool_template"]]}
+  - make: {key: mo13, product: redstool, qty: 4, at: 0}
+  - shot: {id: manufacturing-product-variants-mo, record: mo13, open: *mos, crop: form}
+
+  # --- Steps of the warehouse ------------------------------------------------------------------------
+  - find: {key: wh, model: stock.warehouse, domain: []}
+  - shot: &steps {id: manufacturing-one-step-warehouse-type, record: wh, open: stock.action_warehouse_form, app: *stock, mark: "%manufacture_steps"}
+  - write: {key: wh, values: {manufacture_steps: pbm}}
+  - shot: {<<: *steps, id: manufacturing-two-step-warehouse-type}
+  - make: {key: mo14, product: drawer, qty: 1, at: 0}
+  - find: {key: pick, field: [mo14, picking_ids]}
+  - deliver: {record: pick, at: 0}
+  - shot: {id: manufacturing-two-step-mo-breadcrumb, record: mo14, open: *mos, do: &transfers [{click: "button[name=action_view_mo_delivery]"}, {wait: .o_form_view .o_statusbar_status}], mark: "last: .o_breadcrumb .breadcrumb-item a, .o_breadcrumb a", crop: form}
+  - shot: {id: manufacturing-scrap-window, record: mo14, open: *mos, do: [{click: ".o_cp_action_menus .dropdown-toggle"}, {click: {en: ".o-dropdown--menu .o-dropdown-item:text-is('Scrap')", hu: ".o-dropdown--menu .o-dropdown-item:text-is('Selejt')", es: ".o-dropdown--menu .o-dropdown-item:text-is('Desechar')", ro: ".o-dropdown--menu .o-dropdown-item:text-is('Rebut')"}}, {wait: ".modal %should_replenish"}], mark: ".modal %should_replenish", crop: modal}
+  - write: {key: wh, values: {manufacture_steps: pbm_sam}}
+  - shot: {<<: *steps, id: manufacturing-three-step-warehouse-type}
+  - make: {key: mo15, product: drawer, qty: 1, at: 0}
+  - find: {key: pick3, field: [mo15, picking_ids]}
+  - deliver: {record: pick3, at: 0}
+  - shot: {id: manufacturing-three-step-mo-breadcrumb, path: "/odoo/action-mrp.mrp_production_action/@mo15/action-stock.action_picking_tree_all/@pick3", mark: "last: .o_breadcrumb .breadcrumb-item a, .o_breadcrumb a", crop: form}

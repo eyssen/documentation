@@ -1,0 +1,73 @@
+# Smaller general pages: the interface, developer mode, apps, printing, scheduled values, audit, outside services.
+base: general_more
+app: base.menu_administration
+modules: [contacts, eyssen_accountant, crm, sale_management, stock, point_of_sale, pos_restaurant, printnode, value_scheduler, auditlog, eyssen_data_audit, mail_plugin, base_geolocalize, web_unsplash, cloud_storage_google, base_report_paper_muncher]
+
+steps:
+  - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - record: {key: q1, model: sale.order, at: -3, values: {partner_id: "@school", order_line: [{product_id: "@chair", product_uom_qty: 24}]}}
+  - record: {key: q2, model: sale.order, at: -2, values: {partner_id: "@library", order_line: [{product_id: "@shelf", product_uom_qty: 6}]}}
+  - record: {key: q3, model: sale.order, at: -1, values: {partner_id: "@office_customer", order_line: [{product_id: "@desk", product_uom_qty: 8}, {product_id: "@lamp", product_uom_qty: 8}]}}
+  - record: {key: q4, model: sale.order, values: {partner_id: "@restaurant", order_line: [{product_id: "@lamp", product_uom_qty: 12}]}}
+
+  # --- The interface ---------------------------------------------------------------------------------------
+  - shot: {id: general-backend-interface-login, path: /web/login, guest: true, ready: .oe_login_form, mark: ".oe_login_form"}
+  - shot: {id: general-backend-interface-home-menu-search, open: &quotes sale.action_quotations_with_onboarding, app: &sale sale.sale_menu_root, view: list, do: [{click: ".o_navbar_apps_menu button, .eyssen_dock_collapsed"}, {wait: ".eyssen_apps_search input"}, {type: [".eyssen_apps_search input", {en: quo, hu: aján, es: presu, ro: ofer}]}, {wait: ".eyssen_apps_search_results li"}], mark: [".eyssen_apps_search_box", "first: .eyssen_apps_search_results li"]}
+  - shot: {id: general-backend-interface-appsbar-positions, open: *quotes, app: *sale, view: list, do: [{click: ".o_user_menu button"}, {click: "[data-menu=settings]"}, {wait: ".modal %appsbar_position"}], mark: ".modal %appsbar_position", crop: modal}
+  - find: {key: us, model: res.company, domain: [[id, "=", "@xml:base.main_company"]]}
+  - write: {key: me_user, values: {appsbar_position: left_large}}
+  - shot: {id: general-backend-interface-left-large, open: *quotes, app: *sale, view: list, mark: ".eyssen_appsbar_sidebar"}
+  - write: {key: me_user, values: {appsbar_position: bottom_dock}}
+  - shot: {id: general-backend-interface-theme-settings, open: &conf base_setup.action_general_configuration, mark: ".o_setting_box:has(%appsbar_image), .o_setting_box:has(%eyssen_color_brand)"}
+  - shot: {id: general-developer-mode-settings, open: *conf, mark: ".o_widget_res_config_dev_tool"}
+  - shot: {id: general-developer-mode-bug-menu, open: *quotes, app: *sale, view: list, debug: true, do: [{click: ".o_debug_manager button"}, {wait: ".o-dropdown--menu"}], mark: ".o_debug_manager button"}
+  - shot: {id: general-developer-mode-technical-menu, open: *conf, debug: true, do: [{click: ".o_menu_sections [data-menu-xmlid='base.menu_custom']"}, {wait: ".o-dropdown--menu"}], mark: ".o_menu_sections [data-menu-xmlid='base.menu_custom']"}
+
+  # --- Apps ------------------------------------------------------------------------------------------------
+  - shot: {id: general-apps-search-filter, open: &apps base.open_module_tree, app: base.menu_management, view: kanban, do: [{click: ".o_searchview_dropdown_toggler"}, {wait: ".o_search_bar_menu"}], mark: "last: .o_filter_menu .o-dropdown-item:nth-of-type(3), .o_filter_menu .o_menu_item:nth-of-type(3)"}
+  - shot: {id: general-apps-uninstall-menu, open: *apps, app: base.menu_management, view: kanban, domain: [[name, in, {raw: [sale_management, crm, stock, contacts, point_of_sale]}]], context: {}, do: [{hover: "first: .o_kanban_record"}, {click: ".o_kanban_record .o_dropdown_kanban button"}, {wait: ".o-dropdown--menu"}], mark: ".o-dropdown--menu a[name=button_uninstall_wizard], .o-dropdown--menu [name=button_uninstall_wizard]"}
+  - shot: {id: general-apps-uninstall-dependencies, open: *apps, app: base.menu_management, view: kanban, domain: [[name, "=", point_of_sale]], context: {}, do: [{hover: ".o_kanban_record"}, {click: ".o_kanban_record .o_dropdown_kanban button"}, {click: ".o-dropdown--menu [name=button_uninstall_wizard]"}, {wait: ".modal %module_ids"}], mark: ".modal %module_ids", crop: modal}
+
+  # --- Printing --------------------------------------------------------------------------------------------
+  - record: {key: pa, model: printnode.account, values: {name: {en: "Warehouse printers", hu: "Raktári nyomtatók", es: "Impresoras del almacén", ro: "Imprimante depozit"}, api_key: EXAMPLE, pn_id: "10001", email: warehouse@eyssen.example, state: active, last_sync: {day: 0, hour: "9:50"}, num_computers: 2, total_prints: 1284}}
+  - record: {key: pc0, sudo: true, model: printnode.computer, values: {account_id: "@pa", pn_id: "2001", name: {en: "Packing desk 1", hu: "Csomagolóasztal 1", es: "Mesa de embalaje 1", ro: "Masă de ambalare 1"}, state: connected}}
+  - record: {key: pc1, sudo: true, model: printnode.computer, values: {account_id: "@pa", pn_id: "2002", name: {en: "Office", hu: "Iroda", es: "Oficina", ro: "Birou"}, state: connected}}
+  - record: {key: pp0, sudo: true, model: printnode.printer, values: {computer_id: "@pc0", pn_id: "3001", name: Zebra ZD421, state: online, is_default: true}}
+  - record: {key: pp1, sudo: true, model: printnode.printer, values: {computer_id: "@pc0", pn_id: "3002", name: Brother HL-L6410, state: online, is_default: false}}
+  - record: {key: pp2, sudo: true, model: printnode.printer, values: {computer_id: "@pc1", pn_id: "3003", name: HP LaserJet Pro 4002, state: online, is_default: true}}
+  - record: {key: ws, model: printnode.workstation, values: {name: {field: [pc0, name]}, printer_id: "@pp1", label_printer_id: "@pp0"}}
+  - write: {key: me_user, values: {printnode_workstation_id: "@ws", printnode_printer_id: "@pp0", printnode_direct_print: true}}
+  - shot: {id: general-printnode-account-form, record: pa, open: printnode.action_printnode_account, app: printnode.menu_printnode_root, mark: "button[name=action_test_connection], button[name=action_sync]"}
+  - shot: {id: general-printnode-systray, open: *quotes, app: *sale, view: list, do: [{click: ".o_menu_systray button:has(.fa-print)"}, {wait: ".o_printnode_systray select"}], mark: ".o_printnode_systray"}
+
+  # --- Scheduled values ------------------------------------------------------------------------------------
+  - write: {key: me_user, values: {groups_id: {raw: [[4, "@xml:value_scheduler.group_value_scheduler_user"], [4, "@xml:value_scheduler.group_value_scheduler_admin"]]}}}
+  - find: {key: preset, model: timed.change.preset, domain: []}
+  - write: {key: preset, values: {domain_field_name: default_code}}
+  - shot: {id: general-value-scheduler-preset, record: preset, open: value_scheduler.timed_change_preset_action, app: value_scheduler.menu_value_scheduler_root, mark: "%domain_field_name"}
+  - record: {key: imp, model: timed.change.import, values: {preset_id: "@preset", file: {data: {csv: [[code, tags], [DESK, "PROMO, SPRING"], [CHAIR, PROMO]], name: promo_tags_week12.csv}}, file_name: promo_tags_week12.csv, run_mode: timed, scheduled_date: {day: 6, hour: "0:00"}, write_mode: extend}}
+  - shot: {id: general-value-scheduler-import-form, path: "/odoo/m-timed.change.import/@imp", mark: ["%run_mode", "%write_mode"]}
+
+  # --- Audit -----------------------------------------------------------------------------------------------
+  - find: {key: pmodel, model: ir.model, domain: [[model, "=", res.partner]]}
+  - find: {key: wdate, model: ir.model.fields, domain: [[model, "=", res.partner], [name, "=", write_date]]}
+  - record: {key: rule, model: auditlog.rule, values: {name: {en: "Contacts audit", hu: "Kapcsolatok naplózása", es: "Auditoría de contactos", ro: "Audit contacte"}, model_id: "@pmodel", log_type: full, users_to_exclude_ids: ["@xml:base.user_root"], fields_to_exclude_ids: ["@wdate"], log_read: false, log_write: true, log_unlink: true, log_create: true}}
+  - shot: {id: general-audit-log-rule, record: rule, open: auditlog.action_auditlog_rule_tree, debug: true, mark: ["button[name=subscribe]", "%log_read, %log_write, %log_unlink, %log_create"]}
+  - record: {key: lg, sudo: true, model: auditlog.log, values: {name: {field: [library, name]}, model_id: "@pmodel", model_name: {field: [pmodel, name]}, model_model: res.partner, res_id: "@library", user_id: "@me_user", method: write, log_type: full, line_ids: [{field_id: {search: [ir.model.fields, [[model, "=", res.partner], [name, "=", phone]]]}, old_value: {en: "+1 512-555-0110", hu: "+36 20 000 0110", es: "+34 600 00 01 10", ro: "+40 700 000 110"}, new_value: {en: "+1 512-555-0148", hu: "+36 20 000 0148", es: "+34 600 00 01 48", ro: "+40 700 000 148"}, old_value_text: {en: "+1 512-555-0110", hu: "+36 20 000 0110", es: "+34 600 00 01 10", ro: "+40 700 000 110"}, new_value_text: {en: "+1 512-555-0148", hu: "+36 20 000 0148", es: "+34 600 00 01 48", ro: "+40 700 000 148"}}, {field_id: {search: [ir.model.fields, [[model, "=", res.partner], [name, "=", user_id]]]}, old_value: "7", new_value: "2", old_value_text: {en: "Laura Bennett", hu: "Szabó Eszter", es: "Marta Serrano Gil", ro: "Ioana Stan"}, new_value_text: {field: [me_user, name]}}]}}
+  - shot: {id: general-audit-log-log-form, record: lg, open: auditlog.action_auditlog_log_tree, debug: true, mark: "%line_ids"}
+  - record: {key: sva, sudo: true, model: product.stock.valuation, values: {date: {day: 0, hour: "10:00"}, error_count: 2, sum_svl_value: {round: 17760}, sum_acc_value: {round: 16842}, sum_bill_value: {round: 17760}, line_ids: [{product_id: "@desk", sum_svl_value: {round: 3900}, sum_acc_value: {round: 3900}, sum_bill_value: {round: 3900}, has_error: false}, {product_id: "@chair", sum_svl_value: {round: 5400}, sum_acc_value: {round: 4860}, sum_bill_value: {round: 5400}, has_error: true}, {product_id: "@lamp", sum_svl_value: {round: 2280}, sum_acc_value: {round: 2280}, sum_bill_value: {round: 2280}, has_error: false}, {product_id: "@drawer", sum_svl_value: {round: 1740}, sum_acc_value: {round: 1740}, sum_bill_value: {round: 1740}, has_error: false}, {product_id: "@shelf", sum_svl_value: {round: 3780}, sum_acc_value: {round: 3402}, sum_bill_value: {round: 3780}, has_error: true}, {product_id: "@cablebox", sum_svl_value: {round: 660}, sum_acc_value: {round: 660}, sum_bill_value: {round: 660}, has_error: false}]}}
+  - shot: {id: general-data-audit-form, record: sva, open: eyssen_data_audit.product_stock_valuation_action, debug: true, mark: [".o_statusbar_buttons", "%error_count"]}
+
+  # --- Settings and outside services -----------------------------------------------------------------------
+  - shot: {id: general-pdf-engine-settings, open: *conf, mark: ".o_setting_box:has(%report_pdf_engine_default)"}
+  - shot: {id: general-eyssen-erp-settings-page, open: *conf, do: [{click: ".settings_tab [data-key=eyssen_base]"}, {wait: "%module_eyssen_backend_theme"}], mark: ".settings_tab [data-key=eyssen_base]"}
+  - settings: {unsplash_access_key: EXAMPLE-ACCESS-KEY, unsplash_app_id: "000000", google_translate_api_key: EXAMPLE-KEY-0000, geoloc_provider_id: {search: [base.geo_provider, [[tech_name, "=", googlemap]]]}, geoloc_provider_googlemap_key: EXAMPLE-KEY-0000}
+  - shot: {id: general-unsplash-setting, open: *conf, mark: "%unsplash_access_key, %unsplash_app_id"}
+  - shot: {id: general-geolocation-google-key, open: *conf, mark: "%geoloc_provider_googlemap_key"}
+  - shot: {id: general-google-translate-odoo-setting, open: *conf, mark: "%google_translate_api_key"}
+  - shot: {id: general-gmail-plugin-setting, open: *conf, mark: ".o_setting_box:has(%module_mail_plugin)"}
+  - shot: {id: general-cloud-storage-google-odoo-settings, open: *conf, do: [{click: ".settings_tab .tab[data-key=cloud_storage]"}, {select: ["%cloud_storage_provider select", "\"google\""]}, {wait: "%cloud_storage_google_bucket_name"}, {fill: ["%cloud_storage_google_bucket_name input", eyssen-attachments]}], mark: "#cloud_storage_provider"}
+  - shot: {id: general-outlook-plugin-odoo-permission, path: "/mail_plugin/auth?scope=outlook&friendlyname=Outlook&info=&redirect=https://plugin.example/done", ready: "form[action*=mail_plugin]", mark: "form[action*=mail_plugin] button.btn-primary, form[action*=mail_plugin] button"}
+  - write: {key: library, values: {partner_latitude: {en: 30.2672, hu: 46.253, es: 40.4168, ro: 46.7712}, partner_longitude: {en: -97.7431, hu: 20.1414, es: -3.7038, ro: 23.6236}, date_localization: {day: -5}}}
+  - shot: {id: general-geolocation-partner-tab, record: library, open: contacts.action_contacts, app: contacts.menu_contacts, tab: geo_location, mark: "button[name=geo_localize]"}
+  - shot: {id: general-backend-interface-dark-mode, open: *quotes, app: *sale, view: list, do: [{click: &moon ".eyssen_scheme_toggle"}, {pause: 6000}, {wait: .o_list_view}], mark: *moon}

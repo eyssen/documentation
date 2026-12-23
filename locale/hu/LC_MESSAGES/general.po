@@ -333,7 +333,7 @@ msgstr "A szabály által érintett modellt az automatizálási szabály űrlapj
 
 #: ../../content/applications/general/automation_rules.rst:68
 msgid "Automation rules can be created from any kanban stage by clicking the :icon:`fa-cog` :guilabel:`(Settings)` icon that appears when hovering over the kanban stage name, then selecting :guilabel:`Automations`. In this case, the :guilabel:`Trigger` is set to :guilabel:`Stage is set to` by default, but it can be changed if necessary."
-msgstr "Automatizálási szabály bármely kanban szakaszból is létrehozható: vigye az egeret a szakasz neve fölé, kattintson a megjelenő :icon:`fa-cog` :guilabel:`(Beállítások)` ikonra, majd válassza az :guilabel:`Automatizálások` lehetőséget. Ilyenkor az :guilabel:`Indítás` mező alapértéke :guilabel:`Szakasz beállítva`, de szükség esetén módosítható."
+msgstr "Automatizálási szabály bármely kanban szakaszból is létrehozható: vigye az egeret a szakasz neve fölé, kattintson a megjelenő :icon:`fa-cog` :guilabel:`(Beállítások)` ikonra, majd válassza az :guilabel:`Automatizálások` lehetőséget. Ilyenkor az :guilabel:`Indítás` mező alapértéke :guilabel:`Szakasz beállítva erre`, de szükség esetén módosítható."
 
 #: ../../content/applications/general/automation_rules.rst:85
 msgid "Trigger"
@@ -389,7 +389,7 @@ msgstr "Aktivált :ref:`fejlesztői módban <developer-mode>` kattintson a :guil
 
 #: ../../content/applications/general/automation_rules.rst:119
 msgid ":guilabel:`Extra Conditions`, or in some cases :guilabel:`Apply on` filters, define the conditions a record must meet *after* the trigger event occurs, e.g., the customer invoice must have `Payment Status = Partially Paid`."
-msgstr "Az :guilabel:`Extra feltételek`, illetve egyes esetekben az :guilabel:`Alkalmazás itt` szűrők azokat a feltételeket határozzák meg, amelyeknek a rekordnak az indító esemény *után* meg kell felelnie, pl. a vevői számla `Fizetési állapota = Részben fizetett` kell legyen."
+msgstr "A :guilabel:`További feltételek`, illetve egyes esetekben az :guilabel:`Alkalmazás itt` szűrők azokat a feltételeket határozzák meg, amelyeknek a rekordnak az indító esemény *után* meg kell felelnie, pl. a vevői számla `Fizetési állapota = Részben fizetett` kell legyen."
 
 #: ../../content/applications/general/automation_rules.rst:123
 msgid "With :ref:`developer mode activated <developer-mode>` if needed, click :guilabel:`Add conditions` or :guilabel:`Edit Domain`, as relevant, then :guilabel:`New Rule`."
@@ -429,11 +429,11 @@ msgstr "Automatikus műveletek indítása e-mailek fogadásakor vagy küldéseko
 
 #: ../../content/applications/general/automation_rules.rst:166
 msgid ":guilabel:`On incoming message`: when a message is received on the record."
-msgstr ":guilabel:`Bejövő üzenetkor`: amikor a rekordra üzenet érkezik."
+msgstr ":guilabel:`Bejövő üzenet esetén`: amikor a rekordra üzenet érkezik."
 
 #: ../../content/applications/general/automation_rules.rst:167
 msgid ":guilabel:`On outgoing message`: when a message is sent from the record."
-msgstr ":guilabel:`Kimenő üzenetkor`: amikor a rekordról üzenetet küldenek."
+msgstr ":guilabel:`Kimenő üzenet esetén`: amikor a rekordról üzenetet küldenek."
 
 #: ../../content/applications/general/automation_rules.rst:169
 msgid "These triggers are only available for models that have a chatter."
@@ -489,7 +489,7 @@ msgstr "Írja be a keresősávba az `Automation` kifejezést, majd a találati l
 
 #: ../../content/applications/general/automation_rules.rst:219
 msgid ":guilabel:`Extra Conditions`: Click :guilabel:`Add condition`, then specify the conditions to be met for the automation rule to run. Click :guilabel:`New Rule` to add another condition."
-msgstr ":guilabel:`Extra feltételek`: kattintson a :guilabel:`Feltétel hozzáadása` gombra, majd adja meg a szabály futásához szükséges feltételeket. További feltétel hozzáadásához kattintson az :guilabel:`Új szabály` lehetőségre."
+msgstr ":guilabel:`További feltételek`: kattintson a :guilabel:`Feltétel hozzáadása` gombra, majd adja meg a szabály futásához szükséges feltételeket. További feltétel hozzáadásához kattintson az :guilabel:`Új szabály` lehetőségre."
 
 #: ../../content/applications/general/automation_rules.rst:222
 msgid "The action is executed when the delay is reached and the conditions are met."
@@ -517,19 +517,19 @@ msgstr ":guilabel:`Törléskor`: amikor egy rekordot törölnek."
 
 #: ../../content/applications/general/automation_rules.rst:247
 msgid ":guilabel:`On archived` / :guilabel:`On unarchived`: when a record is archived or restored, for models that can be archived."
-msgstr ":guilabel:`Archiváláskor` / :guilabel:`Visszaállításkor`: amikor egy rekordot archiválnak vagy visszaállítanak (archiválható modelleknél)."
+msgstr ":guilabel:`Archiváláskor` / :guilabel:`Archiválás visszavonásakor`: amikor egy rekordot archiválnak vagy visszaállítanak (archiválható modelleknél)."
 
 #: ../../content/applications/general/automation_rules.rst:249
 msgid ":guilabel:`On UI change`: when a field's value is changed on the Form view, even before the record is saved."
-msgstr ":guilabel:`Felületi változáskor`: amikor egy mező értéke az űrlapnézetben megváltozik, még a rekord mentése előtt."
+msgstr ":guilabel:`Felületváltozáskor`: amikor egy mező értéke az űrlapnézetben megváltozik, még a rekord mentése előtt."
 
 #: ../../content/applications/general/automation_rules.rst:252
 msgid "For the :guilabel:`On save` and :guilabel:`On UI change` triggers, you **must** then select the field(s) to be used to trigger the automation rule in the :guilabel:`When updating` field."
-msgstr "A :guilabel:`Mentéskor` és a :guilabel:`Felületi változáskor` indítóknál **kötelező** kiválasztani a :guilabel:`Frissítéskor` mezőben azt a mezőt (vagy mezőket), amely a szabályt indítja."
+msgstr "A :guilabel:`Mentéskor` és a :guilabel:`Felületváltozáskor` indítóknál **kötelező** kiválasztani a :guilabel:`Módosításkor` mezőben azt a mezőt (vagy mezőket), amely a szabályt indítja."
 
 #: ../../content/applications/general/automation_rules.rst:256
 msgid "If no field is selected in the :guilabel:`When updating` field, the automated action may be executed multiple times per record."
-msgstr "Ha a :guilabel:`Frissítéskor` mezőben nincs kiválasztva mező, az automatikus művelet rekordonként többször is lefuthat."
+msgstr "Ha a :guilabel:`Módosításkor` mezőben nincs kiválasztva mező, az automatikus művelet rekordonként többször is lefuthat."
 
 #: ../../content/applications/general/automation_rules.rst:259
 msgid "Optionally, you can also define additional conditions to be met to trigger the automation rule in the :guilabel:`Apply on` field."
@@ -537,7 +537,7 @@ msgstr "Opcionálisan további feltételeket is megadhat a szabály indításáh
 
 #: ../../content/applications/general/automation_rules.rst:263
 msgid "To trigger an automated action *upon* the creation of a record, e.g., when a new contact is created, select the :ref:`On save <general/automation-rules/trigger-custom>` trigger and use `ID is not set` as the :guilabel:`Before Update Domain` and `ID is set` as the :guilabel:`Apply on` domain. Make sure the correct field is selected in the :guilabel:`When updating` field."
-msgstr "Ha egy automatikus műveletet egy rekord létrehozásakor *szeretne* indítani (pl. új kapcsolat létrehozásakor), válassza a :ref:`Mentéskor <general/automation-rules/trigger-custom>` indítót, és használja az `ID is not set` feltételt a :guilabel:`Tartomány frissítése előtt` mezőben, valamint az `ID is set` feltételt az :guilabel:`Alkalmazás itt` tartományban. Ügyeljen rá, hogy a :guilabel:`Frissítéskor` mezőben a megfelelő mező legyen kiválasztva."
+msgstr "Ha egy automatikus műveletet egy rekord létrehozásakor *szeretne* indítani (pl. új kapcsolat létrehozásakor), válassza a :ref:`Mentéskor <general/automation-rules/trigger-custom>` indítót, és használja az `ID is not set` feltételt a :guilabel:`Tartomány frissítése előtt` mezőben, valamint az `ID is set` feltételt az :guilabel:`Alkalmazás itt` tartományban. Ügyeljen rá, hogy a :guilabel:`Módosításkor` mezőben a megfelelő mező legyen kiválasztva."
 
 #: ../../content/applications/general/automation_rules.rst:269
 msgid "When a new contact is saved, it is automatically assigned a database ID, thereby triggering the automation rule."
@@ -545,7 +545,7 @@ msgstr "Új kapcsolat mentésekor a rekord automatikusan adatbázis-azonosítót
 
 #: ../../content/applications/general/automation_rules.rst:281
 msgid "The :guilabel:`On UI change` trigger can only be used with the :ref:`Execute Code <general/automation-rules/action-execute-code>` action and only works when a modification is made manually. The action is not executed if the field is changed through another automation rule."
-msgstr "A :guilabel:`Felületi változáskor` indító csak a :ref:`Kód végrehajtása <general/automation-rules/action-execute-code>` művelettel használható, és csak kézi módosításkor működik. A művelet nem fut le, ha a mezőt egy másik automatizálási szabály módosítja."
+msgstr "A :guilabel:`Felületváltozáskor` indító csak a :ref:`Kód végrehajtása <general/automation-rules/action-execute-code>` művelettel használható, és csak kézi módosításkor működik. A művelet nem fut le, ha a mezőt egy másik automatizálási szabály módosítja."
 
 #: ../../content/applications/general/automation_rules.rst:288
 msgid "External"
@@ -578,7 +578,7 @@ msgstr "Műveletek"
 
 #: ../../content/applications/general/automation_rules.rst:321
 msgid "Once you have defined the automation rule's :ref:`trigger <general/automation-rules/trigger>`, click :guilabel:`Add an action` in the :guilabel:`Actions To Do` tab to define the action to be executed."
-msgstr "Az automatizálási szabály :ref:`indítójának <general/automation-rules/trigger>` megadása után a végrehajtandó művelet meghatározásához kattintson a :guilabel:`Végrehajtandó műveletek` fülön a :guilabel:`Művelet hozzáadása` gombra."
+msgstr "Az automatizálási szabály :ref:`indítójának <general/automation-rules/trigger>` megadása után a végrehajtandó művelet meghatározásához kattintson az :guilabel:`Elvégzendő műveletek` fülön a :guilabel:`Művelet hozzáadása` gombra."
 
 #: ../../content/applications/general/automation_rules.rst:325
 msgid "You can define multiple actions for the same automation rule. By default, actions are executed in the order in which they were defined."
@@ -602,7 +602,7 @@ msgstr "Ez a művelet a rekord egyik (kapcsolódó) mezőjét frissíti. Kattint
 
 #: ../../content/applications/general/automation_rules.rst:346
 msgid "If you selected a many2many field, choose whether the field must be updated by :guilabel:`Adding`, :guilabel:`Removing`, or :guilabel:`Setting it to` the selected value or by :guilabel:`Clearing it`."
-msgstr "Many2many mező kiválasztása esetén adja meg, hogy a mezőt a kiválasztott érték :guilabel:`hozzáadásával`, :guilabel:`eltávolításával`, :guilabel:`erre állításával` vagy a mező :guilabel:`törlésével` kell-e frissíteni."
+msgstr "Many2many mező kiválasztása esetén adja meg, hogy a mezőt a kiválasztott érték :guilabel:`hozzáadásával`, :guilabel:`eltávolításával`, :guilabel:`Beállítása erre` lehetőséggel vagy a mező :guilabel:`Kiürítés` lehetőséggel kell-e frissíteni."
 
 #: ../../content/applications/general/automation_rules.rst:351
 msgid "If you want the automated action to remove a tag from the customer record, set the :guilabel:`Update` field to :guilabel:`Customer > Tags`, select :guilabel:`by Removing`, then select the tag."
@@ -610,7 +610,7 @@ msgstr "Ha az automatikus műveletnek egy címkét kell eltávolítania az ügyf
 
 #: ../../content/applications/general/automation_rules.rst:364
 msgid "Alternatively, you can also set a record's field dynamically using Python code. To do so, select :guilabel:`Compute` instead of :guilabel:`Update`, then enter the code to be used for computing the field's value. For example, if you want the automation rule to compute a custom datetime field when a task's priority is set to `High` (by starring the task), you can define the trigger :guilabel:`Priority is set to` to `High` and define the :guilabel:`Update Record` action as follows:"
-msgstr "A rekord egy mezője Python kóddal dinamikusan is beállítható. Ehhez a :guilabel:`Frissítés` helyett válassza a :guilabel:`Kiszámítás` lehetőséget, majd adja meg a mező értékét kiszámító kódot. Ha például azt szeretné, hogy a szabály kiszámítson egy egyedi dátum-idő mezőt, amikor egy feladat prioritása `High` értékre változik (a feladat csillagozásával), állítsa be a :guilabel:`Prioritás beállítva` indítót `High` értékkel, és a :guilabel:`Rekord frissítése` műveletet az alábbiak szerint:"
+msgstr "A rekord egy mezője Python kóddal dinamikusan is beállítható. Ehhez a :guilabel:`Frissítés` helyett válassza a :guilabel:`Kiszámítás` lehetőséget, majd adja meg a mező értékét kiszámító kódot. Ha például azt szeretné, hogy a szabály kiszámítson egy egyedi dátum-idő mezőt, amikor egy feladat prioritása `High` értékre változik (a feladat csillagozásával), állítsa be a :guilabel:`Prioritás beállítva erre` indítót `High` értékkel, és a :guilabel:`Rekord frissítése` műveletet az alábbiak szerint:"
 
 #: ../../content/applications/general/automation_rules.rst:382
 msgid "Create Activity"
@@ -626,11 +626,11 @@ msgstr "Ha a tevékenységet mindig ugyanahhoz a felhasználóhoz szeretné rend
 
 #: ../../content/applications/general/automation_rules.rst:390
 msgid "To target a user linked to the record dynamically, select :guilabel:`Dynamic User (based on record)` and change the :guilabel:`User Field` if necessary."
-msgstr "Ha a tevékenységet dinamikusan, a rekordhoz kapcsolódó felhasználóhoz szeretné rendelni, válassza a :guilabel:`Dinamikus felhasználó (rekord alapján)` lehetőséget, és szükség esetén módosítsa a :guilabel:`Felhasználó mező` értékét."
+msgstr "Ha a tevékenységet dinamikusan, a rekordhoz kapcsolódó felhasználóhoz szeretné rendelni, válassza a :guilabel:`Dinamikus felhasználó (a rekord alapján)` lehetőséget, és szükség esetén módosítsa a :guilabel:`Felhasználói mező` értékét."
 
 #: ../../content/applications/general/automation_rules.rst:394
 msgid "After a lead is turned into an opportunity, you want the automated action to set up a call for the user responsible for the lead. To do so, set the :guilabel:`Activity Type` to :guilabel:`Call` and the :guilabel:`User Type` to :guilabel:`Dynamic User (based on record)`."
-msgstr "Azt szeretné, hogy miután egy érdeklődőből lehetőség lesz, az automatikus művelet hívást ütemezzen az érdeklődőért felelős felhasználónak. Ehhez állítsa a :guilabel:`Tevékenység típus` mezőt :guilabel:`Hívás` értékre, a :guilabel:`Felhasználó típus` mezőt pedig :guilabel:`Dinamikus felhasználó (rekord alapján)` értékre."
+msgstr "Azt szeretné, hogy miután egy érdeklődőből lehetőség lesz, az automatikus művelet hívást ütemezzen az érdeklődőért felelős felhasználónak. Ehhez állítsa a :guilabel:`Tevékenység típus` mezőt :guilabel:`Hívás` értékre, a :guilabel:`Felhasználó típus` mezőt pedig :guilabel:`Dinamikus felhasználó (a rekord alapján)` értékre."
 
 #: ../../content/applications/general/automation_rules.rst:409
 msgid "Send Email and Send SMS"
@@ -638,7 +638,7 @@ msgstr "E-mail küldése és SMS küldése"
 
 #: ../../content/applications/general/automation_rules.rst:411
 msgid "These actions are used to send an email or a text message to a contact linked to a specific record. To do so, select or create an :guilabel:`Email Template` or an :guilabel:`SMS Template`, then, in the :guilabel:`Send Email As` or :guilabel:`Send SMS As` field, choose how you want to send the email or text message:"
-msgstr "Ezekkel a műveletekkel e-mail vagy szöveges üzenet küldhető egy adott rekordhoz kapcsolódó kapcsolatnak. Ehhez válasszon ki vagy hozzon létre egy :guilabel:`E-mail sablon` vagy :guilabel:`SMS sablon` rekordot, majd az :guilabel:`E-mail küldése mint` vagy az :guilabel:`SMS küldése mint` mezőben adja meg, hogyan kerüljön elküldésre az e-mail vagy a szöveges üzenet:"
+msgstr "Ezekkel a műveletekkel e-mail vagy szöveges üzenet küldhető egy adott rekordhoz kapcsolódó kapcsolatnak. Ehhez válasszon ki vagy hozzon létre egy :guilabel:`E-mail sablon` vagy :guilabel:`SMS sablon` rekordot, majd az :guilabel:`E-mail küldése mint` vagy az :guilabel:`SMS küldési módja` mezőben adja meg, hogyan kerüljön elküldésre az e-mail vagy a szöveges üzenet:"
 
 #: ../../content/applications/general/automation_rules.rst:416
 msgid ":guilabel:`Email`: to send the message as an email to the recipients of the :guilabel:`Email Template`."
@@ -690,7 +690,7 @@ msgstr "A :guilabel:`Hivatkozás mező` legördülő listája csak az aktuális 
 
 #: ../../content/applications/general/automation_rules.rst:451
 msgid "You can create another automation rule with :ref:`general/automation-rules/action-update-record` actions to update the fields of the new record if necessary. For example, you can use a :guilabel:`Create Record` action to create a new project task and then assign it to a specific user using an :guilabel:`Update Record` action."
-msgstr "Szükség esetén egy másik automatizálási szabállyal, :ref:`general/automation-rules/action-update-record` műveletekkel frissítheti az új rekord mezőit. Például egy :guilabel:`Rekord létrehozása` művelettel új projektfeladatot hozhat létre, majd egy :guilabel:`Rekord frissítése` művelettel egy adott felhasználóhoz rendelheti."
+msgstr "Szükség esetén egy másik automatizálási szabállyal, :ref:`general/automation-rules/action-update-record` műveletekkel frissítheti az új rekord mezőit. Például egy :guilabel:`Bejegyzés létrehozása` művelettel új projektfeladatot hozhat létre, majd egy :guilabel:`Rekord frissítése` művelettel egy adott felhasználóhoz rendelheti."
 
 #: ../../content/applications/general/automation_rules.rst:459
 msgid "Execute Code"
@@ -766,7 +766,7 @@ msgstr "Ez a művelet `POST` API kérést küld a kiválasztott :guilabel:`Mező
 
 #: ../../content/applications/general/automation_rules.rst:496
 msgid "The :guilabel:`Sample Payload` provides a preview of the data included in the request using a random record's data or dummy data if no record is available."
-msgstr "A :guilabel:`Minta adatcsomag` előnézetet mutat a kérésben küldött adatokról egy véletlenszerű rekord adataival, illetve próbaadatokkal, ha nincs elérhető rekord."
+msgstr "A :guilabel:`Minta adattartalom` előnézetet mutat a kérésben küldött adatokról egy véletlenszerű rekord adataival, illetve próbaadatokkal, ha nincs elérhető rekord."
 
 #: ../../content/applications/general/automation_rules.rst:500
 msgid "It is also possible to set up an automated action that :doc:`uses a webhook to receive data from an external system <automation_rules/webhooks>` when a predefined event occurs in that system."
@@ -850,15 +850,15 @@ msgstr "Igény szerint kapcsolja be a :guilabel:`Hívások naplózása` lehetős
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:72
 msgid "If the system sending the webhook is not Odoo, adjust the :guilabel:`Target Record` code to look for the JSON record included in the payload when the API request is made to the webhook's URL. If the system sending the webhook is an Odoo database, ensure that the `id` and `model` appear in the payload."
-msgstr "Ha a webhookot nem Odoo rendszer küldi, módosítsa a :guilabel:`Célrekord` kódját úgy, hogy a webhook URL-jére érkező API kérés adatcsomagjában található JSON rekordot keresse. Ha a webhookot egy Odoo adatbázis küldi, ügyeljen rá, hogy az adatcsomagban szerepeljen az `id` és a `model` érték."
+msgstr "Ha a webhookot nem Odoo rendszer küldi, módosítsa a :guilabel:`Cél rekord` kódját úgy, hogy a webhook URL-jére érkező API kérés adatcsomagjában található JSON rekordot keresse. Ha a webhookot egy Odoo adatbázis küldi, ügyeljen rá, hogy az adatcsomagban szerepeljen az `id` és a `model` érték."
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:77
 msgid "If the webhook is used to create records in the Odoo database, use `model.browse(i)` or `model.search(i)` instead of the default :guilabel:`Target Record` format."
-msgstr "Ha a webhook rekordokat hoz létre az Odoo adatbázisban, az alapértelmezett :guilabel:`Célrekord` formátum helyett használja a `model.browse(i)` vagy a `model.search(i)` kifejezést."
+msgstr "Ha a webhook rekordokat hoz létre az Odoo adatbázisban, az alapértelmezett :guilabel:`Cél rekord` formátum helyett használja a `model.browse(i)` vagy a `model.search(i)` kifejezést."
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:80
 msgid "Click :guilabel:`Add an action` in the :guilabel:`Actions To Do` tab to define the :ref:`actions <general/automation-rules/action>` to be executed."
-msgstr "A végrehajtandó :ref:`műveletek <general/automation-rules/action>` megadásához kattintson a :guilabel:`Végrehajtandó műveletek` fülön a :guilabel:`Művelet hozzáadása` gombra."
+msgstr "A végrehajtandó :ref:`műveletek <general/automation-rules/action>` megadásához kattintson az :guilabel:`Elvégzendő műveletek` fülön a :guilabel:`Művelet hozzáadása` gombra."
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:82
 msgid "Before implementing the webhook in the external system, :ref:`test <general/automation-rules/webhooks/test-webhook>` it to ensure it works as intended."
@@ -972,7 +972,7 @@ msgstr "Lépjen a :menuselection:`Beállítások --> Technikai --> Automatizál�
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:164
 msgid "Set the :guilabel:`Target Record` to `model.env[payload.get('model')].browse(int(payload.get('id')))`, where:"
-msgstr "Állítsa a :guilabel:`Célrekord` mezőt `model.env[payload.get('model')].browse(int(payload.get('id')))` értékre, ahol:"
+msgstr "Állítsa a :guilabel:`Cél rekord` mezőt `model.env[payload.get('model')].browse(int(payload.get('id')))` értékre, ahol:"
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:167
 msgid "`payload.get('model')` retrieves the value associated with the `model` key in the payload, i.e., `sale.order`, which is the technical name of the *Sales Order* model."
@@ -1051,7 +1051,7 @@ msgstr "Lépjen a :menuselection:`Beállítások --> Technikai --> Automatizál�
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:227
 msgid "Set the :guilabel:`Target Record` to `model.browse([2])`. This is essentially a placeholder as the code in the automated action tells the webhook what needs to be retrieved from the payload and in which model the record needs to be created."
-msgstr "Állítsa a :guilabel:`Célrekord` mezőt `model.browse([2])` értékre. Ez lényegében csak helykitöltő, mivel az automatikus művelet kódja határozza meg, mit kell kiolvasni az adatcsomagból, és melyik modellben kell létrehozni a rekordot."
+msgstr "Állítsa a :guilabel:`Cél rekord` mezőt `model.browse([2])` értékre. Ez lényegében csak helykitöltő, mivel az automatikus művelet kódja határozza meg, mit kell kiolvasni az adatcsomagból, és melyik modellben kell létrehozni a rekordot."
 
 #: ../../content/applications/general/automation_rules/webhooks.rst:231
 msgid "In the :guilabel:`Type` section, click :guilabel:`Execute Code`."
@@ -1183,7 +1183,7 @@ msgstr "A :guilabel:`Favicon` mező egyelőre nincs használatban."
 
 #: ../../content/applications/general/backend_interface.rst:118
 msgid "On a new database, the colors of the email layout (:guilabel:`Document Layout`) are also set to the theme: ink for the header, deep blue for the buttons. They can be changed afterwards in the same settings."
-msgstr "Új adatbázison az e-mail elrendezés színei (:guilabel:`Dokumentum elrendezés`) is a témához igazodnak: a fejléc tintaszínű, a gombok mélykékek. Ezek később ugyanazokban a beállításokban módosíthatók."
+msgstr "Új adatbázison az e-mail elrendezés színei (:guilabel:`Dokumentumelrendezés`) is a témához igazodnak: a fejléc tintaszínű, a gombok mélykékek. Ezek később ugyanazokban a beállításokban módosíthatók."
 
 #: ../../content/applications/general/backend_interface.rst:132
 msgid "Color scheme (dark mode)"
@@ -1351,7 +1351,7 @@ msgstr ":guilabel:`Adószám`: adóazonosító szám."
 
 #: ../../content/applications/general/companies.rst:37
 msgid ":guilabel:`Company ID`: company's registry number, if different from :guilabel:`Tax ID`"
-msgstr ":guilabel:`Cégazonosító`: a cég cégjegyzékszáma, ha eltér az :guilabel:`Adóazonosítótól`"
+msgstr ":guilabel:`Vállalat azonosító`: a cég cégjegyzékszáma, ha eltér az :guilabel:`Adószám` értékétől"
 
 #: ../../content/applications/general/companies.rst:38
 msgid ":ref:`Currency <multi-currency/config-main-currency>`"
@@ -1384,7 +1384,7 @@ msgstr "Töltse fel a vállalat logóját, majd kattintson a :guilabel:`Mentés`
 #: ../../content/applications/general/companies.rst:48
 #: ../../content/applications/general/companies/multi_company.rst:29
 msgid "Alternatively, it is possible to create a company by going to :menuselection:`Settings --> Users & Companies --> Companies`."
-msgstr "Másik lehetőségként vállalatot a :menuselection:`Beállítások --> Felhasználók és vállalatok --> Vállalatok` menüpontban is lehet létrehozni."
+msgstr "Másik lehetőségként vállalatot a :menuselection:`Beállítások --> Felhasználók & Vállalatok --> Vállalatok` menüpontban is lehet létrehozni."
 
 #: ../../content/applications/general/companies.rst:50
 msgid "The company's :guilabel:`General information` may vary based on the :doc:`fiscal localization <../finance/fiscal_localizations>`."
@@ -1498,7 +1498,7 @@ msgstr "Egy fiók létrehozásához kövesse az alábbi lépéseket a Beállít�
 
 #: ../../content/applications/general/companies.rst:146
 msgid "Navigate to the :guilabel:`Companies` section, click :icon:`oi-arrow-right` :guilabel:`Manage Companies`, or go to :menuselection:`Settings --> Users & Companies --> Companies`."
-msgstr "Lépjen a :guilabel:`Vállalatok` szakaszhoz, kattintson az :icon:`oi-arrow-right` :guilabel:`Vállalatok kezelése` lehetőségre, vagy navigáljon ide: :menuselection:`Beállítások --> Felhasználók és vállalatok --> Vállalatok`."
+msgstr "Lépjen a :guilabel:`Vállalatok` szakaszhoz, kattintson a :icon:`oi-arrow-right` :guilabel:`Vállalatok kezelése` lehetőségre, vagy navigáljon ide: :menuselection:`Beállítások --> Felhasználók & Vállalatok --> Vállalatok`."
 
 #: ../../content/applications/general/companies.rst:148
 msgid "In the :guilabel:`Companies` list view, open the desired parent company form."
@@ -1506,11 +1506,11 @@ msgstr "A :guilabel:`Vállalatok` lista nézetben nyissa meg a kívánt szülőv
 
 #: ../../content/applications/general/companies.rst:149
 msgid "In the :guilabel:`Branches` tab, click :guilabel:`Add a line` and fill in the :ref:`General Information <general/companies/company>` fields in the :guilabel:`Create Branches` window."
-msgstr "A :guilabel:`Fiókok` fülön kattintson a :guilabel:`Sor hozzáadása` gombra, és töltse ki az :ref:`Általános információk <general/companies/company>` mezőit a :guilabel:`Fiókok létrehozása` ablakban."
+msgstr "A :guilabel:`Fiókok` fülön kattintson az :guilabel:`Új sor` gombra, és töltse ki az :ref:`Általános információk <general/companies/company>` mezőit a :guilabel:`Fiókok létrehozása` ablakban."
 
 #: ../../content/applications/general/companies.rst:152
 msgid "To create branches from a branch and create a multi-level architecture, click :guilabel:`Add a line` in the new branch's :guilabel:`Branches` tab."
-msgstr "Ha fiókból szeretne fiókot létrehozni és többszintű hierarchiát kialakítani, kattintson a :guilabel:`Sor hozzáadása` gombra az új fiók :guilabel:`Fiókok` fülén."
+msgstr "Ha fiókból szeretne fiókot létrehozni és többszintű hierarchiát kialakítani, kattintson az :guilabel:`Új sor` gombra az új fiók :guilabel:`Fiókok` fülén."
 
 #: ../../content/applications/general/companies.rst:156
 msgid "Activate the :ref:`developer mode <developer-mode>` to set social media accounts and company-specific :doc:`email <email_communication>` system parameters."
@@ -1579,7 +1579,7 @@ msgstr "*Digest Emails* olyan rendszeres időközönként e-mailben küldött ö
 
 #: ../../content/applications/general/companies/digest_emails.rst:8
 msgid "To start sending digest emails, begin by navigating to :menuselection:`Settings app --> Statistics section`, activate the :guilabel:`Digest Emails` feature, and click :guilabel:`Save`."
-msgstr "Az összefoglaló e-mailek küldésének megkezdéséhez navigáljon a :menuselection:`Beállítások alkalmazás --> Statisztikák szakasz` menüpontra, aktiválja az :guilabel:`Összefoglaló e-mailek` funkciót, és kattintson a :guilabel:`Mentés` gombra."
+msgstr "Az összefoglaló e-mailek küldésének megkezdéséhez navigáljon a :menuselection:`Beállítások alkalmazás --> Statisztikák szakasz` menüpontra, aktiválja a :guilabel:`Kivonat e-mailek` funkciót, és kattintson a :guilabel:`Mentés` gombra."
 
 #: ../../content/applications/general/companies/digest_emails.rst:19
 msgid "A variety of settings can be configured for digest emails, such as:"
@@ -1607,7 +1607,7 @@ msgstr "További :abbr:`KPI-k (kulcs teljesítménymutatók)` hozzáadása (egye
 
 #: ../../content/applications/general/companies/digest_emails.rst:28
 msgid "By default, the :guilabel:`Digest Email` feature is enabled. :guilabel:`Your Odoo Periodic Digest` serves as the primary template, which includes all :abbr:`KPI (key performance indicator)` measurements across the Odoo database, and is sent daily to administrators."
-msgstr "Alapértelmezés szerint az :guilabel:`Összefoglaló e-mail` funkció engedélyezve van. Az :guilabel:`Odoo időszaki összefoglaló` az elsődleges sablon, amely az Odoo adatbázis összes :abbr:`KPI (key performance indicator)` mérőszámát tartalmazza, és naponta kerül kiküldésre a rendszergazdáknak."
+msgstr "Alapértelmezés szerint a :guilabel:`Kivonat e-mail` funkció engedélyezve van. Az :guilabel:`Odoo időszaki összefoglaló` az elsődleges sablon, amely az Odoo adatbázis összes :abbr:`KPI (key performance indicator)` mérőszámát tartalmazza, és naponta kerül kiküldésre a rendszergazdáknak."
 
 #: ../../content/applications/general/companies/digest_emails.rst:33
 msgid "When creating duplicates of databases that have sending capabilities (not testing-mode), the digest emails continue to send from the duplicate database, unless deactivated."
@@ -1615,7 +1615,7 @@ msgstr "Küldési képességekkel rendelkező adatbázisok duplikátumai létreh
 
 #: ../../content/applications/general/companies/digest_emails.rst:36
 msgid "To deactivate the digest email, navigate to :menuselection:`Settings --> Statistics section`. Then, deactivate the :guilabel:`Digest Emails` feature, by un-ticking the checkbox, and clicking :guilabel:`Save`. See the section on :ref:`digest-emails/deactivate`."
-msgstr "Az összefoglaló e-mail deaktiválásához navigáljon a :menuselection:`Beállítások --> Statisztikák szakasz` menüpontra. Ezután deaktiválja az :guilabel:`Összefoglaló e-mailek` funkciót a jelölőnégyzet kikapcsolásával, majd kattintson a :guilabel:`Mentés` gombra. Tekintse meg a :ref:`digest-emails/deactivate` szakaszt."
+msgstr "Az összefoglaló e-mail deaktiválásához navigáljon a :menuselection:`Beállítások --> Statisztikák szakasz` menüpontra. Ezután deaktiválja a :guilabel:`Kivonat e-mailek` funkciót a jelölőnégyzet kikapcsolásával, majd kattintson a :guilabel:`Mentés` gombra. Tekintse meg a :ref:`digest-emails/deactivate` szakaszt."
 
 #: ../../content/applications/general/companies/digest_emails.rst:43
 msgid "Customize default digest email"
@@ -1632,17 +1632,17 @@ msgstr "Megjelenik egy felugró ablak, amely számos szerkeszthető beállítás
 #: ../../content/applications/general/companies/digest_emails.rst:51
 #: ../../content/applications/general/companies/digest_emails.rst:192
 msgid ":guilabel:`Digest Title`: the name of the digest email."
-msgstr ":guilabel:`Összefoglaló címe`: az összefoglaló e-mail neve."
+msgstr ":guilabel:`Kivonat címe`: az összefoglaló e-mail neve."
 
 #: ../../content/applications/general/companies/digest_emails.rst:52
 #: ../../content/applications/general/companies/digest_emails.rst:193
 msgid ":guilabel:`Periodicity`: control how often digest emails are sent (:guilabel:`Daily`, :guilabel:`Weekly`, :guilabel:`Monthly`, or :guilabel:`Quarterly`)."
-msgstr ":guilabel:`Gyakoriság`: szabályozza, hogy milyen gyakran kerüljenek kiküldésre az összefoglaló e-mailek (:guilabel:`Napi`, :guilabel:`Heti`, :guilabel:`Havi` vagy :guilabel:`Negyedéves`)."
+msgstr ":guilabel:`Időszakos`: szabályozza, hogy milyen gyakran kerüljenek kiküldésre az összefoglaló e-mailek (:guilabel:`Napi`, :guilabel:`Heti`, :guilabel:`Havi` vagy :guilabel:`Negyedéves`)."
 
 #: ../../content/applications/general/companies/digest_emails.rst:54
 #: ../../content/applications/general/companies/digest_emails.rst:195
 msgid ":guilabel:`Next Mailing Date`: the date on which the digest email will be sent again."
-msgstr ":guilabel:`Következő küldés dátuma`: az a dátum, amikor az összefoglaló e-mail legközelebb elküldésre kerül."
+msgstr ":guilabel:`Következő kiküldés dátuma`: az a dátum, amikor az összefoglaló e-mail legközelebb elküldésre kerül."
 
 #: ../../content/applications/general/companies/digest_emails.rst:55
 #: ../../content/applications/general/companies/digest_emails.rst:196
@@ -1668,7 +1668,7 @@ msgstr "Egy adott összefoglaló e-mail manuális kikapcsolásához először l�
 
 #: ../../content/applications/general/companies/digest_emails.rst:82
 msgid "Next, click :guilabel:`Deactivate` to deactivate the digest email for everyone. A deactivated digest can be reactivated with the :guilabel:`Activate` button. Both buttons are located at the top of the form, next to the :guilabel:`Send Now` button, which sends the digest immediately."
-msgstr "Ezután kattintson a :guilabel:`Deaktiválás` gombra az összefoglaló e-mail mindenki számára történő kikapcsolásához. A kikapcsolt összefoglaló az :guilabel:`Aktiválás` gombbal kapcsolható vissza. Mindkét gomb az űrlap tetején található, a :guilabel:`Küldés most` gomb mellett, amellyel az összefoglaló azonnal elküldhető."
+msgstr "Ezután kattintson a :guilabel:`Deaktiválás` gombra az összefoglaló e-mail mindenki számára történő kikapcsolásához. A kikapcsolt összefoglaló az :guilabel:`Aktivál` gombbal kapcsolható vissza. Mindkét gomb az űrlap tetején található, a :guilabel:`Küldés most` gomb mellett, amellyel az összefoglaló azonnal elküldhető."
 
 #: ../../content/applications/general/companies/digest_emails.rst:87
 msgid "A recipient can stop receiving a digest by clicking the :guilabel:`Unsubscribe` link at the bottom of the digest email."
@@ -1724,7 +1724,7 @@ msgstr ":guilabel:`Projekt`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:130
 msgid ":guilabel:`Open Tasks`"
-msgstr ":guilabel:`Nyitott feladatok`"
+msgstr ":guilabel:`Feladatok megnyitása`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:133
 msgid ":guilabel:`Recruitment`"
@@ -1732,7 +1732,7 @@ msgstr ":guilabel:`Toborzás`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:133
 msgid ":guilabel:`New Employees`"
-msgstr ":guilabel:`Új munkavállalók`"
+msgstr ":guilabel:`Új alkalmazottak`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:137
 msgid ":guilabel:`CRM`"
@@ -1740,7 +1740,7 @@ msgstr ":guilabel:`CRM`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:136
 msgid ":guilabel:`New Leads`"
-msgstr ":guilabel:`Új érdeklődők`"
+msgstr ":guilabel:`Új érdeklődések`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:137
 msgid ":guilabel:`Opportunities Won`"
@@ -1756,19 +1756,19 @@ msgstr ":guilabel:`Összes értékesítés`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:141
 msgid ":guilabel:`eCommerce Sales`"
-msgstr ":guilabel:`eCommerce értékesítés`"
+msgstr ":guilabel:`E-kereskedelem értékesítés`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:144
 msgid ":guilabel:`Point of Sale`"
-msgstr ":guilabel:`Pénztárgép`"
+msgstr ":guilabel:`Értékesítési pont`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:144
 msgid ":guilabel:`POS Sales`"
-msgstr ":guilabel:`POS értékesítés`"
+msgstr ":guilabel:`PoS értékesítés`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:149
 msgid ":guilabel:`Live Chat`"
-msgstr ":guilabel:`Élő chat`"
+msgstr ":guilabel:`Élő társalgás`"
 
 #: ../../content/applications/general/companies/digest_emails.rst:147
 msgid ":guilabel:`% of Happiness`"
@@ -1804,11 +1804,11 @@ msgstr "Az összefoglaló e-mail címzettjei az összefoglaló e-mail sablon :gu
 
 #: ../../content/applications/general/companies/digest_emails.rst:165
 msgid "To add a recipient, navigate to :menuselection:`Settings app --> Statistics section`, and click :guilabel:`Configure Digest Emails`. Then, select the desired digest email, and open the :guilabel:`Recipients` tab."
-msgstr "Címzett hozzáadásához lépjen a :menuselection:`Beállítások alkalmazás --> Statisztikák szakasz` menüpontra, és kattintson a :guilabel:`Összefoglaló e-mailek konfigurálása` lehetőségre. Ezután válassza ki a kívánt összefoglaló e-mailt, és nyissa meg a :guilabel:`Címzettek` fület."
+msgstr "Címzett hozzáadásához lépjen a :menuselection:`Beállítások alkalmazás --> Statisztikák szakasz` menüpontra, és kattintson a :guilabel:`Kivonat e-mailek beállítása` lehetőségre. Ezután válassza ki a kívánt összefoglaló e-mailt, és nyissa meg a :guilabel:`Címzettek` fület."
 
 #: ../../content/applications/general/companies/digest_emails.rst:169
 msgid "To add a recipient, click :guilabel:`Add a line`, and an :guilabel:`Add Recipients` pop-up window appears, with all available users to add as recipients."
-msgstr "Címzett hozzáadásához kattintson a :guilabel:`Sor hozzáadása` gombra, majd megjelenik a :guilabel:`Címzettek hozzáadása` felugró ablak, amely felsorolja az összes elérhető felhasználót, akik címzettként adhatók hozzá."
+msgstr "Címzett hozzáadásához kattintson az :guilabel:`Új sor` gombra, majd megjelenik a :guilabel:`Címzettek hozzáadása` felugró ablak, amely felsorolja az összes elérhető felhasználót, akik címzettként adhatók hozzá."
 
 #: ../../content/applications/general/companies/digest_emails.rst:172
 msgid "From the pop-up window, tick the checkbox next to the :guilabel:`Name` of the user(s), and click the :guilabel:`Select` button."
@@ -1828,7 +1828,7 @@ msgstr "Összefoglaló e-mailek létrehozása"
 
 #: ../../content/applications/general/companies/digest_emails.rst:185
 msgid "To create a new digest email, navigate to :menuselection:`Settings app --> Statistics section`, and click :guilabel:`Configure Digest Emails`. Then, click :guilabel:`New` to create a new digest email."
-msgstr "Új összefoglaló e-mail létrehozásához lépjen a :menuselection:`Beállítások alkalmazás --> Statisztikák szakasz` részre, és kattintson az :guilabel:`Összefoglaló e-mailek konfigurálása` lehetőségre. Ezután kattintson az :guilabel:`Új` gombra."
+msgstr "Új összefoglaló e-mail létrehozásához lépjen a :menuselection:`Beállítások alkalmazás --> Statisztikák szakasz` részre, és kattintson a :guilabel:`Kivonat e-mailek beállítása` lehetőségre. Ezután kattintson az :guilabel:`Új` gombra."
 
 #: ../../content/applications/general/companies/digest_emails.rst:189
 msgid "A separate page, with a blank digest email template appears, and presents a variety of editable settings, including:"
@@ -1836,11 +1836,11 @@ msgstr "Megjelenik egy külön oldal egy üres összefoglaló e-mail sablonnal, 
 
 #: ../../content/applications/general/companies/digest_emails.rst:202
 msgid "From there, give the digest email a :guilabel:`Digest Title`, specify :guilabel:`Periodicity`, choose the desired :abbr:`KPIs (key performance indicators)`, and add :guilabel:`Recipients`, as needed."
-msgstr "Ezután adja meg az összefoglaló e-mail :guilabel:`Összefoglaló címe` mezőjét, a :guilabel:`Gyakoriság` értékét, válassza ki a kívánt :abbr:`KPI-kat (kulcs teljesítménymutatókat)`, és szükség szerint adja hozzá a :guilabel:`Címzettek` listát."
+msgstr "Ezután adja meg az összefoglaló e-mail :guilabel:`Kivonat címe` mezőjét, az :guilabel:`Időszakos` értékét, válassza ki a kívánt :abbr:`KPI-kat (kulcs teljesítménymutatókat)`, és szükség szerint adja hozzá a :guilabel:`Címzettek` listát."
 
 #: ../../content/applications/general/companies/digest_emails.rst:206
 msgid "After clicking :guilabel:`Save`, the new custom digest email is available as a selection in the :guilabel:`Digest Email` field, located in the :menuselection:`Settings app --> Statistics section`."
-msgstr "A :guilabel:`Mentés` gombra kattintás után az új egyéni összefoglaló e-mail elérhető lesz az :guilabel:`Összefoglaló e-mail` mezőben, amely a :menuselection:`Beállítások alkalmazás --> Statisztikák szakasz` területen található."
+msgstr "A :guilabel:`Mentés` gombra kattintás után az új egyéni összefoglaló e-mail elérhető lesz a :guilabel:`Kivonat e-mail` mezőben, amely a :menuselection:`Beállítások alkalmazás --> Statisztikák szakasz` területen található."
 
 #: ../../content/applications/general/companies/digest_emails.rst:212
 msgid "Custom KPIs"
@@ -1848,11 +1848,11 @@ msgstr "Egyedi KPI-k"
 
 #: ../../content/applications/general/companies/digest_emails.rst:214
 msgid "Additional :abbr:`KPIs (key performance indicators)` can be added to the :guilabel:`KPIs` tab of the digest email template form by a developer, in a custom module. For each new KPI, two fields are needed on the digest model (`digest.digest`):"
-msgstr "Az összefoglaló e-mail sablon űrlapjának :guilabel:`KPI-k` fülére egy fejlesztő egyedi modulban további :abbr:`KPI-kat (kulcs teljesítménymutatókat)` adhat hozzá. Minden új KPI-hoz két mező szükséges az összefoglaló modellen (`digest.digest`):"
+msgstr "Az összefoglaló e-mail sablon űrlapjának :guilabel:`KPIs - teljesítménymutatók` fülére egy fejlesztő egyedi modulban további :abbr:`KPI-kat (kulcs teljesítménymutatókat)` adhat hozzá. Minden új KPI-hoz két mező szükséges az összefoglaló modellen (`digest.digest`):"
 
 #: ../../content/applications/general/companies/digest_emails.rst:218
 msgid "A boolean field, e.g., `kpi_myfield`, displayed in the :guilabel:`KPIs` tab, to enable the KPI."
-msgstr "Egy logikai mező, pl. `kpi_myfield`, amely a :guilabel:`KPI-k` fülön jelenik meg, és a KPI bekapcsolására szolgál."
+msgstr "Egy logikai mező, pl. `kpi_myfield`, amely a :guilabel:`KPIs - teljesítménymutatók` fülön jelenik meg, és a KPI bekapcsolására szolgál."
 
 #: ../../content/applications/general/companies/digest_emails.rst:219
 msgid "A computed field, e.g., `kpi_myfield_value`, that computes the value of the KPI."
@@ -1860,7 +1860,7 @@ msgstr "Egy számított mező, pl. `kpi_myfield_value`, amely a KPI értékét s
 
 #: ../../content/applications/general/companies/digest_emails.rst:221
 msgid "Once the module is installed, the new KPI can be selected in the :guilabel:`KPIs` tab."
-msgstr "A modul telepítése után az új KPI kiválasztható a :guilabel:`KPI-k` fülön."
+msgstr "A modul telepítése után az új KPI kiválasztható a :guilabel:`KPIs - teljesítménymutatók` fülön."
 
 #: ../../content/applications/general/companies/digest_emails.rst:224
 msgid "The `digest.py` file of the *Digest* module (`digest/models/digest.py`) and the modules that add the standard KPIs (e.g., `crm`, `sale`, `project`) can be used as examples for the computed fields."
@@ -2028,11 +2028,11 @@ msgstr "Amikor egy perjelet `/` írnak be az e-mail sablon törzsébe, egy legö
 
 #: ../../content/applications/general/companies/email_template.rst:43
 msgid ":guilabel:`Structure`"
-msgstr ":guilabel:`Szerkezet`"
+msgstr ":guilabel:`Struktúra`"
 
 #: ../../content/applications/general/companies/email_template.rst:45
 msgid ":guilabel:`Bulleted list`: Create a simple bulleted list."
-msgstr ":guilabel:`Felsorolásos lista`: Egyszerű felsorolásos lista létrehozása."
+msgstr ":guilabel:`Listajeles lista`: Egyszerű felsorolásos lista létrehozása."
 
 #: ../../content/applications/general/companies/email_template.rst:46
 msgid ":guilabel:`Numbered list`: Create a list with numbering."
@@ -2076,19 +2076,19 @@ msgstr ":guilabel:`Formátum`"
 
 #: ../../content/applications/general/companies/email_template.rst:58
 msgid ":guilabel:`Heading 1`: Big section heading."
-msgstr ":guilabel:`1. fejléc`: Nagy szakaszfejléc."
+msgstr ":guilabel:`Címsor 1`: Nagy szakaszfejléc."
 
 #: ../../content/applications/general/companies/email_template.rst:59
 msgid ":guilabel:`Heading 2`: Medium section heading."
-msgstr ":guilabel:`2. fejléc`: Közepes szakaszfejléc."
+msgstr ":guilabel:`Címsor 2`: Közepes szakaszfejléc."
 
 #: ../../content/applications/general/companies/email_template.rst:60
 msgid ":guilabel:`Heading 3`: Small section heading."
-msgstr ":guilabel:`3. fejléc`: Kis szakaszfejléc."
+msgstr ":guilabel:`Címsor 3`: Kis szakaszfejléc."
 
 #: ../../content/applications/general/companies/email_template.rst:61
 msgid ":guilabel:`Switch direction`: Switch the text's direction."
-msgstr ":guilabel:`Irány váltása`: A szöveg irányának váltása."
+msgstr ":guilabel:`Irány módosítása`: A szöveg irányának váltása."
 
 #: ../../content/applications/general/companies/email_template.rst:62
 msgid ":guilabel:`Text`: Paragraph block."
@@ -2136,7 +2136,7 @@ msgstr ":guilabel:`Aláírás`: Az aláírás beszúrása."
 
 #: ../../content/applications/general/companies/email_template.rst:82
 msgid ":guilabel:`Marketing Tools`"
-msgstr ":guilabel:`Marketing eszközök`"
+msgstr ":guilabel:`Marketingeszközök`"
 
 #: ../../content/applications/general/companies/email_template.rst:84
 msgid ":guilabel:`Dynamic Placeholders`: Insert personalized content."
@@ -2144,7 +2144,7 @@ msgstr ":guilabel:`Dinamikus helyőrzők`: Személyre szabott tartalom beszúrá
 
 #: ../../content/applications/general/companies/email_template.rst:87
 msgid "To use any of these options, click on the desired feature from the powerbox drop-down menu. To format existing text with a text-related option (e.g. :guilabel:`Heading 1`, :guilabel:`Switch direction`, etc.), highlight the text, then type in the activator key (forward slash) `/`, and select the desired option from the drop-down menu."
-msgstr "Ezen lehetőségek bármelyikének használatához kattintson a kívánt funkcióra a powerbox legördülő menüjéből. Meglévő szöveg szöveg-alapú opcióval való formázásához (pl. :guilabel:`1. fejléc`, :guilabel:`Irányváltás` stb.) jelölje ki a szöveget, majd írja be az aktiváló billentyűt (perjel) `/`, és válassza ki a kívánt opciót a legördülő menüből."
+msgstr "Ezen lehetőségek bármelyikének használatához kattintson a kívánt funkcióra a powerbox legördülő menüjéből. Meglévő szöveg szöveg-alapú opcióval való formázásához (pl. :guilabel:`Címsor 1`, :guilabel:`Irány módosítása` stb.) jelölje ki a szöveget, majd írja be az aktiváló billentyűt (perjel) `/`, és válassza ki a kívánt opciót a legördülő menüből."
 
 #: ../../content/applications/general/companies/email_template.rst:101
 msgid ":ref:`Using dynamic placeholders <email_template/dynamic-placeholders>`"
@@ -2172,15 +2172,15 @@ msgstr "*Dinamikus helyőrzők* az Odoo adatbázis bizonyos mezőire hivatkoznak
 
 #: ../../content/applications/general/companies/email_template.rst:133
 msgid "Many companies like to customize their emails with a personalized piece of customer information to grab attention. This can be accomplished in Odoo by referencing a field within a model by inserting a dynamic placeholder. For example, a customer's name can be referenced in the email from the :guilabel:`Customer` field on the :guilabel:`Sales Order` model. The dynamic placeholder for this field is: `{{ object.partner_id }}`."
-msgstr "Sok vállalat szereti személyre szabni e-mailjeit egy személyes ügyfél-információval, hogy felkeltse a figyelmet. Ez Odoo-ban megvalósítható, ha egy modell mezőjére hivatkozunk egy dinamikus helyőrző beillesztésével. Például az ügyfél neve hivatkozható az e-mailben a :guilabel:`Vevő` mező segítségével a :guilabel:`Értékesítési rendelés` modellben. Az ehhez a mezőhöz tartozó dinamikus helyőrző: `{{ object.partner_id }}`."
+msgstr "Sok vállalat szereti személyre szabni e-mailjeit egy személyes ügyfél-információval, hogy felkeltse a figyelmet. Ez Odoo-ban megvalósítható, ha egy modell mezőjére hivatkozunk egy dinamikus helyőrző beillesztésével. Például az ügyfél neve hivatkozható az e-mailben a :guilabel:`Vevő` mező segítségével a :guilabel:`Vevői rendelés` modellben. Az ehhez a mezőhöz tartozó dinamikus helyőrző: `{{ object.partner_id }}`."
 
 #: ../../content/applications/general/companies/email_template.rst:139
 msgid "Dynamic placeholders are encoded to display fields from within the database. Dynamic placeholders can be used in the :guilabel:`Body` (:guilabel:`Content` Tab) of the email template. They can also be used in the fields present in the :guilabel:`Email Configuration` tab, the :guilabel:`Subject` of the email, and the :guilabel:`Language`."
-msgstr "A dinamikus helyőrzők az adatbázisból lekért mezők megjelenítéséhez vannak kódolva. A dinamikus helyőrzők az e-mail sablon :guilabel:`Törzs` (:guilabel:`Tartalom` fül) részében használhatók. Felhasználhatók az :guilabel:`E-mail konfiguráció` fülön található mezőkben, az e-mail :guilabel:`Tárgy` mezőjében és a :guilabel:`Nyelv` mezőben is."
+msgstr "A dinamikus helyőrzők az adatbázisból lekért mezők megjelenítéséhez vannak kódolva. A dinamikus helyőrzők az e-mail sablon :guilabel:`Törzs` (:guilabel:`Tartalom` fül) részében használhatók. Felhasználhatók az :guilabel:`E-mail beállítás` fülön található mezőkben, az e-mail :guilabel:`Tárgy` mezőjében és a :guilabel:`Nyelv` mezőben is."
 
 #: ../../content/applications/general/companies/email_template.rst:144
 msgid "To use the dynamic placeholders in the :guilabel:`Body` of an email open the **powerbox** feature by typing in `/` into the body of the email template under the :guilabel:`Content` tab. Scroll to the bottom of the options list, to :guilabel:`Marketing Tools`. Next, select :guilabel:`Dynamic Placeholder`. Then select the dynamic placeholder from a list of available options and follow the prompts to configure it with the desired corresponding Odoo field. Each dynamic placeholder will vary in configuration."
-msgstr "A dinamikus helyőrzők e-mail :guilabel:`Törzs` részében való használatához nyissa meg a **powerbox** funkciót a `/` beírásával az e-mail sablon törzsrészébe a :guilabel:`Tartalom` fülön. Görgessen az opciók listájának aljára, a :guilabel:`Marketing eszközök` részhez. Ezután válassza a :guilabel:`Dinamikus helyőrző` lehetőséget. Majd válassza ki a dinamikus helyőrzőt az elérhető lehetőségek listájából, és kövesse az utasításokat a konfiguráláshoz a kívánt Odoo-mezővel. Minden dinamikus helyőrző konfigurációja eltérő lehet."
+msgstr "A dinamikus helyőrzők e-mail :guilabel:`Törzs` részében való használatához nyissa meg a **powerbox** funkciót a `/` beírásával az e-mail sablon törzsrészébe a :guilabel:`Tartalom` fülön. Görgessen az opciók listájának aljára, a :guilabel:`Marketingeszközök` részhez. Ezután válassza a :guilabel:`Dinamikus helykitöltő` lehetőséget. Majd válassza ki a dinamikus helyőrzőt az elérhető lehetőségek listájából, és kövesse az utasításokat a konfiguráláshoz a kívánt Odoo-mezővel. Minden dinamikus helyőrző konfigurációja eltérő lehet."
 
 #: ../../content/applications/general/companies/email_template.rst:160
 msgid "Each unique combination of :guilabel:`Fields`, :guilabel:`Sub-models` and :guilabel:`Sub-fields` creates a different dynamic placeholder. Imagine it as a combination to the field that is being created."
@@ -2348,7 +2348,7 @@ msgstr "A :guilabel:`Vállalatok` listanézetben jelölje ki az archiválandó v
 
 #: ../../content/applications/general/companies/multi_company.rst:38
 msgid "Click the :icon:`fa-cog` :guilabel:`Actions` menu and select :guilabel:`Archive`."
-msgstr "Kattintson a :icon:`fa-cog` :guilabel:`Műveletek` menüre, majd válassza az :guilabel:`Archiválás` lehetőséget."
+msgstr "Kattintson az :icon:`fa-cog` :guilabel:`Akciók` menüre, majd válassza az :guilabel:`Archiválás` lehetőséget."
 
 #: ../../content/applications/general/companies/multi_company.rst:39
 msgid "Click :guilabel:`Archive` to confirm."
@@ -2954,7 +2954,7 @@ msgstr "Először nyissa meg az Odoo adatbázist, és lépjen az :guilabel:`Alka
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:145
 msgid "Next, navigate to :menuselection:`Settings --> General Settings`, and under the :guilabel:`Discuss` section, ensure that the checkbox for :guilabel:`Custom Email Servers` is checked. This populates a new option for :guilabel:`Outlook Credentials`."
-msgstr "Ezután lépjen a :menuselection:`Beállítások --> Általános beállítások` menübe, és a :guilabel:`Megbeszélés` szakasz alatt ellenőrizze, hogy az :guilabel:`Egyéni e-mail szerverek` jelölőnégyzet be van-e jelölve. Ezzel megjelenik egy új lehetőség az :guilabel:`Outlook hitelesítő adatok` számára."
+msgstr "Ezután lépjen a :menuselection:`Beállítások --> Általános beállítások` menübe, és a :guilabel:`Kommunikáció` szakasz alatt ellenőrizze, hogy az :guilabel:`Egyéni e-mail szerverek` jelölőnégyzet be van-e jelölve. Ezzel megjelenik egy új lehetőség az :guilabel:`Outlook hitelesítő adatok` számára."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:149
 msgid ":guilabel:`Save` the progress."
@@ -3021,7 +3021,7 @@ msgstr "További információért tekintse meg a :ref:`From Filtering dokumentá
 #: ../../content/applications/general/email_communication/azure_oauth.rst:216
 #: ../../content/applications/general/email_communication/azure_oauth.rst:264
 msgid "The :guilabel:`System Parameters` can be accessed by activating :ref:`developer-mode` in the :menuselection:`Settings --> Technical --> Parameters --> System Parameters` menu."
-msgstr "A :guilabel:`Rendszer paraméterek` a :menuselection:`Beállítások --> Műszaki --> Paraméterek --> Rendszerparaméterek` menüben érhető el, miután aktiválta a :ref:`developer-mode` módot."
+msgstr "A :guilabel:`Rendszer paraméterek` a :menuselection:`Beállítások --> Technikai --> Paraméterek --> Rendszer paraméterek` menüben érhető el, miután aktiválta a :ref:`developer-mode` módot."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:219
 msgid "When using this configuration, every email that is sent from the database will use the address of the configured `notification` mailbox. However it should be noted that the name of the sender will appear but their email address will change:"
@@ -3067,15 +3067,15 @@ msgstr "Beállítás"
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:251
 msgid "Each user should have a separate email server set up. The :guilabel:`FROM Filtering` should be set so that only the user's email is sent from that server. In other words, only a user with an email address that matches the set :guilabel:`FROM Filtering` is able to use this server."
-msgstr "Minden felhasználóhoz külön e-mail szervert kell beállítani. A :guilabel:`Feladó szűrés` értékét úgy kell megadni, hogy az adott szerverről csak a felhasználó e-mail címe legyen elküldhető. Más szóval, csak az a felhasználó használhatja ezt a szervert, akinek e-mail címe megegyezik a beállított :guilabel:`Feladó szűrés` értékével."
+msgstr "Minden felhasználóhoz külön e-mail szervert kell beállítani. A :guilabel:`FROM szűrés` értékét úgy kell megadni, hogy az adott szerverről csak a felhasználó e-mail címe legyen elküldhető. Más szóval, csak az a felhasználó használhatja ezt a szervert, akinek e-mail címe megegyezik a beállított :guilabel:`FROM szűrés` értékével."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:259
 msgid "A :ref:`fallback server <azure_oauth/notifications>` must be setup to allow for the sending of :guilabel:`notifications`. The :guilabel:`FROM Filtering` for this server should have the value of the `{mail.default.from}@{mail.catchall.domain}`."
-msgstr "Be kell állítani egy :ref:`tartalék szervert <azure_oauth/notifications>` az :guilabel:`értesítések` küldésének lehetővé tételéhez. Ennek a szervernek a :guilabel:`Feladó szűrés` értéke legyen: `{mail.default.from}@{mail.catchall.domain}`."
+msgstr "Be kell állítani egy :ref:`tartalék szervert <azure_oauth/notifications>` az :guilabel:`értesítések` küldésének lehetővé tételéhez. Ennek a szervernek a :guilabel:`FROM szűrés` értéke legyen: `{mail.default.from}@{mail.catchall.domain}`."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:268
 msgid "The configuration for this transactional email server can work alongside an outgoing mass-mailing email server. The :guilabel:`FROM Filtering` for the mass-mailing email server can remain empty, but it's require to be added in the settings of the *Email Marketing* application."
-msgstr "Ez a tranzakciós e-mail szerver konfigurációja együtt működhet egy kimenő tömeges levelezési e-mail szerverrel. A tömeges levelezési szerver :guilabel:`Feladó szűrés` értéke üresen maradhat, de kötelező megadni az *E-mail Marketing* alkalmazás beállításaiban."
+msgstr "Ez a tranzakciós e-mail szerver konfigurációja együtt működhet egy kimenő tömeges levelezési e-mail szerverrel. A tömeges levelezési szerver :guilabel:`FROM szűrés` értéke üresen maradhat, de kötelező megadni az *E-mail Marketing* alkalmazás beállításaiban."
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:273
 msgid "For more information on setting the mass-mailing email server visit :ref:`email-outbound-custom-domain-smtp-server`."
@@ -3095,7 +3095,7 @@ msgstr "Kimenő levelezőszerver #1 **felhasználónév** (bejelentkezési név)
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:281
 msgid "Outgoing mail server #1 :guilabel:`FROM Filtering` = `john@example.com`"
-msgstr "Kimenő levelezőszerver #1 :guilabel:`Feladó szűrés` = `john@example.com`"
+msgstr "Kimenő levelezőszerver #1 :guilabel:`FROM szűrés` = `john@example.com`"
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:283
 msgid "User #2 mailbox"
@@ -3107,7 +3107,7 @@ msgstr "Kimenő levelezőszerver #2 **felhasználónév** (bejelentkezési név)
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:284
 msgid "Outgoing mail server #2 :guilabel:`FROM Filtering` = `jane@example.com`"
-msgstr "Kimenő levelezőszerver #2 :guilabel:`Feladó szűrés` = `jane@example.com`"
+msgstr "Kimenő levelezőszerver #2 :guilabel:`FROM szűrés` = `jane@example.com`"
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:286
 msgid "Notifications mailbox"
@@ -3119,7 +3119,7 @@ msgstr "Kimenő levelezőszerver #3 **felhasználónév** (bejelentkezési név)
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:287
 msgid "Outgoing mail server #3 :guilabel:`FROM Filtering` = `notifications@example.com`"
-msgstr "Kimenő levelezőszerver #3 :guilabel:`Feladó szűrés` = `notifications@example.com`"
+msgstr "Kimenő levelezőszerver #3 :guilabel:`FROM szűrés` = `notifications@example.com`"
 
 #: ../../content/applications/general/email_communication/azure_oauth.rst:289
 msgid "System Parameters"
@@ -3375,7 +3375,7 @@ msgstr "Ahogyan a catchall alias a válasz-cím felépítésére szolgál, úgy 
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:91
 msgid "By default the name *bounce* will be used. Enable :ref:`developer-mode` and go to :menuselection:`Settings --> Technical --> Emails: Alias Domains` to access the configuration."
-msgstr "Alapértelmezés szerint a *bounce* nevet használja a rendszer. Engedélyezze a :ref:`developer-mode` módot, majd lépjen a :menuselection:`Beállítások --> Műszaki --> E-mailek: Alias domainek` menüpontra a konfiguráció eléréséhez."
+msgstr "Alapértelmezés szerint a *bounce* nevet használja a rendszer. Engedélyezze a :ref:`developer-mode` módot, majd lépjen a :menuselection:`Beállítások --> Technikai --> E-mailek: Alias domainek` menüpontra a konfiguráció eléréséhez."
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:94
 msgid "When an error occurs, a notification is received and displayed in a red envelope in the chatter. In some cases, the red envelope can just contain a `no error` message, meaning there is an error that could not be handled by Odoo."
@@ -3639,7 +3639,7 @@ msgstr "Alapértelmezés szerint egy e-mail cím legfeljebb 20 e-mailt küldhet 
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:343
 msgid "To change the default behavior, enable :ref:`developer-mode`, then go to :menuselection:`Settings --> Technical --> Parameters: System Parameters` to add two parameters."
-msgstr "Az alapértelmezett viselkedés módosításához engedélyezze a :ref:`developer-mode` módot, majd lépjen a :menuselection:`Beállítások --> Műszaki --> Paraméterek: Rendszerparaméterek` menüpontba, és adjon hozzá két paramétert."
+msgstr "Az alapértelmezett viselkedés módosításához engedélyezze a :ref:`developer-mode` módot, majd lépjen a :menuselection:`Beállítások --> Technikai --> Paraméterek: Rendszerparaméterek` menüpontba, és adjon hozzá két paramétert."
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:346
 msgid "For the first parameter, enter `mail.gateway.loop.minutes` as the :guilabel:`Key` and choose a number of minutes as the :guilabel:`Value` (`120` is the default behavior)."
@@ -3655,7 +3655,7 @@ msgstr "Engedélyezett alias domain rendszerparaméter"
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:354
 msgid "Incoming aliases are set in the Odoo database to create records by receiving incoming emails. To view aliases set in the Odoo database, first activate the :ref:`developer mode <developer-mode>`. Then, go to :menuselection:`Settings app --> Technical --> Aliases`."
-msgstr "A bejövő aliasok az Odoo adatbázisban vannak beállítva, hogy bejövő e-mailek fogadásával rekordokat hozzanak létre. Az Odoo adatbázisban beállított aliasok megtekintéséhez először aktiválja a :ref:`fejlesztői módot <developer-mode>`. Ezután lépjen a :menuselection:`Beállítások alkalmazás --> Technikai --> Aliasok` menüpontba."
+msgstr "A bejövő aliasok az Odoo adatbázisban vannak beállítva, hogy bejövő e-mailek fogadásával rekordokat hozzanak létre. Az Odoo adatbázisban beállított aliasok megtekintéséhez először aktiválja a :ref:`fejlesztői módot <developer-mode>`. Ezután lépjen a :menuselection:`Beállítások alkalmazás --> Technikai --> Álnevek` menüpontba."
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:358
 msgid "The following system parameter, `mail.catchall.domain.allowed`, set with allowed alias domain values, separated by commas, filters out correctly addressed emails to aliases. Setting the domains for which the alias can create a task, lead, opportunity, etc., eliminates false positives where email addresses with only the prefix alias, not the domain, are present."
@@ -3671,7 +3671,7 @@ msgstr "Ha az Odoo olyan e-mailt kap, amelynek feladó, címzett vagy :abbr:`CC 
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:373
 msgid "To add the `mail.catchall.domain.allowed` system parameter, first, activate the :ref:`developer mode <developer-mode>`. Then, go to :menuselection:`Settings app --> Technical --> System Parameters`. Click :guilabel:`New`. Then, type in `mail.catchall.domain.allowed` for the :guilabel:`Key` field."
-msgstr "A `mail.catchall.domain.allowed` rendszerparaméter hozzáadásához először aktiválja a :ref:`fejlesztői módot <developer-mode>`. Ezután lépjen a :menuselection:`Beállítások alkalmazás --> Technikai --> Rendszerparaméterek` menüpontba. Kattintson az :guilabel:`Új` gombra. Majd írja be a `mail.catchall.domain.allowed` értéket a :guilabel:`Kulcs` mezőbe."
+msgstr "A `mail.catchall.domain.allowed` rendszerparaméter hozzáadásához először aktiválja a :ref:`fejlesztői módot <developer-mode>`. Ezután lépjen a :menuselection:`Beállítások alkalmazás --> Technikai --> Rendszer paraméterek` menüpontba. Kattintson az :guilabel:`Új` gombra. Majd írja be a `mail.catchall.domain.allowed` értéket a :guilabel:`Kulcs` mezőbe."
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:377
 msgid "Next, for the :guilabel:`Value` field, add the domains separated by commas. Manually :icon:`fa-cloud-upload` :guilabel:`(Save)`, and the system parameter takes immediate effect."
@@ -3683,7 +3683,7 @@ msgstr "Helyi rész alapú bejövő e-mail felismerés"
 
 #: ../../content/applications/general/email_communication/email_servers_inbound.rst:390
 msgid "When creating a new alias, there is an option to enable :guilabel:`Local-part based incoming detection`. If enabled, Odoo only requires the local-part to match for routing an incoming email. If this feature is turned off, Odoo requires the whole email address to match for routing an incoming email."
-msgstr "Új alias létrehozásakor lehetőség van a :guilabel:`Helyi rész alapú bejövő e-mail felismerés` engedélyezésére. Ha engedélyezve van, az Odoo bejövő e-mail irányításához csak a helyi rész egyezését követeli meg. Ha ez a funkció ki van kapcsolva, az Odoo a teljes e-mail cím egyezését követeli meg a bejövő e-mail irányításához."
+msgstr "Új alias létrehozásakor lehetőség van a :guilabel:`Helyi rész alapú bejövő észlelés` engedélyezésére. Ha engedélyezve van, az Odoo bejövő e-mail irányításához csak a helyi rész egyezését követeli meg. Ha ez a funkció ki van kapcsolva, az Odoo a teljes e-mail cím egyezését követeli meg a bejövő e-mail irányításához."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:3
 msgid "Manage outbound messages"
@@ -3747,7 +3747,7 @@ msgstr "Első lépésként állítsa be az :ref:`SPF <email-domain-spf>` és :re
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:75
 msgid "Next, the custom domain must be set as the alias domain of a company. Select the company, open the :guilabel:`Settings`, and add the custom domain under the :guilabel:`Alias Domain` field."
-msgstr "Ezután az egyéni tartományt be kell állítani egy vállalat alias tartományaként. Válassza ki a vállalatot, nyissa meg a :guilabel:`Beállítások` oldalt, és adja hozzá az egyéni tartományt az :guilabel:`Alias tartomány` mezőben."
+msgstr "Ezután az egyéni tartományt be kell állítani egy vállalat alias tartományaként. Válassza ki a vállalatot, nyissa meg a :guilabel:`Beállítások` oldalt, és adja hozzá az egyéni tartományt a :guilabel:`Tartomány álnév` mezőben."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:78
 msgid "After adding the alias domain, click the :icon:`oi-arrow-right` (:guilabel:`internal link`) icon to assign more companies to the custom domain if needed. Enable the :ref:`developer-mode` mode to modify the default aliases if desired:"
@@ -3755,11 +3755,11 @@ msgstr "Az alias tartomány hozzáadása után kattintson az :icon:`oi-arrow-rig
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:82
 msgid ":guilabel:`Bounce Alias`: the mailbox used to catch delivery errors and populate the :ref:`red envelope <email-issues-outgoing-delivery-failure>` on the corresponding message."
-msgstr ":guilabel:`Visszapattanó alias`: a kézbesítési hibák elkapására és a megfelelő üzeneten a :ref:`red envelope <email-issues-outgoing-delivery-failure>` megjelenítésére használt postafiók."
+msgstr ":guilabel:`Visszapattanási alias`: a kézbesítési hibák elkapására és a megfelelő üzeneten a :ref:`red envelope <email-issues-outgoing-delivery-failure>` megjelenítésére használt postafiók."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:84
 msgid ":guilabel:`Catchall Alias`: the default mailbox used to centralize all replies."
-msgstr ":guilabel:`Catchall alias`: az összes válasz centralizálására szolgáló alapértelmezett postafiók."
+msgstr ":guilabel:`Gyűjtő alias`: az összes válasz centralizálására szolgáló alapértelmezett postafiók."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:85
 msgid ":guilabel:`Default From Alias`: the default sender address."
@@ -3803,11 +3803,11 @@ msgstr "Külső kimenő levelezőszervert olyan domainnel kell használni, amely
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:119
 msgid "To add an external SMTP server in Odoo, open :guilabel:`Settings`, and enable the :guilabel:`Use Custom Email Servers` option found under the :guilabel:`Emails` section. Then, click :guilabel:`Save` at the top of the page to save the changes."
-msgstr "Külső SMTP-kiszolgáló Odoo-ban történő hozzáadásához nyissa meg a :guilabel:`Beállítások` menüt, és engedélyezze az :guilabel:`Egyéni e-mail kiszolgálók használata` opciót az :guilabel:`E-mailek` szakaszban. Ezután kattintson az oldal tetején található :guilabel:`Mentés` gombra a változtatások mentéséhez."
+msgstr "Külső SMTP-kiszolgáló Odoo-ban történő hozzáadásához nyissa meg a :guilabel:`Beállítások` menüt, és engedélyezze az :guilabel:`Egyéni e-mail szerverek használata` opciót az :guilabel:`E-mailek` szakaszban. Ezután kattintson az oldal tetején található :guilabel:`Mentés` gombra a változtatások mentéséhez."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:123
 msgid "Returning to the :guilabel:`Emails` section, click :guilabel:`Outgoing Email Servers`, then `New` to create an outgoing mail server record. Most fields are the common parameters used to set up a connection to an SMTP server; use the values provided by your email provider."
-msgstr "Visszatérve az :guilabel:`E-mailek` szakaszhoz, kattintson a :guilabel:`Kimenő e-mail kiszolgálók` elemre, majd az `Új` gombra egy kimenő levelezőkiszolgáló rekord létrehozásához. A legtöbb mező az SMTP-kiszolgálóhoz való kapcsolódás beállításához szükséges általános paraméter; használja az e-mail-szolgáltatója által megadott értékeket."
+msgstr "Visszatérve az :guilabel:`E-mailek` szakaszhoz, kattintson a :guilabel:`Kimenő levél szerver` elemre, majd az `Új` gombra egy kimenő levelezőkiszolgáló rekord létrehozásához. A legtöbb mező az SMTP-kiszolgálóhoz való kapcsolódás beállításához szükséges általános paraméter; használja az e-mail-szolgáltatója által megadott értékeket."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:127
 msgid "The main fields are:"
@@ -3823,7 +3823,7 @@ msgstr ":guilabel:`Kapcsolat titkosítás`: :guilabel:`Nincs`, :guilabel:`TLS (S
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:133
 msgid ":guilabel:`Authenticate with`: :guilabel:`Username` (with :guilabel:`Username` and :guilabel:`Password`), :guilabel:`SSL Certificate`, or :guilabel:`Command Line Interface` (uses the SMTP settings of the server configuration). Depending on the installed modules, OAuth options such as Gmail or Outlook are also available."
-msgstr ":guilabel:`Hitelesítés módja`: :guilabel:`Felhasználónév` (:guilabel:`Felhasználónév` és :guilabel:`Jelszó` megadásával), :guilabel:`SSL tanúsítvány` vagy :guilabel:`Parancssori felület` (a szerverkonfiguráció SMTP beállításait használja). A telepített moduloktól függően OAuth lehetőségek (pl. Gmail vagy Outlook) is elérhetők."
+msgstr ":guilabel:`Hitelesítés ezzel`: :guilabel:`Felhasználónév` (:guilabel:`Felhasználónév` és :guilabel:`Jelszó` megadásával), :guilabel:`SSL-tanúsítvány` vagy :guilabel:`Parancssori felület` (a szerverkonfiguráció SMTP beállításait használja). A telepített moduloktól függően OAuth lehetőségek (pl. Gmail vagy Outlook) is elérhetők."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:137
 msgid ":guilabel:`FROM Filtering`: see :ref:`email-outbound-different-servers-personalized-from-filtering`."
@@ -3835,7 +3835,7 @@ msgstr ":guilabel:`Prioritás`: a legalacsonyabb értékű szerver kerül elsők
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:150
 msgid "Once completed, click :guilabel:`Test Connection`. Note that a successful test connection does not confirm that the email will go out as some restriction might remain on the provider side, thus, it is recommended to consult your provider’s documentation."
-msgstr "A kitöltés után kattintson a :guilabel:`Kapcsolat tesztelése` gombra. Vegye figyelembe, hogy a sikeres kapcsolatteszt nem garantálja az e-mailek tényleges kézbesítését, mivel bizonyos korlátozások érvényben maradhatnak a szolgáltatói oldalon – ezért javasolt a szolgáltatója dokumentációját is áttekinteni."
+msgstr "A kitöltés után kattintson a :guilabel:`Teszt kapcsolat` gombra. Vegye figyelembe, hogy a sikeres kapcsolatteszt nem garantálja az e-mailek tényleges kézbesítését, mivel bizonyos korlátozások érvényben maradhatnak a szolgáltatói oldalon – ezért javasolt a szolgáltatója dokumentációját is áttekinteni."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:157
 msgid "Local-part values"
@@ -3895,7 +3895,7 @@ msgstr "Tranzakciós e-mailekhez olyan szolgáltatásokat használhat, mint a Gm
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:192
 msgid "First, activate the :ref:`developer-mode` and go to :menuselection:`Settings --> Technical --> Email: Outgoing Mail Servers`. There, add two outgoing email server records, one for the transactional emails server and one for the mass mailings server. Enter a lower :guilabel:`Priority` value for the transactional server (e.g., `1`) over the mass mailings server (e.g., `2`) so transactional emails are given priority."
-msgstr "Először aktiválja a :ref:`developer-mode` módot, majd lépjen a :menuselection:`Beállítások --> Műszaki --> E-mail: Kimenő levelezőkiszolgálók` menüpontba. Ott adjon hozzá két kimenő e-mail kiszolgáló rekordot: egyet a tranzakciós e-mailek kiszolgálójához és egyet a tömeges levelezés kiszolgálójához. A tranzakciós kiszolgálóhoz adjon meg alacsonyabb :guilabel:`Prioritás` értéket (pl. `1`), mint a tömeges levelezési kiszolgálóhoz (pl. `2`), hogy a tranzakciós e-mailek elsőbbséget élvezzenek."
+msgstr "Először aktiválja a :ref:`developer-mode` módot, majd lépjen a :menuselection:`Beállítások --> Technikai --> E-mail: Kimenő levelezőkiszolgálók` menüpontba. Ott adjon hozzá két kimenő e-mail kiszolgáló rekordot: egyet a tranzakciós e-mailek kiszolgálójához és egyet a tömeges levelezés kiszolgálójához. A tranzakciós kiszolgálóhoz adjon meg alacsonyabb :guilabel:`Prioritás` értéket (pl. `1`), mint a tömeges levelezési kiszolgálóhoz (pl. `2`), hogy a tranzakciós e-mailek elsőbbséget élvezzenek."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:206
 msgid "Now, go to :menuselection:`Email Marketing --> Configuration --> Settings`, enable :guilabel:`Dedicated Server`, and select the appropriate email server. Odoo uses the server with the lowest priority value for transactional emails, and the server selected here for mass mailings."
@@ -3959,7 +3959,7 @@ msgstr "Külső levelezőszerver és az alapértelmezett szerver együttes haszn
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:268
 msgid "If no outgoing mail server is set in the database, the default SMTP server of the server configuration is used. The same server can also be added as an outgoing mail server record, by selecting :guilabel:`Command Line Interface` in the :guilabel:`Authenticate with` field, e.g., to give it a priority and a FROM filter."
-msgstr "Ha az adatbázisban nincs kimenő levelezőszerver beállítva, a szerverkonfiguráció alapértelmezett SMTP szervere kerül felhasználásra. Ugyanez a szerver kimenő levelezőszerver rekordként is felvehető, ha a :guilabel:`Hitelesítés módja` mezőben a :guilabel:`Parancssori felület` lehetőséget választja, pl. hogy prioritást és FROM szűrőt adhasson neki."
+msgstr "Ha az adatbázisban nincs kimenő levelezőszerver beállítva, a szerverkonfiguráció alapértelmezett SMTP szervere kerül felhasználásra. Ugyanez a szerver kimenő levelezőszerver rekordként is felvehető, ha a :guilabel:`Hitelesítés ezzel` mezőben a :guilabel:`Parancssori felület` lehetőséget választja, pl. hogy prioritást és FROM szűrőt adhasson neki."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:282
 msgid "If an outgoing mail server is used simultaneously with the default server (CLI), the FROM filter of each server must contain the domain (or addresses) that server is allowed to send from. If there is no FROM filtering, the email will go out using the notification address."
@@ -4003,7 +4003,7 @@ msgstr "Az alias domain bármilyen módosítását nagyon óvatosan kell elvége
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:333
 msgid "The :guilabel:`Default From Alias` field can be filled with a local-part of the email address (by default `notifications`) or a full email address. Configure it to determine the `FROM` header of your emails. If a full email address is used, all outgoing emails will be overwritten with this address."
-msgstr "A :guilabel:`Alapértelmezett Feladó Alias` mező kitölthető az e-mail cím helyi részével (alapértelmezés szerint `notifications`) vagy egy teljes e-mail címmel. Konfigurálja, hogy meghatározza az e-mailek `FROM` fejlécét. Ha teljes e-mail címet használ, minden kimenő e-mail ezzel a címmel lesz felülírva."
+msgstr "Az :guilabel:`Alapértelmezett feladó alias` mező kitölthető az e-mail cím helyi részével (alapértelmezés szerint `notifications`) vagy egy teljes e-mail címmel. Konfigurálja, hogy meghatározza az e-mailek `FROM` fejlécét. Ha teljes e-mail címet használ, minden kimenő e-mail ezzel a címmel lesz felülírva."
 
 #: ../../content/applications/general/email_communication/email_servers_outbound.rst:341
 msgid "Notification system"
@@ -4107,7 +4107,7 @@ msgstr "Kattintson bal gombbal a borítékra a kézbesítéssel kapcsolatos info
 
 #: ../../content/applications/general/email_communication/faq.rst:78
 msgid "Click :guilabel:`See Error Details` to get extra information for the fail reason, **if** Odoo was able to process the original error or bounce email."
-msgstr "Kattintson a :guilabel:`Hibarészletek megtekintése` gombra, hogy további információt kapjon a hiba okáról, **ha** az Odoo képes volt feldolgozni az eredeti hibát vagy a visszapattanó e-mailt."
+msgstr "Kattintson a :guilabel:`Hiba részleteinek megtekintése` gombra, hogy további információt kapjon a hiba okáról, **ha** az Odoo képes volt feldolgozni az eredeti hibát vagy a visszapattanó e-mailt."
 
 #: ../../content/applications/general/email_communication/faq.rst:81
 msgid "Click :guilabel:`Send & close` to retry sending the email to all **toggled-on** (:icon:`fa-toggle-on`) recipients under the :guilabel:`Try Again` column. All **toggled-off** (:icon:`fa-toggle-off`) recipients will be ignored."
@@ -4115,7 +4115,7 @@ msgstr "Kattintson a :guilabel:`Küldés és bezárás` gombra az e-mail újrak�
 
 #: ../../content/applications/general/email_communication/faq.rst:85
 msgid "Click :guilabel:`Ignore all` to ignore all currently failing emails and turn the envelope icon from red to white."
-msgstr "Kattintson az :guilabel:`Összes figyelmen kívül hagyása` gombra az összes jelenleg sikertelen e-mail figyelmen kívül hagyásához, és a boríték ikon pirosról fehérre változtatásához."
+msgstr "Kattintson az :guilabel:`Összes mellőzése` gombra az összes jelenleg sikertelen e-mail figyelmen kívül hagyásához, és a boríték ikon pirosról fehérre változtatásához."
 
 #: ../../content/applications/general/email_communication/faq.rst:88
 msgid "Unsent emails also appear in the Odoo email queue. To access it, activate the :ref:`developer mode <developer-mode>` and go to :menuselection:`Settings --> Technical --> Email: Emails`."
@@ -4127,7 +4127,7 @@ msgstr "A sikertelen e-mailek :guilabel:`Kézbesítés sikertelen` állapotban j
 
 #: ../../content/applications/general/email_communication/faq.rst:102
 msgid "Optionally, queued emails can be sent immediately by clicking :guilabel:`Send Now`. Click :guilabel:`Cancel Email` to remove it from the email queue."
-msgstr "Opcionálisan a várólistán lévő e-mailek azonnal elküldhetők a :guilabel:`Küldés most` gombra kattintva. Kattintson az :guilabel:`E-mail törlése` gombra az e-mail-várólistából való eltávolításhoz."
+msgstr "Opcionálisan a várólistán lévő e-mailek azonnal elküldhetők a :guilabel:`Küldés most` gombra kattintva. Kattintson az :guilabel:`E-mail elvetése` gombra az e-mail-várólistából való eltávolításhoz."
 
 #: ../../content/applications/general/email_communication/faq.rst:106
 msgid "Sent emails are periodically cleaned from the queue. This is controlled by the *Auto-Vacuum* scheduled action that cleans redundant data on your Odoo database."
@@ -4231,7 +4231,7 @@ msgstr "Alapértelmezés szerint a normál e-mail sorhoz tartozó :guilabel:`Mai
 
 #: ../../content/applications/general/email_communication/faq.rst:222
 msgid "Emails that are considered urgent (from one person to another, such as sales orders, invoices, purchase orders, etc.) are sent immediately. They do not show up under :menuselection:`Settings --> Technical --> Email: Emails`, unless their delivery fails."
-msgstr "A sürgősnek minősített e-maileket (amelyek egy személytől másikhoz érkeznek, például értékesítési rendelések, számlák, beszerzési rendelések stb.) azonnal küldi el a rendszer. Ezek nem jelennek meg a :menuselection:`Beállítások --> Műszaki --> E-mail: E-mailek` menüpontban, kivéve ha a kézbesítésük sikertelen."
+msgstr "A sürgősnek minősített e-maileket (amelyek egy személytől másikhoz érkeznek, például értékesítési rendelések, számlák, beszerzési rendelések stb.) azonnal küldi el a rendszer. Ezek nem jelennek meg a :menuselection:`Beállítások --> Technikai --> E-mail: E-mailek` menüpontban, kivéve ha a kézbesítésük sikertelen."
 
 #: ../../content/applications/general/email_communication/faq.rst:233
 msgid "Email campaigns are sent as soon as possible (after clicking the :guilabel:`Send` button) or at a scheduled time (after clicking the :guilabel:`Schedule` button)."
@@ -4243,7 +4243,7 @@ msgstr "Az e-mail marketing várólistához a :guilabel:`Levélmarketing: váró
 
 #: ../../content/applications/general/email_communication/faq.rst:243
 msgid "To edit crons, enable the :ref:`developer mode <developer-mode>` and go to :menuselection:`Settings --> Technical --> Automation: Scheduled Actions`."
-msgstr "A cronok szerkesztéséhez engedélyezze a :ref:`fejlesztői módot <developer-mode>`, és lépjen a :menuselection:`Beállítások --> Műszaki --> Automatizálás: Ütemezett műveletek` menüpontra."
+msgstr "A cronok szerkesztéséhez engedélyezze a :ref:`fejlesztői módot <developer-mode>`, és lépjen a :menuselection:`Beállítások --> Technikai --> Automatizálás: Ütemezett műveletek` menüpontra."
 
 #: ../../content/applications/general/email_communication/faq.rst:249
 msgid "Email Marketing campaigns stuck in the queue"
@@ -4510,11 +4510,11 @@ msgstr "Először nyissa meg az Odoo-t, és navigáljon az :guilabel:`Alkalmazá
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:119
 msgid "Next, navigate to :menuselection:`Settings --> General Settings`, and under the :guilabel:`Discuss` section, ensure that the checkbox for :guilabel:`Custom Email Servers` or :guilabel:`External Email Servers` is checked. This populates a new option for :guilabel:`Gmail Credentials` or :guilabel:`Use a Gmail Sever`. Then, copy and paste the respective values into the :guilabel:`Client ID` and :guilabel:`Client Secret` fields and :guilabel:`Save` the settings."
-msgstr "Ezután navigáljon a :menuselection:`Beállítások --> Általános beállítások` menüponthoz, és a :guilabel:`Megbeszélés` szakasz alatt győződjön meg arról, hogy a :guilabel:`Egyéni e-mail-kiszolgálók` vagy a :guilabel:`Külső e-mail-kiszolgálók` jelölőnégyzet be van jelölve. Ez megjelenít egy új lehetőséget a :guilabel:`Gmail hitelesítő adatok` vagy a :guilabel:`Gmail-kiszolgáló használata` számára. Ezután másolja és illessze be a megfelelő értékeket az :guilabel:`Ügyfél-azonosító` és az :guilabel:`Ügyfél titkos kulcsa` mezőkbe, majd :guilabel:`Mentse` a beállításokat."
+msgstr "Ezután navigáljon a :menuselection:`Beállítások --> Általános beállítások` menüponthoz, és a :guilabel:`Kommunikáció` szakasz alatt győződjön meg arról, hogy az :guilabel:`Egyéni e-mail-kiszolgálók` vagy a :guilabel:`Külső e-mail-kiszolgálók` jelölőnégyzet be van jelölve. Ez megjelenít egy új lehetőséget a :guilabel:`Gmail hitelesítő adatok` vagy a :guilabel:`Gmail-kiszolgáló használata` számára. Ezután másolja és illessze be a megfelelő értékeket az :guilabel:`Ügyfél azonosító` és az :guilabel:`Ügyfél titok` mezőkbe, majd :guilabel:`Mentse` a beállításokat."
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:128
 msgid "To configure the external Gmail account, return to the top of the :guilabel:`Custom Email Servers` setting and then click the :guilabel:`Outgoing Email Servers` link."
-msgstr "A külső Gmail-fiók konfigurálásához térjen vissza az :guilabel:`Egyéni e-mail-kiszolgálók` beállítás tetejére, majd kattintson a :guilabel:`Kimenő e-mail-kiszolgálók` hivatkozásra."
+msgstr "A külső Gmail-fiók konfigurálásához térjen vissza az :guilabel:`Egyéni e-mail-kiszolgálók` beállítás tetejére, majd kattintson a :guilabel:`Kimenő levél szerver` hivatkozásra."
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:138
 msgid "Then, click :guilabel:`New` to create a new email server, and fill in the :guilabel:`Name`, :guilabel:`Description`, and the email :guilabel:`Username` (if required)."
@@ -4522,7 +4522,7 @@ msgstr "Ezután kattintson az :guilabel:`Új` gombra új levelezőszerver létre
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:141
 msgid "Next, click on :guilabel:`Gmail OAuth Authentication` or :guilabel:`Gmail` (under the :guilabel:`Authenticate with` or :guilabel:`Connection` section). Finally, click on :guilabel:`Connect your Gmail Account`."
-msgstr "Következő lépésként kattintson a :guilabel:`Gmail OAuth hitelesítés` vagy :guilabel:`Gmail` lehetőségre (a :guilabel:`Hitelesítés módja` vagy :guilabel:`Kapcsolat` szakasz alatt). Végül kattintson a :guilabel:`Gmail-fiók csatlakoztatása` gombra."
+msgstr "Következő lépésként kattintson a :guilabel:`Gmail OAuth-hitelesítés` vagy :guilabel:`Gmail` lehetőségre (a :guilabel:`Hitelesítés ezzel` vagy :guilabel:`Kapcsolat` szakasz alatt). Végül kattintson a :guilabel:`Gmail-fiók csatlakoztatása` gombra."
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:145
 msgid "A new window labeled :guilabel:`Google` opens to complete the authorization process. Select the appropriate email address that is being configured in Odoo."
@@ -4586,7 +4586,7 @@ msgstr "Ha az Odoo *Google Gmail* modulja nem frissült a legújabb verzióra, e
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:208
 msgid "To correct this error, go to the :menuselection:`Apps` module and clear out the search terms. Then, search for `Gmail` or `Google` and upgrade the :guilabel:`Google Gmail` module. Finally, click on the three dots on the upper right of the module and select :guilabel:`Upgrade`."
-msgstr "A hiba kijavításához lépjen az :menuselection:`Alkalmazások` modulba, és törölje a keresési feltételeket. Ezután keressen rá a `Gmail` vagy `Google` kifejezésre, és frissítse a :guilabel:`Google Gmail` modult. Végül kattintson a modul jobb felső sarkában lévő három pontra, és válassza a :guilabel:`Frissítés` lehetőséget."
+msgstr "A hiba kijavításához lépjen az :menuselection:`Alkalmazások` modulba, és törölje a keresési feltételeket. Ezután keressen rá a `Gmail` vagy `Google` kifejezésre, és frissítse a :guilabel:`Google Gmail` modult. Végül kattintson a modul jobb felső sarkában lévő három pontra, és válassza a :guilabel:`Frissít` lehetőséget."
 
 #: ../../content/applications/general/email_communication/google_oauth.rst:213
 msgid "Application Type"
@@ -6556,23 +6556,23 @@ msgstr ":ref:`Telepítse <general/install>` a :guilabel:`Cloud Storage Google` m
 #: ../../content/applications/general/integrations/cloud_storage.rst:103
 #: ../../content/applications/general/integrations/cloud_storage.rst:290
 msgid "Open the :guilabel:`Settings` app and select :guilabel:`Cloud Storage` in the navigation sidebar."
-msgstr "Nyissa meg a :guilabel:`Beállítások` alkalmazást, és válassza a :guilabel:`Felhőtároló` lehetőséget a navigációs oldalsávban."
+msgstr "Nyissa meg a :guilabel:`Beállítások` alkalmazást, és válassza a :guilabel:`Felhőtárhely` lehetőséget a navigációs oldalsávban."
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:104
 msgid "Select :guilabel:`Google Cloud Storage` as the :guilabel:`Cloud Storage Provider for new attachments`."
-msgstr "Válassza a :guilabel:`Google Cloud Storage` lehetőséget az :guilabel:`Új mellékletek felhőtároló-szolgáltatója` beállításnál."
+msgstr "Válassza a :guilabel:`Google Cloud Storage` lehetőséget a :guilabel:`Felhőtárhely-szolgáltató az új mellékletekhez` beállításnál."
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:106
 msgid "Enter the :guilabel:`Google Bucket Name` as :ref:`previously set <cloud-storage/google/bucket>`."
-msgstr "Adja meg a :guilabel:`Google tároló neve` mezőben a :ref:`korábban beállított <cloud-storage/google/bucket>` értéket."
+msgstr "Adja meg a :guilabel:`Google Bucket név` mezőben a :ref:`korábban beállított <cloud-storage/google/bucket>` értéket."
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:107
 msgid "Click :guilabel:`Upload your file` next to :guilabel:`Google Service Account Key` and select the :ref:`downloaded JSON file <cloud-storage/google/service>`."
-msgstr "Kattintson a :guilabel:`Fájl feltöltése` gombra a :guilabel:`Google-szolgáltatásfiók kulcsa` mellett, és válassza ki a :ref:`letöltött JSON-fájlt <cloud-storage/google/service>`."
+msgstr "Kattintson a :guilabel:`Fájl feltöltése` gombra a :guilabel:`Google szolgáltatásfiók-kulcs` mellett, és válassza ki a :ref:`letöltött JSON-fájlt <cloud-storage/google/service>`."
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:109
 msgid "Set a :guilabel:`Minimum File Size (bytes)` for attachments to be stored on Google Cloud."
-msgstr "Állítson be egy :guilabel:`Minimális fájlméretet (bájt)` a Google Cloudba feltöltendő mellékletekhez."
+msgstr "Állítson be egy :guilabel:`Minimális fájlméret (bájt)` értéket a Google Cloudba feltöltendő mellékletekhez."
 
 #: ../../content/applications/general/integrations/cloud_storage.rst:121
 msgid "Microsoft Azure"
@@ -6859,11 +6859,11 @@ msgstr "A *Geo Localization* funkció a kapcsolatok címe alapján kiszámítja 
 
 #: ../../content/applications/general/integrations/geolocation.rst:16
 msgid "To use the feature, open the :guilabel:`Settings` app, and, under the :guilabel:`Integrations`, section, activate :guilabel:`Geo Localization`. Then, choose between using the OpenStreetMap or Google Places API."
-msgstr "A funkció használatához nyissa meg a :guilabel:`Beállítások` alkalmazást, majd az :guilabel:`Integrációk` szakasz alatt aktiválja a :guilabel:`Geolokáció` lehetőséget. Ezután válasszon az OpenStreetMap vagy a Google Places API használata között."
+msgstr "A funkció használatához nyissa meg a :guilabel:`Beállítások` alkalmazást, majd az :guilabel:`Integrálások` szakasz alatt aktiválja a :guilabel:`Geolokáció` lehetőséget. Ezután válasszon az OpenStreetMap vagy a Google Places API használata között."
 
 #: ../../content/applications/general/integrations/geolocation.rst:20
 msgid "Once the feature is enabled, open a contact, go to the :guilabel:`Partner Assignment` tab, and click :guilabel:`Compute based on address` to compute the contact's coordinates. The coordinates can be used by other apps and modules, e.g., to display contacts on a map."
-msgstr "A funkció bekapcsolása után nyisson meg egy kapcsolatot, lépjen a :guilabel:`Partner hozzárendelés` fülre, és kattintson a :guilabel:`Számítás cím alapján` gombra a kapcsolat koordinátáinak kiszámításához. A koordinátákat más alkalmazások és modulok is használhatják, pl. kapcsolatok térképen való megjelenítéséhez."
+msgstr "A funkció bekapcsolása után nyisson meg egy kapcsolatot, lépjen a :guilabel:`Partner-hozzárendelés` fülre, és kattintson a :guilabel:`Számítás a cím alapján` gombra a kapcsolat koordinátáinak kiszámításához. A koordinátákat más alkalmazások és modulok is használhatják, pl. kapcsolatok térképen való megjelenítéséhez."
 
 #: ../../content/applications/general/integrations/geolocation.rst:24
 msgid "**OpenStreetMap**"
@@ -7067,7 +7067,7 @@ msgstr "Az Érdeklődő-gazdagítás az *Érdeklődő-generálás IAP szolgálta
 
 #: ../../content/applications/general/integrations/mail_plugins.rst:45
 msgid "To buy credits, go to :menuselection:`Settings --> CRM --> Lead Enrichment --> Buy credits` and select a package."
-msgstr "Kreditek vásárlásához lépjen a :menuselection:`Beállítások --> CRM --> Érdeklődő-gazdagítás --> Kreditek vásárlása` menüpontra, és válasszon egy csomagot."
+msgstr "Kreditek vásárlásához lépjen a :menuselection:`Beállítások --> CRM --> Érdeklődés kibővítése --> Kreditek vásárlása` menüpontra, és válasszon egy csomagot."
 
 #: ../../content/applications/general/integrations/mail_plugins.rst:49
 msgid "If you are out of credits, the only information populated when clicking on the suggested company is its website link and logo."
@@ -7151,7 +7151,7 @@ msgstr "Az Odoo adatbázis konfigurálása"
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:66
 msgid "The :guilabel:`Mail Plugin` feature must be enabled in the Odoo database in order to use the Gmail Plugin. To enable the feature, go to :menuselection:`Settings --> General Settings`. Under the :guilabel:`Integrations` section, activate :guilabel:`Mail Plugin`, and then click :guilabel:`Save`."
-msgstr "A :guilabel:`Levelezési bővítmény` funkciót engedélyezni kell az Odoo adatbázisban a Gmail Plugin használatához. A funkció engedélyezéséhez lépjen a :menuselection:`Beállítások --> Általános beállítások` menüpontra. Az :guilabel:`Integrációk` szakasz alatt aktiválja a :guilabel:`Levelezési bővítmény` funkciót, majd kattintson a :guilabel:`Mentés` gombra."
+msgstr "A :guilabel:`Levelezési bővítmény` funkciót engedélyezni kell az Odoo adatbázisban a Gmail Plugin használatához. A funkció engedélyezéséhez lépjen a :menuselection:`Beállítások --> Általános beállítások` menüpontra. Az :guilabel:`Integrálások` szakasz alatt aktiválja a :guilabel:`Levelezési bővítmény` funkciót, majd kattintson a :guilabel:`Mentés` gombra."
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:78
 msgid "Configure the Gmail inbox"
@@ -7175,7 +7175,7 @@ msgstr "Az adatbázis általános URL-jét használja, ne egy adott oldal URL-j�
 
 #: ../../content/applications/general/integrations/mail_plugins/gmail.rst:96
 msgid "Finally, click :guilabel:`Allow` to let Gmail access the Odoo database. The browser will then show a :guilabel:`Success!` message. After that, close the window. The Gmail inbox and Odoo database are now connected."
-msgstr "Végül kattintson az :guilabel:`Engedélyezés` gombra, hogy a Gmail hozzáférhessen az Odoo adatbázishoz. A böngésző ekkor egy :guilabel:`Sikeres!` üzenetet jelenít meg. Ezután zárja be az ablakot. A Gmail postaláda és az Odoo adatbázis mostantól össze van kapcsolva."
+msgstr "Végül kattintson az :guilabel:`Engedélyez` gombra, hogy a Gmail hozzáférhessen az Odoo adatbázishoz. A böngésző ekkor egy :guilabel:`Sikeres!` üzenetet jelenít meg. Ezután zárja be az ablakot. A Gmail postaláda és az Odoo adatbázis mostantól össze van kapcsolva."
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:3
 msgid "Outlook Plugin"
@@ -7195,7 +7195,7 @@ msgstr "Mail Plugin engedélyezése"
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:19
 msgid "First, enable the *Mail Plugin* feature in the database. Go to :menuselection:`Settings --> General Settings --> Integrations`, enable :guilabel:`Mail Plugin`, and :guilabel:`Save` the configuration."
-msgstr "Először engedélyezze a *Mail Plugin* funkciót az adatbázisban. Lépjen a :menuselection:`Beállítások --> Általános beállítások --> Integrációk` menüpontra, engedélyezze a :guilabel:`Levelezési bővítmény` opciót, majd :guilabel:`Mentse` a konfigurációt."
+msgstr "Először engedélyezze a *Mail Plugin* funkciót az adatbázisban. Lépjen a :menuselection:`Beállítások --> Általános beállítások --> Integrálások` menüpontra, engedélyezze a :guilabel:`Levelezési bővítmény` opciót, majd :guilabel:`Mentse` a konfigurációt."
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:25
 msgid "Install the Outlook Plugin"
@@ -7291,7 +7291,7 @@ msgstr "Az Odoo-adatbázis URL-jének megadása"
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:108
 msgid "Next, click on :guilabel:`Allow` to open the pop-up window."
-msgstr "Ezután kattintson az :guilabel:`Engedélyezés` gombra a felugró ablak megnyitásához."
+msgstr "Ezután kattintson az :guilabel:`Engedélyez` gombra a felugró ablak megnyitásához."
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:None
 msgid "New window pop-up warning"
@@ -7299,7 +7299,7 @@ msgstr "Az új ablak megnyitására vonatkozó figyelmeztetés"
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:114
 msgid "If the user isn't logged into the database, enter the credentials. Click on :guilabel:`Allow` to let the Outlook Plugin connect to the database."
-msgstr "Ha a felhasználó nincs bejelentkezve az adatbázisba, adja meg a bejelentkezési adatokat. Kattintson az :guilabel:`Engedélyezés` gombra, hogy az Outlook bővítmény csatlakozhasson az adatbázishoz."
+msgstr "Ha a felhasználó nincs bejelentkezve az adatbázisba, adja meg a bejelentkezési adatokat. Kattintson az :guilabel:`Engedélyez` gombra, hogy az Outlook bővítmény csatlakozhasson az adatbázishoz."
 
 #: ../../content/applications/general/integrations/mail_plugins/outlook.rst:126
 msgid "Add a shortcut to the plugin"
@@ -7367,7 +7367,7 @@ msgstr "Az alkalmazás részletes oldalán görgessen le a :guilabel:`Kulcsok` r
 
 #: ../../content/applications/general/integrations/unsplash.rst:22
 msgid "In Odoo, go to :menuselection:`General Settings` and enable the :guilabel:`Unsplash Image Library` feature. Then, enter the Unsplash :guilabel:`Access Key` and :guilabel:`Application ID`."
-msgstr "Az Odoo-ban lépjen a :menuselection:`Általános beállítások` menübe, és engedélyezze az :guilabel:`Unsplash képtár` funkciót. Ezután adja meg az Unsplash :guilabel:`Hozzáférési kulcsot` és az :guilabel:`Alkalmazás azonosítóját`."
+msgstr "Az Odoo-ban lépjen az :menuselection:`Általános beállítások` menübe, és engedélyezze az :guilabel:`Unsplash képtár` funkciót. Ezután adja meg az Unsplash :guilabel:`Hozzáférési kulcsot` és az :guilabel:`Alkalmazásazonosító` értékét."
 
 #: ../../content/applications/general/integrations/unsplash.rst:33
 msgid "New Unsplash applications are in *demo* mode, limited to 50 Unsplash requests per hour, until they are approved for production by Unsplash."
@@ -7763,7 +7763,7 @@ msgstr "Kapcsolatközvetítő a Google-höz és a Metához"
 
 #: ../../content/applications/general/tracking_broker.rst:5
 msgid "A **connection broker** is a central Odoo database that owns **one** verified Google OAuth client and **one** Meta app, and lets many other Odoo databases (the *instances*) connect to Google and Meta accounts through it. The instances do not create any app at Google or Meta: their administrators just click :guilabel:`Connect`."
-msgstr "A **kapcsolatközvetítő** (connection broker) egy központi Odoo-adatbázis, amely **egy** ellenőrzött Google OAuth-klienst és **egy** Meta-alkalmazást birtokol, és lehetővé teszi, hogy sok más Odoo-adatbázis (a *példányok*) rajta keresztül csatlakozzon Google- és Meta-fiókokhoz. A példányok nem hoznak létre alkalmazást a Google-nél vagy a Metánál: az adminisztrátoraik csak a :guilabel:`Csatlakozás` gombra kattintanak."
+msgstr "A **kapcsolatközvetítő** (connection broker) egy központi Odoo-adatbázis, amely **egy** ellenőrzött Google OAuth-klienst és **egy** Meta-alkalmazást birtokol, és lehetővé teszi, hogy sok más Odoo-adatbázis (a *példányok*) rajta keresztül csatlakozzon Google- és Meta-fiókokhoz. A példányok nem hoznak létre alkalmazást a Google-nél vagy a Metánál: az adminisztrátoraik csak a :guilabel:`Bejelentkezés` gombra kattintanak."
 
 #: ../../content/applications/general/tracking_broker.rst:10
 msgid "This page is for the administrators of a company that **offers** the connection as a service to several databases, for example an integrator who manages the databases of its customers. If you only use the Google or Meta app in your own database, read :doc:`/applications/websites/website/tracking/connections` instead."
@@ -7779,7 +7779,7 @@ msgstr "Hogyan működik"
 
 #: ../../content/applications/general/tracking_broker.rst:23
 msgid "The administrator of an instance clicks :guilabel:`Connect` on a connection in :guilabel:`Broker service` mode."
-msgstr "Egy példány adminisztrátora a :guilabel:`Bróker szolgáltatás` módú kapcsolaton a :guilabel:`Csatlakozás` gombra kattint."
+msgstr "Egy példány adminisztrátora a :guilabel:`Bróker szolgáltatás` módú kapcsolaton a :guilabel:`Bejelentkezés` gombra kattint."
 
 #: ../../content/applications/general/tracking_broker.rst:25
 msgid "The instance sends the administrator to the broker with a **signed request**. The broker checks the instance, the signature, the return address, and the requested permissions, then redirects the administrator to the consent screen of Google or Meta."
@@ -7936,7 +7936,7 @@ msgstr "Kattintson a :guilabel:`Titkos kulcs megjelenítése` gombra. Egy ablak 
 
 #: ../../content/applications/general/tracking_broker.rst:136
 msgid "The administrator of the instance enters the three values in :menuselection:`Website --> Configuration --> Settings --> Tracking --> Connection Broker`. See :ref:`tracking/connections/broker-setting`."
-msgstr "A példány adminisztrátora a három értéket a :menuselection:`Weboldal --> Konfiguráció --> Beállítások --> Követés --> Kapcsolódási bróker` helyen adja meg. Lásd: :ref:`tracking/connections/broker-setting`."
+msgstr "A példány adminisztrátora a három értéket a :menuselection:`Weboldal --> Konfiguráció --> Beállítások --> Nyomon követés --> Kapcsolódási bróker` helyen adja meg. Lásd: :ref:`tracking/connections/broker-setting`."
 
 #: ../../content/applications/general/tracking_broker.rst:150
 msgid "Follow and revoke the connections"
@@ -8068,7 +8068,7 @@ msgstr "Felhasználó típusa"
 
 #: ../../content/applications/general/users.rst:67
 msgid ":guilabel:`User Type` can be chosen on the :guilabel:`Manage Users` page by clicking on the search bar, and then :ref:`setting a filter <search/preconfigured-filters>` for either :guilabel:`Internal User` or :guilabel:`Portal User`."
-msgstr "A :guilabel:`Felhasználó típusa` a :guilabel:`Felhasználók kezelése` oldalon választható meg: kattintson a keresősávra, majd :ref:`állítson be szűrőt <search/preconfigured-filters>` az :guilabel:`Belső felhasználó` vagy a :guilabel:`Portálfelhasználó` lehetőségre."
+msgstr "A :guilabel:`Felhasználó típusa` a :guilabel:`Felhasználók kezelése` oldalon választható meg: kattintson a keresősávra, majd :ref:`állítson be szűrőt <search/preconfigured-filters>` a :guilabel:`Belső felhasználó` vagy a :guilabel:`Portál felhasználó` lehetőségre."
 
 #: ../../content/applications/general/users.rst:71
 msgid "Odoo databases have three types of users: :guilabel:`Internal User`, :guilabel:`Portal`, and :guilabel:`Public`. Users are considered *internal database* users. Portal users are *external users*, who only have access to the database portal to view records. Public users are those visiting websites, via the website's frontend. See the documentation on :doc:`users/portal`."
@@ -8104,7 +8104,7 @@ msgstr "A jelszókezelés fontos része annak, hogy a felhasználók mindig ön�
 
 #: ../../content/applications/general/users.rst:107
 msgid "Odoo has a setting to specify the length needed for a password. This setting can be accessed by navigating to :menuselection:`Settings app --> Permissions` section, and entering the desired password length in the :guilabel:`Minimum Password Length` field. By default the value is `8`."
-msgstr "Az Odoo rendelkezik egy beállítással a jelszóhoz szükséges hossz megadásához. Ez a beállítás a :menuselection:`Beállítások alkalmazás --> Engedélyek` szakaszra navigálva érhető el, ahol a kívánt jelszóhosszt a :guilabel:`Minimális jelszóhossz` mezőbe kell beírni. Alapértelmezés szerint az érték `8`."
+msgstr "Az Odoo rendelkezik egy beállítással a jelszóhoz szükséges hossz megadásához. Ez a beállítás a :menuselection:`Beállítások alkalmazás --> Jogosultságok` szakaszra navigálva érhető el, ahol a kívánt jelszóhosszt a :guilabel:`Minimális jelszóhossz` mezőbe kell beírni. Alapértelmezés szerint az érték `8`."
 
 #: ../../content/applications/general/users.rst:121
 msgid "Reset password"
@@ -8124,7 +8124,7 @@ msgstr "Lehetőség van a jelszó visszaállítás engedélyezésére/letiltás�
 
 #: ../../content/applications/general/users.rst:135
 msgid "To change this setting, go to :menuselection:`Settings app --> Permissions` section, activate :guilabel:`Password Reset`, and then click :guilabel:`Save`."
-msgstr "A beállítás módosításához lépjen a :menuselection:`Beállítások alkalmazás --> Engedélyek` szakaszhoz, aktiválja a :guilabel:`Jelszó visszaállítás` lehetőséget, majd kattintson a :guilabel:`Mentés` gombra."
+msgstr "A beállítás módosításához lépjen a :menuselection:`Beállítások alkalmazás --> Jogosultságok` szakaszhoz, aktiválja a :guilabel:`Jelszó visszaállítása` lehetőséget, majd kattintson a :guilabel:`Mentés` gombra."
 
 #: ../../content/applications/general/users.rst:145
 msgid "On the login page, click :guilabel:`Reset Password` to initiate the password reset process, and have a reset-token sent to the email on file."
@@ -8136,11 +8136,11 @@ msgstr "Visszaállítási utasítások küldése"
 
 #: ../../content/applications/general/users.rst:153
 msgid "Go to :menuselection:`Settings app --> Users & Companies --> Users`, select the user from the list, and click on :guilabel:`Send Password Reset Instructions` on the user form. An email is automatically sent to them with password reset instructions."
-msgstr "Lépjen a :menuselection:`Beállítások alkalmazás --> Felhasználók és cégek --> Felhasználók` menüpontra, válassza ki a felhasználót a listából, és kattintson a :guilabel:`Jelszó visszaállítási utasítások küldése` gombra a felhasználói űrlapon. A rendszer automatikusan e-mailt küld nekik a jelszó visszaállítási utasításokkal."
+msgstr "Lépjen a :menuselection:`Beállítások alkalmazás --> Felhasználók & Vállalatok --> Felhasználók` menüpontra, válassza ki a felhasználót a listából, és kattintson a :guilabel:`Jelszó visszaállítási útmutató elküldése` gombra a felhasználói űrlapon. A rendszer automatikusan e-mailt küld nekik a jelszó visszaállítási utasításokkal."
 
 #: ../../content/applications/general/users.rst:158
 msgid "The :guilabel:`Send Password Reset Instructions` button **only** appears if the Odoo invitation email has already been confirmed by the user. Otherwise, a :guilabel:`Re-send Invitation Email` button appears."
-msgstr "A :guilabel:`Jelszó visszaállítási utasítások küldése` gomb **csak** akkor jelenik meg, ha az Odoo meghívó e-mailt a felhasználó már megerősítette. Ellenkező esetben a :guilabel:`Meghívó e-mail újraküldése` gomb jelenik meg."
+msgstr "A :guilabel:`Jelszó visszaállítási útmutató elküldése` gomb **csak** akkor jelenik meg, ha az Odoo meghívó e-mailt a felhasználó már megerősítette. Ellenkező esetben a :guilabel:`Meghívó e-mail újraküldése` gomb jelenik meg."
 
 #: ../../content/applications/general/users.rst:162
 msgid "This email contains all the instructions needed to reset the password, along with a link redirecting the user to an Odoo login page."
@@ -8152,7 +8152,7 @@ msgstr "Felhasználói jelszó módosítása"
 
 #: ../../content/applications/general/users.rst:176
 msgid "Go to :menuselection:`Settings app --> Users & Companies --> Users`, and select a user to access its form. Click on the :icon:`fa-cog` :guilabel:`(Actions)` icon, and select :guilabel:`Change Password` from the resulting drop-down menu. Enter a new password in the :guilabel:`New Password` column of the :guilabel:`Change Password` pop-up window that appears, and confirm the change by clicking :guilabel:`Change Password`."
-msgstr "Lépjen a :menuselection:`Beállítások alkalmazás --> Felhasználók és cégek --> Felhasználók` menüpontra, és válasszon ki egy felhasználót az űrlap megnyitásához. Kattintson a :icon:`fa-cog` :guilabel:`(Műveletek)` ikonra, és válassza a :guilabel:`Jelszó módosítása` lehetőséget a megjelenő legördülő menüből. Adjon meg egy új jelszót a megjelenő :guilabel:`Jelszó módosítása` felugró ablak :guilabel:`Új jelszó` oszlopában, és erősítse meg a módosítást a :guilabel:`Jelszó módosítása` gombra kattintva."
+msgstr "Lépjen a :menuselection:`Beállítások alkalmazás --> Felhasználók & Vállalatok --> Felhasználók` menüpontra, és válasszon ki egy felhasználót az űrlap megnyitásához. Kattintson a :icon:`fa-cog` :guilabel:`(Műveletek)` ikonra, és válassza a :guilabel:`Jelszó megváltoztatása` lehetőséget a megjelenő legördülő menüből. Adjon meg egy új jelszót a megjelenő :guilabel:`Jelszó megváltoztatása` felugró ablak :guilabel:`Új jelszó` oszlopában, és erősítse meg a módosítást a :guilabel:`Jelszó megváltoztatása` gombra kattintva."
 
 #: ../../content/applications/general/users.rst:190
 msgid "This operation only modifies the password of the users in this database. Alternatively, the user can set the password themselves by using the :ref:`password reset email <users/reset-password-email>`."
@@ -8160,7 +8160,7 @@ msgstr "Ez a művelet csak ebben az adatbázisban módosítja a felhasználók j
 
 #: ../../content/applications/general/users.rst:194
 msgid "After clicking :guilabel:`Change Password`, the page is redirected to an Odoo login page where the database can be re-accessed using the new password."
-msgstr "A :guilabel:`Jelszó módosítása` gombra kattintás után az oldal átirányítódik egy Odoo bejelentkezési oldalra, ahol az adatbázis az új jelszóval újra elérhető."
+msgstr "A :guilabel:`Jelszó megváltoztatása` gombra kattintás után az oldal átirányítódik egy Odoo bejelentkezési oldalra, ahol az adatbázis az új jelszóval újra elérhető."
 
 #: ../../content/applications/general/users.rst:200
 msgid "Default access rights"
@@ -8204,11 +8204,11 @@ msgstr "Több vállalat"
 
 #: ../../content/applications/general/users.rst:255
 msgid "The :guilabel:`Multi Companies` field on a user form allows an administrator to provide access to multiple companies for users. To configure a multi-company environment for a user, navigate to the desired user by going to: :menuselection:`Settings app --> Users section --> Manage users`. Then, select the user to open their user form, and configure with multi-company access."
-msgstr "A felhasználói űrlapon lévő :guilabel:`Több vállalat` mező lehetővé teszi az adminisztrátor számára, hogy több vállalathoz biztosítson hozzáférést a felhasználóknak. Egy felhasználó több vállalatos környezetének konfigurálásához navigáljon a kívánt felhasználóhoz a következő útvonalon: :menuselection:`Beállítások alkalmazás --> Felhasználók szakasz --> Felhasználók kezelése`. Ezután válassza ki a felhasználót a felhasználói űrlap megnyitásához, és konfigurálja a több vállalatos hozzáférést."
+msgstr "A felhasználói űrlapon lévő :guilabel:`Többcéges` mező lehetővé teszi az adminisztrátor számára, hogy több vállalathoz biztosítson hozzáférést a felhasználóknak. Egy felhasználó több vállalatos környezetének konfigurálásához navigáljon a kívánt felhasználóhoz a következő útvonalon: :menuselection:`Beállítások alkalmazás --> Felhasználók szakasz --> Felhasználók kezelése`. Ezután válassza ki a felhasználót a felhasználói űrlap megnyitásához, és konfigurálja a több vállalatos hozzáférést."
 
 #: ../../content/applications/general/users.rst:260
 msgid "Under :guilabel:`Multi Companies` in the :guilabel:`Access Rights` tab, set the fields labeled :guilabel:`Allowed Companies` and :guilabel:`Default Company`."
-msgstr "A :guilabel:`Hozzáférési jogok` fülön, a :guilabel:`Több vállalat` alatt állítsa be az :guilabel:`Engedélyezett vállalatok` és az :guilabel:`Alapértelmezett vállalat` feliratú mezőket."
+msgstr "A :guilabel:`Hozzáférési jogok` fülön, a :guilabel:`Többcéges` alatt állítsa be az :guilabel:`Engedélyezett vállalatok` és az :guilabel:`Alapértelmezett vállalat` feliratú mezőket."
 
 #: ../../content/applications/general/users.rst:263
 msgid "The :guilabel:`Allowed Companies` field can contain multiple companies. These are the companies the user can access and edit, according to the set access rights. The :guilabel:`Default Company` is the company the user defaults to, upon logging in each time. This field can contain only **one** company."
@@ -8292,7 +8292,7 @@ msgstr "Kétfaktoros hitelesítés beállítása"
 
 #: ../../content/applications/general/users/2fa.rst:44
 msgid "After selecting an authenticator, log in to Odoo, then click the profile avatar in the upper-right corner, and select :guilabel:`My Profile` from the resulting drop-down menu."
-msgstr "A hitelesítő kiválasztása után jelentkezzen be az Odoo-ba, majd kattintson a jobb felső sarokban lévő profilavatárra, és válassza a legördülő menüből a :guilabel:`Saját profil` lehetőséget."
+msgstr "A hitelesítő kiválasztása után jelentkezzen be az Odoo-ba, majd kattintson a jobb felső sarokban lévő profilavatárra, és válassza a legördülő menüből a :guilabel:`Profilom` lehetőséget."
 
 #: ../../content/applications/general/users/2fa.rst:47
 msgid "Click the :guilabel:`Account Security` tab, then slide the :guilabel:`Two-Factor Authentication` toggle to *active*."
@@ -8300,7 +8300,7 @@ msgstr "Kattintson a :guilabel:`Fiókbiztonság` fülre, majd csúsztassa a :gui
 
 #: ../../content/applications/general/users/2fa.rst:57
 msgid "This generates a :guilabel:`Security Control` pop-up window that requires password confirmation to continue. Enter the appropriate password, then click :guilabel:`Confirm Password`. Next, a :guilabel:`Two-Factor Authentication Activation` pop-up window appears, with a |QR|."
-msgstr "Ez megnyit egy :guilabel:`Biztonsági ellenőrzés` felugró ablakot, amely a folytatáshoz jelszó megerősítését kéri. Adja meg a megfelelő jelszót, majd kattintson a :guilabel:`Jelszó megerősítése` gombra. Ezután megjelenik a :guilabel:`Kétfaktoros hitelesítés aktiválása` felugró ablak egy |QR| kóddal."
+msgstr "Ez megnyit egy :guilabel:`Biztonsági ellenőrzés` felugró ablakot, amely a folytatáshoz jelszó megerősítését kéri. Adja meg a megfelelő jelszót, majd kattintson a :guilabel:`Jelszó megerősítése` gombra. Ezután megjelenik a :guilabel:`Kétlépcsős azonosítás aktiválása` felugró ablak egy |QR| kóddal."
 
 #: ../../content/applications/general/users/2fa.rst:69
 msgid "Using the desired authenticator application, scan the |QR| when prompted."
@@ -8308,7 +8308,7 @@ msgstr "A kívánt hitelesítő alkalmazással olvassa be a |QR| kódot, amikor 
 
 #: ../../content/applications/general/users/2fa.rst:72
 msgid "If scanning the screen is not possible (e.g. the setup is being completed on the *same* device as the authenticator application), clicking the provided :guilabel:`Cannot scan it?` link, or copying the secret to manually set up the authenticator, is an alternative."
-msgstr "Ha a képernyő beolvasása nem lehetséges (pl. a beállítás ugyanazon az eszközön történik, mint amelyen a hitelesítő alkalmazás fut), alternatív megoldásként kattintson a megadott :guilabel:`Nem tudja beolvasni?` hivatkozásra, vagy másolja ki a titkos kulcsot a hitelesítő manuális beállításához."
+msgstr "Ha a képernyő beolvasása nem lehetséges (pl. a beállítás ugyanazon az eszközön történik, mint amelyen a hitelesítő alkalmazás fut), alternatív megoldásként kattintson a megadott :guilabel:`Nem tudja beszkennelni?` hivatkozásra, vagy másolja ki a titkos kulcsot a hitelesítő manuális beállításához."
 
 #: ../../content/applications/general/users/2fa.rst:89
 msgid "Afterwards, the authenticator should display a *verification code*."
@@ -8316,7 +8316,7 @@ msgstr "Ezután a hitelesítőnek meg kell jelenítenie egy *ellenőrző kódot*
 
 #: ../../content/applications/general/users/2fa.rst:94
 msgid "Enter the code into the :guilabel:`Verification Code` field, then click :guilabel:`Activate`."
-msgstr "Írja be a kódot a :guilabel:`Ellenőrző kód` mezőbe, majd kattintson az :guilabel:`Aktiválás` gombra."
+msgstr "Írja be a kódot az :guilabel:`Ellenőrző kód` mezőbe, majd kattintson az :guilabel:`Aktivál` gombra."
 
 #: ../../content/applications/general/users/2fa.rst:104
 msgid "Logging in"
@@ -8328,11 +8328,11 @@ msgstr "A |2fa| beállítás befejezésének ellenőrzéséhez jelentkezzen ki a
 
 #: ../../content/applications/general/users/2fa.rst:108
 msgid "On the login page, input the username and password, then click :guilabel:`Log in`. On the :guilabel:`Two-factor Authentication` page, input the code provided by the chosen authenticator in the :guilabel:`Authentication Code` field, then click :guilabel:`Log in`."
-msgstr "A bejelentkezési oldalon adja meg a felhasználónevet és a jelszót, majd kattintson a :guilabel:`Bejelentkezés` gombra. A :guilabel:`Kétfaktoros hitelesítés` oldalon írja be a kiválasztott hitelesítő által megadott kódot a :guilabel:`Hitelesítési kód` mezőbe, majd kattintson a :guilabel:`Bejelentkezés` gombra."
+msgstr "A bejelentkezési oldalon adja meg a felhasználónevet és a jelszót, majd kattintson a :guilabel:`Bejelentkezés` gombra. A :guilabel:`Kétlépcsős azonosítás` oldalon írja be a kiválasztott hitelesítő által megadott kódot a :guilabel:`Hitelesítő kód` mezőbe, majd kattintson a :guilabel:`Bejelentkezés` gombra."
 
 #: ../../content/applications/general/users/2fa.rst:120
 msgid "If a user loses access to their authenticator, an administrator **must** deactivate |2fa| on the account before the user can log in. To do so, open the user's form in :menuselection:`Settings --> Users & Companies --> Users`, go to the :guilabel:`Account Security` tab, and switch off the :guilabel:`Two-factor Authentication` toggle."
-msgstr "Ha egy felhasználó elveszíti a hozzáférést a hitelesítő alkalmazásához, egy adminisztrátornak **ki kell kapcsolnia** a fiókon a |2fa|-t, mielőtt a felhasználó bejelentkezhetne. Ehhez nyissa meg a felhasználó űrlapját a :menuselection:`Beállítások --> Felhasználók és vállalatok --> Felhasználók` menüpontban, lépjen a :guilabel:`Fiókbiztonság` fülre, és kapcsolja ki a :guilabel:`Kétlépcsős azonosítás` kapcsolót."
+msgstr "Ha egy felhasználó elveszíti a hozzáférést a hitelesítő alkalmazásához, egy adminisztrátornak **ki kell kapcsolnia** a fiókon a |2fa|-t, mielőtt a felhasználó bejelentkezhetne. Ehhez nyissa meg a felhasználó űrlapját a :menuselection:`Beállítások --> Felhasználók & Vállalatok --> Felhasználók` menüpontban, lépjen a :guilabel:`Fiókbiztonság` fülre, és kapcsolja ki a :guilabel:`Kétlépcsős azonosítás` kapcsolót."
 
 #: ../../content/applications/general/users/2fa.rst:126
 msgid "Trusted devices"
@@ -8340,7 +8340,7 @@ msgstr "Megbízható eszközök"
 
 #: ../../content/applications/general/users/2fa.rst:128
 msgid "On the |2fa| login page, tick :guilabel:`Don't ask again on this device` to skip the code on that browser for a while. The devices trusted this way are listed in the :guilabel:`Trusted Devices` section of the :guilabel:`Account Security` tab of the user's preferences. Click the :icon:`fa-trash` :guilabel:`(delete)` icon next to a device to revoke it, or :guilabel:`Revoke All` to revoke all of them."
-msgstr "A |2fa| bejelentkezési oldalán jelölje be a :guilabel:`Ne kérdezzen újra ezen az eszközön` lehetőséget, hogy az adott böngészőben egy ideig ne kelljen megadni a kódot. Az így megbízhatónak jelölt eszközök a felhasználói beállítások :guilabel:`Fiókbiztonság` fülének :guilabel:`Megbízható eszközök` szakaszában láthatók. Egy eszköz visszavonásához kattintson a mellette lévő :icon:`fa-trash` :guilabel:`(törlés)` ikonra, az összes visszavonásához pedig a :guilabel:`Összes visszavonása` gombra."
+msgstr "A |2fa| bejelentkezési oldalán jelölje be a :guilabel:`Ne kérje többet ezen az eszközön` lehetőséget, hogy az adott böngészőben egy ideig ne kelljen megadni a kódot. Az így megbízhatónak jelölt eszközök a felhasználói beállítások :guilabel:`Fiókbiztonság` fülének :guilabel:`Megbízható eszközök` szakaszában láthatók. Egy eszköz visszavonásához kattintson a mellette lévő :icon:`fa-trash` :guilabel:`(törlés)` ikonra, az összes visszavonásához pedig az :guilabel:`Összes visszavonása` gombra."
 
 #: ../../content/applications/general/users/2fa.rst:135
 msgid "Enforce two-factor authentication"
@@ -8356,7 +8356,7 @@ msgstr "Kattintson a :guilabel:`Telepítés` gombra a :guilabel:`2FA by mail` mo
 
 #: ../../content/applications/general/users/2fa.rst:150
 msgid "After installation is complete, go to :guilabel:`Settings app: Permissions`. Tick the checkbox labeled, :guilabel:`Enforce two-factor authentication`. Then, use the radio buttons to choose whether to apply this setting to :guilabel:`Employees only`, or :guilabel:`All users`."
-msgstr "A telepítés befejezése után lépjen a :guilabel:`Beállítások alkalmazás: Jogosultságok` menüpontba. Jelölje be a :guilabel:`Kétfaktoros hitelesítés kötelezővé tétele` feliratú jelölőnégyzetet. Ezután a választógombokkal adja meg, hogy ezt a beállítást :guilabel:`Csak alkalmazottakra`, vagy :guilabel:`Minden felhasználóra` kívánja alkalmazni."
+msgstr "A telepítés befejezése után lépjen a :guilabel:`Beállítások alkalmazás: Jogosultságok` menüpontba. Jelölje be a :guilabel:`Kétfaktoros azonosítás kényszerítése` feliratú jelölőnégyzetet. Ezután a választógombokkal adja meg, hogy ezt a beállítást :guilabel:`Csak munkavállalók` körére, vagy :guilabel:`Minden felhasználóra` kívánja alkalmazni."
 
 #: ../../content/applications/general/users/2fa.rst:155
 msgid "Selecting :guilabel:`All users` applies the setting to portal users, in addition to employees."
@@ -8408,7 +8408,7 @@ msgstr "A szabályok két helyről kezelhetők:"
 
 #: ../../content/applications/general/users/access_management.rst:27
 msgid "on the user: go to :menuselection:`Settings --> Users & Companies --> Users`, open a user, and click the :guilabel:`Access Management` tab, which contains the :guilabel:`IP Subnets`, :guilabel:`Restricted Menus`, and :guilabel:`Model Domain Rules` sub-tabs;"
-msgstr "a felhasználón: lépjen a :menuselection:`Beállítások --> Felhasználók és vállalatok --> Felhasználók` menüpontra, nyisson meg egy felhasználót, és kattintson a :guilabel:`Hozzáférés-kezelés` fülre, amely az :guilabel:`IP alhálózatok`, a :guilabel:`Korlátozott menük` és a :guilabel:`Modell domain szabályok` alfüleket tartalmazza;"
+msgstr "a felhasználón: lépjen a :menuselection:`Beállítások --> Felhasználók & Vállalatok --> Felhasználók` menüpontra, nyisson meg egy felhasználót, és kattintson a :guilabel:`Hozzáférés-kezelés` fülre, amely az :guilabel:`IP alhálózatok`, a :guilabel:`Korlátozott menük` és a :guilabel:`Modell domain szabályok` alfüleket tartalmazza;"
 
 #: ../../content/applications/general/users/access_management.rst:30
 msgid "for all users at once: from the :menuselection:`Settings --> Access Management` menu."
@@ -8713,7 +8713,7 @@ msgstr "*Csoportok* alkalmazás-specifikus engedélyhalmazok, amelyeket nagyszá
 
 #: ../../content/applications/general/users/access_rights.rst:88
 msgid "To access groups, first activate Odoo's :ref:`developer mode <developer-mode>`, then go to :menuselection:`Settings app --> Users & Companies --> Groups`."
-msgstr "A csoportok eléréséhez először aktiválja az Odoo :ref:`fejlesztői módját <developer-mode>`, majd navigáljon a :menuselection:`Beállítások alkalmazás --> Felhasználók és vállalatok --> Csoportok` menüpontra."
+msgstr "A csoportok eléréséhez először aktiválja az Odoo :ref:`fejlesztői módját <developer-mode>`, majd navigáljon a :menuselection:`Beállítások alkalmazás --> Felhasználók & Vállalatok --> Csoportok` menüpontra."
 
 #: ../../content/applications/general/users/access_rights.rst:98
 msgid "To create a new group from the :guilabel:`Groups` page, click :guilabel:`Create`. Then, from the blank group form, select an :guilabel:`Application`, and complete the group form (detailed below)."
@@ -8733,27 +8733,27 @@ msgstr "Mindig tesztelje a módosított beállításokat, hogy megbizonyosodjon 
 
 #: ../../content/applications/general/users/access_rights.rst:110
 msgid "The group form contains multiple tabs for managing all elements of the group. In each tab, click :guilabel:`Add a line` to add a new row for users or rules, and click the :icon:`fa-times` :guilabel:`(cancel)` icon to remove a row."
-msgstr "A csoport űrlapja több lapot tartalmaz a csoport összes elemének kezeléséhez. Minden lapon kattintson az :guilabel:`Sor hozzáadása` gombra egy új sor hozzáadásához a felhasználókhoz vagy szabályokhoz, és kattintson az :icon:`fa-times` :guilabel:`(mégse)` ikonra egy sor eltávolításához."
+msgstr "A csoport űrlapja több lapot tartalmaz a csoport összes elemének kezeléséhez. Minden lapon kattintson az :guilabel:`Új sor` gombra egy új sor hozzáadásához a felhasználókhoz vagy szabályokhoz, és kattintson a :icon:`fa-times` :guilabel:`(mégse)` ikonra egy sor eltávolításához."
 
 #: ../../content/applications/general/users/access_rights.rst:122
 msgid ":guilabel:`Users` tab: lists the current users in the group. Users listed in black have administrative rights. Users without administrative access appear in blue. Click :guilabel:`Add a line` to add users to this group."
-msgstr ":guilabel:`Felhasználók` lap: felsorolja a csoport aktuális felhasználóit. A feketén megjelenített felhasználók rendszergazdai jogosultságokkal rendelkeznek. A rendszergazdai hozzáféréssel nem rendelkező felhasználók kékkel jelennek meg. Kattintson az :guilabel:`Sor hozzáadása` gombra felhasználók hozzáadásához ehhez a csoporthoz."
+msgstr ":guilabel:`Felhasználók` lap: felsorolja a csoport aktuális felhasználóit. A feketén megjelenített felhasználók rendszergazdai jogosultságokkal rendelkeznek. A rendszergazdai hozzáféréssel nem rendelkező felhasználók kékkel jelennek meg. Kattintson az :guilabel:`Új sor` gombra felhasználók hozzáadásához ehhez a csoporthoz."
 
 #: ../../content/applications/general/users/access_rights.rst:125
 msgid ":guilabel:`Inherited` tab: Inherited means that users added to this group are automatically added to the groups listed on this tab. Click :guilabel:`Add a line` to add inherited groups."
-msgstr ":guilabel:`Öröklött` lap: az öröklés azt jelenti, hogy az ehhez a csoporthoz hozzáadott felhasználók automatikusan hozzáadódnak az ezen a lapon felsorolt csoportokhoz is. Kattintson az :guilabel:`Sor hozzáadása` gombra öröklött csoportok hozzáadásához."
+msgstr ":guilabel:`Örökölt` lap: az öröklés azt jelenti, hogy az ehhez a csoporthoz hozzáadott felhasználók automatikusan hozzáadódnak az ezen a lapon felsorolt csoportokhoz is. Kattintson az :guilabel:`Új sor` gombra öröklött csoportok hozzáadásához."
 
 #: ../../content/applications/general/users/access_rights.rst:129
 msgid "For example, if the group *Sales/Administrator* lists the group *Website/Restricted Editor* in its :guilabel:`Inherited` tab, then any users added to the *Sales/Administrator* group automatically receive access to the *Website/Restricted Editor* group, as well."
-msgstr "Például, ha a *Sales/Administrator* csoport a :guilabel:`Öröklött` lapján tartalmazza a *Website/Restricted Editor* csoportot, akkor a *Sales/Administrator* csoporthoz hozzáadott felhasználók automatikusan hozzáférést kapnak a *Website/Restricted Editor* csoporthoz is."
+msgstr "Például, ha a *Sales/Administrator* csoport az :guilabel:`Örökölt` lapján tartalmazza a *Website/Restricted Editor* csoportot, akkor a *Sales/Administrator* csoporthoz hozzáadott felhasználók automatikusan hozzáférést kapnak a *Website/Restricted Editor* csoporthoz is."
 
 #: ../../content/applications/general/users/access_rights.rst:133
 msgid ":guilabel:`Menus` tab: defines which models the group can have access to. Click :guilabel:`Add a line` to add a specific menu."
-msgstr ":guilabel:`Menük` lap: meghatározza, hogy a csoport mely modellekhez férhet hozzá. Kattintson az :guilabel:`Sor hozzáadása` gombra egy adott menü hozzáadásához."
+msgstr ":guilabel:`Menük` lap: meghatározza, hogy a csoport mely modellekhez férhet hozzá. Kattintson az :guilabel:`Új sor` gombra egy adott menü hozzáadásához."
 
 #: ../../content/applications/general/users/access_rights.rst:135
 msgid ":guilabel:`Views` tab: lists which views in Odoo the group has access to. Click :guilabel:`Add a line` to add a view to the group."
-msgstr ":guilabel:`Nézetek` lap: felsorolja, hogy a csoport az Odoo-ban mely nézetekhez fér hozzá. Kattintson az :guilabel:`Sor hozzáadása` gombra egy nézet hozzáadásához a csoporthoz."
+msgstr ":guilabel:`Nézetek` lap: felsorolja, hogy a csoport az Odoo-ban mely nézetekhez fér hozzá. Kattintson az :guilabel:`Új sor` gombra egy nézet hozzáadásához a csoporthoz."
 
 #: ../../content/applications/general/users/access_rights.rst:137
 msgid ":guilabel:`Access Rights` tab: lists the first level of rights (models) that this group has. The :guilabel:`Name` column represents the name for the current group's access to the model selected in the :guilabel:`Model` column."
@@ -8761,7 +8761,7 @@ msgstr ":guilabel:`Hozzáférési jogok` lap: felsorolja azokat az első szintű
 
 #: ../../content/applications/general/users/access_rights.rst:141
 msgid "To link a new access right to a group, click :guilabel:`Add a line`. Select the appropriate model from the :guilabel:`Model` drop-down, then enter a name for the access right in the :guilabel:`Name` column. For each model, enable the following options as appropriate:"
-msgstr "Új hozzáférési jog csoporthoz való kapcsolásához kattintson az :guilabel:`Sor hozzáadása` gombra. Válassza ki a megfelelő modellt a :guilabel:`Modell` legördülő listából, majd adja meg a hozzáférési jog nevét a :guilabel:`Név` oszlopban. Minden modellnél engedélyezze a következő beállításokat szükség szerint:"
+msgstr "Új hozzáférési jog csoporthoz való kapcsolásához kattintson az :guilabel:`Új sor` gombra. Válassza ki a megfelelő modellt a :guilabel:`Modell` legördülő listából, majd adja meg a hozzáférési jog nevét a :guilabel:`Név` oszlopban. Minden modellnél engedélyezze a következő beállításokat szükség szerint:"
 
 #: ../../content/applications/general/users/access_rights.rst:145
 msgid ":guilabel:`Read`: Users can see the object's existing values."
@@ -9977,7 +9977,7 @@ msgstr "Amire nem terjed ki, ahogy a lap jelzi: *A gombsor arra a modellre vonat
 
 #: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:92
 msgid "Salespeople must not cancel confirmed orders. Open :guilabel:`Find Buttons` on `Sales Order`, tick :guilabel:`Cancel`, and click :guilabel:`Hide Selected Buttons`. The :guilabel:`Cancel` button leaves the order form for the members, and a cancellation sent by the client is refused."
-msgstr "Az értékesítők nem vonhatják vissza a megerősített rendeléseket. Nyissa meg a :guilabel:`Gombok keresése` eszközt a `Vevői rendelés` modellen, jelölje be a :guilabel:`Visszavonás` gombot, és kattintson a :guilabel:`A kijelölt gombok elrejtése` gombra. A :guilabel:`Visszavonás` gomb eltűnik a rendelés űrlapjáról a tagok számára, és a kliens által küldött visszavonást a rendszer elutasítja."
+msgstr "Az értékesítők nem vonhatják vissza a megerősített rendeléseket. Nyissa meg a :guilabel:`Gombok keresése` eszközt a `Vevői rendelés` modellen, jelölje be a :guilabel:`Mégse` gombot, és kattintson az :guilabel:`A kijelölt gombok elrejtése` gombra. A :guilabel:`Mégse` gomb eltűnik a rendelés űrlapjáról a tagok számára, és a kliens által küldött visszavonást a rendszer elutasítja."
 
 #: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:99
 msgid "Actions and reports"
@@ -9985,7 +9985,7 @@ msgstr "Műveletek és riportok"
 
 #: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:101
 msgid "The :guilabel:`Actions` tab restricts reports, server actions and window actions (the entries of the :guilabel:`Print` and :icon:`fa-cog` :guilabel:`Actions` menus, and the screens that menus open). Other kinds of actions cannot be chosen."
-msgstr "Az :guilabel:`Műveletek` lap a riportokat, a szerverműveleteket és az ablakműveleteket korlátozza (a :guilabel:`Nyomtatás` és az :icon:`fa-cog` :guilabel:`Akciók` menü elemeit, valamint a képernyőket, amelyeket ezek a menük megnyitnak). Más fajta műveletek nem választhatók ki."
+msgstr "A :guilabel:`Műveletek` lap a riportokat, a szerverműveleteket és az ablakműveleteket korlátozza (a :guilabel:`Nyomtatás` és a :icon:`fa-cog` :guilabel:`Műveletek` menü elemeit, valamint a képernyőket, amelyeket ezek a menük megnyitnak). Más fajta műveletek nem választhatók ki."
 
 #: ../../content/applications/general/users/access_roles/menus_buttons_actions.rst:105
 msgid "Add one line per action:"
@@ -10745,7 +10745,7 @@ msgstr "Szerepkör archiválása, duplikálása és törlése"
 
 #: ../../content/applications/general/users/access_roles/roles_and_users.rst:185
 msgid "**Archive** a role that is no longer used (:icon:`fa-cog` :guilabel:`Actions` menu --> :guilabel:`Archive`). Its members lose its restrictions and the groups it gave them; a member for whom it was the only active role keeps the groups they have. Its child roles still inherit from it. A role on the list of a restricted record keeps that record restricted while it is archived, and is shown there with *(archived)*."
-msgstr "**Archiválja** azt a szerepkört, amelyet már nem használ (:icon:`fa-cog` :guilabel:`Akciók` menü --> :guilabel:`Archiválás`). A tagjai elveszítik a korlátozásait és a csoportokat, amelyeket adott nekik; az a tag, akinek ez volt az egyetlen aktív szerepköre, megtartja a csoportjait. A gyermek szerepkörei továbbra is öröklik tőle. A korlátozott rekord listáján szereplő szerepkör archiválva is korlátozva tartja a rekordot, és ott *(archivált)* jelzéssel látható."
+msgstr "**Archiválja** azt a szerepkört, amelyet már nem használ (:icon:`fa-cog` :guilabel:`Műveletek` menü --> :guilabel:`Archiválás`). A tagjai elveszítik a korlátozásait és a csoportokat, amelyeket adott nekik; az a tag, akinek ez volt az egyetlen aktív szerepköre, megtartja a csoportjait. A gyermek szerepkörei továbbra is öröklik tőle. A korlátozott rekord listáján szereplő szerepkör archiválva is korlátozva tartja a rekordot, és ott *(archivált)* jelzéssel látható."
 
 #: ../../content/applications/general/users/access_roles/roles_and_users.rst:190
 msgid "**Duplicate** a role to start a similar one: the copy gets all the lines, but no member, and is not a default role."
@@ -10995,7 +10995,7 @@ msgstr "Odoo rendszerparaméter"
 
 #: ../../content/applications/general/users/azure.rst:27
 msgid "First activate the :ref:`developer mode <developer-mode>`, and then go to :menuselection:`Settings --> Technical --> System Parameters`."
-msgstr "Először aktiválja a :ref:`fejlesztői módot <developer-mode>`, majd lépjen a :menuselection:`Beállítások --> Technikai --> Rendszerparaméterek` menüpontra."
+msgstr "Először aktiválja a :ref:`fejlesztői módot <developer-mode>`, majd lépjen a :menuselection:`Beállítások --> Technikai --> Rendszer paraméterek` menüpontra."
 
 #: ../../content/applications/general/users/azure.rst:30
 msgid "Click :guilabel:`Create` and on the new/blank form that appears, add the following system parameter `auth_oauth.authorization_header` to the :guilabel:`Key` field, and set the :guilabel:`Value` to `1`. Then click :guilabel:`Save` to finish."
@@ -11076,15 +11076,15 @@ msgstr "Odoo beállítása"
 
 #: ../../content/applications/general/users/azure.rst:114
 msgid "Finally, the last step in the Microsoft Azure OAuth configuration is to configure some settings in Odoo. Navigate to :menuselection:`Settings --> Integrations --> OAuth Authentication` and check the box to activate the OAuth login feature. Click :guilabel:`Save` to ensure the progress is saved. Then, sign in to the database once the login screen loads."
-msgstr "Végül, a Microsoft Azure OAuth konfiguráció utolsó lépéseként néhány beállítást kell elvégezni az Odoo-ban. Navigáljon a :menuselection:`Beállítások --> Integrációk --> OAuth hitelesítés` menüponthoz, és jelölje be a jelölőnégyzetet az OAuth bejelentkezési funkció aktiválásához. Kattintson a :guilabel:`Mentés` gombra a folyamat mentéséhez. Ezután, amint megjelenik a bejelentkezési képernyő, jelentkezzen be az adatbázisba."
+msgstr "Végül, a Microsoft Azure OAuth konfiguráció utolsó lépéseként néhány beállítást kell elvégezni az Odoo-ban. Navigáljon a :menuselection:`Beállítások --> Integrálások --> OAuth hitelesítés` menüponthoz, és jelölje be a jelölőnégyzetet az OAuth bejelentkezési funkció aktiválásához. Kattintson a :guilabel:`Mentés` gombra a folyamat mentéséhez. Ezután, amint megjelenik a bejelentkezési képernyő, jelentkezzen be az adatbázisba."
 
 #: ../../content/applications/general/users/azure.rst:119
 msgid "Once again, navigate to :menuselection:`Settings --> Integrations --> OAuth Authentication` and click on :guilabel:`OAuth Providers`. Now, select :guilabel:`New` in the upper-left corner and name the provider `Azure`."
-msgstr "Navigáljon ismét a :menuselection:`Beállítások --> Integrációk --> OAuth hitelesítés` menüponthoz, majd kattintson az :guilabel:`OAuth szolgáltatók` opcióra. Ezután válassza az :guilabel:`Új` lehetőséget a bal felső sarokban, és nevezze el a szolgáltatót `Azure`-nak."
+msgstr "Navigáljon ismét a :menuselection:`Beállítások --> Integrálások --> OAuth hitelesítés` menüponthoz, majd kattintson az :guilabel:`OAuth szolgáltatók` opcióra. Ezután válassza az :guilabel:`Új` lehetőséget a bal felső sarokban, és nevezze el a szolgáltatót `Azure`-nak."
 
 #: ../../content/applications/general/users/azure.rst:123
 msgid "Paste the :guilabel:`Application (client) ID` from the previous section into the :guilabel:`Client ID` field. After completing this, paste the new :guilabel:`OAuth 2.0 authorization endpoint (v2)` value into the :guilabel:`Authorization URL` field."
-msgstr "Illessze be az előző szakaszból másolt :guilabel:`Alkalmazás (kliens) azonosítója` értéket a :guilabel:`Kliens azonosító` mezőbe. Ezt követően illessze be az új :guilabel:`OAuth 2.0 engedélyezési végpont (v2)` értéket az :guilabel:`Engedélyezési URL` mezőbe."
+msgstr "Illessze be az előző szakaszból másolt :guilabel:`Alkalmazás (kliens) azonosítója` értéket az :guilabel:`Ügyfél azonosító` mezőbe. Ezt követően illessze be az új :guilabel:`OAuth 2.0 engedélyezési végpont (v2)` értéket az :guilabel:`Engedélyezési URL` mezőbe."
 
 #: ../../content/applications/general/users/azure.rst:127
 msgid "For the :guilabel:`UserInfo URL` field, paste the following :abbr:`URL (Uniform Resource Locator)`: `https://graph.microsoft.com/oidc/userinfo`"
@@ -11092,11 +11092,11 @@ msgstr "A :guilabel:`Felhasználói adatok URL` mezőbe illessze be a következ�
 
 #: ../../content/applications/general/users/azure.rst:130
 msgid "In the :guilabel:`Scope` field, paste the following value: `openid profile email`. Next, the Windows logo can be used as the CSS class on the login screen by entering the following value: `fa fa-fw fa-windows`, in the :guilabel:`CSS class` field."
-msgstr "A :guilabel:`Hatókör` mezőbe illessze be a következő értéket: `openid profile email`. Ezután a Windows logó CSS osztályként megjelenítható a bejelentkezési képernyőn a következő érték megadásával: `fa fa-fw fa-windows`, a :guilabel:`CSS osztály` mezőben."
+msgstr "A :guilabel:`Hatáskör` mezőbe illessze be a következő értéket: `openid profile email`. Ezután a Windows logó CSS osztályként megjelenítható a bejelentkezési képernyőn a következő érték megadásával: `fa fa-fw fa-windows`, a :guilabel:`CSS osztály` mezőben."
 
 #: ../../content/applications/general/users/azure.rst:134
 msgid "Check the box next to the :guilabel:`Allowed` field to enable the OAuth provider. Finally, add `Microsoft Azure` to the :guilabel:`Login button label` field. This text will appear next to the Windows logo on the login page."
-msgstr "Jelölje be az :guilabel:`Engedélyezett` mező melletti jelölőnégyzetet az OAuth szolgáltató engedélyezéséhez. Végül adja hozzá a `Microsoft Azure` szöveget a :guilabel:`Bejelentkezési gomb felirata` mezőhöz. Ez a szöveg fog megjelenni a Windows logó mellett a bejelentkezési oldalon."
+msgstr "Jelölje be az :guilabel:`Engedélyezett` mező melletti jelölőnégyzetet az OAuth szolgáltató engedélyezéséhez. Végül adja hozzá a `Microsoft Azure` szöveget a :guilabel:`Bejelentkezés gomb felirata` mezőhöz. Ez a szöveg fog megjelenni a Windows logó mellett a bejelentkezési oldalon."
 
 #: ../../content/applications/general/users/azure.rst:145
 msgid ":guilabel:`Save` the changes to complete the OAuth authentication setup in Odoo."
@@ -11260,7 +11260,7 @@ msgstr "Először aktiválja a :ref:`Fejlesztői módot <developer-mode/activati
 
 #: ../../content/applications/general/users/facebook.rst:108
 msgid "Navigate to the :menuselection:`Settings app`, and scroll down to the :guilabel:`Integrations` section. There, tick the checkbox labeled, :guilabel:`OAuth Authentication`. Click :guilabel:`Save`."
-msgstr "Lépjen a :menuselection:`Beállítások alkalmazásba`, és görgessen le az :guilabel:`Integrációk` szakaszhoz. Ott jelölje be az :guilabel:`OAuth-hitelesítés` feliratú jelölőnégyzetet. Kattintson a :guilabel:`Mentés` gombra."
+msgstr "Lépjen a :menuselection:`Beállítások alkalmazásba`, és görgessen le az :guilabel:`Integrálások` szakaszhoz. Ott jelölje be az :guilabel:`OAuth hitelesítés` feliratú jelölőnégyzetet. Kattintson a :guilabel:`Mentés` gombra."
 
 #: ../../content/applications/general/users/facebook.rst:118
 msgid "Then, sign in to the database once the login screen loads."
@@ -11268,11 +11268,11 @@ msgstr "Ezután jelentkezzen be az adatbázisba, amint betöltődik a bejelentke
 
 #: ../../content/applications/general/users/facebook.rst:120
 msgid "After successfully logging in, navigate to :menuselection:`Settings app --> Users & Companies --> OAuth Providers`. Click :guilabel:`Facebook Graph`."
-msgstr "A sikeres bejelentkezés után navigáljon a :menuselection:`Beállítások alkalmazás --> Felhasználók és vállalatok --> OAuth-szolgáltatók` menüpontra. Kattintson a :guilabel:`Facebook Graph` elemre."
+msgstr "A sikeres bejelentkezés után navigáljon a :menuselection:`Beállítások alkalmazás --> Felhasználók & Vállalatok --> OAuth szolgáltatók` menüpontra. Kattintson a :guilabel:`Facebook Graph` elemre."
 
 #: ../../content/applications/general/users/facebook.rst:123
 msgid "In the :guilabel:`Client ID` field, enter the :ref:`App ID <users/app-id>` from the previous section, then tick the :guilabel:`Allowed` checkbox."
-msgstr "Az :guilabel:`Ügyfél-azonosító` mezőbe írja be az előző szakaszból származó :ref:`Alkalmazásazonosítót <users/app-id>`, majd jelölje be az :guilabel:`Engedélyezett` jelölőnégyzetet."
+msgstr "Az :guilabel:`Ügyfél azonosító` mezőbe írja be az előző szakaszból származó :ref:`Alkalmazásazonosítót <users/app-id>`, majd jelölje be az :guilabel:`Engedélyezett` jelölőnégyzetet."
 
 #: ../../content/applications/general/users/google.rst:3
 msgid "Google Sign-In Authentication"
@@ -11380,7 +11380,7 @@ msgstr "Odoo-aktiválás"
 
 #: ../../content/applications/general/users/google.rst:138
 msgid "Go to :menuselection:`Odoo General Settings --> Integrations` and activate :guilabel:`OAuth Authentication`."
-msgstr "Lépjen a :menuselection:`Odoo Általános beállítások --> Integrációk` menüpontra, és aktiválja az :guilabel:`OAuth-hitelesítés` lehetőséget."
+msgstr "Lépjen az :menuselection:`Odoo Általános beállítások --> Integrálások` menüpontra, és aktiválja az :guilabel:`OAuth hitelesítés` lehetőséget."
 
 #: ../../content/applications/general/users/google.rst:142
 msgid "Odoo may prompt the user to log-in again after this step."
@@ -11388,11 +11388,11 @@ msgstr "Az Odoo ezen lépés után kérheti a felhasználót, hogy jelentkezzen 
 
 #: ../../content/applications/general/users/google.rst:144
 msgid "Go back to :menuselection:`General Settings --> Integrations --> OAuth Authentication`, activate the selection and :guilabel:`Save`. Next, return to :menuselection:`General Settings --> Integrations --> Google Authentication` and activate the selection. Then fill out the :guilabel:`Client ID` with the key from the Google API Dashboard, and :guilabel:`Save`."
-msgstr "Lépjen vissza az :menuselection:`Általános beállítások --> Integrációk --> OAuth-hitelesítés` menüpontra, aktiválja a kijelölést, és kattintson a :guilabel:`Mentés` gombra. Ezután lépjen vissza az :menuselection:`Általános beállítások --> Integrációk --> Google-hitelesítés` menüpontra, és aktiválja a kijelölést. Majd töltse ki az :guilabel:`Ügyfél-azonosító` mezőt a Google API irányítópultról származó kulccsal, és kattintson a :guilabel:`Mentés` gombra."
+msgstr "Lépjen vissza az :menuselection:`Általános beállítások --> Integrálások --> OAuth hitelesítés` menüpontra, aktiválja a kijelölést, és kattintson a :guilabel:`Mentés` gombra. Ezután lépjen vissza az :menuselection:`Általános beállítások --> Integrálások --> Google Hitelesítés` menüpontra, és aktiválja a kijelölést. Majd töltse ki az :guilabel:`Ügyfél azonosító` mezőt a Google API irányítópultról származó kulccsal, és kattintson a :guilabel:`Mentés` gombra."
 
 #: ../../content/applications/general/users/google.rst:157
 msgid "Google OAuth2 configuration can also be accessed by clicking on :guilabel:`OAuth Providers` under the :guilabel:`OAuth Authentication` heading in :menuselection:`Integrations`."
-msgstr "A Google OAuth2 konfiguráció elérhető az :guilabel:`OAuth szolgáltatók` elemre kattintva is, amely az :menuselection:`Integrációk` menü :guilabel:`OAuth hitelesítés` szakasza alatt található."
+msgstr "A Google OAuth2 konfiguráció elérhető az :guilabel:`OAuth szolgáltatók` elemre kattintva is, amely az :menuselection:`Integrálások` menü :guilabel:`OAuth hitelesítés` szakasza alatt található."
 
 #: ../../content/applications/general/users/google.rst:163
 msgid "Log in to Odoo with Google"
@@ -11400,11 +11400,11 @@ msgstr "Bejelentkezés az Odoo-ba Google-lel"
 
 #: ../../content/applications/general/users/google.rst:165
 msgid "To link the Google account to the Odoo profile, click on :guilabel:`Log in with Google` when first logging into Odoo."
-msgstr "A Google-fiók Odoo-profilhoz való csatolásához kattintson a :guilabel:`Bejelentkezés Google-lel` gombra az Odoo-ba való első bejelentkezéskor."
+msgstr "A Google-fiók Odoo-profilhoz való csatolásához kattintson a :guilabel:`Bejelentkezés Google fiókkal` gombra az Odoo-ba való első bejelentkezéskor."
 
 #: ../../content/applications/general/users/google.rst:176
 msgid "Existing users must :ref:`reset their password <users/reset-password>` to access the :menuselection:`Reset Password` page, while new users can directly click on :guilabel:`Log in with Google`, instead of choosing a new password."
-msgstr "A meglévő felhasználóknak :ref:`vissza kell állítaniuk a jelszavukat <users/reset-password>` a :menuselection:`Jelszó visszaállítása` oldal eléréséhez, míg az új felhasználók közvetlenül a :guilabel:`Bejelentkezés Google-lel` gombra kattinthatnak, ahelyett, hogy új jelszót választanának."
+msgstr "A meglévő felhasználóknak :ref:`vissza kell állítaniuk a jelszavukat <users/reset-password>` a :menuselection:`Jelszó visszaállítása` oldal eléréséhez, míg az új felhasználók közvetlenül a :guilabel:`Bejelentkezés Google fiókkal` gombra kattinthatnak, ahelyett, hogy új jelszót választanának."
 
 #: ../../content/applications/general/users/google.rst:181
 msgid "`Google Cloud Platform Console Help - Setting up OAuth 2.0 <https://support.google.com/cloud/answer/6158849>`_"
@@ -11429,11 +11429,11 @@ msgstr "További nyelvek letöltéséhez:"
 
 #: ../../content/applications/general/users/language.rst:17
 msgid "either click the profile icon in the upper-right corner, select :menuselection:`My profile`, and click the :icon:`fa-globe` (:guilabel:`globe`) icon next to the :guilabel:`Language` field;"
-msgstr "kattintson a profil ikonra a jobb felső sarokban, válassza a :menuselection:`Saját profil` lehetőséget, majd kattintson az :icon:`fa-globe` (:guilabel:`földgömb`) ikonra a :guilabel:`Nyelv` mező mellett;"
+msgstr "kattintson a profil ikonra a jobb felső sarokban, válassza a :menuselection:`Profilom` lehetőséget, majd kattintson a :icon:`fa-globe` (:guilabel:`földgömb`) ikonra a :guilabel:`Nyelv` mező mellett;"
 
 #: ../../content/applications/general/users/language.rst:19
 msgid "or go to the **Settings** app, and click :guilabel:`Add Languages` in the :guilabel:`Languages` section."
-msgstr "vagy nyissa meg a **Beállítások** alkalmazást, és kattintson a :guilabel:`Nyelvek hozzáadása` elemre a :guilabel:`Nyelvek` szakaszban."
+msgstr "vagy nyissa meg a **Beállítások** alkalmazást, és kattintson az :guilabel:`Új nyelvek` elemre a :guilabel:`Nyelvek` szakaszban."
 
 #: ../../content/applications/general/users/language.rst:22
 msgid "You can then select the languages you want from the dropdown menu and click :guilabel:`Add`."
@@ -11445,7 +11445,7 @@ msgstr ":doc:`Fordítások <../../websites/website/configuration/translate>`"
 
 #: ../../content/applications/general/users/language.rst:32
 msgid "To select their preferred language, users can click the profile icon in the upper-right corner, go to :menuselection:`My profile`, and select a :guilabel:`Language` in the dropdown list."
-msgstr "Az előnyben részesített nyelv kiválasztásához a felhasználók kattintsanak a profil ikonra a jobb felső sarokban, nyissák meg a :menuselection:`Saját profil` oldalt, majd válasszanak :guilabel:`Nyelvet` a legördülő listából."
+msgstr "Az előnyben részesített nyelv kiválasztásához a felhasználók kattintsanak a profil ikonra a jobb felső sarokban, nyissák meg a :menuselection:`Profilom` oldalt, majd válasszanak :guilabel:`Nyelvet` a legördülő listából."
 
 #: ../../content/applications/general/users/language.rst:36
 msgid "Change another user's language"
@@ -11465,7 +11465,7 @@ msgstr "Kattintson arra a felhasználóra, akinek a nyelvét módosítani szeret
 
 #: ../../content/applications/general/users/language.rst:45
 msgid "Go to the :guilabel:`Preferences` tab and select a previously :ref:`installed language <language/add>` from the :guilabel:`Language` dropdown menu."
-msgstr "Lépjen az :guilabel:`Beállítások` lapra, és válasszon egy korábban :ref:`telepített nyelvet <language/add>` a :guilabel:`Nyelv` legördülő menüből."
+msgstr "Lépjen a :guilabel:`Preferenciák` lapra, és válasszon egy korábban :ref:`telepített nyelvet <language/add>` a :guilabel:`Nyelv` legördülő menüből."
 
 #: ../../content/applications/general/users/language.rst:49
 msgid "Emails and documents will be sent to the user in the selected language."
@@ -11481,11 +11481,11 @@ msgstr "Az :abbr:`LDAP (Lightweight Directory Access Protocol)` hitelesítés ko
 
 #: ../../content/applications/general/users/ldap.rst:7
 msgid "Open the Settings app, scroll down to the :guilabel:`Integrations` section, and enable :guilabel:`LDAP Authentication`."
-msgstr "Nyissa meg a Beállítások alkalmazást, görgessen le az :guilabel:`Integrációk` szakaszhoz, és engedélyezze az :guilabel:`LDAP-hitelesítés` lehetőséget."
+msgstr "Nyissa meg a Beállítások alkalmazást, görgessen le az :guilabel:`Integrálások` szakaszhoz, és engedélyezze a :guilabel:`LDAP hitelesítés` lehetőséget."
 
 #: ../../content/applications/general/users/ldap.rst:9
 msgid "Click :guilabel:`Save`, then go back to the :guilabel:`Integrations` section and click :guilabel:`LDAP Server`."
-msgstr "Kattintson a :guilabel:`Mentés` gombra, majd térjen vissza az :guilabel:`Integrációk` szakaszhoz, és kattintson az :guilabel:`LDAP-kiszolgáló` elemre."
+msgstr "Kattintson a :guilabel:`Mentés` gombra, majd térjen vissza az :guilabel:`Integrálások` szakaszhoz, és kattintson a :guilabel:`LDAP szerver` elemre."
 
 #: ../../content/applications/general/users/ldap.rst:11
 msgid "In the :guilabel:`Set up your LDAP Server` list, click :guilabel:`New`, then select the required company in the dropdown list."
@@ -11497,7 +11497,7 @@ msgstr "A :guilabel:`Szerver információk` szakaszban adja meg a szerver IP-cí
 
 #: ../../content/applications/general/users/ldap.rst:15
 msgid "Enable :guilabel:`Use TLS` to request secure TLS/SSL encryption when connecting to the LDAP server, providing the server has StartTLS enabled."
-msgstr "Engedélyezze a :guilabel:`TLS használata` opciót a biztonságos TLS/SSL titkosítás kéréséhez az LDAP-kiszolgálóhoz való csatlakozáskor, feltéve, hogy a kiszolgálón engedélyezve van a StartTLS."
+msgstr "Engedélyezze a :guilabel:`TLS (titkosítás) használata` opciót a biztonságos TLS/SSL titkosítás kéréséhez az LDAP-kiszolgálóhoz való csatlakozáskor, feltéve, hogy a kiszolgálón engedélyezve van a StartTLS."
 
 #: ../../content/applications/general/users/ldap.rst:17
 msgid "In the :guilabel:`Login Information` section, enter the ID and password of the account used to query the server in the :guilabel:`LDAP binddn` and :guilabel:`LDAP password` fields, respectively. If the fields are left empty, the server will perform the query anonymously."
@@ -11509,11 +11509,11 @@ msgstr "A :guilabel:`Feldolgozási paraméter` szakaszban adja meg:"
 
 #: ../../content/applications/general/users/ldap.rst:22
 msgid "the LDAP server's name in the :guilabel:`LDAP base` field using LDAP format (e.g., ``dc=example,dc=com``);"
-msgstr "az LDAP-kiszolgáló nevét az :guilabel:`LDAP-alap` mezőben LDAP-formátumban (pl. ``dc=example,dc=com``);"
+msgstr "az LDAP-kiszolgáló nevét a :guilabel:`LDAP alap` mezőben LDAP-formátumban (pl. ``dc=example,dc=com``);"
 
 #: ../../content/applications/general/users/ldap.rst:24
 msgid "``uid=%s`` in the :guilabel:`LDAP filter` field."
-msgstr "``uid=%s`` az :guilabel:`LDAP-szűrő` mezőben."
+msgstr "``uid=%s`` a :guilabel:`LDAP szűrő` mezőben."
 
 #: ../../content/applications/general/users/ldap.rst:26
 msgid "In the :guilabel:`User Information` section:"
@@ -11537,7 +11537,7 @@ msgstr ":ref:`Aktiválja a fejlesztői módot. <developer-mode>`"
 
 #: ../../content/applications/general/users/ldap.rst:47
 msgid "Go to :menuselection:`Settings --> Technical --> System Parameters` and click :guilabel:`New`."
-msgstr "Lépjen a :menuselection:`Beállítások --> Technikai --> Rendszerparaméterek` menüpontba, és kattintson az :guilabel:`Új` gombra."
+msgstr "Lépjen a :menuselection:`Beállítások --> Technikai --> Rendszer paraméterek` menüpontba, és kattintson az :guilabel:`Új` gombra."
 
 #: ../../content/applications/general/users/ldap.rst:49
 msgid "Fill in the fields:"
@@ -11605,7 +11605,7 @@ msgstr "Az Odoo főoldaláról nyissa meg a :guilabel:`Kapcsolatok` alkalmazást
 
 #: ../../content/applications/general/users/portal.rst:43
 msgid "Then select :guilabel:`Grant portal access`. A pop-up window appears, with an optional :guilabel:`Invitation Message` and the list of contacts, with the following columns:"
-msgstr "Ezután válassza a :guilabel:`Portál hozzáférés megadása` lehetőséget. Megjelenik egy felugró ablak egy opcionális :guilabel:`Meghívó üzenet` mezővel és a kapcsolatok listájával, a következő oszlopokkal:"
+msgstr "Ezután válassza a :guilabel:`Portál hozzáférés megadása` lehetőséget. Megjelenik egy felugró ablak egy opcionális :guilabel:`Meghívó szövege` mezővel és a kapcsolatok listájával, a következő oszlopokkal:"
 
 #: ../../content/applications/general/users/portal.rst:46
 msgid ":guilabel:`Contact`: the recorded name of the contact in the Odoo database."
@@ -11617,11 +11617,11 @@ msgstr ":guilabel:`E-mail`: a kapcsolat e-mail címe, amellyel a portálra bejel
 
 #: ../../content/applications/general/users/portal.rst:50
 msgid ":guilabel:`Latest Authentication`: the last time the contact logged into the portal."
-msgstr ":guilabel:`Utolsó bejelentkezés`: amikor a kapcsolat utoljára bejelentkezett a portálra."
+msgstr ":guilabel:`Utolsó hitelesítés`: amikor a kapcsolat utoljára bejelentkezett a portálra."
 
 #: ../../content/applications/general/users/portal.rst:52
 msgid "To grant portal access, make sure the contact's :guilabel:`Email` is valid, optionally add text to the :guilabel:`Invitation Message`, then click :guilabel:`Grant Access` on the contact's line. Click :guilabel:`Close` when finished."
-msgstr "A portál hozzáférés megadásához ellenőrizze, hogy a kapcsolat :guilabel:`E-mail` címe érvényes, szükség esetén írjon szöveget a :guilabel:`Meghívó üzenet` mezőbe, majd kattintson a kapcsolat sorában a :guilabel:`Hozzáférés megadása` gombra. Ha végzett, kattintson a :guilabel:`Bezárás` gombra."
+msgstr "A portál hozzáférés megadásához ellenőrizze, hogy a kapcsolat :guilabel:`E-mail` címe érvényes, szükség esetén írjon szöveget a :guilabel:`Meghívó szövege` mezőbe, majd kattintson a kapcsolat sorában a :guilabel:`Hozzáférés megadása` gombra. Ha végzett, kattintson a :guilabel:`Bezárás` gombra."
 
 #: ../../content/applications/general/users/portal.rst:64
 msgid "An email will be sent to the specified email address, indicating that the contact is now a portal user for that Odoo database."
@@ -11629,11 +11629,11 @@ msgstr "A megadott e-mail-címre egy e-mail érkezik, amely jelzi, hogy a kapcso
 
 #: ../../content/applications/general/users/portal.rst:68
 msgid "To grant portal access to multiple users at once, navigate to a company contact, then click :menuselection:`Actions --> Grant portal access` to view a list of all of the company's related contacts, and click :guilabel:`Grant Access` for each contact that needs portal access. The same wizard can be opened for several contacts selected in the list view."
-msgstr "Ha egyszerre több felhasználónak szeretne portál hozzáférést adni, nyisson meg egy vállalati kapcsolatot, majd kattintson a :menuselection:`Műveletek --> Portál hozzáférés megadása` lehetőségre a vállalathoz tartozó összes kapcsolat listájának megjelenítéséhez, és kattintson a :guilabel:`Hozzáférés megadása` gombra minden olyan kapcsolatnál, amelynek hozzáférés szükséges. Ugyanez a varázsló a listanézetben kijelölt több kapcsolatra is megnyitható."
+msgstr "Ha egyszerre több felhasználónak szeretne portál hozzáférést adni, nyisson meg egy vállalati kapcsolatot, majd kattintson az :menuselection:`Akciók --> Portál hozzáférés megadása` lehetőségre a vállalathoz tartozó összes kapcsolat listájának megjelenítéséhez, és kattintson a :guilabel:`Hozzáférés megadása` gombra minden olyan kapcsolatnál, amelynek hozzáférés szükséges. Ugyanez a varázsló a listanézetben kijelölt több kapcsolatra is megnyitható."
 
 #: ../../content/applications/general/users/portal.rst:74
 msgid "At any time, portal access can be revoked by navigating to the contact, clicking :menuselection:`Actions --> Grant portal access`, and then clicking :guilabel:`Revoke Access`. Click :guilabel:`Re-Invite` to send the invitation email again to an existing portal user."
-msgstr "A portál hozzáférés bármikor visszavonható: nyissa meg a kapcsolatot, kattintson a :menuselection:`Műveletek --> Portál hozzáférés megadása` lehetőségre, majd a :guilabel:`Hozzáférés visszavonása` gombra. A :guilabel:`Újrameghívás` gombbal a meghívó e-mail újra elküldhető egy meglévő portálfelhasználónak."
+msgstr "A portál hozzáférés bármikor visszavonható: nyissa meg a kapcsolatot, kattintson az :menuselection:`Akciók --> Portál hozzáférés megadása` lehetőségre, majd a :guilabel:`Hozzáférés visszavonása` gombra. A :guilabel:`Meghívás újra` gombbal a meghívó e-mail újra elküldhető egy meglévő portálfelhasználónak."
 
 #: ../../content/applications/general/users/portal.rst:81
 msgid "Customer account sign-up"
@@ -11641,7 +11641,7 @@ msgstr "Ügyfélfiók regisztráció"
 
 #: ../../content/applications/general/users/portal.rst:83
 msgid "The :guilabel:`Customer Account` setting, in the :guilabel:`Permissions` section of the :menuselection:`Settings` app, defines how customers get a portal account:"
-msgstr "A :menuselection:`Beállítások` alkalmazás :guilabel:`Jogosultságok` szakaszában található :guilabel:`Ügyfélfiók` beállítás határozza meg, hogyan kapnak az ügyfelek portálfiókot:"
+msgstr "A :menuselection:`Beállítások` alkalmazás :guilabel:`Jogosultságok` szakaszában található :guilabel:`Vevő fiók` beállítás határozza meg, hogyan kapnak az ügyfelek portálfiókot:"
 
 #: ../../content/applications/general/users/portal.rst:86
 msgid ":guilabel:`On invitation`: customers can only log in after being granted portal access, as described above."
@@ -11649,7 +11649,7 @@ msgstr ":guilabel:`Meghívásra`: az ügyfelek csak azután jelentkezhetnek be, 
 
 #: ../../content/applications/general/users/portal.rst:88
 msgid ":guilabel:`Free sign up`: customers can also create an account themselves from the login page. Click :guilabel:`Default Access Rights` to define the template used for the new portal users."
-msgstr ":guilabel:`Szabad regisztráció`: az ügyfelek a bejelentkezési oldalon maguk is létrehozhatnak fiókot. Az új portálfelhasználókhoz használt sablon meghatározásához kattintson az :guilabel:`Alapértelmezett hozzáférési jogok` hivatkozásra."
+msgstr ":guilabel:`Ingyenes regisztráció`: az ügyfelek a bejelentkezési oldalon maguk is létrehozhatnak fiókot. Az új portálfelhasználókhoz használt sablon meghatározásához kattintson az :guilabel:`Alapértelmezett hozzáférési jogok` hivatkozásra."
 
 #: ../../content/applications/general/users/portal.rst:94
 msgid "Change portal username"
@@ -11665,7 +11665,7 @@ msgstr ":doc:`Lásd a hozzáférési jogok beállításáról szóló dokumentá
 
 #: ../../content/applications/general/users/portal.rst:104
 msgid "First, navigate to :menuselection:`Settings app --> Users`. Then, under :guilabel:`Filters`, select :guilabel:`Portal Users`, or select :guilabel:`Add Custom Filter` and set the following configuration :guilabel:`Groups` > :guilabel:`contains` > `portal`. After making this selection, search for (and open) the portal user that needs to be edited."
-msgstr "Először navigáljon a :menuselection:`Beállítások alkalmazás --> Felhasználók` menüpontra. Ezután a :guilabel:`Szűrők` alatt válassza a :guilabel:`Portálfelhasználók` lehetőséget, vagy válassza az :guilabel:`Egyéni szűrő hozzáadása` lehetőséget, és adja meg a következő konfigurációt: :guilabel:`Csoportok` > :guilabel:`tartalmazza` > `portal`. A kiválasztás után keresse meg (és nyissa meg) a szerkeszteni kívánt portálfelhasználót."
+msgstr "Először navigáljon a :menuselection:`Beállítások alkalmazás --> Felhasználók` menüpontra. Ezután a :guilabel:`Szűrők` alatt válassza a :guilabel:`Portál felhasználók` lehetőséget, vagy válassza az :guilabel:`Egyéni szűrő hozzáadása` lehetőséget, és adja meg a következő konfigurációt: :guilabel:`Csoportok` > :guilabel:`tartalmazza` > `portal`. A kiválasztás után keresse meg (és nyissa meg) a szerkeszteni kívánt portálfelhasználót."
 
 #: ../../content/applications/general/users/portal.rst:109
 msgid "Next, click into the :guilabel:`Email Address` field, and proceed to make any necessary changes to this field. The :guilabel:`Email Address` field is used to log into the Odoo portal."
@@ -11715,7 +11715,7 @@ msgstr "Először adja meg a felhasználónevet és a jelszót (bejelentkezési 
 
 #: ../../content/applications/general/users/portal.rst:151
 msgid "If the customer would like to change their password for portal access, click on the :guilabel:`Edit Security Settings` link, below the :guilabel:`Account Security` section. Then, make the necessary changes, by typing in the current :guilabel:`Password`, :guilabel:`New Password`, and verify the new password. Lastly, click on :guilabel:`Change Password` to complete the password change."
-msgstr "Ha az ügyfél szeretné módosítani a portál-hozzáféréshez tartozó jelszavát, kattintson az :guilabel:`Biztonsági beállítások szerkesztése` hivatkozásra, az :guilabel:`Fiókbiztonság` szakasz alatt. Ezután végezze el a szükséges módosításokat: írja be az aktuális :guilabel:`Jelszó`, :guilabel:`Új jelszó` mezőkbe a megfelelő értékeket, majd erősítse meg az új jelszót. Végül kattintson a :guilabel:`Jelszó módosítása` gombra a jelszócsere befejezéséhez."
+msgstr "Ha az ügyfél szeretné módosítani a portál-hozzáféréshez tartozó jelszavát, kattintson a :guilabel:`Biztonsági beállítások szerkesztése` hivatkozásra, a :guilabel:`Fiókbiztonság` szakasz alatt. Ezután végezze el a szükséges módosításokat: írja be az aktuális :guilabel:`Jelszó`, :guilabel:`Új jelszó` mezőkbe a megfelelő értékeket, majd erősítse meg az új jelszót. Végül kattintson a :guilabel:`Jelszó megváltoztatása` gombra a jelszócsere befejezéséhez."
 
 #: ../../content/applications/general/users/portal.rst:157
 msgid "If a customer would like to change the login, as documented above, contact the Odoo database point-of-contact. :ref:`See above documentation on changing the portal username <portal/login>`."
@@ -11731,11 +11731,11 @@ msgstr "Ha az ügyfél szeretné bekapcsolni a kétlépéses hitelesítést (2FA
 
 #: ../../content/applications/general/users/portal.rst:169
 msgid "Click on :guilabel:`Enable two-factor authentication` to turn on :abbr:`2FA (two-factor authentication)`. Confirm the current portal password in the :guilabel:`Password` field. Then, click on :guilabel:`Confirm Password`. Next, activate :abbr:`2FA (two-factor authentication)` in a :abbr:`2FA (two-factor authentication)` app (Google Authenticator, Authy, etc.), by scanning the :guilabel:`QR code` or entering a :guilabel:`Verification Code`."
-msgstr "Kattintson a :guilabel:`Kétlépéses hitelesítés engedélyezése` gombra az :abbr:`2FA (kétlépéses hitelesítés)` bekapcsolásához. Erősítse meg az aktuális portáljelszót a :guilabel:`Jelszó` mezőben. Ezután kattintson a :guilabel:`Jelszó megerősítése` gombra. Következő lépésként aktiválja az :abbr:`2FA (kétlépéses hitelesítés)`-t egy :abbr:`2FA (kétlépéses hitelesítés)` alkalmazásban (Google Authenticator, Authy stb.) a :guilabel:`QR-kód` beolvasásával vagy egy :guilabel:`Ellenőrzőkód` megadásával."
+msgstr "Kattintson a :guilabel:`Kétlépcsős azonosítás engedélyezése` gombra az :abbr:`2FA (kétlépéses hitelesítés)` bekapcsolásához. Erősítse meg az aktuális portáljelszót a :guilabel:`Jelszó` mezőben. Ezután kattintson a :guilabel:`Jelszó megerősítése` gombra. Következő lépésként aktiválja az :abbr:`2FA (kétlépéses hitelesítés)`-t egy :abbr:`2FA (kétlépéses hitelesítés)` alkalmazásban (Google Authenticator, Authy stb.) a :guilabel:`QR-kód` beolvasásával vagy egy :guilabel:`Ellenőrző kód` megadásával."
 
 #: ../../content/applications/general/users/portal.rst:175
 msgid "Finally, click :guilabel:`Enable two-factor authentication` to complete the setup."
-msgstr "Végül kattintson a :guilabel:`Kétlépéses hitelesítés engedélyezése` gombra a beállítás befejezéséhez."
+msgstr "Végül kattintson a :guilabel:`Kétlépcsős azonosítás engedélyezése` gombra a beállítás befejezéséhez."
 
 #: ../../content/applications/general/users/portal.rst:180
 msgid "Change payment info"

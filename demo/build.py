@@ -21,6 +21,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import traceback
 import uuid
 import unicodedata
@@ -47,6 +48,7 @@ import clock  # noqa: E402
 import drawings  # noqa: E402
 import mark  # noqa: E402
 import paper  # noqa: E402
+import zpl  # noqa: E402
 from PIL import Image, ImageChops, WebPImagePlugin  # noqa: E402,F401  (Odoo unloads the WebP plugin)
 
 LANGS = ('en', 'hu', 'es', 'ro')
@@ -214,6 +216,12 @@ class Story:
             return val['amount'][self.conf['currency']]
         if isinstance(val, dict) and set(val) == {'round'}:  # a round sum, the same example in every currency
             return val['round'] * ROUND[self.conf['currency']]
+        if isinstance(val, dict) and set(val) == {'money'}:  # what so many of these products cost with tax: [desk, 1, chair, 4]
+            total = 0
+            for key, count in zip(val['money'][::2], val['money'][1::2]):
+                product = self.env['product.product'].browse(self.ids[key])
+                total += product.taxes_id.compute_all(product.lst_price, quantity=count, product=product)['total_included']
+            return odoo.tools.format_amount(self.env, total, self.env.company.currency_id)
         if isinstance(val, dict) and set(val) == {'pdf'}:
             spec = val['pdf']
             return paper.make_pdf(self.value(spec['title']), [self.value(line) for line in spec.get('lines', [])],
@@ -224,6 +232,8 @@ class Story:
             def plain(v):
                 if isinstance(v, list):
                     return [plain(x) for x in v]
+                if isinstance(v, dict) and set(v) in ({'money'}, {'join'}):
+                    return self.value(v)
                 return {k: plain(x) for k, x in v.items()} if isinstance(v, dict) and set(v) != set(LANGS) else self.value(v)
             return plain(val['raw'])
         if isinstance(val, dict) and set(val) == {'replace'}:  # lines instead of the ones that are there
@@ -665,6 +675,13 @@ class Story:
             self.env.cr.execute('UPDATE rating_rating SET create_date = %s, write_date = %s WHERE id = %s', (now, now, rating.id))
             self.env.invalidate_all()
             self.keep(s.get('key', 'chat') + '_rating', rating)
+            if s.get('rating_message'):  # the line the operator sees about it
+                label = odoo.tools.translate.code_translations.get_python_translations('im_livechat', self.conf['code']).get('Rating', 'Rating')
+                chat.message_post(
+                    body=markupsafe.Markup('<div class="o_mail_notification o_hide_author">%s: '
+                                           '<img class="o_livechat_emoji_rating" src="%s" alt="rating"/></div>')
+                    % (label, rating.rating_image_url),
+                    message_type='notification', rating_id=rating.id, subtype_xmlid='mail.mt_comment')
         self.keep(s.get('key', 'chat'), chat)
 
     def step_people(self, s):
@@ -834,14 +851,16 @@ class Story:
             order.date_order = moment
 
     def step_stock(self, s):
-        """Goods found at a count: lines of [product, quantity, location or null, lot or null]."""
+        """Goods found at a count: lines of [product, quantity, location or null, lot or null, package or null]."""
         moment = self.at(s.get('at'))
         for product, quantity, *rest in s['lines']:
-            location, lot = (list(rest) + [None, None])[:2]
+            location, lot, package = (list(rest) + [None] * 3)[:3]
             values = {'product_id': self.ids[product], 'inventory_quantity': quantity,
                       'location_id': self.ids[location] if location else self.env.ref('stock.stock_location_stock').id}
             if lot:
                 values['lot_id'] = self.ids[lot]
+            if package:
+                values['package_id'] = self.ids[package]
             quant = self.env['stock.quant'].with_user(self.user).with_context(inventory_mode=True).create(values)
             quant.with_context(inventory_name=self.value(s.get('name'))).action_apply_inventory()
         lines = self.env['stock.move.line'].search([('is_inventory', '=', True)], order='id desc', limit=len(s['lines']))
@@ -1105,6 +1124,10 @@ class Story:
         self.start_browser()
         self.browser('clock', {'now': self.today.isoformat() + 'Z'})
         raw = os.path.join(self.tmp, sid + '.png')
+        if 'meanwhile' in s:  # what a background job does while the page is open
+            job = s.pop('meanwhile')
+            job['args'] = [arg if isinstance(arg, dict) and 'record' in arg else self.value(arg) for arg in job.get('args', [])]
+            threading.Timer(job.get('after', 15), self.meanwhile, [job]).start()
         try:
             answer = self.browser('shot', {'full': sid in self.first, **s, 'path': path, 'do': self.ui_steps(s), 'out': raw})
         except RuntimeError as e:
@@ -1120,6 +1143,42 @@ class Story:
         if action:
             action.write(before)
         self.result[sid] = store(raw, {'marks': answer['marks'], 'numbered': s.get('numbered', False)}, sid, self.lang, self.check)
+
+    def meanwhile(self, s):
+        with self.env.registry.cursor() as cr:
+            env = api.Environment(cr, SUPERUSER_ID, {'lang': self.conf['code'], 'tz': self.conf['tz']})
+            named = lambda key: env[self.models[key]].browse(self.ids[key])
+            getattr(named(s['key']), s['method'])(*[named(arg['record']) if isinstance(arg, dict) and 'record' in arg else arg
+                                                    for arg in s['args']])
+
+    def step_access_point(self, s):
+        """The registration of the company at an e-invoicing network, in its demo or test mode; nothing is registered anywhere."""
+        company = self.env.company
+        key = self.env['certificate.key'].sudo()._generate_rsa_private_key(company)
+        self.keep(s.get('key', 'access_point'), self.env['account_edi_proxy_client.user'].sudo().create({
+            'id_client': f"example-{s['type']}-{company.id}", 'company_id': company.id, 'proxy_type': s['type'],
+            'edi_mode': s.get('mode', 'demo'), 'edi_identification': s['identification'], 'private_key_id': key.id,
+            'refresh_token': 'example'}))
+
+    def step_label(self, s):
+        """Picture of a label from a label printer (ZPL). `replace` holds changes of its code, as [old, new]."""
+        if self.only and s['id'] not in self.only:
+            return
+        record, data = self.ids[s['record']], None
+        if self.models[s['record']] == 'product.product':  # as the wizard of the product labels asks for it
+            data = {'active_model': 'product.product', 'quantity_by_product': {str(record): 1}}
+        code, _type = self.env['ir.actions.report'].with_user(self.user)._render_qweb_text(s['report'], [record], data=data)
+        code = html.unescape(code.decode())
+        for old, new in s.get('replace', []):
+            if old not in code:
+                raise ValueError(f'{old} is not in the label')
+            code = code.replace(old, new)
+        label, gap = zpl.draw(code, s.get('height', 330)), 24
+        sheet = Image.new('RGB', (label.width + 2 * gap, label.height + 2 * gap), '#d5dae1')
+        sheet.paste(label, (gap, gap))
+        raw = Path(self.tmp) / f"{s['id']}.png"
+        sheet.save(raw)
+        self.result[s['id']] = store(raw, {'marks': [], 'numbered': False}, s['id'], self.lang, self.check)
 
     def step_sheet(self, s):
         """Picture of a small spreadsheet. `mark` lists the columns to frame, from 1."""
@@ -1149,6 +1208,13 @@ class Story:
                 'mailto': 'community@eyssen.example', 'group_url': f"{site}/{self.env['ir.http']._slug(message.mail_group_id)}",
                 'unsub_label': f'{site}?unsubscribe', 'unsub_url': f'{site}?unsubscribe'}, minimal_qcontext=True)
             return self.show_letter(s, f'<h3>{message.subject}</h3>{message.body}{footer}')
+        if 'text' in s:
+            return self.show_letter(s, self.value(s['text']))
+        if 'values' in s:  # an automatic answer of the mail server, made from a template with these values
+            values = {k: self.value(v) for k, v in s['values'].items()}
+            body = self.env['ir.qweb'].with_context(lang=self.conf['code'])._render(
+                s['template'], {'res_company': self.env.company, **values}, minimal_qcontext=True)
+            return self.show_letter(s, body)
         template = self.env.ref(s['template']).with_user(self.user).with_context(**s.get('context', {}))
         if template._name == 'ir.ui.view':
             body = self.env['mail.render.mixin'].with_context(lang=self.conf['code'])._render_template(
@@ -1172,6 +1238,10 @@ class Story:
         self.start_browser()
         target = Path(self.tmp) / 'letter.html'
         body = str(body).replace('https://erp.eyssen.example', f'http://127.0.0.1:{self.port}')
+        if 'head' in s:  # sender, recipient and subject, as a mail program shows them
+            body = ''.join(f'<div class="{html.escape(str(self.value(name)))}" style="padding:3px 0"><span style="display:inline-block;width:90px;color:#6b7280">'
+                           f'{html.escape(str(self.value(title)))}</span><b>{html.escape(str(self.value(text)))}</b></div>'
+                           for name, title, text in s['head']) + f'<hr style="border:0;border-top:1px solid #c9ced6;margin:12px 0">{body}'
         target.write_text(f'<meta charset="utf-8"><body style="margin:24px;font:14px Arial"><main style="max-width:680px">{body}</main>', 'utf8')
         self.step_shot({'pad': 14, 'crop': ['main'], **{k: v for k, v in s.items() if k in ('id', 'mark')},
                         'path': f'file://{target}', 'ready': 'main', 'full': False})
@@ -1191,7 +1261,12 @@ class Story:
         if s.get('wizard'):  # a sheet of product labels, as the wizard of the labels prints it
             report, data = self.env[self.models[s['wizard']]].browse(self.ids[s['wizard']])._prepare_report_data()
             data = json.loads(json.dumps(data))  # as the browser sends it: the ids of products become texts
-        content, _type = self.env['ir.actions.report'].with_user(self.user)._render_qweb_pdf(report, records, data=data)
+        if 'attachment' in s:  # the newest PDF file in the chatter of a record
+            content = self.env['ir.attachment'].search([
+                ('res_model', '=', self.models[s['attachment']]), ('res_id', '=', self.ids[s['attachment']]),
+                ('mimetype', '=', 'application/pdf')], order='id desc', limit=1).raw
+        else:
+            content, _type = self.env['ir.actions.report'].with_user(self.user)._render_qweb_pdf(report, records, data=data)
         source = Path(self.tmp) / f'{sid}.pdf'
         source.write_bytes(content)
         dpi, gap = 120, 24
@@ -1209,6 +1284,10 @@ class Story:
                     x, y, r, b = (float(v) for v in note['/Rect'])
                     marks.append({'x': left + x * unit, 'y': gap + (top - b) * unit,
                                   'r': left + r * unit, 'b': gap + (top - y) * unit})
+            if 'highlight_box' in s and number == s['pages'][0]:  # left, top, right, bottom, in percent of the page
+                x, y, r, b = (v / 100 for v in s['highlight_box'])
+                marks.append({'x': left + x * image.width, 'y': gap + y * image.height,
+                              'r': left + r * image.width, 'b': gap + b * image.height})
             if number == s.get('highlight_page'):
                 marks.append({'x': left, 'y': gap, 'r': left + image.width, 'b': gap + image.height})
             images.append((image, left))

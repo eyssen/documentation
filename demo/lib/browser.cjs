@@ -150,8 +150,8 @@ async function shot(s) {
         }
     });
     if (s.hide) await page.addStyleTag({ content: `${s.hide} { display: none !important; }` });
-    // A tooltip is open only as long as the mouse stays where it is.
-    const tooltip = s.do?.some((d) => d.hover) && s.highlight?.some((m) => m.includes(".o_popover"));
+    // A tooltip is open only as long as the mouse stays where it is, so the mouse also stays after a last step `hover`.
+    const tooltip = s.do?.at(-1)?.hover || (s.do?.some((d) => d.hover) && s.highlight?.some((m) => m.includes(".o_popover")));
     if (s.full || !s.crop) { // the whole window, menu included
         if (!tooltip) await page.mouse.move(0, 0);
         await page.waitForTimeout(200);

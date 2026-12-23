@@ -42,9 +42,11 @@ Pictures are stored as `content/screenshots/<first word of the id>/<id>.webp` fo
 | `record`, `write` | Create or change a record. `key` names it for later steps, `then` calls methods, `at` is the day relative to the story date. |
 | `order` | Short form for a quotation. |
 | `ui` | Clicks and typing without a picture. |
-| `paper` | A picture of pages of a printed report: of a `record`, several `records`, or a label layout (`wizard`). |
+| `paper` | A picture of pages of a printed report: of a `record`, several `records`, or a label layout (`wizard`). With `attachment` the newest PDF on a record; `highlight_box` marks a part of the page in percent. |
 | `land` | A company in another country (`country: it`) with its currency and chart of accounts; everything after it happens there. |
-| `letter` | A picture of an e-mail as the recipient gets it. Nothing is sent. |
+| `letter` | A picture of an e-mail as the recipient gets it, of a template or of a text (`text`, `values`, `head`). Nothing is sent. |
+| `label` | A picture of a ZPL label of a `record`, drawn by `demo/lib/zpl.py`; `replace` changes its code, `height` its size. |
+| `access_point` | A registration at an e-invoicing network that exists only in this database (`type`, `identification`). |
 | `shot` | A picture: what to open (`open`, `record`, `portal`, `path`), what to do first (`do`), what to mark (`highlight`, plus `numbered: true` when the marks are steps that the text goes through in this order), what to cut out (`crop`). The first picture of a documentation page always shows the whole window. |
 
 The other short forms (`lead`, `purchase`, `stock`, `deliver`, `invoice`, `move`, `make`, `till`, `attendance`,
@@ -62,10 +64,11 @@ Options of a picture:
 | Option | Meaning |
 | --- | --- |
 | `view`, `context`, `domain`, `filter`, `tab`, `setting` | Which view, default filters, records, notebook page or settings box. |
-| `do` | `click`, `maybe` (click if it is there), `hover`, `fill`, `type`, `select`, `upload`, `inside` (in a frame), `go`, `key`, `hold` (a key that stays pressed for the picture), `pause`, `wait`. |
+| `do` | `click`, `maybe` (click if it is there), `hover` (as the last step the mouse stays there, for a tooltip), `fill`, `type`, `select`, `upload`, `inside` (in a frame), `go`, `key`, `hold` (a key that stays pressed for the picture), `pause`, `wait`. |
 | `mark`, `highlight`, `numbered` | What to frame. |
 | `crop`, `pad`, `width`, `height` | `form`, `list`, `kanban`, `modal`, `buttons`, `tab`, `header`, or selectors. |
 | `guest`, `portal`, `website`, `debug` | Seen without login, by a customer, on the website, in developer mode. |
+| `meanwhile` | A method (`key`, `method`, `args`) that runs `after` some seconds while the page is open: a notification, a message. |
 | `hide` | Parts that must not be seen. |
 
 Selectors: `%field` is the widget of a field, `@xml:…` an id, `@name:module.action` the translated name of an
@@ -75,7 +78,7 @@ Values: `"@key"` is a record made earlier, `"@xml:module.name"` a record of Odoo
 `{en: .., hu: .., es: .., ro: ..}` a text per language, `{day: 3}` a date, `{amount: {USD: ..}}` a price
 per currency,
 `{pdf: ..}` a drawn PDF file, `{search: [model, domain]}` and `{field: [key, name]}` an existing record or value,
-`{round: 95}` a round price in every currency, `{day: 3, hour: "9:05"}` a time, `{raw: ..}` a list or dict as it is,
+`{round: 95}` a round price in every currency, `{money: [desk, 1, chair, 4]}` what these cost with tax, `{day: 3, hour: "9:05"}` a time, `{raw: ..}` a list or dict as it is,
 `{replace: [..]}` lines instead of the present ones, `{image: chair}` a drawn picture, `{join: [..]}` texts put together,
 `{csv: ..}` and `{xlsx: ..}` a file, `{data: {csv: ..}}` its content for a file field. Quote every text that holds a comma, a colon or a question mark.
 

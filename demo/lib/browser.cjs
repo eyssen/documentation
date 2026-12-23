@@ -120,6 +120,12 @@ async function shot(s) {
         const box = e.getBoundingClientRect();
         if (box.top < 0 || box.bottom > innerHeight - 180) e.scrollIntoView({ block: "center" });
     }, undefined, { timeout: 4000 });
+    // The settings page is the crop as a whole and scrolls inside: bring the marked setting into it.
+    if (s.crop?.[0] === ".o_action_manager" && s.highlight && !/^(in|last): /.test(s.highlight[0]))
+        await page.locator(s.highlight[0].replace(/^first: /, "")).first().evaluate((e) => {
+            const box = e.getBoundingClientRect();
+            if (box.top < 0 || box.bottom > innerHeight - 180) (e.closest(".o_setting_box") || e).scrollIntoView({ block: "center" });
+        }, undefined, { timeout: 4000 });
     // The theme styles a list in a form like a text field as soon as a line holds a text box (a section, a
     // long description), and that cuts off the heading of the list. To be removed when the theme is corrected.
     await page.addStyleTag({ content: ".o_field_widget:has(.o_list_renderer) { overflow: visible !important; background: none !important; }" });

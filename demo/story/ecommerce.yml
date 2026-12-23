@@ -1,0 +1,150 @@
+# eCommerce: products in the web shop, prices, checkout, orders, customer accounts.
+base: ecommerce
+app: website.menu_website_configuration
+modules: [contacts, sale_management, stock, eyssen_accountant, website_sale, website_sale_stock, website_sale_wishlist, website_sale_comparison, sale_loyalty,
+          website_sale_loyalty, website_sale_order_sign, website_sale_partner_type, website_sale_omnibus_price, website_sale_category_sort,
+          website_hide_variants, website_product_size_chart, website_sale_charge_payment_fee, website_sale_payment_term, eyssen_rma_website_sale,
+          eyssen_website_sale_journal, website_sale_feed_argep, website_sale_feed_arukereso, website_sale_arukereso_trusted,
+          website_sale_product_feed, website_sale_tracking, payment_demo, payment_custom]
+
+steps:
+  - settings: {use_invoice_terms: false, group_product_pricelist: true, group_product_variant: true, group_show_uom_price: true}
+  - find: {key: site, model: website, domain: []}
+  - write: {key: site, values: {name: "@company.name"}}
+
+  # --- Products in the shop --------------------------------------------------------------------------
+  - record: {key: w_office, model: product.public.category, values: {name: {en: Office, hu: Iroda, es: Oficina, ro: Birou}, sequence: 1}}
+  - record: {key: w_home, model: product.public.category, values: {name: {en: Home, hu: Otthon, es: Hogar, ro: Casă}, sequence: 2}}
+  - record: {key: w_wear, model: product.public.category, values: {name: {en: Clothing, hu: Ruházat, es: Ropa, ro: Îmbrăcăminte}, sequence: 3}}
+  - record: {key: sale_ribbon, model: product.ribbon, values: {name: {en: Sale, hu: Akció, es: Oferta, ro: Reducere}, bg_color: "#C62828", text_color: "#FFFFFF", position: left}}
+  - shot: {id: ecommerce-catalog-catalog-ribbons, record: sale_ribbon, open: website_sale.product_ribbon_action, mark: "%position, %text_color, %bg_color"}
+  - write: {key: desk_template, values: {is_published: true, website_sequence: 1, public_categ_ids: ["@w_office"]}}
+  - write: {key: chair_template, values: {is_published: true, website_sequence: 2, public_categ_ids: ["@w_office"]}}
+  - write: {key: lamp_template, values: {is_published: true, website_sequence: 3, public_categ_ids: ["@w_office", "@w_home"]}}
+  - write: {key: drawer_template, values: {is_published: true, website_sequence: 4, public_categ_ids: ["@w_office"]}}
+  - write: {key: shelf_template, values: {is_published: true, website_sequence: 5, public_categ_ids: ["@w_home"]}}
+  - write: {key: cablebox_template, values: {is_published: true, website_sequence: 6, public_categ_ids: ["@w_office"]}}
+  - record: {key: colour, model: product.attribute, values: {name: {en: Color, hu: Szín, es: Color, ro: Culoare}, display_type: pills, create_variant: always, value_ids: [{name: {en: Red, hu: Piros, es: Rojo, ro: Roșu}}, {name: {en: Blue, hu: Kék, es: Azul, ro: Albastru}}]}}
+  - record: {key: size, model: product.attribute, values: {name: {en: Size, hu: Méret, es: Talla, ro: Mărime}, display_type: pills, create_variant: always, value_ids: [{name: M}, {name: L}, {name: XXL}]}}
+  - record:
+      key: shirt
+      model: product.template
+      values:
+        name: &shirt {en: "Work shirt", hu: Munkaing, es: "Camisa de trabajo", ro: "Cămașă de lucru"}
+        list_price: {amount: {USD: 39, HUF: 13900, EUR: 35, RON: 175}}
+        is_published: true
+        website_sequence: 7
+        image_1920: {image: shirt}
+        public_categ_ids: ["@w_wear"]
+        attribute_line_ids: [{attribute_id: "@colour", value_ids: {field: [colour, value_ids]}}, {attribute_id: "@size", value_ids: {field: [size, value_ids]}}]
+  - shot: {id: ecommerce-catalog-catalog-attributes, record: shirt, open: &webproducts website_sale.product_template_action_website, tab: variants, mark: "%attribute_line_ids"}
+  - find: {key: redxxl, model: product.product, domain: [[product_tmpl_id, "=", "@shirt"], [product_template_variant_value_ids.name, "=", XXL]]}
+  - write: {key: redxxl, values: {is_website_hide_variants: true}}
+  - shot: {id: ecommerce-products-hide-on-website, record: redxxl, open: product.product_normal_action_sell, app: &sale sale.sale_menu_root, mark: "%is_website_hide_variants"}
+  - record:
+      key: chart
+      model: product.size.chart
+      values:
+        name: {en: "Work shirts", hu: Munkaingek, es: "Camisas de trabajo", ro: "Cămăși de lucru"}
+        product_template_ids: ["@shirt"]
+        public_category_ids: ["@w_wear"]
+        product_attribute_value_ids: {field: [size, value_ids]}
+        content:
+          en: "<table class='table table-bordered'><thead><tr><th>Size</th><th>Chest (in)</th><th>Waist (in)</th><th>Length (in)</th></tr></thead><tbody><tr><td>M</td><td>38-40</td><td>32-34</td><td>29</td></tr><tr><td>L</td><td>42-44</td><td>36-38</td><td>30</td></tr><tr><td>XXL</td><td>50-52</td><td>44-46</td><td>32</td></tr></tbody></table>"
+          hu: "<table class='table table-bordered'><thead><tr><th>Méret</th><th>Mellbőség (cm)</th><th>Derékbőség (cm)</th><th>Hossz (cm)</th></tr></thead><tbody><tr><td>M</td><td>96-101</td><td>81-86</td><td>74</td></tr><tr><td>L</td><td>106-111</td><td>91-96</td><td>76</td></tr><tr><td>XXL</td><td>127-132</td><td>112-117</td><td>81</td></tr></tbody></table>"
+          es: "<table class='table table-bordered'><thead><tr><th>Talla</th><th>Pecho (cm)</th><th>Cintura (cm)</th><th>Largo (cm)</th></tr></thead><tbody><tr><td>M</td><td>96-101</td><td>81-86</td><td>74</td></tr><tr><td>L</td><td>106-111</td><td>91-96</td><td>76</td></tr><tr><td>XXL</td><td>127-132</td><td>112-117</td><td>81</td></tr></tbody></table>"
+          ro: "<table class='table table-bordered'><thead><tr><th>Mărime</th><th>Piept (cm)</th><th>Talie (cm)</th><th>Lungime (cm)</th></tr></thead><tbody><tr><td>M</td><td>96-101</td><td>81-86</td><td>74</td></tr><tr><td>L</td><td>106-111</td><td>91-96</td><td>76</td></tr><tr><td>XXL</td><td>127-132</td><td>112-117</td><td>81</td></tr></tbody></table>"
+  - shot: {id: ecommerce-products-size-chart-form, record: chart, open: website_product_size_chart.action_product_size_chart, tab: targeting, mark: "%public_category_ids, %product_attribute_value_ids"}
+  - shot: {id: ecommerce-products-size-chart-modal, record: shirt, website: true, guest: true, do: [{click: .o_product_size_chart_btn}, {wait: ".o_size_chart_content table"}], mark: .o_product_size_chart_btn}
+  - write: {key: drawer_template, values: {website_ribbon_id: "@sale_ribbon"}}
+  - shot: {id: ecommerce-catalog-catalog-product-highlighting, path: /shop, guest: true, mark: "first: .o_ribbon_left"}
+  - record: {key: t1, model: product.pricelist.tag, values: {name: {en: Sale, hu: Akció, es: Oferta, ro: Reducere}}}
+  - record: {key: t2, model: product.pricelist.tag, values: {name: {en: Outlet, hu: Outlet, es: Outlet, ro: Outlet}}}
+  - record: {key: t3, model: product.pricelist.tag, values: {name: {en: Clearance, hu: Kiárusítás, es: Liquidación, ro: Lichidare}}}
+  - record: {key: season, model: product.attribute, values: {name: {en: Season, hu: Évszak, es: Temporada, ro: Sezon}, create_variant: no_variant, value_ids: [{name: {en: Spring, hu: Tavasz, es: Primavera, ro: Primăvară}, sequence: 1}, {name: {en: Winter, hu: Tél, es: Invierno, ro: Iarnă}, sequence: 2}]}}
+  - record: {key: sort1, model: website.shop.sort.line, values: {website_id: "@site", sequence: 1, key: attribute_sequence, direction: asc, attribute_id: "@season"}}
+  - record: {key: sort2, model: website.shop.sort.line, values: {website_id: "@site", sequence: 2, key: discount_rank, direction: asc}}
+  - shot: {id: ecommerce-catalog-shop-sort-rules, open: website_sale_category_sort.website_shop_sort_line_action, mark: "th[data-name=key], td[name=key], th[data-name=direction], td[name=direction]", crop: list}
+  - shot: {id: ecommerce-catalog-shop-sort-tag-order, open: website_sale_category_sort.website_shop_sort_tag_rank_action, mark: "td.o_handle_cell", crop: list}
+  - shot: {id: ecommerce-products-argep-settings, open: &conf website.action_website_configuration, mark: "#website_sale_feed_argep_setting > .o_setting_right_pane, #website_sale_feed_arukereso_setting > .o_setting_right_pane", crop: ["#website_sale_feed_argep_setting > .o_setting_left_pane, #website_sale_feed_argep_setting > .o_setting_right_pane, #website_sale_feed_arukereso_setting > .o_setting_right_pane"], pad: 14}
+  - record: {key: feed, model: product.feed, values: {name: {en: "Google Shopping", hu: "Google Shopping", es: "Google Shopping", ro: "Google Shopping"}, channel: google, website_id: "@site", lang: {en: en_US, hu: hu_HU, es: es_ES, ro: ro_RO}}}
+  - shot: {id: product-feed-form, record: feed, open: website_sale_product_feed.product_feed_action, mark: "%url", crop: form}
+  - shot: {id: product-marketing-tab, record: shirt, open: *webproducts, tab: marketing}
+
+  # --- Products that go together ---------------------------------------------------------------------
+  - write: {key: desk_template, values: {optional_product_ids: ["@lamp_template", "@cablebox_template"], accessory_product_ids: ["@lamp", "@cablebox"], alternative_product_ids: ["@shelf_template", "@drawer_template", "@chair_template"]}}
+  - shot: {id: ecommerce-cross-upselling-cross-upselling-alternative, record: desk_template, website: true, guest: true, mark: ".s_dynamic_snippet_products, .o_wsale_alternative_products", crop: ["#wrap"]}
+  - shot: {id: ecommerce-products-products-add-to-wishlist, record: chair_template, website: true, guest: true, mark: .o_add_wishlist_dyn, crop: ["#product_detail_main"]}
+  - shot: {id: ecommerce-products-products-compare, path: "/shop/compare?products=@desk,@chair", guest: true, mark: "#o_comparelist_table"}
+
+  # --- Prices ----------------------------------------------------------------------------------------
+  - find: {key: public, model: product.pricelist, domain: []}
+  - write: {key: public, values: {name: {en: Public, hu: Kiskereskedelmi, es: Público, ro: Public}, selectable: true, website_id: "@site"}}
+  - record: {key: countries, model: res.country.group, values: {name: {en: Neighbors, hu: "Szomszédos országok", es: "Países vecinos", ro: "Țări vecine"}, country_ids: {en: ["@xml:base.us", "@xml:base.ca", "@xml:base.mx"], hu: ["@xml:base.at", "@xml:base.sk", "@xml:base.ro", "@xml:base.hr"], es: ["@xml:base.pt", "@xml:base.fr", "@xml:base.it"], ro: ["@xml:base.hu", "@xml:base.bg", "@xml:base.md"]}}}
+  - shot: {id: ecommerce-prices-pricelist-country-groups, record: countries, open: base.action_country_group, mark: "%country_ids", crop: form}
+  - record: {key: wholesale, model: product.pricelist, values: {name: {en: Wholesale, hu: Nagykereskedelmi, es: Mayorista, ro: Angro}, selectable: true, website_id: "@site", item_ids: [{applied_on: 3_global, compute_price: percentage, percent_price: 15}]}}
+  - record: {key: abroad, model: product.pricelist, values: {name: {en: Neighbors, hu: Külföldi, es: Vecinos, ro: Vecini}, selectable: false, website_id: "@site", country_group_ids: ["@countries"]}}
+  - shot: {id: ecommerce-prices-pricelists-example, open: &lists product.product_pricelist_action2, mark: "th[data-name=selectable], td[name=selectable], th[data-name=country_group_ids], td[name=country_group_ids]", crop: list}
+  - shot: {id: ecommerce-prices-pricelist-selector, path: /shop, guest: true, do: [{click: ".o_pricelist_dropdown > a"}], mark: ".o_pricelist_dropdown .dropdown-menu", crop: ["#products_grid, .o_pricelist_dropdown"]}
+  - record: {key: kilo, model: website.base.unit, values: {name: kg}}
+  - record: {key: wax, model: product.template, values: {name: {en: "Furniture wax, 500 g", hu: "Bútorviasz, 500 g", es: "Cera para muebles, 500 g", ro: "Ceară pentru mobilă, 500 g"}, list_price: {amount: {USD: 5, HUF: 1890, EUR: 5, RON: 25}}, is_published: true, website_sequence: 8, public_categ_ids: ["@w_home"], image_1920: {image: tin}, base_unit_count: 0.5, base_unit_id: "@kilo"}}
+  - shot: {id: ecommerce-prices-prices-per-unit, record: wax, open: *webproducts, mark: "%base_unit_count, %base_unit_id"}
+  - shot: {id: ecommerce-prices-price-cost-per-unit-page, record: wax, website: true, guest: true, mark: .o_base_unit_price_wrapper, crop: ["#product_detail_main"]}
+  - write: {key: public, values: {show_discount_on_shop: true, shop_discount_min_percent: 5, shop_discount_min_amount: {amount: {USD: 2, HUF: 500, EUR: 2, RON: 10}}, item_ids: [{applied_on: 1_product, product_tmpl_id: "@shelf_template", compute_price: percentage, percent_price: 20}]}}
+  - settings: {omnibus_enabled: false}
+  - shot: {id: ecommerce-prices-price-strikethrough, record: shelf_template, website: true, guest: true, mark: "first: #product_details .oe_default_price", crop: ["#product_detail_main"]}
+  - shot: {id: ecommerce-prices-pricelist-discount-on-shop, record: public, open: *lists, do: [{click: "last: .o_notebook .nav-link"}, {wait: "%show_discount_on_shop"}], mark: ".o_inner_group:has(%show_discount_on_shop)", crop: form}
+  - settings: {omnibus_enabled: true, omnibus_lookback_days: 30}
+  - shot: {id: ecommerce-prices-omnibus-settings, open: *conf, setting: omnibus_price_setting}
+
+  # --- Checkout --------------------------------------------------------------------------------------
+  - record: {key: custom, model: product.template, values: {name: {en: "Custom conference table", hu: "Egyedi tárgyalóasztal", es: "Mesa de reuniones a medida", ro: "Masă de conferințe la comandă"}, list_price: 0, is_published: true, website_sequence: 9, public_categ_ids: ["@w_office"]}}
+  - settings: {website_sale_prevent_zero_price_sale: true, website_sale_contact_us_button_url: /contactus}
+  - shot: {id: ecommerce-checkout-cart-contact-us, record: custom, website: true, guest: true, mark: "first: .btn_show_contactus, #contact_us_wrapper a"}
+  - write: {key: "@xml:website_sale.product_buy_now", values: {active: true}}
+  - shot: {id: ecommerce-checkout-cart-buy-now, record: chair_template, website: true, guest: true, mark: .o_we_buy_now}
+  - find: {key: demo_provider, model: payment.provider, domain: [[code, "=", demo]]}
+  - write: {key: demo_provider, values: {state: test, is_published: true}}
+  - find: {key: wire, model: payment.provider, domain: [[code, "=", custom], [custom_mode, "=", wire_transfer]]}
+  - write: {key: wire, values: {state: enabled, is_published: true}}
+  - record: {key: fee, model: product.product, values: {name: {en: "Handling fee", hu: "Kezelési díj", es: "Gastos de gestión", ro: "Taxă de procesare"}, type: service, list_price: 0}}
+  - write: {key: wire, values: {charge_fee: true, charge_fee_product_id: "@fee", charge_fee_description: {en: "Handling fee", hu: "Kezelési díj", es: "Gastos de gestión", ro: "Taxă de procesare"}, charge_fee_type: fixed, charge_fee_fixed_price: {amount: {USD: 2, HUF: 490, EUR: 2, RON: 9}}}}
+  - shot: {id: ecommerce-payments-charge-payment-fee, record: wire, open: payment.action_payment_provider, do: [{click: "last: .o_notebook_headers a.nav-link"}], mark: "%charge_fee, %charge_fee_type", crop: form}
+  - write: {key: wire, values: {charge_fee: false}}
+  - find: {key: immediate, model: account.payment.term, domain: []}
+  - write: {key: wire, values: {payment_term_id: "@immediate"}}
+  - write: {key: demo_provider, values: {payment_term_id: "@immediate"}}
+  - shot: {id: ecommerce-payments-payment-term-providers, record: immediate, open: account.action_payment_term_form, app: &money account.menu_finance, mark: "%payment_provider_ids", crop: form}
+
+  # --- Customers and their orders --------------------------------------------------------------------
+  - record: {key: buyer, model: res.users, values: {partner_id: "@private", login: private@customer.example, password: demo-demo, lang: &lang {en: en_US, hu: hu_HU, es: es_ES, ro: ro_RO}, groups_id: ["@xml:base.group_portal"]}}
+  - record: {key: gift, model: loyalty.program, values: {name: {en: "Gift cards", hu: Ajándékkártyák, es: "Tarjetas de regalo", ro: "Carduri cadou"}, program_type: gift_card, trigger: auto, applies_on: future, rule_ids: [{reward_point_mode: money, reward_point_split: true}], reward_ids: [{reward_type: discount, discount_mode: per_point, discount: 1, discount_applicability: order, required_points: 1}]}}
+  - record: {key: gift1, model: loyalty.card, values: {program_id: "@gift", code: 044c-9f21-4e5b, points: {round: 50}}}
+  - settings: {website_sale_enabled_portal_reorder_button: true}
+  - order: {key: so1, partner: private, at: -20, values: {website_id: "@site", team_id: "@xml:sales_team.salesteam_website_sales"}, lines: [[desk, 1], [chair, 2], [lamp, 1]], then: action_confirm}
+  - deliver: {order: so1, at: -18}
+  - order: {key: so2, partner: private, at: -4, values: {website_id: "@site", team_id: "@xml:sales_team.salesteam_website_sales"}, lines: [[shelf, 1]], then: action_confirm}
+  - order: {key: so3, partner: school, at: -3, values: {website_id: "@site", team_id: "@xml:sales_team.salesteam_website_sales"}, lines: [[chair, 10]], then: action_confirm}
+  - order: {key: so4, partner: library, at: -2, values: {website_id: "@site", team_id: "@xml:sales_team.salesteam_website_sales"}, lines: [[lamp, 4]]}
+  - order: {key: so5, partner: office_customer, at: -1, values: {website_id: "@site", team_id: "@xml:sales_team.salesteam_website_sales"}, lines: [[desk, 3]]}
+  - shot: {id: ecommerce-order-handling-handling-status, open: website_sale.action_orders_ecommerce, context: {}, mark: "th[data-name=delivery_status], td[name=delivery_status], th[data-name=invoice_status], td[name=invoice_status]"}
+  - shot: {id: ecommerce-checkout-order-again-button, path: "/my/orders/@so1", guest: &me private@customer.example, mark: .o_wsale_reorder_button}
+  - shot: {id: ecommerce-customer-accounts-account-log, path: /, guest: *me, do: [{click: "last: header .o_no_autohide_item .dropdown-toggle, header .dropdown-toggle:has(.fa-user)"}], mark: "header .dropdown-menu.show", crop: ["header"], pad: 0}
+  - shot: {id: ecommerce-order-handling-portal-request-rma, path: "/my/orders/@so1/request-rma", guest: *me, mark: "th:nth-child(4), td:nth-child(4)", crop: ["#wrap"]}
+  - shot: {id: ecommerce-order-handling-handling-salesteam, open: *conf, mark: "%salesteam_id, %salesperson_id", crop: [".o_setting_box:has(%salesteam_id)"], pad: 14}
+  - record: {key: webjournal, model: account.journal, values: {name: {en: "Webshop sales", hu: "Webáruházi értékesítés", es: "Ventas de la tienda web", ro: "Vânzări magazin online"}, code: WEB, type: sale}}
+  - settings: {sale_journal_id: "@webjournal"}
+  - shot: {id: ecommerce-order-handling-website-invoicing-journal, open: *conf, setting: "%sale_journal_id"}
+  - shot: {id: ecommerce-checkout-arukereso-trusted-shop, open: *conf, setting: website_sale_arukereso_trusted_setting}
+  - shot: {id: ecommerce-tracking-settings, open: *conf, setting: website_sale_tracking_setting}
+  - settings: {visitor_throttle_enabled: true}
+  - shot: {id: ecommerce-performance-visitor-settings, open: *conf, mark: "#visitor_throttle_setting > .o_setting_right_pane, #visitor_skip_bots_setting > .o_setting_right_pane, #visitor_json_readonly_setting > .o_setting_right_pane", crop: [".o_setting_box:has(%visitor_throttle_enabled)", ".o_setting_box:has(%visitor_skip_bots)"], pad: 14}
+  - shot: {id: ecommerce-performance-reporting, open: sale.action_order_report_all, view: graph, context: {}, ready: .o_graph_renderer, do: [{click: ".o_graph_renderer .o_cp_buttons .dropdown-toggle, .o_graph_view .dropdown-toggle.btn-primary"}], mark: ".o-dropdown--menu"}
+
+  # --- Shopping --------------------------------------------------------------------------------------
+  - write: {key: private, values: {street: {en: "18 Maple Street", hu: "Tisza utca 18.", es: "Calle Olmo, 18", ro: "Strada Teiului 18"}, zip: {en: "78701", hu: "6720", es: "28010", ro: "400001"}, phone: {en: "+1 512-555-0142", hu: "+36 20 000 0142", es: "+34 600 00 01 42", ro: "+40 700 000 142"}}}
+  - shot: {id: ecommerce-cross-upselling-accessory-products, record: desk_template, website: true, guest: *me, do: [{click: "#add_to_cart"}, {wait: .my_cart_quantity}, {go: /shop/cart}, {wait: "#suggested_products"}], mark: "#suggested_products", crop: ["#wrap"]}
+  - shot: {id: ecommerce-payments-payments-checkout, path: /shop/checkout, guest: *me, ready: "#wrap", do: [{click: "last: a[name=website_sale_main_button]"}, {wait: "#payment_method, #o_payment_methods"}], mark: "#o_payment_methods, #payment_method", crop: ["#wrap"]}
+  - shot: {id: ecommerce-payments-payments-ewallets-giftcards, path: /shop/payment, guest: *me, do: [{fill: ["form[name=coupon_code] input[name=promo]", 044c-9f21-4e5b]}], mark: "form[name=coupon_code]", crop: ["#wrap"]}
+  - shot: {id: ecommerce-checkout-customer-type, record: chair_template, website: true, guest: true, do: [{click: "#add_to_cart"}, {wait: .my_cart_quantity}, {go: /shop/address}, {wait: "input#company"}, {click: "input#company"}], mark: "label:has(+ #person), #person, #company, label:has(+ #company)", crop: ["#wrap"]}
+  - shot: {id: ecommerce-checkout-accept-and-sign, path: /shop/payment, guest: *me, do: [{click: "#order_signature a, #order_signature button"}, {wait: "#modalaccept .o_web_sign_signature_group, #modalaccept canvas"}], mark: "#modalaccept main"}

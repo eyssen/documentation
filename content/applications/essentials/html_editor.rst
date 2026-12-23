@@ -1,13 +1,14 @@
 .. _text-editor:
 
-=====================
-Odoo rich-text editor
-=====================
+=======================
+eYssen rich-text editor
+=======================
 
-The Odoo rich-text editor allows creating and editing rich-text content in HTML fields, such as the
-:guilabel:`Internal Notes` and :guilabel:`Description` fields, email templates, and the chatter's
-full composer, among others. Start typing or use the :ref:`toolbar <essentials/html_editor/toolbar>`
-or :ref:`powerbox <essentials/html_editor/commands>` for formatting and structuring text.
+The eYssen rich-text editor allows creating and editing rich-text content in HTML fields, such as
+the :guilabel:`Internal Notes` and :guilabel:`Description` fields, email templates, and the
+chatter's full composer, among others. Start typing or use the :ref:`toolbar
+<essentials/html_editor/toolbar>` or :ref:`powerbox <essentials/html_editor/commands>` for
+formatting and structuring text.
 
 .. tip::
    Hover over any element in the text (header, table, banner, etc.) to reveal the

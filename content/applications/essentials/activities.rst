@@ -4,7 +4,7 @@ Activities
 
 .. |clock| replace:: :icon:`fa-clock-o` :guilabel:`(clock)` icon
 
-*Activities* are follow-up tasks tied to a record in an Odoo database.
+*Activities* are follow-up tasks tied to a record in an eYssen database.
 
 .. _activities/important:
 
@@ -102,7 +102,7 @@ appears.
 Activity view
 -------------
 
-Most applications in Odoo have an *Activity* view available. If available, a |clock| is visible in
+Most applications in eYssen have an *Activity* view available. If available, a |clock| is visible in
 the top-right corner of the main menu bar, amongst the other view option icons.
 
 To open the activity view, click the |clock|.
@@ -128,7 +128,7 @@ If multiple activity types are scheduled for a record, a number appears in the b
 total number of scheduled activities.
 
 .. note::
-   Activity colors, and their relation to an activity's due date, are consistent throughout Odoo,
+   Activity colors, and their relation to an activity's due date, are consistent throughout eYssen,
    regardless of the activity type, or the view.
 
 To schedule an activity for a record, hover over the corresponding field. Click the :icon:`fa-plus`

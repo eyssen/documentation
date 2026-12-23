@@ -2,7 +2,7 @@
 Keyboard shortcuts
 ==================
 
-Users in Odoo can utilize several keyboard shortcuts to navigate through modules, execute actions,
+Users in eYssen can utilize several keyboard shortcuts to navigate through modules, execute actions,
 and manage data.
 
 .. tip::
@@ -17,13 +17,13 @@ and manage data.
       :notes: English UI, 1440px width.
 
 .. important::
-   Some keyboard shortcuts may not be available on different versions of Odoo or effective depending
-   on browsers, extensions, or other individual settings.
+   Some keyboard shortcuts may not be available on different versions of eYssen or effective
+   depending on browsers, extensions, or other individual settings.
 
 Keyboard shortcuts by operating system
 ======================================
 
-Below is a list of some of the most commonly used keyboard shortcuts within Odoo, listed by
+Below is a list of some of the most commonly used keyboard shortcuts within eYssen, listed by
 operating system.
 
 .. list-table::
@@ -39,7 +39,7 @@ operating system.
    * - Create new record
      - :kbd:`Alt` + :kbd:`C`
      - :kbd:`Ctrl` + :kbd:`C`
-   * - Odoo Home Page
+   * - eYssen Home Page
      - :kbd:`Alt` + :kbd:`H`
      - :kbd:`Ctrl` + :kbd:`H`
    * - Discard changes

@@ -5,7 +5,7 @@ Contacts
 ========
 
 Contacts are created in the **Contacts** application for customers the company does business with
-through Odoo. A contact is a repository of vital business information, facilitating communication
+through eYssen. A contact is a repository of vital business information, facilitating communication
 and business transactions.
 
 Contact form
@@ -17,7 +17,7 @@ To create a new contact, navigate to the :menuselection:`Contacts app`, and clic
 Contact type
 ------------
 
-Odoo allows for both :guilabel:`Individual` and :guilabel:`Company` contacts. Select either
+eYssen allows for both :guilabel:`Individual` and :guilabel:`Company` contacts. Select either
 :guilabel:`Individual` or :guilabel:`Company`, depending on the type of contact that is being added.
 
 Name
@@ -247,8 +247,8 @@ Smart buttons
 At the top of the contact form, there are some additional options available, known as *smart
 buttons*.
 
-Here, Odoo displays a variety of records, related to this contact, that were created on other apps.
-Odoo integrates information from every single app, so there are many smart buttons.
+Here, eYssen displays a variety of records, related to this contact, that were created on other
+apps. eYssen integrates information from every single app, so there are many smart buttons.
 
 .. example::
    For example, there is an :guilabel:`Opportunities` smart button, where all the opportunities
@@ -267,8 +267,8 @@ contact.
 Deliveries and loyalty cards are *also* linked to smart buttons, like this, should there be any
 outstanding/on-file for this contact.
 
-If the contact is a partner, the user can visit their partner page on the Odoo-built website by
-clicking the :guilabel:`Go to Website` smart button.
+If the contact is a partner, the user can visit their partner page on the website by clicking the
+:guilabel:`Go to Website` smart button.
 
 Archive contacts
 ----------------

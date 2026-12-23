@@ -2,8 +2,8 @@
 Export and import data
 ======================
 
-In Odoo, it is sometimes necessary to export or import data for running reports, or for data
-modification. This document covers the export and import of data into and out of Odoo.
+In eYssen, it is sometimes necessary to export or import data for running reports, or for data
+modification. This document covers the export and import of data into and out of eYssen.
 
 .. important::
    Sometimes, users run into a 'time out' error, or a record does not process, due to its size. This
@@ -12,16 +12,16 @@ modification. This document covers the export and import of data into and out of
 
 .. _essentials/export_import_data/export-data:
 
-Export data from Odoo
-=====================
+Export data from eYssen
+=======================
 
 When working with a database, it is sometimes necessary to export data in a distinct file. Doing so
-can aid in reporting on activities, although, Odoo provides a precise reporting tool with each
+can aid in reporting on activities, although, eYssen provides a precise reporting tool with each
 available application.
 
-With Odoo, the values can be exported from any field in any record. To do so, activate the list view
-:icon:`fa-list` :guilabel:`(List)` icon, on the items that need to be exported, and then select the
-records that should be exported. To select a record, tick the checkbox next to the corresponding
+With eYssen, the values can be exported from any field in any record. To do so, activate the list
+view :icon:`fa-list` :guilabel:`(List)` icon, on the items that need to be exported, and then select
+the records that should be exported. To select a record, tick the checkbox next to the corresponding
 record. Finally, click the :guilabel:`Action` button, and select :icon:`fa-upload`
 :guilabel:`Export`.
 
@@ -80,12 +80,12 @@ appears, with several options for the data to export:
 
 .. _essentials/export_import_data/import-data:
 
-Import data into Odoo
-=====================
+Import data into eYssen
+=======================
 
-Importing data into Odoo is extremely helpful during implementation, or in times where data needs to
-be :ref:`updated in bulk <essentials/update-data>`. The following documentation covers how to import
-data into an Odoo database.
+Importing data into eYssen is extremely helpful during implementation, or in times where data needs
+to be :ref:`updated in bulk <essentials/update-data>`. The following documentation covers how to
+import data into an eYssen database.
 
 .. warning::
    Imports are permanent and **cannot** be undone. However, it is possible to use filters (`created
@@ -114,7 +114,7 @@ data into an Odoo database.
 Get started
 -----------
 
-Data can be imported on any Odoo business object using either Excel (`.xlsx`) or :abbr:`CSV
+Data can be imported on any eYssen business object using either Excel (`.xlsx`) or :abbr:`CSV
 (Comma-separated Values)` (`.csv`) formats. This includes: contacts, products, bank statements,
 journal entries, and orders.
 
@@ -172,9 +172,9 @@ Once the template is downloaded, proceed to follow these steps:
    :notes: GIF or short animation; any spreadsheet application; English column headers.
 
 .. note::
-   When a new column is added, Odoo may not be able to map it automatically, if its label does not
-   fit any field within Odoo. However, new columns can be mapped manually when the import is tested.
-   Search the drop-down menu for the corresponding field.
+   When a new column is added, eYssen may not be able to map it automatically, if its label does not
+   fit any field within eYssen. However, new columns can be mapped manually when the import is
+   tested. Search the drop-down menu for the corresponding field.
 
    .. screenshot:: essentials-import-field-mapping
       :menu: Contacts ‣ Actions ‣ Import records ‣ (file loaded)
@@ -197,7 +197,7 @@ Import from another application
 -------------------------------
 
 The :guilabel:`External ID` (ID) is a unique identifier for a line item. It is possible to use an
-:guilabel:`External ID` (ID) from previous software to facilitate the transition to Odoo.
+:guilabel:`External ID` (ID) from previous software to facilitate the transition to eYssen.
 
 Setting an ID is not mandatory when importing, but it helps in many cases:
 
@@ -206,7 +206,7 @@ Setting an ID is not mandatory when importing, but it helps in many cases:
 - :ref:`Import relation fields <export_import_data/relation-fields>`.
 
 To recreate relationships between different records, the unique identifier from the original
-application should be used to map it to the :guilabel:`External ID` (ID) column in Odoo.
+application should be used to map it to the :guilabel:`External ID` (ID) column in eYssen.
 
 When another record is imported that links to the first one, use **XXX/ID** (XXX/External ID) for
 the original unique identifier. This record can also be found using its name.
@@ -217,7 +217,7 @@ the original unique identifier. This record can also be found using its name.
 Field missing to map column
 ---------------------------
 
-Odoo heuristically tries to find the type of field for each column inside the imported file, based
+eYssen heuristically tries to find the type of field for each column inside the imported file, based
 on the first ten lines of the files.
 
 For example, if there is a column only containing numbers, only the fields with the *integer* type
@@ -240,16 +240,16 @@ Change data import format
 -------------------------
 
 .. note::
-   Odoo can automatically detect if a column is a date, and tries to guess the date format from a
+   eYssen can automatically detect if a column is a date, and tries to guess the date format from a
    set of most commonly used date formats. While this process can work for many date formats, some
    date formats are not recognizable. This can cause confusion, due to day-month inversions; it is
    difficult to guess which part of a date format is the day, and which part is the month, in a
    date, such as `01-03-2016`.
 
-When importing a :abbr:`CSV (Comma-separated Values)` file, Odoo provides :guilabel:`Formatting`
+When importing a :abbr:`CSV (Comma-separated Values)` file, eYssen provides :guilabel:`Formatting`
 options.
 
-To view which date format Odoo has found from the file, check the :guilabel:`Date Format` that is
+To view which date format eYssen has found from the file, check the :guilabel:`Date Format` that is
 shown when clicking on options under the file selector. If this format is incorrect, change it to
 the preferred format using *ISO 8601* to define the format.
 
@@ -260,17 +260,17 @@ the preferred format using *ISO 8601* to define the format.
 
 .. tip::
    When importing Excel files (`.xls`, `.xlsx`), consider using *date cells* to store dates. This
-   maintains locale date formats for display, regardless of how the date is formatted in Odoo. When
-   importing a :abbr:`CSV (Comma-separated Values)` file, use Odoo's :guilabel:`Formatting` section
-   to select the date format columns to import.
+   maintains locale date formats for display, regardless of how the date is formatted in eYssen.
+   When importing a :abbr:`CSV (Comma-separated Values)` file, use eYssen's :guilabel:`Formatting`
+   section to select the date format columns to import.
 
 Import numbers with currency signs
 ----------------------------------
 
-Odoo fully supports numbers with parenthesis to represent negative signs, as well as numbers with
-currency signs attached to them. Odoo also automatically detects which thousand/decimal separator is
-used. If a currency symbol unknown to Odoo is used, it might not be recognized as a number, and the
-import crashes.
+eYssen fully supports numbers with parenthesis to represent negative signs, as well as numbers with
+currency signs attached to them. eYssen also automatically detects which thousand/decimal separator
+is used. If a currency symbol unknown to eYssen is used, it might not be recognized as a number, and
+the import crashes.
 
 .. note::
    When importing a :abbr:`CSV (Comma-separated Values)` file, the :guilabel:`Formatting` menu
@@ -294,7 +294,7 @@ Example that will not work:
 
 .. important::
    A :guilabel:`() (parenthesis)` around the number indicates that the number is a negative value.
-   The currency symbol **must** be placed within the parenthesis for Odoo to recognize it as a
+   The currency symbol **must** be placed within the parenthesis for eYssen to recognize it as a
    negative currency value.
 
 Import preview table not displayed correctly
@@ -306,7 +306,7 @@ the :guilabel:`Formatting` options (displayed under the :guilabel:`Import` :abbr
 (Comma-separated Values)` file bar after selecting the :abbr:`CSV (Comma-separated Values)` file).
 
 .. important::
-   If the :abbr:`CSV (Comma-separated Values)` file has a tabulation as a separator, Odoo does
+   If the :abbr:`CSV (Comma-separated Values)` file has a tabulation as a separator, eYssen does
    **not** detect the separations. The file format options need to be modified in the spreadsheet
    application. See the following :ref:`Change CSV file format <export_import_data/change-csv>`
    section.
@@ -317,7 +317,7 @@ Change CSV file format in spreadsheet application
 -------------------------------------------------
 
 When editing and saving :abbr:`CSV (Comma-separated Values)` files in spreadsheet applications, the
-computer's regional settings are applied for the separator and delimiter. Odoo suggests using
+computer's regional settings are applied for the separator and delimiter. eYssen suggests using
 *OpenOffice* or *LibreOffice*, as both applications allow modifications of all three options (from
 *LibreOffice* application, go to :menuselection:`'Save As' dialog box --> Check the box 'Edit filter
 settings' --> Save`).
@@ -329,16 +329,17 @@ Difference between Database ID and External ID
 ----------------------------------------------
 
 Some fields define a relationship with another object. For example, the country of a contact is a
-link to a record of the 'Country' object. When such fields are imported, Odoo has to recreate links
-between the different records. To help import such fields, Odoo provides three mechanisms.
+link to a record of the 'Country' object. When such fields are imported, eYssen has to recreate
+links between the different records. To help import such fields, eYssen provides three mechanisms.
 
 .. important::
    **Only one** mechanism should be used per field that is imported.
 
-For example, to reference the country of a contact, Odoo proposes three different fields to import:
+For example, to reference the country of a contact, eYssen proposes three different fields to
+import:
 
 - :guilabel:`Country`: the name or code of the country
-- :guilabel:`Country/Database ID`: the unique Odoo ID for a record, defined by the ID PostgreSQL
+- :guilabel:`Country/Database ID`: the unique eYssen ID for a record, defined by the ID PostgreSQL
   column
 - :guilabel:`Country/External ID`: the ID of this record referenced in another application (or the
   `.XML` file that imported it)
@@ -375,7 +376,7 @@ two :abbr:`CSV (Comma-separated Values)` files provide an example for products a
 Import relation fields
 ----------------------
 
-An Odoo object is always related to many other objects (e.g. a product is linked to product
+An eYssen object is always related to many other objects (e.g. a product is linked to product
 categories, attributes, vendors, etc.). To import those relations, the records of the related object
 need to be imported first, from their own list menu.
 
@@ -388,12 +389,12 @@ Options for multiple matches on fields
 
 If, for example, there are two product categories with the child name `Sellable` (e.g. `Misc.
 Products/Sellable` & `Other Products/Sellable`), the validation is halted, but the data may still be
-imported. However, Odoo recommends that the data is not imported because it will all be linked to
+imported. However, eYssen recommends that the data is not imported because it will all be linked to
 the first `Sellable` category found in the *Product Category* list (`Misc. Products/Sellable`).
-Odoo, instead, recommends modifying one of the duplicate's values, or the product category
+eYssen, instead, recommends modifying one of the duplicate's values, or the product category
 hierarchy.
 
-However, if the company does not wish to change the configuration of product categories, Odoo
+However, if the company does not wish to change the configuration of product categories, eYssen
 recommends making use of the *External ID* for this field, 'Category'.
 
 Import many2many relationship fields
@@ -444,9 +445,9 @@ or Excel file, follow the next steps:
 #. Click :guilabel:`Upload your files` under the :guilabel:`Files to import` section.
 #. Select the relevant image files. The number of files selected appears next to the button.
 #. Click :guilabel:`Test` to verify that all data is valid.
-#. Click :guilabel:`Import`. During the import process, Odoo performs a file check to automatically
-   link the uploaded images to the imported data file. If there is no match, the data file is
-   imported without any image.
+#. Click :guilabel:`Import`. During the import process, eYssen performs a file check to
+   automatically link the uploaded images to the imported data file. If there is no match, the data
+   file is imported without any image.
 
 .. note::
 
@@ -466,27 +467,27 @@ records that have already been imported are modified, instead of being created. 
 useful as it allows users to import the same :abbr:`CSV (Comma-separated Values)` file several
 times, while having made some changes in between two imports.
 
-Odoo takes care of creating or modifying each record, depending if it is new or not.
+eYssen takes care of creating or modifying each record, depending if it is new or not.
 
-This feature allows a company to use the *Import/Export tool* in Odoo to modify a batch of records
+This feature allows a company to use the *Import/Export tool* in eYssen to modify a batch of records
 in a spreadsheet application.
 
 Value not provided for a specific field
 ---------------------------------------
 
-If all fields are not set in the CSV file, Odoo assigns the default value for every non-defined
+If all fields are not set in the CSV file, eYssen assigns the default value for every non-defined
 field. However, if fields are set with empty values in the :abbr:`CSV (Comma-separated Values)`
-file, Odoo sets the empty value in the field, instead of assigning the default value.
+file, eYssen sets the empty value in the field, instead of assigning the default value.
 
-Export/import different tables from an SQL application to Odoo
---------------------------------------------------------------
+Export/import different tables from an SQL application to eYssen
+----------------------------------------------------------------
 
 If data needs to be imported from different tables, relations need to be recreated between records
 belonging to different tables. For instance, if companies and people are imported, the link between
 each person and the company they work for needs to be recreated.
 
-To manage relations between tables, use the `External ID` facilities of Odoo. The `External ID` of a
-record is the unique identifier of this record in another application. The `External ID` must be
+To manage relations between tables, use the `External ID` facilities of eYssen. The `External ID` of
+a record is the unique identifier of this record in another application. The `External ID` must be
 unique across all records of all objects. It is a good practice to prefix this `External ID` with
 the name of the application or table. (like, 'company_1', 'person_1' - instead of '1')
 
@@ -535,15 +536,15 @@ working for the Organi company. The relation between people and companies is don
 conflict of ID between people and companies (`person_1` and `company_1`, who shared the same ID 1 in
 the original database).
 
-The two files produced are ready to be imported in Odoo without any modifications. After having
+The two files produced are ready to be imported in eYssen without any modifications. After having
 imported these two :abbr:`CSV (Comma-separated Values)` files, there are four contacts and three
 companies (the first two contacts are linked to the first company). Keep in mind to first import the
 companies, and then the people.
 
 .. _essentials/update-data:
 
-Update data in Odoo
-===================
+Update data in eYssen
+=====================
 
 Existing data can be updated in bulk through a data import, as long as the :ref:`External ID
 <essentials/external-id>` remains consistent.

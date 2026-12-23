@@ -2,11 +2,11 @@
 Search, filter, and group records
 =================================
 
-Odoo allows for the searching, filtering, and grouping of records in a view to display only the most
-relevant records. The search bar is located at the top of the view: start typing to :ref:`search for
-values <search/values>`, or click the :icon:`fa-caret-down` :guilabel:`(dropdown)` icon to access
-the :ref:`Filter <search/filters>`, :ref:`Group By <search/group>`, and :ref:`Favorites
-<search/favorites>` drop-down menus.
+eYssen allows for the searching, filtering, and grouping of records in a view to display only the
+most relevant records. The search bar is located at the top of the view: start typing to
+:ref:`search for values <search/values>`, or click the :icon:`fa-caret-down` :guilabel:`(dropdown)`
+icon to access the :ref:`Filter <search/filters>`, :ref:`Group By <search/group>`, and
+:ref:`Favorites <search/favorites>` drop-down menus.
 
 .. _search/values:
 

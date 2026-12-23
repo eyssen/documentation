@@ -2,7 +2,7 @@
 Merge contacts
 ==============
 
-Odoo's *Contacts* application allows user's to merge duplicate contacts, without losing any
+eYssen's *Contacts* application allows user's to merge duplicate contacts, without losing any
 information in the process. This keeps the database organized, and prevents contacts from being
 contacted by more than one salesperson.
 

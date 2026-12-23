@@ -1,0 +1,173 @@
+# General: users, sign-in, access rights, portal, companies, e-mail servers and templates.
+base: general
+app: base.menu_administration
+modules: [contacts, crm, sale_management, project, auth_totp, auth_oauth, auth_ldap, auth_password_policy, auth_signup,
+          portal, digest, google_gmail, microsoft_outlook, mass_mailing]
+
+steps:
+  - settings: {use_invoice_terms: false, module_auth_oauth: true, auth_signup_reset_password: true, digest_emails: true}
+  - record: {key: mail_domain, model: mail.alias.domain, values: {name: eyssen.example, company_ids: ["@xml:base.main_company"]}}
+  - record: {key: seller, model: res.users, values: {name: &laura {en: "Laura Bennett", hu: "Molnár Gergő", es: "Lucía Navarro", ro: "Andrei Dumitru"}, login: seller@eyssen.example, email: seller@eyssen.example, lang: &lang {en: en_US, hu: hu_HU, es: es_ES, ro: ro_RO}, groups_id: ["@xml:base.group_user", "@xml:sales_team.group_sale_salesman"]}}
+
+  # --- Users ---------------------------------------------------------------------------------------
+  - shot: {id: general-users-manage-users, open: &conf base_setup.action_general_configuration, mark: "#active_user_setting button"}
+  - shot:
+      id: general-users-new-user-form
+      open: &users base.action_res_users
+      do: [{click: .o_list_button_add}, {fill: ["%name input", {en: "Michael Reed", hu: "Szabó Dóra", es: "Pablo Ortega", ro: "Elena Stan"}]}, {fill: ["%login input", new@eyssen.example]}]
+      mark: ".o_notebook_headers li:first-child, .o_notebook_content"
+      crop: form
+  - shot: {id: general-users-invitation-sent, record: seller, open: *users, mark: "button[name=action_reset_password]", crop: form}
+  - shot: {id: general-users-min-password-length, open: *conf, setting: "%minlength"}
+  - shot: {id: general-users-password-reset-setting, open: *conf, setting: "%auth_signup_reset_password"}
+  - shot:
+      id: general-users-change-password
+      record: seller
+      open: *users
+      do: [{click: ".o_cp_action_menus .dropdown-toggle"}, {click: ".o-dropdown--menu .o_menu_item:has-text('@name:base.change_password_wizard_action')"}, {wait: ".modal %new_passwd, .modal td[name=new_passwd]"}]
+      mark: ".modal td[name=new_passwd]"
+      crop: modal
+  - shot: {id: general-users-default-access-rights, open: *conf, setting: "%user_default_rights"}
+  - shot: &security {id: general-users-account-security, path: "/odoo/action-base.action_res_users_my/2?debug=1", ready: .modal %name, tab: page_account_security, mark: ".modal button[name=api_key_wizard]", crop: modal}
+  - shot: {id: general-2fa-account-security, path: "/odoo/action-base.action_res_users_my/2", ready: .modal %name, tab: page_account_security, mark: ".modal button[name=action_totp_enable_wizard]"}
+  - shot: {id: general-access-rights-users-menu, open: *users, do: &usersmenu [{click: ".o_menu_sections [data-menu-xmlid='base.menu_users']"}], mark: ".o-dropdown--menu [data-menu-xmlid='base.menu_action_res_users']"}
+  - shot: {id: general-access-rights-groups-menu, open: *users, debug: true, do: *usersmenu, mark: ".o-dropdown--menu [data-menu-xmlid='base.menu_action_res_groups']", crop: [.o_main_navbar, .o-dropdown--menu], pad: 0}
+  - shot: {id: general-access-rights-app-dropdown, record: seller, open: *users, tab: access_rights, mark: "[name^=sel_groups_]:has(option[value='@xml:sales_team.group_sale_manager'])", crop: tab}
+  - find: {key: boss, model: res.groups, domain: [[id, "=", "@xml:sales_team.group_sale_manager"]]}
+  - shot: {id: general-access-rights-group-form, record: boss, open: &groups base.action_res_groups, debug: true, mark: .o_notebook_headers, crop: form}
+  - shot:
+      id: general-access-rights-access-name
+      record: boss
+      open: *groups
+      debug: true
+      tab: access_rights
+      do: [{click: "%model_access .o_field_x2many_list_row_add a"}, {fill: ["%model_access tr.o_selected_row %name input", res.partner.purchase.manager]}]
+      mark: "%model_access tr.o_selected_row td[name=name]"
+      crop: tab
+
+  # --- Portal --------------------------------------------------------------------------------------
+  - shot:
+      id: general-portal-grant-action
+      record: private
+      open: &contacts contacts.action_contacts
+      app: &people contacts.menu_contacts
+      do: [{click: ".o_cp_action_menus .dropdown-toggle"}]
+      mark: {en: ".o-dropdown--menu .o-dropdown-item:nth-last-child(2)", hu: ".o-dropdown--menu .o-dropdown-item:nth-last-child(2)", es: ".o-dropdown--menu .o-dropdown-item:nth-last-child(2)", ro: ".o-dropdown--menu .o-dropdown-item:nth-last-child(2)"}
+  - record: {key: person, model: res.partner, values: {name: {en: "Grace Miller", hu: "Kiss Eszter", es: "Carmen Vidal", ro: "Ioana Marin"}, email: person@office-customer.example, parent_id: "@office_customer"}}
+
+  # --- Sign in with other services -----------------------------------------------------------------
+  - shot: {id: general-facebook-oauth-setting, open: *conf, mark: "#module_auth_oauth"}
+  - write: {key: "@xml:auth_oauth.provider_facebook", values: {client_id: "100000000000001", enabled: true}}
+  - shot: {id: general-facebook-provider, path: "/odoo/action-auth_oauth.action_oauth_provider/@xml:auth_oauth.provider_facebook", mark: ["%client_id", "%enabled"], crop: form}
+  - write: {key: "@xml:auth_oauth.provider_facebook", values: {enabled: false}}
+  - record: {key: azure, model: auth.oauth.provider, values: {name: Azure, client_id: 00000000-0000-0000-0000-000000000000, enabled: true, css_class: fa fa-fw fa-windows, body: {en: "Log in with Microsoft", hu: "Bejelentkezés Microsoft-fiókkal", es: "Iniciar sesión con Microsoft", ro: "Autentificare cu Microsoft"}, auth_endpoint: "https://login.microsoftonline.com/common/oauth2/v2.0/authorize", scope: openid profile email, validation_endpoint: "https://graph.microsoft.com/oidc/userinfo", data_endpoint: "https://graph.microsoft.com/v1.0/me"}}
+  - shot: {id: general-azure-odoo-provider, record: azure, open: auth_oauth.action_oauth_provider, mark: "%auth_endpoint, %scope, %validation_endpoint, %data_endpoint", crop: form}
+  - shot: {id: general-azure-login-button, path: /web/login, guest: true, ready: .oe_login_form, mark: ".o_auth_oauth_providers a", crop: ".oe_login_form, .oe_reset_password_form, .o_auth_oauth_providers", pad: 30}
+  - write: {key: azure, values: {enabled: false}}
+  - settings: {auth_oauth_google_enabled: true, auth_oauth_google_client_id: 1234-example.apps.googleusercontent.com}
+  - shot: {id: general-google-signin-odoo-setting, open: *conf, mark: "%auth_oauth_google_client_id", crop: "#module_auth_oauth, #signin_google_setting"}
+  - shot: {id: general-google-signin-login, path: /web/reset_password, guest: true, ready: .oe_reset_password_form, mark: ".o_auth_oauth_providers a", crop: ".oe_login_form, .oe_reset_password_form, .o_auth_oauth_providers", pad: 30}
+  - record: {key: ldap, model: res.company.ldap, values: {company: "@xml:base.main_company", ldap_server: ldap.example.com, ldap_server_port: 389, ldap_base: "dc=example,dc=com", ldap_filter: "uid=%s", create_user: true}}
+  - shot: {id: general-ldap-server-form, record: ldap, open: auth_ldap.action_ldap_installer}
+
+  # --- Digest --------------------------------------------------------------------------------------
+  - shot: {id: general-digest-settings, setting: digest}
+  - find: {key: digest, model: digest.digest, domain: []}
+  - shot: {id: general-digest-form, record: digest, open: &digests digest.digest_digest_action, mark: ".o_notebook_headers li:first-child", crop: form}
+  - shot: {id: general-digest-kpis, record: digest, open: *digests, crop: tab}
+
+  # --- Companies -----------------------------------------------------------------------------------
+  - shot:
+      id: general-companies-document-layout
+      open: *conf
+      do: [{click: "button:has-text('Configure Document Layout'), button:has-text('Dokumentum elrendezés konfigurálása'), button:has-text('Configurar diseño de documento'), button:has-text('Configurează aspectul documentului')"}, {wait: ".modal %report_layout_id"}]
+      mark: [".modal %report_layout_id", ".modal %preview"]
+  - record: {key: c1, model: res.company, values: {name: {en: "eYssen Austin", hu: "eYssen Szeged", es: "eYssen Valencia", ro: "eYssen Cluj"}, currency_id: {en: "@xml:base.USD", hu: "@xml:base.HUF", es: "@xml:base.EUR", ro: "@xml:base.RON"}}}
+  - record: {key: c2, model: res.company, values: {name: {en: "eYssen Dallas", hu: "eYssen Debrecen", es: "eYssen Sevilla", ro: "eYssen Timișoara"}, currency_id: {en: "@xml:base.USD", hu: "@xml:base.HUF", es: "@xml:base.EUR", ro: "@xml:base.RON"}}}
+  - record: {key: c3, model: res.company, values: {name: {en: "eYssen Houston", hu: "eYssen Győr", es: "eYssen Bilbao", ro: "eYssen Oradea"}, currency_id: {en: "@xml:base.USD", hu: "@xml:base.HUF", es: "@xml:base.EUR", ro: "@xml:base.RON"}}}
+  - write: {key: "@xml:base.user_admin", values: {company_ids: ["@xml:base.main_company", "@c1", "@c2", "@c3"]}}
+  - shot: {id: general-multi-company-selector, open: *contacts, app: *people, do: [{click: ".o_switch_company_menu button"}, {click: ".o-dropdown--menu .o_switch_company_item:nth-of-type(2) [role=menuitemcheckbox]"}], mark: .o-dropdown--menu}
+  - write: {key: seller, values: {company_ids: ["@xml:base.main_company", "@c1"]}}
+  - shot: {id: general-users-multi-companies, record: seller, open: *users, tab: access_rights, mark: ["%company_ids", "%company_id"], crop: form}
+  - write: {key: "@xml:base.user_admin", values: {company_ids: ["@xml:base.main_company"]}}
+
+  # --- E-mail templates ----------------------------------------------------------------------------
+  - find: {key: template, model: mail.template, domain: [[id, "=", "@xml:sale.email_template_edi_sale"]]}
+  - shot: {id: general-email-template-reset, record: template, open: &templates mail.action_email_template_tree_all, mark: "button[name='@xml:mail.mail_template_reset_action']"}
+  - record: {key: short, model: mail.template, values: {name: {en: "Thank you for your order", hu: "Köszönjük a rendelését", es: "Gracias por su pedido", ro: "Vă mulțumim pentru comandă"}, model_id: "@xml:sale.model_sale_order", subject: {en: "Thank you for your order", hu: "Köszönjük a rendelését", es: "Gracias por su pedido", ro: "Vă mulțumim pentru comandă"}, body_html: {en: "<p>Hello,</p><p>Thank you for your order. We will let you know as soon as it is ready.</p>", hu: "<p>Jó napot!</p><p>Köszönjük a rendelését. Értesítjük, amint elkészült.</p>", es: "<p>Buenos días:</p><p>Gracias por su pedido. Le avisaremos en cuanto esté listo.</p>", ro: "<p>Bună ziua,</p><p>Vă mulțumim pentru comandă. Vă anunțăm imediat ce este gata.</p>"}}}
+  - shot:
+      id: general-email-template-powerbox
+      record: short
+      open: *templates
+      do: &body [{click: "last: %body_html .odoo-editor-editable p"}, {key: End}, {key: Enter}, {key: /}]
+      mark: .o-we-powerbox
+      crop: form
+  - shot:
+      id: general-email-template-toolbar
+      record: short
+      open: *templates
+      do: [{click: "last: %body_html .odoo-editor-editable p"}, {key: End}, {key: Shift+Home}, {wait: .o-we-toolbar}]
+      mark: .o-we-toolbar
+      crop: form
+  - shot: {id: general-email-template-code-editor, record: short, open: *templates, debug: true, do: [{click: "last: %body_html .odoo-editor-editable p"}, {key: End}, {key: Shift+Home}, {wait: .o-we-toolbar}], mark: ".o-we-toolbar button[name=codeview]", crop: form}
+  - write: {key: template, values: {reply_to: sales@eyssen.example}}
+  - shot: {id: general-email-template-reply-to, record: template, open: *templates, tab: email_configuration, mark: "%reply_to", crop: tab}
+  - shot:
+      id: general-email-template-composer-mass
+      open: *contacts
+      app: *people
+      view: list
+      do: [{click: "tbody tr.o_data_row:nth-child(1) .o_list_record_selector input"}, {click: "tbody tr.o_data_row:nth-child(2) .o_list_record_selector input"}, {click: "tbody tr.o_data_row:nth-child(3) .o_list_record_selector input"}, {click: ".o_cp_action_menus .dropdown-toggle"}, {click: ".o-dropdown--menu .o_menu_item:has-text('@name:mail.action_partner_mass_mail')"}, {click: ".modal .nav-link[name=page_settings]"}, {wait: ".modal %reply_to_mode"}]
+      mark: ".modal %reply_to_mode, .modal %reply_to"
+      crop: modal
+
+  # --- E-mail servers ------------------------------------------------------------------------------
+  - find: {key: team, model: crm.team, domain: []}
+  - write: {key: team, values: {alias_name: info}}
+  - shot: {id: general-email-inbound-sales-team-alias, record: team, open: sales_team.crm_team_action_config, app: crm.crm_menu_root, mark: "%alias_name, %alias_domain_id"}
+  - shot: {id: general-email-inbound-alias-domain-setting, open: *conf, setting: "%alias_domain_id"}
+  - record: {key: fetch, model: fetchmail.server, values: {name: {en: "Tasks mailbox", hu: "Feladatok postafiók", es: "Buzón de tareas", ro: "Căsuța pentru sarcini"}, server_type: imap, server: imap.eyssen.example, port: 993, is_ssl: true, user: task@eyssen.example, object_id: "@xml:project.model_project_task"}}
+  - shot: {id: general-email-inbound-server-form, record: fetch, open: mail.action_email_server_tree, mark: "%object_id", crop: form}
+  - record: {key: param, model: ir.config_parameter, values: {key: mail.catchall.domain.allowed, value: "eyssen.example,eyssen.test"}}
+  - shot: {id: general-email-inbound-allowed-domain, record: param, open: base.ir_config_list_action, mark: ["%key", "%value"], crop: form}
+  - record: {key: smtp1, model: ir.mail_server, values: {name: {en: "Company SMTP", hu: "Céges SMTP", es: "SMTP de la empresa", ro: "SMTP-ul companiei"}, sequence: 1, smtp_host: smtp.example.com, smtp_port: 587, smtp_encryption: starttls, smtp_authentication: login, smtp_user: odoo@example.com, from_filter: example.com, active: false}}
+  - shot: {id: general-email-outbound-server-form, record: smtp1, open: &servers base.action_ir_mail_server_list, mark: "button[name=test_smtp_connection]"}
+  - record: {key: smtp2, model: ir.mail_server, values: {name: {en: "Mass mailing", hu: "Tömeges levelezés", es: "Envíos masivos", ro: "Mailing în masă"}, sequence: 2, smtp_host: smtp.mailing.example.net, smtp_port: 587, smtp_encryption: starttls, active: false}}
+  - shot: {id: general-email-outbound-two-servers, open: *servers, context: {active_test: false}, mark: "th[data-name=sequence], td[name=sequence]", crop: list}
+  - record: {key: mailjet, model: ir.mail_server, values: {name: Mailjet, sequence: 5, smtp_host: in-v3.mailjet.com, smtp_port: 587, smtp_encryption: starttls, smtp_authentication: login, smtp_user: 0000000000000000example, from_filter: example.com, active: false}}
+  - shot: {id: general-email-mailjet-odoo-server, record: mailjet, open: *servers, mark: "%smtp_host, %smtp_port, %smtp_encryption"}
+  - shot: {id: general-email-outbound-cli-server, open: *servers, do: [{click: .o_list_button_add}, {click: "%smtp_authentication input[data-value=cli]"}], mark: "%smtp_authentication", crop: form}
+  - settings: {mass_mailing_outgoing_mail_server: true, mass_mailing_mail_server_id: false}
+  - shot: {id: general-email-outbound-dedicated-server, open: mass_mailing.action_mass_mailing_configuration, app: &mm mass_mailing.mass_mailing_menu_root, mark: ".o_setting_box:has(%mass_mailing_outgoing_mail_server)", crop: .o_action_manager}
+
+  # --- Failed and queued messages ------------------------------------------------------------------
+  - record: {key: failed_msg, model: mail.message, values: {model: res.partner, res_id: "@private", message_type: comment, subtype_id: "@xml:mail.mt_comment", author_id: {field: ["@xml:base.user_admin", partner_id]}, body: {en: "<p>Hello, your desk is ready for delivery.</p>", hu: "<p>Jó napot! Elkészült az íróasztala, szállítható.</p>", es: "<p>Buenos días: su escritorio está listo para la entrega.</p>", ro: "<p>Bună ziua, biroul dumneavoastră este gata de livrare.</p>"}}}
+  - record: {key: failed_note, model: mail.notification, values: {mail_message_id: "@failed_msg", res_partner_id: "@private", notification_type: email, notification_status: exception, failure_type: mail_email_invalid, author_id: {field: ["@xml:base.user_admin", partner_id]}}}
+  - shot: {id: general-email-inbound-failure-navbar, open: *contacts, app: *people, do: [{click: ".o_menu_systray .o-mail-DiscussSystray-class button, .o_menu_systray button:has(.fa-comments)"}, {wait: .o-mail-NotificationItem}], mark: ".o-mail-NotificationItem:has(img[src*=mailfailure])", crop: .o-mail-MessagingMenu}
+  - shot: {id: general-email-inbound-red-envelope, record: private, open: *contacts, app: *people, mark: "first: .o-mail-Message-notification", crop: .o-mail-Chatter}
+  - shot: {id: general-email-faq-red-envelope, record: private, open: *contacts, app: *people, mark: "first: .o-mail-Message-notification"}
+  - shot:
+      id: general-email-faq-sending-failure-dialog
+      record: private
+      open: *contacts
+      app: *people
+      do: [{click: "first: .o-mail-Message-notification"}, {wait: .modal .o_data_row}]
+      mark: ".modal th[data-name=resend], .modal td[name=resend]"
+      crop: modal
+  - record: {key: mm1, model: mail.mail, values: {subject: {en: "Your desk is ready", hu: "Elkészült az íróasztala", es: "Su escritorio está listo", ro: "Biroul dumneavoastră este gata"}, email_from: info@eyssen.example, email_to: private@customer.example, state: exception, failure_reason: "550 5.1.1 mailbox unavailable", auto_delete: false}}
+  - record: {key: mm2, model: mail.mail, values: {subject: {en: "Quotation for chairs", hu: "Ajánlat székekre", es: "Presupuesto de sillas", ro: "Ofertă pentru scaune"}, email_from: info@eyssen.example, email_to: desk@library.example, state: exception, failure_reason: Connection timed out, auto_delete: false}}
+  - shot: {id: general-email-faq-email-queue, open: mail.action_view_mail_mail, context: {}, mark: "th[data-name=state], td[name=state]", crop: list}
+  - record: {key: list, model: mailing.list, values: {name: Newsletter, contact_ids: [{name: *laura, email: reader@customer.example}]}}
+  - record: &camp {key: q1, model: mailing.mailing, at: -3, values: {subject: &c1 {en: "Campaign 1", hu: "1. kampány", es: "Campaña 1", ro: "Campania 1"}, mailing_model_id: "@xml:mass_mailing.model_mailing_list", contact_list_ids: ["@list"], body_arch: "<p>eYssen</p>", body_html: "<p>eYssen</p>", state: in_queue}}
+  - record: {key: q2, model: mailing.mailing, at: -2, values: {subject: {en: "Campaign 2", hu: "2. kampány", es: "Campaña 2", ro: "Campania 2"}, mailing_model_id: "@xml:mass_mailing.model_mailing_list", contact_list_ids: ["@list"], body_arch: "<p>eYssen</p>", body_html: "<p>eYssen</p>", state: in_queue}}
+  - record: {key: q3, model: mailing.mailing, at: -1, values: {subject: {en: "Campaign 3", hu: "3. kampány", es: "Campaña 3", ro: "Campania 3"}, mailing_model_id: "@xml:mass_mailing.model_mailing_list", contact_list_ids: ["@list"], body_arch: "<p>eYssen</p>", body_html: "<p>eYssen</p>", state: in_queue}}
+  - shot: {id: general-email-faq-mailing-queued, record: q1, open: &mailings mass_mailing.mailing_mailing_action_mail, app: *mm, mark: "first: .o_form_view .alert-info", crop: form}
+  - shot: {id: general-email-faq-mailing-queue-order, open: *mailings, app: *mm, view: list, crop: list}
+
+  # --- Mail servers of Google and Microsoft --------------------------------------------------------
+  - settings: {external_email_server_default: true, google_gmail_client_identifier: 1234-example.apps.googleusercontent.com, microsoft_outlook_client_identifier: 00000000-0000-0000-0000-000000000000}
+  - shot: {id: general-email-google-outgoing-servers-link, open: *conf, mark: "#email_servers_setting button[name='@xml:base.action_ir_mail_server_list']", crop: "#email_servers_setting", pad: 14}
+  - shot: {id: general-email-azure-odoo-credentials, open: *conf, mark: "%microsoft_outlook_client_identifier, %microsoft_outlook_client_secret", crop: ".o_setting_box:has(%microsoft_outlook_client_identifier)", pad: 14}
+
+  # --- Two-factor sign-in --------------------------------------------------------------------------
+  - shot: {id: general-2fa-by-mail-module, open: base.open_module_tree, app: base.menu_management, context: {}, domain: [[name, "=", auth_totp_mail_enforce]], mark: "first: .o_kanban_record", crop: .o_action_manager}

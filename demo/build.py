@@ -565,7 +565,8 @@ class Story:
             self.keep(s['key'], records.sorted('id')[-1])
         else:
             domain = [tuple(self.value(v) for v in term) if isinstance(term, list) else term for term in s['domain']]
-            self.keep(s['key'], self.env[s['model']].search(domain, order=s.get('order'), limit=1))
+            model = self.env[s['model']].with_context(active_test=not s.get('archived'))
+            self.keep(s['key'], model.search(domain, order=s.get('order'), limit=1).with_context({}))
             if s.get('all'):  # every record that fits, for a write
                 self.ids[s['key']] = self.env[s['model']].search(domain, order=s.get('order')).ids
 

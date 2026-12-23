@@ -1,0 +1,74 @@
+# The Barcode app, barcodes on products, nomenclatures, and scanning on orders.
+base: barcode
+app: &app stock.menu_stock_root
+modules: [contacts, sale_management, sale_stock, purchase_stock, stock, barcodes_gs1_nomenclature, eyssen_barcode_app, eyssen_barcode_sale, eyssen_barcode_purchase]
+
+steps:
+  - settings: {group_stock_multi_locations: true, group_stock_production_lot: true}
+  - write: {key: desk_template, values: {is_storable: true, default_code: DESK-01, barcode: "5901234123457"}}
+  - write: {key: chair_template, values: {is_storable: true, barcode: "4006381333931"}}
+  - write: {key: lamp_template, values: {is_storable: true, barcode: "9780201379624"}}
+  - write: {key: drawer_template, values: {is_storable: true}}
+  - find: {key: stock, model: stock.location, domain: [[id, "=", "@xml:stock.stock_location_stock"]]}
+  - record: {key: s1, model: stock.location, values: {name: {en: "Shelf 1", hu: "1. polc", es: "Estante 1", ro: "Raft 1"}, location_id: "@stock", barcode: WH-SHELF-1}}
+  - record: {key: s2, model: stock.location, values: {name: {en: "Shelf 2", hu: "2. polc", es: "Estante 2", ro: "Raft 2"}, location_id: "@stock", barcode: WH-SHELF-2}}
+  - record: {key: s3, model: stock.location, values: {name: {en: "Shelf 3", hu: "3. polc", es: "Estante 3", ro: "Raft 3"}, location_id: "@stock", barcode: WH-SHELF-3}}
+  - stock: {at: -40, name: {en: "Opening stock", hu: Nyitókészlet, es: "Existencias iniciales", ro: "Stoc inițial"}, lines: [[desk, 12, s1], [desk, 8, s2], [chair, 60, s1], [lamp, 30, s2], [drawer, 15, s3]]}
+
+  # --- Barcodes on products --------------------------------------------------------------------------
+  - shot: {id: barcode-software-product-form-field, record: desk_template, open: &products stock.product_template_action_product, do: [{click: "%barcode input"}], mark: "%barcode", crop: form}
+  - shot: {id: barcode-software-products-list-barcode-column, open: &variants stock.stock_product_normal_action, view: list, context: {}, do: &col [{click: ".o_optional_columns_dropdown button"}, {maybe: ".o-dropdown--menu .o-dropdown-item:has(input[name=barcode]:not(:checked))"}, {key: Escape}], mark: "th[data-name=barcode], td[name=barcode]", crop: list}
+  - shot: {id: barcode-software-filter-no-barcode, open: *products, view: list, context: {}, do: [{click: .o_searchview_dropdown_toggler}, {click: .o_add_custom_filter}, {wait: .modal-content}, {click: ".modal .o_model_field_selector"}, {fill: [".o_model_field_selector_popover_search input", {label: [product.template, barcode]}]}, {click: ".o_model_field_selector_popover_item[data-name=barcode] .o_model_field_selector_popover_item_name"}, {maybe: ".modal-header h4"}, {select: [".modal .o_tree_editor_editor select, .modal .o_tree_editor_condition select", '"not_set"']}], mark: ".modal .o_tree_editor_condition", crop: modal}
+  - shot: {id: barcode-software-print-location-barcodes, open: stock.action_location_form, view: list, context: {}, domain: [[location_id, "=", "@stock"]], do: [{click: "thead .o_list_record_selector input"}, {wait: ".o_cp_action_menus"}], mark: "first: .o_cp_action_menus button, .o_control_panel_actions button:has(.fa-print)", crop: .o_action_manager}
+  - record: {key: pasta, model: product.product, values: {name: {en: "Upholstery nails", hu: Kárpitszeg, es: "Clavos de tapicería", ro: "Cuie de tapițerie"}, type: consu, is_storable: true, uom_id: "@xml:uom.product_uom_kgm", uom_po_id: "@xml:uom.product_uom_kgm", list_price: {round: 9}, standard_price: {round: 4}, barcode: "2112345000008"}}
+  - find: {key: pastat, field: [pasta, product_tmpl_id]}
+  - shot: {id: barcode-nomenclature-product-barcode-field, record: pastat, open: *products, mark: "%barcode", crop: form}
+  - find: {key: nom, model: barcode.nomenclature, domain: [[id, "=", "@xml:barcodes.default_barcode_nomenclature"]]}
+  - shot: {id: barcode-nomenclature-rule-config, record: nom, open: &noms barcodes.action_barcode_nomenclature_form, mark: "%upc_ean_conv, %is_gs1_nomenclature", crop: form}
+  - find: {key: gs1, model: barcode.nomenclature, domain: [[is_gs1_nomenclature, "=", true]]}
+  - shot: {id: barcode-gs1-nomenclature-setup, record: gs1, open: *noms}
+  - shot: {id: barcode-gs1-nomenclature-print-lots-setting, open: stock.action_stock_config_settings, mark: ".o_setting_box:has(%group_stock_lot_print_gs1)", crop: .o_action_manager}
+  - record: {key: apple, model: product.product, values: {name: {en: "Wood oil", hu: "Faápoló olaj", es: "Aceite para madera", ro: "Ulei pentru lemn"}, type: consu, is_storable: true, tracking: lot, list_price: {round: 18}, standard_price: {round: 9}, barcode: "20611628936004"}}
+  - find: {key: applet, field: [apple, product_tmpl_id]}
+  - shot: {id: barcode-gs1-usage-barcode-field, record: applet, open: *products, mark: "%barcode", crop: form}
+  - shot: {id: barcode-gs1-usage-track-by-lots, record: applet, open: *products, mark: "%tracking", crop: form}
+  - write: {key: desk_template, values: {barcode: "15901234123454"}}
+  - write: {key: chair_template, values: {barcode: "14006381333938"}}
+  - write: {key: lamp_template, values: {barcode: "10614141000415"}}
+  - write: {key: drawer_template, values: {barcode: "10614141000422"}}
+  - shot: {id: barcode-gs1-usage-product-barcodes-page, open: *variants, view: list, context: {}, filter: "[('barcode', '!=', False)]", do: [{click: ".modal .btn-primary"}, {pause: 1000}, *col], crop: list}
+
+  # --- The Barcode app -------------------------------------------------------------------------------
+  - purchase: {key: po1, partner: timber, at: -1, lines: [[desk, 6, 250], [drawer, 10, 90], [lamp, 12, 30]], then: button_confirm}
+  - purchase: {key: po2, partner: metal, at: -1, lines: [[chair, 40, 60]], then: button_confirm}
+  - purchase: {key: po3, partner: timber, at: 0, lines: [[drawer, 5, 90]], then: button_confirm}
+  - order: {key: so1, partner: restaurant, at: -1, lines: [[chair, 12]], then: action_confirm}
+  - order: {key: so2, partner: school, at: 0, lines: [[desk, 4], [lamp, 4]], then: action_confirm}
+  - find: {key: in1, field: [po1, picking_ids]}
+  - find: {key: m1, model: stock.move, domain: [[picking_id, "=", "@in1"], [product_id, "=", "@desk"]]}
+  - find: {key: m2, model: stock.move, domain: [[picking_id, "=", "@in1"], [product_id, "=", "@drawer"]]}
+  - write: {key: m1, values: {scanned_qty: 6}}
+  - write: {key: m2, values: {scanned_qty: 4}}
+  - shot: {id: barcode-product-lookup-app-home, open: &home eyssen_barcode_app.action_barcode_app, app: &bar eyssen_barcode_app.menu_barcode, mark: "button[name=product_information]"}
+  - record: {key: look, model: barcode.app.product.information, values: {search: DESK-01}}
+  - shot: {id: barcode-product-lookup-search, record: look, app: *bar, mark: ["%search", "%product_info table"], crop: ".o_form_view .shadow-lg"}
+  - record: {key: ops, model: barcode.app.warehouse.operations, values: {}}
+  - shot: {id: barcode-warehouse-operations-home, record: ops, app: *bar, mark: "first: %picking_type_ids .o_kanban_record", crop: form}
+  - find: {key: intype, field: [in1, picking_type_id]}
+  - record: {key: pl, model: barcode.app.picking.operations, values: {picking_type_id: "@intype"}}
+  - shot: {id: barcode-warehouse-operations-picking-list, record: pl, app: *bar, mark: ["%barcode", "%picking_ids"], crop: ".o_form_view .shadow-lg"}
+  - shot: {id: barcode-warehouse-operations-scan-screen, record: pl, app: *bar, do: [{click: "%picking_ids .o_kanban_record:has-text('@in1.name')"}, {wait: "%move_ids_without_package_filtered .o_kanban_record"}], mark: ["first: .o_widget_barcode_scanner, %search_term", "%move_ids_without_package_filtered"]}
+  - record: {key: sel, model: barcode.app.inventory.location.selector, values: {location_type: internal}}
+  - shot: {id: barcode-inventory-adjustment-location-selector, record: sel, app: *bar, mark: ["%barcode_search", "%location_ids"], crop: form}
+  - find: {key: q1, model: stock.quant, domain: [[product_id, "=", "@desk"], [location_id, "=", "@s1"]]}
+  - write: {key: q1, values: {inventory_quantity: 11}}
+  - find: {key: q2, model: stock.quant, domain: [[product_id, "=", "@chair"], [location_id, "=", "@s1"]]}
+  - write: {key: q2, values: {inventory_quantity: 60}}
+  - record: {key: cnt, model: barcode.app.inventory.adjustment, values: {location_id: "@s1"}}
+  - shot: {id: barcode-inventory-adjustment-count-screen, record: cnt, app: *bar, mark: "%quant_ids", crop: ".o_form_view .shadow-lg"}
+
+  # --- Scanning on orders ----------------------------------------------------------------------------
+  - purchase: {key: po4, partner: metal, at: 0, lines: [[chair, 10, 60]]}
+  - shot: {id: barcode-scan-orders-purchase-button, record: po4, app: purchase.menu_purchase_root, mark: .o_widget_barcode_scanner}
+  - order: {key: so3, partner: library, at: 0, lines: [[desk, 1]]}
+  - shot: {id: barcode-scan-orders-sale-button, record: so3, app: sale.sale_menu_root, mark: .o_widget_barcode_scanner}

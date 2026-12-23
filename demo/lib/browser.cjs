@@ -85,6 +85,8 @@ async function shot(s) {
     member = member || page;
     if (s.guest && !guests[s.guest]) { // true: a visitor who is not signed in, a login: a customer with portal access
         const other = await browser.newContext(options);
+        other.on("console", (m) => m.type() === "error" && trouble.push(m.text()));
+        other.on("weberror", (e) => trouble.push(String(e.error()?.stack || e.error())));
         other.setDefaultTimeout(12000);
         const guest = guests[s.guest] = await other.newPage();
         await guest.clock.install({ time: new Date(conf.now) });
@@ -177,7 +179,7 @@ const commands = {
         try { say({ ok: true, ...(await commands[name](arg)) }); } catch (e) {
             if (arg.out) await page.screenshot({ path: arg.out + ".failed.png", scale: "css" }).catch(() => {});
             // What the program itself says went wrong.
-            if (await page.locator(".o_error_dialog").count()) e = `${e.message || e}`.split("\n")[0] + "\n" + trouble.slice(-2).join(" / ").replace(/\n\s*/g, " / ").slice(0, 2500);
+            if (arg.guest || await page.locator(".o_error_dialog").count()) e = `${e.message || e}`.split("\n")[0] + "\n" + trouble.slice(-2).join(" / ").replace(/\n\s*/g, " / ").slice(0, 2500);
             say({ error: String(e.message || e).split("\n").slice(0, 4).join(" | ") });
         }
     }

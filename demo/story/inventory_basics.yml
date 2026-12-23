@@ -1,0 +1,213 @@
+# Inventory: receipts and deliveries, locations, counts, scrap, product types, units, packagings, labels.
+base: inventory
+app: stock.menu_stock_root
+modules: [contacts, sale_management, sale_stock, purchase_stock, delivery, eyssen_product_custom_label, eyssen_product_barcode, eyssen_uom]
+
+steps:
+  - write: {key: desk_template, values: {is_storable: true}}
+  - write: {key: chair_template, values: {is_storable: true}}
+  - write: {key: shelf_template, values: {is_storable: true}}
+  - write: {key: drawer_template, values: {is_storable: true}}
+  - write: {key: lamp_template, values: {is_storable: true}}
+  - record: {key: si1, model: product.supplierinfo, values: {partner_id: "@timber", product_tmpl_id: "@desk_template", min_qty: 1, price: {round: 252}, delay: 7}}
+  - find: {key: wh, model: stock.warehouse, domain: []}
+  - write: {key: wh, values: {name: {en: Main Warehouse, hu: Központi raktár, es: Almacén central, ro: Depozit central}}}
+  - stock: {at: -60, name: {en: Opening stock, hu: Nyitókészlet, es: Existencias iniciales, ro: Stoc inițial}, lines: [[desk, 14], [chair, 60], [shelf, 18], [lamp, 40]]}
+
+  # --- One step ------------------------------------------------------------------------------------
+  - settings: {group_stock_multi_locations: true, group_stock_adv_location: true}
+  - shot: {id: daily-operations-receipts-delivery-one-step-warehouse-settings, record: wh, open: stock.action_warehouse_form, mark: "%reception_steps, %delivery_steps"}
+  - purchase: {key: po1, partner: timber, at: -8, lines: [[desk, 5, 252]]}
+  - shot: {id: daily-operations-receipts-delivery-one-step-new-rfq, record: po1, app: purchase.menu_purchase_root, crop: form}
+  - write: {key: po1, values: {}, then: [button_confirm]}
+  - find: {key: in1, field: [po1, picking_ids]}
+  - shot: {id: daily-operations-receipts-delivery-one-step-receipt-smart-button, record: po1, app: purchase.menu_purchase_root, mark: "button[name=action_view_picking]", crop: form}
+  - deliver: {record: in1, at: -1}
+  - shot: {id: daily-operations-receipts-delivery-one-step-done-receipt, record: in1, open: &receipts stock.action_picking_tree_incoming, mark: ".o_statusbar_status .o_arrow_button_current", crop: form}
+  - order: {key: so1, partner: library, at: -1, lines: [[desk, 2]]}
+  - shot: {id: daily-operations-receipts-delivery-one-step-new-sales-order, record: so1, app: sale.sale_menu_root, crop: form}
+  - write: {key: so1, values: {}, then: [action_confirm]}
+  - find: {key: out1, field: [so1, picking_ids]}
+  - shot: {id: daily-operations-receipts-delivery-one-step-button, record: so1, app: sale.sale_menu_root, mark: "button[name=action_view_delivery]", crop: form}
+  - deliver: {record: out1, at: 0}
+  - shot: {id: daily-operations-receipts-delivery-one-step-done, record: out1, open: &deliveries stock.action_picking_tree_outgoing, mark: ".o_statusbar_status .o_arrow_button_current", crop: form}
+
+  # --- Locations -----------------------------------------------------------------------------------
+  - shot: &locset {id: inventory-locations-enable, open: &config stock.action_stock_config_settings, mark: "#track_product_location > .o_setting_left_pane, #track_product_location > .o_setting_right_pane"}
+  - shot: {<<: *locset, id: inventory-cycle-counts-enable}
+  - record: {key: rack1, model: stock.location, values: {name: {en: Shelf 1, hu: 1. polc, es: Estante 1, ro: Raft 1}, location_id: "@xml:stock.stock_location_stock", usage: internal}}
+  - record: {key: rack2, model: stock.location, values: {name: {en: Shelf 2, hu: 2. polc, es: Estante 2, ro: Raft 2}, location_id: "@xml:stock.stock_location_stock", usage: internal}}
+  - record: {key: rack3, model: stock.location, values: {name: {en: Shelf 3, hu: 3. polc, es: Estante 3, ro: Raft 3}, location_id: "@xml:stock.stock_location_stock", usage: internal}}
+  - shot: {id: inventory-locations-list, open: &locations stock.action_location_form}
+  - shot: {id: inventory-locations-new-form, record: rack1, open: *locations, mark: "first: .o_inner_group", crop: form}
+  - shot: {id: inventory-locations-cyclic-counting, record: rack1, open: *locations, mark: "%cyclic_inventory_frequency", crop: form}
+  - write: {key: rack1, values: {cyclic_inventory_frequency: 30}}
+  - shot: {id: inventory-cycle-counts-frequency, record: rack1, open: *locations, mark: "%cyclic_inventory_frequency", crop: form}
+  - stock: {at: -12, name: &count {en: Quantity Counted, hu: Megszámolt mennyiség, es: Cantidad contada, ro: Cantitate numărată}, lines: [[drawer, 26, rack1], [lamp, 35, rack1], [shelf, 9, rack2], [chair, 24, rack3]]}
+  - write: {key: rack1, values: {last_inventory_date: {day: -12}}}
+  - shot: {id: inventory-locations-scheduled-count, record: rack1, open: *locations, mark: "%last_inventory_date, %next_inventory_date", crop: form}
+  - shot:
+      id: inventory-locations-current-stock
+      record: rack1
+      open: *locations
+      do: [{click: "button[name='@xml:stock.location_open_quants'], .o-form-buttonbox button:last-child"}, {wait: .o_list_view}]
+      crop: list
+
+  # --- Counts --------------------------------------------------------------------------------------
+  - shot: {id: inventory-count-products-page, open: &counts stock.action_view_inventory_tree}
+  - order: {key: so2, partner: school, at: -1, lines: [[chair, 12]], then: action_confirm}
+  - shot: {id: inventory-count-products-forecast-update, record: chair_template, open: &products stock.product_template_action_product, do: [{click: "button[name=action_product_tmpl_forecast_report]"}, {wait: .o_forecasted_update_qty_btn}], mark: .o_forecasted_update_qty_btn}
+  - find: {key: q1, model: stock.quant, domain: [[location_id, "=", "@rack1"], [product_id, "=", "@drawer"]]}
+  - find: {key: q2, model: stock.quant, domain: [[location_id, "=", "@rack1"], [product_id, "=", "@lamp"]]}
+  - write: {key: q1, values: {inventory_quantity: 28, inventory_quantity_set: true}}
+  - write: {key: q2, values: {inventory_quantity: 33, inventory_quantity_set: true}}
+  - shot: {id: inventory-count-products-difference, open: *counts, mark: "th[data-name=inventory_diff_quantity], td[name=inventory_diff_quantity]", crop: list}
+  - shot:
+      id: inventory-count-products-apply-popup
+      open: *counts
+      do: [{click: "tr.o_data_row:has(button[name=action_apply_inventory]) .o_list_record_selector input"}, {click: ".o_control_panel button[name='stock.action_stock_inventory_adjustement_name']"}, {wait: ".modal %inventory_adjustment_name"}]
+      mark: ".modal %inventory_adjustment_name"
+      crop: modal
+  - shot:
+      id: inventory-count-products-relocate
+      open: *counts
+      do: [{click: "tr.o_data_row:has(button[name=action_apply_inventory]) .o_list_record_selector input"}, {click: ".o_control_panel button[name=action_stock_quant_relocate]"}, {wait: ".modal %dest_location_id"}, {click: ".modal %dest_location_id input"}, {click: "last: .o-autocomplete--dropdown-item:not(.o_m2o_dropdown_option)"}]
+      mark: ".modal %dest_location_id"
+      crop: modal
+  - shot:
+      id: inventory-count-products-actions-menu
+      open: *counts
+      do: [{click: "tr.o_data_row:has(button[name=action_apply_inventory]) .o_list_record_selector input"}, {click: ".o_cp_action_menus .dropdown-toggle"}, {wait: .o-dropdown--menu}]
+      mark: ".o-dropdown--menu"
+      crop: list
+  - shot: {id: inventory-count-products-annual-day, open: *config, setting: annual_inventory_date}
+  - shot: {id: inventory-cycle-counts-annual-day, open: *config, setting: annual_inventory_date}
+  - shot:
+      id: inventory-count-products-request-count
+      open: *counts
+      do: [{click: "thead .o_list_record_selector input"}, {click: ".o_control_panel button[name='stock.action_stock_request_count']"}, {wait: ".modal %set_count"}]
+      mark: ".modal %set_count"
+      crop: modal
+  - shot: {id: inventory-cycle-counts-group-by-location, open: *counts, do: [{click: .o_searchview_dropdown_toggler}], mark: "last: .o_group_by_menu .o_menu_item, .o_group_by_menu select, .o_group_by_menu .o_add_custom_group_menu", crop: [.o_control_panel, .o_search_bar_menu], pad: 0}
+  - shot:
+      id: inventory-cycle-counts-custom-filter
+      open: *counts
+      do: [{click: .o_searchview_dropdown_toggler}, {click: ".o_filter_menu .o_add_custom_filter"}, {wait: ".modal .o_tree_editor_condition"}]
+      mark: "first: .modal .o_tree_editor_condition"
+      crop: modal
+  - write: {key: q1, values: {}, then: [action_apply_inventory]}
+  - write: {key: q2, values: {}, then: [action_apply_inventory]}
+  - stock: {at: -3, name: *count, lines: [[shelf, 9, rack2]]}
+  - shot: {id: inventory-count-products-zero-move, open: &moves stock.stock_move_line_action, domain: [[product_id, "=", "@shelf"]], context: {}, mark: "first: tr.o_data_row td[name=quantity]", crop: list}
+  - stock: {at: -40, name: *count, lines: [[drawer, 22, rack1]]}
+  - stock: {at: -26, name: *count, lines: [[drawer, 27, rack1]]}
+  - shot: {id: inventory-count-products-history-list, open: *moves, domain: [[product_id, "=", "@drawer"]], context: {}, crop: list}
+  - find: {key: rev, model: stock.move.line, domain: [[product_id, "=", "@drawer"]], order: id desc}
+  - write: {key: rev, values: {}, then: [action_revert_inventory]}
+  - shot: {id: inventory-count-products-reverted, open: *moves, domain: [[product_id, "=", "@drawer"]], context: {}, mark: "first: tr.o_data_row td[name=reference]", crop: list}
+  - find: {key: hist, model: stock.move.line, domain: [[product_id, "=", "@lamp"], [is_inventory, "=", true]], order: id desc}
+  - shot: {id: inventory-count-products-adjustment-history, record: hist, open: *moves, mark: "%reference, %write_uid, %create_uid", crop: form}
+
+  # --- Scrap ---------------------------------------------------------------------------------------
+  - record: {key: scrap1, model: stock.scrap, values: {product_id: "@lamp", scrap_qty: 2}}
+  - shot: {id: inventory-scrap-new-order, record: scrap1, open: &scraps stock.action_stock_scrap, mark: "%product_id, %scrap_qty"}
+  - write: {key: scrap1, values: {}, then: [action_validate]}
+  - shot: {id: inventory-scrap-product-moves, record: scrap1, open: *scraps, mark: "button[name=action_get_stock_move_lines]", crop: form}
+  - record: {key: scrap2, model: stock.scrap, values: {product_id: "@chair", scrap_qty: 1}, then: [action_validate]}
+  - record: {key: scrap3, model: stock.scrap, values: {product_id: "@shelf", scrap_qty: 1}, then: [action_validate]}
+  - find: {key: scraploc, field: [scrap1, scrap_location_id]}
+  - shot:
+      id: inventory-scrap-current-stock
+      record: scraploc
+      open: *locations
+      do: [{click: "button[name='@xml:stock.location_open_quants'], .o-form-buttonbox button:last-child"}, {wait: .o_list_view}]
+      crop: list
+  - purchase: {key: po2, partner: metal, at: -3, lines: [[drawer, 10, 120]], then: button_confirm}
+  - purchase: {key: po3, partner: timber, at: -2, lines: [[shelf, 6, 144]], then: button_confirm}
+  - find: {key: in2, field: [po2, picking_ids]}
+  - shot: {id: inventory-scrap-overview-card, open: stock.stock_picking_type_action, mark: "first: .o_kanban_record button[name=get_action_picking_tree_ready]"}
+  - shot:
+      id: inventory-scrap-popup
+      record: in2
+      open: *receipts
+      do: [{click: ".o_cp_action_menus .dropdown-toggle"}, {click: ".o-dropdown--menu .o_menu_item:has-text('@name:stock.action_scrap')"}, {wait: ".modal %scrap_qty"}, {click: ".modal %product_id input"}, {click: ".o-autocomplete--dropdown-item:has-text('@drawer.name')"}]
+      mark: ".modal %product_id, .modal %scrap_qty"
+      crop: modal
+  - record: {key: scrap4, model: stock.scrap, values: {product_id: "@drawer", scrap_qty: 1, picking_id: "@in2"}, then: [do_scrap]}
+  - shot: {id: inventory-scrap-smart-button, record: in2, open: *receipts, mark: "button[name=action_see_move_scrap]", crop: form}
+
+  # --- Product type, units and packagings ----------------------------------------------------------
+  - shot: {id: inventory-type-product-form, record: desk_template, open: *products, mark: "%type"}
+  - shot: {id: inventory-type-track-inventory, record: desk_template, open: *products, mark: "%is_storable, %tracking", crop: form}
+  - settings: {group_stock_tracking_lot: true, group_uom: true, group_stock_packaging: true}
+  - record: {key: pack, model: stock.quant.package, values: {name: PACK0000001}}
+  - shot: {id: inventory-type-package-content, record: pack, open: stock.action_package_view, mark: "%quant_ids", crop: form}
+  - shot: {id: inventory-uom-enable-setting, open: *config, mark: "#sell_purchase_uom > .o_setting_left_pane, #sell_purchase_uom > .o_setting_right_pane"}
+  - shot: {id: inventory-uom-categories, open: &units uom.product_uom_categ_form_action, crop: list}
+  - record: {key: box6, model: uom.uom, values: {name: {en: Box of 6, hu: 6 db-os doboz, es: Caja de 6, ro: Cutie de 6}, category_id: "@xml:uom.product_uom_categ_unit", uom_type: bigger, factor_inv: 6}}
+  - shot: {id: inventory-uom-new-unit, record: "@xml:uom.product_uom_categ_unit", path: "/odoo/action-uom.product_uom_categ_form_action/@xml:uom.product_uom_categ_unit", mark: "last: %uom_ids tr.o_data_row", crop: form}
+  - write: {key: lamp_template, values: {uom_po_id: "@box6"}}
+  - purchase: {key: po4, partner: metal, at: -1, lines: [], values: {}}
+  - record: {key: po4l, model: purchase.order.line, values: {order_id: "@po4", product_id: "@lamp", product_qty: 3, product_uom: "@box6", price_unit: {round: 138}}}
+  - write: {key: po4, values: {}, then: [button_confirm]}
+  - shot: {id: inventory-uom-purchase-order, record: po4, app: purchase.menu_purchase_root, mark: "%order_line td[name=product_qty], %order_line td[name=product_uom]", crop: form}
+  - find: {key: in4, field: [po4, picking_ids]}
+  - shot: {id: inventory-uom-receipt, record: in4, open: *receipts, mark: "%move_ids_without_package td[name=product_uom_qty], %move_ids_without_package td[name=product_uom]", crop: form}
+  - shot: {id: inventory-uom-replenish, record: desk_template, open: *products, mark: "button[name=action_product_replenish], button[name='@xml:stock.action_product_replenish']", crop: form}
+  - shot: {id: inventory-packaging-enable, open: *config, mark: "#manage_product_packaging > .o_setting_left_pane, #manage_product_packaging > .o_setting_right_pane"}
+  - record: {key: pk1, model: product.packaging, values: {name: &six {en: Box of 6, hu: 6-os doboz, es: Caja de 6, ro: Cutie de 6}, product_id: "@lamp", qty: 6}}
+  - shot: {id: inventory-packaging-create-on-product, record: lamp_template, open: *products, tab: inventory, mark: "%packaging_ids tr.o_data_row", crop: tab}
+  - record: {key: pk2, model: product.packaging, values: {name: {en: Carton of 24, hu: 24-es karton, es: Cartón de 24, ro: Cutie de 24}, product_id: "@lamp", qty: 24}}
+  - record: {key: pk3, model: product.packaging, values: {name: {en: Pallet of 240, hu: 240-es raklap, es: Palé de 240, ro: Palet de 240}, product_id: "@lamp", qty: 240}}
+  - record: {key: pk4, model: product.packaging, values: {name: {en: Stack of 4, hu: 4-es rakat, es: Pila de 4, ro: Stivă de 4}, product_id: "@chair", qty: 4}}
+  - record: {key: pk5, model: product.packaging, values: {name: {en: Pallet of 24, hu: 24-es raklap, es: Palé de 24, ro: Palet de 24}, product_id: "@chair", qty: 24}}
+  - shot: {id: inventory-packaging-list, open: product.action_packaging_view, crop: list}
+  - shot: {id: inventory-packaging-reserve, path: "/odoo/action-product.product_category_action_form/@xml:product.product_category_all", mark: "%packaging_reserve_method", crop: form}
+  - order: {key: so3, partner: restaurant, at: 0, lines: [[lamp, 18]]}
+  - find: {key: so3l, field: [so3, order_line]}
+  - write: {key: so3l, values: {product_packaging_id: "@pk1", product_packaging_qty: 3, product_uom_qty: 18}}
+  - shot: {id: inventory-packaging-on-sales-order, record: so3, app: sale.sale_menu_root, mark: "%order_line td[name=product_packaging_id]", crop: form}
+  - record: {key: proute, model: stock.route, values: {name: {en: Receipt by box, hu: Dobozos átvétel, es: Recepción por cajas, ro: Recepție pe cutii}, packaging_selectable: true, product_selectable: false}}
+  - shot: {id: inventory-packaging-route-form, record: proute, open: stock.action_routes_form, mark: "%packaging_selectable", crop: form}
+  - write: {key: pk1, values: {route_ids: ["@proute"]}}
+  - shot:
+      id: inventory-packaging-apply-route
+      record: lamp_template
+      open: *products
+      tab: inventory
+      do: [{click: "%packaging_ids .o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=route_ids])"}, {key: Escape}]
+      mark: "%packaging_ids td[name=route_ids]"
+      crop: tab
+
+  # --- Labels --------------------------------------------------------------------------------------
+  - shot:
+      id: inventory-labels-print-product-labels
+      open: *products
+      view: list
+      do: &labels [{click: "tr.o_data_row:nth-child(1) .o_list_record_selector input"}, {click: "tr.o_data_row:nth-child(2) .o_list_record_selector input"}, {click: "tr.o_data_row:nth-child(3) .o_list_record_selector input"}, {click: ".o_control_panel button[name=action_open_label_layout]"}, {wait: ".modal %print_format"}]
+      mark: ".modal %print_format, .modal %pricelist_id"
+  - write: {key: desk_template, values: {barcode: "2000000000015"}}
+  - shot: {id: inventory-labels-barcode-image, record: desk_template, open: *products, mark: "img[src*=barcode], %barcode_image", crop: form}
+
+  # --- Two steps -----------------------------------------------------------------------------------
+  - shot: {id: daily-operations-receipts-delivery-two-steps-settings, open: *config, mark: "#use_own_routes > .o_setting_left_pane, #use_own_routes > .o_setting_right_pane"}
+  - write: {key: wh, values: {reception_steps: two_steps, delivery_steps: pick_ship}}
+  - shot: {id: daily-operations-receipts-delivery-two-steps-shipments, record: wh, open: stock.action_warehouse_form, mark: "%reception_steps, %delivery_steps", crop: form}
+  - purchase: {key: po5, partner: timber, at: -2, lines: [[shelf, 8, 144]]}
+  - shot: {id: daily-operations-receipts-delivery-two-steps-new-rfq, record: po5, app: purchase.menu_purchase_root, crop: form}
+  - write: {key: po5, values: {}, then: [button_confirm]}
+  - find: {key: in5, field: [po5, picking_ids]}
+  - shot: {id: daily-operations-receipts-delivery-two-steps-receipt-form, record: in5, open: *receipts, mark: "%location_dest_id", crop: form}
+  - deliver: {record: in5, at: 0}
+  - find: {key: int5, model: stock.picking, domain: [[move_ids.move_orig_ids.picking_id, "=", "@in5"]]}
+  - shot: {id: daily-operations-receipts-delivery-two-steps-smart-button, record: po5, app: purchase.menu_purchase_root, mark: "button[name=action_view_picking]", crop: form}
+  - shot: {id: daily-operations-receipts-delivery-two-steps-internal-transfer, record: int5, open: stock.action_picking_tree_internal, mark: "%location_id, %location_dest_id", crop: form}
+  - order: {key: so5, partner: library, at: 0, lines: [[shelf, 3]]}
+  - shot: {id: daily-operations-receipts-delivery-two-steps-new-sales-order, record: so5, app: sale.sale_menu_root, crop: form}
+  - write: {key: so5, values: {}, then: [action_confirm]}
+  - find: {key: pick5, field: [so5, picking_ids]}
+  - shot: {id: daily-operations-receipts-delivery-two-steps-picking-form, record: pick5, open: stock.action_picking_tree_internal, mark: "%location_id, %location_dest_id", crop: form}
+  - deliver: {record: pick5, at: 0}
+  - shot: {id: daily-operations-receipts-delivery-two-steps-button, record: so5, app: sale.sale_menu_root, mark: "button[name=action_view_delivery]", crop: form}
+  - find: {key: out5, model: stock.picking, domain: [[move_ids.move_orig_ids.picking_id, "=", "@pick5"]]}
+  - shot: {id: daily-operations-receipts-delivery-two-steps-order, record: out5, open: *deliveries, mark: "button[name=button_validate]", crop: form}

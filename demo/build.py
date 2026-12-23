@@ -457,6 +457,17 @@ class Story:
         quant = self.env['stock.quant'].with_user(self.user).with_context(inventory_mode=True).browse(self.ids[s['quant']])
         quant.inventory_quantity = s['quantity']
 
+    def step_packed(self, s):
+        """Goods that lie in a package: {package, product, quantity, location}."""
+        self.env['stock.quant'].with_user(self.user).with_context(inventory_mode=True).create({
+            'product_id': self.ids[s['product']], 'inventory_quantity': s['quantity'], 'location_id': self.ids[s['location']],
+            'package_id': self.ids[s['package']]}).action_apply_inventory()
+
+    def step_analytic(self, s):
+        """All lines of an order go to one analytic account."""
+        order = self.env[self.models[s['order']]].browse(self.ids[s['order']])
+        order.order_line.analytic_distribution = {str(self.ids[s['account']]): 100}
+
     def step_language(self, s):
         """A second language, for the program and the website: {en: es_ES, hu: en_US, ...}."""
         code = self.value(s)
@@ -474,10 +485,17 @@ class Story:
         vals = {k: self.value(v) for k, v in s['values'].items()}
         if s['model'] == 'res.users':
             vals.setdefault('lang', self.conf['code'])
-        record = self.env[s['model']].with_user(self.user).with_context(**context).create(vals)
+        model = self.env[s['model']].sudo() if s.get('sudo') else self.env[s['model']].with_user(self.user)
+        record = model.with_context(**context).create(vals)
         self.keep(s['key'], record)
         for method in s.get('then', []):
             getattr(record, method)()
+
+    def step_created(self, s):
+        """The day on which a record was made, for reports by creation date."""
+        record = self.env[self.models[s['key']]].browse(self.ids[s['key']])
+        self.env.cr.execute(f'UPDATE {record._table} SET create_date = %s WHERE id = %s', (self.at(s['at']), record.id))
+        self.env.invalidate_all()
 
     def step_values_for(self, s):
         """The same values for several product attributes, kept as <attribute>_1, _2..."""
@@ -523,6 +541,8 @@ class Story:
 
     def step_call(self, s):
         """What a scheduled job would have done by now."""
+        if 'at' in s:
+            self.at(s['at'])
         self.env.cr.commit()
         getattr(self.env[s['model']].sudo(), s['method'])()
 

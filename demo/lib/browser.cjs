@@ -45,6 +45,7 @@ async function act(step) {
         return css.startsWith("last: ") ? found.last() : found.first();
     };
     if (verb === "click") await first(arg).click();
+    else if (verb === "maybe") { if (await first(arg).isVisible()) await first(arg).click(); } // only when it is there
     else if (verb === "hover") await first(arg).hover();
     else if (verb === "fill") await first(arg[0]).fill(String(arg[1]));
     else if (verb === "type") await first(arg[0]).pressSequentially(String(arg[1]), { delay: 40 });

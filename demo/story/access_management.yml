@@ -1,0 +1,24 @@
+# Access management of single users: the module eyssen_access_management.
+base: access_users
+app: base.menu_administration
+modules: [contacts, sale_management, account, hr, eyssen_access_management, eyssen_access_management_account]
+
+steps:
+  - record: {key: u1, model: res.users, values: {name: {en: "Laura Bennett", hu: "Szabó Eszter", es: "Marta Serrano Gil", ro: "Ioana Stan"}, login: laura, email: laura@eyssen.example}}
+  - record: {key: u2, model: res.users, values: {name: {en: "Michael Torres", hu: "Kiss Péter", es: "Diego Molina Vega", ro: "Radu Marin"}, login: michael, email: michael@eyssen.example}}
+  - record: {key: i1, model: res.users.ips, values: {rule: allow, type: ipv4, ip_subnet: 203.0.113.0/24, description: {en: Office, hu: Iroda, es: Oficina, ro: Birou}, user_ids: ["@u1"]}}
+  - record: {key: i2, model: res.users.ips, values: {rule: deny, type: ipv4, ip_subnet: 0.0.0.0/0, description: {en: "Everywhere else", hu: "Minden más hely", es: "Cualquier otro lugar", ro: "Oriunde altundeva"}, user_ids: ["@u1"]}}
+  - write: {key: u1, values: {restricted_menu_ids: ["@xml:account.menu_finance_configuration", "@xml:sale.menu_sale_report", "@xml:hr.menu_hr_employee_payroll"]}}
+  - record: {key: log1, sudo: true, created: {key: log1, at: -1}, model: res.users.login, values: {user_id: "@u1", ip_address: 203.0.113.14, success: true, user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/148.0"}}
+  - record: {key: log2, sudo: true, model: res.users.login, values: {user_id: "@u1", ip_address: 198.51.100.77, success: false, reason: Access from this IP address is not allowed, user_agent: "Mozilla/5.0 (iPhone; CPU iPhone OS 26_1 like Mac OS X)"}}
+  - record: {key: log3, sudo: true, model: res.users.login, values: {user_id: "@u2", ip_address: 203.0.113.22, success: false, reason: Wrong login/password, user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15"}}
+  - record: {key: log4, sudo: true, model: res.users.login, values: {user_id: "@u2", ip_address: 203.0.113.22, success: true, user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15"}}
+  - record: {key: tag, model: res.partner.category, values: {name: {en: "Key account", hu: "Kiemelt ügyfél", es: "Cliente clave", ro: "Client cheie"}}}
+  - record: {key: rule, model: res.users.model.domain.rule, values: {name: {en: "Key accounts", hu: "Kiemelt ügyfelek", es: "Clientes clave", ro: "Clienți cheie"}, type: manual, user_ids: ["@u1", "@u2"], line_ids: [{model_id: {search: [ir.model, [[model, "=", sale.order]]]}, domain: {en: "[('partner_id.category_id.name', '=', 'Key account')]", hu: "[('partner_id.category_id.name', '=', 'Kiemelt ügyfél')]", es: "[('partner_id.category_id.name', '=', 'Cliente clave')]", ro: "[('partner_id.category_id.name', '=', 'Client cheie')]"}}]}}
+  - write: {key: bank, values: {limited_user_ids: ["@xml:base.user_admin", "@u1"]}}
+
+  - shot: {id: general-access-management-user-tab, record: u1, open: &users base.action_res_users, tab: access_management, mark: [".nav-link[name=access_management]", "button[name=action_show_logins]"]}
+  - shot: {id: general-access-management-restricted-menus, record: u1, open: *users, tab: access_management, do: [{click: ".nav-link[name=restricted_menu]"}], mark: "%restricted_menu_hide_all", crop: tab}
+  - shot: {id: general-access-management-domain-rule, record: rule, open: eyssen_access_management.action_res_users_model_domain_rule, debug: true, mark: "%line_ids", crop: form}
+  - shot: {id: general-access-management-logins, open: eyssen_access_management.action_res_users_login, view: list, context: {group_by: [user_id]}, do: [{click: "first: tr.o_group_header"}, {click: "last: tr.o_group_header"}], mark: "th[data-name=reason], td[name=reason]", crop: .o_action_manager}
+  - shot: {id: general-access-management-journal, record: bank, open: account.action_account_journal_form, app: account.menu_finance, tab: advanced_settings, mark: "%limited_user_ids", crop: tab}

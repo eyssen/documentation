@@ -199,7 +199,7 @@ class Story:
         if isinstance(val, dict) and set(val) == {'day'}:
             return self.today + datetime.timedelta(days=val['day'])
         if isinstance(val, dict) and set(val) == {'day', 'hour'}:  # a local time: {day: -1, hour: "8:02"}
-            hour, minute = map(int, str(val['hour']).split(':'))
+            hour, minute = map(int, val['hour'].split(':')) if isinstance(val['hour'], str) else (val['hour'], 0)
             day = datetime.date.fromisoformat(val['day']) if isinstance(val['day'], str) else self.today + datetime.timedelta(days=val['day'])
             local = datetime.datetime.combine(day, datetime.time(hour, minute))
             return local.replace(tzinfo=zoneinfo.ZoneInfo(self.conf['tz'])).astimezone(datetime.timezone.utc).replace(tzinfo=None)

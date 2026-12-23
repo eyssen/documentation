@@ -1,0 +1,50 @@
+# Supplier stock, expected costs and margins, minimum orders, and connections that load the lists of suppliers.
+base: suppliers
+app: &pur purchase.menu_purchase_root
+modules: [contacts, sale_management, sale_stock, purchase_stock, supplier_product_management, supplier_product_expected_margin, supplier_product_management_connector]
+
+steps:
+  - write: {key: desk_template, values: {is_storable: true}}
+  - write: {key: chair_template, values: {is_storable: true}}
+  - write: {key: shelf_template, values: {is_storable: true}}
+  - record: {key: depot, model: supplier.location, values: {name: {en: "Central depot", hu: "Központi raktár", es: "Depósito central", ro: "Depozit central"}, partner_id: "@timber", address_id: "@timber", description: {en: "Orders placed before noon leave the same day.", hu: "A délig leadott rendelés még aznap elindul.", es: "Los pedidos hechos antes del mediodía salen el mismo día.", ro: "Comenzile plasate până la prânz pleacă în aceeași zi."}}}
+  - record: {key: north, model: supplier.location, values: {name: {en: "North depot", hu: "Északi raktár", es: "Depósito norte", ro: "Depozit nord"}, partner_id: "@timber", address_id: "@timber"}}
+  - record: {key: works, model: supplier.location, values: {name: {en: Factory, hu: Gyár, es: Fábrica, ro: Fabrică}, partner_id: "@metal", address_id: "@metal"}}
+  - shot: {id: inventory-supplier-products-location, record: depot, open: supplier_product_management.action_supplier_location, mark: "%partner_id, %address_id"}
+  - record: {key: i1, model: product.supplierinfo, values: {partner_id: "@timber", product_tmpl_id: "@desk_template", product_id: "@desk", min_qty: 1, price: {round: 252}, delay: 7}}
+  - record: {key: i2, model: product.supplierinfo, values: {partner_id: "@metal", product_tmpl_id: "@desk_template", min_qty: 1, price: {round: 264}, delay: 12}}
+  - record: {key: i3, model: product.supplierinfo, values: {partner_id: "@timber", product_tmpl_id: "@shelf_template", min_qty: 1, price: {round: 140}, delay: 7}}
+  - record: {key: i4, model: product.supplierinfo, values: {partner_id: "@metal", product_tmpl_id: "@chair_template", min_qty: 5, price: {round: 170}, delay: 10}}
+  - record: {key: q1, model: supplier.quant, values: {uom_id: "@xml:uom.product_uom_unit", supplierinfo_id: "@i1", location_id: "@depot", type: free, quantity: 40}}
+  - record: {key: q2, model: supplier.quant, values: {uom_id: "@xml:uom.product_uom_unit", supplierinfo_id: "@i1", location_id: "@depot", type: expected, quantity: 100, expected_date: "2026-03-24"}}
+  - record: {key: q3, model: supplier.quant, values: {uom_id: "@xml:uom.product_uom_unit", supplierinfo_id: "@i2", location_id: "@works", type: free, quantity: 15}}
+  - record: {key: q4, model: supplier.quant, values: {uom_id: "@xml:uom.product_uom_unit", supplierinfo_id: "@i3", location_id: "@north", type: onhand, quantity: 62}}
+  - record: {key: q5, model: supplier.quant, values: {uom_id: "@xml:uom.product_uom_unit", supplierinfo_id: "@i4", location_id: "@works", type: free, quantity: 180}}
+  - record: {key: q6, model: supplier.quant, values: {uom_id: "@xml:uom.product_uom_unit", supplierinfo_id: "@i4", location_id: "@works", type: expected, quantity: 250, expected_date: "2026-04-02"}}
+  - shot: {id: inventory-supplier-products-stocks, open: supplier_product_management.action_supplier_quant, view: list, mark: "th[data-name=type], td[name=type]", crop: list}
+  - shot: {id: inventory-supplier-products-on-product, record: desk_template, open: &products purchase.product_normal_action_puchased, tab: purchase, mark: "th[data-name=quant_qty], td[name=quant_qty]", crop: form}
+  - write: {key: i1, values: {shipping_cost: 8, shipping_cost_type: percent, rebate: 2, rebate_type: percent, customs_duty_mode: manual, customs_duty_manual_rate: 3}}
+  - shot: {id: inventory-supplier-products-expected-cost, record: i1, open: product.product_supplierinfo_type_action, mark: "%expected_cost, %expected_cost_company", crop: form}
+  - write: {key: chair_template, values: {list_price: {round: 165}}}
+  - shot: {id: inventory-supplier-products-expected-margin, open: *products, view: list, context: {}, do: [{click: ".o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=expected_margin_amount])"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=expected_margin_percent])"}, {key: Escape}], mark: "th[data-name=expected_margin_amount], td[name=expected_margin_amount], th[data-name=expected_margin_percent], td[name=expected_margin_percent]", crop: list}
+  - order: {key: s1, partner: office_customer, at: 0, lines: [[desk, 6], [chair, 12]]}
+  - shot: {id: inventory-supplier-products-sale-line-margin, record: s1, app: sale.sale_menu_root, mark: "th[data-name=expected_purchase_cost], td[name=expected_purchase_cost], th[data-name=expected_margin_percent], td[name=expected_margin_percent]", crop: form}
+  - write: {key: metal, values: {min_order_amount: {round: 500}, min_order_policy: block}}
+  - purchase: {key: p1, partner: metal, at: 0, lines: [[desk, 1, 264]]}
+  - shot: {id: inventory-supplier-products-min-order, record: p1, mark: "first: .alert-danger", crop: form}
+  - purchase: {key: p2, partner: timber, at: 0, lines: [[desk, 50, 252]]}
+  - shot: {id: inventory-supplier-products-shortage, record: p2, mark: ["first: .alert-warning", "th[data-name=supplier_available_qty], td[name=supplier_available_qty]"], crop: form}
+
+  # --- Connections -----------------------------------------------------------------------------------
+  - find: {key: own, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - write: {key: own, sudo: true, values: {groups_id: {raw: [[4, "@xml:supplier_product_management_connector.group_spm_connector_manager"]]}}}
+  - find: {key: eur, model: res.currency, archived: true, domain: [[id, "=", "@xml:base.EUR"]]}
+  - write: {key: eur, values: {active: true}}
+  - record: {key: con, model: spm.connector, values: {name: {en: "Pinecrest price lists", hu: "Fenyves árlisták", es: "Listas de precios Madera", ro: "Liste de prețuri cherestea"}, partner_id: "@timber", base_url: "https://feeds.example.com", auth_type: basic, auth_user: eyssen, sync_auto: true, cost_currency_id: "@eur", sale_price_mode: rules, price_rule_ids: [{threshold: 5000, markup_type: fixed, markup_value: 1500}, {threshold: 50000, markup_type: percent, markup_value: 35}, {threshold: 0, markup_type: percent, markup_value: 20}],
+      feed_ids: [{name: {en: "Daily stock", hu: "Napi készlet", es: "Existencias diarias", ro: "Stoc zilnic"}, direction: in, role: items, transport: http, location: "/stock.csv", format: csv, csv_encoding: cp1250, csv_delimiter: ";", csv_has_header: true, interval_number: 2, interval_type: hours}]}}
+  - find: {key: feed, field: [con, feed_ids]}
+  - shot: {id: inventory-supplier-connectors-load-template, open: supplier_product_management_connector.action_spm_connector_template_load, app: *pur, ready: ".modal %template", do: [{click: ".modal %partner_id input"}, {click: ".o-autocomplete--dropdown-item:has-text('@timber.name')"}], mark: ".modal %template, .modal %partner_id", crop: modal}
+  - shot: {id: inventory-supplier-connectors-feed-form, record: con, open: &cons supplier_product_management_connector.action_spm_connector, tab: feeds, do: [{click: "%feed_ids tr.o_data_row td:nth-child(2)"}, {wait: "button[name=action_run_now]"}], mark: ["button[name=action_run_now], button[name=action_preview]", "%interval_number, %interval_type"]}
+  - shot: {id: inventory-supplier-connectors-pricing, record: con, open: *cons, tab: pricing, mark: "%price_rule_ids", crop: form}
+  - record: {key: run, model: spm.connector.run, sudo: true, values: {connector_id: "@con", kind: load, feed_id: "@feed", trigger: cron, state: warning, started_at: "2026-03-10 05:00:00", finished_at: "2026-03-10 05:03:12", duration: 192, file_size: 1840, records_read: 5214, records_failed: 3, items_created: 12, items_updated: 340, items_unchanged: 4859, line_ids: [{level: warning, reference: PC-10442, record_no: 811, message: "stock_qty: 'n/a' is not a number"}, {level: warning, reference: PC-11873, record_no: 2904, message: "stock_qty: 'n/a' is not a number"}, {level: warning, reference: PC-12015, record_no: 3377, message: "barcode: check digit is wrong"}]}}
+  - shot: {id: inventory-supplier-connectors-run, record: run, open: supplier_product_management_connector.action_spm_connector_run, mark: [".o_statusbar_status", ".o_inner_group:has(%records_read)"], crop: form}

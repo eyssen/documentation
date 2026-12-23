@@ -1,0 +1,93 @@
+# Vehicles, contracts, services and their costs.
+base: fleet
+app: fleet.menu_root
+modules: [contacts, stock, fleet, fleet_extra, fleet_stock, fleet_parts]
+
+steps:
+  - record: {key: d2, model: res.partner, values: {name: {en: Laura Bennett, hu: Szabó Eszter, es: Marta Serrano Gil, ro: Ioana Stan}}}
+  - record: {key: d3, model: res.partner, values: {name: {en: Michael Torres, hu: Kiss Péter, es: Diego Molina Vega, ro: Radu Marin}}}
+  - record: {key: d4, model: res.partner, values: {name: {en: Grace Miller, hu: Varga Júlia, es: Elena Castro León, ro: Elena Munteanu}}}
+  - record: {key: d5, model: res.partner, values: {name: {en: Robert Hayes, hu: Németh Gábor, es: Carlos Navarro Ruiz, ro: Andrei Dumitru}}}
+  - record: {key: garage, model: res.partner, values: {is_company: true, name: {en: Riverside Auto Service, hu: Folyóparti Autószerviz, es: Taller Ribera, ro: Service Auto Malul}}}
+  - record: {key: leasing, model: res.partner, values: {is_company: true, name: {en: Open Road Leasing, hu: Nyílt Út Lízing, es: Vía Libre Leasing, ro: Drum Deschis Leasing}}}
+  - settings: {delay_alert_contract: 30}
+  - shot: {id: hr-fleet-settings, open: fleet.fleet_config_settings_action, mark: ".o_setting_box:has(%delay_alert_contract)"}
+
+  - find: {key: skoda, model: fleet.vehicle.model.brand, domain: [[name, ilike, koda]]}
+  - find: {key: vw, model: fleet.vehicle.model.brand, domain: [[name, ilike, Volkswagen]]}
+  - find: {key: toyota, model: fleet.vehicle.model.brand, domain: [[name, ilike, Toyota]]}
+  - find: {key: ford, model: fleet.vehicle.model.brand, domain: [[name, ilike, Ford]]}
+  - record: {key: m1, model: fleet.vehicle.model, values: &model {name: {en: Corolla, hu: Octavia, es: Octavia, ro: Octavia}, brand_id: {en: "@toyota", hu: "@skoda", es: "@skoda", ro: "@skoda"}, vehicle_type: car, transmission: manual, seats: 5, doors: 5, default_fuel_type: gasoline, power: 110, horsepower: 148, horsepower_tax: {round: 120}, model_year: 2024, default_co2: 118, vendors: ["@leasing"]}}
+  - record: {key: m2, model: fleet.vehicle.model, values: {<<: *model, name: Transporter, brand_id: "@vw", default_fuel_type: diesel, power: 84, horsepower: 114}}
+  - record: {key: m3, model: fleet.vehicle.model, values: {<<: *model, name: Yaris, brand_id: "@toyota", power: 68, horsepower: 92, default_fuel_type: full_hybrid}}
+  - record: {key: m4, model: fleet.vehicle.model, values: {<<: *model, name: Golf, brand_id: "@vw"}}
+  - record: {key: m5, model: fleet.vehicle.model, values: {<<: *model, name: Transit, brand_id: "@ford", default_fuel_type: diesel}}
+  - shot: {id: hr-fleet-manufacturers, open: fleet.fleet_vehicle_model_brand_action, domain: [[model_ids, "!=", false]], mark: "first: .o_kanban_record"}
+  - shot: {id: hr-fleet-model-vendor, record: m1, open: fleet.fleet_vehicle_model_action, tab: vendors, mark: "a[name=vendors], %vendors", crop: form}
+
+  # --- Vehicles --------------------------------------------------------------------------------------
+  - find: {key: s_new, model: fleet.vehicle.state, domain: [[id, "=", "@xml:fleet.fleet_vehicle_state_new_request"]]}
+  - find: {key: s_order, model: fleet.vehicle.state, domain: [[id, "=", "@xml:fleet.fleet_vehicle_state_to_order"]]}
+  - find: {key: s_reg, model: fleet.vehicle.state, domain: [[id, "=", "@xml:fleet.fleet_vehicle_state_registered"]]}
+  - record: {key: pool, model: fleet.vehicle.tag, values: {name: {en: Pool car, hu: Kulcsos autó, es: Coche compartido, ro: Mașină la comun}, color: 4}}
+  - record: {key: van, model: fleet.vehicle.tag, values: {name: {en: Delivery, hu: Szállítás, es: Reparto, ro: Livrare}, color: 2}}
+  - record: {key: v1, model: fleet.vehicle, values: {model_id: "@m1", license_plate: {en: KVR-4821, hu: AA-BC-123, es: 4821 KVR, ro: B 48 KVR}, driver_id: "@d2", state_id: "@s_reg", tag_ids: ["@pool"], acquisition_date: "2024-05-06", first_contract_date: "2024-05-06", car_value: {round: 28000}, net_car_value: {round: 24500}, horsepower_tax: {round: 120}, odometer: 31250, vin_sn: VSSZZZ00000012345, location: {en: Head office garage, hu: Központi garázs, es: Garaje de la oficina central, ro: Garajul sediului}, description: {en: "Winter tires are stored in the warehouse.", hu: "A téli gumik a raktárban vannak.", es: "Los neumáticos de invierno se guardan en el almacén.", ro: "Anvelopele de iarnă sunt în depozit."}}}
+  - record: {key: v2, model: fleet.vehicle, values: {model_id: "@m2", license_plate: {en: LTB-7730, hu: AA-DK-730, es: 7730 LTB, ro: B 77 LTB}, driver_id: "@d3", state_id: "@s_reg", tag_ids: ["@van"], acquisition_date: "2023-09-11", first_contract_date: "2023-09-11", odometer: 58400}}
+  - record: {key: v3, model: fleet.vehicle, values: {model_id: "@m3", license_plate: {en: MSC-1096, hu: AA-FE-196, es: 1096 MSC, ro: B 10 MSC}, driver_id: "@d4", state_id: "@s_reg", acquisition_date: "2024-02-19", first_contract_date: "2024-02-19", odometer: 22100}}
+  - record: {key: v4, model: fleet.vehicle, values: {model_id: "@m4", license_plate: {en: NDW-3354, hu: AB-GH-354, es: 3354 NDW, ro: B 33 NDW}, driver_id: "@d5", state_id: "@s_reg", tag_ids: ["@pool"], acquisition_date: "2024-10-01", first_contract_date: "2024-10-01", odometer: 17800}}
+  - record: {key: v5, model: fleet.vehicle, values: {model_id: "@m5", license_plate: {en: PHX-6012, hu: AB-KL-612, es: 6012 PHX, ro: B 60 PHX}, driver_id: "@d3", state_id: "@s_reg", tag_ids: ["@van"], acquisition_date: "2023-04-03", first_contract_date: "2023-04-03", odometer: 74900}}
+  - record: {key: v6, model: fleet.vehicle, values: {model_id: "@m3", state_id: "@s_order"}}
+  - record: {key: v7, model: fleet.vehicle, values: {model_id: "@m4", state_id: "@s_new"}}
+  - shot: {id: hr-fleet-vehicle-model-section, record: v1, open: &cars fleet.fleet_vehicle_action, mark: "%model_id, %license_plate"}
+  - shot: {id: hr-fleet-vehicle-information-tab, record: v1, open: *cars, tab: page_tax_info, crop: form}
+  - shot: {id: hr-fleet-vehicle-tax-section, record: v1, open: *cars, tab: page_tax_info, mark: "%horsepower_tax", crop: form}
+  - shot: {id: hr-fleet-vehicle-note-tab, record: v1, open: *cars, tab: note, mark: "a[name=note], %description", crop: form}
+  - shot: {id: hr-fleet-vehicle-status-kanban, open: *cars, view: kanban, mark: .o_kanban_group .o_kanban_header}
+
+  # --- Contracts and services ------------------------------------------------------------------------
+  - find: {key: lease, model: fleet.service.type, domain: [[id, "=", "@xml:fleet.type_contract_leasing"]]}
+  - record: {key: c1, model: fleet.vehicle.log.contract, values: &contract {vehicle_id: "@v1", cost_subtype_id: "@lease", insurer_id: "@leasing", start_date: "2025-01-01", expiration_date: "2027-12-31", cost_generated: {round: 380}, cost_frequency: monthly, state: open}}
+  - record: {key: c2, model: fleet.vehicle.log.contract, values: {<<: *contract, vehicle_id: "@v2", cost_generated: {round: 520}}}
+  - record: {key: c3, model: fleet.vehicle.log.contract, values: {<<: *contract, vehicle_id: "@v3", cost_generated: {round: 290}}}
+  - record: {key: c4, model: fleet.vehicle.log.contract, values: {<<: *contract, vehicle_id: "@v4", cost_generated: {round: 350}}}
+  - record: {key: c5, model: fleet.vehicle.log.contract, values: {<<: *contract, vehicle_id: "@v5", cost_generated: {round: 560}}}
+  - record: {key: crash, model: fleet.service.type, values: {category: service, name: {en: Accident repair, hu: Baleseti javítás, es: Reparación por accidente, ro: Reparație după accident}}}
+  - record: {key: oil, model: fleet.service.type, values: {category: service, name: {en: Oil change, hu: Olajcsere, es: Cambio de aceite, ro: Schimb de ulei}}}
+  - record: {key: tires, model: fleet.service.type, values: {category: service, name: {en: Tire change, hu: Kerékcsere, es: Cambio de neumáticos, ro: Schimb de anvelope}}}
+  - record: {key: s1, model: fleet.vehicle.log.services, values: {vehicle_id: "@v1", service_type_id: "@crash", vendor_id: "@garage", purchaser_id: "@d2", date: "2026-03-04", amount: {round: 640}, state: running, description: {en: Rear bumper repair, hu: Hátsó lökhárító javítása, es: Reparación del parachoques trasero, ro: Reparația barei din spate}}}
+  - record: {key: s2, model: fleet.vehicle.log.services, values: {vehicle_id: "@v1", service_type_id: "@oil", vendor_id: "@garage", purchaser_id: "@d2", date: "2026-02-11", amount: {round: 95}, state: done, description: {en: Annual oil change, hu: Éves olajcsere, es: Cambio de aceite anual, ro: Schimb anual de ulei}}}
+  - record: {key: s3, model: fleet.vehicle.log.services, values: {vehicle_id: "@v2", service_type_id: "@crash", vendor_id: "@garage", purchaser_id: "@d3", date: "2026-03-06", amount: {round: 1250}, state: new, description: {en: Sliding door dent, hu: Horpadás a tolóajtón, es: Abolladura en la puerta corredera, ro: Lovitură la ușa glisantă}}}
+  - record: {key: s4, model: fleet.vehicle.log.services, values: {vehicle_id: "@v2", service_type_id: "@crash", vendor_id: "@garage", purchaser_id: "@d3", date: "2025-10-14", amount: {round: 410}, state: done, description: {en: Side mirror replacement, hu: Visszapillantó tükör cseréje, es: Sustitución del retrovisor, ro: Înlocuirea oglinzii laterale}}}
+  - record: {key: s5, model: fleet.vehicle.log.services, values: {vehicle_id: "@v3", service_type_id: "@crash", vendor_id: "@garage", purchaser_id: "@d4", date: "2026-03-09", amount: {round: 330}, state: new, description: {en: Broken headlight, hu: Törött fényszóró, es: Faro roto, ro: Far spart}}}
+  - record: {key: s6, model: fleet.vehicle.log.services, values: {vehicle_id: "@v3", service_type_id: "@tires", vendor_id: "@garage", purchaser_id: "@d4", date: "2025-11-12", amount: {round: 80}, state: done, description: {en: Winter tires, hu: Téli gumik, es: Neumáticos de invierno, ro: Anvelope de iarnă}}}
+  - record: {key: s7, model: fleet.vehicle.log.services, values: {vehicle_id: "@v4", service_type_id: "@oil", vendor_id: "@garage", purchaser_id: "@d5", date: "2025-12-02", amount: {round: 90}, state: done, description: {en: Annual oil change, hu: Éves olajcsere, es: Cambio de aceite anual, ro: Schimb anual de ulei}}}
+  - record: {key: s8, model: fleet.vehicle.log.services, values: {vehicle_id: "@v5", service_type_id: "@tires", vendor_id: "@garage", purchaser_id: "@d3", date: "2025-11-18", amount: {round: 110}, state: done, description: {en: Winter tires, hu: Téli gumik, es: Neumáticos de invierno, ro: Anvelope de iarnă}}}
+  - record: {key: s9, model: fleet.vehicle.log.services, values: {vehicle_id: "@v5", service_type_id: "@oil", vendor_id: "@garage", purchaser_id: "@d3", date: "2026-01-20", amount: {round: 120}, state: done, description: {en: Oil and filters, hu: Olaj- és szűrőcsere, es: Aceite y filtros, ro: Ulei și filtre}}}
+  - record: {key: s10, model: fleet.vehicle.log.services, values: {vehicle_id: "@v4", service_type_id: "@crash", vendor_id: "@garage", purchaser_id: "@d5", date: "2026-01-28", amount: {round: 220}, state: cancelled, description: {en: Paint scratch, hu: Karcolás a fényezésen, es: Arañazo en la pintura, ro: Zgârietură pe vopsea}}}
+  - shot: {id: hr-fleet-accident-service-form, record: s1, open: &services fleet.fleet_vehicle_log_services_action, mark: "%service_type_id, %amount"}
+  - shot: {id: hr-fleet-service-stages, record: s1, open: *services, mark: .o_statusbar_status, crop: form}
+  - shot: {id: hr-fleet-services-kanban-drag, open: *services, view: kanban, domain: [[service_type_id, "=", "@crash"]], context: {group_by: [state]}, mark: ".o_kanban_group:nth-child(2)", crop: .o_action_manager}
+  - shot: {id: hr-fleet-services-accident-totals, open: *services, view: list, domain: [[service_type_id, "=", "@crash"]], context: {group_by: [vehicle_id]}, mark: "tr.o_group_header .o_list_number", crop: list}
+  - shot: {id: hr-fleet-new-service, record: s2, open: *services, mark: "%service_type_id, %vehicle_id"}
+  - shot: {id: hr-fleet-services-list, open: *services, view: list, mark: "th[data-name=state], td[name=state]", crop: list}
+  - shot: {id: hr-fleet-services-custom-filter, open: *services, view: list, filter: "['|', ('state', '=', 'new'), ('state', '=', 'running')]", mark: ".modal .o_tree_editor", crop: modal}
+
+  # --- Costs -----------------------------------------------------------------------------------------
+  - shot: {id: hr-fleet-cost-analysis-default, open: &costs fleet.fleet_costs_reporting_action, do: [{click: "first: .o_graph_view button:has(.fa-caret-down)"}], mark: .o-dropdown--menu}
+  - shot: {id: hr-fleet-accidents-cost-by-vehicle, open: *costs, view: graph, context: {graph_measure: cost, graph_groupbys: [vehicle_id], graph_mode: bar, graph_order: DESC}, crop: .o_action_manager}
+  - shot: {id: hr-fleet-accidents-cost-pivot, open: *costs, view: pivot, context: {pivot_measures: [cost], pivot_row_groupby: [vehicle_id], pivot_column_groupby: [cost_type]}, mark: ".o_pivot tbody td:last-of-type", crop: .o_pivot}
+  - shot: {id: hr-fleet-cost-analysis-by-vehicle, open: *costs, view: pivot, context: {pivot_measures: [cost], pivot_row_groupby: [vehicle_id], pivot_column_groupby: ["date_start:year"]}, mark: ".o_pivot tbody th", crop: .o_pivot}
+  - shot: {id: hr-fleet-cost-analysis-by-driver, open: *costs, view: pivot, context: {pivot_measures: [cost], pivot_row_groupby: [driver_id], pivot_column_groupby: [cost_type]}, mark: ".o_pivot tbody th", crop: .o_pivot}
+
+  # --- Vignettes and parts ---------------------------------------------------------------------------
+  - record: {key: vg1, model: fleet.vehicle.vignette, values: {vehicle_id: "@v1", expiration: "2027-01-31", name: {en: Toll pass (yearly), hu: Magyar éves országos, es: Francia (anual), ro: România (anual)}}}
+  - record: {key: vg2, model: fleet.vehicle.vignette, values: {vehicle_id: "@v1", expiration: "2026-03-19", name: {en: Austria (10 days), hu: Ausztria (10 napos), es: Austria (10 días), ro: Austria (10 zile)}}}
+  - shot: {id: hr-fleet-vignettes, record: v1, open: *cars, do: [{click: "button[name=action_open_vignette]"}, {wait: .o_list_view}], mark: "th[data-name=expiration], td[name=expiration]", crop: list}
+  - record: {key: tire, model: product.product, values: {name: {en: Winter tire 205/55 R16, hu: Téli gumi 205/55 R16, es: Neumático de invierno 205/55 R16, ro: Anvelopă de iarnă 205/55 R16}, is_storable: true, tracking: serial, list_price: {round: 110}, standard_price: {round: 80}, fleet_parts_ok: true, fleet_parts_type: tire, fleet_parts_tire_season: winter, fleet_parts_tire_wheel_size: "16"}}
+  - find: {key: tire_template, field: [tire, product_tmpl_id]}
+  - shot: {id: hr-fleet-parts-product, record: tire_template, open: stock.product_template_action_product, app: stock.menu_stock_root, mark: "%fleet_parts_ok, label[for^=fleet_parts_ok], %fleet_parts_type", crop: form}
+  - record: {key: l1, model: stock.lot, values: {name: TIRE-0001, product_id: "@tire", fleet_vehicle_id: "@v1", fleet_parts_tire_dot: "3524", fleet_parts_tire_quality: "8 mm"}}
+  - record: {key: l2, model: stock.lot, values: {name: TIRE-0002, product_id: "@tire", fleet_vehicle_id: "@v1", fleet_parts_tire_dot: "3524", fleet_parts_tire_quality: "8 mm"}}
+  - record: {key: l3, model: stock.lot, values: {name: TIRE-0003, product_id: "@tire", fleet_vehicle_id: "@v1", fleet_parts_tire_dot: "3624", fleet_parts_tire_quality: "7 mm"}}
+  - record: {key: l4, model: stock.lot, values: {name: TIRE-0004, product_id: "@tire", fleet_vehicle_id: "@v1", fleet_parts_tire_dot: "3624", fleet_parts_tire_quality: "7 mm"}}
+  - shot: {id: hr-fleet-parts-vehicle, record: v1, open: *cars, tab: stock, mark: "%parts_ids", crop: form}

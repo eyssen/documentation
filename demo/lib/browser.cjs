@@ -20,7 +20,7 @@ async function start() {
         reducedMotion: "reduce", viewport: { width: 1440, height: 1000 },
     };
     context = await browser.newContext(options);
-    context.setDefaultTimeout(12000);
+    context.setDefaultTimeout(30000);
     // Remembered choices, such as optional columns, must not carry over to the next picture.
     await context.addInitScript(() => { try { localStorage.clear(); } catch { /* about:blank */ } });
     // Style sheets import web fonts. A failed import counts as a failed style sheet, and the website editor does not start.
@@ -87,7 +87,7 @@ async function shot(s) {
         const other = await browser.newContext(options);
         other.on("console", (m) => m.type() === "error" && trouble.push(m.text()));
         other.on("weberror", (e) => trouble.push(String(e.error()?.stack || e.error())));
-        other.setDefaultTimeout(12000);
+        other.setDefaultTimeout(30000);
         const guest = guests[s.guest] = await other.newPage();
         await guest.clock.install({ time: new Date(conf.now) });
         if (s.guest !== true) {
@@ -111,7 +111,7 @@ async function shot(s) {
     }
     await page.goto(s.path.startsWith("file:") ? s.path : conf.url + s.path);
     await page.waitForSelector(s.ready || ".o_action_manager .o_view_controller, .o_action_manager .o_form_view, .o_action_manager .o-mail-Discuss-content, #wrapwrap, .modal .o_form_view",
-        { timeout: s.ready ? 60000 : 20000 }); // the website editor takes long to start
+        { timeout: s.ready ? 90000 : 45000 }); // the website editor takes long to start
     await settle(page);
     for (const step of s.do || []) await act(step);
     // Everything in the crop (or the mark, in a full window) has to fit into the window, inner scroll areas included.

@@ -44,6 +44,7 @@ async function act(step) {
     else if (verb === "hover") await first(arg).hover();
     else if (verb === "fill") await first(arg[0]).fill(String(arg[1]));
     else if (verb === "type") await first(arg[0]).pressSequentially(String(arg[1]), { delay: 40 });
+    else if (verb === "select") await first(arg[0]).selectOption(arg[1]);
     else if (verb === "upload") await page.locator(arg[0]).first().setInputFiles(arg[1]);
     else if (verb === "inside") await page.frameLocator(arg[0]).locator(arg[1]).first().click(); // a page in a page
     else if (verb === "go") await page.goto(conf.url + arg);
@@ -91,7 +92,7 @@ async function shot(s) {
     // Forms that are not in a menu open under the app that was used last.
     if (s.app) await context.addInitScript((id) => { try { sessionStorage.setItem("menu_id", id); } catch { /* about:blank */ } }, s.app);
     if (s.pos) { // The till keeps its orders in the browser. Every picture starts with an empty one.
-        await page.goto(conf.url + "/web/static/img/favicon.ico");
+        await page.goto(conf.url + "/web/static/img/logo2.png");
         await page.evaluate(async () => { for (const { name } of await indexedDB.databases()) await new Promise((done) => {
             const request = indexedDB.deleteDatabase(name); request.onsuccess = request.onerror = request.onblocked = done; }); });
     }

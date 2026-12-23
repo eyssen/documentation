@@ -1,0 +1,80 @@
+# CRM: website contact form, contact data, gamification, resellers, lead tracking, foreign currency.
+base: sales_crm_more
+app: crm.crm_menu_root
+modules: [contacts, crm, sale_crm, sale_management, base_vat, website_crm, website_crm_partner_assign, website_crm_tracking,
+          partner_group_category, gamification_sale_crm, eyssen_crm_multi_currency]
+
+steps:
+  - sequence: {code: sale.order, next: 31}
+  - settings: {use_invoice_terms: false}
+
+  # --- Contact form of the website -----------------------------------------------------------------
+  - shot:
+      id: sales-crm-contact-form-options
+      path: &contactus "/odoo/action-website.website_preview?path=/contactus&enable_editor=1"
+      ready: "#oe_snippets"
+      do: [{wait: "#oe_snippets .o_we_website_top_actions"}, {inside: ["iframe.o_iframe", ".s_website_form"]}]
+      mark: "#oe_snippets [data-name=action_selector], #oe_snippets we-select:has([data-select-action])"
+  - shot:
+      id: sales-crm-contact-form-field-options
+      path: *contactus
+      ready: "#oe_snippets"
+      do: [{wait: "#oe_snippets .o_we_website_top_actions"}, {inside: ["iframe.o_iframe", ".s_website_form_field:has([name=subject]) .s_website_form_label"]}]
+      mark: "#oe_snippets we-customizeblock-options:has([data-name=type_opt])"
+      crop: [iframe.o_iframe, "#oe_snippets"]
+      pad: 0
+
+  # --- Contact data --------------------------------------------------------------------------------
+  - record:
+      key: abroad
+      model: res.partner
+      context: {no_vat_validation: true}
+      values: {name: "Atelier Boisclair SARL", is_company: true, is_customer: true, vat: FR11123456782, street: 12 rue Exemple, zip: "69001", city: Lyon, country_id: "@xml:base.fr", email: contact@boisclair.example, founding_year: 2005, employee_count: 45, risk_rating: b, yearly_revenue: 3400000, registered_capital: 50000}
+  - settings: {vat_check_vies: true}
+  - write: {key: abroad, values: {vies_valid: true}}
+  - shot: {id: sales-crm-contact-vies, record: abroad, open: contacts.action_contacts, mark: [".o_field_widget[name=vies_valid], button[name=action_recheck_vies]", "%is_customer, %is_supplier"]}
+  - shot: {id: sales-crm-contact-business-info, record: abroad, open: contacts.action_contacts, tab: business_info, mark: "%risk_rating", crop: tab}
+  - record: {key: g1, model: partner.group.category, values: {name: {en: Retail, hu: Kereskedelem, es: Comercio, ro: Comerț}}}
+  - record: {key: g11, model: partner.group.category, values: {parent_id: "@g1", name: {en: Offices, hu: Irodák, es: Oficinas, ro: Birouri}}}
+  - record: {key: g12, model: partner.group.category, values: {parent_id: "@g1", name: {en: Restaurants, hu: Éttermek, es: Restaurantes, ro: Restaurante}}}
+  - record: {key: g2, model: partner.group.category, values: {name: {en: Public sector, hu: Közszféra, es: Sector público, ro: Sectorul public}}}
+  - record: {key: g21, model: partner.group.category, values: {parent_id: "@g2", name: {en: Schools, hu: Iskolák, es: Colegios, ro: Școli}}}
+  - record: {key: g22, model: partner.group.category, values: {parent_id: "@g2", name: {en: Libraries, hu: Könyvtárak, es: Bibliotecas, ro: Biblioteci}}}
+  - write: {key: office_customer, values: {partner_group_category_id: "@g11"}}
+  - write: {key: restaurant, values: {partner_group_category_id: "@g12"}}
+  - write: {key: school, values: {partner_group_category_id: "@g21"}}
+  - write: {key: library, values: {partner_group_category_id: "@g22"}}
+  - order: {key: a1, partner: office_customer, at: -40, lines: [[desk, 10], [drawer, 10]], then: action_confirm}
+  - order: {key: a2, partner: restaurant, at: -30, lines: [[chair, 36]], then: action_confirm}
+  - order: {key: a3, partner: school, at: -20, lines: [[chair, 60], [desk, 4]], then: action_confirm}
+  - order: {key: a4, partner: library, at: -10, lines: [[shelf, 24], [lamp, 20]], then: action_confirm}
+  - record: {key: segments, model: ir.filters, values: {name: {en: Group Category, hu: Csoport-kategória, es: Categoría de grupo, ro: Categorie de grup}, model_id: sale.report, action_id: "@xml:sale.action_order_report_all", user_id: "@xml:base.user_admin", is_default: true, domain: "[('state', '=', 'sale')]", context: "{'group_by': ['partner_group_category_id'], 'pivot_measures': ['price_subtotal'], 'pivot_row_groupby': ['partner_group_category_id'], 'pivot_column_groupby': []}"}}
+  - shot: {id: sales-crm-group-category-report, open: sale.action_order_report_all, view: pivot, mark: .o_searchview_facet, crop: [.o_control_panel, ".o_pivot table"], pad: 0}
+
+  # --- Gamification --------------------------------------------------------------------------------
+  - shot: {id: sales-crm-gamification-tools-menu, open: gamification.badge_list_action, debug: true, do: [{click: ".o_menu_sections [data-menu-xmlid='gamification.gamification_menu'], .o_menu_sections_more button"}], mark: "[data-menu-xmlid='gamification.gamification_challenge_menu'], [data-menu-xmlid='gamification.gamification_goal_menu'], [data-menu-xmlid='gamification.gamification_badge_menu']"}
+  - shot: {id: sales-crm-gamification-badges-list, open: gamification.badge_list_action, mark: .o-kanban-button-new, crop: kanban}
+  - record: {key: badge, model: gamification.badge, values: {name: {en: Best closer, hu: Legjobb üzletkötő, es: Mejor cierre, ro: Cel mai bun vânzător}, description: {en: Most deals won in a month, hu: A hónap legtöbb megnyert üzlete, es: Más ventas ganadas en un mes, ro: Cele mai multe vânzări câștigate într-o lună}, rule_auth: everyone, rule_max: true, rule_max_number: 2}}
+  - shot: {id: sales-crm-gamification-badge-form, record: badge, open: gamification.badge_list_action, mark: "%rule_auth", crop: form}
+  - find: {key: def1, model: gamification.goal.definition, domain: [[id, "=", "@xml:gamification_sale_crm.definition_crm_nbr_new_leads"]]}
+  - find: {key: def2, model: gamification.goal.definition, domain: [[id, "=", "@xml:gamification_sale_crm.definition_crm_tot_invoices"]]}
+  - record: {key: challenge, model: gamification.challenge, values: {name: {en: Monthly sales target, hu: Havi értékesítési cél, es: Objetivo mensual de ventas, ro: Ținta lunară de vânzări}, period: monthly, visibility_mode: ranking, user_domain: "[('active', '=', True)]", line_ids: [{definition_id: "@def1", target_goal: 20}, {definition_id: "@def2", target_goal: {amount: {USD: 10000, HUF: 3500000, EUR: 9000, RON: 45000}}}]}}
+  - shot: {id: sales-crm-gamification-challenge-assignment, record: challenge, open: gamification.challenge_list_action, mark: "%user_domain", crop: form}
+  - shot: {id: sales-crm-gamification-challenge-goals, record: challenge, open: gamification.challenge_list_action, tab: goals, mark: "%line_ids tbody tr.o_data_row", crop: tab}
+
+  # --- Lead tracking, currency, resellers ----------------------------------------------------------
+  - record: {key: rule, model: website.tracking.crm.rule, values: {name: {en: Qualified, hu: Minősített, es: Cualificado, ro: Calificat}, trigger: stage, stage_id: "@xml:crm.stage_lead2", event_name: qualify_lead, value_source: expected}}
+  - shot: {id: crm-lead-tracking-rule, record: rule, open: website_crm_tracking.action_website_tracking_crm_rule, mark: ".o_inner_group:has(%event_name)"}
+  - write: {key: "@xml:base.EUR", values: {active: true}}
+  - write: {key: "@xml:base.USD", values: {active: true}}
+  - record: {key: rate, model: res.currency.rate, values: {name: "2026-03-01", currency_id: {en: "@xml:base.EUR", hu: "@xml:base.EUR", es: "@xml:base.USD", ro: "@xml:base.EUR"}, company_id: "@xml:base.main_company", company_rate: {en: 0.92, hu: 0.0026, es: 1.09, ro: 0.2}}}
+  - write: {key: "@xml:sales_team.team_sales_department", values: {default_currency_id: {field: [company, currency_id]}}}
+  - lead: {key: foreign, name: {en: Office furniture, hu: Irodabútor, es: Mobiliario de oficina, ro: Mobilier de birou}, partner: abroad, at: -4, stage: 2, values: {currency_id: {en: "@xml:base.EUR", hu: "@xml:base.EUR", es: "@xml:base.USD", ro: "@xml:base.EUR"}, expected_revenue_currency: 12000}}
+  - shot: {id: sales-crm-multi-currency-opportunity, record: foreign, mark: "%currency_id, %expected_revenue_currency"}
+  - shot: {id: sales-crm-resellers-activations, open: website_crm_partner_assign.res_partner_activation_act, mark: "th[data-name=active], td[name=active]", crop: list}
+  - write: &reseller {key: office_customer, values: {grade_id: "@xml:website_crm_partner_assign.res_partner_grade_data_gold", activation: "@xml:website_crm_partner_assign.res_partner_activation_data_fully_operational", website_published: true, website_short_description: {en: Complete office solutions., hu: Teljes körű irodai megoldások., es: Soluciones completas para oficinas., ro: Soluții complete pentru birouri.}}}
+  - write: {key: installer, values: {grade_id: "@xml:website_crm_partner_assign.res_partner_grade_data_gold", website_published: true, website_short_description: {en: Delivery and assembly., hu: Szállítás és összeszerelés., es: Entrega y montaje., ro: Livrare și montaj.}}}
+  - write: {key: timber, values: {grade_id: "@xml:website_crm_partner_assign.res_partner_grade_data_silver", website_published: true, website_short_description: {en: Custom woodwork., hu: Egyedi famunkák., es: Carpintería a medida., ro: Tâmplărie la comandă.}}}
+  - write: {key: "@xml:website_crm_partner_assign.res_partner_grade_data_gold", values: {website_published: true}}
+  - write: {key: "@xml:website_crm_partner_assign.res_partner_grade_data_silver", values: {website_published: true}}
+  - shot: {id: sales-crm-resellers-webpage, guest: true, path: /partners, crop: "#wrapwrap"}

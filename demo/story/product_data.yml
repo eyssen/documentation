@@ -1,0 +1,144 @@
+# Products: changing many at once, stock status for orders, extra price rules, attributes, references, materials, stages, sizes.
+base: product_data
+app: stock.menu_stock_root
+modules: [contacts, sale_management, sale_stock, purchase_stock, eyssen_accountant, website_sale, eyssen_product, eyssen_product_bulk_update, eyssen_product_bulk_update_ws, eyssen_product_bulk_add_sale,
+          eyssen_sale_out_of_stock, eyssen_product_pricelist_tag, eyssen_product_pricelist_tag_ribbon, eyssen_product_show_pricelist_price, product_currency_price,
+          eyssen_pricelist_price_pair, eyssen_pricelist_import, product_price_history, product_attribute_collection, supplier_color_code, eyssen_product_default_code,
+          eyssen_product_material, eyssen_product_stage, eyssen_product_season, eyssen_product_dimension]
+
+steps:
+  - settings: {group_product_variant: true, group_product_pricelist: true, group_uom: true}
+  - shot: {id: inventory-product-data-products-app, open: eyssen_product.action_product_template, app: &prod eyssen_product.menu_product, mark: .o_menu_sections}
+  - write: {key: desk_template, values: {is_storable: true}}
+  - write: {key: chair_template, values: {is_storable: true}}
+  - write: {key: drawer_template, values: {is_storable: true}}
+  - write: {key: lamp_template, values: {is_storable: true}}
+  - write: {key: shelf_template, values: {is_storable: true}}
+  - stock: {at: -60, name: {en: "Opening stock", hu: Nyitókészlet, es: "Existencias iniciales", ro: "Stoc inițial"}, lines: [[desk, 20], [chair, 8], [lamp, 40]]}
+  - record: {key: tag1, model: product.pricelist.tag, values: {name: {en: "Winter sale", hu: "Téli akció", es: "Rebajas de invierno", ro: "Reduceri de iarnă"}, color: 4}}
+  - record: {key: tag2, model: product.pricelist.tag, values: {name: {en: Clearance, hu: Kifutó, es: Liquidación, ro: "Lichidare de stoc"}, color: 1}}
+
+  # --- Attributes ------------------------------------------------------------------------------------
+  - record: {key: colour, model: product.attribute, values: {name: {en: Upholstery, hu: Kárpit, es: Tapizado, ro: Tapițerie}, display_type: color, create_variant: always, value_ids: [{name: &black {en: Black, hu: Fekete, es: Negro, ro: Negru}, html_color: "#1f1f1f", default_code_value: BLK}, {name: &white {en: White, hu: Fehér, es: Blanco, ro: Alb}, html_color: "#f5f5f5", default_code_value: WHT}, {name: &red {en: Red, hu: Piros, es: Rojo, ro: Roșu}, html_color: "#c0392b", default_code_value: RED}]}}
+  - record: {key: width, model: product.attribute, values: {name: {en: Width, hu: Szélesség, es: Ancho, ro: Lățime}, display_type: radio, create_variant: always, value_ids: [{name: {en: Standard, hu: Normál, es: Estándar, ro: Standard}}, {name: {en: Wide, hu: Széles, es: "Ancho especial", ro: Lat}}]}}
+  - record: {key: size, model: product.attribute, values: {name: {en: Size, hu: Méret, es: Tamaño, ro: Dimensiune}, display_type: pills, create_variant: always, value_ids: [{name: "120"}, {name: "140"}, {name: "160"}, {name: "180"}]}}
+  - find: {key: vb, model: product.attribute.value, domain: [[attribute_id, "=", "@colour"], [default_code_value, "=", BLK]]}
+  - find: {key: vw, model: product.attribute.value, domain: [[attribute_id, "=", "@colour"], [default_code_value, "=", WHT]]}
+  - find: {key: vr, model: product.attribute.value, domain: [[attribute_id, "=", "@colour"], [default_code_value, "=", RED]]}
+  - find: {key: wide, field: [width, value_ids]}
+  - shot: {id: inventory-product-attributes-options, record: colour, open: &attrs product.attribute_action, app: *prod, mark: "first: .o_form_sheet .o_group"}
+  - shot: {id: inventory-product-attributes-website-options, record: colour, open: *attrs, app: *prod, mark: "%visibility, %show_as_separate_product", crop: form}
+  - shot: {id: inventory-product-data-attribute-reference-value, record: colour, open: *attrs, app: *prod, mark: "th[data-name=default_code_value], td[name=default_code_value]", crop: form}
+  - record: {key: coll, model: product.attribute.collection, values: {name: {en: Seating, hu: Ülőbútor, es: Asientos, ro: Scaune}, attribute_ids: ["@colour", "@width"]}}
+  - record: {key: arm, model: product.template, values: {name: {en: Armchair, hu: Fotel, es: Sillón, ro: Fotoliu}, type: consu, is_storable: true, list_price: {round: 320}, standard_price: {round: 170}}}
+  - shot: {id: inventory-product-attributes-collection-wizard, record: arm, open: &products stock.product_template_action_product, tab: variants, do: [{click: "button[name=wizard_attribute_collection]"}, {click: ".modal %attribute_collection_id input"}, {click: ".o-autocomplete--dropdown-item:has-text('@coll.name')"}, {wait: ".modal %attribute_ids tr.o_data_row"}], mark: ".modal %attribute_collection_id", crop: modal}
+  - record: {key: cc1, model: product.attribute.value.supplier.color.code, values: {attribute_value_id: "@vb", supplier_id: "@timber", name: "099"}}
+  - record: {key: cc2, model: product.attribute.value.supplier.color.code, values: {attribute_value_id: "@vb", supplier_id: "@metal", name: BK}}
+  - shot: {id: inventory-product-attributes-supplier-color-code, record: colour, open: *attrs, app: *prod, do: [{click: "first: button[name=action_edit_color_codes]"}, {wait: ".modal tr.o_data_row"}], mark: ".modal .o_list_table", crop: modal}
+  - record: {key: stool, model: product.template, values: {name: {en: "Bar stool", hu: Bárszék, es: "Taburete de bar", ro: "Scaun de bar"}, type: consu, is_storable: true, list_price: {round: 110}, standard_price: {round: 60}, attribute_line_ids: [{attribute_id: "@colour", value_ids: ["@vb", "@vw", "@vr"]}]}}
+
+  # --- References, materials, stages, seasons, sizes ------------------------------------------------
+  - record: {key: rule, model: product.default.code.rule, values: {name: {en: "Seating references", hu: "Ülőbútor cikkszámok", es: "Referencias de asientos", ro: "Referințe scaune"}, filter_type: consu, line_ids: [{name: SH, type: fix, chars: ST, sequence: 1}, {name: "-", type: separator, chars: "-", sequence: 2}, {name: C, type: attribute, attribute_id: "@colour", attribute_value_field: ref, sequence: 3}, {name: "-", type: separator, chars: "-", sequence: 4}, {name: N, type: sequence, sequence_padding: 4, start_number: 1, sequence: 5}]}}
+  - shot: {id: inventory-product-data-reference-rule, record: rule, open: eyssen_product_default_code.action_product_default_code_rule, app: *prod, mark: ["%preview", "%line_ids"], crop: form}
+  - record: {key: g1, model: product.material.group, values: {name: {en: Seat, hu: Ülőlap, es: Asiento, ro: Șezut}}}
+  - record: {key: g2, model: product.material.group, values: {name: {en: Frame, hu: Váz, es: Estructura, ro: Cadru}}}
+  - record: {key: g3, model: product.material.group, values: {name: {en: Filling, hu: Tömés, es: Relleno, ro: Umplutură}}}
+  - record: {key: mt1, model: product.material, values: {name: {en: Leather, hu: Bőr, es: Piel, ro: Piele}, group_id: "@g1"}}
+  - record: {key: mt2, model: product.material, values: {name: {en: "Steel S235", hu: "S235 acél", es: "Acero S235", ro: "Oțel S235"}, group_id: "@g2", density: 7850, density_uom_id: {search: [uom.uom, [[name, ilike, "kg/m"]]]}}}
+  - record: {key: mt3, model: product.material, values: {name: {en: "Polyurethane foam", hu: "Poliuretán hab", es: "Espuma de poliuretano", ro: "Spumă poliuretanică"}, group_id: "@g3"}}
+  - write: {key: arm, values: {material_ids: [{group_id: "@g1", material_id: "@mt1", pct: 1}, {group_id: "@g2", material_id: "@mt2", pct: 1}, {group_id: "@g3", material_id: "@mt3", pct: 1}]}}
+  - shot: {id: inventory-product-data-material, record: arm, open: *products, tab: material, mark: ["%material_ids", "%material_info", "%main_material_id"], crop: form}
+  - record: {key: stg0, model: product.stage, values: {name: {en: "On sale", hu: "Értékesíthető", es: "En venta", ro: "În vânzare"}, sequence: 0, allow_sale_order_send: true, allow_sale_order_confirm: true, allow_purchase_order_send: true, allow_purchase_order_confirm: true, allow_stock_picking: true, allow_account_move: true}}
+  - record: {key: stg, model: product.stage, values: {name: {en: "In preparation", hu: "Előkészítés alatt", es: "En preparación", ro: "În pregătire"}, sequence: 1, allow_sale_order_send: true, allow_sale_order_confirm: false, allow_purchase_order_send: true, allow_purchase_order_confirm: true, allow_stock_picking: false, allow_account_move: false}}
+  - shot: {id: inventory-product-data-stage-form, record: stg, open: eyssen_product_stage.action_product_stage, app: *prod, mark: ".o_inner_group:has(%allow_sale_order_confirm)", crop: form}
+  - record: {key: proto, model: product.product, values: {name: {en: "Folding desk", hu: "Összecsukható asztal", es: "Escritorio plegable", ro: "Birou pliabil"}, type: consu, is_storable: true, list_price: {round: 260}, standard_price: {round: 140}, default_code: DESK-09}}
+  - find: {key: protot, field: [proto, product_tmpl_id]}
+  - write: {key: desk_template, values: {stage_id: "@stg0", default_code: DESK-01}}
+  - write: {key: chair_template, values: {stage_id: "@stg0", default_code: CHAIR-01}}
+  - write: {key: lamp_template, values: {stage_id: "@stg0", default_code: LAMP-01}}
+  - write: {key: drawer_template, values: {stage_id: "@stg0", default_code: DRAW-01}}
+  - write: {key: shelf_template, values: {stage_id: "@stg0", default_code: SHELF-01}}
+  - write: {key: arm, values: {stage_id: "@stg0"}}
+  - write: {key: protot, values: {stage_id: "@stg"}}
+  - order: {key: s1, partner: library, at: 0, lines: [[proto, 2]]}
+  - shot: {id: inventory-product-data-stage-blocked, record: s1, app: &sales sale.sale_menu_root, do: &confirm [{click: "first: button[name=action_confirm]:visible"}, {wait: .modal-content}], mark: ".modal .modal-body", crop: modal}
+  - record: {key: se1, model: season, values: {name: {en: "Spring 2025", hu: "Tavasz 2025", es: "Primavera 2025", ro: "Primăvara 2025"}, date_start: "2025-03-01", date_end: "2025-08-31", color: 10, product_tmpl_ids: ["@lamp_template"]}}
+  - record: {key: se2, model: season, values: {name: {en: "Fall 2025", hu: "Ősz 2025", es: "Otoño 2025", ro: "Toamna 2025"}, date_start: "2025-09-01", date_end: "2026-02-28", color: 2, product_tmpl_ids: ["@desk_template", "@drawer_template"]}}
+  - record: {key: se3, model: season, values: {name: {en: "Spring 2026", hu: "Tavasz 2026", es: "Primavera 2026", ro: "Primăvara 2026"}, date_start: "2026-03-01", date_end: "2026-08-31", color: 10, product_tmpl_ids: ["@arm", "@chair_template"]}}
+  - record: {key: se4, model: season, values: {name: {en: "Fall 2026", hu: "Ősz 2026", es: "Otoño 2026", ro: "Toamna 2026"}, date_start: "2026-09-01", date_end: "2027-02-28", color: 2}}
+  - shot: {id: inventory-product-data-seasons, open: eyssen_product_season.season_action, app: *prod, view: list}
+  - find: {key: metre, model: uom.uom, domain: [[id, "=", "@xml:uom.product_uom_meter"]]}
+  - find: {key: mm, model: uom.uom, domain: [[id, "=", "@xml:uom.product_uom_millimeter"]]}
+  - record: {key: beam, model: product.template, values: {name: {en: "IPE 200 steel beam", hu: "IPE 200 acélgerenda", es: "Viga de acero IPE 200", ro: "Grindă de oțel IPE 200"}, type: consu, is_storable: true, uom_id: "@metre", uom_po_id: "@metre", list_price: {round: 45}, standard_price: {round: 28}, default_code: IPE-200, dimension_uom_id: "@mm", dimension_figure: profile, profile_type: ih, dimension_x: 1000, dimension_y: 100, dimension_z: 200, dimension_wt: 5.6, dimension_tf: 8.5, weight_from_dimensions: true, material_ids: [{group_id: "@g2", material_id: "@mt2", pct: 1}]}}
+  - shot: {id: inventory-product-data-dimensions, record: beam, open: *products, tab: inventory, mark: ["%dimension_figure", "%dimension_area", "%weight_from_dimensions"], crop: form}
+
+  # --- Changing many products -----------------------------------------------------------------------
+  - shot: &bulk
+      id: inventory-bulk-editing-product-update
+      open: *products
+      view: list
+      context: {}
+      do: &pick [{click: "tr.o_data_row:nth-child(1) .o_list_record_selector input"}, {click: "tr.o_data_row:nth-child(2) .o_list_record_selector input"}, {click: "tr.o_data_row:nth-child(3) .o_list_record_selector input"}, {click: "tr.o_data_row:nth-child(4) .o_list_record_selector input"}, {click: ".o_cp_action_menus .dropdown-toggle"}, {click: ".o-dropdown--menu .o_menu_item:has-text('@name:eyssen_product_bulk_update.product_template_bulk_update_action')"}, {wait: .modal-content}]
+      mark: ".modal %pricelist_tag_ids_operation"
+      crop: modal
+  - shot: {<<: *bulk, id: inventory-bulk-editing-ecommerce-tab, mark: ".modal %website_id_operation, .modal %public_categ_ids_operation"}
+  - shot: {<<: *bulk, id: inventory-out-of-stock-bulk-update, mark: ".modal %sale_out_of_stock_status_manual"}
+  - shot:
+      id: inventory-bulk-editing-variant-attributes
+      open: stock.stock_product_normal_action
+      app: *prod
+      view: list
+      context: {}
+      domain: [[product_tmpl_id, "=", "@stool"]]
+      do: [{click: "thead .o_list_record_selector input"}, {click: ".o_cp_action_menus .dropdown-toggle"}, {click: ".o-dropdown--menu .o_menu_item:has-text('@name:eyssen_product_bulk_update.product_product_bulk_update_action')"}, {wait: .modal-content}]
+      mark: ".modal %attribute_line_operation"
+      crop: modal
+  - order: {key: s2, partner: school, at: 0, lines: []}
+  - shot: {id: inventory-bulk-editing-bulk-add-sale, record: s2, app: *sales, do: [{click: "button[name=action_add_bulk_product]"}, {wait: ".modal %data textarea"}, {click: ".modal %with_qty input"}, {fill: [".modal %data textarea", "DESK-01;4\nCHAIR-01;16\nLAMP-01;10\nDRAW-01;6"]}, {key: Tab}], mark: ".modal %based_on, .modal %duplication", crop: modal}
+
+  # --- Stock status on orders ------------------------------------------------------------------------
+  - order: {key: b1, partner: restaurant, at: -2, lines: [[chair, 11]], then: action_confirm}
+  - shot: {id: inventory-out-of-stock-product-auto, record: chair_template, open: *products, tab: inventory, mark: "%sale_out_of_stock_status", crop: form}
+  - shot: {id: inventory-out-of-stock-settings, setting: module_eyssen_sale_out_of_stock_settings, app: base.menu_administration, do: [{click: ".settings_tab .tab[data-key=eyssen_base]"}]}
+  - write: {key: chair_template, values: {sale_backorder_policy: disabled}}
+  - order: {key: s3, partner: library, at: 0, lines: [[desk, 1], [chair, 6]]}
+  - shot: {id: inventory-out-of-stock-order-warning, record: s3, app: *sales, mark: [".alert-danger", "th[data-name=sale_out_of_stock_status], td[name=sale_out_of_stock_status]"]}
+  - shot: {id: inventory-out-of-stock-confirm-blocked, record: s3, app: *sales, do: *confirm, mark: ".modal .modal-body", crop: modal}
+  - settings: {sale_out_of_stock_mode: manual}
+  - write: {key: chair_template, values: {sale_out_of_stock_status_manual: preorder}}
+  - shot: {id: inventory-out-of-stock-product-manual, record: chair_template, open: *products, tab: inventory, mark: "%sale_out_of_stock_status_manual", crop: form}
+
+  # --- Prices ----------------------------------------------------------------------------------------
+  - write: {key: desk_template, values: {pricelist_tag_ids: ["@tag1", "@tag2"]}}
+  - find: {key: list, model: product.pricelist, domain: []}
+  - write: {key: list, values: {name: {en: Public, hu: Publikus, es: Público, ro: Public}, item_ids: [{applied_on: tag, display_applied_on: tag, tag_id: "@tag1", compute_price: percentage, percent_price: 20}], display_on_product_form: true, display_on_product_list: true, display_on_product_kanban: true}}
+  - shot: {id: inventory-pricing-pricelist-tag-rule, record: list, open: &lists product.product_pricelist_action2, app: *sales, mark: "%item_ids tr.o_data_row"}
+  - shot: {id: inventory-pricing-pricelist-tags-on-product, record: desk_template, open: *products, mark: "%pricelist_tag_ids", crop: form}
+  - record: {key: rib, model: product.ribbon, values: {name: {en: Sale, hu: Akció, es: Oferta, ro: Reducere}, bg_color: "#c0392b", text_color: "#ffffff", position: left}}
+  - write: {key: tag1, values: {ribbon_id: "@rib"}}
+  - shot: {id: inventory-pricing-tag-ribbon, open: eyssen_product_pricelist_tag.product_pricelist_tag_action, app: *sales, mark: "th[data-name=ribbon_id], td[name=ribbon_id]"}
+  - shot: {id: inventory-pricing-show-pricelist-price-settings, record: list, open: *lists, app: *sales, mark: "%display_on_product_form, %display_on_product_list, %display_on_product_kanban", crop: form}
+  - record: {key: li2, model: product.pricelist, values: {name: {en: Resellers, hu: Viszonteladók, es: Distribuidores, ro: Distribuitori}, display_on_product_form: true, item_ids: [{applied_on: 3_global, compute_price: percentage, percent_price: 25}]}}
+  - record: {key: li3, model: product.pricelist, values: {name: {en: "Regular customers", hu: Törzsvásárlók, es: "Clientes habituales", ro: "Clienți fideli"}, display_on_product_form: true, item_ids: [{applied_on: 3_global, compute_price: percentage, percent_price: 8}]}}
+  - shot: {id: inventory-pricing-all-prices-on-product, record: desk_template, open: *products, mark: ".o_field_widget[name^=x_eyssen_pricelist]", crop: form}
+  - find: {key: cur, model: res.currency, archived: true, domain: [[name, "=", {en: EUR, hu: EUR, es: USD, ro: EUR}]]}
+  - write: {key: cur, values: {active: true, show_on_product_price: true, product_price_markup: 2.5}}
+  - record: {key: rate, model: res.currency.rate, values: {currency_id: "@cur", name: "2026-03-01", company_id: "@company", rate: {en: 0.9, hu: 0.0025, es: 1.1, ro: 0.2}}}
+  - shot: {id: inventory-pricing-currency-settings, record: cur, open: base.action_currency_form, app: account.menu_finance, mark: "%show_on_product_price, %product_price_markup", crop: form}
+  - record: {key: imp, model: product.template, values: {name: {en: "Danish lounge chair", hu: "Dán pihenőfotel", es: "Butaca danesa", ro: "Fotoliu danez"}, type: consu, is_storable: true, foreign_currency_id: "@cur", foreign_price: 100, standard_price: {round: 55}, default_code: CHAIR-20}}
+  - shot: {id: inventory-pricing-foreign-price, record: imp, open: *products, mark: "%foreign_currency_id, %foreign_price", crop: form}
+  - record: {key: li4, model: product.pricelist, values: {name: {en: "Fixed price pairs", hu: "Rögzített árpárok", es: "Pares de precios fijos", ro: "Perechi de prețuri fixe"}, item_ids: [{applied_on: 3_global, compute_price: price_pair}]}}
+  - find: {key: it4, field: [li4, item_ids]}
+  - find: {key: other, model: res.currency, archived: true, domain: [[id, "=", "@xml:base.GBP"]]}
+  - write: {key: other, values: {active: true}}
+  - record: {key: pp1, model: pricelist.price.pair, values: {pricelist_item_id: "@it4", base_price: {round: 100}, line_ids: [{currency_id: "@cur", price: 99}, {currency_id: "@other", price: 85}]}}
+  - record: {key: pp2, model: pricelist.price.pair, values: {pricelist_item_id: "@it4", base_price: {round: 200}, line_ids: [{currency_id: "@cur", price: 195}, {currency_id: "@other", price: 169}]}}
+  - shot: {id: inventory-pricing-price-pair-rule, record: li4, open: *lists, app: *sales, do: [{click: "%item_ids tr.o_data_row td[name=price], %item_ids tr.o_data_row td:nth-child(2)"}, {wait: ".modal %price_pair_ids"}], mark: ".modal %price_pair_ids", crop: modal}
+  - shot: {id: inventory-pricing-price-pair-import, record: li4, open: *lists, app: *sales, do: [{click: "%item_ids tr.o_data_row td[name=price], %item_ids tr.o_data_row td:nth-child(2)"}, {click: ".modal button[name=action_open_price_pair_import]"}, {wait: ".modal %mode"}], mark: "last: .modal %mode", crop: "last: .modal-content"}
+  - shot: {id: inventory-pricing-pricelist-import, record: li2, open: *lists, app: *sales, do: [{click: ".o_statusbar_buttons button[name=action_import], button:has-text('Import')"}, {wait: ".modal %input"}], mark: ".modal %input, .modal button[name=action_import]", crop: modal}
+  - record: {key: e1, model: product.price.event, values: &ev {product_id: "@desk", price_type: list_price, old_price: {round: 390}, new_price: {round: 420}, effective_date: "2025-06-02 08:00:00", user_id: "@xml:base.user_admin"}}
+  - record: {key: e2, model: product.price.event, values: {<<: *ev, price_type: standard_price, old_price: {round: 230}, new_price: {round: 252}, effective_date: "2025-09-15 08:00:00"}}
+  - record: {key: e3, model: product.price.event, values: {<<: *ev, old_price: {round: 420}, new_price: {round: 450}, effective_date: "2025-11-03 08:00:00"}}
+  - record: {key: e4, model: product.price.event, values: {<<: *ev, price_type: pricelist, pricelist_id: "@li2", old_price: {round: 330}, new_price: {round: 315}, effective_date: "2026-01-12 08:00:00"}}
+  - record: {key: e5, model: product.price.event, values: {<<: *ev, price_type: pricelist, pricelist_id: "@li3", old_price: {round: 414}, new_price: {round: 405}, effective_date: "2026-02-20 08:00:00"}}
+  - shot: {id: inventory-pricing-price-history, record: desk_template, open: *products, tab: price_history, mark: "th[data-name=old_price], td[name=old_price], th[data-name=new_price], td[name=new_price]", crop: form}

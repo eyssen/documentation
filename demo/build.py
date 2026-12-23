@@ -300,6 +300,7 @@ class Story:
         company = self.env['res.company'].create({
             'name': s['name'], 'country_id': country.id, 'currency_id': country.currency_id.id,
             'email': self.world['company_email'], 'logo': self.env.ref('base.main_company').logo,
+            'external_report_layout_id': self.env.ref('web.external_layout_standard').id,
             'iap_enrich_auto_done': True, **{k: self.value(v) for k, v in s.get('values', {}).items()}})
         # Only this company, so that the web client cannot stay in the one before it.
         self.user.write({'company_ids': [Command.set(company.ids)], 'company_id': company.id})
@@ -366,6 +367,9 @@ class Story:
                              'tel:+1 (650) 555-0111': 'tel:' + conf['phone'], '+1 (650) 555-0111': conf['phone']}.items():
                 env.cr.execute("UPDATE ir_ui_view SET arch_db = replace(arch_db::text, %s, %s)::jsonb WHERE arch_db::text LIKE %s",
                                (old, new, f'%{old}%'))
+        # The settings page does not open with a module that leaves the technical name of its section out.
+        env.cr.execute("UPDATE ir_ui_view SET arch_db = replace(arch_db::text, %s, %s)::jsonb WHERE model = 'res.config.settings'",
+                       ('<app data-string=\\"Sign\\"', '<app name=\\"sign\\" data-string=\\"Sign\\"'))
         company.partner_id.lang = conf['code']
         env.ref('base.public_user').with_context(active_test=False).lang = conf['code']  # pages without a login, such as the kiosk
         self.user = user
@@ -754,13 +758,13 @@ class Story:
             self.step_pay({'key': s['key']})
 
     def step_move(self, s):
-        """Short form for an invoice, bill or refund. A line is [product, quantity, price]; the price is a round sum
+        """Short form for an invoice, bill or refund. A line is [product or a text of several words, quantity, price]; the price is a round sum
         (see ROUND), or in the currency of the document with `raw`."""
         moment = self.at(s.get('at'))
         lines = []
         for product, quantity, *price in s['lines']:
             line = {'quantity': quantity}
-            if isinstance(product, str):
+            if isinstance(product, str) and ' ' not in product:
                 line['product_id'] = self.ids[product]
             else:
                 line['name'] = self.value(product)
@@ -1038,16 +1042,20 @@ class Story:
         def flat(steps):  # a list of steps can hold another one, by its YAML anchor
             return [one for step in steps for one in (flat(step) if isinstance(step, list) else [step])]
 
+        def name_of(match):
+            record = self.env.ref(match[1])
+            return record.name if record._name == 'ir.ui.menu' else record.display_name
+
         def fields(value):
             if isinstance(value, str):
-                value = re.sub(r'@name:([\w.]+)', lambda m: self.env.ref(m[1]).display_name, value)  # entries of the Actions menu
+                value = re.sub(r'@name:([\w.]+)', name_of, value)  # entries of the Actions menu, menus
                 value = re.sub(r'@xml:([\w.]+)', lambda m: str(self.env.ref(m[1]).id), value)  # buttons of actions
                 value = re.sub(r'@(\w+)(\.\w+)?', lambda m: str(self.value(m[0])) if m[1] in self.ids else m[0], value)  # names and ids of records
                 return re.sub(r'%([a-z]\w*)', r'.o_field_widget[name=\1]', value)
             if isinstance(value, list):
                 return [fields(v) for v in value]
             return value
-        for name in ('highlight', 'crop', 'ready'):
+        for name in ('highlight', 'crop', 'ready', 'hide'):
             if name in s:
                 s[name] = fields(s[name])
         s['do'] = [{verb: [fields(arg[0]), *arg[1:]] if isinstance(arg, list) else fields(arg)}

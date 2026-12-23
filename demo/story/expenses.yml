@@ -1,0 +1,96 @@
+# Expenses of the employees: reports, approval, posting, repayment, reinvoicing.
+base: expenses
+app: hr_expense.menu_hr_expense_root
+modules: [contacts, account, hr_expense, sale_management, sale_expense]
+
+steps:
+  - write: {key: me, values: {work_email: anna@eyssen.example}}
+  - record: {key: e1, model: hr.employee, values: {name: {en: Laura Bennett, hu: Szabó Eszter, es: Marta Serrano Gil, ro: Ioana Stan}, work_email: laura@eyssen.example}}
+  - record: {key: e2, model: hr.employee, values: {name: {en: Michael Torres, hu: Kiss Péter, es: Diego Molina Vega, ro: Radu Marin}, work_email: michael@eyssen.example}}
+  - record: {key: e3, model: hr.employee, values: {name: {en: Grace Miller, hu: Varga Júlia, es: Elena Castro León, ro: Elena Munteanu}, work_email: grace@eyssen.example}}
+  - shot: {id: finance-expenses-log-expenses-authenticated-email-address, record: me, open: hr.open_view_employee_list_my, app: hr.menu_hr_root, mark: "%work_email"}
+
+  # --- Categories ------------------------------------------------------------------------------------
+  - find: {key: meal, model: product.product, domain: [[id, "=", "@xml:hr_expense.expense_product_meal"]]}
+  - find: {key: travel, model: product.product, domain: [[id, "=", "@xml:hr_expense.expense_product_travel_accommodation"]]}
+  - find: {key: mileage, model: product.product, domain: [[id, "=", "@xml:hr_expense.expense_product_mileage"]]}
+  - find: {key: phone, model: product.product, domain: [[id, "=", "@xml:hr_expense.expense_product_communication"]]}
+  - find: {key: general, model: product.product, domain: [[id, "=", "@xml:hr_expense.product_product_no_cost"]]}
+  - write: {key: mileage, values: {standard_price: {en: 0.7, hu: 95, es: 0.26, ro: 1.8}}}
+  - write: {key: travel, values: {expense_policy: sales_price}}
+  - shot: {id: finance-expenses-expense-categories-default-categories, open: &cats hr_expense.hr_expense_product, view: list}
+  - shot: {id: finance-expenses-log-expenses-ref, open: *cats, view: list, mark: "th[data-name=default_code], td[name=default_code]", crop: list}
+  - record: {key: tools, model: product.product, values: {name: {en: Tools, hu: Szerszámok, es: Herramientas, ro: Scule}, default_code: TOOL, type: service, can_be_expensed: true, standard_price: 0, property_account_expense_id: "@expense"}}
+  - shot: {id: finance-expenses-expense-categories-new-expense-category, record: tools, open: *cats, mark: "%standard_price, %default_code", crop: form}
+  - record: {key: advice, model: product.product, values: {name: {en: Consulting (hourly), hu: Tanácsadás (óradíj), es: Consultoría (por hora), ro: Consultanță (pe oră)}, default_code: CONS, type: service, can_be_expensed: true, list_price: {round: 80}, standard_price: 0, expense_policy: sales_price, property_account_expense_id: "@expense"}}
+  - shot: {id: finance-expenses-expense-categories-reimbursement-category, record: advice, open: *cats, mark: "%expense_policy", crop: form}
+
+  # --- Half a year of paid expenses ------------------------------------------------------------------
+  - record: {key: old1, model: hr.expense.sheet, values: &sheet {employee_id: "@e1", name: {en: January expenses, hu: Januári költségek, es: Gastos de enero, ro: Cheltuieli ianuarie}, expense_line_ids: [{employee_id: "@e1", product_id: "@travel", date: "2026-01-14", total_amount_currency: {round: 320}, name: &hotel {en: Hotel, hu: Szálloda, es: Hotel, ro: Hotel}}, {employee_id: "@e1", product_id: "@meal", date: "2026-01-14", total_amount_currency: {round: 46}, name: &dinner {en: Dinner, hu: Vacsora, es: Cena, ro: Cină}}]}, then: &paid [_do_submit, _do_approve]}
+  - record: {key: old2, model: hr.expense.sheet, values: {employee_id: "@e2", name: {en: February expenses, hu: Februári költségek, es: Gastos de febrero, ro: Cheltuieli februarie}, expense_line_ids: [{employee_id: "@e2", product_id: "@travel", date: "2026-02-05", total_amount_currency: {round: 210}, name: *hotel}, {employee_id: "@e2", product_id: "@phone", date: "2026-02-20", total_amount_currency: {round: 35}, name: &mobile {en: Mobile plan, hu: Mobil előfizetés, es: Tarifa móvil, ro: Abonament mobil}}]}, then: *paid}
+  - record: {key: old3, model: hr.expense.sheet, values: {employee_id: "@e3", name: {en: Trade fair, hu: Szakkiállítás, es: Feria profesional, ro: Târg de specialitate}, expense_line_ids: [{employee_id: "@e3", product_id: "@travel", date: "2026-02-11", total_amount_currency: {round: 540}, name: *hotel}, {employee_id: "@e3", product_id: "@meal", date: "2026-02-12", total_amount_currency: {round: 62}, name: *dinner}]}, then: *paid}
+  - write: {key: old1, values: {}, then: [action_sheet_move_post]}
+  - write: {key: old2, values: {}, then: [action_sheet_move_post]}
+
+  # --- Logging ---------------------------------------------------------------------------------------
+  - record: {key: x1, model: hr.expense, values: {employee_id: "@me", product_id: "@meal", date: "2026-03-05", total_amount_currency: {round: 84}, payment_mode: own_account, name: {en: Client lunch, hu: Ügyfélebéd, es: Comida con cliente, ro: Prânz cu clientul}, description: {en: Meeting about the new library furniture., hu: Megbeszélés az új könyvtári bútorokról., es: Reunión sobre el mobiliario nuevo de la biblioteca., ro: Întâlnire despre mobilierul nou al bibliotecii.}}}
+  - record: {key: x2, model: hr.expense, values: {employee_id: "@me", product_id: "@travel", date: "2026-03-06", total_amount_currency: {round: 38}, payment_mode: own_account, name: {en: Taxi to the airport, hu: Taxi a repülőtérre, es: Taxi al aeropuerto, ro: Taxi la aeroport}}}
+  - shot: {id: finance-expenses-log-expenses-expense-filled-in, record: x1, open: &mine hr_expense.hr_expense_actions_my_all, mark: "%total_amount_currency, %payment_mode"}
+  - shot: {id: finance-expenses-expense-reports-create-report, open: *mine, view: list, domain: [[state, "=", draft]], do: &both [{click: "tr.o_data_row:nth-child(1) .o_list_record_selector input"}, {click: "tr.o_data_row:nth-child(2) .o_list_record_selector input"}], mark: ["td.o_list_record_selector", "last: .o_control_panel_main_buttons button"]}
+  - record: {key: r1, model: hr.expense, values: {employee_id: "@me", product_id: "@general", date: {day: 0}, total_amount_currency: 0, name: taxi-2026-03-09.pdf}}
+  - record: {key: r2, model: hr.expense, values: {employee_id: "@me", product_id: "@general", date: {day: 0}, total_amount_currency: 0, name: {en: hotel-dallas.pdf, hu: hotel-szeged.pdf, es: hotel-madrid.pdf, ro: hotel-cluj.pdf}}}
+  - shot: {id: finance-expenses-log-upload-generate-expenses, open: *mine, view: list, domain: [[product_id, "=", "@general"]], mark: ["th[data-name=name], td[name=name]", ".o_control_panel .o_button_upload_expense, .o_control_panel .o_list_button_upload, .o_control_panel button[title], .o_control_panel .btn:has(.fa-upload)"]}
+  - record: {key: s1, model: hr.expense.sheet, values: {employee_id: "@me", name: {en: Client visit in Dallas, hu: Szegedi ügyféllátogatás, es: Visita a cliente en Madrid, ro: Vizită la client în Cluj}, expense_line_ids: ["@x1", "@x2"]}}
+  - shot: {id: finance-expenses-expense-reports-expense-report-summary, record: s1, open: &reports hr_expense.action_hr_expense_sheet_my_all, mark: "%name, %user_id"}
+  - shot: {id: finance-expenses-expense-reports-submit-report, record: s1, open: *reports, mark: "button[name=action_submit_sheet]", crop: form}
+
+  # --- Approval --------------------------------------------------------------------------------------
+  - record: {key: t1, model: hr.expense.sheet, values: {employee_id: "@e1", name: {en: Trip to Houston, hu: Debreceni út, es: Viaje a Sevilla, ro: Deplasare la Iași}, expense_line_ids: [{employee_id: "@e1", product_id: "@travel", date: "2026-03-03", total_amount_currency: {round: 165}, name: *hotel}, {employee_id: "@e1", product_id: "@meal", date: "2026-03-03", total_amount_currency: {round: 45}, name: *dinner}]}, then: [_do_submit]}
+  - record: {key: t2, model: hr.expense.sheet, values: {employee_id: "@e2", name: {en: March phone costs, hu: Márciusi telefonköltség, es: Gastos de teléfono de marzo, ro: Costuri telefon martie}, expense_line_ids: [{employee_id: "@e2", product_id: "@phone", date: "2026-03-02", total_amount_currency: {round: 35}, name: *mobile}]}, then: [_do_submit]}
+  - record: {key: t3, model: hr.expense.sheet, values: {employee_id: "@e3", name: {en: Supplier visit, hu: Beszállítói látogatás, es: Visita a proveedor, ro: Vizită la furnizor}, expense_line_ids: [{employee_id: "@e3", product_id: "@meal", date: "2026-03-04", total_amount_currency: {round: 52}, name: *dinner}]}, then: [_do_submit]}
+  - shot: {id: finance-expenses-approve-expenses-expense-reports-list, open: &all hr_expense.action_hr_expense_sheet_all, view: list, domain: [[state, "=", submit]], mark: "th[data-name=state], td[name=state]"}
+  - shot: {id: finance-expenses-approve-expenses-approve-multiple, open: *all, view: list, domain: [[state, "=", submit]], do: &every [{click: "thead .o_list_record_selector input"}], mark: ["td.o_list_record_selector", "last: .o_control_panel_main_buttons button"], crop: .o_action_manager}
+  - shot: {id: finance-expenses-approve-expenses-approve-individual, record: t1, open: *all, mark: "button[name=action_approve_expense_sheets], button[name=action_refuse_expense_sheets]", crop: form}
+  - shot:
+      id: finance-expenses-approve-expenses-chatter
+      record: t1
+      open: *all
+      do: [{click: .o-mail-Chatter-sendMessage}, {fill: [".o-mail-Composer-input", {en: "Please attach the hotel receipt, it is missing.", hu: "Kérlek, csatold a szállodai számlát, mert hiányzik.", es: "Adjunta el recibo del hotel, falta.", ro: "Te rog să atașezi chitanța de la hotel, lipsește."}]}]
+      mark: .o-mail-Composer
+      crop: .o-mail-Chatter
+  - shot:
+      id: finance-expenses-approve-expenses-refuse-expense
+      record: t3
+      open: *all
+      do: [{click: "button[name=action_refuse_expense_sheets]"}, {wait: .modal-content}, {fill: [".modal %reason input, .modal %reason textarea", {en: Receipt missing for the dinner, hu: Hiányzik a vacsora nyugtája, es: Falta el recibo de la cena, ro: Lipsește bonul pentru cină}]}]
+      mark: ".modal %reason"
+      crop: modal
+
+  # --- Posting and repayment -------------------------------------------------------------------------
+  - write: {key: t1, values: {}, then: [_do_approve]}
+  - write: {key: t2, values: {}, then: [_do_approve]}
+  - shot: {id: finance-expenses-post-expenses-approved-expenses, open: *all, view: list, domain: [[state, "=", approve]], mark: "th[data-name=state], td[name=state]"}
+  - shot: {id: finance-expenses-post-expenses-post-one, record: t1, open: *all, mark: "button[name=action_sheet_move_post]", crop: form}
+  - shot: {id: finance-expenses-post-expenses-post-entries, open: *all, view: list, domain: [[state, "=", approve]], do: *every, mark: "last: .o_control_panel_main_buttons button", crop: .o_action_manager}
+  - write: {key: t1, values: {}, then: [action_sheet_move_post]}
+  - write: {key: old3, values: {}, then: [action_sheet_move_post]}
+  - shot: {id: finance-expenses-reimburse-settings, open: hr_expense.action_hr_expense_configuration, mark: ".o_setting_box:has(%company_expense_allowed_payment_method_line_ids)"}
+  - shot: {id: finance-expenses-reimburse-payment, record: t1, open: *all, do: [{click: "button[name=action_register_payment]"}, {wait: .modal-content}], mark: ".modal %journal_id, .modal %payment_method_line_id", crop: modal}
+  - record: {key: again, model: hr.expense.sheet, values: {employee_id: "@e1", name: {en: Phone costs, hu: Telefonköltség, es: Gastos de teléfono, ro: Costuri de telefon}, expense_line_ids: [{employee_id: "@e1", product_id: "@phone", date: "2026-03-01", total_amount_currency: {round: 35}, name: *mobile}]}, then: *paid}
+  - write: {key: again, values: {}, then: [action_sheet_move_post]}
+  - shot: {id: finance-expenses-reimburse-repay-multiple, open: *all, view: list, domain: [[employee_id, "=", "@e1"], [state, "=", post]], do: [*every, {click: "last: .o_control_panel_main_buttons button"}, {wait: .modal-content}], mark: ".modal %group_payment, .modal label[for^=group_payment]", crop: modal}
+
+  # --- Reinvoicing -----------------------------------------------------------------------------------
+  - order: {key: so, partner: library, at: -12, lines: [[shelf, 6], [lamp, 4]], then: action_confirm}
+  - record: {key: site, model: hr.expense.sheet, values: {employee_id: "@me", name: {en: Library furniture project, hu: Könyvtárbútor projekt, es: Proyecto de mobiliario de biblioteca, ro: Proiect mobilier de bibliotecă}, expense_line_ids: [{employee_id: "@me", product_id: "@travel", date: "2026-03-07", total_amount_currency: {round: 96}, sale_order_id: "@so", name: {en: Site visit, hu: Helyszíni felmérés, es: Visita a la obra, ro: Vizită la fața locului}}]}}
+  - find: {key: visit, field: [site, expense_line_ids]}
+  - shot: {id: finance-expenses-reinvoice-expenses-reinvoice-expense-form, record: visit, open: *mine, mark: "%sale_order_id", crop: form}
+  - write: {key: site, values: {}, then: *paid}
+  - write: {key: site, values: {}, then: [action_sheet_move_post]}
+  - shot: {id: finance-expenses-reinvoice-expenses-reinvoice-approved, record: site, open: *all, mark: "button[name=action_open_sale_orders]", crop: form}
+  - shot: {id: finance-expenses-reinvoice-expenses-reinvoiced, record: so, app: sale.sale_menu_root, mark: "last: %order_line tr.o_data_row", crop: form}
+
+  # --- Reporting -------------------------------------------------------------------------------------
+  - shot: {id: finance-expenses-expenses-analysis-default-report, open: &report hr_expense.hr_expense_actions_all}
+  - shot: {id: finance-expenses-expenses-analysis-by-employee, open: *report, view: pivot, context: {pivot_measures: [total_amount], pivot_row_groupby: [employee_id], pivot_column_groupby: []}, do: &sort [{click: "last: .o_pivot_measure_row"}, {click: "last: .o_pivot_measure_row"}], mark: "last: .o_pivot_measure_row", crop: .o_pivot}
+  - shot: {id: finance-expenses-expenses-analysis-by-category, open: *report, view: pivot, context: {pivot_measures: [total_amount], pivot_row_groupby: [product_id], pivot_column_groupby: [employee_id]}, do: *sort, mark: ".o_pivot tbody th", crop: .o_pivot}

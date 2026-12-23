@@ -53,12 +53,18 @@ ACTIONS = {  # the menu in which a record opens when the step names no other
     'account.move': 'account.action_move_out_invoice_type',
     'purchase.order': 'purchase.purchase_form_action',
     'product.template': 'sale.product_template_action',
+    'account.tax': 'account.action_tax_form',
+    'account.journal': 'account.action_account_journal_form',
+    'account.payment.term': 'account.action_payment_term_form',
+    'account.fiscal.position': 'account.action_account_fiscal_position_form',
+    'account.account': 'account.action_account_form',
     'crm.lead': 'crm.crm_lead_action_pipeline',
     'crm.team': 'sales_team.crm_team_action_config',
     'hr.expense': 'hr_expense.hr_expense_actions_my_all',
     'hr.expense.sheet': 'hr_expense.action_hr_expense_sheet_my_all',
     'project.task': 'project.action_view_all_task',
 }
+ROUND = {'USD': 1, 'EUR': 1, 'HUF': 400, 'RON': 5}  # what a round example sum is multiplied with
 PASSWORD = 'demo'  # local throw-away databases only
 
 
@@ -167,12 +173,16 @@ class Story:
             return self.today + datetime.timedelta(days=val['day'])
         if isinstance(val, dict) and set(val) == {'amount'}:
             return val['amount'][self.conf['currency']]
+        if isinstance(val, dict) and set(val) == {'round'}:  # a round sum, the same example in every currency
+            return val['round'] * ROUND[self.conf['currency']]
         if isinstance(val, dict) and set(val) == {'pdf'}:
             spec = val['pdf']
             return paper.make_pdf(self.value(spec['title']), [self.value(line) for line in spec.get('lines', [])],
                                   [(self.value(label), name) for label, name in spec.get('fields', [])])
         if isinstance(val, dict) and set(val) == {'analytic'}:  # everything on one analytic account
             return {str(self.value(val['analytic'])): 100}
+        if isinstance(val, dict) and set(val) == {'split'}:  # shares on several analytic accounts
+            return {str(self.ids[key]): share for key, share in val['split']}
         if isinstance(val, dict) and set(val) == {'image'}:
             return drawings.product_image(val['image'])
         if isinstance(val, dict) and set(val) == {'logo'}:
@@ -240,6 +250,13 @@ class Story:
         user = env.ref('base.user_admin')
         user.write({'name': world['user'][lang], 'lang': conf['code'], 'tz': conf['tz'], 'password': PASSWORD,
                     'email': 'sales@eyssen.example', 'signature': False, 'eyssen_color_scheme': 'light'})
+        category = env['product.category'].search([], limit=1).with_company(company)
+        for key, record in {  # what the chart of accounts brings along
+                'company': company, 'sale_tax': company.account_sale_tax_id, 'purchase_tax': company.account_purchase_tax_id,
+                'income': category.property_account_income_categ_id, 'expense': category.property_account_expense_categ_id,
+                **{kind: env['account.journal'].search([('type', '=', kind), ('company_id', '=', company.id)], limit=1)
+                   for kind in ('bank', 'cash', 'sale', 'purchase', 'general')}}.items():
+            self.keep(key, record)
         if 'stock.warehouse' in env:
             env['stock.warehouse'].search([]).write({'name': vals['name']})
         if 'hr.employee' in env:
@@ -333,7 +350,8 @@ class Story:
             records = self.env[self.models[key]].browse(self.ids[key]).mapped(name)
             self.keep(s['key'], records.sorted('id')[-1])
         else:
-            self.keep(s['key'], self.env[s['model']].browse(self.value({'search': [s['model'], s['domain']]})))
+            domain = [tuple(self.value(v) for v in term) if isinstance(term, list) else term for term in s['domain']]
+            self.keep(s['key'], self.env[s['model']].search(domain, order=s.get('order'), limit=1))
 
     def step_lead(self, s):
         """A lead or an opportunity. `revenue` is in USD, `won` and `lost` are the day on which it was closed."""
@@ -382,9 +400,12 @@ class Story:
                 message_type=s.get('kind', 'comment'), subtype_xmlid='mail.mt_comment', notify_author=False)
 
     def step_deliver(self, s):
-        """Send out everything that is left on an order."""
+        """Send out everything that is left on an order, or do one transfer."""
         self.at(s.get('at'))
         self.env.invalidate_all()
+        if 'record' in s:
+            self.env['stock.picking'].with_user(self.user).browse(self.ids[s['record']]).with_context(skip_backorder=True).button_validate()
+            return
         order = self.env['sale.order'].with_user(self.user).browse(self.ids[s['order']])
         order.picking_ids.filtered(lambda p: p.state not in ('done', 'cancel')).with_context(skip_backorder=True).button_validate()
         self.keep(s['order'] + '_out', order.picking_ids.sorted('id')[-1])
@@ -405,6 +426,29 @@ class Story:
             invoice.action_post()
         if s.get('pay'):
             self.step_pay({'key': s['key']})
+
+    def step_move(self, s):
+        """Short form for an invoice, bill or refund. A line is [product, quantity, price]; the price is a round sum
+        (see ROUND), or in the currency of the document with `raw`."""
+        moment = self.at(s.get('at'))
+        lines = []
+        for product, quantity, *price in s['lines']:
+            line = {'quantity': quantity}
+            if isinstance(product, str):
+                line['product_id'] = self.ids[product]
+            else:
+                line['name'] = self.value(product)
+            if price:
+                line['price_unit'] = price[0] if s.get('raw') else self.value({'round': price[0]})
+            lines.append(Command.create(line))
+        move = self.env['account.move'].with_user(self.user).create({
+            'move_type': s.get('type', 'out_invoice'), 'partner_id': self.ids[s['partner']], 'invoice_date': moment.date(),
+            'date': moment.date(), **{k: self.value(v) for k, v in s.get('values', {}).items()}, 'invoice_line_ids': lines})
+        self.keep(s['key'], move)
+        if s.get('post') or s.get('pay'):
+            move.action_post()
+        if s.get('pay'):
+            self.step_pay({'key': s['key'], 'at': s.get('at') if s['pay'] is True else s['pay']})
 
     def step_pay(self, s):
         self.at(s.get('at'))
@@ -442,6 +486,40 @@ class Story:
         if s.get('then'):
             getattr(order, s['then'])()
             order.date_order = moment
+
+    def step_stock(self, s):
+        """Goods found at a count: lines of [product, quantity, location or null, lot or null]."""
+        moment = self.at(s.get('at'))
+        for product, quantity, *rest in s['lines']:
+            location, lot = (list(rest) + [None, None])[:2]
+            values = {'product_id': self.ids[product], 'inventory_quantity': quantity,
+                      'location_id': self.ids[location] if location else self.env.ref('stock.stock_location_stock').id}
+            if lot:
+                values['lot_id'] = self.ids[lot]
+            quant = self.env['stock.quant'].with_user(self.user).with_context(inventory_mode=True).create(values)
+            quant.with_context(inventory_name=self.value(s.get('name'))).action_apply_inventory()
+        lines = self.env['stock.move.line'].search([('is_inventory', '=', True)], order='id desc', limit=len(s['lines']))
+        lines.date = moment
+        lines.move_id.date = moment
+
+    def step_purchase(self, s):
+        """Short form for a request for quotation. The price of a line is a round sum (see ROUND), or from the product."""
+        moment = self.at(s.get('at'))
+        lines = [Command.create({'product_id': self.ids[product], 'product_qty': quantity, 'date_planned': moment + datetime.timedelta(days=7),
+                                 **({'price_unit': self.value({'round': price[0]})} if price else {})})
+                 for product, quantity, *price in s['lines']]
+        order = self.env['purchase.order'].with_user(self.user).create({
+            'partner_id': self.ids[s['partner']], 'date_order': moment, **{k: self.value(v) for k, v in s.get('values', {}).items()},
+            'order_line': lines})
+        self.keep(s['key'], order)
+        if s.get('then'):
+            getattr(order, s['then'])()
+            order.date_approve = moment
+        if 'receive' in s:
+            moment = self.at(s['receive'])
+            for picking in order.picking_ids:
+                picking.with_context(skip_backorder=True).button_validate()
+                picking.date_done = moment
 
     def path(self, s):
         if 'path' in s:  # may name records: /odoo/m-res.currency/@xml:base.EUR
@@ -520,11 +598,14 @@ class Story:
         self.at(0)
         s = self.short_forms(s)
         path = self.path(s)  # may write the access token of a portal page
-        action = context = None
-        if 'context' in s:  # other default filters and groupings, for this picture only
+        action = before = None
+        if 'context' in s or 'domain' in s:  # other default filters, groupings and records, for this picture only
             action = self.env.ref(s['open'])
-            context = action.context
-            action.context = repr(self.value(s.pop('context')))
+            before = {name: action[name] for name in ('context', 'domain')}
+            if 'context' in s:
+                action.context = repr({k: self.value(v) if isinstance(v, str) else v for k, v in s.pop('context').items()})
+            if 'domain' in s:
+                action.domain = repr([tuple(self.value(v) for v in term) for term in s.pop('domain')])
         self.env.cr.commit()
         self.start_browser()
         self.browser('clock', {'now': self.today.isoformat() + 'Z'})
@@ -533,7 +614,7 @@ class Story:
             answer = self.browser('shot', {'full': sid in self.first, **s, 'path': path, 'do': self.ui_steps(s), 'out': raw})
         except RuntimeError as e:
             if action:
-                action.context = context
+                action.write(before)
             if os.path.exists(raw + '.failed.png'):  # what the page looked like, to find the reason
                 (Path(os.environ['DEMO_DATA']) / 'failed').mkdir(exist_ok=True)
                 shutil.move(raw + '.failed.png', Path(os.environ['DEMO_DATA']) / 'failed' / f'{sid}.{self.lang}.png')
@@ -542,7 +623,7 @@ class Story:
         self.env.cr.commit()
         self.env.invalidate_all()  # the page may have saved something
         if action:
-            action.context = context
+            action.write(before)
         self.result[sid] = store(raw, {'marks': answer['marks'], 'numbered': s.get('numbered', False)}, sid, self.lang, self.check)
 
     def step_sheet(self, s):
@@ -560,6 +641,29 @@ class Story:
         target.write_text(page, 'utf8')
         self.step_shot({'id': s['id'], 'path': f'file://{target}', 'ready': 'table', 'crop': ['table'], 'full': False,
                         'highlight': [f'.c{c}' for c in s['mark']]})
+
+    def step_letter(self, s):
+        """Picture of an e-mail as the customer receives it. Nothing is sent, only its text is made."""
+        if self.only and s['id'] not in self.only:
+            return
+        self.at(s.get('at', 0))
+        template = self.env.ref(s['template']).with_user(self.user).with_context(**s.get('context', {}))
+        body = template._render_field('body_html', [self.ids[s['record']]], compute_lang=True)[self.ids[s['record']]]
+        if 'layout' in s:
+            record = self.env[self.models[s['record']]].with_user(self.user).browse(self.ids[s['record']])
+            body = record._notify_by_email_render_layout(
+                self.env['mail.message'].new({'body': body, 'model': record._name, 'res_id': record.id}), [{
+                    'has_button_access': True, 'button_access': {'url': record.get_base_url(), 'title': self.value(s['layout'])},
+                    'actions': [], 'recipients': []}][0], False,
+                {**record._notify_by_email_prepare_rendering_context(self.env['mail.message'].new({
+                    'body': body, 'model': record._name, 'res_id': record.id}), {'lang': self.conf['code']}),
+                 'email_notification_force_header': True})
+        self.start_browser()
+        target = Path(self.tmp) / 'letter.html'
+        body = str(body).replace('https://erp.eyssen.example', f'http://127.0.0.1:{self.port}')
+        target.write_text(f'<meta charset="utf-8"><body style="margin:24px;font:14px Arial"><main style="max-width:680px">{body}</main>', 'utf8')
+        self.step_shot({'pad': 14, 'crop': ['main'], **{k: v for k, v in s.items() if k in ('id', 'mark')},
+                        'path': f'file://{target}', 'ready': 'main', 'full': False})
 
     def step_paper(self, s):
         """Picture of pages of a printed report, side by side. Marks: form fields by name, or a whole page."""

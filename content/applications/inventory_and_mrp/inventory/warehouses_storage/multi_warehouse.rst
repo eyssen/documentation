@@ -360,7 +360,8 @@ Fill in the dialog:
   settings banner of its :guilabel:`Inter Warehouse Transfer` tab is green). Only such warehouses
   are offered.
 - The :guilabel:`Address` of the store: :guilabel:`Street`, :guilabel:`Street2`, :guilabel:`Zip`,
-  :guilabel:`City`, :guilabel:`State` and :guilabel:`Country`. ZIP and city are required.
+  :guilabel:`City`, :guilabel:`State / Province` and :guilabel:`Country`. ZIP and city are
+  required.
 - With the Point of Sale application installed, :guilabel:`Create Point of Sale` (on by default)
   and an optional :guilabel:`Point of Sale Template`, a point of sale of the store company whose
   payment methods, journals and settings are copied.

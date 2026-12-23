@@ -1,0 +1,282 @@
+# The schematic pictures of the documentation: what they show, with the texts in every language.
+# `demo/run.sh diagrams [id ...]` draws them; the kinds are described in diagrams.py.
+
+general-email-outbound-default-diagram:
+  kind: flow
+  cols: 3
+  row: 150
+  box: [230, 80]
+  nodes:
+    db: [0, 1, &db {en: Your database, hu: Az Ön adatbázisa, es: Su base de datos, ro: Baza dvs. de date}, main]
+    smtp: [1, 0, {en: Default mail server, hu: Alapértelmezett levelezőszerver, es: Servidor de correo por defecto, ro: Server de e-mail implicit}]
+    customer: [2, 0, &customer {en: Recipient, hu: Címzett, es: Destinatario, ro: Destinatar}]
+    catchall: [1, 1, "catchall@\ncompany-name.com", soft]
+    bounce: [1, 2, "bounce@\ncompany-name.com", soft]
+    reply: [2, 1, {en: Reply, hu: Válasz, es: Respuesta, ro: Răspuns}, plain]
+    error: [2, 2, {en: Delivery error, hu: Kézbesítési hiba, es: Error de entrega, ro: Eroare de livrare}, plain]
+    from: [0, 0, "notifications@\ncompany-name.com", soft]
+  arrows: [[db, from], [from, smtp], [smtp, customer], [reply, catchall], [catchall, db], [error, bounce], [bounce, db]]
+
+general-email-outbound-custom-domain-diagram:
+  kind: flow
+  cols: 3
+  row: 150
+  box: [230, 84]
+  nodes:
+    db: [0, 0, *db, main]
+    smtp: [1, 0, {en: Default mail server, hu: Alapértelmezett levelezőszerver, es: Servidor de correo por defecto, ro: Server de e-mail implicit}]
+    customer: [2, 0, *customer]
+    dns: [1, 1, {en: "DNS of company-name.com:\nSPF and DKIM records", hu: "A company-name.com DNS-e:\nSPF- és DKIM-rekord", es: "DNS de company-name.com:\nregistros SPF y DKIM", ro: "DNS-ul company-name.com:\nînregistrări SPF și DKIM"}, mark]
+    mx: [2, 2, {en: Mail server of company-name.com, hu: A company-name.com levelezőszervere, es: Servidor de correo de company-name.com, ro: Serverul de e-mail al company-name.com}]
+    back: [0, 2, &three {en: "Redirection, incoming mail server or MX record", hu: "Átirányítás, bejövő levelezőszerver vagy MX-rekord", es: "Redirección, servidor de correo entrante o registro MX", ro: "Redirecționare, server de e-mail de intrare sau înregistrare MX"}, soft]
+  arrows: [[db, smtp], [smtp, customer], [dns, smtp, null, dash], [customer, mx, {en: Reply, hu: Válasz, es: Respuesta, ro: Răspuns}], [mx, back], [back, db]]
+
+general-email-inbound-custom-domain-diagram:
+  kind: flow
+  cols: 3
+  row: 140
+  box: [240, 84]
+  nodes:
+    sender: [0, 0, {en: Reply or e-mail to an alias, hu: Válasz vagy aliasra küldött levél, es: Respuesta o correo a un alias, ro: Răspuns sau e-mail către un alias}]
+    alias: [1, 0, "[alias]@\nmy-custom-domain.com", soft]
+    mx: [2, 0, {en: Mail server of the domain (MX), hu: A domain levelezőszervere (MX), es: Servidor de correo del dominio (MX), ro: Serverul de e-mail al domeniului (MX)}]
+    a: [0, 1, {en: Redirection, hu: Átirányítás, es: Redirección, ro: Redirecționare}, mark]
+    b: [1, 1, {en: Incoming mail server, hu: Bejövő levelezőszerver, es: Servidor de correo entrante, ro: Server de e-mail de intrare}, mark]
+    c: [2, 1, {en: MX record, hu: MX-rekord, es: Registro MX, ro: Înregistrare MX}, mark]
+    db: [1, 2, *db, main]
+  arrows: [[sender, alias], [alias, mx], [mx, a], [mx, b], [mx, c], [a, db], [b, db], [c, db]]
+
+finance-fl-italy-edi-process:
+  kind: flow
+  cols: 4
+  row: 170
+  box: [170, 90]
+  nodes:
+    db: [0, 0, *db, main]
+    proxy: [1, 0, {en: Access point (proxy), hu: Hozzáférési pont (proxy), es: Punto de acceso (proxy), ro: Punct de acces (proxy)}]
+    sdi: [2, 0, "SdI\nSistema di Interscambio"]
+    customer: [3, 0, {en: Customer, hu: Vevő, es: Cliente, ro: Client}]
+    result: [2, 1, {en: "Delivered or rejected", hu: "Kézbesítve vagy elutasítva", es: "Entregada o rechazada", ro: "Livrată sau respinsă"}, mark]
+    news: [0, 1, {en: Status on the invoice, hu: Állapot a számlán, es: Estado en la factura, ro: Starea pe factură}, soft]
+  arrows: [[db, proxy], [proxy, sdi], [sdi, customer], [sdi, result], [result, news, null, dash], [news, db]]
+
+surveys-live-session-live-session-concept-sample:
+  kind: live
+  host: {en: The host's screen, hu: A műsorvezető képernyője, es: Pantalla del presentador, ro: Ecranul gazdei}
+  guest: {en: A participant's phone, hu: Egy résztvevő telefonja, es: Teléfono de un participante, ro: Telefonul unui participant}
+  question: {en: "Which desk do you like best?", hu: "Melyik íróasztal tetszik a legjobban?", es: "¿Qué escritorio le gusta más?", ro: "Ce birou vă place cel mai mult?"}
+  answers:
+    - [{en: Oak, hu: Tölgy, es: Roble, ro: Stejar}, 11]
+    - [{en: White, hu: Fehér, es: Blanco, ro: Alb}, 6]
+    - [{en: Black, hu: Fekete, es: Negro, ro: Negru}, 4]
+
+sms-pricing-and-faq-faq1:
+  kind: signs
+  rows:
+    - [{en: One character, hu: Egy karakternek számít, es: Cuentan como un carácter, ro: Un singur caracter}, "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z a b c d e f g h i j k l m n o p q r s t u v w x y z 0 1 2 3 4 5 6 7 8 9 @ £ $ ¥ è é ù ì ò Ç Ø ø Å å Δ _ Φ Γ Λ Ω Π Ψ Σ Θ Ξ Æ æ ß É ! \" # ¤ % & ' ( ) * + , - . / : ; < = > ? ¡ Ä Ö Ñ Ü § ¿ ä ö ñ ü à"]
+    - [{en: Two characters, hu: Két karakternek számít, es: Cuentan como dos caracteres, ro: Două caractere}, "^ { } \\ [ ~ ] | €"]
+
+sms-pricing-and-faq-faq2:
+  kind: bars
+  rows:
+    - [GSM7, 160, {en: 160 characters in one SMS, hu: 160 karakter egy SMS-ben, es: 160 caracteres en un SMS, ro: 160 de caractere într-un SMS}]
+    - [UNICODE, 70, {en: 70 characters in one SMS, hu: 70 karakter egy SMS-ben, es: 70 caracteres en un SMS, ro: 70 de caractere într-un SMS}]
+
+barcode-nomenclature-weighted-barcode:
+  kind: segments
+  parts:
+    - ["21", {en: Weighted product, hu: Súlyra mért termék, es: Producto por peso, ro: Produs cântărit}]
+    - ["12345", {en: Product, hu: Termék, es: Producto, ro: Produs}]
+    - ["01500", {en: "Weight: 1.5 kg", hu: "Súly: 1,5 kg", es: "Peso: 1,5 kg", ro: "Greutate: 1,5 kg"}, mark]
+    - ["2", {en: Check digit, hu: Ellenőrző szám, es: Dígito de control, ro: Cifră de control}]
+
+inventory-lead-times-overview-diagram:
+  kind: timeline
+  size: 14
+  wide: 150
+  points:
+    - [0, {en: Order Deadline, hu: Rendelés határideje, es: Fecha límite del pedido, ro: Termenul limită al comenzii}, {en: components, hu: alapanyagok, es: componentes, ro: componente}]
+    - [32, {en: Expected Arrival, hu: Várható érkezés, es: Llegada prevista, ro: Sosire estimată}, {en: components, hu: alapanyagok, es: componentes, ro: componente}]
+    - [50, {en: Start of production, hu: A gyártás kezdete, es: Inicio de la producción, ro: Începutul producției}, ""]
+    - [82, {en: Shipping, hu: Kiszállítás, es: Envío, ro: Expediere}, ""]
+    - [100, {en: Promised date, hu: Ígért dátum, es: Fecha prometida, ro: Data promisă}, ""]
+  spans:
+    - [0, 32, &vendor {en: Vendor lead time, hu: Beszállítói átfutási idő, es: Plazo de entrega del proveedor, ro: Termen livrare furnizor}, 0]
+    - [32, 50, &psec {en: Purchase security lead time, hu: Beszerzési biztonsági átfutási idő, es: Plazo de seguridad para compras, ro: Perioadă de siguranță achiziție}, 0]
+    - [50, 82, {en: Manufacturing lead time + security lead time, hu: Gyártási átfutási idő + biztonsági átfutási idő, es: Plazo de fabricación + plazo de seguridad, ro: Timp de producție + timp de siguranță}, 0]
+    - [82, 100, {en: Sales security lead time, hu: Értékesítési biztonsági átfutási idő, es: Plazo de seguridad para ventas, ro: Timp de siguranță pentru vânzări}, 0]
+    - [0, 100, {en: Customer lead time, hu: Vevői átfutási idő, es: Plazo de entrega del cliente, ro: Timpul de așteptare al clienților}, 1, mark]
+
+inventory-lead-times-purchase-diagram:
+  kind: timeline
+  points:
+    - [0, {en: Order Deadline, hu: Rendelés határideje, es: Fecha límite del pedido, ro: Termenul limită al comenzii}, {en: today, hu: ma, es: hoy, ro: astăzi}, mark]
+    - [35, {en: Expected Arrival, hu: Várható érkezés, es: Llegada prevista, ro: Sosire estimată}, "", mark]
+    - [100, {en: Forecasted date, hu: Előrejelzett dátum, es: Fecha prevista, ro: Data prognozată}, ""]
+  spans:
+    - [0, 35, *vendor, 0]
+    - [35, 70, *psec, 0]
+    - [70, 100, {en: Days to purchase, hu: Beszerzési napok, es: Días para la compra, ro: Zile pentru achiziție}, 0]
+    - [0, 100, {en: Forecast window, hu: Az előrejelzés időszaka, es: Ventana de previsión, ro: Fereastra de prognoză}, 1]
+
+inventory-lead-times-manufacturing-diagram:
+  kind: timeline
+  points:
+    - [0, {en: Order the components, hu: Alapanyagok beszerzése, es: Pedir los componentes, ro: Comandarea componentelor}, ""]
+    - [30, {en: Scheduled Date, hu: Ütemezett dátum, es: Fecha programada, ro: Dată programată}, {en: "manufacturing order, August 5", hu: "gyártási rendelés, augusztus 5.", es: "orden de fabricación, 5 de agosto", ro: "comandă de producție, 5 august"}, mark]
+    - [100, {en: Delivery, hu: Szállítás, es: Entrega, ro: Livrare}, {en: August 15, hu: augusztus 15., es: 15 de agosto, ro: 15 august}]
+  spans:
+    - [0, 30, {en: Days to prepare the manufacturing order, hu: A gyártási rendelés előkészítési napjai, es: Días para preparar la orden de fabricación, ro: Zile pentru pregătirea comenzii de producție}, 0]
+    - [30, 79, {en: "Manufacturing lead time: 7 days", hu: "Gyártási átfutási idő: 7 nap", es: "Plazo de fabricación: 7 días", ro: "Timp de producție: 7 zile"}, 0]
+    - [79, 100, {en: "Security lead time: 3 days", hu: "Biztonsági átfutási idő: 3 nap", es: "Plazo de seguridad: 3 días", ro: "Timp de siguranță: 3 zile"}, 0]
+
+inventory-lead-times-global-example-diagram:
+  kind: timeline
+  size: 13
+  wide: 150
+  below: 165
+  points:
+    - [0, {en: September 1, hu: szeptember 1., es: 1 de septiembre, ro: 1 septembrie}, {en: Sales order, hu: Vevői rendelés, es: Pedido de venta, ro: Comandă de vânzare}, mark]
+    - [42, {en: September 9, hu: szeptember 9., es: 9 de septiembre, ro: 9 septembrie}, {en: Components ordered, hu: Alapanyagok megrendelése, es: Pedido de componentes, ro: Comanda componentelor}, mark]
+    - [63, {en: September 13, hu: szeptember 13., es: 13 de septiembre, ro: 13 septembrie}, {en: Components arrive, hu: Alapanyagok érkezése, es: Llegada de componentes, ro: Sosirea componentelor}, mark]
+    - [68.5, {en: September 14, hu: szeptember 14., es: 14 de septiembre, ro: 14 septembrie}, {en: Production starts, hu: Gyártás kezdete, es: Inicio de la producción, ro: Începutul producției}, mark, low]
+    - [94.5, {en: September 19, hu: szeptember 19., es: 19 de septiembre, ro: 19 septembrie}, {en: Goods leave, hu: Áru indítása, es: Salida de la mercancía, ro: Plecarea mărfii}, mark, low]
+    - [100, {en: September 20, hu: szeptember 20., es: 20 de septiembre, ro: 20 septembrie}, {en: Delivery, hu: Szállítás, es: Entrega, ro: Livrare}, mark]
+  spans:
+    - [42, 63, {en: "Vendor: 4 days", hu: "Beszállító: 4 nap", es: "Proveedor: 4 días", ro: "Furnizor: 4 zile"}, 0]
+    - [68.5, 84, {en: "Production: 3 days", hu: "Gyártás: 3 nap", es: "Producción: 3 días", ro: "Producție: 3 zile"}, 0]
+    - [84, 94.5, {en: "Security: 2 days", hu: "Biztonság: 2 nap", es: "Seguridad: 2 días", ro: "Siguranță: 2 zile"}, 0]
+    - [55, 68.5, {en: "Security: 1 day", hu: "Biztonság: 1 nap", es: "Seguridad: 1 día", ro: "Siguranță: 1 zi"}, 1]
+    - [86.5, 100, {en: "Sales security: 1 day", hu: "Értékesítési biztonság: 1 nap", es: "Seguridad de ventas: 1 día", ro: "Siguranță vânzări: 1 zi"}, 1]
+
+inventory-reordering-rules-visibility-days-diagram:
+  kind: timeline
+  below: 150
+  points:
+    - [0, {en: November 4, hu: november 4., es: 4 de noviembre, ro: 4 noiembrie}, {en: today, hu: ma, es: hoy, ro: astăzi}]
+    - [58, {en: December 4, hu: december 4., es: 4 de diciembre, ro: 4 decembrie}, {en: "Forecasted date, order 1", hu: "Előrejelzett dátum, 1. rendelés", es: "Fecha prevista, pedido 1", ro: "Data prognozată, comanda 1"}]
+    - [83, {en: December 19, hu: december 19., es: 19 de diciembre, ro: 19 decembrie}, {en: Order 2, hu: 2. rendelés, es: Pedido 2, ro: Comanda 2}]
+    - [92, {en: December 24, hu: december 24., es: 24 de diciembre, ro: 24 decembrie}, {en: End of the window, hu: Az időszak vége, es: Fin de la ventana, ro: Sfârșitul ferestrei}, low]
+    - [100, {en: December 25, hu: december 25., es: 25 de diciembre, ro: 25 decembrie}, {en: Order 3, hu: 3. rendelés, es: Pedido 3, ro: Comanda 3}]
+  spans:
+    - [0, 58, {en: "Vendor lead time: 30 days", hu: "Beszállítói átfutási idő: 30 nap", es: "Plazo de entrega del proveedor: 30 días", ro: "Termen livrare furnizor: 30 zile"}, 0]
+    - [58, 92, {en: "Visibility days: 20", hu: "Láthatósági napok: 20", es: "Días de visibilidad: 20", ro: "Zile de vizibilitate: 20"}, 0, mark]
+
+inventory-reordering-rules-visibility-days-counterexample:
+  kind: timeline
+  below: 150
+  points:
+    - [0, {en: November 4, hu: november 4., es: 4 de noviembre, ro: 4 noiembrie}, {en: today, hu: ma, es: hoy, ro: astăzi}]
+    - [6, {en: November 5, hu: november 5., es: 5 de noviembre, ro: 5 noiembrie}, {en: a day later, hu: egy nappal később, es: un día después, ro: o zi mai târziu}, low]
+    - [27, {en: November 19, hu: november 19., es: 19 de noviembre, ro: 19 noiembrie}, {en: Replenishment is suggested, hu: Ekkor javasol utánpótlást, es: Se sugiere el reabastecimiento, ro: Se sugerează reaprovizionarea}]
+    - [66, {en: December 4, hu: december 4., es: 4 de diciembre, ro: 4 decembrie}, {en: Forecasted date, hu: Előrejelzett dátum, es: Fecha prevista, ro: Data prognozată}]
+    - [72, {en: December 5, hu: december 5., es: 5 de diciembre, ro: 5 decembrie}, {en: Forecasted date a day later, hu: Előrejelzett dátum egy nappal később, es: Fecha prevista un día después, ro: Data prognozată o zi mai târziu}, mark, low]
+    - [93, {en: December 19, hu: december 19., es: 19 de diciembre, ro: 19 decembrie}, {en: Order 2, hu: 2. rendelés, es: Pedido 2, ro: Comanda 2}]
+  spans:
+    - [0, 66, &thirty {en: 30 days, hu: 30 nap, es: 30 días, ro: 30 de zile}, 0]
+    - [6, 72, *thirty, 1, mark]
+    - [27, 93, *thirty, 2]
+
+removal-strategies-fifo-example:
+  kind: flow
+  cols: 5
+  row: 130
+  box: [160, 80]
+  nodes:
+    d: [0, 0, {en: "Arrived\nMarch 4", hu: "Érkezett\nmárcius 4.", es: "Llegada\n4 de marzo", ro: "Sosit\n4 martie"}, soft]
+    c: [1, 0, {en: "Arrived\nMarch 3", hu: "Érkezett\nmárcius 3.", es: "Llegada\n3 de marzo", ro: "Sosit\n3 martie"}, soft]
+    b: [2, 0, {en: "Arrived\nMarch 2", hu: "Érkezett\nmárcius 2.", es: "Llegada\n2 de marzo", ro: "Sosit\n2 martie"}, soft]
+    a: [3, 0, {en: "Arrived\nMarch 1", hu: "Érkezett\nmárcius 1.", es: "Llegada\n1 de marzo", ro: "Sosit\n1 martie"}, mark]
+    out: [4, 0, {en: Leaves first, hu: Elsőként megy ki, es: Sale primero, ro: Iese primul}, main]
+  arrows: [[a, out, null, mark]]
+
+removal-strategies-closest-location-locations:
+  kind: flow
+  cols: 4
+  row: 110
+  box: [200, 74]
+  nodes:
+    r2: [0, 0, "WH/Stock/Shelf 1/Rack 2", soft]
+    r1: [0, 1, "WH/Stock/Shelf 1/Rack 1", soft]
+    pallet: [0, 2, "WH/Stock/Shelf 1/Pallet", mark]
+    t2: [1.1, 0, {en: "Third: a forklift is needed", hu: "Harmadik: targonca kell hozzá", es: "Tercera: requiere carretilla", ro: "A treia: necesită stivuitor"}, plain]
+    t1: [1.1, 1, {en: "Second: a forklift is needed", hu: "Második: targonca kell hozzá", es: "Segunda: requiere carretilla", ro: "A doua: necesită stivuitor"}, plain]
+    t0: [1.1, 2, {en: "First: on the ground, the closest", hu: "Első: a földön, a legközelebb", es: "Primera: en el suelo, la más cercana", ro: "Prima: la sol, cea mai apropiată"}, plain]
+    out: [3, 2, {en: Output, hu: Kimenet, es: Salida, ro: Ieșire}, main]
+  arrows: [[t0, out, null, mark]]
+
+daily-operations-use-routes-stock-example:
+  kind: flow
+  cols: 4
+  row: 140
+  box: [170, 80]
+  nodes:
+    input: [0, 0.5, &input {en: Input, hu: Behozatal, es: Entrada, ro: Intrare}]
+    quality: [1, 0, &quality {en: Quality control, hu: Minőségellenőrzés, es: Control de calidad, ro: Control calitate}]
+    stock: [2, 0.5, &stock {en: Stock, hu: Készlet, es: Stock, ro: Stoc}, main]
+    output: [3, 0.5, &output {en: Output, hu: Kimenet, es: Salida, ro: Ieșire}]
+  arrows: [[input, quality], [quality, stock], [input, stock], [stock, output]]
+
+daily-operations-use-routes-push-to-rule-example:
+  kind: flow
+  cols: 4
+  row: 140
+  box: [170, 80]
+  nodes:
+    truck: [0, 0, {en: Goods arrive, hu: Megérkezik az áru, es: Llega la mercancía, ro: Sosește marfa}, plain]
+    input: [1, 0, *input]
+    quality: [2, 0, *quality]
+    stock: [3, 0, *stock, main]
+  arrows: [[truck, input], [input, quality, {en: push rule, hu: toló szabály, es: regla de empuje, ro: regulă push}, mark], [quality, stock, {en: push rule, hu: toló szabály, es: regla de empuje, ro: regulă push}, mark]]
+
+daily-operations-use-routes-pull-from-rule-example:
+  kind: flow
+  cols: 4
+  row: 140
+  box: [170, 80]
+  nodes:
+    stock: [0, 0, *stock, main]
+    pack: [1, 0, {en: Packing zone, hu: Csomagolási terület, es: Zona de empaquetado, ro: Zonă ambalare}]
+    output: [2, 0, *output]
+    order: [3, 0, {en: "Demand: sales order", hu: "Igény: vevői rendelés", es: "Demanda: pedido de venta", ro: "Cerere: comandă de vânzare"}, mark]
+  arrows: [[order, output, {en: pull rule, hu: húzó szabály, es: regla de arrastre, ro: regulă pull}, dash], [output, pack, {en: pull rule, hu: húzó szabály, es: regla de arrastre, ro: regulă pull}, dash], [pack, stock, {en: pull rule, hu: húzó szabály, es: regla de arrastre, ro: regulă pull}, dash]]
+
+daily-operations-stock-warehouses-parent-location:
+  kind: flow
+  cols: 3
+  row: 140
+  box: [230, 80]
+  nodes:
+    parent: [1, 0, {en: "Virtual Warehouse\nVWH/Stock", hu: "Virtuális raktár\nVWH/Stock", es: "Almacén virtual\nVWH/Stock", ro: "Depozit virtual\nVWH/Stock"}, main]
+    a: [0.4, 1, {en: "Warehouse A\nWHA", hu: "A raktár\nWHA", es: "Almacén A\nWHA", ro: "Depozitul A\nWHA"}]
+    b: [1.6, 1, {en: "Warehouse B\nWHB", hu: "B raktár\nWHB", es: "Almacén B\nWHB", ro: "Depozitul B\nWHB"}]
+  arrows: [[parent, a], [parent, b]]
+
+daily-operations-cross-dock-cross1:
+  kind: flow
+  cols: 3
+  row: 150
+  box: [220, 84]
+  nodes:
+    in: [0, 0, {en: Inbound truck, hu: Beérkező teherautó, es: Camión de entrada, ro: Camion la intrare}]
+    dock: [1, 0, {en: Cross-dock area, hu: Átrakodó terület, es: Zona de cross-docking, ro: Zonă de cross-dock}, mark]
+    out: [2, 0, {en: Outbound truck, hu: Induló teherautó, es: Camión de salida, ro: Camion la ieșire}]
+    stock: [1, 1, {en: "Stock\n(bypassed)", hu: "Készlet\n(kimarad)", es: "Stock\n(se omite)", ro: "Stoc\n(ocolit)"}, soft]
+  arrows: [[in, dock, null, mark], [dock, out, null, mark]]
+
+picking-methods-cluster-example:
+  kind: flow
+  cols: 4
+  row: 150
+  box: [205, 100]
+  size: 15
+  nodes:
+    a: [0, 0, {en: "Shelf A\napples", hu: "A polc\nalma", es: "Estante A\nmanzanas", ro: "Raftul A\nmere"}]
+    b: [1, 0, {en: "Shelf B\noranges", hu: "B polc\nnarancs", es: "Estante B\nnaranjas", ro: "Raftul B\nportocale"}]
+    c: [2, 0, {en: "Shelf C\nbananas", hu: "C polc\nbanán", es: "Estante C\nplátanos", ro: "Raftul C\nbanane"}]
+    out: [3, 0, *output, main]
+    p1: [0, 1, {en: "Package 1, order 1\napple, orange", hu: "1. csomag, 1. rendelés\nalma, narancs", es: "Paquete 1, pedido 1\nmanzana, naranja", ro: "Pachetul 1, comanda 1\nmăr, portocală"}, soft]
+    p2: [1, 1, {en: "Package 2, order 2\napple, banana", hu: "2. csomag, 2. rendelés\nalma, banán", es: "Paquete 2, pedido 2\nmanzana, plátano", ro: "Pachetul 2, comanda 2\nmăr, banană"}, soft]
+    p3: [2, 1, {en: "Package 3, order 3\napple, orange, banana", hu: "3. csomag, 3. rendelés\nalma, narancs, banán", es: "Paquete 3, pedido 3\nmanzana, naranja, plátano", ro: "Pachetul 3, comanda 3\nmăr, portocală, banană"}, soft]
+    one: [3, 1, {en: "One round,\nthree orders", hu: "Egy kör,\nhárom rendelés", es: "Un recorrido,\ntres pedidos", ro: "Un singur tur,\ntrei comenzi"}, plain]
+  arrows: [[a, b, null, mark], [b, c, null, mark], [c, out, null, mark]]

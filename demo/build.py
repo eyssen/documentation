@@ -41,6 +41,7 @@ import yaml  # noqa: E402
 import odoo  # noqa: E402
 from odoo import SUPERUSER_ID, Command, api, fields  # noqa: E402
 from odoo.tools import SQL  # noqa: E402
+import chromium  # noqa: E402
 import clock  # noqa: E402
 import drawings  # noqa: E402
 import mark  # noqa: E402
@@ -145,13 +146,8 @@ def free_port():
 
 class Browser:
     def __init__(self, conf):
-        env = dict(os.environ)
-        env.setdefault('DEMO_PLAYWRIGHT', next(iter(glob.glob(
-            os.path.expanduser('~/.npm/_npx/*/node_modules/playwright'))), ''))
-        env.setdefault('DEMO_CHROMIUM', next(iter(sorted(glob.glob(os.path.expanduser(
-            '~/Library/Caches/ms-playwright/chromium-*/chrome-mac-arm64/*.app/Contents/MacOS/*')), reverse=True)), ''))
         self.proc = subprocess.Popen(['node', str(HERE / 'lib' / 'browser.cjs'), json.dumps(conf)],
-                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env=env)
+                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env=chromium.environment())
         self._answer()
 
     def _answer(self):
@@ -250,6 +246,8 @@ class Story:
             target = os.path.join(self.tmp, val['name'])
             Path(target).write_text(''.join(';'.join(str(self.value(cell)) for cell in row) + '\n' for row in val['csv']))
             return target
+        if isinstance(val, dict) and set(val) == {'data'}:  # the content of a file made by another value form, for a binary field
+            return base64.b64encode(Path(self.value(val['data'])).read_bytes())
         if isinstance(val, dict) and set(val) == {'search'}:
             model, domain = val['search']
             return self.env[model].search([tuple(self.value(v) for v in term) if isinstance(term, list) else term
@@ -1120,7 +1118,12 @@ class Story:
             return
         self.at(s.get('at', 0))
         template = self.env.ref(s['template']).with_user(self.user).with_context(**s.get('context', {}))
-        body = template._render_field('body_html', [self.ids[s['record']]], compute_lang=True)[self.ids[s['record']]]
+        if template._name == 'ir.ui.view':
+            body = self.env['mail.render.mixin'].with_context(lang=self.conf['code'])._render_template(
+                template.sudo(), model=self.models[s['record']], res_ids=[self.ids[s['record']]], engine='qweb_view',
+                options={'post_process': True})[self.ids[s['record']]]
+        else:
+            body = template._render_field('body_html', [self.ids[s['record']]], compute_lang=True)[self.ids[s['record']]]
         if 'layout' in s:
             record = self.env[self.models[s['record']]].with_user(self.user).browse(self.ids[s['record']])
             body = record._notify_by_email_render_layout(

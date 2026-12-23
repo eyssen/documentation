@@ -2,14 +2,16 @@
 # Local settings for the demo builder. See demo/README.md.
 #   demo/run.sh base <story> <lang>        build the base database of a story (once, or after an Odoo change)
 #   demo/run.sh <story> <lang> [options]   rebuild one story in one language and take its pictures
+#   demo/run.sh diagrams [id ...]          draw the schematic pictures, without a database
 #   demo/run.sh marks                      redraw the marks of all pictures
 set -e
 here=${0:A:h}
 export OWL_SOURCE=${OWL_SOURCE:-/Users/eyssen/GitHub/owl/eyssen-owl}
 export DEMO_DATA=${DEMO_DATA:-$HOME/.cache/eyssen-docs-demo}
+py=${DEMO_PYTHON:-/opt/homebrew/opt/python@3.12/bin/python3.12}
+[[ $1 == diagrams ]] && exec $py $here/diagrams.py "${@:2}"
 export PGHOST=${PGHOST:-localhost} PGPORT=${PGPORT:-5432} PGUSER=${PGUSER:-odoo} PYTHONDONTWRITEBYTECODE=1
 export PGPASSWORD=${PGPASSWORD:-$(security find-generic-password -s odoo-local-pg -a odoo -w)}
-py=${DEMO_PYTHON:-/opt/homebrew/opt/python@3.12/bin/python3.12}
 mkdir -p $DEMO_DATA
 if [[ $1 == base ]]; then
     read -r base mods < <($py -c 'import sys, yaml; s = yaml.safe_load(open(sys.argv[1])); print(s["base"], ",".join(s["modules"]))' $here/story/$2.yml)

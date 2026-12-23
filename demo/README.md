@@ -27,6 +27,9 @@ Languages: `en` (US company, USD), `hu`, `es`, `ro`. The result of a picture is 
 same time: every database takes a share of the shared memory of the local PostgreSQL server (64 MB in Docker), and
 it restarts when that is full. Drop `docdemo_*` databases that are not needed any more.
 
+The schematic pictures (timelines, flows, tables) need no database: `demo/run.sh diagrams [id ...]` draws them from
+`demo/diagrams.yml`, which holds their texts in every language.
+
 Pictures are stored as `content/screenshots/<first word of the id>/<id>.webp` for English and
 `<id>.<lang>.webp` for the others. The id is the one in the `.. screenshot::` directive.
 
@@ -39,7 +42,9 @@ Pictures are stored as `content/screenshots/<first word of the id>/<id>.webp` fo
 | `record`, `write` | Create or change a record. `key` names it for later steps, `then` calls methods, `at` is the day relative to the story date. |
 | `order` | Short form for a quotation. |
 | `ui` | Clicks and typing without a picture. |
-| `paper` | A picture of pages of a printed report. |
+| `paper` | A picture of pages of a printed report: of a `record`, several `records`, or a label layout (`wizard`). |
+| `land` | A company in another country (`country: it`) with its currency and chart of accounts; everything after it happens there. |
+| `letter` | A picture of an e-mail as the recipient gets it. Nothing is sent. |
 | `shot` | A picture: what to open (`open`, `record`, `portal`, `path`), what to do first (`do`), what to mark (`highlight`, plus `numbered: true` when the marks are steps that the text goes through in this order), what to cut out (`crop`). The first picture of a documentation page always shows the whole window. |
 
 The other short forms (`lead`, `purchase`, `stock`, `deliver`, `invoice`, `move`, `make`, `till`, `attendance`,
@@ -72,7 +77,7 @@ per currency,
 `{pdf: ..}` a drawn PDF file, `{search: [model, domain]}` and `{field: [key, name]}` an existing record or value,
 `{round: 95}` a round price in every currency, `{day: 3, hour: "9:05"}` a time, `{raw: ..}` a list or dict as it is,
 `{replace: [..]}` lines instead of the present ones, `{image: chair}` a drawn picture, `{join: [..]}` texts put together,
-`{csv: ..}` and `{xlsx: ..}` a file. Quote every text that holds a comma, a colon or a question mark.
+`{csv: ..}` and `{xlsx: ..}` a file, `{data: {csv: ..}}` its content for a file field. Quote every text that holds a comma, a colon or a question mark.
 
 A failed picture leaves what the page looked like in `~/.cache/eyssen-docs-demo/failed`. The demo process and its
 browser cannot reach anything outside this computer.

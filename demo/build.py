@@ -1024,7 +1024,7 @@ class Story:
             box = f'{box} > .o_setting_left_pane, {box} > .o_setting_right_pane'
             s = {'open': 'base_setup.action_general_configuration', 'highlight': [box], 'crop': [box], 'pad': 14, **s}
         if tab := s.pop('tab', None):
-            s['do'] = [{'click': f'a.nav-link[name={tab}]'}, *s.get('do', [])]
+            s['do'] = [{'click': f'a.nav-link[name="{tab}"]'}, *s.get('do', [])]
         if 'mark' in s:
             mark = s.pop('mark')
             s['highlight'] = mark if isinstance(mark, list) else [mark]

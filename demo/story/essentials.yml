@@ -1,0 +1,256 @@
+# Essentials: activities, search, reports, import and export, stages, contacts, keyboard shortcuts.
+base: essentials
+app: crm.crm_menu_root
+modules: [contacts, crm, calendar, sale_management, purchase, project, project_sms, sms, hr_holidays, iap]
+
+steps:
+  - settings: {use_invoice_terms: false}
+  - record: {key: seller, model: res.users, values: {name: {en: "Laura Bennett", hu: "Molnár Gergő", es: "Lucía Navarro", ro: "Andrei Dumitru"}, login: seller, email: seller@eyssen.example, lang: {en: en_US, hu: hu_HU, es: es_ES, ro: ro_RO}, groups_id: ["@xml:base.group_user", "@xml:sales_team.group_sale_salesman_all_leads"]}}
+
+  # --- Orders of the last months, for the reports ----------------------------------------------------
+  - record: {key: furniture, model: product.category, values: {name: {en: "Office furniture", hu: Irodabútor, es: "Mobiliario de oficina", ro: "Mobilier de birou"}}}
+  - record: {key: lighting, model: product.category, values: {name: {en: Lighting, hu: Világítás, es: Iluminación, ro: Iluminat}}}
+  - write: {key: desk_template, values: {categ_id: "@furniture"}}
+  - write: {key: chair_template, values: {categ_id: "@furniture"}}
+  - write: {key: drawer_template, values: {categ_id: "@furniture"}}
+  - write: {key: shelf_template, values: {categ_id: "@furniture"}}
+  - write: {key: lamp_template, values: {categ_id: "@lighting"}}
+  - order: {key: r1, partner: library, at: -430, lines: [[shelf, 6], [lamp, 4]], then: action_confirm}
+  - order: {key: r2, partner: school, at: -395, lines: [[chair, 14]], values: &hers {user_id: "@seller"}, then: action_confirm}
+  - order: {key: r3, partner: office_customer, at: -160, lines: [[desk, 5], [chair, 5]], then: action_confirm}
+  - order: {key: r4, partner: restaurant, at: -150, lines: [[lamp, 12]], values: *hers, then: action_confirm}
+  - order: {key: r5, partner: school, at: -125, lines: [[chair, 20], [lamp, 6]], values: *hers, then: action_confirm}
+  - order: {key: r6, partner: library, at: -112, lines: [[shelf, 9]], then: action_confirm}
+  - order: {key: r7, partner: office_customer, at: -92, lines: [[desk, 3], [drawer, 6]], then: action_confirm}
+  - order: {key: r8, partner: restaurant, at: -84, lines: [[chair, 16]], values: *hers, then: action_confirm}
+  - order: {key: r9, partner: school, at: -61, lines: [[desk, 8], [lamp, 8]], values: *hers, then: action_confirm}
+  - order: {key: r10, partner: private, at: -52, lines: [[desk, 1], [lamp, 1]], then: action_confirm}
+  - order: {key: r11, partner: library, at: -33, lines: [[shelf, 7], [chair, 10]], then: action_confirm}
+  - order: {key: r12, partner: office_customer, at: -20, lines: [[chair, 12], [drawer, 4]], values: *hers, then: action_confirm}
+  - order: {key: r13, partner: restaurant, at: -6, lines: [[desk, 2], [lamp, 14]], then: action_confirm}
+  - order: {key: r14, partner: school, at: -3, lines: [[shelf, 5]], values: *hers, then: action_confirm}
+  - purchase: {key: p1, partner: timber, at: -392, lines: [[desk, 6, 250]], then: button_confirm}
+  - purchase: {key: p2, partner: metal, at: -380, lines: [[lamp, 30, 24], [drawer, 5, 120]], then: button_confirm}
+  - purchase: {key: p3, partner: timber, at: -45, lines: [[desk, 10, 252]], then: button_confirm}
+  - purchase: {key: p4, partner: metal, at: -28, lines: [[lamp, 40, 24], [drawer, 12, 120]], then: button_confirm}
+  - purchase: {key: p5, partner: metal, at: -9, lines: [[shelf, 8, 140]], then: button_confirm}
+
+  # --- Pipeline and activities -----------------------------------------------------------------------
+  - lead: {key: deal, name: {en: "Office design project", hu: "Irodaberendezési projekt", es: "Proyecto de diseño de oficina", ro: "Proiect de amenajare birou"}, partner: office_customer, at: -12, stage: 2, revenue: 15000}
+  - lead: {key: opp2, name: {en: "Shelves for the reading room", hu: "Polcok az olvasóterembe", es: "Estanterías para la sala de lectura", ro: "Rafturi pentru sala de lectură"}, partner: library, at: -25, stage: 3, revenue: 9800}
+  - lead: {key: opp3, name: {en: "Classroom chairs", hu: "Tantermi székek", es: "Sillas para las aulas", ro: "Scaune pentru săli de clasă"}, partner: school, at: -20, stage: 2, revenue: 12400}
+  - lead: {key: opp4, name: {en: "Desk lamps", hu: "Asztali lámpák", es: "Lámparas de escritorio", ro: "Lămpi de birou"}, partner: restaurant, at: -9, stage: 1, revenue: 1200}
+  - lead: {key: opp5, name: {en: "Standing desks", hu: "Állítható íróasztalok", es: "Escritorios elevables", ro: "Birouri reglabile"}, partner: office_customer, at: -34, stage: 3, revenue: 18600}
+  - lead: {key: opp6, name: {en: "Reception desk", hu: "Recepciós pult", es: "Mostrador de recepción", ro: "Birou de recepție"}, partner: private, at: -5, stage: 1, revenue: 2300}
+  - activity: {record: opp2, type: mail.mail_activity_data_call, due: -4}
+  - activity: {record: opp3, type: mail.mail_activity_data_todo, due: 0}
+  - activity: {record: opp4, type: mail.mail_activity_data_email, due: 3}
+  - activity: {record: opp5, type: mail.mail_activity_data_call, due: 0}
+  - activity: {record: opp5, type: mail.mail_activity_data_todo, due: 9}
+  - activity: {record: opp6, type: mail.mail_activity_data_email, due: -2}
+  - shot: {id: essentials-activities-chatter, record: deal, open: &pipe crm.crm_lead_action_pipeline, mark: ".o-mail-Chatter-activity"}
+  - shot: {id: essentials-activities-kanban, open: *pipe, do: [{click: "first: .o_kanban_record:has(.text-warning) .o-mail-ActivityButton"}, {wait: .o-mail-ActivityListPopover}], mark: ["first: .o_kanban_record:has(.text-warning) .o-mail-ActivityButton", ".o-mail-ActivityListPopover button.btn-secondary, .o-mail-ActivityListPopover > button"], crop: .o_kanban_view}
+  - shot: {id: essentials-activities-view-switcher, open: *pipe, mark: .o_switch_view.o_activity, crop: .o_control_panel, pad: 0}
+  - shot: {id: essentials-activities-list, open: *pipe, view: list, do: [{click: ".o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=activity_ids])"}, {key: Escape}, {click: "first: tr.o_data_row td[name=activity_ids] .o-mail-ActivityButton"}], mark: "th[data-name=activity_ids], td[name=activity_ids]", crop: list}
+  - shot: {id: essentials-activities-activity-view, open: *pipe, view: activity, do: [{hover: "first: .o_activity_empty_cell"}], mark: "first: .o_activity_empty_cell", crop: .o_action_manager}
+  - shot:
+      id: essentials-activities-schedule-form
+      record: deal
+      open: *pipe
+      do: [{click: .o-mail-Chatter-activity}, {click: ".modal %activity_type_id input"}, {click: "%activity_type_id .o-autocomplete--dropdown-item:nth-child(3), .o-autocomplete--dropdown-item:nth-child(3)"}, {fill: [".modal %summary input", {en: "Discuss the proposal", hu: "Az ajánlat megbeszélése", es: "Comentar la propuesta", ro: "Discutarea propunerii"}]}]
+      mark: ".modal footer"
+      crop: modal
+
+  # Time off that waits for approval
+  - record: {key: emp, model: hr.employee, values: {name: {en: "Laura Bennett", hu: "Molnár Gergő", es: "Lucía Navarro", ro: "Andrei Dumitru"}, user_id: "@seller", leave_manager_id: "@xml:base.user_admin"}}
+  - find: {key: paid, model: hr.leave.type, domain: [[requires_allocation, "=", "no"]]}
+  - record: {key: leave, model: hr.leave, values: {employee_id: "@emp", holiday_status_id: "@paid", request_date_from: "2026-04-07", request_date_to: "2026-04-08"}}
+  - shot: {id: essentials-activities-systray, open: *pipe, do: [{click: ".o_menu_systray .o-mail-ActivityMenu-counter, .o_menu_systray button:has(.fa-clock-o)"}, {wait: .o-mail-ActivityMenu}], mark: "last: .o-mail-ActivityMenu .o-mail-ActivityGroup", crop: .o-mail-ActivityMenu}
+  - shot: {id: essentials-activities-settings, setting: activities_setting, mark: "#activities_setting button"}
+  - shot: {id: essentials-activities-types-list, open: &types mail.mail_activity_type_action, crop: list}
+  - record: {key: atype, model: mail.activity.type, values: {name: {en: "Follow-up call", hu: "Utánkövető hívás", es: "Llamada de seguimiento", ro: "Apel de urmărire"}, category: phonecall, default_user_id: "@seller", summary: {en: "Ask about the offer", hu: "Érdeklődés az ajánlatról", es: "Preguntar por la oferta", ro: "Întrebare despre ofertă"}, keep_done: true, delay_count: 2, delay_unit: days, chaining_type: trigger, triggered_next_type_id: "@xml:mail.mail_activity_data_email"}}
+  - shot: {id: essentials-activities-type-form, record: atype, open: *types, crop: form}
+  - record:
+      key: plan
+      model: mail.activity.plan
+      values:
+        name: {en: "New opportunity follow-up", hu: "Új lehetőség utánkövetése", es: "Seguimiento de una nueva oportunidad", ro: "Urmărirea unei oportunități noi"}
+        res_model: crm.lead
+        template_ids:
+          - {activity_type_id: "@xml:mail.mail_activity_data_call", summary: {en: "First call", hu: "Első hívás", es: "Primera llamada", ro: "Primul apel"}, delay_count: 1, delay_unit: days, delay_from: after_plan_date, responsible_type: on_demand}
+          - {activity_type_id: "@xml:mail.mail_activity_data_email", summary: {en: "Send a summary", hu: "Összefoglaló küldése", es: "Enviar un resumen", ro: "Trimiterea unui rezumat"}, delay_count: 3, delay_unit: days, delay_from: after_plan_date, responsible_type: on_demand}
+          - {activity_type_id: "@xml:mail.mail_activity_data_meeting", summary: {en: "Meet in person", hu: "Személyes találkozó", es: "Reunión en persona", ro: "Întâlnire personală"}, delay_count: 7, delay_unit: days, delay_from: after_plan_date, responsible_type: on_demand}
+  - shot: {id: essentials-activities-plan-form, record: plan, open: crm.mail_activity_plan_action_lead, crop: form}
+
+  # --- Search ----------------------------------------------------------------------------------------
+  - shot:
+      id: essentials-search-values
+      open: &sales sale.action_order_report_all
+      app: &sale sale.sale_menu_root
+      do: [{type: [".o_searchview_input", {en: Emma, hu: Kovács, es: Martín, ro: Ana}]}, {click: ".o_searchview_autocomplete li:has(.o_expand):nth-of-type(1) .o_expand"}]
+      mark: ".o_searchview_autocomplete .o_expand, .o_searchview_autocomplete li.o_indent"
+  - shot:
+      id: essentials-search-preconfigured-filters
+      open: *sales
+      app: *sale
+      context: {search_default_Sales: 1}
+      do: [{click: .o_searchview_dropdown_toggler}, {click: "first: .o_filter_menu .o_accordion_toggle"}, {click: "last: .o_filter_menu .o_accordion_values .o_item_option"}]
+      mark: "first: .o_filter_menu .o_accordion"
+      crop: &search [.o_control_panel, .o_search_bar_menu]
+      pad: 0
+  - shot: {id: essentials-search-custom-filter-dialog, open: *sales, app: *sale, do: [{click: .o_searchview_dropdown_toggler}, {click: .o_add_custom_filter}, {wait: ".modal .o_tree_editor"}], crop: modal}
+  - shot: {id: essentials-search-custom-filter-example, open: *pipe, filter: "['&', ('expected_revenue', '>=', 1000), '|', ('type', '=', 'lead'), ('type', '=', 'opportunity')]", mark: ".modal .o_tree_editor"}
+  - shot:
+      id: essentials-search-group-by
+      open: *sales
+      app: *sale
+      view: list
+      do: [{click: .o_searchview_dropdown_toggler}, {click: "first: .o_group_by_menu .o_menu_item"}]
+      mark: .o_group_by_menu
+      crop: .o_action_manager
+  - shot:
+      id: essentials-search-comparison-section
+      open: &buys purchase.action_purchase_order_report_all
+      app: &buy purchase.menu_purchase_root
+      context: {}
+      do: [{click: .o_searchview_dropdown_toggler}, {click: "first: .o_filter_menu .o_accordion_toggle"}, {click: "first: .o_filter_menu .o_accordion_values .o_item_option:nth-of-type(7)"}]
+      mark: .o_comparison_menu
+      crop: *search
+      pad: 0
+  - shot:
+      id: essentials-search-comparison-pie
+      open: *buys
+      app: *buy
+      view: graph
+      context: {group_by: [partner_id]}
+      do: [{click: "button[data-mode=pie]"}, {click: .o_searchview_dropdown_toggler}, {click: "first: .o_filter_menu .o_accordion_toggle"}, {click: "first: .o_filter_menu .o_accordion_values .o_item_option:nth-of-type(7)"}, {click: "last: .o_comparison_menu .o_menu_item"}, {key: Escape}]
+      mark: ".o_graph_canvas_container canvas"
+      crop: .o_action_manager
+  - shot: {id: essentials-search-favorites-save, open: *sales, app: *sale, do: [{click: .o_searchview_dropdown_toggler}, {click: ".o_favorite_menu .o_add_favorite"}, {wait: ".o_favorite_menu input[type=text]"}], mark: "last: .o_favorite_menu .o_accordion", crop: *search, pad: 0}
+
+  # --- Reports ---------------------------------------------------------------------------------------
+  - shot: {id: essentials-reporting-graph-button, open: *sales, app: *sale, do: [{click: "button[data-mode=bar]"}], mark: .o_switch_view.o_graph}
+  - shot: {id: essentials-reporting-pivot-button, open: *sales, app: *sale, mark: .o_switch_view.o_pivot, crop: .o_control_panel, pad: 0}
+  - shot:
+      id: essentials-reporting-comparison
+      open: *sales
+      app: *sale
+      context: {search_default_Sales: 1}
+      do: [{click: .o_searchview_dropdown_toggler}, {click: "first: .o_filter_menu .o_accordion_toggle"}, {click: "first: .o_filter_menu .o_accordion_values .o_item_option:nth-of-type(2)"}]
+      mark: .o_comparison_menu
+      crop: *search
+      pad: 0
+  - shot:
+      id: essentials-reporting-measures
+      open: *sales
+      app: *sale
+      view: pivot
+      context: {pivot_measures: [price_subtotal, product_uom_qty, __count], pivot_row_groupby: [categ_id], pivot_column_groupby: []}
+      do: [{click: ".o_pivot_buttons button.dropdown-toggle, .o_control_panel_main_buttons button.dropdown-toggle"}]
+      mark: .o-dropdown--menu
+      crop: .o_action_manager
+  - shot: {id: essentials-reporting-single-group, open: *sales, app: *sale, view: pivot, context: {pivot_measures: [price_subtotal, product_uom_qty, __count], pivot_row_groupby: [categ_id], pivot_column_groupby: []}, crop: &table [.o_control_panel, ".o_pivot table"], pad: 0}
+  - shot:
+      id: essentials-reporting-multiple-groups
+      open: *sales
+      app: *sale
+      view: pivot
+      context: {pivot_measures: [price_subtotal], pivot_row_groupby: [categ_id], pivot_column_groupby: [user_id]}
+      do: [{click: "last: .o_pivot tbody .o_pivot_header_cell_closed"}, {click: ".o-dropdown--menu .dropdown-toggle:last-of-type, .o-dropdown--menu .o_menu_item.dropdown-toggle"}, {click: "last: .o-dropdown--menu .o-dropdown-item:nth-child(3)"}]
+      mark: ".o_pivot thead tr:nth-child(2) th, .o_pivot thead tr:nth-child(1) th"
+      crop: *table
+      pad: 0
+  - shot: {id: essentials-reporting-graph-bar, open: *sales, app: *sale, view: graph, context: &month {search_default_Sales: 1, search_default_filter_order_date: 1, graph_groupbys: ["date:month"]}, do: [{click: "button[data-mode=bar]"}], mark: "button[data-mode=bar]", crop: .o_action_manager}
+  - shot: {id: essentials-reporting-graph-line, open: *sales, app: *sale, view: graph, context: *month, do: &line [{click: "button[data-mode=line]"}], mark: "button[data-mode=line]", crop: .o_action_manager}
+  - shot: {id: essentials-reporting-graph-pie, open: *sales, app: *sale, view: graph, context: *month, do: [{click: "button[data-mode=pie]"}], mark: "button[data-mode=pie]", crop: .o_action_manager}
+  - shot: {id: essentials-reporting-graph-stacked-bar, open: *sales, app: *sale, view: graph, context: &both {search_default_Sales: 1, search_default_filter_order_date: 1, graph_groupbys: ["date:month", user_id]}, do: [{click: "button[data-mode=bar]"}], mark: &stack ".o_graph_view button.fa-database", crop: .o_action_manager}
+  - shot: {id: essentials-reporting-graph-non-stacked-bar, open: *sales, app: *sale, view: graph, context: *both, do: [{click: "button[data-mode=bar]"}, {click: *stack}], mark: *stack, crop: .o_action_manager}
+  - shot: {id: essentials-reporting-graph-stacked-line, open: *sales, app: *sale, view: graph, context: *both, do: *line, mark: *stack, crop: .o_action_manager}
+  - shot: {id: essentials-reporting-graph-non-stacked-line, open: *sales, app: *sale, view: graph, context: *both, do: [{click: "button[data-mode=line]"}, {click: *stack}], mark: *stack, crop: .o_action_manager}
+  - shot: {id: essentials-reporting-graph-cumulative, open: *sales, app: *sale, view: graph, context: *month, do: [{click: "button[data-mode=line]"}, {click: &cumul ".o_graph_view button.fa-signal"}], mark: *cumul, crop: .o_action_manager}
+  - shot: {id: essentials-reporting-graph-non-cumulative, open: *sales, app: *sale, view: graph, context: *month, do: *line, mark: *cumul, crop: .o_action_manager}
+
+  # --- Contacts --------------------------------------------------------------------------------------
+  - record: {key: twin1, model: res.partner, values: {name: &twin {en: "Brandon Freeman", hu: "Fehér Bálint", es: "Bruno Fuentes", ro: "Bogdan Florea"}, email: freeman@customer.example, phone: "+1 555 0104", parent_id: "@office_customer"}}
+  - record: {key: twin2, model: res.partner, values: {name: *twin, email: freeman@customer.example, parent_id: "@office_customer"}}
+  - shot: {id: essentials-contacts-add-address, record: office_customer, open: &contacts contacts.action_contacts, app: &people contacts.menu_contacts, tab: contact_addresses, mark: "%child_ids .o-kanban-button-new"}
+  - shot: {id: essentials-contacts-create-contact-dialog, record: office_customer, open: *contacts, app: *people, tab: contact_addresses, do: [{click: "%child_ids .o-kanban-button-new"}, {wait: ".modal %type"}], mark: ".modal %type", crop: modal}
+  - shot: &two
+      id: essentials-contacts-merge-action
+      open: *contacts
+      app: *people
+      view: list
+      domain: [[email, "=", freeman@customer.example]]
+      do: &both_ticked [{click: "thead .o_list_record_selector input"}, {click: ".o_cp_action_menus .dropdown-toggle"}]
+      mark: ".o-dropdown--menu .o_menu_item:has(.fa-compress), .o-dropdown--menu .o-dropdown-item:last-of-type"
+  - shot: {id: essentials-contacts-merge-dialog, open: *contacts, app: *people, view: list, domain: [[email, "=", freeman@customer.example]], do: [{click: "thead .o_list_record_selector input"}, {click: ".o_cp_action_menus .dropdown-toggle"}, {click: {en: ".o-dropdown--menu .o-dropdown-item:text-is('Merge')", hu: ".o-dropdown--menu .o-dropdown-item:text-is('Egyesítés')", es: ".o-dropdown--menu .o-dropdown-item:text-is('Fusionar')", ro: ".o-dropdown--menu .o-dropdown-item:text-is('Îmbină')"}}, {wait: ".modal %dst_partner_id"}], mark: ".modal %dst_partner_id", crop: modal}
+
+  # --- Export and import -----------------------------------------------------------------------------
+  - shot:
+      id: essentials-export-list-action
+      open: *contacts
+      app: *people
+      view: list
+      do: &tick [{click: "tbody tr.o_data_row:nth-child(1) .o_list_record_selector input"}, {click: "tbody tr.o_data_row:nth-child(2) .o_list_record_selector input"}, {click: "tbody tr.o_data_row:nth-child(3) .o_list_record_selector input"}, {click: ".o_cp_action_menus .dropdown-toggle"}]
+      mark: ["tbody tr.o_data_row:nth-child(-n+3) .o_list_record_selector", ".o-dropdown--menu .o_menu_item:has(.fa-upload)"]
+  - shot:
+      id: essentials-export-dialog
+      open: *contacts
+      app: *people
+      view: list
+      do: [{click: "tbody tr.o_data_row:nth-child(1) .o_list_record_selector input"}, {click: "tbody tr.o_data_row:nth-child(2) .o_list_record_selector input"}, {click: ".o_cp_action_menus .dropdown-toggle"}, {click: ".o-dropdown--menu .o_menu_item:has(.fa-upload)"}, {wait: ".modal .o_export_field"}]
+      mark: [".modal .o_import_compat", ".modal .o_export_format, .modal .o_export_format + label", ".modal .o_left_field_panel", "first: .modal .o_add_field", "first: .modal .o_fields_list .o_sort_field", "first: .modal .o_remove_field", ".modal .o_exported_lists"]
+      numbered: true
+      crop: modal
+  - shot: {id: essentials-import-action-menu, open: *contacts, app: *people, view: list, do: [{click: ".o_cp_action_menus .dropdown-toggle"}], mark: ".o-dropdown--menu .o_import_menu", crop: [.o_control_panel, .o-dropdown--menu], pad: 0}
+  - shot: &loaded
+      id: essentials-import-advanced-options
+      path: "/odoo/action-contacts.action_contacts/import?active_model=res.partner&debug=1"
+      app: *people
+      ready: .o_import_action
+      do: &sheet
+        - upload:
+            - input[type=file]
+            - xlsx: [[{label: [res.partner, name]}, {label: [res.partner, email]}, {label: [res.partner, city]}], [{field: [library, name]}, desk@library.example, {field: [library, city]}], [{field: [school, name]}, office@school.example, {field: [school, city]}]]
+        - wait: ".o_import_data_content table"
+      mark: .o_import_debug_options
+      crop: .o_import_data_sidepanel
+      pad: 0
+  - shot:
+      <<: *loaded
+      id: essentials-import-field-mapping
+      do:
+        - upload:
+            - input[type=file]
+            - xlsx: [[{label: [res.partner, name]}, {label: [res.partner, email]}, {label: [res.partner, city]}], [{field: [library, name]}, desk@library.example, {field: [library, city]}], [{field: [school, name]}, office@school.example, {field: [school, city]}]]
+        - wait: ".o_import_data_content table"
+        - click: "last: .o_import_data_content .o_select_menu_toggler"
+        - type: [".o_select_menu_sticky, .o_select_menu_menu input", {en: Ci, hu: Vá, es: Ci, ro: Or}]
+      mark: .o_select_menu_menu
+      crop: .o_import_action
+
+  # --- Stages ----------------------------------------------------------------------------------------
+  - record: {key: project, model: project.project, values: {name: {en: "Office design", hu: Irodatervezés, es: "Diseño de oficinas", ro: "Amenajare birouri"}, user_id: "@xml:base.user_admin", partner_id: "@office_customer"}}
+  - record: {key: s1, model: project.task.type, values: {name: {en: New, hu: Új, es: Nuevo, ro: Nou}, sequence: 1, project_ids: ["@project"]}}
+  - record: {key: s2, model: project.task.type, values: {name: {en: "In progress", hu: Folyamatban, es: "En curso", ro: "În lucru"}, sequence: 2, project_ids: ["@project"]}}
+  - record: {key: s3, model: project.task.type, values: {name: {en: Done, hu: Kész, es: Hecho, ro: Finalizat}, sequence: 4, project_ids: ["@project"]}}
+  - record: {key: s4, model: project.task.type, values: {name: {en: Cancelled, hu: Törölve, es: Cancelado, ro: Anulat}, sequence: 5, fold: true, project_ids: ["@project"]}}
+  - record: {key: t1, model: project.task, values: &task {project_id: "@project", stage_id: "@s2", name: {en: "Floor plan", hu: Alaprajz, es: "Plano de planta", ro: "Planul spațiului"}, partner_id: "@office_customer", description: {en: "<p>Measure the rooms on both floors and draw the plan to scale.</p><p>The customer needs twelve desks and one meeting room for eight people.</p>", hu: "<p>Mérd fel mindkét szint helyiségeit, és készíts méretarányos alaprajzot.</p><p>Az ügyfélnek tizenkét íróasztal és egy nyolcfős tárgyaló kell.</p>", es: "<p>Medir las salas de las dos plantas y dibujar el plano a escala.</p><p>El cliente necesita doce escritorios y una sala de reuniones para ocho personas.</p>", ro: "<p>Măsoară încăperile de pe ambele etaje și desenează planul la scară.</p><p>Clientul are nevoie de douăsprezece birouri și de o sală de ședințe pentru opt persoane.</p>"}}}
+  - record: {key: t2, model: project.task, values: {<<: *task, state: 02_changes_requested, name: {en: "Choose the colours", hu: "Színek kiválasztása", es: "Elegir los colores", ro: "Alegerea culorilor"}}}
+  - record: {key: t3, model: project.task, values: {<<: *task, state: 03_approved, name: {en: "Furniture list", hu: Bútorlista, es: "Lista de muebles", ro: "Lista de mobilier"}}}
+  - record: {key: t4, model: project.task, values: {<<: *task, stage_id: "@s1", name: {en: "Lighting plan", hu: "Világítási terv", es: "Plan de iluminación", ro: "Plan de iluminat"}}}
+  - record: {key: t5, model: project.task, values: {<<: *task, stage_id: "@s1", name: {en: "Delivery schedule", hu: "Szállítási ütemterv", es: "Calendario de entregas", ro: "Program de livrare"}}}
+  - record: {key: t6, model: project.task, values: {<<: *task, stage_id: "@s3", state: 1_done, name: {en: "First visit", hu: "Első bejárás", es: "Primera visita", ro: "Prima vizită"}}}
+  - shot: {id: essentials-stages-list, open: &stages project.open_task_type_form, app: &proj project.menu_main_pm, context: {}, do: [{click: ".o_group_header .o_group_name"}, {wait: "tr.o_data_row"}], mark: "tr.o_data_row td[name=name]"}
+  - record: {key: smst, model: sms.template, values: {name: {en: "Task in review", hu: "Feladat ellenőrzés alatt", es: "Tarea en revisión", ro: "Sarcină în revizuire"}, model_id: "@xml:project.model_project_task", body: {en: "Your task {{ object.name }} is being reviewed. We will contact you soon.", hu: "A(z) {{ object.name }} feladatot ellenőrizzük. Hamarosan jelentkezünk.", es: "Estamos revisando su tarea {{ object.name }}. Le contactaremos pronto.", ro: "Sarcina {{ object.name }} este în revizuire. Vă contactăm în curând."}}}
+  - record: {key: s5, model: project.task.type, values: {name: {en: Review, hu: Ellenőrzés, es: Revisión, ro: Revizuire}, sequence: 3, project_ids: ["@project"], sms_template_id: "@smst"}}
+  - shot: {id: essentials-stages-form, record: s5, open: *stages, app: *proj, mark: "%name", crop: form}
+  - shot: {id: essentials-stages-progress-bar, path: "/odoo/project/@project/tasks", app: *proj, do: [{click: ".o_kanban_group:nth-child(2) .progress-bar:nth-of-type(1)"}], mark: ".o_kanban_group:nth-child(2) .o_kanban_counter", crop: .o_kanban_view}
+  - shot: {id: essentials-stages-sms-template, record: s5, open: *stages, app: *proj, do: [{click: "%sms_template_id input"}, {click: "%sms_template_id .o_external_button"}, {wait: "%body"}], mark: "%body", crop: form}
+  - shot: {id: essentials-stages-fold-kanban, path: "/odoo/project/@project/tasks", app: *proj, do: [{hover: ".o_kanban_group:nth-child(2) .o_kanban_header"}, {click: ".o_kanban_group:nth-child(2) .o_kanban_config button"}], mark: ".o-dropdown--menu .o_kanban_toggle_fold", crop: .o_kanban_view}
+  - shot: {id: essentials-html-editor-toolbar, record: t1, app: *proj, do: [{click: "%description .odoo-editor-editable p:nth-of-type(1)"}, {key: End}, {key: Shift+Home}, {wait: .o-we-toolbar}], mark: .o-we-toolbar}
+
+  # --- In-app services, keyboard ---------------------------------------------------------------------
+  - write: {key: private, values: {mobile: {en: "+1 512-555-0142", hu: "+36 20 000 0042", es: "+34 600 00 00 42", ro: "+40 700 000 042"}}}
+  - shot: {id: essentials-iap-view-services, setting: iap_credits_setting, mark: "#iap_credits_setting button"}
+  - shot: {id: essentials-shortcuts-command-palette, open: sale.action_quotations_with_onboarding, app: *sale, do: [{key: Meta+k}, {wait: .o_command_palette}, {type: [".o_command_palette_search input", {en: /quot, hu: /ajánl, es: /presup, ro: /ofert}]}], mark: "first: .o_command_palette .o_command.focused, .o_command_palette .focused", crop: modal}

@@ -142,15 +142,6 @@ Using Cloudflare to secure and redirect a naked domain
    - :guilabel:`Target`: e.g., `www.yourdomain.com`
    - :guilabel:`Proxy status`: Proxied
 
-   .. screenshot:: websites-domain-names-cloudflare-cname-www
-      :menu: (Cloudflare dashboard) ‣ DNS ‣ Records ‣ Add record
-      :shows: The Cloudflare "Add record" form filled in with Type CNAME, Name "@", Target
-         "www.yourdomain.com" and Proxy status "Proxied".
-      :highlight: The Type, Name, Target and Proxy status fields (red frame).
-      :data: Example domain "yourdomain.com".
-      :module: (external website)
-      :notes: English UI, light theme, 1440px width, crop to the record form.
-
 #. Add another second CNAME record to redirect the `www` subdomain (e.g., `www.yourdomain.com`) to
    your database address (e.g., `mycompany.example-hosting.com`) using the following configuration:
 
@@ -158,15 +149,6 @@ Using Cloudflare to secure and redirect a naked domain
    - :guilabel:`Name`: e.g., `www.yourdomain.com`
    - :guilabel:`Target`: e.g., `mycompany.example-hosting.com`
    - :guilabel:`Proxy status`: DNS only
-
-   .. screenshot:: websites-domain-names-cloudflare-cname-db
-      :menu: (Cloudflare dashboard) ‣ DNS ‣ Records ‣ Add record
-      :shows: The Cloudflare "Add record" form filled in with Type CNAME, Name "www", Target the
-         database address, and Proxy status "DNS only".
-      :highlight: The Proxy status toggle set to "DNS only" (red frame).
-      :data: Example domain "yourdomain.com", database address "mycompany.example-hosting.com".
-      :module: (external website)
-      :notes: English UI, light theme, 1440px width, crop to the record form.
 
 #. Define a redirect rule to permanently redirect (301) your naked domain (e.g., `yourdomain.com`)
    to both `http://` and `https://` by going to :menuselection:`Rules --> Create rule --> Products`,
@@ -187,26 +169,7 @@ Using Cloudflare to secure and redirect a naked domain
      - :guilabel:`Status code`: 301
      - :guilabel:`Preserve query string`: enabled
 
-   .. screenshot:: websites-domain-names-cloudflare-redirect-rule
-      :menu: (Cloudflare dashboard) ‣ Rules ‣ Redirect Rules ‣ Create a Rule
-      :shows: The Cloudflare redirect rule form with a custom filter expression on Hostname equals
-         "yourdomain.com" and a dynamic expression producing "https://www.yourdomain.com" with
-         status code 301 and "Preserve query string" enabled.
-      :highlight: The "Then..." section with the dynamic expression and the 301 status code
-         (red frame).
-      :data: Example domain "yourdomain.com".
-      :module: (external website)
-      :notes: English UI, light theme, 1440px width, full rule form.
-
 #. Go to :guilabel:`SSL/TLS` and set the encryption mode to :guilabel:`Full`.
-
-   .. screenshot:: websites-domain-names-cloudflare-encryption
-      :menu: (Cloudflare dashboard) ‣ SSL/TLS ‣ Overview
-      :shows: The Cloudflare SSL/TLS encryption mode page with "Full" selected.
-      :highlight: The "Full" encryption mode option (red frame).
-      :data: Example domain "yourdomain.com".
-      :module: (external website)
-      :notes: English UI, light theme, 1440px width, crop to the encryption mode selector.
 
 .. _domain-name/db-map:
 

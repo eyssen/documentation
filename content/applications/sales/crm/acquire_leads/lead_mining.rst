@@ -120,13 +120,5 @@ Credits may also be purchased by navigating to the :menuselection:`Settings app`
 :guilabel:`Contacts` section, under the :guilabel:`Odoo IAP` feature, click :guilabel:`View My
 Services`.
 
-.. screenshot:: sales-crm-lead-mining-iap-credits
-   :menu: Settings ‣ General Settings ‣ Odoo IAP ‣ View My Services
-   :shows: The In-App Purchase services page listing the Lead Generation service with its remaining credit balance and the Buy Credits button.
-   :highlight: The Lead Generation credit balance (red frame).
-   :data: A throw-away account with a small balance.
-   :module: iap
-   :notes: English UI, light theme, 1440px width, crop to the service row.
-
 .. seealso::
    :doc:`/applications/essentials/in_app_purchase`

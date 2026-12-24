@@ -121,14 +121,6 @@ Credits and balances may also be purchased by navigating to the :menuselection:`
 the :guilabel:`Contacts` section, under the :guilabel:`Odoo IAP` feature, click on :guilabel:`View
 My Services`.
 
-.. screenshot:: sales-crm-lead-enrichment-iap-services
-   :menu: Settings ‣ General Settings ‣ Odoo IAP ‣ View My Services
-   :shows: The In-App Purchase services page listing the Lead Enrichment service with its remaining credit balance.
-   :highlight: The Lead Enrichment credit balance (red frame).
-   :data: A throw-away account with a small balance.
-   :module: iap
-   :notes: English UI, light theme, 1440px width, crop to the service row.
-
 .. seealso::
    :doc:`../../../essentials/in_app_purchase`
 

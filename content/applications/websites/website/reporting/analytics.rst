@@ -31,28 +31,12 @@ to the database as follows:
    (:guilabel:`ellipsis`) icon next to the website and select :icon:`fa-cog` :guilabel:`Settings`
    from the drop-down menu.
 
-   .. screenshot:: website-analytics-plausible-gear-icon-settings
-      :menu: (Plausible.io) ‣ Sites
-      :shows: The Plausible.io site list with the three-dot menu of a site open on the Settings entry.
-      :highlight: The Settings entry (red frame).
-      :data: Site `example.com`.
-      :module: website
-      :notes: English UI, light theme, 1440px width.
-
 #. In the sidebar, select :guilabel:`Visibility`, then click :guilabel:`Add Shared link`.
 #. Enter a :guilabel:`Name`, leave the :guilabel:`Password (optional)` field empty, as the Plausible
    analytics dashboard integration in eYssen does not support it, then click :guilabel:`Create
    shared link`.
 
 #. Copy the shared link.
-
-   .. screenshot:: website-analytics-plausible-copy-shared-link
-      :menu: (Plausible.io) ‣ Site settings ‣ Visibility
-      :shows: The Plausible.io Visibility settings with the created shared link and its copy button.
-      :highlight: The shared link (red frame).
-      :data: Use a throw-away shared link.
-      :module: website
-      :notes: English UI, light theme, 1440px width.
 
 #. In eYssen, go to :menuselection:`Website --> Configuration --> Settings`.
 #. In the :guilabel:`SEO` section, enable :guilabel:`Plausible Analytics`, then paste the
@@ -89,25 +73,9 @@ To follow your eYssen website's traffic with Google Analytics:
    business details and business objectives.
 #. When you reach the **Data collection** step, choose the :guilabel:`Web` platform.
 
-   .. screenshot:: website-analytics-ga-platform
-      :menu: (Google Analytics) ‣ Admin ‣ Data streams
-      :shows: The Google Analytics platform selection when creating a data stream, with the Web option.
-      :highlight: The Web option (red frame).
-      :data: Domain `example.com`.
-      :module: website_google_analytics
-      :notes: English UI, light theme, 1440px width.
-
 #. Set up your data stream: Specify your :guilabel:`Website URL` and a :guilabel:`Stream name`, then
    click :guilabel:`Create & continue`.
 #. Copy the :guilabel:`Measurement ID`.
-
-   .. screenshot:: website-analytics-ga-measurement-id
-      :menu: (Google Analytics) ‣ Admin ‣ Data streams ‣ (stream)
-      :shows: The Google Analytics web stream details showing the Measurement ID to copy.
-      :highlight: The Measurement ID (red frame).
-      :data: Use a throw-away measurement ID.
-      :module: website_google_analytics
-      :notes: English UI, light theme, 1440px width.
 
 #. In eYssen, go to :menuselection:`Website --> Configuration --> Settings`.
 #. In the :guilabel:`SEO` section, enable :guilabel:`Google Analytics`, then paste the

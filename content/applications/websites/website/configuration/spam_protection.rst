@@ -39,29 +39,13 @@ On Cloudflare
   - The :guilabel:`Managed` mode is **recommended**, as visitors can be prompted to check a box
     confirming they are human if deemed necessary by Turnstile.
 
-    .. screenshot:: website-spam-protection-turnstile-human
-       :menu: (website) ‣ Contact us
-       :shows: A website form with the Cloudflare Turnstile widget showing the successful human verification.
-       :highlight: The Turnstile widget (red frame).
-       :data: Demo website 'My Website'.
-       :module: website_cf_turnstile
-       :notes: English UI, light theme, 1440px width.
-
   - For the :guilabel:`Non-interactive` and :guilabel:`Invisible` modes, visitors are never
     prompted to interact. In :guilabel:`Non-interactive` mode, a loading widget can be displayed to
     warn visitors that Turnstile protects the form; however, the widget is not supported by eYssen.
 
     .. note::
-       If the Turnstile check fails, visitors are not able to submit the form, and the following
-       error message is displayed:
-
-       .. screenshot:: website-spam-protection-turnstile-error
-          :menu: (website) ‣ Contact us
-          :shows: A website form with the Cloudflare Turnstile widget showing its verification error message.
-          :highlight: The error message (red frame).
-          :data: Demo website 'My Website'.
-          :module: website_cf_turnstile
-          :notes: English UI, light theme, 1440px width.
+       If the Turnstile check fails, visitors are not able to submit the form, and an error
+       message is displayed.
 
 - Click :guilabel:`Create`.
 
@@ -146,24 +130,8 @@ navigate to the form. Then, click somewhere on the form, and on the right sideba
 :guilabel:`Customize` tab, toggle :guilabel:`Show reCAPTCHA Policy` found under the :guilabel:`Form`
 section.
 
-.. screenshot:: website-spam-protection-recaptcha-policy
-   :menu: (website) ‣ Contact us
-   :shows: A website form showing the reCAPTCHA policy message under the submit button.
-   :highlight: The policy message (red frame).
-   :data: Demo website 'My Website'.
-   :module: google_recaptcha
-   :notes: English UI, light theme, 1440px width.
-
 .. note::
-   If the reCAPTCHA check fails, the following error message is displayed:
-
-   .. screenshot:: website-spam-protection-recaptcha-error
-      :menu: (website) ‣ Contact us
-      :shows: A website form showing the reCAPTCHA verification error message after a failed check.
-      :highlight: The error message (red frame).
-      :data: Demo website 'My Website'.
-      :module: google_recaptcha
-      :notes: English UI, light theme, 1440px width.
+   If the reCAPTCHA check fails, an error message is displayed.
 
 .. tip::
    Analytics and additional settings are available on `Google's reCAPTCHA administration page

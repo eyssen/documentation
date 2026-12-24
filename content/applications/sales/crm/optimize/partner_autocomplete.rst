@@ -42,16 +42,6 @@ From any module, as the user is typing in the name of a new company contact, eYs
 drop-down menu of potential match suggestions. If any are selected, the contact is then populated
 with corporate data related to that specific selection.
 
-For example, after typing `Odoo`, the following information populates:
-
-.. screenshot:: sales-crm-partner-autocomplete-suggestions
-   :menu: Contacts ‣ New
-   :shows: A new contact form where typing a company name shows the autocomplete suggestion list with company logos.
-   :highlight: The suggestion list (red frame).
-   :data: A well-known company name typed in the Name field.
-   :module: partner_autocomplete
-   :notes: English UI, light theme, 1440px width, crop to the name field and the drop-down.
-
 .. tip::
    Partner Autocomplete also works if a :abbr:`VAT (value-added tax)` number is entered instead of
    company name.

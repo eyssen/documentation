@@ -96,14 +96,6 @@ Export from Authorize.Net
 
 .. example::
 
-   .. screenshot:: finance-payment-providers-authorize-authorize-settlement-batch
-      :menu: (Authorize.Net merchant interface) ‣ Account ‣ Statements ‣ eCheck.Net Settlement Statement
-      :shows: The settlement batch list of Authorize.Net showing that the first batch of the year (01/01/2021) belongs to the settlement of 12/31/2020.
-      :highlight: The 01/01/2021 batch row.
-      :data: Sandbox merchant.
-      :module: payment_authorize
-      :notes: English UI, light theme, 1440px width.
-
    In this case, the first batch (01/01/2021) of the year belongs to the settlement of 12/31/2020,
    so the **opening** settlement is from 12/31/2020.
 
@@ -147,16 +139,6 @@ To import the data into eYssen:
 .. note::
    For **combined chargeback/returns** in the payouts, create a new line in the :ref:`Excel import
    template <authorize-import-template>` for each invoice.
-
-.. example::
-
-   .. screenshot:: finance-payment-providers-authorize-authorize-chargeback-desc
-      :menu: (Authorize.Net merchant interface) ‣ Transaction Search ‣ (a chargeback transaction)
-      :shows: The transaction detail of a chargeback in Authorize.Net with its description, which is copied into the "Label" column of the import template.
-      :highlight: The description text.
-      :data: Sandbox merchant.
-      :module: payment_authorize
-      :notes: English UI, light theme, 1440px width.
 
 - Next, delete *zero transaction* and *void transaction* line items, and change the format
   of the :guilabel:`Amount` column in the :guilabel:`Odoo Import to CSV` sheet to *Number*.

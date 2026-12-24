@@ -128,14 +128,6 @@ list of pages to select the page and highlight the line. Then, click the checkbo
 labeled :guilabel:`Is Published`. The field with the checkbox is highlighted in white. Click the
 checkbox a second time to activate the :guilabel:`Is Published` box. The webpage is now published.
 
-.. screenshot:: livechat-ratings-live-chat-is-published
-   :menu: Website ‣ Site ‣ Pages
-   :shows: The website Pages list with the ratings page and its Published column checkbox.
-   :highlight: The Published checkbox of the ratings page (red frame).
-   :data: Page '/livechat'.
-   :module: im_livechat, website_livechat
-   :notes: English UI, light theme, 1440px width.
-
 Once the page has been added to the site, ratings are set to be published by default. However,
 individual ratings can be manually selected to be hidden from the public. The rating is still
 included in internal reports, and can still be viewed by internal teams. However, public website

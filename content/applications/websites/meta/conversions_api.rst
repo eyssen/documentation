@@ -124,13 +124,6 @@ Test the Conversions API
 While :guilabel:`Test Events` is enabled, every server event carries the code: it appears in the
 *Test events* tab and is **not used** for ads. Disable the setting when the test is done.
 
-.. screenshot:: meta-events-manager-test
-   :shows: The Test events tab of Meta Events Manager receiving a PageView server event with the
-      "Server" source tag, next to the same event from the browser.
-   :highlight: The server event and its deduplication badge (red frame).
-   :data: Throw-away dataset.
-   :notes: Screenshot of Meta Events Manager, not of Odoo. Hide the account name.
-
 The :menuselection:`Meta --> Server Events` list shows the sent, pending, and failed events with
 the answer of Meta. See :doc:`/applications/websites/website/tracking/troubleshooting`.
 

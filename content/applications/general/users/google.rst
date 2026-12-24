@@ -33,12 +33,6 @@ Google API Dashboard
    Project`, fill out the project name and other details of the company, and click on
    :guilabel:`Create`.
 
-   .. screenshot:: general-google-signin-new-project
-      :menu: (Google Cloud console) ‣ New Project
-      :shows: The New Project form with Project name and Location filled, and the Create button.
-      :module: auth_oauth
-      :notes: Google website.
-
    .. tip::
       Choose the name of the company from the drop-down menu.
 
@@ -49,21 +43,8 @@ OAuth consent screen
 
 #. On the left side menu, click on :menuselection:`OAuth consent screen`.
 
-   .. screenshot:: general-google-signin-consent-menu
-      :menu: (Google Cloud console) ‣ APIs & Services
-      :shows: The left menu of APIs & Services with "OAuth consent screen" highlighted.
-      :module: auth_oauth
-      :notes: Google website.
-
 #. Choose one of the options (:guilabel:`Internal` / :guilabel:`External`), and click on
    :guilabel:`Create`.
-
-   .. screenshot:: general-google-signin-user-type
-      :menu: (Google Cloud console) ‣ OAuth consent screen
-      :shows: The User Type choice (Internal / External) and the Create button.
-      :highlight: The User Type options.
-      :module: auth_oauth
-      :notes: Google website.
 
    .. warning::
       *Personal* Gmail Accounts are only allowed to be **External** User Type, which means Google
@@ -88,19 +69,7 @@ Credentials
 
 #. On the left side menu, click on :menuselection:`Credentials`.
 
-   .. screenshot:: general-google-signin-credentials-menu
-      :menu: (Google Cloud console) ‣ APIs & Services
-      :shows: The left menu with "Credentials" highlighted.
-      :module: auth_oauth
-      :notes: Google website.
-
 #. Click on :guilabel:`Create Credentials`, and select :guilabel:`OAuth client ID`.
-
-   .. screenshot:: general-google-signin-create-client-id
-      :menu: (Google Cloud console) ‣ Credentials ‣ Create Credentials
-      :shows: The "Create Credentials" dropdown open with "OAuth client ID" highlighted.
-      :module: auth_oauth
-      :notes: Google website.
 
 #. Select :guilabel:`Web Application` as the :guilabel:`Application Type`. Now, configure the
    allowed pages on which eYssen will be redirected.

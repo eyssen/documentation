@@ -138,14 +138,6 @@ working as intended.
    the different output options available to users. Select :guilabel:`Keyboard Mode`, then click
    :guilabel:`OK`.
 
-   .. screenshot:: barcode-troubleshooting-munbyn-output-mode
-      :menu: (MUNBYN Scanner app) ‣ Settings ‣ Output Mode
-      :shows: The Output Mode pop-up on the MUNBYN scanner with "Keyboard Mode" selected.
-      :highlight: The "Keyboard Mode" option (red frame).
-      :data: n/a
-      :module: barcodes
-      :notes: Screenshot of the MUNBYN device's own settings app, not of Odoo.
-
    Go back to the app that needs to be scanned, and click on the input dialog box first before
    scanning. Finally, perform a test scan to ensure the MUNBYN Android scanner is working as
    intended.

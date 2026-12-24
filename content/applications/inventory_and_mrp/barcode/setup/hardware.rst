@@ -7,15 +7,6 @@ Barcode scanner setup
 Follow this guide to choose and set up a barcode scanner for use with the barcode-scan fields and
 screens described throughout this section.
 
-.. screenshot:: barcode-hardware-scanner-example
-   :menu: (photo)
-   :shows: A generic handheld USB/Bluetooth barcode scanner.
-   :highlight: n/a
-   :data: n/a
-   :module: barcodes
-   :notes: Reuse the previous illustration photo (a generic scanner), or take a new one; no Odoo UI
-      involved.
-
 Scanner types
 =============
 

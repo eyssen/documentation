@@ -384,14 +384,6 @@ Only a valid GTIN is used to match a supplier's product to an existing product b
 non-barcode code can neither end up in the barcode field nor merge two unrelated products onto one
 product record.
 
-.. screenshot:: inventory-supplier-products-mpn
-   :menu: Inventory ‣ Products ‣ Products ‣ (a product) ‣ General Information tab
-   :shows: A product form showing both the "Barcode" field with a valid EAN-13 and the "Manufacturer Part
-      Number" field with the supplier's own code.
-   :highlight: The "Manufacturer Part Number" field (red frame).
-   :data: A product imported from a supplier feed.
-   :notes: English UI, light theme, 1440px width, crop to the two fields.
-
 .. note::
    The supplier catalogs are fetched by the configurable :doc:`supplier connector
    <supplier_connectors>`: every connection has its own feeds, settings, and run log, and they all

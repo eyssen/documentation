@@ -415,14 +415,6 @@ What visitors searched for is recorded in the theme's search report. The module 
 term itself to that report's search bar as the default search field and as a :guilabel:`Search Term`
 group-by, so the most frequent searches — and those returning no result — can be reviewed directly.
 
-.. screenshot:: ecommerce-catalog-smart-search-report
-   :menu: (Theme Prime) Search Report
-   :shows: The theme's search report grouped by Search Term, with the number of searches per term.
-   :highlight: The Search Term group-by in the search panel (red frame).
-   :data: About twenty recorded searches over two weeks.
-   :module: eyssen_website_search_tp
-   :notes: Requires the Theme Prime theme; check the report's exact menu path in the installed theme. English UI, light theme, 1440px width.
-
 .. note::
    This module requires the **Theme Prime** theme and its search widget; it has no effect on other
    themes. The trigram search needs the PostgreSQL `pg_trgm` extension to be available in the

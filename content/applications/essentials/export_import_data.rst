@@ -165,12 +165,6 @@ Once the template is downloaded, proceed to follow these steps:
 - Set a unique ID to every record by dragging down the ID sequencing in the :guilabel:`External ID`
   (ID) column.
 
-.. screenshot:: essentials-import-template-dragdown
-   :menu: (spreadsheet application) – import template for customers
-   :shows: Animated capture: the fill handle is dragged down the External ID column so each row gets a unique sequential ID.
-   :module: base_import
-   :notes: GIF or short animation; any spreadsheet application; English column headers.
-
 .. note::
    When a new column is added, eYssen may not be able to map it automatically, if its label does not
    fit any field within eYssen. However, new columns can be mapped manually when the import is

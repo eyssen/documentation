@@ -26,14 +26,6 @@ Accounting onboarding banner
 
 The step-by-step Accounting onboarding banner is composed of three steps:
 
-.. screenshot:: accounting-get-started-onboarding-banner
-   :menu: Accounting ‣ Dashboard
-   :shows: Accounting dashboard of a new database with the onboarding banner and its three steps: "Set Company Data", "Set Periods", "Review Chart of Accounts".
-   :highlight: The onboarding banner (red frame).
-   :data: New demo company "YourCompany HU" without any journal entry.
-   :module: account
-   :notes: English UI, light theme, 1440px width, crop to the banner.
-
 #. :ref:`invoicing-setup-company`
 #. :ref:`accounting-setup-periods`
 #. :ref:`accounting-setup-chart`

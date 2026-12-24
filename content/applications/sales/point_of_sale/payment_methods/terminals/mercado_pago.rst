@@ -65,12 +65,6 @@ Then, copy and paste them into eYssen when creating the payment method.
    `https://mycompany.odoo.com`) followed by `/pos_mercado_pago/notification` (e.g.,
    `https://mycompany.odoo.com/pos_mercado_pago/notification`).
 
-   .. screenshot:: pos-mercado-pago-webhooks
-      :menu: (Mercado Pago developer portal) ‣ Your integrations ‣ Webhooks
-      :shows: The webhook configuration page of the Mercado Pago developer portal with the production notification URL entered and the "Point of Integration" event selected.
-      :module: pos_mercado_pago
-      :notes: External website, English UI; use a throw-away URL and mask the application ID.
-
 .. _pos-mercado-pago-method:
 
 Payment method

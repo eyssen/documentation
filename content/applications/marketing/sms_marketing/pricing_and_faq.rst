@@ -62,13 +62,6 @@ Go to :menuselection:`Settings --> Buy Credits`.
 
 Or go to :menuselection:`Settings --> View my Services`.
 
-.. screenshot:: sms-pricing-and-faq-faq4
-   :menu: Settings ‣ General Settings ‣ SMS ‣ View My Services
-   :shows: The In-App Purchase services page listing the SMS service with its remaining credits.
-   :highlight: The SMS service line (red frame).
-   :module: mass_mailing_sms
-   :notes: English UI, light theme, 1440px width.
-
 
 More common questions
 =====================

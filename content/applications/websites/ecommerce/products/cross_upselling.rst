@@ -27,14 +27,6 @@ To enable **optional products**, go to :menuselection:`Website --> eCommerce -->
 product, go to the :guilabel:`Sales` tab, and enter the products you wish to feature in the
 :guilabel:`Optional Products` field.
 
-.. screenshot:: ecommerce-cross-upselling-add-to-cart
-   :menu: (website) ‣ Shop ‣ (product) ‣ Add to Cart
-   :shows: The Add to Cart pop-up window showing the optional products suggested with the product.
-   :highlight: The optional products (red frame).
-   :data: One product with two optional products.
-   :module: website_sale
-   :notes: English UI, light theme, 1440px width.
-
 .. _ecommerce/cross_upselling/accessory:
 
 Accessory products

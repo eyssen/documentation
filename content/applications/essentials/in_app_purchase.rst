@@ -9,12 +9,6 @@ used from an eYssen database. Each service provides its own specific features an
 full list of services is available on the `Odoo IAP Catalog
 <https://iap.odoo.com/iap/all-in-app-services>`_.
 
-.. screenshot:: essentials-iap-catalog
-   :menu: (Odoo IAP Catalog website) iap.odoo.com
-   :shows: The IAP catalog page listing the available in-app services.
-   :module: iap
-   :notes: Odoo SA website; crop to the service list.
-
 .. example::
    The :guilabel:`SMS` service sends text messages to contacts directly from the database, and the
    :guilabel:`Snailmail` service sends invoices by post.
@@ -117,12 +111,6 @@ Credits are purchased in *Packs* from the `Odoo IAP Catalog
    - :guilabel:`Advanced Pack`: 500 credits
    - :guilabel:`Expert Pack`: 1,000 credits
 
-   .. screenshot:: essentials-iap-sms-packs
-      :menu: (Odoo IAP website) SMS service page
-      :shows: The four credit packs of the SMS service (Starter, Standard, Advanced, Expert).
-      :module: sms
-      :notes: Odoo SA website; crop to the packs.
-
    The number of credits consumed depends on the length of the SMS and the country of destination.
 
    For more information, refer to the :doc:`SMS Pricing and FAQ
@@ -169,12 +157,6 @@ On the :guilabel:`Account Information` page, click the :guilabel:`Buy Credit` bu
 a :guilabel:`Buy Credits for (IAP Account)` page in a new tab. From here, click :guilabel:`Buy` on
 the desired pack of credits. Then, follow the prompts to enter payment details, and confirm the
 order.
-
-.. screenshot:: essentials-iap-buy-pack
-   :menu: (Odoo IAP website) Buy Credits page
-   :shows: The "Buy Credits" page of the SMS service with the four packs and their Buy buttons.
-   :module: iap, sms
-   :notes: Odoo SA website; crop to the packs.
 
 Once the transaction is complete, the credits are available for use in the database.
 

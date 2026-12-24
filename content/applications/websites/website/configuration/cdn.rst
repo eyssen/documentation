@@ -82,14 +82,6 @@ evidenced as working properly by checking the :abbr:`URL (Uniform Resource Locat
 eYssen website. Look for it's record by searching within the :guilabel:`Network` tab inside of
 devtools.
 
-.. screenshot:: website-cdn-test-pull
-   :menu: (website) ‣ (browser developer tools)
-   :shows: The browser's developer tools network tab on a website page, showing static resources loaded from the CDN base URL instead of the database address.
-   :highlight: One resource URL starting with the CDN base URL (red frame).
-   :data: Demo website 'My Website'.
-   :module: website
-   :notes: English UI, light theme, 1440px width.
-
 Prevent security issues by activating cross-origin resource sharing (CORS)
 --------------------------------------------------------------------------
 
@@ -107,14 +99,6 @@ below will appear in the web browser's developer console:
 ``Font from origin 'http://pulltest-xxxxx.kxcdn.com' has been blocked from loading /shop:1 by
 Cross-Origin Resource Sharing policy: No 'Access-Control-Allow-Origin' header is present on the
 requested resource. Origin 'http://yourdatabase.example.com' is therefore not allowed access.``
-
-.. screenshot:: website-cdn-odoo-security-message
-   :menu: (website) ‣ (browser developer tools)
-   :shows: The browser console showing the CORS error message reported when the CDN zone does not allow cross-origin requests.
-   :highlight: The error message (red frame).
-   :data: Demo website 'My Website'.
-   :module: website
-   :notes: English UI, light theme, 1440px width.
 
 Enabling the :abbr:`CORS (Cross-Origin Resource Sharing)` option in the :abbr:`CDN (Content Delivery
 Network)` settings fixes this issue.

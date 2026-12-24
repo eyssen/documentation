@@ -272,13 +272,6 @@ and archives the now-unused shop address; selecting a different shop replaces th
 same way. If the shopper returns to the checkout later, the shop already stored on the cart is shown
 again.
 
-.. screenshot:: setup-configuration-gls-checkout-map
-   :menu: (webshop) Checkout ‣ Delivery step ‣ GLS Parcel Shop
-   :shows: The official GLS parcel-shop map opened in a dialog over the webshop checkout, with the shop search field and map pins, before a shop is picked.
-   :highlight: The selected parcel shop pin (red frame).
-   :module: eyssen_delivery_gls
-   :notes: English UI, light theme, 1440px width.
-
 .. important::
    Choosing a shop is **required** before payment: if the shopper closes the map without picking a
    shop, the payment button stays disabled, and the order cannot be paid — the payment step shows

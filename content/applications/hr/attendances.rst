@@ -167,13 +167,6 @@ is automatically highlighted in yellow for real-time attendance records, while t
 :icon:`fa-crosshairs` :guilabel:`(Focus Today)` button instantly returns the dashboard to the
 present date.
 
-.. screenshot:: hr-attendances-overview
-   :menu: Attendances ‣ Overview
-   :shows: The Overview dashboard in Gantt view for the current week, with one bar per employee per day and the total hours of the week.
-   :highlight: The current day column (red frame).
-   :data: Demo company "YourCompany HU"; five employees with attendances on every weekday.
-   :notes: English UI, light theme, 1440px width.
-
 .. note::
    Any entries that have errors appear in red, indicating they need to be resolved by a user with
    the proper :ref:`access rights <attendances/access-rights>` and/or are :ref:`approvers

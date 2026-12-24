@@ -155,14 +155,6 @@ of the business:
 - :guilabel:`Days to get an Offer`: Enter the number of days before the applicant should expect an
   offer after the recruitment process has ended. The default is :guilabel:`4 Days after Interview`.
 
-.. screenshot:: hr-recruitment-job-position-application-info
-   :menu: Recruitment ‣ Applications ‣ By Job Position ‣ (open a job position) ‣ Application Info
-   :shows: The Application Info tab with the job location, the employment type, the working schedule and the expected skills.
-   :highlight: The Expected Skills field (red frame).
-   :data: Location "Marbella office", employment type "Permanent", schedule "Standard 40 hours/week".
-   :module: hr_recruitment
-   :notes: English UI, light theme, 1440px width.
-
 .. note::
    The :guilabel:`Process Details` section is a text field. All answers are typed in rather than
    selected from a drop-down menu. The text is displayed on the website exactly as it appears in

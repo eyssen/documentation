@@ -210,14 +210,6 @@ installation on your computer.
 
 Select :guilabel:`Odoo IoT` as the type of install.
 
-.. screenshot:: finance-fl-egypt-install-odoo-local-proxy
-   :menu: (Odoo Community Windows installer)
-   :shows: The "Select Components / type of install" step of the Odoo Community Windows installer with "Odoo IoT" selected instead of "Odoo Server".
-   :highlight: The "Odoo IoT" option.
-   :data: Windows installer of the same Odoo version as the database.
-   :module: l10n_eg_edi_eta
-   :notes: English UI, light theme, 1440px width.
-
 .. note::
    This installation only works as a server and does not install any apps on your computer.
 

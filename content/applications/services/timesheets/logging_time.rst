@@ -61,13 +61,5 @@ list into a live comparison of the estimate against the work actually done.
    - Deleting an activity does not delete the time logged on it; the entries simply lose their
      link, so the recorded hours are never lost.
 
-.. screenshot:: services-timesheets-activity-hours
-   :menu: Activities ‣ (open an activity)
-   :shows: An activity showing its Estimated Hours, the computed Allocated Hours and Remaining Hours, and the list of linked timesheet entries.
-   :highlight: The Allocated Hours and Remaining Hours fields (red frame).
-   :data: Activity "Prepare the annual audit", estimated 8 h, 5 h logged over two entries.
-   :module: activity_timesheet, activity
-   :notes: English UI, light theme, 1440px width, crop to the activity form.
-
 .. seealso::
    :doc:`services`

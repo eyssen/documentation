@@ -7,14 +7,6 @@ exist and are understood by the carrier. The Google Places API allows developers
 information about places using HTTP requests. The autocompletion predicts a list of places when the
 user starts typing the address.
 
-.. screenshot:: website-address-autocomplete-address-autocomplete-example
-   :menu: (website) ‣ Checkout
-   :shows: The address form of the checkout with the Google Places suggestions dropped down under the Address field as the visitor types.
-   :highlight: The suggestion list (red frame).
-   :data: Demo website 'My Website'.
-   :module: website, base_geolocalize
-   :notes: English UI, light theme, 1440px width.
-
 .. seealso::
    - `Google Maps Platform <https://mapsplatform.google.com/maps-products>`_
    - `Google Developers Documentation: Google Places API

@@ -78,23 +78,7 @@ have to put in your eYssen's Website Settings. Google verifies ownership by chec
 #. Once you added your website URL under the URL prefix option and clicked :guilabel:`continue`,
    expand the HTML file section where you find a download :icon:`fa-download` button.
 
-   .. screenshot:: website-google-search-console-html-file-download
-      :menu: (Google Search Console) ‣ Ownership verification ‣ HTML file
-      :shows: The HTML file verification method of Google Search Console with the Download button for the verification file.
-      :highlight: The Download button (red frame).
-      :data: Demo website 'My Website'.
-      :module: website
-      :notes: English UI, light theme, 1440px width.
-
 #. Download your HTML verification file and copy the verification code (e.g., `google123abc.html`).
-
-   .. screenshot:: website-google-search-console-open-copy-html-file
-      :menu: (text editor)
-      :shows: The downloaded Google verification HTML file opened in a text editor, with its verification string selected.
-      :highlight: The verification string (red frame).
-      :data: Use a throw-away verification string.
-      :module: website
-      :notes: English UI, light theme, 1440px width.
 
 #. In your eYssen database, go to :menuselection:`Website --> Configuration --> Settings`,
    and enable :guilabel:`Google Search Console` in the :guilabel:`SEO` section. Paste the
@@ -120,14 +104,6 @@ This method involves copying a meta tag provided by Google and pasting it into y
 To verify your site ownership using an HTML tag, follow these instructions:
 
 #. Expand the HTML tag section.
-
-   .. screenshot:: website-google-search-console-gsc-html-tag
-      :menu: (Google Search Console) ‣ Ownership verification ‣ HTML tag
-      :shows: The HTML tag verification method of Google Search Console showing the meta tag to copy.
-      :highlight: The meta tag (red frame).
-      :data: Use a throw-away verification string.
-      :module: website
-      :notes: English UI, light theme, 1440px width.
 
 #. :guilabel:`Copy` the HTML tag to clipboard.
 #. On your eYssen website, click :guilabel:`Edit` in the upper-right corner, go to

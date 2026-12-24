@@ -101,14 +101,6 @@ portal to grant Odoo S.A. the **right to invoice** as an intermediary for your c
 #. In the :guilabel:`Representatives` section, click :guilabel:`Add Intermediary` in the top-right
    corner.
 
-   .. screenshot:: finance-fl-malaysia-myinvois-add-intermediary
-      :menu: (MyTax / MyInvois portal) ‣ View Taxpayer Profile ‣ Representatives ‣ Add Intermediary
-      :shows: The "Add Intermediary" form of the MyInvois portal with TIN, BRN and Name filled in for ODOO S.A. and the permission toggles (Representation From, Document - Submit, Document - Cancel, Document - Request Rejection).
-      :highlight: The permission toggles.
-      :data: Pre-production portal.
-      :module: l10n_my_edi
-      :notes: English UI, light theme, 1440px width.
-
 #. Add `ODOO S.A.` as an intermediary using the following information:
 
    - :guilabel:`TIN`: `C57800417080`
@@ -132,14 +124,6 @@ portal to grant Odoo S.A. the **right to invoice** as an intermediary for your c
         proxy server.
 
 #. Click :guilabel:`Save`. The status for `ODOO S.A.` is then :guilabel:`Active`.
-
-   .. screenshot:: finance-fl-malaysia-myinvois-intermediary-active
-      :menu: (MyTax / MyInvois portal) ‣ View Taxpayer Profile ‣ Representatives
-      :shows: The Representatives list of the MyInvois portal showing ODOO S.A. as intermediary with the status "Active".
-      :highlight: The "Active" status.
-      :data: Pre-production portal.
-      :module: l10n_my_edi
-      :notes: English UI, light theme, 1440px width.
 
 .. _malaysia/myinvois/setup/odoo:
 

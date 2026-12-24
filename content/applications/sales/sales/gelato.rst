@@ -19,14 +19,6 @@ Configuration
    the company information in the eYssen database in order for sales orders to be confirmed and sent
    to Gelato for fulfillment.
 
-   .. screenshot:: sales-gelato-company-in-gelato
-      :menu: (Gelato dashboard) ‣ Settings ‣ Company
-      :shows: The company information page on the Gelato platform, with the company name, address and VAT number.
-      :highlight: The company name and address (red frame).
-      :data: A throw-away Gelato account.
-      :module: sale_gelato
-      :notes: English UI, light theme, crop to the company block.
-
    .. screenshot:: sales-gelato-company-in-odoo
       :menu: Settings ‣ Users & Companies ‣ Companies ‣ (the company)
       :shows: The company form in Odoo, with the same name, address and VAT number as the Gelato account.

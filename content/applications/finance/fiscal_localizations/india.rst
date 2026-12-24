@@ -80,14 +80,6 @@ You must register on the :abbr:`NIC (National Informatics Centre)` e-Invoice por
    .. note::
       If you are already registered on the NIC portal, you can use the same login credentials.
 
-   .. screenshot:: finance-fl-india-e-invoice-system-login
-      :menu: (NIC e-Invoice portal einvoice1.gst.gov.in) ‣ Login
-      :shows: The login page of the NIC e-Invoice portal with the Username and Password fields.
-      :highlight: The "Login" button.
-      :data: Sandbox portal.
-      :module: l10n_in_edi
-      :notes: English UI, light theme, 1440px width; use throw-away test credentials.
-
 #. From the dashboard, go to :menuselection:`API Registration --> User Credentials --> Create API
    User`;
 #. After that, you should receive an :abbr:`OTP (one-time password)` code on your registered mobile
@@ -95,14 +87,6 @@ You must register on the :abbr:`NIC (National Informatics Centre)` e-Invoice por
 #. Select :guilabel:`Through GSP` for the API interface, set :guilabel:`Tera Software Limited` as
    GSP, and type in a :guilabel:`Username` and :guilabel:`Password` for your API. Once it is done,
    click :guilabel:`Submit`.
-
-   .. screenshot:: finance-fl-india-submit-api-registration-details
-      :menu: (NIC e-Invoice portal) ‣ API Registration ‣ User Credentials ‣ Create API User
-      :shows: The "Create API User" form with "Through GSP" selected, GSP "Tera Software Limited", and the API Username / Password fields, with the "Submit" button.
-      :highlight: The GSP selection and the credentials fields.
-      :data: Sandbox portal.
-      :module: l10n_in_edi
-      :notes: English UI, light theme, 1440px width; use throw-away test credentials.
 
 .. _india/e-invoicing-configuration:
 
@@ -261,23 +245,7 @@ website itself.
    :menuselection:`Search --> Verify Signed Invoice`;
 #. Select the JSON file and submit it;
 
-   .. screenshot:: finance-fl-india-verify-invoice
-      :menu: (NIC e-Invoice portal) ‣ Search ‣ Verify Signed Invoice
-      :shows: The "Verify Signed Invoice" page of the NIC portal with the file selector for the JSON file and the "Verify" button.
-      :highlight: The file selector.
-      :data: Sandbox portal.
-      :module: l10n_in_edi
-      :notes: English UI, light theme, 1440px width.
-
    If the file is signed, a confirmation message is displayed.
-
-   .. screenshot:: finance-fl-india-signed-invoice
-      :menu: (NIC e-Invoice portal) ‣ Search ‣ Verify Signed Invoice
-      :shows: The confirmation message of the NIC portal stating that the uploaded JSON is a valid signed invoice, with the IRN details.
-      :highlight: The confirmation message.
-      :data: Sandbox portal.
-      :module: l10n_in_edi
-      :notes: English UI, light theme, 1440px width.
 
 .. _india/e-waybill:
 
@@ -308,24 +276,8 @@ You must register on the :abbr:`NIC (National Informatics Centre)` E-Way bill po
 #. Check if :guilabel:`Tera Software Limited` is already on the registered GSP/ERP list. If so, use
    the username and password used to log in to the NIC portal. Otherwise, follow the next steps;
 
-   .. screenshot:: finance-fl-india-e-waybill-gsp-list
-      :menu: (NIC E-Way bill portal ewaybillgst.gov.in) ‣ Registration ‣ For GSP
-      :shows: The "For GSP" registration page listing the registered GSP/ERP entries with the "Add/New" button.
-      :highlight: The "Add/New" button.
-      :data: Sandbox portal.
-      :module: l10n_in_edi_ewaybill
-      :notes: English UI, light theme, 1440px width; use throw-away test credentials.
-
 #. Select :guilabel:`Add/New`, select :guilabel:`Tera Software Limited` as your GSP Name, create a
    :guilabel:`Username` and a :guilabel:`Password` for your API, and click :guilabel:`Add`.
-
-   .. screenshot:: finance-fl-india-e-waybill-registration-details
-      :menu: (NIC E-Way bill portal) ‣ Registration ‣ For GSP ‣ Add/New
-      :shows: The GSP registration form with "Tera Software Limited" selected as GSP and the API Username / Password fields, with the "Add" button.
-      :highlight: The GSP name and credentials fields.
-      :data: Sandbox portal.
-      :module: l10n_in_edi_ewaybill
-      :notes: English UI, light theme, 1440px width; use throw-away test credentials.
 
 .. _india/e-waybill-configuration:
 

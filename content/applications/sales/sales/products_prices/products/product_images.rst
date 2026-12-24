@@ -35,45 +35,13 @@ Google API dashboard
 #. With the :guilabel:`Credentials` option selected in the left sidebar, click :guilabel:`Create
    Credentials`, and select :guilabel:`API key` from the drop-down menu.
 
-   .. screenshot:: sales-product-images-gcp-credentials
-      :menu: (Google Cloud console) ‣ APIs & Services ‣ Credentials
-      :shows: The Credentials page of a Google Cloud project with the "Create credentials" menu open on "API key".
-      :highlight: The "API key" menu item (red frame).
-      :data: A throw-away Google Cloud project.
-      :module: product_images
-      :notes: English UI, light theme, crop to the header and menu.
-
 #. Doing so reveals an :guilabel:`API key created` pop-up window, containing a custom :guilabel:`API
    key`. Copy and save :guilabel:`Your API key` in the pop-up window -- it will be used later. Once
    the key is copied (and saved for later use), click :guilabel:`Close` to remove the pop-up window.
 
-   .. screenshot:: sales-product-images-gcp-api-key
-      :menu: (Google Cloud console) ‣ APIs & Services ‣ Credentials ‣ Create credentials ‣ API key
-      :shows: The "API key created" dialog showing the generated key and the copy button.
-      :highlight: The copy button (red frame).
-      :data: A throw-away key; blur or replace the key value.
-      :module: product_images
-      :notes: English UI, light theme, crop to the dialog. Use a throw-away secret and mask it.
-
 #. On this page, search for `Custom Search API`, and select it.
 
-   .. screenshot:: sales-product-images-gcp-search-api
-      :menu: (Google Cloud console) ‣ API Library
-      :shows: The API library search box with "Custom Search API" typed in and the matching result listed.
-      :highlight: The "Custom Search API" result (red frame).
-      :data: A throw-away Google Cloud project.
-      :module: product_images
-      :notes: English UI, light theme, crop to the search box and result.
-
 #. From the :guilabel:`Custom Search API` page, enable the API by clicking :guilabel:`Enable`.
-
-   .. screenshot:: sales-product-images-gcp-enable-api
-      :menu: (Google Cloud console) ‣ API Library ‣ Custom Search API
-      :shows: The Custom Search API page with the Enable button.
-      :highlight: The Enable button (red frame).
-      :data: A throw-away Google Cloud project.
-      :module: product_images
-      :notes: English UI, light theme, crop to the header.
 
 .. _product_images/google-pse-dashboard:
 
@@ -84,49 +52,17 @@ Google Programmable Search dashboard
    and click either of the :guilabel:`Get started` buttons. Log in with a Google account, if not
    already logged in.
 
-   .. screenshot:: sales-product-images-pse-start
-      :menu: (Google Programmable Search Engine)
-      :shows: The Programmable Search Engine landing page with the "Get started" button.
-      :highlight: The "Get started" button (red frame).
-      :data: Signed in with a throw-away account.
-      :module: product_images
-      :notes: English UI, light theme, crop to the header.
-
 #. On the :guilabel:`Create a new search engine` form, fill out the name of the search engine, along
    with what the engine should search, and be sure to enable :guilabel:`Image Search` and
    :guilabel:`SafeSearch`.
-
-   .. screenshot:: sales-product-images-pse-create
-      :menu: (Google Programmable Search Engine) ‣ Add
-      :shows: The "Create a new search engine" form with the name, the "Search the entire web" option and the "Image search" toggle enabled.
-      :highlight: The "Image search" toggle (red frame).
-      :data: Search engine name "Odoo product images".
-      :module: product_images
-      :notes: English UI, light theme, crop to the form.
 
 #. Validate the form by clicking :guilabel:`Create`.
 #. Doing so reveals a new page with the heading: :guilabel:`Your new search engine has been
    created`.
 
-   .. screenshot:: sales-product-images-pse-created
-      :menu: (Google Programmable Search Engine) ‣ Add ‣ Create
-      :shows: The confirmation page shown after the search engine is created, with the embed code containing the search engine ID.
-      :highlight: The search engine ID inside the code snippet (red frame).
-      :data: A throw-away search engine; mask the ID.
-      :module: product_images
-      :notes: English UI, light theme, crop to the code block. Use a throw-away secret and mask it.
-
 #. From this page, click :guilabel:`Customize` to open the :menuselection:`Overview --> Basic` page.
    Then, copy the ID in the :guilabel:`Search engine ID` field. This ID is needed for the eYssen
    configuration.
-
-   .. screenshot:: sales-product-images-pse-id
-      :menu: (Google Programmable Search Engine) ‣ Overview ‣ Basic
-      :shows: The Basic section of the search engine overview, showing the "Search engine ID" field with its copy button.
-      :highlight: The "Search engine ID" field (red frame).
-      :data: A throw-away search engine; mask the ID.
-      :module: product_images
-      :notes: English UI, light theme, crop to the field. Use a throw-away secret and mask it.
 
 .. _product_images/setup-in-odoo:
 

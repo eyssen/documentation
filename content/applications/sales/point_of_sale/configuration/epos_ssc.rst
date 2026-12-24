@@ -39,14 +39,6 @@ it into your browser.
             connection by clicking :guilabel:`Advanced` and :guilabel:`Proceed to [IP address]
             (unsafe)`.
 
-            .. screenshot:: pos-epos-ssc-chrome-warning-win
-               :menu: (Google Chrome) ‣ https://<printer IP address>
-               :shows: The Google Chrome "Your connection is not private" warning page for the printer's IP address, with the "Advanced" button expanded and the "Proceed to ... (unsafe)" link visible.
-               :module: pos_epson_printer
-               :notes: External web browser, Google Chrome on Windows 10, English UI; scale down to about 75 % of the page width.
-
-            Warning page on Google Chrome, Windows 10
-
             Then, sign in using your printer credentials to access the ePOS printer settings. To
             sign in, enter `epson` in the :guilabel:`ID` field and your printer serial number in the
             :guilabel:`Password` field.
@@ -74,13 +66,6 @@ it into your browser.
             #. click :guilabel:`Not secure` next to the search bar, and :guilabel:`Certificate is
                not valid`;
 
-               .. screenshot:: pos-epos-ssc-chrome-not-secure-win
-                  :menu: (Google Chrome) ‣ address bar
-                  :shows: The Google Chrome address bar with the "Not secure" badge clicked, showing the connection details popup.
-                  :highlight: The "Not secure" badge (red frame).
-                  :module: pos_epson_printer
-                  :notes: External web browser, Google Chrome, English UI; crop to the address bar and popup.
-
             #. go to the :guilabel:`Details` tab and click :guilabel:`Export`;
             #. add `.crt` at the end of the file name to ensure it has the correct extension;
             #. select :guilabel:`Base64-encoded ASCII, single certificate`, at the bottom of the
@@ -96,13 +81,6 @@ it into your browser.
             #. click the **lock-shaped** icon on the left of the address bar;
             #. go to :menuselection:`Connection not secure --> More information --> Security tab
                --> View certificate`;
-
-            .. screenshot:: pos-epos-ssc-firefox-not-secure-win
-               :menu: (Mozilla Firefox) ‣ address bar
-               :shows: The Mozilla Firefox address bar with the "Connection is not secure" panel open.
-               :highlight: The padlock / warning icon in the address bar (red frame).
-               :module: pos_epson_printer
-               :notes: External web browser, Mozilla Firefox, English UI; crop to the address bar and panel.
 
             #. scroll down to the :guilabel:`Miscellaneous` section;
             #. click :guilabel:`PEM (cert)` in the :guilabel:`Download` section;
@@ -129,12 +107,6 @@ it into your browser.
                   #. on the `Certificate Store` screen, tick :guilabel:`Place all certificates in
                      the following store`, click :guilabel:`Browse...`, and select
                      :guilabel:`Trusted Root Certification Authorities`;
-
-                     .. screenshot:: pos-epos-ssc-win-cert-store
-                        :menu: (Windows) ‣ Certificate Import Wizard ‣ Certificate Store
-                        :shows: The Windows Certificate Import Wizard on the "Certificate Store" step, with "Place all certificates in the following store" selected and "Trusted Root Certification Authorities" chosen.
-                        :module: pos_epson_printer
-                        :notes: Windows 10 dialog, English UI; crop to the wizard window.
 
                   #. click :guilabel:`Finish`, accept the pop-up security window;
                   #. restart the computer to make sure that the changes are applied.
@@ -182,14 +154,6 @@ it into your browser.
             connection by clicking :guilabel:`Advanced` and :guilabel:`Proceed to [IP address]
             (unsafe)`.
 
-            .. screenshot:: pos-epos-ssc-chrome-warning-mac
-               :menu: (Google Chrome) ‣ https://<printer IP address>
-               :shows: The Google Chrome "Your connection is not private" warning page for the printer's IP address, with the "Advanced" button expanded and the "Proceed to ... (unsafe)" link visible.
-               :module: pos_epson_printer
-               :notes: External web browser, Google Chrome on macOS, English UI; scale down to about 75 % of the page width.
-
-            Warning page on Google Chrome
-
             Then, sign in using your printer credentials to access the ePOS printer settings. To
             sign in, enter `epson` in the :guilabel:`ID` field and your printer serial number in the
             :guilabel:`Password` field.
@@ -217,13 +181,6 @@ it into your browser.
             #. click :guilabel:`Not secure` next to the search bar, and :guilabel:`Certificate is
                not valid`;
 
-               .. screenshot:: pos-epos-ssc-chrome-not-secure-mac
-                  :menu: (Google Chrome) ‣ address bar
-                  :shows: The Google Chrome address bar with the "Not secure" badge clicked, showing the connection details popup.
-                  :highlight: The "Not secure" badge (red frame).
-                  :module: pos_epson_printer
-                  :notes: External web browser, Google Chrome on macOS, English UI; crop to the address bar and popup.
-
             #. go to the :guilabel:`Details` tab and click :guilabel:`Export`;
             #. add `.crt` at the end of the file name to ensure it has the correct extension;
             #. select :guilabel:`Base64-encoded ASCII, single certificate`, at the bottom of the
@@ -239,13 +196,6 @@ it into your browser.
             #. click the **lock-shaped** icon on the left of the address bar;
             #. go to :menuselection:`Connection not secure --> More information --> Security tab
                --> View certificate`;
-
-               .. screenshot:: pos-epos-ssc-firefox-not-secure-mac
-                  :menu: (Mozilla Firefox) ‣ address bar
-                  :shows: The Mozilla Firefox address bar with the "Connection is not secure" panel open.
-                  :highlight: The padlock / warning icon in the address bar (red frame).
-                  :module: pos_epson_printer
-                  :notes: External web browser, Mozilla Firefox on macOS, English UI; crop to the address bar and panel.
 
             #. scroll down to the :guilabel:`Miscellaneous` section;
             #. click :guilabel:`PEM (cert)` in the :guilabel:`Download` section;
@@ -282,12 +232,6 @@ it into your browser.
       #. click :guilabel:`Install` on the top right of the certificate warning screen and the pop-up
          window;
       #. click :guilabel:`Done`.
-
-      .. screenshot:: pos-epos-ssc-ios-profile-installed
-         :menu: (iOS) ‣ Settings ‣ Profile Downloaded
-         :shows: The iOS profile installation screen showing the printer certificate profile as verified after installation.
-         :module: pos_epson_printer
-         :notes: iOS device screenshot, English UI; use a throw-away certificate, hide any serial number.
 
       The certificate is installed, but it still needs to be authenticated. To do so,
 

@@ -31,32 +31,14 @@ Service account
 #. Define a :guilabel:`Service account name`, click :guilabel:`Create and continue`, then
    :guilabel:`Done`.
 
-   .. screenshot:: general-cloud-storage-google-service-account
-      :menu: (Google Cloud console) ‣ IAM & Admin ‣ Service Accounts ‣ Create service account
-      :shows: The service account creation form with name and ID, and the Done button.
-      :module: cloud_storage_google
-      :notes: Cloud provider website; blur IDs and secrets.
-
 #. Note down the service account's :guilabel:`Email` as it will be used during the :ref:`cloud
    storage bucket configuration <cloud-storage/google/bucket>`.
 #. Click the :icon:`fa-ellipsis-v` (:guilabel:`Actions`) button, then select :guilabel:`Manage
    keys`.
 
-   .. screenshot:: general-cloud-storage-google-manage-keys
-      :menu: (Google Cloud console) ‣ IAM & Admin ‣ Service Accounts
-      :shows: The service account list with the Actions menu open and "Manage keys" highlighted.
-      :module: cloud_storage_google
-      :notes: Cloud provider website; blur IDs and secrets.
-
 #. Go to :menuselection:`Add key --> Create new key`, select :guilabel:`JSON` as the :guilabel:`Key
    type`, and click :guilabel:`Create`. Store the downloaded JSON file containing the key securely.
    It will be used when :ref:`configuring eYssen <cloud-storage/google/odoo>`.
-
-   .. screenshot:: general-cloud-storage-google-create-key
-      :menu: (Google Cloud console) ‣ Service Accounts ‣ (account) ‣ Keys ‣ Add key ‣ Create new key
-      :shows: The "Create private key" dialog with JSON selected.
-      :module: cloud_storage_google
-      :notes: Cloud provider website; blur IDs and secrets.
 
 .. _cloud-storage/google/bucket:
 
@@ -69,31 +51,13 @@ Cloud storage bucket
    and note it down as it will be used when :ref:`configuring eYssen <cloud-storage/google/odoo>`.
 #. Configure the bucket as desired and click :guilabel:`Create` when done.
 
-   .. screenshot:: general-cloud-storage-google-create-bucket
-      :menu: (Google Cloud console) ‣ Cloud Storage ‣ Buckets ‣ Create
-      :shows: The bucket creation form with the bucket name and the Create button.
-      :module: cloud_storage_google
-      :notes: Cloud provider website; blur IDs and secrets.
-
 #. Click the :icon:`fa-ellipsis-v` (:guilabel:`More actions`) button, then select :guilabel:`Edit
    access`.
-
-   .. screenshot:: general-cloud-storage-google-bucket-actions
-      :menu: (Google Cloud console) ‣ Cloud Storage ‣ Buckets
-      :shows: The bucket list with the More actions menu open and "Edit access" highlighted.
-      :module: cloud_storage_google
-      :notes: Cloud provider website; blur IDs and secrets.
 
 #. Click :guilabel:`Add principal` and paste the service account's email in the :guilabel:`New
    principals` field.
 #. Select :guilabel:`Storage Admin` as :guilabel:`Role` under the :guilabel:`Cloud Storage` section
    and click :guilabel:`Save`.
-
-   .. screenshot:: general-cloud-storage-google-bucket-access
-      :menu: (Google Cloud console) ‣ Cloud Storage ‣ (bucket) ‣ Edit access ‣ Add principal
-      :shows: The "Grant access" panel with the service account email as new principal and the "Storage Object User" role.
-      :module: cloud_storage_google
-      :notes: Cloud provider website; blur IDs and secrets.
 
 .. _cloud-storage/google/odoo:
 
@@ -133,12 +97,6 @@ App registration
    :guilabel:`Accounts in any organizational directory (Any Microsoft Entra ID tenant -
    Multitenant)` under :guilabel:`Supported account types`, and click :guilabel:`Register`.
 
-   .. screenshot:: general-cloud-storage-azure-app-registration
-      :menu: (Azure portal) ‣ App registrations ‣ New registration
-      :shows: The app registration form with name and "Supported account types".
-      :module: cloud_storage_azure
-      :notes: Cloud provider website; blur IDs and secrets.
-
 #. Note down the :guilabel:`Application (client) ID` and :guilabel:`Directory (tenant) ID` as they
    will be used when :ref:`configuring eYssen <cloud-storage/microsoft/odoo>`.
 #. Click :guilabel:`Add a certificate or secret` next to :guilabel:`Client credentials`, click
@@ -153,12 +111,6 @@ App registration
 #. Copy the client secret's :guilabel:`Value` and store it securely. It will be used when
    :ref:`configuring eYssen <cloud-storage/microsoft/odoo>`.
 
-   .. screenshot:: general-cloud-storage-azure-client-secret
-      :menu: (Azure portal) ‣ App registrations ‣ (app) ‣ Certificates & secrets ‣ New client secret
-      :shows: The "Add a client secret" panel and the resulting secret Value.
-      :module: cloud_storage_azure
-      :notes: Cloud provider website; blur IDs and secrets.
-
 .. _cloud-storage/microsoft/storage:
 
 Storage account
@@ -172,12 +124,6 @@ Storage account
 #. Configure the storage account as desired, and, when done, click :guilabel:`Review + create`, then
    :guilabel:`Create`.
 
-   .. screenshot:: general-cloud-storage-azure-storage-account
-      :menu: (Azure portal) ‣ Storage accounts ‣ Create
-      :shows: The storage account creation form (subscription, resource group, name, region).
-      :module: cloud_storage_azure
-      :notes: Cloud provider website; blur IDs and secrets.
-
 .. _cloud-storage/microsoft/container:
 
 Container
@@ -187,12 +133,6 @@ Container
    :guilabel:`Containers` under :guilabel:`Data storage` in the navigation sidebar.
 #. Enter a :guilabel:`Name`, note it down as it will be used when :ref:`configuring eYssen
    <cloud-storage/microsoft/odoo>`, and click :guilabel:`Create`.
-
-   .. screenshot:: general-cloud-storage-azure-container
-      :menu: (Azure portal) ‣ Storage accounts ‣ (account) ‣ Containers ‣ + Container
-      :shows: The "New container" panel with the container name.
-      :module: cloud_storage_azure
-      :notes: Cloud provider website; blur IDs and secrets.
 
 .. _cloud-storage/microsoft/resource:
 
@@ -217,12 +157,6 @@ Resource sharing
    - :guilabel:`Exposed headers`: `content-type,x-ms-blob-type`
    - :guilabel:`Max age`: `0`
 
-   .. screenshot:: general-cloud-storage-azure-cors
-      :menu: (Azure portal) ‣ Storage accounts ‣ (account) ‣ Resource sharing (CORS)
-      :shows: The Blob service CORS rules with allowed origins, methods, headers and max age as described in the text.
-      :module: cloud_storage_azure
-      :notes: Cloud provider website; blur IDs and secrets.
-
 .. _cloud-storage/microsoft/role:
 
 Role assignment
@@ -239,12 +173,6 @@ Role assignment
 #. Click :guilabel:`Select members`, enter the name of the :ref:`previously registered application
    <cloud-storage/microsoft/app>`, select it, and click :guilabel:`Select`.
 #. Click :guilabel:`Review + assign` twice.
-
-   .. screenshot:: general-cloud-storage-azure-role-assignment
-      :menu: (Azure portal) ‣ Storage accounts ‣ (account) ‣ Access control (IAM) ‣ Add role assignment
-      :shows: The Members tab with the registered app selected, before "Review + assign".
-      :module: cloud_storage_azure
-      :notes: Cloud provider website; blur IDs and secrets.
 
 .. _cloud-storage/microsoft/custom:
 

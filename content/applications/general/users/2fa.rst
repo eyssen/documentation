@@ -80,12 +80,6 @@ Using the desired authenticator application, scan the |QR| when prompted.
       :module: auth_totp
       :notes: English UI, crop to the dialog; use a throw-away secret.
 
-   .. screenshot:: general-2fa-authenticator-manual-entry
-      :menu: (authenticator app)
-      :shows: The "enter a setup key" screen of an authenticator app with the account name and the copied secret key entered.
-      :module: auth_totp
-      :notes: Phone screenshot of any authenticator app; use a throw-away secret.
-
 Afterwards, the authenticator should display a *verification code*.
 
 .. figure:: 2fa/authenticator.png

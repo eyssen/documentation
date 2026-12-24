@@ -22,6 +22,9 @@ picture can be redone at any time and only the pictures that really look differe
     demo/run.sh sales_quotations hu --reuse --only id   # retake pictures in the kept database, without rebuilding it
     demo/run.sh marks                              # redraw the marks of all pictures, takes no new ones
 
+The browser reaches no address on the internet, except the map tiles of OpenStreetMap (`maps.yml`). They are kept in
+`$DEMO_DATA/tiles`, so a map is rebuilt identically. Leaflet itself is read from the folder in `DEMO_LEAFLET`.
+
 Languages: `en` (US company, USD), `hu`, `es`, `ro`. The result of a picture is `new`, `changed`,
 `same` or `FAILED`. Run the languages one after the other, a run takes two to ten minutes. At most five runs at the
 same time: every database takes a share of the shared memory of the local PostgreSQL server (64 MB in Docker), and

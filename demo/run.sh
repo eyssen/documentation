@@ -8,6 +8,7 @@ set -e
 here=${0:A:h}
 export OWL_SOURCE=${OWL_SOURCE:-/Users/eyssen/GitHub/owl/eyssen-owl}
 export DEMO_DATA=${DEMO_DATA:-$HOME/.cache/eyssen-docs-demo}
+export DEMO_LEAFLET=${DEMO_LEAFLET:-/Users/eyssen/GitHub/odoo/odoo-enterprise-18/web_map/static/lib/leaflet}  # Leaflet 1.9.4 (BSD), for the maps
 py=${DEMO_PYTHON:-/opt/homebrew/opt/python@3.12/bin/python3.12}
 [[ $1 == diagrams ]] && exec $py $here/diagrams.py "${@:2}"
 export PGHOST=${PGHOST:-localhost} PGPORT=${PGPORT:-5432} PGUSER=${PGUSER:-odoo} PYTHONDONTWRITEBYTECODE=1

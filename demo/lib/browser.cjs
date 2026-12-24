@@ -1,4 +1,6 @@
 // Drives the browser. Reads one JSON command per line on stdin, answers one JSON line on stdout.
+const fs = require("fs");
+const path = require("path");
 const readline = require("readline");
 const { chromium } = require(process.env.DEMO_PLAYWRIGHT);
 
@@ -25,6 +27,20 @@ async function start() {
     await context.addInitScript(() => { try { localStorage.clear(); } catch { /* about:blank */ } });
     // Style sheets import web fonts. A failed import counts as a failed style sheet, and the website editor does not start.
     await context.route(/^https:\/\/fonts\./, (route) => route.fulfill({ contentType: "text/css", body: "" }));
+    // Maps: Leaflet comes from this computer, the tiles from OpenStreetMap, once: they are kept, so a picture can be rebuilt identically.
+    // No other address on the internet can be reached.
+    await context.route(/^https:\/\/unpkg\.com\/leaflet@[\d.]+\/dist\//, (route) =>
+        route.fulfill({ path: path.join(process.env.DEMO_LEAFLET, route.request().url().replace(/^.*\/dist\//, "")) }));
+    await context.route(/^https:\/\/tile\.openstreetmap\.org\/\d+\/\d+\/\d+\.png$/, async (route) => {
+        const file = path.join(process.env.DEMO_DATA, "tiles", new URL(route.request().url()).pathname);
+        if (!fs.existsSync(file)) {
+            const answer = await route.fetch();
+            if (!answer.ok()) return route.abort();
+            fs.mkdirSync(path.dirname(file), { recursive: true });
+            fs.writeFileSync(file, await answer.body());
+        }
+        await route.fulfill({ path: file });
+    });
     context.on("weberror", (e) => trouble.push(e.error().stack || String(e.error())));
     context.on("console", (m) => m.type() === "error" && trouble.push(m.text()));
     page = await context.newPage();

@@ -1,0 +1,36 @@
+# Maps of the contacts and of the pipeline. The only story that needs the internet: the tiles come from OpenStreetMap, once.
+base: maps
+app: contacts.menu_contacts
+modules: [contacts, crm]
+
+steps:
+  # The others stay without coordinates.
+  - write: {key: office_customer, values: {partner_latitude: {en: 32.7831, hu: 47.5316, es: 37.3891, ro: 45.7489}, partner_longitude: {en: -96.8067, hu: 21.6273, es: -5.9845, ro: 21.2087}}}
+  - write: {key: school, values: {partner_latitude: {en: 29.7604, hu: 46.0727, es: 38.3452, ro: 47.0465}, partner_longitude: {en: -95.3698, hu: 18.2323, es: -0.4810, ro: 21.9189}}}
+  - write: {key: library, values: {partner_latitude: {en: 29.4241, hu: 47.6875, es: 41.6488, ro: 45.7983}, partner_longitude: {en: -98.4936, hu: 17.6504, es: -0.8891, ro: 24.1256}}}
+  - write: {key: restaurant, values: {partner_latitude: {en: 30.2672, hu: 46.2530, es: 39.4699, ro: 46.7712}, partner_longitude: {en: -97.7431, hu: 20.1414, es: -0.3763, ro: 23.6236}}}
+  - write: {key: timber, values: {partner_latitude: {en: 31.5493, hu: 47.6817, es: 40.0704, ro: 47.1357}, partner_longitude: {en: -97.1467, hu: 16.5845, es: -2.1374, ro: 24.5000}}}
+
+  - shot:
+      id: general-map-view-contacts
+      open: contacts.action_contacts
+      view: map
+      do: [{wait: .leaflet-tile-loaded}, {pause: 3000}, {click: "last: .leaflet-marker-icon"}, {pause: 3000}]
+      mark: .o_map_view_panel
+
+  - lead: {name: {en: Office furniture, hu: Irodabútor, es: Mobiliario de oficina, ro: Mobilier de birou}, partner: office_customer, at: -12, stage: 2, revenue: 15000}
+  - lead: {name: {en: Standing desks, hu: Állítható íróasztalok, es: Escritorios elevables, ro: Birouri reglabile}, partner: office_customer, at: -34, stage: 3, revenue: 18600}
+  - lead: {name: {en: Shelves for the reading room, hu: Polcok az olvasóterembe, es: Estanterías para la sala de lectura, ro: Rafturi pentru sala de lectură}, partner: library, at: -25, stage: 3, revenue: 9800}
+  - lead: {name: {en: Classroom chairs, hu: Tantermi székek, es: Sillas para las aulas, ro: Scaune pentru săli de clasă}, partner: school, at: -20, stage: 2, revenue: 12400}
+  - lead: {name: {en: Bookshelves, hu: Könyvespolcok, es: Estanterías, ro: Biblioteci}, partner: school, at: -16, stage: 1, revenue: 6100}
+  - lead: {name: {en: Desk lamps, hu: Asztali lámpák, es: Lámparas de escritorio, ro: Lămpi de birou}, partner: restaurant, at: -9, stage: 1, revenue: 1200}
+  - lead: {name: {en: Reception desk, hu: Recepciós pult, es: Mostrador de recepción, ro: Birou de recepție}, partner: private, at: -5, stage: 1, revenue: 2300}
+  - lead: {name: {en: Meeting table, hu: Tárgyalóasztal, es: Mesa de reuniones, ro: Masă de ședințe}, partner: private, at: -3, stage: 1, revenue: 1900}
+  - shot:
+      id: sales-crm-map-view
+      open: crm.crm_lead_action_pipeline
+      app: crm.crm_menu_root
+      view: map
+      full: true
+      do: [{wait: .leaflet-tile-loaded}, {pause: 3000}]
+      mark: [.o_map_view_panel > .btn, .o_map_view_panel > p]

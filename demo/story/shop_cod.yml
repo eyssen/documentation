@@ -25,4 +25,4 @@ steps:
   - order: {key: basket, partner: private, at: 0, lines: [[desk, 1], [chair, 2]]}
   - write: {key: basket, values: {website_id: "@site"}}
   - shot: &shop {id: cash-on-delivery-checkout-payment-methods, record: desk_template, website: true, guest: private@customer.example, do: &pay [{click: "#add_to_cart"}, {wait: .my_cart_quantity}, {go: /shop/checkout}, {pause: 800}, {go: /shop/payment}, {wait: "#o_payment_methods, #payment_method"}], mark: "li[name=o_payment_option]:has(input[data-provider-custom-mode=gls_cod], input[data-provider-id='@cod'])", crop: ["#wrap"]}
-  - shot: {<<: *shop, id: delivery-payment-cod-confirmation-card, do: [*pay, {click: "li[name=o_payment_option]:has(input[data-provider-id='@cod']) label"}, {click: "last: button[name=o_payment_submit_button]"}, {wait: ".alert-success"}], mark: "#wrap .alert-success", crop: ["#wrap"]}
+  - shot: {<<: *shop, id: delivery-payment-cod-confirmation-card, do: [*pay, {click: "li[name=o_payment_option]:has(input[data-provider-id='@cod']) label"}, {click: "last: button[name=o_payment_submit_button]"}, {wait: "#wrap .card.bg-success"}], mark: "#wrap .card.bg-success", crop: ["#wrap"]}

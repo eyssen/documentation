@@ -52,7 +52,7 @@ steps:
       open: &contacts contacts.action_contacts
       app: &people contacts.menu_contacts
       do: [{click: ".o_cp_action_menus .dropdown-toggle"}]
-      mark: {en: ".o-dropdown--menu .o-dropdown-item:nth-last-child(2)", hu: ".o-dropdown--menu .o-dropdown-item:nth-last-child(2)", es: ".o-dropdown--menu .o-dropdown-item:nth-last-child(2)", ro: ".o-dropdown--menu .o-dropdown-item:nth-last-child(2)"}
+      mark: ".o-dropdown--menu .o_menu_item:has-text('@name:portal.partner_wizard_action_create_and_open')"
   - record: {key: person, model: res.partner, values: {name: {en: "Grace Miller", hu: "Kiss Eszter", es: "Carmen Vidal", ro: "Ioana Marin"}, email: person@office-customer.example, parent_id: "@office_customer"}}
 
   # --- Sign in with other services -----------------------------------------------------------------

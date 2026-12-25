@@ -104,8 +104,15 @@ header {
                 }
 
                 img {
+                    flex-shrink: 0;
                     vertical-align: baseline;
                     margin-bottom: -2px;
+                }
+
+                @include media-breakpoint-down(md) {
+                    .o_logo_text {
+                        display: none;
+                    }
                 }
             }
         }
@@ -129,6 +136,12 @@ header {
             gap: 6px;
             letter-spacing: 0.15em;
             text-transform: uppercase;
+            white-space: nowrap;
+
+            // The version switcher next to it shows the version too.
+            @include media-breakpoint-down(md) {
+                display: none;
+            }
 
             .o_pulse_dot {
                 width: 6px;
@@ -168,6 +181,18 @@ header {
         .o_search_wrapper {
             position: relative;
 
+            // On phones the search has its place in the second row, next to the menu button.
+            @include media-breakpoint-down(md) {
+                @include o-position-absolute($top: $o-header-mobile-height, $right: $o-padding-s, $left: 3rem);
+                display: flex;
+                align-items: center;
+                height: $o-subheader-height - 3px;
+
+                .o_search .form-control {
+                    padding: 0.05rem 0.75rem;
+                }
+            }
+
             @include media-breakpoint-up(lg) {
                 margin-right: $o-padding-m;
             }
@@ -201,8 +226,11 @@ header {
                     }
 
                     @include media-breakpoint-down(lg) {
-                        padding: 0.275rem 0.5rem;
                         font-size: $font-size-sm;
+                    }
+
+                    @include media-breakpoint-between(md, lg) {
+                        padding: 0.275rem 0.5rem;
                     }
                 }
 
@@ -245,6 +273,8 @@ header {
             height: 100%;
 
             button {
+                background-color: transparent;
+
                 &:focus, &:focus-visible{
                     box-shadow: none;
                     outline:none;

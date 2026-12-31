@@ -63,7 +63,6 @@ General information
   :guilabel:`Temporary`, :guilabel:`Seasonal`, :guilabel:`Full-Time`, :guilabel:`Part-Time`,
   :guilabel:`Intern`, :guilabel:`Student`, :guilabel:`Apprenticeship`, :guilabel:`Thesis`,
   :guilabel:`Statutory`, and :guilabel:`Employee`.
-- :guilabel:`HR Responsible`: the user responsible for validating the contract.
 
 .. screenshot:: hr-contracts-new-contract
    :menu: Employees ‣ Contracts ‣ New
@@ -106,17 +105,54 @@ of the form:
 - :guilabel:`Cancelled`: the contract never took effect.
 
 .. tip::
-   eYssen notifies the :guilabel:`HR Responsible` before a contract expires and before an employee's
-   work permit expires. The notice periods are set per company in :menuselection:`Settings -->
-   Employees`.
+   eYssen schedules an activity before a contract expires and before an employee's work permit
+   expires. The notice periods are set per company in :menuselection:`Settings --> Employees`.
 
-Trial period and work permit
-============================
+.. _employees/contract-settings:
 
-The :guilabel:`End of Trial Period` date records when the employee's trial period ends, and the
-:guilabel:`Work Permit No` and :guilabel:`Visa No` fields carry the corresponding values from the
-:ref:`employee's HR settings <employees/hr-settings>`; editing them on the contract updates the
-employee record as well.
+Contract settings
+=================
+
+The :guilabel:`Contract` block of :menuselection:`Settings --> Employees` offers these optional
+features.
+
+.. _employees/employment-state:
+
+Employment State
+----------------
+
+With :guilabel:`Employment State` enabled, the employee form shows in its :guilabel:`Settings` tab
+whether the employment is running: :guilabel:`Active` while a contract is running,
+:guilabel:`Suspended` while a time off that suspends the employment covers today, and
+:guilabel:`Terminated` once the departure date has passed. It is empty for an employee with no
+running contract. It is derived, not entered. Which time off types suspend the employment is set
+with :guilabel:`Suspends Employment` on the :doc:`time off type <../time_off>`, and the
+:guilabel:`Suspended` state needs the :doc:`Time Off <../time_off>` app.
+
+.. _employees/weekly-hours:
+
+Weekly Hours
+------------
+
+With :guilabel:`Weekly Hours` enabled, the contract shows the hours per week that its
+:doc:`working schedule <working_schedules>` comes to. The contract list offers it as an optional
+column.
+
+More Contract Types
+-------------------
+
+Under :guilabel:`More Contract Types`, :guilabel:`Load contract types` adds the types
+:guilabel:`Mandate contract` and :guilabel:`Casual work`. Existing types are not changed.
+
+Trial period
+============
+
+With the :doc:`performance reviews <../performance>`, the trial period can drive a :doc:`review
+plan and a recorded decision <../performance/probation_hu>`.
+
+The :guilabel:`End of Trial Period` date of the contract records when the trial period ends. It is
+not displayed on the contract form: enter it with an :ref:`import
+<essentials/export_import_data/import-data>` of the contracts.
 
 .. seealso::
    - :doc:`working_schedules`

@@ -21,10 +21,14 @@ no formula engine and no tax calculation in the application. What it does is:
    **Salary** requires the :doc:`Employees <employees>` and :doc:`Time Off <time_off>` applications,
    and it works on employee :doc:`contracts <employees/contracts>`.
 
-   Everything that differs between countries — salary components, contribution regimes and
-   engagement types — is data, shipped by a localization module. Install the localization for the
-   company's country, for example :doc:`Hungary <salary/hungary>`, before using the application;
-   without one the catalogues are empty.
+   To add the application, enable :guilabel:`Salary Sheet` in the :guilabel:`Contract` block of
+   :menuselection:`Settings --> Employees`.
+
+   Everything that differs between countries — contribution regimes and engagement types, and the
+   components of a country — is data. Install the localization for the company's country, for
+   example :doc:`Hungary <salary/hungary>`, before using the application. Without one, create
+   the regimes and engagement types yourself; the general salary components can be
+   :ref:`loaded <salary/components>` from the settings.
 
 .. cards::
 

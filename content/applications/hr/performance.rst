@@ -22,40 +22,46 @@ without asking anybody's permission — and should never be able to read anybody
    laid out. Read :doc:`performance/confidentiality` before you launch a real cycle, and
    before you grant anybody the :guilabel:`Officer` access level.
 
-The five modules
-================
+The parts of the application
+============================
 
-The application is a family of five modules. Installing **Performance Reviews** installs the
-first two; the other three are optional and can be added at any time.
+The parts are switched on in :menuselection:`Settings --> Employees`. The switches of the
+:guilabel:`Reviews` block are in the table; the contract part is in the :guilabel:`Contract` block.
 
-+----------------------------+--------------------------------------------------------------------+
-| Module                     | What it adds                                                       |
-+============================+====================================================================+
-| **Performance Reviews**    | The application itself: rating scales, questionnaires, review      |
-| (``hr_review``)            | cycles, the review packet, the confidential assessment, sign-off,  |
-|                            | reminders and retention.                                           |
-+----------------------------+--------------------------------------------------------------------+
-| **Objectives**             | Objectives, key results and development goals with a real          |
-| (``hr_objective``)         | measurement and dated check-ins. Installed with the application,   |
-|                            | and usable on its own.                                             |
-+----------------------------+--------------------------------------------------------------------+
-| **Multi-rater Reviews      | Peer, direct report, skip-level and outside raters, nomination and |
-| (360)**                    | approval, the anonymity threshold and the portal form outside      |
-| (``hr_review_360``)        | raters answer on.                                                  |
-+----------------------------+--------------------------------------------------------------------+
-| **Review Competencies**    | A competency framework over the skills: behavioural anchors, a     |
-| (``hr_review_competency``) | per-job requirement matrix, gap analysis and a non-destructive     |
-|                            | write-back.                                                        |
-+----------------------------+--------------------------------------------------------------------+
-| **Hungary - Performance    | Trial-period (*próbaidő*) reviews counted from the contract, the   |
-| Reviews**                  | probation decision record and its printed Hungarian document, and  |
-| (``l10n_hu_hr_review``)    | Hungarian master data.                                             |
-+----------------------------+--------------------------------------------------------------------+
++-----------------------------------------------+------------------------------------------------+
+| Setting                                       | What it adds                                   |
++===============================================+================================================+
+| :guilabel:`Performance Reviews`               | The application itself: rating scales,         |
+|                                               | questionnaires, review cycles, the review      |
+|                                               | packet, the confidential assessment, sign-off, |
+|                                               | reminders and retention. Installs the          |
+|                                               | objectives too.                                |
++-----------------------------------------------+------------------------------------------------+
+| :guilabel:`Objectives`                        | Objectives, key results and development goals  |
+|                                               | with a real measurement and dated check-ins.   |
+|                                               | Usable on its own. Switching it off removes    |
+|                                               | the performance reviews too.                   |
++-----------------------------------------------+------------------------------------------------+
+| :guilabel:`Reviews from Several Sides (360)`  | Peer, direct report, skip-level and outside    |
+|                                               | raters, nomination and approval, the anonymity |
+| (shown once Performance Reviews is enabled)   | threshold and the portal form outside raters   |
+|                                               | answer on.                                     |
++-----------------------------------------------+------------------------------------------------+
+| :guilabel:`Competencies in Reviews`           | A competency framework over the skills:        |
+|                                               | behavioural anchors, a per-job requirement     |
+|                                               | matrix, gap analysis and a non-destructive     |
+|                                               | write-back. Installs the performance reviews   |
+|                                               | and the skills too.                            |
++-----------------------------------------------+------------------------------------------------+
+| :guilabel:`Reviews by the Contract`           | Reviews planned from the employment contract,  |
+| (:guilabel:`Contract` block)                  | and the record of the decision about the trial |
+|                                               | period. Comes along with the performance       |
+|                                               | reviews when contracts are installed.          |
++-----------------------------------------------+------------------------------------------------+
 
-.. note::
-   Technical names, for whoever installs them: ``hr_review`` (the application, listed as
-   *Performance Reviews*), ``hr_objective``, ``hr_review_360``, ``hr_review_competency`` and
-   ``l10n_hu_hr_review``. The application appears in the apps switcher as **Performance**.
+Hungarian companies can add the :doc:`Hungarian rules of the trial-period decision
+<performance/probation_hu>`. The application appears in the apps switcher as
+**Performance**.
 
 Who does what
 =============
@@ -100,19 +106,19 @@ Setting it up the first time
 The order matters: a cycle cannot be launched on a questionnaire that has not been released,
 and a questionnaire cannot be released without a rating scale.
 
-#. **Install the application.** Go to :menuselection:`Apps`, search for *Performance Reviews*
-   and install it. Add **Multi-rater Reviews (360)**, **Review Competencies** and, in Hungary,
-   **Hungary - Performance Reviews** if you need them.
+#. **Install the application.** Go to :menuselection:`Settings --> Employees` and, in the
+   :guilabel:`Reviews` block, enable :guilabel:`Performance Reviews`. Add the other parts you need
+   from the table above.
 #. **Grant access rights.** In :menuselection:`Settings --> Users & Companies --> Users`, give
    yourself :guilabel:`Administrator` in the :guilabel:`Performance` category, give HR
    :guilabel:`Officer`, and give the line managers :guilabel:`Reviewer`. Everybody else needs
    nothing: a plain internal user already reaches their own review and their own objectives.
-#. **Create a rating scale.** No scale is shipped on purpose — see
-   :doc:`performance/configuration`. Either write your own at
-   :menuselection:`Performance --> Configuration --> Rating Scales`, or let
+#. **Create a rating scale.** A new installation has none — see
+   :doc:`performance/configuration`. Write your own at
+   :menuselection:`Performance --> Configuration --> Rating Scales`, let
    :menuselection:`Performance --> Configuration --> Starter Rating Scale` write a five-level
-   one for you to rename and reword. The Hungarian pack ships a Hungarian scale with
-   behavioural descriptions.
+   one for you to rename and reword, or load the :ref:`starter content
+   <performance/config/starter>`.
 #. **Build a questionnaire** under :menuselection:`Performance --> Configuration -->
    Questionnaires`, then click :guilabel:`Release`. A released questionnaire is frozen; that
    is what keeps the answers stored under it meaningful.

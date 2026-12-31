@@ -2,18 +2,26 @@
 Hungary
 =======
 
-The Hungarian human resources localization consists of two modules:
+The Hungarian human resources localization has two parts. Each is switched on in the
+:guilabel:`Hungarian Human Resources` block of :menuselection:`Accounting --> Configuration -->
+Settings`, shown with :guilabel:`Hungarian Invoicing` enabled, or installed from the
+:menuselection:`Apps` menu:
 
-- **Hungarian HR Localization** (`l10n_hu_hr`) adds the Hungarian employee data — FEOR-08
-  occupation codes, personal income tax reliefs and identifier validation. It works without the
-  **Salary** application and is described in the :doc:`Employees <../employees/new_employee>`
-  documentation as well.
-- **Hungarian Salary Sheet** (`l10n_hu_hr_salary_sheet`) fills the **Salary** application's
-  catalogues with the Hungarian data set, and adds the two rules that are genuinely Hungarian.
+- :guilabel:`Hungarian Employee Data` adds FEOR-08 occupation codes, personal income tax reliefs,
+  EKHO and identifier validation. It installs the employees, their contracts and the time off, and
+  works without the **Salary** application.
+- :guilabel:`Hungarian Salary Sheet`, shown once the first is enabled, fills the **Salary**
+  application's catalogues with the Hungarian data set, and adds the rules that are genuinely
+  Hungarian.
 
-.. note::
-   `l10n_hu_hr` does **not** depend on the `l10n_hu` accounting localization; the two can be
-   installed independently.
+The Hungarian accounting features are not required: without them, both can be installed from the
+:menuselection:`Apps` menu.
+
+Some features that Hungarian employment registrations need are general, and work in any country:
+the :ref:`employment state <employees/employment-state>`, the :ref:`weekly hours
+<employees/weekly-hours>` of contracts, the :ref:`dependants and emergency contacts
+<employees/dependants-emergency>`, and the salary component set. Installing the Hungarian
+employee data switches on the employment state and the weekly hours and installs the dependants.
 
 .. _salary/hu/employee-data:
 
@@ -34,8 +42,9 @@ it.
 Identifier validation
 ---------------------
 
-The standard :guilabel:`Identification No` and :guilabel:`SSN No` fields of employees and of their
-:ref:`dependants <employees/dependants-emergency>` are validated as the Hungarian tax identification code
+For the employees of Hungarian companies, the standard :guilabel:`Identification No` and
+:guilabel:`SSN No` fields of employees and of their :ref:`dependants
+<employees/dependants-emergency>` are validated as the Hungarian tax identification code
 (*adóazonosító jel*) and social security number (*TAJ*), check digit included. Spaces and dashes are
 removed automatically, so a value typed with separators is accepted rather than rejected.
 
@@ -70,29 +79,28 @@ The :guilabel:`Status` of a claim is :guilabel:`Future`, :guilabel:`Active`, or
    :module: l10n_hu_hr
    :notes: English UI, light theme, 1440px width. Use invented personal data.
 
-Employment state
-----------------
-
-The :guilabel:`Employment State` field in the :guilabel:`HR Settings` tab of the employee form is
-derived, not entered: :guilabel:`Active` while a contract is running, :guilabel:`Suspended` while a
-suspending time off covers today, and :guilabel:`Terminated` once the departure date has passed. It
-is empty for an employee with no running contract.
-
 EKHO on the contract
 --------------------
 
 When an employee has opted for the simplified contribution to public revenues, tick
 :guilabel:`EKHO` on the contract and enter the :guilabel:`Wage Taxed Normally` — the part of the
-gross wage still taxed under the general rules; the remainder falls under EKHO. The contract also
-shows the :guilabel:`Weekly Hours` derived from the working schedule, which is the figure Hungarian
-employment registrations are filed with.
+gross wage still taxed under the general rules; the remainder falls under EKHO.
+
+Time off and contract types
+---------------------------
+
+The Hungarian data adds the :guilabel:`Child Care Benefit (GYED/GYES)`, :guilabel:`Maternity Leave
+(CSED)`, :guilabel:`Suspension Due to Stay Abroad`, :guilabel:`Exemption from Work Duty` and
+:guilabel:`Sick Leave (Employer Paid)` time off types. The first three, and unpaid leave, suspend
+the employment. The contract type :guilabel:`Employment contract` is added, together with the
+general :guilabel:`Mandate contract` and :guilabel:`Casual work` types.
 
 .. _salary/hu/data-set:
 
 The Hungarian salary data set
 =============================
 
-Installing **Hungarian Salary Sheet** fills the :doc:`catalogues <configuration>` with:
+Installing the Hungarian salary sheet fills the :doc:`catalogues <configuration>` with:
 
 - **Contribution regimes** with dated factors, each carrying the legal reference its factors come
   from: :guilabel:`General Rules`, :guilabel:`EKHO`, :guilabel:`Employment of a Pensioner`,
@@ -100,12 +108,12 @@ Installing **Hungarian Salary Sheet** fills the :doc:`catalogues <configuration>
 - **Engagement types**: :guilabel:`Employment Relationship`, :guilabel:`Mandate Contract`,
   :guilabel:`Character or Article Fee`, :guilabel:`Casual Work or Event`,
   :guilabel:`Employment of a Pensioner` and :guilabel:`Private Individual with a Tax Number`.
-- **Salary components**: :guilabel:`Base Salary`, :guilabel:`Absence Pay Supplement`,
-  :guilabel:`Weekend Premium`, :guilabel:`Variable Bonus`, :guilabel:`Sick Leave Loss`,
-  :guilabel:`Other Deduction`, :guilabel:`Tax Relief`, :guilabel:`Expense Reimbursement`,
-  :guilabel:`Commuting Allowance`, :guilabel:`Net Payout (Reported)`, and the day counters
-  :guilabel:`Worked Days`, :guilabel:`Sick Days`, :guilabel:`Leave Days` and
-  :guilabel:`Unpaid Days`.
+- **Salary components**, the general set and the Hungarian ones: :guilabel:`Base Salary`,
+  :guilabel:`Absence Pay Supplement`, :guilabel:`Weekend Premium`, :guilabel:`Variable Bonus`,
+  :guilabel:`Sick Leave Loss`, :guilabel:`Other Deduction`, :guilabel:`Tax Relief`,
+  :guilabel:`Expense Reimbursement`, :guilabel:`Commuting Allowance`, :guilabel:`Net Payout
+  (Reported)`, and the day counters :guilabel:`Worked Days`, :guilabel:`Sick Days`, :guilabel:`Leave
+  Days` and :guilabel:`Unpaid Days`.
 - **Time off mapping**: which absence suspends the employment relationship and which day bucket of
   the salary sheet it feeds. The mapping is written at installation and a later change made by the
   company survives a module update.

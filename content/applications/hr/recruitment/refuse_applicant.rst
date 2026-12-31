@@ -11,8 +11,8 @@ is done in one of two ways:
   :guilabel:`Applications` list, click anywhere on the desired applicant's line to open that
   specific applicant's card.
 - Navigate to the main *Job Positions* dashboard by navigating to :menuselection:`Recruitment app
-  --> Applications --> By Job Position`. Next, click on the desired job position card, then click on
-  the individual applicant card from the :guilabel:`Applications` page.
+  --> Applications --> By Job Positions`. Next, click on the desired job position card, then click
+  on the individual applicant card from the :guilabel:`Applications` page.
 
 At the top of the applicant's card, there are several buttons. Click the one labeled
 :guilabel:`Refuse`.

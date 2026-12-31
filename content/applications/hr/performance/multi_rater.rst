@@ -2,9 +2,13 @@
 Multi-rater (360) reviews
 =========================
 
-The **Multi-rater Reviews (360)** module adds feedback from more than one direction to a review:
-peers, direct reports, skip levels and people outside the company. It also adds the machinery
-that makes an anonymity promise mean something.
+**Multi-rater (360) reviews** add feedback from more than one direction to a review: peers,
+direct reports, skip levels and people outside the company. They also come with the machinery that
+makes an anonymity promise mean something.
+
+To use them, enable :guilabel:`Reviews from Several Sides (360)` in the :guilabel:`Reviews` block of
+:menuselection:`Settings --> Employees`. The setting is shown once :guilabel:`Performance Reviews`
+is enabled.
 
 .. _performance/360/roles:
 

@@ -455,11 +455,12 @@ PRIVATE CONTACT
   miles (:guilabel:`mi`) using the drop-down menu. This field is only necessary if the employee is
   receiving any type of commuter benefits or tax deductions based on commute distances.
 - :guilabel:`Private Car Plate`: enter the license plate for the employee's personal car.
-- :guilabel:`Holds a Driving Licence`: tick this checkbox when the employee holds a driving licence.
-- :guilabel:`Mailing Address Matches Private Address`: leave this ticked when post is sent to the
-  private address. Untick it to enter a separate :guilabel:`Mailing Street`,
-  :guilabel:`Mailing City`, :guilabel:`Mailing Zip`, :guilabel:`Mailing State` and
-  :guilabel:`Mailing Country`.
+- :guilabel:`Holds a Driving Licence`: (with :ref:`Extra Personal Data
+  <employees/dependants-emergency>`) tick this checkbox when the employee holds a driving licence.
+- :guilabel:`Mailing Address Matches Private Address`: (with :guilabel:`Extra Personal Data`) leave
+  this ticked when post is sent to the private address. Untick it to enter a separate
+  :guilabel:`Mailing Street`, :guilabel:`Mailing City`, :guilabel:`Mailing Zip`, :guilabel:`Mailing
+  State` and :guilabel:`Mailing Country`.
 
 EMERGENCY
 ---------
@@ -512,9 +513,9 @@ Information for all fields may not be available.
 - :guilabel:`Date of Birth`: using the calendar selector, select the birthday of the employee.
 - :guilabel:`Place of Birth`: enter the city or town the employee was born.
 - :guilabel:`Country of Birth`: using the drop-down menu, select the country the employee was born.
-- :guilabel:`Birth Name`: the employee's name at birth, when it differs from the current name.
-- :guilabel:`Mother's Name`: the mother's maiden name, which several national employment
-  registrations require.
+- :guilabel:`Birth Name` and :guilabel:`Mother's Name`: the employee's name at birth, when it
+  differs from the current name, and the mother's maiden name, which several national employment
+  registrations require. Both are shown with :guilabel:`Extra Personal Data`.
 
 EDUCATION
 ---------
@@ -548,6 +549,11 @@ section may be left blank if they do not require any work permits for employment
 
 Dependants & Emergency tab
 ==========================
+
+The tab, together with the :guilabel:`Birth Name`, :guilabel:`Mother's Name`, mailing address and
+driving licence fields, is added by :guilabel:`Extra Personal Data` in the :guilabel:`Employees`
+block of :menuselection:`Settings --> Employees`. It is only visible to users with rights to manage
+employees.
 
 This tab records the people around the employee that the employer has to know about: the dependants
 the employee is entitled to claim, and everyone who may be contacted in an emergency. It replaces
@@ -592,10 +598,6 @@ Click :guilabel:`Add a line` in the :guilabel:`Emergency Contacts` list and fill
    :module: hr_employee_extra
    :notes: English UI, light theme, 1440px width.
 
-.. note::
-   This tab comes from the *Employee Extra Personal Data* (`hr_employee_extra`) module, and is only
-   visible to users with the :guilabel:`Employee Manager` access right.
-
 .. tip::
    With the Hungarian localization installed, the personal income tax reliefs claimed on these
    dependants are recorded on the next tab. See :ref:`Personal income tax reliefs
@@ -615,6 +617,8 @@ STATUS
 - :guilabel:`Employee Type`: using the drop-down menu, select the *type* of employee. The default
   options are :guilabel:`Employee`, :guilabel:`Worker`, :guilabel:`Student`, :guilabel:`Trainee`,
   :guilabel:`Contractor`, and :guilabel:`Freelancer`.
+- :guilabel:`Employment State`: with the :ref:`Employment State <employees/employment-state>`
+  setting enabled, shows whether the employment is running, suspended or terminated.
 - :guilabel:`Related User`: using the drop-down menu, select a user in the database to link to this
   employee.
 

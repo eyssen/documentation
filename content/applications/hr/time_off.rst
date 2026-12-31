@@ -208,11 +208,14 @@ time off type: hours if the time off is taken in hours, days otherwise. The valu
 Salary section
 **************
 
-If the **Salary** application is installed, two fields decide how absences of this type reach the
+With the :ref:`Employment State <employees/employment-state>` setting of the Employees app, or the
+**Salary** application for users who manage it, the type has :guilabel:`Suspends Employment`: a
+validated time off of this type suspends the employment relationship while it lasts. Tick it for
+absences such as unpaid leave, maternity or child care benefits, or a stay abroad.
+
+With the **Salary** application, a second field decides how absences of this type reach the
 :doc:`salary sheet <salary/salary_sheets>`:
 
-- :guilabel:`Suspends the Engagement`: a validated time off of this type suspends the employment
-  relationship while it lasts.
 - :guilabel:`Salary Component`: the day component the absence is counted under. Its day type decides
   which day bucket of the salary sheet — worked, paid leave, sick or unpaid — the days are added to.
 

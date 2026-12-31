@@ -174,7 +174,7 @@ Running a purge
    that was released and the sign-off, and is archived. What is removed is the free text and the
    identity of the raters: the employee's own comment, the text and the comment of every answer,
    the body of every working note, and the identity of every rater other than the employee
-   themselves. With the multi-rater pack installed, the outside raters' names and addresses, who
+   themselves. With multi-rater reviews enabled, the outside raters' names and addresses, who
    nominated and who approved each rater, and the fingerprint of every feedback link go with
    them.
 

@@ -72,7 +72,7 @@ Creating a scale
    :shows: A rating scale form with its levels, each level carrying a numeric value, a behavioural description, a target share and the below-expectation flag.
    :highlight: The levels list with the numeric values and target shares (red frame).
    :data: Scale "Ötfokozatú értékelési skála" with five levels from 1 to 5.
-   :module: hr_review, l10n_hu_hr_review
+   :module: hr_review
    :notes: English UI, light theme, 1440px width.
 
 Starting from a scale somebody else wrote
@@ -87,14 +87,21 @@ recommendation, and the wizard says so.
 
 If you already have a scale, the wizard warns you that this creates another one.
 
+.. _performance/config/starter:
+
 Nothing is shipped, on purpose
 ------------------------------
 
-No rating scale and no questionnaire come with the application. Generic seed content would
-encode one company's culture and one language's wording, and every customer would then spend
-their first week editing it out. The Hungarian pack does ship a five-level Hungarian scale with
-behavioural descriptions and four Hungarian questionnaires, because those are written for one
-specific practice — see :doc:`probation_hu`.
+A new installation has no rating scale and no questionnaire. Generic seed content would encode
+one company's culture and one language's wording.
+
+If you want a starting point, an administrator can load it: go to
+:menuselection:`Settings --> Employees` and, in the :guilabel:`Performance Reviews` block, under
+:guilabel:`Starter Content`, click :guilabel:`Load scale and questionnaires`. It adds the
+*Five-level Rating Scale* with a description of every level and four released questionnaires:
+*Annual Performance Review*, *Probation Review*, *Upward Feedback* and *Quarterly Check-in*. Adapt
+them with :guilabel:`New Version`. Records that are already there are not changed. Installing the
+Hungarian rules of the trial-period decision loads this content by itself.
 
 A scale that has been used is frozen
 ------------------------------------
@@ -137,7 +144,7 @@ Each section has a :guilabel:`Name`, a :guilabel:`Sequence` and a :guilabel:`Kin
 - **Objectives of the period** — no questions of its own. It renders the objectives that were
   in scope for the period, so the conversation starts from what was agreed. See
   :doc:`objectives`.
-- **Competencies** — filled in by the **Review Competencies** module. See :doc:`competencies`.
+- **Competencies** — filled in by :guilabel:`Competencies in Reviews`. See :doc:`competencies`.
 - **Free text** — a section with no structure, for a narrative.
 
 Audiences
@@ -301,6 +308,21 @@ block.
 +--------------------------------------------+--------------------------------------------------+
 | :guilabel:`Review Retention (months)`      | How long a completed review is kept before the   |
 |                                            | system proposes it for purge. Default 36.        |
++--------------------------------------------+--------------------------------------------------+
+| :guilabel:`Starter Content`                | Loads the :ref:`starter content                  |
+|                                            | <performance/config/starter>`.                   |
++--------------------------------------------+--------------------------------------------------+
+| :guilabel:`Starter Competencies`           | With :guilabel:`Competencies in Reviews`: loads  |
+|                                            | :ref:`six workplace competencies                 |
+|                                            | <performance/competencies/starter>`.             |
++--------------------------------------------+--------------------------------------------------+
+| :guilabel:`Plan Reviews from the Contract` | With contracts installed: the review plan counts |
+|                                            | from the start of the running contract. See      |
+|                                            | :doc:`probation_hu`.                             |
++--------------------------------------------+--------------------------------------------------+
+| :guilabel:`Probation Decisions`            | With contracts installed: records the decision   |
+|                                            | at the end of the trial period. See              |
+|                                            | :ref:`performance/probation/decision`.           |
 +--------------------------------------------+--------------------------------------------------+
 
 .. important::

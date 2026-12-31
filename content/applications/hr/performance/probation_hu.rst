@@ -2,12 +2,20 @@
 Trial-period reviews in Hungary
 ===============================
 
-The **Hungary - Performance Reviews** module adds what Hungarian practice needs on top of the
-generic application: trial-period (*próbaidő*) reviews counted from the employment contract,
-a probation decision record with its own printed Hungarian document, and Hungarian master data
-to start from.
+Trial-period (*próbaidő*) reviews are counted from the employment contract, and the decision at
+the end of the trial period is a record of its own. Both work in any country and need the
+:doc:`contracts <../employees/contracts>` next to the performance reviews. In
+:menuselection:`Settings --> Employees`, in the :guilabel:`Performance Reviews` block, enable:
 
-It contains data and wiring only. Nothing here changes how a review works elsewhere.
+- :guilabel:`Plan Reviews from the Contract` for the review plan of the current company;
+- :guilabel:`Probation Decisions` for the decision record.
+
+**Hungary** adds the rules of the decision document: the reasoning rule, the printed Hungarian
+document and the company defaults. To add them, install :guilabel:`Decision on the Trial Period`
+from the :guilabel:`Hungarian Human Resources` block of
+:menuselection:`Accounting --> Configuration --> Settings`, shown with :guilabel:`Hungarian
+Invoicing` enabled, or from the :menuselection:`Apps` menu. Installing it enables both settings
+above for Hungarian companies.
 
 .. _performance/probation/plan:
 
@@ -19,14 +27,14 @@ A trial-period review does not count months from an anniversary. It reads the em
 the decision is prepared while there is still time to take it.
 
 - The **anchor date** of the plan is the contract's start date. An employee with no running
-  Hungarian contract falls back to the generic anchor.
+  contract falls back to the generic anchor.
 - The **decision review** falls due :guilabel:`Probation Decision Lead Time (days)` before the
-  trial period ends — 10 days by default. Set it in :menuselection:`Settings --> Employees`,
-  in the :guilabel:`Performance Reviews` block. It has to leave enough time to hold the
+  trial period ends — 10 days by default. Set it under :guilabel:`Plan Reviews from the Contract`
+  in the settings. It has to leave enough time to hold the
   conversation, write the decision and hand it over **while the trial period is still running**.
-- Optionally, :guilabel:`Probation Checkpoints` also plans a short review 30 and 60 days after
-  the employment started, in front of the decision review. It is off by default: whether every
-  probationer is reviewed twice on the way is your decision, not the module's.
+- Optionally, :guilabel:`Also plan a short review after 30 and 60 days` plans a short review 30 and
+  60 days after the employment started, in front of the decision review. It is off by default:
+  whether every probationer is reviewed twice on the way is your decision.
 
 A checkpoint is only planned when it falls before the decision review, so a short trial period
 does not produce a checkpoint after the decision it was meant to inform. An employee whose
@@ -39,8 +47,8 @@ contract has no trial period end date has no probation plan at all.
 Running a probation cycle
 -------------------------
 
-#. Create a cycle of the type *Probation*, on the *Próbaidős értékelés* questionnaire, with a
-   population filter that selects the people on trial.
+#. Create a cycle of the type *Probation*, on a probation questionnaire (the starter content has
+   *Probation Review*), with a population filter that selects the people on trial.
 #. Launch it. Launching a probation cycle creates **no** review — it puts the cycle into
    :guilabel:`Running`, and from then on a daily job creates each review as it falls due.
 #. Make sure :guilabel:`Plan Reviews Automatically` is on in the company settings. It is the
@@ -69,7 +77,7 @@ have to be produced years later.
    :shows: A probation decision record with the employment start, the decision, the decision date and who decided.
    :highlight: The Decision field (red frame).
    :data: Employee "Anita Kovács", employment start 2026-01-06, decision taken on 2026-03-25.
-   :module: l10n_hu_hr_review
+   :module: hr_review_contract, l10n_hu_hr_review
    :notes: English UI, light theme, 1440px width.
 
 Reach it from the :guilabel:`Probation Decision` button, or the page of the same name, on a
@@ -103,6 +111,10 @@ Fill in:
   |                        | period runs.                      |                                 |
   +------------------------+-----------------------------------+---------------------------------+
 
+The reasoning requirement in the table, the :guilabel:`Print` button and the document are
+Hungarian rules: they apply to Hungarian companies when :guilabel:`Decision on the Trial Period` is
+installed. Elsewhere the :guilabel:`Reason` is optional.
+
 When the decision is settled, click :guilabel:`Lock`. A locked decision is the document that was
 handed over: it can no longer be edited or deleted. Only an officer can unlock it, and the fact
 is recorded on the decision.
@@ -119,8 +131,8 @@ is recorded on the decision.
 Why a termination carries no stated reason
 ==========================================
 
-This is the part of the module most likely to look like a missing feature, so it is worth being
-explicit about it.
+This is the part of the Hungarian rules most likely to look like a missing feature, so it is worth
+being explicit about it.
 
 Under the Hungarian Labour Code, either party may end the employment with immediate effect while
 the trial period runs, and **the law asks the terminating party for no justification**. The
@@ -166,63 +178,23 @@ lawful without grounds, which is precisely why no grounds appear anywhere else o
 Hungarian master data
 =====================
 
-Installing the pack adds ready-made content, so a Hungarian company is not starting from a
-blank rating scale.
+Installing the Hungarian rules loads the :ref:`starter content <performance/config/starter>`, so a
+Hungarian company does not start from a blank rating scale. With the Hungarian interface language
+it reads in Hungarian: the *Ötfokozatú értékelési skála* rating scale and the questionnaires
+*Éves teljesítményértékelés*, *Próbaidős értékelés*, the upward feedback and *Negyedéves
+előrehaladás*. They are ordinary questionnaires: use them as they are, or use
+:guilabel:`New Version` to make them yours.
 
-The rating scale
-----------------
-
-*Ötfokozatú értékelési skála* — a five-level scale, from *Nem felel meg az elvárásoknak* (1) to
-*Kiemelkedő* (5), each level carrying a behavioural description written in Hungarian and an
-advisory target share. The two lowest levels are marked as below expectation.
-
-.. note::
-   The middle level, *Megfelel az elvárásoknak*, is described as the expected performance and
-   not as a tolerable minimum. That wording is deliberate and it is worth keeping: a scale whose
-   middle rung reads as "adequate, at best" pushes every manager upwards and stops
-   distinguishing anybody.
-
-The questionnaires
-------------------
-
-Four released questionnaires, all in Hungarian:
-
-+------------------------------------+----------------------------------------------------------+
-| Questionnaire                      | For                                                      |
-+====================================+==========================================================+
-| *Éves teljesítményértékelés*       | The annual review.                                       |
-+------------------------------------+----------------------------------------------------------+
-| *Próbaidős értékelés*              | The trial-period review.                                 |
-+------------------------------------+----------------------------------------------------------+
-| *Vezetői visszajelzés*             | Upward feedback on a manager.                            |
-+------------------------------------+----------------------------------------------------------+
-| *Negyedéves előrehaladás*          | A short quarterly check-in.                              |
-+------------------------------------+----------------------------------------------------------+
-
-Each was written from Hungarian HR practice and from the obligations of the Labour Code. They
-are ordinary questionnaires: use them as they are, or use :guilabel:`New Version` to make them
-yours.
-
-The competency starter set
---------------------------
-
-With the **Review Competencies** module installed as well, the *Hungary - Review Competencies*
-(``l10n_hu_hr_review_competency``) module installs itself and adds a Hungarian competency starter
-set: the *Munkahelyi kompetenciák* skill type with a four-step ladder (*Kezdő*, *Gyakorlott*,
-*Önálló*, *Szakértő*), six workplace competencies — *Szakmai tudás*, *Munka minősége*, *Önállóság
-és felelősségvállalás*, *Együttműködés*, *Kommunikáció* and *Problémamegoldás* — and a
-:ref:`behavioural anchor <performance/competencies/anchors>` for every competency at every step.
-
-It carries data only. Every record is ordinary configuration: rename it, extend it, or archive the
-skill type and write your own.
+The :ref:`starter competencies <performance/competencies/starter>` are not loaded by themselves:
+load them from the settings when you want them.
 
 Company defaults
 ----------------
 
 On installation, and only where they are still empty, Hungarian companies get a retention period
-of 36 months — the limitation period for labour claims — with *Ötfokozatú értékelési skála* as
-the default rating scale and *Éves teljesítményértékelés* as the default questionnaire. Settings
-you have already made are never overwritten.
+of 36 months — the limitation period for labour claims — with the five-level scale as the default
+rating scale and the annual review as the default questionnaire. Settings you have already made are
+never overwritten.
 
 .. seealso::
    - :doc:`review_cycles` — cycle types, and the daily generator behind the probation plan

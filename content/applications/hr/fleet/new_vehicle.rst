@@ -15,8 +15,9 @@ corresponding Kanban stage, based on its status. The default stages are :guilabe
 Settings
 ========
 
-Before registering any vehicles, review two **Fleet** settings that directly affect day-to-day
-operations and employee benefits:
+Before registering any vehicles, review the **Fleet** settings. Besides the :doc:`optional
+vehicle data, stock and parts features <extensions>`, this one directly affects day-to-day
+operations:
 
 - :ref:`End Date Contract Alert <fleet/end-contract>` — emails the contract's *Responsible* person a
   set number of days before the vehicle agreement expires, so renewals or returns aren't missed.

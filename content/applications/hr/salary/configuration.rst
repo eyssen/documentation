@@ -2,9 +2,9 @@
 Configuration
 =============
 
-The catalogues below define what a :doc:`salary sheet <salary_sheets>` can contain. They are
-country-specific and are normally installed as data by a localization module, such as
-:doc:`Hungary <hungary>`. Adjust them only when the company's own practice requires it.
+The catalogues below define what a :doc:`salary sheet <salary_sheets>` can contain. Contribution
+regimes and engagement types are country-specific and are normally installed by a localization,
+such as :doc:`Hungary <hungary>`. Adjust them only when the company's own practice requires it.
 
 The :guilabel:`Configuration` menu is only visible to users with the :guilabel:`Salary Manager`
 right.
@@ -16,6 +16,13 @@ Salary components
 
 A *salary component* is one row of the salary sheet: the base salary, a bonus, a deduction, a day
 counter. Go to :menuselection:`Salary app --> Configuration --> Salary Components`.
+
+To start from a usual set, an administrator opens :menuselection:`Salary app --> Configuration -->
+Settings` and, under :guilabel:`Starter Components`, clicks :guilabel:`Load components`. It adds
+base salary, weekend premium, variable bonus, other deduction, expense reimbursement, commuting
+allowance, net payout and the day counters, without a contribution regime. Existing components are
+not changed; if a component of your own already uses one of the codes, nothing is loaded and the
+message names the codes. The Hungarian salary sheet loads this set by itself.
 
 - :guilabel:`Name` and :guilabel:`Code`: what the component is called and its internal code.
 - :guilabel:`Nature`: what kind of item it is — :guilabel:`Base Salary`, :guilabel:`Earning`,
@@ -96,7 +103,7 @@ Time off mapping
 Two settings connect :doc:`Time Off <../time_off>` to the salary sheet. Open a time off type in
 :menuselection:`Time Off app --> Configuration --> Time Off Types`:
 
-- :guilabel:`Suspends the Engagement`: a validated time off of this type suspends the employment
+- :guilabel:`Suspends Employment`: a validated time off of this type suspends the employment
   relationship while it lasts. The :doc:`engagement <engagements>` is shown as
   :guilabel:`Suspended`.
 - :guilabel:`Salary Component`: the component the absence is counted under on the salary sheet. Its
@@ -114,6 +121,7 @@ Company settings
 
 The defaults that apply to the whole company are set in :menuselection:`Salary app -->
 Configuration --> Settings`, which opens the :guilabel:`Salary` section of the general settings.
+Besides the :guilabel:`Components` block with :guilabel:`Starter Components`, it holds:
 
 :guilabel:`Payroll Calculation`
 
@@ -133,7 +141,7 @@ Configuration --> Settings`, which opens the :guilabel:`Salary` section of the g
 
 .. screenshot:: hr-salary-settings
    :menu: Salary ‣ Configuration ‣ Settings
-   :shows: The Salary section of the settings with the Payroll Calculation and Reconciliation blocks, the payroll mode and provider, the two tolerance fields and the closing rule.
+   :shows: The Salary section of the settings with the Payroll Calculation, Components and Reconciliation blocks, the payroll mode and provider, the two tolerance fields and the closing rule.
    :highlight: The Deviation Tolerance fields (red frame).
    :data: Mode "External Provider", provider "Bérszámfejtő Kft.", tolerance 100 HUF and 0.5%.
    :module: hr_salary_sheet

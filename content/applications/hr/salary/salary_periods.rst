@@ -45,7 +45,8 @@ the working schedule and time off of the month.
 
 .. tip::
    To put the same component on many sheets at once — a one-off bonus, for example — click
-   :guilabel:`Batch Line` on the period, select the component, the amount and the sheets, and apply.
+   :guilabel:`Batch Entry` on the period, select the component, the amount and the sheets, and
+   apply.
 
 Reconcile and close
 ===================
@@ -75,7 +76,7 @@ Click :guilabel:`Close` to close the period. Closing:
 
 .. screenshot:: hr-salary-period-form
    :menu: Salary ‣ Salary ‣ Salary Periods ‣ (open a period)
-   :shows: A salary period form in the Reconciling status, with the Generate Sheets, Import Statement, Batch Line and Close buttons in the header, the Totals and External groups, and the Salary Sheets tab.
+   :shows: A salary period form in the Reconciling status, with the Generate Sheets, Import Statement, Batch Entry and Close buttons in the header, the Totals and External groups, and the Salary Sheets tab.
    :highlight: The Totals and External groups with Total Gross, Total External and Total Deviation (red frame).
    :data: Period "2026-03", 12 sheets, one open deviation.
    :module: hr_salary_sheet

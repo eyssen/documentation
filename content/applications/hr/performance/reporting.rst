@@ -72,8 +72,7 @@ scores, the potential and the flight risk.
 
 .. screenshot:: hr-performance-reporting-scores
    :menu: Performance ‣ Reporting ‣ Rating Analysis
-   :shows: The rating analysis in pivot view, with the rating distribution per department next to the advisory target share of each level.
-   :highlight: The target share column (red frame).
+   :shows: The rating analysis in pivot view, with the total score of the employees.
    :data: Cycle "2026 annual review", four departments.
    :module: hr_review
    :notes: English UI, light theme, 1440px width.

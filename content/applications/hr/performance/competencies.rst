@@ -2,12 +2,27 @@
 Competencies
 ============
 
-The **Review Competencies** module puts a competency framework over the skills of the employees. It
+**Competencies in Reviews** puts a competency framework over the skills of the employees. It
 answers three questions a rating on its own cannot: *what does this job need*, *what does level 3
 actually mean here*, and *where is the difference*.
 
 It adds a :guilabel:`Competencies` page to the review, and two configuration lists under
 :menuselection:`Performance --> Configuration`.
+
+To use it, enable :guilabel:`Competencies in Reviews` in the :guilabel:`Reviews` block of
+:menuselection:`Settings --> Employees`.
+
+.. _performance/competencies/starter:
+
+Starter competencies
+====================
+
+An administrator can load a starting set: in the :guilabel:`Performance Reviews` block of the same
+settings page, under :guilabel:`Starter Competencies`, click :guilabel:`Load competencies`. It adds
+the skill type *Workplace Competencies* with four levels (*Beginner*, *Practised*, *Independent*,
+*Expert*), six competencies — *Professional Knowledge*, *Quality of Work*, *Autonomy and
+Accountability*, *Cooperation*, *Communication* and *Problem Solving* — and a behavioural anchor
+for every competency at every level. Existing records are not changed.
 
 .. _performance/competencies/anchors:
 
@@ -22,7 +37,7 @@ actually does in this job rates the same way as their colleague two aisles down.
    :shows: The behavioural anchor list with the competency, the level and the description of what somebody at that level actually does.
    :highlight: The description column (red frame).
    :data: Competency "Kommunikáció" with its four levels described.
-   :module: hr_review_competency, l10n_hu_hr_review_competency
+   :module: hr_review_competency
    :notes: English UI, light theme, 1440px width.
 
 Go to :menuselection:`Performance --> Configuration --> Behavioural Anchors` and write one

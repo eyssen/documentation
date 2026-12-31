@@ -308,7 +308,7 @@ well as the applicant's email address.
    :notes: English UI, light theme, 1440px width.
 
 Click the :icon:`fa-expand` :guilabel:`(Full composer)` icon in the bottom right corner of the
-:guilabel:`Send Message` tab in the chatter. A :guilabel:`Compose Email` pop-up window loads, with
+:guilabel:`Send message` tab in the chatter. A :guilabel:`Compose Email` pop-up window loads, with
 the :guilabel:`To` and :guilabel:`Subject` pre-populated. The applicant's email address is entered
 in the :guilabel:`To` field, and the :guilabel:`Subject` is `(Job Position)`. The email body is
 empty by default.

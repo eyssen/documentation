@@ -24,7 +24,7 @@ changes.
    application is also installed.
 
 Once the setting has been enabled, open the main **Recruitment** dashboard by navigating to
-:menuselection:`Recruitment app --> Applications --> By Job Position`. A toggle appears in the
+:menuselection:`Recruitment app --> Applications --> By Job Positions`. A toggle appears in the
 lower-left corner of every job position card, and indicates whether the role is :guilabel:`Not
 Published` or :guilabel:`Published`.
 

@@ -10,6 +10,9 @@ Objectives are useful on their own, and they are what a review has to talk about
 conversation is going to start from facts. A questionnaire section of the kind *Objectives of
 the period* renders exactly the objectives that were in scope when the review opened.
 
+Objectives come with :guilabel:`Performance Reviews` and can also be used on their own: enable
+:guilabel:`Objectives` in the :guilabel:`Reviews` block of :menuselection:`Settings --> Employees`.
+
 Where they live
 ===============
 

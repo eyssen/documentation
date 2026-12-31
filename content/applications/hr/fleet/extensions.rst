@@ -2,16 +2,20 @@
 Vehicle data, vignettes and parts
 =================================
 
-Three eYssen modules extend the **Fleet** application with the vehicle data a workshop actually
-needs, with vignette tracking, and with a link between vehicles and the stock of spare parts.
+The **Fleet** application can be extended with the vehicle data a workshop actually needs, with
+vignette tracking, and with a link between vehicles and the stock of spare parts. Each part is
+switched on in the :guilabel:`Fleet Management` block of :menuselection:`Fleet app -->
+Configuration --> Settings`: :guilabel:`Fleet More Features`, :guilabel:`Stock Management` and
+:guilabel:`Parts Management`.
 
 .. _fleet/extra-vehicle-data:
 
 Additional vehicle data
 =======================
 
-The *Fleet More Features* (`fleet_extra`) module adds the technical data that the standard vehicle
-form does not carry. Open a vehicle in :menuselection:`Fleet app --> Fleet --> Fleet` and fill in:
+With :guilabel:`Fleet More Features` enabled, the vehicle form gets the technical data that the
+standard vehicle form does not carry. Open a vehicle in :menuselection:`Fleet app --> Fleet -->
+Fleet` and fill in:
 
 - :guilabel:`Engine Number` and :guilabel:`Registration Certificate Number`, next to the chassis
   number.
@@ -22,7 +26,7 @@ form does not carry. Open a vehicle in :menuselection:`Fleet app --> Fleet --> F
   which the vehicle is due for service.
 
 .. note::
-   The module also makes the :guilabel:`Driver` field of an odometer reading optional, so that a
+   The setting also makes the :guilabel:`Driver` field of an odometer reading optional, so that a
    reading can be recorded without naming who was driving.
 
 .. _fleet/vignettes:
@@ -30,8 +34,9 @@ form does not carry. Open a vehicle in :menuselection:`Fleet app --> Fleet --> F
 Vignettes
 =========
 
-A :guilabel:`Vignettes` smart button at the top of the vehicle form lists the road-use vignettes
-bought for that vehicle. Click it, then :guilabel:`New`, and fill in:
+With :guilabel:`Fleet More Features` enabled, a :guilabel:`Vignettes` smart button at the top of the
+vehicle form lists the road-use vignettes bought for that vehicle. Click it, then :guilabel:`New`,
+and fill in:
 
 - :guilabel:`Vignette (Location)`: what the vignette is for, typically the country or the motorway
   section. This field is **required**.
@@ -51,11 +56,10 @@ bought for that vehicle. Click it, then :guilabel:`New`, and fill in:
 Stock location per vehicle
 ==========================
 
-The *Fleet Stock Management* (`fleet_stock`) module gives every vehicle its own stock location, so
-that the parts and tyres held for a vehicle are visible in the **Inventory** application.
+With :guilabel:`Stock Management` enabled, every vehicle gets its own stock location, so that the
+parts and tyres held for a vehicle are visible in the **Inventory** application.
 
-Configure it in :menuselection:`Fleet app --> Configuration --> Settings`, in the
-:guilabel:`Stock Management` block:
+Configure it in the same settings page, under :guilabel:`Stock Management`:
 
 - :guilabel:`Stocking Method`: :guilabel:`Location` creates one internal stock location per
   vehicle.
@@ -75,12 +79,12 @@ changes.
 Spare parts and tyres
 =====================
 
-The *Fleet Parts Management* (`fleet_parts`) module identifies which products are fleet parts and
-which vehicle each individual part is currently fitted to.
+With :guilabel:`Parts Management` enabled, products can be marked as fleet parts, and each
+individual part records which vehicle it is currently fitted to.
 
 .. note::
-   This module requires the *Fleet Stock Management* and *Fleet More Features* modules, and the
-   **Inventory** application with lot and serial number tracking.
+   :guilabel:`Parts Management` also installs :guilabel:`Stock Management` and :guilabel:`Fleet More
+   Features`, and needs lot and serial number tracking in the **Inventory** application.
 
 Mark a product as a fleet part
 ------------------------------

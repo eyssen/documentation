@@ -27,8 +27,8 @@ Cycle types
 +-----------------+--------------------------------------+---------------------------------------+
 | Probation       | The trial period. Counted from the   | A daily job, working backwards from   |
 |                 | contract rather than from an         | the end of the trial period. Needs    |
-|                 | anniversary.                         | the Hungarian pack — see              |
-|                 |                                      | :doc:`probation_hu`.                  |
+|                 | anniversary.                         | :guilabel:`Plan Reviews from the      |
+|                 |                                      | Contract` — see :doc:`probation_hu`.  |
 +-----------------+--------------------------------------+---------------------------------------+
 | Continuous      | A standing cycle for lightweight,    | All at once, when you launch.         |
 |                 | recurring check-in conversations.    |                                       |

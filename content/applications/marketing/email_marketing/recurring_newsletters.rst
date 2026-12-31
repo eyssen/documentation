@@ -7,9 +7,8 @@ the email once; each issue is filled with current content from your calendar, a 
 online shop, your events or your blog.
 
 .. note::
-   Install the *Recurring Newsletters* app: open :guilabel:`Apps`, remove the :guilabel:`Apps`
-   filter from the search bar, and search for its name. The *Email Marketing* and *Calendar* apps are
-   installed with it.
+   To switch the feature on, go to :menuselection:`Email Marketing --> Configuration --> Settings`
+   and enable :guilabel:`Recurring Newsletters`. The *Calendar* app is installed with it.
 
 Newsletters are personal: each user of Email Marketing sees and manages only the newsletters they
 created, in the companies they have selected. The emails sent are visible under

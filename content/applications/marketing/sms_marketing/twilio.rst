@@ -56,7 +56,7 @@ be able to send SMS messages. These cost credits that are to be bought on Twilio
 Setup eYssen to use Twilio
 ==========================
 
-#. :ref:`Install <general/install>` the :guilabel:`Twilio SMS` module (`sms_twilio`)
+#. :ref:`Install <general/install>` the :guilabel:`Twilio SMS` app
 #. In eYssen, go to :menuselection:`Settings --> General Settings --> Contacts --> Send SMS`, select
    :guilabel:`Send via Twilio` option, and save your change.
 #. Go back to that option, and click :guilabel:`Configure Twilio Account`

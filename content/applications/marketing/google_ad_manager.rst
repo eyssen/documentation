@@ -4,7 +4,7 @@
 Google Ad Manager
 =================
 
-The *Google Ad Manager* module (`google_ad_manager`) brings the ad trafficking objects of a Google
+The *Google Ad Manager* app brings the ad trafficking objects of a Google
 Ad Manager network into eYssen and keeps them in sync in both directions. Sales orders, line items,
 creatives and the ad inventory can be reviewed — and, where Google allows it, maintained — from
 eYssen, next to the advertisers that are already contacts in the database.
@@ -22,12 +22,12 @@ Go to :menuselection:`Ad Manager --> Configuration --> Connections` and create a
 - :guilabel:`Network Code`: the code of the Google Ad Manager network.
 - the **service account key** of the Google service account authorized on that network.
 - :guilabel:`Application Name`: the name reported to Google, `eYssen Odoo` by default.
-- :guilabel:`Synchronization enabled` and :guilabel:`Sync Interval (min)`: whether the scheduled
+- :guilabel:`Sync Enabled` and :guilabel:`Sync Interval Minutes`: whether the scheduled
   synchronization runs for this connection, and how often.
 
-:guilabel:`Test Connection` verifies the credentials and fills in the network's display name,
+:guilabel:`Test connection` verifies the credentials and fills in the network's display name,
 currency, time zone and root ad unit, which are read from Google and cannot be edited in eYssen.
-:guilabel:`Sync Now` starts a synchronization immediately.
+:guilabel:`Sync now` starts a synchronization immediately.
 
 .. screenshot:: marketing-google-ad-manager-connection
    :menu: Ad Manager ‣ Configuration ‣ Connections ‣ New
@@ -66,14 +66,15 @@ Every synchronized record carries its own state, shown on the record itself:
   record;
 - :guilabel:`Pending archive` and :guilabel:`Archived`: the record is being, or has been, archived.
 
-A single record can be synchronized on its own with the :guilabel:`Sync` button on its form, which
-is useful after fixing the cause of an error.
+A line item that already exists at Google can be synchronized on its own with the :guilabel:`Sync
+this record` button on its form, which is useful after fixing the cause of an error. The button is
+only visible to managers of the app.
 
 Advertisers and agencies
 ========================
 
 :menuselection:`Ad Manager --> Companies` lists the advertisers and agencies of the network, with
-their :guilabel:`Type` and contact email. Each of them can be linked to an eYssen
+their :guilabel:`Company Type` and contact email. Each of them can be linked to an eYssen
 :guilabel:`Contact`, so that the ad orders of a customer can be related to the rest of their file.
 
 Orders and line items
@@ -86,12 +87,13 @@ Orders and line items
 An order's :guilabel:`Line Items` (:menuselection:`Ad Manager --> Line Items`) describe what is
 actually delivered:
 
-- :guilabel:`Type` and :guilabel:`Priority`: the kind of line item and its priority in ad serving;
+- :guilabel:`Line Item Type` and :guilabel:`Priority`: the kind of line item and its priority in ad
+  serving;
 - :guilabel:`Cost Type` and :guilabel:`Rate`: how the line item is charged (e.g., CPM) and at which
   rate, in the order's currency;
-- :guilabel:`Start` and :guilabel:`Target End`: the booked period, the effective end date coming
-  back from Google;
-- :guilabel:`Environment`: where the ad is served, for example in a browser.
+- :guilabel:`Start Time` and :guilabel:`Target End Time`: the booked period, the effective end date
+  coming back from Google;
+- :guilabel:`Environment Type`: where the ad is served, for example in a browser.
 
 .. screenshot:: marketing-google-ad-manager-line-item
    :menu: Ad Manager ‣ Line Items ‣ (line item)

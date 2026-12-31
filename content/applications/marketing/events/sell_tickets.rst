@@ -5,8 +5,8 @@ Sell event tickets
 eYssen *Events* provides users with the ability to create custom event tickets (and ticket tiers),
 with various price points.
 
-It *also* allows them to sell event tickets in two different ways: via standard sales orders, and
-online through an integrated website.
+It *also* allows them to sell event tickets in three different ways: via standard sales orders,
+online through an integrated website, and at a :ref:`point of sale <events/sell-tickets-pos>`.
 
 eYssen also simplifies the ticket-purchasing process by providing plenty of payment method options.
 
@@ -163,6 +163,20 @@ in the database to complete the order.
 
 Then, once the purchase is complete on the front-end of the website, the subsequent sales order is
 instantly accessible in the back-end of the database.
+
+.. _events/sell-tickets-pos:
+
+Sell event tickets with the Point of Sale app
+=============================================
+
+When the *Point of Sale* app is installed and :guilabel:`Tickets` is enabled, tickets can also be
+sold in the shop. On the form of the event registration product, enable :guilabel:`Point of Sale`.
+The events with a ticket that uses this product then appear as products in the point of sale, as
+long as the event is not over and the ticket is on sale.
+
+Click the event, enter the quantity of each ticket, and click :guilabel:`Confirm`. Then, answer the
+questions of the event for the attendees. After the payment, the tickets and badges can be printed
+from the receipt screen.
 
 .. seealso::
    :doc:`create_events`

@@ -17,19 +17,22 @@ Configuration
 Time is logged on the tasks of the projects where it is allowed. Open a project's settings and
 enable :guilabel:`Timesheets` to log time on its tasks.
 
-The database-wide options are under :menuselection:`Timesheets --> Configuration --> Settings`:
+The database-wide options are under :menuselection:`Timesheets --> Configuration`:
 
-- :guilabel:`Project Time Unit` – the unit in which time is stored and reported, usually
-  :guilabel:`Hours` or :guilabel:`Days`.
-- :guilabel:`Encoding Method` – whether users enter their time in :guilabel:`Hours` or in
-  :guilabel:`Days`. This only affects how the time is typed and displayed, not how it is stored.
+- :guilabel:`Encoding Method` – whether users enter their time in :guilabel:`Hours / Minutes` or in
+  :guilabel:`Days / Half-Days`. This only affects how the time is typed and displayed, not how it is
+  stored.
+- :guilabel:`Invoice from Timesheet` – bill the time through :doc:`timesheet services
+  <timesheets/services>`.
+- :guilabel:`Prepaid Hours` – shown when :guilabel:`Invoice from Timesheet` is enabled. See
+  :doc:`/applications/sales/sales/service_credits`.
 - :guilabel:`Time Off` – see :doc:`timesheets/time_off`.
 
 .. screenshot:: services-timesheets-settings
    :menu: Timesheets ‣ Configuration ‣ Settings
-   :shows: The Timesheets settings page with the Time Encoding block (Project Time Unit and Encoding Method) and the Time Off block.
+   :shows: The Timesheets settings page with the Time Encoding block (Encoding Method, Invoice from Timesheet, Prepaid Hours) and the Time Off block.
    :highlight: The Time Encoding block (red frame).
-   :data: Project Time Unit "Hours", Encoding Method "Hours".
+   :data: Encoding Method "Hours / Minutes", Invoice from Timesheet enabled.
    :module: hr_timesheet
    :notes: English UI, light theme, 1440px width, crop to the settings blocks.
 

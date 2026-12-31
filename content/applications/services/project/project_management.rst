@@ -178,6 +178,19 @@ the app:
    - :guilabel:`Project Stages` – track the progress of the projects themselves, not only of their
      tasks.
    - :guilabel:`Milestones` – track the major progress points that must be reached.
+   - :guilabel:`Task Priority Levels` – four priorities instead of a single star. See
+     :ref:`project/tasks/priorities`.
+   - :guilabel:`Project Categories` – group projects by category. See :doc:`categories`.
+   - :guilabel:`Field Service` – shown when :guilabel:`Project Worksheet` is installed. See
+     :doc:`../field_service/configuration`.
+   - :guilabel:`Project Templates` – create projects from a template. See :doc:`templates`.
+   - :guilabel:`Pricelist on Tasks` – see :ref:`project/task-pricelist`.
+   - :guilabel:`Project SLA` – deadlines and escalation for tasks. See :doc:`sla`.
+   - :guilabel:`Project Product` – record the products used on tasks. See
+     :doc:`../field_service/product_management`.
+   - :guilabel:`Project Worksheet` – printable and signable reports of tasks. See
+     :doc:`../field_service/worksheets`.
+   - :guilabel:`Gantt Chart of the Tasks` – tasks on a timeline. See :doc:`gantt_planning`.
 
 :guilabel:`Time Management`
    - :guilabel:`Timesheets` – log the time spent on projects and tasks. See :doc:`../timesheets`.
@@ -189,7 +202,7 @@ the app:
    :menu: Project ‣ Configuration ‣ Settings
    :shows: The Project settings page with the Tasks Management, Time Management and Analytics blocks and their options.
    :highlight: The Tasks Management block (red frame).
-   :data: Recurring Tasks, Task Dependencies, Project Stages, Milestones, Timesheets and Customer Ratings all enabled.
+   :data: Recurring Tasks, Task Dependencies, Project Stages, Milestones, Task Priority Levels, Project Categories, Project Templates, Timesheets and Customer Ratings all enabled.
    :module: project, hr_timesheet
    :notes: English UI, light theme, 1440px width, crop to the settings blocks.
 
@@ -224,7 +237,7 @@ Reporting
   compare volumes, allocated hours, and lead times across projects, assignees, stages, and
   customers;
 - :guilabel:`Customer Ratings` – the ratings received, when the feature is enabled;
-- :guilabel:`SLA Analysis` – see :doc:`sla`.
+- :guilabel:`SLA Analysis` – with :guilabel:`Project SLA` installed, see :doc:`sla`.
 
 .. toctree::
    :titlesonly:

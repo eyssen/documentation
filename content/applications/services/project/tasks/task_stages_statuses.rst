@@ -78,26 +78,29 @@ exist in eYssen and are used as follows:
 Task priorities
 ===============
 
-Tasks are prioritized on a four-level scale instead of a single star. Set the
-:guilabel:`Priority` on the task form, in the task list, or on the Kanban card:
+By default, a task has two priorities, :guilabel:`Low` and :guilabel:`High`, set with a single
+star. To use four levels, go to :menuselection:`Project --> Configuration --> Settings` and, in the
+:guilabel:`Tasks Management` block, enable :guilabel:`Task Priority Levels`:
 
 - :guilabel:`Low`
 - :guilabel:`Medium`
 - :guilabel:`High`
 - :guilabel:`Very High`
 
-The search panel of the task list offers a filter for each level, and :guilabel:`Priority` is
+Set the :guilabel:`Priority` with the stars on the task form, in the task list, or on the Kanban
+card. The search panel of the task list offers a filter for each level, and :guilabel:`Priority` is
 available as a grouping, so the work can be sorted by urgency across projects.
 
-.. note::
-   This scale is provided by the *Project Task Priority* (`eyssen_project_task_priority`) module.
-   Priorities are also used by the :doc:`SLA policies <../sla>`, which can be restricted to tasks of
-   at least a given priority and can raise the priority of a task when an SLA is breached.
+Changing the setting keeps the meaning of the priorities: a :guilabel:`High` task stays
+:guilabel:`High`. When the setting is switched off, :guilabel:`Very High` tasks become
+:guilabel:`High` and :guilabel:`Medium` tasks become :guilabel:`Low`. :doc:`SLA policies <../sla>`
+can be restricted to tasks of at least a given priority and can raise the priority of a task when
+an SLA is breached.
 
 .. screenshot:: services-project-task-priority
    :menu: Project ‣ Tasks
-   :shows: The task list with the four-star Priority column, and the search panel open showing the Low/Medium/High/Very High Priority filters.
+   :shows: The task list with the three-star Priority column, and the search panel open showing the Low/Medium/High/Very High Priority filters.
    :highlight: The Priority column and the priority filters (red frames).
-   :data: About eight tasks of project "Boiler maintenance 2026" with mixed priorities.
-   :module: eyssen_project_task_priority
+   :data: Setting "Task Priority Levels" enabled; about eight tasks of project "Boiler maintenance 2026" with mixed priorities.
+   :module: project
    :notes: English UI, light theme, 1440px width, crop to the list and the open filter dropdown.

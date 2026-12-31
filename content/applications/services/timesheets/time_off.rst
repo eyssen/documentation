@@ -47,19 +47,8 @@ person for validating does it so.
 
 .. screenshot:: services-timesheets-time-off-generated
    :menu: Timesheets ‣ Timesheets ‣ My Timesheets
-   :shows: The timesheet grid of the employee, with the three days of the validated time off automatically filled in on the internal time off task.
-   :highlight: The three generated cells (red frame).
-   :data: Employee "Marc Demo", week of 13 July, 8 hours per day on "Internal / Time Off".
+   :shows: The timesheet list of the employee, with the three days of the validated time off automatically filled in on the internal time off task.
+   :highlight: The three generated lines (red frame).
+   :data: Employee "Marc Demo", 13 to 15 July, 8 hours per day on "Internal / Time Off".
    :module: project_timesheet_holidays
-   :notes: English UI, light theme, 1440px width, crop to the grid.
-
-Click on the magnifying glass, hovering over the concerned cell, to access all the aggregated data
-on that cell (day), and see details regarding the project/task.
-
-.. screenshot:: services-timesheets-time-off-cell-detail
-   :menu: Timesheets ‣ Timesheets ‣ My Timesheets
-   :shows: The detail popup of a timesheet cell, opened with the magnifying glass, listing the entries of that day with their project, task and description.
-   :highlight: The magnifying glass and the popup (red frame).
-   :data: Employee "Marc Demo", 14 July, one 8-hour time off entry.
-   :module: project_timesheet_holidays
-   :notes: English UI, light theme, 1440px width, crop to the cell and the popup.
+   :notes: English UI, light theme, 1440px width, crop to the list.

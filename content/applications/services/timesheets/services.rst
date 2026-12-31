@@ -6,9 +6,9 @@ Timesheet services
 *Development*, or *On-site support* — and decide two things about it: which product the work is
 billed with, and at what rate the hours are charged against the customer's service credit.
 
-.. note::
-   This feature is provided by the *eYssen Invoice from Timesheet*
-   (`eyssen_invoice_from_timesheet`) module.
+To use them, go to :menuselection:`Timesheets --> Configuration` and, in the
+:guilabel:`Time Encoding` block, enable :guilabel:`Invoice from Timesheet` (*Can Create Invoices
+from Timesheet*).
 
 .. _timesheets/services-config:
 
@@ -29,7 +29,7 @@ Go to :menuselection:`Project --> Configuration --> Timesheet Services`. Each se
    :shows: The Timesheet Services list in edit mode with three services, each with a service product and a billing rate.
    :highlight: The Billing Rate (%) column (red frame).
    :data: Services "Junior consulting" 70%, "Consulting" 100%, "Senior consulting" 150%.
-   :module: eyssen_invoice_from_timesheet
+   :module: hr_timesheet_service
    :notes: English UI, light theme, 1440px width, crop to the list.
 
 .. _timesheets/services-project:
@@ -51,7 +51,7 @@ can be consumed.
    :shows: The Contains Services tab of a project with two credit lines, each with a service, a quantity of hours and a validity period.
    :highlight: The Contains Services tab (red frame).
    :data: Project "Support contract 2026"; lines "Consulting 100 h" and "Senior consulting 20 h" for 2026.
-   :module: eyssen_invoice_from_timesheet
+   :module: hr_timesheet_service
    :notes: English UI, light theme, 1440px width, crop to the tab.
 
 .. _timesheets/services-logging:
@@ -80,6 +80,11 @@ not rewrite the history of the work already logged.
 Tasks show the resulting :guilabel:`Billed Time Spent` next to the hours actually spent, so the
 difference between the time worked and the time charged stays visible.
 
+With :guilabel:`Invoice from Timesheet` enabled, the same block offers :guilabel:`Prepaid Hours`:
+customers buy hour packages, and the time spent on their tasks is taken from them. See
+:doc:`/applications/sales/sales/service_credits`.
+
 .. seealso::
+   - :doc:`/applications/sales/sales/service_credits`
    - :doc:`../project/categories`
    - :doc:`/applications/sales/sales/invoicing/time_materials`

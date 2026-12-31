@@ -9,8 +9,10 @@ billed and its profitability measured.
 Configuration
 =============
 
-The tab is displayed on the tasks of every project whose :ref:`category <field_service/category>`
-has the :guilabel:`Product` option enabled.
+Enable :guilabel:`Project Product` in the :guilabel:`Tasks Management` block of
+:menuselection:`Project --> Configuration --> Settings`. This also enables :guilabel:`Project
+Categories` and :guilabel:`Pricelist on Tasks`. The tab is then displayed on the tasks of every
+project whose :ref:`category <field_service/category>` has the :guilabel:`Product` option enabled.
 
 .. _field_service/products-tab:
 
@@ -39,7 +41,7 @@ glance.
    :shows: The Products tab of a task with three product lines; the Quantity, Subtotal and Subtotal Cost columns show their sums in the footer.
    :highlight: The Products tab and its totals row (red frame).
    :data: Products "Copper pipe 15 mm" 4 m, "Gasket set" 1 unit, "Circulation pump" 1 unit; pricelist "Public Pricelist (HUF)".
-   :module: eyssen_project_product
+   :module: project_product
    :notes: English UI, light theme, 1440px width, crop to the tab.
 
 .. _field_service/pricelist:
@@ -47,7 +49,8 @@ glance.
 Pricelist and currency
 ======================
 
-Field service tasks carry a :guilabel:`Pricelist` field. When a :guilabel:`Customer` is set, the
+With :ref:`Pricelist on Tasks <project/task-pricelist>` enabled, tasks carry a
+:guilabel:`Pricelist` field. When a :guilabel:`Customer` is set, the
 pricelist of that customer is proposed automatically; it can be changed manually as long as the
 task is not done or canceled. The prices in the :guilabel:`Products` tab, and the currency in which
 they are expressed, follow this pricelist.

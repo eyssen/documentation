@@ -9,9 +9,12 @@ basis of a quotation.
 Configuration
 =============
 
-Worksheets are available on the tasks of every project whose :ref:`category
-<field_service/category>` has the :guilabel:`Worksheet` option enabled. To have the time spent
-appear on the worksheet, the project must also allow :doc:`timesheets <../timesheets>`.
+Enable :guilabel:`Project Worksheet` in the :guilabel:`Tasks Management` block of
+:menuselection:`Project --> Configuration --> Settings`; the task form then gets the worksheet
+buttons. Customers can also download the worksheet from the portal on the tasks of every project
+whose :ref:`category <field_service/category>` has the :guilabel:`Worksheet` option enabled. To have
+the time spent appear on the worksheet, the project must also allow :doc:`timesheets
+<../timesheets>`.
 
 .. _field_service/worksheet-content:
 
@@ -23,6 +26,8 @@ consists of:
 
 - the customer and, in the header, the task :guilabel:`Name`, the :guilabel:`Deadline`, and the
   :guilabel:`Allocated Hours`;
+- the intervention :guilabel:`Location`, when :ref:`Field Service <field_service/settings>` is
+  enabled and the task has one;
 - the :guilabel:`Description` of the task;
 - a :guilabel:`Services` table listing every timesheet entry (date, employee, description, time
   spent), followed by the total time spent;
@@ -37,7 +42,7 @@ without the :guilabel:`Services` table.
    :shows: The printed Worksheet PDF of an intervention, showing the header information, the Services table with two timesheet lines and total time spent, and the Products table.
    :highlight: None.
    :data: Task "Annual boiler service"; two timesheet lines; two product lines.
-   :module: eyssen_project_worksheet
+   :module: project_worksheet
    :notes: English UI, light theme, full page of the PDF, cropped to the page content.
 
 .. _field_service/worksheet-print:
@@ -53,15 +58,16 @@ Two buttons are available in the header of the task:
 - :guilabel:`Sign Report` opens the task in the customer portal, where the customer can review the
   intervention and sign it off on the technician's device.
 
-Customers who open the task in their portal see a :guilabel:`View Timesheet` button that downloads
-the same worksheet as a PDF.
+Customers who open such a task in their portal see a :guilabel:`View Timesheet` button that
+downloads the same worksheet as a PDF, if the project's category has the :guilabel:`Worksheet`
+option.
 
 .. screenshot:: services-field-service-worksheet-buttons
    :menu: Project ‣ (field service project) ‣ (open a task)
    :shows: The header of a field service task with the Sign Report, Print and Create Quotation buttons, and the Quotations/Orders smart button in the button box.
    :highlight: The Sign Report and Print buttons (red frame).
    :data: Task "Annual boiler service" in stage "In Progress".
-   :module: eyssen_project_worksheet, eyssen_project_product
+   :module: project_worksheet, project_product
    :notes: English UI, light theme, 1440px width, crop to the task header and button box.
 
 .. _field_service/worksheet-quotation:
@@ -71,7 +77,7 @@ Creating a quotation from the intervention
 
 Click :guilabel:`Create Quotation` in the header of the task to turn the recorded work into a
 quotation. The button is available to users with sales rights on tasks that have the
-:guilabel:`Products` tab.
+:guilabel:`Products` tab, that is, on projects whose category has the :guilabel:`Product` option.
 
 The quotation is created for the task's customer, with the task's :ref:`pricelist
 <field_service/pricelist>`, and the task name as source document. Its lines are built as follows:

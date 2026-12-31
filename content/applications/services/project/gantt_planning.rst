@@ -5,8 +5,8 @@ Gantt planning
 The **Gantt** view places the tasks of your projects on a timeline, so that you can plan them,
 shift them, and see at a glance where the schedule breaks.
 
-.. note::
-   This feature is provided by the *Project Gantt* (`project_gantt`) module.
+To use it, go to :menuselection:`Project --> Configuration --> Settings` and, in the
+:guilabel:`Tasks Management` block, enable :guilabel:`Gantt Chart of the Tasks`.
 
 .. _project/gantt-dates:
 

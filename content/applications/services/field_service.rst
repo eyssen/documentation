@@ -18,10 +18,10 @@ intervention :guilabel:`Location`, and the categories that add :guilabel:`Worksh
 customer, and turned into a quotation.
 
 .. note::
-   The features described in this section require the *Project Field Service*
-   (`eyssen_project_fsm`), *Project Worksheet* (`eyssen_project_worksheet`) and *Project Product*
-   (`eyssen_project_product`) modules, which all build on *Project Category*
-   (`eyssen_project_category`).
+   The features of this section are switched on in the :guilabel:`Tasks Management` block of
+   :menuselection:`Project --> Configuration --> Settings`: :guilabel:`Project Worksheet` (which
+   also brings the products used on tasks) and then :guilabel:`Field Service`. See
+   :doc:`field_service/configuration`.
 
 .. toctree::
    :titlesonly:

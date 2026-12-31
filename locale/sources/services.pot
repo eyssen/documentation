@@ -1,14 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) 1997-2026 eYssen. Based on Odoo S.A. documentation (2004-2023), licensed under CC-BY-SA-4.0. Modifications by eYssen, shared under the same license.
-# This file is distributed under the same license as the eYssen (Odoo Community Fork) package.
+# This file is distributed under the same license as the eYssen package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: eYssen (Odoo Community Fork) 18.0\n"
+"Project-Id-Version: eYssen 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 22:25+0100\n"
+"POT-Creation-Date: 2026-12-31 08:51+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1597,6 +1597,7 @@ msgid "Reader users see all the data and tabs but cannot see or modify these con
 msgstr ""
 
 #: ../../content/applications/services/equipment/settings.rst:3
+#: ../../content/applications/services/field_service/configuration.rst:12
 #: ../../content/applications/services/planning/configuration.rst:111
 msgid "Settings"
 msgstr ""
@@ -1730,15 +1731,15 @@ msgid "In this database, Field Service is not a separate application. It is a wo
 msgstr ""
 
 #: ../../content/applications/services/field_service.rst:21
-msgid "The features described in this section require the *Project Field Service* (`eyssen_project_fsm`), *Project Worksheet* (`eyssen_project_worksheet`) and *Project Product* (`eyssen_project_product`) modules, which all build on *Project Category* (`eyssen_project_category`)."
+msgid "The features of this section are switched on in the :guilabel:`Tasks Management` block of :menuselection:`Project --> Configuration --> Settings`: :guilabel:`Project Worksheet` (which also brings the products used on tasks) and then :guilabel:`Field Service`. See :doc:`field_service/configuration`."
 msgstr ""
 
 #: ../../content/applications/services/field_service/configuration.rst:3
 #: ../../content/applications/services/field_service/product_management.rst:10
 #: ../../content/applications/services/field_service/worksheets.rst:10
 #: ../../content/applications/services/planning/configuration.rst:3
-#: ../../content/applications/services/project/project_management.rst:18
-#: ../../content/applications/services/project/sla.rst:14
+#: ../../content/applications/services/project/project_management.rst:19
+#: ../../content/applications/services/project/sla.rst:15
 #: ../../content/applications/services/project/tasks/recurring_tasks.rst:10
 #: ../../content/applications/services/timesheets.rst:15
 msgid "Configuration"
@@ -1748,85 +1749,97 @@ msgstr ""
 msgid "Field Service is switched on per project by assigning it a :ref:`project category <project/categories>` that has the field service options enabled. This keeps ordinary projects untouched while intervention projects get the extra fields, tabs, and buttons."
 msgstr ""
 
-#: ../../content/applications/services/field_service/configuration.rst:12
+#: ../../content/applications/services/field_service/configuration.rst:14
+msgid "Go to :menuselection:`Project --> Configuration --> Settings`. In the :guilabel:`Tasks Management` block:"
+msgstr ""
+
+#: ../../content/applications/services/field_service/configuration.rst:17
+msgid "Enable :guilabel:`Project Worksheet` and save. This also installs :guilabel:`Project Product` and enables :guilabel:`Project Categories` and :guilabel:`Pricelist on Tasks`."
+msgstr ""
+
+#: ../../content/applications/services/field_service/configuration.rst:19
+msgid "Enable :guilabel:`Field Service` (*Mark categories as field service. Their tasks need a location, which the worksheet prints*) and save."
+msgstr ""
+
+#: ../../content/applications/services/field_service/configuration.rst:25
 msgid "Enabling field service on a category"
 msgstr ""
 
-#: ../../content/applications/services/field_service/configuration.rst:14
-msgid "Go to :menuselection:`Project --> Configuration --> Project Category`, open a category (or create one), and tick the options you need:"
+#: ../../content/applications/services/field_service/configuration.rst:27
+msgid "Go to :menuselection:`Project --> Configuration --> Project Categories`, add or edit a category, and tick the options you need:"
 msgstr ""
 
-#: ../../content/applications/services/field_service/configuration.rst:21
-#: ../../content/applications/services/project/categories.rst:26
+#: ../../content/applications/services/field_service/configuration.rst:34
+#: ../../content/applications/services/project/categories.rst:27
 msgid "Option"
 msgstr ""
 
-#: ../../content/applications/services/field_service/configuration.rst:22
+#: ../../content/applications/services/field_service/configuration.rst:35
 msgid "Effect on the tasks of every project using this category"
 msgstr ""
 
-#: ../../content/applications/services/field_service/configuration.rst:23
-#: ../../content/applications/services/project/categories.rst:29
+#: ../../content/applications/services/field_service/configuration.rst:36
+#: ../../content/applications/services/project/categories.rst:30
 msgid ":guilabel:`Field Service`"
 msgstr ""
 
-#: ../../content/applications/services/field_service/configuration.rst:24
-msgid "Adds the mandatory :guilabel:`Location` field on the task, so the technician knows where the intervention takes place."
+#: ../../content/applications/services/field_service/configuration.rst:37
+msgid "Makes the :guilabel:`Location` field of the task mandatory, so the technician knows where the intervention takes place."
 msgstr ""
 
-#: ../../content/applications/services/field_service/configuration.rst:26
-#: ../../content/applications/services/project/categories.rst:32
+#: ../../content/applications/services/field_service/configuration.rst:39
+#: ../../content/applications/services/project/categories.rst:33
 msgid ":guilabel:`Worksheet`"
 msgstr ""
 
-#: ../../content/applications/services/field_service/configuration.rst:27
-msgid "Adds the :guilabel:`Sign Report` and :guilabel:`Print` buttons and the :guilabel:`Quotations/Orders` smart button to the task."
+#: ../../content/applications/services/field_service/configuration.rst:40
+msgid "Gives the customer the :guilabel:`View Timesheet` button on the task in the portal, which downloads the :doc:`worksheet <worksheets>`."
 msgstr ""
 
-#: ../../content/applications/services/field_service/configuration.rst:29
-#: ../../content/applications/services/project/categories.rst:35
+#: ../../content/applications/services/field_service/configuration.rst:42
+#: ../../content/applications/services/project/categories.rst:37
 msgid ":guilabel:`Product`"
 msgstr ""
 
-#: ../../content/applications/services/field_service/configuration.rst:30
-msgid "Adds the :guilabel:`Products` tab, where the materials used during the intervention are recorded."
+#: ../../content/applications/services/field_service/configuration.rst:43
+msgid "Adds the :guilabel:`Products` tab, where the materials used during the intervention are recorded, and the :guilabel:`Create Quotation` button."
 msgstr ""
 
-#: ../../content/applications/services/field_service/configuration.rst:32
-#: ../../content/applications/services/project/categories.rst:38
+#: ../../content/applications/services/field_service/configuration.rst:45
+#: ../../content/applications/services/project/categories.rst:40
 msgid ":guilabel:`SLA`"
 msgstr ""
 
-#: ../../content/applications/services/field_service/configuration.rst:33
+#: ../../content/applications/services/field_service/configuration.rst:46
 msgid "Applies the :doc:`SLA policies <../project/sla>` of the project to the tasks."
 msgstr ""
 
-#: ../../content/applications/services/field_service/configuration.rst:44
-msgid "The options only appear if the corresponding module is installed. Use the :guilabel:`Field Services` filter in the search bar of the category list to find the categories that already act as field service categories."
+#: ../../content/applications/services/field_service/configuration.rst:57
+msgid "An option only appears once its setting is enabled; :guilabel:`SLA` needs :doc:`Project SLA <../project/sla>`. Use the :guilabel:`Field Service` filter in the search bar of the category list to find the categories that already act as field service categories."
 msgstr ""
 
-#: ../../content/applications/services/field_service/configuration.rst:51
+#: ../../content/applications/services/field_service/configuration.rst:64
 msgid "Assigning the category to a project"
 msgstr ""
 
-#: ../../content/applications/services/field_service/configuration.rst:53
-msgid "Open a project, and in the :guilabel:`Categories` field add the field service category. A project can carry several categories; the field service behavior is activated as soon as **one** of them has the corresponding option."
+#: ../../content/applications/services/field_service/configuration.rst:66
+msgid "Open a project's settings, and in the :guilabel:`Project Categories` field add the field service category. A project can carry several categories; the field service behavior is activated as soon as **one** of them has the corresponding option."
 msgstr ""
 
-#: ../../content/applications/services/field_service/configuration.rst:57
+#: ../../content/applications/services/field_service/configuration.rst:70
 msgid "The categories are also shown on the project cards in Kanban view and in the project list, and the search panel offers a :guilabel:`Category` filter and grouping."
 msgstr ""
 
-#: ../../content/applications/services/field_service/configuration.rst:61
+#: ../../content/applications/services/field_service/configuration.rst:74
 msgid "To create intervention projects that are always configured the same way, add the category to a :ref:`project template <project/templates>`. Projects created from that template receive the category, the stages, the tags, and the starting tasks automatically."
 msgstr ""
 
-#: ../../content/applications/services/field_service/configuration.rst:74
-#: ../../content/applications/services/timesheets/services.rst:84
+#: ../../content/applications/services/field_service/configuration.rst:87
+#: ../../content/applications/services/timesheets/services.rst:89
 msgid ":doc:`../project/categories`"
 msgstr ""
 
-#: ../../content/applications/services/field_service/configuration.rst:75
+#: ../../content/applications/services/field_service/configuration.rst:88
 msgid ":doc:`../project/templates`"
 msgstr ""
 
@@ -1864,31 +1877,31 @@ msgid "Intervention location"
 msgstr ""
 
 #: ../../content/applications/services/field_service/creating_tasks.rst:22
-msgid "The :guilabel:`Location` field holds the address where the work is performed. It is **required** on tasks of a field service project."
+msgid "With the :ref:`Field Service setting <field_service/settings>` enabled, tasks have a :guilabel:`Location` field that holds the address where the work is performed. It is **required** on tasks of a field service project. The field is shown as long as :guilabel:`Pricelist on Tasks` is enabled too."
 msgstr ""
 
-#: ../../content/applications/services/field_service/creating_tasks.rst:25
+#: ../../content/applications/services/field_service/creating_tasks.rst:27
 msgid "The selectable values are the customer chosen in the :guilabel:`Customer` field and that customer's child contacts. This makes it possible to keep the invoicing partner in :guilabel:`Customer` and still point the technician at the right site, shop, or building of that customer."
 msgstr ""
 
-#: ../../content/applications/services/field_service/creating_tasks.rst:30
+#: ../../content/applications/services/field_service/creating_tasks.rst:32
 msgid "Create the sites of a customer as child contacts of type :guilabel:`Address` on the customer form. They then become available in the :guilabel:`Location` field of every intervention for that customer."
 msgstr ""
 
-#: ../../content/applications/services/field_service/creating_tasks.rst:43
+#: ../../content/applications/services/field_service/creating_tasks.rst:45
 msgid "Task creation from a sales order"
 msgstr ""
 
-#: ../../content/applications/services/field_service/creating_tasks.rst:45
+#: ../../content/applications/services/field_service/creating_tasks.rst:47
 msgid "When a quotation containing a :ref:`service product <sales/invoicing/configured-service-product>` configured to create a task is confirmed, the task is created in the project set on the product. Point that product at your field service project to have interventions created directly by the sales team. Click the :guilabel:`Tasks` smart button on the sales order to open them."
 msgstr ""
 
-#: ../../content/applications/services/field_service/creating_tasks.rst:51
+#: ../../content/applications/services/field_service/creating_tasks.rst:53
 msgid ":doc:`../project/tasks/task_creation`"
 msgstr ""
 
-#: ../../content/applications/services/field_service/creating_tasks.rst:52
-#: ../../content/applications/services/field_service/product_management.rst:57
+#: ../../content/applications/services/field_service/creating_tasks.rst:54
+#: ../../content/applications/services/field_service/product_management.rst:60
 msgid ":doc:`worksheets`"
 msgstr ""
 
@@ -1901,50 +1914,50 @@ msgid "Technicians usually consume materials during an intervention. The :guilab
 msgstr ""
 
 #: ../../content/applications/services/field_service/product_management.rst:12
-msgid "The tab is displayed on the tasks of every project whose :ref:`category <field_service/category>` has the :guilabel:`Product` option enabled."
-msgstr ""
-
-#: ../../content/applications/services/field_service/product_management.rst:18
-msgid "Recording the products used"
+msgid "Enable :guilabel:`Project Product` in the :guilabel:`Tasks Management` block of :menuselection:`Project --> Configuration --> Settings`. This also enables :guilabel:`Project Categories` and :guilabel:`Pricelist on Tasks`. The tab is then displayed on the tasks of every project whose :ref:`category <field_service/category>` has the :guilabel:`Product` option enabled."
 msgstr ""
 
 #: ../../content/applications/services/field_service/product_management.rst:20
-msgid "Open the task and go to the :guilabel:`Products` tab. Each line holds:"
+msgid "Recording the products used"
 msgstr ""
 
 #: ../../content/applications/services/field_service/product_management.rst:22
-msgid ":guilabel:`Product` – the product or material used."
-msgstr ""
-
-#: ../../content/applications/services/field_service/product_management.rst:23
-msgid ":guilabel:`Quantity` and :guilabel:`UoM` – the unit of measure defaults to the product's own unit."
+msgid "Open the task and go to the :guilabel:`Products` tab. Each line holds:"
 msgstr ""
 
 #: ../../content/applications/services/field_service/product_management.rst:24
-msgid ":guilabel:`Unit Price` and :guilabel:`Subtotal` – computed from the :guilabel:`Pricelist` of the task (see below)."
+msgid ":guilabel:`Product` – the product or material used."
+msgstr ""
+
+#: ../../content/applications/services/field_service/product_management.rst:25
+msgid ":guilabel:`Quantity` and :guilabel:`UoM` – the unit of measure defaults to the product's own unit."
 msgstr ""
 
 #: ../../content/applications/services/field_service/product_management.rst:26
+msgid ":guilabel:`Unit Price` and :guilabel:`Subtotal` – computed from the :guilabel:`Pricelist` of the task (see below)."
+msgstr ""
+
+#: ../../content/applications/services/field_service/product_management.rst:28
 msgid ":guilabel:`Unit Cost` and :guilabel:`Subtotal Cost` – the product's cost, converted into the task's currency. These two columns are only visible to users with purchase access rights."
 msgstr ""
 
-#: ../../content/applications/services/field_service/product_management.rst:29
+#: ../../content/applications/services/field_service/product_management.rst:31
 msgid "The :guilabel:`Quantity`, :guilabel:`Subtotal`, and :guilabel:`Subtotal Cost` columns are totaled at the bottom of the list, giving the material value and the material cost of the intervention at a glance."
 msgstr ""
 
-#: ../../content/applications/services/field_service/product_management.rst:34
+#: ../../content/applications/services/field_service/product_management.rst:36
 msgid "The tab becomes read-only once the task is set to :guilabel:`Done` or :guilabel:`Canceled`, so a closed intervention can no longer be modified."
 msgstr ""
 
-#: ../../content/applications/services/field_service/product_management.rst:48
+#: ../../content/applications/services/field_service/product_management.rst:50
 msgid "Pricelist and currency"
 msgstr ""
 
-#: ../../content/applications/services/field_service/product_management.rst:50
-msgid "Field service tasks carry a :guilabel:`Pricelist` field. When a :guilabel:`Customer` is set, the pricelist of that customer is proposed automatically; it can be changed manually as long as the task is not done or canceled. The prices in the :guilabel:`Products` tab, and the currency in which they are expressed, follow this pricelist."
+#: ../../content/applications/services/field_service/product_management.rst:52
+msgid "With :ref:`Pricelist on Tasks <project/task-pricelist>` enabled, tasks carry a :guilabel:`Pricelist` field. When a :guilabel:`Customer` is set, the pricelist of that customer is proposed automatically; it can be changed manually as long as the task is not done or canceled. The prices in the :guilabel:`Products` tab, and the currency in which they are expressed, follow this pricelist."
 msgstr ""
 
-#: ../../content/applications/services/field_service/product_management.rst:56
+#: ../../content/applications/services/field_service/product_management.rst:59
 msgid ":doc:`../../sales/sales/products_prices/prices/pricing`"
 msgstr ""
 
@@ -1957,94 +1970,98 @@ msgid "The **worksheet** is the report of an intervention: what was done, how lo
 msgstr ""
 
 #: ../../content/applications/services/field_service/worksheets.rst:12
-msgid "Worksheets are available on the tasks of every project whose :ref:`category <field_service/category>` has the :guilabel:`Worksheet` option enabled. To have the time spent appear on the worksheet, the project must also allow :doc:`timesheets <../timesheets>`."
+msgid "Enable :guilabel:`Project Worksheet` in the :guilabel:`Tasks Management` block of :menuselection:`Project --> Configuration --> Settings`; the task form then gets the worksheet buttons. Customers can also download the worksheet from the portal on the tasks of every project whose :ref:`category <field_service/category>` has the :guilabel:`Worksheet` option enabled. To have the time spent appear on the worksheet, the project must also allow :doc:`timesheets <../timesheets>`."
 msgstr ""
 
-#: ../../content/applications/services/field_service/worksheets.rst:19
+#: ../../content/applications/services/field_service/worksheets.rst:22
 msgid "What the worksheet contains"
 msgstr ""
 
-#: ../../content/applications/services/field_service/worksheets.rst:21
+#: ../../content/applications/services/field_service/worksheets.rst:24
 msgid "The worksheet is generated from the task itself, so there is no separate form to fill in. It consists of:"
 msgstr ""
 
-#: ../../content/applications/services/field_service/worksheets.rst:24
+#: ../../content/applications/services/field_service/worksheets.rst:27
 msgid "the customer and, in the header, the task :guilabel:`Name`, the :guilabel:`Deadline`, and the :guilabel:`Allocated Hours`;"
 msgstr ""
 
-#: ../../content/applications/services/field_service/worksheets.rst:26
+#: ../../content/applications/services/field_service/worksheets.rst:29
+msgid "the intervention :guilabel:`Location`, when :ref:`Field Service <field_service/settings>` is enabled and the task has one;"
+msgstr ""
+
+#: ../../content/applications/services/field_service/worksheets.rst:31
 msgid "the :guilabel:`Description` of the task;"
 msgstr ""
 
-#: ../../content/applications/services/field_service/worksheets.rst:27
+#: ../../content/applications/services/field_service/worksheets.rst:32
 msgid "a :guilabel:`Services` table listing every timesheet entry (date, employee, description, time spent), followed by the total time spent;"
 msgstr ""
 
-#: ../../content/applications/services/field_service/worksheets.rst:29
+#: ../../content/applications/services/field_service/worksheets.rst:34
 msgid "a :guilabel:`Products` table listing the materials recorded in the :ref:`Products tab <field_service/products-tab>` with their quantities."
 msgstr ""
 
-#: ../../content/applications/services/field_service/worksheets.rst:32
+#: ../../content/applications/services/field_service/worksheets.rst:37
 msgid "Sections that have no data are left out: a task without timesheet entries produces a worksheet without the :guilabel:`Services` table."
 msgstr ""
 
-#: ../../content/applications/services/field_service/worksheets.rst:46
+#: ../../content/applications/services/field_service/worksheets.rst:51
 msgid "Printing and signing the worksheet"
 msgstr ""
 
-#: ../../content/applications/services/field_service/worksheets.rst:48
+#: ../../content/applications/services/field_service/worksheets.rst:53
 msgid "Two buttons are available in the header of the task:"
 msgstr ""
 
-#: ../../content/applications/services/field_service/worksheets.rst:50
+#: ../../content/applications/services/field_service/worksheets.rst:55
 msgid ":guilabel:`Print` generates the **Worksheet** PDF. The report is rendered in the customer's language. It is also available from the :icon:`fa-cog` :guilabel:`Actions` menu of the task list, so several worksheets can be printed at once."
 msgstr ""
 
-#: ../../content/applications/services/field_service/worksheets.rst:53
+#: ../../content/applications/services/field_service/worksheets.rst:58
 msgid ":guilabel:`Sign Report` opens the task in the customer portal, where the customer can review the intervention and sign it off on the technician's device."
 msgstr ""
 
-#: ../../content/applications/services/field_service/worksheets.rst:56
-msgid "Customers who open the task in their portal see a :guilabel:`View Timesheet` button that downloads the same worksheet as a PDF."
-msgstr ""
-
-#: ../../content/applications/services/field_service/worksheets.rst:70
-msgid "Creating a quotation from the intervention"
-msgstr ""
-
-#: ../../content/applications/services/field_service/worksheets.rst:72
-msgid "Click :guilabel:`Create Quotation` in the header of the task to turn the recorded work into a quotation. The button is available to users with sales rights on tasks that have the :guilabel:`Products` tab."
+#: ../../content/applications/services/field_service/worksheets.rst:61
+msgid "Customers who open such a task in their portal see a :guilabel:`View Timesheet` button that downloads the same worksheet as a PDF, if the project's category has the :guilabel:`Worksheet` option."
 msgstr ""
 
 #: ../../content/applications/services/field_service/worksheets.rst:76
+msgid "Creating a quotation from the intervention"
+msgstr ""
+
+#: ../../content/applications/services/field_service/worksheets.rst:78
+msgid "Click :guilabel:`Create Quotation` in the header of the task to turn the recorded work into a quotation. The button is available to users with sales rights on tasks that have the :guilabel:`Products` tab, that is, on projects whose category has the :guilabel:`Product` option."
+msgstr ""
+
+#: ../../content/applications/services/field_service/worksheets.rst:82
 msgid "The quotation is created for the task's customer, with the task's :ref:`pricelist <field_service/pricelist>`, and the task name as source document. Its lines are built as follows:"
 msgstr ""
 
-#: ../../content/applications/services/field_service/worksheets.rst:79
+#: ../../content/applications/services/field_service/worksheets.rst:85
 msgid "a :guilabel:`Services` section containing the timesheet entries of the task, each with the time spent expressed in hours;"
 msgstr ""
 
-#: ../../content/applications/services/field_service/worksheets.rst:81
+#: ../../content/applications/services/field_service/worksheets.rst:87
 msgid "if the task has no timesheet entries but has :guilabel:`Allocated Hours`, a single :guilabel:`Service Fee` line of that many hours instead;"
 msgstr ""
 
-#: ../../content/applications/services/field_service/worksheets.rst:83
+#: ../../content/applications/services/field_service/worksheets.rst:89
 msgid "a :guilabel:`Products` section containing the lines of the :guilabel:`Products` tab."
 msgstr ""
 
-#: ../../content/applications/services/field_service/worksheets.rst:85
+#: ../../content/applications/services/field_service/worksheets.rst:91
 msgid "The quotation opens directly for review. The number of quotations and orders linked to the task is shown on the :guilabel:`Quotations/Orders` smart button, which opens them."
 msgstr ""
 
-#: ../../content/applications/services/field_service/worksheets.rst:89
+#: ../../content/applications/services/field_service/worksheets.rst:95
 msgid "The service lines are created with a quantity and a unit of measure but **without a product**. Pick the service product on each line before confirming the quotation, so that the correct price and income account are applied."
 msgstr ""
 
-#: ../../content/applications/services/field_service/worksheets.rst:94
+#: ../../content/applications/services/field_service/worksheets.rst:100
 msgid ":doc:`product_management`"
 msgstr ""
 
-#: ../../content/applications/services/field_service/worksheets.rst:95
+#: ../../content/applications/services/field_service/worksheets.rst:101
 msgid ":doc:`../timesheets`"
 msgstr ""
 
@@ -2810,7 +2827,7 @@ msgid "Planners see this information on every row. Users without planner rights 
 msgstr ""
 
 #: ../../content/applications/services/planning/planner.rst:82
-#: ../../content/applications/services/project/sla.rst:55
+#: ../../content/applications/services/project/sla.rst:57
 msgid "Warnings"
 msgstr ""
 
@@ -3697,7 +3714,7 @@ msgid "Archive a rule to stop checking it: its breaches are deleted, overridden 
 msgstr ""
 
 #: ../../content/applications/services/planning/working_time_rules.rst:116
-#: ../../content/applications/services/project/sla.rst:47
+#: ../../content/applications/services/project/sla.rst:48
 msgid "Scope"
 msgstr ""
 
@@ -3961,112 +3978,116 @@ msgstr ""
 msgid "**Project categories** classify your projects and, at the same time, switch on the optional features of a project. A category is a colored tag that carries a set of options; every project that uses the category inherits those options, and so do its tasks."
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:10
-msgid "This feature is provided by the *Project Category* (`eyssen_project_category`) module. The individual options only appear when the module that implements them is installed."
+#: ../../content/applications/services/project/categories.rst:9
+msgid "To use categories, go to :menuselection:`Project --> Configuration --> Settings` and, in the :guilabel:`Tasks Management` block, enable :guilabel:`Project Categories` (*Group projects by category*). Installing :guilabel:`Project SLA`, :guilabel:`Project Product`, or :guilabel:`Project Worksheet` from the same block enables the setting as well."
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:16
+#: ../../content/applications/services/project/categories.rst:17
 msgid "Creating a category"
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:18
-msgid "Go to :menuselection:`Project --> Configuration --> Project Category` and click :guilabel:`New`. Fill in the :guilabel:`Project Category` name, pick a :guilabel:`Color`, and set the options you want the category to enable:"
-msgstr ""
-
-#: ../../content/applications/services/project/categories.rst:27
-msgid "What it adds to the projects and tasks"
+#: ../../content/applications/services/project/categories.rst:19
+msgid "Go to :menuselection:`Project --> Configuration --> Project Categories` and click :guilabel:`New`. Fill in the :guilabel:`Project Category` name, pick a :guilabel:`Color`, and set the options you want the category to enable:"
 msgstr ""
 
 #: ../../content/applications/services/project/categories.rst:28
-msgid "Module"
+msgid "What it adds to the projects and tasks"
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:30
-msgid "The intervention :guilabel:`Location` on the task."
+#: ../../content/applications/services/project/categories.rst:29
+msgid "Available when this setting is enabled"
 msgstr ""
 
 #: ../../content/applications/services/project/categories.rst:31
-msgid "`eyssen_project_fsm`"
+msgid "Makes the intervention :guilabel:`Location` of the tasks mandatory."
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:33
-msgid "The :guilabel:`Sign Report` and :guilabel:`Print` buttons, and the quotation creation."
+#: ../../content/applications/services/project/categories.rst:32
+msgid ":guilabel:`Project Worksheet`, then :guilabel:`Field Service`"
 msgstr ""
 
 #: ../../content/applications/services/project/categories.rst:34
-msgid "`eyssen_project_worksheet`"
+msgid "The :guilabel:`View Timesheet` button of the customer portal, which downloads the :doc:`worksheet <../field_service/worksheets>`."
 msgstr ""
 
 #: ../../content/applications/services/project/categories.rst:36
-msgid "The :guilabel:`Products` tab on the task."
+msgid ":guilabel:`Project Worksheet`"
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:37
-msgid "`eyssen_project_product`"
+#: ../../content/applications/services/project/categories.rst:38
+msgid "The :guilabel:`Products` tab on the task, and the quotation creation."
 msgstr ""
 
 #: ../../content/applications/services/project/categories.rst:39
+msgid ":guilabel:`Project Product`"
+msgstr ""
+
+#: ../../content/applications/services/project/categories.rst:41
 msgid "The :doc:`SLA policies <sla>` and the :guilabel:`SLAs` tab on the task."
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:40
-msgid "`eyssen_project_sla`"
+#: ../../content/applications/services/project/categories.rst:42
+msgid ":guilabel:`Project SLA`"
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:42
+#: ../../content/applications/services/project/categories.rst:44
 msgid "Category names must be unique. Categories you no longer use can be archived instead of deleted, so that existing projects keep their history."
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:54
+#: ../../content/applications/services/project/categories.rst:56
 msgid "Using categories on projects"
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:56
-msgid "Open a project and add one or more categories in the :guilabel:`Categories` field of the project settings. The categories are then displayed:"
+#: ../../content/applications/services/project/categories.rst:58
+msgid "Open a project's settings and add one or more categories in the :guilabel:`Project Categories` field. The categories are then displayed:"
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:59
+#: ../../content/applications/services/project/categories.rst:61
 msgid "on the project cards in Kanban view and as a column in the project list;"
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:60
+#: ../../content/applications/services/project/categories.rst:62
 msgid "in the search panel of the project list, where :guilabel:`Category` is available both as a filter field and as a grouping;"
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:62
-msgid "on every task of the project, as a read-only field."
+#: ../../content/applications/services/project/categories.rst:64
+msgid "on every task of the project, in the :guilabel:`Project Categories` field."
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:64
+#: ../../content/applications/services/project/categories.rst:66
 msgid "A project takes on a feature as soon as **at least one** of its categories enables it, so features can be combined by adding several categories."
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:68
+#: ../../content/applications/services/project/categories.rst:70
 msgid "Add the categories to a :ref:`project template <project/templates>` so that new projects are created with the right features already switched on."
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:74
+#: ../../content/applications/services/project/categories.rst:76
 msgid "Pricelist on tasks"
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:76
-msgid "Installing *Project Category* also adds a :guilabel:`Pricelist` field, with its :guilabel:`Currency`, to project tasks. When a :guilabel:`Customer` is selected, the customer's pricelist is filled in automatically; it can be changed manually afterwards. Tasks that are :guilabel:`Done` or :guilabel:`Canceled` keep the pricelist they had."
+#: ../../content/applications/services/project/categories.rst:78
+msgid "To quote the work of a task at the customer's prices, enable :guilabel:`Pricelist on Tasks` in the :guilabel:`Tasks Management` block of :menuselection:`Project --> Configuration --> Settings` (*Take the pricelist of the customer over to new tasks and always show the customer*). Installing :guilabel:`Project Product` or :guilabel:`Project Worksheet` enables it as well."
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:81
+#: ../../content/applications/services/project/categories.rst:83
+msgid "The :guilabel:`Customer` field is then always shown on the task, and a :guilabel:`Pricelist` field is added to it, shown when pricelists are enabled for sales. When a :guilabel:`Customer` is selected, the customer's pricelist is filled in automatically; it can be changed manually afterwards. Tasks that are :guilabel:`Done` or :guilabel:`Canceled` keep the pricelist they had."
+msgstr ""
+
+#: ../../content/applications/services/project/categories.rst:88
 msgid "The pricelist determines the prices of the :ref:`products used on the task <field_service/products-tab>` and the currency of the quotation created from it."
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:85
-#: ../../content/applications/services/project/sla.rst:174
+#: ../../content/applications/services/project/categories.rst:92
+#: ../../content/applications/services/project/sla.rst:180
 msgid ":doc:`templates`"
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:86
+#: ../../content/applications/services/project/categories.rst:93
 msgid ":doc:`sla`"
 msgstr ""
 
-#: ../../content/applications/services/project/categories.rst:87
+#: ../../content/applications/services/project/categories.rst:94
 msgid ":doc:`../field_service/configuration`"
 msgstr ""
 
@@ -4078,8 +4099,8 @@ msgstr ""
 msgid "The **Gantt** view places the tasks of your projects on a timeline, so that you can plan them, shift them, and see at a glance where the schedule breaks."
 msgstr ""
 
-#: ../../content/applications/services/project/gantt_planning.rst:9
-msgid "This feature is provided by the *Project Gantt* (`project_gantt`) module."
+#: ../../content/applications/services/project/gantt_planning.rst:8
+msgid "To use it, go to :menuselection:`Project --> Configuration --> Settings` and, in the :guilabel:`Tasks Management` block, enable :guilabel:`Gantt Chart of the Tasks`."
 msgstr ""
 
 #: ../../content/applications/services/project/gantt_planning.rst:14
@@ -4191,7 +4212,7 @@ msgid ":doc:`tasks/task_dependencies`"
 msgstr ""
 
 #: ../../content/applications/services/project/gantt_planning.rst:92
-#: ../../content/applications/services/project/templates.rst:70
+#: ../../content/applications/services/project/templates.rst:76
 msgid ":doc:`project_management`"
 msgstr ""
 
@@ -4203,285 +4224,321 @@ msgstr ""
 msgid "eYssen Project uses the **Kanban** project management system. This means all projects are broken down into tasks, which are categorized on a whiteboard according to what production phase they are in."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:11
+#: ../../content/applications/services/project/project_management.rst:12
 msgid "Did you know?"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:13
+#: ../../content/applications/services/project/project_management.rst:14
 msgid "The word **Kanban** comes from Japanese and refers to the \"visual board\" management method."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:20
+#: ../../content/applications/services/project/project_management.rst:21
 msgid "Open the **Project** app and click :guilabel:`Create` to start a new project. Enter a :guilabel:`Name` for your project and click :guilabel:`Create Project`."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:23
+#: ../../content/applications/services/project/project_management.rst:24
 msgid "You can customize your existing **projects** from the dashboard by clicking the drop-down toggle button (:guilabel:`⋮`) on your project's **card**."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:34
+#: ../../content/applications/services/project/project_management.rst:35
 msgid "This enables a new menu divided into four parts:"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:36
+#: ../../content/applications/services/project/project_management.rst:37
 msgid ":guilabel:`View`: see an overview of your project's components, such as its :guilabel:`Tasks`, :guilabel:`Milestones` and :guilabel:`Project Updates`. Depending on which apps you have activated, more options may be available, such as :guilabel:`Documents`. All uploaded files can be found under this menu, as well as in the **Documents** app, under :guilabel:`Projects`;"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:40
+#: ../../content/applications/services/project/project_management.rst:41
 msgid ":guilabel:`Reporting`: analyze your project's progress and profitability through graphics and statistics;"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:42
+#: ../../content/applications/services/project/project_management.rst:43
 msgid "**Color**: make a line of color appear on the left side of the card so that your project is more recognizable;"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:44
+#: ../../content/applications/services/project/project_management.rst:45
 msgid ":guilabel:`Settings`: you can change the following:"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:46
+#: ../../content/applications/services/project/project_management.rst:47
 msgid "the :guilabel:`Name` of the project;"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:47
+#: ../../content/applications/services/project/project_management.rst:48
 msgid "the :guilabel:`Name of the tasks` found under that project;"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:48
+#: ../../content/applications/services/project/project_management.rst:49
 msgid "the :guilabel:`Customer` for whom the project is intended;"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:49
+#: ../../content/applications/services/project/project_management.rst:50
 msgid "the :guilabel:`Tags` used for filtering;"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:50
+#: ../../content/applications/services/project/project_management.rst:51
 msgid "the :guilabel:`Company` responsible for the project;"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:51
+#: ../../content/applications/services/project/project_management.rst:52
 msgid "the employee designated as :guilabel:`Project Manager`;"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:52
+#: ../../content/applications/services/project/project_management.rst:53
 msgid "the :guilabel:`Planned Date` of the project;"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:53
+#: ../../content/applications/services/project/project_management.rst:54
 msgid "the total :guilabel:`Allocated Hours` for that project."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:55
+#: ../../content/applications/services/project/project_management.rst:56
 msgid "Additionally, you can mark the project as :guilabel:`Favorite`, allowing you to find it using the :guilabel:`My Favorites` filter on the Kanban view;"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:66
+#: ../../content/applications/services/project/project_management.rst:67
 msgid "Further settings are available under the :guilabel:`Settings` tab. Most of them are *only* available depending on the activated apps."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:70
+#: ../../content/applications/services/project/project_management.rst:71
 msgid "Visibility and collaboration"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:72
+#: ../../content/applications/services/project/project_management.rst:73
 msgid "eYssen allows you to set visibility settings for each project, enabling you to make your project available to everyone in your organization or restrict access to certain internal or external users."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:75
+#: ../../content/applications/services/project/project_management.rst:76
 msgid "To do so, go to the project's :guilabel:`Settings` tab and choose the desired :guilabel:`Visibility` option:"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:78
+#: ../../content/applications/services/project/project_management.rst:79
 msgid ":guilabel:`Invited internal users (private)`: Only users following the project and users with the Project Administrator :doc:`access right </applications/general/users/access_rights>` can access the project and its tasks."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:81
+#: ../../content/applications/services/project/project_management.rst:82
 msgid ":guilabel:`All internal users`: All internal users can access the project and all of its tasks."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:82
+#: ../../content/applications/services/project/project_management.rst:83
 msgid ":guilabel:`Invited portal users and all internal users (public)`: All internal users can access the project and all of its tasks. When following a project, :doc:`portal users </applications/general/users/portal>` only have access to the specific tasks they are following. This option is selected by default."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:88
+#: ../../content/applications/services/project/project_management.rst:89
 msgid "Inviting external users"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:90
+#: ../../content/applications/services/project/project_management.rst:91
 msgid "To invite external users, make sure that :guilabel:`Invited portal users and all internal users (public)` is selected, then click :guilabel:`Share Project` at the top of the project’s settings. The following options are available:"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:94
+#: ../../content/applications/services/project/project_management.rst:95
 msgid "Copy and share the :guilabel:`Public Link` displayed at the top of the pop-up window. Anyone with this link can access the project in read mode."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:96
+#: ../../content/applications/services/project/project_management.rst:97
 msgid "Or click :guilabel:`Add a line`, select a :guilabel:`Collaborator`, choose the :guilabel:`Access Mode`, and check the box to send an invitation to their email address."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:99
+#: ../../content/applications/services/project/project_management.rst:100
 msgid "There are three types of :guilabel:`Access Mode` for collaborators:"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:101
+#: ../../content/applications/services/project/project_management.rst:102
 msgid ":guilabel:`Read`: Collaborators can view tasks but cannot edit them."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:102
+#: ../../content/applications/services/project/project_management.rst:103
 msgid ":guilabel:`Edit with limited access`: Collaborators can view and edit the tasks they follow."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:103
+#: ../../content/applications/services/project/project_management.rst:104
 msgid ":guilabel:`Edit`: Collaborators can view and edit all tasks."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:105
+#: ../../content/applications/services/project/project_management.rst:106
 msgid "To revoke an invited collaborator's access, click :guilabel:`Share Project` at the top of the project’s settings, then click the :icon:`fa-trash-o` :guilabel:`(trash)` icon."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:109
+#: ../../content/applications/services/project/project_management.rst:110
 msgid "Internal users without access to the project can still access a task if the URL has been shared with them. For projects set as :guilabel:`Invited internal users (private)`, they must also be a follower of the task."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:114
+#: ../../content/applications/services/project/project_management.rst:115
 msgid "Scheduling activities"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:116
+#: ../../content/applications/services/project/project_management.rst:117
 msgid "You can schedule **activities** (ex. :guilabel:`Call`, :guilabel:`Meeting`, etc.) per project by clicking on the **clock** icon on a project. Doing so opens a list with already scheduled activities and allows planning **new** activities by clicking :guilabel:`+ Schedule an activity`. On the pop-up window, select the :guilabel:`Activity Type`, enter a :guilabel:`Summary` for that activity, a :guilabel:`Due Date`, and assign it to an employee. According to the :guilabel:`Activity Type`, you may have **additional options** available."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:124
+#: ../../content/applications/services/project/project_management.rst:125
 msgid "If an activity is **already** scheduled, the icon may change to a **phone**, **group of people**, or other."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:130
+#: ../../content/applications/services/project/project_management.rst:131
 msgid "Top bar"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:132
+#: ../../content/applications/services/project/project_management.rst:133
 msgid "In project management, reviewing the various records and documents related to a project is often necessary. eYssen Project’s **top bar** provides quick access to these essential resources. You can customize each project's top bar to match its specific needs."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:136
+#: ../../content/applications/services/project/project_management.rst:137
 msgid "To set up the top bar for a project, go to the :guilabel:`Project` app, click the project's card, then click the top bar :icon:`fa-sliders` :guilabel:`(sliders)` button. In the bar that appears above the search bar, click the :icon:`fa-sliders` :guilabel:`(sliders)` button to select the records you want to display, such as timesheets, sales orders, invoices, documents, dashboards, etc."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:141
+#: ../../content/applications/services/project/project_management.rst:142
 msgid "You can then click the buttons to access the related records without leaving the Project app. To return to your project tasks' Kanban view, click the :guilabel:`Tasks` button in the top bar."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:153
+#: ../../content/applications/services/project/project_management.rst:154
 msgid "Custom top bar buttons"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:155
+#: ../../content/applications/services/project/project_management.rst:156
 msgid "You can also create your own buttons to access more specific views:"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:157
+#: ../../content/applications/services/project/project_management.rst:158
 msgid "Click an existing top bar button to access the view."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:158
+#: ../../content/applications/services/project/project_management.rst:159
 msgid "Customize the view with keywords, filters, and grouping options using the search bar."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:159
+#: ../../content/applications/services/project/project_management.rst:160
 msgid "Click the :icon:`fa-sliders` :guilabel:`(sliders)` button in the top bar and select :guilabel:`Save View`."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:161
+#: ../../content/applications/services/project/project_management.rst:162
 msgid "Edit the default button name if necessary, then enable :guilabel:`Shared` if you want to share the button with other users."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:167
+#: ../../content/applications/services/project/project_management.rst:168
 msgid "Application settings"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:169
+#: ../../content/applications/services/project/project_management.rst:170
 msgid "Go to :menuselection:`Project --> Configuration --> Settings` to switch on the optional features of the app:"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:179
+#: ../../content/applications/services/project/project_management.rst:193
 msgid ":guilabel:`Tasks Management`"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:173
+#: ../../content/applications/services/project/project_management.rst:174
 msgid ":guilabel:`Recurring Tasks` – auto-generate the tasks of regular activities. See :doc:`tasks/recurring_tasks`."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:175
+#: ../../content/applications/services/project/project_management.rst:176
 msgid ":guilabel:`Task Dependencies` – determine the order in which tasks must be performed. See :doc:`tasks/task_dependencies`."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:177
+#: ../../content/applications/services/project/project_management.rst:178
 msgid ":guilabel:`Project Stages` – track the progress of the projects themselves, not only of their tasks."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:179
+#: ../../content/applications/services/project/project_management.rst:180
 msgid ":guilabel:`Milestones` – track the major progress points that must be reached."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:182
+#: ../../content/applications/services/project/project_management.rst:181
+msgid ":guilabel:`Task Priority Levels` – four priorities instead of a single star. See :ref:`project/tasks/priorities`."
+msgstr ""
+
+#: ../../content/applications/services/project/project_management.rst:183
+msgid ":guilabel:`Project Categories` – group projects by category. See :doc:`categories`."
+msgstr ""
+
+#: ../../content/applications/services/project/project_management.rst:184
+msgid ":guilabel:`Field Service` – shown when :guilabel:`Project Worksheet` is installed. See :doc:`../field_service/configuration`."
+msgstr ""
+
+#: ../../content/applications/services/project/project_management.rst:186
+msgid ":guilabel:`Project Templates` – create projects from a template. See :doc:`templates`."
+msgstr ""
+
+#: ../../content/applications/services/project/project_management.rst:187
+msgid ":guilabel:`Pricelist on Tasks` – see :ref:`project/task-pricelist`."
+msgstr ""
+
+#: ../../content/applications/services/project/project_management.rst:188
+msgid ":guilabel:`Project SLA` – deadlines and escalation for tasks. See :doc:`sla`."
+msgstr ""
+
+#: ../../content/applications/services/project/project_management.rst:189
+msgid ":guilabel:`Project Product` – record the products used on tasks. See :doc:`../field_service/product_management`."
+msgstr ""
+
+#: ../../content/applications/services/project/project_management.rst:191
+msgid ":guilabel:`Project Worksheet` – printable and signable reports of tasks. See :doc:`../field_service/worksheets`."
+msgstr ""
+
+#: ../../content/applications/services/project/project_management.rst:193
+msgid ":guilabel:`Gantt Chart of the Tasks` – tasks on a timeline. See :doc:`gantt_planning`."
+msgstr ""
+
+#: ../../content/applications/services/project/project_management.rst:196
 msgid ":guilabel:`Time Management`"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:182
+#: ../../content/applications/services/project/project_management.rst:196
 msgid ":guilabel:`Timesheets` – log the time spent on projects and tasks. See :doc:`../timesheets`."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:185
+#: ../../content/applications/services/project/project_management.rst:199
 msgid ":guilabel:`Analytics`"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:185
+#: ../../content/applications/services/project/project_management.rst:199
 msgid ":guilabel:`Customer Ratings` – ask customers to rate the work done on their tasks."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:195
+#: ../../content/applications/services/project/project_management.rst:209
 msgid "The :guilabel:`Configuration` menu also holds the lists that these features rely on: :guilabel:`Project Stages`, :guilabel:`Task Stages`, :guilabel:`Tags`, :guilabel:`Activity Types`, and :guilabel:`Activity Plans`."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:202
+#: ../../content/applications/services/project/project_management.rst:216
 msgid "Customer ratings"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:204
+#: ../../content/applications/services/project/project_management.rst:218
 msgid "Once :guilabel:`Customer Ratings` are enabled, open a project, go to the :guilabel:`Settings` tab, and tick :guilabel:`Customer Ratings`. Then choose when the rating request is sent:"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:207
+#: ../../content/applications/services/project/project_management.rst:221
 msgid ":guilabel:`Rating when reaching a stage` – the request is sent as soon as the task reaches a stage on which a rating email template is defined;"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:209
+#: ../../content/applications/services/project/project_management.rst:223
 msgid ":guilabel:`Periodical rating` – requests are sent at the chosen :guilabel:`Frequency` for as long as the task stays in such a stage."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:212
+#: ../../content/applications/services/project/project_management.rst:226
 msgid "The rating email template is set on the task stage. The ratings received are shown on the task, on the project card, and in :menuselection:`Project --> Reporting --> Customer Ratings`."
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:218
-#: ../../content/applications/services/timesheets.rst:48
+#: ../../content/applications/services/project/project_management.rst:232
+#: ../../content/applications/services/timesheets.rst:51
 msgid "Reporting"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:220
+#: ../../content/applications/services/project/project_management.rst:234
 msgid ":menuselection:`Project --> Reporting` offers:"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:222
+#: ../../content/applications/services/project/project_management.rst:236
 msgid ":guilabel:`Tasks Analysis` – the tasks of all your projects in list, pivot, and graph views, to compare volumes, allocated hours, and lead times across projects, assignees, stages, and customers;"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:225
+#: ../../content/applications/services/project/project_management.rst:239
 msgid ":guilabel:`Customer Ratings` – the ratings received, when the feature is enabled;"
 msgstr ""
 
-#: ../../content/applications/services/project/project_management.rst:226
-msgid ":guilabel:`SLA Analysis` – see :doc:`sla`."
+#: ../../content/applications/services/project/project_management.rst:240
+msgid ":guilabel:`SLA Analysis` – with :guilabel:`Project SLA` installed, see :doc:`sla`."
 msgstr ""
 
 #: ../../content/applications/services/project/project_management/project_dashboard.rst:3
@@ -4712,204 +4769,208 @@ msgstr ""
 msgid "An **SLA policy** sets a deadline for the work on a task: how many working hours or days may pass before the task reaches a target stage, or before someone first works on it. The database then tracks each task against its policies, warns the assignee before the deadline, and escalates when the deadline is missed."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:11
-msgid "This feature is provided by the *Project SLA* (`eyssen_project_sla`) module."
+#: ../../content/applications/services/project/sla.rst:10
+msgid "To use SLA policies, go to :menuselection:`Project --> Configuration --> Settings` and, in the :guilabel:`Tasks Management` block, enable :guilabel:`Project SLA`. This also enables :doc:`project categories <categories>` and :doc:`project templates <templates>`."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:16
+#: ../../content/applications/services/project/sla.rst:17
 msgid "SLA tracking is switched on per project through a :doc:`project category <categories>` that has the :guilabel:`SLA` option enabled. Then open the project, go to the :guilabel:`SLA` section of the settings, and select the policies that apply in the :guilabel:`SLA` field."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:23
+#: ../../content/applications/services/project/sla.rst:24
 msgid "Creating an SLA policy"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:25
+#: ../../content/applications/services/project/sla.rst:26
 msgid "Go to :menuselection:`Project --> Configuration --> SLA Policies` and click :guilabel:`New`."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:28
+#: ../../content/applications/services/project/sla.rst:29
 msgid "Target"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:30
+#: ../../content/applications/services/project/sla.rst:31
 msgid ":guilabel:`SLA Type` decides what is measured:"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:32
+#: ../../content/applications/services/project/sla.rst:33
 msgid ":guilabel:`Stage Completion` – the time the task may take to reach one of the :guilabel:`Target Stages`."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:34
+#: ../../content/applications/services/project/sla.rst:35
 msgid ":guilabel:`First Activity` – the time that may pass until somebody first works on the task (a stage change, an assignment, a message, and similar events all count)."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:37
+#: ../../content/applications/services/project/sla.rst:38
 msgid ":guilabel:`Time` and :guilabel:`Time Unit` set the allowed duration in :guilabel:`Hours` or :guilabel:`Days`."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:39
+#: ../../content/applications/services/project/sla.rst:40
 msgid ":guilabel:`Resource Calendar` is the working schedule used to count that time, so nights, weekends, and company holidays do not consume the SLA."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:41
+#: ../../content/applications/services/project/sla.rst:42
 msgid ":guilabel:`Target Stages` (for :guilabel:`Stage Completion`) are the stages that fulfill the policy."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:43
+#: ../../content/applications/services/project/sla.rst:44
 msgid ":guilabel:`Freeze Stages` pause the timer. While the task sits in one of these stages — waiting for a customer answer, for instance — the clock does not run, and the deadline moves accordingly."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:49
-msgid ":guilabel:`Minimum Priority` restricts the policy to tasks of at least that priority. Leave it at :guilabel:`All Priorities` to apply it everywhere."
+#: ../../content/applications/services/project/sla.rst:50
+msgid ":guilabel:`Minimum Priority` restricts the policy to tasks of at least that priority. Leave it at :guilabel:`All Priorities` to apply it everywhere. The priorities offered depend on the :ref:`Task Priority Levels <project/tasks/priorities>` setting."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:51
+#: ../../content/applications/services/project/sla.rst:53
 msgid ":guilabel:`Customers` restricts the policy to the tasks of the selected customers. Leave it empty to apply it to all customers."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:57
+#: ../../content/applications/services/project/sla.rst:59
 msgid ":guilabel:`Urgent Time` is the remaining time at which the task switches to the :guilabel:`Urgent` state."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:59
+#: ../../content/applications/services/project/sla.rst:61
 msgid ":guilabel:`Warning Before (hours)` schedules a :guilabel:`To Do` activity for the assignee (or, if the task is unassigned, for the project manager) that many hours before the deadline. Only one reminder is created per policy and task."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:63
+#: ../../content/applications/services/project/sla.rst:65
 msgid "The :guilabel:`SLA Policy Description` is a rich-text field for the wording of the agreement; it is translatable, as is the policy name. The :guilabel:`Projects` and :guilabel:`Tasks` smart buttons show where the policy is in use."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:78
+#: ../../content/applications/services/project/sla.rst:77
+msgid "A :doc:`project template <templates>` with a category that has the :guilabel:`SLA` option offers an :guilabel:`SLA` section as well. The policies selected there are set on the projects created from the template."
+msgstr ""
+
+#: ../../content/applications/services/project/sla.rst:84
 msgid "SLA states on tasks"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:80
+#: ../../content/applications/services/project/sla.rst:86
 msgid "Every task of an SLA-enabled project carries one line per applicable policy in its :guilabel:`SLAs` tab, showing the :guilabel:`SLA Deadline`, the :guilabel:`SLA Remaining Time`, and the state:"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:88
+#: ../../content/applications/services/project/sla.rst:94
 msgid "State"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:89
+#: ../../content/applications/services/project/sla.rst:95
 msgid "Meaning"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:90
+#: ../../content/applications/services/project/sla.rst:96
 msgid ":guilabel:`In Time`"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:91
+#: ../../content/applications/services/project/sla.rst:97
 msgid "The deadline is still comfortably ahead."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:92
+#: ../../content/applications/services/project/sla.rst:98
 msgid ":guilabel:`Urgent`"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:93
+#: ../../content/applications/services/project/sla.rst:99
 msgid "The remaining time has fallen below the policy's :guilabel:`Urgent Time`."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:94
+#: ../../content/applications/services/project/sla.rst:100
 msgid ":guilabel:`Success`"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:95
+#: ../../content/applications/services/project/sla.rst:101
 msgid "The task reached a target stage (or was first worked on) before the deadline."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:96
+#: ../../content/applications/services/project/sla.rst:102
 msgid ":guilabel:`Fail`"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:97
+#: ../../content/applications/services/project/sla.rst:103
 msgid "The deadline passed without the target being reached."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:98
+#: ../../content/applications/services/project/sla.rst:104
 msgid ":guilabel:`None`"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:99
+#: ../../content/applications/services/project/sla.rst:105
 msgid "No deadline could be computed, for example because the policy has no resource calendar."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:101
+#: ../../content/applications/services/project/sla.rst:107
 msgid "The same states are shown as colored badges next to the task title, on the Kanban cards, and as :guilabel:`SLA In Time`, :guilabel:`SLA Urgent`, :guilabel:`SLA Success`, and :guilabel:`SLA Failed` filters in the search panel of the task list."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:105
+#: ../../content/applications/services/project/sla.rst:111
 msgid "A scheduled action re-evaluates the open SLA states in the background, so the states, the reminders, and the escalations stay up to date without anyone opening the task."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:119
+#: ../../content/applications/services/project/sla.rst:125
 msgid "Escalation rules"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:121
+#: ../../content/applications/services/project/sla.rst:127
 msgid "The :guilabel:`Escalation Rules` list at the bottom of the policy defines what happens when the SLA goes wrong. Each rule has:"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:124
+#: ../../content/applications/services/project/sla.rst:130
 msgid "a :guilabel:`Trigger`: :guilabel:`On SLA Breach` (the state became :guilabel:`Fail`) or :guilabel:`On Urgent Status`;"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:126
+#: ../../content/applications/services/project/sla.rst:132
 msgid "an :guilabel:`Action`:"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:128
+#: ../../content/applications/services/project/sla.rst:134
 msgid ":guilabel:`Send Notification` – schedules a :guilabel:`To Do` activity for each user in :guilabel:`Notify Users`;"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:130
+#: ../../content/applications/services/project/sla.rst:136
 msgid ":guilabel:`Reassign Task` – assigns the task to the user in :guilabel:`Reassign To`, replacing the current assignees;"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:132
+#: ../../content/applications/services/project/sla.rst:138
 msgid ":guilabel:`Raise Priority` – raises the task to :guilabel:`New Priority`, never lowering it."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:134
+#: ../../content/applications/services/project/sla.rst:140
 msgid "Rules run in the order of the list handle, and each rule fires **at most once** per task and policy. A rule can be deactivated with its :guilabel:`Active` toggle without deleting its history."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:140
+#: ../../content/applications/services/project/sla.rst:146
 msgid "Team members and automatic assignment"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:142
+#: ../../content/applications/services/project/sla.rst:148
 msgid "The :guilabel:`SLA` section of the project settings also holds the project's team:"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:144
+#: ../../content/applications/services/project/sla.rst:150
 msgid ":guilabel:`Team Members` – the users among whom the work is shared."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:145
+#: ../../content/applications/services/project/sla.rst:151
 msgid ":guilabel:`Automatic Assignment` – when enabled, each new task of the project is assigned automatically to a team member."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:147
+#: ../../content/applications/services/project/sla.rst:153
 msgid ":guilabel:`Assignment Method` – :guilabel:`Randomly` picks any team member, while :guilabel:`Balanced` picks the member with the fewest open tasks in the project."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:150
+#: ../../content/applications/services/project/sla.rst:156
 msgid "The project settings also display the live SLA counters of the project — :guilabel:`In Time`, :guilabel:`Urgent`, :guilabel:`Success`, :guilabel:`Failed`, and the success :guilabel:`Rate`."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:156
+#: ../../content/applications/services/project/sla.rst:162
 msgid "SLA analysis"
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:158
+#: ../../content/applications/services/project/sla.rst:164
 msgid "Go to :menuselection:`Project --> Reporting --> SLA Analysis` for a pivot and graph view of the SLA results. Measures and groupings include the policy, the project, the customer, the assignee, the stage, the priority, the SLA type, the :guilabel:`SLA Target (hours)`, the :guilabel:`Hours to Close`, and the :guilabel:`Exceeded Hours`, so that recurring breaches can be traced back to a team, a customer, or a policy that is set too tightly."
 msgstr ""
 
-#: ../../content/applications/services/project/sla.rst:173
-#: ../../content/applications/services/project/templates.rst:69
+#: ../../content/applications/services/project/sla.rst:179
+#: ../../content/applications/services/project/templates.rst:75
 msgid ":doc:`categories`"
 msgstr ""
 
@@ -5118,162 +5179,162 @@ msgid ":guilabel:`Task Title`: title of the task."
 msgstr ""
 
 #: ../../content/applications/services/project/tasks/task_creation.rst:30
-msgid ":icon:`fa-star-o` (:guilabel:`Star`): click the :icon:`fa-star-o` (:guilabel:`star`) icon to mark the task as high priority. The icon will turn yellow. Click it again to remove the high priority."
-msgstr ""
-
-#: ../../content/applications/services/project/tasks/task_creation.rst:32
-msgid ":guilabel:`Project`: the project that this task belongs to."
-msgstr ""
-
-#: ../../content/applications/services/project/tasks/task_creation.rst:33
-msgid ":guilabel:`Assignees`: the person(s) in charge of handling the work on this task."
+msgid ":icon:`fa-star-o` (:guilabel:`Star`): click the :icon:`fa-star-o` (:guilabel:`star`) icon to mark the task as high priority. The icon will turn yellow. Click it again to remove the high priority. With :ref:`Task Priority Levels <project/tasks/priorities>` enabled, there are three stars, one per level above :guilabel:`Low`."
 msgstr ""
 
 #: ../../content/applications/services/project/tasks/task_creation.rst:34
-msgid ":guilabel:`Tags`: custom labels allowing to categorize and filter your tasks."
+msgid ":guilabel:`Project`: the project that this task belongs to."
 msgstr ""
 
 #: ../../content/applications/services/project/tasks/task_creation.rst:35
-msgid ":guilabel:`Customer`: the person or company that will be billed for this task. This field only appears in tasks that belong to billable projects."
+msgid ":guilabel:`Assignees`: the person(s) in charge of handling the work on this task."
+msgstr ""
+
+#: ../../content/applications/services/project/tasks/task_creation.rst:36
+msgid ":guilabel:`Tags`: custom labels allowing to categorize and filter your tasks."
 msgstr ""
 
 #: ../../content/applications/services/project/tasks/task_creation.rst:37
-msgid ":guilabel:`Sales Order Item`: this can be either the sales order that was used to create this task, or a sales order that was linked to this task manually. This field only appears in tasks linked to billable projects."
+msgid ":guilabel:`Customer`: the person or company that will be billed for this task. This field only appears in tasks that belong to billable projects, unless :ref:`Pricelist on Tasks <project/task-pricelist>` is enabled."
 msgstr ""
 
 #: ../../content/applications/services/project/tasks/task_creation.rst:40
+msgid ":guilabel:`Sales Order Item`: this can be either the sales order that was used to create this task, or a sales order that was linked to this task manually. This field only appears in tasks linked to billable projects."
+msgstr ""
+
+#: ../../content/applications/services/project/tasks/task_creation.rst:43
 msgid ":guilabel:`Allocated Time`: the amount of time that the work on this task is expected to last, tracked by timesheets."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:42
+#: ../../content/applications/services/project/tasks/task_creation.rst:45
 msgid ":guilabel:`Deadline`: the expected end date of the task. Once this field is filled in, you can also add a start date to designate the entire time frame of the tasks' duration."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:47
+#: ../../content/applications/services/project/tasks/task_creation.rst:50
 msgid "You can also create new tasks by switching to the list or Gantt view and clicking :guilabel:`New`."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:49
+#: ../../content/applications/services/project/tasks/task_creation.rst:52
 msgid "The following fields can also be edited directly from the Kanban view without opening the individual task: :guilabel:`Priority`, :guilabel:`Allocated hours`, :guilabel:`Assignees`, and **task status**. You can also **color code** or :guilabel:`Set a Cover image` to your task by clicking the :icon:`fa-ellipsis-v` (**vertical ellipsis**)."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:53
+#: ../../content/applications/services/project/tasks/task_creation.rst:56
 msgid "You can use the following keyboard shortcuts in the task title to configure new tasks (modify the values in the examples below according to your needs):"
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:56
+#: ../../content/applications/services/project/tasks/task_creation.rst:59
 msgid "**30h**: to allocate 30 hours to the task."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:57
+#: ../../content/applications/services/project/tasks/task_creation.rst:60
 msgid "**#tags**: to add tags to the task."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:58
+#: ../../content/applications/services/project/tasks/task_creation.rst:61
 msgid "**@user**: to assign the task to a user."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:59
-msgid "**!**: to raise the :ref:`priority <project/tasks/priorities>` of the task one level above the lowest one, i.e. to :guilabel:`Medium`."
+#: ../../content/applications/services/project/tasks/task_creation.rst:62
+msgid "**!**: to raise the :ref:`priority <project/tasks/priorities>` of the task one level above the lowest one: to :guilabel:`High`, or to :guilabel:`Medium` when :guilabel:`Task Priority Levels` is enabled."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:62
+#: ../../content/applications/services/project/tasks/task_creation.rst:66
 msgid "Along with using the correct format, follow this order: the task's name, followed by the allocated time, the tags, the assignee, and then the priority."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:65
-msgid "For example, if you want to create a task named \"Prepare workshop\", allocate 5h hours to it, add the \"School\" tag, assign it to Audrey and set its priority to :guilabel:`Medium`, enter the following task title: Prepare workshop 5h #school @Audrey !"
+#: ../../content/applications/services/project/tasks/task_creation.rst:69
+msgid "For example, if you want to create a task named \"Prepare workshop\", allocate 5h hours to it, add the \"School\" tag, assign it to Audrey and set its priority to :guilabel:`High`, enter the following task title: Prepare workshop 5h #school @Audrey !"
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:80
+#: ../../content/applications/services/project/tasks/task_creation.rst:84
 msgid "Creating tasks from an email alias"
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:82
+#: ../../content/applications/services/project/tasks/task_creation.rst:86
 msgid "This feature allows for project tasks to be automatically created once an email is delivered to a designated email address."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:85
+#: ../../content/applications/services/project/tasks/task_creation.rst:89
 msgid "To configure it, open the Project app, then click the :icon:`fa-ellipsis-v` (:guilabel:`vertical ellipsis`) icon next to the desired project's name. Select :guilabel:`Settings`, then open the :guilabel:`Settings` tab."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:89
+#: ../../content/applications/services/project/tasks/task_creation.rst:93
 msgid "Fill in the :guilabel:`Create tasks by sending an email to` field as follows:"
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:91
+#: ../../content/applications/services/project/tasks/task_creation.rst:95
 msgid "**Section of the alias before the @ symbol**: type the name of the email alias, e.g. `contact`, `help`, `jobs`."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:93
+#: ../../content/applications/services/project/tasks/task_creation.rst:97
 msgid "**Domain**: in most cases, this is filled in by default with your :doc:`domain <../../../general/email_communication>`."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:95
+#: ../../content/applications/services/project/tasks/task_creation.rst:99
 msgid "**Accept Emails From**: refine the senders whose emails will create tasks in the project."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:105
+#: ../../content/applications/services/project/tasks/task_creation.rst:109
 msgid "Once configured, the email alias can be seen under the name of your project on the Kanban dashboard."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:107
+#: ../../content/applications/services/project/tasks/task_creation.rst:111
 msgid "When an email is sent to the alias, the email is automatically converted into a project task. The following rules apply:"
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:110
+#: ../../content/applications/services/project/tasks/task_creation.rst:114
 msgid "The email sender is displayed in the :guilabel:`Customer` field."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:111
+#: ../../content/applications/services/project/tasks/task_creation.rst:115
 msgid "The email subject is displayed in the :guilabel:`Task Title` field."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:112
+#: ../../content/applications/services/project/tasks/task_creation.rst:116
 msgid "The email body is displayed in the :guilabel:`Description` field."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:113
+#: ../../content/applications/services/project/tasks/task_creation.rst:117
 msgid "The whole content of the email is additionally displayed in the **chatter**."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:114
+#: ../../content/applications/services/project/tasks/task_creation.rst:118
 msgid "All the recipients of the email (To/Cc/Bcc) that are eYssen users are automatically added as **followers** of the task."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:118
+#: ../../content/applications/services/project/tasks/task_creation.rst:122
 msgid "Creating tasks from a website form"
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:120
+#: ../../content/applications/services/project/tasks/task_creation.rst:124
 msgid "If you have the Website app installed in your database, you can configure any form on your website to trigger the creation of tasks in a project."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:123
+#: ../../content/applications/services/project/tasks/task_creation.rst:127
 msgid "Go to the website page where you wish to add the form and :doc:`add the Form building block </applications/websites/website/web_design/building_blocks>`."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:125
+#: ../../content/applications/services/project/tasks/task_creation.rst:129
 msgid "In the website editor, edit the following fields:"
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:127
+#: ../../content/applications/services/project/tasks/task_creation.rst:131
 msgid ":guilabel:`Action`: select :guilabel:`Create a Task`."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:128
+#: ../../content/applications/services/project/tasks/task_creation.rst:132
 msgid ":guilabel:`Project`: choose the project that you want the new tasks to be created in."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:130
+#: ../../content/applications/services/project/tasks/task_creation.rst:134
 msgid ":ref:`Customize the form <website/building_blocks/form>`."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:132
+#: ../../content/applications/services/project/tasks/task_creation.rst:136
 msgid "When the form is submitted, it automatically creates a project task. The task's content is defined by the form's corresponding fields."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_creation.rst:136
+#: ../../content/applications/services/project/tasks/task_creation.rst:140
 msgid ":ref:`Website forms <website/building_blocks/form>`"
 msgstr ""
 
@@ -5442,31 +5503,31 @@ msgid "Task priorities"
 msgstr ""
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:81
-msgid "Tasks are prioritized on a four-level scale instead of a single star. Set the :guilabel:`Priority` on the task form, in the task list, or on the Kanban card:"
-msgstr ""
-
-#: ../../content/applications/services/project/tasks/task_stages_statuses.rst:84
-msgid ":guilabel:`Low`"
+msgid "By default, a task has two priorities, :guilabel:`Low` and :guilabel:`High`, set with a single star. To use four levels, go to :menuselection:`Project --> Configuration --> Settings` and, in the :guilabel:`Tasks Management` block, enable :guilabel:`Task Priority Levels`:"
 msgstr ""
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:85
-msgid ":guilabel:`Medium`"
+msgid ":guilabel:`Low`"
 msgstr ""
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:86
-msgid ":guilabel:`High`"
+msgid ":guilabel:`Medium`"
 msgstr ""
 
 #: ../../content/applications/services/project/tasks/task_stages_statuses.rst:87
+msgid ":guilabel:`High`"
+msgstr ""
+
+#: ../../content/applications/services/project/tasks/task_stages_statuses.rst:88
 msgid ":guilabel:`Very High`"
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_stages_statuses.rst:89
-msgid "The search panel of the task list offers a filter for each level, and :guilabel:`Priority` is available as a grouping, so the work can be sorted by urgency across projects."
+#: ../../content/applications/services/project/tasks/task_stages_statuses.rst:90
+msgid "Set the :guilabel:`Priority` with the stars on the task form, in the task list, or on the Kanban card. The search panel of the task list offers a filter for each level, and :guilabel:`Priority` is available as a grouping, so the work can be sorted by urgency across projects."
 msgstr ""
 
-#: ../../content/applications/services/project/tasks/task_stages_statuses.rst:93
-msgid "This scale is provided by the *Project Task Priority* (`eyssen_project_task_priority`) module. Priorities are also used by the :doc:`SLA policies <../sla>`, which can be restricted to tasks of at least a given priority and can raise the priority of a task when an SLA is breached."
+#: ../../content/applications/services/project/tasks/task_stages_statuses.rst:94
+msgid "Changing the setting keeps the meaning of the priorities: a :guilabel:`High` task stays :guilabel:`High`. When the setting is switched off, :guilabel:`Very High` tasks become :guilabel:`High` and :guilabel:`Medium` tasks become :guilabel:`Low`. :doc:`SLA policies <../sla>` can be restricted to tasks of at least a given priority and can raise the priority of a task when an SLA is breached."
 msgstr ""
 
 #: ../../content/applications/services/project/templates.rst:3
@@ -5477,83 +5538,87 @@ msgstr ""
 msgid "**Project templates** store the setup you repeat on every similar project: the stages, the tags, the starting tasks, and whether timesheets and billing are allowed. Creating a project from a template applies all of it at once."
 msgstr ""
 
-#: ../../content/applications/services/project/templates.rst:10
-msgid "This feature is provided by the *Project Template* (`eyssen_project_template`) module."
-msgstr ""
-
-#: ../../content/applications/services/project/templates.rst:15
-msgid "Creating a template"
+#: ../../content/applications/services/project/templates.rst:9
+msgid "To use templates, go to :menuselection:`Project --> Configuration --> Settings` and, in the :guilabel:`Tasks Management` block, enable :guilabel:`Project Templates` (*Create projects with the stages, tags and tasks of a template*). Installing the :doc:`SLA feature <sla>` enables the setting as well."
 msgstr ""
 
 #: ../../content/applications/services/project/templates.rst:17
+msgid "Creating a template"
+msgstr ""
+
+#: ../../content/applications/services/project/templates.rst:19
 msgid "Go to :menuselection:`Project --> Configuration --> Project Templates` and click :guilabel:`New`. Give the template a unique :guilabel:`Name`, then fill in:"
 msgstr ""
 
-#: ../../content/applications/services/project/templates.rst:24
+#: ../../content/applications/services/project/templates.rst:26
 msgid ":guilabel:`Stages`"
 msgstr ""
 
-#: ../../content/applications/services/project/templates.rst:21
-msgid ":guilabel:`Add Existing Stages` – pick task stages that already exist in the database."
+#: ../../content/applications/services/project/templates.rst:23
+msgid ":guilabel:`Existing Stages` – pick task stages that already exist in the database."
 msgstr ""
 
-#: ../../content/applications/services/project/templates.rst:22
-msgid ":guilabel:`Create New Stages` – type the stage names to be created, separated by commas, for example `New, In Progress, Paused|, Testing, Closed|`. A name that ends with a `|` character creates a **folded** stage in the Kanban view."
+#: ../../content/applications/services/project/templates.rst:24
+msgid ":guilabel:`New Stages` – type the stage names to be created, separated by commas, for example `New, In Progress, Paused|, Testing, Closed|`. A name that ends with a `|` character creates a **folded** stage in the Kanban view."
 msgstr ""
 
 #: ../../content/applications/services/project/templates.rst:32
 msgid ":guilabel:`More`"
 msgstr ""
 
-#: ../../content/applications/services/project/templates.rst:27
+#: ../../content/applications/services/project/templates.rst:29
 msgid ":guilabel:`Timesheets` and :guilabel:`Billable` – the corresponding project settings."
 msgstr ""
 
-#: ../../content/applications/services/project/templates.rst:28
+#: ../../content/applications/services/project/templates.rst:30
 msgid ":guilabel:`Tags` – project tags to apply."
 msgstr ""
 
-#: ../../content/applications/services/project/templates.rst:29
+#: ../../content/applications/services/project/templates.rst:31
 msgid ":guilabel:`Tasks` – the tasks to create in the new project, **one per line**."
-msgstr ""
-
-#: ../../content/applications/services/project/templates.rst:30
-msgid ":guilabel:`Add Existing Categories` – the :doc:`project categories <categories>` to apply, and with them the optional features of the project."
 msgstr ""
 
 #: ../../content/applications/services/project/templates.rst:32
 msgid ":guilabel:`Company` – in a multi-company database, the company the template belongs to."
 msgstr ""
 
-#: ../../content/applications/services/project/templates.rst:34
+#: ../../content/applications/services/project/templates.rst:37
+msgid ":guilabel:`Category`"
+msgstr ""
+
+#: ../../content/applications/services/project/templates.rst:35
+msgid ":guilabel:`Categories` – the :doc:`project categories <categories>` to apply, and with them the optional features of the project. This section is shown when :guilabel:`Project Categories` is enabled."
+msgstr ""
+
+#: ../../content/applications/services/project/templates.rst:39
 msgid "The :guilabel:`sequence` handle in the template list controls the order in which the templates are offered."
 msgstr ""
 
-#: ../../content/applications/services/project/templates.rst:46
+#: ../../content/applications/services/project/templates.rst:51
 msgid "Creating a project from a template"
 msgstr ""
 
-#: ../../content/applications/services/project/templates.rst:48
-msgid "Create the project as usual and select the :guilabel:`Template` on the project form. When the project is saved, eYssen applies the template:"
-msgstr ""
-
-#: ../../content/applications/services/project/templates.rst:51
-msgid "the existing stages and the newly created stages are added to the project, in the order given;"
-msgstr ""
-
-#: ../../content/applications/services/project/templates.rst:52
-msgid "the tags and the categories of the template are copied onto the project;"
-msgstr ""
-
 #: ../../content/applications/services/project/templates.rst:53
-msgid "the tasks listed in the template are created, in the order they appear;"
-msgstr ""
-
-#: ../../content/applications/services/project/templates.rst:54
-msgid "the :guilabel:`Timesheets` and :guilabel:`Billable` settings are applied."
+msgid "Click :guilabel:`New` in the project list or Kanban view and select the :guilabel:`Template` in the window that opens. The window then takes over the categories, :guilabel:`Timesheets`, and :guilabel:`Billable` of the template. When the project is created, eYssen applies the template:"
 msgstr ""
 
 #: ../../content/applications/services/project/templates.rst:57
+msgid "the existing stages and the newly created stages are added to the project, in the order given;"
+msgstr ""
+
+#: ../../content/applications/services/project/templates.rst:58
+msgid "the tags and the categories of the template are copied onto the project;"
+msgstr ""
+
+#: ../../content/applications/services/project/templates.rst:59
+msgid "the tasks listed in the template are created, in the order they appear;"
+msgstr ""
+
+#: ../../content/applications/services/project/templates.rst:60
+msgid "the :guilabel:`Timesheets` and :guilabel:`Billable` settings are applied."
+msgstr ""
+
+#: ../../content/applications/services/project/templates.rst:63
 msgid "The template is applied **when the project is created**. Changing the template on an existing project, or editing a template afterwards, does not modify projects that already exist."
 msgstr ""
 
@@ -5570,38 +5635,42 @@ msgid "Time is logged on the tasks of the projects where it is allowed. Open a p
 msgstr ""
 
 #: ../../content/applications/services/timesheets.rst:20
-msgid "The database-wide options are under :menuselection:`Timesheets --> Configuration --> Settings`:"
+msgid "The database-wide options are under :menuselection:`Timesheets --> Configuration`:"
 msgstr ""
 
 #: ../../content/applications/services/timesheets.rst:22
-msgid ":guilabel:`Project Time Unit` – the unit in which time is stored and reported, usually :guilabel:`Hours` or :guilabel:`Days`."
+msgid ":guilabel:`Encoding Method` – whether users enter their time in :guilabel:`Hours / Minutes` or in :guilabel:`Days / Half-Days`. This only affects how the time is typed and displayed, not how it is stored."
 msgstr ""
 
-#: ../../content/applications/services/timesheets.rst:24
-msgid ":guilabel:`Encoding Method` – whether users enter their time in :guilabel:`Hours` or in :guilabel:`Days`. This only affects how the time is typed and displayed, not how it is stored."
+#: ../../content/applications/services/timesheets.rst:25
+msgid ":guilabel:`Invoice from Timesheet` – bill the time through :doc:`timesheet services <timesheets/services>`."
 msgstr ""
 
-#: ../../content/applications/services/timesheets.rst:26
+#: ../../content/applications/services/timesheets.rst:27
+msgid ":guilabel:`Prepaid Hours` – shown when :guilabel:`Invoice from Timesheet` is enabled. See :doc:`/applications/sales/sales/service_credits`."
+msgstr ""
+
+#: ../../content/applications/services/timesheets.rst:29
 msgid ":guilabel:`Time Off` – see :doc:`timesheets/time_off`."
 msgstr ""
 
-#: ../../content/applications/services/timesheets.rst:37
+#: ../../content/applications/services/timesheets.rst:40
 msgid "Recording and reviewing time"
 msgstr ""
 
-#: ../../content/applications/services/timesheets.rst:39
+#: ../../content/applications/services/timesheets.rst:42
 msgid ":menuselection:`Timesheets --> Timesheets --> My Timesheets` shows your own entries, where a new line is added with the project, the task, a description, and the time spent."
 msgstr ""
 
-#: ../../content/applications/services/timesheets.rst:41
+#: ../../content/applications/services/timesheets.rst:44
 msgid ":menuselection:`Timesheets --> Timesheets --> All Timesheets` shows the entries of everybody you are allowed to see."
 msgstr ""
 
-#: ../../content/applications/services/timesheets.rst:44
+#: ../../content/applications/services/timesheets.rst:47
 msgid "Time can also be logged directly from the :guilabel:`Timesheets` tab of a task, which compares the hours spent with the :guilabel:`Allocated Hours` of that task."
 msgstr ""
 
-#: ../../content/applications/services/timesheets.rst:50
+#: ../../content/applications/services/timesheets.rst:53
 msgid ":menuselection:`Timesheets --> Reporting` analyzes the logged time :guilabel:`By Employee`, :guilabel:`By Project`, and :guilabel:`By Task`, in list, pivot, and graph views."
 msgstr ""
 
@@ -5610,62 +5679,22 @@ msgid "Logging time"
 msgstr ""
 
 #: ../../content/applications/services/timesheets/logging_time.rst:5
-msgid "Besides the standard list, grid, and Kanban views, time can be recorded and reviewed in a calendar, and it can be attached to the activities of the :doc:`Activities </applications/essentials/activities>` app."
+msgid "Time is recorded on the lines of the timesheet lists and on the :guilabel:`Timesheets` tab of a task. The lists can also be shown as Kanban cards, pivot tables, and graphs."
 msgstr ""
 
-#: ../../content/applications/services/timesheets/logging_time.rst:12
-msgid "Calendar view"
-msgstr ""
-
-#: ../../content/applications/services/timesheets/logging_time.rst:14
-msgid "The timesheet lists offer a :icon:`fa-calendar` :guilabel:`Calendar` view, which opens by default on :menuselection:`Timesheets --> Timesheets --> All Timesheets` and on the timesheets of a project. Entries are placed on the day they were logged, sized by the time spent, and colored by project."
-msgstr ""
-
-#: ../../content/applications/services/timesheets/logging_time.rst:19
-msgid "Use the :guilabel:`Month`, :guilabel:`Week`, and :guilabel:`Day` scales to see a whole month at a glance or a single day in detail, and the side panel to filter by :guilabel:`Employee`, :guilabel:`Project`, :guilabel:`Task`, or :guilabel:`User`. The total of the displayed time is shown with the entries, and an entry with an impossible duration — more than 24 hours, or a negative one — is highlighted, which makes mistyped entries easy to spot."
-msgstr ""
-
-#: ../../content/applications/services/timesheets/logging_time.rst:25
-msgid "The timesheet analysis report can be displayed in the same way, so the recorded costs and hours can be reviewed per employee on a calendar."
-msgstr ""
-
-#: ../../content/applications/services/timesheets/logging_time.rst:29
-msgid "The calendar views are provided by the *Timesheet Calendar View* (`timesheet_view_calendar`) module."
-msgstr ""
-
-#: ../../content/applications/services/timesheets/logging_time.rst:43
+#: ../../content/applications/services/timesheets/logging_time.rst:11
 msgid "Time spent on activities"
 msgstr ""
 
-#: ../../content/applications/services/timesheets/logging_time.rst:45
-msgid "Timesheet entries can be linked to an :guilabel:`Activity`, so that the time spent on a planned piece of work is recorded against that activity rather than only against the task. Each entry can additionally carry a :guilabel:`Start Date` and an :guilabel:`End Date`, which is useful when the exact interval matters, for example for interventions billed by the hour."
+#: ../../content/applications/services/timesheets/logging_time.rst:13
+msgid "With the :doc:`Activities </applications/essentials/activities>` app installed, a timesheet entry can be linked to an activity, with an optional :guilabel:`Start Date` and :guilabel:`End Date`. The activity's allocated hours are then the sum of the time logged on it, and its remaining hours are the estimated hours minus that sum. These values are stored in the database, but the standard screens do not show them."
 msgstr ""
 
-#: ../../content/applications/services/timesheets/logging_time.rst:50
-msgid "The activity then shows:"
+#: ../../content/applications/services/timesheets/logging_time.rst:19
+msgid "Deleting an activity does not delete the time logged on it; the entries only lose their link."
 msgstr ""
 
-#: ../../content/applications/services/timesheets/logging_time.rst:52
-msgid ":guilabel:`Allocated Hours` – the sum of the time logged on it;"
-msgstr ""
-
-#: ../../content/applications/services/timesheets/logging_time.rst:53
-msgid ":guilabel:`Remaining Hours` – the estimated hours of the activity minus the time already logged."
-msgstr ""
-
-#: ../../content/applications/services/timesheets/logging_time.rst:55
-msgid "Both are kept up to date automatically as entries are added or changed, which turns the activity list into a live comparison of the estimate against the work actually done."
-msgstr ""
-
-#: ../../content/applications/services/timesheets/logging_time.rst:59
-msgid "This feature is provided by the *Activities - Timesheets* (`activity_timesheet`) module and requires the *Activities* (`activity`) module."
-msgstr ""
-
-#: ../../content/applications/services/timesheets/logging_time.rst:61
-msgid "Deleting an activity does not delete the time logged on it; the entries simply lose their link, so the recorded hours are never lost."
-msgstr ""
-
-#: ../../content/applications/services/timesheets/logging_time.rst:73
+#: ../../content/applications/services/timesheets/logging_time.rst:22
 msgid ":doc:`services`"
 msgstr ""
 
@@ -5677,8 +5706,8 @@ msgstr ""
 msgid "**Timesheet services** classify the work logged on a timesheet line — for example *Consulting*, *Development*, or *On-site support* — and decide two things about it: which product the work is billed with, and at what rate the hours are charged against the customer's service credit."
 msgstr ""
 
-#: ../../content/applications/services/timesheets/services.rst:10
-msgid "This feature is provided by the *eYssen Invoice from Timesheet* (`eyssen_invoice_from_timesheet`) module."
+#: ../../content/applications/services/timesheets/services.rst:9
+msgid "To use them, go to :menuselection:`Timesheets --> Configuration` and, in the :guilabel:`Time Encoding` block, enable :guilabel:`Invoice from Timesheet` (*Can Create Invoices from Timesheet*)."
 msgstr ""
 
 #: ../../content/applications/services/timesheets/services.rst:16
@@ -5749,7 +5778,15 @@ msgstr ""
 msgid "Tasks show the resulting :guilabel:`Billed Time Spent` next to the hours actually spent, so the difference between the time worked and the time charged stays visible."
 msgstr ""
 
-#: ../../content/applications/services/timesheets/services.rst:85
+#: ../../content/applications/services/timesheets/services.rst:83
+msgid "With :guilabel:`Invoice from Timesheet` enabled, the same block offers :guilabel:`Prepaid Hours`: customers buy hour packages, and the time spent on their tasks is taken from them. See :doc:`/applications/sales/sales/service_credits`."
+msgstr ""
+
+#: ../../content/applications/services/timesheets/services.rst:88
+msgid ":doc:`/applications/sales/sales/service_credits`"
+msgstr ""
+
+#: ../../content/applications/services/timesheets/services.rst:90
 msgid ":doc:`/applications/sales/sales/invoicing/time_materials`"
 msgstr ""
 
@@ -5779,8 +5816,4 @@ msgstr ""
 
 #: ../../content/applications/services/timesheets/time_off.rst:44
 msgid "Considering that validation is not required, the requested time off is automatically displayed in *Timesheets*. If validation is necessary, the time is automatically allocated after the responsible person for validating does it so."
-msgstr ""
-
-#: ../../content/applications/services/timesheets/time_off.rst:56
-msgid "Click on the magnifying glass, hovering over the concerned cell, to access all the aggregated data on that cell (day), and see details regarding the project/task."
 msgstr ""

@@ -19,8 +19,10 @@ Manual task creation
 Intervention location
 =====================
 
-The :guilabel:`Location` field holds the address where the work is performed. It is **required** on
-tasks of a field service project.
+With the :ref:`Field Service setting <field_service/settings>` enabled, tasks have a
+:guilabel:`Location` field that holds the address where the work is performed. It is **required** on
+tasks of a field service project. The field is shown as long as :guilabel:`Pricelist on Tasks` is
+enabled too.
 
 The selectable values are the customer chosen in the :guilabel:`Customer` field and that customer's
 child contacts. This makes it possible to keep the invoicing partner in :guilabel:`Customer` and
@@ -36,7 +38,7 @@ still point the technician at the right site, shop, or building of that customer
    :shows: A field service task form; the Customer field holds a company and the Location field one of its child addresses.
    :highlight: The Location field (red frame).
    :data: Customer "Deco Addict" with child address "Deco Addict, Warehouse Budapest".
-   :module: eyssen_project_fsm
+   :module: project_worksheet
    :notes: English UI, light theme, 1440px width, crop to the task header fields.
 
 Task creation from a sales order

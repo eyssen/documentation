@@ -7,8 +7,9 @@ before the task reaches a target stage, or before someone first works on it. The
 tracks each task against its policies, warns the assignee before the deadline, and escalates when
 the deadline is missed.
 
-.. note::
-   This feature is provided by the *Project SLA* (`eyssen_project_sla`) module.
+To use SLA policies, go to :menuselection:`Project --> Configuration --> Settings` and, in the
+:guilabel:`Tasks Management` block, enable :guilabel:`Project SLA`. This also enables
+:doc:`project categories <categories>` and :doc:`project templates <templates>`.
 
 Configuration
 =============
@@ -47,7 +48,8 @@ Scope
 -----
 
 - :guilabel:`Minimum Priority` restricts the policy to tasks of at least that priority. Leave it at
-  :guilabel:`All Priorities` to apply it everywhere.
+  :guilabel:`All Priorities` to apply it everywhere. The priorities offered depend on the
+  :ref:`Task Priority Levels <project/tasks/priorities>` setting.
 - :guilabel:`Customers` restricts the policy to the tasks of the selected customers. Leave it empty
   to apply it to all customers.
 
@@ -69,8 +71,12 @@ show where the policy is in use.
    :shows: An SLA policy form named "First response - 4h", with SLA Type "First Activity", Time 4 Hours, a resource calendar, Urgent Time and Warning Before filled in, and two escalation rules in the list at the bottom.
    :highlight: The SLA Type, Time and Freeze Stages fields (red frame).
    :data: Policy "First response - 4h"; calendar "Standard 40 hours/week"; escalation rules "Notify manager" and "Raise priority".
-   :module: eyssen_project_sla
+   :module: project_sla
    :notes: English UI, light theme, 1440px width, crop to the form sheet.
+
+A :doc:`project template <templates>` with a category that has the :guilabel:`SLA` option offers
+an :guilabel:`SLA` section as well. The policies selected there are set on the projects created from
+the template.
 
 .. _project/sla-states:
 
@@ -110,7 +116,7 @@ reminders, and the escalations stay up to date without anyone opening the task.
    :shows: The SLAs tab of a task with two policy lines, one in the "In Time" state and one in the "Urgent" state, with their deadlines and remaining times.
    :highlight: The SLA State badges (red frame).
    :data: Task "Boiler not heating"; policies "First response - 4h" (Success) and "Resolution - 2 days" (Urgent).
-   :module: eyssen_project_sla
+   :module: project_sla
    :notes: English UI, light theme, 1440px width, crop to the tab.
 
 .. _project/sla-escalation:
@@ -166,7 +172,7 @@ team, a customer, or a policy that is set too tightly.
    :shows: The SLA Analysis pivot view grouped by SLA policy in rows and SLA state in columns, with task counts.
    :highlight: None.
    :data: Two policies across roughly 40 tasks with a mix of Success and Fail results.
-   :module: eyssen_project_sla
+   :module: project_sla
    :notes: English UI, light theme, 1440px width, crop to the pivot table.
 
 .. seealso::

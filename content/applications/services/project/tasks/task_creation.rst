@@ -29,11 +29,14 @@ Click the task to open it. The task form includes the following fields that you 
  - :guilabel:`Task Title`: title of the task.
  - :icon:`fa-star-o` (:guilabel:`Star`): click the :icon:`fa-star-o` (:guilabel:`star`) icon to mark
    the task as high priority. The icon will turn yellow. Click it again to remove the high priority.
+   With :ref:`Task Priority Levels <project/tasks/priorities>` enabled, there are three stars, one
+   per level above :guilabel:`Low`.
  - :guilabel:`Project`: the project that this task belongs to.
  - :guilabel:`Assignees`: the person(s) in charge of handling the work on this task.
  - :guilabel:`Tags`: custom labels allowing to categorize and filter your tasks.
  - :guilabel:`Customer`: the person or company that will be billed for this task. This field only
-   appears in tasks that belong to billable projects.
+   appears in tasks that belong to billable projects, unless :ref:`Pricelist on Tasks
+   <project/task-pricelist>` is enabled.
  - :guilabel:`Sales Order Item`: this can be either the sales order that was used to create this
    task, or a sales order that was linked to this task manually. This field only appears in tasks
    linked to billable projects.
@@ -57,13 +60,14 @@ Click the task to open it. The task form includes the following fields that you 
      - **#tags**: to add tags to the task.
      - **@user**: to assign the task to a user.
      - **!**: to raise the :ref:`priority <project/tasks/priorities>` of the task one level above
-       the lowest one, i.e. to :guilabel:`Medium`.
+       the lowest one: to :guilabel:`High`, or to :guilabel:`Medium` when
+       :guilabel:`Task Priority Levels` is enabled.
 
      Along with using the correct format, follow this order: the task's name, followed by the
      allocated time, the tags, the assignee, and then the priority.
 
      For example, if you want to create a task named "Prepare workshop", allocate 5h hours to it,
-     add the "School" tag, assign it to Audrey and set its priority to :guilabel:`Medium`, enter
+     add the "School" tag, assign it to Audrey and set its priority to :guilabel:`High`, enter
      the following task title: Prepare workshop 5h #school @Audrey !
 
      .. screenshot:: services-project-task-shortcuts
@@ -71,7 +75,7 @@ Click the task to open it. The task form includes the following fields that you 
         :shows: A new Kanban task being typed with the shortcut syntax "Prepare workshop 5h #school @Audrey !" in the title field.
         :highlight: The task title being typed (red frame).
         :data: Project "Boiler maintenance 2026"; existing tag "School"; user "Audrey".
-        :module: project, eyssen_project_task_priority
+        :module: project
         :notes: English UI, light theme, 1440px width, crop to the Kanban column and the new card.
 
 .. _task_creation/email_alias:

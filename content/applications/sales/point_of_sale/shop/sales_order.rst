@@ -38,9 +38,9 @@ From the list of sales order, select one to make a payment.
 
 You can either:
 
-- Settle the order **partially**: after clicking on :guilabel:`Apply a down payment`, enter the
-  percentage of down payment you want the customer to pay. Then, click on :guilabel:`ok` and proceed
-  with the order.
+- Settle the order **partially**: after clicking on :guilabel:`Apply a down payment
+  (percentage)`, enter the percentage of down payment you want the customer to pay. Then, click on
+  :guilabel:`ok` and proceed with the order.
 - Settle the order **completely**: click on :guilabel:`Settle the order` to pay for the total of the
   sales order.
 

@@ -48,8 +48,8 @@ To add a deadline expiration date to a quotation template, navigate to :menusele
 Configuration --> Quotation Templates`, and either select the desired quotation template to which a
 deadline should be added, or click :guilabel:`New` to build a new quotation template from scratch.
 
-On the quotation template form, add a specific number of days to the :guilabel:`Quotation expires
-after` field, located beneath the quotation template name. The number of days represents how long
+On the quotation template form, add a specific number of days to the :guilabel:`Quotation
+Validity` field, located beneath the quotation template name. The number of days represents how long
 the quotation will be valid for, before it expires.
 
 .. screenshot:: sales-deadline-template-expires-after

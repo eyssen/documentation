@@ -201,7 +201,7 @@ Order transfer
 --------------
 
 To transfer an order to another table from the :ref:`POS interface <pos/restaurant/orders>`, click
-:guilabel:`Actions`, then :guilabel:`Transfer/Merge`, and choose the target table in the
+:guilabel:`Actions`, then :guilabel:`Transfer / Merge`, and choose the target table in the
 :ref:`Floor plan <pos/restaurant/floors>` view:
 
    - Select an available table to transfer customers and their orders.
@@ -247,7 +247,7 @@ The printer is then connected to the point of sale and can print kitchen orders 
    To access all preparation printers from the :ref:`POS settings <configuration/settings>`, scroll
    down to the :guilabel:`Preparation` section, and click :icon:`oi-arrow-right`
    :guilabel:`Printers`. Alternatively, go to :menuselection:`Point of Sale --> Orders -->
-   Preparations Printers`.
+   Preparation Printers`.
 
 .. _pos/restaurant/bills:
 

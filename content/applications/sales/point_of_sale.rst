@@ -14,8 +14,8 @@ in your stock, you get real-time statistics, and your data is consolidated acros
 Start a session
 ===============
 
-From the **POS dashboard**, click :guilabel:`New Session`, and at the :guilabel:`Opening Cash
-Control` screen, click :guilabel:`Open Session` to start a POS session, or click :guilabel:`Continue
+From the **POS dashboard**, click :guilabel:`Open Register`, and at the :guilabel:`Opening Control`
+screen, click :guilabel:`Open Register` to start a POS session, or click :guilabel:`Continue
 Selling` if the session is already opened.
 
 .. note::

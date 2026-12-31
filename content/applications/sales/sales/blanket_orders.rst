@@ -6,9 +6,10 @@ A **blanket order** is a framework agreement: the customer commits to a total qu
 more products at an agreed price, and calls that quantity off over time in several ordinary sales
 orders.
 
-The *Sale Blanket Orders* module (``sale_blanket_order``) adds two menus under
-:menuselection:`Sales app --> Orders`: :guilabel:`Blanket Orders` and :guilabel:`Blanket Order
-Lines`.
+To use blanket orders, go to :menuselection:`Sales app --> Configuration --> Settings`, enable
+:guilabel:`Blanket Orders` in the :guilabel:`Quotations & Orders` section, and :guilabel:`Save`. Two
+menus appear under :menuselection:`Sales app --> Orders`: :guilabel:`Blanket Orders` and
+:guilabel:`Blanket Order Lines`.
 
 Create a blanket order
 ======================
@@ -16,8 +17,8 @@ Create a blanket order
 Go to :menuselection:`Sales app --> Orders --> Blanket Orders` and click :guilabel:`New`.
 
 - :guilabel:`Partner`: the customer who commits to the quantities.
-- :guilabel:`Validity Date`: the day the agreement expires. After it, the blanket order becomes
-  :guilabel:`Expired` and no more sales orders can be called off.
+- :guilabel:`Validity Date`: the day the agreement expires. From that day on, the blanket order
+  is :guilabel:`Expired` and no more sales orders can be called off.
 - :guilabel:`Pricelist`, :guilabel:`Payment Terms`, :guilabel:`Fiscal Position`,
   :guilabel:`Salesperson`, :guilabel:`Sales Team`, :guilabel:`Customer Reference` and
   :guilabel:`Tags`: as on a sales order.

@@ -207,7 +207,7 @@ To import attributes and values, a separate spreadsheet or CSV file dedicated to
 values **must** be imported and uploaded before they can be used for other products.
 
 The column names/titles of the attributes and values spreadsheet should be as follows:
-:guilabel:`Attribute`, :guilabel:`Display Type`, :guilabel:`Variant Creation Mode`, and
+:guilabel:`Attribute`, :guilabel:`Display Type`, :guilabel:`Variant Creation`, and
 :guilabel:`Values / Value`.
 
 .. screenshot:: sales-products-import-attributes-sheet
@@ -226,7 +226,7 @@ The column names/titles of the attributes and values spreadsheet should be as fo
   - :guilabel:`Selection`: values displayed in a selection list
   - :guilabel:`Color`: values denoted as a color selection
 
-- :guilabel:`Variant Creation Mode`: how the variants are created when applied to a product. There
+- :guilabel:`Variant Creation`: how the variants are created when applied to a product. There
   are three variant creation mode options:
 
   - :guilabel:`Instantly`: all possible variants are created as soon as the attribute, and its
@@ -236,7 +236,7 @@ The column names/titles of the attributes and values spreadsheet should be as fo
   - :guilabel:`Never`: variants are **never** created for the attribute
 
     .. note::
-       The :guilabel:`Variants Creation Mode` **cannot** be changed once the attribute is used on at
+       The :guilabel:`Variant Creation` **cannot** be changed once the attribute is used on at
        least one product.
 
 - :guilabel:`Values/Value`: values pertaining to the corresponding attribute. If there are multiple

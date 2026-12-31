@@ -17,7 +17,7 @@ Configuration
 
 First, you need to create combination choices. To do so:
 
-#. Go to :menuselection:`Point of Sale --> Products --> Product Combos` and click :guilabel:`New`.
+#. Go to :menuselection:`Point of Sale --> Products --> Combo Choices` and click :guilabel:`New`.
 #. Name your combo and add the products you want customers to choose from by clicking :guilabel:`Add
    a line`. You can also include an extra price for each option in the :guilabel:`Extra Price`
    column.

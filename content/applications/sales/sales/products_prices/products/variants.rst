@@ -85,7 +85,7 @@ The :guilabel:`Display Type` options are:
 - :guilabel:`Radio`: options appear in a bullet-style list on the product page of the online store.
 - :guilabel:`Select`: options appear in a drop-down menu on the product page of the online store.
   set, on the product page of the online store.
-- :guilabel:`Multi-checkbox (option)`: options appear as selectable checkboxes on the product page
+- :guilabel:`Multi-checkbox`: options appear as selectable checkboxes on the product page
   of the online store.
 
 .. screenshot:: sales-variants-display-types
@@ -96,22 +96,22 @@ The :guilabel:`Display Type` options are:
    :module: website_sale
    :notes: English UI, light theme, crop to the product-configurator block.
 
-The :guilabel:`Variant Creation Mode` field informs eYssen when to automatically create a new
+The :guilabel:`Variant Creation` field informs eYssen when to automatically create a new
 variant once an attribute is added to a product.
 
 .. note::
-   The :guilabel:`Variant Creation Mode` field **must** be set to :guilabel:`Never (option)` in
-   order for the :guilabel:`Multi-checkbox (option)` to work properly as the :guilabel:`Display
+   The :guilabel:`Variant Creation` field **must** be set to :guilabel:`Never` in
+   order for the :guilabel:`Multi-checkbox` to work properly as the :guilabel:`Display
    Type`.
 
 - :guilabel:`Instantly`: creates all possible variants as soon as attributes and values are added
   to a product template.
 - :guilabel:`Dynamically`: creates variants **only** when corresponding attributes and values are
   added to a sales order.
-- :guilabel:`Never (option)`: never automatically creates variants.
+- :guilabel:`Never`: never automatically creates variants.
 
 .. warning::
-   Once added to a product, an attribute's :guilabel:`Variants Creation Mode` cannot be edited.
+   Once added to a product, an attribute's :guilabel:`Variant Creation` cannot be edited.
 
 The :guilabel:`eCommerce Filter Visibility` field determines whether or not these attribute options
 are visible to the customer on the front-end, as they shop on the online store.

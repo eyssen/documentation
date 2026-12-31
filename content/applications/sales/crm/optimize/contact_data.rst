@@ -3,8 +3,8 @@ Customer and company data
 =========================
 
 Every contact form carries a customer / supplier choice, a VAT re-check against the EU VIES service
-and a company background tab, and a hierarchical grouping (*Partner Group Category*) also becomes a
-reporting dimension.
+and a company background tab. A hierarchical grouping of the contacts can be enabled as a reporting
+dimension.
 
 Customer and supplier flags
 ===========================
@@ -74,6 +74,9 @@ Partner group categories
 
 A **group category** puts contacts into a tree — for example by segment, by chain or by industry —
 and carries that grouping onto the documents they generate.
+
+To use group categories, go to :menuselection:`Sales app --> Configuration --> Settings`, enable
+:guilabel:`Partner Groups` in the :guilabel:`Order Details` section, and :guilabel:`Save`.
 
 Maintain the tree in :menuselection:`Contacts app --> Configuration --> Partner Group Categories`.
 Each category has a :guilabel:`Name` and an optional :guilabel:`Parent Category`; the computed

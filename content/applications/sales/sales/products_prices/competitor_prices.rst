@@ -32,27 +32,29 @@ What you can do
 
 .. _sales/competitor-prices/modules:
 
-Modules
-=======
+Enable the functions
+====================
 
-The functions are split into four modules; install the ones you need.
+Go to :menuselection:`Sales --> Configuration --> Settings`, enable :guilabel:`Competitor Prices` in the
+:guilabel:`Pricing` section, and :guilabel:`Save`.
 
 .. list-table::
    :header-rows: 1
    :widths: 35 65
 
-   * - Module
-     - What it adds
-   * - *Competitor Prices*
-     - The app: websites, listings, price history, recommendations, pricing rules, reports.
-   * - *Competitor Prices - Expected Purchase Cost*
-     - Lets a pricing rule use the expected purchase cost of the vendor pricelist instead of the
-       product cost. Requires *Supplier Product Management*.
-   * - *AI for Competitor Prices*
-     - Website analysis, product finding, AI-built extraction rules and automatic repair. Requires
-       the *AI* application.
-   * - *Competitor Prices - Priceva Import*
-     - Import of Priceva Excel reports.
+   * - Function
+     - How to get it
+   * - Websites, listings, price history, recommendations, pricing rules, reports
+     - Enable :guilabel:`Competitor Prices`.
+   * - Pricing rules based on the expected purchase cost of the vendor pricelist instead of the
+       product cost
+     - Added automatically when the :ref:`expected purchase cost
+       <inventory/supplier-products/expected-cost>` of vendor products is available.
+   * - Website analysis, product finding, AI-built extraction rules and automatic repair
+     - Added automatically when the *AI* app is installed.
+   * - Import of Priceva Excel reports
+     - Enable :guilabel:`Import from Priceva`, which appears once :guilabel:`Competitor Prices` is
+       enabled.
 
 Lawful use
 ==========

@@ -2,10 +2,14 @@
 Priceva import
 ==============
 
-If you already follow your competitors with **Priceva**, the *Competitor Prices - Priceva Import*
-module loads its Excel report: the product addresses on the competitor websites become listings, and
-the prices go into the price history with the date of the report. Use it to start with the data you
-have, or to get the prices of websites that block automated reading.
+If you already follow your competitors with **Priceva**, you can load its Excel report: the product
+addresses on the competitor websites become listings, and the prices go into the price history with the
+date of the report. Use it to start with the data you have, or to get the prices of websites that
+block automated reading.
+
+To use the import, go to :menuselection:`Sales --> Configuration --> Settings`, enable
+:guilabel:`Import from Priceva` in the :guilabel:`Pricing` section, and :guilabel:`Save`. The setting is
+visible once :guilabel:`Competitor Prices` is enabled.
 
 .. note::
    The import reads a file you export from Priceva; it does not connect to Priceva. It never changes

@@ -33,7 +33,7 @@ From the order page
 -------------------
 
 On the order page (:menuselection:`My Account --> Orders --> (an order)`), the sidebar shows an
-amber :guilabel:`Elállás a szerződéstől` ("Withdraw from the contract") button next to the regular
+amber :guilabel:`Withdraw from the contract` button next to the regular
 :guilabel:`Request Return` button. The withdrawal button only appears when the order is eligible (see
 `Who can withdraw`_). :guilabel:`Request Return` is the ordinary commercial return; withdrawal is the
 legal no-reason cancellation.
@@ -46,10 +46,13 @@ From the order-confirmation e-mail
 ----------------------------------
 
 For B2C consumer orders, an amber **Right of withdrawal** block is delivered by e-mail at order
-confirmation. It contains a short 14-day notice and an :guilabel:`Elállás a szerződéstől` button that
+confirmation. It contains a short 14-day notice and a :guilabel:`Withdraw from the contract` button that
 opens the declaration through a **tokenized, login-free link** (order id + ``access_token`` in the
 URL). This means even a guest who checked out without an account can exercise the right of
 withdrawal directly from the e-mail.
+
+The wording of the block can be changed in the *Sales: Right of Withdrawal* email template (see
+:doc:`configuration`).
 
 The block is delivered when the order becomes a confirmed :guilabel:`Sales Order`, because the
 tokenized link only works from confirmation onward. How it reaches the consumer depends on how the
@@ -84,20 +87,20 @@ The first step is a public page titled as the withdrawal declaration. It collect
     withdrawable quantity.
   - *Serial-tracked* products show **one checkbox per shipped serial number**. Selecting concrete
     serials is **mandatory** — a serial line cannot be withdrawn by quantity alone.
-  - **Carrier shipping lines are not listed.** Delivery/shipping products (``is_delivery``) cannot
+  - **Carrier shipping lines are not listed.** Delivery/shipping products cannot
     be selected on the form and cannot create a shipping-only withdrawal. Refund of shipping fees is
     a commercial decision handled by the agent at refund time, not by withdrawing the delivery line.
 
-The consumer confirms with the amber :guilabel:`Elállás megerősítése` ("Confirm withdrawal") button,
-or backs out with :guilabel:`Mégse` ("Cancel").
+The consumer confirms with the amber :guilabel:`Confirm withdrawal` button, or backs out with
+:guilabel:`Cancel`.
 
 .. screenshot:: sales-withdrawal-portal-declaration-form
    :menu: (customer portal) ‣ My Orders ‣ (an order) ‣ Withdraw from the contract
    :shows: The public withdrawal declaration page: the name and e-mail fields pre-filled from the order, the order number as contract reference, the line table with a quantity input on an untracked line and serial checkboxes on a serial-tracked line, and the amber confirm button.
    :highlight: The line table and the confirm button (red frames).
    :data: A demo webshop order with one untracked and one serial-tracked product; no shipping line listed.
-   :module: eyssen_rma_website_sale
-   :notes: Hungarian portal UI (the on-screen legal wording is Hungarian), light theme, 1440px width, crop to the form. Use throw-away consumer data.
+   :module: website_sale_customer_rma
+   :notes: English UI, light theme, 1440px width, crop to the form. Use throw-away consumer data.
 
 Validation
 ----------
@@ -122,16 +125,16 @@ On confirmation, the system:
    products as the snapshot.
 
 The consumer then sees a success screen showing the confirmation date-time and the withdrawal
-reference. Logged-in customers get a :guilabel:`Elállásaim megtekintése` ("View my withdrawals")
-button; guests get a :guilabel:`Vissza a főoldalra` ("Back to home") button.
+reference. Logged-in customers get a :guilabel:`View my withdrawals` button; guests get a
+:guilabel:`Back to the homepage` button.
 
 .. screenshot:: sales-withdrawal-portal-confirmation
    :menu: (customer portal) ‣ My Orders ‣ (an order) ‣ Withdraw from the contract ‣ Confirm withdrawal
    :shows: The success screen after confirming a withdrawal, showing the confirmation date and time, the withdrawal reference and the "View my withdrawals" button.
    :highlight: The confirmation timestamp and reference (red frame).
    :data: Reference RMA/2026/00034; a logged-in demo customer.
-   :module: eyssen_rma_website_sale
-   :notes: Hungarian portal UI, light theme, 1440px width, crop to the success block. Use throw-away consumer data.
+   :module: website_sale_customer_rma
+   :notes: English UI, light theme, 1440px width, crop to the success block. Use throw-away consumer data.
 
 .. note::
    After confirmation the consumer's job is done. Returning the goods and getting a refund are
@@ -149,8 +152,8 @@ Logged-in customers can review their withdrawals under :menuselection:`My Accoun
 (RMA)`. The page has two sections:
 
 - **ordinary return requests** (commercial RMA) at the top; and
-- a separate :guilabel:`Elállások` ("Withdrawals") section below, where each confirmed declaration
-  shows its reference, a green :guilabel:`Visszaigazolva` ("Confirmed") status and the submission
+- a separate :guilabel:`Withdrawals` section below, where each confirmed declaration
+  shows its reference, a green :guilabel:`Confirmed` status and the submission
   date.
 
 If both sections are empty, the page shows that there are no return requests yet.

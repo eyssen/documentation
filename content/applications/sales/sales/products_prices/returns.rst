@@ -5,6 +5,10 @@ Returns and refunds
 The eYssen *Sales* app provides two different ways to process returns. The method used depends on
 whether or not an invoice has been sent.
 
+.. seealso::
+   :doc:`/applications/sales/withdrawal` describes the right of withdrawal of consumers and the return
+   requests from the customer portal.
+
 Before invoicing
 ================
 

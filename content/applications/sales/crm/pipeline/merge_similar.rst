@@ -29,8 +29,8 @@ appears at the top of the lead (or opportunity) record.
 Comparing similar leads and opportunities
 -----------------------------------------
 
-To compare the details of similar leads/opportunities, navigate to :menuselection:`CRM app -->
-Pipeline` or :menuselection:`CRM app --> Leads`. Open a lead or opportunity, and click the
+To compare the details of similar leads/opportunities, navigate to :menuselection:`CRM app --> Sales
+--> My Pipeline` or :menuselection:`CRM app --> Leads`. Open a lead or opportunity, and click the
 :guilabel:`Similar Leads` smart button. Doing so opens a Kanban view that only displays similar
 leads/opportunities. Click on a card to view the details for the lead/opportunity, and confirm if
 they should be merged.

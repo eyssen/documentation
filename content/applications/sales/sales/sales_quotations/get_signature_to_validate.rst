@@ -28,8 +28,8 @@ Settings`, scroll to the :guilabel:`Quotations \& Orders` heading, and activate 
 Then, click the :guilabel:`Save` button in the top-left corner.
 
 .. note::
-   When making a quotation template, the online signature feature is the :guilabel:`Signature`
-   option, located in the :guilabel:`Online confirmation` field of the quotation template form.
+   When making a quotation template, the online signature feature is the :guilabel:`Online
+   Signature` checkbox on the quotation template form.
 
    .. screenshot:: sales-get-signature-template-option
       :menu: Sales ‣ Configuration ‣ Quotation Templates ‣ (a template)

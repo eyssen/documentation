@@ -2,9 +2,9 @@
 Commissions
 ===========
 
-Commissions reward salespeople for the business they bring in. The **Commissions** module records a
-commission for every customer invoice line that matches a rule, so the amount paid out is derived
-from actual invoicing — not from a manual estimate.
+Commissions reward salespeople for the business they bring in. A commission is recorded for every
+customer invoice line that matches a rule, so the amount paid out is derived from actual invoicing —
+not from a manual estimate.
 
 A commission is always the result of three records:
 
@@ -16,11 +16,11 @@ A commission is always the result of three records:
 Configuration
 =============
 
-Install the **Commissions** module from the :menuselection:`Apps` application. Installing it also
-installs :guilabel:`Margins` (``sale_margin``), because margin-based rules read the deal margin from
-the sales order.
+Go to :menuselection:`Sales app --> Configuration --> Settings`, enable :guilabel:`Commissions of the
+Salespeople` in the :guilabel:`Commissions and Targets` section, and :guilabel:`Save`. This also
+enables :guilabel:`Margins`, because margin-based rules read the deal margin from the sales order.
 
-The module adds two access rights, under the :guilabel:`Commissions` category of the user form:
+Two access rights are available under the :guilabel:`Commissions` category of the user form:
 
 - :guilabel:`User`: sees their own commissions only. Every salesperson gets this level
   automatically.

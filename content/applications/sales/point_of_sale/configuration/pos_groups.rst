@@ -3,11 +3,15 @@ PoS groups
 ==========
 
 When several points of sale share the same look and the same product range — a chain of shops, or
-several registers in one store — the *PoS Grouping* module (`eyssen_pos_group`) lets you maintain
-those settings once, on a **PoS group**, and apply them to every point of sale of the group.
+several registers in one store — you can maintain those settings once, on a **PoS group**, and apply
+them to every point of sale of the group.
 
 Configuration
 =============
+
+To use PoS groups, go to :menuselection:`Point of Sale --> Configuration --> Settings`, enable
+:guilabel:`Grouping` in the :guilabel:`More Features` section, and :guilabel:`Save`. This also enables
+the :ref:`receipt designs <receipts-invoices/receipt-designs>`.
 
 Create a group
 --------------
@@ -44,7 +48,7 @@ Create a group
    :shows: A PoS group form with the group name, the "Base Settings" and "Appearances" groups filled
       in, and the "Product Restriction" tab visible below.
    :data: Group "Premium Stores" with two points of sale and a custom logo.
-   :module: eyssen_pos_group
+   :module: pos_config_group
    :notes: English UI, light theme, 1440px width.
 
 Assign a point of sale to a group
@@ -77,7 +81,7 @@ restriction, the product category restriction, and the product tag restriction.
    :shows: A POS setting managed by a group, with the warning box below it showing the "Group
       Operation Mode" selector set to "Based on Group".
    :highlight: The "Group Operation Mode" selector (red frame).
-   :module: eyssen_pos_group
+   :module: pos_config_group
    :notes: English UI, light theme, 1440px width, crop to the setting block.
 
 .. important::

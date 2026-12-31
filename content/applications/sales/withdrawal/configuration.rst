@@ -8,8 +8,9 @@ the **Sales** settings.
 Settings
 ========
 
-Go to :menuselection:`Sales --> Configuration --> Settings`. Under :guilabel:`Quotations & Orders`
-you will find the following company-level options:
+Go to :menuselection:`Sales --> Configuration --> Settings`. Once :guilabel:`Returns and Complaints
+(RMA)` is enabled in the :guilabel:`Shipping` section, the :guilabel:`Quotations & Orders` section has
+the following company-level options:
 
 .. list-table::
    :header-rows: 1
@@ -43,7 +44,7 @@ you will find the following company-level options:
    :shows: The Settings page scrolled to the "Quotations & Orders" section showing the Withdrawal Period, Withdrawal Transit Buffer, Return Period and the two RMA Putaway settings.
    :highlight: The withdrawal settings block (red frame).
    :data: Demo company with the default values (14 / 3 / 30 days).
-   :module: eyssen_rma
+   :module: customer_rma
    :notes: English UI, light theme, 1440px width, crop to the setting block.
 
 How the deadline is calculated
@@ -89,16 +90,20 @@ What cannot be withdrawn or returned
   budgets. They do not appear on the portal withdrawal form or on auto-seeded RMA lines.
 - **Section / note lines** on the sales order are ignored as well.
 
-This keeps elállás / RMA focused on physical goods. Whether shipping fees are refunded remains a
+This keeps withdrawals and returns focused on physical goods. Whether shipping fees are refunded remains a
 policy decision when the agent issues the credit note.
 
-Confirmation e-mail template
-============================
+E-mail templates
+================
 
-The durable-medium e-mail is sent from the *Elállási nyilatkozat visszaigazolása* e-mail
+The durable-medium e-mail is sent from the *Withdrawal Declaration Confirmation* e-mail
 template. With the :ref:`developer mode <developer-mode>` active, it can be opened and reworded
-under :menuselection:`Settings --> Technical --> Email --> Email Templates`; a module upgrade does
+under :menuselection:`Settings --> Technical --> Email --> Email Templates`; an update does
 not overwrite wording changes made there.
+
+The withdrawal notice with the :guilabel:`Withdraw from the contract` button, which is added to the
+order-confirmation e-mail, comes from the *Sales: Right of Withdrawal* template in the same list. Its
+wording can be changed in every language; keep the button, because its link opens the declaration.
 
 .. tip::
    The product table in the template repeats over the lines of the declaration. Keep that table

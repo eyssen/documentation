@@ -229,7 +229,7 @@ that can be configured.
   searchability in the eYssen **Sales** application. Multiple tags can be added, if necessary.
 - :guilabel:`Deal Salesperson`: The salesperson who earns the commission on this order. It follows
   the :guilabel:`Salesperson` field while the order is still a quotation, and is frozen on
-  confirmation. This field only appears if the *Commissions* module is installed. See
+  confirmation. This field only appears if :guilabel:`Commissions of the Salespeople` is enabled. See
   :ref:`sales/commissions/deal-salesperson`.
 
 Delivery section

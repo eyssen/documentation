@@ -77,9 +77,10 @@ invoice is settled when the debit shows up on the bank statement. It is the usua
 subscriptions of Spanish customers.
 
 .. note::
-   The feature is provided by the *Subscriptions - SEPA Direct Debit* module, installed
-   automatically when the *Subscriptions*, *Account Banking SEPA Direct Debit* and *Account Payment
-   Order Return* modules are installed.
+   The feature is added automatically when SEPA direct debit and the payment returns are used in
+   Accounting. For the direct debit, enable :guilabel:`SEPA Direct Debit Files` in the
+   :guilabel:`Payment Orders` section of the Accounting settings. See
+   :doc:`../../finance/accounting/payments/payment_orders`.
 
 Set up the contract
 -------------------

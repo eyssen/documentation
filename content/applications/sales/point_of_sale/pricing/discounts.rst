@@ -37,9 +37,9 @@ Apply a global discount
 -----------------------
 
 To apply a discount on the whole order, go to :menuselection:`Point of
-Sale --> Configuration --> Point of Sale` and select your PoS.
+Sale --> Configuration --> Settings` and select your PoS.
 
-Once on your PoS form, select *Global Discounts*, under the *Pricing* category.
+Then, select *Global Discounts*, under the *Pricing* category.
 
 .. screenshot:: pos-discounts-global-setting
    :menu: Point of Sale ‣ Configuration ‣ Settings
@@ -74,7 +74,7 @@ Apply time-limited discounts
 
 To activate time-limited discounts, you must activate the *Pricelists*
 feature. To do so, go to :menuselection:`Point of Sale -->
-Configuration --> Point of Sale` and open your PoS. Then, enable the
+Configuration --> Settings` and select your PoS. Then, enable the
 pricelist feature.
 
 .. screenshot:: pos-discounts-pricelists-setting

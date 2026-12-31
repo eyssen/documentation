@@ -181,10 +181,10 @@ Activity plans
 *Activity plans* are preconfigured sequences of activities. When an activity plan is launched, every
 activity in the sequence is scheduled automatically.
 
-To create a new plan, navigate to :menuselection:`CRM app --> Configuration --> Activity Plan`.
+To create a new plan, navigate to :menuselection:`CRM app --> Configuration --> Activity Plans`.
 Click :guilabel:`New` at the top-left of the page to open a blank :guilabel:`Lead Plans` form.
 
-Enter a name for the new plan in the :guilabel:`Plan Name` field. On the :guilabel:`Activities to
+Enter a name for the new plan in the :guilabel:`Plan Name` field. On the :guilabel:`Activities To
 Create` tab, click :guilabel:`Add a line` to add a new activity.
 
 Select an :guilabel:`Activity Type` from the drop-down menu. Click :guilabel:`Search More` to see a

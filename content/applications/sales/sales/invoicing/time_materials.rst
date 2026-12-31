@@ -166,7 +166,7 @@ Hours` smart button at the top of the sales order.
 
 To invoice the customer for time spent on the project, click :guilabel:`Create Invoice`, and select
 :guilabel:`Regular invoice` from the :guilabel:`Create invoices` pop-up window. Then, click
-:guilabel:`Create Draft Invoice`.
+:guilabel:`Create Draft`.
 
 Doing so reveals a :guilabel:`Customer Invoice Draft`, clearly showing all the work that's been done
 in the :guilabel:`Invoice Lines` tab.
@@ -282,7 +282,7 @@ line in the :guilabel:`Order Lines` tab, and can be invoiced to the customer.
 
 To invoice the customer for the expense on the sales order, click :guilabel:`Create Invoice`, select
 :guilabel:`Regular Invoice` from the :guilabel:`Create invoices` pop-up window, then click
-:guilabel:`Create Draft Invoice`.
+:guilabel:`Create Draft`.
 
 Doing so reveals a :guilabel:`Customer Invoice Draft` for the expense. Then, the invoicing process
 can be completed as usual.
@@ -334,13 +334,13 @@ all the products to add.
 
 .. important::
    In order for a purchase to be properly invoiced on a sales order, the product on the purchase
-   order **must** be marked as :guilabel:`Can be Expensed`, have an :guilabel:`Invoicing Policy` set
+   order **must** be marked as :guilabel:`Expenses`, have an :guilabel:`Invoicing Policy` set
    to :guilabel:`Delivered quantities`, and have the :guilabel:`At cost` option selected in the
-   :guilabel:`Re-Invoice Expenses` field on its product form.
+   :guilabel:`Re-Invoice Costs` field on its product form.
 
    .. screenshot:: sales-time-materials-purchase-product
       :menu: Purchase ‣ Products ‣ Products ‣ (a product) ‣ General Information
-      :shows: A product form set up to be reinvoiced: Product Type Service, Invoicing Policy "Based on Delivered Quantity", "Re-Invoice Expenses" at cost.
+      :shows: A product form set up to be reinvoiced: Product Type Service, Invoicing Policy "Based on Delivered Quantity", "Re-Invoice Costs" at cost.
       :highlight: The Invoicing Policy field (red frame).
       :data: Product "Subcontracted work".
       :module: sale_purchase
@@ -416,7 +416,7 @@ product line under the :guilabel:`Order Lines` tab, and it is ready to be invoic
 
 To invoice the customer for the purchase, simply click :guilabel:`Create Invoice`, select
 :guilabel:`Regular Invoice` from the :guilabel:`Create invoices` pop-up window, then click
-:guilabel:`Create Draft Invoice`.
+:guilabel:`Create Draft`.
 
 Doing so reveals a :guilabel:`Customer Invoice Draft` with the newly-added purchase order product in
 the :guilabel:`Invoice Lines` tab.

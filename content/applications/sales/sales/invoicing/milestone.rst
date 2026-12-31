@@ -216,16 +216,16 @@ invoices` pop-up window.
 .. screenshot:: sales-milestone-create-invoices-popup
    :menu: Sales ‣ Orders ‣ Orders ‣ (a confirmed order) ‣ Create Invoice
    :shows: The "Create invoices" pop-up window with the "Regular invoice" option selected.
-   :highlight: The "Create Draft Invoice" button (red frame).
+   :highlight: The "Create Draft" button (red frame).
    :data: Order S00042.
    :module: sale
    :notes: English UI, light theme, 1440px width, crop to the pop-up.
 
 On the :guilabel:`Create invoices` pop-up window, leave the :guilabel:`Create Invoice` option on the
-default :guilabel:`Regular Invoice` selection, and click the :guilabel:`Create Draft Invoice`
+default :guilabel:`Regular Invoice` selection, and click the :guilabel:`Create Draft`
 button.
 
-Upon clicking :guilabel:`Create Draft Invoice`, eYssen reveals the :guilabel:`Customer Invoice
+Upon clicking :guilabel:`Create Draft`, eYssen reveals the :guilabel:`Customer Invoice
 Draft`, *only* showing that reached milestone in the :guilabel:`Invoice Lines` tab.
 
 .. screenshot:: sales-milestone-invoice-draft

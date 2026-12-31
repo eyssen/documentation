@@ -2,8 +2,8 @@
 Product sales reports
 =====================
 
-The standard :guilabel:`Sales Analysis` report is based on the sales orders. Two eYssen reports
-complete it with a **per-product profitability analysis based on what was actually invoiced**:
+The standard :guilabel:`Sales Analysis` report is based on the sales orders. Two more reports complete
+it with a **per-product profitability analysis based on what was actually invoiced**:
 quantity, net revenue, cost of goods sold (COGS), and margin.
 
 - :ref:`Product Sales <sales/product-sales-report>` covers the invoiced sales, split between direct
@@ -20,8 +20,10 @@ selected in the company switcher, and their amounts are expressed in the currenc
 Product sales
 =============
 
-With the *Product Sales Report* module (`eyssen_product_sales_report`), go to
-:menuselection:`Sales --> Reporting --> Product Sales`.
+To use the report, go to :menuselection:`Sales --> Configuration --> Settings`, enable
+:guilabel:`Product Sales Report` in the :guilabel:`Product Catalog` section, and :guilabel:`Save`. This
+also installs the eCommerce and Inventory apps. The report is available under :menuselection:`Sales -->
+Reporting --> Product Sales`.
 
 The report is built from the product lines of the **posted customer invoices and credit notes**
 (credit notes are deducted; down payment lines are ignored). For each product, invoice date, and
@@ -64,7 +66,7 @@ Besides the list view, the pivot and graph views are available, and the list can
    :shows: The "Product Sales Analysis" list grouped by product and filtered on "This Year", with the Channel, Quantity, Net Revenue, COGS, Net Margin and Margin % columns and their totals.
    :highlight: The COGS, Net Margin and Margin % columns (red frame).
    :data: Demo company with several months of invoiced sales orders, some of them from the website.
-   :module: eyssen_product_sales_report
+   :module: product_sales_report
    :notes: English UI, light theme, 1440px width.
 
 .. _sales/combined-sales-report:
@@ -72,10 +74,9 @@ Besides the list view, the pivot and graph views are available, and the list can
 Combined product sales
 ======================
 
-With the *Combined Product Sales Report* module (`eyssen_combined_sales_report`), go to
-:menuselection:`Sales --> Reporting --> Combined Product Sales`. The module requires both the
-*Product Sales Report* and the :ref:`POS Product Sales Report <pos/reporting/product-sales>`
-modules.
+The report is available under :menuselection:`Sales --> Reporting --> Combined Product Sales` as soon as
+both the :guilabel:`Product Sales Report` above and the :ref:`Product Sales Report of the Point of Sale
+<pos/reporting/product-sales>` are enabled.
 
 The report merges two sources:
 
@@ -99,7 +100,7 @@ website or of the point of sale.
    :shows: The pivot view of the combined report with the product categories in rows, the three sales channels (Direct, Website, POS) in columns and the Net Revenue and Net Margin measures.
    :highlight: The three channel columns (red frame).
    :data: Demo company with sales orders, website orders and POS orders over the current year.
-   :module: eyssen_combined_sales_report
+   :module: sale_pos_product_sales_report
    :notes: English UI, light theme, 1440px width.
 
 .. seealso::

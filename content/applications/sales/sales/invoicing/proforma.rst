@@ -31,7 +31,7 @@ Send pro-forma invoice
 ======================
 
 With the :guilabel:`Pro-Forma Invoice` feature activated, the option to send a pro-forma invoice is
-now available on any quotation or sales order, via the :guilabel:`Send Pro-Forma Invoice` button.
+now available on any quotation or sales order, via the :guilabel:`Send PRO-FORMA Invoice` button.
 
 .. screenshot:: sales-proforma-send-button
    :menu: Sales ‣ Orders ‣ Quotations ‣ (a quotation)
@@ -45,12 +45,12 @@ now available on any quotation or sales order, via the :guilabel:`Send Pro-Forma
    Pro-forma invoices can **not** be sent for a sales order or quotation if an invoice for a down
    payment has already been sent, or for a recurring subscription.
 
-   In either case, the :guilabel:`Send Pro-Froma Invoice` button does **not** appear.
+   In either case, the :guilabel:`Send PRO-FORMA Invoice` button does **not** appear.
 
    However, pro-forma invoices **can** be sent for services, event registrations, courses, and/or
    new subscriptions. Pro-forma invoices are not limited to physical, consumable, or storable goods.
 
-When the :guilabel:`Send Pro-Forma Invoice` button is clicked, a pop-up window appears, from which
+When the :guilabel:`Send PRO-FORMA Invoice` button is clicked, a pop-up window appears, from which
 an email can be sent.
 
 In the pop-up window, the :guilabel:`Recipients` field is auto-populated with the customer from the

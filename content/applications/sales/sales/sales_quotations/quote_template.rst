@@ -11,7 +11,7 @@ Configuration
 =============
 
 To use quotation templates, begin by activating the setting in :menuselection:`Sales app -->
-Configuration --> Settings`, and scroll to the :guilabel:`Quotations &_Orders` heading.
+Configuration --> Settings`, and scroll to the :guilabel:`Quotations & Orders` heading.
 
 Under the heading, tick the :guilabel:`Quotation Templates` checkbox. Doing so reveals a new
 :guilabel:`Default Template` field, in which a default quotation template can be chosen from the
@@ -101,7 +101,8 @@ If a journal is set in the :guilabel:`Invoicing Journal` field, all sales orders
 will invoice in that specified journal. If no journal is set in this field, the sales journal with
 the lowest sequence is used.
 
-If the *Spreadsheet · Quotation calculator* app is installed, the :guilabel:`Calculator Template`
+If :guilabel:`Quotation Calculator` is enabled in the :guilabel:`Quotations & Orders` section of the
+Sales settings, the :guilabel:`Calculator Template`
 field sets the workbook from which the :doc:`quotation calculators
 </applications/productivity/spreadsheets/quotation_calculator>` of these quotations start.
 

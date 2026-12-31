@@ -5,11 +5,11 @@ Receipts and invoices
 Receipts
 ========
 
-Set up receipts by going to :menuselection:`Point of Sale --> Configuration --> Point of Sale`,
+Set up receipts by going to :menuselection:`Point of Sale --> Configuration --> Settings`,
 selecting a POS, and scrolling down to the :guilabel:`Bills & Receipts` section.
 
-To **customize** the **header** and **footer**, activate :guilabel:`Header & Footer` and fill in
-both fields with the information to be printed on the receipts.
+To **customize** the **header** and **footer**, activate :guilabel:`Custom Header & Footer` and
+fill in both fields with the information to be printed on the receipts.
 
 To **print receipts** automatically once the payment is registered, enable the :guilabel:`Automatic
 Receipt Printing` setting.
@@ -21,9 +21,9 @@ Receipt Printing` setting.
    :notes: English UI, light theme; scale down to about 75 % of the page width.
 
 .. note::
-   With the *PoS Hungarian* module (`eyssen_l10n_hu_pos`), the line *Nem adóügyi bizonylat!* (“Not a
-   fiscal receipt!”) is printed in the header of every receipt, in Hungarian, whatever the language
-   of the point of sale. See :doc:`../../finance/fiscal_localizations/hungary`.
+   Companies in Hungary can print the line *Not a fiscal document!* in the header of every receipt:
+   enable :guilabel:`Not a Fiscal Document` in the :guilabel:`Bills & Receipts` section of the
+   settings. See :doc:`../../finance/fiscal_localizations/hungary`.
 
 .. seealso::
    - :ref:`pos/restaurant/bills`
@@ -59,9 +59,11 @@ line. The cashier screen and the kitchen and bar tickets keep the language of th
 Print with PrintNode
 --------------------
 
-When the database is connected to :doc:`PrintNode </applications/general/printnode>`, the POS can
-send the customer receipts and the kitchen orders to PrintNode printers. The PrintNode printer must
-belong to the company of the POS or to no company.
+The POS can send the customer receipts and the kitchen orders to PrintNode printers. Go to
+:menuselection:`Point of Sale --> Configuration --> Settings`, enable :guilabel:`Printing through
+PrintNode` in the :guilabel:`Connected Devices` section, and :guilabel:`Save`. Then connect the
+database to :doc:`PrintNode </applications/general/printnode>`. The PrintNode printer must belong to
+the company of the POS or to no company.
 
 - **Customer receipts**: go to :menuselection:`Point of Sale --> Configuration --> Settings`, select
   the POS, and, in the :guilabel:`Bills & Receipts` section, select the :guilabel:`PrintNode Receipt
@@ -106,18 +108,23 @@ select the corresponding order and click :guilabel:`Print Receipt`.
 Receipt designs
 ---------------
 
-The *POS Receipt Design* module (`custom_receipts_for_pos`) replaces the standard receipt layout
-with a custom one, so the receipt can be adapted to the shop's branding or to local requirements
-without touching the source code.
+The standard receipt layout can be replaced with a custom one, so the receipt can be adapted to the
+shop's branding or to local requirements. Go to :menuselection:`Point of Sale --> Configuration -->
+Settings`, enable :guilabel:`Receipt Designs` in the :guilabel:`Bills & Receipts` section, and
+:guilabel:`Save`.
 
 To manage the available layouts, go to :menuselection:`Point of Sale --> Configuration --> Receipt
 Designs`. Each record holds a :guilabel:`Name` and the :guilabel:`Receipt XML` field containing the
-QWeb template of the receipt. Two ready-made designs are installed with the module and can be
-duplicated as a starting point.
+QWeb template of the receipt. Two ready-made designs are available and can be duplicated as a starting
+point.
+
+.. note::
+   :doc:`PoS groups <configuration/pos_groups>` use the receipt designs: switching off
+   :guilabel:`Receipt Designs` switches off :guilabel:`Grouping` as well.
 
 To apply a design to a point of sale, go to :menuselection:`Point of Sale --> Configuration -->
-Point of Sale`, open the POS, enable :guilabel:`Custom Receipt` in the :guilabel:`Bills & Receipts`
-section, and select the layout in the :guilabel:`Receipt Design` field.
+Point of Sales`, open the POS, enable :guilabel:`Custom Receipt`, and select the layout in the
+:guilabel:`Receipt Design` field.
 
 .. screenshot:: pos-receipts-custom-design
    :menu: Point of Sale ‣ Configuration ‣ Receipt Designs ‣ (a design)
@@ -173,6 +180,27 @@ and ready to be downloaded and/or printed.
 .. note::
    To be able to issue an invoice, a :ref:`customer <pos/customers>` must be selected.
 
+.. _receipts-invoices/approval:
+
+Invoices that need an approval
+------------------------------
+
+When :doc:`invoice approval <../../finance/accounting/customer_invoices/invoice_approval>` is in use,
+an invoice asked for in the POS can need the approval of somebody else. If the order is not fully paid,
+for example because it is put on the customer account, and the cashier may not approve the invoice:
+
+- the order is saved without an invoice, and the POS shows :guilabel:`Not invoiced yet`;
+- the approvers who may edit orders get an :guilabel:`Invoice the Order` activity on the session;
+- the order shows a warning, and an approver creates the invoice with the :guilabel:`Invoice` button
+  of the order under :menuselection:`Point of Sale --> Orders --> Orders`.
+
+To find these orders, show the :guilabel:`Not Invoiced Yet` column of the order list. An order that is
+fully paid is invoiced at once.
+
+.. important::
+   The payments of an invoiced order cannot be added, changed or deleted, and an order of a closed
+   session stays as it is. Refund the order instead.
+
 Retrieve invoices
 -----------------
 
@@ -213,8 +241,8 @@ eYssen backend.
 
 To use this feature, you have to enable QR codes on receipts by going to :menuselection:`Point of
 Sale --> Configuration --> Settings`. Then, select the POS in the :guilabel:`Point of Sale` field,
-scroll down to the :guilabel:`Bills & Receipts` section and enable :guilabel:`Use QR code on
-ticket`.
+scroll down to the :guilabel:`Bills & Receipts` section and enable :guilabel:`Self-service
+invoicing`.
 
 .. _receipts-invoices/payment-terms:
 
@@ -222,28 +250,34 @@ Payment terms on POS invoices
 -----------------------------
 
 By default, an invoice issued from the POS carries no payment term, which is inconvenient when the
-POS is also used for deferred-payment sales. The *PoS Invoice* module (`eyssen_pos_invoice`) links a
-payment term to each :doc:`payment method <payment_methods>`.
+POS is also used for deferred-payment sales. A payment term can be linked to each :doc:`payment method
+<payment_methods>`.
 
-To set it, go to :menuselection:`Point of Sale --> Configuration --> Payment Methods`, open a
-payment method, and fill in the :guilabel:`Payment Term` field. The field is required; it defaults to
-a payment term due immediately. When an order paid with that payment method is invoiced, the invoice
-is created with the payment term of the method.
+#. Go to :menuselection:`Point of Sale --> Configuration --> Settings`, enable :guilabel:`Payment Terms
+   of Payment Methods` in the :guilabel:`Invoicing` section, and :guilabel:`Save`. The setting applies
+   to all points of sale.
+#. Go to :menuselection:`Point of Sale --> Configuration --> Payment Methods`, open a payment method,
+   and fill in the :guilabel:`Payment Term` field. The field is required; for a new method, it defaults
+   to a payment term due immediately.
 
-The module also checks the customer's invoicing address while the order is being registered: if the
-street, city, ZIP code or country is missing, the missing fields are listed next to the customer in
-the POS customer list, so the cashier can complete them before issuing the invoice. With the
-Hungarian localization, a Hungarian company must also have a valid Hungarian tax number.
+When an order is invoiced, the invoice gets the payment term of the method of its first payment.
 
 .. screenshot:: pos-invoice-payment-term
    :menu: Point of Sale ‣ Configuration ‣ Payment Methods ‣ (a payment method)
    :shows: A payment method form with the "Payment Term" field filled in.
    :highlight: The "Payment Term" field (red frame).
    :data: Payment method "Bank transfer" with payment term "30 Days".
-   :module: eyssen_pos_invoice
+   :module: point_of_sale
    :notes: English UI, light theme, 1440px width, crop to the form.
 
-.. note::
-   The module can be used in any country. The Hungarian tax number check is added by the *PoS
-   Invoice - Hungary* module (`l10n_hu_pos_invoice`), which is installed automatically when the
-   Hungarian localization is installed.
+.. _receipts-invoices/complete-address:
+
+Complete customer address
+-------------------------
+
+To make sure that invoices can be issued, enable :guilabel:`Complete Customer Address` in the
+:guilabel:`Invoicing` section of the settings. It applies to all points of sale.
+
+If the street, city, ZIP code or country of a customer is missing, the missing data are listed next to
+the customer in the POS customer list, and the customer cannot be selected until they are filled in.
+With the Hungarian localization, a Hungarian company must also have a valid Hungarian tax number.

@@ -94,10 +94,10 @@ payment (percentage)`, and type `50` in the :guilabel:`Down Payment` field.
 .. note::
    The :guilabel:`Income Account` attached to the :guilabel:`Down payment` can be changed. For more
    information, check out the documentation on :ref:`income account modification on down payments
-   <sales/invoicing/income-account-modification>`. A :guilabel:`Down payment Account` can also be
+   <sales/invoicing/income-account-modification>`. A :guilabel:`Downpayment Account` can also be
    set on a product category. If set, this account is prioritized for future down payments.
 
-Lastly, click :guilabel:`Create Draft Invoice` to create and view the invoice draft, which includes
+Lastly, click :guilabel:`Create Draft` to create and view the invoice draft, which includes
 the down payment under the :guilabel:`Down Payments` section of the :guilabel:`Invoice Lines` tab.
 From there, the invoice can be confirmed and posted by clicking :guilabel:`Confirm`. Confirming the
 invoice changes the status from :guilabel:`Draft` to :guilabel:`Posted`. It also reveals a new
@@ -164,7 +164,7 @@ If the remaining amount is ready to be paid, select the :guilabel:`Regular Invoi
 will create an invoice for the exact amount needed to complete the total payment, as indicated in
 the :guilabel:`Amount to invoice` field.
 
-Once ready, click :guilabel:`Create Draft Invoice`. Doing so reveals another :guilabel:`Customer
+Once ready, click :guilabel:`Create Draft`. Doing so reveals another :guilabel:`Customer
 Invoice Draft` page, listing all the invoices for that specific sales order in the
 :guilabel:`Invoice Lines` tab. Each invoice line item displays all the necessary information related
 to each invoice.
@@ -246,7 +246,7 @@ pop-up window that appears, select :guilabel:`Down payment (percentage)`, and ty
    :module: sale
    :notes: English UI, light theme, 1440px width, crop to the pop-up.
 
-Next, click :guilabel:`Create Draft Invoice` to create an invoice draft. This will also bring the
+Next, click :guilabel:`Create Draft` to create an invoice draft. This will also bring the
 draft invoice into view, which includes the :guilabel:`Down payment` under the :guilabel:`Down
 Payments` section of the :guilabel:`Invoice Lines` tab. The invoice can now be confirmed and posted
 by clicking :guilabel:`Confirm`. Confirming the invoice changes the status from :guilabel:`Draft` to
@@ -260,6 +260,24 @@ After clicking :guilabel:`Create Payment`, eYssen reveals the customer invoice, 
 :guilabel:`In Payment` or :guilabel:`Paid` banner in the upper-right corner, depending on how the
 database has configured and if manual confirmation of payments is required. The process is now
 complete, and the 100% down payment has been successfully applied.
+
+.. _sales/invoicing/adjust-down-payments:
+
+Adjust the deduction of down payments
+=====================================
+
+When an order is invoiced in several parts, the whole down payment is deducted on the first regular
+invoice. To deduct only as much as the invoice amounts to, go to :menuselection:`Sales app -->
+Configuration --> Settings`, enable :guilabel:`Adjust Down Payment Deductions` in the :guilabel:`Order
+Details` section, and :guilabel:`Save`. The setting applies to the current company.
+
+The :guilabel:`Create invoice(s)` pop-up then has the :guilabel:`Limit the down payment deduction to
+the amount to invoice` checkbox for regular invoices. When it is ticked, at most the amount of the
+invoiced products with the same taxes is deducted. The rest of the down payment is kept on the order
+and deducted on the next invoices.
+
+For orders in a foreign currency, the setting also matches the tax of the deduction with the tax of the
+products, so that no rounding difference remains.
 
 .. _sales/invoicing/income-account-modification:
 

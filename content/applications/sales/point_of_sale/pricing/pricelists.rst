@@ -149,15 +149,12 @@ the desired pricelist from the list.
 Pricelist rules based on product tags
 =====================================
 
-The *Price List Validation by Tags for POS* module (`eyssen_pos_product_pricelist_tag`) makes the
-pricelist rules that are :doc:`applied on a pricelist tag
-<../../../inventory_and_mrp/inventory/product_management/pricing_extensions>` work in the POS as
+The pricelist rules that are :doc:`applied on a pricelist tag
+<../../../inventory_and_mrp/inventory/product_management/pricing_extensions>` can work in the POS as
 well: the tags of the products and the tag of each price rule are loaded into the session, so the
 discount is computed on the register exactly as it is in the back end.
 
-No POS-side configuration is needed beyond selecting the pricelist as usual; the tags and the rules
-are maintained on the products and the pricelists.
-
-.. note::
-   This module requires the *Price List Validation by Tags* module
-   (`eyssen_product_pricelist_tag`).
+To use them, go to :menuselection:`Point of Sale --> Configuration --> Settings`, enable
+:guilabel:`Price Lists by Tags` in the :guilabel:`More Features` section, and :guilabel:`Save`. This
+also enables the Sales app and the price list validation by tags. Then select the pricelist as usual;
+the tags and the rules are maintained on the products and the pricelists.

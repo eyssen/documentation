@@ -26,8 +26,8 @@ and enable *Cash Rounding*, then click on *Save*.
    :module: account
    :notes: English UI, light theme, 1440px width, centered, crop to the settings block.
 
-Go to :menuselection:`Point of Sale --> Configuration --> Point of
-Sale`, open the point of sale you want to configure, and enable the
+Go to :menuselection:`Point of Sale --> Configuration --> Settings`,
+select the point of sale you want to configure, and enable the
 *Cash Rounding* option.
 
 To define the **Rounding Method**, open the drop-down list and click

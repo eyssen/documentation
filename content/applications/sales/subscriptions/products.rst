@@ -30,8 +30,8 @@ The Subscription tab
 
 The :guilabel:`Subscription` tab holds:
 
-- :guilabel:`Subscription Type`: classifies the recurring service. The standard value is
-  :guilabel:`General`; additional types are added by the modules that extend the application.
+- :guilabel:`Type`: classifies the recurring service. The standard value is :guilabel:`General`;
+  other apps can add further types.
 - :guilabel:`Recurring Prices`: the default price per :doc:`billing period <configuration>`. Add one
   line per period — for example a monthly and a yearly price for the same product — with the
   :guilabel:`Period`, the optional :guilabel:`Product Variants` it applies to, the

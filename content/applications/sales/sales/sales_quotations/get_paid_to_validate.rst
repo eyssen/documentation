@@ -28,9 +28,8 @@ Beneath the :guilabel:`Online Payment` option on the *Sales* :guilabel:`Settings
 :guilabel:`Default Quotation Validity` field. In this field, there's the option to add a specific
 number of days for quotations to remain valid by default.
 
-To enable this feature on a standard quotation, click the checkbox for the :guilabel:`Payment`
-feature option, located in the :guilabel:`Online confirmation` field, on the :guilabel:`Other Info`
-tab.
+To enable this feature on a standard quotation, tick the :guilabel:`Online payment` checkbox
+on the :guilabel:`Other Info` tab.
 
 .. screenshot:: sales-get-paid-quotation-option
    :menu: Sales ‣ Orders ‣ Quotations ‣ (a quotation) ‣ Other Info
@@ -40,8 +39,8 @@ tab.
    :module: sale
    :notes: English UI, light theme, 1440px width, crop to the Sales group.
 
-To enable this feature on a quotation template, click the checkbox for the :guilabel:`Payment`
-feature option, located in the :guilabel:`Online confirmation` field of the quotation template form.
+To enable this feature on a quotation template, tick the :guilabel:`Online Payment` checkbox
+on the quotation template form.
 
 .. screenshot:: sales-get-paid-template-option
    :menu: Sales ‣ Configuration ‣ Quotation Templates ‣ (a template)

@@ -2,7 +2,8 @@
 Lead tracking
 =============
 
-When the Google app or the Meta app is installed, the CRM reports the progress of your leads to the
+When :guilabel:`Google Services` or :guilabel:`Meta (Facebook and Instagram)` is enabled in the
+:doc:`Website settings </applications/websites/website/tracking/overview>`, the CRM reports the progress of your leads to the
 advertising platforms. Google Ads and Meta then know which clicks and which ads produce real customers,
 not only form submissions, and can optimize your campaigns for them.
 

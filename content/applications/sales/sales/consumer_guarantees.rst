@@ -11,7 +11,9 @@ without any change.
 
 The **Consumer Guarantees** app shows the harmonised notice wherever a consumer decides to buy: on
 the website, at checkout, in the customer portal, on payment links, in order documents and, as a
-printed poster, in the store.
+printed poster, in the store. To get the app, go to :menuselection:`Sales --> Configuration -->
+Settings`, enable :guilabel:`Legal Guarantee Notice of the EU` in the :guilabel:`Product Catalog`
+section, and :guilabel:`Save`.
 
 .. important::
    The app helps you to meet these information duties, but it does not make your business

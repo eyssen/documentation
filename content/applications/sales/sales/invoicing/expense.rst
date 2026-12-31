@@ -191,16 +191,16 @@ initially configured to the expense in the :guilabel:`Customer to Reinvoice` fie
    the *Expenses* application have reinvoicing policies activated. The setting may have to be
    manually activated.
 
-   To do that, navigate to :menuselection:`Expenses app --> Configuration --> Expenses Categories`
+   To do that, navigate to :menuselection:`Expenses app --> Configuration --> Expense Categories`
    to view a list of all expense categories in the database.
 
-   Look in the :guilabel:`Re-Invoice Expenses` column to see which selections have been made for
+   Look in the :guilabel:`Re-Invoice Costs` column to see which selections have been made for
    each expense category.
 
    .. screenshot:: sales-expense-categories-list
-      :menu: Expenses ‣ Configuration ‣ Expenses Categories
-      :shows: The expense-categories list with the "Re-Invoice Expenses" column visible for each category.
-      :highlight: The "Re-Invoice Expenses" column (red frame).
+      :menu: Expenses ‣ Configuration ‣ Expense Categories
+      :shows: The expense-categories list with the "Re-Invoice Costs" column visible for each category.
+      :highlight: The "Re-Invoice Costs" column (red frame).
       :data: Demo categories; one set to "At cost", one to "No".
       :module: sale_expense
       :notes: English UI, light theme, 1440px width, crop to the list.
@@ -208,13 +208,13 @@ initially configured to the expense in the :guilabel:`Customer to Reinvoice` fie
    To modify an expense category, click the :icon:`fa-arrow-right` :guilabel:`(right arrow)` in the
    :guilabel:`Category` field, to reveal that specific expense from.
 
-   Under the :guilabel:`Invoicing` section, in the :guilabel:`Re-Invoice Expenses` field, select
+   Under the :guilabel:`Invoicing` section, in the :guilabel:`Re-Invoice Costs` field, select
    either :guilabel:`At cost` or :guilabel:`Sales price`.
 
    .. screenshot:: sales-expense-reinvoice-field
-      :menu: Expenses ‣ Configuration ‣ Expenses Categories ‣ (a category)
-      :shows: An expense-category form with the "Re-Invoice Expenses" field showing its options: No, At cost, Sales price.
-      :highlight: The "Re-Invoice Expenses" field (red frame).
+      :menu: Expenses ‣ Configuration ‣ Expense Categories ‣ (a category)
+      :shows: An expense-category form with the "Re-Invoice Costs" field showing its options: No, At cost, Sales price.
+      :highlight: The "Re-Invoice Costs" field (red frame).
       :data: Category "Meals", set to "At cost".
       :module: sale_expense
       :notes: English UI, light theme, 1440px width, crop to the field group.
@@ -245,13 +245,13 @@ sales order. When clicked, a :guilabel:`Create invoices` pop-up window appears.
 .. screenshot:: sales-expense-create-invoices-popup
    :menu: Sales ‣ Orders ‣ Orders ‣ (a confirmed order) ‣ Create Invoice
    :shows: The "Create invoices" pop-up window with the "Regular invoice" option selected.
-   :highlight: The "Create Draft Invoice" button (red frame).
+   :highlight: The "Create Draft" button (red frame).
    :data: Order S00042.
    :module: sale
    :notes: English UI, light theme, 1440px width, crop to the pop-up.
 
 From this pop-up window, leave the :guilabel:`Create Invoice` field on the default
-:guilabel:`Regular invoice` option, and click :guilabel:`Create Draft Invoice`.
+:guilabel:`Regular invoice` option, and click :guilabel:`Create Draft`.
 
 Doing so reveals a :guilabel:`Customer Invoice Draft` showing *only* the expense in the
 :guilabel:`Invoice Lines` tab.

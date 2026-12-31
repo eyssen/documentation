@@ -62,7 +62,8 @@ View, edit, and add currencies
 
 To view, edit, and add currencies to the database, making them available on pricelists and on the
 :guilabel:`Main Currency` drop-down menu, click the :guilabel:`Currencies` link, located beneath the
-:guilabel:`Currency` field on the :menuselection:`Accounting app --> Settings` page.
+:guilabel:`Currency` field on the :menuselection:`Accounting app --> Configuration --> Settings`
+page.
 
 When the :guilabel:`Currencies` link is clicked, a separate :guilabel:`Currencies` page is revealed.
 

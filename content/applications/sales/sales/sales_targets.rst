@@ -2,9 +2,12 @@
 Sales targets
 =============
 
-The *Sales Target* module (``sales_target``) sets a measurable goal for a salesperson or for a
-sales team over a period, and measures the achievement live from the orders and invoices in the
-database.
+A sales target sets a measurable goal for a salesperson or for a sales team over a period, and measures
+the achievement live from the orders and invoices in the database.
+
+To use sales targets, go to :menuselection:`Sales app --> Configuration --> Settings`, enable
+:guilabel:`Sales Targets` in the :guilabel:`Commissions and Targets` section, and :guilabel:`Save`. This
+also enables the :guilabel:`Settlement Period` of the order lines.
 
 Create a target
 ===============

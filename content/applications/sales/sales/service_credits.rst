@@ -6,7 +6,9 @@ A **service credit** is a prepaid package of hours: the customer buys, say, 40 s
 advance, and the timesheets recorded on their projects draw the hours down from that balance instead
 of being invoiced one by one.
 
-The feature comes from the *Service Credit Management* module (``service_credit``).
+To use service credits, go to :menuselection:`Timesheets app --> Configuration --> Settings` and, in the
+:guilabel:`Time Encoding` section, enable :guilabel:`Invoice from Timesheet` and :guilabel:`Save`. Then
+enable :guilabel:`Prepaid Hours`, which appears below it, and :guilabel:`Save` again.
 
 Selling a credit package
 ========================
@@ -79,8 +81,8 @@ In practice:
   credit.
 - :guilabel:`Closed` credits keep the hours already allocated to them and never
   absorb overflow from other credits.
-- Timesheets that were invoiced separately through ``sale_timesheet`` (linked to
-  a non-cancelled customer invoice) are skipped and do not consume the credit.
+- Timesheets that were invoiced separately (linked to a non-cancelled customer
+  invoice) are skipped and do not consume the credit.
 - Non-billable timesheets (zero billed hours) never consume hours. They are shown on the newest
   credit whose period has already started, so when two credits overlap, the non-billable work done
   after the newer credit started appears in the :guilabel:`Credit Usage Detail` and in the
@@ -132,6 +134,3 @@ The customer contact also carries the totals: a :guilabel:`Service Credits` smar
 :guilabel:`Credit Hours Remaining` and the same traffic-light status. The :guilabel:`Has Service
 Credits` filter on the contact list finds the customers who have any.
 
-.. note::
-   Consuming credits requires the timesheet-invoicing module the service credit builds on
-   (``eyssen_invoice_from_timesheet``).

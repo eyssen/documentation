@@ -21,45 +21,36 @@ Then, as the QR code type differs depending on your country, follow the correspo
 page from the following table to set them up.
 
 .. list-table::
-   :widths: 20 20 20 40
+   :widths: 20 30 50
    :header-rows: 1
 
    * - QR code types
-     - Module name
-     - Technical name
+     - Localization or feature
      - Description
    * - Pix
      - :doc:`Brazilian - Accounting<../../../finance/fiscal_localizations/brazil>`
-     - `l10n_br`
-     - The base module to manage the accounting chart and localization for Brazil.
+     - The accounting chart and localization for Brazil.
    * - FPS
      - :doc:`Hong Kong - Accounting<../../../finance/fiscal_localizations/hong_kong>`
-     - `l10n_hk`
-     - The base module to manage the accounting chart and localization for Hong Kong.
+     - The accounting chart and localization for Hong Kong.
    * - QRIS
      - :doc:`Indonesian - Accounting<../../../finance/fiscal_localizations/indonesia>`
-     - `l10n_id`
-     - The base module to manage the accounting chart and localization for Indonesia.
+     - The accounting chart and localization for Indonesia.
    * - PayNow
      - :doc:`Singapore - Accounting<../../../finance/fiscal_localizations/singapore>`
-     - `l10n_sg`
-     - The base module to manage the accounting chart and localization for Singapore.
+     - The accounting chart and localization for Singapore.
    * - QR-bill
      - :doc:`Switzerland - Accounting<../../../finance/fiscal_localizations/switzerland>`
-     - `l10n_ch`
-     - The base module to manage the accounting chart and localization for Switzerland.
+     - The accounting chart and localization for Switzerland.
    * - PromptPay
      - :doc:`Thailand - Accounting<../../../finance/fiscal_localizations/thailand>`
-     - `l10n_th`
-     - The base module to manage the accounting chart and localization for Thailand.
+     - The accounting chart and localization for Thailand.
    * - VietQR
      - :doc:`Vietnam - Accounting<../../../finance/fiscal_localizations/vietnam>`
-     - `l10n_vn`
-     - The base module to manage the accounting chart and localization for Vietnam.
+     - The accounting chart and localization for Vietnam.
    * - EPC
      - :doc:`Account SEPA QR Code<../../../finance/accounting/customer_invoices/epc_qr_code>`
-     - `account_qr_code_sepa`
-     - This module adds support for SEPA Credit Transfer QR-code generation.
+     - SEPA Credit Transfer QR-code generation.
 
 Create the payment method
 -------------------------

@@ -3,8 +3,9 @@ Opportunities in other currencies
 =================================
 
 By default, the expected revenue of a lead or an opportunity is expressed in the company currency.
-The *CRM - Multi Currency* module (``eyssen_crm_multi_currency``) lets each opportunity be quoted in
-the customer's own currency while the pipeline figures stay comparable.
+With :guilabel:`Multi Currency`, each opportunity can be quoted in the customer's own currency while
+the pipeline figures stay comparable. To use it, go to :menuselection:`CRM app --> Configuration -->
+Settings`, enable :guilabel:`Multi Currency`, and :guilabel:`Save`.
 
 Sales team default currency
 ===========================
@@ -36,7 +37,7 @@ the Forecast reports — therefore keeps working on comparable amounts.
    :shows: An opportunity form with the Currency field, the "Expected Revenue in Currency" amount in that currency and the converted Expected Revenue in the company currency.
    :highlight: The Currency and "Expected Revenue in Currency" fields (red frame).
    :data: Opportunity for a foreign customer; 12 000 in a foreign currency, converted to the company currency.
-   :module: eyssen_crm_multi_currency
+   :module: crm_multi_currency
    :notes: English UI, light theme, 1440px width, crop to the field group.
 
 .. seealso::

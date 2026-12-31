@@ -23,7 +23,7 @@ Records arrive here automatically from the portal, already in the :guilabel:`Pos
    :shows: The Withdrawals list with three declarations, each showing its reference, customer, date and the "Posted" state badge.
    :highlight: The Withdrawals menu entry and the Posted badges (red frames).
    :data: Demo webshop orders; references RMA/2026/00034–00036.
-   :module: eyssen_rma
+   :module: customer_rma
    :notes: English UI, light theme, 1440px width, crop to the list.
 
 .. important::
@@ -44,8 +44,8 @@ A withdrawal record looks like an RMA form but the header and sheet are withdraw
   :guilabel:`Source Withdrawal` link on the *derived* RMA;
 - the **order lines** with the withdrawn products and quantities (one line per serial for
   serial-tracked products); and
-- two dedicated header buttons: :guilabel:`Start Return / Refund` (Hungarian UI:
-  :guilabel:`Visszáru / visszatérítés indítása`) and :guilabel:`Resend Confirmation`.
+- two dedicated header buttons: :guilabel:`Start Return / Refund` and :guilabel:`Resend
+  Confirmation`.
 
 The :guilabel:`Post`, :guilabel:`Done` and :guilabel:`Delete` buttons that exist on ordinary RMAs are
 **hidden** for a withdrawal, because a declaration is never processed through that flow.
@@ -55,7 +55,7 @@ The :guilabel:`Post`, :guilabel:`Done` and :guilabel:`Delete` buttons that exist
    :shows: A withdrawal declaration form: the blue info banner, the "Start Return / Refund" and "Resend Confirmation" header buttons, the Withdrawal Declaration group (Consumer Name, Consumer Email, Withdrawal Confirmed On, Confirmation Email) and the withdrawn order lines.
    :highlight: The info banner and the two header buttons (red frames).
    :data: Declaration RMA/2026/00034 for a demo consumer, two withdrawn lines.
-   :module: eyssen_rma
+   :module: customer_rma
    :notes: English UI, light theme, 1440px width, full form.
 
 The declaration snapshot
@@ -71,7 +71,7 @@ It should match the confirmation e-mail content.
    :shows: The Declaration notebook tab with the immutable HTML snapshot: declaration title, consumer name and e-mail, submission timestamp and the list of products and quantities.
    :highlight: The submission timestamp (red frame).
    :data: Same declaration RMA/2026/00034.
-   :module: eyssen_rma
+   :module: customer_rma
    :notes: English UI, light theme, 1440px width, crop to the notebook.
 
 Non-rejectable guarantees
@@ -112,7 +112,7 @@ Starting the physical return and refund
 
 A withdrawal record never moves stock or money on its own. When the consumer ships the goods back
 (or the agent otherwise decides to process the return), the agent clicks :guilabel:`Start Return /
-Refund` (:guilabel:`Visszáru / visszatérítés indítása` in Hungarian).
+Refund`.
 
 Agent checklist (withdrawal → goods back → refund)
 --------------------------------------------------
@@ -180,6 +180,8 @@ Draft → Posted
 :guilabel:`Post` validates and submits the request (requires the **RMA Manager** group):
 
 - every line with a positive quantity must have a **return reason**;
+- a line with a tracked product can only contain a serial or lot number that was delivered on the
+  order and has not been returned yet, and is not on another open RMA;
 - the RMA receives its sequence reference; and
 - the order is tagged on the linked sales order with the *requested* status.
 

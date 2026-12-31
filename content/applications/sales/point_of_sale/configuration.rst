@@ -117,9 +117,9 @@ Restrict products
 =================
 
 Beside the :guilabel:`Restrict Categories` setting above, which filters the POS product categories
-shown in the interface, the *PoS Product Restriction* module (`eyssen_pos_product_restriction`)
-limits which **products** are loaded into a point of sale at all. In the :ref:`POS settings
-<configuration/settings>`, scroll to the :guilabel:`Product & PoS categories` section:
+shown in the interface, two more settings limit which **products** are loaded into a point of sale at
+all. In the :ref:`POS settings <configuration/settings>`, scroll to the :guilabel:`Product & PoS
+categories` section:
 
 - :guilabel:`Restrict Product Categories`: only products belonging to one of the
   :guilabel:`Available Product Categories` are loaded. Keep :guilabel:`Include Product Category
@@ -136,7 +136,7 @@ session is open.
       product categories selected, "Include Product Category Descendants" ticked, and "Restrict
       Product Tags" enabled with one tag selected.
    :highlight: The two restriction settings (red frame).
-   :module: eyssen_pos_product_restriction
+   :module: point_of_sale
    :notes: English UI, light theme, 1440px width, crop to the settings block.
 
 .. _pos/configuration/interface:
@@ -165,23 +165,23 @@ how the register screen behaves:
 POS logo and screen saver
 -------------------------
 
-The *POS Logo & Screen Saver* module (`eyssen_pos_logo`) replaces the logo shown in the POS
-navigation bar. In the :guilabel:`PoS Interface` section, set :guilabel:`Logo Option` to:
+The logo shown in the POS navigation bar and on the screen saver can be replaced. In the
+:guilabel:`PoS Interface` section, under :guilabel:`Logo & Screen Saver`, set :guilabel:`Logo Option`
+to:
 
 - :guilabel:`System Logo`: the default eYssen logo;
 - :guilabel:`Company Logo`: the logo of the company the POS belongs to;
 - :guilabel:`Custom Logo`: an image uploaded in the :guilabel:`Custom Logo` field.
 
-Upload an image in the :guilabel:`Screen Saver Background` field to enable the screen saver: the
-image is displayed full screen when the register stays idle. Leave the field empty to disable the
-feature.
+Upload an image in the :guilabel:`Screen Saver Background` field to use it as the background of the
+screen saver, which is displayed when the register stays idle.
 
 .. screenshot:: pos-configuration-logo-screensaver
    :menu: Point of Sale ‣ Configuration ‣ Settings
-   :shows: The "POS Logo & Screen Saver" setting with "Logo Option" set to "Custom Logo", the
+   :shows: The "Logo & Screen Saver" setting with "Logo Option" set to "Custom Logo", the
       uploaded logo displayed, and a screen saver background image below it.
-   :highlight: The "POS Logo & Screen Saver" setting block (red frame).
-   :module: eyssen_pos_logo
+   :highlight: The "Logo & Screen Saver" setting block (red frame).
+   :module: point_of_sale
    :notes: English UI, light theme, 1440px width, crop to the setting block.
 
 .. _pos/configuration/access-rules:
@@ -189,16 +189,23 @@ feature.
 Access rules
 ------------
 
-The *Access Management - PoS* module (`eyssen_access_management_pos`) restricts which users may open
-a given point of sale. In the :guilabel:`PoS Interface` section, list the authorized users in the
-:guilabel:`Access Rules` field. Leaving the field empty makes the POS available to everyone.
+A point of sale can be limited to roles. In the POS settings, scroll to the :guilabel:`Access` section
+and select the roles in :guilabel:`Allowed Roles`. The section is visible to system administrators
+when the access roles are in use. Leaving the field empty makes the POS available to everyone.
 
-As soon as at least one point of sale has authorized users, the listed users only see the points of
-sale they are authorized for; the record rules are regenerated automatically whenever the field
-changes.
+Only the members of the selected roles can open the point of sale and see its sessions, orders and
+payments. For all other users, except administrators, these are hidden, and the reports only show the
+points of sale they may use. The restriction applies to the user who is logged in, not to the employee
+selected in the POS (see :doc:`employee_login`).
 
-.. note::
-   This feature requires the *Access Management* module (`eyssen_access_management`).
+If the journals the point of sale posts to are limited to roles as well, a warning lists them: the
+cashier needs a role allowed on each of these journals to open a session.
+
+.. tip::
+   :guilabel:`Allowed Roles` is also on the point of sale form, under :menuselection:`Point of Sale -->
+   Configuration --> Point of Sales`. There, :guilabel:`Hide from Lists Only` hides only the point
+   of sale itself from the lists of the other users: they can still open its sessions and see its
+   orders.
 
 .. _pos/configuration/performance:
 
@@ -209,14 +216,18 @@ To keep the interface responsive, a POS session does not load the whole catalog:
 number of products and customers and fetches the rest on demand when the cashier uses
 :guilabel:`Search more`.
 
-The *PoS Performance Optimization* module (`eyssen_pos_performance`) makes these limits
-configurable per point of sale. In the :guilabel:`PoS Interface` section, set:
+These limits can be set per point of sale. In the :guilabel:`PoS Interface` section, under
+:guilabel:`Loading Limits`, set:
 
-- :guilabel:`Limited Product Count`;
-- :guilabel:`Limited Customer Count`.
+- :guilabel:`Products Loaded at the Start`;
+- :guilabel:`Customers Loaded at the Start`.
 
 Leave a field at `0` to fall back to the database-wide value (the `point_of_sale.limited_product_count`
 and `point_of_sale.limited_customer_count` system parameters, or 50 when they are not set).
+
+Enable :guilabel:`Automatic Server Search` to search the database as soon as no loaded product or
+customer matches what the cashier typed, without clicking :guilabel:`Search more`. The setting applies
+to all points of sale of the company.
 
 .. tip::
    Raise these values only as far as the register hardware allows: every additional record is loaded

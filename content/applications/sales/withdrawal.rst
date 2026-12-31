@@ -6,7 +6,7 @@ The **Right of withdrawal** feature lets a webshop consumer formally *withdraw f
 — the legally binding, no-reason cancellation guaranteed to consumers by EU law — directly from the
 customer portal, without contacting support and without logging in.
 
-It is built on top of the standard eYssen **RMA** (Return Merchandise Authorization) system: the
+It is part of the **RMA** (Return Merchandise Authorization) features: the
 :doc:`backend <withdrawal/backend>` adds a dedicated, non-rejectable *withdrawal declaration*
 record, while the :doc:`customer portal <withdrawal/consumer_portal>` adds the public, two-step
 declaration flow and the durable-medium confirmation e-mail.
@@ -36,8 +36,8 @@ medium** (e.g. e-mail).
 .. important::
    The on-screen legal wording (button labels, the declaration text and the confirmation e-mail) is
    provided as a **draft pending legal review**. Have the texts approved by your legal counsel
-   before going live. The texts live in editable QWeb templates and a :guilabel:`mail.template`, so
-   they can be adjusted without code changes.
+   before going live. The texts of the pages can be edited on the website, those of the e-mails in the
+   email templates (see :doc:`withdrawal/configuration`).
 
 Key principles
 ==============
@@ -53,7 +53,7 @@ The withdrawal declaration is treated very differently from an ordinary return r
   :guilabel:`Start Return / Refund` (see :doc:`withdrawal/backend`).
 - **Stays Posted.** A confirmed declaration remains in :guilabel:`Posted` forever. That is normal —
   it is *not* stuck. The physical return and refund run on a **separate ordinary RMA**.
-- **Goods only.** Carrier shipping lines (``is_delivery``) cannot be withdrawn or returned as
+- **Goods only.** Carrier shipping lines cannot be withdrawn or returned as
   standalone items. Only product lines appear on the portal form.
 - **B2C scope only.** The feature is available only for genuine business-to-consumer webshop orders
   (see :doc:`withdrawal/consumer_portal`).
@@ -87,15 +87,16 @@ Withdrawal vs ordinary RMA (at a glance)
      - :guilabel:`Start Return / Refund`
      - :guilabel:`Post` → accept lines → :guilabel:`Done`
 
-Scope and modules
-=================
+Enable the feature
+==================
 
-The feature is delivered by two modules:
-
-- **RMA** (``eyssen_rma``) — the backend withdrawal declaration, configuration, the
-  :guilabel:`Withdrawals` menu and the confirmation e-mail.
-- **RMA - Website Portal** (``eyssen_rma_website_sale``) — the public portal pages, the withdrawal
-  button on the order page and the login-free link in the order-confirmation e-mail.
+#. Go to :menuselection:`Sales --> Configuration --> Settings`, enable :guilabel:`Returns and
+   Complaints (RMA)` in the :guilabel:`Shipping` section, and :guilabel:`Save`. This adds the backend
+   withdrawal declaration, its settings, the :guilabel:`Withdrawals` menu and the confirmation e-mail.
+#. Go to :menuselection:`Website --> Configuration --> Settings`, enable :guilabel:`Returns on the
+   Portal` in the :guilabel:`Shop - Checkout Process` section, and :guilabel:`Save`. This adds the
+   public portal pages, the withdrawal button on the order page and the login-free link in the
+   order-confirmation e-mail.
 
 .. toctree::
    :titlesonly:

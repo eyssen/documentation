@@ -101,7 +101,7 @@ Additional settings
       - Set where the service occurs by selecting :guilabel:`Table` or :guilabel:`Pickup zone`
         under the :guilabel:`Service` field.
       - Define when and how customers pay in the :guilabel:`Pay after` field. Customers can pay
-        after :guilabel:`Each meal` or for :guilabel:`Each order`.
+        after the :guilabel:`Meal` or for :guilabel:`Each Order`.
       - The service location and payment options available depend on the type of self-ordering
         service and POS:
 

@@ -18,7 +18,8 @@ in **Accounting**.
 Installation and access rights
 ==============================
 
-Install the **Subscription Management** module from the :menuselection:`Apps` application. It adds
+Go to :menuselection:`Accounting --> Configuration --> Settings`, enable :guilabel:`Subscription
+Management` in the :guilabel:`Customer Invoices` section, and :guilabel:`Save`. This adds
 a :menuselection:`Subscriptions` menu with the :guilabel:`Contracts`, :guilabel:`Subscription
 Lines`, :guilabel:`Reporting` and :guilabel:`Configuration` entries.
 
@@ -37,7 +38,7 @@ of the companies they are allowed to access.
    :menu: Subscriptions
    :shows: The Subscriptions application menu bar with the Contracts, Subscription Lines, Reporting and Configuration entries.
    :highlight: The menu bar (red frame).
-   :data: Demo database with the Subscription Management module installed.
+   :data: Demo database with "Subscription Management" enabled in the Accounting settings.
    :module: subscription
    :notes: English UI, light theme, 1440px width, crop to the menu bar.
 

@@ -42,9 +42,10 @@ control <pos/session-close>`.
 Product sales
 =============
 
-The *POS Product Sales Report* module (`eyssen_pos_sales_report`) adds
-:menuselection:`Point of Sale --> Reporting --> Product Sales`: a per-product profitability analysis
-of the POS orders, which the standard order analysis does not provide.
+:menuselection:`Point of Sale --> Reporting --> Product Sales` is a per-product profitability analysis
+of the POS orders, which the standard order analysis does not provide. To use it, go to
+:menuselection:`Point of Sale --> Configuration --> Settings`, enable :guilabel:`Product Sales Report
+of the Point of Sale` in the :guilabel:`More Features` section, and :guilabel:`Save`.
 
 Each line shows, for one product in one point of sale:
 
@@ -69,7 +70,7 @@ view can be exported to a spreadsheet.
    :shows: The "POS Product Sales Analysis" list grouped by product, showing the quantity, net
       revenue, COGS, net margin and margin percentage columns with their totals.
    :data: Demo company with a few weeks of POS orders across two points of sale.
-   :module: eyssen_pos_sales_report
+   :module: pos_product_sales_report
    :notes: English UI, light theme, 1440px width.
 
 .. note::

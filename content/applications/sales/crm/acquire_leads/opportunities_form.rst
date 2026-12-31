@@ -27,7 +27,7 @@ available to customize the contact form from the :guilabel:`From` section of the
    :module: website_crm
    :notes: English UI, light theme, 1440px width, crop to the options panel.
 
-- :guilabel:`Action`: the default action for a contact form is :guilabel:`Send an Email`. Select
+- :guilabel:`Action`: the default action for a contact form is :guilabel:`Send an E-mail`. Select
   :guilabel:`Create an Opportunity` from the drop-down list to capture the information in the *CRM*
   app.
 - :guilabel:`Sales Team`: choose a sales team from the drop-down menu that the opportunities from

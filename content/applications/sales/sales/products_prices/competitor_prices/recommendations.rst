@@ -84,8 +84,8 @@ matches gets no recommendation.
 Cost from the expected purchase cost
 ------------------------------------
 
-With the *Competitor Prices - Expected Purchase Cost* module (it needs *Supplier Product Management*)
-the :guilabel:`Cost Basis` of a rule has two more choices:
+When the :ref:`expected cost <inventory/supplier-products/expected-cost>` of vendor products is
+available in the database, the :guilabel:`Cost Basis` of a rule has two more choices:
 
 - :guilabel:`Expected purchase cost`: the :ref:`expected cost <inventory/supplier-products/expected-cost>`
   of the vendor pricelist line with the lowest expected cost among the lines valid today (by their

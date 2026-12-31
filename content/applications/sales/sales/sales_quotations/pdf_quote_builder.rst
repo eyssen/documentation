@@ -214,22 +214,22 @@ Prior to uploading a document, there's the option to designate whether the docum
     If a PDF is uploaded, the :guilabel:`Type` field is auto-populated to :guilabel:`File`, and it
     cannot be modified.
 
-Then, in the :guilabel:`Sales` section, in the :guilabel:`Visible at` field, click the drop-down
-menu, and select either: :guilabel:`On quotation`, :guilabel:`On confirmed order`, or
+Then, in the :guilabel:`Sales` section, in the :guilabel:`Sale : Visible at` field, click the
+drop-down menu, and select either: :guilabel:`On quote`, :guilabel:`On confirmed order`, or
 :guilabel:`Inside quote pdf`.
 
-- :guilabel:`Quotation`: the document is sent to (and accessible by) customers at any time.
+- :guilabel:`On quote`: the document is sent to (and accessible by) customers at any time.
 
-- :guilabel:`Confirmed order`: the document is sent to customers upon the confirmation of an order.
-  This is best for user manuals and other supplemental documents.
+- :guilabel:`On confirmed order`: the document is sent to customers upon the confirmation of an
+  order. This is best for user manuals and other supplemental documents.
 
-- :guilabel:`Inside quote`: the document is included in the PDF of the quotation, between the header
-  pages and the :guilabel:`Pricing` section of the quote.
+- :guilabel:`Inside quote pdf`: the document is included in the PDF of the quotation, between the
+  header pages and the :guilabel:`Pricing` section of the quote.
 
 .. example::
-   When the :guilabel:`Inside quote` option for the :guilabel:`Visible at` field is chosen, and the
-   custom PDF file, `Corner Desk.pdf` is uploaded, the PDF is visible on the quotation in the
-   *customer portal* under the :guilabel:`Documents` field.
+   When the :guilabel:`Inside quote pdf` option for the :guilabel:`Sale : Visible at` field is
+   chosen, and the custom PDF file, `Corner Desk.pdf` is uploaded, the PDF is visible on the
+   quotation in the *customer portal* under the :guilabel:`Documents` field.
 
     .. screenshot:: sales-pdf-quote-builder-pdf-in-quotation
        :menu: Sales ‣ Orders ‣ Quotations ‣ (a quotation) ‣ Print ‣ Quotation

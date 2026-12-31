@@ -7,8 +7,9 @@ shops**. eYssen can report the paid orders of the :abbr:`PoS (Point of Sale)` as
 sales** to the advertising platforms, so that they can measure the effect of the ads on your
 physical stores and optimize the campaigns.
 
-This feature is installed automatically when the Point of Sale and the Google or Meta app are
-installed.
+This feature is available when the Point of Sale is in use and :guilabel:`Google Services` or
+:guilabel:`Meta (Facebook and Instagram)` is enabled in the :doc:`Website settings
+</applications/websites/website/tracking/overview>`.
 
 .. important::
    No cookie consent can be collected at the counter. Only the customers you identified are reported,

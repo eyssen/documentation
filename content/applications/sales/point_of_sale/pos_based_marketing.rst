@@ -65,9 +65,8 @@ Doing so opens an email composing form. Fill it in and hit :guilabel:`Send`.
      select your template under the :guilabel:`Insert Template` section.
    - You can also save your content as template for later use. Click the vertical ellipsis button
      and select :guilabel:`Save as Template`.
-   - If the *Email CC and BCC* module (`mail_composer_cc_bcc`) is installed, the composer also
-     offers :guilabel:`CC` and :guilabel:`BCC` fields, so a copy of the message can be sent to
-     additional recipients.
+   - To send a copy of a message to additional recipients, enable :guilabel:`Cc and Bcc in the
+     Composer` in the :guilabel:`Emails` section of the general settings.
 
 .. note::
    - Fill in the :guilabel:`Mass Mailing Name` field to create a mass mailing and track its results

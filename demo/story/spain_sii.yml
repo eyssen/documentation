@@ -2,7 +2,7 @@
 base: spain_sii
 country: es
 app: account.menu_finance
-modules: [contacts, sale_management, eyssen_accountant, l10n_es, l10n_es_edi_tbai, l10n_es_aeat_sii_oca]
+modules: [contacts, sale_management, account_bookkeeping, l10n_es, l10n_es_edi_tbai, l10n_es_aeat_sii_oca]
 
 steps:
   - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}

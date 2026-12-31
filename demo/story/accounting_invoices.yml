@@ -1,11 +1,14 @@
 # Accounting > Customer invoices and Vendor bills: payment terms, discounts, credit notes, numbers, assets.
 base: accounting
 app: account.menu_finance
-modules: [contacts, sale_management, purchase, eyssen_accountant, account_dynamic_reports, account_partner_balance,
-          account_payment_followup, account_payment_warning, account_comment_template,
-          account_tax_unece, account_xlsx_reports, currency_rate_live, base_vat, l10n_eu_oss, payment_custom, payment_demo]
+modules: [contacts, sale_management, purchase, account_bookkeeping, account_dynamic_reports, account_partner_balance,
+          account_payment_followup, account_payment_warning, account_comment_template, account_xlsx_reports,
+          currency_rate_live, base_vat, l10n_eu_oss, payment_custom, payment_demo]
 
 steps:
+  # The Hungarian chart secures the invoices of this journal; those could not be reset to draft for the pages about numbers.
+  - find: {key: salej, model: account.journal, domain: [[type, "=", sale]]}
+  - write: {key: salej, values: {restrict_mode_hash_table: false}}
   - settings: {group_cash_rounding: true, use_invoice_terms: false}
 
   # --- Payment terms -------------------------------------------------------------------------------
@@ -193,3 +196,17 @@ steps:
   - write: {key: de1l, values: {account_id: "@acc_prep"}}
   - write: {key: de1, values: {}, then: [action_post]}
   - shot: {id: accounting-deferred-expenses-report, path: /odoo/action-account_dynamic_reports.action_deferred_expense, ready: ".o_action_manager .o_control_panel", crop: .o_action_manager}
+  # --- An asset is withdrawn --------------------------------------------------------------------------------
+  - record: {key: acc_disp, model: account.account, values: {code: {en: "612900", hu: "861950", es: "671950", ro: "658350"}, name: {en: Loss on disposal of assets, hu: Kivezetett eszközök nettó értéke, es: Pérdidas por baja de activos, ro: Pierderi din casarea activelor}, account_type: expense}}
+  - settings: {asset_disposal_entry: true}
+  - write: {key: computers, values: {account_disposal_expense_id: "@acc_disp"}}
+  - write: {key: a1, values: {first_depreciation_manual_date: {day: -68}}}
+  - shot: {id: accounting-assets-dispose-asset, record: a1, open: om_account_asset.action_account_asset_asset_form, do: [{click: ".o_statusbar_buttons button[name='@xml:om_account_asset.action_asset_disposal_wizard']"}, {wait: ".modal %disposal_type"}, {select: [".modal %disposal_type select", '"scrap"']}, {fill: [".modal %reason textarea, .modal %reason input", {en: "Damaged beyond repair", hu: "Javíthatatlanul megsérült", es: "Dañado sin posibilidad de reparación", ro: "Deteriorat iremediabil"}]}], mark: ".modal %date, .modal %disposal_type", crop: modal}
+
+  # --- Corrective invoice -------------------------------------------------------------------------------------
+  - settings: {corrective_invoices: true}
+  - move: {key: ci, partner: library, at: -6, lines: [[chair, 10, 125]], post: true}
+  - write: {key: ci, values: {}, then: [action_create_corrective_invoice]}
+  - find: {key: cc, model: account.move, domain: [[corrected_invoice_id, "=", "@ci"]]}
+  - write: {key: cc, values: {invoice_line_ids: [{product_id: "@chair", quantity: 8, price_unit: {round: 125}, sequence: 1000}]}}
+  - shot: {id: accounting-corrective-invoice-draft, record: cc, height: 1160, open: account.action_move_out_invoice_type, mark: ["first: %invoice_line_ids td[name=quantity]", "last: %invoice_line_ids tr.o_is_line_section"]}

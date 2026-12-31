@@ -3,7 +3,7 @@
 base: competitor_prices_ai
 extensions: [vector]
 app: product_competitor_price.menu_competitor_price_root
-modules: [contacts, sale_management, eyssen_accountant, product_competitor_price, ai_product_competitor_price]
+modules: [contacts, sale_management, account_bookkeeping, product_competitor_price, ai_product_competitor_price]
 
 steps:
   - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}

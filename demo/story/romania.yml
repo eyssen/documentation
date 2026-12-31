@@ -2,7 +2,7 @@
 base: romania
 country: ro
 app: account.menu_finance
-modules: [contacts, sale_management, sale_stock, eyssen_accountant, l10n_ro_edi, l10n_ro_edi_stock]
+modules: [contacts, sale_management, sale_stock, account_bookkeeping, l10n_ro_edi, l10n_ro_edi_stock]
 
 steps:
   - write: {key: company, sudo: true, values: {l10n_ro_edi_client_id: client-exemplu, l10n_ro_edi_client_secret: exemplu, l10n_ro_edi_test_env: true}}

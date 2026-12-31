@@ -1,7 +1,7 @@
 # Connections of the webshop and advertising: Shopify, Unas and Google Ad Manager. Nothing contacts the services.
 base: web_connectors
 app: &shop shopify.menu_shopify_root
-modules: [contacts, eyssen_accountant, sale_management, shopify, unas, google_ad_manager]
+modules: [contacts, account_bookkeeping, sale_management, shopify, unas, google_ad_manager]
 
 steps:
   - write: {key: company, sudo: true, values: {shopify_enable: true, shopify_shop_url: myshop.myshopify.com, shopify_client_id: sample-client, shopify_client_secret: sample, shopify_webhook_secret: sample, shopify_last_product_sync_date: {day: 0, hour: "6:00"}, shopify_last_static_sync_date: {day: 0, hour: "5:30"}, shopify_last_order_sync_date: {day: 0, hour: "9:45"}}}

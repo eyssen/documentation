@@ -1,7 +1,9 @@
-# Knowledge, documents, dashboards, activities, appointments, data cleaning, WhatsApp links and the calculator.
+# Knowledge, documents, dashboards, activities, appointments and data cleaning.
 base: office_apps
 app: &sales sale.sale_menu_root
-modules: [contacts, crm, project, sale_management, account, website, board, knowledge, knowledge_importer, eyssen_document_management, dashboard, spreadsheet_dashboard_sale, appointment, appointment_crm, appointment_sms, activity, data_recycle, whatsapp_mail_messaging, odoo_calculator_tool]
+modules: [contacts, crm, project, sale_management, account, website, board, knowledge, knowledge_importer,
+          document_management, dashboard, spreadsheet_dashboard_sale, appointment, appointment_crm, appointment_sms,
+          activity, data_recycle]
 
 steps:
   - find: {key: admin_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
@@ -43,24 +45,20 @@ steps:
   - shot: {id: productivity-knowledge-import, record: imp, app: *know, crop: [.o_form_renderer]}
 
   # --- Documents --------------------------------------------------------------------------------------
-  - record: {key: f1, model: ir.attachment.folder, values: {name: {en: Contracts, hu: Szerződések, es: Contratos, ro: Contracte}, sequence: 1}}
-  - record: {key: f2, model: ir.attachment.folder, values: {name: {en: Brochures, hu: Prospektusok, es: Folletos, ro: Broșuri}, sequence: 2}}
-  - record: {key: f3, model: ir.attachment.folder, values: {name: {en: "Project files", hu: Projektfájlok, es: "Archivos de proyectos", ro: "Fișiere de proiect"}, sequence: 3, auto_model_id: "@xml:project.model_project_task"}}
-  - record: {key: tc, model: ir.attachment.tag.category, values: {name: {en: Status, hu: Állapot, es: Estado, ro: Stare}, folder_id: "@f1", tag_ids: [{name: {en: Signed, hu: Aláírt, es: Firmado, ro: Semnat}, color: 10}, {name: {en: Draft, hu: Tervezet, es: Borrador, ro: Ciornă}, color: 3}]}}
-  - find: {key: tag1, model: ir.attachment.tag, domain: [[category_id, "=", "@tc"], [color, "=", 10]]}
-  - find: {key: tag2, model: ir.attachment.tag, domain: [[category_id, "=", "@tc"], [color, "=", 3]]}
-  - record: {key: doc1, model: ir.attachment, values: {name: {en: "Supply contract 2026.pdf", hu: "Szállítási szerződés 2026.pdf", es: "Contrato de suministro 2026.pdf", ro: "Contract de furnizare 2026.pdf"}, folder_id: "@f1", tag_ids: ["@tag1"], res_model: res.partner, res_id: "@office_customer", datas: {pdf: {title: {en: "Supply contract", hu: "Szállítási szerződés", es: "Contrato de suministro", ro: "Contract de furnizare"}, lines: ["2026"]}}}}
-  - record: {key: doc2, model: ir.attachment, values: {name: {en: "Warehouse lease.pdf", hu: Raktárbérlet.pdf, es: "Alquiler del almacén.pdf", ro: "Închiriere depozit.pdf"}, folder_id: "@f1", tag_ids: ["@tag2"], datas: {pdf: {title: {en: "Warehouse lease", hu: Raktárbérlet, es: "Alquiler del almacén", ro: "Închiriere depozit"}, lines: ["2026"]}}}}
-  - record: {key: doc3, model: ir.attachment, values: {name: {en: "Spring catalog.pdf", hu: "Tavaszi katalógus.pdf", es: "Catálogo de primavera.pdf", ro: "Catalog de primăvară.pdf"}, folder_id: "@f2", datas: {pdf: {title: {en: "Spring catalog", hu: "Tavaszi katalógus", es: "Catálogo de primavera", ro: "Catalog de primăvară"}, lines: ["2026"]}}}}
-  - record: {key: doc4, model: ir.attachment, values: {name: {en: "Maintenance contract.pdf", hu: "Karbantartási szerződés.pdf", es: "Contrato de mantenimiento.pdf", ro: "Contract de mentenanță.pdf"}, folder_id: "@f1", tag_ids: ["@tag1"], datas: {pdf: {title: {en: "Maintenance contract", hu: "Karbantartási szerződés", es: "Contrato de mantenimiento", ro: "Contract de mentenanță"}, lines: ["2026"]}}}}
-  - shot: {id: productivity-documents-overview, open: &docs base.action_attachment, app: &doc eyssen_document_management.documents_management, view: kanban, domain: [["folder_id", "!=", false]]}
-  - shot: {id: productivity-documents-folder-form, record: f3, open: eyssen_document_management.action_ir_attachment_folder, app: *doc, mark: ".o_group [name=auto], .o_inner_group:has(%auto_model_id)", crop: form}
-  - write: {key: doc1, then: [action_share_file]}
-  - shot: {id: productivity-documents-share, record: doc1, open: *docs, app: *doc, mark: ".o_inner_group:has(%share_url)", crop: form}
+  - record: {key: tag1, model: document.tag, values: {name: {en: Signed, hu: Aláírt, es: Firmado, ro: Semnat}, color: 10}}
+  - record: {key: tag2, model: document.tag, values: {name: {en: Draft, hu: Tervezet, es: Borrador, ro: Ciornă}, color: 3}}
+  - folder: {key: f1, name: {en: Contracts, hu: Szerződések, es: Contratos, ro: Contracte}, access: [["@xml:base.user_admin", owner], ["@xml:sales_team.group_sale_salesman", editor]]}
+  - folder: {key: f2, name: {en: Brochures, hu: Prospektusok, es: Folletos, ro: Broșuri}, access: [["@xml:base.user_admin", owner]]}
+  - folder: {key: f3, name: "2026", parent: f1, access: [["@xml:base.user_admin", owner], ["@xml:sales_team.group_sale_manager", editor], ["@u1", reader, "2026-12-31"]]}
+  - record: {key: doc1, model: ir.attachment, values: {name: {en: "Supply contract 2026.pdf", hu: "Szállítási szerződés 2026.pdf", es: "Contrato de suministro 2026.pdf", ro: "Contract de furnizare 2026.pdf"}, res_model: document.folder, res_id: "@f1", document_tag_ids: ["@tag1"], datas: {pdf: {title: {en: "Supply contract", hu: "Szállítási szerződés", es: "Contrato de suministro", ro: "Contract de furnizare"}, lines: ["2026"]}}}}
+  - record: {key: doc2, model: ir.attachment, values: {name: {en: "Warehouse lease.pdf", hu: Raktárbérlet.pdf, es: "Alquiler del almacén.pdf", ro: "Închiriere depozit.pdf"}, res_model: document.folder, res_id: "@f1", document_tag_ids: ["@tag2"], datas: {pdf: {title: {en: "Warehouse lease", hu: Raktárbérlet, es: "Alquiler del almacén", ro: "Închiriere depozit"}, lines: ["2026"]}}}}
+  - record: {key: doc3, model: ir.attachment, values: {name: {en: "Spring catalog.pdf", hu: "Tavaszi katalógus.pdf", es: "Catálogo de primavera.pdf", ro: "Catalog de primăvară.pdf"}, res_model: document.folder, res_id: "@f2", datas: {pdf: {title: {en: "Spring catalog", hu: "Tavaszi katalógus", es: "Catálogo de primavera", ro: "Catalog de primăvară"}, lines: ["2026"]}}}}
+  - record: {key: doc4, model: ir.attachment, values: {name: {en: "Maintenance contract.pdf", hu: "Karbantartási szerződés.pdf", es: "Contrato de mantenimiento.pdf", ro: "Contract de mentenanță.pdf"}, res_model: document.folder, res_id: "@f1", document_tag_ids: ["@tag1"], datas: {pdf: {title: {en: "Maintenance contract", hu: "Karbantartási szerződés", es: "Contrato de mantenimiento", ro: "Contract de mentenanță"}, lines: ["2026"]}}}}
+  - record: {key: doc5, model: ir.attachment, values: {name: {en: "Price list 2026.xlsx", hu: "Árlista 2026.xlsx", es: "Lista de precios 2026.xlsx", ro: "Listă de prețuri 2026.xlsx"}, res_model: document.folder, res_id: "@f1", datas: {data: {xlsx: [[{field: [chair, name]}, 89], [{field: [desk, name]}, 240]]}}}}
+  - shot: {id: productivity-documents-overview, open: &docs document_management.action_document, app: &doc document_management.menu_root, view: list, ready: .o_document_tree_item, do: [&common {click: ".o_document_tree_item[data-key=common] .o_document_tree_toggle"}, &contracts {click: ".o_document_tree_item[data-key='folder:@f1.id']"}, {wait: "tr.o_data_row"}, {click: "tr.o_data_row:nth-child(2) .o_list_record_selector input"}, {maybe: ".o_document_details_button:not(.active)"}, {pause: 1500}]}
+  - shot: {id: productivity-documents-access, open: *docs, app: *doc, view: list, ready: .o_document_tree_item, do: [*common, *contracts, {click: ".o_document_tree_selected .o_document_tree_toggle"}, {click: ".o_document_tree_item[data-key='folder:@f3.id']"}, {click: ".o_document_tree_selected .o_document_tree_menu"}, {click: ".o-dropdown--menu .o-dropdown-item:has(.fa-lock)"}, {wait: .o_document_access_own}], crop: modal}
   - record: {key: prj, model: project.project, values: {name: {en: "Office furnishing", hu: Irodaberendezés, es: "Equipamiento de oficina", ro: "Amenajare birou"}}}
   - record: {key: task, model: project.task, values: {name: {en: "Website redesign", hu: "Weboldal megújítása", es: "Rediseño del sitio web", ro: "Refacerea site-ului"}, project_id: "@prj"}}
-  - record: {key: op, model: ir.attachment.operation, values: {name: {en: "Attach to task", hu: "Csatolás feladathoz", es: "Adjuntar a tarea", ro: "Atașare la sarcină"}, folder_ids: ["@f1"], operation: record_link, operation_model_id: "@xml:project.model_project_task"}}
-  - shot: {id: productivity-documents-operation, record: doc1, open: *docs, app: *doc, do: [{click: "button[name=action_operation_wizard]"}, {wait: ".modal %operation_id"}, {click: ".modal %operation_id input"}], crop: modal}
 
   # --- Dashboards -------------------------------------------------------------------------------------
   - record: {key: board, model: dashboard.board, values: {name: {en: "Sales overview", hu: "Értékesítési áttekintés", es: "Resumen de ventas", ro: "Privire de ansamblu vânzări"}, group_ids: ["@xml:sales_team.group_sale_salesman"]}}
@@ -125,7 +123,7 @@ steps:
   - record: {key: bk, model: appointment.booking, values: {type_id: "@consult", partner_id: "@office_customer", approval_policy: all_required, user_ids: ["@xml:base.user_admin", "@u1"], start_datetime: {day: 2, hour: "10:00"}, end_datetime: {day: 2, hour: "10:30"}}}
   - shot: {id: productivity-appointments-booking-form, record: bk, open: appointment.action_appointment_bookings, app: *appt, mark: .o_statusbar_buttons}
 
-  # --- Data cleaning, WhatsApp, calculator -----------------------------------------------------------
+  # --- Data cleaning -----------------------------------------------------------
   - record: {key: lost, model: crm.lost.reason, values: {name: {en: "Too expensive", hu: "Túl drága", es: "Demasiado caro", ro: "Prea scump"}}}
   - lead: {key: l1, name: {en: "Meeting room chairs", hu: Tárgyalószékek, es: "Sillas para sala de reuniones", ro: "Scaune pentru sala de ședințe"}, partner: school, revenue: 2400, at: -420, lost: -400}
   - lead: {key: l2, name: {en: "Reading corner", hu: Olvasósarok, es: "Rincón de lectura", ro: "Colț de lectură"}, partner: library, revenue: 1800, at: -440, lost: -410}
@@ -134,12 +132,3 @@ steps:
   - write: {key: rec, then: [_recycle_records]}
   - shot: {id: productivity-data-cleaning-recycle-records, open: data_recycle.action_data_recycle_record, app: &clean data_recycle.menu_data_cleaning_root}
   - shot: {id: productivity-data-cleaning-recycle-rule, record: rec, open: data_recycle.action_data_recycle_config, app: *clean, mark: "%recycle_mode, %recycle_action", crop: form}
-  - write: {key: company, values: {whatsapp_message: {en: "Hello, please find your document below.", hu: "Üdvözlöm! Az alábbiakban találja a dokumentumot.", es: "Hola: aquí tiene su documento.", ro: "Bună ziua, găsiți documentul mai jos."}}}
-  - shot: {id: productivity-whatsapp-settings, open: *gen, app: *adm, setting: "%whatsapp_message", ready: "%whatsapp_message"}
-  - record: {key: sm1, model: selection.message, values: {name: {en: "Request a quote", hu: Ajánlatkérés, es: "Solicitar presupuesto", ro: "Cerere de ofertă"}, message: {en: "Hello, I would like a quote for office furniture.", hu: "Üdvözlöm! Irodabútorra kérek ajánlatot.", es: "Hola, me gustaría un presupuesto de muebles de oficina.", ro: "Bună ziua, aș dori o ofertă pentru mobilier de birou."}}}
-  - record: {key: sm2, model: selection.message, values: {name: {en: "Opening hours", hu: Nyitvatartás, es: Horario, ro: Program}, message: {en: "Hello, when is the showroom open?", hu: "Üdvözlöm! Mikor van nyitva a bemutatóterem?", es: "Hola, ¿cuándo abre la exposición?", ro: "Bună ziua, când este deschis showroomul?"}}}
-  - shot: {id: productivity-whatsapp-message-templates, open: whatsapp_mail_messaging.selection_message_action, app: website.menu_website_configuration, view: list}
-  - write: {key: restaurant, values: {mobile: {en: "+1 512-555-0177", hu: "+36 20 000 0177", es: "+34 600 00 01 77", ro: "+40 700 000 177"}}}
-  - shot: {id: productivity-whatsapp-compose, record: q1, app: *sales, do: [{click: "button[name=action_send_whatsapp]"}, {wait: .modal-content}], crop: modal}
-  - shot: {id: productivity-whatsapp-systray, record: q1, app: *sales, mark: ".o_menu_systray .fa-whatsapp, .o_menu_systray .fa-envelope", crop: [.o_menu_systray]}
-  - shot: {id: productivity-utilities-calculator, open: sale.action_orders, app: *sales, do: [{click: .calc_dropdown-toggle}, {click: ".calculator-app .buttons button:has-text('4')"}, {click: ".calculator-app .buttons button:has-text('8')"}], mark: .calc_dropdown-toggle}

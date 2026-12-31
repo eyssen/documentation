@@ -1,7 +1,8 @@
 # Inventory: what the stock is worth: costing methods, accounts, landed costs, valuation by lots, reports on value and age.
 base: inventory_valuation
 app: stock.menu_stock_root
-modules: [contacts, sale_management, sale_stock, purchase_stock, eyssen_accountant, stock_account, stock_landed_costs, eyssen_stock_accountant, account_dynamic_reports]
+modules: [contacts, sale_management, sale_stock, purchase_stock, account_bookkeeping, stock_account, stock_landed_costs,
+          stock_valuation_report, account_dynamic_reports]
 
 steps:
   - settings: {group_stock_production_lot: true, group_stock_accounting_automatic: true}
@@ -89,12 +90,12 @@ steps:
   - shot: {id: inventory-aging-pivot, open: *val, view: pivot, context: {pivot_row_groupby: [product_id], pivot_column_groupby: ["create_date:month"], pivot_measures: [quantity, value]}}
   - snapshot: {key: sn1, at: -30}
   - snapshot: {key: sn2, at: 0}
-  - shot: {id: inventory-aging-valuation-cockpit, open: eyssen_stock_accountant.action_stock_valuation_cockpit, ready: .o_cockpit_kpis, mark: [.o_cockpit_date, .o_cockpit_kpis]}
-  - shot: {id: inventory-aging-valuation-at-date-wizard, open: eyssen_stock_accountant.action_stock_valuation_at_date_wizard, ready: ".modal button[name=action_generate]", do: [{fill: [".modal %date input", {en: "02/28/2026 23:59:59", hu: "2026-02-28 23:59:59", es: "28/02/2026 23:59:59", ro: "28.02.2026 23:59:59"}]}, {key: Tab}], mark: ".modal button[name=action_generate], .modal button[name=action_export_xlsx], .modal button[name=action_save_snapshot]", crop: modal}
+  - shot: {id: inventory-aging-valuation-cockpit, open: stock_valuation_report.action_stock_valuation_cockpit, ready: .o_cockpit_kpis, mark: [.o_cockpit_date, .o_cockpit_kpis]}
+  - shot: {id: inventory-aging-valuation-at-date-wizard, open: stock_valuation_report.action_stock_valuation_at_date_wizard, ready: ".modal button[name=action_generate]", do: [{fill: [".modal %date input", {en: "02/28/2026 23:59:59", hu: "2026-02-28 23:59:59", es: "28/02/2026 23:59:59", ro: "28.02.2026 23:59:59"}]}, {key: Tab}], mark: ".modal button[name=action_generate], .modal button[name=action_export_xlsx], .modal button[name=action_save_snapshot]", crop: modal}
   - negative: {product: lamp, quantity: -3, value: {round: -60}, at: -5}
-  - shot: {id: inventory-aging-valuation-at-date-lines, open: eyssen_stock_accountant.action_stock_valuation_at_date_wizard, ready: ".modal button[name=action_generate]", do: [{click: ".modal button[name=action_generate]"}, {wait: .o_list_view}], mark: "th[data-name=anomaly_type], td[name=anomaly_type]", crop: list}
+  - shot: {id: inventory-aging-valuation-at-date-lines, open: stock_valuation_report.action_stock_valuation_at_date_wizard, ready: ".modal button[name=action_generate]", do: [{click: ".modal button[name=action_generate]"}, {wait: .o_list_view}], mark: "th[data-name=anomaly_type], td[name=anomaly_type]", crop: list}
   - record: {key: cmp, model: stock.valuation.snapshot.compare, values: {snapshot_a_id: "@sn1", snapshot_b_id: "@sn2"}}
-  - shot: {id: inventory-aging-snapshot-compare, open: eyssen_stock_accountant.action_stock_valuation_snapshot_compare, ready: ".modal %snapshot_a_id", do: [{click: ".modal %snapshot_a_id input"}, {click: ".o-autocomplete--dropdown-item:nth-child(2)"}, {click: ".modal %snapshot_b_id input"}, {click: ".o-autocomplete--dropdown-item:nth-child(1)"}, {click: ".modal button[name=action_compare]"}, {wait: "td[name=value_delta]"}], mark: "th[data-name=value_delta], td[name=value_delta]", crop: .o_action_manager}
+  - shot: {id: inventory-aging-snapshot-compare, open: stock_valuation_report.action_stock_valuation_snapshot_compare, ready: ".modal %snapshot_a_id", do: [{click: ".modal %snapshot_a_id input"}, {click: ".o-autocomplete--dropdown-item:nth-child(2)"}, {click: ".modal %snapshot_b_id input"}, {click: ".o-autocomplete--dropdown-item:nth-child(1)"}, {click: ".modal button[name=action_compare]"}, {wait: "td[name=value_delta]"}], mark: "th[data-name=value_delta], td[name=value_delta]", crop: .o_action_manager}
   - write: {key: furn, values: {property_cost_method: fifo}}
   - layers: {at: 0, landed: true}
   - shot: {id: inventory-aging-fifo-revaluation-layers, open: *val, view: list, context: {}, domain: [[product_id, "=", "@bench"]], do: [{click: ".o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=description])"}, {key: Escape}], mark: "tr.o_data_row:nth-child(1), tr.o_data_row:nth-child(2)", crop: list}
@@ -117,3 +118,10 @@ steps:
   - shot: {id: inventory-valuation-by-lots-lot-form, record: lot1, open: &lots stock.action_production_lot_form, mark: ["%standard_price", "button[name=action_view_stock_valuation_layers]"], crop: form}
   - shot: {id: inventory-valuation-by-lots-report-grouped, open: *val, view: list, domain: [[product_id, "=", "@oak"]], context: {group_by: [lot_id]}, mark: ["tr.o_group_header"], crop: list}
   - shot: {id: inventory-valuation-by-lots-smart-button, record: lot1, open: *lots, do: [{click: "button[name=action_view_stock_valuation_layers]"}, {wait: .o_list_view}], crop: list}
+  # --- The value of one receipt is corrected ------------------------------------------------------------
+  - settings: {group_valuation_layer_change: true}
+  - record: {key: lock, model: product.product, values: {name: {en: "Cabinet lock", hu: "Szekrényzár", es: "Cerradura de armario", ro: "Încuietoare de dulap"}, type: consu, is_storable: true, categ_id: "@avco", list_price: {round: 22}, standard_price: {round: 12}, default_code: LOCK-01}}
+  - purchase: {key: pl, partner: metal, at: -6, lines: [[lock, 10, 12]], then: button_confirm, receive: -5}
+  - order: {key: sl, partner: office_customer, at: -4, lines: [[lock, 4]], then: action_confirm}
+  - deliver: {order: sl, at: -3}
+  - shot: {id: inventory-using-valuation-change-layer, open: *val, view: list, context: {}, domain: [[product_id, "=", "@lock"], [quantity, ">", 0]], do: [{click: "first: button[name=action_change_valuation]"}, {wait: ".modal %new_unit_cost"}, {fill: [".modal %new_unit_cost input", {round: 10}]}, {key: Tab}, {wait: ".modal %cost_value"}, {click: ".modal .modal-title"}], mark: [".modal %new_unit_cost", ".modal %cost_value"], crop: modal}

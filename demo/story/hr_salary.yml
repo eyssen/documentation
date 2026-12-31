@@ -9,7 +9,8 @@ steps:
   - write: {key: me_user, values: {groups_id: {raw: [[4, "@xml:hr_salary_sheet.group_hr_salary_manager"], [4, "@xml:hr.group_hr_manager"]]}}}
   - write: {key: company, values: {hr_salary_payroll_mode: external, hr_salary_provider_name: Bérszámfejtő Kft., hr_salary_variance_tolerance_amount: 100, hr_salary_variance_tolerance_percent: 0.5}}
   - shot: {id: hr-salary-settings, open: hr_salary_sheet.hr_salary_config_settings_action, mark: "#hr_salary_tolerance_setting"}
-  - find: {key: base, model: hr.salary.component, domain: [[id, "=", "@xml:l10n_hu_hr_salary_sheet.salary_component_base"]]}
+  - call: {model: hr.salary.component, method: _load_starter_content}
+  - find: {key: base, model: hr.salary.component, domain: [[id, "=", "@xml:hr_salary_sheet.salary_component_base"]]}
   - write: {key: base, values: {external_code_ids: {replace: [{provider: Bérszámfejtő Kft., code: "0101"}]}}}
   - shot: {id: hr-salary-component-form, height: 1250, record: base, open: hr_salary_sheet.hr_salary_component_action, mark: ["%included_in_gross, %included_in_net, %included_in_employer_cost", "%external_code_ids"]}
   - record: {key: dw, model: hr.department, values: {name: {en: "Warehouse", hu: "Raktár", es: "Almacén", ro: "Depozit"}}}
@@ -105,8 +106,8 @@ steps:
   - write: {key: old, values: {}, then: [action_confirm]}
   - find: {key: feb, model: hr.salary.sheet, domain: [[period_id, "=", "@p2"]], all: true}
   - find: {key: sh, model: hr.salary.sheet, domain: [[period_id, "=", "@p2"], [employee_id, "=", "@me"]]}
-  - record: {key: l1, model: hr.salary.sheet.line, values: {sheet_id: "@sh", component_id: "@xml:l10n_hu_hr_salary_sheet.salary_component_bonus_var", amount: 60000}}
-  - record: {key: l2, model: hr.salary.sheet.line, values: {sheet_id: "@sh", component_id: "@xml:l10n_hu_hr_salary_sheet.salary_component_other_ded", amount: 8000}}
+  - record: {key: l1, model: hr.salary.sheet.line, values: {sheet_id: "@sh", component_id: "@xml:hr_salary_sheet.salary_component_bonus_var", amount: 60000}}
+  - record: {key: l2, model: hr.salary.sheet.line, values: {sheet_id: "@sh", component_id: "@xml:hr_salary_sheet.salary_component_other_ded", amount: 8000}}
   - write: {key: feb, values: {}, then: [action_confirm]}
   - shot: {id: hr-salary-sheet-form, record: sh, open: &sheets hr_salary_sheet.hr_salary_sheet_action, mark: "%line_ids"}
   - find: {key: ek, model: hr.salary.sheet, domain: [[period_id, "=", "@p2"], [employee_id, "=", "@s4"]]}

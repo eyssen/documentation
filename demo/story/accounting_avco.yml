@@ -2,7 +2,7 @@
 base: accounting_avco
 country: en
 app: account.menu_finance
-modules: [contacts, sale_management, sale_stock, purchase_stock, stock_account, eyssen_accountant]
+modules: [contacts, sale_management, sale_stock, purchase_stock, stock_account, account_bookkeeping]
 
 steps:
   - record: {key: a_val, model: account.account, values: {account_type: asset_current, code: "140110", name: Stock valuation}}

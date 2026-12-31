@@ -1,7 +1,7 @@
 # The page about Argentina: the company, documents, taxes, withholdings and checks. The data is the same in every language.
 base: argentina
 app: &acc account.menu_finance
-modules: [contacts, purchase, eyssen_accountant, l10n_ar, l10n_ar_withholding, l10n_latam_check, l10n_ar_website_sale]
+modules: [contacts, purchase, account_bookkeeping, l10n_ar, l10n_ar_withholding, l10n_latam_check, l10n_ar_website_sale]
 
 steps:
   - land: {key: co_ar, name: "eYssen Argentina S.A.", country: ar, chart: ar_ri, values: {street: "Avenida Ejemplo 1400", city: "Buenos Aires", zip: "C1043", state_id: "@xml:base.state_ar_c", vat: "30111111118", l10n_ar_afip_responsibility_type_id: "@xml:l10n_ar.res_IVARI", l10n_ar_gross_income_type: local, l10n_ar_gross_income_number: "901-111111", l10n_ar_afip_start_date: "2020-01-01"}}

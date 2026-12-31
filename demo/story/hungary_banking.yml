@@ -3,12 +3,13 @@
 base: hungary_banking
 country: hu
 app: account.menu_finance
-modules: [contacts, sale_management, sale_stock, purchase, eyssen_accountant, eyssen_l10n_hu, invoice_fixer, eyssen_stock_picking_invoice,
-          eyssen_product_bulk_add_invoice, eyssen_add_item_from_previous_invoice, eyssen_barcode_invoice, eyssen_copy_invoice_row_value,
-          eyssen_quantity_total_invoice, eyssen_batch_bank_transfer, account_bank_sync, account_bank_sync_bankszamlakivonat,
-          account_bank_sync_wise, account_dynamic_reports, l10n_hu_financial_statements, eyssen_currency_rate_live_community]
+modules: [contacts, sale_management, sale_stock, purchase, account_bookkeeping, l10n_hu, l10n_hu_sale, l10n_hu_purchase,
+          invoice_fixer, stock_picking_invoice, account, account_batch_transfer, account_bank_sync,
+          account_bank_sync_bankszamlakivonat, account_bank_sync_wise, account_dynamic_reports,
+          l10n_hu_financial_statements, currency_rate_live]
 
 steps:
+  - settings: {group_account_line_bulk_add: true, group_account_line_previous: true, group_account_line_barcode: true, group_account_line_copy_values: true, group_account_line_quantity_total: true}
   - write: {key: library, values: {zip: "9021", street: Minta tér 3.}}
   - write: {key: school, values: {zip: "7621", street: Példa utca 8.}}
   - write: {key: company, sudo: true, values: {vat_hu: 12345676-2-06, vat: HU12345676, nav_enable: false}}
@@ -28,9 +29,11 @@ steps:
   - move: {key: draft, partner: office_customer, raw: true, lines: [[desk, 2, 189000], [chair, 8, 45900], [lamp, 6, 18900]]}
   - shot:
       id: accounting-invoice-line-tools
+      width: 1520
+      height: 1300
       record: draft
       open: &inv account.action_move_out_invoice_type
-      do: [{click: "first: %invoice_line_ids tr.o_data_row td[name=name], %invoice_line_ids tr.o_data_row td[name=product_id]"}, {pause: 500}]
+      do: [{click: "%visivle_copy_buttons input"}, {pause: 500}, {click: "first: %invoice_line_ids tr.o_data_row td[name=name], %invoice_line_ids tr.o_data_row td[name=product_id]"}, {pause: 500}]
       mark: ["#before_invoice_line", "%amount_quantities"]
   - move: {key: posted, partner: library, at: -6, raw: true, lines: [[shelf, 3, 80600], [lamp, 4, 18900]], values: {delivery_date: {day: -6}}, post: true}
   - shot: {id: accounting-invoice-edit-posted-move, record: posted, open: *inv, do: [{click: "button[name=action_open_edit_wizard]"}, {wait: ".modal %line_ids tr.o_data_row"}], mark: [".modal th[data-name=debit], .modal td[name=debit], .modal th[data-name=price_unit], .modal td[name=price_unit]", ".modal button[name=action_apply]"], crop: modal}
@@ -49,7 +52,7 @@ steps:
   - move: {key: v3, partner: installer, type: in_invoice, at: -9, raw: true, lines: [[{en: Installation, hu: Összeszerelés, es: Montaje, ro: Montaj}, 1, 95000]], values: {delivery_date: {day: -9}, ref: INST-31}, post: true}
   - record: {key: batch, model: account.batch.bank.transfer, values: {bank_account_id: "@iban", currency_id: "@xml:base.HUF"}}
   - write: {key: batch, values: {}, then: [action_load_all]}
-  - shot: {id: accounting-batch-bank-transfer-form, record: batch, open: eyssen_batch_bank_transfer.account_batch_bank_transfer_action, mark: [".o_form_statusbar .o_statusbar_buttons", "%batch_transfer_line_ids table"], width: 1700}
+  - shot: {id: accounting-batch-bank-transfer-form, record: batch, open: account_batch_transfer.account_batch_bank_transfer_action, mark: [".o_form_statusbar .o_statusbar_buttons", "%batch_transfer_line_ids table"], width: 1700}
   - shot:
       id: accounting-batch-bank-transfer-add-bills
       width: 2000
@@ -57,7 +60,7 @@ steps:
       view: list
       context: {default_move_type: in_invoice}
       do: [{click: "thead .o_list_record_selector input"}, {click: "last: .o_cp_action_menus .dropdown-toggle"}, {wait: ".o-dropdown--menu"}]
-      mark: ["th[data-name=batch_bank_transfer_state], td[name=batch_bank_transfer_state]", ".o-dropdown--menu .o_menu_item:has-text('@name:eyssen_batch_bank_transfer.action_add_to_batch_bank_transfer'), .o-dropdown--menu"]
+      mark: ["th[data-name=batch_bank_transfer_state], td[name=batch_bank_transfer_state]", ".o-dropdown--menu .o_menu_item:has-text('@name:account_batch_transfer.action_add_to_batch_bank_transfer'), .o-dropdown--menu"]
 
   # --- Bank synchronization ------------------------------------------------------------------------
   - record: {key: conn, model: account.bank.sync.connection, sudo: true, values: {name: OTP – Nyíltbankolás, provider: bankszamlakivonat, environment: production, state: connected, last_refresh: {day: 0, hour: "6:10"}}}
@@ -81,7 +84,6 @@ steps:
   - write: {key: "@xml:base.EUR", sudo: true, values: {active: true}}
   - record: {key: r1, model: res.currency.rate, sudo: true, values: {currency_id: "@xml:base.EUR", name: "2026-03-09", inverse_company_rate: 392.4, company_id: "@company"}}
   - settings: {exchange_rate_refresh_interval: daily}
-  - shot: {id: accounting-multi-currency-automatic-rates, open: account.action_account_config, ready: "#eyssen_currency_update", mark: "#eyssen_currency_update", crop: [".o_settings_container:has(#eyssen_currency_update)"], pad: 14}
   - move: {key: eur, partner: metal, type: in_invoice, at: 0, raw: true, lines: [[{en: "Table legs", hu: Asztallábak, es: "Patas de mesa", ro: "Picioare de masă"}, 40, 17.5]], values: {currency_id: "@xml:base.EUR", ref: ME-2026-91}}
   - write: {key: eur, values: {forced_currency_rate: 395.5}}
   - shot: {id: accounting-multi-currency-fixed-rate, record: eur, open: account.action_move_in_invoice_type, mark: "%currency_rate_info, %forced_currency_rate", crop: form}

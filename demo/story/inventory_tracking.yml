@@ -1,9 +1,11 @@
 # Inventory: lots and serial numbers.
 base: inventory
 app: stock.menu_stock_root
-modules: [contacts, sale_management, sale_stock, purchase_stock, delivery, eyssen_product_custom_label, eyssen_product_barcode, eyssen_uom]
+modules: [contacts, sale_management, sale_stock, purchase_stock, delivery, product_label_designer, product_barcode_generator,
+          uom]
 
 steps:
+  - settings: {group_uom_physical: true}
   - settings: {group_stock_production_lot: true, group_stock_multi_locations: true, group_lot_on_delivery_slip: true}
   - shot: &setting {id: inventory-lots-enable-setting, open: stock.action_stock_config_settings, mark: "#full_traceability > .o_setting_left_pane, #full_traceability > .o_setting_right_pane"}
   - shot: {<<: *setting, id: inventory-serial-numbers-enable-setting}

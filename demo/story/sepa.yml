@@ -3,9 +3,9 @@
 base: sepa
 country: es
 app: account.menu_finance
-modules: [contacts, sale_management, stock, eyssen_accountant, account_payment_order, account_banking_sepa_credit_transfer,
-          account_banking_sepa_direct_debit, sign_sepa_mandate, account_qr_code_sepa, account_bank_sync_enablebanking,
-          intrastat_product, eyssen_intrastat]
+modules: [contacts, sale_management, stock, account_bookkeeping, account_payment_order, account_banking_sepa_credit_transfer,
+          account_banking_sepa_direct_debit, sign_sepa_mandate, account_qr_code_sepa,
+          account_bank_sync_enablebanking, intrastat_product, l10n_hu_intrastat]
 
 steps:
   - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
@@ -24,7 +24,7 @@ steps:
   - record: {key: mode, model: account.payment.mode, values: {name: {en: "SEPA transfer", hu: "SEPA átutalás", es: "Transferencia SEPA", ro: "Transfer SEPA"}, payment_method_id: "@sct", bank_account_link: fixed, fixed_journal_id: "@bank", payment_order_ok: true}}
   - shot: {id: accounting-payment-orders-payment-mode, record: mode, open: account_payment_mode.account_payment_mode_action, mark: "%payment_method_id, %bank_account_link, %fixed_journal_id"}
   - settings: {sepa_credit_transfer_pain_version: pain.001.001.09, sepa_credit_transfer_address_mode: structured, sepa_direct_debit_pain_version: pain.008.001.08, sepa_direct_debit_address_mode: structured}
-  - shot: {id: accounting-payment-orders-sepa-formats, open: account.action_account_config, ready: "#sepa_credit_transfer_format", mark: ["#sepa_credit_transfer_format", "#sepa_direct_debit_format"], crop: ["#sepa_credit_transfer_format", "#sepa_direct_debit_format"], pad: 14}
+  - shot: {id: accounting-payment-orders-sepa-formats, open: account.action_account_config, ready: "#sepa_credit_transfer_format", mark: ["#sepa_credit_transfer_format", "#sepa_direct_debit_format"], crop: [".o_settings_container:has(> #sepa_credit_transfer_format)"]}
   - record: {key: tb, model: res.partner.bank, values: {partner_id: "@timber", acc_number: ES7921000813610123456789, allow_out_payment: true}}
   - record: {key: mb, model: res.partner.bank, values: {partner_id: "@metal", acc_number: ES1720852066623456789011, allow_out_payment: true}}
   - record: {key: ib, model: res.partner.bank, values: {partner_id: "@installer", acc_number: ES6000491500051234567892, allow_out_payment: true}}

@@ -2,11 +2,14 @@
 # invoicing from transfers and deliveries held until payment.
 base: shipping
 app: stock.menu_stock_root
-modules: [contacts, sale_management, sale_stock, purchase_stock, eyssen_accountant, stock_delivery, stock_picking_batch, stock_fleet, eyssen_delivery_custom,
-          eyssen_delivery_gls, eyssen_delivery_foxpost, eyssen_delivery_mpl, eyssen_delivery_cod, utanvetellenor, eyssen_stock_picking_invoice, sale_stock_payment_gate]
+modules: [contacts, sale_management, sale_stock, purchase_stock, account_bookkeeping, stock_delivery, stock_picking_batch,
+          stock_fleet, delivery_custom, delivery_gls, delivery_foxpost, delivery_mpl, utanvetellenor,
+          stock_picking_invoice, sale_stock_payment_gate]
 
 steps:
   - settings: {group_stock_multi_locations: true, group_stock_adv_location: true, group_stock_tracking_lot: true, group_stock_production_lot: true, group_stock_reception_report: true}
+  - shot: {id: setup-configuration-install-module, open: stock.action_stock_config_settings, setting: delivery, crop: [".o_settings_container:has(> #delivery)"]}
+  - shot: {id: setup-configuration-carrier-settings, open: sale.action_sale_config_settings, app: sale.sale_menu_root, setting: module_delivery_gls_delivery_setting, mark: ["#module_delivery_gls_delivery_setting > .o_setting_left_pane, #module_delivery_gls_delivery_setting > .o_setting_right_pane", "#module_delivery_foxpost_delivery_setting > .o_setting_left_pane, #module_delivery_foxpost_delivery_setting > .o_setting_right_pane", "#module_delivery_mpl_delivery_setting > .o_setting_left_pane, #module_delivery_mpl_delivery_setting > .o_setting_right_pane", "#module_delivery_custom_delivery_setting > .o_setting_left_pane, #module_delivery_custom_delivery_setting > .o_setting_right_pane"], crop: [".o_settings_container:has(> #module_delivery_gls_delivery_setting)"]}
   - write: {key: desk_template, values: {is_storable: true, weight: 38}}
   - write: {key: chair_template, values: {is_storable: true, weight: 6.5}}
   - write: {key: drawer_template, values: {is_storable: true, weight: 14}}
@@ -24,7 +27,6 @@ steps:
   - shot: &conf {id: setup-configuration-new-delivery-method-enable, open: stock.action_stock_config_settings, mark: "#delivery > .o_setting_left_pane, #delivery > .o_setting_right_pane"}
   - shot: {<<: *conf, id: setup-configuration-invoicing-enable-delivery}
   - shot: {<<: *conf, id: setup-configuration-multipack-packages-setting, mark: "#product_packs_tracking > .o_setting_left_pane, #product_packs_tracking > .o_setting_right_pane"}
-  - shot: {id: setup-configuration-install-module, open: base.open_module_tree, app: base.menu_management, view: kanban, domain: [[name, "=", delivery]], context: {}, mark: "first: .o_kanban_record"}
   - record: {key: feep, model: product.product, values: {name: &van {en: "Furniture delivery", hu: Bútorszállítás, es: "Transporte de muebles", ro: "Transport mobilier"}, type: service, list_price: {round: 90}, invoice_policy: order, sale_ok: false, purchase_ok: false}}
   - record: {key: truck, model: delivery.carrier, values: {name: *van, delivery_type: fixed, fixed_price: {round: 90}, product_id: "@feep"}}
   - shot: {id: setup-configuration-new-delivery-method-sample, record: truck, open: &carriers delivery.action_delivery_carrier_form, mark: ["%delivery_type", "%fixed_price"], crop: form}
@@ -65,11 +67,11 @@ steps:
   - shot: {id: setup-configuration-invoicing-invoice-cost, record: i1, open: *invoices, app: *acc, mark: *invfee, crop: form}
 
   # --- Carriers with a connection --------------------------------------------------------------------
-  - find: {key: gls, model: delivery.carrier, domain: [[id, "=", "@xml:eyssen_delivery_gls.gls_delivery"]]}
-  - find: {key: glsps, model: delivery.carrier, domain: [[id, "=", "@xml:eyssen_delivery_gls.gls_parcelshop"]]}
-  - find: {key: fox, model: delivery.carrier, domain: [[id, "=", "@xml:eyssen_delivery_foxpost.foxpost_parcelmachine"]]}
-  - find: {key: mpl, model: delivery.carrier, domain: [[id, "=", "@xml:eyssen_delivery_mpl.mpl_delivery"]]}
-  - find: {key: own, model: delivery.carrier, domain: [[id, "=", "@xml:eyssen_delivery_custom.custom"]]}
+  - find: {key: gls, model: delivery.carrier, domain: [[id, "=", "@xml:delivery_gls.gls_delivery"]]}
+  - find: {key: glsps, model: delivery.carrier, domain: [[id, "=", "@xml:delivery_gls.gls_parcelshop"]]}
+  - find: {key: fox, model: delivery.carrier, domain: [[id, "=", "@xml:delivery_foxpost.foxpost_parcelmachine"]]}
+  - find: {key: mpl, model: delivery.carrier, domain: [[id, "=", "@xml:delivery_mpl.mpl_delivery"]]}
+  - find: {key: own, model: delivery.carrier, domain: [[id, "=", "@xml:delivery_custom.custom"]]}
   - write: {key: gls, values: &glsv {gls_user: shipping@eyssen.example, gls_pass: "example", gls_test_user: test@eyssen.example, gls_test_pass: "example", gls_client_number: "100000001", fixed_price: {round: 9}, company_id: "@company", margin: 0.05}}
   - write: {key: glsps, values: {<<: *glsv, gls_create_ps_address: true}}
   - shot: {id: setup-configuration-gls-configuration-tab, record: gls, open: *carriers, tab: gls_configuration, mark: ".nav-link[name=gls_configuration]"}
@@ -191,10 +193,13 @@ steps:
   - shot: {id: setup-configuration-dispatch-batch-form, record: ba, open: stock_picking_batch.stock_picking_batch_action, mark: ["%vehicle_category_id", "%dock_id", "%used_weight_percentage, %used_volume_percentage"], crop: form}
 
   # --- Cash on delivery ------------------------------------------------------------------------------
-  - find: {key: cod, model: payment.provider, domain: [[id, "=", "@xml:eyssen_delivery_gls.payment_provider_gls_cod"]]}
+  - find: {key: cod, model: payment.provider, domain: [[id, "=", "@xml:delivery_gls.payment_provider_gls_cod"]]}
   - write: {key: cod, values: {utanvetellenor_check: true, state: test}}
   - shot: {id: cash-on-delivery-provider-check-toggle, record: cod, open: payment.action_payment_provider, app: *acc, tab: configuration, mark: "%utanvetellenor_check"}
   - write: {key: d5, values: {cod_amount: {round: 480}}}
+  - settings: {group_delivery_payment_providers: true}
+  - write: {key: gls, values: {payment_provider_ids: ["@cod", "@xml:payment.payment_provider_stripe"]}}
+  - shot: {id: delivery-payment-provider-tab, record: gls, open: *carriers, tab: payment_providers, mark: "%payment_provider_ids", crop: form}
   - shot: {id: cash-on-delivery-picking-cod-amount, record: d5, open: *out, tab: extra, mark: "%cod_amount", crop: form}
   - record: {key: sg1, model: utanvetellenor.signal.queue, values: {picking_id: "@d1", partner_id: "@office_customer", order_id_ext: "@s1.name", outcome: "1", state: sent, attempts: 1, sent_at: "2026-03-09 09:12:00"}}
   - record: {key: sg2, model: utanvetellenor.signal.queue, values: {picking_id: "@d2", partner_id: "@library", order_id_ext: "@s2.name", outcome: "1", state: pending}}
@@ -213,10 +218,10 @@ steps:
   - deliver: {order: t3, at: -2}
   - shot: {id: invoicing-from-transfers-picking-list-status, open: *out, view: list, domain: [[state, "=", done]], mark: "th[data-name=invoice_status], td[name=invoice_status]"}
   - shot: {id: invoicing-from-transfers-picking-form-button, record: t1_out, open: *out, mark: ["button[name=action_invoice_pickings]", "%invoice_status", "th[data-name=qty_invoiced], td[name=qty_invoiced]"], crop: form}
-  - shot: {id: invoicing-from-transfers-bulk-invoice-action, open: *out, view: list, domain: [[id, in, {raw: ["@t1_out", "@t2_out", "@t3_out"]}]], do: [{click: "thead .o_list_record_selector input"}, {click: "last: .o_cp_action_menus .dropdown-toggle"}], mark: ".o-dropdown--menu .o_menu_item:has-text('@name:eyssen_stock_picking_invoice.action_invoice_pickings')", crop: .o_action_manager}
+  - shot: {id: invoicing-from-transfers-bulk-invoice-action, open: *out, view: list, domain: [[id, in, {raw: ["@t1_out", "@t2_out", "@t3_out"]}]], do: [{click: "thead .o_list_record_selector input"}, {click: "last: .o_cp_action_menus .dropdown-toggle"}], mark: ".o-dropdown--menu .o_menu_item:has-text('@name:stock_picking_invoice.action_invoice_pickings')", crop: .o_action_manager}
   - record: {key: draft, model: account.move, context: {default_move_type: out_invoice}, values: {move_type: out_invoice, partner_id: "@restaurant", invoice_date: "2026-03-10"}}
   - shot: {id: invoicing-from-transfers-add-from-deliveries, record: draft, open: *invoices, app: *acc, mark: "button[name=action_load_lines_from_stock_pickings]", crop: form}
-  - shot: {id: invoicing-from-transfers-select-deliveries-wizard, record: draft, open: *invoices, app: *acc, do: [{click: "button[name=action_load_lines_from_stock_pickings]"}, {wait: ".modal button[name=action_load_lines]"}], mark: ".modal button[name=action_load_lines]", crop: modal}
+  - shot: {id: invoicing-from-transfers-select-deliveries-wizard, record: draft, open: *invoices, app: *acc, do: [{click: "button[name=action_load_lines_from_stock_pickings]"}, {wait: ".modal button[name=action_load_lines]"}, {click: ".modal .o_field_x2many_list_row_add a"}, {click: ".modal:has(.o_select_button) tr.o_data_row:nth-child(1) .o_list_record_selector input"}, {click: ".modal:has(.o_select_button) tr.o_data_row:nth-child(2) .o_list_record_selector input"}, {click: ".modal .o_select_button"}, {wait: ".modal:has(button[name=action_load_lines]) tr.o_data_row"}, {pause: 800}], mark: ".modal button[name=action_load_lines]", crop: modal}
   - write: {key: t1_out, values: {}, then: [action_invoice_pickings]}
   - find: {key: ti, model: account.move, domain: [[partner_id, "=", "@restaurant"], [id, "!=", "@draft"], [move_type, "=", out_invoice]], order: id desc}
   - shot: {id: invoicing-from-transfers-invoice-lines-detail, record: ti, open: *invoices, app: *acc, mark: "th[data-name=delivery_note], td[name=delivery_note], th[data-name=fully_delivered_decorator], td[name=fully_delivered_decorator]", crop: form}
@@ -230,6 +235,7 @@ steps:
   - find: {key: bill, field: [po, invoice_ids]}
   - write: {key: bill, values: {invoice_date: "2026-03-09", ref: SZ-2026-0311}, then: [action_post]}
   - shot: {id: invoicing-from-transfers-purchase-bill-link, record: bill, open: account.action_move_in_invoice_type, app: *acc, mark: ".oe_stat_button:has(.fa-truck)", crop: form}
+  - settings: {delivery_note_on_invoice: true}
   - shot: {id: invoicing-from-transfers-delivery-note-on-invoice, open: account.action_account_config, app: *acc, mark: "#delivery_note_on_invoice"}
   - write: {key: desk_template, values: {prevent_invoice_on_not_delivered: true}}
   - shot: {id: invoicing-from-transfers-prevent-undelivered, record: desk_template, open: *products, tab: invoicing, mark: "%prevent_invoice_on_not_delivered", crop: form}
@@ -244,3 +250,23 @@ steps:
   - shot: {id: payment-gated-delivery-picking-on-hold, record: hd, open: *out, mark: [".ribbon", "%payment_hold"], crop: form}
   - write: {key: "@xml:base.user_admin", sudo: true, values: {groups_id: {raw: [[4, "@xml:sale_stock_payment_gate.group_deliver_without_payment"]]}}}
   - shot: {id: payment-gated-delivery-release-button, record: hd, open: *out, do: [{click: "button[name=action_sspg_release_for_delivery]"}, {wait: .modal-content}], crop: .o_action_manager}
+  # --- The parcels of the day are closed at MPL ---------------------------------------------------------
+  - order: {key: m1, partner: restaurant, at: 0, lines: [[lamp, 4]]}
+  - ship: {order: m1, carrier: mpl}
+  - write: {key: m1, values: {}, then: [action_confirm]}
+  - find: {key: mp1, field: [m1, picking_ids]}
+  - done: {record: mp1, at: 0, tracking: PNTE00000000101}
+  - order: {key: m2, partner: library, at: 0, lines: [[chair, 2]]}
+  - ship: {order: m2, carrier: mpl}
+  - write: {key: m2, values: {}, then: [action_confirm]}
+  - find: {key: mp2, field: [m2, picking_ids]}
+  - done: {record: mp2, at: 0, tracking: PNTE00000000102}
+  - order: {key: m3, partner: school, at: 0, lines: [[lamp, 10]]}
+  - ship: {order: m3, carrier: mpl}
+  - write: {key: m3, values: {}, then: [action_confirm]}
+  - find: {key: mp3, field: [m3, picking_ids]}
+  - done: {record: mp3, at: 0, tracking: PNTE00000000103}
+  - write: {key: mp1, sudo: true, values: {mpl_parcel_number: PNTE00000000101}}
+  - write: {key: mp2, sudo: true, values: {mpl_parcel_number: PNTE00000000102}}
+  - write: {key: mp3, sudo: true, values: {mpl_parcel_number: PNTE00000000103}}
+  - shot: {id: setup-configuration-mpl-manifest-close, path: /odoo/action-delivery_mpl.action_mpl_shipment_close, ready: ".modal %line_ids tr.o_data_row", do: [{click: ".modal tr.o_data_row:nth-child(3) td:nth-child(2)"}, {click: ".modal tr.o_selected_row td[name=selected] input:not([disabled])"}, {click: ".modal .modal-title"}, {pause: 500}], mark: [".modal th[data-name=selected], .modal td[name=selected]", ".modal button[name=action_close]"], crop: modal}

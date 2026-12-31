@@ -3,8 +3,9 @@
 base: spain
 country: es
 app: account.menu_finance
-modules: [contacts, sale_management, eyssen_accountant, om_account_asset, l10n_es, l10n_es_edi_verifactu, l10n_es_edi_facturae,
-          l10n_es_aeat_mod303, l10n_es_aeat_mod123, l10n_es_aeat_mod193, l10n_es_aeat_mod202, l10n_es_asset]
+modules: [contacts, sale_management, account_bookkeeping, om_account_asset, l10n_es, l10n_es_edi_verifactu,
+          l10n_es_edi_facturae, l10n_es_aeat_mod303, l10n_es_aeat_mod123, l10n_es_aeat_mod193, l10n_es_aeat_mod202,
+          l10n_es_asset]
 
 steps:
   - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}

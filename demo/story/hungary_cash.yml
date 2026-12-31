@@ -3,7 +3,8 @@
 base: hungary_cash
 country: hu
 app: account.menu_finance
-modules: [contacts, sale_management, eyssen_accountant, eyssen_l10n_hu, eyssen_cashregister, eyssen_account_bank_statement_import_otp]
+modules: [contacts, sale_management, account_bookkeeping, l10n_hu, l10n_hu_sale, l10n_hu_purchase, account_cash_register,
+          account_statement_import_bank_formats]
 
 steps:
   - write: {key: company, sudo: true, values: {vat_hu: 12345676-2-06, vat: HU12345676, nav_enable: false}}
@@ -55,4 +56,4 @@ steps:
         - {pause: 800}
       mark: ".modal %discrepancy_msg"
       crop: modal
-  - shot: {id: accounting-bank-statement-import-wizard, path: /odoo/action-eyssen_account_bank_statement_import_otp.account_bank_import_otp_action, ready: ".modal-content", mark: ".modal .o_field_boolean", crop: modal}
+  - shot: {id: accounting-bank-statement-import-wizard, path: /odoo/action-account_statement_import_bank_formats.account_statement_file_import_action, ready: ".modal %file_format", mark: [".modal %file_format", ".modal .o_field_boolean"], crop: modal}

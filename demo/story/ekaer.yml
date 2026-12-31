@@ -2,7 +2,8 @@
 base: ekaer
 country: hu
 app: stock.menu_stock_root
-modules: [contacts, sale_management, sale_stock, stock_delivery, eyssen_accountant, eyssen_l10n_hu, eyssen_l10n_hu_ekaer]
+modules: [contacts, sale_management, sale_stock, stock_delivery, account_bookkeeping, l10n_hu, l10n_hu_sale, l10n_hu_purchase,
+          l10n_hu_ekaer]
 
 steps:
   - write: {key: company, values: {vat_hu: 12345676-2-06, vat: HU12345676}}
@@ -17,5 +18,7 @@ steps:
   - shot: {id: inventory-ekaer-picking-button, record: out, open: stock.action_picking_tree_outgoing, mark: "button[name=action_create_ekaer]"}
   - write: {key: out, values: {}, then: [action_create_ekaer]}
   - find: {key: ek, model: ekaer, domain: []}
-  - write: {key: ek, sudo: true, values: {vehicle_platenumber: ABC-123, vehicle_country_id: "@xml:base.hu", carrier: Minta Fuvar Kft., load_date: {day: 0, hour: "13:00"}, arrival_date: {day: 0, hour: "18:00"}, tcn: E0000000000000, state: sent}}
-  - shot: {id: inventory-ekaer-form, record: ek, open: eyssen_l10n_hu_ekaer.ekaer_action, tab: items, mark: ["button[name=action_modify], button[name=action_finalize], button[name=action_correction], button[name=action_delete], button[name=action_query]", "%tcn"]}
+  - write: {key: ek, sudo: true, values: {vehicle_platenumber: ABC-123, vehicle_country_id: "@xml:base.hu", carrier: Minta Fuvar Kft., load_date: {day: 0, hour: "13:00"}, arrival_date: {day: 0, hour: "18:00"}, unanswered_operation: create}}
+  - shot: {id: inventory-ekaer-no-answer, record: ek, open: l10n_hu_ekaer.ekaer_action, mark: [".alert-warning:has(%unanswered_operation)", "button[name=action_send_again]"], crop: form}
+  - write: {key: ek, sudo: true, values: {unanswered_operation: false, tcn: E0000000000000, state: sent}}
+  - shot: {id: inventory-ekaer-form, record: ek, open: l10n_hu_ekaer.ekaer_action, tab: items, mark: ["button[name=action_modify], button[name=action_finalize], button[name=action_correction], button[name=action_delete], button[name=action_query]", "%tcn"]}

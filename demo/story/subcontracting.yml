@@ -1,7 +1,8 @@
 # Subcontracting: basic, with components sent to the subcontractor, and with components dropshipped to it.
 base: subcontracting
 app: mrp.menu_mrp_root
-modules: [contacts, eyssen_accountant, purchase, stock, mrp, mrp_subcontracting, mrp_subcontracting_purchase, mrp_subcontracting_dropshipping]
+modules: [contacts, account_bookkeeping, purchase, stock, mrp, mrp_subcontracting, mrp_subcontracting_purchase,
+          mrp_subcontracting_dropshipping]
 
 steps:
   - find: {key: wh, model: stock.warehouse, domain: [[company_id, "=", "@company"]]}

@@ -1,11 +1,11 @@
 # Project, Field Service and Timesheets.
 base: services
 app: project.menu_main_pm
-modules: [contacts, sale_management, sale_timesheet, purchase, hr_timesheet, project_gantt, eyssen_project_category, eyssen_project_fsm,
-          eyssen_project_worksheet, eyssen_project_product, eyssen_project_sla, eyssen_project_task_priority,
-          eyssen_project_template, eyssen_invoice_from_timesheet, timesheet_view_calendar, project_timesheet_holidays]
+modules: [contacts, sale_management, sale_timesheet, purchase, hr_timesheet, project_gantt, project, sale_project,
+          project_worksheet, project_product, project_sla, hr_timesheet_service, project_timesheet_holidays]
 
 steps:
+  - settings: {group_project_category: true, group_project_task_priority: true, group_project_template: true, group_project_field_service: true, group_project_task_pricelist: true}
   - settings: {use_invoice_terms: false, group_project_recurring_tasks: true, group_project_task_dependencies: true, group_project_milestone: true, group_project_stages: false}
   - record: {key: mail_domain, model: mail.alias.domain, values: {name: eyssen.example, company_ids: ["@xml:base.main_company"]}}
   - record:
@@ -21,13 +21,13 @@ steps:
   - record: {key: s2, model: account.analytic.line.service, values: {name: {en: Assembly, hu: Szerelés, es: Montaje, ro: Montaj}, product_id: "@work", billing_rate: 100}}
   - record: {key: s3, model: account.analytic.line.service, values: {name: {en: Senior assembly, hu: Vezető szerelő, es: Montaje sénior, ro: Montaj senior}, product_id: "@work", billing_rate: 150}}
   - record: {key: s1, model: account.analytic.line.service, values: {name: {en: Assistance, hu: Segédmunka, es: Asistencia, ro: Asistență}, product_id: "@work", billing_rate: 70}}
-  - shot: {id: services-timesheets-services-list, open: eyssen_invoice_from_timesheet.account_analytic_line_service_action, do: [{click: "first: td[name=billing_rate]"}], mark: "th[data-name=billing_rate], td[name=billing_rate]"}
+  - shot: {id: services-timesheets-services-list, open: hr_timesheet_service.account_analytic_line_service_action, do: [{click: "first: td[name=billing_rate]"}], mark: "th[data-name=billing_rate], td[name=billing_rate]"}
 
   # --- Categories and SLA ----------------------------------------------------------------------------
   - record: {key: fsm, model: project.category, values: {name: {en: Field Service, hu: Helyszíni szolgáltatás, es: Servicio externo, ro: Service pe teren}, color: 4, sequence: 1, type_fsm: true, type_worksheet: true, type_product: true}}
   - record: {key: support, model: project.category, values: {name: {en: Support, hu: Támogatás, es: Soporte, ro: Suport}, color: 2, sequence: 2, type_sla: true}}
   - record: {key: internal, model: project.category, values: {name: {en: Internal, hu: Belső, es: Interno, ro: Intern}, color: 7, sequence: 3}}
-  - shot: {id: services-project-category-list, open: &cats eyssen_project_category.action_project_category, do: [{click: "first: td[name=name]"}], mark: "th[data-name=type_fsm], th[data-name=type_worksheet], th[data-name=type_product], th[data-name=type_sla], td[name=type_fsm], td[name=type_worksheet], td[name=type_product], td[name=type_sla]"}
+  - shot: {id: services-project-category-list, open: &cats project.action_project_category, do: [{click: "first: td[name=name]"}], mark: "th[data-name=type_fsm], th[data-name=type_worksheet], th[data-name=type_product], th[data-name=type_sla], td[name=type_fsm], td[name=type_worksheet], td[name=type_product], td[name=type_sla]"}
   - shot: {id: services-field-service-category-options, open: *cats, do: [{click: "first: td[name=name]"}], mark: "tr.o_selected_row td[name=type_fsm], tr.o_selected_row td[name=type_worksheet], tr.o_selected_row td[name=type_product]"}
 
   - record: {key: st_new, model: project.task.type, values: {name: &new {en: New, hu: Új, es: Nuevo, ro: Nou}, sequence: 1, user_id: false}}
@@ -51,7 +51,7 @@ steps:
         exclude_stage_ids: ["@st_wait"]
         escalation_ids: [{name: {en: Notify the manager, hu: Vezető értesítése, es: Avisar al responsable, ro: Notificarea managerului}, trigger: urgent, action_type: notify, notify_user_ids: ["@xml:base.user_admin"]}, {name: {en: Raise the priority, hu: Prioritás emelése, es: Subir la prioridad, ro: Creșterea priorității}, trigger: breach, action_type: priority, new_priority: "2"}]
   - record: {key: sla2, model: project.sla, values: {name: {en: Repair - 3 days, hu: Javítás - 3 nap, es: Reparación - 3 días, ro: Reparație - 3 zile}, sla_type: stage, time: 24, time_unit: hours, time_urgent: 6, warning_hours: 4, calendar_id: "@week", done_stage_ids: ["@st_done"], exclude_stage_ids: ["@st_wait"]}}
-  - shot: {id: services-project-sla-form, record: sla2, open: eyssen_project_sla.action_project_sla, mark: ["%sla_type", "%time, %time_unit", "%exclude_stage_ids"]}
+  - shot: {id: services-project-sla-form, record: sla2, open: project_sla.action_project_sla, mark: ["%sla_type", "%time, %time_unit", "%exclude_stage_ids"]}
 
   # --- The project: fitting out a library ------------------------------------------------------------
   - record:
@@ -82,8 +82,8 @@ steps:
   - shot: {id: services-field-service-project-categories, record: field, open: &edit project.open_view_project_all_config, mark: "%category_ids"}
   - shot: {id: services-field-service-task-location, record: f1, open: &tasks project.action_view_all_task, mark: "%partner_location_id"}
   - shot: {id: services-field-service-products-tab, record: f1, open: *tasks, tab: product, mark: ["a.nav-link[name=product]", "%product_ids"]}
-  - shot: {id: services-field-service-worksheet-buttons, record: f1, open: *tasks, mark: "button[name=action_preview_worksheet], button[name='@xml:eyssen_project_worksheet.action_report_project_task_worksheet']"}
-  - paper: {id: services-field-service-worksheet-pdf, report: eyssen_project_worksheet.action_report_project_task_worksheet, record: f1, pages: [1]}
+  - shot: {id: services-field-service-worksheet-buttons, record: f1, open: *tasks, mark: "button[name=action_preview_worksheet], button[name='@xml:project_worksheet.action_report_project_task_worksheet']"}
+  - paper: {id: services-field-service-worksheet-pdf, report: project_worksheet.action_report_project_task_worksheet, record: f1, pages: [1]}
 
   # --- Project pages ---------------------------------------------------------------------------------
   - shot: {id: services-project-gantt-view, open: project.action_view_all_task, view: gantt, context: {search_default_project_id: "@lib", group_by: [user_ids]}, domain: [[project_id, "=", "@lib"]], do: [{click: ".o_gantt_toolbar button.btn-primary"}, {click: "last: .o_gantt_toolbar .o-dropdown-caret"}, {wait: .o_gantt_column_item}, {click: ".o_gantt_column_item:nth-of-type(4)"}, {click: ".o_gantt_column_item:nth-of-type(5)"}, {click: ".o_gantt_column_item:nth-of-type(6)"}, {click: ".o_gantt_column_item:nth-of-type(7)"}, {click: ".o_gantt_column_item:nth-of-type(8)"}, {key: Escape}], mark: ["first: .o_gantt_scale_selector, .o_view_scale_selector, .o_web_gantt_scales", "first: .gantt_task_line.o_gantt_overlap"]}
@@ -92,7 +92,9 @@ steps:
   - shot: {id: services-project-task-email-alias, record: lib, open: *edit, tab: settings, mark: "[name=alias_def]", crop: form}
   - shot: {id: services-timesheets-contains-services, record: lib, open: *edit, tab: contains_services, mark: "%contains_services_ids", crop: form}
   - shot: {id: services-project-top-bar, path: "/odoo/project/@lib/tasks", do: [{click: ".o_control_panel button:has(.fa-sliders)"}], mark: ".o-dropdown--menu, .o_control_panel_navigation .o_embedded_actions, .o_embedded_actions"}
-  - shot: {id: services-project-settings-page, open: project.project_config_settings_action, mark: ".o_setting_box:has(%group_project_recurring_tasks), .o_setting_box:has(%group_project_task_dependencies), .o_setting_box:has(%group_project_stages), .o_setting_box:has(%group_project_milestone)"}
+  - settings: {group_project_stages: true, group_project_rating: true}
+  - shot: {id: services-project-settings-page, open: project.project_config_settings_action, mark: ".o_settings_container:has(> #recurring_tasks_setting)", crop: .o_action_manager}
+  - settings: {group_project_stages: false, group_project_rating: false}
   - shot: {id: services-project-profitability-report, path: "/odoo/project/@lib/project-dashboard", mark: ".o_rightpanel_section[name=profitability]"}
   - shot:
       id: services-project-task-shortcuts
@@ -102,14 +104,14 @@ steps:
       crop: .o_action_manager
       pad: 0
   - shot: {id: services-project-task-dependency, record: t3, open: *tasks, tab: task_dependencies, mark: ["%depend_on_ids", "button[name=action_dependent_tasks]"]}
-  - shot: {id: services-project-task-priority, open: *tasks, view: list, domain: [[project_id, "=", "@lib"]], do: [{click: .o_searchview_dropdown_toggler}], mark: ["th[data-name=priority], td[name=priority]", ".o_filter_menu .o_menu_item:nth-last-child(-n+4)"]}
+  - shot: {id: services-project-task-priority, open: *tasks, view: list, domain: [[project_id, "=", "@lib"]], do: [{click: .o_searchview_dropdown_toggler}], mark: ["th[data-name=priority], td[name=priority]", ".o_filter_menu > :nth-child(n+9):nth-child(-n+12)"]}
 
   # Templates
   - record:
       key: tpl
       model: project.template
       values: {name: {en: Furniture installation, hu: Bútorszerelés, es: Instalación de muebles, ro: Montaj mobilier}, stage_ids: ["@st_new", "@st_plan"], stages: {en: "On site, Invoiced|", hu: "Helyszínen, Számlázva|", es: "En las instalaciones, Facturado|", ro: "La client, Facturat|"}, allow_timesheets: true, allow_billable: true, tag_ids: ["@tag_school"], category_ids: ["@fsm"], tasks: {en: "Site survey\nInstallation\nHandover", hu: "Helyszíni felmérés\nTelepítés\nÁtadás", es: "Visita previa\nInstalación\nEntrega", ro: "Vizită la fața locului\nMontaj\nPredare"}}
-  - shot: {id: services-project-template-form, record: tpl, open: eyssen_project_template.action_project_template, mark: ["%stages", "%tasks"]}
+  - shot: {id: services-project-template-form, record: tpl, open: project.action_project_template, mark: ["%stages", "%tasks"]}
   - shot:
       id: services-project-template-selection
       open: *projects
@@ -134,11 +136,10 @@ steps:
   - find: {key: status1, model: project.task.sla.status, domain: [[task_id, "=", "@c6"], [sla_id, "=", "@sla1"]]}
   - write: {key: status1, sudo: true, values: {state: urgent}}
   - shot: {id: services-project-sla-task-tab, record: c6, open: *tasks, tab: sla, mark: "th[data-name=state], td[name=state]"}
-  - shot: {id: services-project-sla-analysis, open: eyssen_project_sla.action_project_sla_report, view: pivot, context: {pivot_row_groupby: [sla_id], pivot_column_groupby: [state]}}
+  - shot: {id: services-project-sla-analysis, open: project_sla.action_project_sla_report, view: pivot, context: {pivot_row_groupby: [sla_id], pivot_column_groupby: [state]}}
 
   # --- Timesheets ------------------------------------------------------------------------------------
-  - shot: {id: services-timesheets-settings, open: hr_timesheet.hr_timesheet_config_settings_action, app: &time hr_timesheet.timesheet_menu_root, mark: "#time_unit_timesheets_setting"}
-  - shot: {id: services-timesheets-calendar-view, open: hr_timesheet.timesheet_action_all, app: *time, view: calendar, mark: [".o_cp_switch_buttons", ".o_view_scale_selector, .scale_button_selection"]}
+  - shot: {id: services-timesheets-settings, open: hr_timesheet.hr_timesheet_config_settings_action, app: &time hr_timesheet.timesheet_menu_root, mark: ".o_settings_container:has(#time_unit_timesheets_setting)"}
   - shot: {id: services-timesheets-time-off-setting, open: hr_timesheet.hr_timesheet_config_settings_action, app: *time, mark: ".o_setting_box:has(%module_project_timesheet_holidays), .o_setting_box:has(%internal_project_id)"}
   - find: {key: paid, model: hr.leave.type, domain: [[id, "=", "@xml:hr_holidays.holiday_status_cl"]]}
   - write: {key: paid, values: {company_id: "@company"}}
@@ -147,5 +148,4 @@ steps:
   - record: {key: holiday, model: hr.leave, values: {employee_id: "@me", holiday_status_id: "@paid", request_date_from: {day: 6}, request_date_to: {day: 8}, name: &trip {en: Family trip, hu: Családi utazás, es: Viaje familiar, ro: Călătorie cu familia}}}
   - write: {key: holiday, values: {}, then: [action_validate]}
   - shot: {id: services-timesheets-time-off-request, record: holiday, open: hr_holidays.hr_leave_action_my, app: hr_holidays.menu_hr_holidays_root, crop: form}
-  - shot: {id: services-timesheets-time-off-generated, open: &mine hr_timesheet.act_hr_timesheet_line, app: *time, view: calendar, mark: "last: .fc-daygrid-day:has(.o_event)"}
-  - shot: {id: services-timesheets-time-off-cell-detail, open: *mine, app: *time, view: calendar, do: [{click: "last: .o_event"}], mark: .o_cw_popover, crop: .o_action_manager}
+  - shot: {id: services-timesheets-time-off-generated, open: hr_timesheet.act_hr_timesheet_line, app: *time, view: list, context: {}, domain: [[employee_id, "=", "@me"], [date, "<", "2026-12-01"]], mark: "tr.o_data_row:nth-child(-n+3)"}

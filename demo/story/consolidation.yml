@@ -1,7 +1,7 @@
 # Two companies that share accounts: the mapping of codes, the company selector and splitting an account again.
 base: consolidation
 app: account.menu_finance
-modules: [contacts, sale_management, eyssen_accountant]
+modules: [contacts, sale_management, account_bookkeeping]
 
 steps:
   - record: {key: c2, model: res.company, sudo: true, values: {name: {en: "eYssen Austin", hu: "eYssen Szeged", es: "eYssen Valencia", ro: "eYssen Cluj"}, parent_id: false, currency_id: "@company.currency_id", country_id: "@company.country_id"}}

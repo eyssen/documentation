@@ -1,7 +1,9 @@
 # Smaller general pages: the interface, developer mode, apps, printing, scheduled values, audit, outside services.
 base: general_more
 app: base.menu_administration
-modules: [contacts, eyssen_accountant, crm, sale_management, stock, point_of_sale, pos_restaurant, printnode, value_scheduler, auditlog, eyssen_data_audit, mail_plugin, base_geolocalize, web_unsplash, cloud_storage_google, base_report_paper_muncher]
+modules: [contacts, account_bookkeeping, crm, sale_management, stock, point_of_sale, pos_restaurant, printnode,
+          value_scheduler, stock_valuation_audit, mail_plugin, base_geolocalize, web_unsplash, cloud_storage_google,
+          base_report_paper_muncher]
 
 steps:
   - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
@@ -13,12 +15,15 @@ steps:
   # --- The interface ---------------------------------------------------------------------------------------
   - shot: {id: general-backend-interface-login, path: /web/login, guest: true, ready: .oe_login_form, mark: ".oe_login_form"}
   - shot: {id: general-backend-interface-home-menu-search, open: &quotes sale.action_quotations_with_onboarding, app: &sale sale.sale_menu_root, view: list, do: [{click: ".o_navbar_apps_menu button, .eyssen_dock_collapsed"}, {wait: ".eyssen_apps_search input"}, {type: [".eyssen_apps_search input", {en: quo, hu: aján, es: presu, ro: ofer}]}, {wait: ".eyssen_apps_search_results li"}], mark: [".eyssen_apps_search_box", "first: .eyssen_apps_search_results li"]}
+  - settings: {group_chatter_tools: true, group_dialog_size: true}
   - shot: {id: general-backend-interface-appsbar-positions, open: *quotes, app: *sale, view: list, do: [{click: ".o_user_menu button"}, {click: "[data-menu=settings]"}, {wait: ".modal %appsbar_position"}], mark: ".modal %appsbar_position", crop: modal}
   - find: {key: us, model: res.company, domain: [[id, "=", "@xml:base.main_company"]]}
   - write: {key: me_user, values: {appsbar_position: left_large}}
   - shot: {id: general-backend-interface-left-large, open: *quotes, app: *sale, view: list, mark: ".eyssen_appsbar_sidebar"}
   - write: {key: me_user, values: {appsbar_position: bottom_dock}}
-  - shot: {id: general-backend-interface-theme-settings, open: &conf base_setup.action_general_configuration, mark: ".o_setting_box:has(%appsbar_image), .o_setting_box:has(%eyssen_color_brand)"}
+  - settings: {group_list_column_width: true}
+  - shot: {id: general-backend-interface-theme-settings, open: &conf base_setup.action_general_configuration, mark: ".o_setting_box:has(%appsbar_image), .o_setting_box:has(%backend_color_brand)"}
+  - settings: {group_list_column_width: false, group_chatter_tools: false, group_dialog_size: false}
   - shot: {id: general-developer-mode-settings, open: *conf, mark: ".o_widget_res_config_dev_tool"}
   - shot: {id: general-developer-mode-bug-menu, open: *quotes, app: *sale, view: list, debug: true, do: [{click: ".o_debug_manager button"}, {wait: ".o-dropdown--menu"}], mark: ".o_debug_manager button"}
   - shot: {id: general-developer-mode-technical-menu, open: *conf, debug: true, do: [{click: ".o_menu_sections [data-menu-xmlid='base.menu_custom']"}, {wait: ".o-dropdown--menu"}], mark: ".o_menu_sections [data-menu-xmlid='base.menu_custom']"}
@@ -51,16 +56,11 @@ steps:
   # --- Audit -----------------------------------------------------------------------------------------------
   - find: {key: pmodel, model: ir.model, domain: [[model, "=", res.partner]]}
   - find: {key: wdate, model: ir.model.fields, domain: [[model, "=", res.partner], [name, "=", write_date]]}
-  - record: {key: rule, model: auditlog.rule, values: {name: {en: "Contacts audit", hu: "Kapcsolatok naplózása", es: "Auditoría de contactos", ro: "Audit contacte"}, model_id: "@pmodel", log_type: full, users_to_exclude_ids: ["@xml:base.user_root"], fields_to_exclude_ids: ["@wdate"], log_read: false, log_write: true, log_unlink: true, log_create: true}}
-  - shot: {id: general-audit-log-rule, record: rule, open: auditlog.action_auditlog_rule_tree, debug: true, mark: ["button[name=subscribe]", "%log_read, %log_write, %log_unlink, %log_create"]}
-  - record: {key: lg, sudo: true, model: auditlog.log, values: {name: {field: [library, name]}, model_id: "@pmodel", model_name: {field: [pmodel, name]}, model_model: res.partner, res_id: "@library", user_id: "@me_user", method: write, log_type: full, line_ids: [{field_id: {search: [ir.model.fields, [[model, "=", res.partner], [name, "=", phone]]]}, old_value: {en: "+1 512-555-0110", hu: "+36 20 000 0110", es: "+34 600 00 01 10", ro: "+40 700 000 110"}, new_value: {en: "+1 512-555-0148", hu: "+36 20 000 0148", es: "+34 600 00 01 48", ro: "+40 700 000 148"}, old_value_text: {en: "+1 512-555-0110", hu: "+36 20 000 0110", es: "+34 600 00 01 10", ro: "+40 700 000 110"}, new_value_text: {en: "+1 512-555-0148", hu: "+36 20 000 0148", es: "+34 600 00 01 48", ro: "+40 700 000 148"}}, {field_id: {search: [ir.model.fields, [[model, "=", res.partner], [name, "=", user_id]]]}, old_value: "7", new_value: "2", old_value_text: {en: "Laura Bennett", hu: "Szabó Eszter", es: "Marta Serrano Gil", ro: "Ioana Stan"}, new_value_text: {field: [me_user, name]}}]}}
-  - shot: {id: general-audit-log-log-form, record: lg, open: auditlog.action_auditlog_log_tree, debug: true, mark: "%line_ids"}
   - record: {key: sva, sudo: true, model: product.stock.valuation, values: {date: {day: 0, hour: "10:00"}, error_count: 2, sum_svl_value: {round: 17760}, sum_acc_value: {round: 16842}, sum_bill_value: {round: 17760}, line_ids: [{product_id: "@desk", sum_svl_value: {round: 3900}, sum_acc_value: {round: 3900}, sum_bill_value: {round: 3900}, has_error: false}, {product_id: "@chair", sum_svl_value: {round: 5400}, sum_acc_value: {round: 4860}, sum_bill_value: {round: 5400}, has_error: true}, {product_id: "@lamp", sum_svl_value: {round: 2280}, sum_acc_value: {round: 2280}, sum_bill_value: {round: 2280}, has_error: false}, {product_id: "@drawer", sum_svl_value: {round: 1740}, sum_acc_value: {round: 1740}, sum_bill_value: {round: 1740}, has_error: false}, {product_id: "@shelf", sum_svl_value: {round: 3780}, sum_acc_value: {round: 3402}, sum_bill_value: {round: 3780}, has_error: true}, {product_id: "@cablebox", sum_svl_value: {round: 660}, sum_acc_value: {round: 660}, sum_bill_value: {round: 660}, has_error: false}]}}
-  - shot: {id: general-data-audit-form, record: sva, open: eyssen_data_audit.product_stock_valuation_action, debug: true, mark: [".o_statusbar_buttons", "%error_count"]}
+  - shot: {id: general-data-audit-form, record: sva, open: stock_valuation_audit.product_stock_valuation_action, debug: true, mark: [".o_statusbar_buttons", "%error_count"]}
 
   # --- Settings and outside services -----------------------------------------------------------------------
   - shot: {id: general-pdf-engine-settings, open: *conf, mark: ".o_setting_box:has(%report_pdf_engine_default)"}
-  - shot: {id: general-eyssen-erp-settings-page, open: *conf, do: [{click: ".settings_tab [data-key=eyssen_base]"}, {wait: "%module_eyssen_backend_theme"}], mark: ".settings_tab [data-key=eyssen_base]"}
   - settings: {unsplash_access_key: EXAMPLE-ACCESS-KEY, unsplash_app_id: "000000", google_translate_api_key: EXAMPLE-KEY-0000, geoloc_provider_id: {search: [base.geo_provider, [[tech_name, "=", googlemap]]]}, geoloc_provider_googlemap_key: EXAMPLE-KEY-0000}
   - shot: {id: general-unsplash-setting, open: *conf, mark: "%unsplash_access_key, %unsplash_app_id"}
   - shot: {id: general-geolocation-google-key, open: *conf, mark: "%geoloc_provider_googlemap_key"}

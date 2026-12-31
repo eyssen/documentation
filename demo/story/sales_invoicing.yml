@@ -1,7 +1,7 @@
 # Sales > Invoicing: down payments, invoicing policy, pro-forma, milestones, expenses, time and materials.
 base: sales_invoicing
 modules: [contacts, sale_management, sale_stock, sale_project, sale_timesheet, sale_expense, sale_purchase, purchase,
-          eyssen_accountant]
+          account_bookkeeping]
 
 steps:
   - sequence: {code: sale.order, next: 42}

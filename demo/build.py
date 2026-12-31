@@ -133,6 +133,28 @@ def store(raw, marks, sid, lang, check=False):
     return 'changed' if old else 'new'
 
 
+def note_areas(areas, marks, raw, sid, lang):
+    """Keep what the reader can point at in the picture; `demo/areas.py` puts it into the theme."""
+    with Image.open(raw) as picture:
+        width, height = picture.size
+
+    def place(name, box, gap=0):
+        x, y = max(0, (box['x'] - gap) * mark.SCALE), max(0, (box['y'] - gap) * mark.SCALE)
+        r, b = min(width, (box['r'] + gap) * mark.SCALE), min(height, (box['b'] + gap) * mark.SCALE)
+        return [name, *(round(100 * v / whole, 2) for v, whole in ((x, width), (y, height), (r - x, width), (b - y, height)))]
+
+    def apart(a, b):
+        return a[1] + a[3] <= b[1] or b[1] + b[3] <= a[1] or a[2] + a[4] <= b[2] or b[2] + b[4] <= a[2]
+    found = [place(name, box, mark.GAP) for name, box in zip(areas['marked'], marks) if name]
+    for other in areas['others']:
+        spot = place(other['text'], other)
+        if len(found) < 3 and all(apart(spot, one) and spot[0] != one[0] for one in found):
+            found.append(spot)
+    target = Path(os.environ['DEMO_DATA']) / 'areas' / f'{sid}.{lang}.json'
+    target.parent.mkdir(exist_ok=True)
+    target.write_text(json.dumps([width, height, found, [n is None for n in areas['marked']].count(True)], ensure_ascii=False))
+
+
 def redraw_marks():
     for clean in sorted((Path(os.environ['DEMO_DATA']) / 'clean').glob('*.png')):
         sid, lang = clean.stem.rsplit('.', 1)
@@ -343,6 +365,8 @@ class Story:
                        'logo': base64.b64encode((Path(OWL) / world['company_logo']).read_bytes()),
                        'iap_enrich_auto_done': True})  # no lookup of the company at an online service
         env['account.chart.template'].try_loading(conf['chart'], company, install_demo=False)
+        if self.story.get('country') == 'hu' and 'l10n_hu_invoicing' in company._fields:  # a page about Hungary
+            company.l10n_hu_invoicing = True
         # The cash journal has a currency of its own, so without one the bank would not be proposed for payments.
         env['account.journal'].search([('type', '=', 'bank')]).write({'currency_id': currency.id})
         if tax := dict(world['sales_tax'].get(place, {})):
@@ -352,7 +376,7 @@ class Story:
         env['product.pricelist'].with_context(active_test=False).search([]).write({'currency_id': currency.id})
         user = env.ref('base.user_admin')
         user.write({'name': world['user'][place], 'lang': conf['code'], 'tz': conf['tz'], 'password': PASSWORD,
-                    'email': 'sales@eyssen.example', 'signature': False, 'eyssen_color_scheme': 'light'})
+                    'email': 'sales@eyssen.example', 'signature': False, 'color_scheme': 'light'})
         self.keep_accounts(company)
         if 'stock.warehouse' in env:
             env['stock.warehouse'].search([]).write({'name': vals['name']})
@@ -789,6 +813,18 @@ class Story:
         if s.get('pay'):
             self.step_pay({'key': s['key']})
 
+    def step_folder(self, s):
+        """A folder of the Documents app with its rights: `access` is a list of [user or group, role, last day]."""
+        from odoo.addons.document_management.tools.service import service, unmarked
+        rows = []
+        for holder, role, *until in s.get('access', []):
+            record = self.env.ref(holder[5:]) if holder.startswith('@xml:') else self.env[self.models[holder[1:]]].browse(self.ids[holder[1:]])
+            rows.append(Command.create({'user_id' if record._name == 'res.users' else 'group_id': record.id, 'role': role,
+                                        'expires_on': self.value(until[0]) if until else False}))
+        self.keep(s['key'], unmarked(service(self.env['document.folder']).create({
+            'name': self.value(s['name']), 'parent_id': self.ids[s['parent']] if 'parent' in s else False,
+            'inherit_access': 'parent' in s, 'access_ids': rows})))
+
     def step_move(self, s):
         """Short form for an invoice, bill or refund. A line is [product or a text of several words, quantity, price]; the price is a round sum
         (see ROUND), or in the currency of the document with `raw`."""
@@ -808,6 +844,8 @@ class Story:
             'date': moment.date(), **{k: self.value(v) for k, v in s.get('values', {}).items()}, 'invoice_line_ids': lines})
         self.keep(s['key'], move)
         if s.get('post') or s.get('pay'):
+            if 'delivery_date' in s.get('values', {}):  # a later computation empties it
+                move.delivery_date = self.value(s['values']['delivery_date'])
             move.action_post()
         if s.get('pay'):
             self.step_pay({'key': s['key'], 'at': s.get('at') if s['pay'] is True else s['pay']})
@@ -1120,6 +1158,7 @@ class Story:
                 action.context = repr({k: self.value(v) if isinstance(v, str) else v for k, v in s.pop('context').items()})
             if 'domain' in s:
                 action.domain = repr([tuple(self.value(v) for v in term) if isinstance(term, list) else term for term in s.pop('domain')])
+        s['answers'] = {call: self.texts(answer) for call, answer in s.get('answers', {}).items()}
         self.env.cr.commit()
         self.start_browser()
         self.browser('clock', {'now': self.today.isoformat() + 'Z'})
@@ -1142,7 +1181,15 @@ class Story:
         self.env.invalidate_all()  # the page may have saved something
         if action:
             action.write(before)
+        if answer.get('areas'):
+            note_areas(answer['areas'], answer['marks'], raw, sid, self.lang)
         self.result[sid] = store(raw, {'marks': answer['marks'], 'numbered': s.get('numbered', False)}, sid, self.lang, self.check)
+
+    def texts(self, val):
+        """The language versions anywhere in a structure, for answers that hold no record."""
+        if isinstance(val, dict):
+            return self.texts(val[self.lang]) if set(val) == set(LANGS) else {k: self.texts(v) for k, v in val.items()}
+        return [self.texts(v) for v in val] if isinstance(val, list) else val
 
     def meanwhile(self, s):
         with self.env.registry.cursor() as cr:

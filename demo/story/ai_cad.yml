@@ -3,10 +3,10 @@
 base: ai_cad
 extensions: [vector]
 app: mrp.menu_mrp_root
-modules: [contacts, sale_management, purchase, eyssen_accountant, mrp_cad_bom_import, ai_mrp_cad_bom]
+modules: [contacts, sale_management, purchase, account_bookkeeping, mrp_cad_bom_import, ai_mrp_cad_bom]
 
 steps:
-  - find: {key: s235, model: product.material, domain: [[id, "=", "@xml:eyssen_product_material.material_s235jr"]]}
+  - find: {key: s235, model: product.material, domain: [[id, "=", "@xml:product_material.material_s235jr"]]}
   - record:
       key: imp
       model: cad.bom.import

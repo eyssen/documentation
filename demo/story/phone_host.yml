@@ -2,7 +2,8 @@
 base: phone_host
 extensions: [vector]
 app: point_of_sale.menu_point_root
-modules: [contacts, eyssen_accountant, point_of_sale, pos_restaurant, pos_restaurant_appointment, ai_pos_restaurant_appointment]
+modules: [contacts, account_bookkeeping, point_of_sale, pos_restaurant, pos_restaurant_appointment,
+          ai_pos_restaurant_appointment]
 
 steps:
   - record: {key: cj, model: account.journal, values: {name: {en: "Bistro till", hu: "Bisztró kassza", es: "Caja del bistró", ro: "Casa bistro"}, type: cash, code: CSH7}}

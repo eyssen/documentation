@@ -1,10 +1,10 @@
 # Inventory: reports on stock, locations, moves and forecasts, the product catalog, locations that may be picked, warehouse form.
 base: inventory_reports
 app: stock.menu_stock_root
-modules: [contacts, sale_management, sale_stock, purchase_stock, mrp, product_expiry, pos_self_order, eyssen_stock_location_pickable, eyssen_stock_location_pickable_sale,
-          eyssen_stock_location_searchpanel, eyssen_stock_removal_priority]
+modules: [contacts, sale_management, sale_stock, purchase_stock, mrp, product_expiry, pos_self_order, stock]
 
 steps:
+  - settings: {group_stock_location_searchpanel: true, group_stock_removal_priority: true, group_stock_pick_categories: true}
   - settings: {group_stock_multi_locations: true, group_stock_adv_location: true, group_stock_production_lot: true}
   - write: {key: desk_template, values: {is_storable: true}}
   - write: {key: chair_template, values: {is_storable: true}}
@@ -108,12 +108,17 @@ steps:
   - shot: {id: inventory-locations-picking-search-panel, open: *locations, view: list, context: {}, mark: .o_search_panel}
   - shot: {id: inventory-locations-picking-removal-priority, record: rack1, open: *locations, mark: "%removal_priority", crop: form}
   - find: {key: goods, model: product.category, domain: [[id, "=", "@xml:product.product_category_all"]]}
-  - find: {key: prio, model: product.removal, domain: [[id, "=", "@xml:eyssen_stock_removal_priority.removal_priority"]]}
+  - find: {key: prio, model: product.removal, domain: [[id, "=", "@xml:stock.removal_priority"]]}
   - write: {key: goods, values: {removal_strategy_id: "@prio"}}
   - shot: {id: inventory-locations-picking-priority-strategy, record: goods, open: product.product_category_action_form, mark: "%removal_strategy_id", crop: form}
   - find: {key: chairc, field: [chair_template, categ_id]}
   - write: {key: chairc, values: {removal_strategy_id: "@prio"}}
   - write: {key: out, values: {allow_pick_categories: {replace: []}}}
-  - order: {key: e1, partner: school, at: 0, lines: [[chair, 14]], then: action_confirm}
-  - deliver: {order: e1, at: 0}
-  - paper: {id: inventory-locations-picking-delivery-slip-order, report: stock.action_report_delivery, record: e1_out, pages: [1]}
+  # The order of the names of the shelves differs from the order of their priorities.
+  - write: {key: rack6, values: {removal_priority: 10}}
+  - write: {key: rack4, values: {removal_priority: 100}}
+  - record: {key: stool, model: product.product, values: {name: {en: "Bar stool", hu: "Bárszék", es: "Taburete alto", ro: "Scaun de bar"}, is_storable: true, categ_id: "@chairc", list_price: {round: 90}}}
+  - stock: {at: -40, name: *open, lines: [[stool, 4, rack6], [stool, 5, rack4], [stool, 30, rack5]]}
+  - order: {key: e1, partner: school, at: 0, lines: [[stool, 14]], then: action_confirm}
+  - find: {key: e1_out, field: [e1, picking_ids]}
+  - paper: {id: inventory-locations-picking-delivery-slip-order, report: stock.action_report_picking, record: e1_out, pages: [1]}

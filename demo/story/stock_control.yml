@@ -1,10 +1,11 @@
 # Holds, negative stock, stock per warehouse, sizes of locations, and goods on consignment at customers.
 base: stock_control
 app: &app stock.menu_stock_root
-modules: [contacts, sale_management, sale_stock, sale_crm, account, stock, eyssen_base, eyssen_uom, eyssen_stock, eyssen_stock_disallow_negative_stock, eyssen_stock_advanced_stock, eyssen_stock_load, eyssen_consignment]
+modules: [contacts, sale_management, sale_stock, sale_crm, account, stock, uom, stock_warehouse_quantity, sale_consignment]
 
 steps:
-  - settings: {group_stock_multi_locations: true, group_stock_tracking_lot: true, group_stock_tracking_owner: true}
+  - settings: {group_uom_physical: true, group_stock_picking_hold: true, group_stock_pick_categories: true, group_stock_forecast_on_cards: true, group_stock_no_negative_quantity: true, group_stock_prevent_package_reservation: true}
+  - settings: {group_stock_multi_locations: true, group_stock_tracking_lot: true, group_stock_tracking_owner: true, group_stock_line_barcode: true, group_stock_line_bulk_add: true, group_stock_line_previous: true, group_stock_line_quantity_total: true}
   - find: {key: wh, model: stock.warehouse, domain: []}
   - write: {key: wh, values: {name: {en: "Main Warehouse", hu: "Központi raktár", es: "Almacén central", ro: "Depozit central"}}}
   - record: {key: store, model: stock.warehouse, values: {name: {en: Showroom, hu: Bemutatóterem, es: "Sala de exposición", ro: Showroom}, code: SHOP}}
@@ -28,8 +29,10 @@ steps:
   - find: {key: outtype, field: [wh, out_type_id]}
   - write: {key: outtype, values: {prevent_package_reservation: true}}
   - shot: {id: inventory-stock-control-prevent-package-reservation, record: outtype, open: stock.action_picking_type_list, mark: "%prevent_package_reservation", crop: form}
-  - shot: {id: inventory-stock-control-negative-stock-setting, setting: module_eyssen_stock_disallow_negative_stock_settings, app: base.menu_administration, do: &erp [{click: ".settings_tab .tab[data-key=eyssen_base]"}]}
-  - shot: {id: inventory-stock-control-advanced-stock-settings, open: base_setup.action_general_configuration, app: base.menu_administration, do: *erp, mark: ["%stock_advanced_stock_use_queue_job", "button[name*=recompute_all]"], crop: .o_action_manager}
+  - shot: {id: inventory-stock-control-negative-stock-setting, setting: stock_no_negative_quantity, open: stock.action_stock_config_settings}
+  - shot: {id: inventory-stock-control-advanced-stock-settings, open: stock.action_stock_config_settings, mark: ["%stock_advanced_stock_use_queue_job", "button[name*=recompute_all]"], crop: [".o_setting_box:has(%stock_advanced_stock_use_queue_job)"], pad: 14}
+  - shot: {id: inventory-stock-helpers-settings, open: stock.action_stock_config_settings, setting: stock_line_barcode, highlight: [], crop: [".o_settings_container:has(> #stock_line_barcode)"]}
+  - shot: {id: inventory-consignment-sales-switch, open: sale.action_sale_config_settings, app: &sales sale.sale_menu_root, setting: module_sale_consignment_sale_setting, crop: [".o_settings_container:has(> #module_sale_consignment_sale_setting)"]}
   - shot: {id: inventory-stock-control-allow-negative-product, record: shelf_template, open: &products stock.product_template_action_product, tab: inventory, mark: "%allow_negative_stock", crop: form}
   - order: {key: so3, partner: library, at: -1, lines: [[shelf, 40]], then: action_confirm}
   - find: {key: out3, field: [so3, picking_ids]}
@@ -44,10 +47,8 @@ steps:
   - call: {model: res.config.settings, method: recompute_all_stock_data}
   - shot: {id: inventory-stock-control-stock-data-widget, record: chair_template, open: *products, mark: "%stock_data_display", crop: form}
   - shot: {id: inventory-stock-control-product-list-columns, open: *products, view: list, context: {}, do: [{click: ".o_optional_columns_dropdown button"}, {wait: ".o-dropdown--menu .o-dropdown-item"}], mark: ".o-dropdown--menu", crop: .o_action_manager}
-  - shot: {id: inventory-stock-control-qty-at-date-popover, record: so2, app: &sales sale.sale_menu_root, do: [{click: "first: %order_line .fa-area-chart"}, {wait: .o_popover}], mark: "last: .o_popover table", crop: [.o_popover]}
+  - shot: {id: inventory-stock-control-qty-at-date-popover, record: so2, app: *sales, do: [{click: "first: %order_line .fa-area-chart"}, {wait: .o_popover}], mark: "last: .o_popover table", crop: [.o_popover]}
   - find: {key: stock, field: [wh, lot_stock_id]}
-  - record: {key: shelf1, model: stock.location, values: {name: {en: "Shelf 1", hu: "1. polc", es: "Estante 1", ro: "Raft 1"}, location_id: "@stock", dimension_x: 270, dimension_y: 110, dimension_z: 200, dimension_uom_id: "@xml:uom.product_uom_cm", weight: 1500}}
-  - shot: {id: inventory-stock-control-location-size-load, record: shelf1, open: stock.action_location_form, mark: ".o_inner_group:has(%dimension_x), .o_group:has(> .o_inner_group %dimension_x)", crop: form}
 
   # --- Consignment ------------------------------------------------------------------------------------
   - record: {key: cons, model: stock.location, values: {name: {en: Consignment, hu: Bizomány, es: Depósito, ro: Consignație}, usage: customer, location_id: "@xml:stock.stock_location_locations_partner"}}
@@ -88,7 +89,7 @@ steps:
   - write: {key: drawer_template, values: {consignment_sale_policy: disabled}}
   - order: {key: co2, partner: office_customer, at: 0, lines: [[drawer, 5]], values: {consignment_order: true}}
   - shot: {id: inventory-consignment-policy-warning, record: co2, app: *sales, mark: "%consignment_warning", crop: form}
-  - shot: {id: inventory-consignment-report-list, open: &csr eyssen_consignment.action_consignment_settlement_report, app: *sales, view: list, mark: "th[data-name=state], td[name=state]", crop: list}
+  - shot: {id: inventory-consignment-report-list, open: &csr sale_consignment.action_consignment_settlement_report, app: *sales, view: list, mark: "th[data-name=state], td[name=state]", crop: list}
   - shot: {id: inventory-consignment-settlement-form, record: r2, open: *csr, app: *sales, mark: ["th[data-name=settled_qty], td[name=settled_qty]", "button[name=action_set_all_settled], button[name=action_set_all_unsettled]"]}
   - shot: {id: inventory-consignment-bulk-products, record: r2, open: *csr, app: *sales, do: [{click: "button[name=action_add_bulk_product]"}, {wait: ".modal %data"}, {fill: [".modal %data textarea", "CHAIR-01;2\nLAMP-01;4\nCABLE-01;3"]}, {key: Tab}], mark: ".modal %format, .modal %based_on", crop: modal}
   - shot: {id: inventory-consignment-return-report, record: r3, open: *csr, app: *sales, mark: ["%type", "th[data-name=settled_qty], td[name=settled_qty]"], crop: form}

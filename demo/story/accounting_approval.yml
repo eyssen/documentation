@@ -1,7 +1,7 @@
 # Accounting: approval of invoices and bills. The module asks for a rule for every invoice, so it has a base of its own.
 base: accounting_approval
 app: account.menu_finance
-modules: [contacts, sale_management, purchase, eyssen_accountant, account_approval]
+modules: [contacts, sale_management, purchase, account_bookkeeping, account_approval]
 
 steps:
   - settings: {use_invoice_terms: false}
@@ -26,4 +26,9 @@ steps:
       mark: ".modal %approving_user_id"
       crop: modal
   - ui: {record: ap1, open: *bills, do: [{click: "button[name=action_post]"}, {click: ".modal %approving_user_id input"}, {click: ".o-autocomplete--dropdown-item"}, {click: ".modal button[name=send_request]"}]}
-  - shot: {id: accounting-invoice-approval-banner, record: ap1, open: *bills, mark: ".alert:has(button[name=action_approval_approve])", crop: form}
+  - shot: {id: accounting-invoice-approval-banner, record: ap1, open: *bills, tab: approvals, mark: [".alert:has(button[name=action_approval_approve])", "%approval_ids button[name=action_approve], %approval_ids button[name=action_reject], %approval_ids button[name=action_withdraw]"], crop: form}
+  - find: {key: ap1l, model: account.move.line, domain: [[move_id, "=", "@ap1"], [display_type, "=", product]]}
+  - write: {key: ap1l, values: {quantity: 1.25}}
+  - find: {key: first, model: approval.account.move.rule.line, domain: [[rule_id, "=", "@rule"], [user_ids, in, "@chief"]]}
+  - write: {key: first, sudo: true, values: {user_ids: ["@xml:base.user_admin", "@chief"]}}
+  - shot: {id: accounting-invoice-approval-changed, record: ap1, open: *bills, tab: approvals, do: [{click: "%approval_ids button[name=action_approve]"}, {click: ".modal footer .btn-primary"}, {wait: ".modal button[name=action_ask_again]"}], mark: ".modal tr.table-warning", crop: modal}

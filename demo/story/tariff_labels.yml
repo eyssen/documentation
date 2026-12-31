@@ -1,7 +1,8 @@
 # Product label designs, barcode pictures and the customs tariff of products.
 base: tariff_labels
 app: stock.menu_stock_root
-modules: [contacts, sale_management, stock, purchase_stock, eyssen_product_custom_label, eyssen_product_barcode, product_customs_tariff]
+modules: [contacts, sale_management, stock, purchase_stock, product_label_designer, product_barcode_generator,
+          product_customs_tariff]
 
 steps:
   - record: {key: paper, model: report.paperformat, sudo: true, values: {name: "40 x 20 mm", format: custom, page_width: 40, page_height: 20, margin_top: 1, margin_bottom: 1, margin_left: 1, margin_right: 1, header_spacing: 0, dpi: 90}}
@@ -45,7 +46,7 @@ steps:
               <div t-if="barcode" t-out="barcode"
                    t-options="{'widget': 'barcode', 'symbology': 'auto', 'img_style': barcode_size}"/>
           </div>
-  - shot: {id: inventory-labels-design-form, record: shelf_label, open: eyssen_product_custom_label.product_label_action, app: sale.sale_menu_root, mark: ["%name", "%label_design"]}
+  - shot: {id: inventory-labels-design-form, record: shelf_label, open: product_label_designer.product_label_action, app: sale.sale_menu_root, mark: ["%name", "%label_design"]}
   - shot:
       id: inventory-labels-custom-format
       open: stock.product_template_action_product
@@ -55,7 +56,7 @@ steps:
       mark: ".modal %print_format .o_radio_item:has([data-value^='custom_'])"
       crop: modal
   - settings: {product_barcode_type: ean13, product_barcode_length: 12}
-  - shot: {id: inventory-labels-barcode-settings, open: base_setup.action_general_configuration, app: base.menu_administration, do: [{click: ".settings_tab .tab[data-key=eyssen_base]"}, {wait: "%product_barcode_type"}], mark: ".d-flex:has(> %product_barcode_type), .d-flex:has(> %product_barcode_length)"}
+  - shot: {id: inventory-labels-barcode-settings, open: base_setup.action_general_configuration, app: base.menu_administration, mark: ".row:has(> %product_barcode_type), .row:has(> %product_barcode_length)"}
 
   # --- Customs tariff ------------------------------------------------------------------------------
   - record: {key: steel, model: product.template, values: {name: {en: "Hot-rolled steel plate", hu: "Melegen hengerelt acéllemez", es: "Chapa de acero laminada en caliente", ro: "Tablă de oțel laminată la cald"}, type: consu, is_storable: true, list_price: {round: 95}, standard_price: {round: 62}, weight: 78}}

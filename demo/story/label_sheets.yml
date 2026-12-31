@@ -2,9 +2,10 @@
 # type, splitting an order and the deviation of work orders.
 base: label_sheets
 app: stock.menu_stock_root
-modules: [contacts, sale_management, sale_stock, sale_mrp, purchase_stock, mrp, eyssen_uom]
+modules: [contacts, sale_management, sale_stock, sale_mrp, purchase_stock, mrp, uom]
 
 steps:
+  - settings: {group_uom_physical: true}
   - settings: {group_mrp_routings: true, group_mrp_reception_report: true, group_stock_production_lot: true, group_uom: true, group_product_variant: true}
   # --- Labels --------------------------------------------------------------------------------------
   - write: {key: desk, values: {barcode: "2000000000015"}}

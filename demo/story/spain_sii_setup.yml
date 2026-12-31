@@ -2,7 +2,7 @@
 base: spain_sii_setup
 country: es
 app: account.menu_finance
-modules: [contacts, sale_management, eyssen_accountant, l10n_es, l10n_es_edi_sii]
+modules: [contacts, sale_management, account_bookkeeping, l10n_es, l10n_es_edi_sii]
 
 steps:
   - write: {key: company, sudo: true, values: {vat: ESB12345674}}

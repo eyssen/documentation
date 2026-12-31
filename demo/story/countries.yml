@@ -1,7 +1,10 @@
 # Pages about one country each: a company of that country, the same in every language; only the screen is translated.
 base: countries
 app: &acc account.menu_finance
-modules: [contacts, purchase, eyssen_accountant, l10n_au, l10n_anz_ubl_pint, l10n_be, l10n_br, l10n_ca, l10n_cl, l10n_co, l10n_dk_fik, l10n_dk_nemhandel, l10n_ec, l10n_eg_edi_eta, l10n_hk, l10n_id_efaktur_coretax, l10n_ke_edi_tremol, l10n_my_edi, l10n_mx, l10n_nz, l10n_pe, l10n_ph, l10n_sg, l10n_ch, l10n_th, l10n_ae, l10n_uy, account_dynamic_reports]
+modules: [contacts, purchase, account_bookkeeping, l10n_au, l10n_anz_ubl_pint, l10n_be, l10n_br, l10n_ca, l10n_cl, l10n_co,
+          l10n_dk_fik, l10n_dk_nemhandel, l10n_ec, l10n_eg_edi_eta, l10n_hk, l10n_id_efaktur_coretax,
+          l10n_ke_edi_tremol, l10n_my_edi, l10n_mx, l10n_nz, l10n_pe, l10n_ph, l10n_sg, l10n_ch, l10n_th, l10n_ae,
+          l10n_uy, account_dynamic_reports]
 
 steps:
   - settings: {group_uom: true}

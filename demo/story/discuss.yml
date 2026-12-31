@@ -1,10 +1,11 @@
 # Discuss, the chatter, canned responses, ICE servers and the mailbox.
 base: discuss
 app: mail.menu_root_discuss
-modules: [contacts, crm, sale_management, mailbox, mail_composer_cc_bcc, eyssen_mail_follower_notification]
+modules: [contacts, crm, sale_management, mailbox, mail]
 
 hide: ".o_notification_manager, .o-mail-ChatBubble"
 steps:
+  - settings: {group_mail_cc_bcc: true, group_mail_notify_followers: true}
   - settings: {group_use_lead: false}
   - record: {key: u1, model: res.users, values: {login: laura, name: {en: "Laura Bennett", hu: "Szabó Eszter", es: "Marta Serrano Gil", ro: "Ioana Stan"}, email: laura@eyssen.example}}
   - record: {key: u2, model: res.users, values: {login: michael, name: {en: "Michael Torres", hu: "Kiss Péter", es: "Diego Molina Vega", ro: "Radu Marin"}, email: michael@eyssen.example}}

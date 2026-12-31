@@ -1,7 +1,8 @@
 # Point of Sale: payment terminals, serial numbers, sales orders at the till, ship later, customer display.
 base: pos_shop
 app: point_of_sale.menu_point_root
-modules: [contacts, sale_management, eyssen_accountant, stock, barcodes, point_of_sale, pos_sale, pos_adyen, pos_stripe, pos_razorpay, pos_six, pos_paytm, pos_mercado_pago, l10n_in, website, website_tracking_pos]
+modules: [contacts, sale_management, account_bookkeeping, stock, barcodes, point_of_sale, pos_sale, pos_adyen, pos_stripe,
+          pos_razorpay, pos_six, pos_paytm, pos_mercado_pago, l10n_in, website, website_tracking_pos]
 
 steps:
   - settings: {group_stock_production_lot: true, group_sale_delivery_address: false}

@@ -1,7 +1,8 @@
 # Booking on the website: appointments, waiting list, paid appointments and restaurant tables.
 base: appointments_web
 app: website.menu_website_configuration
-modules: [contacts, eyssen_accountant, website, point_of_sale, pos_restaurant, pos_restaurant_appointment, appointment_website, appointment_website_payment, appointment_pass, website_pos_restaurant_appointment]
+modules: [contacts, account_bookkeeping, website, point_of_sale, pos_restaurant, pos_restaurant_appointment,
+          appointment_website, appointment_website_payment, appointment_pass, website_pos_restaurant_appointment]
 
 steps:
   - settings: {group_sale_delivery_address: false}

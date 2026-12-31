@@ -1,7 +1,7 @@
 # Payment providers: the online payment form, the demo provider, wire transfer instructions and Redsys.
 base: payment_providers
 app: account.menu_finance
-modules: [contacts, sale_management, eyssen_accountant, account_payment, payment_custom, payment_demo, payment_redsys]
+modules: [contacts, sale_management, account_bookkeeping, account_payment, payment_custom, payment_demo, payment_redsys]
 
 steps:
   - find: {key: demo_p, model: payment.provider, domain: [[code, "=", demo]]}

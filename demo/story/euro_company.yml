@@ -2,7 +2,8 @@
 base: euro_company
 country: es
 app: point_of_sale.menu_point_root
-modules: [contacts, sale_management, stock, eyssen_accountant, point_of_sale, account_qr_code_sepa, subscription_sepa_direct_debit]
+modules: [contacts, sale_management, stock, account_bookkeeping, point_of_sale, account_qr_code_sepa,
+          subscription_sepa_direct_debit]
 
 steps:
   - settings: {group_sale_delivery_address: false, qr_code: true}

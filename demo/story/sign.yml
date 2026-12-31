@@ -1,7 +1,7 @@
 # Sign: templates with fields on a PDF, requests, the page of the signer, workflows, bulk requests and the audit trail.
 base: sign
 app: &app sign.menu_sign_root
-modules: [contacts, sale_management, account, website, sign, eyssen_esign]
+modules: [contacts, sale_management, account, website, sign, report_esign]
 
 steps:
   - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
@@ -83,4 +83,5 @@ steps:
   - write: {key: company, values: {sign_terms: {en: "<p>By signing, you agree that your electronic signature is as binding as a handwritten one.</p>", hu: "<p>Az aláírással elfogadja, hogy elektronikus aláírása ugyanúgy kötelezi, mint a kézzel írott.</p>", es: "<p>Al firmar, acepta que su firma electrónica le obliga igual que la manuscrita.</p>", ro: "<p>Prin semnare, acceptați că semnătura electronică vă obligă la fel ca cea olografă.</p>"}}}
   - shot: {id: productivity-sign-settings, open: base_setup.action_general_configuration, app: base.menu_administration, do: [{click: ".settings_tab .tab[data-key=sign]"}, {wait: "%sign_terms"}], crop: .o_action_manager}
   - find: {key: rep, model: ir.actions.report, domain: [[id, "=", "@xml:account.account_invoices"]]}
+  - write: {key: rep, values: {esign: true}}
   - shot: {id: productivity-sign-esign-report, record: rep, open: base.ir_action_report, app: base.menu_administration, mark: "%esign", crop: form}

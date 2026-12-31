@@ -97,8 +97,62 @@ const boxes = (selectors) => page.evaluate((list) => list.map((name) => {
     return { x, y, r: Math.max(...found.map((r) => r.right)), b: Math.max(...found.map((r) => r.bottom)) };
 }), selectors);
 
+// What the reader can point at in the picture (extensions/odoo_theme/image_regions): the marked parts first, then the
+// title of the page and a field or button that is not marked. The texts are the ones on the screen. In window coordinates.
+const regions = (selectors, clip) => page.evaluate(({ list, clip }) => {
+    const clean = (t) => (t || "").replace(/[\u200b\u00a0]/g, " ").replace(/\s+/g, " ").trim().replace(/[\s:?*]+$/, "");
+    const good = (t) => t.length > 1 && t.length <= 60 && /\p{L}/u.test(t);
+    // Capitals of a style sheet are not part of the name of a column.
+    const own = (e) => !e ? "" : getComputedStyle(e).textTransform === "uppercase" || [...e.children].some((c) => getComputedStyle(c).textTransform === "uppercase") ? e.textContent : e.innerText;
+    const seen = (e) => { const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && getComputedStyle(e).visibility !== "hidden"; };
+    const first = (sel, root = document) => [...root.querySelectorAll(sel)].find((e) => seen(e) && good(clean(own(e))));
+    const labelled = (e) => {
+        const box = e.closest(".o_setting_box, .o_setting_left_pane, .o_setting_right_pane");
+        const field = e.matches(".o_field_widget") ? e : e.closest(".o_field_widget");
+        const cell = e.closest("td[name]"), name = e.getAttribute("name") || e.dataset.name;
+        const tries = [];
+        if (e.matches("button, a, th, .btn, .nav-link, label")) tries.push(own(e), e.title, e.getAttribute("aria-label"), e.dataset.tooltip);
+        if (cell) tries.push(own(cell.closest("table")?.querySelector(`th[data-name="${cell.getAttribute("name")}"]`)));
+        if (field) {
+            const id = field.querySelector("[id]")?.id;
+            const label = id && document.querySelector(`label[for="${CSS.escape(id)}"]`);
+            tries.push(label?.innerText, field.closest(".o_wrap_field, .o_cell")?.parentElement?.querySelector(".o_form_label")?.innerText);
+            const pane = field.closest(".tab-pane");
+            if (pane && field.querySelector(".o_list_renderer")) tries.push(document.querySelector(".o_notebook .nav-link.active")?.innerText);
+        }
+        if (box) tries.push(...[...(box.closest(".o_setting_box") || box).querySelectorAll(".o_form_label, label")].map((e) => e.innerText)); // the tick box has an empty one
+        if (e.matches("tr")) tries.push(...[...e.cells].map((c) => clean(own(c))).filter((t) => /^\p{L}/u.test(t) && t.length > 3));
+        tries.push(own(e.querySelector("label, .o_form_label, .o_horizontal_separator, h1, h2, h3, h4, .modal-title, th, button")));
+        tries.push(e.innerText?.split("\n").find((t) => good(clean(t))), e.placeholder, name && own(document.querySelector(`th[data-name="${CSS.escape(name)}"]`)));
+        tries.push(...(e.innerText || "").split(/[.:!?]\s/).slice(0, 1));
+        return tries.map(clean).find(good);
+    };
+    const inside = (r) => r.left >= clip.x - 1 && r.top >= clip.y - 1 && r.right <= clip.x + clip.width + 1 && r.bottom <= clip.y + clip.height + 1;
+    const marked = list.map((name) => {
+        if (name.startsWith("in: ") || name.includes(":has-text(")) return null;
+        const [, , css] = name.match(/^(?:(first|last): )?(.*)$/s), all = [...document.querySelectorAll(css)].filter(seen);
+        const e = name.startsWith("last: ") ? all.at(-1) : all[0];
+        return e ? labelled(e) || null : null;
+    });
+    const others = [];
+    const add = (e) => {
+        if (!e) return;
+        const range = document.createRange(); range.selectNodeContents(e);
+        let r = e.matches("button, .btn, .nav-link") ? e.getBoundingClientRect() : range.getBoundingClientRect();
+        const text = clean(own(e)), top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        if (!good(text) || !inside(r) || !top || !(e.contains(top) || top.contains(e)) || others.some((o) => o.text === text)) return;
+        others.push({ text, x: r.left - 4, y: r.top - 4, r: r.right + 4, b: r.bottom + 4 });
+    };
+    const root = [...document.querySelectorAll(".modal.show, .modal.d-block, .o_dialog")].filter(seen).at(-1) || document;
+    add(first(root === document ? ".o_last_breadcrumb_item, .o_breadcrumb .active, #wrap h1, h1" : ".modal-title, h4", root));
+    for (const sel of [".o_statusbar_buttons .btn-primary, .modal-footer .btn-primary, .o_control_panel_main_buttons .btn-primary",
+        ".o_notebook .nav-link.active", ".o_form_label:not(.o_form_label_empty)", ".o_setting_box .o_form_label", "thead th[data-name]", ".btn-primary", "h2, h3", "label"])
+        for (const e of [...root.querySelectorAll(sel)].filter(seen).slice(0, 6)) add(e);
+    return { marked, others };
+}, { list: selectors, clip });
+
 let member;
-const guests = {};
+const guests = {}, answered = [];
 async function shot(s) {
     member = member || page;
     if (s.guest === "new") { delete guests[true]; s.guest = true; } // another visitor who has not been on the site yet
@@ -120,6 +174,13 @@ async function shot(s) {
     page = s.guest ? guests[s.guest] : member;
     await page.setViewportSize({ width: s.width || 1440, height: s.height || 1000 });
     if (held) { await member.keyboard.up(held); held = null; }
+    // Methods that would ask a service on the internet are answered here, before the call reaches the program.
+    for (const call of answered.splice(0)) await context.unroute(call);
+    for (const [call, result] of Object.entries(s.answers || {})) {
+        const address = new RegExp(`${call[0] === "/" ? "" : "/web/dataset/call_kw/"}${call.replaceAll(".", "\\.")}$`); // model/method, or an address
+        await context.route(address, (route) => route.fulfill({ json: { jsonrpc: "2.0", id: route.request().postDataJSON().id, result } }));
+        answered.push(address);
+    }
     // A blank page in between drops the state of the previous picture.
     await page.goto("about:blank");
     // Forms that are not in a menu open under the app that was used last.
@@ -172,9 +233,10 @@ async function shot(s) {
         if (!tooltip) await page.mouse.move(0, 0);
         await page.waitForTimeout(200);
         const marks = s.highlight ? await boxes(s.highlight) : [];
-        await page.screenshot({ path: s.out, caret: "hide", animations: "disabled" });
         const { width, height } = page.viewportSize();
-        return { marks: marks.map((m) => ({ x: m.x, y: m.y, r: Math.min(m.r, width - 6), b: Math.min(m.b, height - 6) })) };
+        const areas = await regions(s.highlight || [], { x: 0, y: 0, width, height }).catch(() => null);
+        await page.screenshot({ path: s.out, caret: "hide", animations: "disabled" });
+        return { areas, marks: marks.map((m) => ({ x: m.x, y: m.y, r: Math.min(m.r, width - 6), b: Math.min(m.b, height - 6) })) };
     }
     // The bar with the apps floats over the page and would lie across a cut-out.
     await page.addStyleTag({ content: ".eyssen_appsbar_panel { visibility: hidden !important; }" });
@@ -192,8 +254,10 @@ async function shot(s) {
     const marks = (s.highlight ? await boxes(s.highlight) : []).map((m) => ({ x: m.x - x, y: m.y - y, r: m.r - x, b: m.b - y }));
     // No blinking caret and no hover effect in the picture.
     if (!tooltip) await page.mouse.move(0, 0);
+    const areas = await regions(s.highlight || [], { x, y, width: r - x, height: b - y }).catch(() => null);
+    for (const o of areas?.others || []) { o.x -= x; o.r -= x; o.y -= y; o.b -= y; }
     await page.screenshot({ path: s.out, caret: "hide", animations: "disabled", clip: { x, y, width: r - x, height: b - y } });
-    return { marks };
+    return { areas, marks };
 }
 
 const commands = {

@@ -1,7 +1,8 @@
 # Subscriptions, consumer withdrawal and members.
 base: subscriptions
 app: &subs subscription.menu_subscription
-modules: [contacts, sale_management, stock, account, subscription, website_sale, website_sale_stock, eyssen_rma_website_sale, membership]
+modules: [contacts, sale_management, stock, account, subscription, website_sale, website_sale_stock,
+          website_sale_customer_rma, membership]
 
 steps:
   - find: {key: site, model: website, domain: []}
@@ -104,7 +105,7 @@ steps:
   - ui: {path: "/my/orders/@so2/withdrawal", guest: *me, do: [{fill: ["main tbody input[type=number]", 1]}, {click: "main button.btn-warning"}, {wait: "main .alert-heading"}]}
   - ui: {path: "/my/orders/@so3/withdrawal", guest: *me, do: [{fill: ["main tbody input[type=number]", 1]}, {click: "main button.btn-warning"}, {wait: "main .alert-heading"}]}
   - find: {key: wd, model: customer.rma.order, domain: [[is_withdrawal, "=", true]], order: id}
-  - shot: {id: sales-withdrawal-backend-list, open: &wds eyssen_rma.action_customer_withdrawal, app: *sales, view: list, mark: "td[name=state]"}
+  - shot: {id: sales-withdrawal-backend-list, open: &wds customer_rma.action_customer_withdrawal, app: *sales, view: list, mark: "td[name=state]"}
   - shot: {id: sales-withdrawal-backend-form, record: wd, open: *wds, app: *sales, mark: [".o_form_sheet .alert-info", ".o_statusbar_buttons"], crop: form}
   - shot: {id: sales-withdrawal-backend-declaration-tab, record: wd, open: *wds, app: *sales, tab: declaration, crop: form}
 

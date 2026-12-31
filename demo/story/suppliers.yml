@@ -4,6 +4,7 @@ app: &pur purchase.menu_purchase_root
 modules: [contacts, sale_management, sale_stock, purchase_stock, supplier_product_management, supplier_product_expected_margin, supplier_product_management_connector]
 
 steps:
+  - shot: {id: inventory-supplier-products-settings, open: purchase.action_purchase_configuration, setting: supplier_product_management_setting, mark: ["#supplier_product_management_setting > .o_setting_left_pane, #supplier_product_management_setting > .o_setting_right_pane", "#module_supplier_product_expected_margin_purchase_setting > .o_setting_left_pane, #module_supplier_product_expected_margin_purchase_setting > .o_setting_right_pane", "#module_supplier_product_management_connector_purchase_setting > .o_setting_left_pane, #module_supplier_product_management_connector_purchase_setting > .o_setting_right_pane"], crop: [".o_settings_container:has(> #supplier_product_management_setting)"]}
   - write: {key: desk_template, values: {is_storable: true}}
   - write: {key: chair_template, values: {is_storable: true}}
   - write: {key: shelf_template, values: {is_storable: true}}

@@ -1,7 +1,7 @@
 # Prices of competitor websites: listings, history, recommendations.
 base: competitor_prices
 app: product_competitor_price.menu_competitor_price_root
-modules: [contacts, sale_management, eyssen_accountant, product_competitor_price, product_competitor_price_priceva]
+modules: [contacts, sale_management, account_bookkeeping, product_competitor_price, product_competitor_price_priceva]
 
 steps:
   - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}

@@ -1,10 +1,10 @@
 # Manufacturing: parts lists read from steel drawings, and the quotation made from them.
 base: cad_import
 app: mrp.menu_mrp_root
-modules: [contacts, sale_management, purchase, eyssen_accountant, mrp_cad_bom_import]
+modules: [contacts, sale_management, purchase, account_bookkeeping, mrp_cad_bom_import]
 
 steps:
-  - find: {key: s235, model: product.material, domain: [[id, "=", "@xml:eyssen_product_material.material_s235jr"]]}
+  - find: {key: s235, model: product.material, domain: [[id, "=", "@xml:product_material.material_s235jr"]]}
   - find: {key: hea, model: cad.steel.section, domain: [[name, "=ilike", "HEA%200"]]}
   - record:
       key: imp

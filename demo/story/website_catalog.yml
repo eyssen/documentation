@@ -1,0 +1,186 @@
+# The eYssen Catalog in the website editor, and its blocks in the AI assistant. The catalog itself is a service on the internet:
+# its answer is written here by hand (`answers`), so nothing is asked or sent. The AI modules need the "vector" extension of
+# PostgreSQL, which only an administrator of the database server can enable.
+base: website_catalog
+extensions: [vector]
+app: website.menu_website_configuration
+modules: [contacts, website, website_blocks, ai_website_blocks]
+
+steps:
+  - find: {key: site, model: website, domain: []}
+  - write: {key: site, values: {name: eYssen}}
+  - record: {key: tour_view, model: ir.ui.view, values: {name: Workshop tour, type: qweb, key: website.demo_tour, arch: "<t t-name=\"website.demo_tour\"><t t-call=\"website.layout\"><div id=\"wrap\" class=\"oe_structure oe_empty\"/></t></t>"}}
+  - record: {key: tour, model: website.page, values: {name: {en: "Visit our workshop", hu: "Látogasson el a műhelyünkbe", es: "Visite nuestro taller", ro: "Vizitați atelierul nostru"}, url: /workshop-tour, view_id: "@tour_view", is_published: true, website_id: "@site"}}
+  - shot:
+      id: website-catalog-connect
+      path: &page "/odoo/action-website.website_preview?path=/workshop-tour&enable_editor=1"
+      ready: &editor "#oe_snippets"
+      do: [&open [{wait: "#oe_snippets .o_we_website_top_actions"}, {wait: "#oe_snippets .oe_snippet"}, {click: "#oe_snippets .oe_snippet[data-snippet-group=content] .oe_snippet_thumbnail"}, {click: .o_ey_catalog}, {wait: "#ey_email, .o_ey_grid"}], {fill: ["#ey_email", editor@example.com]}]
+      answers: {website.blocks.connection/catalog: {connected: false}}
+      mark: [.o_ey_catalog, ".o_ey_login button[type=submit]"]
+      crop: modal
+  - shot:
+      id: website-catalog-browse
+      path: *page
+      ready: *editor
+      do: [*open, {click: "first: .o_ey_suggestion"}, {pause: 1500}]
+      mark: [".o_ey_tag_search", "first: .o_ey_insert"]
+      crop: modal
+      answers: &catalog
+        website.blocks.connection/catalog:
+          connected: true
+          blocks:
+            - &lead
+              id: 11
+              layout: hero
+              key: workshop_lead
+              revision: 2
+              saved: false
+              content_lang: &lang {en: en_US, hu: hu_HU, es: es_ES, ro: ro_RO}
+              category: &events {en: Events, hu: Rendezvények, es: Eventos, ro: Evenimente}
+              tags: [&t_open {en: Open day, hu: Nyílt nap, es: Puertas abiertas, ro: Ziua porților deschise}, &t_work {en: Workshop, hu: Műhely, es: Taller, ro: Atelier}]
+              name: {en: Open day at the workshop, hu: Nyílt nap a műhelyben, es: Puertas abiertas en el taller, ro: Porți deschise la atelier}
+              eyebrow: {en: Open day, hu: Nyílt nap, es: Puertas abiertas, ro: Porți deschise}
+              title: {en: See how a desk is made, hu: "Nézze meg, hogyan készül egy íróasztal", es: Vea cómo se fabrica un escritorio, ro: Vedeți cum se face un birou}
+              description: {en: "A guided tour from the raw oak board to the finished desk.", hu: "Vezetett séta a nyers tölgyfa deszkától a kész asztalig.", es: "Una visita guiada desde el tablón de roble hasta el escritorio terminado.", ro: "Un tur ghidat, de la scândura de stejar până la biroul finit."}
+              button: &contact {en: Open contact form, hu: Kapcsolatfelvétel, es: Abrir el formulario de contacto, ro: Deschideți formularul de contact}
+              palette: mint
+              accent: "#12805c"
+            - &cards
+              id: 12
+              layout: cards
+              key: three_steps
+              revision: 1
+              saved: false
+              content_lang: *lang
+              category: &services {en: Services, hu: Szolgáltatások, es: Servicios, ro: Servicii}
+              tags: [*t_work, &t_steps {en: Steps, hu: Lépések, es: Pasos, ro: Etape}]
+              name: {en: Three steps to your office, hu: Három lépés az irodájáig, es: Su oficina en tres pasos, ro: Biroul dvs. în trei pași}
+              eyebrow: {en: How it works, hu: Így működik, es: Cómo funciona, ro: Cum funcționează}
+              title: {en: "Measure | Plan | Build", hu: "Felmérés | Tervezés | Gyártás", es: "Medición | Diseño | Fabricación", ro: "Măsurare | Proiectare | Execuție"}
+              description: {en: "We visit your office and take the measurements. | You receive a drawing and a fixed price. | We build and assemble the furniture on site.", hu: "Felkeressük az irodáját, és felmérjük a helyiségeket. | Rajzot és fix árat kap tőlünk. | Legyártjuk, majd a helyszínen összeszereljük a bútorokat.", es: "Visitamos su oficina y tomamos las medidas. | Recibe un plano y un precio cerrado. | Fabricamos los muebles y los montamos en su oficina.", ro: "Vizităm biroul și luăm măsurile. | Primiți un desen și un preț fix. | Realizăm mobilierul și îl montăm la fața locului."}
+              button: ""
+              palette: mint
+              accent: "#12805c"
+              pictures: none
+              columns: 3
+            - &story
+              id: 13
+              layout: story
+              key: oak_story
+              revision: 1
+              saved: false
+              content_lang: *lang
+              category: &about {en: About us, hu: Rólunk, es: Sobre nosotros, ro: Despre noi}
+              tags: [*t_work, &t_wood {en: Wood, hu: Fa, es: Madera, ro: Lemn}]
+              name: {en: Our material, hu: Az alapanyagunk, es: Nuestro material, ro: Materialul nostru}
+              eyebrow: {en: Material, hu: Alapanyag, es: Material, ro: Material}
+              title: {en: Oak from nearby forests, hu: Tölgyfa a közeli erdőkből, es: Roble de bosques cercanos, ro: Stejar din pădurile apropiate}
+              description: {en: "Every board is dried for two years before we work with it.", hu: "Minden deszkát két évig szárítunk, mielőtt feldolgozzuk.", es: "Cada tablón se seca durante dos años antes de trabajarlo.", ro: "Fiecare scândură se usucă doi ani înainte de prelucrare."}
+              button: ""
+              palette: sand
+              accent: "#9a6a1e"
+            - &feature
+              id: 14
+              layout: feature
+              key: assembly
+              revision: 3
+              saved: false
+              content_lang: *lang
+              category: *services
+              tags: [*t_work, *t_steps]
+              name: {en: Assembly on site, hu: Helyszíni összeszerelés, es: Montaje en su oficina, ro: Montaj la fața locului}
+              eyebrow: {en: Assembly, hu: Összeszerelés, es: Montaje, ro: Montaj}
+              title: {en: Ready to use on the same day, hu: Még aznap használható, es: Listo para usar el mismo día, ro: Gata de utilizare în aceeași zi}
+              description: {en: "Our fitters unpack, assemble and take the packaging away.", hu: "Szerelőink kicsomagolnak, összeszerelnek, és elviszik a csomagolást.", es: "Nuestros montadores desembalan, montan y se llevan el embalaje.", ro: "Montatorii noștri despachetează, montează și iau ambalajele."}
+              button: *contact
+              palette: rose
+              accent: "#a8325e"
+            - &quote
+              id: 15
+              layout: quote
+              key: library_quote
+              revision: 1
+              saved: false
+              content_lang: *lang
+              category: *about
+              tags: [&t_ref {en: References, hu: Referenciák, es: Referencias, ro: Referințe}]
+              name: {en: Voice of a customer, hu: Egy ügyfelünk véleménye, es: La voz de un cliente, ro: Părerea unui client}
+              eyebrow: {en: Reference, hu: Referencia, es: Referencia, ro: Referință}
+              title: {en: "The new reading room is the best-loved place in our library.", hu: "Az új olvasóterem a könyvtárunk legkedveltebb helye.", es: "La nueva sala de lectura es el lugar preferido de nuestra biblioteca.", ro: "Noua sală de lectură este locul preferat din biblioteca noastră."}
+              description: {en: City library, hu: Városi könyvtár, es: Biblioteca municipal, ro: Biblioteca municipală}
+              button: ""
+              palette: sand
+              accent: "#9a6a1e"
+            - &call
+              id: 16
+              layout: hero
+              key: quotation_call
+              revision: 1
+              saved: false
+              content_lang: *lang
+              category: *services
+              tags: [&t_offer {en: Quotation, hu: Ajánlat, es: Presupuesto, ro: Ofertă}]
+              name: {en: Ask for a quotation, hu: Kérjen ajánlatot, es: Pida presupuesto, ro: Cereți o ofertă}
+              eyebrow: {en: Quotation, hu: Ajánlat, es: Presupuesto, ro: Ofertă}
+              title: {en: Tell us about your office, hu: Meséljen az irodájáról, es: Háblenos de su oficina, ro: Povestiți-ne despre biroul dvs.}
+              description: {en: "You receive our proposal within three working days.", hu: "Három munkanapon belül elküldjük az ajánlatunkat.", es: "Recibirá nuestra propuesta en tres días laborables.", ro: "Primiți propunerea noastră în trei zile lucrătoare."}
+              button: *contact
+              palette: night
+              accent: "#439df7"
+            - id: 17
+              layout: popup
+              key: open_day_popup
+              revision: 1
+              saved: false
+              content_lang: *lang
+              category: *events
+              tags: [*t_open]
+              name: {en: Invitation to the open day, hu: Meghívó a nyílt napra, es: Invitación a la jornada de puertas abiertas, ro: Invitație la ziua porților deschise}
+              eyebrow: {en: 21 March, hu: Március 21., es: 21 de marzo, ro: 21 martie}
+              title: {en: Visit our workshop, hu: Látogasson el a műhelyünkbe, es: Visite nuestro taller, ro: Vizitați atelierul nostru}
+              description: {en: "Guided tours at 10:00 and 14:00.", hu: "Vezetett séták 10:00 és 14:00 órakor.", es: "Visitas guiadas a las 10:00 y a las 14:00.", ro: "Tururi ghidate la 10:00 și la 14:00."}
+              button: *contact
+              palette: mint
+              accent: "#12805c"
+              format: modal
+              trigger: eyEngaged
+          landings:
+            - id: 21
+              key: landing_open_day
+              revision: 1
+              saved: false
+              content_lang: *lang
+              category: *events
+              tags: [*t_open]
+              name: {en: Open day, hu: Nyílt nap, es: Puertas abiertas, ro: Ziua porților deschise}
+              description: {en: "Invites visitors to the workshop.", hu: "Meghívja a látogatókat a műhelybe.", es: "Invita a los visitantes al taller.", ro: "Invită vizitatorii la atelier."}
+              sections: [*lead, *cards, *story, *feature, *quote, {<<: *story, id: 18, layout: picture}, {<<: *feature, id: 19, layout: story}, *call]
+  - shot:
+      id: website-catalog-landing-page-preview
+      path: *page
+      ready: *editor
+      do: [*open, {click: "[data-layout=landing].list-group-item"}, {click: ".o_ey_card[data-layout=landing] .o_ey_zoom"}, {wait: .o_ey_back}, {pause: 1500}]
+      mark: [".o_ey_card .btn-group", .o_ey_insert]
+      crop: modal
+      answers: *catalog
+  - shot:
+      id: website-catalog-popup-customize
+      path: *page
+      ready: *editor
+      do: [*open, {click: ".o_ey_card[data-layout=popup] .o_ey_insert"}, {wait: "in: .s_popup .modal.show"}, {pause: 1500}, {inside: [iframe.o_iframe, ".s_popup h2"]}, {wait: "#oe_snippets we-input[data-attribute-name=showAfter] input"}, {fill: ["#oe_snippets we-input[data-attribute-name=showAfter] input", "15"]}, {key: Tab}, {click: "#oe_snippets we-select[data-attribute-name=eyDepth] we-toggler"}, {click: "#oe_snippets we-button[data-select-data-attribute='75']"}, {fill: ["#oe_snippets we-input[data-attribute-name=eyCampaign] input", spring]}, {key: Tab}, {pause: 800}]
+      mark: ["#oe_snippets we-select[data-attribute-name=display]", "#oe_snippets we-input[data-attribute-name=eyCampaign]"]
+      crop: &both [iframe.o_iframe, "#oe_snippets"]
+      pad: 0
+      answers: *catalog
+  - find: {key: cap, model: ai.capability, domain: [[code, "=", website_content]]}
+  - write: {key: cap, sudo: true, values: {is_enabled: true}}
+  - shot:
+      id: website-catalog-ai-draft
+      path: *page
+      ready: *editor
+      do: [*open, {click: ".o_ey_card[data-layout=cards] .o_ey_adapt"}, {wait: "textarea.o_ai_website_editor_input"}, {fill: ["textarea.o_ai_website_editor_input", {en: "Rewrite the cards for a cycling tour, keep the colors", hu: "Írd át a kártyákat egy kerékpártúrához, a színek maradjanak", es: "Reescribe las tarjetas para una ruta en bicicleta y mantén los colores", ro: "Rescrie cardurile pentru o tură cu bicicleta, păstrează culorile"}]}, {pause: 800}]
+      mark: ".o_ai_website_editor_dialog"
+      crop: *both
+      pad: 0
+      answers: {<<: *catalog, /ai/health: {state: ok, message: ""}}

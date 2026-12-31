@@ -3,8 +3,8 @@
 base: hungary
 country: hu
 app: account.menu_finance
-modules: [contacts, sale_management, stock, purchase, eyssen_accountant, eyssen_l10n_hu, eyssen_l10n_hu_proforma, eyssen_l10n_hu_cashbook,
-          l10n_hu_epr, l10n_hu_kvtd, l10n_hu_evat, l10n_hu_opf]
+modules: [contacts, sale_management, stock, purchase, account_bookkeeping, l10n_hu, l10n_hu_sale, l10n_hu_purchase,
+          account_proforma, l10n_hu_cashbook, l10n_hu_epr, l10n_hu_kvtd, l10n_hu_evat, l10n_hu_opf]
 
 steps:
   - write: {key: library, values: {zip: "9021", street: Minta tér 3.}}
@@ -17,13 +17,14 @@ steps:
   - write: {key: library, values: {vat_hu: 15223348-2-08}}
 
   # --- Company, contact, tax group -----------------------------------------------------------------
-  - write: {key: company, sudo: true, values: {nav_enable: true, nav_ignore_validity: true, nav_send_disable: true, nav_mode: test, nav_taxpayer_name: full, nav_user: minta01, nav_pass: minta, nav_sign_key: minta, nav_exchange_key: minta, nav_test_user: minta01, nav_test_pass: minta, nav_test_sign_key: minta, nav_test_exchange_key: minta}}
+  - shot: {id: finance-fl-hungary-invoicing-settings, open: &config account.action_account_config, mark: "#l10n_hu_invoicing", crop: ["#l10n_hu_invoicing", ".o_settings_container:has(> #l10n_hu_invoicing)"], pad: 14}
+  - write: {key: company, sudo: true, values: {nav_start_date: "2026-01-01", nav_enable: true, nav_ignore_validity: true, nav_send_disable: true, nav_mode: test, nav_taxpayer_name: full, nav_user: minta01, nav_pass: minta, nav_sign_key: minta, nav_exchange_key: minta, nav_test_user: minta01, nav_test_pass: minta, nav_test_sign_key: minta, nav_test_exchange_key: minta}}
   - shot: {id: finance-fl-hungary-company-form, record: company, open: base.action_res_company_form, app: base.menu_administration, mark: "%vat_hu, %vat_group_hu, %vat"}
   - shot: {id: finance-fl-hungary-contact-vat, record: office_customer, open: contacts.action_contacts, app: contacts.menu_contacts, mark: "%vat_hu, button[name=action_check_vat_hu_validity]"}
   - find: {key: tg27, model: account.tax.group, domain: [[tax_ids.amount, "=", 27]]}
   - shot: {id: finance-fl-hungary-tax-group, record: tg27, open: account.action_tax_group, mark: "%amount, %is_reverse, %bi_directional, %nav_vatexcemption, %nav_vatoutofscope, %nav_vatamountmismatch, %nav_marginscheme, %invoice_legal_notes"}
-  - shot: {id: finance-fl-hungary-nav-settings, open: &config account.action_account_config, ready: "#nav_settings", highlight: ["#nav_settings", "#nav_user_settings"], crop: ["#nav_settings", "#nav_user_settings", "#nav_export", "#nav_annul", "#nav_import"], pad: 14}
-  - shot: {id: finance-fl-hungary-nav-import-wizard, path: /odoo/action-eyssen_l10n_hu.l10n_hu_import_inbound_action, ready: ".modal %from_date", mark: ".modal %from_date, .modal %to_date", crop: modal}
+  - shot: {id: finance-fl-hungary-nav-settings, open: *config, ready: "#nav_settings", highlight: ["#nav_settings", "#nav_user_settings"], crop: ["#nav_settings", "#nav_user_settings", "#nav_export", "#nav_annul", "#nav_import"], pad: 14}
+  - shot: {id: finance-fl-hungary-nav-import-wizard, path: /odoo/action-l10n_hu.l10n_hu_import_inbound_action, ready: ".modal %from_date", do: [{fill: [".modal %from_date input", {date_text: "2026-03-01"}]}, {fill: [".modal %to_date input", {date_text: "2026-03-11"}]}, {click: ".modal .modal-title"}, {pause: 400}], mark: ".modal %from_date, .modal %to_date", crop: modal}
   - write: {key: company, sudo: true, values: {nav_enable: false}}
 
   # --- Invoices ------------------------------------------------------------------------------------
@@ -39,8 +40,18 @@ steps:
   - shot: {id: delivery-status-and-dates-invoice-delivery-date, record: corr, tab: other_info, mark: "first: %delivery_date", crop: form}
   - write: {key: chairs, sudo: true, values: {nav_send_date: {day: -8, hour: "10:12"}, nav_send_result: OK, nav_check_result: DONE, nav_transaction_id: 4XK2M7Q9TEST0001}}
   - write: {key: company, sudo: true, values: {nav_enable: true}}
+  - record: {key: nb1, sudo: true, model: l10n_hu.nav.failed.bill, values: {company_id: "@company", vat: "12345676", number: FA-2026/0318, operation: CREATE, date: {day: -4}, reason: &nojournal {en: "No default purchase journal is set.", hu: "Nincs beállítva alapértelmezett beszerzési napló.", es: "No hay ningún diario de compras predeterminado.", ro: "Nu este setat niciun jurnal de achiziții implicit."}, first_attempt: {day: -3, hour: "03:10"}, last_attempt: {day: 0, hour: "03:10"}, attempts: 4}}
+  - record: {key: nb2, sudo: true, model: l10n_hu.nav.failed.bill, values: {company_id: "@company", vat: "15223348", number: SZ-00417/2026, operation: CREATE, date: {day: -2}, reason: *nojournal, first_attempt: {day: -1, hour: "03:10"}, last_attempt: {day: 0, hour: "03:10"}, attempts: 2}}
+  - shot: {id: finance-fl-hungary-nav-not-imported, open: l10n_hu.action_nav_failed_bill, view: list, do: [{click: "thead .o_list_record_selector input"}], mark: ["th[data-name=reason], td[name=reason]", ".o_control_panel button[name=action_import_now], .o_control_panel button[name=action_ignore]"]}
   - shot: {id: finance-fl-hungary-nav-tab, record: chairs, tab: nav_info, mark: "%nav_check_result"}
   - write: {key: company, sudo: true, values: {nav_enable: false}}
+  - move: {key: h1, partner: library, at: -20, raw: true, lines: [[shelf, 2, 80600]], values: {delivery_date: {day: -20}}, post: true}
+  - move: {key: h2, partner: office_customer, at: -19, raw: true, lines: [[chair, 6, 25000]], values: {delivery_date: {day: -19}}, post: true}
+  - move: {key: h3, partner: library, at: -17, raw: true, lines: [[chair, 4, 25000]], values: {delivery_date: {day: -17}}, post: true}
+  - write: {key: h1, sudo: true, values: &held {nav_held: true, nav_no_reason: {en: "Only the test system of the NAV has received it", hu: "Csak a NAV tesztrendszere kapta meg", es: "Solo la ha recibido el sistema de pruebas de la NAV", ro: "Doar sistemul de test al NAV a primit-o"}}}
+  - write: {key: h2, sudo: true, values: *held}
+  - write: {key: h3, sudo: true, values: *held}
+  - shot: {id: finance-fl-hungary-nav-held-back, open: l10n_hu.action_nav_held_invoices, view: list, do: [{click: "thead .o_list_record_selector input"}], mark: ["th[data-name=nav_no_reason], td[name=nav_no_reason]", ".o_control_panel button[name=action_nav_release], .o_control_panel button[name=action_nav_release_all], .o_control_panel button[name=action_nav_never_report]"]}
   - record: {key: fp_sk, model: account.fiscal.position, values: {name: {en: "Slovakia (SK VAT)", hu: "Szlovákia (SK áfa)", es: "Eslovaquia (IVA SK)", ro: "Slovacia (TVA SK)"}, country_id: "@xml:base.sk", foreign_vat: SK2021234567}}
   - record: {key: jsk, model: account.journal, values: {name: {en: "Customer Invoices SK", hu: "Vevői számlák SK", es: "Facturas de cliente SK", ro: "Facturi clienți SK"}, code: KISK, type: sale, foreign_vat_journal: true, foreign_vat_fiscal_position_ids: ["@fp_sk"]}}
   - shot: {id: finance-fl-hungary-foreign-vat-journal, record: jsk, mark: "%foreign_vat_journal, %foreign_vat_fiscal_position_ids"}
@@ -53,7 +64,7 @@ steps:
   - find: {key: pf, model: account.proforma, domain: [[sale_id, "=", "@so"]]}
   - write: {key: company, sudo: true, values: {cashbook_key: minta}}
   - write: {key: pf, values: {partner_bank_id: "@own_bank", cashbook_no: true}, then: [action_post]}
-  - shot: {id: finance-fl-hungary-proforma-form, record: pf, open: &pf eyssen_l10n_hu_proforma.account_proforma_action, mark: "first: button[name=action_register_payment]"}
+  - shot: {id: finance-fl-hungary-proforma-form, record: pf, open: &pf account_proforma.account_proforma_action, mark: "first: button[name=action_register_payment]"}
   - shot: {id: finance-fl-hungary-proforma-payment, record: pf, open: *pf, do: [{click: "button[name=action_register_payment]"}, {wait: ".modal %fulfillment_date"}], mark: [".modal %line_ids td[name=amount]", ".modal %fulfillment_date"], crop: modal}
 
   # --- Extended producer responsibility ------------------------------------------------------------

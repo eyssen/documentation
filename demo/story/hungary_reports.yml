@@ -3,8 +3,10 @@
 base: hungary_reports
 country: hu
 app: account.menu_finance
-modules: [contacts, sale_management, purchase, eyssen_accountant, account_dynamic_reports, om_account_asset, eyssen_l10n_hu, eyssen_l10n_hu_accountant,
-          eyssen_l10n_hu_asset, eyssen_l10n_hu_abev_26, l10n_hu_evat, l10n_hu_financial_statements, l10n_hu_infoteka, l10n_hu_mkvk, l10n_hu_oss, l10n_hu_year_closing]
+modules: [contacts, sale_management, purchase, account_bookkeeping, account_dynamic_reports, om_account_asset, l10n_hu,
+          l10n_hu_sale, l10n_hu_purchase, l10n_hu_abev, account, stock_account, l10n_hu_asset,
+          account_asset_custody, l10n_hu_abev_26, l10n_hu_evat, l10n_hu_financial_statements, l10n_hu_infoteka,
+          l10n_hu_mkvk, l10n_eu_oss, l10n_hu_year_closing]
 
 steps:
   - write: {key: library, values: {zip: "9021", street: Minta tér 3.}}
@@ -63,6 +65,7 @@ steps:
   - write: {key: b1, at: -30, values: {delivery_date: {day: -30}}, then: [action_post]}
 
   # --- Accounting tools ----------------------------------------------------------------------------
+  - settings: {group_account_posted_account_change: true}
   - shot: {id: finance-fl-hungary-change-posted-account, open: account.action_account_moves_all, view: list, domain: [[id, "=", "@f4l"]], do: [{maybe: "first: .o_group_header .o_group_name"}, {click: "first: button[name=action_change_account]"}, {wait: ".modal %new_account_id"}, {fill: [".modal %new_account_id input", "@a913.code"]}, {click: "first: .o-autocomplete--dropdown-item"}], mark: ".modal %new_account_id", crop: modal}
 
   # --- Fixed assets --------------------------------------------------------------------------------
@@ -111,7 +114,7 @@ steps:
 
   # --- VAT return ----------------------------------------------------------------------------------
   - record: {key: abev, model: abev.2665, values: {idoszak_kezdete: "2026-02-01", idoszak_vege: "2026-02-28", user_phone: "+36 62 000 000"}, then: [action_refresh]}
-  - shot: {id: finance-fl-hungary-abev-2665-form, record: abev, open: eyssen_l10n_hu_abev_26.abev_2665_action, tab: 01-01, mark: "button[name=action_refresh], button[name=action_export_xml]"}
+  - shot: {id: finance-fl-hungary-abev-2665-form, record: abev, open: l10n_hu_abev_26.abev_2665_action, tab: 01-01, mark: "button[name=action_refresh], button[name=action_export_xml]"}
   - write: {key: company, sudo: true, values: {evat_enable: true, evat_software_id: EYSSENODOO18EVAT01}}
   - record: {key: evat, model: evat.declaration, values: {period_start: "2026-02-01", period_end: "2026-02-28", frequency: monthly, declaration_method: base}, then: [action_generate]}
   - shot: {id: finance-fl-hungary-evat-declaration, record: evat, open: l10n_hu_evat.evat_declaration_action, mark: ["button[name=action_upload]", .o_statusbar_status]}
@@ -124,10 +127,11 @@ steps:
   - write: {key: rf, at: -3, values: {delivery_date: {day: -3}}, then: [action_post]}
   - move: {key: dr, partner: school, at: -2, raw: true, lines: [[lamp, 2, 18900]]}
   - write: {key: dr, at: -2, values: {delivery_date: {day: -2}, name: KI/2026/00099}}
-  - shot: {id: finance-fl-hungary-nav-audit-export-warnings, path: /odoo/action-eyssen_l10n_hu.action_nav_export_wizard, ready: ".modal .o_form_view", do: [{fill: [".modal %date_from input", {date_text: "2026-01-01"}]}, {key: Tab}, {fill: [".modal %date_to input", {date_text: "2026-03-10"}]}, {key: Tab}, {click: ".modal button[name=action_export]"}, {wait: ".modal button[name=action_download]"}], mark: [".modal %warning_text", ".modal button[name=action_download]"], crop: modal}
+  - shot: {id: finance-fl-hungary-nav-audit-export-warnings, path: /odoo/action-l10n_hu.action_nav_export_wizard, ready: ".modal .o_form_view", do: [{fill: [".modal %date_from input", {date_text: "2026-01-01"}]}, {key: Tab}, {fill: [".modal %date_to input", {date_text: "2026-03-10"}]}, {key: Tab}, {click: ".modal button[name=action_export]"}, {wait: ".modal button[name=action_download]"}], mark: [".modal %warning_text", ".modal button[name=action_download]"], crop: modal}
 
   # --- Sales in the EU -----------------------------------------------------------------------------
   - write: {key: company, sudo: true, values: {oss_registered: true}}
+  - settings: {group_oss_journals: true}
   - call: {model: res.company, method: _map_all_eu_companies_taxes}
   - record: {key: rate, model: res.currency.rate, values: {name: "2026-01-01", currency_id: "@xml:base.EUR", company_id: "@company", inverse_company_rate: 380}}
   - record: {key: ossj, model: account.journal, values: {name: {en: "OSS invoices", hu: "OSS számlák", es: "Facturas OSS", ro: "Facturi OSS"}, code: OSS, type: sale, nav_no: true, is_oss: true}}
@@ -140,7 +144,7 @@ steps:
   - write: {key: o2, at: -14, values: {delivery_date: {day: -14}}, then: [action_post]}
   - move: {key: o3, partner: c_sk, at: -9, raw: true, lines: [[shelf, 1, 80600]], values: {journal_id: "@ossj"}}
   - write: {key: o3, at: -9, values: {delivery_date: {day: -9}}, then: [action_post]}
-  - shot: {id: finance-fl-hungary-oss-report, path: /odoo/action-l10n_hu_oss.action_oss_report_wizard, ready: ".modal .o_form_view", do: [{fill: [".modal %year input", "2026"]}, {select: [".modal %quarter select", '"1"']}, {click: ".modal button[name=action_compute]"}, {wait: ".modal %line_ids tr.o_data_row"}], mark: ".modal %line_ids table", crop: modal}
+  - shot: {id: finance-fl-hungary-oss-report, path: /odoo/action-l10n_eu_oss.action_oss_report_wizard, ready: ".modal .o_form_view", do: [{fill: [".modal %year input", "2026"]}, {select: [".modal %quarter select", '"1"']}, {click: ".modal button[name=action_compute]"}, {wait: ".modal %line_ids tr.o_data_row"}], mark: ".modal %line_ids table", crop: modal}
 
   # --- Financial statements and closing ------------------------------------------------------------
   - shot: {id: finance-fl-hungary-fs-balance-sheet, path: /odoo/action-l10n_hu_financial_statements.action_hu_bs, ready: ".o_action_manager table tbody tr"}

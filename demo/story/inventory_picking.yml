@@ -2,11 +2,13 @@
 # signature and SMS confirmation, delivery notes.
 base: inventory_picking
 app: stock.menu_stock_root
-modules: [contacts, sale_management, sale_stock, purchase_stock, delivery, stock_picking_batch, product_expiry, stock_sms, eyssen_sale_delivery_status,
-          eyssen_stock_deliveryslip, eyssen_stock_deliveryslip_so_info, eyssen_stock_priced_delivery_note, eyssen_stock_disable_remaining_quantities_on_ds, eyssen_stock_picking_invoice_link, l10n_eu_product_adr]
+modules: [contacts, sale_management, sale_stock, purchase_stock, delivery, stock_picking_batch, product_expiry, stock_sms,
+          stock, sale_purchase_stock, stock_picking_priced, stock_picking_invoice_link, l10n_eu_product_adr]
 
 steps:
+  - settings: {group_sale_delivery_status: true, group_stock_delivery_slip_details: true, delivery_slip_handover: true, group_picking_sale_info: true, delivery_slip_hide_remaining: true}
   - settings: {group_stock_multi_locations: true, group_stock_adv_location: true, group_stock_tracking_lot: true, group_stock_production_lot: true, group_stock_sign_delivery: true}
+  - shot: {id: delivery-slips-settings, open: stock.action_stock_config_settings, setting: stock_delivery_slip_details, mark: ["#stock_delivery_slip_details > .o_setting_left_pane, #stock_delivery_slip_details > .o_setting_right_pane", "#stock_delivery_slip_handover > .o_setting_left_pane, #stock_delivery_slip_handover > .o_setting_right_pane", "#stock_delivery_slip_hide_remaining > .o_setting_left_pane, #stock_delivery_slip_hide_remaining > .o_setting_right_pane"], crop: [".o_settings_container:has(> #stock_delivery_slip_details)"]}
   - write: {key: desk_template, values: {is_storable: true}}
   - write: {key: chair_template, values: {is_storable: true}}
   - write: {key: drawer_template, values: {is_storable: true}}
@@ -184,7 +186,7 @@ steps:
   - shot: {id: delivery-status-and-dates-force-full-delivery-button, record: k1, app: *sales, mark: "button[name=action_force_full_delivery]", crop: [.o_control_panel, .o_form_statusbar], pad: 0}
   - shot: {id: delivery-status-and-dates-order-list-badges, open: sale.action_orders, app: *sales, view: list, do: [{click: ".o_optional_columns_dropdown button"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=delivery_percentage])"}, {click: ".o-dropdown--menu .o-dropdown-item:has(input[name=last_delivery_date])"}, {key: Escape}], mark: "th[data-name=delivery_status], td[name=delivery_status], th[data-name=delivery_percentage], td[name=delivery_percentage], th[data-name=last_delivery_date], td[name=last_delivery_date]", crop: list}
   - shot: {id: delivery-status-and-dates-search-filters, open: sale.action_orders, app: *sales, view: list, do: [{click: .o_searchview_dropdown_toggler}, {wait: .o_filter_menu}], crop: .o_action_manager}
-  - shot: {id: delivery-status-and-dates-dashboard-list, open: &dstat eyssen_sale_delivery_status.action_delivery_status_dashboard, app: *sales, view: list, crop: list}
+  - shot: {id: delivery-status-and-dates-dashboard-list, open: &dstat sale_stock.action_delivery_status_dashboard, app: *sales, view: list, crop: list}
   - shot: {id: delivery-status-and-dates-dashboard-pivot, open: *dstat, app: *sales, view: pivot, do: [{wait: ".o_pivot table"}], crop: .o_action_manager}
   - write: {key: k1, values: {}, then: [action_force_full_delivery]}
   - shot: {id: delivery-status-and-dates-reset-button, record: k1, app: *sales, mark: "button[name=action_reset_delivery_status]", crop: .o_action_manager}

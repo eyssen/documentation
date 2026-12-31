@@ -1,9 +1,11 @@
 # Inventory: receipts and deliveries, locations, counts, scrap, product types, units, packagings, labels.
 base: inventory
 app: stock.menu_stock_root
-modules: [contacts, sale_management, sale_stock, purchase_stock, delivery, eyssen_product_custom_label, eyssen_product_barcode, eyssen_uom]
+modules: [contacts, sale_management, sale_stock, purchase_stock, delivery, product_label_designer, product_barcode_generator,
+          uom]
 
 steps:
+  - settings: {group_uom_physical: true}
   - write: {key: desk_template, values: {is_storable: true}}
   - write: {key: chair_template, values: {is_storable: true}}
   - write: {key: shelf_template, values: {is_storable: true}}

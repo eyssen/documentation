@@ -1,10 +1,11 @@
 # Sales: blanket orders, commissions, order extensions, sales reports, targets and service credits.
 base: sales_more
-modules: [contacts, sale_management, sale_stock, sale_blanket_order, commission, sales_target, service_credit, eyssen_sale,
-          eyssen_add_item_from_previous_sale, eyssen_sale_version, eyssen_sale_price_calculator,
-          eyssen_sale_quantity_limit, report_conditional_logo, eyssen_product_sales_report, eyssen_combined_sales_report]
+modules: [contacts, sale_management, sale_stock, sale_blanket_order, commission, sales_target, service_credit, sale,
+          sale_settlement_period, sale_order_version, sale_price_calculator, report_conditional_logo,
+          product_sales_report, sale_pos_product_sales_report]
 
 steps:
+  - settings: {group_sale_customer_contact: true, group_sale_payment_method: true, group_sale_line_lock: true, group_sale_order_payments: true, group_sale_line_previous: true, group_product_quantity_limit: true}
   - find: {key: company, model: res.company, domain: []}
   - write: {key: company, sudo: true, values: {vat: {en: "12-3456789", hu: HU12345676, es: ESB12345674, ro: RO1234567897}}}
   - shot: {id: sales-gelato-company-in-odoo, record: company, open: base.action_res_company_form, app: base.menu_administration, mark: ["%name", ".o_address_format", "%vat"], crop: form}
@@ -85,7 +86,7 @@ steps:
         lines:
           - {product_id: "@lamp", qty: 10, price_unit: {field: [lamp, list_price]}, price_subtotal: &l1 {amount: {USD: 490, HUF: 179000, EUR: 450, RON: 2250}}, price_subtotal_incl: *l1, total_cost: {amount: {USD: 245, HUF: 89500, EUR: 225, RON: 1125}}, is_total_cost_computed: true}
           - {product_id: "@chair", qty: 6, price_unit: {field: [chair, list_price]}, price_subtotal: &l2 {amount: {USD: 750, HUF: 269400, EUR: 672, RON: 3360}}, price_subtotal_incl: *l2, total_cost: {amount: {USD: 412.5, HUF: 148170, EUR: 369.6, RON: 1848}}, is_total_cost_computed: true}
-  - shot: {id: sales-product-sales-report-list, open: eyssen_product_sales_report.action_product_sales_report, mark: "th[data-name=cost_total], th[data-name=margin], th[data-name=margin_percent], tfoot tr td:last-child"}
+  - shot: {id: sales-product-sales-report-list, open: product_sales_report.action_product_sales_report, mark: "th[data-name=cost_total], th[data-name=margin], th[data-name=margin_percent], tfoot tr td:last-child"}
   # A saved default search opens the pivot with the measures and the grouping of the page.
   - record:
       key: pivot
@@ -93,14 +94,14 @@ steps:
       values:
         name: {en: Channels, hu: Csatornák, es: Canales, ro: Canale}
         model_id: combined.sales.report
-        action_id: "@xml:eyssen_combined_sales_report.action_combined_sales_report"
+        action_id: "@xml:sale_pos_product_sales_report.action_combined_sales_report"
         user_id: "@xml:base.user_admin"
         is_default: true
         domain: "[]"
         context: "{'group_by': ['categ_id'], 'pivot_measures': ['price_subtotal', 'margin'], 'pivot_row_groupby': ['categ_id'], 'pivot_column_groupby': ['sale_channel']}"
   - shot:
       id: sales-combined-sales-report-pivot
-      open: eyssen_combined_sales_report.action_combined_sales_report
+      open: sale_pos_product_sales_report.action_combined_sales_report
       do: [{click: ".o_switch_view.o_pivot"}, {wait: .o_pivot table}]
       mark: ".o_pivot thead tr:nth-child(2) th"
       height: 1000

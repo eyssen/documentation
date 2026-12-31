@@ -1,10 +1,12 @@
 # Several warehouses: transfers between them in steps, a warehouse on each order line, and the stock that the website shows.
 base: multi_warehouse
 app: &app stock.menu_stock_root
-modules: [contacts, sale_management, sale_stock, stock_delivery, website_sale_stock, point_of_sale, eyssen_stock_multi_warehouse, eyssen_stock_multi_warehouse_pos, eyssen_sale_multiple_warehouse, eyssen_website_sale_advanced_stock]
+modules: [contacts, sale_management, sale_stock, stock_delivery, website_sale_stock, point_of_sale, stock_internal_transfer,
+          stock, stock_internal_transfer_intercompany, stock_warehouse_setup, stock_warehouse_setup_pos,
+          sale_line_warehouse, website_sale_stock_rule]
 
 steps:
-  - settings: {group_stock_multi_locations: true, group_stock_adv_location: true, group_stock_tracking_lot: true}
+  - settings: {group_stock_multi_locations: true, group_stock_adv_location: true, group_stock_tracking_lot: true, group_stock_packaging_rules: true, group_stock_shortage_return: true}
   - find: {key: wh, model: stock.warehouse, domain: []}
   - write: {key: wh, values: {name: {en: "Main Warehouse", hu: "Központi raktár", es: "Almacén central", ro: "Depozit central"}}}
   - record: {key: store, model: stock.warehouse, values: {name: {en: Showroom, hu: Bemutatóterem, es: "Sala de exposición", ro: Showroom}, code: SHOP}}
@@ -28,9 +30,9 @@ steps:
   - write: {key: wh, values: {it_use: true, it_step_ids: [{sequence: 1, direction: out, picking_type_id: "@t1"}, {sequence: 2, direction: out, picking_type_id: "@t2"}, {sequence: 1, direction: in, picking_type_id: "@t5"}, {sequence: 2, direction: in, picking_type_id: "@t6"}]}}
   - write: {key: store, values: {it_use: true, it_step_ids: [{sequence: 1, direction: in, picking_type_id: "@t3"}, {sequence: 2, direction: in, picking_type_id: "@t4"}, {sequence: 1, direction: out, picking_type_id: "@t7"}, {sequence: 2, direction: out, picking_type_id: "@t8"}]}}
   - shot: {id: inventory-multi-warehouse-warehouse-steps, record: wh, open: &whs stock.action_warehouse_form, do: [{click: "last: .o_notebook .nav-link"}, {wait: "%it_step_out_ids"}], mark: ["%it_step_out_ids", "%it_step_in_ids", "%it_settings_valid_msg"]}
-  - shot: {id: inventory-multi-warehouse-warehouse-steps-list, open: eyssen_stock_multi_warehouse.action_stock_warehouse_step, view: list, crop: list}
+  - shot: {id: inventory-multi-warehouse-warehouse-steps-list, open: stock_internal_transfer.action_stock_warehouse_step, view: list, crop: list}
   - write: {key: t2, values: {force_packaging: true, allow_reverse_picking: true, reverse_picking_type_id: "@t5"}}
-  - shot: {id: inventory-multi-warehouse-operation-type-options, record: t2, open: stock.action_picking_type_list, mark: "%force_packaging, %force_unpacking, %all_in_packing, %allow_reverse_picking, %reverse_picking_type_id", crop: form}
+  - shot: {id: inventory-stock-control-operation-type-rules, record: t2, open: stock.action_picking_type_list, mark: ["%allow_reverse_picking, %reverse_picking_type_id", "%force_packaging, %force_unpacking"], crop: form}
   - write: {key: t2, values: {force_packaging: false}}
 
   # --- Transfers --------------------------------------------------------------------------------------
@@ -69,10 +71,10 @@ steps:
   - write: {key: p21, values: {move_ids: [*mc]}}
   - write: {key: it2, then: [action_start_transfer]}
   - record: {key: it1, model: stock.internal.transfer, at: 0, values: *it}
-  - shot: {id: inventory-multi-warehouse-transfer-draft, record: it1, open: &its eyssen_stock_multi_warehouse.action_stock_internal_transfer, mark: ".o_statusbar_buttons"}
+  - shot: {id: inventory-multi-warehouse-transfer-draft, record: it1, open: &its stock_internal_transfer.action_stock_internal_transfer, mark: ".o_statusbar_buttons"}
   - shot: {id: inventory-multi-warehouse-transfer-list, open: *its, view: list, context: {}, mark: "th[data-name=state], td[name=state]", crop: list}
   - shot: {id: inventory-multi-warehouse-pickings-chain, record: it3, open: *its, mark: "%picking_ids", crop: form}
-  - shot: {id: inventory-multi-warehouse-new-store-wizard, open: eyssen_stock_multi_warehouse.action_stock_warehouse_setup_wizard, ready: ".modal %template_warehouse_id", do: [{fill: [".modal %name input", {en: "Riverside Store", hu: "Folyóparti Üzlet", es: "Tienda Ribera", ro: "Magazin Riviera"}]}, {fill: [".modal %code input", RIV]}, {click: ".modal %template_warehouse_id input"}, {click: ".o-autocomplete--dropdown-item:has-text('@store.name')"}], mark: [".modal %template_warehouse_id", ".modal button[name=action_create]"], crop: modal}
+  - shot: {id: inventory-multi-warehouse-new-store-wizard, open: stock_warehouse_setup.action_stock_warehouse_setup_wizard, ready: ".modal %template_warehouse_id", do: [{fill: [".modal %name input", {en: "Riverside Store", hu: "Folyóparti Üzlet", es: "Tienda Ribera", ro: "Magazin Riviera"}]}, {fill: [".modal %code input", RIV]}, {click: ".modal %template_warehouse_id input"}, {click: ".o-autocomplete--dropdown-item:has-text('@store.name')"}], mark: [".modal %template_warehouse_id", ".modal button[name=action_create]"], crop: modal}
 
   # --- Orders and the website -------------------------------------------------------------------------
   - order: {key: so1, partner: office_customer, at: 0, lines: [[desk, 2], [chair, 4]]}
@@ -83,3 +85,14 @@ steps:
   - shot: {id: inventory-multi-warehouse-website-stock-mode, open: &wset website.action_website_configuration, app: website.menu_website_configuration, mark: ["%website_stock_mode", "%website_warehouse_ids"], crop: .o_action_manager}
   - write: {key: site, values: {website_stock_mode: rules, ws_qty_type_available: free_qty, ws_enable_immediate: true, ws_qty_type_immediate: virtual_available, ws_b2b_enable: true}}
   - shot: {id: inventory-multi-warehouse-website-stock-rules, open: *wset, app: website.menu_website_configuration, mark: ["%ws_domain_available, %ws_qty_type_available", "button[name=action_recompute_website_stock]"], crop: [".o_setting_box:has(button[name=action_recompute_website_stock])"], height: 1500}
+
+  # --- Between two companies: the last step, because it gives the user a second company ------------------
+  - record: {key: co2, sudo: true, model: res.company, values: {name: {en: "eYssen Retail LLC", hu: "eYssen Bolt Kft.", es: "eYssen Tiendas, S.L.", ro: "eYssen Retail S.R.L."}, country_id: {field: [company, country_id]}, currency_id: {field: [company, currency_id]}, zip: {en: "78702", hu: "6722", es: "46002", ro: "400002"}, city: "@company.city"}}
+  - find: {key: co2p, field: [co2, partner_id]}
+  - record: {key: co2c, model: res.partner, values: {name: "@co2.name", is_company: true, zip: "@co2.zip", company_id: "@company"}}
+  - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}
+  - write: {key: me_user, sudo: true, values: {company_ids: ["@company", "@co2"]}}
+  - record: {key: wh2, sudo: true, model: stock.warehouse, values: {name: {en: "City Store", hu: "Belvárosi üzlet", es: "Tienda del centro", ro: "Magazin centru"}, code: CITY, company_id: "@co2", partner_id: "@co2p"}}
+  - record: {key: itc, model: stock.internal.transfer, at: 0, values: {source_warehouse_id: "@wh", destination_warehouse_id: "@wh2", carrier_id: "@carrier"}}
+  - write: {key: itc, then: [action_create_orders]}
+  - shot: {id: inventory-multi-warehouse-transfer-orders, record: itc, open: *its, tab: orders, mark: "%source_order_id, %destination_order_id", crop: form}

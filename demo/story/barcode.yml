@@ -1,10 +1,13 @@
 # The Barcode app, barcodes on products, nomenclatures, and scanning on orders.
 base: barcode
 app: &app stock.menu_stock_root
-modules: [contacts, sale_management, sale_stock, purchase_stock, stock, barcodes_gs1_nomenclature, eyssen_barcode_app, eyssen_barcode_sale, eyssen_barcode_purchase]
+modules: [contacts, sale_management, sale_stock, purchase_stock, stock, barcodes_gs1_nomenclature, warehouse_barcode_app,
+          sale, purchase]
 
 steps:
+  - settings: {group_sale_line_barcode: true, group_purchase_line_barcode: true}
   - settings: {group_stock_multi_locations: true, group_stock_production_lot: true}
+  - shot: {id: barcode-app-setting, open: stock.action_stock_config_settings, setting: module_warehouse_barcode_app_stock_setting, crop: [".o_settings_container:has(> #module_warehouse_barcode_app_stock_setting)"]}
   - write: {key: desk_template, values: {is_storable: true, default_code: DESK-01, barcode: "5901234123457"}}
   - write: {key: chair_template, values: {is_storable: true, barcode: "4006381333931"}}
   - write: {key: lamp_template, values: {is_storable: true, barcode: "9780201379624"}}
@@ -49,7 +52,7 @@ steps:
   - find: {key: m2, model: stock.move, domain: [[picking_id, "=", "@in1"], [product_id, "=", "@drawer"]]}
   - write: {key: m1, values: {scanned_qty: 6}}
   - write: {key: m2, values: {scanned_qty: 4}}
-  - shot: {id: barcode-product-lookup-app-home, open: &home eyssen_barcode_app.action_barcode_app, app: &bar eyssen_barcode_app.menu_barcode, mark: "button[name=product_information]"}
+  - shot: {id: barcode-product-lookup-app-home, open: &home warehouse_barcode_app.action_barcode_app, app: &bar warehouse_barcode_app.menu_barcode, mark: "button[name=product_information]"}
   - record: {key: look, model: barcode.app.product.information, values: {search: DESK-01}}
   - shot: {id: barcode-product-lookup-search, record: look, app: *bar, mark: ["%search", "%product_info table"], crop: ".o_form_view .shadow-lg"}
   - record: {key: ops, model: barcode.app.warehouse.operations, values: {}}

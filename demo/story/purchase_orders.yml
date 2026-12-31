@@ -1,10 +1,10 @@
 # Purchase: requests for quotation, vendor prices, agreements, alternatives, bills, reordering, reports.
 base: purchase
 app: purchase.menu_purchase_root
-modules: [contacts, purchase_requisition, purchase_stock, sale_management, sale_stock, purchase_blanket_order, eyssen_accountant]
+modules: [contacts, purchase_requisition, purchase_stock, sale_management, sale_stock, account_bookkeeping]
 
 steps:
-  - settings: {module_purchase_requisition: true, group_purchase_alternatives: true, use_invoice_terms: false}
+  - settings: {module_purchase_requisition: true, group_purchase_alternatives: true, group_purchase_bill_line_link: true, use_invoice_terms: false}
   - sequence: {code: purchase.order, next: 10}
   - write: {key: desk_template, values: {is_storable: true, purchase_method: receive}}
   - write: {key: chair_template, values: {is_storable: true, purchase_method: receive}}
@@ -124,12 +124,6 @@ steps:
       then: [action_confirm]
   - purchase: {key: ptp, partner: metal, at: -1, lines: [[chair, 20, 69], [drawer, 10, 120]], values: {requisition_id: "@pt"}, then: button_confirm}
   - shot: {<<: *smart, id: purchase-purchase-templates-rfq-smart-button, record: pt}
-  - record:
-      key: oca
-      model: purchase.blanket.order
-      values: {partner_id: "@timber", validity_date: {day: 296}, date_start: {day: 0}, line_ids: [{product_id: "@desk", product_uom: "@xml:uom.product_uom_unit", original_uom_qty: 60, price_unit: {round: 236}}, {product_id: "@shelf", product_uom: "@xml:uom.product_uom_unit", original_uom_qty: 40, price_unit: {round: 138}}]}
-      then: [action_confirm]
-  - shot: {id: purchase-blanket-orders-oca-form, record: oca, open: purchase_blanket_order.act_open_purchase_blanket_order_view, mark: ["first: .o_statusbar_buttons button.btn-primary", "%line_ids th[data-name*=qty], %line_ids td[name*=qty]"], crop: form}
 
   # --- Alternatives --------------------------------------------------------------------------------
   - purchase: {key: a1, partner: timber, at: 0, lines: [[desk, 20, 240], [shelf, 10, 144]]}
@@ -211,3 +205,8 @@ steps:
   - shot: {id: purchase-procurement-expenses-sample-report, open: *report, view: pivot, context: {pivot_measures: [qty_ordered, qty_received, price_total, untaxed_total], pivot_row_groupby: [partner_id, category_id], pivot_column_groupby: [], search_default_orders: 1}, mark: ".o_pivot thead th.o_pivot_measure_row", crop: [.o_control_panel, .o_pivot table], pad: 0}
   - shot: {id: purchase-vendor-costs-filters-groups, open: *report, view: pivot, do: [{click: .o_searchview_dropdown_toggler}], mark: ".o_group_by_menu", crop: [.o_control_panel, .o_search_bar_menu], pad: 0}
   - shot: {id: purchase-vendor-costs-sample-report, open: *report, view: pivot, context: {pivot_measures: [price_total, price_average], pivot_row_groupby: [partner_id, product_id], pivot_column_groupby: [], search_default_orders: 1}, mark: "last: .o_pivot thead th.o_pivot_measure_row", crop: [.o_control_panel, .o_pivot table], pad: 0}
+  # --- A bill entered by hand is linked to the lines of an order -------------------------------------------
+  - record: {key: lights, model: res.partner, values: {name: {en: "Brightwell Lighting LLC", hu: "Fényvarázs Világítás Kft.", es: "Luminarias Levante, S.L.", ro: "Lumina Bună S.R.L."}, is_company: true, is_supplier: true, country_id: {field: [office_customer, country_id]}, email: orders@lighting.example}}
+  - purchase: {key: pol, partner: lights, at: -9, lines: [[lamp, 40, 26], [cablebox, 25, 65]], then: button_confirm}
+  - move: {key: bl, type: in_invoice, partner: lights, lines: [[lamp, 40, 26], [cablebox, 25, 65]], values: {ref: BL-2026-077}}
+  - shot: {id: purchase-control-bills-link-line, record: bl, open: *bills, app: account.menu_finance, do: [{click: "first: button[name=action_change_purchase_order_line]"}, {wait: ".modal button[name=action_link_line_to_move_line]"}], mark: "first: .modal button[name=action_link_line_to_move_line]", crop: modal}

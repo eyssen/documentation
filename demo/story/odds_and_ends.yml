@@ -2,7 +2,8 @@
 # appointments and the badge of a course.
 base: odds_and_ends
 app: base.menu_administration
-modules: [contacts, sale_management, eyssen_accountant, report_async_print, website_tracking_broker, appointment_whatsapp, website_slides, survey]
+modules: [contacts, sale_management, account_bookkeeping, report_async_print, website_tracking_broker, appointment_whatsapp,
+          website_slides, survey]
 
 steps:
   - find: {key: me_user, model: res.users, domain: [[id, "=", "@xml:base.user_admin"]]}

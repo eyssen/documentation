@@ -1,9 +1,11 @@
 # The web shop with payment on delivery: the payment methods at checkout and the page after the order.
 base: shop_cod
 app: website.menu_website_configuration
-modules: [contacts, sale_management, stock, eyssen_accountant, website_sale, eyssen_delivery_gls, eyssen_delivery_cod, eyssen_delivery_payment, utanvetellenor, payment_custom]
+modules: [contacts, sale_management, stock, account_bookkeeping, website_sale, delivery_gls, stock_delivery, delivery,
+          payment, payment_custom, utanvetellenor]
 
 steps:
+  - settings: {group_delivery_payment_providers: true}
   - settings: {use_invoice_terms: false}
   - find: {key: site, model: website, domain: []}
   - write: {key: site, values: {name: "@company.name"}}
@@ -14,9 +16,9 @@ steps:
   - find: {key: wire, model: payment.provider, domain: [[code, "=", custom], [custom_mode, "=", wire_transfer]]}
   - write: {key: wire, sudo: true, values: {state: enabled, is_published: true}, then: [action_recompute_pending_msg]}
   # The payment on delivery of a carrier is offered only when a delivery method of this carrier is in the shop.
-  - find: {key: gls, model: delivery.carrier, domain: [[id, "=", "@xml:eyssen_delivery_gls.gls_delivery"]]}
+  - find: {key: gls, model: delivery.carrier, domain: [[id, "=", "@xml:delivery_gls.gls_delivery"]]}
   - write: {key: gls, sudo: true, values: {website_published: true, gls_delivery_type: hd, fixed_price: {round: 12}}}
-  - find: {key: cod, model: payment.provider, domain: [[id, "=", "@xml:eyssen_delivery_gls.payment_provider_gls_cod"]]}
+  - find: {key: cod, model: payment.provider, domain: [[id, "=", "@xml:delivery_gls.payment_provider_gls_cod"]]}
   - write: {key: cod, sudo: true, values: {state: enabled, is_published: true, available_country_ids: {raw: [[5]]}, name: &cod {en: "Payment on Delivery", hu: "Utánvétes fizetés", es: "Pago contra reembolso", ro: "Plata la livrare"}, pending_msg: {en: "<p>Your order has been received. Please pay the courier when the parcel arrives.</p>", hu: "<p>A rendelésedet megkaptuk. A csomag átvételekor a futárnál fizethetsz.</p>", es: "<p>Hemos recibido su pedido. Pague al repartidor cuando reciba el paquete.</p>", ro: "<p>Am primit comanda dvs. Plătiți curierului la primirea coletului.</p>"}}}
   - find: {key: cod_method, field: [cod, payment_method_ids]}
   - write: {key: cod_method, sudo: true, values: {active: true, name: *cod, image: {image: cablebox}}}

@@ -1,7 +1,9 @@
 # Workbooks: form, editor, insert from a view, quotation calculator, documents, dashboards, working papers.
 base: workbooks
 app: &wb spreadsheet_workbook.book_app
-modules: [contacts, sale_management, purchase, account, eyssen_accountant, spreadsheet_workbook, spreadsheet_workbook_account, spreadsheet_workbook_dashboard, spreadsheet_sale, eyssen_document_management, spreadsheet_document, spreadsheet_dashboard_sale]
+modules: [contacts, sale_management, purchase, account, account_bookkeeping, spreadsheet_workbook,
+          spreadsheet_workbook_account, spreadsheet_workbook_dashboard, spreadsheet_sale, document_management,
+          spreadsheet_document, spreadsheet_dashboard_sale]
 
 steps:
   - record: {key: u1, model: res.users, values: {login: laura, name: {en: "Laura Bennett", hu: "Szabó Eszter", es: "Marta Serrano Gil", ro: "Ioana Stan"}, email: laura@eyssen.example}}
@@ -20,8 +22,5 @@ steps:
   - ui: {open: sale.action_order_report_all, app: *sales, view: graph, do: [{click: .o_insert_in_book}, {wait: ".modal .row button"}, {click: ".modal .row button:has-text('@b3.name')"}, {click: ".modal footer .btn-primary"}, {wait: .o_book}, {pause: 4000}, {click: .o_book_save}, {pause: 2000}]}
   - shot: {id: productivity-workbooks-editor, record: b3, open: *books, do: [{click: "button[name=open_spreadsheet]"}, {wait: ".o_book .o-spreadsheet"}, {pause: 3000}, {click: ".o_book header .btn-light:nth-last-of-type(2)"}, {pause: 1000}], mark: ".o_book header .btn-light, .o_book header .btn-secondary"}
   - shot: {id: productivity-workbooks-quotation-calculator, record: q1, app: *sales, do: [{click: ".o_cp_action_menus .dropdown-toggle"}, {click: ".o-dropdown--menu .o_menu_item:has-text('@name:spreadsheet_sale.action_action_calculator')"}, {wait: ".o_book .o-spreadsheet"}, {pause: 3000}, {click: ".o_book header .btn-light:nth-last-of-type(2)"}, {wait: ".o_book aside h5"}], mark: "last: .o_book aside .btn-secondary"}
-  - record: {key: f1, model: ir.attachment.folder, values: {name: {en: "Contracts", hu: "Szerződések", es: "Contratos", ro: "Contracte"}}}
-  - record: {key: b4, model: spreadsheet.spreadsheet, values: {name: {en: "Price list 2026", hu: "Árlista 2026", es: "Lista de precios 2026", ro: "Listă de prețuri 2026"}, shortcut_folder_ids: ["@f1"]}}
-  - shot: {id: productivity-workbooks-documents-tab, record: b4, open: *books, mark: ".o_inner_group:has(%shortcut_folder_ids)", crop: form}
   - shot: {id: productivity-workbooks-dashboard-samples, open: spreadsheet_workbook_dashboard.open_catalog, app: spreadsheet_dashboard.spreadsheet_dashboard_menu_root, ready: ".modal %sector", do: [{select: [".modal %sector select", '"purchase"']}], mark: [".modal %sector", ".modal button[name=action_build]"], crop: modal}
   - shot: {id: productivity-workbooks-working-paper, open: spreadsheet_workbook_account.pick_report, app: account.menu_finance, ready: ".modal button[name=open_period]", mark: ".modal button[name=open_period]", crop: modal}

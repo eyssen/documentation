@@ -2,7 +2,7 @@
 base: sales_crm_more
 app: crm.crm_menu_root
 modules: [contacts, crm, sale_crm, sale_management, base_vat, website_crm, website_crm_partner_assign, website_crm_tracking,
-          partner_group_category, gamification_sale_crm, eyssen_crm_multi_currency]
+          partner_group_category, gamification_sale_crm, crm_multi_currency]
 
 steps:
   - sequence: {code: sale.order, next: 31}

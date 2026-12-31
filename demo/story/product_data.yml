@@ -1,14 +1,21 @@
 # Products: changing many at once, stock status for orders, extra price rules, attributes, references, materials, stages, sizes.
 base: product_data
 app: stock.menu_stock_root
-modules: [contacts, sale_management, sale_stock, purchase_stock, eyssen_accountant, website_sale, eyssen_product, eyssen_product_bulk_update, eyssen_product_bulk_update_ws, eyssen_product_bulk_add_sale,
-          eyssen_sale_out_of_stock, eyssen_product_pricelist_tag, eyssen_product_pricelist_tag_ribbon, eyssen_product_show_pricelist_price, product_currency_price,
-          eyssen_pricelist_price_pair, eyssen_pricelist_import, product_price_history, product_attribute_collection, supplier_color_code, eyssen_product_default_code,
-          eyssen_product_material, eyssen_product_stage, eyssen_product_season, eyssen_product_dimension]
+modules: [contacts, sale_management, sale_stock, purchase_stock, account_bookkeeping, website_sale, product,
+          product_bulk_update, website_sale_product_bulk_update, sale, sale_preorder_backorder,
+          product_pricelist_tag, website_sale_pricelist_tag_ribbon, product_pricelist_price_display,
+          product_currency_price, product_pricelist_price_pair, product_price_history, product_attribute_collection,
+          supplier_color_code, product_default_code_rule, product_material, product_stage, product_season,
+          product_dimension_weight, sale_delivery_status_ws]
 
 steps:
+  - settings: {group_product_app_menu: true, group_product_net_weight: true, group_product_vendors: true, group_sale_line_bulk_add: true, group_pricelist_import: true}
   - settings: {group_product_variant: true, group_product_pricelist: true, group_uom: true}
-  - shot: {id: inventory-product-data-products-app, open: eyssen_product.action_product_template, app: &prod eyssen_product.menu_product, mark: .o_menu_sections}
+  - settings: {group_sale_delivery_status: true}
+  - shot: {id: delivery-status-and-dates-settings, open: &saleset sale.action_sale_config_settings, app: &sales sale.sale_menu_root, do: [{fill: [".o_control_panel .o_searchview_input", {en: Delivery Progress, hu: szállítási állapot, es: Progreso de la entrega, ro: livrării comenzilor}]}, {pause: 800}], mark: ["#sale_delivery_status > .o_setting_left_pane, #sale_delivery_status > .o_setting_right_pane", "#module_sale_delivery_status_ws_sale_setting > .o_setting_left_pane, #module_sale_delivery_status_ws_sale_setting > .o_setting_right_pane"], crop: .o_action_manager}
+  - shot: {id: general-optional-features-sales, open: *saleset, app: *sales, do: [{click: "#module_sale_blanket_order_sale_setting input"}, {pause: 800}], mark: ["#module_sale_blanket_order_sale_setting > .o_setting_left_pane, #module_sale_blanket_order_sale_setting > .o_setting_right_pane", ".o_form_button_save, .o_form_button_cancel"]}
+  - shot: {id: general-optional-features-warning, open: *saleset, app: *sales, do: [{click: "#module_product_pricelist_tag_sale_setting input"}, {wait: ".modal-content"}], crop: modal}
+  - shot: {id: inventory-product-data-products-app, open: product.action_product_template, app: &prod product.menu_product, mark: .o_menu_sections}
   - write: {key: desk_template, values: {is_storable: true}}
   - write: {key: chair_template, values: {is_storable: true}}
   - write: {key: drawer_template, values: {is_storable: true}}
@@ -39,7 +46,7 @@ steps:
 
   # --- References, materials, stages, seasons, sizes ------------------------------------------------
   - record: {key: rule, model: product.default.code.rule, values: {name: {en: "Seating references", hu: "Ülőbútor cikkszámok", es: "Referencias de asientos", ro: "Referințe scaune"}, filter_type: consu, line_ids: [{name: SH, type: fix, chars: ST, sequence: 1}, {name: "-", type: separator, chars: "-", sequence: 2}, {name: C, type: attribute, attribute_id: "@colour", attribute_value_field: ref, sequence: 3}, {name: "-", type: separator, chars: "-", sequence: 4}, {name: N, type: sequence, sequence_padding: 4, start_number: 1, sequence: 5}]}}
-  - shot: {id: inventory-product-data-reference-rule, record: rule, open: eyssen_product_default_code.action_product_default_code_rule, app: *prod, mark: ["%preview", "%line_ids"], crop: form}
+  - shot: {id: inventory-product-data-reference-rule, record: rule, open: product_default_code_rule.action_product_default_code_rule, app: *prod, mark: ["%preview", "%line_ids"], crop: form}
   - record: {key: g1, model: product.material.group, values: {name: {en: Seat, hu: Ülőlap, es: Asiento, ro: Șezut}}}
   - record: {key: g2, model: product.material.group, values: {name: {en: Frame, hu: Váz, es: Estructura, ro: Cadru}}}
   - record: {key: g3, model: product.material.group, values: {name: {en: Filling, hu: Tömés, es: Relleno, ro: Umplutură}}}
@@ -50,7 +57,7 @@ steps:
   - shot: {id: inventory-product-data-material, record: arm, open: *products, tab: material, mark: ["%material_ids", "%material_info", "%main_material_id"], crop: form}
   - record: {key: stg0, model: product.stage, values: {name: {en: "On sale", hu: "Értékesíthető", es: "En venta", ro: "În vânzare"}, sequence: 0, allow_sale_order_send: true, allow_sale_order_confirm: true, allow_purchase_order_send: true, allow_purchase_order_confirm: true, allow_stock_picking: true, allow_account_move: true}}
   - record: {key: stg, model: product.stage, values: {name: {en: "In preparation", hu: "Előkészítés alatt", es: "En preparación", ro: "În pregătire"}, sequence: 1, allow_sale_order_send: true, allow_sale_order_confirm: false, allow_purchase_order_send: true, allow_purchase_order_confirm: true, allow_stock_picking: false, allow_account_move: false}}
-  - shot: {id: inventory-product-data-stage-form, record: stg, open: eyssen_product_stage.action_product_stage, app: *prod, mark: ".o_inner_group:has(%allow_sale_order_confirm)", crop: form}
+  - shot: {id: inventory-product-data-stage-form, record: stg, open: product_stage.action_product_stage, app: *prod, mark: ".o_inner_group:has(%allow_sale_order_confirm)", crop: form}
   - record: {key: proto, model: product.product, values: {name: {en: "Folding desk", hu: "Összecsukható asztal", es: "Escritorio plegable", ro: "Birou pliabil"}, type: consu, is_storable: true, list_price: {round: 260}, standard_price: {round: 140}, default_code: DESK-09}}
   - find: {key: protot, field: [proto, product_tmpl_id]}
   - write: {key: desk_template, values: {stage_id: "@stg0", default_code: DESK-01}}
@@ -61,12 +68,12 @@ steps:
   - write: {key: arm, values: {stage_id: "@stg0"}}
   - write: {key: protot, values: {stage_id: "@stg"}}
   - order: {key: s1, partner: library, at: 0, lines: [[proto, 2]]}
-  - shot: {id: inventory-product-data-stage-blocked, record: s1, app: &sales sale.sale_menu_root, do: &confirm [{click: "first: button[name=action_confirm]:visible"}, {wait: .modal-content}], mark: ".modal .modal-body", crop: modal}
+  - shot: {id: inventory-product-data-stage-blocked, record: s1, app: *sales, do: &confirm [{click: "first: button[name=action_confirm]:visible"}, {wait: .modal-content}], mark: ".modal .modal-body", crop: modal}
   - record: {key: se1, model: season, values: {name: {en: "Spring 2025", hu: "Tavasz 2025", es: "Primavera 2025", ro: "Primăvara 2025"}, date_start: "2025-03-01", date_end: "2025-08-31", color: 10, product_tmpl_ids: ["@lamp_template"]}}
   - record: {key: se2, model: season, values: {name: {en: "Fall 2025", hu: "Ősz 2025", es: "Otoño 2025", ro: "Toamna 2025"}, date_start: "2025-09-01", date_end: "2026-02-28", color: 2, product_tmpl_ids: ["@desk_template", "@drawer_template"]}}
   - record: {key: se3, model: season, values: {name: {en: "Spring 2026", hu: "Tavasz 2026", es: "Primavera 2026", ro: "Primăvara 2026"}, date_start: "2026-03-01", date_end: "2026-08-31", color: 10, product_tmpl_ids: ["@arm", "@chair_template"]}}
   - record: {key: se4, model: season, values: {name: {en: "Fall 2026", hu: "Ősz 2026", es: "Otoño 2026", ro: "Toamna 2026"}, date_start: "2026-09-01", date_end: "2027-02-28", color: 2}}
-  - shot: {id: inventory-product-data-seasons, open: eyssen_product_season.season_action, app: *prod, view: list}
+  - shot: {id: inventory-product-data-seasons, open: product_season.season_action, app: *prod, view: list}
   - find: {key: metre, model: uom.uom, domain: [[id, "=", "@xml:uom.product_uom_meter"]]}
   - find: {key: mm, model: uom.uom, domain: [[id, "=", "@xml:uom.product_uom_millimeter"]]}
   - record: {key: beam, model: product.template, values: {name: {en: "IPE 200 steel beam", hu: "IPE 200 acélgerenda", es: "Viga de acero IPE 200", ro: "Grindă de oțel IPE 200"}, type: consu, is_storable: true, uom_id: "@metre", uom_po_id: "@metre", list_price: {round: 45}, standard_price: {round: 28}, default_code: IPE-200, dimension_uom_id: "@mm", dimension_figure: profile, profile_type: ih, dimension_x: 1000, dimension_y: 100, dimension_z: 200, dimension_wt: 5.6, dimension_tf: 8.5, weight_from_dimensions: true, material_ids: [{group_id: "@g2", material_id: "@mt2", pct: 1}]}}
@@ -78,7 +85,7 @@ steps:
       open: *products
       view: list
       context: {}
-      do: &pick [{click: "tr.o_data_row:nth-child(1) .o_list_record_selector input"}, {click: "tr.o_data_row:nth-child(2) .o_list_record_selector input"}, {click: "tr.o_data_row:nth-child(3) .o_list_record_selector input"}, {click: "tr.o_data_row:nth-child(4) .o_list_record_selector input"}, {click: ".o_cp_action_menus .dropdown-toggle"}, {click: ".o-dropdown--menu .o_menu_item:has-text('@name:eyssen_product_bulk_update.product_template_bulk_update_action')"}, {wait: .modal-content}]
+      do: &pick [{click: "tr.o_data_row:nth-child(1) .o_list_record_selector input"}, {click: "tr.o_data_row:nth-child(2) .o_list_record_selector input"}, {click: "tr.o_data_row:nth-child(3) .o_list_record_selector input"}, {click: "tr.o_data_row:nth-child(4) .o_list_record_selector input"}, {click: ".o_cp_action_menus .dropdown-toggle"}, {click: ".o-dropdown--menu .o_menu_item:has-text('@name:product_bulk_update.product_template_bulk_update_action')"}, {wait: .modal-content}]
       mark: ".modal %pricelist_tag_ids_operation"
       crop: modal
   - shot: {<<: *bulk, id: inventory-bulk-editing-ecommerce-tab, mark: ".modal %website_id_operation, .modal %public_categ_ids_operation"}
@@ -90,7 +97,7 @@ steps:
       view: list
       context: {}
       domain: [[product_tmpl_id, "=", "@stool"]]
-      do: [{click: "thead .o_list_record_selector input"}, {click: ".o_cp_action_menus .dropdown-toggle"}, {click: ".o-dropdown--menu .o_menu_item:has-text('@name:eyssen_product_bulk_update.product_product_bulk_update_action')"}, {wait: .modal-content}]
+      do: [{click: "thead .o_list_record_selector input"}, {click: ".o_cp_action_menus .dropdown-toggle"}, {click: ".o-dropdown--menu .o_menu_item:has-text('@name:product_bulk_update.product_product_bulk_update_action')"}, {wait: .modal-content}]
       mark: ".modal %attribute_line_operation"
       crop: modal
   - order: {key: s2, partner: school, at: 0, lines: []}
@@ -99,7 +106,7 @@ steps:
   # --- Stock status on orders ------------------------------------------------------------------------
   - order: {key: b1, partner: restaurant, at: -2, lines: [[chair, 11]], then: action_confirm}
   - shot: {id: inventory-out-of-stock-product-auto, record: chair_template, open: *products, tab: inventory, mark: "%sale_out_of_stock_status", crop: form}
-  - shot: {id: inventory-out-of-stock-settings, setting: module_eyssen_sale_out_of_stock_settings, app: base.menu_administration, do: [{click: ".settings_tab .tab[data-key=eyssen_base]"}]}
+  - shot: {id: inventory-out-of-stock-settings, setting: module_sale_preorder_backorder_sale_setting, open: sale.action_sale_config_settings}
   - write: {key: chair_template, values: {sale_backorder_policy: disabled}}
   - order: {key: s3, partner: library, at: 0, lines: [[desk, 1], [chair, 6]]}
   - shot: {id: inventory-out-of-stock-order-warning, record: s3, app: *sales, mark: [".alert-danger", "th[data-name=sale_out_of_stock_status], td[name=sale_out_of_stock_status]"]}
@@ -116,7 +123,7 @@ steps:
   - shot: {id: inventory-pricing-pricelist-tags-on-product, record: desk_template, open: *products, mark: "%pricelist_tag_ids", crop: form}
   - record: {key: rib, model: product.ribbon, values: {name: {en: Sale, hu: Akció, es: Oferta, ro: Reducere}, bg_color: "#c0392b", text_color: "#ffffff", position: left}}
   - write: {key: tag1, values: {ribbon_id: "@rib"}}
-  - shot: {id: inventory-pricing-tag-ribbon, open: eyssen_product_pricelist_tag.product_pricelist_tag_action, app: *sales, mark: "th[data-name=ribbon_id], td[name=ribbon_id]"}
+  - shot: {id: inventory-pricing-tag-ribbon, open: product_pricelist_tag.product_pricelist_tag_action, app: *sales, mark: "th[data-name=ribbon_id], td[name=ribbon_id]"}
   - shot: {id: inventory-pricing-show-pricelist-price-settings, record: list, open: *lists, app: *sales, mark: "%display_on_product_form, %display_on_product_list, %display_on_product_kanban", crop: form}
   - record: {key: li2, model: product.pricelist, values: {name: {en: Resellers, hu: Viszonteladók, es: Distribuidores, ro: Distribuitori}, display_on_product_form: true, item_ids: [{applied_on: 3_global, compute_price: percentage, percent_price: 25}]}}
   - record: {key: li3, model: product.pricelist, values: {name: {en: "Regular customers", hu: Törzsvásárlók, es: "Clientes habituales", ro: "Clienți fideli"}, display_on_product_form: true, item_ids: [{applied_on: 3_global, compute_price: percentage, percent_price: 8}]}}

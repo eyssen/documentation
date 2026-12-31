@@ -21,6 +21,15 @@ picture can be redone at any time and only the pictures that really look differe
     demo/run.sh sales_quotations hu --keep         # keep the database for a look around
     demo/run.sh sales_quotations hu --reuse --only id   # retake pictures in the kept database, without rebuilding it
     demo/run.sh marks                              # redraw the marks of all pictures, takes no new ones
+    demo/run_many.py --langs hu,es,ro --jobs 4     # many stories at the same time (--stories a,b, --skip a,b)
+    demo/areas.py                                  # carry the places of the fields over to the interactive pictures
+
+`run_many.py` builds the base databases as well and drops every database afterwards. The result of each run is kept in
+the folder given with `--log`; a run that finished without an error leaves a `.done` file there and is not repeated,
+so the same command picks up the failed ones. Delete the `.done` file to repeat a run.
+
+`areas.py` is run after new pictures were taken. It writes the places of the fields into
+`extensions/odoo_theme/image_regions`, where the picture viewer reads them. Texts written by hand stay as they are.
 
 The browser reaches no address on the internet, except the map tiles of OpenStreetMap (`maps.yml`). They are kept in
 `$DEMO_DATA/tiles`, so a map is rebuilt identically. Leaflet itself is read from the folder in `DEMO_LEAFLET`.
@@ -68,6 +77,7 @@ Options of a picture:
 | --- | --- |
 | `view`, `context`, `domain`, `filter`, `tab`, `setting` | Which view, default filters, records, notebook page or settings box. |
 | `do` | `click`, `maybe` (click if it is there), `hover` (as the last step the mouse stays there, for a tooltip), `fill`, `type`, `select`, `upload`, `inside` (in a frame), `go`, `key`, `hold` (a key that stays pressed for the picture), `pause`, `wait`. |
+| `answers` | `{model/method or /address: result}`: these questions of the page to the server are answered in the browser, for screens that would call an outside service (`website_catalog.yml`). |
 | `mark`, `highlight`, `numbered` | What to frame. |
 | `crop`, `pad`, `width`, `height` | `form`, `list`, `kanban`, `modal`, `buttons`, `tab`, `header`, or selectors. |
 | `guest`, `portal`, `website`, `debug` | Seen without login, by a customer, on the website, in developer mode. |

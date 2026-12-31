@@ -1,10 +1,11 @@
 # Inventory: packages, tracking and expiration dates, changing the tracking of a product, quick ways of filling a transfer.
 base: inventory_products
 app: stock.menu_stock_root
-modules: [contacts, sale_management, sale_stock, purchase_stock, mrp, delivery, product_expiry, stock_picking_batch, eyssen_add_item_from_previous_stock,
-          eyssen_product_bulk_add_stock, eyssen_quantity_total_stock, eyssen_stock_catalog, eyssen_barcode_stock, analytic_accounts_on_stock_picking, stock_serial_confirm]
+modules: [contacts, sale_management, sale_stock, purchase_stock, mrp, delivery, product_expiry, stock_picking_batch, stock,
+          stock_serial_confirm]
 
 steps:
+  - settings: {group_stock_line_previous: true, group_stock_line_bulk_add: true, group_stock_line_quantity_total: true, group_stock_picking_catalog: true, group_stock_line_barcode: true}
   - settings: {group_stock_multi_locations: true, group_stock_tracking_lot: true, group_stock_production_lot: true, group_uom: true, group_analytic_accounting: true}
   - write: {key: desk_template, values: {is_storable: true}}
   - write: {key: chair_template, values: {is_storable: true}}
@@ -131,10 +132,3 @@ steps:
   - shot: {id: inventory-stock-helpers-catalog-button, record: t3, open: *intern, mark: "button[name=action_add_from_catalog_picking]", crop: form}
   - shot: {id: inventory-stock-helpers-catalog-kanban, record: t3, open: *intern, do: [{click: "button[name=action_add_from_catalog_picking]"}, {wait: article.o_kanban_record}], mark: [".o_control_panel_main_buttons button", ".o_product_added"], crop: .o_action_manager}
   - shot: {id: inventory-stock-helpers-barcode-scanner, record: t3, open: *intern, mark: ".o_widget_barcode_scanner", crop: form}
-  - record: {key: plan, model: account.analytic.plan, sudo: true, values: {name: {en: Departments, hu: Részlegek, es: Departamentos, ro: Departamente}}}
-  - record: {key: an1, model: account.analytic.account, sudo: true, values: {name: {en: Showroom, hu: Bemutatóterem, es: "Sala de exposición", ro: Showroom}, plan_id: "@plan"}}
-  - purchase: {key: p2, partner: timber, at: -1, lines: [[desk, 3, 250], [shelf, 4, 140]]}
-  - analytic: {order: p2, account: an1}
-  - write: {key: p2, values: {}, then: [button_confirm]}
-  - find: {key: r2, field: [p2, picking_ids]}
-  - shot: {id: inventory-stock-helpers-analytic-distribution, record: r2, open: *in, mark: "th[data-name=analytic], td[name=analytic]", crop: form}

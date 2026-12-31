@@ -1,9 +1,9 @@
 # Accounting > Bank, Payments and Reporting: reconciliation, reminders, online payment, analytics, budgets, reports.
 base: accounting
 app: account.menu_finance
-modules: [contacts, sale_management, purchase, eyssen_accountant, account_dynamic_reports, account_partner_balance,
-          account_payment_followup, account_payment_warning, account_comment_template,
-          account_tax_unece, account_xlsx_reports, currency_rate_live, base_vat, l10n_eu_oss, payment_custom, payment_demo]
+modules: [contacts, sale_management, purchase, account_bookkeeping, account_dynamic_reports, account_partner_balance,
+          account_payment_followup, account_payment_warning, account_comment_template, account_xlsx_reports,
+          currency_rate_live, base_vat, l10n_eu_oss, payment_custom, payment_demo]
 
 steps:
   - settings: {group_multi_currency: true, use_invoice_terms: false, group_analytic_accounting: true}

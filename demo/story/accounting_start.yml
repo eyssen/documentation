@@ -1,9 +1,9 @@
 # Accounting > Get started and Taxes: chart of accounts, currencies, tax settings, fiscal positions.
 base: accounting
 app: account.menu_finance
-modules: [contacts, sale_management, purchase, eyssen_accountant, account_dynamic_reports, account_partner_balance,
-          account_payment_followup, account_payment_warning, account_comment_template,
-          account_tax_unece, account_xlsx_reports, currency_rate_live, base_vat, l10n_eu_oss, payment_custom, payment_demo]
+modules: [contacts, sale_management, purchase, account_bookkeeping, account_dynamic_reports, account_partner_balance,
+          account_payment_followup, account_payment_warning, account_comment_template, account_xlsx_reports,
+          currency_rate_live, base_vat, l10n_eu_oss, payment_custom, payment_demo]
 
 steps:
   - settings: {group_multi_currency: true, use_invoice_terms: false, group_fiscal_year: true, group_cash_rounding: true}
@@ -67,7 +67,7 @@ steps:
   - find: {key: method, model: account.payment.method.line, domain: [[journal_id, "=", "@bank_foreign"], [payment_type, "=", inbound]]}
   - write: {key: method, values: {payment_account_id: "@outstanding"}}
   - pay: {key: fx1}
-  - find: {key: exch, model: account.move, domain: [[journal_id.code, "=", EXCH]]}
+  - find: {key: exch, model: account.move, domain: [[journal_id, "=", "@company.currency_exchange_journal_id"]]}
   - shot: {id: accounting-multi-currency-exchange-entry, record: exch, open: &entries account.action_move_journal_line, mark: "%line_ids tr.o_data_row", crop: form}
   - record:
       key: st_foreign
@@ -81,10 +81,6 @@ steps:
   - shot: {id: accounting-taxes-list-activation, open: &taxes account.action_tax_form, mark: "th[data-name=active], tr.o_data_row:nth-child(-n+12) td[name=active]", pad: 0, crop: [.o_control_panel, ".o_list_table thead", ".o_list_table tr.o_data_row:nth-child(-n+12)"]}
   - shot: {id: accounting-taxes-tax-form, record: sale_tax, crop: form}
   - shot: {id: accounting-taxes-definition-tab, record: sale_tax, mark: "%invoice_repartition_line_ids, %refund_repartition_line_ids", crop: tab}
-  - find: {key: unece_type, model: unece.code.list, domain: [[type, "=", tax_type], [code, "=", VAT]]}
-  - find: {key: unece_categ, model: unece.code.list, domain: [[type, "=", tax_categ], [code, "=", S]]}
-  - write: {key: sale_tax, values: {unece_type_id: "@unece_type", unece_categ_id: "@unece_categ"}}
-  - shot: {id: accounting-taxes-unece-fields, record: sale_tax, tab: advanced_options, mark: "%unece_type_id, %unece_categ_id", crop: tab}
   - move: {key: tx1, partner: library, at: -3, lines: [[shelf, 4], [lamp, 10]], post: true}
   - paper: {id: accounting-taxes-invoice-label, report: account.account_invoices, record: tx1, pages: [1]}
   - record: {key: ecogroup, model: account.tax.group, values: {name: {en: Eco fee, hu: Környezetvédelmi díj, es: Ecotasa, ro: Ecotaxă}, sequence: 1}}

@@ -25,6 +25,8 @@ def draw(picture, marks, numbered=False):
     for m in marks:
         box = [max(0, (m['x'] - GAP) * SCALE), max(0, (m['y'] - GAP) * SCALE),
                min(picture.width - 1, (m['r'] + GAP) * SCALE), min(picture.height - 1, (m['b'] + GAP) * SCALE)]
+        if box[2] <= box[0] or box[3] <= box[1]:
+            raise ValueError(f'The marked place is outside the picture: {m}')
         frames.append(box)
         pen.rounded_rectangle([v * zoom for v in box], RADIUS * SCALE * zoom, outline=255, width=WIDTH * SCALE * zoom)
     badges = [badge_place(picture, box) for box in frames] if numbered else []

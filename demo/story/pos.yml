@@ -1,11 +1,12 @@
 # Point of Sale: the shop. Restaurant, table booking and payment terminals have stories of their own.
 base: pos
 app: point_of_sale.menu_point_root
-modules: [contacts, sale_management, eyssen_accountant, hr, point_of_sale, pos_sale, pos_hr, pos_discount, pos_loyalty, pos_sms, pos_epson_printer,
-          account_qr_code_sepa, custom_receipts_for_pos, eyssen_pos_group, eyssen_pos_logo, eyssen_pos_product_restriction,
-          eyssen_pos_invoice, eyssen_pos_sales_report]
+modules: [contacts, sale_management, account_bookkeeping, hr, point_of_sale, pos_sale, pos_hr, pos_discount, pos_loyalty,
+          pos_sms, pos_epson_printer, account_qr_code_sepa, custom_receipts_for_pos, pos_config_group,
+          pos_product_sales_report]
 
 steps:
+  - settings: {group_pos_address_check: true}
   - settings: {use_invoice_terms: false, group_product_pricelist: true, group_cash_rounding: true, group_sale_delivery_address: false}
 
   # --- Categories and products -----------------------------------------------------------------------
@@ -73,8 +74,10 @@ steps:
   - record: {key: pm_qr, model: pos.payment.method, values: {name: {en: Bank app, hu: Banki alkalmazás, es: App del banco, ro: Aplicația băncii}, journal_id: "@bank", sequence: 9}}
   - shot: {id: pos-qr-payment-method-form, record: pm_qr, open: *methods, do: [{select: ["%payment_method_type select", "\"qr_code\""]}], mark: "%payment_method_type, %qr_code_method", crop: form}
   - find: {key: month, model: account.payment.term, domain: [[line_ids.nb_days, "=", 30]]}
+  - settings: {group_pos_payment_term: true}
   - record: {key: pm_wire, model: pos.payment.method, values: {name: {en: Bank transfer, hu: Banki átutalás, es: Transferencia bancaria, ro: Transfer bancar}, journal_id: "@bank", invoice_payment_term_id: "@month"}}
   - shot: {id: pos-invoice-payment-term, record: pm_wire, open: *methods, mark: "%invoice_payment_term_id", crop: form}
+  - settings: {group_pos_payment_term: false}
   - record:
       key: shop
       model: pos.config
@@ -145,7 +148,7 @@ steps:
       crop: modal
   - shot: {id: pos-receipts-portal-order-status, path: "/pos/ticket/validate?access_token=@walkin.access_token", guest: true, crop: "#wrap"}
   - shot: {id: pos-reporting-orders, open: point_of_sale.action_report_pos_order_all, ready: .o_graph_renderer}
-  - shot: {id: pos-reporting-product-sales, open: eyssen_pos_sales_report.action_pos_sales_report, crop: list}
+  - shot: {id: pos-reporting-product-sales, open: pos_product_sales_report.action_pos_sales_report, crop: list}
 
   # --- At the till -----------------------------------------------------------------------------------
   - shot: {id: pos-overview-session-interface, pos: shop, cart: [[desk, 1], [chair, 2], [lamp, 1]]}
@@ -190,6 +193,6 @@ steps:
   - shot: {id: pos-cash-rounding-payment-screen, pos: fair, cart: [[lamp, 1]], pay: true, do: [{click: "first: .paymentmethod"}], mark: ".payment-status-container, .paymentlines-container .rounding"}
 
   # --- Groups ----------------------------------------------------------------------------------------
-  - shot: {id: pos-groups-form, record: group, open: eyssen_pos_group.action_pos_group_list}
+  - shot: {id: pos-groups-form, record: group, open: pos_config_group.action_pos_group_list}
   - write: {key: shop, values: {show_product_images: true, group_om_logo: group, name: {en: Downtown store, hu: Belvárosi bolt, es: Tienda del centro, ro: Magazin centru}}}
   - shot: {id: pos-groups-operation-mode, open: *conf, setting: pos_logo_option, mark: "%pos_group_om_logo"}

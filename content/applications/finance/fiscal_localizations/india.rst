@@ -19,19 +19,19 @@ localization:
    * - :guilabel:`Indian - Accounting`
      - `l10n_in`
      - Default :ref:`fiscal localization package <fiscal_localizations/packages>`
-   * - :guilabel:`Indian E-invoicing`
+   * - :guilabel:`Indian - E-invoicing`
      - `l10n_in_edi`
      - :ref:`Indian e-invoicing integration <india/e-invoicing>`
-   * - :guilabel:`Indian E-waybill`
+   * - :guilabel:`Indian - E-waybill`
      - `l10n_in_edi_ewaybill`
      - :ref:`Indian E-way bill integration <india/e-waybill>`
-   * - :guilabel:`Indian E-waybill Stock`
+   * - :guilabel:`Indian - E-waybill Stock`
      - `l10n_in_ewaybill_stock`
      - :ref:`E-waybill creation from the Inventory app <india/e-waybill-stock>`
    * - :guilabel:`Indian - Check GST Number Status`
      - `l10n_in_gstin_status`
      - :ref:`Indian Check GST Number Status <india/gstin_status>`
-   * - :guilabel:`Indian TDS and TCS`
+   * - :guilabel:`Indian - TDS and TCS`
      - `l10n_in_withholding`
      - :ref:`TDS/TCS threshold alerts and TDS entries <india/tds-tcs>`
 
@@ -84,9 +84,15 @@ You must register on the :abbr:`NIC (National Informatics Centre)` e-Invoice por
    User`;
 #. After that, you should receive an :abbr:`OTP (one-time password)` code on your registered mobile
    number. Enter the OTP code and click :guilabel:`Verify OTP`;
-#. Select :guilabel:`Through GSP` for the API interface, set :guilabel:`Tera Software Limited` as
-   GSP, and type in a :guilabel:`Username` and :guilabel:`Password` for your API. Once it is done,
-   click :guilabel:`Submit`.
+#. Select :guilabel:`Through GSP` for the API interface, set :guilabel:`BVM IT Consulting` as GSP,
+   and type in a :guilabel:`Username` and :guilabel:`Password` for your API. Once it is done, click
+   :guilabel:`Submit`.
+
+.. important::
+   The GSP registered on the portal must be the one selected in the :guilabel:`GSP` setting of the
+   :guilabel:`Indian Integration` section, in :menuselection:`Accounting --> Configuration -->
+   Settings`. :guilabel:`Tera Software (Deprecated)` is only kept for the companies that already use
+   it.
 
 .. _india/e-invoicing-configuration:
 
@@ -94,8 +100,8 @@ Configuration in eYssen
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 To enable the e-Invoice service in eYssen, go to :menuselection:`Accounting --> Configuration -->
-Settings --> Indian Electronic Invoicing`, and enter the :guilabel:`Username` and
-:guilabel:`Password` previously set for the API.
+Settings`, enable :guilabel:`Indian Electronic Invoicing` in the :guilabel:`Indian Integration`
+section, and enter the :guilabel:`Username` and :guilabel:`Password` previously set for the API.
 
 .. screenshot:: finance-fl-india-e-invoice-setup
    :menu: Accounting ‣ Configuration ‣ Settings ‣ Indian Electronic Invoicing
@@ -113,7 +119,7 @@ Journals
 To automatically send e-Invoices to the NIC e-Invoice portal, you must first configure your *sales*
 journal by going to :menuselection:`Accounting --> Configuration --> Journals`, opening your *sales*
 journal, and in the :guilabel:`Advanced Settings` tab, under :guilabel:`Electronic Data
-Interchange`, enable :guilabel:`E-Invoice (IN)` and save.
+Interchange`, enable :guilabel:`GST E-Invoice (India)` and save.
 
 .. _india/e-invoicing-workflow:
 
@@ -273,10 +279,10 @@ You must register on the :abbr:`NIC (National Informatics Centre)` E-Way bill po
 #. From your dashboard, go to :menuselection:`Registration --> For GSP`;
 #. Click :guilabel:`Send OTP`. Once you have received the code on your registered mobile number,
    enter it and click :guilabel:`Verify OTP`;
-#. Check if :guilabel:`Tera Software Limited` is already on the registered GSP/ERP list. If so, use
+#. Check if :guilabel:`BVM IT Consulting` is already on the registered GSP/ERP list. If so, use
    the username and password used to log in to the NIC portal. Otherwise, follow the next steps;
 
-#. Select :guilabel:`Add/New`, select :guilabel:`Tera Software Limited` as your GSP Name, create a
+#. Select :guilabel:`Add/New`, select :guilabel:`BVM IT Consulting` as your GSP Name, create a
    :guilabel:`Username` and a :guilabel:`Password` for your API, and click :guilabel:`Add`.
 
 .. _india/e-waybill-configuration:
@@ -284,9 +290,10 @@ You must register on the :abbr:`NIC (National Informatics Centre)` E-Way bill po
 Configuration in eYssen
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-To set up the E-Way bill service, go to :menuselection:`Accounting --> Configuration --> Settings
---> Indian Electronic WayBill --> Setup E-Way bill`, and enter your :guilabel:`Username` and
-:guilabel:`Password`.
+To set up the E-Way bill service, go to :menuselection:`Accounting --> Configuration --> Settings`,
+enable :guilabel:`Indian Electronic Waybill` in the :guilabel:`Indian Integration` section, and
+enter your :guilabel:`Username` and :guilabel:`Password`. The two fields are shown when
+:guilabel:`Indian Electronic Invoicing` is enabled too.
 
 .. screenshot:: finance-fl-india-e-waybill-configuration
    :menu: Accounting ‣ Configuration ‣ Settings ‣ Indian Electronic WayBill
@@ -306,8 +313,8 @@ Workflow
 Send an E-Way bill
 ~~~~~~~~~~~~~~~~~~
 
-To send an E-Way bill, confirm the customer invoice/vendor bill and click :guilabel:`Send E-Way
-bill`.
+To send an E-Way bill, confirm the customer invoice/vendor bill and click :guilabel:`Send
+E-waybill`.
 
 .. screenshot:: finance-fl-india-e-waybill-send-button
    :menu: Accounting ‣ Customers ‣ Invoices ‣ (a posted invoice)
@@ -322,7 +329,7 @@ bill`.
 Invoice validation
 ~~~~~~~~~~~~~~~~~~
 
-Once an invoice/bill has been issued and sent via :guilabel:`Send E-Way bill`, a confirmation
+Once an invoice/bill has been issued and sent via :guilabel:`Send E-waybill`, a confirmation
 message is displayed.
 
 .. screenshot:: finance-fl-india-e-waybill-process
@@ -396,7 +403,7 @@ app, follow these steps:
 #. Go to :menuselection:`Inventory --> Operations --> Deliveries` or :menuselection:`Inventory -->
    Operations --> Receipts` and select an existing delivery order/receipt or create a new one.
 
-#. Click :guilabel:`Create E-waybill/Challan`.
+#. Click :guilabel:`Create e-Waybill / Challan`.
 
    .. note::
       To create an E-way bill:
@@ -451,7 +458,7 @@ under Indian law, triggered when transaction amounts exceed specified thresholds
 notifies users when the value of invoices or bills surpasses these limits, prompting the application
 of the appropriate TDS/TCS.
 
-To configure eYssen to advise you on when to apply TDS/TCS, set the :guilabel:`TDS/TCS section`
+To configure eYssen to advise you on when to apply TDS/TCS, set the :guilabel:`TCS/TDS Section`
 field on the corresponding account in the chart of accounts. eYssen will display a banner suggesting
 the TDS/TCS section under which tax might be applicable when recording an invoice or bill.
 
@@ -461,7 +468,7 @@ Configuration
 #. Navigate to :menuselection:`Accounting --> Configuration --> Settings`.
 #. In the :guilabel:`Indian Integration` section, enable the :guilabel:`TDS and TCS` feature.
 #. Navigate to :menuselection:`Accounting --> Configuration --> Chart of Accounts`.
-#. Click :guilabel:`View` on the desired account, and set the :guilabel:`TDS/TCS Section` field.
+#. Click :guilabel:`View` on the desired account, and set the :guilabel:`TCS/TDS Section` field.
 
 .. note::
    The TDS/TCS sections are pre-configured with threshold limits. If you need to modify these

@@ -10,17 +10,49 @@ customer invoices to collect by direct debit. The file is generated in the SEPA 
 - **debit orders** (SEPA Direct Debit) collect customer invoices from your customers' bank accounts,
   based on the direct debit **mandates** signed by the customers.
 
-.. note::
-   The features are provided by the *Account Payment Order*, *Account Payment Mode*, *Account
-   Payment Partner*, *Account Banking Mandate*, *Account Banking SEPA Credit Transfer*, and *Account
-   Banking SEPA Direct Debit* modules. :ref:`Install <general/install>` the SEPA modules you need;
-   the other modules are installed with them. Payment returns come with the *Account Payment
-   Return* modules. Three optional modules extend the flow: *SEPA Mandate Online Signature* (the
-   customer signs the mandate online, see :doc:`sepa_mandate_signature`), *Subscriptions - SEPA
-   Direct Debit* (subscription invoices are collected by direct debit, see :doc:`Automatic payments
-   and dunning <../../../sales/subscriptions/automatic_payments>`), and *Spain - Payment Orders
-   (remittances)*, installed automatically with the Spanish localization (see
-   :doc:`spanish_remittances`).
+.. _accounting/payment-orders/activate:
+
+Activation
+==========
+
+Go to :menuselection:`Accounting --> Configuration --> Settings`, scroll to the :guilabel:`Payment
+Orders` section, enable :guilabel:`Payment and Debit Orders`, and :guilabel:`Save`. Then enable the
+features you need. Some of them only appear when the feature they are based on is enabled.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Option
+     - What it adds
+   * - :guilabel:`Payment and Debit Orders`
+     - Payment modes, payment orders and debit orders.
+   * - :guilabel:`SEPA Transfer Files`
+     - SEPA credit transfer files (pain.001) for the payment orders.
+   * - :guilabel:`Debit Mandates`
+     - The :ref:`mandates <accounting/payment-orders/mandates>` of the customers.
+   * - :guilabel:`Debit Mandates on Sales Orders`
+     - The mandate can be selected on the sales order and is copied to its invoices. This option
+       also installs the Sales app.
+   * - :guilabel:`SEPA Direct Debit Files`
+     - SEPA direct debit files (pain.008) for the debit orders. This option also enables the debit
+       mandates.
+   * - :guilabel:`Returned Payments`
+     - The :ref:`returns <accounting/payment-orders/returns>` of payments and direct debits.
+   * - :guilabel:`Import of Returned Payments`
+     - The import of the return files of the bank. This option also enables the payment orders.
+
+.. warning::
+   Disabling :guilabel:`Payment and Debit Orders` also removes the SEPA files and the mandates.
+
+The following features extend the payment orders:
+
+- customers can sign the mandate online: see :doc:`sepa_mandate_signature`;
+- the invoices of subscriptions are collected by direct debit when both the subscriptions and the
+  :guilabel:`SEPA Direct Debit Files` are enabled: see :doc:`Automatic payments and dunning
+  <../../../sales/subscriptions/automatic_payments>`;
+- in Spanish companies, the payment modes of the *remesas* are prepared for each bank: see
+  :doc:`spanish_remittances`.
 
 .. _accounting/payment-orders/configuration:
 
@@ -118,8 +150,7 @@ existed.
 
 .. note::
    In a Spanish company, the outstanding account is set for you when the payment modes are created
-   with the Spanish remittance setup, and the modules fill in the missing accounts of existing
-   remittance modes when they are installed. See :doc:`spanish_remittances`.
+   with the Spanish remittance setup. See :doc:`spanish_remittances`.
 
 Contacts and invoices
 ---------------------
@@ -129,6 +160,11 @@ Payment Mode` and the :guilabel:`Supplier Payment Mode`. They are proposed on th
 bills of the contact, in the :guilabel:`Payment Mode` field, which can be changed on a draft
 invoice. For SEPA payments and debits, the contact must also have a bank account (IBAN).
 
+An invoice or bill without a payment mode keeps the bank account that is proposed automatically. To
+leave the bank account empty on these documents, go to :menuselection:`Accounting --> Configuration
+--> Settings` and disable :guilabel:`Keep Bank Account Without Payment Mode` in the
+:guilabel:`Customer Payments` section.
+
 When the Sales app is installed, the :guilabel:`Payment Mode` field is also shown on the quotations
 and sales orders, below the payment terms. It is filled in with the :guilabel:`Customer Payment
 Mode` of the customer and can be changed. The invoices created from the order take its payment mode
@@ -136,8 +172,8 @@ Mode` of the customer and can be changed. The invoices created from the order ta
 Orders with different payment modes are invoiced separately. The note of the payment mode, if any,
 is printed on the quotation below the payment terms.
 
-An optional extension for direct debit mandates on sales orders adds the :guilabel:`Direct Debit
-Mandate` field to the order, shown when the payment mode requires a mandate. It proposes a valid
+With the :guilabel:`Debit Mandates on Sales Orders` option, the order also has a :guilabel:`Direct
+Debit Mandate` field, shown when the payment mode requires a mandate. It proposes a valid
 :ref:`mandate <accounting/payment-orders/mandates>` of the invoiced company, and the invoices of the
 order take this mandate.
 
@@ -152,8 +188,8 @@ vendors) are written in it. Both are global settings of the database: they apply
 companies and all the bank journals.
 
 Go to :menuselection:`Accounting --> Configuration --> Settings` and scroll to the
-:guilabel:`SEPA/PAIN` section. Below the identifiers, you find, depending on the installed SEPA
-modules:
+:guilabel:`SEPA/PAIN` section. Below the identifiers, you find, depending on the enabled SEPA
+files:
 
 .. list-table::
    :header-rows: 1
@@ -180,7 +216,7 @@ modules:
    :menu: Accounting ‣ Configuration ‣ Settings ‣ SEPA/PAIN
    :shows: The SEPA/PAIN section of the accounting settings with the initiating party fields, the Credit Transfer Format "pain.001.001.09" with the Credit Transfer Address Mode "Structured", and the Direct Debit Format "pain.008.001.08" with the Direct Debit Address Mode "Structured".
    :highlight: The two Format settings and their Address Mode fields.
-   :data: New database with the SEPA credit transfer and SEPA direct debit modules installed.
+   :data: New database with "SEPA Transfer Files" and "SEPA Direct Debit Files" enabled.
    :module: account_banking_pain_base
    :notes: English UI, light theme, 1440px width, crop to the SEPA/PAIN section.
 
@@ -251,7 +287,7 @@ Do it well before 15 November 2026, and outside a period where you have to send 
 #. Go to :menuselection:`Accounting --> Configuration --> Settings`, :guilabel:`SEPA/PAIN` section.
    Select :guilabel:`pain.001.001.09` in :guilabel:`Credit Transfer Format` and
    :guilabel:`pain.008.001.08` in :guilabel:`Direct Debit Format`, select :guilabel:`Structured` in
-   the two :guilabel:`Address Mode` fields, and click :guilabel:`Save`.
+   the two address mode fields, and click :guilabel:`Save`.
 #. **Generate a first file** with a small order and upload it to the bank. eYssen validates every
    file against the official XML schema and refuses to attach an invalid one. Check that the bank
    accepts the file and that the debits or transfers are processed as expected.
@@ -284,10 +320,10 @@ To get the mandate signed, you have three options:
 
 - click :guilabel:`Print` to print the mandate form;
 - click :guilabel:`Send by Email` (on a draft mandate) to send the form to the customer;
-- with the *SEPA Mandate Online Signature* module, send the customer a link to sign the mandate
-  online, or let the customer sign it in the customer portal. The signed mandate is created as
-  :guilabel:`Valid`, with the signed document and the evidence attached, so you do not have to
-  create it by hand. See :doc:`sepa_mandate_signature`.
+- if the :doc:`online signature of mandates <sepa_mandate_signature>` is enabled, send the customer
+  a link to sign the mandate online, or let the customer sign it in the customer portal. The signed
+  mandate is created as :guilabel:`Valid`, with the signed document and the evidence attached, so
+  you do not have to create it by hand. See :doc:`sepa_mandate_signature`.
 
 The mandate is then proposed on the customer's invoices, in the :guilabel:`Direct Debit Mandate`
 field, when their payment mode uses :guilabel:`SEPA Direct Debit for customers`: it is the first
@@ -410,8 +446,8 @@ confirm again.
 Import a return file
 --------------------
 
-With the *Account Payment Return Import ISO20022* module, banks' status reports can be imported
-instead of typed:
+With the :guilabel:`Import of Returned Payments` option, the status reports of the bank can be
+imported instead of typed:
 
 #. Download the payment status report from your online banking. The supported formats are
    camt.054.001.02 and the SEPA rejection reports pain.002.001.03 and pain.002.001.10 (SEPA 2025
@@ -430,7 +466,7 @@ from the new report structure as well.
 .. note::
    The bank journal of the return is detected from the account number of the report, so the bank
    account of your company must be known in eYssen. If the file is not recognised, the import stops
-   with an error: make sure the module for the format is installed.
+   with an error: check that its format is one of those listed above.
 
 To debit the invoice again in a later debit order, tick :guilabel:`Include move lines from
 returns` when adding the journal items to the order. In a Spanish company, a return whose reason

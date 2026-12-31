@@ -11,6 +11,10 @@ The partner balance takes into account partial payments, foreign currencies and 
 differences, and shows the situation **as it was** at the cut-off date: entries and matchings dated
 later are ignored.
 
+To use it, go to :menuselection:`Accounting --> Configuration --> Settings`, enable
+:guilabel:`Dynamic Financial Reports`, then :guilabel:`Partner Balances` in the
+:guilabel:`Accounting` section, and :guilabel:`Save`.
+
 .. _accounting/reporting/partner-balance/titles:
 
 Titles

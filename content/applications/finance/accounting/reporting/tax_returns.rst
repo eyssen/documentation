@@ -24,10 +24,10 @@ Prerequisites
 Tax Grids
 ---------
 
-eYssen generates tax reports based on the :guilabel:`Tax Grids` settings that are configured on your
-taxes. Therefore, it is crucial to make sure that all recorded transactions use the right taxes.
-You can see the :guilabel:`Tax Grids` by opening the :guilabel:`Journal Items` tab of any
-invoice and bill.
+The tax declarations of the :doc:`fiscal localizations <../../fiscal_localizations>` are based on
+the :guilabel:`Tax Grids` settings that are configured on your taxes. Therefore, it is crucial to
+make sure that all recorded transactions use the right taxes. You can see the :guilabel:`Tax Grids`
+by opening the :guilabel:`Journal Items` tab of any invoice and bill.
 
 .. screenshot:: accounting-tax-returns-grids
    :menu: Accounting ‣ Customers ‣ Invoices ‣ (an invoice) ‣ Journal Items
@@ -79,9 +79,9 @@ Tax return
 Once all the transactions involving taxes have been posted for the period you want to report, open
 the :guilabel:`Tax Report` by going to :menuselection:`Accounting --> Reporting --> Dynamic Reports
 --> Tax Report`, and set the :guilabel:`Date Range` to the period you want to declare. The report
-shows the :guilabel:`NET` and :guilabel:`TAX` amounts per tax, grouped by
-:guilabel:`Sales`/:guilabel:`Purchases`, and includes all the values to report to the tax
-authorities, along with the amount to be paid or refunded.
+shows the :guilabel:`Base` and :guilabel:`Tax` amounts per tax, grouped into :guilabel:`Sale Taxes`
+and :guilabel:`Purchase Taxes`, with their totals. The difference between the two totals is the
+amount to be paid or refunded.
 
 Export it with the :guilabel:`PDF` or :guilabel:`XLSX` button to keep the document that supports the
 declaration. A printable version is also available under :menuselection:`Accounting --> Reporting

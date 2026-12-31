@@ -4,8 +4,7 @@
 Annual financial statements (ANAF)
 ==================================
 
-The :guilabel:`Romania - Financial Statements (Situații financiare, ANAF)`
-(`l10n_ro_financial_statements`) module prepares the annual financial statements and the accounting
+eYssen prepares the annual financial statements and the accounting
 reports of Romanian companies, forms **S1002**, **S1003**, **S1004** and **S1005**, and the
 half-year report **S1027**. The forms are computed from the accounting, checked with the official
 consistency rules of the ANAF structure, and exported as the XML files that ANAF defines for the
@@ -79,10 +78,10 @@ the full format.
 Configuration
 =============
 
-:ref:`Install <general/install>` the :guilabel:`Romania - Financial Statements (Situații financiare,
-ANAF)` module. It installs the Romanian accounting registers (:doc:`statutory_registers`) as a
-dependency, because the balances come from their trial balance. The :doc:`D101 <d101>` module uses
-the same computation.
+Go to :menuselection:`Accounting --> Configuration --> Settings`, tick :guilabel:`Romanian Financial
+Statements` in the :guilabel:`Romanian Accounting` section, and :guilabel:`Save`. The Romanian
+accounting registers (:doc:`statutory_registers`) are enabled with it, because the balances come
+from their trial balance. The :doc:`D101 <d101>` uses the same computation.
 
 Before the first statements, check:
 
@@ -117,9 +116,9 @@ Prepare the financial statements
    ownership, the :guilabel:`Administrator`, the person who prepared the statements
    (:guilabel:`Prepared by`, :guilabel:`Preparer Quality`), the audit data and the flags. The
    statements must be :guilabel:`Approved according to the Law` before they are filed.
-#. Review the tabs :guilabel:`F10 Balance Sheet`, :guilabel:`F20 Profit and Loss`,
-   :guilabel:`F30 Informative Data` and :guilabel:`F40 Fixed Assets`. Fill in the manual data and the
-   adjustments (see below), and click :guilabel:`Recompute` to refresh the totals.
+#. Review the tabs :guilabel:`F10 Balance Sheet`, :guilabel:`F20 Profit and Loss`, :guilabel:`F30
+   Informative Data` and :guilabel:`F40 Fixed Assets`. Fill in the manual data and the adjustments
+   (see below), and click :guilabel:`Recompute` to refresh the totals.
 #. Click :guilabel:`Validate`, resolve the errors, then click :guilabel:`Export XML`. The button
    :guilabel:`Print Summary` prints a summary of the statements.
 #. Complete the filing outside eYssen (see below) and click :guilabel:`Mark as Submitted`.
@@ -127,7 +126,7 @@ Prepare the financial statements
 How the amounts are computed
 ----------------------------
 
-The account balances are **not computed by this module**. They come from the computation of the
+The account balances are **not computed separately**. They come from the computation of the
 Romanian **trial balance** (*Balanța de verificare*) of the accounting registers, the single place
 where eYssen computes the Romanian account balances. The trial balance, the general ledger, the
 account sheet, the inventory register, the financial statements, the :doc:`D101 <d101>` and the
@@ -135,12 +134,12 @@ micro-enterprise tax therefore always show the same figures. Only the **posted**
 included.
 
 F10 balance sheet
-   Closing balances of the trial balance at the end of the period. Column 1 is the end of the previous
-   financial year (the beginning of the year) and column 2 the end of the period. The income and
-   expense accounts (classes 6 and 7) are not balance sheet accounts: the result of the year that is
-   not yet closed into account 121 is added to a virtual account 121, and the unclosed results of
-   earlier years to a virtual account 117 (retained earnings). The account class decides, not the
-   type of the account in eYssen.
+   Closing balances of the trial balance at the end of the period. Column 1 is the end of the
+   previous financial year (the beginning of the year) and column 2 the end of the period. The
+   income and expense accounts (classes 6 and 7) are not balance sheet accounts: the result of the
+   year that is not yet closed into account 121 is added to a virtual account 121, and the unclosed
+   results of earlier years to a virtual account 117 (retained earnings). The account class decides,
+   not the type of the account in eYssen.
 
 F20 profit and loss account
    The turnovers of the period of the income and expense accounts (the previous year in column 1).
@@ -184,8 +183,8 @@ Checks
 ------
 
 The validation of the statements runs the official rules of the ANAF structure (totals, signs, F10 =
-F20 result, A+B+C-D-G-H-I = equity, F10 against F40, F20 against F30 for micro-entities) and, besides
-them:
+F20 result, A+B+C-D-G-H-I = equity, F10 against F40, F20 against F30 for micro-entities) and,
+besides them:
 
 - **Result of the year.** If the result of the F10 (account 121) differs from the net result of the
   F20, check that the result of the previous year was transferred from 121 to 117 or 129 and that
@@ -206,8 +205,8 @@ Corrections and limits
 ----------------------
 
 Click :guilabel:`Create Rectificative` on an exported or submitted statement to prepare a corrected
-version. The statements follow the calendar year: for a financial year that differs from the calendar
-year, use the S1004 and adjust the amounts.
+version. The statements follow the calendar year: for a financial year that differs from the
+calendar year, use the S1004 and adjust the amounts.
 
 The following are **not** produced by eYssen: the notes to the financial statements, the statement
 of changes in equity, the cash flow statement and the reports (management report, auditor report,
@@ -220,11 +219,11 @@ XML validation and filing
 -------------------------
 
 The XML is validated against the XSD schemas published by ANAF for the forms (bundled unmodified),
-and with DUKIntegrator if the :ref:`DUK validator service <localizations/romania/declarations/duk>` is
-configured (install the validators of the forms `S1002`, `S1003`, `S1004`, `S1005` and `S1027` that
-you use). The validation is done **without the PDF**: the official PDF of the financial statements
-contains the mandatory ZIP file of the annexes (notes, reports, approval), which is assembled with
-the ANAF assistance program and not with eYssen.
+and with DUKIntegrator if the :ref:`DUK validator service <localizations/romania/declarations/duk>`
+is configured (install the validators of the forms `S1002`, `S1003`, `S1004`, `S1005` and `S1027`
+that you use). The validation is done **without the PDF**: the official PDF of the financial
+statements contains the mandatory ZIP file of the annexes (notes, reports, approval), which is
+assembled with the ANAF assistance program and not with eYssen.
 
 .. important::
    eYssen does not send the financial statements to ANAF. The filing package, with its annexes, is

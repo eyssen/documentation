@@ -46,7 +46,7 @@ localization:
      - `l10n_uy`
      - Default :ref:`fiscal localization package <fiscal_localizations/packages>`: chart of
        accounts, taxes, identification types (RUT, CI, NIE, passport, …) and |DGI| document types.
-   * - :guilabel:`Uruguay - Point of Sale`
+   * - :guilabel:`Uruguayan - Point of Sale`
      - `l10n_uy_pos`
      - Technical adjustments of the Point of Sale for Uruguay (installed automatically with the
        Point of Sale app).

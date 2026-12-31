@@ -12,9 +12,8 @@ deposit in two ways:
   payment.
 
 .. note::
-   Reimbursing expenses through the employee's payslip is **not** available; the
-   :guilabel:`Reimburse in Payslip` option on the settings page should be left disabled. Expenses
-   are always paid with a regular payment registered in the **Accounting** app.
+   Reimbursing expenses through the employee's payslip is **not** available. Expenses are always
+   paid with a regular payment registered in the **Accounting** app.
 
 .. _expenses/reimburse-settings:
 

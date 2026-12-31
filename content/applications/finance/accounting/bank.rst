@@ -27,7 +27,7 @@ of cards which include action buttons.
    :highlight: The bank journal card (red frame).
    :data: Demo company "YourCompany HU"; a bank journal with unreconciled statement lines and a
       non-zero balance.
-   :module: account, account_reconcile_oca, eyssen_accountant, account_bank_sync
+   :module: account, account_reconcile_oca, account_bookkeeping, account_bank_sync
    :notes: English UI, light theme, 1440px width, crop to the card.
 
 .. _accounting/bank/manage:
@@ -60,8 +60,8 @@ Connect a bank for automatic synchronization
 --------------------------------------------
 
 Instead of importing statements by hand, you can let eYssen fetch the transactions from your bank or
-from a payment institution. Synchronization is provided by the *Online Bank Sync* modules, which
-connect a journal to a remote account and book the incoming transactions as bank statement lines.
+from a payment institution. The synchronization connects a journal to a remote account and books the
+incoming transactions as bank statement lines.
 
 .. seealso::
    :doc:`bank/bank_synchronization`
@@ -72,11 +72,22 @@ Import statement files
 ----------------------
 
 If your bank is not covered by a synchronization provider, upload the statement files your bank
-produces. eYssen reads the common exchange formats, and dedicated modules read the proprietary
-export formats of several Hungarian banks.
+produces. eYssen reads the common exchange formats and the proprietary export formats of several
+Hungarian banks.
 
 .. seealso::
    :doc:`bank/statement_import`
+
+.. _accounting/bank/dashboard-balance:
+
+Account balance on the dashboard
+--------------------------------
+
+To show the balance of the bank or cash account on the cards of the :guilabel:`Accounting
+Dashboard`, go to :menuselection:`Accounting --> Configuration --> Settings`, enable
+:guilabel:`Account Balance on the Dashboard` in the :guilabel:`Audit Trail` section, and
+:guilabel:`Save`. The card then shows the code and name of the account with its balance in the
+currency of the company.
 
 .. toctree::
    :titlesonly:

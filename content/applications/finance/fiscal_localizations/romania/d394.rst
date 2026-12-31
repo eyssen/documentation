@@ -4,10 +4,9 @@
 D394 informative statement
 ==========================
 
-The :guilabel:`Romania - D394 Informative Statement (Domestic Supplies and Acquisitions)`
-(`l10n_ro_d394`) module prepares the **D394** (*Declarația informativă privind livrările/prestările
+eYssen prepares the **D394** (*Declarația informativă privind livrările/prestările
 și achizițiile efectuate pe teritoriul național*), which lists the domestic supplies and
-acquisitions of the company per partner, operation type and VAT rate. The module follows the model
+acquisitions of the company per partner, operation type and VAT rate. It follows the model
 of **OPANAF 3769/2015 as replaced by OPANAF 2194/2025**, which applies to the operations from
 **August 2025**. The statement is computed from the posted invoices, bills and credit notes of the
 period, validated, and exported as the XML file filed with
@@ -20,20 +19,21 @@ declarations (statuses, deadlines, DUK validation, filing) is described in
 Configuration
 =============
 
-:ref:`Install <general/install>` the :guilabel:`Romania - D394 Informative Statement (Domestic
-Supplies and Acquisitions)` module, which installs the :doc:`D300 <d300>` module as a dependency.
-The statement is only available for companies whose fiscal country is Romania. If the *Point of
-Sale* app is installed, its receipts are used for the cash register section.
+Go to :menuselection:`Accounting --> Configuration --> Settings`, tick :guilabel:`Domestic Sales and
+Purchases (D394)` in the :guilabel:`Romanian Accounting` section, and :guilabel:`Save`. The
+:doc:`D300 <d300>` is enabled with it. The statement is only available for companies whose fiscal
+country is Romania. If the *Point of Sale* app is installed, its receipts are used for the cash
+register section.
 
 Company data
 ------------
 
-Fill in the company data of the :ref:`declarations <localizations/romania/declarations/configuration>`:
-the declarant, the main CAEN code (mandatory), the phone number of the company (mandatory in the
-D394), and, if the company has a fiscal representative, the representative. Then go to
-:menuselection:`Accounting --> Configuration --> Settings`, section :guilabel:`Romanian ANAF
-Declarations`, setting :guilabel:`Informative Statement D394`, and fill in the data of the person who
-**prepares** the statement (*întocmit*):
+Fill in the company data of the :ref:`declarations
+<localizations/romania/declarations/configuration>`: the declarant, the main CAEN code (mandatory),
+the phone number of the company (mandatory in the D394), and, if the company has a fiscal
+representative, the representative. Then go to :menuselection:`Accounting --> Configuration -->
+Settings`, section :guilabel:`Romanian ANAF Declarations`, setting :guilabel:`Informative Statement
+D394`, and fill in the data of the person who **prepares** the statement (*întocmit*):
 
 - :guilabel:`D394 Prepared By`: :guilabel:`Legal person` (for example, an accounting firm) or
   :guilabel:`Individual`;
@@ -47,7 +47,8 @@ Declarations`, setting :guilabel:`Informative Statement D394`, and fill in the d
   partner may consult, through the ANAF application, the transactions declared with it. Once given
   for a fiscal year, it cannot be withdrawn.
 
-These values are copied to each new statement, where they can be changed (:guilabel:`Declarant` tab).
+These values are copied to each new statement, where they can be changed (:guilabel:`Declarant`
+tab).
 
 Master data
 -----------
@@ -75,16 +76,16 @@ Products and product categories
 
 Invoices
    In the :guilabel:`Accounting` group of the :guilabel:`Other Info` tab of the invoice,
-   :guilabel:`D394 Document Type` tells
-   whether the document is an invoice, a simplified invoice, a fiscal receipt qualifying as
-   simplified invoice, a purchase slip (*borderou*), a sheet of the agricultural sales book, a
-   contract or another document. Simplified invoices and receipts are reported in totals per VAT
-   rate; purchase slips, sales book sheets and contracts document the acquisitions from individuals.
-   :guilabel:`D394 Issued By` indicates who issued the document (the company, the customer or a
-   third party on behalf of the company, or the company on behalf of the supplier: self-billing); for
-   a third party, select the :guilabel:`D394 Issuer`. On vendor bills, :guilabel:`Supplier VAT on
-   Payment (at posting)` records whether the supplier applied VAT on payment when the bill was
-   posted, so that a later change of the supplier does not alter past statements.
+   :guilabel:`D394 Document Type` tells whether the document is an invoice, a simplified invoice, a
+   fiscal receipt qualifying as simplified invoice, a purchase slip (*borderou*), a sheet of the
+   agricultural sales book, a contract or another document. Simplified invoices and receipts are
+   reported in totals per VAT rate; purchase slips, sales book sheets and contracts document the
+   acquisitions from individuals. :guilabel:`D394 Issued By` indicates who issued the document (the
+   company, the customer or a third party on behalf of the company, or the company on behalf of the
+   supplier: self-billing); for a third party, select the :guilabel:`D394 Issuer`. On vendor bills,
+   :guilabel:`Supplier VAT on Payment (at posting)` records whether the supplier applied VAT on
+   payment when the bill was posted, so that a later change of the supplier does not alter past
+   statements.
 
 Taxes
    The D394 treatment of a tax comes from its Romanian tax code (field :guilabel:`D394 Treatment`):

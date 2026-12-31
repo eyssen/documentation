@@ -19,7 +19,7 @@ localization:
    * - :guilabel:`Egypt - Accounting`
      - ``l10n_eg``
      - Default :ref:`fiscal localization package <fiscal_localizations/packages>`
-   * - :guilabel:`Egyptian E-invoice Integration`
+   * - :guilabel:`Egypt E-Invoicing`
      - ``l10n_eg_edi_eta``
      - :ref:`Egyptian Tax Authority (ETA) e-invoicing integration <egypt/e-invoicing>`
 
@@ -228,7 +228,7 @@ Configure the USB key
 Once the local proxy server is installed on your computer, you can link it with your eYssen
 database.
 
-#. Go to :menuselection:`Accounting --> Configurations --> Thumb Drive` and click on
+#. Go to :menuselection:`Accounting --> Configuration --> Thumb Drive` and click on
    :guilabel:`Create`.
 #. Input a :guilabel:`Company` name, the :guilabel:`ETA USB Pin` given to you by your USB key
    provider, and the :guilabel:`Access Token` provided at the end of the :ref:`local proxy

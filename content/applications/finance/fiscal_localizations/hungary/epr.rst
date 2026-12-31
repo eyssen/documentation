@@ -2,23 +2,22 @@
 Extended producer responsibility (EPR)
 ======================================
 
-The :guilabel:`Hungary - Extended Producer Responsibility (EPR / KGYF)` (`l10n_hu_epr`) module
-implements the Hungarian extended producer responsibility (*kiterjesztett gyártói felelősség*,
+eYssen supports the Hungarian extended producer responsibility (*kiterjesztett gyártói felelősség*,
 Government Decree 80/2023. (III. 14.)): it keeps the EPR register of the products placed on the
 Hungarian market by KF code, prints the invoice clauses, and prepares the quarterly data report
 (OKIRkapu data package :guilabel:`KG:KGYF-NÉ`) as an XML file validated against the official schema.
-It can be installed from the Apps menu or by ticking :guilabel:`Hungarian EPR` in the
-:doc:`eYssen ERP settings <../../../general/eyssen_erp_settings>`.
+Tick :guilabel:`Hungarian EPR` in the :guilabel:`Hungarian Invoicing` section of
+:menuselection:`Accounting --> Configuration --> Settings` to switch the feature on.
 
 The EPR covers packaging, single-use plastic products, electrical and electronic equipment,
 batteries, vehicles, tyres, office paper, advertising paper, frying oil and fat, textiles and wooden
 furniture. The fee is collected by the concessionaire MOHU MOL Hulladékgazdálkodási Zrt. The products
-still subject to the environmental product fee are handled by the :doc:`KVTD module <kvtd>`.
+still subject to the environmental product fee are handled by the :doc:`KVTD feature <kvtd>`.
 
 .. note::
-   - The data report is uploaded to OKIRkapu by the user: OKIRkapu has no machine interface, the
-     module generates the file.
-   - The fee is not posted by the module. MOHU invoices it quarterly on the basis of the data report;
+   - The data report is uploaded to OKIRkapu by the user: OKIRkapu has no machine interface,
+     eYssen generates the file.
+   - The fee is not posted by eYssen. MOHU invoices it quarterly on the basis of the data report;
      record the MOHU invoice as a vendor bill and link it to the report to compare the amounts.
 
 How the obligation works
@@ -109,11 +108,11 @@ KF codes, fee codes and rates
 
 - :menuselection:`Accounting --> Configuration --> EPR --> KF Codes` lists the valid first six
   characters of the KF codes (80/2023. Korm. r. 2. melléklet) with the material stream, the group and
-  the fee code. The list is loaded with the module and updated with it.
+  the fee code. The list is part of eYssen and is updated with it.
 - :menuselection:`Accounting --> Configuration --> EPR --> EPR Fee Codes and Rates` lists the fee
   codes (`M01` plastic packaging, `P01` paper packaging, `V01` metal packaging, `SUP01` single-use
   plastic, `E01`–`E06` EEE, `A11`–`A51` batteries, …) with dated rates in HUF/kg, net of VAT, and
-  their concession and municipal elements. The rates of 2025 and 2026 are loaded with the module;
+  their concession and municipal elements. The rates of 2025 and 2026 are included;
   when a new fee decree is published, close the old rate and add the new one.
 
 Products
@@ -223,9 +222,8 @@ with EPR components.
 EPR fee in the expected cost
 ============================
 
-With *Supplier Product Management* installed, the module
-:guilabel:`Supplier Product Management - Hungarian EPR` (`supplier_product_management_l10n_hu_epr`)
-is installed automatically. It fills the :guilabel:`EPR Fee per Unit` of the vendor pricelist lines
+If :guilabel:`Supplier Product Management` is also enabled in :menuselection:`Purchase -->
+Configuration --> Settings`, eYssen fills the :guilabel:`EPR Fee per Unit` of the vendor pricelist lines
 from the EPR components of the product: weight per unit × current rate of the fee code, summed over
 the components and converted to the unit of the pricelist line. The fee becomes part of the
 :ref:`expected cost <inventory/supplier-products/expected-cost>` of the line.
@@ -301,6 +299,6 @@ Create a new report for the quarter with :guilabel:`Correction` ticked and fill 
 snapshot of all register lines of the quarter; the lines stay linked to the original report.
 
 .. note::
-   The following cases are not supported by the module: the yearly report of small producers
+   The following cases are not supported: the yearly report of small producers
    (`KG:KGYF-ÉV`), take-over contracts, deposit-return (DRS) products, the lump sum for wine bottles
    and vehicles, and the handling data of individual fulfillment.

@@ -2,8 +2,10 @@
 Hungarian invoicing
 ===================
 
-The `eyssen_l10n_hu` module adapts customer invoices and vendor bills to the Hungarian VAT Act. The
-features below are available for companies whose fiscal country is Hungary.
+With :guilabel:`Hungarian Invoicing and NAV Data Reporting` ticked in the :guilabel:`Hungarian
+Invoicing` section of :menuselection:`Accounting --> Configuration --> Settings`, customer invoices
+and vendor bills follow the Hungarian VAT Act. The features below apply to companies whose fiscal
+country is Hungary.
 
 .. _localizations/hungary/fulfillment-date:
 
@@ -21,22 +23,34 @@ always visible.
   Date` dialog asks whether today can be used: :guilabel:`Yes, use today` or :guilabel:`No, keep
   editing`.
 - When a sales order with *delivered quantities* products is invoiced, the accounting and
-  fulfillment dates are set to the date of the latest delivery. With the
-  `eyssen_l10n_hu_sale_stock_delivery_date` module, this also works together with the standard
-  *effective date* logic of the Inventory app; the dates of posted invoices are never recomputed.
+  fulfillment dates are set to the date of the latest delivery. The dates of posted invoices are never
+  recomputed.
+- The fulfillment date of a final invoice cannot be earlier than the fulfillment date of a down
+  payment invoice deducted on it.
+- On vendor bills, the accounting date follows the fulfillment date.
 - Corrective invoices and credit notes inherit the fulfillment date and the accounting date of the
   original invoice, when the original has a fulfillment date. Otherwise the dates already entered
   on the corrective invoice stay as they are.
 - The exchange rate of foreign-currency invoices is the rate of the fulfillment date (today's rate
-  if the fulfillment date is in the future). The printed invoice repeats the VAT summary in HUF and
+  if the fulfillment date is in the future). It is refreshed when the invoice is confirmed, unless a
+  user entered another rate on the invoice. The printed invoice repeats the VAT summary in HUF and
   shows the exchange rate.
 
 A yellow banner *The invoice is not made out to the company, but to a contact or delivery address!*
-warns when the selected customer is a child contact of a company.
+warns when the selected customer is a child contact of a company (:guilabel:`Contact Warning` setting
+in the :guilabel:`Invoice Details` section).
+
+.. _localizations/hungary/accounting-date:
+
+.. note::
+   With the :guilabel:`Accounting Date by the Entered Date` setting (:guilabel:`Hungarian Invoicing`
+   section), the accounting date is worked out from the date entered on the invoice and not from the
+   invoice date, and a customer invoice of a locked period is booked on the first day of the current
+   month at the latest.
 
 .. screenshot:: finance-fl-hungary-invoice-form
    :menu: Accounting ‣ Customers ‣ Invoices ‣ New
-   :shows: Draft customer invoice of a Hungarian company: "Invoice Date", "Fulfillment Date", "Accounting Date", "Payment terms", "Recipient Bank" on the right; "Continuous Fulfillment", "Aggregate Invoice" and "The invoice includes an intermediated service" checkboxes under "Reference"; the tabs "Invoice Lines", "Payment Dates", "Other Info", "Related Invoices".
+   :shows: Draft customer invoice of a Hungarian company: "Invoice Date", "Fulfillment Date", "Accounting Date", "Payment terms", "Recipient Bank" on the right; "Continuous Fulfillment", "Aggregate Invoice" and "The invoice includes an intermediated service" checkboxes under "Reference"; the tabs "Invoice Lines", "Payment Dates", "Other Info", "Related Invoices", "NAV".
    :highlight: The "Fulfillment Date" field and the three checkboxes (red frames).
    :data: Customer "Minta Kft." (with aggregate invoice agreement), one line "Consulting", 100,000 HUF + 27% VAT.
    :notes: English UI, light theme, 1440px width, crop to the form sheet.
@@ -60,12 +74,12 @@ A **customer invoice** or credit note can only be confirmed if
   <localizations/hungary/taxes>`, and a VTSZ number if the tax requires it;
 - a credit note refers to its original invoice (create it from the original invoice).
 
-A **vendor bill** needs an invoice date, a fulfillment date and a :guilabel:`Bill Reference`.
+A **vendor bill** needs an invoice date, a fulfillment date and a :guilabel:`Bill Reference`; a vendor
+credit note also needs its original bill (:guilabel:`Related Invoices` tab).
 
-A sales order of a Hungarian company cannot be confirmed without :guilabel:`Payment Terms`.
-
-.. note::
-   Some of these messages are displayed in Hungarian in the current module version.
+A sales order of a Hungarian company cannot be confirmed without :guilabel:`Payment Terms`
+(:guilabel:`Require Payment Terms` in the settings of the *Sales* app, ticked by default for Hungarian
+companies).
 
 .. _localizations/hungary/continuous:
 
@@ -105,9 +119,10 @@ The period (or the fulfillment date of the line) is printed under each invoice l
 
 .. note::
    Invoices generated by the *Subscriptions* app are **not** marked as continuous fulfillment
-   automatically. The `l10n_hu_subscription` module only stores the billed period on the invoice
-   lines in technical fields that are not displayed; tick :guilabel:`Continuous Fulfillment` and
-   check the line periods on the draft invoice before confirming it.
+   automatically, not even with the :guilabel:`Continuous Supply on Subscriptions` setting, which only
+   works out the periodic settlement and its fulfillment date in fields that are not displayed. Tick
+   :guilabel:`Continuous Fulfillment` and check the line periods on the draft invoice before
+   confirming it.
 
 .. _localizations/hungary/aggregate:
 
@@ -123,7 +138,9 @@ cannot be combined with :guilabel:`Continuous Fulfillment`.
 - All line dates must fall into the same calendar month, cannot be in the future, and the start of
   a period cannot be later than its end.
 - The :guilabel:`Fulfillment Date` of the invoice is the latest line date.
-- Taxes flagged :guilabel:`Nem készíthető Gyűjtőszámla ezzel az áfa kulccsal` cannot be used.
+- Taxes flagged :guilabel:`Aggregate invoice cannot be issued with this VAT rate` cannot be used.
+- An invoice of several delivery notes that fall on different days can only be confirmed as an
+  aggregate invoice.
 
 The invoice is reported to NAV in the *aggregate* invoice category.
 
@@ -145,21 +162,24 @@ Corrective invoices and credit notes
 
 A posted invoice cannot be modified. It can be **cancelled** with a credit note (*sztornó számla*) or
 **corrected** with a corrective invoice (*helyesbítő számla*). All three documents share the number
-sequence of the journal and are reported to NAV as a chain.
+sequence of the journal and are reported to NAV as a chain. The features of this section are the
+:guilabel:`Corrective Invoices` and :guilabel:`Credit Notes Keep the Dates and Terms` settings of the
+:guilabel:`Invoice Details` section, which are switched on together with the Hungarian invoicing.
 
 Credit note
 -----------
 
 The :guilabel:`Credit Note` button is available on posted, **unpaid** invoices that have no
-corrective, advance or final invoice linked to them. The :guilabel:`Credit Method` is either
-:guilabel:`Full refund` or :guilabel:`Full refund and new draft invoice`; partial refunds are made
-with corrective invoices. :guilabel:`Payment Term` can be changed in the dialog. The credit note
+corrective, advance or final invoice linked to them. Click :guilabel:`Reverse` in the dialog; the
+invoice cannot be replaced by a new draft in the same step. :guilabel:`Payment Term` can be changed in
+the dialog. A credit note for the full amount is reported to NAV as a storno, a credit note whose
+lines were reduced as a modification. The credit note
 keeps the fulfillment date, the accounting date and the exchange rate of the original invoice. A
 credit note or a corrective invoice cannot be credited again.
 
 .. tip::
-   Enable :guilabel:`Automatically post Credit Note` in the Accounting settings to confirm credit
-   notes as soon as they are created.
+   Tick :guilabel:`Post Credit Notes Automatically` in the :guilabel:`Invoice Details` section of the
+   Accounting settings to confirm credit notes as soon as they are created.
 
 Corrective invoice
 ------------------
@@ -168,47 +188,53 @@ On a posted customer invoice, click :guilabel:`Corrective Invoice`. A draft is c
 title *Corrective Invoice*, today as invoice date, the fulfillment and accounting dates of the
 original invoice, and:
 
-- a section *Helyesbített tételek* (corrected items) containing every line of the original invoice
-  with a **negative quantity**, each followed by a note with the original quantity, unit price and
-  discount;
-- an empty section *Új tételek* (new items) for lines that were missing from the original invoice.
+- a section *Corrected lines* containing what is left of every line of the original invoice with a
+  **negative quantity**, each followed by a note with the original quantity, unit price and discount.
+  Earlier corrections and credit notes of the invoice are deducted and listed in the note; of a line
+  that was corrected in full, only the note is left;
+- an empty section *New lines* for lines that were missing from the original invoice.
 
 On the corrected lines only the :guilabel:`Quantity` and the :guilabel:`Label` can be edited. Enter
 the quantity **by which** the original line changes: if 10 pieces were invoiced and 5 were delivered,
-enter `-5`; to invoice 15 instead of 10, enter `5`. The pre-filled quantities reverse the original
-invoice completely, so delete the lines that need no correction.
+enter `-5`; to invoice 15 instead of 10, enter `5`. The pre-filled quantities reverse what is left of
+the original invoice completely, so delete the lines that need no correction. A correction that takes
+more from a line than what is left of it is refused when it is confirmed.
 
 .. screenshot:: finance-fl-hungary-corrective-invoice
    :menu: Accounting ‣ Customers ‣ Invoices ‣ (posted invoice) ‣ Corrective Invoice
-   :shows: Draft corrective invoice: title "Corrective Invoice", the red explanation box above the lines, section "Helyesbített tételek" with a negative-quantity line and its note about the original data, section "Új tételek", and the lock toggle above the lines.
+   :shows: Draft corrective invoice: title "Corrective Invoice", the red explanation box above the lines, section "Corrected lines" with a negative-quantity line and its note about the original data, section "New lines", and the lock toggle above the lines.
    :highlight: The quantity cell of the corrected line (red frame).
    :data: Original invoice "KI/2026/00012": 10 pcs "Office Chair" at 25,000 HUF; corrective quantity -5.
-   :notes: English UI, light theme, 1440px width, crop to the lines area. The explanation box and section names are Hungarian.
+   :notes: English UI, light theme, 1440px width, crop to the lines area.
 
 When the corrective invoice is confirmed and its total is negative, it is converted into a
 *Corrective Credit Note* automatically. The printed titles are *Correction Invoice* and *Correction
 Credit Note*.
 
 :guilabel:`Corrective Invoice to Zero` is available on invoices that are already (partially) paid.
-It creates a corrective invoice that reverses the original invoice **and** all its previous
-corrections, while the payments stay reconciled with the original invoice.
+It creates a corrective invoice that brings the original invoice, together with its previous
+corrections, to zero, while the payments stay reconciled with the original invoice. If nothing is left
+to correct, a message is shown and no document is created.
 
-The :guilabel:`Related Invoices` tab links the documents of a chain: :guilabel:`Original Invoice`,
-:guilabel:`Correction Serial Number`, the list of posted :guilabel:`Corrective Invoice` documents,
-the :guilabel:`Final Invoice` and the :guilabel:`Down Payment Invoices` (see :doc:`proforma`).
+The :guilabel:`Corrective Invoices` tab links the documents of a chain: :guilabel:`Original Invoice`,
+:guilabel:`Correction Serial Number` and the list of the posted corrections. The :guilabel:`Related
+Invoices` tab shows the invoice reversed by a credit note, the :guilabel:`Final Invoice` and the
+:guilabel:`Down Payment Invoices` (see :doc:`proforma`).
 
 .. note::
-   The lock toggle above the invoice lines prevents the label, unit
-   price and discount of the lines from being recomputed when the product or unit changes. It is
+   The lock toggle above the invoice lines (:guilabel:`Lock Line Data` setting) prevents the label,
+   unit price and discount of the lines from being recomputed when the product or unit changes. It is
    enabled automatically on corrective invoices and on bills imported from NAV.
 
 Advance and final invoices
 --------------------------
 
 When the final invoice of a sales order is created with :guilabel:`Create Invoice` --> *Regular
-invoice*, the option :guilabel:`Előleg levonása a számlázandó összegig` limits the deducted advance
-to the value of the products being invoiced; the rest of the advance remains on the order and is
-deducted from a later invoice.
+invoice*, the option :guilabel:`Limit the down payment deduction to the amount to invoice` limits the
+deducted advance to the value of the products with the same taxes being invoiced; the rest of the
+advance remains on the order and is deducted from a later invoice. The option is available with the
+:guilabel:`Adjust Down Payment Deductions` setting of the *Sales* app (:guilabel:`Order Details`
+section), which is ticked by default for Hungarian companies.
 
 .. _localizations/hungary/invoice-format:
 
@@ -223,12 +249,17 @@ printed; the sentence *The invoice is valid without signature and stamp!* is pri
 invoices only.
 
 .. note::
-   Electronic invoices require the *eYssen E-sign* (`eyssen_esign`) module. Selecting
-   :guilabel:`Electronic` on an invoice also records the electronic invoice agreement on the
+   Electronic invoices require the :guilabel:`Electronic Signature` setting (:menuselection:`Settings
+   --> General Settings --> Integrations`); without it, the message *The E-sign module is required to
+   issue an electronic invoice.* is shown. Selecting :guilabel:`Electronic` on an invoice also records the electronic invoice agreement on the
    customer.
 
 Other invoice features
 ======================
+
+Several of these features are general options of the :guilabel:`Invoice Details` section of
+:menuselection:`Accounting --> Configuration --> Settings` that are switched on together with the
+Hungarian invoicing.
 
 - :guilabel:`Payment Dates` tab: the installments of the invoice (due date, label, amount). They can
   be edited on the draft; on a posted invoice, accountants can move a due date with the
@@ -239,13 +270,17 @@ Other invoice features
 - :guilabel:`Address for sending an Invoice`: filled in with the *follow-up* address of the
   customer, when :guilabel:`Customer Addresses` is enabled.
 - :guilabel:`Delete all lines`: removes every line of a draft invoice.
-- **Vendor bills**: the link icon on a draft bill line opens the :guilabel:`Change Purchase Order
-  Line Account` dialog, where the line can be linked to a not yet invoiced purchase order line of the
-  vendor, or unlinked with :guilabel:`Clear purchase order line`.
-- **Lists**: the :guilabel:`Fulfillment Date` column, amounts in the document currency and in the
-  company currency, and grouping by :guilabel:`Currency`.
-- **Sales orders**: :guilabel:`Delivery Deadline` (free text printed on the quotation) and
-  :guilabel:`Bank Account` (the company account printed on the pro-forma and the invoice). The
+- **Vendor bills**: the link icon on a draft bill line of a goods product opens the :guilabel:`Change
+  Purchase Order Line Account` dialog, where the line can be linked to a purchase order line of the
+  vendor, or unlinked with :guilabel:`Clear purchase order line` (:guilabel:`Link Bill Lines to Orders`
+  in the settings of the *Purchase* app).
+- **Lists**: the :guilabel:`Fulfillment Date` column and, when several currencies are used, amounts in
+  the document currency and in the company currency, and grouping by :guilabel:`Currency`
+  (:guilabel:`Both Currencies in Lists` setting).
+- **Sales orders**: :guilabel:`Delivery Deadline` (free text printed on the quotation; setting of the
+  *Sales* app) and :guilabel:`Bank Account` (the company account printed on the pro-forma and the
+  invoice). The sales description of a product is kept in a separate :guilabel:`Description` column of
+  the order lines and printed below the product name. The
   quotation shows net, VAT and gross amounts per line, and the name of the payment terms in its
   header whenever payment terms are set.
 - **Numbering**: invoice numbers of the hash-secured customer invoice journal cannot be resequenced.
@@ -281,7 +316,7 @@ a journal cannot be removed once the journal contains such invoices.
 
 .. screenshot:: finance-fl-hungary-foreign-vat-journal
    :menu: Accounting ‣ Configuration ‣ Journals ‣ (sales journal) ‣ Journal Entries tab
-   :shows: Sales journal form with the "Foreign VAT (Külföldi adószám)" section: "Foreign VAT Journal" ticked and one fiscal position tag in "Allowed Foreign VAT Fiscal Positions"; the "Invoice Format" section below.
-   :highlight: The "Foreign VAT (Külföldi adószám)" section (red frame).
+   :shows: Sales journal form with the "Foreign VAT" section: "Foreign VAT Journal" ticked and one fiscal position tag in "Allowed Foreign VAT Fiscal Positions"; the "Invoice Format" section below.
+   :highlight: The "Foreign VAT" section (red frame).
    :data: Journal "Customer Invoices SK" (code KISK); fiscal position "Slovakia (SK VAT)".
    :notes: English UI, light theme, 1440px width, crop to the tab. Normal (non-developer) mode.

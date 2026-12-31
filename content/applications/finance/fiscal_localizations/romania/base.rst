@@ -2,8 +2,10 @@
 Localization base
 =================
 
-The :guilabel:`Romania - Localization Base` (`l10n_ro_base`) module is the foundation of the
-eYssen Romanian modules. It provides the data and the tools that the other modules share:
+The localization base provides the data and the tools that the other Romanian features share. To
+enable it, go to :menuselection:`Accounting --> Configuration --> Settings`, tick
+:guilabel:`Romanian Localization` in the :guilabel:`Romanian Accounting` section, and
+:guilabel:`Save`. It contains:
 
 - the :ref:`Romanian Localization settings <localizations/romania/base-settings>` of the company;
 - the :ref:`CNP <localizations/romania/cnp>` (*Cod Numeric Personal*) of the individuals;
@@ -14,9 +16,9 @@ eYssen Romanian modules. It provides the data and the tools that the other modul
 - the :ref:`Romanian Localization User group <localizations/romania/user-group>`, which shows the
   Romanian menus to the users who work on a Romanian company.
 
-It is installed automatically with the other Romanian modules. Its features only apply to
-companies whose **fiscal country** is Romania; set the :guilabel:`Fiscal Country` of the company in
-the :guilabel:`Taxes` section of :menuselection:`Accounting --> Configuration --> Settings`. The other companies of the database are not changed (see
+Its features only apply to companies whose **fiscal country** is Romania; set the :guilabel:`Fiscal
+Country` of the company in the :guilabel:`Taxes` section of :menuselection:`Accounting -->
+Configuration --> Settings`. The other companies of the database are not changed (see
 :doc:`multi_company`).
 
 .. _localizations/romania/base-settings:
@@ -178,12 +180,12 @@ example `2026-12-24,2026-12-28`.
 Romanian menus and the Romanian Localization User group
 =======================================================
 
-All the menus of the Romanian modules (declarations, registers, E-Factura deadlines and
+All the menus of the Romanian features (declarations, registers, E-Factura deadlines and
 messages, assets and stock reports) are restricted to the members of the **Romanian Localization
 User** group, in addition to their usual access rights. The group is managed automatically:
 
 - the internal users who have access to at least one company whose fiscal country is Romania are
-  added to the group (when the module is installed, and each time the companies or the groups of
+  added to the group (when the feature is enabled, and each time the companies or the groups of
   a user, or the fiscal country of a company, change);
 - a user who loses that access is removed from the group, but only if the group was granted
   automatically. A membership that you granted by hand is never removed.

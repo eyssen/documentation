@@ -4,13 +4,13 @@
 ANAF declarations (base)
 ========================
 
-The :guilabel:`Romania - ANAF Declarations Base` (`l10n_ro_declaration`) module is the common
-framework of the Romanian tax declarations filed with :abbr:`ANAF (Agenția Națională de Administrare
-Fiscală, National Agency for Fiscal Administration)`. Each declaration has its own module, which
-computes the declaration from the posted journal items of the period, builds the official XML file,
-and checks it before it is filed. The base module provides what all of them share: the period and
-deadline handling, the status flow, the validation messages, the declarant data, the validation of
-the XML against the official schema, and the connection to the ANAF validator *DUKIntegrator*.
+The ANAF declarations have a common framework for the Romanian tax declarations filed with
+:abbr:`ANAF (Agenția Națională de Administrare Fiscală, National Agency for Fiscal Administration)`.
+Each declaration is an option of its own. It computes the declaration from the posted journal items
+of the period, builds the official XML file, and checks it before it is filed. The framework
+provides what all of them share: the period and deadline handling, the status flow, the validation
+messages, the declarant data, the validation of the XML against the official schema, and the
+connection to the ANAF validator *DUKIntegrator*.
 
 .. list-table::
    :header-rows: 1
@@ -19,38 +19,39 @@ the XML against the official schema, and the connection to the ANAF validator *D
    * - Declaration
      - Content
      - Legal basis
-     - Module
+     - Option
    * - :doc:`D300 <d300>`
      - VAT return (*Decont de TVA*), monthly, quarterly, semi-annual or annual, with the
        reconciliation with the ANAF e-TVA pre-filled return.
      - OPANAF 174/2026, periods from January 2026.
-     - `l10n_ro_d300`
+     - :guilabel:`VAT Return (D300)`
    * - :doc:`D390 <d390>`
      - Recapitulative statement of the intra-Community operations (*Declarația recapitulativă*,
        VIES), monthly.
      - OPANAF 705/2020.
-     - `l10n_ro_d390`
+     - :guilabel:`Recapitulative Statement (D390)`
    * - :doc:`D394 <d394>`
      - Informative statement on the domestic supplies and acquisitions (*Declarația informativă*).
      - OPANAF 3769/2015 as replaced by OPANAF 2194/2025, operations from August 2025.
-     - `l10n_ro_d394`
+     - :guilabel:`Domestic Sales and Purchases (D394)`
    * - :doc:`D406 <saft_d406>`
      - SAF-T file (*Fișierul Standard de Control Fiscal*).
      - See the :doc:`SAF-T page <saft_d406>`.
-     - `l10n_ro_d406`
+     - :guilabel:`SAF-T (D406)`
    * - :doc:`D101 <d101>`
      - Annual profit tax return, and helper for the quarterly micro-enterprise tax.
      - OPANAF 206/2025, reporting year 2025.
-     - `l10n_ro_d101`
+     - :guilabel:`Profit Tax Return (D101)`
    * - :doc:`S1002 to S1005, S1027 <financial_statements>`
      - Annual financial statements and annual accounting reports, and the half-year report.
      - OMF 2036/2025 (financial year 2025), OMF 1194/2025 (half-year report).
-     - `l10n_ro_financial_statements`
+     - :guilabel:`Romanian Financial Statements`
 
-The declarations are installed from the :guilabel:`Apps` menu; :ref:`install <general/install>`
-the module of each declaration. The base module is installed automatically as a dependency. The
-D390 and D394 modules require the D300 module (they check their totals against the VAT return of the
-same period), and the D101 module requires the financial statements module.
+To enable the declarations, go to :menuselection:`Accounting --> Configuration --> Settings`. In the
+:guilabel:`Romanian Accounting` section, tick :guilabel:`ANAF Declarations`, then the option of each
+declaration, and :guilabel:`Save`. The D390 and the D394 also enable the D300 (they check their
+totals against the VAT return of the same period), and the D101 also enables the financial
+statements.
 
 .. important::
    - The declarations are available only for companies whose **fiscal country** is Romania and whose
@@ -69,9 +70,9 @@ Configuration
 Company data
 ------------
 
-Go to :menuselection:`Accounting --> Configuration --> Settings` and scroll to the :guilabel:`Romanian
-ANAF Declarations` section, which is displayed for Romanian companies. The values are stored on the
-company and proposed on every new declaration.
+Go to :menuselection:`Accounting --> Configuration --> Settings` and scroll to the
+:guilabel:`Romanian ANAF Declarations` section, which is displayed for Romanian companies. The
+values are stored on the company and proposed on every new declaration.
 
 .. list-table::
    :header-rows: 1
@@ -94,15 +95,15 @@ company and proposed on every new declaration.
        which is proposed as the period type of new declarations; and the bank account printed on the
        declarations (by default, the first bank account of the company).
    * - :guilabel:`Fiscal Representative`
-     - :guilabel:`Representative Name`, :guilabel:`Representative CUI/CNP`, :guilabel:`Representative
-       Address`
+     - :guilabel:`Representative Name`, :guilabel:`Representative CUI/CNP`,
+       :guilabel:`Representative Address`
      - Optional. The proxy (*împuternicit*) who files the declarations on behalf of the company.
    * - :guilabel:`DUKIntegrator Validation`
      - :guilabel:`DUK Validator Service URL`, :guilabel:`DUK Validator Service Token`,
        :guilabel:`Request DUK PDF`
      - The connection to the ANAF validator, see :ref:`localizations/romania/declarations/duk`.
 
-The declaration modules add their own settings to this section; for example, the D394 module adds
+The declarations add their own settings to this section; for example, the D394 adds
 the data of the person who prepares the declaration.
 
 The company needs a valid :abbr:`CUI (Cod Unic de Identificare, fiscal identification code)` in its
@@ -134,8 +135,8 @@ Accounting advisers can review and complete the catalogue in :menuselection:`Acc
   D390 and D394 treatment of each code. This is global master data, shared by all companies.
 - :guilabel:`Tax Mapping Rules`: rules that assign a tax code to an operation according to the tax,
   the type of document, the fiscal position, the location of the partner (Romania, EU, non-EU), the
-  product category or a date range. They are used, for example, for the historic taxes at 19%, 9% and
-  5%, and for the VAT on payment taxes.
+  product category or a date range. They are used, for example, for the historic taxes at 19%, 9%
+  and 5%, and for the VAT on payment taxes.
 
 .. note::
    If a tax used in the period has no tax code and no rule, the declaration shows an error message
@@ -168,8 +169,9 @@ Romania (ANAF) --> Declarations` and click :guilabel:`New`.
 #. File the declaration with ANAF (see :ref:`localizations/romania/declarations/filing`), then click
    :guilabel:`Mark as Submitted`.
 
-The XML file is named `<form>_<CUI>_<period>_v<version>.xml`, for example `D300_12345678_2026-01_v1.xml`
-(`2026-T1` for a quarter, `2026-S1` for a semester, `2026` for a year).
+The XML file is named `<form>_<CUI>_<period>_v<version>.xml`, for example
+`D300_12345678_2026-01_v1.xml` (`2026-T1` for a quarter, `2026-S1` for a semester, `2026` for a
+year).
 
 Statuses and buttons
 --------------------
@@ -244,13 +246,13 @@ Validation with DUKIntegrator
 
 *DUKIntegrator* is the Java program with which ANAF checks the declarations before they are filed;
 it contains the official validation rules of each form. eYssen checks every XML against the XSD
-schema bundled with the module on its own, but the ANAF rules are stricter. eYssen therefore sends
+schema bundled with eYssen on its own, but the ANAF rules are stricter. eYssen therefore sends
 the XML to a small **DUK validator service**, which runs DUKIntegrator and returns the result. The
-service is shipped with the module in `addons/l10n_ro_declaration/tools/duk_service` and is
+service is shipped with eYssen in `addons/l10n_ro_declaration/tools/duk_service` and is
 installed separately from eYssen, on a server that can reach `static.anaf.ro`.
 
 .. note::
-   The ANAF programs (jar files) are not part of the module and are not redistributed: they are
+   The ANAF programs (jar files) are not part of eYssen and are not redistributed: they are
    downloaded from the ANAF website with the script provided.
 
 What the validation checks
@@ -275,8 +277,8 @@ in the :guilabel:`Validation` tab:
      - DUKIntegrator answered `ok`: it found no error and no warning. This is the result to expect
        before filing.
    * - :guilabel:`Valid with warnings`
-     - DUKIntegrator reported only warnings (`W:`, `A:` or `I:` lines). The warnings are listed in the
-       messages and do not block the validation.
+     - DUKIntegrator reported only warnings (`W:`, `A:` or `I:` lines). The warnings are listed in
+       the messages and do not block the validation.
    * - :guilabel:`Errors`
      - DUKIntegrator reported at least one error (`E:` or `F:` lines, or an unreadable result). The
        errors are listed in the messages and block the validation: correct them and click
@@ -306,8 +308,8 @@ Install the DUK validator service
 ---------------------------------
 
 The service needs Java (OpenJDK 21 was used to verify it) and Python 3, and it is started with the
-files of ANAF in one folder (`DUK_HOME`). The module provides a `Dockerfile` that contains Java and
-Python.
+files of ANAF in one folder (`DUK_HOME`). The same folder contains a `Dockerfile` that contains Java
+and Python.
 
 #. **Download the ANAF programs.** On a machine that can reach `static.anaf.ro`, run the script
    `download_duk.sh` of the service folder with the destination folder and the forms to validate:
@@ -402,7 +404,7 @@ Filing with ANAF
 ================
 
 eYssen prepares and checks the declarations, but it **does not send them to ANAF**: there is no
-connection to the ANAF filing services in the declaration modules. After the validation:
+connection to the ANAF filing services in the declarations. After the validation:
 
 #. Click :guilabel:`Export XML` and, if it was requested, open the :guilabel:`DUK PDF` in the
    :guilabel:`Validation` tab.

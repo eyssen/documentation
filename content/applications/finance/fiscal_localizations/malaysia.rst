@@ -72,7 +72,7 @@ that facilitates the implementation of e-invoices for Malaysian taxpayers.
 eYssen supports integration with MyInvois to submit the invoices generated in eYssen.
 
 .. note::
-   The :guilabel:`Malaysia - E-invoicing module` must be installed to submit invoices to MyInvois.
+   The :guilabel:`Malaysia - E-invoicing` module must be installed to submit invoices to MyInvois.
 
 .. _malaysia/myinvois/setup:
 

@@ -2,7 +2,7 @@
 Spanish fixed assets
 ====================
 
-The *Spain - Fixed Assets* module adds the Spanish depreciation rules to the :doc:`asset management
+eYssen adds the Spanish depreciation rules to the :doc:`asset management
 <../../accounting/vendor_bills/assets>` of the Accounting app:
 
 - three Spanish depreciation methods on asset categories and assets: straight line over the useful
@@ -13,10 +13,11 @@ The *Spain - Fixed Assets* module adds the Spanish depreciation rules to the :do
   the assets created from vendor bills.
 
 .. note::
-   - The module is part of the :ref:`supported combination of Spanish modules
-     <localizations/spain/module-choice>` and is installed with the :ref:`fiscal profile
-     <localizations/spain/fiscal-profile>` when it is available on the server. It depends on the
-     *Odoo 18 Assets Management* module and on *AEAT Base*.
+   - The feature is installed with the :ref:`fiscal profile <localizations/spain/fiscal-profile>`.
+     To enable it without a profile, go to :menuselection:`Accounting --> Configuration -->
+     Settings`, tick :guilabel:`Spanish Fixed Assets` in the :guilabel:`More Spanish Features`
+     section, and :guilabel:`Save`. The assets and depreciation and the AEAT declarations are
+     enabled with it.
    - The alternative community fixed asset modules (*Assets Management* and its Spanish version)
      cannot be installed together with it: eYssen refuses the installation, also from the command
      line.

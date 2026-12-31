@@ -94,7 +94,7 @@ Enter the following fields on the form:
 - :guilabel:`Company`: If in a multi-company database, select the company the expense category
   applies to. If the expense category applies to *all* companies, leave this field blank.
 - :guilabel:`Guideline`: Enter some rules or important information for the expense category. This is
-  visible in the :guilabel:`Note` column on the :guilabel:`Expense Category` dashboard.
+  visible in the :guilabel:`Note` column on the :guilabel:`Expense Categories` list.
 
   .. example::
      An expense category for expenses related to working from home may have a :guilabel:`Name` of

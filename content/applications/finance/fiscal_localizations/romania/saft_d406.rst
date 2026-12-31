@@ -9,8 +9,8 @@ entries, invoices, payments and, depending on the variant, fixed assets or stock
 the :abbr:`ANAF (Agenția Națională de Administrare Fiscală, National Agency for Fiscal
 Administration)`.
 
-The eYssen modules generate the file from the accounting data, check it and prepare it for
-the upload to ANAF. They implement the ANAF schema version 2.4.9 and are aligned with the
+eYssen generates the file from the accounting data, checks it and prepares it for
+the upload to ANAF. It implements the ANAF schema version 2.4.9 and is aligned with the
 *DUKIntegrator* validator version J2.2.18 (February 2026).
 
 .. note::
@@ -20,35 +20,30 @@ the upload to ANAF. They implement the ANAF schema version 2.4.9 and are aligned
 
 .. _localizations/romania/saft/modules:
 
-Modules
-=======
+Activation
+==========
 
-:ref:`Install <general/install>` the modules of the variants you need to file. The *D406* module
-installs the declarations framework (:doc:`declarations`) as a dependency.
+Go to :menuselection:`Accounting --> Configuration --> Settings`, tick :guilabel:`SAF-T (D406)` in
+the :guilabel:`Romanian Accounting` section, and :guilabel:`Save`.
+The variants that you can file depend on the other features that are enabled:
 
 .. list-table::
    :header-rows: 1
-   :widths: 30 20 50
+   :widths: 20 80
 
-   * - Name
-     - Technical name
-     - Description
-   * - :guilabel:`Romania - SAF-T D406 (Fișierul Standard de Control Fiscal)`
-     - `l10n_ro_d406`
-     - The *General* variant (monthly or quarterly), including the simplified variant for
+   * - Variant
+     - Available when
+   * - *General*
+     - Always (monthly or quarterly), including the simplified variant for
        non-resident companies, the ANAF nomenclatures and the mapping of accounts, taxes, partners
        and units.
-   * - :guilabel:`Romania - SAF-T D406 Assets`
-     - `l10n_ro_d406_asset`
-     - The yearly *Assets* variant. It is installed automatically when the *D406* module and the
-       :doc:`Romanian fixed assets <fixed_assets>` module are installed.
-   * - :guilabel:`Romania - SAF-T D406 Inventory`
-     - `l10n_ro_d406_stock`
-     - The *Inventory* variant, filed on request of ANAF. It is installed automatically when the
-       *D406* module and the Inventory valuation (`stock_account`) are installed.
+   * - *Assets*
+     - The :doc:`Romanian fixed assets <fixed_assets>` are enabled. This variant is filed yearly.
+   * - *Inventory*
+     - The Inventory app and the inventory valuation are used. This variant is filed on request of
+       ANAF.
 
-If you create a declaration of a variant whose module is missing, eYssen refuses to generate it and
-tells you which module to install.
+If you create a declaration of a variant that is not available, eYssen refuses to generate it.
 
 .. _localizations/romania/saft/variants:
 
@@ -96,8 +91,8 @@ deadline that falls on a weekend or a public holiday is moved to the next workin
 
 .. note::
    The :guilabel:`General` D406 can only be created for the period types :guilabel:`Month` and
-   :guilabel:`Quarter`, the :guilabel:`Assets` D406 only for a :guilabel:`Year`. A declaration of the
-   same type, period and version can exist only once per company.
+   :guilabel:`Quarter`, the :guilabel:`Assets` D406 only for a :guilabel:`Year`. A declaration of
+   the same type, period and version can exist only once per company.
 
 .. _localizations/romania/saft/config:
 
@@ -161,7 +156,7 @@ Declarations` section, the :guilabel:`SAF-T (D406)` setting holds the company-le
 Map the accounting data to the SAF-T codes
 ------------------------------------------
 
-The SAF-T file uses its own codes for accounts, taxes, partners and units. The modules deduce them
+The SAF-T file uses its own codes for accounts, taxes, partners and units. eYssen deduces them
 from your data, and let you override each of them. Check the result before the first filing: the
 validation reports the data that could not be mapped.
 
@@ -169,8 +164,8 @@ Accounts
    Open an account (:menuselection:`Accounting --> Configuration --> Chart of Accounts`) and go to
    its :guilabel:`SAF-T (D406)` tab. It shows the reported values and the overrides:
 
-   - :guilabel:`SAF-T Account ID`: the number of the account in the file. If empty, the digits of the
-     account code are used (`4111.01` becomes `411101`). It must be a non-zero integer.
+   - :guilabel:`SAF-T Account ID`: the number of the account in the file. If empty, the digits of
+     the account code are used (`4111.01` becomes `411101`). It must be a non-zero integer.
    - :guilabel:`ANAF Standard Account`: the synthetic account of the ANAF chart. If empty, the
      longest synthetic account of the ANAF chart that starts the account number is used.
    - :guilabel:`SAF-T Account Type`: :guilabel:`Activ (debit balance)`, :guilabel:`Pasiv (credit
@@ -192,8 +187,8 @@ Taxes
    :menuselection:`Accounting --> Romania (ANAF) --> Configuration --> SAF-T Nomenclatures`.
 
 Partners
-   On the :guilabel:`Invoicing` tab of a contact, the :guilabel:`SAF-T Identifier` field overrides the
-   identifier of the customer or supplier. Otherwise eYssen builds it from the data of the
+   On the :guilabel:`Invoicing` tab of a contact, the :guilabel:`SAF-T Identifier` field overrides
+   the identifier of the customer or supplier. Otherwise eYssen builds it from the data of the
    commercial partner:
 
    .. list-table::
@@ -242,7 +237,7 @@ Romania.
 
 #. Select the :guilabel:`D406 Type`: :guilabel:`General (monthly / quarterly)`, :guilabel:`Assets
    (annual)` or :guilabel:`Inventory (on request)`. The :guilabel:`Assets` and :guilabel:`Inventory`
-   types are only available if the matching module is installed.
+   types are only available if the matching feature is enabled.
 #. Select the :guilabel:`Period Type`, the :guilabel:`Year` and the :guilabel:`Period`. The general
    variant is reported by month or quarter, the assets variant by year, and the inventory variant
    by month, quarter, semester or year.
@@ -259,7 +254,7 @@ Romania.
 :guilabel:`Validate` runs three checks in order:
 
 #. The **local checks** on the accounting data (see the table below).
-#. The **XSD check** against the SAF-T schema bundled with the module (version 2.4.9).
+#. The **XSD check** against the SAF-T schema bundled with eYssen (version 2.4.9).
 #. The **DUKIntegrator check**, run by the DUK validator service configured in
    :doc:`declarations`. If no service is configured, this check is skipped (the status is
    :guilabel:`Not configured`) and only the local and XSD checks apply. If the service cannot be
@@ -372,7 +367,7 @@ sub-section is bigger than the limit, an error is raised.
 What each variant exports
 =========================
 
-General (`l10n_ro_d406`)
+General
    The header, the master files (general ledger accounts, customers, suppliers, tax table, units of
    measure, analysis types, products), the general ledger entries of the period with the tax
    information, the source documents (sales invoices, purchase invoices and payments), and the
@@ -382,23 +377,25 @@ Non-resident
    If :guilabel:`Non-resident (simplified)` is ticked, the simplified file is generated. A
    non-resident can only file the general variant.
 
-Assets (`l10n_ro_d406_asset`)
+Assets
    Reported once a year, by 30 May of the following year (moved to the next working day if needed).
-   It lists the purchase-type fixed assets that are running or closed, whose date is on or before the
-   end of the year, and that were not disposed of before the year. The valuation is always the
-   accounting one.
-   The classification code comes from the HG 2139/2004 catalog (see :doc:`fixed_assets`). A
-   warning (`ASSET_CATALOG`) is raised if the code is missing, and an error (`ASSET_ACCOUNT`) if
-   the asset category has no asset account. The transactions are the acquisition (10, for the assets
-   acquired in the year), the depreciation posted in the year (30) and the disposal.
+   It lists the purchase-type fixed assets that are running or closed, whose date is on or before
+   the end of the year, and that were not disposed of before the year. The valuation is always the
+   accounting one. The classification code comes from the HG 2139/2004 catalog (see
+   :doc:`fixed_assets`). A warning (`ASSET_CATALOG`) is raised if the code is missing, and an error
+   (`ASSET_ACCOUNT`) if the asset category has no asset account. The transactions are the
+   acquisition (10, for the assets acquired in the year), the depreciation posted in the year (30)
+   and the disposal.
 
    On the asset form, the :guilabel:`SAF-T (D406)` tab has the :guilabel:`Disposal Date (SAF-T)`,
    :guilabel:`Disposal Type (SAF-T)` and :guilabel:`Disposal Proceeds (SAF-T)` fields. The type and
    the proceeds appear once a disposal date is entered. The types are :guilabel:`Sale` (default),
    :guilabel:`Scrapping`, :guilabel:`Inventory shortage`, :guilabel:`Granted free of charge` and
-   :guilabel:`Other`.
+   :guilabel:`Other`. When you :ref:`dispose of the asset <assets/disposal-entry>`, the date and the
+   type are filled in from the disposal, unless a disposal date was already entered here. Enter the
+   proceeds yourself.
 
-Inventory (`l10n_ro_d406_stock`)
+Inventory
    Requested by ANAF; there is no fixed deadline. It lists the physical stock per warehouse and
    storable product (quantity, opening and closing value, stock account), the owners of third-party
    stock, and the movements of goods of the period from the done stock moves (purchase,
@@ -415,8 +412,7 @@ Known limitations
 - Inventory: the quantity of each warehouse is valued at the average unit cost of the valuation of
   the whole company. Stock owned by third parties is listed under the owners, but is not valued in
   the physical stock.
-- Assets: the disposals come from the SAF-T fields of the asset, since the standard asset module
-  has no disposal date. Revaluations and transfers are reported as 0.
+- Assets: revaluations and transfers are reported as 0.
 - A Hungarian company, or a company in another currency than RON, cannot generate the declaration.
 
 .. seealso::

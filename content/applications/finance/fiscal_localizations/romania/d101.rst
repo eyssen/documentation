@@ -4,12 +4,12 @@
 D101 profit tax return and micro-enterprise tax
 ===============================================
 
-The :guilabel:`Romania - D101 Profit Tax Return and Micro-enterprise Tax` (`l10n_ro_d101`) module
-has two features:
+This feature has two parts:
 
-- the **D101** (*Declarația privind impozitul pe profit*), the annual corporate income tax return, in
-  the model of **OPANAF 206/2025** (reporting year 2025). It is computed from the accounts, validated
-  and exported as the XML file filed with :abbr:`ANAF (Agenția Națională de Administrare Fiscală)`;
+- the **D101** (*Declarația privind impozitul pe profit*), the annual corporate income tax return,
+  in the model of **OPANAF 206/2025** (reporting year 2025). It is computed from the accounts,
+  validated and exported as the XML file filed with :abbr:`ANAF (Agenția Națională de Administrare
+  Fiscală)`;
 - a quarterly helper for the **micro-enterprise income tax** (*impozitul pe veniturile
   microîntreprinderilor*), which computes the tax base and the tax of the quarter and checks the
   eligibility thresholds. It does not produce a declaration.
@@ -20,9 +20,9 @@ declarations (statuses, deadlines, DUK validation, filing) is described in :doc:
 Configuration
 =============
 
-:ref:`Install <general/install>` the :guilabel:`Romania - D101 Profit Tax Return and
-Micro-enterprise Tax` module. It installs the :doc:`financial statements <financial_statements>`
-module as a dependency, and, through it, the Romanian accounting registers.
+Go to :menuselection:`Accounting --> Configuration --> Settings`, tick :guilabel:`Profit Tax Return
+(D101)` in the :guilabel:`Romanian Accounting` section, and :guilabel:`Save`. The :doc:`financial
+statements <financial_statements>` and the Romanian accounting registers are enabled with it.
 
 The income and expenses of the return are read from the **Romanian trial balance**
 (*balanța de verificare*) of the accounting registers (see :doc:`statutory_registers`), the same
@@ -47,16 +47,16 @@ Profit tax return (D101)
    `105` (foreign legal persons).
 #. In the :guilabel:`Header` tab, check the options of the return: :guilabel:`Exclude Result Closing
    Entries` (ticked by default: the entries that close the income and expense accounts into account
-   121 are left out, so that the year can be computed before or after the closing), :guilabel:`Profit
-   Tax Payer from Quarter` (for a micro-enterprise that became a profit tax payer during the year,
-   the return then covers the period from the beginning of that quarter), the regularisation option
-   of non-residents, and the options for a return filed after a cancellation of the verification
-   reserve.
+   121 are left out, so that the year can be computed before or after the closing),
+   :guilabel:`Profit Tax Payer from Quarter` (for a micro-enterprise that became a profit tax payer
+   during the year, the return then covers the period from the beginning of that quarter), the
+   regularisation option of non-residents, and the options for a return filed after a cancellation
+   of the verification reserve.
 #. Click :guilabel:`Compute`. The :guilabel:`Rows` tab is filled in. The :guilabel:`Accounting Data`
    group of the :guilabel:`Header` tab shows the net turnover, the protocol expenses and the
    sponsorship expenses that were used.
-#. Fill in the manual rows (see below), then click :guilabel:`Validate`, :guilabel:`Export XML`, file
-   the return, and click :guilabel:`Mark as Submitted`, as described in :doc:`declarations`.
+#. Fill in the manual rows (see below), then click :guilabel:`Validate`, :guilabel:`Export XML`,
+   file the return, and click :guilabel:`Mark as Submitted`, as described in :doc:`declarations`.
 
 Rows: computed and manual
 -------------------------
@@ -73,9 +73,10 @@ recomputed. The manual rows are marked in blue.
      - Source
    * - 1, 2, 4, 5
      - Net turnovers of the accounts of classes 6 and 7: row 1 operating income (accounts 70 to 75
-       without 7418, plus 781 and 79), row 2 operating expenses (60 to 65 and 681, **plus** the profit tax
-       expense 691, 694 and 697, as the instructions of the form require), row 4 financial income
-       (76, 7418 and 786) and row 5 financial expenses (66 and 686). Rows 3, 6, 7 and 10 are totals.
+       without 7418, plus 781 and 79), row 2 operating expenses (60 to 65 and 681, **plus** the
+       profit tax expense 691, 694 and 697, as the instructions of the form require), row 4
+       financial income (76, 7418 and 786) and row 5 financial expenses (66 and 686). Rows 3, 6, 7
+       and 10 are totals.
    * - 23, 27, 28
      - Profit tax expense (691, 694, 697), sponsorship expenses (6582) and accounting depreciation
        (6811).
@@ -84,7 +85,8 @@ recomputed. The manual rows are marked in blue.
    * - 12.1
      - Proposed from row 31 of the previous return.
    * - 26
-     - Protocol expenses (account 6231) above the limit of 2% of the base defined by the Fiscal Code.
+     - Protocol expenses (account 6231) above the limit of 2% of the base defined by the Fiscal
+       Code.
    * - 39, 39.1
      - Row 39 is proposed from the previous return (losses not yet recovered, plus the loss of the
        previous year). Row 39.1, the loss recovered in the year, is limited to 70% of the profit
@@ -135,7 +137,7 @@ Micro-enterprise tax
 ====================
 
 The micro-enterprise tax is declared and paid with the form **100 (D100)** by the 25th of the month
-following each quarter. **eYssen does not generate the D100 or its XML**: the module computes the
+following each quarter. **eYssen does not generate the D100 or its XML**: it computes the
 amount of the quarter, and you enter it in the ANAF assistance program for the form 100.
 
 Go to :menuselection:`Accounting --> Romania (ANAF) --> Declarations --> Micro-enterprise Tax` and
@@ -144,8 +146,8 @@ per company and quarter can exist.
 
 #. Choose the :guilabel:`Tax Rate` (1% or 3%). The rates allowed depend on the year: in 2025, 1% or
    3%; from 2026, a single rate of 1%. eYssen does not choose the rate for you: for 2025, it shows a
-   note when the cumulated base exceeds 60,000 EUR while the rate is 1%, so that you check whether the
-   3% rate applies.
+   note when the cumulated base exceeds 60,000 EUR while the rate is 1%, so that you check whether
+   the 3% rate applies.
 #. In the group :guilabel:`Eligibility`, tick :guilabel:`At Least One Employee` and
    :guilabel:`Shareholders Condition Met` once you have checked these two conditions of art. 47 of
    the Fiscal Code. eYssen cannot know them and reminds you in the notes until they are ticked.
@@ -168,8 +170,8 @@ from that quarter: file the D101 for the rest of the year with :guilabel:`Profit
 Quarter` set to that quarter. If there is no EUR rate at 31 December, the threshold cannot be
 checked and a note says so.
 
-When the amount is correct, click :guilabel:`Mark as Done`. Click :guilabel:`Create Journal Entry` to
-create the accrual of the tax of the quarter (debit account 698, credit account 4418) in a
+When the amount is correct, click :guilabel:`Mark as Done`. Click :guilabel:`Create Journal Entry`
+to create the accrual of the tax of the quarter (debit account 698, credit account 4418) in a
 miscellaneous journal; the entry is dated at the end of the quarter and is created as a draft, which
 you review and post. The accounts must exist in the chart of accounts. :guilabel:`Reset to Draft` is
 refused while the entry is posted.

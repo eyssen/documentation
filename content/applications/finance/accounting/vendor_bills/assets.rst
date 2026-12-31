@@ -15,8 +15,10 @@ $ 4,000 are expensed each year as **depreciation expenses**. After five years, t
 Depreciation** amount reported on the balance sheet equals $ 20,000, leaving us with $ 7,000 of
 **Not Depreciable Value**, or Salvage value.
 
-Assets are managed by the *Odoo 18 Assets Management* (`om_account_asset`) module. For each asset,
-eYssen computes a **depreciation board** and creates the depreciation entries periodically.
+Assets are switched on together with the :ref:`full accounting <accounting/full-accounting>`, or
+separately with the :guilabel:`Assets and Depreciation` option in the :guilabel:`Accounting` section
+of :menuselection:`Accounting --> Configuration --> Settings`. For each asset, eYssen computes a
+**depreciation board** and creates the depreciation entries periodically.
 
 eYssen supports the following depreciation methods (:guilabel:`Computation Method`):
 
@@ -24,11 +26,55 @@ eYssen supports the following depreciation methods (:guilabel:`Computation Metho
   depreciations.
 - :guilabel:`Degressive`: the depreciation amount is the residual value multiplied by the
   :guilabel:`Degressive Factor`.
+- :guilabel:`Lump Sum Depreciation` and :guilabel:`Performance Proportional`: optional methods, see
+  :ref:`assets/methods`.
 
-.. note::
-   The Hungarian localization (*eYssen Hungarian Asset Localization*, `eyssen_l10n_hu_asset`) adds a
-   :menuselection:`Accounting --> Fixed Assets` menu and Hungarian-specific asset features; see
-   :doc:`../../fiscal_localizations/hungary/assets`.
+.. seealso::
+   - :doc:`../../fiscal_localizations/hungary/assets`
+   - :doc:`../../fiscal_localizations/romania/fixed_assets`
+   - :doc:`../../fiscal_localizations/spain/fixed_assets`
+
+.. _assets/settings:
+
+Optional features
+=================
+
+The following options are available in the :guilabel:`Fixed Assets` section of
+:menuselection:`Accounting --> Configuration --> Settings`:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Option
+     - Description
+   * - :guilabel:`Fixed Assets Menu`
+     - Adds the :menuselection:`Accounting --> Fixed Assets` menu with :guilabel:`Assets`,
+       :guilabel:`Asset Categories`, :guilabel:`Post Depreciation` (accounting managers only), and
+       :guilabel:`Asset Analysis`. The other asset menus remain available.
+   * - :guilabel:`Inventory Number and QR Code`
+     - Adds the :guilabel:`Special` tab to the asset with the :guilabel:`Inventory Number`,
+       :guilabel:`QR Code`, :guilabel:`Analytic Plan`, and :guilabel:`Analytic Account`. The
+       inventory number is displayed after the name of the asset, and assets can be searched by it.
+   * - :guilabel:`One-off and Performance Proportional Depreciation`
+     - Two more :ref:`computation methods <assets/methods>`.
+   * - :guilabel:`Opening Depreciated Amount`
+     - The depreciation that was recorded before the asset was entered in eYssen, in the
+       :guilabel:`Special` tab of the asset. It reduces the residual value and can only be changed
+       in draft.
+   * - :guilabel:`Confirm Assets in Bulk`
+     - Accountants can select draft assets in the list and click :menuselection:`Actions -->
+       Confirm Assets`.
+   * - :guilabel:`Responsible Persons and Warehouse`
+     - Adds the :guilabel:`Inventory Responsible`, the :guilabel:`Asset Responsibles`, and the
+       :guilabel:`Inventory Warehouse` to the :guilabel:`Special` tab. It also installs the
+       Employees and Inventory apps.
+   * - :guilabel:`Activation Entries of Assets`
+     - A journal entry on the date the asset is put into service, see :ref:`assets/activation`. The
+       option is set per company.
+   * - :guilabel:`Disposal Entries of Assets`
+     - A window that withdraws the asset and writes off its value, see
+       :ref:`assets/disposal-entry`. The option is set per company.
 
 .. _assets/categories:
 
@@ -80,6 +126,34 @@ Asset categories define how the assets are recorded and depreciated. To create o
    :data: Demo company "YourCompany HU" with the Hungarian chart of accounts.
    :module: om_account_asset
    :notes: English UI, light theme, 1440px width.
+
+.. _assets/methods:
+
+One-off and performance-proportional depreciation
+-------------------------------------------------
+
+If :guilabel:`One-off and Performance Proportional Depreciation` is enabled in the :ref:`settings
+<assets/settings>`, two more options are available in the :guilabel:`Computation Method` field:
+
+- :guilabel:`Lump Sum Depreciation`: the whole value is written off in one entry. If
+  :ref:`activation entries <assets/activation>` are used, the entry is dated on the
+  :guilabel:`Activation Date`.
+- :guilabel:`Performance Proportional`: the depreciation follows the output of the asset, such as
+  machine hours, kilometers, or pieces. On the asset, enter the :guilabel:`Expected Total
+  Performance`, the :guilabel:`Performance Unit`, and the number and length of the planned periods.
+
+The depreciation board of a performance-proportional asset has a :guilabel:`Performance` column.
+Enter the output of each period in the lines that are not linked to a journal entry yet:
+
+- The amount of a line is (gross value − salvage value) × performance of the period / expected total
+  performance.
+- Until the performance of a period is entered, the line is an estimate, displayed in gray. The
+  residual value left by the entered lines is spread evenly over the estimated ones.
+- If the residual value is not used up when every period is entered, a period is added.
+
+.. example::
+   A machine of $ 100,000 is expected to work 20,000 hours. If it works 3,000 hours in the first
+   period, the depreciation of the period is 100,000 × 3,000 / 20,000 = $ 15,000.
 
 .. _assets/prorata:
 
@@ -151,6 +225,27 @@ Click :guilabel:`Compute Depreciation` to (re)compute the :guilabel:`Depreciatio
    :module: om_account_asset
    :notes: English UI, light theme, 1440px width.
 
+.. _assets/activation:
+
+Activation entry
+----------------
+
+With :guilabel:`Activation Entries of Assets` in the :ref:`settings <assets/settings>`, assets that
+are bought but not in use yet are kept on a separate account until they are put into service:
+
+#. On the asset category, select the :guilabel:`Acquisition Account`. Assets of a category without
+   an acquisition account have no activation entry.
+#. Post the vendor bill to the acquisition account. If the bill is posted to the asset account, the
+   gross value is counted twice.
+#. On the asset, enter the :guilabel:`Activation Date` and click :guilabel:`Confirm`. A **draft**
+   journal entry with this date is created that debits the :guilabel:`Asset Account` and credits the
+   :guilabel:`Acquisition Account` with the gross value.
+#. Open the entry from the :guilabel:`Activation Journal Entry` field, review it, and post it.
+
+.. warning::
+   Do not tick :guilabel:`Auto-Confirm Assets` on a category with an acquisition account: an asset
+   created from a vendor bill has no activation date yet, so the bill cannot be posted.
+
 .. _assets/entries:
 
 Depreciation entries
@@ -192,6 +287,40 @@ residual value is zero, the asset is closed.
 
 .. tip::
    Record the sale itself with a customer invoice, as usual.
+
+.. _assets/disposal-entry:
+
+Disposal entry
+--------------
+
+:guilabel:`Sell or Dispose` records the residual value as depreciation, but the gross value stays in
+the accounts. With :guilabel:`Disposal Entries of Assets` in the :ref:`settings <assets/settings>`,
+the button is replaced by :guilabel:`Dispose Asset`, which also writes off the gross value:
+
+#. On the asset category, select the :guilabel:`Disposal Expense Account`, which receives the net
+   book value. The :guilabel:`Disposal Income Account` is only informative.
+#. Open the running or fully depreciated asset and click :guilabel:`Dispose Asset`.
+#. Enter the :guilabel:`Disposal Date`, the :guilabel:`Disposal Type` (:guilabel:`Scrapping`,
+   :guilabel:`Sale`, or :guilabel:`Other Withdrawal`), and the :guilabel:`Disposal Reason`, and
+   click :guilabel:`Dispose Asset`.
+
+The depreciation lines that are due until the disposal date are combined in one line with a draft
+entry, and the later ones are removed. A second draft entry debits the accumulated depreciation and
+the :guilabel:`Disposal Expense Account`, and credits the :guilabel:`Asset Account` with the gross
+value. The asset is closed. Review and post both entries.
+
+.. note::
+   - The disposal date cannot be earlier than the activation date or the last depreciation line
+     linked to a journal entry, and cannot be in a locked period.
+   - A disposed asset cannot be reset to draft or confirmed again.
+
+.. screenshot:: accounting-assets-dispose-asset
+   :menu: Accounting ‣ Configuration ‣ Management ‣ Assets ‣ (open a running asset) ‣ Dispose Asset
+   :shows: "Dispose Asset" window with the asset, "Disposal Date", "Disposal Type" set to "Scrapping", "Disposal Reason" and the "Dispose Asset" and "Cancel" buttons.
+   :highlight: The "Disposal Date" and "Disposal Type" fields (red frame).
+   :data: Asset "Laptop"; "Disposal Entries of Assets" is enabled and the category has a "Disposal Expense Account"; reason "Damaged beyond repair".
+   :module: om_account_asset
+   :notes: English UI, light theme, 1440px width, crop to the window.
 
 .. _assets/reporting:
 

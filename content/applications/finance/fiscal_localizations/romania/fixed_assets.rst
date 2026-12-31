@@ -2,10 +2,14 @@
 Fixed assets (Romania)
 =========================
 
-The `l10n_ro_asset` module adapts the fixed asset management to the Romanian rules. It adds the
+The fixed asset management can be adapted to the Romanian rules. This adds the
 classification of the *HG 2139/2004* (the government decision that sets the classification catalog
 and the useful lives of fixed assets), three Romanian depreciation methods, and two printable
 documents: the asset sheet and the asset register.
+
+Go to :menuselection:`Accounting --> Configuration --> Settings`, tick :guilabel:`Romanian Fixed
+Assets` in the :guilabel:`Romanian Accounting` section, and :guilabel:`Save`. The :doc:`assets and
+depreciation <../../accounting/vendor_bills/assets>` are enabled with it.
 
 .. note::
    The Romanian rules only apply to **purchase-type** assets (not sales deferrals) of companies
@@ -68,10 +72,10 @@ Accelerated
    linear over the remaining years.
 
 .. example::
-   An asset of 12,000 over 5 years in linear mode gives 60 monthly entries of 200.00, starting at the
-   end of the month after the commissioning. A degressive asset of 10,000 over 5 years depreciates by
-   3,000, then 2,100, then 1,633.33 for the last three years. An accelerated asset of 12,000 over 4
-   years gives 12 entries of 500 in the first year, then 166.67 per month.
+   An asset of 12,000 over 5 years in linear mode gives 60 monthly entries of 200.00, starting at
+   the end of the month after the commissioning. A degressive asset of 10,000 over 5 years
+   depreciates by 3,000, then 2,100, then 1,633.33 for the last three years. An accelerated asset of
+   12,000 over 4 years gives 12 entries of 500 in the first year, then 166.67 per month.
 
 Documents
 =========
@@ -91,15 +95,15 @@ select the :guilabel:`At Date` and the :guilabel:`Companies`, then click :guilab
 *Registrul mijloacelor fixe* is a landscape PDF with the number, the inventory number, the name, the
 classification code, the commissioning date, the useful life, the method, the input value, the
 accumulated depreciation and the net book value of each asset. It lists the purchase-type assets
-that are running or closed and dated on or before the selected date; the accumulated depreciation
-is the sum of the posted lines up to that date. The documents are printed in Romanian if the
-language is installed.
+that are running or closed and dated on or before the selected date; the accumulated depreciation is
+the sum of the posted lines up to that date. Assets that were disposed of before the selected date
+are not listed. The documents are printed in Romanian if the language is installed.
 
 Differences with other localizations
 ====================================
 
-- The :doc:`Hungarian assets <../hungary/assets>` use a rate-based board per accounting and tax rules
-  (*Szt.* / *Tao*), an activation date, protocols, and a dispose wizard.
+- The :doc:`Hungarian assets <../hungary/assets>` use a rate-based board per accounting and tax
+  rules (*Szt.* / *Tao*) and protocols.
 - The :doc:`Spanish assets <../spain/fixed_assets>` use three Spanish methods (linear over the
   useful life, fixed annual percentage and declining balance), with periods that follow the
   calendar.
@@ -110,8 +114,9 @@ Interaction with SAF-T
 ======================
 
 The :doc:`SAF-T D406 <saft_d406>` assets variant reads the catalog code, the useful life and rate,
-the commissioning date and the SAF-T disposal fields of the asset. Fill the catalog code on each
-category to avoid a warning at validation.
+the commissioning date and the SAF-T disposal fields of the asset. When you :ref:`dispose of an
+asset <assets/disposal-entry>`, the disposal date and type are copied to the SAF-T fields. Fill the
+catalog code on each category to avoid a warning at validation.
 
 .. seealso::
    - :doc:`saft_d406`

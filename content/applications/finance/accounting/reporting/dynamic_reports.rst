@@ -7,6 +7,11 @@ the same view, so once you know how to drive one, you know how to drive them all
 the top, the figures fold and unfold, any figure can be drilled down to the underlying entries, and
 the result can be exported to XLSX or PDF.
 
+To use them, go to :menuselection:`Accounting --> Configuration --> Settings`, enable
+:guilabel:`Dynamic Financial Reports` in the :guilabel:`Accounting` section, and :guilabel:`Save`.
+The :guilabel:`Dynamic Reports` option in the :guilabel:`Accounting Reports` section shows or hides
+their menu.
+
 The reports are listed under :menuselection:`Accounting --> Reporting --> Dynamic Reports` and are
 described in :doc:`../reporting`.
 
@@ -20,7 +25,9 @@ most common ones are:
 
 :guilabel:`Date Range`
    The start and end date of the period. For balance-sheet style reports, only the end date is
-   meaningful.
+   meaningful. If :guilabel:`Reports by Defined Fiscal Years` is ticked in the :guilabel:`Accounting
+   Reports` section of the settings, the reports follow the :ref:`fiscal years
+   <accounting-setup-fiscal-years>` entered manually, which can be shorter or longer than 12 months.
 
 :guilabel:`Comparison`
    Adds one or more comparison columns. Choose the comparison mode in the dropdown, then set the

@@ -7,8 +7,8 @@ United Kingdom
 Configuration
 =============
 
-:ref:`Install <general/install>` the :guilabel:`UK - Accounting` module to get the features of
-the UK localization.
+:ref:`Install <general/install>` the :guilabel:`United Kingdom - Accounting` module to get the
+features of the UK localization.
 
 .. list-table::
    :header-rows: 1
@@ -16,7 +16,7 @@ the UK localization.
    * - Name
      - Technical name
      - Description
-   * - :guilabel:`UK - Accounting`
+   * - :guilabel:`United Kingdom - Accounting`
      - `l10n_uk`
      -  - CT600-ready chart of accounts
         - VAT100-ready tax structure
@@ -39,7 +39,7 @@ the UK localization.
 Chart of accounts
 =================
 
-The UK chart of accounts is included in the :guilabel:`UK - Accounting` module. Go to
+The UK chart of accounts is included in the :guilabel:`United Kingdom - Accounting` module. Go to
 :menuselection:`Accounting --> Configuration --> Accounting: Chart of Accounts` to access it.
 
 Set up your :abbr:`CoA (chart of accounts)` and import your initial balances as described in the

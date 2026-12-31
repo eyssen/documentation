@@ -2,9 +2,8 @@
 Hungarian fixed assets
 ======================
 
-The :guilabel:`eYssen Hungarian Asset Localization` (`eyssen_l10n_hu_asset`) module extends the
-:doc:`asset management <../../accounting/vendor_bills/assets>` of the Accounting app with the
-Hungarian practice:
+eYssen extends the :doc:`asset management <../../accounting/vendor_bills/assets>` of the Accounting app
+with the Hungarian practice:
 
 - rate-based linear depreciation according to the Accounting Act (*Szt.*), prorated by days from the
   activation date, a :guilabel:`Lump Sum Depreciation` method and a :guilabel:`Performance
@@ -13,12 +12,24 @@ Hungarian practice:
   and never posted;
 - an activation (commissioning) date with a draft activation journal entry;
 - a :guilabel:`Dispose Asset` wizard for scrapping, sale and other withdrawals;
-- inventory number, responsible employees, inventory location and other record-keeping fields;
+- inventory number, responsible employees, warehouse and other record-keeping fields;
 - commissioning, increase, decrease and scrapping protocols.
 
-The module adds the :menuselection:`Accounting --> Fixed Assets` menu with the entries
-:guilabel:`Assets`, :guilabel:`Asset Categories`, :guilabel:`Post Depreciation` (administrators
-only) and :guilabel:`Asset Analysis`. The standard asset menus remain available.
+Tick :guilabel:`Hungarian Fixed Assets` in the :guilabel:`Hungarian Invoicing` section of
+:menuselection:`Accounting --> Configuration --> Settings` to switch the feature on. The Hungarian
+invoicing is not required. The rules apply to the companies whose fiscal country is Hungary.
+
+These :ref:`general asset options <assets/settings>` are switched on together with it:
+:guilabel:`Fixed Assets Menu`, :guilabel:`Inventory Number and QR Code`, :guilabel:`One-off and
+Performance Proportional Depreciation`, :guilabel:`Opening Depreciated Amount` and :guilabel:`Confirm
+Assets in Bulk`. Activation and disposal entries are always made for Hungarian companies.
+:guilabel:`Responsible Persons and Warehouse` is a separate option in the :guilabel:`Fixed Assets`
+section; it also installs the *Employees* and *Inventory* apps.
+
+.. warning::
+   Switching :guilabel:`Hungarian Fixed Assets` off deletes the corporate tax boards, the yearly rates of
+   the categories and the development reserve. Running assets are then planned by the general method when
+   they are changed.
 
 .. note::
    The Hungarian calculation applies to purchase-type assets whose :guilabel:`Computation Method` is
@@ -42,18 +53,22 @@ fields:
   :guilabel:`Performance Proportional` option (purchase-type categories only, see
   :ref:`localizations/hungary/assets/performance`);
 - :guilabel:`Acquisition Account`: the construction-in-progress account (*beruházások*, e.g., `161`)
-  credited by the activation entry. It is required to confirm an asset;
+  credited by the activation entry. It is required to confirm an asset. Post the vendor bill of the asset
+  to this account: a bill that debits the asset account itself would count the gross value twice;
 - :guilabel:`Disposal Expense Account`: the expense account (e.g., `86…`) that receives the net book
   value when an asset is disposed of. It is required to dispose of an asset;
 - :guilabel:`Disposal Income Account`: informative; the sales revenue itself is booked by the
   customer invoice.
+
+A new category proposes the accounts `161`, `8692` and `961` of the Hungarian chart of accounts for these
+three fields.
 
 .. screenshot:: finance-fl-hungary-asset-category
    :menu: Accounting ‣ Fixed Assets ‣ Asset Categories ‣ (category)
    :shows: Asset category form with the "Depreciation Method" section ("Computation Method" = Linear, "Depreciation Rate (Accounting Act)" 0.20, "Depreciation Rate (Corporate Tax Act)" 0.20, period length 12 months) and the "Journal Entries" section with the "Acquisition Account", "Disposal Expense Account" and "Disposal Income Account" fields.
    :highlight: The two depreciation rate fields and the three Hungarian accounts (red frames).
    :data: Category "Office equipment", asset account 143, depreciation account 149, expense account 571, acquisition account 161.
-   :module: eyssen_l10n_hu_asset
+   :module: l10n_hu_asset
    :notes: English UI, light theme, 1440px width, crop to the form sheet.
 
 Assets
@@ -62,18 +77,19 @@ Assets
 On the asset form (:menuselection:`Accounting --> Fixed Assets --> Assets`):
 
 - :guilabel:`Activation Date`: the day the asset was put into service. The activation entry and the
-  depreciation board start from this date; it is mandatory to confirm the asset.
+  depreciation board start from this date; it is mandatory to confirm the asset. On a
+  running asset without this date, it can be filled in later.
 - In the :guilabel:`Depreciation Information` tab, the field labelled :guilabel:`Degressive Factor`
   holds the yearly **accounting depreciation rate** of linear assets (copied from the category), and
   :guilabel:`Depreciation Rate (Corporate Tax Act)` holds the tax rate. The :guilabel:`Number of
   Depreciations` is computed from the rate and the period length and is read-only.
-- The :guilabel:`Special` tab contains the :guilabel:`Inventory Responsible` and the
-  :guilabel:`Asset Responsibles` (employees), the :guilabel:`Inventory Number` (also shown in the
-  name of the asset and searchable), a :guilabel:`QR Code` text, the :guilabel:`Inventory
-  Warehouse`, an informative :guilabel:`Analytic Plan` and :guilabel:`Analytic Account`, the
+- The :guilabel:`Special` tab contains the :guilabel:`Inventory Number` (also shown in the name of the
+  asset and searchable), a :guilabel:`QR Code` text, an informative :guilabel:`Analytic Plan` and :guilabel:`Analytic Account`, the
   :guilabel:`Consumed Development Reserve` (*fejlesztési tartalék*, informative), and the
   :guilabel:`Opening Depreciated Amount` for assets taken over from another system with depreciation
-  already booked.
+  already booked. With :guilabel:`Responsible Persons and Warehouse`, it also contains the
+  :guilabel:`Inventory Responsible` and the :guilabel:`Asset Responsibles` (employees) and the
+  :guilabel:`Inventory Warehouse`.
 - The :guilabel:`TAO Board` tab shows the yearly corporate tax depreciation: :guilabel:`Year`,
   :guilabel:`Depreciation Date`, :guilabel:`Current Depreciation`, :guilabel:`Cumulative
   Depreciation` and :guilabel:`Remaining Value`.
@@ -105,7 +121,7 @@ Performance-proportional depreciation
 
 With the :guilabel:`Performance Proportional` computation method, the depreciation of a period
 follows the output of the asset (machine hours, kilometers, pieces, etc.) instead of the time. The
-method is available for purchase-type assets of companies using the Hungarian calculation.
+method is available for purchase-type assets.
 
 On the asset, in the :guilabel:`Depreciation Information` tab:
 
@@ -149,7 +165,7 @@ periods are dropped.
    :shows: Asset form with "Computation Method" = Performance Proportional, "Expected Total Performance" 20,000 and "Performance Unit" Hours, and the depreciation board with the "Performance" column: the first line entered (3,000), the following lines estimated (in gray).
    :highlight: The "Performance" column of the depreciation board (red frame).
    :data: Asset "CNC machine", gross value 10,000,000 HUF, yearly periods, 5 depreciations, activated on 1 January 2026.
-   :module: eyssen_l10n_hu_asset
+   :module: l10n_hu_asset
    :notes: English UI, light theme, 1440px width.
 
 Confirm and depreciate
@@ -162,7 +178,7 @@ from the :guilabel:`Activation Journal Entry` link. Confirming does not post any
 due lines are posted by the monthly scheduled action of the asset management or with
 :menuselection:`Accounting --> Fixed Assets --> Post Depreciation`.
 
-Several draft assets can be confirmed at once from the list view with :menuselection:`Action -->
+Several draft assets can be confirmed at once from the list view with :menuselection:`Actions -->
 Confirm Assets`.
 
 .. warning::
@@ -198,7 +214,7 @@ period.
    :shows: The "Dispose Asset" dialog with the read-only asset, "Disposal Date", "Disposal Type" set to "Sale" with the blue information box about invoicing the revenue separately, "Disposal Reason", and the "Dispose Asset" and "Cancel" buttons.
    :highlight: The "Disposal Type" field and the information box (red frame).
    :data: Asset "Laptop - LT-0012", disposal date today, reason "Sold to employee".
-   :module: eyssen_l10n_hu_asset
+   :module: l10n_hu_asset
    :notes: English UI, light theme, 1440px width, crop to the dialog.
 
 Protocols

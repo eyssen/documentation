@@ -4,7 +4,7 @@
 D390 VIES recapitulative statement
 ==================================
 
-The :guilabel:`Romania - D390 Recapitulative Statement (VIES)` (`l10n_ro_d390`) module prepares the
+eYssen prepares the
 **D390** (*Declarația recapitulativă privind livrările/achizițiile/prestările intracomunitare*),
 the monthly statement of the intra-Community operations of the company with VAT payers of other EU
 member states, in the model of **OPANAF 705/2020**. The operations are grouped by operation type and
@@ -18,11 +18,12 @@ declarations (statuses, deadlines, DUK validation, filing) is described in
 Configuration
 =============
 
-:ref:`Install <general/install>` the :guilabel:`Romania - D390 Recapitulative Statement (VIES)`
-module, which installs the :doc:`D300 <d300>` module as a dependency. The company settings are those
-of the :ref:`declarations <localizations/romania/declarations/configuration>`: the declarant, the
-company Tax ID and the other data of the section :guilabel:`Romanian ANAF Declarations` in
-:menuselection:`Accounting --> Configuration --> Settings`.
+Go to :menuselection:`Accounting --> Configuration --> Settings`, tick :guilabel:`Recapitulative
+Statement (D390)` in the :guilabel:`Romanian Accounting` section, and :guilabel:`Save`. The
+:doc:`D300 <d300>` is enabled with it. The company settings are those of the :ref:`declarations
+<localizations/romania/declarations/configuration>`: the declarant, the company Tax ID and the other
+data of the section :guilabel:`Romanian ANAF Declarations` in :menuselection:`Accounting -->
+Configuration --> Settings`.
 
 The operation type of each operation comes from the **Romanian tax code** of the tax used on the
 document (field :guilabel:`D390 Operation Type` of the tax code, in :menuselection:`Accounting -->
@@ -110,8 +111,8 @@ line has a base that is zero or negative.
 Manual lines and call-off stock
 -------------------------------
 
-The lines of the :guilabel:`Operations` tab can be edited, and new lines can be added. A line that is
-added or modified is flagged :guilabel:`Manual` and is kept when the statement is recomputed.
+The lines of the :guilabel:`Operations` tab can be edited, and new lines can be added. A line that
+is added or modified is flagged :guilabel:`Manual` and is kept when the statement is recomputed.
 
 The :guilabel:`Call-off Stock` tab is filled in by hand. It declares the call-off stock arrangements
 (art. 275¹ of the Fiscal Code): section `A` for the goods transferred to the intended acquirer

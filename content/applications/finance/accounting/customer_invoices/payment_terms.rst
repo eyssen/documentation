@@ -61,10 +61,10 @@ To create new payment terms, follow these steps:
    terms`).
 
    To add a term, click on :guilabel:`Add a line`, define the value and type (percentage or fixed
-   amount) in the :guilabel:`Due` fields, then fill out the :guilabel:`After` fields to determine the
-   due date: a number of days and the delay type (:guilabel:`Days after invoice date`,
-   :guilabel:`Days after end of month`, :guilabel:`Days after end of next month`, or
-   :guilabel:`Days end of month on the`).
+   amount) in the :guilabel:`Due` fields, then fill out the :guilabel:`After` fields to determine
+   the due date: a number of days and the delay type (:guilabel:`Days after invoice date`,
+   :guilabel:`Days after end of month`, :guilabel:`Days after end of next month`, or :guilabel:`Days
+   end of month on the`).
 
    .. tip::
       The :guilabel:`Days end of month on the` option allows you to add a :ref:`buffer period
@@ -80,8 +80,8 @@ To create new payment terms, follow these steps:
    To instead specify a number of days *before the end of the month*, use a negative value in the
    :guilabel:`After` field.
 
-To test that your payment terms are configured correctly, enter an amount and a date in the
-example of the :guilabel:`Preview` section to generate the payments that would be due and their due dates
+To test that your payment terms are configured correctly, enter an amount and a date in the example
+of the :guilabel:`Preview` section to generate the payments that would be due and their due dates
 using these payment terms.
 
 .. important::
@@ -130,6 +130,36 @@ integer from the :guilabel:`Days on the next month` field.
    - 28 March + 5 days = 2 April
    - 2 April + end of the month = 30 April
    - 30 April + on the 1 = 1 May
+
+.. _accounting/payment-terms/notes:
+
+Notes on payment terms
+----------------------
+
+To print your own text for each installment, go to :menuselection:`Accounting --> Configuration -->
+Settings`, enable :guilabel:`Notes on Payment Terms` in the :guilabel:`Invoice Details` section, and
+:guilabel:`Save`. The option is set per company. The payment term form then has additional fields:
+
+- The *Detailed description of payment terms* text box in the :guilabel:`Preview` section: a text
+  printed on the invoices that use the payment term. `%(invoice)s` is replaced with the invoice
+  number and `%(amount)s` with the total amount.
+- On each line of the :guilabel:`Due Terms` section:
+
+  - :guilabel:`Ignore in payment deadline`: the installment is not taken into account in the due
+    date of the invoice, for example, for a warranty retention.
+  - :guilabel:`Invoice Note`: the text printed on the invoice for the installment instead of the
+    standard text. `%(count)s` is replaced with the number of the installment, `%(date)s` with its
+    due date, and `%(amount)s` with its amount.
+  - :guilabel:`Account Note`: the label of the journal item of the installment, if the payment term
+    has several installments. `%(count)s` is replaced with the number of the installment.
+
+.. note::
+   The texts of the installments are printed if :guilabel:`Show installment dates` is ticked and the
+   payment term has several installments.
+
+.. seealso::
+   With the :guilabel:`Payment Dates` option, the due dates of the installments can be changed on
+   the invoice itself; see :ref:`accounting/invoice/options`.
 
 .. _accounting/payment-terms/use:
 

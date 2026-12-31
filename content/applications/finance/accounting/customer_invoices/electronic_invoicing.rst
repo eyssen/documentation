@@ -54,7 +54,7 @@ by email or post.
 
 .. note::
    - Peppol registration is **free**. The Peppol connection uses the access point service of Odoo
-     S.A. (through the *Odoo Proxy* connection of the `account_peppol` module).
+     S.A. (through the *Odoo Proxy* connection).
    - Supported formats for sending documents include **BIS Billing 3.0, XRechnung CIUS, and
      NLCIUS**.
    - | The following **countries** are eligible for **Peppol registration in eYssen**:
@@ -134,8 +134,8 @@ participant. To do so, follow these steps:
      customer's endpoint identifier, usually a Company Registry or VAT number.
 
 #. To verify the contact, enable :ref:`developer mode <developer-mode>` and click
-   :guilabel:`Verify`. Its :guilabel:`Peppol status` is marked as :guilabel:`Valid` if the contact is
-   found on the Peppol network.
+   :guilabel:`Verify`. Its :guilabel:`Peppol status` is marked as :guilabel:`Valid` if the contact
+   is found on the Peppol network.
 
 .. screenshot:: accounting-e-invoicing-peppol-contact
    :menu: Accounting ‣ Customers ‣ Customers ‣ (open a customer) ‣ Accounting tab

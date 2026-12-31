@@ -114,9 +114,7 @@ expense first: each uploaded file becomes a new expense with the receipt attache
 .. note::
    Receipt digitization (OCR) is **not** available: the uploaded file is attached to the expense,
    but the amount, date, and category are *not* read from it. Fill in these fields manually after
-   the upload. The :guilabel:`Expense Digitalization (OCR)` and :guilabel:`Reimburse in Payslip`
-   options shown on the :menuselection:`Expenses app --> Configuration --> Settings` page are not
-   supported and should be left disabled.
+   the upload.
 
 .. _expenses/upload:
 
@@ -189,8 +187,8 @@ default email alias is *expense@(domain).com*. Change the email alias by enterin
 in the field to the right of :guilabel:`Alias`. Then, click :guilabel:`Save`.
 
 .. note::
-   If the domain alias needs to be set up, :icon:`fa-arrow-right` :guilabel:`Setup your domain
-   alias` appears beneath the :guilabel:`Incoming Emails` checkbox, instead of the email address
+   If the alias domain needs to be set up, :icon:`fa-arrow-right` :guilabel:`Setup your alias
+   domain` appears beneath the :guilabel:`Incoming Emails` checkbox, instead of the email address
    field.
 
    Refer to the :doc:`/applications/websites/website/configuration/domain_names` documentation for

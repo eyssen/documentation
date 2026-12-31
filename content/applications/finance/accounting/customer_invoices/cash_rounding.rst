@@ -37,6 +37,18 @@ eYssen supports two **rounding strategies**:
 
 2. :guilabel:`Modify tax amount`: the rounding is applied in the taxes section.
 
+Automatic selection
+-------------------
+
+To select the rounding of an invoice automatically, go to :menuselection:`Accounting -->
+Configuration --> Settings` and tick :guilabel:`Automatic Cash Rounding` below :guilabel:`Cash
+Rounding`. The option is set per company. The cash roundings then have two more fields:
+:guilabel:`Payment Terms` and :guilabel:`Currency`. An empty field applies to all payment terms or
+currencies.
+
+When the payment terms or the currency of an invoice are set, the first cash rounding of the list
+that fits both is selected. Drag the cash roundings in the list to order them.
+
 Apply roundings
 ===============
 

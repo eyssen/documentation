@@ -69,9 +69,9 @@ To configure a new non-deductible tax, go to :menuselection:`Accounting --> Conf
 Accounting: Taxes`, and click :guilabel:`New`:
 
 #. :guilabel:`Add a line` and select :guilabel:`Base` in the :guilabel:`Based On` column;
-#. :guilabel:`Add a line`, then select :guilabel:`on tax` in the :guilabel:`Based on` column and
+#. :guilabel:`Add a line`, then select :guilabel:`of tax` in the :guilabel:`Based On` column and
    enter the **non-deductible** percentage in the :guilabel:`%` column;
-#. On the :guilabel:`of tax` line, select the :guilabel:`Tax Grid(s)` related to your tax;
+#. On the :guilabel:`of tax` line, select the :guilabel:`Tax Grids` related to your tax;
 #. :guilabel:`Add a line` with the **deductible** percentage in the :guilabel:`%` column;
 #. Set :guilabel:`of tax` in :guilabel:`Based On`;
 #. Select :guilabel:`411000 VAT recoverable` as account, and select the related tax grid.
@@ -100,7 +100,8 @@ Electronic invoicing
 
 eYssen supports the **Peppol BIS Billing 3.0 (UBL)** electronic invoicing format. To enable it for a
 customer, go to :menuselection:`Accounting --> Customers --> Customers`, open their contact form,
-and under the :guilabel:`Accounting` tab, select the :guilabel:`Peppol BIS Billing 3.0` format.
+and under the :guilabel:`Accounting` tab, select the :guilabel:`EU Standard (Peppol Bis 3.0)`
+format.
 
 .. seealso::
    :doc:`../accounting/customer_invoices/electronic_invoicing`

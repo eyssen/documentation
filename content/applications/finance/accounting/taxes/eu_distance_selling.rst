@@ -20,7 +20,7 @@ The **EU Intra-community Distance Selling** feature helps you comply with this r
 creating and configuring new **fiscal positions** and **taxes** based on your company's country. To
 enable it, go to :menuselection:`Accounting --> Configuration --> Settings`, tick
 :guilabel:`EU Intra-community Distance Selling` in the :guilabel:`Taxes` section, and
-:guilabel:`Save`. This installs the *EU One Stop Shop (OSS)* (`l10n_eu_oss`) module.
+:guilabel:`Save`.
 
 .. screenshot:: accounting-taxes-eu-distance-selling-setting
    :menu: Accounting ‣ Configuration ‣ Settings
@@ -58,10 +58,58 @@ for goods valued at or below €150.
 The taxes created by the feature are linked to the **OSS tax grids**, so the OSS amounts can be
 retrieved from the journal items and the tax reports of your country's fiscal localization.
 
+.. _accounting/taxes/oss-journals:
+
+OSS journals and report
+-----------------------
+
+You can keep the OSS invoices in journals of their own and get the figures of the quarterly OSS
+return. Go to :menuselection:`Accounting --> Configuration --> Settings` and, in the :guilabel:`EU
+Intra-community Distance Selling` setting, tick :guilabel:`OSS Journals and Report` and
+:guilabel:`Save`. Then:
+
+#. Tick :guilabel:`Company registered in the EU One Stop Shop` in the same setting, and
+   :guilabel:`Save`.
+#. Create a sales journal for the OSS invoices, open its :guilabel:`Journal Entries` tab, and tick
+   :guilabel:`EU OSS Journal` in the :guilabel:`One Stop Shop` section.
+#. Create the OSS invoices in this journal. They get the OSS fiscal position of the country of the
+   delivery address, or of the customer if there is no delivery address.
+
+When an invoice is confirmed, eYssen checks the journal: OSS taxes are only accepted in an OSS
+journal, an OSS journal only accepts OSS taxes, and the two kinds of taxes cannot be mixed on one
+invoice.
+
+To get the figures of the return, go to :menuselection:`Accounting --> Reporting --> EU OSS Report`,
+select the :guilabel:`Year` and the :guilabel:`Quarter`, and click :guilabel:`Generate Report`. The
+report lists the tax base and the VAT amount of the posted invoices and credit notes of the OSS
+journals per country, type (goods or services), and VAT rate. The amounts are in euros, converted at
+the rate of the last day of the quarter. OSS invoices whose fiscal position has no country are not
+in the figures; they are listed in a warning.
+
 .. note::
-   For Hungarian companies, the *Hungary - EU OSS Bridge* (`l10n_hu_oss`) module adds a dedicated
-   OSS journal, excludes OSS invoices from the NAV Online Számla reporting and provides a quarterly
-   OSS report; see :doc:`../../fiscal_localizations/hungary/oss`.
+   - The figures have to be entered on the OSS portal of your country.
+   - For Hungarian companies, see also :doc:`../../fiscal_localizations/hungary/oss`.
+
+.. _accounting/taxes/eu-distance-sales-oca:
+
+EU Distance Sales (OCA)
+=======================
+
+:guilabel:`EU Distance Sales (OCA)`, in the :guilabel:`Taxes` section of the settings, is another
+way to create the taxes and fiscal positions of the other EU countries for the One-Stop Shop. The
+Spanish :doc:`tax declarations <../../fiscal_localizations/spain/aeat_declarations>` use this
+feature for the OSS, and enable it when needed.
+
+With this feature, the :guilabel:`Fiscal Position Type` of a contact (:guilabel:`End customer (B2C)`
+or :guilabel:`Company (B2B)`) is also taken into account: if it is set, only the fiscal positions
+with the same :guilabel:`Type` are detected automatically for the contact. The fiscal positions
+created for the OSS are of the :guilabel:`End customer (B2C)` type. The default for new contacts is
+set in the :guilabel:`Default Partner Fiscal Position Type` field of the company.
+
+.. important::
+   The two features cannot be used together. :guilabel:`EU Distance Sales (OCA)` is not shown while
+   :guilabel:`EU Intra-community Distance Selling` is enabled.
 
 .. seealso::
-   - `European Commission: OSS | Taxation and Customs Union <https://ec.europa.eu/taxation_customs/business/vat/oss_en>`_
+   - `European Commission: OSS | Taxation and Customs Union
+     <https://ec.europa.eu/taxation_customs/business/vat/oss_en>`_

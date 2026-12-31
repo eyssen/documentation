@@ -83,10 +83,10 @@ Follow these steps to resequence vendor bill numbers:
      highlighted in red in the :guilabel:`Vendor Bills` list. This visual marker is permanent
      and purely informational.
    - If there are any irregularities in the new sequence, such as gaps, cancelled, or deleted
-     entries within the open period, a :guilabel:`Gaps in the sequence` message appears in the
+     entries within the open period, an :guilabel:`Irregular Sequences` link appears in the
      :guilabel:`Vendor Bills` journal on the Accounting dashboard. To view more details about the
-     related vendor bill(s), click :guilabel:`Gaps in the sequence`. This visual marker is temporary
-     and will disappear once the entry's accounting date is on or after the lock date.
+     related vendor bill(s), click :guilabel:`Irregular Sequences`. This visual marker is temporary
+     and will disappear once the entry's accounting date is on or before the lock date.
 
 .. tip::
    Resequencing is not possible:

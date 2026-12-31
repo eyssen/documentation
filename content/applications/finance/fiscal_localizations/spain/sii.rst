@@ -4,25 +4,30 @@ SII (Suministro Inmediato de Información)
 
 With the :ref:`Spanish fiscal profile <localizations/spain/fiscal-profile>` and its :guilabel:`SII
 Taxpayer` option, the SII (*Llevanza de libros registro del IVA a través de la Sede electrónica de
-la AEAT*) is handled by the *Suministro Inmediato de Información en el IVA* module. It sends the VAT data of customer invoices and vendor
-bills to the web service of the AEAT, or of the regional tax agency of the company. The SII is
-mandatory for companies with a turnover above 6 M€, for the taxpayers registered in the REDEME, and
-optional for the others.
+la AEAT*) is handled together with the AEAT tax declarations. The VAT data of customer invoices and
+vendor bills is sent to the web service of the AEAT, or of the regional tax agency of the company.
+The SII is mandatory for companies with a turnover above 6 M€, for the taxpayers registered in the
+REDEME, and optional for the others.
 
 .. note::
    The standard *Spain - SII EDI Suministro de Libros* module described in :ref:`the SII section of
-   the Spain page <localizations/spain/sii>` cannot be installed together with *AEAT Base*, which
-   the fiscal profile installs (see :ref:`localizations/spain/module-choice`).
+   the Spain page <localizations/spain/sii>` cannot be installed together with the AEAT tax
+   declarations, which the fiscal profile installs (see :ref:`localizations/spain/module-choice`).
 
-Installation
-============
+Activation
+==========
 
 Enable :guilabel:`SII Taxpayer` in the :ref:`fiscal profile <localizations/spain/fiscal-profile>`
 (:menuselection:`Accounting --> Configuration --> Settings`, :guilabel:`Spain` section) and save, or
 select :guilabel:`SII taxpayer` in step :guilabel:`2. Fiscal profile` of the :ref:`company setup
-wizard <localizations/spain/setup-wizard>`. eYssen installs the SII module and its extensions:
+wizard <localizations/spain/setup-wizard>`. The SII is installed with its extensions:
 the OSS operations, the matching of the invoices with the AEAT records, and the summary of the
 simplified invoices of the Point of Sale.
+
+Without a fiscal profile, tick the options in the :guilabel:`Spanish Tax Declarations` section of
+the same settings: :guilabel:`Immediate Supply of Information (SII)`, and, if needed,
+:guilabel:`Summary Invoices in the SII`, :guilabel:`Comparison with the SII` and :guilabel:`OSS in
+the SII`.
 
 .. note::
    A company cannot use the SII and Veri*Factu at the same time: SII taxpayers are exempt from
@@ -64,8 +69,8 @@ Open the company form (:ref:`Settings app <general/companies/company>`) and:
 #. In the :guilabel:`SII` tab, tick :guilabel:`Enable SII`, then set:
 
    - :guilabel:`Sii Start Date`: invoices dated before this date are not sent;
-   - :guilabel:`Is it the SII test environment?`: keep it ticked while testing; untick it to send the
-     data to the production web service;
+   - :guilabel:`Is it the SII test environment?`: keep it ticked while testing; untick it to send
+     the data to the production web service;
    - :guilabel:`Method`: :guilabel:`Automatic` queues the invoices for sending when they are
      confirmed; with :guilabel:`Manual`, the invoices are sent only when you request it;
    - :guilabel:`Sii Period`: :guilabel:`Monthly` or :guilabel:`Quarterly`;

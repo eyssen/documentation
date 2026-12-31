@@ -41,10 +41,23 @@ invoices. Here is how eYssen ensures compliance:
   that each invoice follows the legal format for both B2B and :abbr:`B2G (business-to-government)`
   transactions.
 
+.. _e-invoicing/croatia/mojeracun:
+
+Connection to MojEracun
+=======================
+
+To send and receive the electronic invoices of a Croatian company through the `MojEracun
+<https://portal.moj-eracun.hr/>`_ service, :ref:`install <general/install>` the *Croatia -
+e-invoicing* module. Then go to :menuselection:`Accounting --> Configuration --> Settings`, and in
+the :guilabel:`MojEracun E-Invoicing` section, fill in the credentials of your MojEracun
+registration, select the :guilabel:`MojEracun Operating Mode` and the :guilabel:`Incoming E-Invoices
+Journal`, and click :guilabel:`Activate`. New documents and the statuses of the sent ones are
+retrieved every four hours.
+
 .. admonition:: Disclaimer
 
    This page provides an overview of Croatian e-invoicing laws and how eYssen Invoicing supports
    compliance with the Fiscalization Act, Peppol standards, and other relevant regulations. It does
-   not constitute legal adviceWe recommend consulting with a tax advisor or legal professional
+   not constitute legal advice. We recommend consulting with a tax advisor or legal professional
    familiar with Croatian e-invoicing regulations to ensure compliance tailored to your specific
    business needs.

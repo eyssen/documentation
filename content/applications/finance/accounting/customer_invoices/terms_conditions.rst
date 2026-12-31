@@ -28,14 +28,19 @@ the terms and conditions in the text box below.
    You can also add a PDF version of your terms and conditions as an attachment when sending the
    document via email. Edit the email templates if you want to include them by default.
 
+.. note::
+   If the terms text box is empty, a note written manually on an invoice can be emptied when its
+   data, such as the customer, changes. To keep it, enable :guilabel:`Keep Invoice Notes` in the
+   :guilabel:`Invoice Details` section of the same settings.
+
 Alternatively, to display the terms and conditions on a web page, select the :guilabel:`Add a link
 to a Web Page` option and click :guilabel:`Save`. Click :guilabel:`Update Terms`, edit the
 content, and click :guilabel:`Save`. The link to that page is then added as a note in your document.
 
 .. note::
    You can edit the layout and content of the page using the :doc:`Website
-   </applications/websites/website>` app. If the Website app is activated, the :guilabel:`Edit in
-   Website Builder` option then replaces :guilabel:`Update Terms`.
+   </applications/websites/website>` app. If the Website app is activated, :guilabel:`Update Terms`
+   opens the page in the website editor.
 
 .. screenshot:: accounting-terms-conditions-webpage
    :menu: (invoice portal) ‣ Terms & Conditions page

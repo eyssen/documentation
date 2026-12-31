@@ -4,22 +4,43 @@ Spanish remittances
 
 In Spain, companies collect and pay in **remittances** (*remesas*): one file per bank, with the
 direct debits to collect from customers, the transfers to pay to vendors, the *confirming* of the
-bank, or the issued promissory notes (*pagarés*). The *Spain - Payment Orders (remittances)* module
+bank, or the issued promissory notes (*pagarés*). eYssen
 prepares all of this for every bank journal of a Spanish company, on top of the
 :doc:`payment orders <payment_orders>`, so that an accountant does not have to build the payment
 modes, the accounts and the return rules by hand.
 
 .. note::
-   The module is installed automatically when the Spanish fiscal localization and the *Account
-   Payment Order* module are both installed. It needs the SEPA direct debit and credit transfer
-   modules, which it installs as well.
+   The feature is available as soon as the Spanish fiscal localization is used and
+   :guilabel:`Payment and Debit Orders` is enabled in the accounting settings (see
+   :ref:`accounting/payment-orders/activate`). The SEPA transfer and direct debit files and the
+   returned payments are enabled with it.
+
+The formats of the banks are enabled separately. Go to :menuselection:`Accounting --> Configuration
+--> Settings` and scroll to the :guilabel:`Spanish Banks and Payments` section:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - Option
+     - What it adds
+   * - :guilabel:`Confirming File (AEF)`
+     - The payment order as a confirming file in the common format of the Spanish banks.
+   * - :guilabel:`Confirming File (Banco Sabadell)`
+     - The payment order as a confirming file for Banco Sabadell.
+   * - :guilabel:`Financed Direct Debits (FSDD)`
+     - Direct debits that the bank pays in advance (former *cuaderno 58*). Only shown when the SEPA
+       direct debit files are enabled.
+   * - :guilabel:`CaixaBank Promissory Notes`
+     - Promissory notes printed on the A4 form of CaixaBank. The :ref:`promissory notes
+       <accounting/pay-checks/promissory-notes>` and the check printing are enabled with it.
 
 .. _accounting/payment-orders/spain:
 
 Remittance payment modes per bank
 =================================
 
-For a bank journal, the module creates the :ref:`payment modes
+For a bank journal, eYssen creates the :ref:`payment modes
 <accounting/payment-orders/configuration>` of the remittances you use. Each mode is *fixed* on the
 bank journal and named after the bank, which is recognised from the entity code of the Spanish IBAN
 of the journal (CaixaBank, Banco Santander, BBVA and Banco Sabadell are known; for another bank, the
@@ -43,11 +64,11 @@ name of the bank of the account or the name of the journal is used).
    * - :guilabel:`Confirming - <bank>`
      - :guilabel:`Confirming AEF` (CaixaBank, Banco Santander) or :guilabel:`Confirming Sabadell`
        (Banco Sabadell)
-     - Only offered when the bank has a confirming format and its module is installed. The
+     - Only offered when the bank has a confirming format and it is enabled in the settings. The
        account 400100 *Suppliers, confirming* is created if it does not exist.
    * - :guilabel:`Promissory note (pagaré) - <bank>`
      - The check payment method
-     - Needs the check printing module. The notes are printed one by one, so the mode is not
+     - Needs the :guilabel:`Checks` option. The notes are printed one by one, so the mode is not
        :guilabel:`Selectable in Payment Orders`. Uses the account 401 *Suppliers, trade bills
        payable*.
 
@@ -77,7 +98,7 @@ There are two ways to create them:
 Running the setup again does not duplicate anything: a mode that already exists for the same
 journal and payment method is kept as it is. The setup stops with an explicit message when nothing
 is selected (remittance wizard), when the journal is not a bank journal, when the confirming
-module of the bank is not installed, when the check printing module is missing (promissory notes),
+format of the bank is not enabled, when check printing is not enabled (promissory notes),
 or when no account 401 is found.
 
 Outstanding accounts
@@ -93,10 +114,9 @@ its account is set:
 - for the confirming, to the account 400100 *Suppliers, confirming*;
 - for the promissory notes, to the account 401 *Suppliers, trade bills payable*.
 
-Later, when you create or change a remittance payment mode of a Spanish company by hand, or when
-the module is installed on a database that already has remittance modes, the payment method lines of
-the journals that have no account receive the outstanding account of the company. A line that
-already has an account is never changed.
+Later, when you create or change a remittance payment mode of a Spanish company by hand, the payment
+method lines of the journals that have no account receive the outstanding account of the company. A
+line that already has an account is never changed.
 
 Invoices paid by promissory note or confirming
 ==============================================
@@ -132,7 +152,7 @@ Returns of direct debits
 ========================
 
 **Soft and hard returns.** The :ref:`payment returns <accounting/payment-orders/returns>` carry the
-return reason of the bank (R-transaction codes of the AEB, *Cuaderno 19.14*). The module classifies
+return reason of the bank (R-transaction codes of the AEB, *Cuaderno 19.14*). eYssen classifies
 the codes as :guilabel:`Soft (collect again)` or :guilabel:`Hard (review the mandate)`:
 
 - a *soft* return can be presented again, typically because of a temporary reason: AM04
@@ -156,9 +176,9 @@ automatically: depending on the customer, the right action is a new mandate, a n
 cancellation. Do not include the invoice in a new debit order before you have decided.
 
 **Charges of the return.** The bank charges of a returned debit are booked on the account 626
-*Servicios bancarios y similares* by default: the module sets it as the :guilabel:`Default Charges
-Account` of the bank journals of Spanish companies that have none, when it is installed and when
-the collection remittances of a journal are created. See :ref:`the charges of a return
+*Servicios bancarios y similares* by default: it is set as the :guilabel:`Default Charges Account`
+of the bank journals of Spanish companies that have none when the payment orders are enabled and
+when the collection remittances of a journal are created. See :ref:`the charges of a return
 <accounting/payment-orders/returns-manual>`.
 
 .. seealso::

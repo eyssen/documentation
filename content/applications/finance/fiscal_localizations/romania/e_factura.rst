@@ -2,26 +2,16 @@
 E-Factura rules, deadlines and messages
 =======================================
 
-The standard :ref:`E-Factura integration <localizations/romania/efactura>` sends the invoices to
-the ANAF *SPV*. Two eYssen modules complete it with the rules that Romanian companies have to
-follow every day:
+The standard :ref:`E-Factura integration <localizations/romania/efactura>` sends the invoices to the
+ANAF *SPV*. It can be completed with the rules that Romanian companies have to follow every day:
+invoices to individuals (B2C) and Law 88/2026, buyers identified by CNP, the submission deadline of
+5 working days with reminders, corrections as storno invoices, an inbox of the SPV messages, and a
+check of the customer at ANAF before sending.
 
-.. list-table::
-   :header-rows: 1
-   :widths: 25 25 50
-
-   * - Name
-     - Technical name
-     - Description
-   * - :guilabel:`Romania - E-Factura Extensions`
-     - `l10n_ro_edi_extra`
-     - Invoices to individuals (B2C) and Law 88/2026, buyers identified by CNP, submission
-       deadline of 5 working days with reminders, corrections as storno invoices, inbox of the
-       SPV messages, check of the customer at ANAF before sending.
-   * - :guilabel:`PoS Invoice - Romania`
-     - `l10n_ro_pos_invoice`
-     - Data required to invoice a customer from the Point of Sale. Installed automatically with
-       `eyssen_pos_invoice` and :doc:`base`.
+To enable these rules, go to :menuselection:`Accounting --> Configuration --> Settings`, tick
+:guilabel:`E-Factura Deadlines and Messages` in the :guilabel:`Romanian Accounting` section, and
+:guilabel:`Save`. The :ref:`check of the invoicing data in the Point of Sale
+<localizations/romania/pos-invoice>` is an option of the Point of Sale.
 
 The rules only apply to the customer invoices and credit notes of companies whose **fiscal
 country** is Romania. The settings are in :menuselection:`Accounting --> Configuration -->
@@ -106,12 +96,6 @@ To identify the buyer by CNP, fill in the :guilabel:`CNP` of the contact (see
 :ref:`localizations/romania/cnp`). To enroll an individual in the optional register, tick
 :guilabel:`RO e-Factura Register` in the :guilabel:`Romania - ANAF` group of the
 :guilabel:`Invoicing` tab of the contact (for an individual, this is set by hand).
-
-.. note::
-   An earlier version of the module applied a wrong reading of Law 88/2026. When the module is
-   upgraded, the companies on the former setting are reset to :guilabel:`Report every B2C
-   invoice`, the invoices that had been marked as not sent are recomputed, and a warning listing
-   them is logged. Select the exemption again if it applies to the company.
 
 .. _localizations/romania/efactura-deadline:
 
@@ -232,7 +216,9 @@ VAT (RO)` fields of the contact give the status.
 Invoicing from the Point of Sale
 ================================
 
-The *PoS Invoice* module checks the invoicing address of the customer while the order is being
+To enable the check, go to :menuselection:`Point of Sale --> Configuration --> Settings`, enable
+:guilabel:`Complete Customer Address` in the :guilabel:`Invoicing` section, and :guilabel:`Save`.
+The Point of Sale then checks the invoicing address of the customer while the order is being
 registered (see :doc:`../../../sales/point_of_sale/receipts_invoices`). For a Romanian company, a
 customer can be invoiced from the Point of Sale only if:
 

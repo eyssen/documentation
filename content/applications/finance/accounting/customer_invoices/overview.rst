@@ -59,8 +59,9 @@ really delivered. If you do back orders (deliver partially and the rest
 later), the customer will receive two invoices, one for each delivery
 order.
 
-With the *Invoicing from Stock Picking* module, validated delivery orders can also be invoiced
-directly from the transfers, grouping several delivery notes of the same customer on one invoice.
+With the :doc:`Invoicing from Picking <invoice_from_delivery_notes>` option, validated delivery
+orders can also be invoiced directly from the transfers, grouping several delivery notes of the same
+customer on one invoice.
 
 .. seealso::
    - :doc:`/applications/sales/sales/invoicing/invoicing_policy`
@@ -133,10 +134,10 @@ create invoices manually in exceptional use cases:
 
 -  if you need to invoice something not related to your core business
 
-Specific modules
-----------------
+Other apps
+----------
 
-Some specific modules are also able to generate draft invoices:
+Some other apps are also able to generate draft invoices:
 
 -  **membership**: invoice your members every year
 

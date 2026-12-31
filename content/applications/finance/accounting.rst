@@ -5,10 +5,10 @@ Accounting and Invoicing
 ========================
 
 eYssen Invoicing is a standalone app designed to create invoices, send them to customers, and manage
-payments. It also handles flows involving vendor bills. With the eYssen accounting modules (*Odoo 18
-Accounting Community*, *eYssen Accountant* and their dependencies), the app becomes **Accounting**,
-a comprehensive accounting solution that allows the same actions and includes additional features
-such as financial reports, bank reconciliation, budgets, asset management, lock dates, and more.
+payments. It also handles flows involving vendor bills. With the :ref:`Full Accounting
+<accounting/full-accounting>` option, the app becomes **Accounting**, a comprehensive accounting
+solution that allows the same actions and includes additional features such as financial reports,
+bank reconciliation, budgets, asset management, lock dates, and more.
 
 .. cards::
 

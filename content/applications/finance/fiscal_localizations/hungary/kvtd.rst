@@ -2,11 +2,10 @@
 Environmental product fee (KVTD)
 ================================
 
-The :guilabel:`Hungary - Environmental Product Charge (KVTD)` (`l10n_hu_kvtd`) module keeps the
-register of the environmental product fee (*környezetvédelmi termékdíj*, Act LXXXV of 2011, Ktdt.),
-prints the required clauses on the invoices and prepares the quarterly summary of the NAV
-:guilabel:`KTBEV` return. It can be installed from the Apps menu or by ticking
-:guilabel:`Hungarian KVTD` in the :doc:`eYssen ERP settings <../../../general/eyssen_erp_settings>`.
+eYssen keeps the register of the environmental product fee (*környezetvédelmi termékdíj*, Act LXXXV of
+2011, Ktdt.), prints the required clauses on the invoices and prepares the quarterly summary of the
+NAV :guilabel:`KTBEV` return. Tick :guilabel:`Hungarian KVTD` in the :guilabel:`Hungarian Invoicing` section of
+:menuselection:`Accounting --> Configuration --> Settings` to switch the feature on.
 
 Since 1 January 2025 the product fee only applies to three product streams; packaging, electrical and
 electronic equipment, batteries, tyres, office paper and advertising paper are covered by the
@@ -19,11 +18,9 @@ electronic equipment, batteries, tyres, office paper and advertising paper are c
 - **other chemical products**: soaps, detergents and cleaning products (`701`) and cosmetics (`702`).
 
 .. note::
-   - The fee does not change the price, the taxes or the journal entry of the invoice. The module
+   - The fee does not change the price, the taxes or the journal entry of the invoice. eYssen
      keeps the register and the summary; the return itself is filed on the :guilabel:`KTBEV` form of
      NAV.
-   - The module replaces the earlier `eyssen_l10n_hu_kvtd` module. See :ref:`Changing from the earlier
-     module <localizations/hungary/kvtd-migration>`.
 
 Configuration
 =============
@@ -66,7 +63,7 @@ KT product groups and rates
 :menuselection:`Accounting --> Configuration --> Product Charge (KVTD) --> KT Product Groups` lists
 the KT product groups (the first three digits of the KT code) with their product stream, their
 customs tariff numbers and their current rate. The groups and the rates valid from 1 January 2025
-are loaded with the module:
+are included:
 
 .. list-table::
    :header-rows: 1
@@ -258,23 +255,3 @@ Quarterly return summary
    :data: "Product charge 2026 Q1"; lines 60201K1 10.80 kg × 114 = 1 231 HUF and 35101B1 2.40 kg × 1 681 = 4 034 HUF.
    :module: l10n_hu_kvtd
    :notes: English UI, light theme, 1440px width, crop to the form sheet.
-
-.. _localizations/hungary/kvtd-migration:
-
-Changing from the earlier module
-================================
-
-The earlier `eyssen_l10n_hu_kvtd` module and `l10n_hu_kvtd` use different data and can be installed
-side by side for the change:
-
-#. Install `l10n_hu_kvtd`.
-#. Set the KT groups and the weights on the products. The petroleum products of the earlier module
-   can be copied (the packaging and the other categories that moved to EPR are not needed any more;
-   carrier bags were packaging in the earlier module and need their new KT group).
-#. Keep the earlier lines of already filed periods as read-only *legacy* lines, and rebuild the
-   invoices of the first period not yet filed with :menuselection:`Actions --> Rebuild product
-   charge lines`.
-#. Uninstall `eyssen_l10n_hu_kvtd`.
-
-.. tip::
-   eYssen provides a migration script for these steps; ask your eYssen contact.

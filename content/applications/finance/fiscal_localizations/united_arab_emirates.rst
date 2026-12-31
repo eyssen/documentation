@@ -191,8 +191,8 @@ Activate/deactivate, or :doc:`configure </applications/finance/accounting/taxes>
 taxes relevant to your business by clicking on them. Remember to only set tax accounts on the **5%**
 tax group, as other groups do not need closing. To do so, enable the :doc:`developer mode
 <../../general/developer_mode>` and go to :menuselection:`Configuration --> Tax Groups`. Then, set a
-:guilabel:`Tax current account (payable)`, :guilabel:`Tax current account (receivable)`, and an
-:guilabel:`Advance Tax payment account` for the **5%** group.
+:guilabel:`Tax Payable Account`, :guilabel:`Tax Receivable Account`, and a
+:guilabel:`Tax Advance Account` for the **5%** group.
 
 .. note::
    The :abbr:`RCM (Reverse Charge Mechanism)` is supported by eYssen.
@@ -207,10 +207,10 @@ tax group, as other groups do not need closing. To do so, enable the :doc:`devel
 Currency exchange rates
 =======================
 
-Currency rates can be updated automatically with the *eYssen currency rate updater* module (see
+Currency rates can be updated automatically with the :guilabel:`Currency Rate Live` option (see
 :ref:`multi-currency/config-rates-auto`). The UAE Central Bank exchange rates web service is one of
 its providers: in :menuselection:`Accounting --> Configuration --> Settings --> Currencies`, select
-it as :guilabel:`Provider`, choose the :guilabel:`Interval Unit`, and click the update button
+it as :guilabel:`Provider`, choose the :guilabel:`Interval`, and click the update button
 (:icon:`fa-refresh`) to fetch the rates immediately.
 
 Invoices

@@ -31,8 +31,8 @@ line (or as the product's expense account) instead of the expense account.
 Recognizing deferred expenses periodically
 ==========================================
 
-The periodic recognition of deferred expenses can be automated with the *Odoo 18 Assets Management*
-(`om_account_asset`) module, using a dedicated :doc:`asset category <assets>`:
+The periodic recognition of deferred expenses can be automated with the :doc:`assets <assets>`,
+using a dedicated asset category:
 
 #. Go to :menuselection:`Accounting --> Configuration --> Management --> Asset Category` and create
    a category, e.g., *Prepaid insurance*:

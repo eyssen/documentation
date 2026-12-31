@@ -2,18 +2,18 @@
 Analytic cost control
 =====================
 
-*Analytic Cost Control* (`account_analytic_cost_control`) adds plan-versus-actual cost control on top
-of :doc:`analytic accounts <analytic_accounting>`: a cost plan per analytic account, the committed
-and actual costs, the revenue, and the margin. A typical use is the follow-up of **work numbers**
-(job numbers), but it works with any analytic plan: projects, cost centers, etc.
+Analytic cost control adds plan-versus-actual cost control on top of :doc:`analytic accounts
+<analytic_accounting>`: a cost plan per analytic account, the committed and actual costs, the
+revenue, and the margin. A typical use is the follow-up of **work numbers** (job numbers), but it
+works with any analytic plan: projects, cost centers, etc.
 
-The module adds no field to the documents. Customer invoices, vendor bills, purchase and sales
+The feature adds no field to the documents. Customer invoices, vendor bills, purchase and sales
 order lines, timesheets, expenses, and stock valuation are booked to an analytic account through the
 standard :ref:`analytic distribution <accounting/analytic_accounting/analytic-distribution>` of
-their lines. The module then compares these booked items with the cost plan.
+their lines. These booked items are then compared with the cost plan.
 
 .. note::
-   The module depends only on *Accounting*. The :guilabel:`Contract Value` of the summary is only
+   Only the accounting is required. The :guilabel:`Contract Value` of the summary is only
    available if *Sales* is installed, and the :guilabel:`Committed` column only if *Purchase* is
    installed.
 
@@ -22,19 +22,20 @@ their lines. The module then compares these booked items with the cost plan.
 Activate the feature
 ====================
 
-Go to :menuselection:`Settings --> eYssen ERP`, and, in the :guilabel:`Analytic Cost Control`
-section, enable :guilabel:`Analytic Cost Control`. Then, click :guilabel:`Save`.
+Go to :menuselection:`Accounting --> Configuration --> Settings`, and, in the
+:guilabel:`Accounting` section, enable :guilabel:`Analytic Cost Control`. Then, click
+:guilabel:`Save`.
 
-The menus, the summary, and the cost plan are only displayed if analytic accounting is enabled. Go
-to :menuselection:`Accounting --> Configuration --> Settings`, and, in the :guilabel:`Analytics`
-section, enable :guilabel:`Analytic Accounting`. Then, click :guilabel:`Save`.
+The menus, the summary, and the cost plan are only displayed if analytic accounting is enabled. In
+the :guilabel:`Analytics` section of the same settings, enable :guilabel:`Analytic Accounting`.
+Then, click :guilabel:`Save`.
 
 .. _accounting/analytic_cost_control/plan:
 
 Configure an analytic plan
 ==========================
 
-The module does **not** create any analytic plan when it is installed. Choose the plans to follow
+No analytic plan is created when the feature is switched on. Choose the plans to follow
 up: either enable the cost control on an existing plan (e.g., :guilabel:`Projects`), or create a new
 plan.
 
@@ -78,9 +79,9 @@ is the first one that applies in this order:
 #. the :guilabel:`Cost Category` of the financial account (:menuselection:`Accounting -->
    Configuration --> Chart of Accounts`, in the account form; the field is not displayed for income
    and balance sheet accounts);
-#. the :guilabel:`Cost Category` of the product category (:menuselection:`Inventory --> Configuration
-   --> Product Categories`, or the same menu of :guilabel:`Invoicing`, in the :guilabel:`Cost
-   Control` group); sub-categories inherit it;
+#. the :guilabel:`Cost Category` of the product category (:menuselection:`Inventory -->
+   Configuration --> Product Categories`, or the same menu of :guilabel:`Invoicing`, in the
+   :guilabel:`Cost Control` group); sub-categories inherit it;
 #. the product type: a service is :guilabel:`Labour`, a goods product is :guilabel:`Material`;
 #. a timesheet line is :guilabel:`Labour`;
 #. anything else is :guilabel:`Other Costs`.
@@ -88,7 +89,8 @@ is the first one that applies in this order:
 **Own or external**
 
 A cost is :guilabel:`External` if it comes from a vendor bill (including receipts), and
-:guilabel:`Own` for everything else: timesheets, stock valuation, payroll, and miscellaneous entries.
+:guilabel:`Own` for everything else: timesheets, stock valuation, payroll, and miscellaneous
+entries.
 
 .. note::
    If the :guilabel:`Cost Category` of a parent product category is changed, the items that are
@@ -100,10 +102,10 @@ A cost is :guilabel:`External` if it comes from a vendor bill (including receipt
 The analytic account form
 =========================
 
-The following elements are only displayed on the analytic accounts of a plan with
-:guilabel:`Cost Control`, and only to the users of the :guilabel:`Analytic Accounting` group. To open
-an account, go to :menuselection:`Accounting --> Accounting --> Cost Control`, or
-:menuselection:`Accounting --> Configuration --> Analytic Accounts`.
+The following elements are only displayed on the analytic accounts of a plan with :guilabel:`Cost
+Control`, and only to the users of the :guilabel:`Analytic Accounting` group. To open an account, go
+to :menuselection:`Accounting --> Accounting --> Cost Control`, or :menuselection:`Accounting -->
+Configuration --> Analytic Accounts`.
 
 The form has the new fields :guilabel:`Responsible Users` and :guilabel:`Original Plan Saved On`
 (read-only), and its chatter also supports activities.
@@ -126,8 +128,8 @@ When the quotation is accepted, click :guilabel:`Save as Original Plan` and conf
 current cost plan overwrites the original plan. Continue?* The :guilabel:`Current Plan` of every
 cost plan line is copied to its :guilabel:`Original Plan`, the date is recorded in
 :guilabel:`Original Plan Saved On`, and a message is posted in the chatter. From then on, the
-:guilabel:`Current Plan` can be adjusted while the :guilabel:`Original Plan` keeps the figures of the
-quotation. If the account has no cost plan lines, an error is displayed.
+:guilabel:`Current Plan` can be adjusted while the :guilabel:`Original Plan` keeps the figures of
+the quotation. If the account has no cost plan lines, an error is displayed.
 
 The :guilabel:`Plan / Actual` smart button opens the :ref:`plan / actual analysis
 <accounting/analytic_cost_control/report>` filtered on the account and grouped by cost category and
@@ -240,4 +242,3 @@ External`.
 .. seealso::
    - :doc:`analytic_accounting`
    - :doc:`budget`
-   - :doc:`/applications/general/eyssen_erp_settings`

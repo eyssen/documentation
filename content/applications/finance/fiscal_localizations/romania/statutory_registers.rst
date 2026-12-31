@@ -3,9 +3,13 @@ Romanian statutory registers
 =============================
 
 Romanian companies must keep a set of accounting registers and make them available to the tax
-authorities (OMFP 2634/2015, OMFP 1802/2014 and the Fiscal Code). The `l10n_ro_dynamic_reports`
-module provides them as :doc:`dynamic reports <../../accounting/reporting/dynamic_reports>`, with
+authorities (OMFP 2634/2015, OMFP 1802/2014 and the Fiscal Code). eYssen
+provides them as :doc:`dynamic reports <../../accounting/reporting/dynamic_reports>`, with
 the Romanian layouts and columns.
+
+Go to :menuselection:`Accounting --> Configuration --> Settings`, tick :guilabel:`Accounting
+Registers` in the :guilabel:`Romanian Accounting` section, and :guilabel:`Save`. The dynamic
+financial reports are enabled with it.
 
 .. note::
    The registers only read the companies whose **fiscal country** is Romania. They are available to

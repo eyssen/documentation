@@ -3,62 +3,91 @@ Import statement files
 =========================
 
 When your bank is not covered by :doc:`online synchronization <bank_synchronization>`, upload the
-statement files your bank provides. Dedicated import modules read the export formats of several
-Hungarian banks and of Wise, and the standard file formats such as the Spanish *Norma 43*, and turn
-each line of the file into a :doc:`bank transaction <transactions>` ready for :doc:`reconciliation
+statement files your bank provides. eYssen reads the export formats of several Hungarian banks and
+of Wise, and standard file formats such as CAMT, OFX, and the Spanish *Norma 43*, and turns each
+line of the file into a :doc:`bank transaction <transactions>` ready for :doc:`reconciliation
 <reconciliation>`.
 
 Files and online synchronization can also be combined, for example to load the history that
 precedes the connection: see :ref:`accounting/bank/import-backfill`, and
 :ref:`accounting/bank-sync/which-method` to choose between the two methods.
 
-Available importers
-===================
+Enable the import formats
+=========================
+
+Go to :menuselection:`Accounting --> Configuration --> Settings`, enable the formats you use, and
+:guilabel:`Save`:
 
 .. list-table::
    :header-rows: 1
-   :widths: 25 25 50
+   :widths: 35 30 35
+
+   * - Files
+     - Option
+     - Settings section
+   * - Transaction files of CIB, K&H, MBH, OTP, Raiffeisen, and Wise
+     - :guilabel:`Bank Statement Import`
+     - :guilabel:`Accounting`
+   * - CAMT.053 (ISO 20022)
+     - :guilabel:`Import of CAMT Statements`
+     - :guilabel:`Accounting`
+   * - OFX
+     - :guilabel:`Import of OFX Statements`
+     - :guilabel:`Accounting`
+   * - TXT, CSV, or XLSX with your own column mapping
+     - :guilabel:`Import of Statements in CSV and Excel`
+     - :guilabel:`Accounting`
+   * - *AEB Norma 43*
+     - :guilabel:`Norma 43 Bank Statements`
+     - :guilabel:`Spanish Banks and Payments` (Spanish localization)
+   * - :doc:`Files of the Romanian banks <../../fiscal_localizations/romania/bank_statements>`
+     - :guilabel:`Statements of Romanian Banks`
+     - :guilabel:`Romanian Accounting` (Romanian localization)
+
+.. _accounting/bank/import-bank-files:
+
+Files of Hungarian banks and Wise
+=================================
+
+The following files can be imported with the :guilabel:`Bank Statement Import` option:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 30 70
 
    * - Bank
      - File format
-     - Menu
-   * - OTP Bank
-     - CSV, semicolon-separated
-     - :menuselection:`Accounting --> Configuration --> Banks --> OTP Bank Statement Import`
-   * - K&H Bank
-     - Excel (.xls)
-     - :menuselection:`Accounting --> Configuration --> Banks --> K&H Bank Statement Import`
    * - CIB Bank
      - CSV, semicolon-separated
-     - :menuselection:`Accounting --> Configuration --> Banks --> CIB Bank Statement Import`
+   * - K&H Bank
+     - Excel (.xls)
+   * - MBH Bank
+     - CSV, semicolon-separated
+   * - OTP Bank
+     - CSV, semicolon-separated
    * - Raiffeisen Bank
      - Excel (.xls)
-     - :menuselection:`Accounting --> Configuration --> Banks --> Raiffeisen Bank Statement Import`
    * - Wise
      - CSV, comma-separated
-     - :menuselection:`Accounting --> Configuration --> Banks --> Wise Bank Statement Import`
 
-.. note::
-   The importers require the *eYssen Accountant* module. Each bank is a separate module, so only the
-   banks you actually use need to be installed.
-
-Import a file
-=============
-
-Open the menu of your bank, then:
+To import a file, go to :menuselection:`Accounting --> Configuration --> Banks --> Import Bank
+File`:
 
 #. Click :guilabel:`Data file` and select the file exported from your bank's online banking.
+#. Leave :guilabel:`File Format` on :guilabel:`Recognize from the file`. If the format cannot be
+   recognized, select the bank.
+#. For a Wise file, select the :guilabel:`Journal`: these files have no account number.
 #. Optionally tick :guilabel:`Create monthly statement` to group the imported transactions into one
    bank statement per month and per journal, instead of leaving them as loose transactions.
-#. Click :guilabel:`Import`.
+#. Click :guilabel:`Import`. The list of the imported transactions opens.
 
 .. screenshot:: accounting-bank-statement-import-wizard
-   :menu: Accounting ‣ Configuration ‣ Banks ‣ OTP Bank Statement Import
-   :shows: The import dialog with the "Data file" upload field, the "Create monthly statement"
-      checkbox and the Import / Cancel buttons.
-   :highlight: The "Create monthly statement" checkbox.
-   :data: A selected file named "otp_kivonat_2026_09.csv".
-   :module: eyssen_account_bank_statement_import_otp
+   :menu: Accounting ‣ Configuration ‣ Banks ‣ Import Bank File
+   :shows: The "Import Bank File" dialog with the "Data file" upload field, the "File Format" field
+      set to "Recognize from the file", the "Journal" field, the "Create monthly statement" checkbox
+      and the Import / Cancel buttons.
+   :highlight: The "File Format" field and the "Create monthly statement" checkbox.
+   :module: account_statement_import_bank_formats
    :notes: English UI, light theme, dialog only.
 
 .. _accounting/bank/import-journal-matching:
@@ -66,26 +95,31 @@ Open the menu of your bank, then:
 How transactions are assigned to a journal
 ------------------------------------------
 
-For the bank importers, each row of the file carries the account number it belongs to. eYssen
-normalizes that number, looks for the matching :guilabel:`Bank Account` in the right currency, and
-books the row in the journal linked to it. This means one file may contain several accounts, and
-each account is booked in its own journal.
+In the files of the Hungarian banks, each row of the file carries the account number it belongs to.
+eYssen normalizes that number, looks for the matching :guilabel:`Bank Account` in the right
+currency, and books the row in the journal linked to it. This means one file may contain several
+accounts, and each account is booked in its own journal.
+
+If the file contains the account number of the other party, and it is saved on a contact, the
+contact is set on the transaction.
 
 The import stops with an explicit error when:
 
 - the currency in the file is not active in the database;
 - no bank account matches the account number and currency (:guilabel:`Bank account not found`);
-- the matching bank account is not linked to any journal (:guilabel:`Journal not found`).
+- the matching bank account is not linked to any journal (:guilabel:`Journal not found`), or to
+  several ones;
+- the journal is not in the currency of the transactions.
 
 In these cases, correct the bank account or the journal under :menuselection:`Accounting -->
 Configuration --> Banks --> Add a Bank Account` and import the file again.
 
-The Wise importer works differently: Wise files have no account number, so you select the
-:guilabel:`Journal` in the dialog.
+Wise files are always imported into the journal selected in the dialog.
 
 .. tip::
    Importing the same file twice is safe. Each transaction is stored with the bank reference built
-   from the file, and a transaction already present in the journal is skipped.
+   from the file, and a transaction already present in the journal is skipped. Transactions that
+   were recorded without a bank reference are recognized by their date, amount, and label.
 
 .. _accounting/bank/import-standard-files:
 
@@ -93,9 +127,8 @@ Standard statement files
 ========================
 
 Statement files in a standard format are imported with the generic importer, which reads every
-format whose module is installed, for example *camt* (CAMT Format Bank Statements Import), *OFX*
-(Import OFX Bank Statement), spreadsheet files (Bank Statement TXT/CSV/XLSX Import) and, for Spanish
-banks, the *AEB Norma 43* files (see :ref:`accounting/bank/import-n43`). The list of the formats
+format enabled in the settings: CAMT, OFX, spreadsheet files, and, for Spanish banks, the *AEB
+Norma 43* files (see :ref:`accounting/bank/import-n43`). The list of the formats
 your database can read is displayed in the import dialog.
 
 There are two ways to open the dialog:
@@ -136,7 +169,7 @@ bank journal on the :guilabel:`Accounting Dashboard`.
    * - Message
      - Cause and solution
    * - *This bank statement file format is not supported.*
-     - The module for this format is not installed, or the file is not in the expected format.
+     - The option for this format is not enabled, or the file is not in the expected format.
    * - *The format of this bank statement file doesn't contain the bank account number, so you must
        start the wizard from the right bank journal in the dashboard.*
      - Open the dialog from the journal card, not from the menu.
@@ -182,8 +215,7 @@ changed. A message is displayed, titled *Statement import preview*:
   number.
 
 The dialog stays open, so you can fix the problem (or just go ahead) and click :guilabel:`Import and
-View`. The preview is available in this dialog only, not in the importers of the Hungarian banks
-above.
+View`. The preview is available in this dialog only, not in the :guilabel:`Import Bank File` dialog.
 
 .. tip::
    Use the preview when you import a file that overlaps a period you already loaded, or before the
@@ -194,10 +226,11 @@ above.
 Spanish banks: Norma 43
 =======================
 
-:ref:`Install <general/install>` the *Importación de extractos bancarios españoles (Norma 43)*
-module (``l10n_es_account_statement_import_n43``) to import the *AEB Norma 43* files (:file:`.n43`,
-also called *Cuaderno 43*) that all Spanish banks provide, with the generic dialog described above.
-The journal is found from the account number of the file.
+The *AEB Norma 43* files (:file:`.n43`, also called *Cuaderno 43*) that all Spanish banks provide
+are imported with the generic dialog described above. To read them, go to :menuselection:`Accounting
+--> Configuration --> Settings`, enable :guilabel:`Norma 43 Bank Statements` in the
+:guilabel:`Spanish Banks and Payments` section, and :guilabel:`Save`. The journal is found from the
+account number of the file.
 
 The bank journal form has a :guilabel:`Norm 43 options` section (:guilabel:`Advanced Settings`
 tab):
@@ -229,9 +262,7 @@ amount on the same day) are told apart by their order, so both are kept.
 
 .. important::
    The identifier is built from the whole movement: if a bank sends the same movement again with a
-   different text or reference, it is imported again. Movements imported before this protection
-   existed have no identifier and cannot be recognized: do not re-import a period that you already
-   loaded with an earlier version.
+   different text or reference, it is imported again.
 
 .. _accounting/bank/import-n43-concepts:
 
@@ -351,11 +382,9 @@ skipped are not imported, and the opening balance of the new statement is set af
 transactions already imported.
 
 .. note::
-   This check is performed by the *Online Bank Sync: skip synchronized lines on file import* module
-   (``account_bank_sync_statement_import``). It is installed automatically when the *Online Bank
-   Sync* and the *Import Statement Files* modules are both installed. It applies to the generic
-   import dialog and its formats (Norma 43, camt, OFX...), not to the importers of the Hungarian
-   banks, which have their own duplicate check.
+   This check is active as soon as online synchronization and the generic import are both enabled.
+   It applies to the formats of the generic import dialog (Norma 43, CAMT, OFX...), not to the
+   :guilabel:`Import Bank File` dialog, which has its own duplicate check.
 
 How a file line is matched
 --------------------------

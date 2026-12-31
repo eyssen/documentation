@@ -2,15 +2,15 @@
 Configuration
 =============
 
-Installation
-============
+Activation
+==========
 
-Navigate to :menuselection:`Apps`, search for **Cash Register**, and click :guilabel:`Install`. The
-module depends on :guilabel:`Accounting`; on a Hungarian localization database it is usually
-installed together with the localization.
+Go to :menuselection:`Accounting --> Configuration --> Settings`, enable :guilabel:`Cash Register`
+in the :guilabel:`Accounting` section, and :guilabel:`Save`. This also switches on the :ref:`full
+accounting <accounting/full-accounting>`.
 
 .. important::
-   The cash-book settings of a journal are visible to users with the :guilabel:`Administrator`
+   The cash-book settings of a journal are visible to users with the :guilabel:`Advisor`
    access right of :guilabel:`Accounting`. Cashiers do not need this right to record vouchers.
 
 Set up a cash journal
@@ -42,7 +42,7 @@ On a cash journal, the :guilabel:`Journal Entries` tab shows three cash-book set
       Required for Cash Count and Statement Sequence fields.
    :highlight: The three cash-book settings (red frame).
    :data: Cash journal "Cash (HUF)", short code PENZ, with the STAT/ sequence assigned.
-   :module: eyssen_cashregister
+   :module: account_cash_register
    :notes: English UI, light theme, crop to the group.
 
 .. _cash_register/numbering:
@@ -77,9 +77,9 @@ numbering modes:
 
 In the examples, ``PENZ`` is the short code of the cash journal and ``2026`` is the fiscal year.
 
-Hungarian law does not prescribe either mode: the cash-handling policy (*pénzkezelési szabályzat*) of
-the company decides. Separate numbering follows the traditional pre-printed receipt and disbursement
-voucher pads; common numbering gives a single sequence that is easy to check for gaps.
+Hungarian law does not prescribe either mode: the cash-handling policy (*pénzkezelési szabályzat*)
+of the company decides. Separate numbering follows the traditional pre-printed receipt and
+disbursement voucher pads; common numbering gives a single sequence that is easy to check for gaps.
 
 .. important::
    - The numbering mode can only be changed at the start of a fiscal year. Once a voucher has been
@@ -102,10 +102,10 @@ voucher pads; common numbering gives a single sequence that is easy to check for
 Cash-book page numbering
 ========================
 
-A closed cash-book page receives a gap-free ``STAT`` number. The module ships the
-:guilabel:`Cash Book - Statement` sequence (prefix ``STAT/``, restarting every year); select it, or
-your own copy of it, in the :guilabel:`Statement Sequence` field of each cash journal. A page cannot
-be closed until the journal has a :guilabel:`Statement Sequence`.
+A closed cash-book page receives a gap-free ``STAT`` number. Select the supplied :guilabel:`Cash
+Book - Statement` sequence (prefix ``STAT/``, restarting every year), or your own copy of it, in the
+:guilabel:`Statement Sequence` field of each cash journal. A page cannot be closed until the journal
+has a :guilabel:`Statement Sequence`.
 
 To create your own sequence, duplicate the supplied one in :menuselection:`Settings --> Technical
 --> Sequences & Identifiers --> Sequences` and keep its :guilabel:`Implementation` set to
@@ -116,8 +116,8 @@ Payment methods
 
 When an invoice or a bill is paid with a cash journal, the payment is first booked against an
 outstanding account, and its cash voucher books the cash. On the :guilabel:`Incoming Payments` and
-:guilabel:`Outgoing Payments` tabs of the cash journal, the payment methods may therefore not use the
-cash account itself in the :guilabel:`Outstanding Receipts accounts` and :guilabel:`Outstanding
+:guilabel:`Outgoing Payments` tabs of the cash journal, the payment methods may therefore not use
+the cash account itself in the :guilabel:`Outstanding Receipts accounts` and :guilabel:`Outstanding
 Payments accounts` columns. Leave these columns empty to use the default outstanding accounts of the
 company.
 

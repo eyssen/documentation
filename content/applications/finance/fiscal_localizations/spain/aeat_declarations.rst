@@ -2,16 +2,17 @@
 AEAT tax declarations
 =====================
 
-With the :ref:`Spanish localization (l10n_es) setup <localizations/spain/base-layer>`, the Spanish
+With the :ref:`Spanish setup <localizations/spain/base-layer>`, the Spanish
 tax declarations (*modelos*) of the AEAT are prepared in the Accounting app: the declaration
 computes its boxes from the posted journal items of the period, creates the regularization entry if
 the declaration has one, and exports the file (*fichero BOE*) that is uploaded to the AEAT
 electronic office.
 
-The declarations are installed with the *fiscal profile* of the company (self-employed person or
-company). They can also be installed one by one: :ref:`install <general/install>` the *AEAT Base*
-(`l10n_es_aeat`) module, which is the common framework of the declarations, and then the module of
-each declaration.
+The declarations are installed with the :ref:`fiscal profile <localizations/spain/fiscal-profile>`
+of the company (self-employed person or company). They can also be enabled one by one: go to
+:menuselection:`Accounting --> Configuration --> Settings`, and scroll to the :guilabel:`Spanish Tax
+Declarations` section. Tick :guilabel:`Tax Declarations of the AEAT`, which is the common framework
+of the declarations, then the option of each declaration, and :guilabel:`Save`.
 
 .. list-table::
    :header-rows: 1
@@ -19,73 +20,77 @@ each declaration.
 
    * - Declaration
      - Content
-     - Module and fiscal profile
+     - Option and fiscal profile
    * - Modelo 303
      - VAT self-assessment, monthly or quarterly.
-     - `l10n_es_aeat_mod303`; both profiles.
+     - :guilabel:`Form 303 (AEAT)`; both profiles.
    * - Modelo 390
      - Annual VAT summary.
-     - `l10n_es_aeat_mod390`; both profiles.
+     - :guilabel:`Form 390 (AEAT)`; both profiles.
    * - Modelo 111
      - Withholdings on work income and professional activities.
-     - `l10n_es_aeat_mod111`; both profiles.
+     - :guilabel:`Form 111 (AEAT)`; both profiles.
    * - Modelo 190
      - Annual summary of the withholdings of the modelo 111 (informative return).
-     - `l10n_es_aeat_mod190`; both profiles.
+     - :guilabel:`Form 190 (AEAT)`; both profiles.
    * - Modelo 115
      - Withholdings on the rent of urban property.
-     - `l10n_es_aeat_mod115`; both profiles.
+     - :guilabel:`Form 115 (AEAT)`; both profiles.
    * - Modelo 180
      - Annual summary of the withholdings of the modelo 115 (informative return), see
        :ref:`localizations/spain/aeat/mod180`.
-     - `l10n_es_aeat_mod180`; both profiles.
+     - :guilabel:`Form 180 (AEAT)`; both profiles.
    * - Modelo 130
      - Instalment payment of the personal income tax (IRPF) of self-employed persons in direct
        estimation.
-     - `l10n_es_aeat_mod130`; self-employed profile.
+     - :guilabel:`Form 130 (AEAT)`; self-employed profile.
    * - Modelo 347
      - Annual declaration of operations with third parties above 3,005.06 €.
-     - `l10n_es_aeat_mod347`; both profiles.
+     - :guilabel:`Form 347 (AEAT)`; both profiles.
    * - Modelo 349
      - Recapitulative statement of intra-community operations.
-     - `l10n_es_aeat_mod349`; both profiles.
+     - :guilabel:`Form 349 (AEAT)`; both profiles.
    * - Modelo 369
      - VAT One-Stop-Shop (OSS) return for distance sales within the EU.
-     - `l10n_es_aeat_mod369`; both profiles.
+     - :guilabel:`Form 369 (AEAT)`; both profiles.
    * - Modelo 123
      - Withholdings on investment income (dividends, interest of loans and other income).
-     - `l10n_es_aeat_mod123`; company profile.
+     - :guilabel:`Form 123 (AEAT)`; company profile.
    * - Modelo 193
      - Annual summary of the withholdings of the modelo 123 (informative return), see
        :ref:`localizations/spain/aeat/mod193`.
-     - `l10n_es_aeat_mod193`; company profile.
+     - :guilabel:`Form 193 (AEAT)`; company profile.
    * - Modelo 216
      - Withholdings on the income of non-residents without a permanent establishment.
-     - `l10n_es_aeat_mod216`; company profile.
+     - :guilabel:`Form 216 (AEAT)`; company profile.
    * - Modelo 296
      - Annual summary of the withholdings of the modelo 216 (informative return).
-     - `l10n_es_aeat_mod296`; company profile.
+     - :guilabel:`Form 296 (AEAT)`; company profile.
    * - Modelo 202
      - Instalment payments of the corporate income tax, see
        :ref:`localizations/spain/aeat/mod202`.
-     - `l10n_es_aeat_mod202`; company profile.
+     - :guilabel:`Form 202 (AEAT)`; company profile.
    * - VAT and IRPF books
      - *Libros registro* of issued and received invoices, exported to XLSX.
-     - `l10n_es_vat_book`; both profiles.
+     - :guilabel:`VAT Record Books`; both profiles.
 
-The profiles also install the OSS extensions of the modelos 303 and 390 and of the VAT books
-(`l10n_es_aeat_mod303_oss`, `l10n_es_aeat_mod390_oss` and `l10n_es_vat_book_oss`), the VAT prorate
-modules of the modelos 303 and 390 (`l10n_es_vat_prorate`, `l10n_es_aeat_mod303_vat_prorate` and
-`l10n_es_aeat_mod390_vat_prorate`) for the company profile, and the SII modules when the company is
-an SII taxpayer (see :doc:`sii`).
+The profiles also enable:
 
-The module `l10n_es_mis_report`, installed by both profiles, adds the official annual accounts (PGC
-balance sheet and profit and loss), see :ref:`localizations/spain/aeat/annual-accounts`.
+- for both profiles, the distance sales of the One-Stop Shop: :guilabel:`OSS in Form 303`,
+  :guilabel:`OSS in Form 390` and :guilabel:`OSS in the VAT Record Books`. The :doc:`EU distance
+  sales <../../accounting/taxes/eu_distance_selling>` are installed with them;
+- for the company profile, the VAT prorate: :guilabel:`VAT Pro Rata`, :guilabel:`VAT Pro Rata in
+  Form 303` and :guilabel:`VAT Pro Rata in Form 390`;
+- the SII, when the company is an SII taxpayer (see :doc:`sii`).
+
+The option :guilabel:`Spanish Financial Statements` in the :guilabel:`More Spanish Features`
+section, enabled by both profiles, adds the official annual accounts (PGC balance sheet and profit
+and loss), see :ref:`localizations/spain/aeat/annual-accounts`.
 
 .. note::
    A declaration that is not part of the profile of the company, such as the modelo 130 for a
-   company or the modelos 123, 193, 216, 296 and 202 for a self-employed person, is a separate
-   module: install it from the :guilabel:`Apps` menu. Once installed, it appears in the same menu
+   company or the modelos 123, 193, 216, 296 and 202 for a self-employed person, can be
+   enabled in the settings. It then appears in the same menu
    and works the same way.
 
 Users with the *Accountant* role (and advisers) can create and file the declarations. The modelos
@@ -119,7 +124,7 @@ the declarations. The values set here are proposed on every new declaration of t
   taxpayers registered in the REDEME or in the SII. A new declaration proposes the last closed
   period of this frequency; annual declarations propose the previous year.
 
-When the *AEAT Base* module is installed, or when a Spanish chart of accounts is loaded, the empty
+When the tax declarations are enabled, or when a Spanish chart of accounts is loaded, the empty
 defaults of the company are filled in: the journal named *AEAT declarations* (code ``AEAT``, created
 if the company has none) and the first accounts starting with 4750 and 4751.
 
@@ -559,7 +564,7 @@ and :guilabel:`Previous year`, based on the posted entries only. The template (S
 non-profit entities) follows the chart of accounts of the company. Click an amount to see the
 journal items behind it, and use :guilabel:`Print` or :guilabel:`Export` to get a PDF or XLSX file.
 
-The two reports of a company are created when the module is installed, when a Spanish chart of
+The two reports of a company are created when the option is enabled, when a Spanish chart of
 accounts is loaded, or the first time the menu is opened. Accountants and advisers can also add
 annotations to the report.
 

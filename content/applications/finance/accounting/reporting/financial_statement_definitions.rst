@@ -9,8 +9,7 @@ account <../../fiscal_localizations/hungary/financial_statements>`, are defined 
 export.
 
 The lines and formulas are data: accountants can check them and adapt them to the chart of
-accounts of the company, and their changes are kept when the module that ships the report is
-updated.
+accounts of the company, and their changes are kept when eYssen is updated.
 
 .. note::
    Accounting administrators can edit the lines, formulas and controls of financial statements
@@ -43,9 +42,9 @@ administrators). The lines are grouped by report. A line has:
 - :guilabel:`Rounding Anchor`: when the report is displayed in thousands, this total is made equal
   to its own rounded value by adjusting the lines below it by one unit;
 - :guilabel:`Renamed`: set automatically when a user changes the name; a renamed line keeps its name
-  when the module is updated.
+  when eYssen is updated.
 
-Lines delivered with a module cannot be deleted (*Shipped report definitions cannot be deleted.
+Lines delivered with eYssen cannot be deleted (*Shipped report definitions cannot be deleted.
 Archive the line instead.*): archive them instead.
 
 .. _accounting/reporting/statement-definitions/formulas:
@@ -79,14 +78,14 @@ Engines
    the same account is counted twice.
 
 :guilabel:`Aggregation`
-   Arithmetic over the codes of other lines of the report, with `+`, `-`, `*`, `/` and numbers, e.g.,
-   `hu_pl_VIII - hu_pl_IX`. A division by zero gives 0 and displays a warning.
+   Arithmetic over the codes of other lines of the report, with `+`, `-`, `*`, `/` and numbers,
+   e.g., `hu_pl_VIII - hu_pl_IX`. A division by zero gives 0 and displays a warning.
 
 :guilabel:`Other Report Line`
    A line of another report, written `report_code:line_code` (optionally preceded by `-`).
 
 :guilabel:`Domain` and :guilabel:`Custom Python`
-   An ORM domain on the journal items, or a calculation registered by a module, for technical use.
+   An ORM domain on the journal items, or a calculation defined in the program, for technical use.
 
 Date scopes
 -----------
@@ -113,11 +112,11 @@ Customized formulas
 -------------------
 
 When a user changes the formula or the date scope of an expression, the expression is marked as
-:guilabel:`Customized`, and the value delivered with the module is kept in :guilabel:`Factory
-Formula` and :guilabel:`Factory Date Scope`. Module updates keep the customized values. If an update
-brings a different factory value, the expression is flagged with :guilabel:`Factory Value Differs`.
-Click :guilabel:`Reset to Factory Value` to go back to the formula and date scope of the module. The
-changes of the engine and the formula are recorded in the chatter of the expression.
+:guilabel:`Customized`, and the value delivered with eYssen is kept in :guilabel:`Factory Formula`
+and :guilabel:`Factory Date Scope`. Module updates keep the customized values. If an update brings a
+different factory value, the expression is flagged with :guilabel:`Factory Value Differs`. Click
+:guilabel:`Reset to Factory Value` to go back to the formula and date scope delivered with eYssen.
+The changes of the engine and the formula are recorded in the chatter of the expression.
 
 .. screenshot:: accounting-statement-definitions-expression
    :menu: Accounting ‣ Configuration ‣ Financial Statement Formulas ‣ (expression)

@@ -18,10 +18,11 @@ records:
    each for a unique bank account, or two separate sales journals to track :abbr:`B2B (business to
    business)` versus :abbr:`B2C (business to customer)` income.
 
-Each card on the accounting dashboard (:menuselection:`Accounting --> Dashboard`) represents a journal. To edit the configuration of
-a journal, click the :icon:`fa-ellipsis-v` :guilabel:`(vertical ellipsis)` on the journal card, then
-click :guilabel:`Configuration`. Alternatively, go to :menuselection:`Accounting --> Configuration
---> Journals` to select and edit an existing journal or to create a new one.
+Each card on the accounting dashboard (:menuselection:`Accounting --> Dashboard`) represents a
+journal. To edit the configuration of a journal, click the :icon:`fa-ellipsis-v`
+:guilabel:`(vertical ellipsis)` on the journal card, then click :guilabel:`Configuration`.
+Alternatively, go to :menuselection:`Accounting --> Configuration --> Journals` to select and edit
+an existing journal or to create a new one.
 
 While different journal types have slightly different fields to configure, some fields are
 consistent across all the journal types:
@@ -153,8 +154,9 @@ fields are specific to bank journals:
   :guilabel:`(Internal link)` button next to the :guilabel:`Bank` name and update the account
   information accordingly.
 - :guilabel:`Bank Feeds`: Define the method of creating bank :doc:`transactions
-  <../bank/transactions>`. The available options depend on the installed bank statement import and
-  :doc:`synchronization <../bank/bank_synchronization>` modules.
+  <../bank/transactions>`. The available options depend on the :doc:`import formats
+  <../bank/statement_import>` and the :doc:`synchronization <../bank/bank_synchronization>` that are
+  enabled in the settings.
 
 Multiple payment methods are available for bank journals.
 
@@ -211,7 +213,7 @@ invoice journals:
   `R` to the reference before the journal's short code.
 - :guilabel:`Dedicated Debit Note Sequence`: Check this box to use a separate sequence for the
   reference of debit notes that increments separately from the main invoice sequence and adds a `D`
-  before the journal's short code. This field requires the *Debit Notes* (`account_debit_note`)
+  before the journal's short code. This field requires the *Debit Notes*
   module.
 
 Sales journals have additional fields in the :guilabel:`Advanced Settings` tab that allow you to set

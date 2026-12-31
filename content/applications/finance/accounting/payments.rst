@@ -233,9 +233,9 @@ For a single invoice or bill
 For multiple invoices or bills
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The :guilabel:`Reconcile` tool (provided by the *Account Reconcile Oca* module) allows reconciling
-journal items with each other (i.e., payments with customer invoices or vendor bills, or
-miscellaneous journal items), account by account and partner by partner. To open it:
+The :guilabel:`Reconcile` tool (part of the :ref:`full accounting <accounting/full-accounting>`)
+allows reconciling journal items with each other (i.e., payments with customer invoices or vendor
+bills, or miscellaneous journal items), account by account and partner by partner. To open it:
 
 - go to :menuselection:`Accounting --> Accounting --> Reconcile`: each card groups the unreconciled
   journal items of an account (and partner);
@@ -267,8 +267,8 @@ Registering payments on multiple invoices/credit notes or bills/refunds (group p
 
 To register payments on multiple invoices/credit notes or bills/refunds, follow these steps:
 
-#. Go to :menuselection:`Accounting --> Customers --> Invoices/Credit Notes` or
-   :menuselection:`Accounting --> Vendors --> Bills/Refunds`.
+#. Go to :menuselection:`Accounting --> Customers --> Invoices` (or :guilabel:`Credit Notes`), or to
+   :menuselection:`Accounting --> Vendors --> Bills` (or :guilabel:`Refunds`).
 #. In the list view, click into the search bar, group by :guilabel:`Payment Method`, select the
    relevant invoices/credit notes or bills/refunds and click :guilabel:`Pay`.
 #. In the :guilabel:`Pay` window, select the :guilabel:`Journal` and the :guilabel:`Payment Date`.
@@ -354,14 +354,16 @@ Reconciling payments with bank transactions
 Recurring payments
 ==================
 
-The *Odoo 18 Recurring Payment* (`om_recurring_payments`) module creates payments at regular
-intervals, e.g., for rents or subscriptions paid by bank transfer.
+Recurring payments are created at regular intervals, e.g., for rents or subscriptions paid by bank
+transfer. They are switched on together with the :ref:`full accounting
+<accounting/full-accounting>`, or separately with the :guilabel:`Recurring Payments` option in the
+:guilabel:`Accounting` section of :menuselection:`Accounting --> Configuration --> Settings`.
 
 #. Go to :menuselection:`Accounting --> Configuration --> Recurring Payment --> Recurring Template`
    and create a template: enter a :guilabel:`Name`, the :guilabel:`Journal`, the recurring period
    (days, weeks, months, or years) and :guilabel:`Recurring Interval`, and whether the payments are
    generated as :guilabel:`Un Posted` or :guilabel:`Posted` (:guilabel:`Generate Journal As`).
-   Click :guilabel:`Done` to activate the template.
+   Click :guilabel:`Confirm` to activate the template.
 #. Go to :menuselection:`Accounting --> Configuration --> Recurring Payment --> Recurring Payment`
    and create a recurring payment: select the :guilabel:`Recurring Template`, the
    :guilabel:`Partner`, the :guilabel:`Payment Type` (:guilabel:`Send Money` or :guilabel:`Receive

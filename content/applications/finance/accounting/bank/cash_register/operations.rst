@@ -12,7 +12,7 @@ cash-register buttons sit next to the standard ones.
       :guilabel:`Close Cash Register` buttons.
    :highlight: The :guilabel:`New Cash-in` and :guilabel:`New Cash-out` buttons (red frame).
    :data: Cash journal "Cash (HUF)".
-   :module: eyssen_cashregister
+   :module: account_cash_register
    :notes: English UI, light theme, crop to the card.
 
 .. _cash_register/record:
@@ -54,8 +54,8 @@ From the cash journal card
 #. Enter the :guilabel:`Date`, the :guilabel:`Label` (the title of the cash movement, *jogcím*), the
    :guilabel:`Partner` and the :guilabel:`Amount`. Enter the amount without a sign: the button gives
    the direction.
-#. Click :guilabel:`Save`. The voucher receives its number, lands on the open cash-book page, and the
-   reconciliation view of the cash journal opens with the new voucher selected.
+#. Click :guilabel:`Save`. The voucher receives its number, lands on the open cash-book page, and
+   the reconciliation view of the cash journal opens with the new voucher selected.
 #. Match the voucher with an open invoice or bill on the :guilabel:`Reconcile` tab, or book it to an
    account on the :guilabel:`Manual operation` tab, then click :guilabel:`Validate`. The voucher
    stays in the list after it is matched.
@@ -69,16 +69,16 @@ From the cash journal card
    :highlight: The voucher number and the :guilabel:`Print Cash Voucher` button (red frame).
    :data: Cash journal "Cash (HUF)", short code PENZ, separate numbering; disbursement of 12,500 HUF,
       voucher KIF/PENZ/2026/00001.
-   :module: eyssen_cashregister, eyssen_accountant
+   :module: account_cash_register, account_bookkeeping
    :notes: English UI, light theme, 1440px width.
 
 From the reconciliation view
 ----------------------------
 
 Open the reconciliation view with the main button of the cash journal card, then click
-:guilabel:`New`. The form is the same as above, but here the sign of the :guilabel:`Amount` gives the
-direction: a positive amount is a receipt, a negative amount a disbursement. After saving, select the
-new voucher in the list to match, book and print it.
+:guilabel:`New`. The form is the same as above, but here the sign of the :guilabel:`Amount` gives
+the direction: a positive amount is a receipt, a negative amount a disbursement. After saving,
+select the new voucher in the list to match, book and print it.
 
 By paying an invoice or a bill
 ------------------------------
@@ -126,7 +126,7 @@ Registers`.
       :guilabel:`Confirm cash-book` and :guilabel:`Reopen cash-book`.
    :highlight: The open :guilabel:`Action` menu (red frame).
    :data: Two pages, one Open and one Confirmed (STAT/2026/00013).
-   :module: eyssen_cashregister
+   :module: account_cash_register
    :notes: English UI, light theme, 1440px width.
 
 Close a cash-book page
@@ -152,7 +152,7 @@ Reopen a cash-book page
 -----------------------
 
 A closed page can be reopened with :menuselection:`Action --> Reopen cash-book`. Only users with the
-:guilabel:`Administrator` access right of :guilabel:`Accounting` can reopen a page. Reopening keeps
+:guilabel:`Advisor` access right of :guilabel:`Accounting` can reopen a page. Reopening keeps
 the existing ``STAT`` number — a page is never renumbered — and is recorded in the chatter.
 
 Print the cash report
@@ -190,7 +190,7 @@ type. The book balance is computed again from the journal at the moment the coun
       Balance`, the :guilabel:`Discrepancy` and the :guilabel:`Reason for Discrepancy` field.
    :highlight: The :guilabel:`Discrepancy` block (red frame).
    :data: HUF denominations, counted balance 1,000 HUF short of the journal balance.
-   :module: eyssen_cashregister
+   :module: account_cash_register
    :notes: English UI, light theme, 1440px width.
 
 The next steps depend on the :guilabel:`Controller Required for Cash Count` setting of the cash
@@ -203,7 +203,7 @@ Without a controller (default)
 - **Discrepancy**: enter the :guilabel:`Reason for Discrepancy` and click :guilabel:`Forward to the
   Manager`. The count waits for approval (:guilabel:`Waiting for Approval`) until an accounting
   administrator clicks :guilabel:`Close with Discrepancy`. When only one user handles the cash, that
-  user may approve the own count, provided they have the :guilabel:`Administrator` access right.
+  user may approve the own count, provided they have the :guilabel:`Advisor` access right.
 
 With a controller
 -----------------

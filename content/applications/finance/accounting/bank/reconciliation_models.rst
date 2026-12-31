@@ -61,7 +61,7 @@ These can be updated if needed. Users can also create their own reconciliation m
          in order (invoice matching, partial match, bank fees, manual write-off button).
       :highlight: The drag handles of the first column (red frame).
       :data: Demo company "YourCompany HU" with the default localization models.
-      :module: account, account_reconcile_model_oca, eyssen_accountant
+      :module: account, account_reconcile_model_oca, account_bookkeeping
       :notes: English UI, light theme, 1440px width.
 
 Invoices/Bills perfect match
@@ -76,14 +76,14 @@ matching existing invoices or bills with a bank transaction based on set conditi
       automatically" toggle on, and the conditions "Label" and "Partner is Set" ticked.
    :highlight: The "Reconcile automatically" toggle and the matching conditions.
    :data: The default "Invoices/Bills perfect match" model.
-   :module: account, account_reconcile_model_oca, eyssen_accountant
+   :module: account, account_reconcile_model_oca, account_bookkeeping
    :notes: English UI, light theme, 1440px width.
 
 eYssen automatically reconciles the payment when the :guilabel:`Reconcile automatically` option is
-enabled, and the model conditions are perfectly met. In this case, it expects to find on the bank statement's
-line the invoice/payment's reference (as :guilabel:`Label` is selected) and the partner's name
-(as :guilabel:`Partner is set` is selected) to suggest the correct counterpart entry and reconcile
-the payment automatically.
+enabled, and the model conditions are perfectly met. In this case, it expects to find on the bank
+statement's line the invoice/payment's reference (as :guilabel:`Label` is selected) and the
+partner's name (as :guilabel:`Partner is set` is selected) to suggest the correct counterpart entry
+and reconcile the payment automatically.
 
 Invoices/Bills partial match if underpaid
 -----------------------------------------
@@ -93,7 +93,7 @@ amount received is slightly lower than the invoice amount, for example in the ca
 **cash discounts**. The difference is reconciled with the account indicated in the
 :guilabel:`counterpart entries` tab.
 
-The reconciliation model :guilabel:`Type` is :guilabel:`Rule to match invoices/bills`, and the
+The reconciliation model :guilabel:`Type` is :guilabel:`Find a matching invoice/bill`, and the
 :guilabel:`Payment tolerance` should be set.
 
 .. screenshot:: accounting-reconciliation-models-partial-match
@@ -118,7 +118,7 @@ Line with bank fees
 -------------------
 
 This model suggests a counterpart entry according to the rules set in the model. In this case, the
-reconciliation model :guilabel:`Type` is :guilabel:`Rule to suggest counterpart entry`, and the
+reconciliation model :guilabel:`Type` is :guilabel:`Suggest a fixed counterpart line`, and the
 :guilabel:`Label` can be used for example, to identify the information referring to the
 :guilabel:`Bank fees` in the label of the transaction.
 

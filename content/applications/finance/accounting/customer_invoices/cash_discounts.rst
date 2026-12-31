@@ -42,7 +42,7 @@ discount or not. This inevitably leads to gains and losses, which are recorded o
 
 To modify these accounts, go to :menuselection:`Accounting --> Configuration --> Settings`, and, in
 the :guilabel:`Default Accounts` section, select the accounts you want to use for the
-:guilabel:`Cash Discount Gain account` and :guilabel:`Cash Discount Loss account`.
+:guilabel:`Early Discount Gain` and :guilabel:`Early Discount Loss`.
 
 .. _cash-discounts/payment-terms:
 

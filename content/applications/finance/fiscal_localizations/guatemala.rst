@@ -67,7 +67,7 @@ Multi-currency
 ~~~~~~~~~~~~~~
 
 The official currency exchange rate in Guatemala is provided by the Bank of Guatemala. Currency
-rates can be updated automatically with the *eYssen currency rate updater* module (see
+rates can be updated automatically with the :guilabel:`Currency Rate Live` option (see
 :ref:`multi-currency/config-rates-auto`); the Bank of Guatemala is not among its providers, so the
 rates come from a generic provider (e.g., xe.com) or must be entered manually.
 
@@ -100,4 +100,5 @@ Taxes
 ~~~~~
 
 As part of the Guatemala localization module, taxes are automatically created with their
-configuration and related financial accounts: the 12 % VAT on sales and purchases, and the ISR (5 %) and VAT (12 %) withholding taxes.
+configuration and related financial accounts: the 12 % VAT on sales and purchases, and the ISR (5 %)
+and VAT (12 %) withholding taxes.

@@ -2,8 +2,7 @@
 Bank statement import
 =====================
 
-The :guilabel:`Romania - Bank statement import (MT940, CAMT.053, CSV)`
-(`l10n_ro_account_statement_import`) module extends the :ref:`generic statement import
+The import of the statements of Romanian banks extends the :ref:`generic statement import
 <accounting/bank/import-standard-files>` with the MT940 files of the Romanian banks and with the
 recognition of the customers and vendors of the Romanian companies in the imported transactions.
 It reads:
@@ -11,7 +10,7 @@ It reads:
 - **MT940** files, with the layout of the transaction details of *Banca Comercială Română* (BCR),
   *BRD - Groupe Société Générale*, *ING Bank România*, *Banca Transilvania* (BT), *Raiffeisen
   Bank România* and *UniCredit Bank România*, and of any other bank that uses the SWIFT standard;
-- **CAMT.053** files, with the standard camt statement import module;
+- **CAMT.053** files;
 - **CSV and Excel** files, with a mapping of the columns (*Statement Sheet Mappings*).
 
 .. important::
@@ -24,9 +23,10 @@ It reads:
 Configuration
 =============
 
-:ref:`Install <general/install>` the module. The Romanian bank journals get a
-:guilabel:`Romanian statement import` group in the :guilabel:`Advanced Settings` tab
-(:menuselection:`Accounting --> Configuration --> Journals`, bank journals of a company whose
+Go to :menuselection:`Accounting --> Configuration --> Settings`, tick :guilabel:`Statements of
+Romanian Banks` in the :guilabel:`Romanian Accounting` section, and :guilabel:`Save`. The Romanian
+bank journals get a :guilabel:`Romanian statement import` group in the :guilabel:`Advanced Settings`
+tab (:menuselection:`Accounting --> Configuration --> Journals`, bank journals of a company whose
 fiscal country is Romania):
 
 .. list-table::
@@ -98,11 +98,11 @@ the :doc:`reconciliation <../../accounting/bank/reconciliation>` of the line.
 CSV and Excel files
 -------------------
 
-The module does not provide predefined column mappings for the CSV exports of the banks. Create
-a mapping for each bank export in :menuselection:`Accounting --> Configuration --> Accounting -->
-Statement Sheet Mappings`, set it as the default in the :guilabel:`Statement Import Map` group of
-the journal (:guilabel:`Advanced Settings` tab), or select it in the import dialog. The recognition of the partners by
-IBAN or CUI also applies to these files.
+There are no predefined column mappings for the CSV exports of the banks. Create a mapping for each
+bank export in :menuselection:`Accounting --> Configuration --> Accounting --> Statement Sheet
+Mappings`, set it as the default in the :guilabel:`Statement Import Map` group of the journal
+(:guilabel:`Advanced Settings` tab), or select it in the import dialog. The recognition of the
+partners by IBAN or CUI also applies to these files.
 
 .. _localizations/romania/statement-status:
 

@@ -39,7 +39,7 @@ The card also shows a :guilabel:`<N> to check` link, which opens the transaction
       and the "5 to check" link and the reconciliation-progress ring on the right.
    :highlight: The "Reconcile 12 Items" button (red frame).
    :data: Demo company "YourCompany HU"; bank journal with 12 unreconciled and 5 to-check lines.
-   :module: account, account_reconcile_oca, eyssen_accountant
+   :module: account, account_reconcile_oca, account_bookkeeping
    :notes: English UI, light theme, 1440px width, crop to the card.
 
 The reconciliation view is split in two: the list of bank transactions on the left, and the
@@ -62,6 +62,10 @@ Transactions
    belong to a statement yet; use it to :ref:`create a statement <transactions/statement-list>` from
    that transaction down.
 
+   To group the transactions by day, week, or month instead of by statement, change
+   :guilabel:`Reconcile aggregation` in the :guilabel:`Bank & Cash` section of
+   :menuselection:`Accounting --> Configuration --> Settings`, or on the bank journal.
+
 Reconciliation
    The right pane shows the resulting journal entry: the bank transaction, the counterpart lines
    proposed or chosen, and the remaining open amount. A banner above it states how the line was
@@ -77,7 +81,7 @@ Reconciliation
       entry, the reconciliation-model buttons and the "Reconcile" tab with the matching invoices.
    :highlight: The resulting entry block and the "Validate" button.
    :data: A 1,200.00 HUF incoming transaction from "Deco Addict" matching invoice INV/2026/0031.
-   :module: account_reconcile_oca, eyssen_accountant
+   :module: account_reconcile_oca, account_bookkeeping
    :notes: English UI, light theme, 1440px width.
 
 .. _accounting/reconciliation/reconcile:
@@ -189,9 +193,9 @@ met, eYssen reconciles the transaction on its own, without waiting for you. Line
 way carry the :guilabel:`Automatic` provenance and name the rule that matched them, so an automatic
 match can always be traced back.
 
-Transactions that could not be matched at import time are retried once a day by the *eYssen
-Accountant: retry automatic statement line reconciliation* scheduled action, which picks up the
-backlog in rotation. This means a transaction may become reconciled after the fact, for instance
+Transactions that could not be matched at import time are retried once a day by the *Bookkeeping:
+retry automatic statement line reconciliation* scheduled action, which picks up the backlog in
+rotation. This means a transaction may become reconciled after the fact, for instance
 once the corresponding invoice is finally posted.
 
 .. seealso::

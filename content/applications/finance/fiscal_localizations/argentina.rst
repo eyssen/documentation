@@ -569,10 +569,10 @@ Each of these records are ready to be used. As a good practice, the configuratio
 checked to make sure the configuration is updated and well-applied. The fields to validate are:
 
 - :guilabel:`Amount`: This is the percentage of the total payment amount which is withheld.
-- :guilabel:`Non-Taxable Amount`: Up to this amount, the withholding does not apply.
+- :guilabel:`Non Taxable Amount`: Up to this amount, the withholding does not apply.
 - :guilabel:`Minimum Withholding`: If the calculated withholding amount is smaller than this value,
   the total withholding amount is set to `0.0`.
-- :guilabel:`Withholding Sequence`: This field helps to automate the capture of a withholding number
+- :guilabel:`WTH Sequence`: This field helps to automate the capture of a withholding number
   under the payment line. If this field is not set, a number is manually captured while adding a
   withholding to a payment.
 
@@ -704,15 +704,12 @@ Configure the bank journal used to create your own checks by going to :menuselec
 Configuration --> Journals`, selecting the bank journal, and opening the :guilabel:`Outgoing
 Payments` tab.
 
-- :guilabel:`Checks` should be available as a :guilabel:`Payment Method`. If not, click
-  :guilabel:`Add a line` and type `Checks` under :guilabel:`Payment Method` to add them
-- Enable the :guilabel:`Use electronic and deferred checks` setting.
+:guilabel:`Own Checks` should be available as a :guilabel:`Payment Method`. If not, click
+:guilabel:`Add a line` and select :guilabel:`Own Checks` under :guilabel:`Payment Method`.
 
 .. note::
-   This last configuration **disables** the printing ability but enables to:
-
-   - Enter check numbers manually
-   - Adds a field to allocate the payment date of the check
+   With this payment method, the checks are not printed: you enter the number and the payment date
+   of each check.
 
 .. screenshot:: finance-fl-argentina-bank-journal-conf
    :menu: Accounting ‣ Configuration ‣ Journals ‣ (bank journal) ‣ Outgoing Payments tab
@@ -726,10 +723,11 @@ Management of own checks
 ************************
 
 Own checks can be created directly from the vendor bill. For this process, click on the
-:guilabel:`Register Payment` button.
+:guilabel:`Pay` button.
 
-On the payment registration modal, select the bank journal from which the payment is to be made and
-set the :guilabel:`Check Cash-In Date`, and the :guilabel:`Amount`.
+In the :guilabel:`Pay` window, select the bank journal from which the payment is to be made and the
+:guilabel:`Own Checks` payment method. In the :guilabel:`Checks` tab, add a line per check and enter
+its :guilabel:`Number`, :guilabel:`Payment Date`, and :guilabel:`Amount`.
 
 .. screenshot:: finance-fl-argentina-payment-popup-vendorbill
    :menu: Accounting ‣ Vendors ‣ Bills ‣ (a bill) ‣ Register Payment
@@ -740,9 +738,8 @@ set the :guilabel:`Check Cash-In Date`, and the :guilabel:`Amount`.
    :notes: English UI, light theme, 1440px width.
 
 .. note::
-   To manage current checks, the :guilabel:`Check Cash-In Date` field must be left blank or filled
-   in with the current date. To manage deferred checks, the :guilabel:`Check Cash-In Date` must be
-   set in the future.
+   For a current check, set the :guilabel:`Payment Date` to the current date. For a deferred check,
+   set it in the future.
 
 To manage your existing own checks, navigate to :menuselection:`Accounting --> Vendors --> Own
 Checks`. This window shows critical information such as the dates when checks need to be paid, the
@@ -755,10 +752,9 @@ total quantity of checks, and the total amount paid in checks.
    :module: l10n_latam_check
    :notes: English UI, light theme, 1440px width.
 
-It is important to note that the list is pre-filtered by checks that are still *not reconciled* with
-a bank statement - that were not yet debited from the bank - which can be verified with the
-:guilabel:`Is Matched with a Bank Statement` field. If you want to see all of your own checks,
-delete the :guilabel:`No Bank Matching` filter by clicking on the :guilabel:`X` symbol.
+It is important to note that the list is pre-filtered on the :guilabel:`Handed` checks, i.e., the
+checks that were not yet debited from the bank. If you want to see all of your own checks, delete
+the :guilabel:`Handed` filter by clicking on the :guilabel:`X` symbol.
 
 .. screenshot:: finance-fl-argentina-check-menu-list-vendorbill
    :menu: Accounting ‣ Vendors ‣ Own Checks
@@ -773,8 +769,7 @@ Cancel an own check
 
 To cancel an own check created in eYssen, navigate to :menuselection:`Accounting --> Vendors --> Own
 Checks` and select the check to be cancelled, then click on the :guilabel:`Void Check` button. This
-will break the reconciliation with the vendor bills and the bank statements and leave the check in a
-**cancelled** state.
+posts an entry that reverses the check, and leaves the check in the :guilabel:`Voided` state.
 
 .. screenshot:: finance-fl-argentina-empty-check-button
    :menu: Accounting ‣ Vendors ‣ Own Checks ‣ (a check)
@@ -852,14 +847,14 @@ Use the same payment methods as the *Third Party Checks* journal.
 New third party checks
 **********************
 
-To register a *new* third party check for a customer invoice, click the :guilabel:`Register Payment`
-button. In the pop-up window, you must select :guilabel:`Third Party Checks` as journal for the
-payment registration.
+To register a *new* third party check for a customer invoice, click the :guilabel:`Pay` button. In
+the pop-up window, you must select :guilabel:`Third Party Checks` as journal for the payment
+registration.
 
-Select :guilabel:`New Third Party Checks` as :guilabel:`Payment Method`, and fill in the
-:guilabel:`Check Number`, :guilabel:`Payment Date`, and :guilabel:`Check Bank`. Optionally, you can
-manually add the :guilabel:`Check Issuer Vat`, but this is automatically filled by the customer's
-VAT number related to the invoice.
+Select :guilabel:`New Third Party Checks` as :guilabel:`Payment Method`, and, in the
+:guilabel:`Checks` tab, fill in the :guilabel:`Number`, :guilabel:`Bank`, :guilabel:`Payment Date`,
+and :guilabel:`Amount` of each check. Optionally, you can manually change the :guilabel:`Issuer
+Vat`, but this is automatically filled by the customer's VAT number related to the invoice.
 
 .. screenshot:: finance-fl-argentina-third-party-payment-popup
    :menu: Accounting ‣ Customers ‣ Invoices ‣ (an invoice) ‣ Register Payment
@@ -872,13 +867,12 @@ VAT number related to the invoice.
 Existing third party checks
 ***************************
 
-To pay a vendor bill with an *existing* check, click the :guilabel:`Register Payment` button. In the
-pop-up window, you must select :guilabel:`Third Party Checks` as journal for the payment
-registration.
+To pay a vendor bill with an *existing* check, click the :guilabel:`Pay` button. In the pop-up
+window, you must select :guilabel:`Third Party Checks` as journal for the payment registration.
 
-Select :guilabel:`Existing Third Party Checks` as :guilabel:`Payment Method`, and select a check
-from the :guilabel:`Check` field. The field shows all **available existing checks** to be used as
-payment for vendor bills.
+Select :guilabel:`Existing Third Party Checks` as :guilabel:`Payment Method`, and add the checks in
+the :guilabel:`Checks` tab. Only the **available existing checks** can be selected as payment for
+vendor bills.
 
 .. screenshot:: finance-fl-argentina-existing-third-party-popup
    :menu: Accounting ‣ Vendors ‣ Bills ‣ (a bill) ‣ Register Payment
@@ -894,8 +888,8 @@ existing third party check to pay a vendor bill.
 
 To do so, either go to :menuselection:`Accounting --> Customers --> Third Party Checks` or
 :menuselection:`Accounting --> Vendors --> Own Checks` depending on the case, and click on a check.
-In the :guilabel:`Check Current Journal` field, click on :guilabel:`=> Check Operations` to bring up
-the check's history and movements.
+On the form of a third party check, click the :guilabel:`Operations` smart button to bring up the
+check's history and movements.
 
 .. screenshot:: finance-fl-argentina-check-operations-menulist
    :menu: Accounting ‣ Customers ‣ Third Party Checks

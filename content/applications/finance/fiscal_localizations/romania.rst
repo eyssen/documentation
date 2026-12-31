@@ -5,8 +5,7 @@
 Romania
 =======
 
-The Romanian localization combines the standard :guilabel:`Romania - Accounting` package, the
-standard E-Factura and E-Transport integrations, and a set of *eYssen* modules. Together they cover
+The Romanian localization covers
 invoicing according to the Fiscal Code, the exchange rates of the National Bank of Romania (BNR),
 bank statement and cash documents, E-Factura for businesses and individuals, the declarations to the
 ANAF (*D300*, *D390*, *D394*, *D101*, SAF-T *D406*), the annual financial statements, the mandatory
@@ -16,175 +15,108 @@ The Romanian features only apply to the companies whose **fiscal country** is Ro
 localization can be installed in a database that also contains Hungarian or Spanish companies (see
 :doc:`romania/multi_company`).
 
-.. _localizations/romania/modules:
-
 Configuration
 =============
 
-:ref:`Install <general/install>` the following modules to get all the features of the Romanian
-localization. Only the first ones are required for invoicing; install the others according to the
-needs of the company. Some modules are installed automatically with the module they extend, as
-mentioned in their description.
+The Romanian :ref:`fiscal localization package <fiscal_localizations/packages>` contains the chart
+of accounts, the taxes and the :guilabel:`NRC` (trade register number) field on contacts. The
+connection to the *E-Factura* system is installed with it.
 
-Standard modules
-----------------
+.. _localizations/romania/options:
 
-.. list-table::
-   :header-rows: 1
-   :widths: 25 25 50
+Romanian features in the settings
+---------------------------------
 
-   * - Name
-     - Technical name
-     - Description
-   * - :guilabel:`Romania - Accounting`
-     - `l10n_ro`
-     - Default :ref:`fiscal localization package <fiscal_localizations/packages>`: chart of
-       accounts, taxes and the :guilabel:`NRC` (trade register number) field on contacts.
-   * - :guilabel:`Romania - E-invoicing`
-     - `l10n_ro_edi`
-     - Sends customer invoices in the CIUS-RO (UBL) format to the ANAF *SPV* platform (E-Factura).
-       Installed automatically for Romanian companies.
-   * - :guilabel:`Romania - Synchronize E-Factura`
-     - `l10n_ro_efactura_synchronize`
-     - Imports the vendor bills received in the SPV into a purchase journal.
-   * - :guilabel:`Romania - E-Transport`
-     - `l10n_ro_edi_stock`
-     - Declares transports of goods to the ANAF e-Transport system from delivery orders and
-       receipts (UIT code).
-   * - :guilabel:`Romania - CPV Code`
-     - `l10n_ro_cpv_code`
-     - Adds the CPV (Common Procurement Vocabulary) code to products, required on some E-Factura
-       lines.
+The other features are enabled one by one. Go to :menuselection:`Accounting --> Configuration -->
+Settings` in a company whose fiscal country is Romania, scroll to the :guilabel:`Romanian
+Accounting` section, tick the options you need, and :guilabel:`Save`. Enable :guilabel:`Romanian
+Localization` first: most of the other options only appear with it. In the same way, the forms
+appear when :guilabel:`ANAF Declarations` is enabled.
 
-Invoicing, taxes and exchange rates
------------------------------------
+.. warning::
+   Disabling an option uninstalls the feature and deletes its data. Disabling :guilabel:`Romanian
+   Localization` removes the other Romanian features as well, except the import of bank statements.
+   Disabling :guilabel:`ANAF Declarations` deletes all the declarations.
 
 .. list-table::
    :header-rows: 1
-   :widths: 25 25 50
+   :widths: 35 65
 
-   * - Name
-     - Technical name
+   * - Option
      - Description
-   * - :guilabel:`Romania - Localization Base`
-     - `l10n_ro_base`
-     - :doc:`Foundation of the eYssen modules <romania/base>`: company settings, CNP, lookup of the
-       contacts in the ANAF register, duplicate checks, legal holidays and working days, access to
-       the Romanian menus.
-   * - :guilabel:`Romania - Invoice Mentions`
-     - `l10n_ro_invoice_report`
-     - :doc:`Invoice layout <romania/invoicing>`: CUI, trade register number, share capital, series
-       and number, *TVA la încasare*, *taxare inversă*, BNR rate and amounts in RON. Installed
-       automatically with `l10n_ro_base`.
-   * - :guilabel:`Romania - Non-deductible VAT`
-     - `l10n_ro_nondeductible_vat`
-     - :doc:`Purchase taxes with a limited or no VAT deduction <romania/nondeductible_vat>`
-       (article 298) and the fiscal position that applies them.
-   * - :guilabel:`Romania - BNR exchange rates`
-     - `l10n_ro_currency_rate_bnr`
-     - :doc:`BNR rates <romania/exchange_rates>` for the automatic update, loading of the historical
-       rates, and the rate date rule of article 290.
-   * - :guilabel:`Romania - E-Factura Extensions`
-     - `l10n_ro_edi_extra`
+   * - :guilabel:`Romanian Localization`
+     - :doc:`Common features <romania/base>`: company settings, CNP, lookup of the contacts in the
+       ANAF register, duplicate checks, legal holidays and working days, access to the Romanian
+       menus. The :doc:`Romanian invoice layout <romania/invoicing>` is enabled with it, and the
+       :ref:`check of the invoicing data in the Point of Sale <localizations/romania/pos-invoice>`
+       follows the Romanian rules.
+   * - :guilabel:`E-Factura Deadlines and Messages`
      - :doc:`B2C invoices, Law 88/2026, submission deadline, storno invoices, SPV messages and ANAF
        check <romania/e_factura>`.
-   * - :guilabel:`PoS Invoice - Romania`
-     - `l10n_ro_pos_invoice`
-     - :ref:`Data required to invoice a customer from the Point of Sale
-       <localizations/romania/pos-invoice>`. Installed automatically with `eyssen_pos_invoice` and
-       `l10n_ro_base`.
-
-Bank and cash
--------------
-
-.. list-table::
-   :header-rows: 1
-   :widths: 25 25 50
-
-   * - Name
-     - Technical name
-     - Description
-   * - :guilabel:`Romania - Bank statement import (MT940, CAMT.053, CSV)`
-     - `l10n_ro_account_statement_import`
+   * - :guilabel:`Non-deductible VAT`
+     - :doc:`Purchase taxes with a limited or no VAT deduction <romania/nondeductible_vat>`
+       (article 298) and the fiscal position that applies them.
+   * - :guilabel:`BNR Rate of the Invoice Date`
+     - :doc:`Rate date rule of article 290 <romania/exchange_rates>` for the invoices in foreign
+       currency. The live currency rates are enabled with it.
+   * - :guilabel:`Cash Documents and Cash Book`
+     - :doc:`Receipts, cash orders, cash register book and the cash limits <romania/cash>` of
+       Law 70/2015. The full accounting and the cash register are enabled with it.
+   * - :guilabel:`Statements of Romanian Banks`
      - :doc:`Import of the statements of the Romanian banks <romania/bank_statements>` (MT940 for
        BCR, BRD, ING, BT, Raiffeisen and UniCredit, CAMT.053, CSV) and recognition of the partners
        by IBAN or CUI.
-   * - :guilabel:`Romania - Cash Documents (eYssen)`
-     - `l10n_ro_cash`
-     - :doc:`Receipts, cash orders, cash register book and the cash limits <romania/cash>` of
-       Law 70/2015, on the eYssen cash register.
-
-ANAF declarations
------------------
-
-.. list-table::
-   :header-rows: 1
-   :widths: 25 25 50
-
-   * - Name
-     - Technical name
-     - Description
-   * - :guilabel:`Romania - ANAF Declarations Base`
-     - `l10n_ro_declaration`
+   * - :guilabel:`Romanian Fixed Assets`
+     - :doc:`Fixed assets <romania/fixed_assets>`: catalog of HG 2139/2004, linear, degressive and
+       accelerated depreciation. The assets and depreciation are enabled with it.
+   * - :guilabel:`Accounting Registers`
+     - :doc:`Mandatory accounting registers <romania/statutory_registers>`. The dynamic financial
+       reports are enabled with it.
+   * - :guilabel:`Romanian Stock Accounting`
+     - :doc:`Romanian perpetual inventory postings <romania/inventory>`. The Sales, Purchase and
+       Inventory apps are installed with it.
+   * - :guilabel:`Romanian Stock Documents`
+     - :doc:`Stock documents and reports <romania/inventory>`: NIR, delivery note (*aviz*),
+       consumption voucher, stock card (*fișa de magazie*), inventory list. Only shown with the
+       stock accounting.
+   * - :guilabel:`ANAF Declarations`
      - :doc:`Common framework of the declarations <romania/declarations>`: periods, versions, XML
        and XSD, validation with the ANAF *DUKIntegrator*, tax code catalogue.
-   * - :guilabel:`Romania - D300 VAT Return (Decont de TVA)`
-     - `l10n_ro_d300`
-     - :doc:`VAT return <romania/d300>`, with the reconciliation with RO e-TVA.
-   * - :guilabel:`Romania - D390 Recapitulative Statement (VIES)`
-     - `l10n_ro_d390`
-     - :doc:`Recapitulative statement of the intra-Community operations <romania/d390>`.
-   * - :guilabel:`Romania - D394 Informative Statement (Domestic Supplies and Acquisitions)`
-     - `l10n_ro_d394`
-     - :doc:`Informative statement of the domestic supplies and acquisitions <romania/d394>`.
-   * - :guilabel:`Romania - D101 Profit Tax Return and Micro-enterprise Tax`
-     - `l10n_ro_d101`
-     - :doc:`Annual profit tax return and micro-enterprise tax <romania/d101>`.
-   * - :guilabel:`Romania - SAF-T D406 (Fișierul Standard de Control Fiscal)`
-     - `l10n_ro_d406`
-     - :doc:`SAF-T declaration D406 <romania/saft_d406>`, monthly or quarterly.
-   * - :guilabel:`Romania - SAF-T D406 Assets`
-     - `l10n_ro_d406_asset`
-     - Annual D406 declaration of the fixed assets. Installed automatically with `l10n_ro_d406`
-       and `l10n_ro_asset`.
-   * - :guilabel:`Romania - SAF-T D406 Inventory`
-     - `l10n_ro_d406_stock`
-     - D406 inventory declaration, on request. Installed automatically with `l10n_ro_d406` and the
-       stock valuation.
-
-Financial statements, registers, assets and stock
--------------------------------------------------
-
-.. list-table::
-   :header-rows: 1
-   :widths: 25 25 50
-
-   * - Name
-     - Technical name
-     - Description
-   * - :guilabel:`Romania - Financial Statements (Situații financiare, ANAF)`
-     - `l10n_ro_financial_statements`
+   * - :guilabel:`VAT Return (D300)`
+     - :doc:`VAT return <romania/d300>`, with the reconciliation with RO e-TVA. Disabling it also
+       removes the D390 and the D394.
+   * - :guilabel:`Recapitulative Statement (D390)`
+     - :doc:`Recapitulative statement of the intra-Community operations <romania/d390>`. The VAT
+       return is enabled with it.
+   * - :guilabel:`Domestic Sales and Purchases (D394)`
+     - :doc:`Informative statement of the domestic supplies and acquisitions <romania/d394>`. The
+       VAT return is enabled with it.
+   * - :guilabel:`SAF-T (D406)`
+     - :doc:`SAF-T declaration D406 <romania/saft_d406>`, monthly or quarterly. The annual
+       declaration of the fixed assets is added when the :guilabel:`Romanian Fixed Assets` are
+       enabled, and the inventory declaration when the inventory valuation is used.
+   * - :guilabel:`Romanian Financial Statements`
      - :doc:`Annual financial statements <romania/financial_statements>` (S1002 to S1005 and the
-       half-year report S1027).
-   * - :guilabel:`Romania - Accounting Registers (Dynamic Reports)`
-     - `l10n_ro_dynamic_reports`
-     - :doc:`Mandatory accounting registers <romania/statutory_registers>`.
-   * - :guilabel:`Romania - Fixed Assets (eYssen)`
-     - `l10n_ro_asset`
-     - :doc:`Fixed assets <romania/fixed_assets>`: catalog of HG 2139/2004, linear, degressive and
-       accelerated depreciation.
-   * - :guilabel:`Romania - Stock Accounting`
-     - `l10n_ro_stock_account`
-     - :doc:`Romanian perpetual inventory postings <romania/inventory>`.
-   * - :guilabel:`Romania - Stock Reports`
-     - `l10n_ro_stock_report`
-     - :doc:`Stock documents and reports <romania/inventory>`: NIR, delivery note (*aviz*),
-       consumption voucher, stock card (*fișa de magazie*), inventory list.
+       half-year report S1027). The accounting registers are enabled with it. Disabling it also
+       removes the D101.
+   * - :guilabel:`Profit Tax Return (D101)`
+     - :doc:`Annual profit tax return and micro-enterprise tax <romania/d101>`. The financial
+       statements are enabled with it.
 
-.. note::
-   The Romanian SAF-T export (**D.406 declaration**) is available with the
-   :guilabel:`Romania - SAF-T D406 (Fișierul Standard de Control Fiscal)` module
-   (`l10n_ro_d406`): see :doc:`romania/saft_d406`.
+.. _localizations/romania/modules:
+
+Additional modules
+------------------
+
+The following features are not in the settings. :ref:`Install <general/install>` them from the
+:guilabel:`Apps` menu:
+
+- :guilabel:`Romania - Synchronize E-Factura`: imports the vendor bills received in the SPV into a
+  purchase journal;
+- :guilabel:`Romania - E-Transport`: declares transports of goods to the ANAF e-Transport system
+  from delivery orders and receipts (UIT code);
+- :guilabel:`Romania - CPV Code`: adds the CPV (Common Procurement Vocabulary) code to products,
+  required on some E-Factura lines.
 
 .. seealso::
    :doc:`Documentation on e-invoicing’s legality and compliance in Romania
@@ -199,11 +131,11 @@ In :menuselection:`Settings --> General Settings --> Companies --> Update Info`,
 company's :guilabel:`Tax ID` (CUI, with the `RO` prefix for VAT-registered companies) and, in the
 company's contact form, the :guilabel:`NRC` (*Număr de ordine în Registrul Comerțului*).
 
-The Romanian features of the eYssen modules are only active when the :guilabel:`Fiscal Country` of
-the company, in the :guilabel:`Taxes` section of :menuselection:`Accounting --> Configuration -->
-Settings`, is Romania. The other options of the company, such as the VAT on
-collection system and the share capital, are in the :ref:`Romanian Localization settings
-<localizations/romania/base-settings>`.
+The features of the :guilabel:`Romanian Accounting` section are only active when the
+:guilabel:`Fiscal Country` of the company, in the :guilabel:`Taxes` section of
+:menuselection:`Accounting --> Configuration --> Settings`, is Romania. The other options of the
+company, such as the VAT on collection system and the share capital, are in the :ref:`Romanian
+Localization settings <localizations/romania/base-settings>`.
 
 .. _localizations/romania/efactura:
 
@@ -213,7 +145,7 @@ E-Factura
 The standard integration described in this section sends the invoices to the ANAF *SPV* and
 receives the vendor bills. The :doc:`rules that Romanian companies add to it <romania/e_factura>`
 (invoices to individuals and Law 88/2026, submission deadline, storno invoices, SPV messages) are
-provided by the eYssen *Romania - E-Factura Extensions* module.
+enabled with the :guilabel:`E-Factura Deadlines and Messages` option.
 
 .. _localizations/romania/efactura-spv:
 
@@ -250,9 +182,9 @@ which sets the status to :guilabel:`Validated` (a failed document is listed as :
 the tab). The validated document can be downloaded with :guilabel:`Download` in the
 :guilabel:`E-Factura` tab of the invoice, and errors are logged in the chatter.
 
-With the *Romania - E-Factura Extensions* module, the invoices to individuals are reported as
-well, the invoices that are late are followed with reminders, and the messages of the SPV are
-stored: see :doc:`romania/e_factura`.
+With the :guilabel:`E-Factura Deadlines and Messages` option, the invoices to individuals are
+reported as well, the invoices that are late are followed with reminders, and the messages of the
+SPV are stored: see :doc:`romania/e_factura`.
 
 .. screenshot:: finance-fl-romania-efactura-invoice
    :menu: Accounting ‣ Customers ‣ Invoices ‣ (a sent invoice) ‣ E-Factura tab

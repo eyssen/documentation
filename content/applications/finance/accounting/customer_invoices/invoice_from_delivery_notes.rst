@@ -2,18 +2,16 @@
 Invoicing from delivery notes
 =============================
 
-The *Invoicing from Stock Picking* (`eyssen_stock_picking_invoice`) module allows invoicing
-validated delivery orders (and billing validated receipts) directly, and keeps track of the
-invoiced quantities of each transfer.
+Validated delivery orders can be invoiced directly (and validated receipts billed), and the invoiced
+quantities of each transfer are tracked. To use the feature, go to :menuselection:`Inventory -->
+Configuration --> Settings`, enable :guilabel:`Invoicing from Picking` in the :guilabel:`Operations`
+section, and :guilabel:`Save`.
 
 .. note::
-   The module installs the delivery note modules it relies on (e.g., `eyssen_stock_deliveryslip`,
-   `eyssen_stock_priced_delivery_note`) and the toolbar above the invoice lines
-   (`account_invoice_line_toolbar`), as well as the *Sales* and *Inventory* apps. It does not
-   require the Hungarian localization. When the
-   Hungarian localization is installed, the *Invoicing from Stock Picking - Hungary* module
-   (`eyssen_stock_picking_invoice_l10n_hu`) is installed automatically and adds the :ref:`Hungarian
-   rules <accounting/invoice-from-delivery/hungary>` described below.
+   The feature also installs the *Sales* and *Purchase* apps and the prices on delivery notes, and
+   turns on :guilabel:`Delivery Slip Details` in the same settings. It does not require the
+   Hungarian localization. For companies with the Hungarian localization, the :ref:`Hungarian rules
+   <accounting/invoice-from-delivery/hungary>` described below apply as well.
 
 .. _accounting/invoice-from-delivery/status:
 
@@ -48,7 +46,7 @@ Note Number` field.
    :shows: Validated delivery order with the "Invoicing" button in the header, the "Invoice Status" field ("Not invoiced"), and the "Invoiced" column in the Operations tab.
    :highlight: The "Invoicing" button, the "Invoice Status" field and the "Invoiced" column (red frames).
    :data: Demo company "YourCompany HU"; delivery order WH/OUT/00012 of 10 units, validated.
-   :module: eyssen_stock_picking_invoice
+   :module: stock_picking_invoice
    :notes: English UI, light theme, 1440px width.
 
 .. _accounting/invoice-from-delivery/from-transfer:
@@ -80,13 +78,13 @@ Adding delivery notes to an invoice
 
 On a draft invoice or bill with a selected partner, click :guilabel:`Add Products from Delivery
 Notes` above the invoice lines. In the :guilabel:`Selection of Delivery Notes` window, select the
-validated transfers that are not yet fully invoiced, and click :guilabel:`Loading Items`. The not yet
-invoiced quantities are added to the invoice lines. Quantities of transfers in the opposite
+validated transfers that are not yet fully invoiced, and click :guilabel:`Loading Items`. The not
+yet invoiced quantities are added to the invoice lines. Quantities of transfers in the opposite
 direction (e.g., a customer return on a customer invoice) are added with a negative sign.
 
 The accounting date and delivery date of the invoice are updated to the latest delivery date of the
-loaded transfers, except on a credit note created by reversing an invoice, which keeps the date of the
-original invoice.
+loaded transfers, except on a credit note created by reversing an invoice, which keeps the date of
+the original invoice.
 
 The invoice lines display the related :guilabel:`Delivery Note` and an indicator showing whether the
 line is fully delivered.
@@ -96,7 +94,7 @@ line is fully delivered.
    :shows: "Selection of Delivery Notes" dialog listing two validated delivery orders of the customer (Reference, Source and Destination Location, Contact, Source Document), with the "Loading Items" button.
    :highlight: The "Loading Items" button (red frame).
    :data: Demo customer with two validated, not invoiced delivery orders.
-   :module: eyssen_stock_picking_invoice
+   :module: stock_picking_invoice
    :notes: English UI, light theme, crop to the dialog.
 
 .. _accounting/invoice-from-delivery/options:

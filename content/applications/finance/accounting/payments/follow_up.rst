@@ -15,6 +15,9 @@ SMS, postal letter, an online **Pay Now** link, and scheduled activities.
 Configuration
 =============
 
+To enable the feature, go to :menuselection:`Accounting --> Configuration --> Settings`, tick
+:guilabel:`Payment Follow-up` in the :guilabel:`Customer Invoices` section, and :guilabel:`Save`.
+
 .. _accounting/follow_up/levels:
 
 Follow-up levels
@@ -30,7 +33,7 @@ the oldest overdue invoice has already reached is the one that applies.
 Default follow-up levels
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-A ready-to-use ladder of seven levels is created automatically when the application is installed,
+A ready-to-use ladder of seven levels is created automatically when the feature is enabled,
 so reminders can be reviewed and sent without any configuration:
 
 .. list-table::
@@ -63,14 +66,14 @@ so reminders can be reviewed and sent without any configuration:
      - Last step before legal recovery, marked :guilabel:`Final / Legal Level`.
 
 .. important::
-   Every default level ships with :guilabel:`Automatic` switched **off**. Installing the
-   application therefore never sends anything on its own: each reminder is only sent after someone
+   Every default level ships with :guilabel:`Automatic` switched **off**. Enabling the
+   feature therefore never sends anything on its own: each reminder is only sent after someone
    reviews and sends it. Automatic sending starts only once an administrator enables
    :guilabel:`Automatic` on the individual levels that should be sent unattended (see
    :ref:`accounting/follow_up/automatic`).
 
 .. tip::
-   The default ladder is safe to edit or delete — an application upgrade will not restore it. On a
+   The default ladder is safe to edit or delete — an upgrade will not restore it. On a
    multi-company database, add one ladder per company.
 
 .. screenshot:: accounting-follow-up-levels-list
@@ -84,7 +87,7 @@ To modify a level, click the record. From the form view, set the :guilabel:`Leve
 number of :guilabel:`Due Days` before the reminder is sent, then choose the channels and options:
 
 - :guilabel:`Send Email`: send the reminder by email. Select a per-level :guilabel:`Email Template`;
-  when left empty, the application's default reminder template is used.
+  when left empty, the default reminder template is used.
 - :guilabel:`Send SMS`: send an SMS text message, using the level's :guilabel:`SMS Template`.
 - :guilabel:`Send Letter (Post)`: send the reminder as a postal letter through
   :ref:`Snailmail <customer_invoices/snailmail>`.
@@ -133,7 +136,7 @@ The block is only shown on levels whose :guilabel:`Show Late-payment Interest` o
 
 .. important::
    These amounts are **display-only**. They are computed and shown on the reminder for information,
-   but the application **never** creates a journal entry — no interest or fee is posted to accounting.
+   but eYssen **never** creates a journal entry — no interest or fee is posted to accounting.
 
 .. screenshot:: accounting-follow-up-interest-settings
    :menu: Accounting ‣ Configuration ‣ Settings
@@ -324,9 +327,11 @@ the invoices of the original reminder.
 Payment risk banner on invoices
 ===============================
 
-With the *Payment Warning* module installed, a colored banner is displayed at the top of every
-customer invoice and credit note, summarizing how the customer has been paying. It appears
-automatically; there is nothing to configure.
+A colored banner can be displayed at the top of every customer invoice and credit note, summarizing
+how the customer has been paying. To enable it, go to :menuselection:`Accounting --> Configuration
+--> Settings`, tick :guilabel:`Payment Warning on Invoices` in the :guilabel:`Customer Invoices`
+section, and :guilabel:`Save`. The option is only shown when :guilabel:`Payment Follow-up` is
+enabled. If the Sales app is used, the banner is also displayed on quotations and sales orders.
 
 The banner states the customer's **average payment delay** over the last twelve months (for example,
 *This customer pays on average 12 days after the due date*) and lists the customer's **open overdue

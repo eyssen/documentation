@@ -216,9 +216,10 @@ becomes available on the ATO's BAS portal.
    liability amount needs to be created in eYssen. We recommend using a new journal for this purpose
    since deferrals will be recurring.
 
-Go to :menuselection:`Accounting --> Journal Entries --> New`. On the first journal item line, add
-the :guilabel:`Account` `21340 Deferred GST Liability` and the deferred GST balance as a
-:guilabel:`Credit`. To resume the example shown above, we credit $2,000 and save.
+Go to :menuselection:`Accounting --> Accounting --> Journal Entries`, and click :guilabel:`New`. On
+the first journal item line, add the :guilabel:`Account` `21340 Deferred GST Liability` and the
+deferred GST balance as a :guilabel:`Credit`. To resume the example shown above, we credit $2,000
+and save.
 
 .. screenshot:: finance-fl-australia-dgst-balance-credit
    :menu: Accounting ‣ Accounting ‣ Journal Entries ‣ New

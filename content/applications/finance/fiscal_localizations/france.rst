@@ -19,7 +19,7 @@ The following modules related to the French localization are available:
       - `l10n_fr_account`
       - French :ref:`fiscal localization package <fiscal_localizations/packages>` that applies only
         to companies based in mainland France and doesn't include DOM-TOMs.
-    * - :guilabel:`France - Factur-X integration with Chorus Pro`
+    * - :guilabel:`France - Peppol integration with Chorus Pro`
       - `l10n_fr_facturx_chorus_pro`
       - Adds fields needed for :ref:`submitting invoices to Chorus Pro
         <localizations/france/e-invoicing>`.
@@ -92,7 +92,7 @@ Configuration
 
 To send invoices to Chorus Pro, the following configuration is required:
 
-#. :doc:`Install </applications/general/apps_modules>` the :guilabel:`France - Factur-X integration
+#. :doc:`Install </applications/general/apps_modules>` the :guilabel:`France - Peppol integration
    with Chorus Pro` (`l10n_fr_facturx_chorus_pro`) module.
 #. :ref:`Register <accounting/e-invoicing/peppol-registration>` with Peppol, as invoices are sent
    from eYssen to Chorus Pro via the :ref:`Peppol <accounting/e-invoicing/peppol>` network.
@@ -118,7 +118,7 @@ To submit invoices to Chorus Pro, configure the relevant customers' contact form
 #. In the :guilabel:`Accounting` tab, fill in the following fields in the :guilabel:`Customer
    Invoices` section:
 
-   - :guilabel:`eInvoice format`: Select :guilabel:`BIS Billing 3.0`.
+   - :guilabel:`eInvoice format`: Select :guilabel:`EU Standard (Peppol Bis 3.0)`.
    - Make sure :guilabel:`France SIRET` is selected in the next field, then type `11000201100044`,
      the reference used by Chorus Pro.
 
@@ -137,7 +137,7 @@ To send invoices to Chorus Pro, follow these steps:
    - :guilabel:`Purchase Order Reference`: :guilabel:`Engagement Juridique` in Chorus Pro
 
 #. Confirm the invoice.
-#. Click :guilabel:`Send` and, in the :guilabel:`Print & Send` window, enable :guilabel:`By Peppol`.
+#. Click :guilabel:`Send` and, in the :guilabel:`Print & Send` window, enable :guilabel:`by Peppol`.
 #. Click :guilabel:`Send`.
 
 Once the invoice is sent, the Peppol status of the invoice is updated to :guilabel:`Done`.
@@ -346,7 +346,7 @@ The system also processes automatic sales closings daily, monthly, and annually.
 compute the sales total for the period and the cumulative grand totals from the very first sales
 entry recorded in the system.
 
-To access closings, either go to :menuselection:`Point of Sales --> Reporting --> Sales Closings` or
+To access closings, either go to :menuselection:`Point of Sale --> Reporting --> Sales Closings` or
 :menuselection:`Invoicing/Accounting --> Reporting --> Sales Closings`.
 
 .. note::

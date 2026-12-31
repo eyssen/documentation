@@ -1,37 +1,37 @@
-==============================
-Batch bank transfers (Hungary)
-==============================
+====================
+Batch bank transfers
+====================
 
-The *Batch Bank Transfer* module prepares the **bank file** for paying many vendor bills at once.
-You collect the open bills in a *batch*, check the amounts and the expected bank balance, and click
-:guilabel:`Approve`: eYssen generates the transfer file in the format of your bank, which you upload
-in your online banking. The formats of the main Hungarian banks are supported.
+A batch bank transfer collects many open vendor bills that are paid together from one bank account.
+You check the amounts and the expected bank balance, and click :guilabel:`Approve`: the batch is
+marked as sent to the bank. For Hungarian companies, eYssen also generates the transfer file in the
+:ref:`format of the bank <accounting/batch-bank-transfer/formats>`, which you upload in your online
+banking.
 
 .. note::
-   The module generates the file and keeps track of which bills were sent to the bank. It does
+   The batch keeps track of which bills were sent to the bank. It does
    **not** register payments. The bills are paid as usual when the bank statement is imported and
    :doc:`reconciled <../bank/reconciliation>`. If your bank accepts SEPA files, use :doc:`payment
    orders <payment_orders>` instead.
 
-:ref:`Install <general/install>` the :guilabel:`Batch Bank Transfer` module
-(`eyssen_batch_bank_transfer`). It requires the Hungarian localization (`eyssen_l10n_hu`, see
-:doc:`../../fiscal_localizations/hungary`). Users need the :guilabel:`Invoicing` access right to
-create and edit batches; the read-only accounting access right can only read them. Batches are
-separate for every company.
+To use batch bank transfers, go to :menuselection:`Accounting --> Configuration --> Settings`,
+enable :guilabel:`Batch Bank Transfers` in the :guilabel:`Accounting` section, and :guilabel:`Save`.
+Users need the :guilabel:`Invoicing` access right to create and edit batches; the read-only
+accounting access right can only read them. Batches are separate for every company.
 
 .. _accounting/batch-bank-transfer/prerequisites:
 
 Prerequisites
 =============
 
-- The **bank account of your company** (:menuselection:`Accounting --> Configuration --> Bank
+- The **bank account of your company** (:menuselection:`Contacts --> Configuration --> Bank
   Accounts`, or the :guilabel:`Bank Accounts` of the company contact) is filled in with its
-  :guilabel:`Bank`, and the bank has its **BIC (SWIFT) code**. The BIC decides the :ref:`file format
-  <accounting/batch-bank-transfer/formats>`. The largest Hungarian banks are loaded with the
-  Hungarian localization.
-- The **vendors have a bank account** (IBAN or Hungarian account number), and the bills you want to
-  pay are linked to it in the :guilabel:`Recipient Bank` field. A bill without a bank account can be
-  added to a batch, but the batch cannot be approved.
+  :guilabel:`Bank`. For Hungarian companies, the bank also needs its **BIC (SWIFT) code**, which
+  decides the :ref:`file format <accounting/batch-bank-transfer/formats>`. The largest Hungarian
+  banks are loaded with the Hungarian localization.
+- The **vendors have a bank account**, and the bills you want to pay are linked to it in the
+  :guilabel:`Recipient Bank` field. A bill without a bank account can be added to a batch, but if a
+  file is generated, the batch cannot be approved.
 - The bills are **posted** and not fully paid.
 
 .. _accounting/batch-bank-transfer/create:
@@ -40,7 +40,7 @@ Create a batch
 ==============
 
 Go to :menuselection:`Accounting --> Vendors --> Batch Bank Transfers` and click :guilabel:`New`.
-The batch is numbered automatically (for example *UTALASOK-000001*).
+The batch is numbered automatically (for example, *TRANSFER-000001*).
 
 .. list-table::
    :header-rows: 1
@@ -55,7 +55,8 @@ The batch is numbered automatically (for example *UTALASOK-000001*).
        earlier than today.
    * - :guilabel:`Bank Account`
      - Bank account of your company that is debited (required). The :guilabel:`Currency` of the
-       batch is the currency of this account; an account without a currency is treated as HUF.
+       batch is the currency of this account; an account without a currency is treated
+       as an account in the currency of the company.
    * - :guilabel:`Vendor Credit Notes`
      - Also load the vendor credit notes (the *Refunds* of the vendors). Off by default.
    * - :guilabel:`Customer Credit Notes`
@@ -63,8 +64,8 @@ The batch is numbered automatically (for example *UTALASOK-000001*).
 
 .. tip::
    The defaults of the two credit note options are system parameters (`1` = on, `0` = off):
-   `eyssen_batch_bank_transfer.config.default_customer_credit` for :guilabel:`Vendor Credit Notes`
-   and `eyssen_batch_bank_transfer.config.default_business_credit` for :guilabel:`Customer Credit
+   `account_batch_transfer.config.default_customer_credit` for :guilabel:`Vendor Credit Notes`
+   and `account_batch_transfer.config.default_business_credit` for :guilabel:`Customer Credit
    Notes`. Edit them in :menuselection:`Settings --> Technical --> System Parameters` in
    :ref:`developer mode <developer-mode>`.
 
@@ -73,7 +74,7 @@ The batch is numbered automatically (for example *UTALASOK-000001*).
    :shows: Draft batch with the header buttons, the bank account, bank value date and credit options, the balance forecast block and the lines list with the "Selected" toggle, amounts and partner bank accounts.
    :highlight: The header buttons and the lines list (red frame).
    :data: Draft batch with three open vendor bills in HUF, one without a vendor bank account.
-   :module: eyssen_batch_bank_transfer
+   :module: account_batch_transfer
    :notes: English UI, light theme, 1440px width.
 
 .. _accounting/batch-bank-transfer/load:
@@ -82,9 +83,9 @@ Add the bills
 =============
 
 Use one of the buttons of the draft batch. Only posted bills with an open amount, of the company and
-in the currency of the batch bank account, are loaded. The amount already sent to the bank in
-approved batches is subtracted, so a bill that has been fully sent is not proposed again, and a
-partly sent bill is proposed for the remaining amount.
+in the currency of the batch bank account, are loaded. The amount that was already sent to the bank
+and is not paid yet, and the amount planned in other draft batches, are subtracted: a bill that has
+been fully sent is not proposed again, and a partly sent bill is proposed for the remaining amount.
 
 .. list-table::
    :header-rows: 1
@@ -105,10 +106,10 @@ partly sent bill is proposed for the remaining amount.
        :menuselection:`Actions --> Add Invoices to Batch Bank Transfer`. You are brought back to the
        batch.
 
-To add bills that were **already sent to the bank** (for instance to repeat a transfer the bank
-rejected), select them in the :guilabel:`Load Invoices` list and click :menuselection:`Actions -->
-Add Previously Transferred Invoices to Batch Bank Transfer`: the line is created for the full
-amount of the bill.
+To add bills that are **already in another batch**, select them in the :guilabel:`Load Invoices`
+list and click :menuselection:`Actions --> Add Previously Transferred Invoices to Batch Bank
+Transfer`: the line is created for the full amount of the bill. Correct the amount if necessary: a
+batch that pays more than what is still owed cannot be approved.
 
 You can also work from the list of vendor bills at any time: the :guilabel:`Bank Transfer` column
 shows whether a bill has been sent to the bank (:guilabel:`Not Sent`, :guilabel:`Partially Sent` or
@@ -119,7 +120,7 @@ shows whether a bill has been sent to the bank (:guilabel:`Not Sent`, :guilabel:
    :shows: List of vendor bills with the "Bank Transfer" column, three bills selected and the Actions menu open on "Add Invoices to Batch Bank Transfer".
    :highlight: The "Bank Transfer" column and the Actions menu entry (red frame).
    :data: Vendor bills in HUF, one of them partially sent.
-   :module: eyssen_batch_bank_transfer
+   :module: account_batch_transfer
    :notes: English UI, light theme, 1440px width.
 
 .. _accounting/batch-bank-transfer/lines:
@@ -133,6 +134,8 @@ Every bill is a line of the batch. You can edit the following directly in the li
 - :guilabel:`Comment`: the message for the beneficiary. It is filled with the vendor reference and
   the payment reference of the bill.
 - :guilabel:`Selected`: marks the line, to move it to another batch (see below).
+
+The amount has to be positive.
 
 The :guilabel:`Transferred Amount` is what has already been sent to the bank for the bill in other
 approved batches. A line is shown in **red** when its amount and the transferred amount exceed the
@@ -175,25 +178,31 @@ updated when you change the lines.
 Approve the batch and send the file
 ===================================
 
-Click :guilabel:`Approve`. eYssen checks the batch, generates the file, attaches it to the batch and
-downloads it. The status changes from :guilabel:`Draft` to :guilabel:`Sent to Bank`, the
-:guilabel:`Date` becomes today, and the lines can no longer be edited. Upload the file in your
-online banking and authorize the transfers there.
+Click :guilabel:`Approve`. The status changes from :guilabel:`Draft` to :guilabel:`Sent to Bank`,
+the :guilabel:`Date` becomes today, and the date, the bank account, and the lines can no longer be
+edited. For Hungarian companies, the file is also generated, attached to the batch, and downloaded.
+Upload the file in your online banking and authorize the transfers there. For other companies, enter
+the transfers at the bank yourself.
 
 The batch cannot be approved, and an explicit message tells you why, when:
 
-- a bill has no vendor bank account (*No partner bank account set for invoice ...*);
+- it pays more for a bill than what is still owed. Transfers of other batches that are not found on
+  a bank transaction yet count as paid (see :ref:`accounting/batch-bank-transfer/reconcile`);
+- the :guilabel:`Bank Value Date` is empty;
+- a file is generated and a bill has no vendor bank account (*No partner bank account set for
+  invoice ...*);
 - the currency of the bank account does not fit the format (for example, a foreign-currency account
   with a format that only supports HUF);
 - for a foreign-currency transfer from a CIB account, the bank of the vendor has no SWIFT/BIC code.
 
 .. _accounting/batch-bank-transfer/formats:
 
-File formats
-------------
+File formats (Hungary)
+----------------------
 
-The format depends on the **BIC of the bank** of the company bank account selected on the batch.
-Any other bank gets the :guilabel:`UNG` file.
+The file is generated if the fiscal country of the company is Hungary. The format depends on the
+**BIC of the bank** of the company bank account selected on the batch. Any other bank gets the
+:guilabel:`UNG` file.
 
 .. list-table::
    :header-rows: 1
@@ -231,7 +240,7 @@ Undo
 
 Click :guilabel:`Undo` on a batch that has been sent to bank to cancel it: the attached files are
 deleted, the :guilabel:`Date` is cleared and the batch is a :guilabel:`Draft` again, so you can
-change it and generate a new file. Nothing is booked in the accounting by the module, so there is
+change it and generate a new file. Nothing is booked in the accounting by the batch, so there is
 nothing else to reverse. Undo a batch only if the file was **not** processed by the bank.
 
 .. _accounting/batch-bank-transfer/reconcile:
@@ -240,7 +249,16 @@ After the bank has processed the transfers
 ==========================================
 
 Import the bank statement (:doc:`../bank/statement_import`) and :doc:`reconcile
-<../bank/reconciliation>` the debits with the bills, as for any other payment. The
+<../bank/reconciliation>` the debits with the bills, as for any other payment. A transfer counts as
+paid when the bill is reconciled with a transaction of the same bank account that was recorded after
+the approval and is not dated before it.
+
+If the bank transaction is dated earlier or belongs to another journal, reconcile it with the bill,
+open the batch, and click :guilabel:`Mark as Settled` on the line. The payments are then linked to
+the transfer (:guilabel:`Settled By` column), and the amount is no longer deducted from what the
+bill still owes. If the reconciled payments do not reach the amount, an error is displayed.
+
+The
 :guilabel:`Bank Transfer` column of the vendor bills shows what was sent to the bank: a bill is
 :guilabel:`Fully Sent` when the approved batches cover its open amount, and :guilabel:`Partially
 Sent` when they cover only a part of it.

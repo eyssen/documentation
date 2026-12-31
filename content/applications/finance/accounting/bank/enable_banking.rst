@@ -12,9 +12,10 @@ Use it when your bank does not offer a file export you want to upload every day,
 many accounts and want the transactions and the balance check to be up to date on their own.
 
 .. note::
-   The provider is delivered by the *Online Bank Sync: Enable Banking (PSD2)* module
-   (``account_bank_sync_enablebanking``), which requires the *Online Bank Sync* module. Enable
-   Banking is a third-party service: you need an account and a registered application with them.
+   To use the provider, go to :menuselection:`Accounting --> Configuration --> Settings`, enable
+   :guilabel:`Online Bank Synchronization` in the :guilabel:`Accounting` section, :guilabel:`Save`,
+   and then enable :guilabel:`Bank Synchronization by Enable Banking`. Enable Banking is a
+   third-party service: you need an account and a registered application with them.
 
 Before you start
 ================

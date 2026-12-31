@@ -12,8 +12,10 @@ complete the payment and are then brought back to your database. No card data is
 stored by, your database.
 
 .. note::
-   The Redsys provider is provided by the eYssen ``payment_redsys`` module. It is activated
-   automatically with the module: no additional module needs to be installed.
+   In Spanish companies, go to :menuselection:`Accounting --> Configuration --> Settings`, enable
+   :guilabel:`Card Payments with Redsys` in the :guilabel:`Spanish Banks and Payments` section, and
+   :guilabel:`Save`. The online payments are installed with it. In other companies, :ref:`install
+   <general/install>` Redsys from the :guilabel:`Apps` menu.
 
 Prerequisites
 =============
@@ -84,7 +86,7 @@ eYssen configuration
 Payment methods
 ---------------
 
-When the module is installed, the :guilabel:`Card`, :guilabel:`Bizum`, :guilabel:`Visa` and
+When Redsys is installed, the :guilabel:`Card`, :guilabel:`Bizum`, :guilabel:`Visa` and
 :guilabel:`Mastercard` payment methods are activated for the provider. To
 change this, click :guilabel:`Enable Payment Methods` in the :guilabel:`Configuration` tab of the
 provider. See :ref:`payment_providers/payment_methods` for more information.

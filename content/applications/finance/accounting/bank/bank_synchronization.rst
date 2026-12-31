@@ -3,27 +3,32 @@ Bank synchronization
 =====================
 
 eYssen can fetch your bank transactions automatically instead of having you upload a statement file
-every day. The *Online Bank Sync* modules connect a bank or payment account to an eYssen journal,
-poll the provider at a fixed interval, and create the matching bank statement lines, ready for
-:doc:`reconciliation <reconciliation>`.
+every day. It connects a bank or payment account to a journal, polls the provider at a fixed
+interval, and creates the matching bank statement lines, ready for :doc:`reconciliation
+<reconciliation>`.
 
-The feature is split in two layers:
+.. _accounting/bank-sync/activate:
 
-- **Online Bank Sync** (``account_bank_sync``) provides the connections, the remote accounts, the
-  journal mapping, the scheduled import, and the secure storage of the provider credentials.
-- A **provider module** implements one specific institution or aggregator. Three are available:
+Enable the synchronization
+==========================
 
-  - **Enable Banking (PSD2)** (``account_bank_sync_enablebanking``) — a PSD2 account information
-    provider for Spanish and other European banks, with a consent given at the bank. See
-    :doc:`enable_banking`.
-  - **Nyíltbankolás Partner** (``account_bank_sync_bankszamlakivonat``) — a multi-bank aggregator
-    covering the Hungarian banks through the `bankszamlakivonat.hu` service.
-  - **Wise** (``account_bank_sync_wise``) — the Wise (formerly TransferWise) multi-currency
-    balances, including outbound payouts.
+#. Go to :menuselection:`Accounting --> Configuration --> Settings`, enable :guilabel:`Online Bank
+   Synchronization` in the :guilabel:`Accounting` section, and :guilabel:`Save`. This also switches
+   on the :ref:`full accounting <accounting/full-accounting>`.
+#. Enable at least one provider and :guilabel:`Save`:
+
+   - :guilabel:`Bank Synchronization by Enable Banking`: a PSD2 account information provider for
+     Spanish and other European banks, with a consent given at the bank. See :doc:`enable_banking`.
+   - :guilabel:`Bank Synchronization by Wise`: the multi-currency balances of Wise, including
+     outbound payouts.
+   - :guilabel:`Bank Synchronization by bankszámlakivonat.hu`: a multi-bank aggregator that covers
+     the Hungarian banks through the *Nyíltbankolás* service. It is available with the
+     :doc:`Hungarian localization <../../fiscal_localizations/hungary>`, in the :guilabel:`Hungarian
+     Invoicing` section.
 
 .. note::
-   Online synchronization requires at least one provider module. If your bank is not covered by a
-   provider, :doc:`import the statement files <statement_import>` instead.
+   If your bank is not covered by a provider, :doc:`import the statement files <statement_import>`
+   instead.
 
 .. _accounting/bank-sync/which-method:
 
@@ -57,7 +62,7 @@ data must be.
 
 The two methods work well together. Connect the journal for the day-to-day flow, then
 :ref:`back-fill the older history from a statement file <accounting/bank/import-backfill>`. When
-the *Online Bank Sync* and the file import are both installed, the lines of the file that the
+online synchronization and the file import are both enabled, the lines of the file that the
 synchronization has already booked are skipped automatically.
 
 .. _accounting/bank-sync/access-rights:
@@ -99,12 +104,12 @@ Create a connection
 Go to :menuselection:`Accounting --> Bank Sync --> Connections` and click :guilabel:`New`. Fill out:
 
 - :guilabel:`Name`: a label of your choice, e.g. the name of the bank.
-- :guilabel:`Provider`: the provider module handling this institution.
+- :guilabel:`Provider`: the provider that handles this institution.
 - :guilabel:`Environment`: :guilabel:`Sandbox` for testing, :guilabel:`Production` for live data.
 - The :guilabel:`Credentials` section, whose fields depend on the selected provider. Secrets such as
   private keys are only visible to the :guilabel:`Bank Sync / Admin` group.
 
-The :guilabel:`Capabilities` section is filled in by the provider module and tells you what the
+The :guilabel:`Capabilities` section is filled in automatically and tells you what the
 connection supports: :guilabel:`Supports statement pull`, :guilabel:`Supports FX rates`,
 :guilabel:`Supports webhooks`, :guilabel:`Supports payouts` and :guilabel:`Supports consent
 redirect`.
@@ -336,6 +341,10 @@ The status bar follows the payout through :guilabel:`Draft`, :guilabel:`Pending 
 :guilabel:`Failed` and :guilabel:`Cancelled` as the alternative outcomes. :guilabel:`Cancel` is
 available until the payout has been executed. Once the provider confirms the transfer, the payout
 receipt can be fetched and stored on the record.
+
+The status is refreshed by the *Bank Sync: poll outbound payouts* and *Bank Sync: poll outbound
+payout batches* scheduled actions. They are disabled by default; ask your system administrator to
+enable them.
 
 .. note::
    Each payout carries an idempotency key, so a network problem during sending can never result in

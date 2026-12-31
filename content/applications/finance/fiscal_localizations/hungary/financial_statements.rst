@@ -2,9 +2,8 @@
 Financial statements and e-beszámoló
 =====================================
 
-The :guilabel:`Hungary - Financial Statements` module provides the statutory financial statements
-of the Hungarian Accounting Act (*Act C of 2000*, *Számviteli törvény*) as interactive
-:doc:`dynamic reports <../../accounting/reporting/dynamic_reports>`, and exports them to the
+eYssen provides the statutory financial statements of the Hungarian Accounting Act (*Act C of 2000*,
+*Számviteli törvény*) as interactive :doc:`dynamic reports <../../accounting/reporting/dynamic_reports>`, and exports them to the
 electronic report format of the *e-beszámoló* portal (`.obr` file):
 
 - the **balance sheet "A"** (*mérleg „A” változat*);
@@ -13,12 +12,15 @@ electronic report format of the *e-beszámoló* portal (`.obr` file):
 
 Both reports are defined with :doc:`rows and formulas
 <../../accounting/reporting/financial_statement_definitions>`: every line, its account codes and
-its totals can be checked and adjusted by the accountant, and the changes are kept when the module
-is updated.
+its totals can be checked and adjusted by the accountant, and the changes are kept when eYssen is
+updated.
+
+Tick :guilabel:`Annual Financial Statements` in the :guilabel:`Hungarian Invoicing` section of
+:menuselection:`Accounting --> Configuration --> Settings` to switch the feature on. The dynamic reports are installed with it.
 
 .. note::
-   The module requires the :doc:`Hungarian year-end closing <year_closing>`, which is installed
-   with it: the closing entries of a fiscal year are left out of the statements of that year by
+   The :doc:`Hungarian year-end closing <year_closing>` is switched on together with the statements:
+   the closing entries of a fiscal year are left out of the statements of that year by
    default, so the figures are the same before and after the closing.
 
 .. _localizations/hungary/financial-statements/reports:

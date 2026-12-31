@@ -71,7 +71,7 @@ After the customer confirms a wire transfer payment, the transaction stays in th
 status* page (`/payment/status`) that forwards the customer to the order confirmation (or the portal
 document) once the transaction has been processed.
 
-With the *Payment Custom — Skip Status Page* (`payment_custom_skip_status`) module installed, the
+With the *Payment Custom — Skip Status Page* module installed, the
 customer is redirected **directly** to the confirmation page after choosing :guilabel:`Wire
 Transfer` (or any other manual payment method based on it), without passing through the status
 page. The redirection happens on the server, so it works even when the website's JavaScript is
@@ -81,7 +81,11 @@ customer clicks the :guilabel:`Skip` link of the status page. Online payment pro
 cancelled or failed payments are not affected.
 
 .. note::
-   This behavior requires the *Payment Custom — Skip Status Page* module; it has no settings.
+   This behavior requires the *Payment Custom — Skip Status Page* module, which you can
+   :ref:`install <general/install>` from the :guilabel:`Apps` menu; it has no settings.
+
+For a payment on delivery, the status page only thanks the customer for the order: no transfer data
+and no payment reference are displayed.
 
 .. seealso::
    :doc:`../payment_providers`

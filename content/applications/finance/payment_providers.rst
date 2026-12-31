@@ -156,7 +156,7 @@ Online payment providers
      -
      -
    * - :doc:`Xendit <payment_providers/xendit>`
-     - eYssen or the provider's website
+     - The provider's website
      - |V| *
      -
      -

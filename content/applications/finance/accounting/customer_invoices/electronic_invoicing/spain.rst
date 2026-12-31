@@ -27,9 +27,9 @@ requirements. Here is how eYssen ensures compliance:
 
 - **Supported formats**: eYssen supports the Facturae (XML) format required by the FACe platform for
   public sector e-invoicing in Spain. It is also compatible with XML in :abbr:`UBL (Universal
-  Business Language)` formats used within the Peppol network for cross-border transactions. eYssen
-  integrates with FACe, allowing businesses to submit e-invoices directly to Spanish public
-  authorities. eYssen also facilitates compliance with the SII system, enabling automated and near
+  Business Language)` formats used within the Peppol network for cross-border transactions. The
+  signed Facturae file is generated in eYssen and then uploaded to FACe by the user.
+  eYssen also facilitates compliance with the SII system, enabling automated and near
   real-time reporting of VAT-related data to the Spanish Tax Agency.
 - **Secure storage and retrieval**: In compliance with Spanish regulations requiring invoices to be
   stored for a minimum of four years, eYssen securely archives all invoices in a tamper-proof

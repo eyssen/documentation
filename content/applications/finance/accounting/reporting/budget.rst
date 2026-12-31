@@ -12,8 +12,9 @@ budget line follows, and **budgets**, which say *how much* is planned on those p
 period, optionally per analytic account.
 
 .. note::
-   Budgets are provided by the *Budget Management* module, which is installed together with
-   :guilabel:`eYssen Accountant`.
+   Budgets are switched on together with the :ref:`full accounting <accounting/full-accounting>`, or
+   separately with the :guilabel:`Budgets` option in the :guilabel:`Accounting` section of
+   :menuselection:`Accounting --> Configuration --> Settings`.
 
 .. _accounting/budget/positions:
 
@@ -74,11 +75,12 @@ Then add the budget lines in the :guilabel:`Budget Lines` tab. For each line, se
 Follow the budget
 =================
 
-Three amounts are computed on each line as entries are posted:
+Three amounts are computed on each line:
 
 :guilabel:`Practical Amount`
-   What has actually been earned or spent so far, taken from the posted journal items of the
-   accounts of the budgetary position (and of the analytic account, when one is set).
+   What has actually been earned or spent so far, taken from the journal items on the accounts of
+   the budgetary position, including those of entries that are not posted yet. When an analytic
+   account is set, the amount comes from its analytic items.
 
 :guilabel:`Theoretical Amount`
    What should have been earned or spent at today's date, i.e. the planned amount prorated over the
@@ -121,8 +123,8 @@ A budget goes through a short approval flow, shown in the status bar:
 Budgets Analysis
 ================
 
-:menuselection:`Accounting --> Reporting --> Management --> Budgets Analysis` opens all budget lines of
-all budgets in one place, with list, pivot and graph views. Cancelled budgets are excluded by
+:menuselection:`Accounting --> Reporting --> Management --> Budgets Analysis` opens all budget lines
+of all budgets in one place, with list, pivot and graph views. Cancelled budgets are excluded by
 default and the lines are grouped by budget. Use it to compare several budgets, to analyze the
 achievement per analytic account, or to build a pivot of planned versus practical amounts.
 

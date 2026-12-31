@@ -57,6 +57,16 @@ following options:
 - :guilabel:`Ask after 3 validations without edits`
 - :guilabel:`Never`
 
+The option only works if :guilabel:`Auto-validate bills` is enabled in the :guilabel:`Vendor Bills`
+section of :menuselection:`Accounting --> Configuration --> Settings`, which is the default.
+
+.. seealso::
+   :doc:`/applications/productivity/ai/vendor_bills`
+
+To record purchases that are documented with a receipt instead of an invoice, enable
+:guilabel:`Purchase Receipt` in the same section. This adds the :menuselection:`Accounting -->
+Vendors --> Receipts` menu.
+
 .. _accounting/vendor_bills/bill-completion:
 
 Bill completion

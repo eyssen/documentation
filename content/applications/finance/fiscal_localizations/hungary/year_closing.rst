@@ -2,8 +2,12 @@
 Year-end closing and opening (Hungary)
 ===========================================
 
-The :guilabel:`Hungary - Year-end Closing` module generates the year-end closing entries of the
-Hungarian chart of accounts according to the Accounting Act (*Act C of 2000*), one step at a time.
+eYssen generates the year-end closing entries of the Hungarian chart of accounts according to the
+Accounting Act (*Act C of 2000*), one step at a time. Tick :guilabel:`Year-end Closing` in the
+:guilabel:`Hungarian Invoicing` section of :menuselection:`Accounting --> Configuration -->
+Settings` to switch the feature on. Switching it off also removes the :doc:`financial statements
+<financial_statements>`.
+
 Every step creates a **draft** journal entry that can be reviewed before it is posted:
 
 #. cost types (class 5) are transferred to the expense accounts (class 8);
@@ -15,7 +19,8 @@ Every step creates a **draft** journal entry that can be reviewed before it is p
 
 .. note::
    - The closing works on a fiscal year defined in :menuselection:`Accounting --> Configuration -->
-     Accounting --> Fiscal Year` (see :ref:`year-end/fiscal-years`). Create the fiscal year first.
+     Accounting --> Fiscal Year` (see :ref:`year-end/fiscal-years`). The menu is displayed when
+     :guilabel:`Fiscal Years` is enabled in the settings. Create the fiscal year first.
    - Every user with accounting access can open the closings, but only **accounting
      administrators** can create them and run the steps.
    - Run the closing on the main company: its branches are included.
@@ -158,7 +163,7 @@ Split-dated journal items
 -------------------------
 
 Journal items whose date differs from the date of their journal entry across the fiscal year
-boundary (data migrated from earlier versions can contain such items) are left out by the closing.
+boundary (imported data can contain such items) are left out by the closing.
 Steps 1 and 2 stop and list these items. Enable :guilabel:`Skip Split-date Check` to continue
 anyway: the warning is then written into the generated entry.
 

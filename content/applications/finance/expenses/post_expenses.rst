@@ -49,6 +49,11 @@ After posting the expenses to an accounting journal, a :guilabel:`Journal Entry`
 appears at the top of the screen. Click the :guilabel:`Journal Entry` smart button, and the details
 for the journal entry appear, with a status of :guilabel:`Posted`.
 
+.. note::
+   If an :doc:`approval rule <../accounting/customer_invoices/invoice_approval>` applies to the
+   reversal of the journal entry, a posted report can only be reset by a user who can give this
+   approval. Other users get a message, and the report does not change.
+
 .. screenshot:: finance-expenses-post-expenses-post-one
    :menu: Expenses ‣ Expense Reports ‣ (an approved report)
    :shows: An approved expense report form with the "Post Journal Entries", "Refuse" and "Reset to Draft" buttons in the header and the "Approved" status in the status bar.

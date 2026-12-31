@@ -2,22 +2,25 @@
 VAT return with NAV eÁFA (eVAT M2M)
 ===================================
 
-The :guilabel:`Hungary - eVAT (eÁFA M2M) VAT Return` (`l10n_hu_evat`) module files the Hungarian VAT
-return through the *eÁFA* machine-to-machine interface of NAV instead of an ÁNYK form. eYssen builds
-the VAT **analytics** of the period from the posted journal entries (one line per source document,
+eYssen can file the Hungarian VAT return through the *eÁFA* machine-to-machine interface of NAV instead
+of an ÁNYK form. Tick :guilabel:`eVAT Return (eÁFA)` in the :guilabel:`Hungarian Invoicing` section of
+:menuselection:`Accounting --> Configuration --> Settings` to switch the feature on; switching it off
+later deletes the returns.
+
+eYssen builds the VAT **analytics** of the period from the posted journal entries (one line per source document,
 classified with the *standard tax codes* of NAV), validates them with the rules and the XML schema
 published by NAV, uploads them in the background, follows the processing at NAV, and finally an
 approver submits the legally binding return. Self-revisions and corrections of submitted returns are
 supported.
 
 .. note::
-   - The module requires `eyssen_l10n_hu` and uses the technical user of the :doc:`NAV Online Számla
-     reporting <nav_online_invoice>`.
+   - The feature uses the technical user of the :doc:`NAV Online Számla reporting
+     <nav_online_invoice>`.
    - Returns can only be generated for companies whose currency is HUF.
-   - The module is independent of the :doc:`ÁNYK form packages <vat_return>`; use one of the two
+   - The feature is independent of the :doc:`ÁNYK tax returns <vat_return>`; use one of the two
      methods for a given period. The domestic recapitulative M sheets and the EC recapitulative
-     statement (`A60`) are not part of this module: the partner-level data travel in the analytics
-     lines, and the recapitulative statement is prepared with the ÁNYK form package.
+     statement (`A60`) are not part of this feature: the partner-level data travel in the analytics
+     lines, and the recapitulative statement is prepared with the ÁNYK tax returns.
 
 Configuration
 =============
@@ -30,9 +33,9 @@ Two access rights are available in the :guilabel:`Hungarian eVAT` category of th
 - :guilabel:`eVAT User`: create, generate, validate and upload returns, reopen aborted returns, and
   fetch the NAV documents;
 - :guilabel:`eVAT Approve`: everything above, plus delete draft returns and **submit** the return to
-  NAV. The administrator receives this right at installation.
+  NAV. The administrator receives this right when the feature is switched on.
 
-The configuration menus require the :guilabel:`Administrator` accounting access right.
+The configuration menus require the :guilabel:`Advisor` accounting access right.
 
 Settings
 --------
@@ -185,6 +188,6 @@ Scheduled actions and limitations
 Two scheduled actions are created: *eVAT: poll NAV processing status* (every 5 minutes) and *eVAT:
 remove finished one-shot upload jobs* (hourly).
 
-The following are not supported in the current module version: the sheets for animal disease
+The following are not supported in the current version: the sheets for animal disease
 deferment, bad debt, chassis numbers and new means of transport; attachments to the return; and the
 automatic handling of lapsed residual tax. There is no PDF print of the return.

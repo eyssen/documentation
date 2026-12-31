@@ -20,8 +20,8 @@ Main currency
 -------------
 
 The **main currency** is defined by default according to the company's country. You can change it by
-going to :menuselection:`Accounting --> Configuration --> Settings`, and changing the currency in the
-:guilabel:`Main Currency` setting of the :guilabel:`Currencies` section.
+going to :menuselection:`Accounting --> Configuration --> Settings`, and changing the currency in
+the :guilabel:`Main Currency` setting of the :guilabel:`Currencies` section.
 
 .. _multi-currency/config-enable:
 
@@ -60,47 +60,15 @@ tab, click :guilabel:`Add a line` to create a new rate.
    :notes: English UI, light theme, 1440px width.
 
 .. _multi-currency/config-rates-auto:
+.. _multi-currency/config-rates-live:
 
 Automatic update
 ~~~~~~~~~~~~~~~~
 
-The *eYssen currency rate updater* (`eyssen_currency_rate_live_community`) module retrieves the
-currency rates automatically from a web service. When at least two currencies are active, the
-:guilabel:`Update currency exchange rates` setting appears in the :guilabel:`Currencies` section of
-:menuselection:`Accounting --> Configuration --> Settings`:
-
-- :guilabel:`Provider`: the web service from which the rates are retrieved (e.g., the European
-  Central Bank). The default provider depends on the company's country.
-- :guilabel:`Interval Unit`: :guilabel:`Manually`, :guilabel:`Daily`, :guilabel:`Weekly`, or
-  :guilabel:`Monthly`.
-- :guilabel:`Next running time`: the date of the next automatic update.
-
-Click the :icon:`fa-refresh` (:guilabel:`Update now`) button to update the rates immediately. The
-provider of each rate is displayed in the :guilabel:`Exchange Provider` column of the currency's
-:guilabel:`Rates` tab.
-
-.. screenshot:: accounting-multi-currency-automatic-rates
-   :menu: Accounting ‣ Configuration ‣ Settings
-   :shows: "Currencies" section with the "Main Currency" setting and the "Update currency exchange rates" setting (provider, interval, next running time and the refresh button).
-   :highlight: The "Update currency exchange rates" setting (red frame).
-   :data: Demo company "YourCompany HU" with EUR and USD active; provider "European Central Bank", interval "Daily".
-   :module: account, eyssen_currency_rate_live_community
-   :notes: English UI, light theme, 1440px width, crop to the section. The setting labels may appear in Hungarian in the current module version.
-
-.. note::
-   The *MNB* rate provider for Hungarian companies is described in the Hungarian fiscal
-   localization documentation: :ref:`localizations/hungary/mnb`.
-
-.. _multi-currency/config-rates-live:
-
-Live currency exchange rates
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-The *Live Currency Exchange Rate* updater is the successor of the updater described above. It
-cannot be installed together with the earlier updater or its Hungarian MNB extension; a database is
-switched from one to the other by your system administrator. With it, the :guilabel:`Automatic
-Currency Rates` setting appears below :guilabel:`Main Currency` in :menuselection:`Accounting -->
-Configuration --> Settings` when several currencies are used:
+To retrieve the currency rates automatically from a web service, go to :menuselection:`Accounting
+--> Configuration --> Settings`, enable :guilabel:`Currency Rate Live` in the :guilabel:`Currencies`
+section, and :guilabel:`Save`. When at least two currencies are active, the :guilabel:`Automatic
+Currency Rates` setting appears below :guilabel:`Main Currency`:
 
 - :guilabel:`Provider`: :guilabel:`European Central Bank`, :guilabel:`Hungarian National Bank`,
   :guilabel:`National Bank of Romania (BNR)`, :guilabel:`xe.com` or :guilabel:`Central Bank of the
@@ -116,9 +84,14 @@ Configuration --> Settings` when several currencies are used:
 
 Each update, scheduled (*Currency: exchange rate update*, checked daily) or manual, loads the rates
 of every day after the :guilabel:`Last Rate Date` up to today, so that days missed (for example,
-while the server was stopped) are filled in. The rates are stored on the parent company with the
+while the server was stopped) are filled in. The first update loads the rates of the last seven days
+at most. The rates are stored on the parent company with the
 date the provider published them, and the provider is shown in the :guilabel:`Exchange Provider`
 column of the currency's :guilabel:`Rates` tab.
+
+A scheduled update does not replace a rate that was entered or corrected manually. :guilabel:`Update
+now` also loads the rates of the :guilabel:`Last Rate Date` again and replaces manual rates of the
+loaded days.
 
 To load the rates of a past period, click :guilabel:`Load a date range`, set :guilabel:`From` and
 :guilabel:`To`, tick :guilabel:`Overwrite existing rates` to replace the rates that already exist
@@ -135,8 +108,11 @@ period.* is shown when no rate was received.
    :module: currency_rate_live
    :notes: English UI, light theme, 1440px width, crop to the section and the dialog.
 
-The rate information and the :guilabel:`Fixed Currency Rate` field of the invoices and bills are
-the same as with the earlier updater (see :ref:`multi-currency/fixed-rate`).
+.. note::
+   - The *MNB* rate provider for Hungarian companies is described in the Hungarian fiscal
+     localization documentation: :ref:`localizations/hungary/mnb`.
+   - The rate information and the :guilabel:`Fixed Currency Rate` field on invoices and bills are
+     described in :ref:`multi-currency/fixed-rate`.
 
 .. _multi-currency/config-exch-diff:
 
@@ -205,7 +181,7 @@ document itself.
 Fixed currency rate
 ~~~~~~~~~~~~~~~~~~~
 
-With the *eYssen currency rate updater* module, the invoice form displays the currency rate used
+When :guilabel:`Currency Rate Live` is enabled, the invoice form displays the currency rate used
 for the document and the date and provider of the applied rate below the journal. The rate
 information is colored green if a rate of the relevant day is available, orange if the rate of the
 previous day is used, and red if an older rate is used.
@@ -219,7 +195,7 @@ vendor's bill). A credit note created from a document with a fixed rate uses the
    :shows: Draft vendor bill in EUR; below the Journal field, the currency rate information line and the "Fixed Currency Rate" field filled in.
    :highlight: The rate information and the "Fixed Currency Rate" field (red frame).
    :data: Demo company "YourCompany HU" (HUF); vendor bill in EUR with a fixed rate of 395.50.
-   :module: account, eyssen_currency_rate_live_community
+   :module: account, currency_rate_live
    :notes: English UI, light theme, 1440px width, crop to the upper part of the form.
 
 .. screenshot:: accounting-multi-currency-invoice-currency
@@ -229,6 +205,18 @@ vendor's bill). A credit note created from a document with a fixed rate uses the
    :data: Demo company "YourCompany HU"; invoice in EUR.
    :module: account
    :notes: English UI, light theme, 1440px width, crop to the upper part of the form.
+
+.. _accounting/multi-currency/both-currencies:
+
+Amounts in both currencies in lists
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To compare the amounts of invoices in both currencies, go to :menuselection:`Accounting -->
+Configuration --> Settings`, enable :guilabel:`Both Currencies in Lists` in the :guilabel:`Invoice
+Details` section, and :guilabel:`Save`. The setting is visible when several currencies are active.
+The lists of invoices, bills, and credit notes then show the amounts in the currency of the document
+and in the currency of the company, with a total for the company currency. The documents can also be
+grouped by :guilabel:`Currency`.
 
 .. _multi-currency/mca-payment:
 

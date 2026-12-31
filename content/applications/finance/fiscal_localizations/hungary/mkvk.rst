@@ -5,19 +5,24 @@ MKVK data export for the auditor
 The Chamber of Hungarian Auditors (:abbr:`MKVK (Magyar Könyvvizsgálói Kamara)`) defines standard
 XML formats in which accounting software hands over data to the auditor. Two exports are available:
 
-- `l10n_hu_mkvk`: the **general ledger items** of a period in the *AuditXML* format (schema version
+- the **general ledger items** of a period in the *AuditXML* format (schema version
   1.0.23.0);
-- `l10n_hu_mkvk_stock`: the **inventory analytics** at a cut-off date in the *Audit XML* format
+- the **inventory analytics** at a cut-off date in the *Audit XML* format
   (schema version 19.0.1.6).
 
 Both files are validated against the official XSD schema before they can be downloaded. The exports
-can be created by users with the :guilabel:`Administrator` accounting access right; accountants can
+can be created by users with the :guilabel:`Advisor` accounting access right; accountants can
 view and download them.
 
 Configuration
 =============
 
-In :menuselection:`Accounting --> Configuration --> Settings`, section :guilabel:`MKVK adatexport`:
+In :menuselection:`Accounting --> Configuration --> Settings`, section :guilabel:`Hungarian
+Invoicing`, tick :guilabel:`Audit Data Export (MKVK)` for the general ledger export; this also installs
+the *Inventory* app. The :guilabel:`Stocktaking in the Audit Export` option then appears: tick it for
+the inventory export.
+
+In section :guilabel:`MKVK adatexport` of the same page:
 
 - :guilabel:`MKVK short company name`: a short mnemonic used in the file names;
 - :guilabel:`MKVK technical account`: an interposed account (e.g., `4999`) used to pair journal

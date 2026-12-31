@@ -346,7 +346,8 @@ received.
    The stock interim accounts and the price difference account are used with **Anglo-Saxon
    accounting**. It is enabled by default for most fiscal localizations and can be checked in
    :menuselection:`Accounting --> Configuration --> Settings`, in the :guilabel:`Anglo-Saxon
-   Accounting` section (provided by the *Odoo 18 Accounting Community* module).
+   Accounting` section (part of the :ref:`full accounting
+   <accounting/full-accounting>`).
 
 Configure a :guilabel:`Price Difference Account` by selecting the :icon:`oi-arrow-right`
 :guilabel:`(Internal link)` icon next to the :guilabel:`Product Category` field on the product page.
@@ -402,8 +403,8 @@ received from the vendor. When the bill is received from vendor for 8 tables:
 In eYssen
 *********
 
-Once the vendor requests payment, navigate to the :menuselection:`Purchase --> Orders -->
-Purchase Orders` and select the :abbr:`PO (Purchase Order)` for 8 tables. Inside the :abbr:`PO (Purchase
+Once the vendor requests payment, navigate to the :menuselection:`Purchase --> Orders --> Purchase
+Orders` and select the :abbr:`PO (Purchase Order)` for 8 tables. Inside the :abbr:`PO (Purchase
 Order)`, select :guilabel:`Create Bill`.
 
 Switch to the :guilabel:`Journal Items` tab to view how `$80` is transferred from the holding

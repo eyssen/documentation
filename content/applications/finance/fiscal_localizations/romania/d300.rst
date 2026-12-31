@@ -4,11 +4,11 @@
 D300 VAT return and e-TVA
 =========================
 
-The :guilabel:`Romania - D300 VAT Return (Decont de TVA)` (`l10n_ro_d300`) module prepares the
+eYssen prepares the
 Romanian VAT return, form **D300** (*Decont de taxă pe valoarea adăugată*), in the model of
 **OPANAF 174/2026**, which applies to the periods from January 2026. The return is computed from
 the posted journal items of the period, validated, and exported as the XML file that is filed with
-:abbr:`ANAF (Agenția Națională de Administrare Fiscală)`. The module also compares the return with
+:abbr:`ANAF (Agenția Națională de Administrare Fiscală)`. eYssen also compares the return with
 the pre-filled VAT return that ANAF prepares for the taxpayer in the **RO e-TVA** system.
 
 This page describes the specific features of the D300. The general flow of the Romanian
@@ -18,9 +18,10 @@ declarations (statuses, deadlines, DUK validation, filing) is described in
 Configuration
 =============
 
-:ref:`Install <general/install>` the :guilabel:`Romania - D300 VAT Return (Decont de TVA)` module.
-Then check, in :menuselection:`Accounting --> Configuration --> Settings`, section :guilabel:`Romanian
-ANAF Declarations` (see :ref:`localizations/romania/declarations/configuration`):
+Go to :menuselection:`Accounting --> Configuration --> Settings`, tick :guilabel:`VAT Return (D300)`
+in the :guilabel:`Romanian Accounting` section, and :guilabel:`Save`. Then check, in
+:menuselection:`Accounting --> Configuration --> Settings`, section :guilabel:`Romanian ANAF
+Declarations` (see :ref:`localizations/romania/declarations/configuration`):
 
 - the **declarant** (last name, first name, position): mandatory;
 - the **main CAEN code** of the company: 4 digits, mandatory;
@@ -56,7 +57,7 @@ Prepare the VAT return
 
 .. note::
    A new return for a period before January 2026 can be computed, but it cannot be validated or
-   exported: the module contains the D300 model of OPANAF 174/2026 only. Periods before 2026 must be
+   exported: only the D300 model of OPANAF 174/2026 is available. Periods before 2026 must be
    filed with the model in force at the time.
 
 How the rows are computed
@@ -197,8 +198,8 @@ the rows to check.
 
 For each difference, check the documents behind the row with the audit icon. If the cause is a wrong
 or missing document, correct the accounting and click :guilabel:`Recompute`; if the return is right,
-keep the difference and be ready to explain it. The imported e-TVA values are kept when the return is
-recomputed.
+keep the difference and be ready to explain it. The imported e-TVA values are kept when the return
+is recomputed.
 
 .. seealso::
    - :doc:`declarations`

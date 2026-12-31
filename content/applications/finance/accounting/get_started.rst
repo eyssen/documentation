@@ -4,9 +4,9 @@
 Get started
 ===========
 
-When you first open the Accounting app, the accounting dashboard (:menuselection:`Accounting --> Dashboard`) welcomes you with a
-step-by-step onboarding banner that helps you get started. The banner is displayed as long as no
-entry has been recorded in the journals, and until you close it.
+When you first open the Accounting app, the accounting dashboard (:menuselection:`Accounting -->
+Dashboard`) welcomes you with a step-by-step onboarding banner that helps you get started. The
+banner is displayed as long as no entry has been recorded in the journals, and until you close it.
 
 The settings visible in the onboarding banner can still be modified later by going to
 :menuselection:`Accounting --> Configuration --> Settings`.
@@ -16,10 +16,50 @@ The settings visible in the onboarding banner can still be modified later by goi
      according to the country selected at the creation of the database. This way, the right
      accounts, reports, and taxes are ready-to-go. :ref:`Click here <fiscal_localizations/packages>`
      for more information about Fiscal Localization Packages.
-   - The full accounting features described in this documentation (journals, ledgers, financial
-     reports, assets, budgets, lock dates, etc.) are provided by the *Odoo 18 Accounting Community*
-     (`om_account_accountant`) and *eYssen Accountant* (`eyssen_accountant`) modules. When they are
-     installed, the app is displayed as **Accounting** instead of **Invoicing**.
+   - Bank reconciliation, printable financial reports, assets, budgets, lock dates, and other
+     accounting features are switched on together with the :ref:`Full Accounting
+     <accounting/full-accounting>` option. The app is then displayed as **Accounting** instead of
+     **Invoicing**.
+
+.. _accounting/full-accounting:
+
+Full accounting
+===============
+
+To use the complete accounting, open the settings of the app (:menuselection:`Invoicing -->
+Configuration --> Settings`), enable :guilabel:`Full Accounting` in the :guilabel:`Accounting`
+section, and :guilabel:`Save`. It switches on the following options of the same section:
+
+.. list-table::
+   :header-rows: 1
+   :widths: 35 65
+
+   * - Option
+     - Description
+   * - :guilabel:`Accounting Menus`
+     - The :guilabel:`Accounting` menu with the journals, account groups, and bank statements.
+   * - :guilabel:`Bank Reconciliation`
+     - :doc:`Matching of bank transactions <bank/reconciliation>` with invoices and payments.
+   * - :guilabel:`Assets and Depreciation`
+     - :doc:`Register of assets <vendor_bills/assets>` with their depreciation entries.
+   * - :guilabel:`Budgets`
+     - :doc:`Comparison of planned and actual amounts <reporting/budget>`.
+   * - :guilabel:`Fiscal Years and Lock Dates`
+     - :ref:`Fiscal years <accounting-setup-fiscal-years>` and :doc:`lock dates
+       <reporting/year_end>`.
+   * - :guilabel:`Recurring Payments`
+     - :ref:`Payments created regularly from a template <accounting/payments/recurring>`.
+   * - :guilabel:`Accounting Reports in PDF` and :guilabel:`Cash, Bank and Day Books`
+     - :doc:`Printable financial reports <reporting/pdf_reports>`.
+
+The remaining options of the section, such as :guilabel:`Cash Register`, :guilabel:`Batch Bank
+Transfers`, :guilabel:`Dynamic Financial Reports`, or the import formats of bank statements, are
+switched on separately and are described with the feature they belong to.
+
+.. warning::
+   Switching off an option that is part of the full accounting switches off
+   :guilabel:`Full Accounting` as well. Switching off :guilabel:`Assets and Depreciation` or
+   :guilabel:`Budgets` deletes the recorded assets or budgets.
 
 Accounting onboarding banner
 ============================
@@ -77,8 +117,9 @@ year's results.
    :notes: English UI, light theme, 1440px width, crop to the section.
 
 .. note::
-   This feature is provided by the *Odoo 18 Fiscal Year & Lock Date* (`om_fiscal_year`) module,
-   which also adds the :menuselection:`Accounting --> Accounting --> Lock Dates` menu.
+   Fiscal years require the :guilabel:`Fiscal Years and Lock Dates` option in the
+   :guilabel:`Accounting` section of the settings. It also adds the :menuselection:`Accounting -->
+   Accounting --> Lock Dates` menu.
 
 .. _accounting-setup-chart:
 
@@ -164,7 +205,8 @@ Online Payments
 ---------------
 
 To let your customers pay their invoices online, go to :menuselection:`Accounting --> Configuration
---> Online Payments --> Payment Providers` and :doc:`enable the desired providers <../payment_providers>`.
+--> Online Payments --> Payment Providers` and :doc:`enable the desired providers
+<../payment_providers>`.
 
 .. seealso::
    * :doc:`bank`

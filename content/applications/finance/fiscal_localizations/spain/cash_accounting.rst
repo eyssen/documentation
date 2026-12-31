@@ -10,7 +10,7 @@ collected or paid, and at the latest on **31 December of the year following the 
 (LIVA arts. 163 decies to sexiesdecies). The ordinary rule is the opposite: VAT is due when the
 invoice is issued.
 
-The Spanish localization (*Spain - Accounting (PGCE 2008)*, `l10n_es`) supports the regime for:
+The Spanish localization supports the regime for:
 
 - **companies under the regime**: their domestic sales and purchases follow the cash accounting
   rules;
@@ -204,7 +204,7 @@ Effects on the declarations
 ===========================
 
 The AEAT declarations of the Accounting app take the regime into account, as long as they are
-installed (see :doc:`aeat_declarations`):
+enabled (see :doc:`aeat_declarations`):
 
 - **Modelo 303**: the operations under the regime are reported when they accrue, in the boxes of
   their ordinary tax. Boxes [62]/[63] and [74]/[75] report the operations under the regime when

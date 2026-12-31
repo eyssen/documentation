@@ -30,10 +30,8 @@ compliance:
 - **Supported formats**: eYssen supports formats such as Facturae XML, required for compliance with
   the FACe and e-Factura Euskadi platforms. Additionally, eYssen integrates with the TicketBAI
   system, ensuring all invoices meet the technical and legal standards for secure submission to tax
-  authorities. eYssen enables businesses to submit e-invoices seamlessly to the FACe platform for
-  national compliance and the e-Factura Euskadi system for regional public administration
-  transactions. Furthermore, eYssen supports compliance with the TicketBAI initiative, specific to
-  the Basque Country.
+  authorities. The Facturae file is generated in eYssen and then uploaded to FACe or e-Factura
+  Euskadi by the user.
 - **Secure storage and retrieval**: In accordance with regulations requiring invoices to be stored
   for a minimum of 6 years, eYssen provides a secure, tamper-proof archive for all invoices,
   allowing easy access for audits and tax reviews.

@@ -5,181 +5,218 @@
 Hungary
 =======
 
-The Hungarian localization combines the standard :guilabel:`Hungary - Accounting` package with a set
-of *eYssen* modules. Together they cover invoicing according to the Hungarian VAT Act, real-time
-data reporting to the :abbr:`NAV (Nemzeti Adó- és Vámhivatal, National Tax and Customs
-Administration)` *Online Számla* system, pro-forma and advance invoices, the VAT return (through
-ÁNYK forms or the NAV eÁFA machine-to-machine interface), fixed assets, the auditor data export of
-the Chamber of Hungarian Auditors (MKVK), the environmental product fee (KVTD), the extended producer
-responsibility (EPR), EU OSS sales, the download and posting of the cash register logs from NAV,
-the statutory financial statements with the e-beszámoló export, the year-end closing and opening
-entries, and the official exchange rates of the Hungarian National Bank (MNB).
+The Hungarian localization covers invoicing according to the Hungarian VAT Act, real-time data
+reporting to the :abbr:`NAV (Nemzeti Adó- és Vámhivatal, National Tax and Customs Administration)`
+*Online Számla* system, the import of vendor bills from NAV, pro-forma and advance invoices, the VAT
+return (through ÁNYK forms or the NAV eÁFA machine-to-machine interface), the Intrastat file, fixed
+assets, the auditor data export of the Chamber of Hungarian Auditors (MKVK), the environmental
+product fee (KVTD), the extended producer responsibility (EPR), EU OSS sales, the download and
+posting of the cash register logs from NAV, the statutory financial statements with the e-beszámoló
+export, the year-end closing and opening entries, and the official exchange rates of the Hungarian
+National Bank (MNB).
 
 .. _localizations/hungary/modules:
 
 Modules
 =======
 
-:ref:`Install <general/install>` the following modules to get the features of the Hungarian
-localization. Only the first two are required for invoicing; install the others according to the
-needs of the company.
+Select :guilabel:`Hungary` as the country of the company (or choose the :guilabel:`Hungary` package
+in :menuselection:`Accounting --> Configuration --> Settings --> Fiscal Localization`): the Hungarian
+chart of accounts, journals, taxes and tax groups are loaded. The other features are switched on in
+:menuselection:`Accounting --> Configuration --> Settings`. Only the first one is required for
+invoicing; switch on the others according to the needs of the company.
 
 .. list-table::
    :header-rows: 1
    :widths: 25 25 50
 
-   * - Name
-     - Technical name
+   * - Setting
+     - Where
      - Description
-   * - :guilabel:`Hungary - Accounting`
-     - `l10n_hu`
-     - Standard fiscal localization package: base data for Hungarian companies.
-   * - :guilabel:`Magyar számlázás és NAV adatszolgáltatás`
-     - `eyssen_l10n_hu`
-     - Hungarian chart of accounts, journals, taxes and tax groups, invoice layout, Hungarian tax
-       numbers on contacts, fulfillment date, corrective, aggregate and continuous-fulfillment
-       invoices, and the :doc:`NAV Online Számla data reporting <hungary/nav_online_invoice>`.
-   * - :guilabel:`Magyar számlázás (Pro-Forma)`
-     - `eyssen_l10n_hu_proforma`
-     - :doc:`Pro-forma invoices <hungary/proforma>` (*díjbekérő*) and advance invoices created from
-       their payment.
-   * - :guilabel:`eYssen Sale Stock Delivery Date`
-     - `eyssen_l10n_hu_sale_stock_delivery_date`
-     - Keeps the :ref:`fulfillment date <localizations/hungary/fulfillment-date>` rules of the
-       localization when the *Inventory* and *Sales* apps are used together.
-   * - :guilabel:`Magyar könyvelés és ÁNYK adatszolgáltatás`
-     - `eyssen_l10n_hu_accountant`
-     - Base of the :doc:`ÁNYK tax returns <hungary/vat_return>`, the VAT analytics report and
-       :doc:`accounting tools <hungary/accounting_tools>` for accountants.
-   * - :guilabel:`ABEV 2024`, :guilabel:`ABEV 2025`, :guilabel:`ABEV 2026`
-     - `eyssen_l10n_hu_abev_24`, `eyssen_l10n_hu_abev_25`, `eyssen_l10n_hu_abev_26`
-     - Yearly form packages of the VAT return (`2465`, `2565`, `2665`) and the EC recapitulative
-       statement (`24A60`, `25A60`, `26A60`), exported as XML files that can be imported into ÁNYK.
-   * - :guilabel:`Hungary - eVAT (eÁFA M2M) VAT Return`
-     - `l10n_hu_evat`
+   * - :guilabel:`Hungarian Invoicing and NAV Data Reporting`
+     - :guilabel:`Hungarian Invoicing` block
+     - Hungarian tax numbers on contacts, fulfillment date, corrective, aggregate and
+       continuous-fulfillment invoices, customs tariff numbers, document layout, and the :doc:`NAV Online
+       Számla data reporting <hungary/nav_online_invoice>`. Set per company; the basis of most features
+       below.
+   * - :guilabel:`Accounting Date by the Entered Date`
+     - Same block, when the Hungarian invoicing is on
+     - The :ref:`accounting date <localizations/hungary/accounting-date>` of an invoice follows the date
+       entered on it.
+   * - :guilabel:`Hungarian Fixed Assets`
+     - Same block
+     - :doc:`Hungarian fixed asset accounting <hungary/assets>`: rate-based depreciation, corporate tax
+       depreciation, activation and disposal entries, protocols. Does not need the Hungarian invoicing.
+   * - :guilabel:`Hungarian Intrastat`
+     - Same block
+     - File of the Hungarian :doc:`Intrastat <../accounting/reporting/intrastat>` reports 2010 (sales)
+       and 2012 (purchases). Also installs the general Intrastat declaration.
+   * - :guilabel:`CashBook`
+     - Same block, when the Hungarian invoicing is on
+     - :doc:`Data transfer to the external CashBook service <hungary/cashbook>`. Also installs the pro
+       forma invoices.
+   * - :guilabel:`Hungarian KVTD`
+     - Same block
+     - :doc:`Environmental product fee <hungary/kvtd>` (*környezetvédelmi termékdíj*): register, invoice
+       clauses and quarterly summary.
+   * - :guilabel:`Hungarian EPR`
+     - Same block
+     - :doc:`Extended producer responsibility <hungary/epr>` (*kiterjesztett gyártói felelősség*): KF codes
+       on products, EPR register, invoice clauses and the quarterly OKIRkapu report.
+   * - :guilabel:`ÁNYK Tax Returns`
+     - Same block, when the Hungarian invoicing is on; one checkbox per year (:guilabel:`2024`,
+       :guilabel:`2025`, :guilabel:`2026`)
+     - :doc:`VAT return and EC recapitulative statement <hungary/vat_return>` of the year, exported as XML
+       files that can be imported into ÁNYK.
+   * - :guilabel:`eVAT Return (eÁFA)`
+     - Same block
      - :doc:`VAT return through the NAV eÁFA machine-to-machine interface <hungary/evat>`.
-   * - :guilabel:`eYssen Hungarian Asset Localization`
-     - `eyssen_l10n_hu_asset`
-     - :doc:`Hungarian fixed asset accounting <hungary/assets>`: rate-based depreciation, corporate
-       tax depreciation board, activation and disposal entries, protocols.
-   * - :guilabel:`Batch Bank Transfer`
-     - `eyssen_batch_bank_transfer`
-     - :doc:`Batch bank transfers <../accounting/payments/batch_bank_transfers>`: collects the open
-       vendor bills in a batch and generates the transfer file in the format of the Hungarian banks
-       (UNG, PAY, Electra, CIB).
-   * - :guilabel:`Hungary - Financial Statements`
-     - –
-     - :doc:`Statutory balance sheet "A" and profit and loss account (total cost method "A")
-       <hungary/financial_statements>` as interactive reports, and their export to the e-beszámoló
-       portal (`.obr` file). Installs :guilabel:`Hungary - Year-end Closing`.
-   * - :guilabel:`Hungary - Year-end Closing`
-     - –
-     - :doc:`Year-end closing and opening entries <hungary/year_closing>`: class 5 to 8 transfer,
-       result closing, profit for the year, formal closing and opening balance sheet entries, and
-       the lock dates of the closed year.
-   * - :guilabel:`MKVK AuditXML adatexport (főkönyvi tételek)`
-     - `l10n_hu_mkvk`
-     - :doc:`General ledger data export for auditors <hungary/mkvk>` in the MKVK AuditXML format.
-   * - :guilabel:`MKVK Audit XML export (készletleltár analitika)`
-     - `l10n_hu_mkvk_stock`
-     - Inventory analytics export for auditors in the MKVK Audit XML format.
-   * - :guilabel:`Hungary - EU OSS Bridge`
-     - `l10n_hu_oss`
-     - :doc:`EU One-Stop-Shop sales <hungary/oss>` for Hungarian companies. Installed automatically
-       with :guilabel:`EU Intra-community Distance Selling`.
-   * - :guilabel:`Hungary - Environmental Product Charge (KVTD)`
-     - `l10n_hu_kvtd`
-     - :doc:`Environmental product fee <hungary/kvtd>` (*környezetvédelmi termékdíj*): register,
-       invoice clauses and quarterly summary for the remaining fee-liable products. Replaces
-       `eyssen_l10n_hu_kvtd`.
-   * - :guilabel:`Hungary - Extended Producer Responsibility (EPR / KGYF)`
-     - `l10n_hu_epr`
-     - :doc:`Extended producer responsibility <hungary/epr>` (*kiterjesztett gyártói felelősség*):
-       KF codes on products, EPR register, invoice clauses and the quarterly OKIRkapu data report.
-   * - :guilabel:`Hungary - Cash Register Logs (NAV OPF)`
-     - –
+   * - :guilabel:`Cash Register Logs (NAV)`
+     - Same block
      - :doc:`Cash register logs <hungary/cash_register_logs>`: downloads the data of the online cash
-       registers and e-cash registers from NAV, checks the fiscal days against the daily closing and
-       posts the turnover. With the *Point of Sale* app, :guilabel:`Hungary - Cash Register Logs: Point
-       of Sale Reconciliation` is installed automatically.
-   * - :guilabel:`Hungarian Infotéka Kontír export`
-     - –
-     - :doc:`Bookkeeping file for Infotéka Kontír.NET <hungary/infoteka>` (*Idegen adatok
-       fogadása*): cash, bank, customer, vendor, miscellaneous and fixed asset entries of a period.
-   * - :guilabel:`Cashbook integráció`
-     - `eyssen_l10n_hu_cashbook`
-     - :doc:`Data transfer to the external Cashbook service <hungary/cashbook>`.
-   * - :guilabel:`MNB (Magyar Nemzeti Bank) árfolyam szinkronizálás`
-     - `eyssen_currency_rate_live_mnb_community`
+       registers from NAV, checks the fiscal days and posts the turnover.
+   * - :guilabel:`EKAER`
+     - Same block
+     - :doc:`EKAER notifications <../../inventory_and_mrp/inventory/shipping_receiving/ekaer>` from the
+       transfers.
+   * - :guilabel:`Continuous Supply on Subscriptions`
+     - Same block, when the subscriptions are on
+     - :ref:`Continuous fulfillment on subscription invoices <localizations/hungary/subscription>`.
+   * - :guilabel:`Year-end Closing`
+     - Same block
+     - :doc:`Year-end closing and opening entries <hungary/year_closing>` and the lock dates of the closed
+       year.
+   * - :guilabel:`Annual Financial Statements`
+     - Same block
+     - :doc:`Statutory balance sheet and profit and loss account <hungary/financial_statements>` with the
+       e-beszámoló export. Also installs the dynamic financial reports and the year-end closing.
+   * - :guilabel:`Audit Data Export (MKVK)`
+     - Same block
+     - :doc:`General ledger data export for auditors <hungary/mkvk>`. Also installs the *Inventory* app.
+   * - :guilabel:`Stocktaking in the Audit Export`
+     - Same block, when the audit export is on
+     - The inventory part of the :doc:`auditor export <hungary/mkvk>`.
+   * - :guilabel:`Export for Infotéka Kontír`
+     - Same block
+     - :doc:`Bookkeeping file for Infotéka Kontír.NET <hungary/infoteka>`.
+   * - :guilabel:`Bank Synchronization by bankszámlakivonat.hu`
+     - Same block, when the bank synchronization is on
+     - Transactions of Hungarian banks through the bankszámlakivonat.hu service; see
+       :doc:`../accounting/bank/bank_synchronization`.
+   * - :guilabel:`Utánvét Ellenőr`
+     - Same block
+     - Checks in the shared database of utanvet-ellenor.hu whether a customer of the eCommerce shop may
+       choose cash on delivery. Also installs the *eCommerce* and *Inventory* apps.
+   * - :guilabel:`Correction of Posted Invoices`
+     - Same block
+     - Only for administrators: changes the amounts and lines of posted invoices directly in the database,
+       past every lock and check.
+   * - :guilabel:`Pro Forma Invoices`
+     - :guilabel:`Customer Invoices` block
+     - :doc:`Pro-forma invoices <hungary/proforma>` (*díjbekérő*) and the invoices created from their
+       payment.
+   * - :guilabel:`Batch Bank Transfers`
+     - :guilabel:`Accounting` block
+     - :doc:`Batch bank transfers <../accounting/payments/batch_bank_transfers>`. For Hungarian companies the
+       transfer file is generated in the format of the bank (UNG, PAY, Electra or CIB).
+   * - :guilabel:`Bank Statement Import`
+     - :guilabel:`Accounting` block
+     - :doc:`Import of the transaction files <../accounting/bank/statement_import>` of CIB, K&H, MBH, OTP,
+       Raiffeisen and Wise.
+   * - :guilabel:`Currency Rate Live`
+     - :guilabel:`Currencies` block
      - :ref:`Official MNB exchange rates <localizations/hungary/mnb>`.
-   * - :guilabel:`PoS Hungarian`
-     - `eyssen_l10n_hu_pos`
-     - Prints the line *Nem adóügyi bizonylat!* (not a fiscal receipt) in the header of every Point of
-       Sale receipt.
-   * - :guilabel:`eYssen Accountant - Hungarian Localization Bridge`
-     - `eyssen_accountant_l10n_hu`
-     - Installed automatically with the :doc:`cash register
-       <../accounting/bank/cash_register>`: prints the Hungarian tax number and group tax number of
-       the partner on payment receipts and cash vouchers.
-   * - :guilabel:`Subscription Management - Hungarian Localization`
-     - `l10n_hu_subscription`
-     - Installed automatically with the *Subscriptions* app; see :ref:`continuous fulfillment on
-       subscription invoices <localizations/hungary/subscription>`.
-   * - :guilabel:`Invoicing from Stock Picking - Hungary`
-     - `eyssen_stock_picking_invoice_l10n_hu`
-     - Installed automatically with :doc:`invoicing from delivery notes
-       <../accounting/customer_invoices/invoice_from_delivery_notes>`: several delivery dates on one
-       invoice only with an aggregate invoice agreement, and the fulfillment date of every invoice
-       line taken from its delivery note.
-   * - :guilabel:`PoS Invoice - Hungary`
-     - `l10n_hu_pos_invoice`
-     - Installed automatically with the :ref:`payment terms on POS invoices
-       <receipts-invoices/payment-terms>`: a Hungarian company without a valid Hungarian tax number
-       cannot be invoiced from the Point of Sale.
-   * - :guilabel:`Hungary - Webshop Partner Tax Number`
-     - –
-     - Hungarian tax number on the eCommerce checkout. The tax field is labelled :guilabel:`Company
-       tax number (for company purchases)`, and a customer in Hungary who enters a company name must
-       give a domestic tax number, which is stored as the Hungarian :guilabel:`VAT Number` of the
-       company. One company contact is kept per tax number: when a logged-in customer enters a
-       number that already belongs to a company, the billing address is added to that company.
-       Install it on databases with a Hungarian webshop.
+   * - :guilabel:`EU Intra-community Distance Selling`
+     - :guilabel:`Taxes` block
+     - :doc:`EU One-Stop-Shop sales <hungary/oss>`.
+
+The :guilabel:`Hungarian Invoicing` block is visible when the current company is Hungarian. A
+:guilabel:`Hungarian Human Resources` block below it contains the Hungarian options of the
+*Employees* app; see :doc:`../../hr/salary/hungary`.
+
+.. screenshot:: finance-fl-hungary-invoicing-settings
+   :menu: Accounting ‣ Configuration ‣ Settings
+   :shows: The "Hungarian Invoicing" block with "Hungarian Invoicing and NAV Data Reporting" ticked and the other switches of the block below it ("Accounting Date by the Entered Date", "Hungarian Fixed Assets", "Hungarian Intrastat", "CashBook", "Hungarian KVTD", "Hungarian EPR", "ÁNYK Tax Returns" with the years, "eVAT Return (eÁFA)", …).
+   :highlight: The "Hungarian Invoicing and NAV Data Reporting" switch (red frame).
+   :data: Demo company "YourCompany HU" (country Hungary).
+   :module: l10n_hu
+   :notes: English UI, light theme, 1440px width, crop to the block.
+
+.. warning::
+   Switching off a feature can delete its data, for example the ÁNYK and eVAT returns or the EKAER
+   notifications. Read the description under the switch first.
+
+Some additions need no switch of their own when the Hungarian invoicing is on:
+
+- With the *Point of Sale* app, a Hungarian company without a valid Hungarian tax number is reported
+  as incomplete and cannot be selected in the Point of Sale when :guilabel:`Complete Customer Address`
+  is ticked in :menuselection:`Point of Sale --> Configuration --> Settings`. To print the line *Not a
+  fiscal document!* in the header of the receipts, tick :guilabel:`Not a Fiscal Document` in the
+  :guilabel:`Bills & Receipts` section of the same settings. The :guilabel:`PoS Hungarian` option in the
+  :guilabel:`More Features` section of these settings is ticked automatically.
+- With :doc:`invoicing from delivery notes
+  <../accounting/customer_invoices/invoice_from_delivery_notes>`, delivery notes of different days can
+  only be invoiced on one invoice with an :ref:`aggregate invoice <localizations/hungary/aggregate>`
+  agreement, and the fulfillment date of every invoice line is taken from its delivery note.
+- With the :doc:`cash register <../accounting/bank/cash_register>`, the Hungarian tax number and group
+  tax number of the partner are printed on payment receipts and cash vouchers.
+- With the *eCommerce* app, the tax field of the checkout is labelled :guilabel:`Company tax number
+  (for company purchases)`, and a customer in Hungary who enters a company name must give a domestic
+  tax number, which is stored as the Hungarian :guilabel:`VAT Number` of the company. One company
+  contact is kept per tax number: when a logged-in customer enters a number that already belongs to a
+  company, the billing address is added to that company.
 
 .. important::
-   `eyssen_l10n_hu` replaces the standard :guilabel:`Hungary - E-invoicing` (`l10n_hu_edi`) module.
-   The two modules cannot be installed together: installing `eyssen_l10n_hu` uninstalls
-   `l10n_hu_edi` and disables its automatic installation.
+   The standard :guilabel:`Hungary - E-invoicing` package cannot be used together with the Hungarian
+   invoicing, because every invoice would be reported to NAV twice. If it is installed, uninstall it
+   before you tick :guilabel:`Hungarian Invoicing and NAV Data Reporting`; otherwise the setting is
+   refused.
 
 .. _localizations/hungary/installation:
 
-What changes at installation
-----------------------------
+What changes when the Hungarian invoicing is switched on
+--------------------------------------------------------
 
-When `eyssen_l10n_hu` is installed, the following is set up for every Hungarian company:
+A company that selects the Hungarian chart of accounts gets, also without the Hungarian invoicing,
+the journals `KI` (customer invoices), `BE` (vendor bills), `EGYEB` (miscellaneous), `ARFKU` (exchange
+difference) and `CABA` (cash basis taxes), and 27% default sales and purchase taxes. The customer
+invoice journal is secured with a hash (its entries are locked once posted) and uses a single number
+sequence for invoices, corrective invoices and credit notes. The account `313` *Point of Sale
+receivables* is the default receivable account of the Point of Sale.
+
+When :guilabel:`Hungarian Invoicing and NAV Data Reporting` is ticked for the first company:
 
 - The Hungarian language is activated, Hungary becomes a :guilabel:`Preferred` country (listed first
-  in country selections), and the 20 Hungarian counties and the largest Hungarian banks are loaded.
-- The Hungarian chart of accounts is loaded with the journals `KI` (customer invoices), `BE` (vendor
-  bills), `EGYEB` (miscellaneous), `ARFKU` (exchange difference) and `CABA` (cash basis taxes), and
-  27% default sales and purchase taxes. The customer invoice journal is secured with a hash (its
-  entries are locked once posted) and uses a single number sequence for invoices, corrective
-  invoices and credit notes. The account `313` *Point of Sale receivables* (*Pénztárgépes
-  követelések (POS)*) is created and set as the company's default receivable account of the Point of
-  Sale; it is also added to existing Hungarian companies whose default is empty.
-- :guilabel:`Verify VAT Numbers` (VIES), :guilabel:`Cash Rounding` and tax rounding *globally* are
-  enabled; the default invoicing policy of products becomes *Delivered quantities*; the standard
-  :guilabel:`Pro-Forma Invoice` option of the Sales app is switched off and removed from the settings
-  (see :doc:`hungary/proforma`).
+  in country selections), and the Hungarian counties, the largest Hungarian banks, the VTSZ numbers of
+  domestic reverse charge goods and the extended tax report are loaded.
 - The payment terms :guilabel:`Cash`, :guilabel:`Card`, :guilabel:`Advance payment`,
-  :guilabel:`Wire transfer, 8 day` and :guilabel:`Wire transfer, 30 day` are created. Existing
-  payment terms without a :ref:`NAV payment method <localizations/hungary/payment-terms>` are set to
-  *Egyéb* and **archived**.
-- The unit of measure :guilabel:`Units` is renamed to *pcs* (*db*), the :ref:`NAV unit types
-  <localizations/hungary/products>` are mapped and the imperial units are archived.
-- The company name, address, tax numbers and registration number are written into the header and
-  footer of the document layout.
-- A to-do activity *NAV adatszolgáltatáshoz be kell állítani!* reminds the administrator to
-  :ref:`configure the NAV data reporting <localizations/hungary/nav-settings>`.
+  :guilabel:`Wire transfer, 8 day` and :guilabel:`Wire transfer, 30 day`, and the cash rounding
+  :guilabel:`Rounding to 5 HUF` are created. Existing payment terms without a :ref:`NAV payment method
+  <localizations/hungary/payment-terms>` are set to :guilabel:`Other`: check them.
+- The :ref:`NAV unit types <localizations/hungary/products>` of the common units of measure are filled
+  in; every other unit is set to :guilabel:`Custom unit of measure name`.
+- These general features are switched on for all users: :guilabel:`Cash Rounding`,
+  :guilabel:`Contact Warning`, :guilabel:`Custom Fields`, :guilabel:`Payment Dates` and
+  :guilabel:`Delete All Lines`.
+
+Every Hungarian company with the setting also gets, once:
+
+- :guilabel:`Verify VAT Numbers` (VIES) and tax rounding *globally*; with the *Sales* app, the default
+  invoicing policy of the products of the company is *Delivered quantities*;
+- the general settings the Hungarian rules build on, in the :guilabel:`Invoice Details` block:
+  :guilabel:`Corrective Invoices`, :guilabel:`Credit Notes Keep the Dates and Terms`,
+  :guilabel:`Bank Account by Currency`, :guilabel:`Keep Invoice Notes`, :guilabel:`Lock Line Data` and
+  :guilabel:`Notes on Payment Terms`, and the automatic choice of the cash rounding.
+
+These settings can be changed afterwards. The standard :guilabel:`Pro-Forma Invoice` option of the
+*Sales* app is hidden for Hungarian companies (see :doc:`hungary/proforma`).
+
+.. note::
+   - A company that already uses another chart of accounts keeps that chart.
+     Set the :ref:`NAV codes of its tax groups <localizations/hungary/taxes>` by hand.
+   - When the setting is switched off for the last company, the Hungarian fields, menus and scheduled
+     actions disappear, but the loaded data stays. A warning is shown if invoices still have to be
+     reported to NAV.
 
 .. _localizations/hungary/company:
 
@@ -203,7 +240,7 @@ company bank account in that currency is selected automatically.
    :shows: Company form of a Hungarian company with the "VAT Number", "Group VAT Number" and "EU VAT Number" fields filled in, the "NAV Enable" toggle under "Company ID" and the "NAV Data Reporting" tab.
    :highlight: The three tax number fields (red frame).
    :data: Demo company "YourCompany HU", VAT Number "12345678-2-41", EU VAT Number "HU12345678", Budapest address.
-   :module: eyssen_l10n_hu
+   :module: l10n_hu
    :notes: English UI, light theme, 1440px width, crop to the form sheet. Use fictitious tax numbers.
 
 .. _localizations/hungary/contacts:
@@ -249,7 +286,7 @@ partner` link.
    :shows: Contact form of a Hungarian company with "VAT Number" filled in and the refresh ("Check") icon next to it, "Group VAT Number", "EU VAT Number", "Co. Reg. Num.", and the "KATA Taxpayer" and "Sole Trader" checkboxes.
    :highlight: The "VAT Number" field with the refresh icon (red frame).
    :data: Contact "Minta Kft.", Budapest; VAT Number "12345678-2-41".
-   :module: eyssen_l10n_hu
+   :module: l10n_hu
    :notes: English UI, light theme, 1440px width, crop to the upper part of the form. Use a fictitious tax number.
 
 .. note::
@@ -284,24 +321,20 @@ Tax groups
 
 The VAT data of the NAV report is taken from the **tax group** of the tax used on the invoice line.
 Go to :menuselection:`Accounting --> Configuration --> Tax Groups` (the menu is visible without
-:ref:`developer mode <developer-mode>` in Hungarian databases) and check the :guilabel:`NAV` section
+:ref:`developer mode <developer-mode>` when the Hungarian invoicing is on) and check the :guilabel:`NAV` section
 of each group:
 
 - :guilabel:`Amount %`: the VAT rate of the group, computed from its Hungarian taxes (0 for
   reverse-charge, exempt and out-of-scope groups);
 - :guilabel:`Reversed`: domestic reverse charge (*fordított adózás*);
-- :guilabel:`Az adómentesség jelölés kódja` (VAT exemption code): `AAM`, `TAM`, `KBAET`, `KBAUK`,
-  `EAM`, `NAM` or `UNKNOWN`;
-- :guilabel:`Az Áfa tv. hatályán kívüliség kódja` (out of the scope of the VAT Act): `ATK`,
-  `EUFAD37`, `EUFADE`, `EUE`, `HO` or `UNKNOWN`;
-- :guilabel:`Adóalap és felszámított adó eltérésének kódja` (VAT amount mismatch):
-  `REFUNDABLE_VAT` or `NONREFUNDABLE_VAT`;
-- :guilabel:`Különbözet szerinti jogcímek` (margin scheme): `TRAVEL_AGENCY`, `SECOND_HAND`,
-  `ARTWORK` or `ANTIQUES`;
+- :guilabel:`VAT exemption case code`: `AAM`, `TAM`, `KBAET`, `KBAUK`, `EAM`, `NAM` or `Unknown`;
+- :guilabel:`Outside the scope of VAT code`: `ATK`, `EUFAD37`, `EUFADE`, `EUE`, `HO` or `Unknown`;
+- :guilabel:`VAT base and charged tax mismatch code`: `REFUNDABLE_VAT` or `NONREFUNDABLE_VAT`;
+- :guilabel:`Margin scheme titles`: :guilabel:`Travel agencies`, :guilabel:`Second-hand goods`,
+  :guilabel:`Works of art` or :guilabel:`Collector’s items and antiques`;
 - :guilabel:`Legal Notes`: the reason text sent to NAV for exempt and out-of-scope items.
 
-Only one of the four code fields can be set on a group. The labels of these fields are displayed in
-Hungarian in the current module version.
+Only one of the four code fields can be set on a group.
 
 .. important::
    Every product line of a customer invoice must carry **exactly one** tax, and the rate of the tax
@@ -312,9 +345,9 @@ Hungarian in the current module version.
    :menu: Accounting ‣ Configuration ‣ Tax Groups ‣ (tax group)
    :shows: Tax group form with the "NAV" section ("Amount %", "Reversed", "Bi-Directional", the four NAV code fields, "Legal Notes") and the read-only "Taxes" list below.
    :highlight: The "NAV" section (red frame).
-   :data: Tax group "ÁFA 27%" with Amount % 27; taxes "27%" (sales) and "27%" (purchases).
-   :module: eyssen_l10n_hu
-   :notes: English UI, light theme, 1440px width, crop to the form sheet. The NAV code labels are Hungarian.
+   :data: Tax group "27% VAT" with Amount % 27; taxes "27%" (sales) and "27%" (purchases).
+   :module: l10n_hu
+   :notes: English UI, light theme, 1440px width, crop to the form sheet.
 
 Taxes
 -----
@@ -325,10 +358,10 @@ options:
 - :guilabel:`VTSZ is Required`: an invoice line with this tax can only be confirmed if a
   :ref:`customs tariff number (VTSZ) <localizations/hungary/products>` is set on the product
   (typically for domestic reverse-charge goods);
-- :guilabel:`Nem készíthető Gyűjtőszámla ezzel az áfa kulccsal` (sales taxes): the tax cannot be used
-  on :ref:`aggregate invoices <localizations/hungary/aggregate>`;
-- :guilabel:`Alap % Áfa bevallásban` (purchase taxes, default `100`): the percentage of the tax base
-  taken into account in the :doc:`VAT return <hungary/vat_return>` and in the VAT analytics, for
+- :guilabel:`Aggregate invoice cannot be issued with this VAT rate` (sales taxes): the tax cannot be
+  used on :ref:`aggregate invoices <localizations/hungary/aggregate>`;
+- :guilabel:`Base % in the VAT return` (purchase taxes, default `100`): the percentage of the tax base
+  taken into account in the :doc:`VAT return <hungary/vat_return>` and in the VAT analysis, for
   partially deductible VAT.
 
 A :guilabel:`Note` tab is available for internal remarks.
@@ -352,16 +385,16 @@ Payment terms and cash rounding
 
 On the payment term form (:menuselection:`Accounting --> Configuration --> Payment Terms`):
 
-- :guilabel:`NAV Payment Method`: the payment method reported to NAV: *Banki átutalás* (transfer),
-  *Készpénz* (cash), *Bankkártya, hitelkártya, egyéb készpénz helyettesítő eszköz* (card),
-  *Utalvány, váltó, egyéb pénzhelyettesítő eszköz* (voucher) or *Egyéb* (other). Transfer is
-  reported if nothing is set.
+- :guilabel:`NAV Payment Method`: the payment method reported to NAV: :guilabel:`Bank transfer`,
+  :guilabel:`Cash`, :guilabel:`Bank card, credit card or other cash substitute`, :guilabel:`Voucher,
+  bill of exchange or other money substitute` or :guilabel:`Other`. Transfer is reported if nothing is
+  set.
 - The term's description is printed as :guilabel:`Payment method` on the invoice (*Wire transfer* by
   default).
 - :guilabel:`Detailed description on the Invoice`: if filled in, it replaces the *Payment
   Communication* paragraph of the printed invoice. Use `%(invoice)s` for the invoice number and
   `%(amount)s` for the amount.
-- On the term lines: :guilabel:`Invoice Note` (text of the installment on the invoice;
+- On the term lines (with the :guilabel:`Notes on Payment Terms` setting): :guilabel:`Invoice Note` (text of the installment on the invoice;
   placeholders `%(count)s`, `%(date)s`, `%(amount)s`), :guilabel:`Account Note` (label of the
   receivable journal item; placeholder `%(count)s`) and :guilabel:`Ignore in payment deadline` (the
   installment is skipped when the :guilabel:`Due Date` of the invoice is computed).
@@ -370,8 +403,8 @@ Cash rounding methods (:menuselection:`Accounting --> Configuration --> Cash Rou
 restricted with the :guilabel:`Payment Terms` and :guilabel:`Currency` fields (empty means *all*)
 and ordered with the drag handle. On invoices, the first method matching the payment term and the
 currency is selected automatically whenever the payment term or the currency changes. The method
-*5 Ft-os kerekítés* (rounding to 5 HUF, for the :guilabel:`Cash` payment term in HUF) is created at
-installation; set its :guilabel:`Profit Account` and :guilabel:`Loss Account` before using it.
+:guilabel:`Rounding to 5 HUF` (for the :guilabel:`Cash` payment term in HUF) is created when the
+Hungarian invoicing is switched on; set its :guilabel:`Profit Account` and :guilabel:`Loss Account` before using it.
 
 .. _localizations/hungary/cash-rounded-collection:
 
@@ -401,19 +434,18 @@ under the invoice lines and sent to NAV:
   <localizations/hungary/intermediated>` automatically).
 
 The code lists are maintained by administrators in :menuselection:`Accounting --> Configuration -->
-VTSZ, KN, SZJ, TESZOR`, under :guilabel:`Vámtarifaszám (VTSZ)` and :guilabel:`Kombinált
-Nómenklatúra (KN)`. The VTSZ numbers of the goods subject to domestic reverse charge (cereals,
+VTSZ, KN, SZJ, TESZOR`, under :guilabel:`Customs tariff number (VTSZ)` and :guilabel:`Combined
+Nomenclature (KN)`. The VTSZ numbers of the goods subject to domestic reverse charge (cereals,
 oilseeds, steel products) are preloaded.
 
 .. note::
-   There is no menu for the SZJ and TESZOR lists in the current module version; new codes can be
-   created from the product form.
+   There is no menu for the SZJ and TESZOR lists; new codes can be created from the product form.
 
 The NAV report requires a standard unit type for each unit of measure. Open
 :menuselection:`Accounting --> Configuration --> Units Of Measure --> Units Of Measure Categories`
-and check the :guilabel:`NAV volume unit types` column of the units: `PIECE`, `KILOGRAM`, `TON`,
-`KWH`, `DAY`, `HOUR`, `MINUTE`, `MONTH`, `LITER`, `KILOMETER`, `CUBIC_METER`, `METER`,
-`LINEAR_METER`, `CARTON`, `PACK` or `OWN` (own unit, reported with its name).
+and check the :guilabel:`NAV volume unit types` column of the units, for example :guilabel:`Piece`,
+:guilabel:`Kilogram`, :guilabel:`Hour` or :guilabel:`Pack`. A unit without a NAV type is set to
+:guilabel:`Custom unit of measure name` and is reported with its own name.
 
 .. _localizations/hungary/journals:
 
@@ -425,7 +457,7 @@ The following options are available in the :guilabel:`Journal Entries` tab of jo
 
 - :guilabel:`Invoice Format` (all journals): :guilabel:`Paper-based` or :guilabel:`Electronic`
   default :ref:`format <localizations/hungary/invoice-format>` of the invoices of the journal.
-- :guilabel:`Foreign VAT (Külföldi adószám)` (sales journals): see :ref:`invoicing under a foreign
+- :guilabel:`Foreign VAT` (sales journals): see :ref:`invoicing under a foreign
   VAT registration <localizations/hungary/foreign-vat>`.
 - :guilabel:`Hungarian Invoicing` (sales journals, when the NAV data reporting is enabled; visible
   in :ref:`developer mode <developer-mode>` only): see :ref:`journals for invoices issued in another
@@ -436,21 +468,14 @@ The following options are available in the :guilabel:`Journal Entries` tab of jo
 MNB exchange rates
 ==================
 
-With the `eyssen_currency_rate_live_mnb_community` module, the :guilabel:`Magyar Nemzeti Bank`
-provider is available for the :ref:`automatic currency rate update
-<multi-currency/config-rates-auto>` in :menuselection:`Accounting --> Configuration -->
-Settings --> Currencies`; it becomes the default provider of newly created companies. The official
-rates are stored with the date on which MNB published them; on weekends and bank holidays the last
-published rates are returned, so no new rate is created for those days.
+Tick :guilabel:`Currency Rate Live` in the :guilabel:`Currencies` section of
+:menuselection:`Accounting --> Configuration --> Settings` to update the exchange rates
+:ref:`automatically <multi-currency/config-rates-auto>`. The :guilabel:`Provider` of a Hungarian
+company is :guilabel:`Hungarian National Bank` by default; another provider that was chosen is not
+overwritten. The official rates are stored with the date on which MNB published them, so no new rate is
+created for weekends and bank holidays.
 
-When the provider is selected, the :guilabel:`MNB Range Load` button loads the historical rates of
-all active currencies: set :guilabel:`Date from` and, optionally, :guilabel:`Date to` (today if
-empty; the range cannot exceed 366 days) and click :guilabel:`Load`. Rates that already exist for a
-currency and a date are not overwritten.
-
-With the :ref:`Live Currency Exchange Rate updater <multi-currency/config-rates-live>`, the
-:guilabel:`Hungarian National Bank` provider is built in and is the default of every Hungarian
-company. Past periods are loaded with :guilabel:`Load a date range`; a range longer than a year is
+To load the rates of a past period, click :guilabel:`Load a date range`. A range longer than a year is
 requested from MNB in yearly parts automatically.
 
 .. tip::

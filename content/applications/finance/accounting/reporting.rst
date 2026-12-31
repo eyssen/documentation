@@ -4,17 +4,21 @@
 Reporting
 =========
 
-Accounting reporting is provided by three complementary sets of modules:
+There are three complementary sets of accounting reports:
 
-- the :doc:`Dynamic Reports <reporting/dynamic_reports>` (*Account Dynamic Reports*), an interactive
-  on-screen report view with folding, filters, comparison, drill-down and XLSX/PDF export. This is
-  where you consult the figures day to day;
-- the :doc:`printable financial reports <reporting/pdf_reports>` (*Accounting Financial Reports*,
-  *Cash Book / Day Book / Bank Book* and the XLSX export), which produce a fixed PDF or Excel
-  document from a wizard, for filing and for the auditor;
+- the :doc:`Dynamic Reports <reporting/dynamic_reports>`, an interactive on-screen report view with
+  folding, filters, comparison, drill-down and XLSX/PDF export. This is where you consult the
+  figures day to day;
+- the :doc:`printable financial reports <reporting/pdf_reports>`, including the cash, bank, and day
+  books, which produce a fixed PDF or Excel document from a wizard, for filing and for the auditor;
 - the specialized reports and declarations documented on the pages listed below
   (:doc:`tax returns <reporting/tax_returns>`, :doc:`Intrastat <reporting/intrastat>`,
   :doc:`analytic accounting <reporting/analytic_accounting>`, :doc:`budgets <reporting/budget>`).
+
+The reports are switched on in the :guilabel:`Accounting` section of :menuselection:`Accounting -->
+Configuration --> Settings`: :guilabel:`Dynamic Financial Reports`, :guilabel:`Partner Balances`,
+:guilabel:`Accounting Reports in PDF`, :guilabel:`Cash, Bank and Day Books`, :guilabel:`Accounting
+Reports in Excel`, :guilabel:`Tax Balances`, and :guilabel:`Management Reports (MIS Builder)`.
 
 To document the checks behind a report or declaration for each period, use :doc:`accounting working
 papers </applications/productivity/spreadsheets/working_papers>`.
@@ -88,31 +92,14 @@ your company's performance.
 
 It includes the following items:
 
-- :guilabel:`Performance`:
-    - :guilabel:`Gross profit margin`:
-        The contribution of all sales your business makes **minus** any direct costs needed to
-        make those sales (labor, materials, etc.).
-    - :guilabel:`Net profit margin`:
-        The contribution of all sales made by your business **minus** any direct costs needed to
-        make those sales *and* fixed overheads your company has (electricity, rent, taxes
-        to be paid as a result of those sales, etc.).
-    - :guilabel:`Return on investment (per annum)`:
-        The ratio of the net profit to the amount of assets the company used to make those profits.
-- :guilabel:`Position`:
-    - :guilabel:`Average debtors days`:
-        The average number of days it takes your customers to (fully) pay you across all your
-        customer invoices.
-    - :guilabel:`Average creditors days`:
-        The average number of days it takes you to (fully) pay your suppliers across all your bills.
-    - :guilabel:`Short-term cash forecast`:
-        How much cash is expected in or out of your business in the next month, i.e., the balance of
-        your **Sales account** for the month **minus** the balance of your **Purchases account** for
-        the month.
-    - :guilabel:`Current assets to liabilities`:
-        Also referred to as the **current ratio**, this is the ratio of current assets (:dfn:`assets
-        that could be turned into cash within a year`) to the current liabilities (:dfn:`liabilities
-        that will be due in the next year`). It is typically used to measure a company's ability to
-        service its debt.
+- :guilabel:`Performance`: the :guilabel:`Revenue`, the :guilabel:`Expenses`, and the
+  :guilabel:`Net Profit` of the period, and the :guilabel:`Gross Profit Margin`, i.e., the share of
+  the revenue that remains after the direct costs (accounts of the *Cost of Revenue* type);
+- :guilabel:`Position`: the :guilabel:`Total Assets`, the :guilabel:`Total Liabilities`, and the
+  :guilabel:`Equity` at the end of the period, and the :guilabel:`Current Ratio`, i.e., the ratio of
+  the current assets to the current liabilities. It is typically used to measure a company's ability
+  to service its debt;
+- :guilabel:`Cash`: the :guilabel:`Bank Balance`.
 
 .. _accounting/reporting/general-ledger:
 
@@ -147,16 +134,15 @@ the balance confirmation letters; see :doc:`reporting/partner_balance`.
 Aged Receivable
 ===============
 
-The :guilabel:`Aged Receivable` report shows the sales invoices awaiting payment during a selected
-month and several months prior.
+The :guilabel:`Aged Receivable` report shows what each customer owes at the selected date, divided
+by the number of days overdue (up to 30, 60, 90, or 120 days, and older).
 
 .. _accounting/reporting/aged-payable:
 
 Aged Payable
 ============
 
-The :guilabel:`Aged Payable` report displays information on individual bills, credit notes, and
-overpayments you owe and how long these have gone unpaid.
+The :guilabel:`Aged Payable` report shows in the same way what you owe to each vendor.
 
 .. _accounting/reporting/cash-flow-statement:
 
@@ -172,8 +158,8 @@ activities.
 Tax Report
 ==========
 
-The :guilabel:`Tax Report` shows the :guilabel:`NET` and :guilabel:`TAX` amounts for all the
-taxes grouped by type (:guilabel:`Sales`/:guilabel:`Purchases`).
+The :guilabel:`Tax Report` shows the :guilabel:`Base` and :guilabel:`Tax` amounts of all taxes,
+grouped into :guilabel:`Sale Taxes` and :guilabel:`Purchase Taxes`.
 
 .. seealso::
    :doc:`reporting/tax_returns`
@@ -192,9 +178,9 @@ ask for.
 Bank Reconciliation
 ===================
 
-The :guilabel:`Bank Reconciliation` report compares, per bank journal, the balance of the bank
-account in the books with the transactions that have already been reconciled, and lists what is
-still outstanding. Use it to justify the difference between a bank statement balance and the
+The :guilabel:`Bank Reconciliation` report shows, per bank journal, the balance of the bank account
+in the books and the outstanding receipts and payments. Unfold a journal to list the outstanding
+items. Use it to justify the difference between a bank statement balance and the
 accounting balance at a given date.
 
 .. _accounting/reporting/deferred:
@@ -202,8 +188,9 @@ accounting balance at a given date.
 Deferred Expense and Deferred Revenue
 =====================================
 
-The :guilabel:`Deferred Expense` and :guilabel:`Deferred Revenue` reports show, period by period,
-the amounts that have been spread over time from bills and invoices.
+The :guilabel:`Deferred Expense` report shows the balance of the prepayment accounts (type
+*Prepayments*) at the end of the period, and the :guilabel:`Deferred Revenue` report that of the
+current liability accounts (type *Current Liabilities*). Unfold an account to see its entries.
 
 .. seealso::
    - :doc:`vendor_bills/deferred_expenses`
@@ -219,6 +206,48 @@ customer VAT number, as required for the recapitulative statement.
 
 .. seealso::
    :doc:`reporting/intrastat`
+
+.. _accounting/reporting/vat-analysis:
+
+VAT analysis
+============
+
+The VAT analysis is an itemized list of the posted invoices, bills, and journal entries of a period
+per VAT rate, with the VAT payable and the deductible VAT. To use it, enable :guilabel:`Dynamic
+Financial Reports` in the settings, and then :guilabel:`VAT Analysis` in the :guilabel:`Accounting
+Reports` section.
+
+Go to :menuselection:`Accounting --> Reporting --> Statement Reports --> VAT analysis`, enter the
+:guilabel:`Start` and :guilabel:`End` of the period, and click :guilabel:`Print` for a PDF or
+:guilabel:`Excel` for a spreadsheet. Both contain the documents with VAT payable, the documents with
+deductible VAT, and a summary with the VAT balance of the period. The period is filtered by
+accounting date. VAT due on payment is listed when the payment is recorded.
+
+.. _accounting/reporting/tax-balances:
+
+Tax balances
+============
+
+To see the base and the amount of every tax in a period, enable :guilabel:`Tax Balances` in the
+:guilabel:`Accounting` section of the settings. Go to :menuselection:`Accounting --> Reporting -->
+Taxes Balance --> Taxes Balance`, select the period and the :guilabel:`Target Moves`, and click
+:guilabel:`Open Taxes`. The list shows the taxes that have a balance in the period.
+
+.. _accounting/reporting/mis:
+
+Management reports
+==================
+
+To build your own reports of key figures from the account balances, enable :guilabel:`Management
+Reports (MIS Builder)` in the :guilabel:`Accounting` section of the settings.
+
+#. Go to :menuselection:`Accounting --> Configuration --> MIS Reporting --> MIS Report Templates`
+   and create a template with the key figures and their formulas.
+#. Go to :menuselection:`Accounting --> Reporting --> MIS Reporting --> MIS Reports` and create a
+   report: select the :guilabel:`Template` and the period. To compare several periods, tick the
+   comparison mode and define the :guilabel:`Columns`.
+#. Click :guilabel:`Preview` to see the report on the screen, :guilabel:`Print` for a PDF,
+   :guilabel:`Export` for a spreadsheet, or :guilabel:`Add to dashboard`.
 
 .. toctree::
    :titlesonly:

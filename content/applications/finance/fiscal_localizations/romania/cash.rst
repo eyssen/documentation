@@ -2,27 +2,29 @@
 Cash documents
 ==============
 
-The :guilabel:`Romania - Cash Documents (eYssen)` (`l10n_ro_cash`) module adapts the :doc:`cash
-register <../../accounting/bank/cash_register>` to the Romanian rules. For the cash journals of
-Romanian companies, the cash vouchers are printed as the official documents of OMFP 2634/2015:
+eYssen adapts the :doc:`cash register <../../accounting/bank/cash_register>` to the Romanian rules.
+For the cash journals of Romanian companies, the cash vouchers are printed as the official documents
+of OMFP 2634/2015:
 
 - the **receipt** (*chitanță*, form 14-4-1), given to the customers who pay in cash;
 - the **cash collection order** (*dispoziție de încasare*) and the **cash payment order**
   (*dispoziție de plată*), both on form 14-4-4;
 - the **cash register book** (*registru de casă*, form 14-4-7), printed from the cash-book pages.
 
-The module also checks the cash operations against the limits of Law 70/2015 on cash payments.
+The cash operations are also checked against the limits of Law 70/2015 on cash payments.
 
-It requires the *eYssen Accountant* and *Cash register* modules, which are installed with it, and
-only changes the cash journals of companies whose **fiscal country** is Romania.
+To enable the feature, go to :menuselection:`Accounting --> Configuration --> Settings`, tick
+:guilabel:`Cash Documents and Cash Book` in the :guilabel:`Romanian Accounting` section, and
+:guilabel:`Save`. The full accounting and the cash register are enabled with it. It only changes the
+cash journals of companies whose **fiscal country** is Romania.
 
 .. _localizations/romania/cash-installation:
 
-Installation in a multi-company database
-========================================
+Activation in a multi-company database
+======================================
 
 The cash register manages **every** cash journal of the database: vouchers, cash-book pages,
-numbering and locks. When `l10n_ro_cash` installs the cash register as a dependency in a database
+numbering and locks. When the Romanian option also enables the cash register in a database
 that already contains companies of other countries, the cash register is **disabled** for the
 non-Romanian companies that already have journal entries: their cash journals keep working as
 before, in the standard way. The companies without entries, the new companies and the Romanian
@@ -30,9 +32,9 @@ companies get the cash register.
 
 The setting is the :guilabel:`Cash Register Disabled` field, displayed on the cash journals
 (:menuselection:`Accounting --> Configuration --> Journals`, :guilabel:`Journal Entries` tab, for
-users with the *Adviser* access right on the Accounting app). It belongs to the company: it applies
-to all the cash journals of the company. If the cash register was already installed, or if you
-install it yourself, it is enabled for all the companies, as before.
+users with the :guilabel:`Advisor` access right of :guilabel:`Accounting`). It belongs to the
+company: it applies to all the cash journals of the company. If the cash register was enabled on its
+own, it applies to all the companies.
 
 .. note::
    While the cash register is disabled for a company, its cash journals have no cash vouchers, no
@@ -54,8 +56,8 @@ series of the cash orders instead of `BEF/` and `KIF/`:
 - `DI/` for the cash receipts (*dispoziții de încasare*), for example `DI/CASH/2026/00001`;
 - `DP/` for the cash payments (*dispoziții de plată*), for example `DP/CASH/2026/00001`.
 
-A journal that already numbered vouchers in the `BEF/` and `KIF/` series (before the module was
-installed) keeps them, because the prefix is part of the numbers already issued.
+A journal that already numbered vouchers in the `BEF/` and `KIF/` series (before the option was
+enabled) keeps them, because the prefix is part of the numbers already issued.
 
 Receipts
 --------
@@ -64,7 +66,7 @@ A receipt is issued for the cash collected from a **customer**: a customer payme
 reconciled with a receivable account. It has its own gap-free series for each cash journal,
 `CH/<journal code>/<year>/00001`. The series is created automatically with the first receipt. It
 is displayed in the :guilabel:`Receipt (Chitanță) Sequence` field of the cash journal
-(:guilabel:`Journal Entries` tab, for users with the *Adviser* access right).
+(:guilabel:`Journal Entries` tab, for users with the *Advisor* access right).
 
 The receipt number is given when the payment is posted or, at the latest, when the receipt is first
 printed. It is never changed afterwards. The number of the cash voucher itself (`DI/…` or the plain

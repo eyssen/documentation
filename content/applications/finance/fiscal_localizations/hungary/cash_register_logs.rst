@@ -20,8 +20,8 @@ the files that the service technician reads out of the cash register.
      (*házipénztár*) feature, which keeps the strict-accountability cash book of a cash journal.
    - The feature requires the Hungarian invoicing localization with the :doc:`NAV Online Számla data
      reporting <nav_online_invoice>`. The :ref:`Point of Sale reconciliation
-     <localizations/hungary/cash-register-logs/pos>` part is installed automatically when the *Point
-     of Sale* app is also installed.
+     <localizations/hungary/cash-register-logs/pos>` is available when the *Point of Sale* app is
+     installed.
 
 .. _localizations/hungary/cash-register-logs/prerequisites:
 
@@ -47,8 +47,9 @@ Configuration
 Enable the feature
 ------------------
 
-Go to :menuselection:`Accounting --> Configuration --> Settings`, scroll to the :guilabel:`Hungarian
-Cash Registers` section and tick :guilabel:`Cash Register Log Query`. Then complete:
+Go to :menuselection:`Accounting --> Configuration --> Settings`, tick :guilabel:`Cash Register Logs
+(NAV)` in the :guilabel:`Hungarian Invoicing` section and save. Then scroll to the
+:guilabel:`Hungarian Cash Registers` section and tick :guilabel:`Cash Register Log Query`. Then complete:
 
 - :guilabel:`OPF Software ID`: exactly 18 characters (digits, uppercase letters or hyphen); the
   default is `EYSSENODOO18OPF001`. When the Online Számla data reporting is done by the same software,

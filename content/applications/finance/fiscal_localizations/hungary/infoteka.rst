@@ -15,6 +15,9 @@ miscellaneous and fixed asset entries of the period.
 Configuration
 =============
 
+Tick :guilabel:`Export for Infotéka Kontír` in the :guilabel:`Hungarian Invoicing` section of
+:menuselection:`Accounting --> Configuration --> Settings`.
+
 Kontír.NET identifies accounts, VAT collectors and fixed assets by its own codes. Set them where
 they differ from the data in eYssen:
 

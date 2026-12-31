@@ -39,23 +39,19 @@ select a package in the :guilabel:`Fiscal Localization` section.
 Spanish setup and supported module combination
 ----------------------------------------------
 
-The Spanish localization of eYssen is a *hybrid* localization: it combines the standard modules
-(charts of accounts, Veri*Factu, Facturae, TicketBAI, Point of Sale) with the Spanish community
-modules (OCA) for everything that the standard localization lacks (AEAT tax declarations, VAT books,
-SII, Spanish contact and bank data, and others). The *Spain - Accounting (PGCE 2008)* module
-(`l10n_es`) sets this combination up and keeps it consistent:
+The Spanish localization of eYssen is a *hybrid* localization: it combines the standard features
+(charts of accounts, Veri*Factu, Facturae, TicketBAI, Point of Sale) with those of the Spanish
+community (OCA) for everything that the standard localization lacks (AEAT tax declarations, VAT
+books, SII, Spanish contact and bank data, and others). The Spanish fiscal localization package sets
+this combination up and keeps it consistent:
 
 - the :ref:`Spanish company setup wizard <localizations/spain/setup-wizard>` guides you through the
   configuration of a Spanish company;
-- the :ref:`fiscal profile <localizations/spain/fiscal-profile>` installs the modules that a
+- the :ref:`fiscal profile <localizations/spain/fiscal-profile>` enables the features that a
   self-employed person or a company needs;
+- the :ref:`options in the settings <localizations/spain/options>` switch each feature on or off;
 - the :ref:`module choice <localizations/spain/module-choice>` refuses the modules that duplicate
   a supported one.
-
-.. note::
-   Earlier versions had a separate *Spain - Base Layer* module (`l10n_es_base_layer`). Its features
-   are now part of `l10n_es`; there is nothing else to install. If a page or a message still
-   mentions the base layer, it refers to this section.
 
 Install the 🇪🇸 **Spanish** fiscal localization package as described above. Then set up the company
 with the wizard, or set the fiscal profile directly in the settings. The :guilabel:`Spain` menu is
@@ -127,8 +123,8 @@ the :guilabel:`Skip` button.
        (módulos)`, :guilabel:`General regime with VAT prorate` (you enter the :guilabel:`VAT prorate
        (%)`, greater than 0 and less than 100, applied from 1 January of the current year) or
        :guilabel:`Cash accounting (RECC)`, see :ref:`cash accounting regime
-       <localizations/spain/cash-accounting>`. The regime is also sent to Veri*Factu as special VAT regime when it is the equivalence
-       surcharge, REAGYP or the simplified regime.
+       <localizations/spain/cash-accounting>`. The regime is also sent to Veri*Factu as special VAT
+       regime when it is the equivalence surcharge, REAGYP or the simplified regime.
    * - :guilabel:`4. Invoicing mode`
      - :guilabel:`Veri*Factu`, :guilabel:`SII (immediate supply of information)` or
        :guilabel:`Decide later`. For Veri*Factu, the :guilabel:`Veri*Factu production mode` option.
@@ -268,16 +264,67 @@ On top of that, each profile adds:
        invoices and their originals. See :doc:`spain/sii`.
 
 The modelos 190 and 180 are the annual summaries of the modelos 111 and 115; the modelos 193 and 296
-are the annual summaries of the modelos 123 and 216. The modelo 202 is the instalment payment of
-the corporate income tax. Other declarations are separate modules that you can install from the
-Apps menu. The details of each declaration are in :doc:`spain/aeat_declarations`.
+are the annual summaries of the modelos 123 and 216. The modelo 202 is the instalment payment of the
+corporate income tax. Every other declaration can be enabled :ref:`in the settings
+<localizations/spain/options>`. The details of each declaration are in
+:doc:`spain/aeat_declarations`.
 
-The :doc:`Spain - Fixed Assets <spain/fixed_assets>` module is installed with the profile as well,
-when it is available on the server.
+The :doc:`Spanish fixed assets <spain/fixed_assets>` are installed with the profile as well, when
+they are available on the server.
 
 .. note::
    If a module of the profile is not available on the server, saving the profile fails with a
    message that lists the missing modules. Ask your system administrator to add them.
+
+.. _localizations/spain/options:
+
+Spanish features in the settings
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The features that the fiscal profile installs, and those that are in no profile, can be switched on
+and off one by one. Go to :menuselection:`Accounting --> Configuration --> Settings` in a company
+whose fiscal country is Spain, tick the options you need, and :guilabel:`Save`. Some options are
+only shown when the feature they are based on is enabled.
+
+.. warning::
+   Disabling an option uninstalls the feature and deletes its data. Disabling :guilabel:`Tax
+   Declarations of the AEAT` deletes all the declarations.
+
+**Spanish Tax Declarations**
+
+- :guilabel:`Tax Declarations of the AEAT`: the common data, tax agencies and certificates. The
+  other options of the section appear when it is enabled.
+- The forms, each with its own option, from :guilabel:`Form 303 (AEAT)` to :guilabel:`Form 202
+  (AEAT)`: see :doc:`spain/aeat_declarations`.
+- :guilabel:`Immediate Supply of Information (SII)`, with :guilabel:`Summary Invoices in the SII`,
+  :guilabel:`Comparison with the SII` and :guilabel:`OSS in the SII`: see :doc:`spain/sii`.
+- :guilabel:`VAT Record Books`, :guilabel:`OSS in the VAT Record Books` and :guilabel:`VAT Pro
+  Rata`.
+- :guilabel:`Partner Check at the AEAT`: checks the name and tax number of the contacts in the
+  register of the AEAT.
+
+**Spanish Banks and Payments**
+
+- :guilabel:`Norma 43 Bank Statements`: see :ref:`accounting/bank/import-n43`.
+- :guilabel:`Confirming File (AEF)`, :guilabel:`Confirming File (Banco Sabadell)`,
+  :guilabel:`Financed Direct Debits (FSDD)` and :guilabel:`CaixaBank Promissory Notes`: see
+  :doc:`../accounting/payments/spanish_remittances`.
+- :guilabel:`Card Payments with Redsys`: see :doc:`../payment_providers/redsys`.
+
+**More Spanish Features**
+
+- :guilabel:`Spanish Fixed Assets`: see :doc:`spain/fixed_assets`.
+- :guilabel:`Spanish Financial Statements`: balance sheet and profit and loss account by the Spanish
+  chart of accounts, see :ref:`localizations/spain/aeat/annual-accounts`.
+- :guilabel:`Spanish Intrastat`: Intrastat declaration with a file for the AEAT. The Sales, Purchase
+  and Inventory apps are installed with it.
+- :guilabel:`VAT of Travel Agencies (REAV)`: taxes and fiscal positions of the special scheme of
+  travel agencies.
+- :guilabel:`Trade Names and Spanish Banks`: trade name of the contacts and the list of the Spanish
+  banks.
+- :guilabel:`Company Register Data`: volume, page and sheet of the company register on the contacts.
+- :guilabel:`CNAE Activity Codes`: Spanish activity codes for the companies.
+- :guilabel:`Spanish Cities and ZIP Codes`: provinces, cities and ZIP codes for the addresses.
 
 .. _localizations/spain/base-data:
 
@@ -393,10 +440,9 @@ Accounting: Chart of Accounts`.
 Taxes
 =====
 
-Default Spain-specific taxes are created automatically when the
-:guilabel:`Spanish - Accounting (PGCE 2008) (l10n_es)` module is installed. Each tax is mapped to
-the boxes of the Spanish **Modelo 303** VAT return, which can be reviewed in the :doc:`tax report
-<../accounting/reporting/dynamic_reports>`.
+Default Spain-specific taxes are created automatically when the Spanish fiscal localization package
+is installed. Each tax is mapped to the boxes of the Spanish **Modelo 303** VAT return, which can be
+reviewed in the :doc:`tax report <../accounting/reporting/dynamic_reports>`.
 
 .. tip::
    With the :ref:`Spanish setup <localizations/spain/base-layer>` (fiscal profile), the AEAT tax
@@ -419,23 +465,22 @@ VAT of sales and purchases is due on payment. See :doc:`spain/cash_accounting`.
 SII (Suministro Inmediato de Información)
 =========================================
 
-The *Spain - SII EDI Suministro de Libros* (`l10n_es_edi_sii`) module sends the VAT information of
+The *Spain - SII EDI Suministro de Libros* module sends the VAT information of
 customer invoices and vendor bills to the SII (*Llevanza de libros registro*) of the AEAT or of the
 regional tax agencies. It is mandatory for companies with a turnover above 6 M€ and optional for
 the others.
 
 .. important::
-   This module cannot be installed together with *AEAT Base* (`l10n_es_aeat`), which the
-   :ref:`fiscal profile <localizations/spain/fiscal-profile>` installs. With the fiscal profile
-   (option :guilabel:`SII Taxpayer`), the SII is handled by the community *Suministro Inmediato de
-   Información en el IVA* module, see :doc:`spain/sii`. Use the module described in this section
-   only on databases without the Spanish AEAT modules.
+   This module cannot be installed together with the AEAT tax declarations, which the :ref:`fiscal
+   profile <localizations/spain/fiscal-profile>` installs. With the fiscal profile (option
+   :guilabel:`SII Taxpayer`), the SII works as described in :doc:`spain/sii`. Use the module
+   described in this section only on databases without the AEAT tax declarations.
 
 Configuration
 -------------
 
-#. :ref:`Install <general/install>` the :guilabel:`Spain - SII EDI Suministro de Libros
-   (l10n_es_edi_sii)` module.
+#. :ref:`Install <general/install>` the :guilabel:`Spain - SII EDI Suministro de Libros`
+   module.
 #. Go to :menuselection:`Accounting --> Configuration --> Settings`, scroll to the
    :guilabel:`Registro de Libros connection SII` setting and select the :guilabel:`Tax Agency for
    SII` (:guilabel:`Agencia Tributaria española`, :guilabel:`Hacienda Foral de Gipuzkoa`,
@@ -461,8 +506,8 @@ Taxes
 
 The Spanish taxes carry a :guilabel:`Tax Type (Spain)` (:guilabel:`Sujeto`, :guilabel:`Exento`,
 :guilabel:`Sujeto ISP`, :guilabel:`No Sujeto`, :guilabel:`Retencion`, :guilabel:`Recargo de
-Equivalencia`, :guilabel:`DUA`, …), an :guilabel:`Exempt Reason (Spain)` for exempt taxes (E1 … E6) and
-the :guilabel:`Bien de Inversion` flag, which determine how the amounts are reported to the SII.
+Equivalencia`, :guilabel:`DUA`, …), an :guilabel:`Exempt Reason (Spain)` for exempt taxes (E1 … E6)
+and the :guilabel:`Bien de Inversion` flag, which determine how the amounts are reported to the SII.
 The default taxes are configured; check these fields when creating new taxes.
 
 Sending documents
@@ -560,7 +605,8 @@ the online accreditation:
 #. Request the certificate on the website of the FNMT and note the **request code**.
 #. Sign in to the Electronic Office of the AEAT with a personal certificate, and open the procedure
    :guilabel:`Certificados electrónicos de representante persona jurídica`.
-#. Fill in the data of the represented company and of the representative, and enter the request code.
+#. Fill in the data of the represented company and of the representative, and enter the request
+   code.
 
    .. figure:: spain/verifactu_registration/aeat-zz382-form.png
       :alt: Form of the AEAT procedure ZZ382 with the represented entity, the representative and the request code
@@ -605,8 +651,8 @@ social collaborator.
    Spanish companies, eYssen sends the records of each company separately.
 
 .. seealso::
-   Source of this section: Agencia Tributaria,
-   `Veri*Factu FAQ <https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/preguntas-frecuentes/sistemas-verifactu.html>`_
+   Source of this section: Agencia Tributaria, `Veri*Factu FAQ
+   <https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/preguntas-frecuentes/sistemas-verifactu.html>`_
    (page updated 22 July 2026), `declaración responsable FAQ
    <https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/preguntas-frecuentes/certificacion-sistemas-informaticos-declaracion-responsable.html>`_
    (22 July 2026) and `Acreditación de persona jurídica
@@ -624,7 +670,7 @@ To enable **Veri\*Factu**, follow these steps:
 
 #. Open the Settings app to make sure your company's :guilabel:`Country` and :guilabel:`Tax ID` are
    correctly set in the :ref:`Companies <general/companies/company>` section.
-#. :ref:`Install <general/install>` the :guilabel:`Spain - Veri*Factu (l10n_es_edi_verifactu)`
+#. :ref:`Install <general/install>` the :guilabel:`Spain - Veri*Factu`
    module, if it is not installed yet (the :ref:`fiscal profile
    <localizations/spain/fiscal-profile>` installs it).
 #. Go to :menuselection:`Accounting --> Configuration --> Settings`, scroll to the
@@ -642,7 +688,7 @@ To enable **Veri\*Factu**, follow these steps:
      Environment`. This is only possible when the :ref:`production conditions
      <localizations/spain/veri-factu-production>` are met.
    - SII taxpayers are exempt from Veri*Factu: do not use both on the same company. With the
-     :ref:`Spanish setup <localizations/spain/base-layer>` and the community SII module, enabling
+     :ref:`Spanish setup <localizations/spain/base-layer>` and the SII, enabling
      both is refused.
 
 .. _localizations/spain/veri-factu-invoices:
@@ -672,7 +718,7 @@ Write meaningful line labels, as the AEAT receives them.
 
 .. tip::
    To download a JSON file, click on its document in the :guilabel:`Veri*Factu` tab. Then, in
-   the :guilabel:`Open: Veri*Factu Documents` window, click the link in the :guilabel:`JSON` field.
+   the window that opens, click the link in the :guilabel:`JSON` field.
 
 .. note::
    - The document should be sent to the :abbr:`AEAT (Agencia Estatal de Administración Tributaria)`
@@ -711,7 +757,7 @@ listed by their creation date and current status.
 
 .. tip::
    To download a JSON file, click on its document in the :guilabel:`Veri*Factu` tab. Then, in
-   the :guilabel:`Open: Veri*Factu Documents` window, click the link in the :guilabel:`JSON` field.
+   the window that opens, click the link in the :guilabel:`JSON` field.
 
 .. note::
    - The document should be sent to the :abbr:`AEAT (Agencia Estatal de Administración Tributaria)`
@@ -721,6 +767,11 @@ listed by their creation date and current status.
 
 If an invoice is generated for an order during the payment process, the Veri*Factu document is
 :ref:`created and sent for the invoice <localizations/spain/veri-factu-invoices>` instead.
+
+.. note::
+   If the invoice of an order needs an :doc:`approval
+   <../accounting/customer_invoices/invoice_approval>`, the order is not invoiced at the payment. It
+   is then reported as an order without an invoice, with its own Veri*Factu document.
 
 .. note::
    A Veri\*Factu **QR code** appears on the order receipt, even if an invoice is created for the
@@ -803,9 +854,9 @@ As long as a condition is not met:
   <localizations/spain/veri-factu-pending>`.
 
 .. note::
-   A company that already sent production records with an earlier version is not switched back to
-   the test environment when the module is upgraded, but its records are not sent until the
-   conditions above are met. A warning is written in the server log.
+   A company that already sends production records is not switched back to the test environment when
+   a condition is no longer met after an update, but its records are not sent until the conditions
+   above are met again. A warning is written in the server log.
 
 .. _localizations/spain/veri-factu-pending:
 
@@ -818,8 +869,7 @@ submissions, and a submission can fail when the AEAT or the network is unavailab
 not sent yet is *pending*.
 
 - A scheduled action, :guilabel:`Veri*Factu: Submit / Cancel Records`, retries the pending records
-  **every hour**. On databases that were installed with an earlier version, the upgrade sets the
-  hourly interval.
+  **every hour**.
 - A **paper plane icon** in the top bar (systray) shows the number of pending records on a red
   badge, for the users of the companies that have Billing access rights. It is refreshed every five
   minutes and is only shown when records are pending or a warning exists. Hover over it to see the
@@ -846,39 +896,44 @@ eYssen supports the **TicketBAI (TBAI)** electronic invoicing format for all thr
 :guilabel:`Tax ID` under :menuselection:`Settings --> General Settings` in the :guilabel:`Companies`
 section.
 
-Then, :ref:`install <general/install>` the module :guilabel:`Spain -TicketBAI (l10n_es_edi_TBAI)`,
+Then, :ref:`install <general/install>` the module :guilabel:`Spain - TicketBAI`,
 go to :menuselection:`Accounting --> Configuration --> Settings`, and select a **region** in the
 :guilabel:`Spain Localization` section's :guilabel:`Tax Agency for TBAI` field.
 
-Once a region is selected, click :guilabel:`Manage certificates (SII/TicketBAI)`, then click
+Once a region is selected, click :guilabel:`Manage certificates (TicketBAI)`, then click
 :guilabel:`New`, upload the certificate, and enter the password provided by the tax agency.
 
 .. warning::
-   If you are testing certificates, enable :guilabel:`Test Mode` in the
-   :guilabel:`Spain Localization` section, which can be found under :guilabel:`Accounting` in
-   the **Settings** app.
+   :guilabel:`TBAI Test Mode`, in the same section, is enabled by default: the invoices are sent to
+   the test servers and are not official. Disable it to send the invoices to the tax agency.
+
+.. note::
+   An invoice to a European customer without a tax ID is a simplified invoice up to the total set in
+   the :guilabel:`Simplified Invoice Limit` field of the same section (400 by default). The section
+   is shown when TicketBAI or the SII is installed.
 
 Use case
 --------
 
 Once an invoice has been :doc:`created <../../finance/accounting/customer_invoices>` and confirmed,
-a TicketBAI **banner** appears at the top.
+click :guilabel:`Send`, keep the :guilabel:`TicketBAI` option enabled, and click :guilabel:`Send`
+again. The invoice is sent to the tax agency immediately.
 
 .. screenshot:: finance-fl-spain-ticketbai-invoice
    :menu: Accounting ‣ Customers ‣ Invoices ‣ (a sent invoice)
-   :shows: A posted invoice of a Basque company with the blue TicketBAI banner at the top stating that the invoice was sent to the tax agency, and the TicketBAI status.
-   :highlight: The TicketBAI banner.
+   :shows: A posted invoice of a Basque company with the TicketBAI tab open, showing the TicketBAI status "Sent" and the XML file.
+   :highlight: The TicketBAI status.
    :data: Demo company "YourCompany ES" (Bizkaia), TicketBAI test mode.
    :module: l10n_es_edi_tbai
    :notes: English UI, light theme, 1440px width.
 
-eYssen sends invoices through TicketBAI automatically every **24 hours**. However, you can click
-:guilabel:`Process now` to send the invoice immediately.
+When the invoice is **sent**, the :guilabel:`TicketBAI status` in the :guilabel:`TicketBAI` tab
+changes to :guilabel:`Sent`, and the XML file can be found in the tab and in the **chatter**. A sent
+invoice can no longer be reset to draft. To cancel it with the tax agency, click
+:guilabel:`TicketBAI Cancel`.
 
-When the invoice is **sent**, the status of the field :guilabel:`Electronic Invoice` changes to
-:guilabel:`Sent`, and the XML file can be found in the **chatter**. Under the
-:guilabel:`EDI Documents` tab, you can see the traceability of other generated documents related to
-the invoice (e.g., if the invoice should also be sent through the **SII**, it will appear here).
+In Biscay, vendor bills are reported as well: enter the :guilabel:`Bill Reference`, confirm the
+bill, and click :guilabel:`Send Bill to TicketBAI`.
 
 .. note::
    The TBAI **QR code** is displayed on the invoice PDF.
@@ -891,6 +946,18 @@ the invoice (e.g., if the invoice should also be sent through the **SII**, it wi
       :module: l10n_es_edi_tbai
       :notes: English UI, light theme, 1440px width.
 
+Point of sale orders
+--------------------
+
+A paid Point of Sale order without an invoice is sent to TicketBAI on its own. An order with an
+invoice is reported with its invoice. A sale is recorded only once:
+
+- An order that is recorded with TicketBAI can no longer be invoiced. If the customer needs an
+  invoice, refund the order and sell it again. An order that was rejected can still be invoiced.
+- An order that waits to be sent cannot be invoiced either. Send the order first.
+- If the invoice needs an :doc:`approval <../accounting/customer_invoices/invoice_approval>`, the
+  sale is recorded with TicketBAI without an invoice. A message on the order says so.
+
 FACe
 ====
 
@@ -898,43 +965,38 @@ FACe
 Spain to send electronic invoices.
 
 Before configuring the :abbr:`FACe (General Entrance for Electronic Invoices)` system,
-:ref:`install <general/install>` the :guilabel:`Spain - Facturae EDI (l10n_es_edi_facturae)` module
-and other **Facturae EDI**-related modules.
+:ref:`install <general/install>` the :guilabel:`Spain - Facturae EDI` module.
 
 To configure FACe, follow these steps:
 
-#. Go to :menuselection:`Accounting --> Configuration --> Certificates`.
+#. Go to :menuselection:`Accounting --> Configuration --> Spain Facturae EDI --> Certificates`.
 #. Click :guilabel:`New` to create a new certificate.
 #. Complete the fields, including uploading the file of the :guilabel:`Certificate` provided by the
    tax agency and the provided :guilabel:`Certificate Password`.
 
 .. note::
    If using the Invoicing app instead of Accounting, go to :menuselection:`Invoicing -->
-   Configuration --> Certificates`.
+   Configuration --> Spain Facturae EDI --> Certificates`.
 
 Use case
 --------
 
 Once you have :doc:`created <../../finance/accounting/customer_invoices>` an invoice and confirmed
-it, click :guilabel:`Send & Print`. Make sure :guilabel:`Generate Facturae edi file` is enabled, and
-click :guilabel:`Send & Print` again. Once the invoice is sent, the generated XML file is available
-in the **chatter**.
+it, click :guilabel:`Send`. Make sure :guilabel:`Factura-e` is enabled, and click :guilabel:`Send`
+again. Once the invoice is sent, the generated XML file is available in the **chatter**.
 
 .. warning::
    The file is **NOT** automatically sent. You have to send it yourself manually.
 
 .. tip::
-   You can send **FACe** XML files in batch through `the governmental portal <https://www.facturae.gob.es/formato/Paginas/descarga-aplicacion-escritorio.aspx>`_.
+   You can send **FACe** XML files in batch through `the governmental portal
+   <https://www.facturae.gob.es/formato/Paginas/descarga-aplicacion-escritorio.aspx>`_.
 
 Administrative centers
 ----------------------
 
 In order for **FACe** to work with **administrative centers**, the invoice *must* include specific
 data about the centers.
-
-.. note::
-   Make sure to have the :guilabel:`Spain - Facturae EDI - Administrative Centers Patch
-   (l10n_es_edi_facturae_adm_centers)` module :ref:`installed <general/install>`.
 
 To add **administrative centers**, create a new **contact** to add to the **partner** company.
 Select :guilabel:`FACe Center` as the **type**, assign one or more **role(s)** to that contact, and

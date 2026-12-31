@@ -126,6 +126,6 @@ Multicurrency
 
 The official exchange rate for Colombia is provided by the `Banco de la República
 <https://suameca.banrep.gov.co/estadisticas-economicas/>`_. Currency rates can be updated
-automatically with the *eYssen currency rate updater* module (see
+automatically with the :guilabel:`Currency Rate Live` option (see
 :ref:`multi-currency/config-rates-auto`); the Banco de la República is not among its providers, so
 the rates come from a generic provider (e.g., xe.com) or must be entered manually.

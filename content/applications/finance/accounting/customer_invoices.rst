@@ -65,14 +65,15 @@ invoice; the selected catalog items will appear in the invoice lines.
 Invoice line tools
 ------------------
 
-The following eYssen modules add tools above or in the invoice lines of **draft** invoices and
-bills:
+Several tools can be added above or in the invoice lines of **draft** invoices and bills. Turn on
+the ones you need under :menuselection:`Accounting --> Configuration --> Settings`, in the
+:guilabel:`Document Line Tools` section, and :guilabel:`Save`:
 
-- :guilabel:`Add Products from Delivery Notes` (*Invoicing from Stock Picking*,
-  `eyssen_stock_picking_invoice`): loads the not yet invoiced quantities of validated delivery
-  notes or receipts of the partner. See :doc:`customer_invoices/invoice_from_delivery_notes`.
-- :icon:`fa-cubes` :guilabel:`Add Bulk Products` (*Add Bulk Products for Invoice*,
-  `eyssen_product_bulk_add_invoice`): adds several products at once. In the pop-up window, select
+- :guilabel:`Barcode Scanner`: scanning a product barcode with a barcode reader or the camera adds
+  the product to the invoice with a quantity of 1; if the product is already on the invoice, its
+  quantity is increased.
+- :guilabel:`Add Products in Bulk`: click :icon:`fa-cubes` (:guilabel:`Add Bulk Products`) above the
+  lines to add several products at once. In the pop-up window, select
   the :guilabel:`Format` (:guilabel:`Copy/Paste`, :guilabel:`CSV` or :guilabel:`Excel`), whether the
   file has a header (:guilabel:`Is there a header?`), how the products are identified
   (:guilabel:`Based On`: :guilabel:`Default Code`, :guilabel:`Barcode` or :guilabel:`Product Name`),
@@ -89,36 +90,37 @@ bills:
      - CSV files must use semicolons (`;`) as separators; the columns are: product identifier,
        quantity, price.
 
-- :icon:`fa-files-o` :guilabel:`Add Previous Items` (*Add Items from Previous Invoice*,
-  `eyssen_add_item_from_previous_invoice`): copies the product lines (product, quantity, unit price)
-  of another invoice of the same type. Select the :guilabel:`Previous Invoice` and the :guilabel:`If
-  Product Duplication` behavior, then click :guilabel:`Add`.
-- Barcode scanning (*eYssen Barcode Invoice*, `eyssen_barcode_invoice`): scanning a product
-  barcode adds the product to the invoice with a quantity of 1; if the product is already on the
-  invoice, its quantity is increased.
-- Copy line values (*Copying Invoice rows values*, `eyssen_copy_invoice_row_value`): enable the
-  :icon:`fa-files-o` toggle above the lines to display copy buttons next to the
-  :guilabel:`Product`, :guilabel:`Account`, :guilabel:`Analytic Distribution`, :guilabel:`Taxes` and
-  :guilabel:`Disc.%` columns. Clicking a copy button on a line sets the same value on all the other
-  product lines of the invoice (after confirmation).
-- Quantity totals (*Add Quantity Total for Invoice*, `eyssen_quantity_total_invoice`): the totals
-  block of the invoice displays the number of product and service types and the total quantity per
-  unit of measure (:guilabel:`Sum Qty (detailed)`). The :guilabel:`Sum Qty` column is also available
-  in the list of invoices.
+- :guilabel:`Add Previous Items`: click :icon:`fa-files-o` (:guilabel:`Add Previous Items`) above
+  the lines to copy the product lines (product, quantity, unit of measure, unit price) of another
+  invoice of the same type. Select the :guilabel:`Previous Invoice` and the :guilabel:`If Product
+  Duplication` behavior, then click :guilabel:`Add`.
+- :guilabel:`Quantity Totals`: the totals block of the invoice displays the number of product and
+  service types and the total quantity per unit of measure (:guilabel:`Sum Qty (detailed)`). The
+  :guilabel:`Sum Qty` column is also available in the list of invoices.
+- :guilabel:`Copy Values to Other Lines`: enable the :icon:`fa-files-o` toggle above the lines to
+  display copy buttons next to the :guilabel:`Product`, :guilabel:`Account`, :guilabel:`Analytic
+  Distribution`, :guilabel:`Taxes` and :guilabel:`Disc.%` columns. Clicking a copy button on a line
+  sets the same value on all the other product lines of the invoice (after confirmation).
+- :guilabel:`Signed Amounts`: adds fields with signed quantities and amounts to the invoice lines,
+  for exports and reports. See :ref:`accounting/credit_notes/signed-amounts`.
+- :guilabel:`Period on Lines`: adds the optional :guilabel:`Period Start` and :guilabel:`Period End`
+  columns to the invoice lines, for the period a service covers. If only the end is entered, the
+  period starts on the invoice date. An invoice cannot be confirmed if a line has a start without an
+  end, or an end before the start. The period is included in the electronic invoice formats that
+  support it, and is read from received electronic invoices.
 
 .. note::
-   The toolbar above the invoice lines is provided by the *Invoice Line Toolbar* module
-   (`account_invoice_line_toolbar`), which is installed automatically with the tools that use it.
-   These tools do not require the Hungarian localization. With the Hungarian localization, the
-   toolbar also shows the lock toggle of the line data (see
-   :doc:`../fiscal_localizations/hungary/invoicing`).
+   - To load the quantities of validated delivery notes with the :guilabel:`Add Products from
+     Delivery Notes` button, see :doc:`customer_invoices/invoice_from_delivery_notes`.
+   - The :icon:`fa-lock` toggle above the lines belongs to the :ref:`Lock Line Data
+     <accounting/invoice/options>` option.
 
 .. screenshot:: accounting-invoice-line-tools
    :menu: Accounting ‣ Customers ‣ Invoices ‣ (open a draft invoice)
-   :shows: Draft invoice, "Invoice Lines" tab: the toolbar above the lines with the "Add Products from Delivery Notes" button (left) and the barcode, "Add Previous Items" and "Add Bulk Products" icon buttons and the copy toggle (right); the copy buttons are visible next to the Product, Account and Taxes columns; the totals block shows the quantity totals.
+   :shows: Draft invoice, "Invoice Lines" tab: the toolbar above the lines with the "Add Products from Delivery Notes" button (left) and the copy toggle, the barcode, "Add Previous Items" and "Add Bulk Products" icon buttons (right); the copy buttons are visible next to the Product, Account and Taxes columns; the totals block shows the quantity totals.
    :highlight: The toolbar buttons and the quantity totals (red frames).
    :data: Demo company "YourCompany HU"; draft invoice with three product lines.
-   :module: account_invoice_line_toolbar, eyssen_stock_picking_invoice, eyssen_product_bulk_add_invoice, eyssen_add_item_from_previous_invoice, eyssen_barcode_invoice, eyssen_copy_invoice_row_value, eyssen_quantity_total_invoice
+   :module: account, stock_picking_invoice
    :notes: English UI, light theme, 1440px width.
 
 .. _accounting/invoice/pricelist:
@@ -126,14 +128,15 @@ bills:
 Pricelist on invoices
 ---------------------
 
-With the *Account - Pricelist on Invoices* (`account_invoice_pricelist`) module, invoices have a
+Go to :menuselection:`Accounting --> Configuration --> Settings`, enable :guilabel:`Price Lists on
+Invoices` in the :guilabel:`Customer Invoices` section, and :guilabel:`Save`. This also installs the
+*Sales* app. Customer invoices and credit notes then have a
 :guilabel:`Pricelist` field, filled in with the customer's pricelist. The pricelist is used to
 compute the unit prices of the lines added manually to the invoice. If the pricelist is changed on a
 draft invoice, click :guilabel:`Update Prices` to recompute the prices of the existing lines.
 Invoices can also be grouped by :guilabel:`Pricelist` in the list view.
 
-With the *Account Invoice Pricelist - Sale* (`account_invoice_pricelist_sale`) module, invoices
-created from sales orders use the pricelist of the sales order.
+Invoices created from sales orders use the pricelist of the sales order.
 
 .. note::
    The :guilabel:`Pricelist` field is only visible if pricelists are enabled in the Sales settings.
@@ -143,9 +146,10 @@ created from sales orders use the pricelist of the sales order.
 Document comments
 -----------------
 
-With the *Account Comments* (`account_comment_template`) module, comments can be printed above or
-below the invoice lines:
+Comments can be printed above or below the invoice lines:
 
+#. Go to :menuselection:`Accounting --> Configuration --> Settings`, enable :guilabel:`Comments on
+   Invoices` in the :guilabel:`Customer Invoices` section, and :guilabel:`Save`.
 #. Go to :menuselection:`Accounting --> Configuration --> Management --> Document Comments` and
    create a comment template: enter a name, the :guilabel:`Template` text, the :guilabel:`Position
    on document` (:guilabel:`Top` or :guilabel:`Bottom`), the models (e.g., invoices), and
@@ -153,9 +157,8 @@ below the invoice lines:
    restrict where the template is available.
 #. On the invoice, open the :guilabel:`Comments` tab and add the comment templates to print.
 
-The templates are provided by the *Base Comments Templates* module (`base_comment_template`), which
-is shared by all the documents that support comments (invoices, sales orders, etc.). It determines
-which templates are proposed **automatically** on a new document:
+The templates are shared by all the documents that support comments (invoices, sales orders, etc.).
+The following rules determine which templates are proposed **automatically** on a new document:
 
 - a template with :guilabel:`Global Template` ticked applies to the documents of all partners;
 - the other templates only apply to the partners they are linked to. They can be linked from the
@@ -184,6 +187,52 @@ available in :ref:`developer mode <developer-mode>` under :menuselection:`Settin
    Configuration --> Settings` and activate the :guilabel:`Total amount of invoice in letters`
    option.
 
+.. _accounting/invoice/options:
+
+Invoice options
+---------------
+
+The following options are available under :menuselection:`Accounting --> Configuration -->
+Settings`, in the :guilabel:`Invoice Details` section:
+
+- :guilabel:`Custom Fields`: adds a :guilabel:`Custom Fields` section with three free name and value
+  pairs to the invoice. The pairs with both a name and a value are printed on the invoice.
+- :guilabel:`Payment Dates`: adds a :guilabel:`Payment Dates` tab with the due date and amount of
+  each installment. On a draft, the dates and amounts can be edited; if the amounts do not add up to
+  the total, the :guilabel:`Difference` is displayed. On a posted invoice, users with full
+  accounting access rights can click :icon:`fa-calendar` (:guilabel:`Change Payment Date`) to set
+  another date.
+- :guilabel:`Lock Line Data`: adds a :icon:`fa-lock` toggle above the lines of draft invoices. While
+  it is on, the descriptions, unit prices, and discounts of the lines are not recomputed when other
+  data of the invoice changes.
+- :guilabel:`Delete All Lines`: adds a :guilabel:`Delete all lines` button below the lines of draft
+  invoices.
+- :guilabel:`Contact Warning`: displays a warning if the invoice is made out to a contact or an
+  address of a company instead of the company itself.
+- :guilabel:`Both Currencies in Lists`: see :ref:`accounting/multi-currency/both-currencies`.
+- :guilabel:`Notes on Payment Terms`: see :ref:`accounting/payment-terms/notes`.
+- :guilabel:`Credit Notes Keep the Dates and Terms` and :guilabel:`Post Credit Notes Automatically`:
+  see :ref:`accounting/credit_notes/options`.
+- :guilabel:`Corrective Invoices`: see :ref:`accounting/credit_notes/corrective-invoices`.
+- :guilabel:`Bank Account by Currency`: when the currency of a draft is changed, the bank account
+  kept in that currency is proposed, if there is one.
+- :guilabel:`Keep Invoice Notes`: see :doc:`customer_invoices/terms_conditions`.
+
+The following options are in the :guilabel:`Customer Invoices` section of the same settings:
+
+- :guilabel:`Sale Receipt`: adds the :menuselection:`Accounting --> Customers --> Receipts` menu,
+  for sales that are documented with a receipt instead of an invoice.
+- :guilabel:`Sales Credit Limit`: displays a warning on sales orders and invoices if the total
+  receivable amount of the customer exceeds the :guilabel:`Default Credit Limit`. To use another
+  limit for a customer, tick :guilabel:`Partner Limit` in the :guilabel:`Accounting` tab of the
+  contact form. The warning does not prevent the confirmation.
+- :guilabel:`Taxes in company currency`: on invoices in a foreign currency, the taxes are also
+  printed in the currency of the company.
+
+To analyze the margin of the products from the invoices, enable :guilabel:`Margin Analysis` in the
+:guilabel:`Analytics` section, and go to :menuselection:`Accounting --> Reporting --> Management -->
+Product Margins`.
+
 The :guilabel:`Journal Items` tab displays the accounting entries created. Additional invoice
 information such as the :guilabel:`Customer Reference`, :guilabel:`Payment Reference`, :doc:`Fiscal
 Positions <taxes/fiscal_positions>`, :doc:`Incoterms <customer_invoices/incoterms>`, and more can be
@@ -192,6 +241,51 @@ added or modified in the :guilabel:`Other Info` tab.
 .. note::
    eYssen initially creates invoices in :guilabel:`Draft` status. Draft invoices have no accounting
    impact until they are :ref:`confirmed <accounting/invoice/confirmation>`.
+
+.. _accounting/invoice/proforma:
+
+Pro forma invoices
+------------------
+
+A pro forma invoice asks the customer for a payment before the invoice is issued. To manage pro
+forma invoices as documents of their own, go to :menuselection:`Accounting --> Configuration -->
+Settings`, enable :guilabel:`Pro Forma Invoices` in the :guilabel:`Customer Invoices` section, and
+:guilabel:`Save`. The Sales app is installed with it.
+
+A pro forma invoice has its own number, but it is not an accounting document: it creates no journal
+entry, and no tax becomes due on it. It can be used in any country.
+
+To create a pro forma invoice from a sales order:
+
+#. Go to :menuselection:`Accounting --> Configuration --> Payment Terms`, open the payment terms of
+   the order, and tick :guilabel:`Enable Pro Forma`.
+#. On the confirmed sales order, click :guilabel:`Create Proforma`. The button is displayed as long
+   as the order has quantities to invoice.
+#. Select the :guilabel:`Amount Type` (:guilabel:`Percentage` of the order total, or a fixed
+   :guilabel:`Amount` including taxes), enter the :guilabel:`Value` and the :guilabel:`Due Date
+   (days)`, and click :guilabel:`Create`. An order can have several pro forma invoices, but together
+   they cannot exceed the order total.
+
+To create one without a sales order, go to :menuselection:`Accounting --> Customers --> Pro Forma
+Invoices` and click :guilabel:`New`.
+
+Click :guilabel:`Confirm`, then :guilabel:`Send & Print` to email the document to the customer. When
+the money arrives, click :guilabel:`Register Payment` on the pro forma invoice, enter the received
+:guilabel:`Gross Amount`, select the :guilabel:`Bank Journal` and the :guilabel:`Invoice Journal`,
+and confirm. A down payment invoice is created, posted, and paid in one step, and it is deducted
+from the final invoice of the sales order. A pro forma invoice can be paid in several installments;
+one without a down payment invoice can be withdrawn with :guilabel:`Cancel`.
+
+The options of the :guilabel:`Pro Forma Invoices` section of the settings, the account of the
+advance, and each field of the dialogs are described on the :doc:`Hungarian pro forma page
+<../fiscal_localizations/hungary/proforma>`. In other countries, everything on that page applies
+except reporting to the Hungarian tax authority, and the :guilabel:`Pro Forma` field of the down
+payment invoice is in its :guilabel:`Other Info` tab.
+
+.. tip::
+   To create recurring invoices automatically, enable :guilabel:`Subscription Management` in the
+   :guilabel:`Customer Invoices` section of the settings. See
+   :doc:`/applications/sales/subscriptions`.
 
 .. seealso::
    :doc:`/applications/sales/sales/invoicing/proforma`
@@ -214,14 +308,37 @@ confirmation, eYssen assigns each invoice a unique number from a defined :doc:`s
    - If an :doc:`approval rule <customer_invoices/invoice_approval>` applies to the invoice, it must
      be approved before it can be confirmed.
 
+.. _accounting/invoice/change-account:
+
+Changing the account of a posted line
+-------------------------------------
+
+To let accounting managers correct the bookkeeping of a posted invoice without resetting it to
+draft, go to :menuselection:`Accounting --> Configuration --> Settings`, enable :guilabel:`Change
+Accounts on Posted Entries` in the :guilabel:`Audit Trail` section, and :guilabel:`Save`.
+
+On the posted invoice, open the :guilabel:`Journal Items` tab and click :icon:`fa-map-signs`
+(:guilabel:`Change Account`) on the line. In the :guilabel:`Change Posted Account` window, set the
+:guilabel:`New Account`, the :guilabel:`Tax Grids`, and the :guilabel:`Analytic Distribution`, then
+click :guilabel:`Change`. The amounts do not change, and the old and new values are logged in the
+chatter of the entry. The button is also available on the income and expense lines of invoices in
+the list of journal items.
+
+.. important::
+   If the entry is :ref:`secured <data-inalterability/restricted>`, its hash is kept when the
+   account is changed. The hash no longer matches, and the data integrity report shows the entry as
+   changed.
+
 .. _accounting/invoice/edit-posted:
 
 Correcting posted entries (administrators)
 ------------------------------------------
 
-The *Invoice Fixer* (`invoice_fixer`) module adds an :guilabel:`Edit Posted Move` button to posted
-journal entries, visible only to users with the :guilabel:`Administration: Settings` access right.
-The :guilabel:`Edit Posted Move` window allows the administrator to:
+In Hungarian companies, go to :menuselection:`Accounting --> Configuration --> Settings`, enable
+:guilabel:`Correction of Posted Invoices` in the :guilabel:`Hungarian Invoicing` section, and
+:guilabel:`Save`. An :guilabel:`Edit Posted Move` button is then displayed on posted journal
+entries, visible only to users with the :guilabel:`Administration: Settings` access right. The
+:guilabel:`Edit Posted Move` window allows the administrator to:
 
 - modify the :guilabel:`Debit`, :guilabel:`Credit`, :guilabel:`Quantity` and :guilabel:`Unit
   Price` of the existing lines (:guilabel:`Lines` tab);
@@ -285,6 +402,11 @@ To send the invoice to the customer, navigate back to the invoice record and fol
 
 #. Click :guilabel:`Send` if the :guilabel:`by Email` option is selected, or click
    :guilabel:`Download`.
+
+.. note::
+   If :guilabel:`Followers in the Composer` is enabled in the :guilabel:`Emails` section of the
+   general settings, the :guilabel:`Send` window has a :guilabel:`Notify Followers` option. Untick
+   it to send the email only to the selected recipients and not to the followers of the invoice.
 
 .. _accounting/invoice/printing:
 

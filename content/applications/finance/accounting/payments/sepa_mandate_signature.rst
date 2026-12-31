@@ -4,15 +4,15 @@ Sign SEPA direct debit mandates
 
 A SEPA direct debit can only be collected with a :ref:`mandate <accounting/payment-orders/mandates>`
 signed by the customer. Instead of printing the form, waiting for the scan and typing the mandate,
-you can let the customer sign it online with eYssen Sign: the customer confirms with a one-time code,
-enters the account to debit and signs on screen. The mandate is then created as **valid**, ready
-for the next :ref:`debit order <accounting/payment-orders/debit>`, with the signed document and the
-evidence of the signature attached.
+you can let the customer sign it online with eYssen Sign: the customer confirms with a one-time
+code, enters the account to debit and signs on screen. The mandate is then created as **valid**,
+ready for the next :ref:`debit order <accounting/payment-orders/debit>`, with the signed document
+and the evidence of the signature attached.
 
 .. note::
-   The feature is provided by the *SEPA Mandate Online Signature* module, which needs the
-   *eYssen Sign* and *Account Banking SEPA Direct Debit* modules. :ref:`Install
-   <general/install>` it from the :guilabel:`Apps` menu.
+   To enable the feature, open the settings of the **Sign** app, tick :guilabel:`SEPA Mandates` in
+   the :guilabel:`More Documents` section, and :guilabel:`Save`. The payment orders and the SEPA
+   direct debit files are enabled with it.
 
 .. _accounting/payment-orders/mandate-signature-prerequisites:
 
@@ -123,9 +123,9 @@ Then use the mandate
 ====================
 
 The mandate is proposed on the customer's invoices whose payment mode is :guilabel:`SEPA Direct
-Debit for customers`, so the customer is collected with the next debit order. With the
-*Subscriptions - SEPA Direct Debit* module, it is also proposed on the customer's new
-:doc:`subscription contracts <../../../sales/subscriptions/automatic_payments>`.
+Debit for customers`, so the customer is collected with the next debit order. If subscriptions are
+used, it is also proposed on the customer's new :doc:`subscription contracts
+<../../../sales/subscriptions/automatic_payments>`.
 
 .. seealso::
    - :doc:`payment_orders`

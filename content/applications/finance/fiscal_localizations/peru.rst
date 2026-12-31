@@ -21,7 +21,7 @@ The following modules related to the Peruvian localization are available:
      - Default :ref:`fiscal localization package <fiscal_localizations/packages>`: the PCGE chart
        of accounts, the taxes with their |SUNAT| codes, the |SUNAT| document types and
        identification types, the districts (*ubigeo*) and the list of Peruvian banks.
-   * - :guilabel:`Peruvian - Point of Sale`
+   * - :guilabel:`Peruvian - Point of Sale with Pe Doc`
      - `l10n_pe_pos`
      - Adds the anonymous *Consumidor Final* customer and the identification type, city and district
        fields to the Point of Sale customer form (installed automatically with the Point of Sale
@@ -154,7 +154,7 @@ your records. The address also has a :guilabel:`District` field (*ubigeo*) next 
 Point of Sale
 =============
 
-With the *Peruvian - Point of Sale* module, the Point of Sale customer form shows the
+With the *Peruvian - Point of Sale with Pe Doc* module, the Point of Sale customer form shows the
 :guilabel:`Identification Number` type, the :guilabel:`City` and the :guilabel:`District` fields,
 and the anonymous customer *Consumidor Final* is always loaded in the session so that sales without
 customer data can be recorded as *Boleta* sales. This customer cannot be deleted.

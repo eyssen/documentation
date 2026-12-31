@@ -2,16 +2,15 @@
 Invoice layout
 ==============
 
-The :guilabel:`Romania - Invoice Mentions` (`l10n_ro_invoice_report`) module adds the mentions
+The Romanian invoice layout adds the mentions
 required on Romanian invoices by article 319 (20) of the Fiscal Code to the standard invoice PDF:
 the identification data of the supplier and of the customer, the series and number of the invoice,
 the *TVA la încasare* (VAT on collection) and *taxare inversă* (reverse charge) mentions, and the
 exchange rate of invoices issued in a foreign currency.
 
-The module is installed automatically with :guilabel:`Romania - Localization Base`
-(`l10n_ro_base`, see :doc:`base`) and only changes the documents of companies whose **fiscal
-country** is Romania. The invoices of the other companies of the database, for example the
-Hungarian or Spanish ones, are printed as before.
+The layout is enabled together with the :doc:`localization base <base>` and only changes the
+documents of companies whose **fiscal country** is Romania. The invoices of the other companies of
+the database, for example the Hungarian or Spanish ones, are printed as before.
 
 .. _localizations/romania/invoice-mentions:
 
@@ -111,7 +110,7 @@ below the lines:
 - the :guilabel:`VAT amount in RON` and the :guilabel:`Total in RON`, as article 319 (20) requires
   the VAT to be stated in lei. On a credit note, the amounts are printed with a negative sign.
 
-The rate printed is the rate of the invoice. With the :doc:`BNR exchange rates module
+The rate printed is the rate of the invoice. With the :doc:`BNR rate rule
 <exchange_rates>`, it is the last rate published by the *Banca Națională a României* (BNR) before
 the day on which the VAT becomes chargeable (article 290 of the Fiscal Code); otherwise it is the
 standard rate of the invoice date. The mention is always titled :guilabel:`BNR exchange rate`,

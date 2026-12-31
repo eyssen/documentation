@@ -20,8 +20,17 @@ states. It collects data on:
    `Eurostat Statistics Explained - Glossary: Intrastat
    <https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Glossary:Intrastat>`_
 
-Intrastat support is provided by the *Intrastat Reporting Base*, *Intrastat Product*, *Product
-Harmonized System Codes* and *Intrastat* (Hungarian report) modules. Once installed, they add an
+To activate Intrastat:
+
+- in Spanish companies, go to :menuselection:`Accounting --> Configuration --> Settings`, enable
+  :guilabel:`Spanish Intrastat` in the :guilabel:`More Spanish Features` section, and
+  :guilabel:`Save`;
+- in Hungarian companies, enable :guilabel:`Hungarian Intrastat` in the :guilabel:`Hungarian
+  Invoicing` section of the same settings;
+- in other companies, :ref:`install <general/install>` the *Intrastat Product* module from the
+  :guilabel:`Apps` menu.
+
+The Sales, Purchase, and Inventory apps are installed with it. This adds an
 :guilabel:`Intrastat` section under :menuselection:`Accounting --> Configuration` and under
 :menuselection:`Accounting --> Reporting`.
 
@@ -143,6 +152,11 @@ Value of the goods
 The value of a good is the untaxed :guilabel:`Subtotal` (:guilabel:`Price` multiplied by
 :guilabel:`Quantity`) of an invoice line.
 
+Shipping, packaging and similar costs can be added to it: tick :guilabel:`Is Accessory Cost` on the
+service products used for them, and enable :guilabel:`Accessory Costs` in :menuselection:`Accounting
+--> Configuration --> Settings`. Their amount is then divided among the goods of the same invoice,
+in proportion to the value. The setting is not available for Belgian companies.
+
 The per-line Intrastat details of a document can be reviewed in the :guilabel:`Intrastat transaction
 details` tab of the invoice or bill, where :guilabel:`Compute` recalculates them from the product
 master data. The tab is reserved to the users who have the corresponding access right.
@@ -170,7 +184,7 @@ invoice or bill.
 Prepare the declaration
 =======================
 
-Go to :menuselection:`Accounting --> Accounting --> Intrastat --> Intrastat Product Declaration` and
+Go to :menuselection:`Accounting --> Reporting --> Intrastat --> Intrastat Product Declaration` and
 click :guilabel:`New`. Set the :guilabel:`Year` and the :guilabel:`Period` (month), the
 :guilabel:`Type` (:guilabel:`Arrivals` or :guilabel:`Dispatches`), the :guilabel:`Action` and the
 :guilabel:`Reporting Level`, then:
@@ -185,18 +199,19 @@ click :guilabel:`New`. Set the :guilabel:`Year` and the :guilabel:`Period` (mont
    :guilabel:`Total Fiscal Amount`.
 #. Click :guilabel:`Confirm` when the declaration is correct. :guilabel:`Back to Draft` reopens it
    if a correction is needed; the :guilabel:`Revision` number keeps track of the corrections.
-#. Click :guilabel:`Generate XML File` to produce the file for the administration; it is stored on
-   the declaration as the :guilabel:`XML Attachment`. :guilabel:`Excel Export` produces a
-   spreadsheet of the same content for internal review.
+#. Click :guilabel:`Generate XML File` to close the declaration. In Spanish companies, this produces
+   the CSV file for the administration, which is stored on the declaration as the :guilabel:`XML
+   Attachment`; in other countries, no file is created. :guilabel:`Excel Export` produces a
+   spreadsheet of the same content in every country.
 
 .. screenshot:: accounting-intrastat-declaration
-   :menu: Accounting ‣ Accounting ‣ Intrastat ‣ Intrastat Product Declaration ‣ (a declaration)
+   :menu: Accounting ‣ Reporting ‣ Intrastat ‣ Intrastat Product Declaration ‣ (a declaration)
    :shows: An Intrastat product declaration in the Draft state with the year, period, type and
       reporting level, the header buttons (Generate Lines from Invoices, Confirm, Generate XML File,
       Excel Export) and the Transactions tab filled with computation lines.
    :highlight: The header buttons (red frame).
    :data: Declaration "Dispatches 2026-08" with twelve computation lines.
-   :module: intrastat_product, eyssen_intrastat
+   :module: intrastat_product, l10n_hu_intrastat
    :notes: English UI, light theme, 1440px width.
 
 .. _intrastat/hu-report:
@@ -205,9 +220,6 @@ Hungarian Intrastat report
 ==========================
 
 For Hungarian companies, :menuselection:`Accounting --> Reporting --> Intrastat --> Intrastat HU
-Report` produces the spreadsheet expected by the Hungarian Central Statistical Office. Set the
+Report` produces the CSV file expected by the Hungarian Central Statistical Office. Set the
 start and end date and whether the report covers customer invoices or vendor bills, then click
 :guilabel:`Excel`.
-
-.. note::
-   The labels of this report's dialog are currently in Hungarian.

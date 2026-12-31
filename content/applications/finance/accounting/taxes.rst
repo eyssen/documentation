@@ -166,7 +166,8 @@ Tax computation
   applied), `price_unit` and `quantity` values, as well as the `product` fields.
 
   .. note::
-     This option requires the *Define Taxes as Python Code* (`account_tax_python`) module.
+     This option is not in the settings: :ref:`install <general/install>` the *Define Taxes as
+     Python Code* module from the :guilabel:`Apps` menu.
 
 .. example::
    :guilabel:`Formula`: `price_unit * 0.10`
@@ -411,28 +412,6 @@ drop the taxes in the :ref:`order they should be computed <taxes/base-subsequent
       :data: Belgian demo company; tax "Ecotax 5%".
       :module: account
       :notes: English UI, light theme, 1440px width.
-
-UNECE tax codes
-===============
-
-With the *Account Tax UNECE* (`account_tax_unece`) module, taxes can be classified according to the
-nomenclature of the United Nations Economic Commission for Europe (UNECE). The codes are used when
-generating structured electronic invoices (e.g., UBL or CII). The module adds two fields to the
-:guilabel:`Advanced Options` tab of the tax form:
-
-- :guilabel:`UNECE Tax Type`: the tax type code (UNECE DataElement 5153, e.g., `VAT`);
-- :guilabel:`UNECE Tax Category`: the tax category code (UNECE DataElement 5305, e.g., `S` for
-  standard rate, `E` for exempt).
-
-Both fields can also be displayed as optional columns in the list of taxes.
-
-.. screenshot:: accounting-taxes-unece-fields
-   :menu: Accounting ‣ Configuration ‣ Taxes ‣ (open a tax) ‣ Advanced Options tab
-   :shows: "Advanced Options" tab of the tax form with the "UNECE Tax Type" (VAT) and "UNECE Tax Category" (S) fields below the checkbox options.
-   :highlight: The two UNECE fields (red frame).
-   :data: Demo company "YourCompany HU"; tax "27%".
-   :module: account, account_tax_unece
-   :notes: English UI, light theme, 1440px width, crop to the tab.
 
 .. seealso::
   - :doc:`taxes/fiscal_positions`

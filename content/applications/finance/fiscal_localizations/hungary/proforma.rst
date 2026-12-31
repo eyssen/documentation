@@ -7,13 +7,14 @@ no journal entry, it is not reported to NAV and no VAT becomes due on it. When t
 **advance invoice** (*előlegszámla*) is issued for the received amount; the advance is then deducted
 on the final invoice of the sales order.
 
-The `eyssen_l10n_hu_proforma` module provides a separate document for pro-forma invoices with its
-own numbering (`D/<year>/00001`, restarting every year) and creates the advance invoice and the
-payment in one step.
+eYssen provides a separate document for pro-forma invoices with its own numbering
+(`D/<year>/00001`, restarting every year) and creates the advance invoice and the payment in one step.
+Tick :guilabel:`Pro Forma Invoices` in the :guilabel:`Customer Invoices` section of
+:menuselection:`Accounting --> Configuration --> Settings` to switch the feature on.
 
 .. note::
-   The module replaces the standard :guilabel:`Pro-Forma Invoice` feature of the Sales app, which
-   is switched off and removed from the settings in Hungarian databases.
+   For Hungarian companies, this document replaces the :guilabel:`Pro-Forma Invoice` option of the
+   Sales app, which is hidden from the settings.
 
 Configuration
 =============
@@ -23,14 +24,18 @@ Payment terms
 
 Pro-forma invoices can be created from sales orders whose payment terms allow it. Open
 :menuselection:`Accounting --> Configuration --> Payment Terms`, select a payment term and tick
-:guilabel:`Enable Pro Forma`. At installation, the option is enabled on all payment terms whose
-:ref:`NAV payment method <localizations/hungary/payment-terms>` is *Banki átutalás* (transfer).
+:guilabel:`Enable Pro Forma`. When the feature is switched on together with the Hungarian invoicing, the
+option is enabled on all payment terms whose :ref:`NAV payment method
+<localizations/hungary/payment-terms>` is a bank transfer.
 
 Settings
 --------
 
-In :menuselection:`Accounting --> Configuration --> Settings`, section :guilabel:`Other Settings`:
+In :menuselection:`Accounting --> Configuration --> Settings`, section :guilabel:`Pro Forma
+Invoices`:
 
+- :guilabel:`Pro Formas from Orders` (enabled by default): pro-forma invoices can be created from
+  confirmed sales orders. Disable it to create them only manually.
 - :guilabel:`Prefill down payment invoice email` (enabled by default): the payment dialog is
   opened with the invoice e-mail template pre-selected, so the paid advance invoice is e-mailed to
   the customer automatically. Disable it to decide case by case.
@@ -66,8 +71,9 @@ Create a pro-forma invoice
 From a sales order
 ------------------
 
-The :guilabel:`Create Proforma` button is displayed on a confirmed sales order if the payment terms
-have :guilabel:`Enable Pro Forma` ticked and the order still has quantities to invoice. Click it and
+The :guilabel:`Create Proforma` button is displayed on a confirmed sales order if
+:guilabel:`Pro Formas from Orders` is enabled, the payment terms have :guilabel:`Enable Pro Forma` ticked
+and the order still has quantities to invoice. Click it and
 fill in the dialog:
 
 - :guilabel:`Amount Type`: :guilabel:`Percentage` (of the order total) or :guilabel:`Amount` (fixed
@@ -82,7 +88,8 @@ fill in the dialog:
 Click :guilabel:`Create`. A draft pro-forma invoice opens with the customer, currency, payment
 terms, customer reference and bank account of the order, and a single line *Down payment*
 (translated to the language of the customer) for the requested gross amount with the taxes of the
-order lines. :ref:`Cash rounding <localizations/hungary/payment-terms>` is applied automatically.
+order lines. :ref:`Cash rounding <localizations/hungary/payment-terms>` is applied automatically if
+:guilabel:`Automatic Cash Rounding` is enabled in the settings.
 
 The :guilabel:`Delivery Address` of the pro-forma invoice is the customer's
 default delivery address. The printed pro-forma invoice shows the customer
@@ -93,7 +100,7 @@ address only.
    :shows: The "Create Pro Forma" dialog with "Amount Type" set to "Percentage", "Value" 50, "Due Date (days)" 2, the "Add Lines" checkbox, and the "Create" and "Cancel" buttons.
    :highlight: The amount type and value fields (red frame).
    :data: Sales order "S00042" for "Minta Kft.", total 254,000 HUF, payment terms "Advance payment".
-   :module: eyssen_l10n_hu_proforma
+   :module: account_proforma
    :notes: English UI, light theme, 1440px width, crop to the dialog.
 
 An order can have several pro-forma invoices, but together they cannot exceed the gross total of the
@@ -141,7 +148,7 @@ draft.
    :shows: Posted pro-forma invoice "D/2026/00003" with the buttons "Send & Print", "Register Payment", "Preview" and "Cancel", the sales order smart button, the "Pro Forma Lines" tab with the "Down payment" line and the list of ordered items as notes, and the totals.
    :highlight: The "Register Payment" button (red frame).
    :data: Customer "Minta Kft.", amount 127,000 HUF, due in 2 days, origin "S00042".
-   :module: eyssen_l10n_hu_proforma
+   :module: account_proforma
    :notes: English UI, light theme, 1440px width, crop to the form sheet.
 
 Register the payment and issue the advance invoice
@@ -189,7 +196,7 @@ invoice, and the pro-forma invoice is shown in the :guilabel:`Pro Forma` field o
    :shows: The payment dialog with the pro-forma line and its editable gross amount, the bank journal, the invoice journal, the fulfillment date, the payment terms, the payment method, the e-mail template and the "Register Payment" button.
    :highlight: The gross amount column and the fulfillment date (red frames).
    :data: Pro-forma invoice "D/2026/00003", 127,000 HUF; bank journal "Bank"; invoice journal "Customer Invoices".
-   :module: eyssen_l10n_hu_proforma
+   :module: account_proforma
    :notes: English UI, light theme, 1440px width, crop to the dialog.
 
 Final invoice
@@ -208,9 +215,10 @@ Reports and customer portal
 
 Two PDF reports are available in the :guilabel:`Print` menu: :guilabel:`Proformas` and
 :guilabel:`Proformas without Payment`. The document is titled *Pro Forma Invoice* (*Draft* or
-*Cancelled Pro Forma Invoice*) and shows the tax numbers of the customer, the dates, the payment
-method, the bank account and payment reference, the lines with net, VAT and gross amounts, and the
-exchange rate for foreign-currency documents.
+*Cancelled Pro Forma Invoice*) and shows the Hungarian tax number, the group tax number, the EU VAT
+number and the company registry number of the customer, the dates, the payment method, the bank
+account and payment reference, the lines with net, VAT and gross amounts, and the exchange rate for
+foreign-currency documents.
 
 Customers receive a secure link to the pro-forma invoice in the e-mail and can view it, print it and
 download it as a PDF in the portal. Online payment of pro-forma invoices is not available.

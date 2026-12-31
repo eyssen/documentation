@@ -29,7 +29,7 @@ After setting the necessary formatting options and mapping the file columns with
 eYssen fields, you can run a :guilabel:`Test` and :guilabel:`Import` your bank transactions.
 
 .. tip::
-   For the banks covered by a dedicated importer (OTP, K&H, CIB, Raiffeisen, Wise), use the
+   For the banks covered by a dedicated importer (OTP, K&H, CIB, MBH, Raiffeisen, Wise), use the
    :doc:`bank statement importers <statement_import>` instead: they read the bank's own export
    format directly, find the journal from the account number, and skip transactions that are
    already in the database.
@@ -91,7 +91,7 @@ On the statement form, fill out the :guilabel:`Reference`, the :guilabel:`Date`,
       "Transactions" and "Journal Items" smart buttons.
    :highlight: The Starting Balance / Ending Balance fields (red frame).
    :data: Statement "BNK1 Statement 09/30/2026" with five lines.
-   :module: account_statement_base, eyssen_accountant
+   :module: account_statement_base, account_bookkeeping
    :notes: English UI, light theme, 1440px width.
 
 .. _transactions/view-edit-print:
@@ -112,8 +112,8 @@ open it from :guilabel:`Statements`. From here, you can edit the :guilabel:`Refe
    If the :guilabel:`Starting Balance` doesn't equal the previous statement's :guilabel:`Ending
    Balance`, or if the :guilabel:`Ending Balance` doesn't equal the running balance
    (:guilabel:`Starting Balance` plus the statement's transactions), a warning banner appears at the
-   top of the statement explaining the issue. To maintain flexibility, it is still possible to save without first resolving the
-   issue.
+   top of the statement explaining the issue. To maintain flexibility, it is still possible to save
+   without first resolving the issue.
 
 To attach a digital copy (i.e., JPEG, PNG, or PDF) of the bank statement for enhanced recordkeeping,
 click the :icon:`fa-paperclip` :guilabel:`Attachments` button and select the file to attach.

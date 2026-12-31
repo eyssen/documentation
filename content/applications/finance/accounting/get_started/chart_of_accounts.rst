@@ -135,7 +135,7 @@ Some accounting reports require **tags** to be set on the relevant accounts. To 
 account, click the :guilabel:`Tags` field, and select an existing tag or create a new one.
 
 Account tags can be managed from :menuselection:`Accounting --> Configuration --> Account Tags`
-(provided by the *Odoo 18 Accounting Community* module).
+(part of the :ref:`full accounting <accounting/full-accounting>`).
 
 Account groups
 --------------

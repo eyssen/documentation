@@ -28,26 +28,24 @@ by ticking the checkbox next to each entry.
    :notes: English UI, light theme, 1440px width.
 
 .. note::
-   Any expense can be selected from the :guilabel:`My Expenses` list, except for expenses with a
-   status of :guilabel:`Approved`.
+   Only expenses with a status of :guilabel:`To Report` are added to the new report; other selected
+   expenses are left out.
 
    The :guilabel:`Create Report` button is visible as long as there is a minimum of one expense on
-   the list with a status of either :guilabel:`To Report` or :guilabel:`To Submit`.
+   the list with a status of :guilabel:`To Report`.
 
-   When the :guilabel:`Create Report` button is clicked, all expenses with a status of :guilabel:`To
-   Submit` that are *not* currently on another expense report appear in the newly-created expense
-   report.
+   If none of the expenses has this status, an :guilabel:`Invalid Operation` pop-up window appears,
+   stating :guilabel:`You have no expense to report`.
 
-   If all expenses on the :guilabel:`My Expenses` report are already associated with another expense
-   report, an :guilabel:`Invalid Operation` pop-up window appears, stating :guilabel:`You have no
-   expenses to report.`
+   Expenses paid by the employee and expenses paid by the company are placed on two separate
+   reports.
 
 Once the expenses have been selected, click the :guilabel:`Create Report` button.
 
 .. tip::
   Another way to add *all* expenses that are not currently on an expense report is to click the
   :guilabel:`Create Report` button, *without* selecting any expenses, and eYssen automatically
-  selects all expenses with a status of :guilabel:`To Submit` that are not already on a report.
+  selects all expenses with a status of :guilabel:`To Report`.
 
 The new report loads with all the expenses listed in the :guilabel:`Expense` tab. If there is a
 receipt attached to an individual expense, a :icon:`fa-paperclip` :guilabel:`(paperclip)` icon
@@ -79,7 +77,7 @@ If some expenses are missing from the report, they can still be added from this 
 so, click :guilabel:`Add a line` at the bottom of the :guilabel:`Expense` tab.
 
 An :guilabel:`Add: Expense Lines` pop-up window appears, displaying all the available expenses (with
-a :guilabel:`To Submit` status) that can be added to the report. If a new expense needs to be added
+a :guilabel:`To Report` status) that can be added to the report. If a new expense needs to be added
 that does **not** appear on the list, click :guilabel:`New` to :doc:`create a new expense
 <../expenses/log_expenses>` and add it to the report.
 
@@ -105,7 +103,8 @@ approval. To view all expense reports, navigate to :menuselection:`Expenses app 
 My Reports`. Open the specific report from the list of expense reports.
 
 .. note::
-   Reports must be individually submitted, and **cannot** be submitted in batches.
+   To submit several reports at once, tick the checkbox next to each of them in the list, then click
+   :guilabel:`Submit`.
 
 If the list is large, grouping the results by status may be helpful, since only reports with a
 :guilabel:`To Submit` status need to be submitted; reports with an :guilabel:`Approved` or
@@ -120,7 +119,7 @@ If the list is large, grouping the results by status may be helpful, since only 
    :module: hr_expense
    :notes: English UI, light theme, 1440px width.
 
-Click on a report to open it, then click :guilabel:`Submit To Manager`. After submitting a report,
+Click on a report to open it, then click :guilabel:`Submit to Manager`. After submitting a report,
 the next step is for management to review and :doc:`approve it <approve_expenses>`.
 
 .. note::

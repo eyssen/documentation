@@ -175,8 +175,8 @@ installed. To manage existing or configure additional taxes, navigate to :menuse
 Cash discount
 =============
 
-Cash discounts can be configured from :menuselection:`Accounting app --> Payment Terms`. Each
-payment term can be set up with a cash discount and reduced tax.
+Cash discounts can be configured from :menuselection:`Accounting app --> Configuration --> Payment
+Terms`. Each payment term can be set up with a cash discount and reduced tax.
 
 .. seealso::
    :doc:`../accounting/customer_invoices/cash_discounts`

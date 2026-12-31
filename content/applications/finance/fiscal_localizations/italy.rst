@@ -106,6 +106,21 @@ justify the exemption operated on an invoice line.
    **Rename** your taxes in the :guilabel:`Name` field according to their :guilabel:`Exoneration` to
    differentiate them easily.
 
+.. _italy/declaration-of-intent:
+
+Declaration of Intent
+=====================
+
+A customer that is a frequent exporter can send a *Dichiarazione di Intento* to buy without VAT up
+to a threshold. To record these declarations, :ref:`install <general/install>` the *Italy -
+Declaration of Intent* module. Open the customer's contact form, click the :guilabel:`Declarations
+of Intent` smart button, create a declaration with its dates, protocol numbers, and
+:guilabel:`Threshold`, and click :guilabel:`Validate`.
+
+The valid declaration of the customer is then selected automatically on quotations and invoices,
+together with the fiscal position that applies the 0% tax. A warning on the document shows when the
+threshold is exceeded, and an invoice with this tax cannot be confirmed without a declaration.
+
 .. _italy/reverse-charge:
 
 Reverse charge
@@ -257,8 +272,8 @@ XML Documents creation
 ~~~~~~~~~~~~~~~~~~~~~~
 
 eYssen generates the required XML files as attachments to invoices in the `FatturaPA` format
-required by the :abbr:`AdE (Agenzia delle Entrate)`. Once the invoices needed are selected, go to
-:guilabel:`Action` and click on :guilabel:`Send and Print`.
+required by the :abbr:`AdE (Agenzia delle Entrate)`. Open a confirmed invoice, or select several
+invoices in the list, and click :guilabel:`Send`.
 
 .. screenshot:: finance-fl-italy-edi-menu
    :menu: Accounting ‣ Customers ‣ Invoices ‣ (a posted invoice)
@@ -268,8 +283,8 @@ required by the :abbr:`AdE (Agenzia delle Entrate)`. Once the invoices needed ar
    :module: l10n_it_edi
    :notes: English UI, light theme, 1440px width.
 
-When the pop-up window opens there is a selection of actions that can be taken. :guilabel:`Generate
-XML File` generates the attachments.
+When the pop-up window opens there is a selection of actions that can be taken. The XML file is
+generated when the :guilabel:`Send to Tax Agency` option is enabled.
 
 .. screenshot:: finance-fl-italy-edi-send-and-print
    :menu: Accounting ‣ Customers ‣ Invoices ‣ (a posted invoice) ‣ Send & Print
@@ -292,7 +307,7 @@ The XML file as well as the PDF once can be found attached to the invoice.
 Submission to SDI
 ~~~~~~~~~~~~~~~~~
 
-The :guilabel:`Send to Tax Agency` option in the :guilabel:`Send and Print` dialog sends the
+The :guilabel:`Send to Tax Agency` option in the :guilabel:`Send` window sends the
 attachment to the :guilabel:`Proxy Server`, which gathers all requests and then forwards them via a
 WebServices channel to the :abbr:`SdI (Sistema di Interscambio)`. Check the sending status of the
 invoice through the :guilabel:`Check Sending` button at the top of the invoice's view.
@@ -331,13 +346,13 @@ The :abbr:`SdI (Sistema di Interscambio)` :guilabel:`Destination Code` attempts 
 invoice to the customer at the provided address, whether it is a `PEC` email address or a
 :abbr:`SdI (Sistema di Interscambio)` :guilabel:`Destination Code` for their ERP's WebServices
 channels. A maximum of 6 attempts are made every 12 hours, so even if unsuccessful, this process can
-take up to three days. The invoice status is :guilabel:`Accepted by SDI, Forwarding to Partner`.
+take up to three days. The invoice status is :guilabel:`SdI Accepted, Forwarding to Partner`.
 
 Possible Rejection
 ~~~~~~~~~~~~~~~~~~
 
 The :abbr:`SdI (Sistema di Interscambio)` may find inaccuracies in the compilation, possibly even
-formal ones. In this case, the invoice is in the :guilabel:`SDI Rejected` state. The :abbr:`SdI
+formal ones. In this case, the invoice is in the :guilabel:`SdI Rejected` state. The :abbr:`SdI
 (Sistema di Interscambio)`'s observations are inserted at the top of the Invoice tab. To resolve the
 issue, it is sufficient to delete the attachments of the invoice, return the invoice to
 :guilabel:`Draft`, and fix the errors. Once the invoice is ready, it can be resent.
@@ -358,12 +373,12 @@ Forwarding Completed
 ~~~~~~~~~~~~~~~~~~~~
 
 The invoice has been delivered to the customer; however, you can still send a copy to the customer
-in PDF via email or post. Its status is :guilabel:`Accepted by SDI, Delivered to Partner`.
+in PDF via email or post. Its status is :guilabel:`SdI Accepted, Forwarded to Partner`.
 
 If the :abbr:`SdI (Sistema di Interscambio)` cannot contact your customer, they may not be
 registered on the :abbr:`AdE (Agenzia delle Entrate)` portal. In this case, just make sure to send
-the invoice in PDF via email or by mail. The invoice is then in the :guilabel:`Accepted by SDI,
-Partner Delivery Failed` state.
+the invoice in PDF via email or by mail. The invoice is then in the :guilabel:`SdI Accepted,
+Forward to Partner Failed` state.
 
 Tax Integration
 ---------------

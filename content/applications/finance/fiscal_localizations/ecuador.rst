@@ -27,7 +27,7 @@ the Ecuadorian localization:
    * - Name
      - Technical name
      - Description
-   * - :guilabel:`Ecuadorian - Accounting`
+   * - :guilabel:`Ecuadorian Accounting`
      - `l10n_ec`
      - The default :doc:`fiscal localization package <../fiscal_localizations>` adds accounting
        characteristics for the Ecuadorian localization, which represent the minimum configuration

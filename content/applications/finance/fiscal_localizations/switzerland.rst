@@ -26,14 +26,14 @@ complete postal address.
 Bank account
 ------------
 
-Go to :menuselection:`Accounting --> Configuration --> Bank Accounts` (or open the bank journal)
+Go to :menuselection:`Contacts --> Configuration --> Bank Accounts` (or open the bank journal)
 and enter the company's account number. When the IBAN is a **QR-IBAN** (its IID, positions 5–9,
 is between 30000 and 31999), the :guilabel:`QR-IBAN` field is filled in automatically and the
 QR-bill uses a structured *QR reference* (QRR); with a regular IBAN, a *Creditor Reference*
 (SCOR, ISO 11649) is used instead.
 
 .. screenshot:: finance-fl-switzerland-qr-iban
-   :menu: Accounting ‣ Configuration ‣ Bank Accounts ‣ (the company's account)
+   :menu: Contacts ‣ Configuration ‣ Bank Accounts ‣ (the company's account)
    :shows: The bank account form with a QR-IBAN entered as "Account Number" (CH44 3199 9123 0008 8901 2) and the computed "QR-IBAN" field filled in below it.
    :highlight: The "QR-IBAN" field.
    :data: Demo company "YourCompany CH", Swiss localization installed; a test QR-IBAN.
@@ -87,7 +87,7 @@ form otherwise, since banks refuse such payment files.
 Currency rate update
 ====================
 
-Currency rates can be updated automatically with the *eYssen currency rate updater* module (see
+Currency rates can be updated automatically with the :guilabel:`Currency Rate Live` option (see
 :ref:`multi-currency/config-rates-auto`); the Swiss Federal Tax Administration is not among its
 providers, so the rates come from a generic provider (e.g., the ECB or xe.com) or must be entered
 manually.

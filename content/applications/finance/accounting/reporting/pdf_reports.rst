@@ -7,6 +7,13 @@ produces a fixed **PDF** (and, where installed, an **XLSX**) document for filing
 or for the board. You choose the period and the options in a dialog, and the document is generated
 as it will be archived.
 
+The reports are switched on in the :guilabel:`Accounting` section of :menuselection:`Accounting -->
+Configuration --> Settings`:
+
+- :guilabel:`Accounting Reports in PDF`: all reports below, except the daily reports.
+- :guilabel:`Cash, Bank and Day Books`: the :ref:`daily reports <accounting/pdf-reports/daily>`.
+- :guilabel:`Accounting Reports in Excel`: the :guilabel:`XLSX` button in the wizards.
+
 .. _accounting/pdf-reports/statements:
 
 Financial Reports
@@ -82,9 +89,9 @@ Most of the wizards share the same options:
 :guilabel:`Sort by`
    The order of the journal items inside an account (by date or by journal and partner).
 
-Click :guilabel:`Print` to generate the PDF. When the *Accounting XLSX Reports* module is installed,
-the aged balance, general ledger, trial balance, partner ledger, financial, tax and journal audit
-wizards also offer an :guilabel:`XLSX` button that produces the same content as a spreadsheet.
+Click :guilabel:`Print` to generate the PDF. When :guilabel:`Accounting Reports in Excel` is
+enabled, the aged balance, general ledger, trial balance, partner ledger, financial, tax and journal
+audit wizards also offer an :guilabel:`XLSX` button that produces the same content as a spreadsheet.
 
 .. screenshot:: accounting-pdf-reports-wizard
    :menu: Accounting ‣ Reporting ‣ Audit Reports ‣ General Ledger

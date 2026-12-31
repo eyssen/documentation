@@ -2,10 +2,13 @@
 Inventory (Romania)
 =======================
 
-The `l10n_ro_stock_account` module applies the Romanian stock accounting, and `l10n_ro_stock_report`
-prints the Romanian stock documents and reports. They apply to companies whose fiscal country is
-Romania, that have the anglo-saxon accounting disabled and that use storable products with an
-automatic (real-time) valuation.
+eYssen applies the Romanian stock accounting and prints the Romanian stock documents and reports. To
+enable them, go to :menuselection:`Accounting --> Configuration --> Settings`, tick
+:guilabel:`Romanian Stock Accounting` in the :guilabel:`Romanian Accounting` section, and
+:guilabel:`Save`. Then enable :guilabel:`Romanian Stock Documents` in the same way to print the
+documents. The features apply to companies whose fiscal country is Romania, that have the
+anglo-saxon accounting disabled and that use storable products with an automatic (real-time)
+valuation.
 
 .. seealso::
    - :doc:`invoicing`
@@ -29,8 +32,8 @@ Stock Accounting` block.
    * - :guilabel:`Accrue Uninvoiced Deliveries (418)`
      - Books the sales of delivered goods that are not invoiced yet (on by default).
    * - :guilabel:`Non-chargeable VAT on Accruals (4428)`
-     - Books the non-chargeable VAT (4428) in the accruals of the receptions that have no vendor bill
-       yet, and in the accruals of the deliveries with taxes applying VAT on payment (on by
+     - Books the non-chargeable VAT (4428) in the accruals of the receptions that have no vendor
+       bill yet, and in the accruals of the deliveries with taxes applying VAT on payment (on by
        default). The output VAT of the other deliveries is always booked on 4427 at the delivery.
    * - :guilabel:`Goods in Transit for Bills before Reception`
      - Books the vendor bills posted before the reception on a goods-in-transit account (on by
@@ -42,9 +45,9 @@ Stock Accounting` block.
      - Default members printed on the reception note.
 
 Account managers can also set the accounts used for the accruals: :guilabel:`Invoices to Be Issued
-Account (418)`, :guilabel:`Non-chargeable Output VAT Account (4428)`, :guilabel:`Non-chargeable Input
-VAT Account (4428)`, :guilabel:`Inventory Surplus Income Account (7588)`, :guilabel:`Retail Markup
-Account (378)`, :guilabel:`Retail Non-chargeable VAT Account (4428)` and :guilabel:`Imputed
+Account (418)`, :guilabel:`Non-chargeable Output VAT Account (4428)`, :guilabel:`Non-chargeable
+Input VAT Account (4428)`, :guilabel:`Inventory Surplus Income Account (7588)`, :guilabel:`Retail
+Markup Account (378)`, :guilabel:`Retail Non-chargeable VAT Account (4428)` and :guilabel:`Imputed
 Shortages Income Account (7581)`.
 
 Account managers can click :guilabel:`Configure Romanian stock categories`, below these accounts, to
@@ -55,8 +58,7 @@ safely: only the empty values are filled. It also creates the :guilabel:`Interna
 location and one :guilabel:`Consumption Notes` operation type per warehouse.
 
 .. note::
-   When the module is updated on a database with one Romanian company, the Romanian categories are
-   assigned to that company. With several Romanian companies, the shared categories stay global.
+   In a database with several Romanian companies, categories without a company are shared by them.
 
 Locations (gestiuni)
 --------------------
@@ -119,10 +121,10 @@ Delivery without an invoice
 When a delivery is validated, and the invoice does not exist yet, the entry 418 = 70x (the income
 account of the product, 707 for goods) and 4427 is posted with real tax lines. The VAT is therefore
 declared in the month of the delivery. The accrual is reversed by a separate entry, linked by
-:guilabel:`Accrual Reversed by Invoice`, when the invoice is posted. If you reset the invoice to draft, the accrual is restored. No accrual is made if
-the invoice is posted before the delivery, or if the option is off. For taxes with VAT on payment
-(*TVA la încasare*), the VAT stays on 4428 and is not declared. The :doc:`D394 <d394>` return stays
-based on invoices.
+:guilabel:`Accrual Reversed by Invoice`, when the invoice is posted. If you reset the invoice to
+draft, the accrual is restored. No accrual is made if the invoice is posted before the delivery, or
+if the option is off. For taxes with VAT on payment (*TVA la încasare*), the VAT stays on 4428 and
+is not declared. The :doc:`D394 <d394>` return stays based on invoices.
 
 .. example::
    Delivery of 4 units at 100 with 21% VAT, cost 50: 607 +200 / 371 -200, and 418 484 / 707 -400 /
@@ -192,9 +194,9 @@ Go to :menuselection:`Inventory --> Reporting --> Romanian Stock Reports`. Each 
    product with the initial stock, the in and out movements and the stock (form 14-3-8).
 
 :guilabel:`Inventory List (Listă de inventariere)`
-   Select the location and the :guilabel:`Inventory Date` (form 14-3-12). Options:
-   :guilabel:`Only Counted Products`, :guilabel:`Include Zero Lines` and :guilabel:`Inventory
-   Committee`. The list is grouped by stock account, with the book and counted quantities and the differences.
+   Select the location and the :guilabel:`Inventory Date` (form 14-3-12). Options: :guilabel:`Only
+   Counted Products`, :guilabel:`Include Zero Lines` and :guilabel:`Inventory Committee`. The list
+   is grouped by stock account, with the book and counted quantities and the differences.
 
 :guilabel:`Stock Valuation per Account (Situația stocurilor)`
    Select the date and, optionally, the location. :guilabel:`Detail per Product` is ticked by

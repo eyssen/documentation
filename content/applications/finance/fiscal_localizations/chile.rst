@@ -69,7 +69,7 @@ an invoice or bill.
 Multicurrency
 =============
 
-Currency rates can be updated automatically with the *eYssen currency rate updater* module (see
+Currency rates can be updated automatically with the :guilabel:`Currency Rate Live` option (see
 :ref:`multi-currency/config-rates-auto`); the Chilean central bank / mindicador.cl service is not
 among its providers, so the rates come from a generic provider (e.g., xe.com) or must be entered
 manually.

@@ -42,7 +42,7 @@ Edit a web page to include some geo-ip information such as the country name of t
 request IP address. To do so:
 
 #. Go to your website. Open the web page that you want to test ``GeoIP``.
-#. Choose :menuselection:`Customize --> HTML/CSS/JS Editor`.
+#. Choose :menuselection:`Site --> HTML / CSS Editor`.
 #. Add the following piece of XML in the page :
 
    .. code-block:: xml

@@ -21,7 +21,9 @@ msgid "Database management"
 msgstr ""
 
 #: ../../content/administration.rst:10
-msgid "These guides provide instructions on how to install and maintain eYssen databases."
+msgid ""
+"These guides provide instructions on how to install and maintain eYssen "
+"databases."
 msgstr ""
 
 #: ../../content/administration.rst:13
@@ -34,15 +36,27 @@ msgid "Installation"
 msgstr ""
 
 #: ../../content/administration.rst:18
-msgid "Depending on the intended use case, there are multiple ways to install eYssen - or not install it at all."
+msgid ""
+"Depending on the intended use case, there are multiple ways to install "
+"eYssen - or not install it at all."
 msgstr ""
 
 #: ../../content/administration.rst:21
-msgid ":doc:`eYssen Cloud <administration/eyssen_cloud>` is the easiest way to use eYssen in production or to try it. eYssen runs the servers and the backups. :doc:`Shared hosting <administration/eyssen_cloud/shared>` suits companies that use the standard apps, and :doc:`private hosting <administration/eyssen_cloud/private>` suits companies that need custom modules."
+msgid ""
+":doc:`eYssen Cloud <administration/eyssen_cloud>` is the easiest way to use "
+"eYssen in production or to try it. eYssen runs the servers and the backups. "
+":doc:`Shared hosting <administration/eyssen_cloud/shared>` suits companies "
+"that use the standard apps, and :doc:`private hosting "
+"<administration/eyssen_cloud/private>` suits companies that need custom "
+"modules."
 msgstr ""
 
 #: ../../content/administration.rst:27
-msgid ":doc:`Source install <administration/on_premise/source>` runs eYssen on your own server, directly from the source code. It suits companies that operate their own servers, and developers who create modules. It also allows running multiple versions of eYssen on the same system."
+msgid ""
+":doc:`Source install <administration/on_premise/source>` runs eYssen on your"
+" own server, directly from the source code. It suits companies that operate "
+"their own servers, and developers who create modules. It also allows running"
+" multiple versions of eYssen on the same system."
 msgstr ""
 
 #: ../../content/administration/on_premise/geo_ip.rst:3
@@ -54,7 +68,11 @@ msgid "This documentation only applies to On-premise databases."
 msgstr ""
 
 #: ../../content/administration/on_premise/geo_ip.rst:11
-msgid "Download both the GeoLite2 City and Country `databases <https://dev.maxmind.com/geoip/geoip2/geolite2/>`_. You should end up with two files called :file:`GeoLite2-City.mmdb` and :file:`GeoLite2-Country.mmdb`."
+msgid ""
+"Download both the GeoLite2 City and Country `databases "
+"<https://dev.maxmind.com/geoip/geoip2/geolite2/>`_. You should end up with "
+"two files called :file:`GeoLite2-City.mmdb` and "
+":file:`GeoLite2-Country.mmdb`."
 msgstr ""
 
 #: ../../content/administration/on_premise/geo_ip.rst:15
@@ -66,11 +84,17 @@ msgid "Restart the server"
 msgstr ""
 
 #: ../../content/administration/on_premise/geo_ip.rst:25
-msgid "If you don't want to locate the geoip database in :file:`/usr/share/GeoIP/`, use the ``--geoip-city-db`` and ``--geoip-country-db`` options of the eYssen command line interface. These options take the absolute path to the GeoIP database file and use it as the GeoIP database. For example:"
+msgid ""
+"If you don't want to locate the geoip database in :file:`/usr/share/GeoIP/`,"
+" use the ``--geoip-city-db`` and ``--geoip-country-db`` options of the "
+"eYssen command line interface. These options take the absolute path to the "
+"GeoIP database file and use it as the GeoIP database. For example:"
 msgstr ""
 
 #: ../../content/administration/on_premise/geo_ip.rst:36
-msgid "`CLI documentation <https://www.odoo.com/documentation/18.0/developer/reference/cli.html>`_."
+msgid ""
+"`CLI documentation "
+"<https://www.odoo.com/documentation/18.0/developer/reference/cli.html>`_."
 msgstr ""
 
 #: ../../content/administration/on_premise/geo_ip.rst:39
@@ -78,7 +102,9 @@ msgid "Test GeoIP geolocation in your eYssen website"
 msgstr ""
 
 #: ../../content/administration/on_premise/geo_ip.rst:41
-msgid "Edit a web page to include some geo-ip information such as the country name of the current request IP address. To do so:"
+msgid ""
+"Edit a web page to include some geo-ip information such as the country name "
+"of the current request IP address. To do so:"
 msgstr ""
 
 #: ../../content/administration/on_premise/geo_ip.rst:44
@@ -86,7 +112,7 @@ msgid "Go to your website. Open the web page that you want to test ``GeoIP``."
 msgstr ""
 
 #: ../../content/administration/on_premise/geo_ip.rst:45
-msgid "Choose :menuselection:`Customize --> HTML/CSS/JS Editor`."
+msgid "Choose :menuselection:`Site --> HTML / CSS Editor`."
 msgstr ""
 
 #: ../../content/administration/on_premise/geo_ip.rst:46
@@ -98,23 +124,34 @@ msgid "Save and refresh the page."
 msgstr ""
 
 #: ../../content/administration/on_premise/geo_ip.rst:54
-msgid "Geo-ip is working if you read your country name displayed in bold in the middle of the page."
+msgid ""
+"Geo-ip is working if you read your country name displayed in bold in the "
+"middle of the page."
 msgstr ""
 
 #: ../../content/administration/on_premise/geo_ip.rst:56
-msgid "In case you read \"**geoip failure**\" instead then the geolocalization failed. The common causes are:"
+msgid ""
+"In case you read \"**geoip failure**\" instead then the geolocalization "
+"failed. The common causes are:"
 msgstr ""
 
 #: ../../content/administration/on_premise/geo_ip.rst:58
-msgid "The browsing IP address is the localhost (``127.0.0.1``) or a local area network one. If you don't know, you can access your website using mobile data."
+msgid ""
+"The browsing IP address is the localhost (``127.0.0.1``) or a local area "
+"network one. If you don't know, you can access your website using mobile "
+"data."
 msgstr ""
 
 #: ../../content/administration/on_premise/geo_ip.rst:60
-msgid "You are using a reverse-proxy (apache, nginx) in front of eYssen but didn't start eYssen with the proxy-mode enabled. See proxy mode (``--proxy-mode``)."
+msgid ""
+"You are using a reverse-proxy (apache, nginx) in front of eYssen but didn't "
+"start eYssen with the proxy-mode enabled. See proxy mode (``--proxy-mode``)."
 msgstr ""
 
 #: ../../content/administration/on_premise/geo_ip.rst:62
-msgid "The GeoIP database is corrupt, missing or unaccessible. In such case a warning was logged in the server logs."
+msgid ""
+"The GeoIP database is corrupt, missing or unaccessible. In such case a "
+"warning was logged in the server logs."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:3
@@ -122,11 +159,18 @@ msgid "Source install"
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:5
-msgid "eYssen runs directly from its source code. There is no separate installer: download the source code, prepare the environment, and start the server."
+msgid ""
+"eYssen runs directly from its source code. There is no separate installer: "
+"download the source code, prepare the environment, and start the server."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:8
-msgid "The server is started and stopped from the command line, where the settings can be overridden with `command-line parameters <https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline>`_ without needing to edit a configuration file. It is also easy to keep (and run) multiple versions of eYssen side-by-side."
+msgid ""
+"The server is started and stopped from the command line, where the settings "
+"can be overridden with `command-line parameters "
+"<https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-"
+"cmdline>`_ without needing to edit a configuration file. It is also easy to "
+"keep (and run) multiple versions of eYssen side-by-side."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:15
@@ -134,7 +178,10 @@ msgid "Fetch the sources"
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:17
-msgid "The source code of eYssen is available in the `eYssen repository on GitHub <https://github.com/eyssen/eyssen>`_. There are two ways to obtain it: as a ZIP **archive** or through **Git**."
+msgid ""
+"The source code of eYssen is available in the `eYssen repository on GitHub "
+"<https://github.com/eyssen/eyssen>`_. There are two ways to obtain it: as a "
+"ZIP **archive** or through **Git**."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:22
@@ -143,7 +190,10 @@ msgid "Archive"
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:24
-msgid "On the page of the `repository <https://github.com/eyssen/eyssen>`_, select the branch of the version (e.g., `18.0`), click :guilabel:`Code`, and select :guilabel:`Download ZIP`. Then, extract the archive."
+msgid ""
+"On the page of the `repository <https://github.com/eyssen/eyssen>`_, select "
+"the branch of the version (e.g., `18.0`), click :guilabel:`Code`, and select"
+" :guilabel:`Download ZIP`. Then, extract the archive."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:31
@@ -152,11 +202,15 @@ msgid "Git"
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:34
-msgid "It is required to have `Git <https://git-scm.com/>`_ installed, and it is recommended to have a basic knowledge of Git commands to proceed."
+msgid ""
+"It is required to have `Git <https://git-scm.com/>`_ installed, and it is "
+"recommended to have a basic knowledge of Git commands to proceed."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:37
-msgid "To clone the repository, choose between cloning with HTTPS or SSH. In most cases, the best option is HTTPS. Replace `18.0` with the version to install."
+msgid ""
+"To clone the repository, choose between cloning with HTTPS or SSH. In most "
+"cases, the best option is HTTPS. Replace `18.0` with the version to install."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:42
@@ -226,23 +280,32 @@ msgid "Use a package manager to download and install Python 3 if needed."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:108
-msgid "`Download the latest version of Python 3 <https://www.python.org/downloads/windows/>`_ and install it."
+msgid ""
+"`Download the latest version of Python 3 "
+"<https://www.python.org/downloads/windows/>`_ and install it."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:111
-msgid "During installation, check **Add Python 3 to PATH**, then click **Customize Installation** and make sure that **pip** is checked."
+msgid ""
+"During installation, check **Add Python 3 to PATH**, then click **Customize "
+"Installation** and make sure that **pip** is checked."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:116
-msgid "Use a package manager (`Homebrew <https://brew.sh/>`_, `MacPorts <https://www.macports.org>`_) to download and install Python 3 if needed."
+msgid ""
+"Use a package manager (`Homebrew <https://brew.sh/>`_, `MacPorts "
+"<https://www.macports.org>`_) to download and install Python 3 if needed."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:120
-msgid "If Python 3 is already installed, make sure that the version is 3.12 or above, as previous versions are not compatible with eYssen."
+msgid ""
+"If Python 3 is already installed, make sure that the version is 3.12 or "
+"above, as previous versions are not compatible with eYssen."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:143
-msgid "Verify that `pip <https://pip.pypa.io>`_ is also installed for this version."
+msgid ""
+"Verify that `pip <https://pip.pypa.io>`_ is also installed for this version."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:166
@@ -255,32 +318,47 @@ msgid "eYssen uses PostgreSQL as its database management system."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:174
-msgid "Use a package manager to download and install PostgreSQL (supported versions: 12.0 or above). It can be achieved by executing the following:"
+msgid ""
+"Use a package manager to download and install PostgreSQL (supported "
+"versions: 12.0 or above). It can be achieved by executing the following:"
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:183
-msgid "`Download PostgreSQL <https://www.postgresql.org/download/windows>`_ (supported versions: 12.0 or above) and install it."
+msgid ""
+"`Download PostgreSQL <https://www.postgresql.org/download/windows>`_ "
+"(supported versions: 12.0 or above) and install it."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:188
-msgid "Use `Postgres.app <https://postgresapp.com>`_ to download and install PostgreSQL (supported version: 12.0 or above)."
+msgid ""
+"Use `Postgres.app <https://postgresapp.com>`_ to download and install "
+"PostgreSQL (supported version: 12.0 or above)."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:192
-msgid "To make the command line tools bundled with Postgres.app available, make sure to set up the `$PATH` variable by following the `Postgres.app CLI tools instructions <https://postgresapp.com/documentation/cli-tools.html>`_."
+msgid ""
+"To make the command line tools bundled with Postgres.app available, make "
+"sure to set up the `$PATH` variable by following the `Postgres.app CLI tools"
+" instructions <https://postgresapp.com/documentation/cli-tools.html>`_."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:196
-msgid "By default, the only user is `postgres`. As eYssen forbids connecting as `postgres`, create a new PostgreSQL user."
+msgid ""
+"By default, the only user is `postgres`. As eYssen forbids connecting as "
+"`postgres`, create a new PostgreSQL user."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:209
 #: ../../content/administration/on_premise/source.rst:234
-msgid "Because the PostgreSQL user has the same name as the Unix login, it is possible to connect to the database without a password."
+msgid ""
+"Because the PostgreSQL user has the same name as the Unix login, it is "
+"possible to connect to the database without a password."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:214
-msgid "Add PostgreSQL's `bin` directory (by default: :file:`C:\\\\Program Files\\\\PostgreSQL\\\\<version>\\\\bin`) to the `PATH`."
+msgid ""
+"Add PostgreSQL's `bin` directory (by default: :file:`C:\\\\Program "
+"Files\\\\PostgreSQL\\\\<version>\\\\bin`) to the `PATH`."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:216
@@ -304,11 +382,15 @@ msgid "Enter the username in the **Role Name** field (e.g., `odoo`)."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:222
-msgid "Open the **Definition** tab, enter a password (e.g., `odoo`), and click **Save**."
+msgid ""
+"Open the **Definition** tab, enter a password (e.g., `odoo`), and click "
+"**Save**."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:223
-msgid "Open the **Privileges** tab and switch **Can login?** to `Yes` and **Create database?** to `Yes`."
+msgid ""
+"Open the **Privileges** tab and switch **Can login?** to `Yes` and **Create "
+"database?** to `Yes`."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:240
@@ -316,7 +398,9 @@ msgid "Dependencies"
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:246
-msgid "Using **distribution packages** is the preferred way of installing dependencies. Alternatively, install the Python dependencies with **pip**."
+msgid ""
+"Using **distribution packages** is the preferred way of installing "
+"dependencies. Alternatively, install the Python dependencies with **pip**."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:251
@@ -324,11 +408,17 @@ msgid "Debian/Ubuntu"
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:253
-msgid "On Debian/Ubuntu, the following commands should install the required packages:"
+msgid ""
+"On Debian/Ubuntu, the following commands should install the required "
+"packages:"
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:260
-msgid "The `setup/debinstall.sh` script will parse the `debian/control <{GITHUB_PATH}/debian/control>`_ file and install the found packages. Then, install the additional Python packages of eYssen, listed in the :file:`requirements-eyssen.txt` file, with **pip**."
+msgid ""
+"The `setup/debinstall.sh` script will parse the `debian/control "
+"<{GITHUB_PATH}/debian/control>`_ file and install the found packages. Then, "
+"install the additional Python packages of eYssen, listed in the "
+":file:`requirements-eyssen.txt` file, with **pip**."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:265
@@ -336,47 +426,73 @@ msgid "Install with pip"
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:268
-msgid "Using pip may lead to security issues and broken dependencies; only do this if you know what you are doing."
+msgid ""
+"Using pip may lead to security issues and broken dependencies; only do this "
+"if you know what you are doing."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:271
-msgid "As some of the Python packages need a compilation step, they require system libraries to be installed."
+msgid ""
+"As some of the Python packages need a compilation step, they require system "
+"libraries to be installed."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:274
-msgid "On Debian/Ubuntu, the following command should install these required libraries:"
+msgid ""
+"On Debian/Ubuntu, the following command should install these required "
+"libraries:"
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:280
 #: ../../content/administration/on_premise/source.rst:302
 #: ../../content/administration/on_premise/source.rst:321
-msgid "The dependencies are listed in the :file:`requirements.txt` and :file:`requirements-eyssen.txt` files located at the root of the eYssen directory."
+msgid ""
+"The dependencies are listed in the :file:`requirements.txt` and "
+":file:`requirements-eyssen.txt` files located at the root of the eYssen "
+"directory."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:284
 #: ../../content/administration/on_premise/source.rst:306
 #: ../../content/administration/on_premise/source.rst:325
-msgid "It can be preferable not to mix Python module packages between different instances of eYssen or with the system. However, it is possible to use `virtualenv <https://pypi.org/project/virtualenv/>`_ to create isolated Python environments."
+msgid ""
+"It can be preferable not to mix Python module packages between different "
+"instances of eYssen or with the system. However, it is possible to use "
+"`virtualenv <https://pypi.org/project/virtualenv/>`_ to create isolated "
+"Python environments."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:288
-msgid "Navigate to the path of the eYssen installation (:file:`eYssenPath`) and run **pip** on the requirements files to install the requirements for the current user."
+msgid ""
+"Navigate to the path of the eYssen installation (:file:`eYssenPath`) and run"
+" **pip** on the requirements files to install the requirements for the "
+"current user."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:298
-msgid "Before installing the dependencies, download and install the `Build Tools for Visual Studio <https://visualstudio.microsoft.com/downloads/>`_. Select **C++ build tools** in the **Workloads** tab and install them when prompted."
+msgid ""
+"Before installing the dependencies, download and install the `Build Tools "
+"for Visual Studio <https://visualstudio.microsoft.com/downloads/>`_. Select "
+"**C++ build tools** in the **Workloads** tab and install them when prompted."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:310
-msgid "Navigate to the path of the eYssen installation (`eYssenPath`) and run **pip** on the requirements files in a terminal **with Administrator privileges**:"
+msgid ""
+"Navigate to the path of the eYssen installation (`eYssenPath`) and run "
+"**pip** on the requirements files in a terminal **with Administrator "
+"privileges**:"
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:329
-msgid "Navigate to the path of the eYssen installation (`eYssenPath`) and run **pip** on the requirements files:"
+msgid ""
+"Navigate to the path of the eYssen installation (`eYssenPath`) and run "
+"**pip** on the requirements files:"
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:339
-msgid "Non-Python dependencies must be installed with a package manager (`Homebrew <https://brew.sh/>`_, `MacPorts <https://www.macports.org>`_)."
+msgid ""
+"Non-Python dependencies must be installed with a package manager (`Homebrew "
+"<https://brew.sh/>`_, `MacPorts <https://www.macports.org>`_)."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:342
@@ -388,7 +504,9 @@ msgid "Use the package manager to install non-Python dependencies."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:351
-msgid "For languages using a **right-to-left interface** (such as Arabic or Hebrew), the `rtlcss` package is required."
+msgid ""
+"For languages using a **right-to-left interface** (such as Arabic or "
+"Hebrew), the `rtlcss` package is required."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:358
@@ -406,15 +524,26 @@ msgid "Download and install `nodejs <https://nodejs.org/en/download>`_."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:374
-msgid "Edit the system environment's variable `PATH` to add the folder where `rtlcss.cmd` is located (typically: :file:`C:\\\\Users\\\\<user>\\\\AppData\\\\Roaming\\\\npm\\\\`)."
+msgid ""
+"Edit the system environment's variable `PATH` to add the folder where "
+"`rtlcss.cmd` is located (typically: "
+":file:`C:\\\\Users\\\\<user>\\\\AppData\\\\Roaming\\\\npm\\\\`)."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:379
-msgid "Download and install **nodejs** with a package manager (`Homebrew <https://brew.sh/>`_, `MacPorts <https://www.macports.org>`_)."
+msgid ""
+"Download and install **nodejs** with a package manager (`Homebrew "
+"<https://brew.sh/>`_, `MacPorts <https://www.macports.org>`_)."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:388
-msgid "`wkhtmltopdf` is not installed through **pip** and must be installed manually in `version 0.12.6 <https://github.com/wkhtmltopdf/packaging/releases/tag/0.12.6.1-3>`_ for it to support headers and footers. Check out the `wkhtmltopdf wiki <https://github.com/odoo/odoo/wiki/Wkhtmltopdf>`_ for more details on the various versions."
+msgid ""
+"`wkhtmltopdf` is not installed through **pip** and must be installed "
+"manually in `version 0.12.6 "
+"<https://github.com/wkhtmltopdf/packaging/releases/tag/0.12.6.1-3>`_ for it "
+"to support headers and footers. Check out the `wkhtmltopdf wiki "
+"<https://github.com/odoo/odoo/wiki/Wkhtmltopdf>`_ for more details on the "
+"various versions."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:396
@@ -422,11 +551,19 @@ msgid "Running eYssen"
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:398
-msgid "Once all dependencies are set up, eYssen can be launched by running `odoo-bin`, the command-line interface of the server. It is located at the root of the eYssen directory."
+msgid ""
+"Once all dependencies are set up, eYssen can be launched by running `odoo-"
+"bin`, the command-line interface of the server. It is located at the root of"
+" the eYssen directory."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:401
-msgid "To configure the server, either specify `command-line arguments <https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-server>`_ or a `configuration file <https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-config>`_."
+msgid ""
+"To configure the server, either specify `command-line arguments "
+"<https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-"
+"cmdline-server>`_ or a `configuration file "
+"<https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-"
+"cmdline-config>`_."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:406
@@ -447,27 +584,42 @@ msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:422
 #: ../../content/administration/on_premise/source.rst:443
-msgid "Where `eYssenPath` is the path of the eYssen installation, and `mydb` is the name of the PostgreSQL database."
+msgid ""
+"Where `eYssenPath` is the path of the eYssen installation, and `mydb` is the"
+" name of the PostgreSQL database."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:432
-msgid "Where `eYssenPath` is the path of the eYssen installation, `dbuser` is the PostgreSQL login, `dbpassword` is the PostgreSQL password, and `mydb` is the name of the PostgreSQL database."
+msgid ""
+"Where `eYssenPath` is the path of the eYssen installation, `dbuser` is the "
+"PostgreSQL login, `dbpassword` is the PostgreSQL password, and `mydb` is the"
+" name of the PostgreSQL database."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:446
-msgid "After the server has started (the INFO log `odoo.modules.loading: Modules loaded.` is printed), open http://localhost:8069 in a web browser and log into the eYssen database with the base administrator account: use `admin` as the email and, again, `admin` as the password."
+msgid ""
+"After the server has started (the INFO log `odoo.modules.loading: Modules "
+"loaded.` is printed), open http://localhost:8069 in a web browser and log "
+"into the eYssen database with the base administrator account: use `admin` as"
+" the email and, again, `admin` as the password."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:451
-msgid "From there, create and manage new :doc:`users <../../applications/general/users>`."
+msgid ""
+"From there, create and manage new :doc:`users "
+"<../../applications/general/users>`."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:452
-msgid "The user account used to log into eYssen's web interface differs from the ``--db_user`` CLI argument."
+msgid ""
+"The user account used to log into eYssen's web interface differs from the "
+"``--db_user`` CLI argument."
 msgstr ""
 
 #: ../../content/administration/on_premise/source.rst:456
-msgid "`The list of CLI arguments for odoo-bin <https://www.odoo.com/documentation/18.0/developer/reference/cli.html>`_"
+msgid ""
+"`The list of CLI arguments for odoo-bin "
+"<https://www.odoo.com/documentation/18.0/developer/reference/cli.html>`_"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud.rst:5
@@ -475,7 +627,11 @@ msgid "eYssen Cloud"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud.rst:7
-msgid "eYssen Cloud is the hosting platform of eYssen. eYssen runs the servers, the PostgreSQL database, the file storage, and the backups, so there is nothing to install. An **instance** is one database with its own address, users, and files."
+msgid ""
+"eYssen Cloud is the hosting platform of eYssen. eYssen runs the servers, the"
+" PostgreSQL database, the file storage, and the backups, so there is nothing"
+" to install. An **instance** is one database with its own address, users, "
+"and files."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud.rst:11
@@ -483,11 +639,17 @@ msgid "There are two types of hosting:"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud.rst:13
-msgid ":doc:`Shared <eyssen_cloud/shared>`: several instances run on common servers and use the same code. eYssen manages the code and installs the updates. This type suits companies that use the standard apps without custom modules."
+msgid ""
+":doc:`Shared <eyssen_cloud/shared>`: several instances run on common servers"
+" and use the same code. eYssen manages the code and installs the updates. "
+"This type suits companies that use the standard apps without custom modules."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud.rst:16
-msgid ":doc:`Private <eyssen_cloud/private>`: the instance has its own server, or several servers. You can add your own modules, work in a browser-based VS Code editor, and decide when to update the eYssen code."
+msgid ""
+":doc:`Private <eyssen_cloud/private>`: the instance has its own server, or "
+"several servers. You can add your own modules, work in a browser-based VS "
+"Code editor, and decide when to update the eYssen code."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud.rst:26
@@ -526,11 +688,13 @@ msgstr ""
 msgid "Custom modules"
 msgstr ""
 
-#: ../../content/administration/eyssen_cloud.rst:35 ../../content/administration/eyssen_cloud.rst:38
+#: ../../content/administration/eyssen_cloud.rst:35
+#: ../../content/administration/eyssen_cloud.rst:38
 msgid "Not available"
 msgstr ""
 
-#: ../../content/administration/eyssen_cloud.rst:36 ../../content/administration/eyssen_cloud.rst:39
+#: ../../content/administration/eyssen_cloud.rst:36
+#: ../../content/administration/eyssen_cloud.rst:39
 msgid "Available"
 msgstr ""
 
@@ -542,16 +706,21 @@ msgstr ""
 msgid "Automatic backups"
 msgstr ""
 
-#: ../../content/administration/eyssen_cloud.rst:41 ../../content/administration/eyssen_cloud.rst:42
+#: ../../content/administration/eyssen_cloud.rst:41
+#: ../../content/administration/eyssen_cloud.rst:42
 msgid "Included"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud.rst:44
-msgid "eYssen Cloud is available with a subscription, which includes the server and extra services. Its price depends on the number of users."
+msgid ""
+"eYssen Cloud is available with a subscription, which includes the server and"
+" extra services. Its price depends on the number of users."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud.rst:44
-msgid "The plans, the resources, and the backup schedule of each plan are listed on the `pricing page <https://www.eyssen.com/pricing>`_."
+msgid ""
+"The plans, the resources, and the backup schedule of each plan are listed on"
+" the `pricing page <https://www.eyssen.com/pricing>`_."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud.rst:50
@@ -559,11 +728,16 @@ msgid "Backups"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud.rst:52
-msgid "eYssen Cloud backs up every instance automatically. A backup contains the database and the attached files. For a private instance, it also contains the private code and records which version of the eYssen code was running."
+msgid ""
+"eYssen Cloud backs up every instance automatically. A backup contains the "
+"database and the attached files. For a private instance, it also contains "
+"the private code and records which version of the eYssen code was running."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud.rst:56
-msgid "To restore a backup, or to get a copy of the database, `contact eYssen <https://www.eyssen.com/contactus>`_."
+msgid ""
+"To restore a backup, or to get a copy of the database, `contact eYssen "
+"<https://www.eyssen.com/contactus>`_."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud.rst:62
@@ -571,11 +745,18 @@ msgid "Staging instances"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud.rst:64
-msgid "A staging instance is a separate private instance for testing. It is a copy of the production instance, including the database, the files, and the code. The copy is a :doc:`neutralized database <neutralized_database>`, so it does not send emails to customers or run scheduled actions."
+msgid ""
+"A staging instance is a separate private instance for testing. It is a copy "
+"of the production instance, including the database, the files, and the code."
+" The copy is a :doc:`neutralized database <neutralized_database>`, so it "
+"does not send emails to customers or run scheduled actions."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud.rst:68
-msgid "Test new modules and eYssen code updates on a staging instance before using them in production. To create a staging instance, or to refresh it from production, `contact eYssen <https://www.eyssen.com/contactus>`_."
+msgid ""
+"Test new modules and eYssen code updates on a staging instance before using "
+"them in production. To create a staging instance, or to refresh it from "
+"production, `contact eYssen <https://www.eyssen.com/contactus>`_."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:5
@@ -583,7 +764,9 @@ msgid "Private hosting"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:7
-msgid "On private hosting, the instance has its own server with guaranteed resources. In addition to the web interface, you have access to:"
+msgid ""
+"On private hosting, the instance has its own server with guaranteed "
+"resources. In addition to the web interface, you have access to:"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:10
@@ -591,7 +774,9 @@ msgid "a :doc:`browser-based VS Code editor <private/vscode>` with a terminal"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:11
-msgid ":doc:`commands <private/commands>` to restart the server, read its log, and update modules"
+msgid ""
+":doc:`commands <private/commands>` to restart the server, read its log, and "
+"update modules"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:12
@@ -599,7 +784,9 @@ msgid "a directory for your :doc:`private code <private/private_code>`"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:13
-msgid "the version of the :doc:`eYssen code <private/eyssen_code>` that the instance runs"
+msgid ""
+"the version of the :doc:`eYssen code <private/eyssen_code>` that the "
+"instance runs"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:18
@@ -614,7 +801,8 @@ msgstr ""
 msgid "Directory"
 msgstr ""
 
-#: ../../content/administration/eyssen_cloud/private.rst:27 ../../content/administration/eyssen_cloud/private/vscode.rst:37
+#: ../../content/administration/eyssen_cloud/private.rst:27
+#: ../../content/administration/eyssen_cloud/private/vscode.rst:37
 msgid "Content"
 msgstr ""
 
@@ -622,7 +810,8 @@ msgstr ""
 msgid "Who changes it"
 msgstr ""
 
-#: ../../content/administration/eyssen_cloud/private.rst:29 ../../content/administration/eyssen_cloud/private/vscode.rst:40
+#: ../../content/administration/eyssen_cloud/private.rst:29
+#: ../../content/administration/eyssen_cloud/private/vscode.rst:40
 msgid ":file:`~/code/eyssen`"
 msgstr ""
 
@@ -631,10 +820,13 @@ msgid "The eYssen code (`eyssen-owl`)"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:31
-msgid "eYssen develops it. It is read-only on the instance. You choose which version runs."
+msgid ""
+"eYssen develops it. It is read-only on the instance. You choose which "
+"version runs."
 msgstr ""
 
-#: ../../content/administration/eyssen_cloud/private.rst:32 ../../content/administration/eyssen_cloud/private/vscode.rst:38
+#: ../../content/administration/eyssen_cloud/private.rst:32
+#: ../../content/administration/eyssen_cloud/private/vscode.rst:38
 msgid ":file:`~/code/user`"
 msgstr ""
 
@@ -647,11 +839,15 @@ msgid "You. It holds your own modules and third-party modules."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:36
-msgid "If a module with the same name exists in both directories, the one in the eYssen code is used."
+msgid ""
+"If a module with the same name exists in both directories, the one in the "
+"eYssen code is used."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:38
-msgid "The **pin** records which version of both parts the instance runs. A server that restarts, or a new server, always starts with the pinned code."
+msgid ""
+"The **pin** records which version of both parts the instance runs. A server "
+"that restarts, or a new server, always starts with the pinned code."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:44
@@ -659,7 +855,10 @@ msgid "Single-server and multi-server instances"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:46
-msgid "A private instance runs in one of two layouts. The database and the files are stored outside the servers in both cases, so changing the layout does not move any data."
+msgid ""
+"A private instance runs in one of two layouts. The database and the files "
+"are stored outside the servers in both cases, so changing the layout does "
+"not move any data."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:51
@@ -667,7 +866,10 @@ msgid "**Single-server instance**"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:50
-msgid "One server does everything: it serves the users, runs the scheduled actions and the background jobs, and hosts VS Code. This layout suits most companies."
+msgid ""
+"One server does everything: it serves the users, runs the scheduled actions "
+"and the background jobs, and hosts VS Code. This layout suits most "
+"companies."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:56
@@ -675,7 +877,11 @@ msgid "**Multi-server instance**"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:54
-msgid "Two or more **web servers** share the user traffic, and a separate **worker server** runs the scheduled actions and the background jobs. VS Code runs on the worker server. This layout suits instances with many users or a busy website."
+msgid ""
+"Two or more **web servers** share the user traffic, and a separate **worker "
+"server** runs the scheduled actions and the background jobs. VS Code runs on"
+" the worker server. This layout suits instances with many users or a busy "
+"website."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:58
@@ -699,7 +905,9 @@ msgid "The server runs the edited files directly after a restart."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:70
-msgid "Only the worker server runs the edited files. The web servers keep running the released version."
+msgid ""
+"Only the worker server runs the edited files. The web servers keep running "
+"the released version."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:72
@@ -710,7 +918,8 @@ msgstr ""
 msgid "``odoo-restart`` and ``odoo-update``"
 msgstr ""
 
-#: ../../content/administration/eyssen_cloud/private.rst:74 ../../content/administration/eyssen_cloud/private/commands.rst:78
+#: ../../content/administration/eyssen_cloud/private.rst:74
+#: ../../content/administration/eyssen_cloud/private/commands.rst:78
 msgid "``odoo-code release``"
 msgstr ""
 
@@ -718,7 +927,8 @@ msgstr ""
 msgid "Updating the eYssen code"
 msgstr ""
 
-#: ../../content/administration/eyssen_cloud/private.rst:76 ../../content/administration/eyssen_cloud/private.rst:77
+#: ../../content/administration/eyssen_cloud/private.rst:76
+#: ../../content/administration/eyssen_cloud/private.rst:77
 msgid "``odoo-code pin --owl=18.0``"
 msgstr ""
 
@@ -731,15 +941,21 @@ msgid "Short interruption"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:80
-msgid "The servers restart one after another, so the instance stays available."
+msgid ""
+"The servers restart one after another, so the instance stays available."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:82
-msgid "To find out which layout an instance uses, run ``odoo-code pods`` in the terminal. A single-server instance has one server with the role `all`. A multi-server instance has servers with the roles `web` and `worker`."
+msgid ""
+"To find out which layout an instance uses, run ``odoo-code pods`` in the "
+"terminal. A single-server instance has one server with the role `all`. A "
+"multi-server instance has servers with the roles `web` and `worker`."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private.rst:86
-msgid "To change the layout or the resources of an instance, `contact eYssen <https://www.eyssen.com/contactus>`_."
+msgid ""
+"To change the layout or the resources of an instance, `contact eYssen "
+"<https://www.eyssen.com/contactus>`_."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:3
@@ -747,18 +963,25 @@ msgid "Commands"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:5
-msgid "The terminal of :doc:`VS Code <vscode>` provides commands for the daily tasks. They already know the database and the configuration of the instance, so no connection details are needed."
+msgid ""
+"The terminal of :doc:`VS Code <vscode>` provides commands for the daily "
+"tasks. They already know the database and the configuration of the instance,"
+" so no connection details are needed."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:11
 msgid "Server"
 msgstr ""
 
-#: ../../content/administration/eyssen_cloud/private/commands.rst:17 ../../content/administration/eyssen_cloud/private/commands.rst:39 ../../content/administration/eyssen_cloud/private/commands.rst:67
+#: ../../content/administration/eyssen_cloud/private/commands.rst:17
+#: ../../content/administration/eyssen_cloud/private/commands.rst:39
+#: ../../content/administration/eyssen_cloud/private/commands.rst:67
 msgid "Command"
 msgstr ""
 
-#: ../../content/administration/eyssen_cloud/private/commands.rst:18 ../../content/administration/eyssen_cloud/private/commands.rst:40 ../../content/administration/eyssen_cloud/private/commands.rst:68
+#: ../../content/administration/eyssen_cloud/private/commands.rst:18
+#: ../../content/administration/eyssen_cloud/private/commands.rst:40
+#: ../../content/administration/eyssen_cloud/private/commands.rst:68
 msgid "Description"
 msgstr ""
 
@@ -767,7 +990,8 @@ msgid "``odoo-status``"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:20
-msgid "Shows whether the server is running, since when, and whether it answers."
+msgid ""
+"Shows whether the server is running, since when, and whether it answers."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:21
@@ -775,7 +999,9 @@ msgid "``odoo-restart``"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:22
-msgid "Restarts eYssen and waits until it answers again. Needed after changing Python code."
+msgid ""
+"Restarts eYssen and waits until it answers again. Needed after changing "
+"Python code."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:23
@@ -783,11 +1009,15 @@ msgid "``odoo-log``"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:24
-msgid "Displays the last 200 lines of the log and follows it. Use ``--lines=1000`` to display more lines. Press :kbd:`Ctrl+C` to stop."
+msgid ""
+"Displays the last 200 lines of the log and follows it. Use ``--lines=1000`` "
+"to display more lines. Press :kbd:`Ctrl+C` to stop."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:27
-msgid "On a multi-server instance, these commands act on the worker server, where VS Code runs. They do not restart the web servers or show their log."
+msgid ""
+"On a multi-server instance, these commands act on the worker server, where "
+"VS Code runs. They do not restart the web servers or show their log."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:33
@@ -799,7 +1029,9 @@ msgid "``odoo-update my_module``"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:42
-msgid "Updates a module in the database. Separate several modules with commas: ``odoo-update my_module,my_other_module``."
+msgid ""
+"Updates a module in the database. Separate several modules with commas: "
+"``odoo-update my_module,my_other_module``."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:44
@@ -823,7 +1055,9 @@ msgid "``odoo-shell``"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:49
-msgid "Opens a Python shell with access to the eYssen models. Changes are only stored after ``env.cr.commit()``."
+msgid ""
+"Opens a Python shell with access to the eYssen models. Changes are only "
+"stored after ``env.cr.commit()``."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:51
@@ -835,7 +1069,10 @@ msgid "Opens the PostgreSQL command line (``psql``) on the database."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:55
-msgid "``odoo-shell`` and ``odoo-db`` work on the live database. A wrong command can destroy data. Try it on a :ref:`staging instance <eyssen-cloud/staging>` first."
+msgid ""
+"``odoo-shell`` and ``odoo-db`` work on the live database. A wrong command "
+"can destroy data. Try it on a :ref:`staging instance <eyssen-cloud/staging>`"
+" first."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:61
@@ -847,7 +1084,9 @@ msgid "``odoo-code status``"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:70
-msgid "Shows the pin, the saved state of the private code, and whether there are unsaved changes."
+msgid ""
+"Shows the pin, the saved state of the private code, and whether there are "
+"unsaved changes."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:71
@@ -855,7 +1094,9 @@ msgid "``odoo-code pods``"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:72
-msgid "Lists the servers of the instance with their role, code version, and state. Add ``--log`` to list their restarts and database updates."
+msgid ""
+"Lists the servers of the instance with their role, code version, and state. "
+"Add ``--log`` to list their restarts and database updates."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:74
@@ -871,11 +1112,14 @@ msgid "``odoo-code save``"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:77
-msgid "Saves the private code immediately instead of waiting for the automatic save."
+msgid ""
+"Saves the private code immediately instead of waiting for the automatic "
+"save."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:79
-msgid "Multi-server instance: sends the current private code to the web servers."
+msgid ""
+"Multi-server instance: sends the current private code to the web servers."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:80
@@ -895,11 +1139,14 @@ msgid "Changes the version of the eYssen code."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:85
-msgid "``odoo-code release`` and ``odoo-code pin`` update the modules whose code changed before the new version is used. Two options change this:"
+msgid ""
+"``odoo-code release`` and ``odoo-code pin`` update the modules whose code "
+"changed before the new version is used. Two options change this:"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:88
-msgid "``--update=my_module,my_other_module`` updates the listed modules instead."
+msgid ""
+"``--update=my_module,my_other_module`` updates the listed modules instead."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:89
@@ -911,7 +1158,9 @@ msgid "Server states"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:96
-msgid "``odoo-code pods`` displays the state of each server. The most common ones are:"
+msgid ""
+"``odoo-code pods`` displays the state of each server. The most common ones "
+"are:"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:102
@@ -959,7 +1208,9 @@ msgid "`rolled back`, `held`"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:113
-msgid "The new code did not start. The server runs the previous code. See :ref:`eyssen-cloud/eyssen-code/problems`."
+msgid ""
+"The new code did not start. The server runs the previous code. See "
+":ref:`eyssen-cloud/eyssen-code/problems`."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:115
@@ -975,7 +1226,9 @@ msgid "`not reporting`"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/commands.rst:118
-msgid "The server has been silent for more than 15 minutes. It was removed or has a problem."
+msgid ""
+"The server has been silent for more than 15 minutes. It was removed or has a"
+" problem."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:3
@@ -983,7 +1236,12 @@ msgid "eYssen code"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:5
-msgid "The eYssen code (`eyssen-owl`) contains the whole program: the core, based on Odoo Community, and all the modules developed or maintained by eYssen. New features and corrections are added to it continuously. A private instance stays on its version until you change it. eYssen does not update it without you."
+msgid ""
+"The eYssen code (`eyssen-owl`) contains the whole program: the core, based "
+"on Odoo Community, and all the modules developed or maintained by eYssen. "
+"New features and corrections are added to it continuously. A private "
+"instance stays on its version until you change it. eYssen does not update it"
+" without you."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:9
@@ -999,7 +1257,9 @@ msgid "The steps are the same on single-server and multi-server instances."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:18
-msgid "Test the update on a :ref:`staging instance <eyssen-cloud/staging>`, especially if the instance has private modules."
+msgid ""
+"Test the update on a :ref:`staging instance <eyssen-cloud/staging>`, "
+"especially if the instance has private modules."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:20
@@ -1031,7 +1291,10 @@ msgid "It downloads the new version."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:45
-msgid "It updates the installed modules whose code changed. eYssen keeps running during this step, but it can be slower. If the update of a module fails, the pin does not move and the servers keep their code."
+msgid ""
+"It updates the installed modules whose code changed. eYssen keeps running "
+"during this step, but it can be slower. If the update of a module fails, the"
+" pin does not move and the servers keep their code."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:47
@@ -1039,7 +1302,9 @@ msgid "It pins the new version."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:48
-msgid "The servers notice the change within about 30 seconds and restart with the new code."
+msgid ""
+"The servers notice the change within about 30 seconds and restart with the "
+"new code."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:53
@@ -1047,11 +1312,15 @@ msgid "Restart on one or more servers"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:55
-msgid "**Single server**: the instance is not available while eYssen restarts. Update when few people are working."
+msgid ""
+"**Single server**: the instance is not available while eYssen restarts. "
+"Update when few people are working."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:57
-msgid "**Multiple servers**: the servers restart one after another. Each one waits until the previous one works again, so the instance stays available."
+msgid ""
+"**Multiple servers**: the servers restart one after another. Each one waits "
+"until the previous one works again, so the instance stays available."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:63
@@ -1059,15 +1328,22 @@ msgid "Use a specific version"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:65
-msgid "Instead of `18.0`, enter the full 40-character identifier of a version (Git commit). Use this to install in production exactly the version that was tested on staging:"
+msgid ""
+"Instead of `18.0`, enter the full 40-character identifier of a version (Git "
+"commit). Use this to install in production exactly the version that was "
+"tested on staging:"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:72
-msgid "The same command returns the instance to the version noted before an update."
+msgid ""
+"The same command returns the instance to the version noted before an update."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:75
-msgid "Returning to an earlier version does not undo the changes that the update made in the database. If data must be restored as well, use a :ref:`backup <eyssen-cloud/backups>`."
+msgid ""
+"Returning to an earlier version does not undo the changes that the update "
+"made in the database. If data must be restored as well, use a :ref:`backup "
+"<eyssen-cloud/backups>`."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:81
@@ -1079,7 +1355,11 @@ msgid "**The module update fails**"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:84
-msgid "The message `module update failed: the pin is NOT moved` is displayed, and the servers keep their code. The cause is in the lines above the message. It is often a private module that is not compatible with the new version. Correct the module and run the command again."
+msgid ""
+"The message `module update failed: the pin is NOT moved` is displayed, and "
+"the servers keep their code. The cause is in the lines above the message. It"
+" is often a private module that is not compatible with the new version. "
+"Correct the module and run the command again."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:91
@@ -1087,7 +1367,10 @@ msgid "**A server does not start with the new code**"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:89
-msgid "The server returns to the previous code by itself, and the other servers do not try the new version. ``odoo-code pods`` displays the `rolled back` and `held` states. Read the log, correct the problem, and pin a working version."
+msgid ""
+"The server returns to the previous code by itself, and the other servers do "
+"not try the new version. ``odoo-code pods`` displays the `rolled back` and "
+"`held` states. Read the log, correct the problem, and pin a working version."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:95
@@ -1095,11 +1378,16 @@ msgid "**Another update is running**"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:94
-msgid "Two updates never run on a database at the same time. The second one waits until the first one is finished."
+msgid ""
+"Two updates never run on a database at the same time. The second one waits "
+"until the first one is finished."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:97
-msgid "If the problem persists, `contact eYssen <https://www.eyssen.com/contactus>`_ and send the output of ``odoo-code status`` and ``odoo-code pods``."
+msgid ""
+"If the problem persists, `contact eYssen "
+"<https://www.eyssen.com/contactus>`_ and send the output of ``odoo-code "
+"status`` and ``odoo-code pods``."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:103
@@ -1107,7 +1395,10 @@ msgid "Move to a new major version"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/eyssen_code.rst:105
-msgid "``odoo-code`` changes the version of the eYssen code within the same major version. To move to a new major version, `contact eYssen <https://www.eyssen.com/contactus>`_."
+msgid ""
+"``odoo-code`` changes the version of the eYssen code within the same major "
+"version. To move to a new major version, `contact eYssen "
+"<https://www.eyssen.com/contactus>`_."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:3
@@ -1115,7 +1406,11 @@ msgid "Private code"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:5
-msgid "The private code is the content of the :file:`~/code/user` directory: your own modules and third-party modules. It belongs to you. eYssen stores its content with the instance, but does not change it and does not connect to your repository."
+msgid ""
+"The private code is the content of the :file:`~/code/user` directory: your "
+"own modules and third-party modules. It belongs to you. eYssen stores its "
+"content with the instance, but does not change it and does not connect to "
+"your repository."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:12
@@ -1123,7 +1418,10 @@ msgid "Add modules"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:14
-msgid "Every module must be placed directly in :file:`~/code/user`, e.g., :file:`~/code/user/my_module`. eYssen does not find modules in deeper subdirectories."
+msgid ""
+"Every module must be placed directly in :file:`~/code/user`, e.g., "
+":file:`~/code/user/my_module`. eYssen does not find modules in deeper "
+"subdirectories."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:18
@@ -1131,7 +1429,9 @@ msgid "Copy the module"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:20
-msgid "Drag the module's directory from your computer to the :file:`user` directory in the VS Code explorer."
+msgid ""
+"Drag the module's directory from your computer to the :file:`user` directory"
+" in the VS Code explorer."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:23
@@ -1139,15 +1439,23 @@ msgid "Use Git"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:25
-msgid "Version control is optional. Any Git provider can be used, as well as a repository without a remote. To connect an existing repository that has the modules at its top level, run the following commands in the terminal, with the address and the branch of your repository:"
+msgid ""
+"Version control is optional. Any Git provider can be used, as well as a "
+"repository without a remote. To connect an existing repository that has the "
+"modules at its top level, run the following commands in the terminal, with "
+"the address and the branch of your repository:"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:37
-msgid "``git clone`` into :file:`~/code/user` does not work, because the directory is never completely empty."
+msgid ""
+"``git clone`` into :file:`~/code/user` does not work, because the directory "
+"is never completely empty."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:40
-msgid "If the modules come from several repositories, clone each repository into its own subdirectory and create a link for every module that is needed:"
+msgid ""
+"If the modules come from several repositories, clone each repository into "
+"its own subdirectory and create a link for every module that is needed:"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:50
@@ -1155,15 +1463,20 @@ msgid "Install the module"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:57
-msgid "On a multi-server instance, run ``odoo-code release`` before these commands, so that the web servers have the code of the module before it is installed."
+msgid ""
+"On a multi-server instance, run ``odoo-code release`` before these commands,"
+" so that the web servers have the code of the module before it is installed."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:63
 msgid "Update on a single server"
 msgstr ""
 
-#: ../../content/administration/eyssen_cloud/private/private_code.rst:65 ../../content/administration/eyssen_cloud/private/private_code.rst:98
-msgid "Edit the files in VS Code and save them, or fetch the new version with ``git pull``."
+#: ../../content/administration/eyssen_cloud/private/private_code.rst:65
+#: ../../content/administration/eyssen_cloud/private/private_code.rst:98
+msgid ""
+"Edit the files in VS Code and save them, or fetch the new version with ``git"
+" pull``."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:66
@@ -1175,11 +1488,15 @@ msgid "After changing Python code, restart the server:"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:74
-msgid "After changing views, data, security, or translations, or after adding a field, update the module as well:"
+msgid ""
+"After changing views, data, security, or translations, or after adding a "
+"field, update the module as well:"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:82
-msgid "Check the result in the browser. If something does not work, read the log with ``odoo-log``."
+msgid ""
+"Check the result in the browser. If something does not work, read the log "
+"with ``odoo-log``."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:84
@@ -1187,7 +1504,9 @@ msgid "The new state is saved and pinned automatically."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:87
-msgid "On a single-server instance, the edited files are those of the live system. Test larger changes on a :ref:`staging instance <eyssen-cloud/staging>`."
+msgid ""
+"On a single-server instance, the edited files are those of the live system. "
+"Test larger changes on a :ref:`staging instance <eyssen-cloud/staging>`."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:93
@@ -1195,7 +1514,10 @@ msgid "Update on multiple servers"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:95
-msgid "On a multi-server instance, the files are edited on the worker server. The web servers run the last released version until the new one is released, so users do not see unfinished work."
+msgid ""
+"On a multi-server instance, the files are edited on the worker server. The "
+"web servers run the last released version until the new one is released, so "
+"users do not see unfinished work."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:99
@@ -1203,11 +1525,15 @@ msgid "Release the new version:"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:105
-msgid "The command saves the private code, updates the modules that changed, and pins the new version. The web servers then restart one after another."
+msgid ""
+"The command saves the private code, updates the modules that changed, and "
+"pins the new version. The web servers then restart one after another."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:108
-msgid "Restart the worker server, so that the scheduled actions and the background jobs use the new Python code as well:"
+msgid ""
+"Restart the worker server, so that the scheduled actions and the background "
+"jobs use the new Python code as well:"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:115
@@ -1215,7 +1541,11 @@ msgid "Follow the web servers until they are all in the `ok` state:"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:122
-msgid "All servers use the same database. ``odoo-update`` changes the database immediately, while the web servers still run the previous code. Use ``odoo-code release`` instead, which does both steps in the right order: the web servers get the new code right after the update."
+msgid ""
+"All servers use the same database. ``odoo-update`` changes the database "
+"immediately, while the web servers still run the previous code. Use ``odoo-"
+"code release`` instead, which does both steps in the right order: the web "
+"servers get the new code right after the update."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:129
@@ -1223,7 +1553,9 @@ msgid "Return to an earlier version"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:131
-msgid "A snapshot of the private code is stored at every save. The snapshots of the last seven days and at least the 30 most recent ones are kept."
+msgid ""
+"A snapshot of the private code is stored at every save. The snapshots of the"
+" last seven days and at least the 30 most recent ones are kept."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:134
@@ -1231,7 +1563,9 @@ msgid "List the snapshots:"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:140
-msgid "The marks `pinned`, `working`, and `previous` show which snapshot is in use, which one is being edited, and which one was in use before."
+msgid ""
+"The marks `pinned`, `working`, and `previous` show which snapshot is in use,"
+" which one is being edited, and which one was in use before."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:143
@@ -1239,11 +1573,17 @@ msgid "Return to a snapshot, using the first characters of its identifier:"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:149
-msgid "The files in :file:`~/code/user` are replaced with those of the snapshot, the changed modules are updated, and the servers restart. The state before the change is also saved, so it can be restored in the same way."
+msgid ""
+"The files in :file:`~/code/user` are replaced with those of the snapshot, "
+"the changed modules are updated, and the servers restart. The state before "
+"the change is also saved, so it can be restored in the same way."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/private_code.rst:154
-msgid "This only returns the code to an earlier version. Data that was changed or deleted by an update is not restored. To restore data, use a :ref:`backup <eyssen-cloud/backups>`."
+msgid ""
+"This only returns the code to an earlier version. Data that was changed or "
+"deleted by an update is not restored. To restore data, use a :ref:`backup "
+"<eyssen-cloud/backups>`."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/vscode.rst:3
@@ -1251,7 +1591,10 @@ msgid "VS Code"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/vscode.rst:5
-msgid "Every private instance includes VS Code, a code editor that runs in the browser. Use it to edit the private code, run commands, and read the server log. No local installation, VPN, or SSH key is needed."
+msgid ""
+"Every private instance includes VS Code, a code editor that runs in the "
+"browser. Use it to edit the private code, run commands, and read the server "
+"log. No local installation, VPN, or SSH key is needed."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/vscode.rst:12
@@ -1259,23 +1602,33 @@ msgid "Open VS Code"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/vscode.rst:14
-msgid "Add `/vscode` to the address of the instance, e.g., `https://mycompany.example.com/vscode`."
+msgid ""
+"Add `/vscode` to the address of the instance, e.g., "
+"`https://mycompany.example.com/vscode`."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/vscode.rst:15
-msgid "Wait while the :guilabel:`Starting VS Code…` page is displayed. The editor only starts when it is needed, which usually takes a few seconds."
+msgid ""
+"Wait while the :guilabel:`Starting VS Code…` page is displayed. The editor "
+"only starts when it is needed, which usually takes a few seconds."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/vscode.rst:17
-msgid "Enter the VS Code password of the instance. eYssen provides it with the instance. It is not the password of an eYssen user."
+msgid ""
+"Enter the VS Code password of the instance. eYssen provides it with the "
+"instance. It is not the password of an eYssen user."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/vscode.rst:20
-msgid "The editor stops after eight hours without use and starts again at the next visit. An open browser tab counts as use."
+msgid ""
+"The editor stops after eight hours without use and starts again at the next "
+"visit. An open browser tab counts as use."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/vscode.rst:24
-msgid "Anyone with the VS Code password can read and change the code and the whole database. Only share it with people who maintain the instance."
+msgid ""
+"Anyone with the VS Code password can read and change the code and the whole "
+"database. Only share it with people who maintain the instance."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/vscode.rst:30
@@ -1291,7 +1644,8 @@ msgid "Your private code. The terminal opens here."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/vscode.rst:41
-msgid "The eYssen code, read-only. Use it to look up how a standard module works."
+msgid ""
+"The eYssen code, read-only. Use it to look up how a standard module works."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/vscode.rst:42
@@ -1307,7 +1661,10 @@ msgid "Use the terminal"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/vscode.rst:50
-msgid "Select :menuselection:`Terminal --> New Terminal` in the VS Code menu. The terminal displays the name of the database, the version of the running code, and the available :doc:`commands <commands>`."
+msgid ""
+"Select :menuselection:`Terminal --> New Terminal` in the VS Code menu. The "
+"terminal displays the name of the database, the version of the running code,"
+" and the available :doc:`commands <commands>`."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/vscode.rst:56
@@ -1315,27 +1672,42 @@ msgid "What is saved"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/vscode.rst:58
-msgid "There is no need to back up the editor. The following are saved automatically and are restored when the server restarts or is replaced:"
+msgid ""
+"There is no need to back up the editor. The following are saved "
+"automatically and are restored when the server restarts or is replaced:"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/vscode.rst:61
-msgid "The private code in :file:`~/code/user`, about ten seconds after a change. The saved states are kept as :ref:`snapshots <eyssen-cloud/private-code/history>`."
+msgid ""
+"The private code in :file:`~/code/user`, about ten seconds after a change. "
+"The saved states are kept as :ref:`snapshots <eyssen-cloud/private-"
+"code/history>`."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/vscode.rst:63
-msgid "The home directory: VS Code settings, extensions, the command history, and the sign-ins and keys of the tools you use. Caches, logs, and files larger than 1 GB are not saved."
+msgid ""
+"The home directory: VS Code settings, extensions, the command history, and "
+"the sign-ins and keys of the tools you use. Caches, logs, and files larger "
+"than 1 GB are not saved."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/vscode.rst:67
-msgid "Edited files must first be saved in the editor. Automatic saving in VS Code is turned off by default, so that a half-finished change is not used by accident."
+msgid ""
+"Edited files must first be saved in the editor. Automatic saving in VS Code "
+"is turned off by default, so that a half-finished change is not used by "
+"accident."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/vscode.rst:69
-msgid "Files stored outside the home directory are lost when the server restarts."
+msgid ""
+"Files stored outside the home directory are lost when the server restarts."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/private/vscode.rst:70
-msgid "Python packages installed from the terminal are not available to the eYssen server. If a module needs an additional package, `contact eYssen <https://www.eyssen.com/contactus>`_."
+msgid ""
+"Python packages installed from the terminal are not available to the eYssen "
+"server. If a module needs an additional package, `contact eYssen "
+"<https://www.eyssen.com/contactus>`_."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/shared.rst:3
@@ -1343,11 +1715,16 @@ msgid "Shared hosting"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/shared.rst:5
-msgid "On shared hosting, several instances run on the same servers with the same version of the eYssen code. Each instance has its own database, files, users, and address. The data of one instance is not accessible from another."
+msgid ""
+"On shared hosting, several instances run on the same servers with the same "
+"version of the eYssen code. Each instance has its own database, files, "
+"users, and address. The data of one instance is not accessible from another."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/shared.rst:9
-msgid "eYssen operates the servers and the code. There is no server to configure, and all work is done in the web interface."
+msgid ""
+"eYssen operates the servers and the code. There is no server to configure, "
+"and all work is done in the web interface."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/shared.rst:15
@@ -1355,11 +1732,17 @@ msgid "Updates"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/shared.rst:17
-msgid "eYssen updates the code for all instances of the shared servers together. During an update, only the modules whose code changed are updated in each database. The servers restart one after another, so the instances stay available."
+msgid ""
+"eYssen updates the code for all instances of the shared servers together. "
+"During an update, only the modules whose code changed are updated in each "
+"database. The servers restart one after another, so the instances stay "
+"available."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/shared.rst:21
-msgid "No action is needed from you. Reload the browser page after an update to load the new version of the interface."
+msgid ""
+"No action is needed from you. Reload the browser page after an update to "
+"load the new version of the interface."
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/shared.rst:27
@@ -1367,11 +1750,14 @@ msgid "Limitations"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/shared.rst:29
-msgid "The following are not available on shared hosting, because the code is common to all instances:"
+msgid ""
+"The following are not available on shared hosting, because the code is "
+"common to all instances:"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/shared.rst:31
-msgid "custom modules and third-party modules that are not part of the eYssen code"
+msgid ""
+"custom modules and third-party modules that are not part of the eYssen code"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/shared.rst:32
@@ -1387,7 +1773,10 @@ msgid "choosing the date of an eYssen code update"
 msgstr ""
 
 #: ../../content/administration/eyssen_cloud/shared.rst:36
-msgid "If you need any of these, move the instance to :doc:`private hosting <private>`. The database and the files are kept. See :ref:`hosting/change-solution`."
+msgid ""
+"If you need any of these, move the instance to :doc:`private hosting "
+"<private>`. The database and the files are kept. See :ref:`hosting/change-"
+"solution`."
 msgstr ""
 
 #: ../../content/administration/hosting.rst:3
@@ -1399,7 +1788,11 @@ msgid "Change hosting solution"
 msgstr ""
 
 #: ../../content/administration/hosting.rst:10
-msgid "A database can be moved between the :doc:`shared <eyssen_cloud/shared>` and :doc:`private <eyssen_cloud/private>` hosting of eYssen Cloud, and between eYssen Cloud and an :doc:`on-premise <on_premise>` server. The database is not available during the move, so choose a time when nobody is working."
+msgid ""
+"A database can be moved between the :doc:`shared <eyssen_cloud/shared>` and "
+":doc:`private <eyssen_cloud/private>` hosting of eYssen Cloud, and between "
+"eYssen Cloud and an :doc:`on-premise <on_premise>` server. The database is "
+"not available during the move, so choose a time when nobody is working."
 msgstr ""
 
 #: ../../content/administration/hosting.rst:16
@@ -1407,31 +1800,46 @@ msgid "From on-premise to eYssen Cloud"
 msgstr ""
 
 #: ../../content/administration/hosting.rst:19
-msgid "Shared hosting is *not* compatible with **custom modules**, i.e., modules that are not part of the eYssen code. Uninstall them first, or choose private hosting."
+msgid ""
+"Shared hosting is *not* compatible with **custom modules**, i.e., modules "
+"that are not part of the eYssen code. Uninstall them first, or choose "
+"private hosting."
 msgstr ""
 
 #: ../../content/administration/hosting.rst:21
-msgid "The database must run version 18.0. A database with an earlier version must be upgraded first."
+msgid ""
+"The database must run version 18.0. A database with an earlier version must "
+"be upgraded first."
 msgstr ""
 
 #: ../../content/administration/hosting.rst:24
-msgid "For shared hosting, create a :ref:`duplicate of the database <on-premise/duplicate>` and uninstall all custom modules in the duplicate."
+msgid ""
+"For shared hosting, create a :ref:`duplicate of the database <on-"
+"premise/duplicate>` and uninstall all custom modules in the duplicate."
 msgstr ""
 
 #: ../../content/administration/hosting.rst:26
-msgid "Use the database manager to create a backup in the *zip* format, which includes the filestore."
+msgid ""
+"Use the database manager to create a backup in the *zip* format, which "
+"includes the filestore."
 msgstr ""
 
 #: ../../content/administration/hosting.rst:27
-msgid "`Contact eYssen <https://www.eyssen.com/contactus>`_ to agree on the type of hosting, the address of the instance, the date of the move, and how to send the backup."
+msgid ""
+"`Contact eYssen <https://www.eyssen.com/contactus>`_ to agree on the type of"
+" hosting, the address of the instance, the date of the move, and how to send"
+" the backup."
 msgstr ""
 
 #: ../../content/administration/hosting.rst:29
-msgid "For private hosting, copy the custom modules to the instance. See :doc:`eyssen_cloud/private/private_code`."
+msgid ""
+"For private hosting, copy the custom modules to the instance. See "
+":doc:`eyssen_cloud/private/private_code`."
 msgstr ""
 
 #: ../../content/administration/hosting.rst:33
-msgid "A backup contains all the data of the company. Do not send it by email."
+msgid ""
+"A backup contains all the data of the company. Do not send it by email."
 msgstr ""
 
 #: ../../content/administration/hosting.rst:36
@@ -1439,7 +1847,10 @@ msgid "From shared to private hosting"
 msgstr ""
 
 #: ../../content/administration/hosting.rst:38
-msgid "`Contact eYssen <https://www.eyssen.com/contactus>`_. The database, the files, and the users are kept. After the move, you can add custom modules and use VS Code."
+msgid ""
+"`Contact eYssen <https://www.eyssen.com/contactus>`_. The database, the "
+"files, and the users are kept. After the move, you can add custom modules "
+"and use VS Code."
 msgstr ""
 
 #: ../../content/administration/hosting.rst:42
@@ -1451,7 +1862,9 @@ msgid "The move is possible if:"
 msgstr ""
 
 #: ../../content/administration/hosting.rst:46
-msgid "there are no modules in the private code, and none of the installed modules come from it;"
+msgid ""
+"there are no modules in the private code, and none of the installed modules "
+"come from it;"
 msgstr ""
 
 #: ../../content/administration/hosting.rst:47
@@ -1459,11 +1872,15 @@ msgid "no module was imported from a ZIP file; and"
 msgstr ""
 
 #: ../../content/administration/hosting.rst:48
-msgid "the eYssen code of the instance is not newer than that of the shared servers."
+msgid ""
+"the eYssen code of the instance is not newer than that of the shared "
+"servers."
 msgstr ""
 
 #: ../../content/administration/hosting.rst:50
-msgid "Uninstall the custom modules and remove them from :file:`~/code/user`, then `contact eYssen <https://www.eyssen.com/contactus>`_."
+msgid ""
+"Uninstall the custom modules and remove them from :file:`~/code/user`, then "
+"`contact eYssen <https://www.eyssen.com/contactus>`_."
 msgstr ""
 
 #: ../../content/administration/hosting.rst:54
@@ -1471,15 +1888,22 @@ msgid "From eYssen Cloud to on-premise"
 msgstr ""
 
 #: ../../content/administration/hosting.rst:56
-msgid "`Contact eYssen <https://www.eyssen.com/contactus>`_ and request a full backup of the database. It is a standard backup that contains the database and the filestore."
+msgid ""
+"`Contact eYssen <https://www.eyssen.com/contactus>`_ and request a full "
+"backup of the database. It is a standard backup that contains the database "
+"and the filestore."
 msgstr ""
 
 #: ../../content/administration/hosting.rst:58
-msgid "For private hosting, download the content of :file:`~/code/user` in VS Code, or push it to your own repository."
+msgid ""
+"For private hosting, download the content of :file:`~/code/user` in VS Code,"
+" or push it to your own repository."
 msgstr ""
 
 #: ../../content/administration/hosting.rst:60
-msgid "Install the eYssen code and the custom modules on the server. It must be at least as recent as the version used on eYssen Cloud."
+msgid ""
+"Install the eYssen code and the custom modules on the server. It must be at "
+"least as recent as the version used on eYssen Cloud."
 msgstr ""
 
 #: ../../content/administration/hosting.rst:62
@@ -1495,7 +1919,10 @@ msgid "Progressive web app (PWA)"
 msgstr ""
 
 #: ../../content/administration/mobile.rst:8
-msgid "PWAs are web-based applications designed to function across different devices and platforms, leveraging web browsers to deliver user experiences similar to native apps."
+msgid ""
+"PWAs are web-based applications designed to function across different "
+"devices and platforms, leveraging web browsers to deliver user experiences "
+"similar to native apps."
 msgstr ""
 
 #: ../../content/administration/mobile.rst:11
@@ -1519,7 +1946,10 @@ msgid "SSO authentication"
 msgstr ""
 
 #: ../../content/administration/mobile.rst:18
-msgid "To install the eYssen PWA, launch a browser supporting PWAs, and sign in to an eYssen database. The instructions to install a PWA depend on the platform and browser used."
+msgid ""
+"To install the eYssen PWA, launch a browser supporting PWAs, and sign in to "
+"an eYssen database. The instructions to install a PWA depend on the platform"
+" and browser used."
 msgstr ""
 
 #: ../../content/administration/mobile.rst:23
@@ -1527,15 +1957,22 @@ msgid "Android"
 msgstr ""
 
 #: ../../content/administration/mobile.rst:25
-msgid "**Chrome**: open Chrome's menu (:guilabel:`⋮`), select :guilabel:`Install app`, and tap :guilabel:`Install`."
+msgid ""
+"**Chrome**: open Chrome's menu (:guilabel:`⋮`), select :guilabel:`Install "
+"app`, and tap :guilabel:`Install`."
 msgstr ""
 
 #: ../../content/administration/mobile.rst:28
-msgid "**Firefox**: open Firefox's menu (:guilabel:`⋮`), select :guilabel:`Install`, and either touch and hold the eYssen icon or tap :guilabel:`Add automatically`."
+msgid ""
+"**Firefox**: open Firefox's menu (:guilabel:`⋮`), select "
+":guilabel:`Install`, and either touch and hold the eYssen icon or tap "
+":guilabel:`Add automatically`."
 msgstr ""
 
 #: ../../content/administration/mobile.rst:31
-msgid "The PWA can also be installed with **Samsung Internet**, **Edge**, and **Opera**."
+msgid ""
+"The PWA can also be installed with **Samsung Internet**, **Edge**, and "
+"**Opera**."
 msgstr ""
 
 #: ../../content/administration/mobile.rst:33
@@ -1543,11 +1980,16 @@ msgid "iOS"
 msgstr ""
 
 #: ../../content/administration/mobile.rst:35
-msgid "**Safari**: open the **Share** menu by tapping the square with an arrow pointing upwards icon, select :guilabel:`Add to Home Screen`, edit the PWA details if desired, and tap :guilabel:`Add`."
+msgid ""
+"**Safari**: open the **Share** menu by tapping the square with an arrow "
+"pointing upwards icon, select :guilabel:`Add to Home Screen`, edit the PWA "
+"details if desired, and tap :guilabel:`Add`."
 msgstr ""
 
 #: ../../content/administration/mobile.rst:39
-msgid "On iOS 16.4 and above, the PWA can also be installed with **Chrome**, **Firefox**, and **Edge**."
+msgid ""
+"On iOS 16.4 and above, the PWA can also be installed with **Chrome**, "
+"**Firefox**, and **Edge**."
 msgstr ""
 
 #: ../../content/administration/mobile.rst:42
@@ -1555,19 +1997,29 @@ msgid "Desktop"
 msgstr ""
 
 #: ../../content/administration/mobile.rst:44
-msgid "**Chrome** and **Edge**: click the installation icon at the right of the address bar and click :guilabel:`Install`."
+msgid ""
+"**Chrome** and **Edge**: click the installation icon at the right of the "
+"address bar and click :guilabel:`Install`."
 msgstr ""
 
 #: ../../content/administration/mobile.rst:48
-msgid "`Google Chrome Help: Use progressive web apps <https://support.google.com/chrome/answer/9658361>`_"
+msgid ""
+"`Google Chrome Help: Use progressive web apps "
+"<https://support.google.com/chrome/answer/9658361>`_"
 msgstr ""
 
 #: ../../content/administration/mobile.rst:50
-msgid "`MDN Web Docs: Installing and uninstalling web apps <https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Installing>`_"
+msgid ""
+"`MDN Web Docs: Installing and uninstalling web apps "
+"<https://developer.mozilla.org/en-"
+"US/docs/Web/Progressive_web_apps/Guides/Installing>`_"
 msgstr ""
 
 #: ../../content/administration/mobile.rst:52
-msgid "`Microsoft Support: Install, manage, or uninstall apps in Microsoft Edge <https://support.microsoft.com/en-us/topic/install-manage-or-uninstall-apps-in-microsoft-edge-0c156575-a94a-45e4-a54f-3a84846f6113>`_"
+msgid ""
+"`Microsoft Support: Install, manage, or uninstall apps in Microsoft Edge "
+"<https://support.microsoft.com/en-us/topic/install-manage-or-uninstall-apps-"
+"in-microsoft-edge-0c156575-a94a-45e4-a54f-3a84846f6113>`_"
 msgstr ""
 
 #: ../../content/administration/neutralized_database.rst:3
@@ -1575,7 +2027,12 @@ msgid "Neutralized database"
 msgstr ""
 
 #: ../../content/administration/neutralized_database.rst:5
-msgid "A neutralized database is a non-production database on which several parameters are deactivated. This enables one to carry out tests without the risk of launching specific automated processes that could impact production data (e.g., sending emails to customers). Live access is removed and turned into a testing environment."
+msgid ""
+"A neutralized database is a non-production database on which several "
+"parameters are deactivated. This enables one to carry out tests without the "
+"risk of launching specific automated processes that could impact production "
+"data (e.g., sending emails to customers). Live access is removed and turned "
+"into a testing environment."
 msgstr ""
 
 #: ../../content/administration/neutralized_database.rst:11
@@ -1595,7 +2052,9 @@ msgid "for eYssen Cloud: :ref:`staging instances <eyssen-cloud/staging>`"
 msgstr ""
 
 #: ../../content/administration/neutralized_database.rst:18
-msgid "A database can also be neutralized when upgrading, as it is vital to do some tests before switching to a new version."
+msgid ""
+"A database can also be neutralized when upgrading, as it is vital to do some"
+" tests before switching to a new version."
 msgstr ""
 
 #: ../../content/administration/neutralized_database.rst:22
@@ -1607,7 +2066,9 @@ msgid "Here is a non-exhaustive list of the deactivated features:"
 msgstr ""
 
 #: ../../content/administration/neutralized_database.rst:26
-msgid "all planned actions (e.g., automatic invoicing of subscriptions, mass mailing, etc.)"
+msgid ""
+"all planned actions (e.g., automatic invoicing of subscriptions, mass "
+"mailing, etc.)"
 msgstr ""
 
 #: ../../content/administration/neutralized_database.rst:27
@@ -1635,7 +2096,9 @@ msgid "website visibility (prevent search engines from indexing your site)"
 msgstr ""
 
 #: ../../content/administration/neutralized_database.rst:35
-msgid "**A red banner at the top of the screen is displayed on the neutralized database so that it can be seen immediately.**"
+msgid ""
+"**A red banner at the top of the screen is displayed on the neutralized "
+"database so that it can be seen immediately.**"
 msgstr ""
 
 #: ../../content/administration/on_premise.rst:5
@@ -1643,7 +2106,9 @@ msgid "On-premise"
 msgstr ""
 
 #: ../../content/administration/on_premise.rst:7
-msgid "You can download eYssen and use it on your own server free of charge. No subscription is needed."
+msgid ""
+"You can download eYssen and use it on your own server free of charge. No "
+"subscription is needed."
 msgstr ""
 
 #: ../../content/administration/on_premise.rst:10
@@ -1651,7 +2116,12 @@ msgid "Duplicate a database"
 msgstr ""
 
 #: ../../content/administration/on_premise.rst:12
-msgid "Duplicate a database by accessing the database manager on your server (`<odoo-server>/web/database/manager`). Typically, you want to duplicate your production database into a neutralized testing database. It can be done by checking the neutralize box when prompted, which executes all :file:`neutralize.sql` scripts for every installed module."
+msgid ""
+"Duplicate a database by accessing the database manager on your server "
+"(`<odoo-server>/web/database/manager`). Typically, you want to duplicate "
+"your production database into a neutralized testing database. It can be done"
+" by checking the neutralize box when prompted, which executes all "
+":file:`neutralize.sql` scripts for every installed module."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:3
@@ -1659,11 +2129,17 @@ msgid "System configuration"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:5
-msgid "This document describes basic steps to set up eYssen in production or on an internet-facing server. It follows :doc:`installation <../on_premise>`, and is not generally necessary for a development systems that is not exposed on the internet."
+msgid ""
+"This document describes basic steps to set up eYssen in production or on an "
+"internet-facing server. It follows :doc:`installation <../on_premise>`, and "
+"is not generally necessary for a development systems that is not exposed on "
+"the internet."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:10
-msgid "If you are setting up a public server, be sure to check our :ref:`security` recommendations!"
+msgid ""
+"If you are setting up a public server, be sure to check our :ref:`security` "
+"recommendations!"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:15
@@ -1671,23 +2147,44 @@ msgid "dbfilter"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:17
-msgid "eYssen is a multi-tenant system: a single eYssen system may run and serve a number of database instances. It is also highly customizable, with customizations (starting from the modules being loaded) depending on the \"current database\"."
+msgid ""
+"eYssen is a multi-tenant system: a single eYssen system may run and serve a "
+"number of database instances. It is also highly customizable, with "
+"customizations (starting from the modules being loaded) depending on the "
+"\"current database\"."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:21
-msgid "This is not an issue when working with the backend (web client) as a logged-in company user: the database can be selected when logging in, and customizations loaded afterwards."
+msgid ""
+"This is not an issue when working with the backend (web client) as a logged-"
+"in company user: the database can be selected when logging in, and "
+"customizations loaded afterwards."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:25
-msgid "However it is an issue for non-logged users (portal, website) which aren't bound to a database: eYssen needs to know which database should be used to load the website page or perform the operation. If multi-tenancy is not used that is not an issue, there's only one database to use, but if there are multiple databases accessible eYssen needs a rule to know which one it should use."
+msgid ""
+"However it is an issue for non-logged users (portal, website) which aren't "
+"bound to a database: eYssen needs to know which database should be used to "
+"load the website page or perform the operation. If multi-tenancy is not used"
+" that is not an issue, there's only one database to use, but if there are "
+"multiple databases accessible eYssen needs a rule to know which one it "
+"should use."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:31
-msgid "That is one of the purposes of ``--db-filter``: it specifies how the database should be selected based on the hostname (domain) that is being requested. The value is a `regular expression`_, possibly including the dynamically injected hostname (``%h``) or the first subdomain (``%d``) through which the system is being accessed."
+msgid ""
+"That is one of the purposes of ``--db-filter``: it specifies how the "
+"database should be selected based on the hostname (domain) that is being "
+"requested. The value is a `regular expression`_, possibly including the "
+"dynamically injected hostname (``%h``) or the first subdomain (``%d``) "
+"through which the system is being accessed."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:37
-msgid "For servers hosting multiple databases in production, especially if ``website`` is used, dbfilter **must** be set, otherwise a number of features will not work correctly."
+msgid ""
+"For servers hosting multiple databases in production, especially if "
+"``website`` is used, dbfilter **must** be set, otherwise a number of "
+"features will not work correctly."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:42
@@ -1702,31 +2199,58 @@ msgstr ""
 #: ../../content/administration/on_premise/deploy.rst:60
 #: ../../content/administration/on_premise/deploy.rst:154
 #: ../../content/administration/on_premise/deploy.rst:285
-msgid "in `the configuration file <https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-config-file>`_ set:"
+msgid ""
+"in `the configuration file "
+"<https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-"
+"cmdline-config-file>`_ set:"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:55
-msgid "Show only databases matching the first subdomain after ``www``: for example the database \"mycompany\" will be shown if the incoming request was sent to ``www.mycompany.com`` or ``mycompany.co.uk``, but not for ``www2.mycompany.com`` or ``helpdesk.mycompany.com``."
+msgid ""
+"Show only databases matching the first subdomain after ``www``: for example "
+"the database \"mycompany\" will be shown if the incoming request was sent to"
+" ``www.mycompany.com`` or ``mycompany.co.uk``, but not for "
+"``www2.mycompany.com`` or ``helpdesk.mycompany.com``."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:71
-msgid "Setting a proper ``--db-filter`` is an important part of securing your deployment. Once it is correctly working and only matching a single database per hostname, it is strongly recommended to block access to the database manager screens, and to use the ``--no-database-list`` startup parameter to prevent listing your databases, and to block access to the database management screens. See also security_."
+msgid ""
+"Setting a proper ``--db-filter`` is an important part of securing your "
+"deployment. Once it is correctly working and only matching a single database"
+" per hostname, it is strongly recommended to block access to the database "
+"manager screens, and to use the ``--no-database-list`` startup parameter to "
+"prevent listing your databases, and to block access to the database "
+"management screens. See also security_."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:82
-msgid "By default, PostgreSQL only allows connection over UNIX sockets and loopback connections (from \"localhost\", the same machine the PostgreSQL server is installed on)."
+msgid ""
+"By default, PostgreSQL only allows connection over UNIX sockets and loopback"
+" connections (from \"localhost\", the same machine the PostgreSQL server is "
+"installed on)."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:86
-msgid "UNIX socket is fine if you want eYssen and PostgreSQL to execute on the same machine, and is the default when no host is provided, but if you want eYssen and PostgreSQL to execute on different machines [#different-machines]_ it will need to `listen to network interfaces`_ [#remote-socket]_, either:"
+msgid ""
+"UNIX socket is fine if you want eYssen and PostgreSQL to execute on the same"
+" machine, and is the default when no host is provided, but if you want "
+"eYssen and PostgreSQL to execute on different machines [#different-"
+"machines]_ it will need to `listen to network interfaces`_ [#remote-"
+"socket]_, either:"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:91
-msgid "Only accept loopback connections and `use an SSH tunnel`_ between the machine on which eYssen runs and the one on which PostgreSQL runs, then configure eYssen to connect to its end of the tunnel"
+msgid ""
+"Only accept loopback connections and `use an SSH tunnel`_ between the "
+"machine on which eYssen runs and the one on which PostgreSQL runs, then "
+"configure eYssen to connect to its end of the tunnel"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:94
-msgid "Accept connections to the machine on which eYssen is installed, possibly over ssl (see `PostgreSQL connection settings`_ for details), then configure eYssen to connect over the network"
+msgid ""
+"Accept connections to the machine on which eYssen is installed, possibly "
+"over ssl (see `PostgreSQL connection settings`_ for details), then configure"
+" eYssen to connect over the network"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:99
@@ -1749,7 +2273,8 @@ msgid "in ``/etc/postgresql/<YOUR POSTGRESQL VERSION>/main/pg_hba.conf`` set:"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:112
-msgid "in ``/etc/postgresql/<YOUR POSTGRESQL VERSION>/main/postgresql.conf`` set:"
+msgid ""
+"in ``/etc/postgresql/<YOUR POSTGRESQL VERSION>/main/postgresql.conf`` set:"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:123
@@ -1757,19 +2282,38 @@ msgid "Configuring eYssen"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:125
-msgid "Out of the box, eYssen connects to a local postgres over UNIX socket via port 5432. This can be overridden using `the database options <https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-server-database>`_ when your Postgres deployment is not local and/or does not use the installation defaults."
+msgid ""
+"Out of the box, eYssen connects to a local postgres over UNIX socket via "
+"port 5432. This can be overridden using `the database options "
+"<https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-"
+"cmdline-server-database>`_ when your Postgres deployment is not local and/or"
+" does not use the installation defaults."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:130
-msgid "The database management screens are protected by the ``admin_passwd`` setting. This setting can only be set using configuration files, and is simply checked before performing database alterations. It should be set to a randomly generated value to ensure third parties can not use this interface."
+msgid ""
+"The database management screens are protected by the ``admin_passwd`` "
+"setting. This setting can only be set using configuration files, and is "
+"simply checked before performing database alterations. It should be set to a"
+" randomly generated value to ensure third parties can not use this "
+"interface."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:135
-msgid "All database operations use the `database options <https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-server-database>`_, including the database management screen. For the database management screen to work requires that the PostgreSQL user have ``createdb`` right."
+msgid ""
+"All database operations use the `database options "
+"<https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-"
+"cmdline-server-database>`_, including the database management screen. For "
+"the database management screen to work requires that the PostgreSQL user "
+"have ``createdb`` right."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:139
-msgid "Users can always drop databases they own. For the database management screen to be completely non-functional, the PostgreSQL user needs to be created with ``no-createdb`` and the database must be owned by a different PostgreSQL user."
+msgid ""
+"Users can always drop databases they own. For the database management screen"
+" to be completely non-functional, the PostgreSQL user needs to be created "
+"with ``no-createdb`` and the database must be owned by a different "
+"PostgreSQL user."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:143
@@ -1801,11 +2345,15 @@ msgid "SSL Between eYssen and PostgreSQL"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:173
-msgid "You can enforce ssl connection between eYssen and PostgreSQL. in eYssen the db_sslmode control the ssl security of the connection with value chosen out of 'disable', 'allow', 'prefer', 'require', 'verify-ca' or 'verify-full'"
+msgid ""
+"You can enforce ssl connection between eYssen and PostgreSQL. in eYssen the "
+"db_sslmode control the ssl security of the connection with value chosen out "
+"of 'disable', 'allow', 'prefer', 'require', 'verify-ca' or 'verify-full'"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:178
-msgid "`PostgreSQL Doc <https://www.postgresql.org/docs/12/static/libpq-ssl.html>`_"
+msgid ""
+"`PostgreSQL Doc <https://www.postgresql.org/docs/12/static/libpq-ssl.html>`_"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:183
@@ -1813,27 +2361,50 @@ msgid "Builtin server"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:185
-msgid "eYssen includes built-in HTTP, cron, and live-chat servers, using either multi-threading or multi-processing."
+msgid ""
+"eYssen includes built-in HTTP, cron, and live-chat servers, using either "
+"multi-threading or multi-processing."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:188
-msgid "The **multi-threaded** server is a simpler server primarily used for development, demonstrations, and its compatibility with various operating systems (including Windows). A new thread is spawned for every new HTTP request, even for long-lived connections such as websocket. Extra daemonic cron threads are spawned too. Due to a Python limitation (GIL), it doesn't make the best use of the hardware."
+msgid ""
+"The **multi-threaded** server is a simpler server primarily used for "
+"development, demonstrations, and its compatibility with various operating "
+"systems (including Windows). A new thread is spawned for every new HTTP "
+"request, even for long-lived connections such as websocket. Extra daemonic "
+"cron threads are spawned too. Due to a Python limitation (GIL), it doesn't "
+"make the best use of the hardware."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:194
-msgid "The multi-threaded server is the default server, also for docker containers. It is selected by leaving the ``--workers`` option out or setting it to ``0``."
+msgid ""
+"The multi-threaded server is the default server, also for docker containers."
+" It is selected by leaving the ``--workers`` option out or setting it to "
+"``0``."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:197
-msgid "The **multi-processing** server is a full-blown server primarily used for production. It is not liable to the same Python limitation (GIL) on resource usage and hence makes the best use of the hardware. A pool of workers is created upon server startup. New HTTP requests are queued by the OS until there are workers ready to process them. An extra event-driven HTTP worker for the live chat is spawned on an alternative port. Extra cron workers are spawned too. A configurable process reaper monitors resource usage and can kill/restart failed workers."
+msgid ""
+"The **multi-processing** server is a full-blown server primarily used for "
+"production. It is not liable to the same Python limitation (GIL) on resource"
+" usage and hence makes the best use of the hardware. A pool of workers is "
+"created upon server startup. New HTTP requests are queued by the OS until "
+"there are workers ready to process them. An extra event-driven HTTP worker "
+"for the live chat is spawned on an alternative port. Extra cron workers are "
+"spawned too. A configurable process reaper monitors resource usage and can "
+"kill/restart failed workers."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:204
-msgid "The multi-processing server is opt-in. It is selected by setting the ``--workers`` option to a non-null integer."
+msgid ""
+"The multi-processing server is opt-in. It is selected by setting the "
+"``--workers`` option to a non-null integer."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:208
-msgid "Because it is highly customized for Linux servers, the multi-processing server is not available on Windows."
+msgid ""
+"Because it is highly customized for Linux servers, the multi-processing "
+"server is not available on Windows."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:212
@@ -1857,19 +2428,27 @@ msgid "memory size calculation"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:221
-msgid "We consider 20% of the requests are heavy requests, while 80% are simpler ones"
+msgid ""
+"We consider 20% of the requests are heavy requests, while 80% are simpler "
+"ones"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:222
-msgid "A heavy worker, when all computed field are well designed, SQL requests are well designed, ... is estimated to consume around 1GB of RAM"
+msgid ""
+"A heavy worker, when all computed field are well designed, SQL requests are "
+"well designed, ... is estimated to consume around 1GB of RAM"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:223
-msgid "A lighter worker, in the same scenario, is estimated to consume around 150MB of RAM"
+msgid ""
+"A lighter worker, in the same scenario, is estimated to consume around 150MB"
+" of RAM"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:225
-msgid "Needed RAM = #worker * ( (light_worker_ratio * light_worker_ram_estimation) + (heavy_worker_ratio * heavy_worker_ram_estimation) )"
+msgid ""
+"Needed RAM = #worker * ( (light_worker_ratio * light_worker_ram_estimation) "
+"+ (heavy_worker_ratio * heavy_worker_ram_estimation) )"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:228
@@ -1878,7 +2457,14 @@ msgid "LiveChat"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:230
-msgid "In multi-processing, a dedicated LiveChat worker is automatically started and listens on the ``--gevent-port``. By default, the HTTP requests will keep accessing the normal HTTP workers instead of the LiveChat one. You must deploy a proxy in front of eYssen and redirect incoming requests whose path starts with ``/websocket/`` to the LiveChat worker. You must also start eYssen in ``--proxy-mode`` so it uses the real client headers (such as hostname, scheme, and IP) instead of the proxy ones."
+msgid ""
+"In multi-processing, a dedicated LiveChat worker is automatically started "
+"and listens on the ``--gevent-port``. By default, the HTTP requests will "
+"keep accessing the normal HTTP workers instead of the LiveChat one. You must"
+" deploy a proxy in front of eYssen and redirect incoming requests whose path"
+" starts with ``/websocket/`` to the LiveChat worker. You must also start "
+"eYssen in ``--proxy-mode`` so it uses the real client headers (such as "
+"hostname, scheme, and IP) instead of the proxy ones."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:240
@@ -1898,7 +2484,9 @@ msgid "(4 * 2) + 1 = 9 <- theoretical maximal number of worker"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:245
-msgid "We'll use 8 workers + 1 for cron. We'll also use a monitoring system to measure cpu load, and check if it's between 7 and 7.5 ."
+msgid ""
+"We'll use 8 workers + 1 for cron. We'll also use a monitoring system to "
+"measure cpu load, and check if it's between 7 and 7.5 ."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:246
@@ -1906,7 +2494,10 @@ msgid "RAM = 9 * ((0.8*150) + (0.2*1024)) ~= 3GB RAM for eYssen"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:248
-msgid "in `the configuration file <https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-cmdline-config-file>`_:"
+msgid ""
+"in `the configuration file "
+"<https://www.odoo.com/documentation/18.0/developer/reference/cli.html#reference-"
+"cmdline-config-file>`_:"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:265
@@ -1914,11 +2505,18 @@ msgid "HTTPS"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:267
-msgid "Whether it's accessed via website/web client or web service, eYssen transmits authentication information in cleartext. This means a secure deployment of eYssen must use HTTPS\\ [#switching]_. SSL termination can be implemented via just about any SSL termination proxy, but requires the following setup:"
+msgid ""
+"Whether it's accessed via website/web client or web service, eYssen "
+"transmits authentication information in cleartext. This means a secure "
+"deployment of eYssen must use HTTPS\\ [#switching]_. SSL termination can be "
+"implemented via just about any SSL termination proxy, but requires the "
+"following setup:"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:272
-msgid "Enable eYssen's proxy mode (``--proxy-mode``). This should only be enabled when eYssen is behind a reverse proxy"
+msgid ""
+"Enable eYssen's proxy mode (``--proxy-mode``). This should only be enabled "
+"when eYssen is behind a reverse proxy"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:274
@@ -1930,7 +2528,9 @@ msgid "Set up the proxying itself (`Nginx proxying example`_)"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:276
-msgid "Your SSL termination proxy should also automatically redirect non-secure connections to the secure port"
+msgid ""
+"Your SSL termination proxy should also automatically redirect non-secure "
+"connections to the secure port"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:282
@@ -1950,15 +2550,25 @@ msgid "HTTPS Hardening"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:371
-msgid "Add the `Strict-Transport-Security` header to all requests, in order to prevent browsers from ever sending a plain HTTP request to this domain. You will need to maintain a working HTTPS service with a valid certificate on this domain at all times, otherwise your users will see security alerts or be entirely unable to access it."
+msgid ""
+"Add the `Strict-Transport-Security` header to all requests, in order to "
+"prevent browsers from ever sending a plain HTTP request to this domain. You "
+"will need to maintain a working HTTPS service with a valid certificate on "
+"this domain at all times, otherwise your users will see security alerts or "
+"be entirely unable to access it."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:377
-msgid "Force HTTPS connections during a year for every visitor in NGINX with the line:"
+msgid ""
+"Force HTTPS connections during a year for every visitor in NGINX with the "
+"line:"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:383
-msgid "Additional configuration can be defined for the `session_id` cookie. The `Secure` flag can be added to ensure it is never transmitted over HTTP and `SameSite=Lax` to prevent authenticated `CSRF`_."
+msgid ""
+"Additional configuration can be defined for the `session_id` cookie. The "
+"`Secure` flag can be added to ensure it is never transmitted over HTTP and "
+"`SameSite=Lax` to prevent authenticated `CSRF`_."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:394
@@ -1966,11 +2576,20 @@ msgid "eYssen as a WSGI Application"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:396
-msgid "It is also possible to mount eYssen as a standard WSGI_ application. eYssen provides the base for a WSGI launcher script as ``odoo-wsgi.example.py``. That script should be customized (possibly after copying it from the setup directory) to correctly set the configuration directly in ``odoo.tools.config`` rather than through the command-line or a configuration file."
+msgid ""
+"It is also possible to mount eYssen as a standard WSGI_ application. eYssen "
+"provides the base for a WSGI launcher script as ``odoo-wsgi.example.py``. "
+"That script should be customized (possibly after copying it from the setup "
+"directory) to correctly set the configuration directly in "
+"``odoo.tools.config`` rather than through the command-line or a "
+"configuration file."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:402
-msgid "However the WSGI server will only expose the main HTTP endpoint for the web client, website and webservice API. Because eYssen does not control the creation of workers anymore it can not setup cron or livechat workers"
+msgid ""
+"However the WSGI server will only expose the main HTTP endpoint for the web "
+"client, website and webservice API. Because eYssen does not control the "
+"creation of workers anymore it can not setup cron or livechat workers"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:407
@@ -1978,19 +2597,38 @@ msgid "Cron Workers"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:409
-msgid "Starting one of the built-in eYssen servers next to the WSGI server is required to process cron jobs. That server must be configured to only process crons and not HTTP requests using the ``--no-http`` cli option or the ``http_enable = False`` configuration file setting."
+msgid ""
+"Starting one of the built-in eYssen servers next to the WSGI server is "
+"required to process cron jobs. That server must be configured to only "
+"process crons and not HTTP requests using the ``--no-http`` cli option or "
+"the ``http_enable = False`` configuration file setting."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:413
-msgid "On Linux-like systems, using the multi-processing server over the multi-threading one is recommended to benefit from better hardware usage and increased stability, i.e., using the ``--workers=-1`` and ``--max-cron-threads=n`` cli options."
+msgid ""
+"On Linux-like systems, using the multi-processing server over the multi-"
+"threading one is recommended to benefit from better hardware usage and "
+"increased stability, i.e., using the ``--workers=-1`` and ``--max-cron-"
+"threads=n`` cli options."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:420
-msgid "Using a gevent-compatible WSGI server is required for the correct operation of the live chat feature. That server should be able to handle many simultaneous long-lived connections but doesn't need a lot of processing power. All requests whose path starts with ``/websocket/`` should be directed to that server. A regular (thread/process-based) WSGI server should be used for all other requests."
+msgid ""
+"Using a gevent-compatible WSGI server is required for the correct operation "
+"of the live chat feature. That server should be able to handle many "
+"simultaneous long-lived connections but doesn't need a lot of processing "
+"power. All requests whose path starts with ``/websocket/`` should be "
+"directed to that server. A regular (thread/process-based) WSGI server should"
+" be used for all other requests."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:426
-msgid "The eYssen cron server can also be used to serve the live chat requests. Just drop the ``--no-http`` cli option from the cron server and make sure requests whose path starts with ``/websocket/`` are directed to this server, either on the ``--http-port`` (multi-threading server) or on the ``--gevent-port`` (multi-processing server)."
+msgid ""
+"The eYssen cron server can also be used to serve the live chat requests. "
+"Just drop the ``--no-http`` cli option from the cron server and make sure "
+"requests whose path starts with ``/websocket/`` are directed to this server,"
+" either on the ``--http-port`` (multi-threading server) or on the "
+"``--gevent-port`` (multi-processing server)."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:435
@@ -1998,7 +2636,11 @@ msgid "Serving static files and attachments"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:437
-msgid "For development convenience, eYssen directly serves all static files and attachments in its modules. This may not be ideal when it comes to performances, and static files should generally be served by a static HTTP server."
+msgid ""
+"For development convenience, eYssen directly serves all static files and "
+"attachments in its modules. This may not be ideal when it comes to "
+"performances, and static files should generally be served by a static HTTP "
+"server."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:442
@@ -2006,23 +2648,38 @@ msgid "Serving static files"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:444
-msgid "eYssen static files are located in each module's :file:`static/` folder, so static files can be served by intercepting all requests to :samp:`/{MODULE}/static/{FILE}`, and looking up the right module (and file) in the various addons paths."
+msgid ""
+"eYssen static files are located in each module's :file:`static/` folder, so "
+"static files can be served by intercepting all requests to "
+":samp:`/{MODULE}/static/{FILE}`, and looking up the right module (and file) "
+"in the various addons paths."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:448
-msgid "It is recommended to set the ``Content-Security-Policy: default-src 'none'`` header on all images delivered by the web server. It is not strictly necessary as users cannot modify/inject content inside of modules' :file:`static/` folder and existing images are final (they do not fetch new resources by themselves). However, it is good practice."
+msgid ""
+"It is recommended to set the ``Content-Security-Policy: default-src 'none'``"
+" header on all images delivered by the web server. It is not strictly "
+"necessary as users cannot modify/inject content inside of modules' "
+":file:`static/` folder and existing images are final (they do not fetch new "
+"resources by themselves). However, it is good practice."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:453
-msgid "Using the above NGINX (https) configuration, the following ``map`` and ``location`` blocks should be added to serve static files via NGINX."
+msgid ""
+"Using the above NGINX (https) configuration, the following ``map`` and "
+"``location`` blocks should be added to serve static files via NGINX."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:480
-msgid "The actual ``root`` and ``try_files`` directives are dependant on your installation, specifically on your ``--addons-path``."
+msgid ""
+"The actual ``root`` and ``try_files`` directives are dependant on your "
+"installation, specifically on your ``--addons-path``."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:484
-msgid "Say eYssen has been cloned in :file:`/opt/eyssen`, and that the ``--addons-path`` is ``'/opt/eyssen/odoo/addons,/opt/eyssen/addons'``."
+msgid ""
+"Say eYssen has been cloned in :file:`/opt/eyssen`, and that the ``--addons-"
+"path`` is ``'/opt/eyssen/odoo/addons,/opt/eyssen/addons'``."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:487
@@ -2034,23 +2691,44 @@ msgid "Serving attachments"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:497
-msgid "Attachments are files stored in the filestore which access is regulated by eYssen. They cannot be directly accessed via a static web server as accessing them requires multiple lookups in the database to determine where the files are stored and whether the current user can access them or not."
+msgid ""
+"Attachments are files stored in the filestore which access is regulated by "
+"eYssen. They cannot be directly accessed via a static web server as "
+"accessing them requires multiple lookups in the database to determine where "
+"the files are stored and whether the current user can access them or not."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:502
-msgid "Nevertheless, once the file has been located and the access rights verified by eYssen, it is a good idea to serve the file using the static web server instead of eYssen. For eYssen to delegate serving files to the static web server, the `X-Sendfile <https://tn123.org/mod_xsendfile/>`_ (apache) or `X-Accel <https://www.nginx.com/resources/wiki/start/topics/examples/x-accel/>`_ (nginx) extensions must be enabled and configured on the static web server. Once it is set up, start eYssen with the ``--x-sendfile`` CLI flag (this unique flag is used for both X-Sendfile and X-Accel)."
+msgid ""
+"Nevertheless, once the file has been located and the access rights verified "
+"by eYssen, it is a good idea to serve the file using the static web server "
+"instead of eYssen. For eYssen to delegate serving files to the static web "
+"server, the `X-Sendfile <https://tn123.org/mod_xsendfile/>`_ (apache) or "
+"`X-Accel "
+"<https://www.nginx.com/resources/wiki/start/topics/examples/x-accel/>`_ "
+"(nginx) extensions must be enabled and configured on the static web server. "
+"Once it is set up, start eYssen with the ``--x-sendfile`` CLI flag (this "
+"unique flag is used for both X-Sendfile and X-Accel)."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:512
-msgid "The X-Sendfile extension for apache (and compatible web servers) does not require any supplementary configuration."
+msgid ""
+"The X-Sendfile extension for apache (and compatible web servers) does not "
+"require any supplementary configuration."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:514
-msgid "The X-Accel extension for NGINX **does** require the following additionnal configuration:"
+msgid ""
+"The X-Accel extension for NGINX **does** require the following additionnal "
+"configuration:"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:523
-msgid "In case you don't know what is the path to your filestore, start eYssen with the ``--x-sendfile`` option and navigate to the ``/web/filestore`` URL directly via eYssen (don't navigate to the URL via NGINX). This logs a warnings, the message contains the configuration you need."
+msgid ""
+"In case you don't know what is the path to your filestore, start eYssen with"
+" the ``--x-sendfile`` option and navigate to the ``/web/filestore`` URL "
+"directly via eYssen (don't navigate to the URL via NGINX). This logs a "
+"warnings, the message contains the configuration you need."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:532
@@ -2058,87 +2736,179 @@ msgid "Security"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:534
-msgid "For starters, keep in mind that securing an information system is a continuous process, not a one-shot operation. At any moment, you will only be as secure as the weakest link in your environment."
+msgid ""
+"For starters, keep in mind that securing an information system is a "
+"continuous process, not a one-shot operation. At any moment, you will only "
+"be as secure as the weakest link in your environment."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:538
-msgid "So please do not take this section as the ultimate list of measures that will prevent all security problems. It's only intended as a summary of the first important things you should be sure to include in your security action plan. The rest will come from best security practices for your operating system and distribution, best practices in terms of users, passwords, and access control management, etc."
+msgid ""
+"So please do not take this section as the ultimate list of measures that "
+"will prevent all security problems. It's only intended as a summary of the "
+"first important things you should be sure to include in your security action"
+" plan. The rest will come from best security practices for your operating "
+"system and distribution, best practices in terms of users, passwords, and "
+"access control management, etc."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:544
-msgid "When deploying an internet-facing server, please be sure to consider the following security-related topics:"
+msgid ""
+"When deploying an internet-facing server, please be sure to consider the "
+"following security-related topics:"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:547
-msgid "Always set a strong super-admin admin password, and restrict access to the database management pages as soon as the system is set up. See :ref:`db_manager_security`."
+msgid ""
+"Always set a strong super-admin admin password, and restrict access to the "
+"database management pages as soon as the system is set up. See "
+":ref:`db_manager_security`."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:550
-msgid "Choose unique logins and strong passwords for all administrator accounts on all databases. Do not use 'admin' as the login. Do not use those logins for day-to-day operations, only for controlling/managing the installation. *Never* use any default passwords like admin/admin, even for test/staging databases."
+msgid ""
+"Choose unique logins and strong passwords for all administrator accounts on "
+"all databases. Do not use 'admin' as the login. Do not use those logins for "
+"day-to-day operations, only for controlling/managing the installation. "
+"*Never* use any default passwords like admin/admin, even for test/staging "
+"databases."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:555
-msgid "Do **not** install demo data on internet-facing servers. Databases with demo data contain default logins and passwords that can be used to get into your systems and cause significant trouble, even on staging/dev systems."
+msgid ""
+"Do **not** install demo data on internet-facing servers. Databases with demo"
+" data contain default logins and passwords that can be used to get into your"
+" systems and cause significant trouble, even on staging/dev systems."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:559
-msgid "Use appropriate database filters ( ``--db-filter``) to restrict the visibility of your databases according to the hostname. See :ref:`dbfilter`. You may also use ``-d`` to provide your own (comma-separated) list of available databases to filter from, instead of letting the system fetch them all from the database backend."
+msgid ""
+"Use appropriate database filters ( ``--db-filter``) to restrict the "
+"visibility of your databases according to the hostname. See :ref:`dbfilter`."
+" You may also use ``-d`` to provide your own (comma-separated) list of "
+"available databases to filter from, instead of letting the system fetch them"
+" all from the database backend."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:566
-msgid "Once your ``db_name`` and ``dbfilter`` are configured and only match a single database per hostname, you should set ``list_db`` configuration option to ``False``, to prevent listing databases entirely, and to block access to the database management screens (this is also exposed as the ``--no-database-list`` command-line option)"
+msgid ""
+"Once your ``db_name`` and ``dbfilter`` are configured and only match a "
+"single database per hostname, you should set ``list_db`` configuration "
+"option to ``False``, to prevent listing databases entirely, and to block "
+"access to the database management screens (this is also exposed as the "
+"``--no-database-list`` command-line option)"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:572
-msgid "Make sure the PostgreSQL user (``--db_user``) is *not* a super-user, and that your databases are owned by a different user. For example they could be owned by the ``postgres`` super-user if you are using a dedicated non-privileged ``db_user``. See also :ref:`setup/deploy/odoo`."
+msgid ""
+"Make sure the PostgreSQL user (``--db_user``) is *not* a super-user, and "
+"that your databases are owned by a different user. For example they could be"
+" owned by the ``postgres`` super-user if you are using a dedicated non-"
+"privileged ``db_user``. See also :ref:`setup/deploy/odoo`."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:577
-msgid "Keep installations updated by regularly installing the latest builds, either via GitHub or by downloading the latest version from https://www.odoo.com/page/download or http://nightly.odoo.com"
+msgid ""
+"Keep installations updated by regularly installing the latest builds, either"
+" via GitHub or by downloading the latest version from "
+"https://www.odoo.com/page/download or http://nightly.odoo.com"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:581
-msgid "Configure your server in multi-process mode with proper limits matching your typical usage (memory/CPU/timeouts). See also :ref:`builtin_server`."
+msgid ""
+"Configure your server in multi-process mode with proper limits matching your"
+" typical usage (memory/CPU/timeouts). See also :ref:`builtin_server`."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:584
-msgid "Run eYssen behind a web server providing HTTPS termination with a valid SSL certificate, in order to prevent eavesdropping on cleartext communications. SSL certificates are cheap, and many free options exist. Configure the web proxy to limit the size of requests, set appropriate timeouts, and then enable the proxy mode (``--proxy-mode``) option. See also :ref:`https_proxy`."
+msgid ""
+"Run eYssen behind a web server providing HTTPS termination with a valid SSL "
+"certificate, in order to prevent eavesdropping on cleartext communications. "
+"SSL certificates are cheap, and many free options exist. Configure the web "
+"proxy to limit the size of requests, set appropriate timeouts, and then "
+"enable the proxy mode (``--proxy-mode``) option. See also "
+":ref:`https_proxy`."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:591
-msgid "If you need to allow remote SSH access to your servers, make sure to set a strong password for **all** accounts, not just `root`. It is strongly recommended to entirely disable password-based authentication, and only allow public key authentication. Also consider restricting access via a VPN, allowing only trusted IPs in the firewall, and/or running a brute-force detection system such as `fail2ban` or equivalent."
+msgid ""
+"If you need to allow remote SSH access to your servers, make sure to set a "
+"strong password for **all** accounts, not just `root`. It is strongly "
+"recommended to entirely disable password-based authentication, and only "
+"allow public key authentication. Also consider restricting access via a VPN,"
+" allowing only trusted IPs in the firewall, and/or running a brute-force "
+"detection system such as `fail2ban` or equivalent."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:597
-msgid "Consider installing appropriate rate-limiting on your proxy or firewall, to prevent brute-force attacks and denial of service attacks. See also :ref:`login_brute_force` for specific measures."
+msgid ""
+"Consider installing appropriate rate-limiting on your proxy or firewall, to "
+"prevent brute-force attacks and denial of service attacks. See also "
+":ref:`login_brute_force` for specific measures."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:601
-msgid "Many network providers provide automatic mitigation for Distributed Denial of Service attacks (DDOS), but this is often an optional service, so you should consult with them."
+msgid ""
+"Many network providers provide automatic mitigation for Distributed Denial "
+"of Service attacks (DDOS), but this is often an optional service, so you "
+"should consult with them."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:605
-msgid "Whenever possible, host your public-facing demo/test/staging instances on different machines than the production ones. And apply the same security precautions as for production."
+msgid ""
+"Whenever possible, host your public-facing demo/test/staging instances on "
+"different machines than the production ones. And apply the same security "
+"precautions as for production."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:609
-msgid "If your public-facing eYssen server has access to sensitive internal network resources or services (e.g. via a private VLAN), implement appropriate firewall rules to protect those internal resources. This will ensure that the eYssen server cannot be used accidentally (or as a result of malicious user actions) to access or disrupt those internal resources. Typically this can be done by applying an outbound default DENY rule on the firewall, then only explicitly authorizing access to internal resources that the eYssen server needs to access. `Systemd IP traffic access control <http://0pointer.net/blog/ip-accounting-and-access-lists-with-systemd.html>`_ may also be useful to implement per-process network access control."
+msgid ""
+"If your public-facing eYssen server has access to sensitive internal network"
+" resources or services (e.g. via a private VLAN), implement appropriate "
+"firewall rules to protect those internal resources. This will ensure that "
+"the eYssen server cannot be used accidentally (or as a result of malicious "
+"user actions) to access or disrupt those internal resources. Typically this "
+"can be done by applying an outbound default DENY rule on the firewall, then "
+"only explicitly authorizing access to internal resources that the eYssen "
+"server needs to access. `Systemd IP traffic access control "
+"<http://0pointer.net/blog/ip-accounting-and-access-lists-with-"
+"systemd.html>`_ may also be useful to implement per-process network access "
+"control."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:620
-msgid "If your public-facing eYssen server is behind a Web Application Firewall, a load-balancer, a transparent DDoS protection service (like CloudFlare) or a similar network-level device, you may wish to avoid direct access to the eYssen system. It is generally difficult to keep the endpoint IP addresses of your eYssen servers secret. For example they can appear in web server logs when querying public systems, or in the headers of emails posted from eYssen. In such a situation you may want to configure your firewall so that the endpoints are not accessible publicly except from the specific IP addresses of your WAF, load-balancer or proxy service. Service providers like CloudFlare usually maintain a public list of their IP address ranges for this purpose."
+msgid ""
+"If your public-facing eYssen server is behind a Web Application Firewall, a "
+"load-balancer, a transparent DDoS protection service (like CloudFlare) or a "
+"similar network-level device, you may wish to avoid direct access to the "
+"eYssen system. It is generally difficult to keep the endpoint IP addresses "
+"of your eYssen servers secret. For example they can appear in web server "
+"logs when querying public systems, or in the headers of emails posted from "
+"eYssen. In such a situation you may want to configure your firewall so that "
+"the endpoints are not accessible publicly except from the specific IP "
+"addresses of your WAF, load-balancer or proxy service. Service providers "
+"like CloudFlare usually maintain a public list of their IP address ranges "
+"for this purpose."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:631
-msgid "If you are hosting multiple customers, isolate customer data and files from each other using containers or appropriate \"jail\" techniques."
+msgid ""
+"If you are hosting multiple customers, isolate customer data and files from "
+"each other using containers or appropriate \"jail\" techniques."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:634
-msgid "Setup daily backups of your databases and filestore data, and copy them to a remote archiving server that is not accessible from the server itself."
+msgid ""
+"Setup daily backups of your databases and filestore data, and copy them to a"
+" remote archiving server that is not accessible from the server itself."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:637
-msgid "Deploying eYssen on Linux is strongly recommended over Windows. Should you choose nevertheless to deploy on a Windows platform, a thorough security hardening review of the server should be conducted and is outside of the scope of this guide."
+msgid ""
+"Deploying eYssen on Linux is strongly recommended over Windows. Should you "
+"choose nevertheless to deploy on a Windows platform, a thorough security "
+"hardening review of the server should be conducted and is outside of the "
+"scope of this guide."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:645
@@ -2146,7 +2916,11 @@ msgid "Blocking Brute Force Attacks"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:647
-msgid "For internet-facing deployments, brute force attacks on user passwords are very common, and this threat should not be neglected for eYssen servers. eYssen emits a log entry whenever a login attempt is performed, and reports the result: success or failure, along with the target login and source IP."
+msgid ""
+"For internet-facing deployments, brute force attacks on user passwords are "
+"very common, and this threat should not be neglected for eYssen servers. "
+"eYssen emits a log entry whenever a login attempt is performed, and reports "
+"the result: success or failure, along with the target login and source IP."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:651
@@ -2162,19 +2936,27 @@ msgid "Successful login::"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:662
-msgid "These logs can be easily analyzed by an intrusion prevention system such as `fail2ban`."
+msgid ""
+"These logs can be easily analyzed by an intrusion prevention system such as "
+"`fail2ban`."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:664
-msgid "For example, the following fail2ban filter definition should match a failed login::"
+msgid ""
+"For example, the following fail2ban filter definition should match a failed "
+"login::"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:671
-msgid "This could be used with a jail definition to block the attacking IP on HTTP(S)."
+msgid ""
+"This could be used with a jail definition to block the attacking IP on "
+"HTTP(S)."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:673
-msgid "Here is what it could look like for blocking the IP for 15 minutes when 10 failed login attempts are detected from the same IP within 1 minute::"
+msgid ""
+"Here is what it could look like for blocking the IP for 15 minutes when 10 "
+"failed login attempts are detected from the same IP within 1 minute::"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:687
@@ -2186,31 +2968,55 @@ msgid ":ref:`setup/deploy/odoo` mentioned ``admin_passwd`` in passing."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:691
-msgid "This setting is used on all database management screens (to create, delete, dump or restore databases)."
+msgid ""
+"This setting is used on all database management screens (to create, delete, "
+"dump or restore databases)."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:694
-msgid "If the management screens must not be accessible at all, you should set ``list_db`` configuration option to ``False``, to block access to all the database selection and management screens."
+msgid ""
+"If the management screens must not be accessible at all, you should set "
+"``list_db`` configuration option to ``False``, to block access to all the "
+"database selection and management screens."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:700
-msgid "It is strongly recommended to disable the Database Manager for any internet-facing system! It is meant as a development/demo tool, to make it easy to quickly create and manage databases. It is not designed for use in production, and may even expose dangerous features to attackers. It is also not designed to handle large databases, and may trigger memory limits."
+msgid ""
+"It is strongly recommended to disable the Database Manager for any internet-"
+"facing system! It is meant as a development/demo tool, to make it easy to "
+"quickly create and manage databases. It is not designed for use in "
+"production, and may even expose dangerous features to attackers. It is also "
+"not designed to handle large databases, and may trigger memory limits."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:706
-msgid "On production systems, database management operations should always be performed by the system administrator, including provisioning of new databases and automated backups."
+msgid ""
+"On production systems, database management operations should always be "
+"performed by the system administrator, including provisioning of new "
+"databases and automated backups."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:709
-msgid "Be sure to setup an appropriate ``db_name`` parameter (and optionally, ``dbfilter`` too) so that the system can determine the target database for each request, otherwise users will be blocked as they won't be allowed to choose the database themselves."
+msgid ""
+"Be sure to setup an appropriate ``db_name`` parameter (and optionally, "
+"``dbfilter`` too) so that the system can determine the target database for "
+"each request, otherwise users will be blocked as they won't be allowed to "
+"choose the database themselves."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:714
-msgid "If the management screens must only be accessible from a selected set of machines, use the proxy server's features to block access to all routes starting with ``/web/database`` except (maybe) ``/web/database/selector`` which displays the database-selection screen."
+msgid ""
+"If the management screens must only be accessible from a selected set of "
+"machines, use the proxy server's features to block access to all routes "
+"starting with ``/web/database`` except (maybe) ``/web/database/selector`` "
+"which displays the database-selection screen."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:718
-msgid "If the database-management screen should be left accessible, the ``admin_passwd`` setting must be changed from its ``admin`` default: this password is checked before allowing database-alteration operations."
+msgid ""
+"If the database-management screen should be left accessible, the "
+"``admin_passwd`` setting must be changed from its ``admin`` default: this "
+"password is checked before allowing database-alteration operations."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:722
@@ -2226,19 +3032,34 @@ msgid "Reset the master password"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:733
-msgid "There may be instances where the master password is misplaced, or compromised, and needs to be reset. The following process is for system administrators of an eYssen on-premise database detailing how to manually reset and re-encrypt the master password."
+msgid ""
+"There may be instances where the master password is misplaced, or "
+"compromised, and needs to be reset. The following process is for system "
+"administrators of an eYssen on-premise database detailing how to manually "
+"reset and re-encrypt the master password."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:737
-msgid "When creating a new on-premise database, a random master password is generated. eYssen recommends using this password to secure the database. This password is implemented by default, so there is a secure master password for any eYssen on-premise deployment."
+msgid ""
+"When creating a new on-premise database, a random master password is "
+"generated. eYssen recommends using this password to secure the database. "
+"This password is implemented by default, so there is a secure master "
+"password for any eYssen on-premise deployment."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:742
-msgid "When creating an eYssen on-premise database the installation is accessible to anyone on the internet, until this password is set to secure the database."
+msgid ""
+"When creating an eYssen on-premise database the installation is accessible "
+"to anyone on the internet, until this password is set to secure the "
+"database."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:745
-msgid "The master password is specified in the eYssen configuration file (`odoo.conf` or `odoorc` (hidden file)). The eYssen master password is needed to modify, create, or delete a database through the graphical user interface (GUI)."
+msgid ""
+"The master password is specified in the eYssen configuration file "
+"(`odoo.conf` or `odoorc` (hidden file)). The eYssen master password is "
+"needed to modify, create, or delete a database through the graphical user "
+"interface (GUI)."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:750
@@ -2246,7 +3067,9 @@ msgid "Locate configuration file"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:752
-msgid "First, open the eYssen configuration file (`odoo.conf` or `odoorc` (hidden file))."
+msgid ""
+"First, open the eYssen configuration file (`odoo.conf` or `odoorc` (hidden "
+"file))."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:758
@@ -2254,7 +3077,9 @@ msgid "The configuration file is :file:`odoo.conf`, in the eYssen directory."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:762
-msgid "The configuration file is located at: `~/.odoorc`, in the home directory of the user who runs the server."
+msgid ""
+"The configuration file is located at: `~/.odoorc`, in the home directory of "
+"the user who runs the server."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:766
@@ -2262,7 +3087,9 @@ msgid "Change old password"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:768
-msgid "Once the appropriate file has been opened, proceed to modify the old password in the configuration file to a temporary password."
+msgid ""
+"Once the appropriate file has been opened, proceed to modify the old "
+"password in the configuration file to a temporary password."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:773
@@ -2270,16 +3097,26 @@ msgid "Graphical user interface"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:775
-msgid "After locating the configuration file, open it using a (:abbr:`GUI (graphical user interface)`). This can be achieved by simply double clicking on the file. Then, the device should have a default :abbr:`GUI (graphical user interface)` to open the file with."
+msgid ""
+"After locating the configuration file, open it using a (:abbr:`GUI "
+"(graphical user interface)`). This can be achieved by simply double clicking"
+" on the file. Then, the device should have a default :abbr:`GUI (graphical "
+"user interface)` to open the file with."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:779
-msgid "Next, modify the master password line `admin_passwd = $pbkdf2-sha…` to `admin_passwd = newpassword1234`, for example. This password can be anything, as long as it is saved temporarily. Make sure to modify all characters after the `=`."
+msgid ""
+"Next, modify the master password line `admin_passwd = $pbkdf2-sha…` to "
+"`admin_passwd = newpassword1234`, for example. This password can be "
+"anything, as long as it is saved temporarily. Make sure to modify all "
+"characters after the `=`."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:784
 #: ../../content/administration/on_premise/deploy.rst:803
-msgid "The line appears like this: `admin_passwd = $pbkdf2-sh39dji295.59mptrfW.9z6HkA$w9j9AMVmKAP17OosCqDxDv2hjsvzlLpF8Rra8I7p/b573hji540mk/.3ek0lg%kvkol6k983mkf/40fjki79m`"
+msgid ""
+"The line appears like this: `admin_passwd = "
+"$pbkdf2-sh39dji295.59mptrfW.9z6HkA$w9j9AMVmKAP17OosCqDxDv2hjsvzlLpF8Rra8I7p/b573hji540mk/.3ek0lg%kvkol6k983mkf/40fjki79m`"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:788
@@ -2292,19 +3129,32 @@ msgid "Command-line interface"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:792
-msgid "Modify the master password line using the following Unix command detailed below."
+msgid ""
+"Modify the master password line using the following Unix command detailed "
+"below."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:794
-msgid "Connect to the eYssen server's terminal via Secure Shell (SSH) protocol, and edit the configuration file. To modify the configuration file, enter the following command: :command:`nano ~/.odoorc`"
+msgid ""
+"Connect to the eYssen server's terminal via Secure Shell (SSH) protocol, and"
+" edit the configuration file. To modify the configuration file, enter the "
+"following command: :command:`nano ~/.odoorc`"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:798
-msgid "After opening the configuration file, modify the master password line `admin_passwd = $pbkdf2-sha…` to `admin_passwd = newpassword1234`. This password can be anything, as long as it is saved temporarily. Make sure to modify all characters after the `=`."
+msgid ""
+"After opening the configuration file, modify the master password line "
+"`admin_passwd = $pbkdf2-sha…` to `admin_passwd = newpassword1234`. This "
+"password can be anything, as long as it is saved temporarily. Make sure to "
+"modify all characters after the `=`."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:810
-msgid "It is essential that the password is changed to something else, rather than triggering a new password reset by adding a semicolon `;` at the beginning of the line. This ensures the database is secure throughout the entire password reset process."
+msgid ""
+"It is essential that the password is changed to something else, rather than "
+"triggering a new password reset by adding a semicolon `;` at the beginning "
+"of the line. This ensures the database is secure throughout the entire "
+"password reset process."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:815
@@ -2312,7 +3162,9 @@ msgid "Restart eYssen server"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:817
-msgid "After setting the temporary password, a restart of the eYssen server is **required**. Stop the server and start it again the way you usually do."
+msgid ""
+"After setting the temporary password, a restart of the eYssen server is "
+"**required**. Stop the server and start it again the way you usually do."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:821
@@ -2320,23 +3172,36 @@ msgid "Use web interface to re-encrypt password"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:823
-msgid "First, navigate to `/web/database/manager` or `http://server_ip:port/web/database/manager` in a browser."
+msgid ""
+"First, navigate to `/web/database/manager` or "
+"`http://server_ip:port/web/database/manager` in a browser."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:827
-msgid "Replace `server_ip` with the IP address of the database. Replace `port` with the numbered port the database is accessible from."
+msgid ""
+"Replace `server_ip` with the IP address of the database. Replace `port` with"
+" the numbered port the database is accessible from."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:830
-msgid "Next, click :guilabel:`Set Master Password`, and type in the previously-selected temporary password into the :guilabel:`Master Password` field. Following this step, type in a :guilabel:`New Master Password`. The :guilabel:`New Master Password` is hashed (or encrypted), once the :guilabel:`Continue` button is clicked."
+msgid ""
+"Next, click :guilabel:`Set Master Password`, and type in the previously-"
+"selected temporary password into the :guilabel:`Master Password` field. "
+"Following this step, type in a :guilabel:`New Master Password`. The "
+":guilabel:`New Master Password` is hashed (or encrypted), once the "
+":guilabel:`Continue` button is clicked."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:835
-msgid "At this point, the password has been successfully reset, and a hashed version of the new password now appears in the configuration file."
+msgid ""
+"At this point, the password has been successfully reset, and a hashed "
+"version of the new password now appears in the configuration file."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:839
-msgid "For more information on eYssen database security, see this documentation: :ref:`db_manager_security`."
+msgid ""
+"For more information on eYssen database security, see this documentation: "
+":ref:`db_manager_security`."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:843
@@ -2364,15 +3229,26 @@ msgid "Apple Safari"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:853
-msgid "to have multiple eYssen installations use the same PostgreSQL database, or to provide more computing resources to both software."
+msgid ""
+"to have multiple eYssen installations use the same PostgreSQL database, or "
+"to provide more computing resources to both software."
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:856
-msgid "technically a tool like socat_ can be used to proxy UNIX sockets across networks, but that is mostly for software which can only be used over UNIX sockets"
+msgid ""
+"technically a tool like socat_ can be used to proxy UNIX sockets across "
+"networks, but that is mostly for software which can only be used over UNIX "
+"sockets"
 msgstr ""
 
 #: ../../content/administration/on_premise/deploy.rst:860
-msgid "or be accessible only over an internal packet-switched network, but that requires secured switches, protections against `ARP spoofing`_ and precludes usage of WiFi. Even over secure packet-switched networks, deployment over HTTPS is recommended, and possible costs are lowered as \"self-signed\" certificates are easier to deploy on a controlled environment than over the internet."
+msgid ""
+"or be accessible only over an internal packet-switched network, but that "
+"requires secured switches, protections against `ARP spoofing`_ and precludes"
+" usage of WiFi. Even over secure packet-switched networks, deployment over "
+"HTTPS is recommended, and possible costs are lowered as \"self-signed\" "
+"certificates are easier to deploy on a controlled environment than over the "
+"internet."
 msgstr ""
 
 #: ../../content/administration/on_premise/email_gateway.rst:3
@@ -2380,15 +3256,21 @@ msgid "Email gateway"
 msgstr ""
 
 #: ../../content/administration/on_premise/email_gateway.rst:5
-msgid "The eYssen mail gateway allows you to inject directly all the received emails in eYssen."
+msgid ""
+"The eYssen mail gateway allows you to inject directly all the received "
+"emails in eYssen."
 msgstr ""
 
 #: ../../content/administration/on_premise/email_gateway.rst:7
-msgid "Its principle is straightforward: your SMTP server executes the \"mailgate\" script for every new incoming email."
+msgid ""
+"Its principle is straightforward: your SMTP server executes the \"mailgate\""
+" script for every new incoming email."
 msgstr ""
 
 #: ../../content/administration/on_premise/email_gateway.rst:10
-msgid "The script takes care of connecting to your eYssen database through XML-RPC, and send the emails via the `MailThread.message_process()` feature."
+msgid ""
+"The script takes care of connecting to your eYssen database through XML-RPC,"
+" and send the emails via the `MailThread.message_process()` feature."
 msgstr ""
 
 #: ../../content/administration/on_premise/email_gateway.rst:14
@@ -2441,7 +3323,9 @@ msgid "`Exim <https://www.exim.org/docs.html>`_"
 msgstr ""
 
 #: ../../content/administration/on_premise/email_gateway.rst:49
-msgid "If you do not have access/manage your email server, use :ref:`incoming mail servers <email-inbound-custom-domain-incoming-server>`."
+msgid ""
+"If you do not have access/manage your email server, use :ref:`incoming mail "
+"servers <email-inbound-custom-domain-incoming-server>`."
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:5
@@ -2453,15 +3337,23 @@ msgid "Introduction"
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:10
-msgid "In order to benefit from the latest improvements, security fixes, bug corrections and performance boosts, you may need to update your eYssen installation from time to time."
+msgid ""
+"In order to benefit from the latest improvements, security fixes, bug "
+"corrections and performance boosts, you may need to update your eYssen "
+"installation from time to time."
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:13
-msgid "This guide only applies to eYssen on your own server. On eYssen Cloud, see the updates of :doc:`shared hosting <../eyssen_cloud/shared>` and of :doc:`private hosting <../eyssen_cloud/private/eyssen_code>`."
+msgid ""
+"This guide only applies to eYssen on your own server. On eYssen Cloud, see "
+"the updates of :doc:`shared hosting <../eyssen_cloud/shared>` and of "
+":doc:`private hosting <../eyssen_cloud/private/eyssen_code>`."
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:17
-msgid "The terminology surrounding software updates is often confusing, so here are some preliminary definitions:"
+msgid ""
+"The terminology surrounding software updates is often confusing, so here are"
+" some preliminary definitions:"
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:23
@@ -2469,7 +3361,11 @@ msgid "Updating (an eYssen installation)"
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:21
-msgid "Refers to the process of obtaining the latest revision of the source code of the version you use. For example, updating your eYssen 18 to the latest revision. The source code can be restored by going back to the previous revision."
+msgid ""
+"Refers to the process of obtaining the latest revision of the source code of"
+" the version you use. For example, updating your eYssen 18 to the latest "
+"revision. The source code can be restored by going back to the previous "
+"revision."
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:30
@@ -2477,11 +3373,20 @@ msgid "Upgrading (an eYssen database)"
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:26
-msgid "Refers to a complex data processing operation where the structure and contents of your database is permanently altered to make it compatible with a new version of eYssen. This operation is irreversible. Historically, this process has also been known as a \"migration\" because it involves moving data around inside the database, even though the database may end up at the same physical location after the upgrade."
+msgid ""
+"Refers to a complex data processing operation where the structure and "
+"contents of your database is permanently altered to make it compatible with "
+"a new version of eYssen. This operation is irreversible. Historically, this "
+"process has also been known as a \"migration\" because it involves moving "
+"data around inside the database, even though the database may end up at the "
+"same physical location after the upgrade."
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:32
-msgid "This page describes the typical steps needed to *update* an eYssen installation to the latest revision. If you want to upgrade a database to a new version, `contact eYssen <https://www.eyssen.com/contactus>`_."
+msgid ""
+"This page describes the typical steps needed to *update* an eYssen "
+"installation to the latest revision. If you want to upgrade a database to a "
+"new version, `contact eYssen <https://www.eyssen.com/contactus>`_."
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:37
@@ -2489,11 +3394,16 @@ msgid "In a nutshell"
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:39
-msgid "Updating eYssen is accomplished by replacing the source code with its latest revision, and by updating the installed modules. Your data is preserved."
+msgid ""
+"Updating eYssen is accomplished by replacing the source code with its latest"
+" revision, and by updating the installed modules. Your data is preserved."
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:42
-msgid "Updating is also most appropriately accomplished by the person who deployed eYssen initially, because the procedure is very similar to the :doc:`installation <source>`."
+msgid ""
+"Updating is also most appropriately accomplished by the person who deployed "
+"eYssen initially, because the procedure is very similar to the "
+":doc:`installation <source>`."
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:46
@@ -2501,11 +3411,19 @@ msgid "Step 1: Make a backup of your database"
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:48
-msgid "The update procedure is quite safe and should not alter your data. However it's always best to take a full database backup before performing any change on your installation, and to store it somewhere safe, on a different computer."
+msgid ""
+"The update procedure is quite safe and should not alter your data. However "
+"it's always best to take a full database backup before performing any change"
+" on your installation, and to store it somewhere safe, on a different "
+"computer."
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:52
-msgid "If you have not disabled the database manager screen (see :ref:`here <security>` why you should), you can use it (link at bottom of your database selection screen) to download a backup of your database(s). If you disabled it, use the same procedure than for your usual backups."
+msgid ""
+"If you have not disabled the database manager screen (see :ref:`here "
+"<security>` why you should), you can use it (link at bottom of your database"
+" selection screen) to download a backup of your database(s). If you disabled"
+" it, use the same procedure than for your usual backups."
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:57
@@ -2517,19 +3435,32 @@ msgid "Choose the method that matches your current installation."
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:64
-msgid "If you have cloned the `eYssen repository <https://github.com/eyssen/eyssen>`_, change into its directory and run the following commands::"
+msgid ""
+"If you have cloned the `eYssen repository "
+"<https://github.com/eyssen/eyssen>`_, change into its directory and run the "
+"following commands::"
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:70
-msgid "The last command may encounter source code conflicts if you had edited the eYssen source code locally. The error message will give you the list of files with conflicts, and you will need to resolve the conflicts manually, by editing them and deciding which part of the code to keep."
+msgid ""
+"The last command may encounter source code conflicts if you had edited the "
+"eYssen source code locally. The error message will give you the list of "
+"files with conflicts, and you will need to resolve the conflicts manually, "
+"by editing them and deciding which part of the code to keep."
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:77
-msgid "If you have downloaded the source code as a ZIP archive, download the latest archive from the `eYssen repository <https://github.com/eyssen/eyssen>`_ and extract it to a temporary location on your server. Then, replace the directory of your current installation with the extracted one."
+msgid ""
+"If you have downloaded the source code as a ZIP archive, download the latest"
+" archive from the `eYssen repository <https://github.com/eyssen/eyssen>`_ "
+"and extract it to a temporary location on your server. Then, replace the "
+"directory of your current installation with the extracted one."
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:81
-msgid "Watch out for any specific configuration files that you may have manually copied or modified in the old directory, and copy them over to the new one."
+msgid ""
+"Watch out for any specific configuration files that you may have manually "
+"copied or modified in the old directory, and copy them over to the new one."
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:85
@@ -2537,7 +3468,10 @@ msgid "Step 3: Update the modules"
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:87
-msgid "Stop the server, install the dependencies again (see :ref:`install/dependencies`), and update the modules of the database, where `mydb` is the name of the database::"
+msgid ""
+"Stop the server, install the dependencies again (see "
+":ref:`install/dependencies`), and update the modules of the database, where "
+"`mydb` is the name of the database::"
 msgstr ""
 
 #: ../../content/administration/on_premise/update.rst:92
@@ -2549,11 +3483,15 @@ msgid "Supported versions"
 msgstr ""
 
 #: ../../content/administration/supported_versions.rst:9
-msgid "eYssen provides support and bug fixing for every version **for 5 years** from its release."
+msgid ""
+"eYssen provides support and bug fixing for every version **for 5 years** "
+"from its release."
 msgstr ""
 
 #: ../../content/administration/supported_versions.rst:11
-msgid "This table shows the support status of every version. eYssen Cloud runs eYssen 18.0."
+msgid ""
+"This table shows the support status of every version. eYssen Cloud runs "
+"eYssen 18.0."
 msgstr ""
 
 #: ../../content/administration/supported_versions.rst:17
@@ -2576,7 +3514,9 @@ msgstr ""
 msgid "**eYssen 20.0**"
 msgstr ""
 
-#: ../../content/administration/supported_versions.rst:22 ../../content/administration/supported_versions.rst:26 ../../content/administration/supported_versions.rst:30
+#: ../../content/administration/supported_versions.rst:22
+#: ../../content/administration/supported_versions.rst:26
+#: ../../content/administration/supported_versions.rst:30
 msgid "|green|"
 msgstr ""
 

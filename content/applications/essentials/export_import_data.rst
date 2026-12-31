@@ -74,7 +74,7 @@ appears, with several options for the data to export:
    because then, the only data exported is what should be modified and re-imported.
 
 .. note::
-   With the *Asynchronous List Export* module (`export_async`), large exports (2,000 records or
+   With :guilabel:`Export of Long Lists in the Background` enabled, large exports (2,000 records or
    more by default) are prepared in the background, and a notification with a download link is sent
    when the file is ready. See :ref:`background-jobs/export`.
 

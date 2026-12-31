@@ -238,6 +238,25 @@ activities that are :guilabel:`Late`, due :guilabel:`Today`, and scheduled in th
       :module: mail, hr_holidays
       :notes: English UI, crop to the dropdown.
 
+.. _activities/all-companies:
+
+Activities of other allowed companies
+-------------------------------------
+
+In a multi-company database, enable :guilabel:`Activities of All Allowed Companies` in the
+:guilabel:`Discuss` block of :menuselection:`Settings --> General Settings`, and activities open
+without an access error when their document belongs to an allowed company that is not selected.
+
+Activity history of leads and repair orders
+-------------------------------------------
+
+With the **Activities** app, leads and opportunities, and repair orders, can show all their
+activities, also the completed ones, behind an :guilabel:`Activities` smart button. In
+:menuselection:`Settings --> Activities`, in the :guilabel:`More Documents` block, enable
+:guilabel:`Activity History of Leads and Opportunities` (installs CRM too) or :guilabel:`Activity
+History of Repair Orders` (installs repairs, sales and inventory too). The button is visible to
+users with access to the Activities app.
+
 .. _activities/types:
 
 Activity types

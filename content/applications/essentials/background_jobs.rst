@@ -7,12 +7,13 @@ than a web page is allowed to wait: the browser then shows an error although the
 working. To avoid this, large print and export requests are executed **in the background**: the
 user keeps working, and is notified when the file is ready to download.
 
-Two modules provide this behavior:
+Each of the two is switched on in :menuselection:`Settings --> General Settings`, in the
+:guilabel:`Integrations` block:
 
-- *Asynchronous Report Printing* (`report_async_print`), for PDF reports;
-- *Asynchronous List Export* (`export_async`), for the exports of list views.
+- :guilabel:`Printing of Many Documents in the Background`, for PDF reports;
+- :guilabel:`Export of Long Lists in the Background`, for the exports of list views.
 
-Both rely on the *Job Queue* module (`queue_job`) to execute the jobs.
+Both rely on the job queue to execute the jobs.
 
 .. _background-jobs/print:
 
@@ -124,8 +125,8 @@ As for printing, the users have to reload the page after a change of the thresho
 Job queue
 =========
 
-Background jobs are executed by the *Job Queue* module (`queue_job`), a technical module that is
-also used by other features to defer long operations.
+Background jobs are executed by the job queue, which is also used by other features to defer long
+operations.
 
 Users who belong to the :guilabel:`Job Queue Manager` group have access to the
 :menuselection:`Job Queue --> Queue --> Jobs` menu, which lists all the jobs of the database with

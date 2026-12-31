@@ -97,8 +97,8 @@ customer.
 
 
 .. note::
-   The :guilabel:`SMS Template` field is available when the *Project - SMS* module (`project_sms`)
-   is installed. SMS text messaging is an :doc:`In-App Purchase (IAP)
+   The :guilabel:`SMS Template` field is available when SMS is installed together with the
+   **Project** app. SMS text messaging is an :doc:`In-App Purchase (IAP)
    </applications/essentials/in_app_purchase>` service that requires prepaid credits to work.
 
 To select an existing email template, select it from the :guilabel:`Email Template` field. After

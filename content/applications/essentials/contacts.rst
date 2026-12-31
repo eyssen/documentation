@@ -36,6 +36,11 @@ Address
 
 Next, enter the :guilabel:`Address` of the :guilabel:`Company` or :guilabel:`Individual`.
 
+The address can be filled in from the ZIP code or the city: in :menuselection:`Settings --> General
+Settings`, in the :guilabel:`Contacts` block, enable :guilabel:`ZIP Code Database`. With it,
+:guilabel:`Import of ZIP Codes` loads the ZIP codes and cities of a country from GeoNames.
+Switching the ZIP code database off deletes the ZIP codes.
+
 .. tip::
    If the :guilabel:`Individual` option is chosen, then the *type of address* can be chosen from a
    drop-down menu. Options for this drop-down menu include: :guilabel:`Contact`, :guilabel:`Invoice
@@ -184,7 +189,10 @@ multi-company database, select it from the :guilabel:`Company` field drop-down l
 :guilabel:`Website` drop-down menu to restrict the publishing of this contact to one website (if
 working on a database with multiple websites). Select one or more :guilabel:`Website Tags` to assist
 in filtering published customers on the `/customers` website page. Select an :guilabel:`Industry`
-for this contact from the drop-down menu.
+for this contact from the drop-down menu. To give a company more than one industry, enable
+:guilabel:`Secondary Industries` in the :guilabel:`Contacts` block of :menuselection:`Settings -->
+General Settings`. To use industries on individuals too, then also enable :guilabel:`Enable
+industries for individuals` there.
 
 Accounting tab
 --------------
